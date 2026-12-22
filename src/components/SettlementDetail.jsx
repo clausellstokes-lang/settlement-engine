@@ -419,6 +419,8 @@ export default function SettlementDetail({
         campaign,
         faithUnlocked,
         variant,
+        // row 1223: the maker's words, where there are any, laid last over what is printed
+        ...(editKitOwner && liveSaveEntry?.dossier_edits?.length ? { dossierEdits: liveSaveEntry.dossier_edits } : {}),
       };
       if (kind === 'foundry') {
         await generateFoundryModule(currentSettlement, exportOpts);
@@ -449,7 +451,8 @@ export default function SettlementDetail({
   const handleFoundryExport = (variant, useAi = narrated) => runExport('foundry', variant, useAi);
   // W-Session flag: when off, ExportSheet gets no onExportFoundry and renders
   // its pre-wave PDF-only layout (the prop is optional by design).
-  const foundryEnabled = flag('foundryExport');
+  // One bought PDF opens the PDF alone (MEND 1 (H)): the module is a plan's own, so it asks the plan, never the right to a dossier.
+  const foundryEnabled = flag('foundryExport') && canExportFreely;
 
   // Share-image export: a single PNG share card (name + tier + terrain + a few
   // coarse stats) for dropping into Discord / a forum post. NOT premium-gated —

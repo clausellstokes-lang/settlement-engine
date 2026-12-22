@@ -3,7 +3,7 @@
  * (the sixteenth chair's ruling on part C, engine-generate, 2026-12-06).
  *
  * Driven on the REAL handler (bundled by e2e/support/engineFunction.js). The guarantee:
- *   - a request whose `content-length` exceeds the whole-body cap (1 MiB) is answered 413 with
+ *   - a request whose `content-length` exceeds the whole-body cap (2 MiB) is answered 413 with
  *     the reply the function gives an oversized body today, and NOT ONE byte of its body is read;
  *   - a request with no `content-length`, or with one its body does not match, is read with a
  *     byte limit and answered the same 413 as soon as the cap is passed: the bytes read never
@@ -15,7 +15,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-const CAP = 1024 * 1024;
+const CAP = 2 * 1024 * 1024;
 const CHUNK = 64 * 1024;
 const TOO_LARGE = { error: 'payload_too_large', maxBytes: CAP };
 

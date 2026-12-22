@@ -23,10 +23,6 @@ import Button from '../primitives/Button.jsx';
 
 export default function ForgeExactDemo() {
   const generate = useStore((s) => s.generateSettlement);
-  const updateConfig = useStore((s) => s.updateConfig);
-  const setWizardMode = useStore((s) => s.setWizardMode);
-  const setRandomSliderMode = useStore((s) => s.setRandomSliderMode);
-  const clearNeighbour = useStore((s) => s.clearNeighbour);
   // The lane owns the gate and records WHY it refused (ODQ §934.24(c)); this surface
   // renders it. The pre-flight that used to sit here was the third copy of the same
   // check, and it answered a refusal by navigating with nothing said.
@@ -39,10 +35,6 @@ export default function ForgeExactDemo() {
     clearRefusal?.();
     setForging(true);
     try {
-      setWizardMode(fixture.forge.mode);
-      setRandomSliderMode(fixture.forge.randomSliderMode);
-      clearNeighbour();
-      updateConfig({ ...fixture.forge.config });
       // ⛔ A CURATED REPLAY, ASKED AS ONE (chair ruling, 2026-10-30). The fixture is a
       // village and a signed-out forge is otherwise a Town on random dials; the curated
       // intent hands every reader the identical town, passing the anonymous floor but
@@ -51,6 +43,7 @@ export default function ForgeExactDemo() {
       // unless its caller says the birth rolled them, and this one's did.
       const forged = await generate(fixture.seed, {
         intent: GENERATION_INTENT_SAMPLE_FORK,
+        config: fixture.forge.config,
         ...(fixture.forge.randomSliderMode === true ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}),
       });
       // A refusal STAYS HERE, under the demo, with its reason. Navigating away from a

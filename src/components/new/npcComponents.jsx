@@ -24,7 +24,7 @@ import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereabout
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
-import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { BORN_TO_IT, bornToTheTitle, peopleShownOf, personShownOf, rulerTitleOn, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
+import { keeperFormOf, seatKeeperOf, seatedKeeperForm } from '../../domain/people/seatKeeper.js'; import { BORN_OPENS_LINE, bornToTheTitle, peopleShownOf, personShownOf, rulerNameShown, rulerTitleOn, seatTitleOnCard } from '../../domain/seat/rulerTitleShown.js'; import { seatPowerOf } from '../../domain/seat/governmentRecord.js'; import { governmentNamesOf } from '../../domain/dossier/governmentNames.js';
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
 import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
@@ -298,10 +298,9 @@ export function NPCInlineCard({
     : '';
   // The card's house, then its standing in each power by rank (PEOPLE-5A, M-1b). PEOPLE-6 LINKS:
   // the house is a door to its Institutions card; a minted face's door is its power's card.
-  const place = placeSettlement || settlement, titled = rulerTitleOn(place, npc) || '', born = bornToTheTitle(place, npc) ? BORN_TO_IT : ''; // R90: the official title in place of the trade; one born to it comes from no house
+  const place = placeSettlement || settlement, titled = rulerTitleOn(place, npc) || '', born = bornToTheTitle(place, npc) ? BORN_OPENS_LINE : ''; // R90: the official title in place of the trade; one born to it comes from no house
   const cardDoor = born ? null : cardInstitutionDoorOf(npc, settlement);
-  const standings = titled ? cardPowerLine(personShownOf(place, npc), [], governingNameOf(settlement)) : cardPowerLine(npc, [], governingNameOf(settlement), !!npc?.id && seatKeeperOf(settlement)?.id === npc.id, { title: seatTitleOnCard(settlement, npc), keeperForm: seatedKeeperForm(settlement) }); // COHERENCE-POWERS: the leader's office (F7: an empty seat's keeper, its caretaker's form)
-  const cardPowerTail = born && standings ? standings.charAt(0).toUpperCase() + standings.slice(1) : standings;
+  const cardPowerTail = titled ? cardPowerLine(personShownOf(place, npc), [], governingNameOf(settlement)) : cardPowerLine(npc, [], governingNameOf(settlement), !!npc?.id && seatKeeperOf(settlement)?.id === npc.id, { title: seatTitleOnCard(settlement, npc), keeperForm: seatedKeeperForm(settlement) }); // COHERENCE-POWERS: the leader's office (F7: an empty seat's keeper, its caretaker's form)
   const cardLineTail = cardDoor || cardPowerTail;
   // PEOPLE-6 LINKS step 2 (the owner's word): a face's heading is its full name alone, and its
   // role is the honorific of its institution's title, on its own row under the door. The card's
@@ -401,7 +400,7 @@ export function NPCInlineCard({
       <button type="button" aria-expanded={open} onClick={()=>setOpen(v=>!v)} style={{width:'100%',display:'flex',alignItems:'center',gap:8,padding: hasSubline ? '8px 12px 0' : '8px 12px',background:'none',border:'none',cursor:'pointer',textAlign:'left',WebkitTapHighlightColor:'transparent'}}>
         <div style={{flex:1,minWidth:0}}>
           <div style={{display:'flex',alignItems:'baseline',gap:6,flexWrap:'wrap'}}>
-            <span style={{...serif,fontSize: FS['14'],fontWeight:700,color:swatch.inkMag}}>{npc.name}</span>
+            <span style={{...serif,fontSize: FS['14'],fontWeight:700,color:swatch.inkMag}}>{rulerNameShown(place, npc)}</span>
             {titled ? <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titled}</span> : !cardDoor && <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titleShownIn(npc.title, placeSettlement || settlement, npc.gender)}</span>}
           </div>
         </div>
@@ -416,7 +415,7 @@ export function NPCInlineCard({
         {showRoleArchetype ? `${nativeRole ? ' · ' : ''}${roleArchetype} archetype` : ''}
         {/* THE POWER LINE (PEOPLE-5A, M-1b): the card's house, then its standing in
             each power by rank — "first of X · second of Y" — read from its memberships. */}
-        {cardLineTail && (nativeRole || showRoleArchetype) ? (born && !showRoleArchetype ? ' ' : ' · ') : ''}
+        {cardLineTail && (nativeRole || showRoleArchetype) ? ' · ' : ''}
         {/* R2-CODE-B item 1: the house by the seam's label, without the catalogue's count range or
             gate ("Merchant guilds (15-40)", "Dream parlors (high magic)"); `verbatim` so a resolved
             link prints this label, not the index's raw catalogue key. */}

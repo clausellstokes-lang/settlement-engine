@@ -29,7 +29,7 @@ import SecurityQuestionsFields from '../auth/SecurityQuestionsFields.jsx';
 
 function ErrorBanner({ children }) {
   return (
-    <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>
+    <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>
       {children}
     </div>
   );
@@ -37,7 +37,7 @@ function ErrorBanner({ children }) {
 
 function OkBanner({ children }) {
   return (
-    <div style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.success }}>
+    <div style={{ fontSize: FS['14'], color: BODY }}>
       {children}
     </div>
   );
@@ -126,7 +126,7 @@ export default function AccountRecoveryQuestionsSection() {
   };
 
   return (
-    <Section title={t('auth.security.account.heading')}>
+    <Section part title={t('auth.security.account.heading')}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
           {t('auth.security.account.prose')}
@@ -134,16 +134,14 @@ export default function AccountRecoveryQuestionsSection() {
 
         {done && <OkBanner>{t('auth.security.account.saved')}</OkBanner>}
 
-        {/* Status — set / not set, with the current questions listed when set. */}
+        {/* Status: none set, or not read. Once they are set the list below says it. */}
         {current === null ? (
           <div style={{ fontSize: FS['14'], color: BODY }}>Loading your questions…</div>
-        ) : (
+        ) : hasQuestions ? null : (
           <div style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>
-            {hasQuestions
-              ? t('auth.security.account.statusSet')
-              : loadFailed
-                ? t('auth.security.account.statusLoadFailed')
-                : t('auth.security.account.statusNotSet')}
+            {loadFailed
+              ? t('auth.security.account.statusLoadFailed')
+              : t('auth.security.account.statusNotSet')}
           </div>
         )}
 
@@ -162,7 +160,9 @@ export default function AccountRecoveryQuestionsSection() {
           </div>
         )}
 
-        {!editing ? (
+        {/* Offered only once the questions have loaded: set over a reading that failed, new ones would write over questions
+            the reader cannot see (row 907). */}
+        {current === null || loadFailed ? null : !editing ? (
           <div>
             <Button variant="secondary" size="md" onClick={handleEdit}>
               {hasQuestions

@@ -32,6 +32,7 @@ vi.mock('../../src/lib/auth.js', () => ({ auth: authMock }));
 // ── lib/accountData.js — export path ─────────────────────────────────────────
 const downloadAccountExport = vi.fn(() => 'settlementforge-account.json');
 vi.mock('../../src/lib/accountData.js', () => ({
+  DELETION_GRACE_DAYS: 7,
   downloadAccountExport,
   requestAccountDeletion: vi.fn().mockResolvedValue({ status: 'queued', requestedAt: '' }),
   ACCOUNT_EXPORT_VERSION: 1,
@@ -83,10 +84,10 @@ describe('W4d — Security section wires the auth methods', () => {
     await waitFor(() => expect(authMock.getIdentities).toHaveBeenCalled());
     expect(screen.getByText('Security')).toBeTruthy();
     expect(screen.getByText('Sign-in methods')).toBeTruthy();
-    // M-9e (§7.4): the sign-out-everywhere control now lives in the "Active session"
+    // M-9e (§7.4): the sign-out-everywhere control now lives in the "Where you are signed in"
     // panel (device + signed-in-at), with the "Sign out all" button relocated beside it
     // (asserted by the next test). The standalone "Sign out everywhere" heading is gone.
-    expect(screen.getByText('Active session')).toBeTruthy();
+    expect(screen.getByText('Where you are signed in')).toBeTruthy();
   });
 
   test('"Sign out everywhere" calls signOutEverywhere', async () => {
@@ -162,6 +163,51 @@ describe('W4d — Data & Privacy export + import wiring', () => {
     fireEvent.click(importBtn);
     await waitFor(() => expect(onImport).toHaveBeenCalled());
   });
+
+  test('custom content left out by its closed door stands in the result itself, under no fold (MEND 2 (K))', async () => {
+    const AccountDataPrivacySection = (await import('../../src/components/account/AccountDataPrivacySection.jsx')).default;
+    const onImport = vi.fn().mockResolvedValue({
+      ok: true, customContentSkipped: [{ name: '', reason: 'Custom content was left out: it is under development.' }], settlementsImported: 2, settlementsSkipped: [], campaignsImported: 0, campaignsSkipped: [],
+    });
+    render(
+      <AccountDataPrivacySection
+        auth={{ user: {}, tier: 'free' }}
+        onImport={onImport}
+        canSave maxSaves={3} settlementCount={0} campaignCount={0}
+      />
+    );
+    const input = screen.getByLabelText('Choose export file');
+    const file = new File(['{"version":1,"settlements":[],"campaigns":[]}'], 'export.json', { type: 'application/json' });
+    // jsdom File may lack a usable text(); stub it so handleImportFile resolves.
+    Object.defineProperty(file, 'text', { value: () => Promise.resolve('{"version":1,"settlements":[],"campaigns":[]}') });
+    fireEvent.change(input, { target: { files: [file] } });
+
+    const importBtn = await screen.findByRole('button', { name: /^import$/i });
+    fireEvent.click(importBtn);
+    await waitFor(() => expect(onImport).toHaveBeenCalled());
+    const said = (await screen.findAllByRole('status')).find((el) => /^Imported/.test(el.textContent || ''));
+    expect(said?.textContent?.trim()).toBe('Imported 2 settlements. Custom content was left out: it is under development.');
+    expect(said?.querySelector('details')).toBeNull();
+  });
+
+  // The second pass, row 1054: the site's own sentence, never the program's message.
+  test('an import that breaks off says the site\'s own sentence', async () => {
+    const AccountDataPrivacySection = (await import('../../src/components/account/AccountDataPrivacySection.jsx')).default;
+    const PROGRAM = 'Failed to fetch dynamically imported module';
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { container } = render(
+      <AccountDataPrivacySection auth={{ user: {}, tier: 'free' }} onImport={vi.fn().mockRejectedValue(new Error(PROGRAM))} canSave maxSaves={3} settlementCount={0} campaignCount={0} />
+    );
+    const text = '{"version":1,"settlements":[],"campaigns":[]}';
+    const file = new File([text], 'export.json', { type: 'application/json' });
+    Object.defineProperty(file, 'text', { value: () => Promise.resolve(text) });
+    fireEvent.change(screen.getByLabelText('Choose export file'), { target: { files: [file] } });
+    fireEvent.click(await screen.findByRole('button', { name: /^import$/i }));
+    expect(await screen.findByText('The import did not finish. Check your Library before you try again.')).toBeTruthy();
+    expect(container.textContent).not.toContain(PROGRAM); // anchored: the sentence above
+    expect(log.mock.calls.flat().map(String).join(' '), 'kept for the log').toContain(PROGRAM);
+    log.mockRestore();
+  });
 });
 
 describe('W4d — per-category email opt-out preserved (OURS-ahead, migration 126)', () => {
@@ -169,7 +215,7 @@ describe('W4d — per-category email opt-out preserved (OURS-ahead, migration 12
     const AccountEmailPreferencesSection = (await import('../../src/components/account/AccountEmailPreferencesSection.jsx')).default;
     render(<AccountEmailPreferencesSection />);
 
-    expect(screen.getByText('Email preferences')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Preferences' })).toBeTruthy();
     // The three opt-out categories render once the async load resolves.
     expect(await screen.findByText('Product updates')).toBeTruthy();
     expect(screen.getByText('Referral rewards')).toBeTruthy();

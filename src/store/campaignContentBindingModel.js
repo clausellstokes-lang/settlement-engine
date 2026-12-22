@@ -16,6 +16,11 @@ import {
 import {
   admitCampaignContentBindingHistory,
 } from '../domain/content/campaignContentBindingHistory.js';
+import {
+  admitCustomContentDefinitionShape,
+  isAdmissionContentBucket,
+} from '../domain/content/customContentAdmission.js';
+import { authoredDataOf } from '../domain/content/customContentVersioning.js';
 
 export function accountRuntimeBinding(
   state,
@@ -51,8 +56,20 @@ export function accountRuntimeBinding(
   };
 }
 
+/**
+ * The binding of a campaign made before bindings: the items the campaign's own wall admits
+ * (campaignContentBinding.js), so that the campaign is saved (PAGES 1, B1).
+ */
 export function legacyCampaignContentBinding(customContent, environment) {
-  return makeCampaignContentBinding(customContent || {}, {
+  const admitted = Object.fromEntries(Object.entries(customContent || {}).map(([category, items]) => [
+    category,
+    Array.isArray(items) && isAdmissionContentBucket(category)
+      ? items.filter(item => item && admitCustomContentDefinitionShape(
+          category, authoredDataOf(item), { allowSystemFields: true },
+        ).ok)
+      : items,
+  ]));
+  return makeCampaignContentBinding(admitted, {
     source: 'legacy-inferred',
     environment,
   });

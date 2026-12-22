@@ -33,6 +33,8 @@
  */
 
 import { saves as savesService } from '../lib/saves.js';
+import { saveDossierPart } from '../lib/dossierEdits.js';
+import { readEdits } from '../domain/editKit/editEntry.js';
 import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 import { activeSaveCount } from '../lib/saveAccess.js';
 import {
@@ -73,10 +75,12 @@ import { realmNameOf } from '../domain/display/realmName.js';
 /**
  * THE DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while custom content
  * is closed, an import writes no custom content and says so in this one sentence, in place
- * of the tier's line; the rest of the import runs as it does for an account the tier does
- * not admit. Opened, the import is what it was.
+ * of the tier's line, for an archive and an older pack alike: the settlements and campaigns
+ * come in (MEND 2 (K): an archive had refused the whole file), and a campaign's own content
+ * is left out with the rest. The line stands without a name, so the page prints it in its
+ * own sentence. Opened, the import is what it was.
  */
-const CUSTOM_CONTENT_CLOSED = 'Custom content in this export was not imported: that feature is under development.';
+const CUSTOM_CONTENT_CLOSED = 'Custom content was left out: it is under development.';
 
 /** Whether an admitted archive's ledger holds any custom content (a definition, revision, pack or environment). */
 function archiveHoldsCustomContent(archive) {
@@ -226,7 +230,7 @@ export const createAccountImportSlice = (set, get) => ({
           ? stateAtStart.canUseCustomContent()
           : canImportCampaigns(stateAtStart.auth);
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
-        customContentSkipped.push({ name: 'Full custom-content archive', reason: CUSTOM_CONTENT_CLOSED });
+        customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
         customContentSkipped.push({
           name: 'Full custom-content archive',
@@ -248,7 +252,7 @@ export const createAccountImportSlice = (set, get) => ({
         ? stateAtStart.canUseCustomContent()
         : canImportCampaigns(stateAtStart.auth);
       if (doorClosed(DOOR.CUSTOM_CONTENT)) {
-        customContentSkipped.push({ name: customContentPack.name || 'Custom content pack', reason: CUSTOM_CONTENT_CLOSED });
+        customContentSkipped.push({ name: '', reason: CUSTOM_CONTENT_CLOSED });
       } else if (!canUseCustomContent) {
         customContentSkipped.push({
           name: customContentPack.name || 'Custom content pack',
@@ -300,7 +304,8 @@ export const createAccountImportSlice = (set, get) => ({
         }
       }
     }
-    if (customContentArchive && !contentArchivePlan) {
+    const contentLeftOut = customContentSkipped.some(entry => entry.reason === CUSTOM_CONTENT_CLOSED);
+    if (customContentArchive && !contentArchivePlan && !contentLeftOut) {
       const reason = customContentSkipped[0]?.reason
         || 'The full custom-content archive cannot be restored.';
       return {
@@ -586,6 +591,8 @@ export const createAccountImportSlice = (set, get) => ({
           // re-address below. It never reaches the store: only ids this batch
           // itself minted survive that pass.
           sourceSettlement: rawSettlement?.settlement,
+          // The maker's own words for its parts, restored after the row stands (row 1223).
+          sourceEdits: rawSettlement?.dossier_edits,
         });
       } else {
         const name = (
@@ -670,6 +677,25 @@ export const createAccountImportSlice = (set, get) => ({
         landed[i] = { ...current, settlement };
         assertSessionCurrent();
       }
+
+      // The maker's words (row 1223) come home by the one way in, the save of a part, each part judged by the server as the
+      // editing page's own save is. A part it does not take is said, and every other part and the settlement stand.
+      for (let i = 0; i < landed.length; i += 1) {
+        const parts = new Map();
+        for (const edit of readEdits(toImport[i].sourceEdits)) {
+          const { part, ...entry } = edit;
+          parts.set(part, [...(parts.get(part) || []), Object.fromEntries(Object.entries(entry).filter(([, v]) => v != null))]);
+        }
+        for (const [part, entries] of parts) {
+          assertSessionCurrent();
+          try {
+            landed[i] = { ...landed[i], dossier_edits: await saveDossierPart(landed[i].id, part, entries) };
+          } catch {
+            settlementRestoreNotices.push({ name: landed[i].name, reason: 'Your words for one part could not be restored.' });
+          }
+        }
+      }
+      assertSessionCurrent();
     } catch (err) {
       if (err?.code === 'auth_session_changed') {
         return accountChangedImportResult(inserted.length);
@@ -819,20 +845,20 @@ export const createAccountImportSlice = (set, get) => ({
           )
             .map(oldId => idMap[String(oldId)])
             .filter(Boolean);
-          const remappedBinding = rawCampaign.contentBinding
+          const remappedBinding = rawCampaign.contentBinding && !contentLeftOut
             ? remapAccountCampaignContentBinding(
                 rawCampaign.contentBinding,
                 contentIdentityMap,
               )
             : null;
           const remappedBindingHistory =
-            rawCampaign.contentBindingHistory != null
+            rawCampaign.contentBindingHistory != null && !contentLeftOut
               ? remapAccountCampaignContentBindingHistory(
                   rawCampaign.contentBindingHistory,
                   contentIdentityMap,
                 )
               : null;
-          if (rawCampaign.contentBinding && remappedBinding?.ok !== true) {
+          if (rawCampaign.contentBinding && !contentLeftOut && remappedBinding?.ok !== true) {
             campaignContentWarnings.push({
               name: campaignName,
               reason: `Its saved content environment could not be remapped: ${
@@ -842,6 +868,7 @@ export const createAccountImportSlice = (set, get) => ({
           }
           if (
             rawCampaign.contentBindingHistory != null
+            && !contentLeftOut
             && remappedBindingHistory?.ok !== true
           ) {
             campaignContentWarnings.push({

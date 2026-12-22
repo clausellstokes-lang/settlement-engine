@@ -188,11 +188,12 @@ describe('BulkActionBar — free tier hides the campaign actions', () => {
     expect(screen.getByRole('button', { name: /delete/i })).toBeTruthy();
   });
 
-  test('canManageCampaigns=true → Add-to-campaign + Canonize present', async () => {
+  // RE-AIMED (MEND 2 (H)): OLD "Canonize" present; NEW it stands behind its closed switch (config/bookmarkLines.js); both branches: tests/ui/bookmarkLinesSwitch.test.jsx.
+  test('canManageCampaigns=true → Add-to-campaign present, Canonize behind its closed switch', async () => {
     const BulkActionBar = (await import('../../src/components/settlements/BulkActionBar.jsx')).default;
     render(<BulkActionBar bulk={makeBulk()} campaigns={[{ id: 'c1', name: 'Reach' }]} canManageCampaigns />);
     expect(screen.getByRole('button', { name: /add to campaign/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /canonize/i })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /canonize/i })).toBeNull(); // anchored: "Add to campaign" beside it is drawn just above
   });
 
   test('a blocked bulk target is visibly disabled', async () => {

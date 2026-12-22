@@ -59,6 +59,7 @@ function backToGallery(event) {
 
 function GalleryHubContent({ hub }) {
   const auth = useStore(s => s.auth);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
   const [hasMore, setHasMore] = useState(false);
@@ -118,7 +119,7 @@ function GalleryHubContent({ hub }) {
   }, []);
 
   const voteOn = useCallback(async (item) => {
-    if (!auth?.user) { setNotice(t('errors.signInToVote')); return; }
+    if (!auth?.user) { setAuthModalOpen?.(true); return; } // the press opens the sign-in itself (the second pass, row 1047)
     if (!item?.id || voteBusyId) return;
     setVoteBusyId(item.id); setNotice(null);
     try {
@@ -129,7 +130,7 @@ function GalleryHubContent({ hub }) {
     } finally {
       setVoteBusyId(null);
     }
-  }, [auth?.user, voteBusyId]);
+  }, [auth?.user, setAuthModalOpen, voteBusyId]);
 
   if (!hub) {
     // Unknown hub value (a mistyped URL): the site's page not found, its door the Gallery (NOT FOUND 1, unit (n2)).

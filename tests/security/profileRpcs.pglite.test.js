@@ -130,8 +130,12 @@ const SCAFFOLD = `
     is_founder boolean not null default false,
     email text,
     display_name text,
-    updated_at timestamptz default now()
+    updated_at timestamptz default now(),
+    banned_at timestamptz,
+    disabled_at timestamptz,
+    deleted_at timestamptz
   );
+  create or replace function public.is_current_session() returns boolean language sql stable as $fn$ select true $fn$; -- a stand-in for 161's function
   create table public.admin_actions (
     id uuid primary key default gen_random_uuid(),
     actor_id uuid,

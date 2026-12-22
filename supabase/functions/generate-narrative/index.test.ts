@@ -252,7 +252,7 @@ scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT 
 
   // The thesis call failed (no API key) → the stream emitted a refunded error line.
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);
 
@@ -264,6 +264,30 @@ scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT 
   const refunds = admin.rpc.filter((c) => c.fn === 'refund_credits');
   assertEquals(refunds.length, 1);
   assertEquals((refunds[0].args as { spend_ledger_row: string }).spend_ledger_row, SPEND_ID);
+});
+
+scopedEnv.test("the total said at the start counts the parts THIS settlement asks for, never the ones with nothing to refine", async () => {
+  // No provider key here, so the run ends at its thesis; its first line has already said the total. The same two settlements'
+  // parts arrive one by one in refundPolicy.test.ts (three for the bare one, ten for the fuller one).
+  const FULLER = {
+    ...SETTLEMENT,
+    config: { terrainType: 'hills', culture: 'frontier', tradeRouteAccess: 'road' },
+    arrivalScene: 'The road climbs to a palisade.',
+    coherenceNotes: ['The mill is idle and the granary full.'],
+    history: { historicalEvents: [{ name: 'The fire', description: 'The old hall burned.' }] },
+    institutions: [{ name: 'The mill', description: "It grinds the valley's grain." }],
+    npcs: [{ id: 'n1', name: 'Ada', role: 'miller', description: 'She keeps the mill.' }],
+    powerStructure: { conflicts: [{ name: 'The water', description: 'Two farms want one stream.', stakes: 'The stream.' }] },
+  };
+  for (const [settlement, parts] of [[SETTLEMENT, 3], [FULLER, 10]] as const) {
+    const user = makeUserClient({ id: 'counts1', email: 'c@x.com' }, { ok: true, spend_id: 'row_counts', balance: 8, elevated: false });
+    const res = await handleGenerateNarrative(
+      req({ type: 'narrative', settlement }, { Authorization: 'Bearer jwt' }),
+      { userClient: user.userClient, adminClient: makeAdminClient(true).adminClient },
+    );
+    const first = JSON.parse((await drain(res)).trim().split('\n')[0]);
+    assertEquals([first.status, first.totalFields], ['started', parts]);
+  }
 });
 
 scopedEnv.test('a PRE-STREAM throw (insufficient credits) RELEASES the 086 reservation — no global-cap headroom leak', async () => {
@@ -282,7 +306,7 @@ scopedEnv.test('a PRE-STREAM throw (insufficient credits) RELEASES the 086 reser
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 400);                                  // pre-stream throw → outer catch
-  assertEquals((await res.json()).error.startsWith('Insufficient credits'), true);
+  assertEquals((await res.json()).error, 'You need 5 credits for this. You have 0.');
 
   // The reservation was taken exactly once and RELEASED on the throw path.
   assertEquals(admin.rpc.filter((c) => c.fn === 'reserve_ai_spend').length, 1);
@@ -332,7 +356,7 @@ scopedEnv.test('a FIRST narrative claims the free run: claim_free_narrative call
   assertEquals(res.status, 200);          // streaming response opens; failure is in-band
   const body = await drain(res);
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
   assertEquals(errLine !== undefined, true);
 
   // The free claim was made exactly once, in place of the spend.
@@ -365,7 +389,7 @@ scopedEnv.test('a SECOND narrative (free claim already used) FALLS THROUGH to th
   assertEquals(res.status, 200);
   const body = await drain(res);
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);
 
@@ -515,7 +539,7 @@ scopedEnv.test('NO idempotency key behaves exactly as pre-119: claim_ai_request 
   assertEquals(res.status, 200);
   const body = await drain(res);
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The settlement was not narrated. Try again.'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);   // a real charge WAS refunded on the failure
 
@@ -629,7 +653,7 @@ scopedEnv.test('a THROTTLED narrate limiter (consume_ai_generate_rate_limit allo
   );
   // Pre-stream throw → outer catch → 400 with the user-facing limit message.
   assertEquals(res.status, 400);
-  assertEquals(/generation limit/i.test((await res.json()).error), true);
+  assertEquals(/today’s limit for narrations/i.test((await res.json()).error), true);
   // The limiter WAS consulted…
   assertEquals(admin.rpc.some((c) => c.fn === 'consume_ai_generate_rate_limit'), true);
   // …and the throttle cost the user NOTHING: neither spend (user) nor refund (admin) ran.

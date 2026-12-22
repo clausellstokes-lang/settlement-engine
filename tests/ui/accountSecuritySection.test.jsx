@@ -84,8 +84,9 @@ describe('AccountSecuritySection — reset via email', () => {
     render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
 
     fireEvent.click(screen.getByText('Email me a reset link'));
-    // The genuine error is shown; the button label must NOT flip to the success copy.
-    await screen.findByText('Network down');
+    // The failure is said in the site's words; the button label must NOT flip to the success copy.
+    expect(screen.queryByText('Network down')).toBeNull(); // anchored: the site's line is awaited just below
+    await screen.findByText('The reset link was not sent. Try again.');
     expect(screen.queryByText('Reset link sent')).toBeNull();
   });
 });
@@ -132,4 +133,72 @@ describe('AccountSecuritySection — sessions + MFA stub', () => {
     expect(screen.queryByText(/two-factor/i)).toBeNull();
     expect(screen.queryByRole('button', { name: /two-factor/i })).toBeNull();
   });
+});
+
+// NEW WORDS 13, rows 892, 893, 896, 922 to 924, 929, 952: what the section says when a thing fails, and beside its fields.
+describe('AccountSecuritySection: a failure is said, and a failed reading is never "none"', () => {
+  const show = () => render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
+  it('a list that does not load offers no "Link", and says so', async () => {
+    getIdentities.mockRejectedValue(new Error('offline'));
+    show();
+    expect(await screen.findByText('Your sign-in methods did not load. Reload the page.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /^Link / })).toBeNull();
+  });
+
+  it('a link that fails prints the section\'s own line, whatever was thrown', async () => {
+    getIdentities.mockResolvedValue([{ id: 'e', provider: 'email' }]);
+    linkIdentity.mockRejectedValueOnce(new Error('Failed to fetch'));
+    show();
+    fireEvent.click(await screen.findByRole('button', { name: 'Link Google' }));
+    expect(await screen.findByText('This sign-in method was not linked. Try again.')).toBeTruthy();
+    expect(screen.queryByText('Failed to fetch')).toBeNull();
+  });
+
+  it('a provider that refused is read from the address the reader came back to, and the address is cleared', async () => {
+    window.history.replaceState(null, '', '/account?section=security#error=access_denied&error_description=x');
+    show();
+    expect(await screen.findByText('This sign-in method was not linked. Try again.')).toBeTruthy();
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe('/account?section=security');
+  });
+
+  it('"Sign out everywhere" that fails says so beside the press', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    signOutEverywhere.mockRejectedValueOnce(new Error('offline'));
+    show();
+    fireEvent.click(await screen.findByText('Sign out everywhere'));
+    const line = await screen.findByText('You were not signed out. Try again.');
+    expect(line.parentElement.contains(screen.getByText('Sign out everywhere'))).toBe(true);
+    log.mockRestore();
+  });
+
+  it('"Sign out everywhere" that ended the other sessions and left this browser signed in says so too', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    signOutEverywhere.mockResolvedValueOnce(undefined);
+    render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn().mockResolvedValue(false)} />);
+    fireEvent.click(await screen.findByText('Sign out everywhere'));
+    expect((await screen.findByRole('alert')).textContent).toBe('You were not signed out. Try again.');
+    log.mockRestore();
+  });
+
+  it('each password field keeps its name above it, and says what it takes', async () => {
+    show();
+    fireEvent.click(screen.getByText('Change password'));
+    const said = (name) => document.getElementById(screen.getByLabelText(name).getAttribute('aria-describedby') || '')?.textContent;
+    expect(said('Current password')).toBe('If you have never set a password, “Email me a reset link” sets one.');
+    expect(said('New password')).toBe('At least eight characters.');
+    for (const name of ['Current password', 'New password', 'Confirm new password']) {
+      expect(screen.getByLabelText(name).getAttribute('placeholder')).toBeNull(); // anchored: the field was found by its name
+    }
+  });
+});
+
+// NEW WORDS 13, rows 957, 961, 982.
+it('the password is a method like the others: a row, its name and its state; the address is said at the page\'s head alone', async () => {
+  render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
+  const row = (await screen.findByText('Email and password')).parentElement;
+  expect(row.textContent).toBe('Email and passwordLinked');
+  expect(screen.getByText('Where you are signed in')).toBeTruthy();
+  expect(screen.queryByText(/me@example\.test/)).toBeNull(); // anchored: the section is drawn
 });

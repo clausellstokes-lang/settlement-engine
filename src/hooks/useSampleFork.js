@@ -51,14 +51,13 @@ import { migrateSettlementConfig as normalizeConfig } from '../lib/settlementCon
  */
 export default function useSampleFork({ onNavigate }) {
   const generate = useStore((s) => s.generateSettlement);
-  const updateConfig = useStore((s) => s.updateConfig);
   const authUserId = useStore((s) => s.auth.user?.id);
   // The lane records WHY it refused; the cards only render it.
   const lastRefusal = useStore((s) => s.lastRefusal);
   const clearRefusal = useStore((s) => s.clearRefusal);
   const [busyId, setBusyId] = useState(null);
 
-  // Identical wiring to the Library's SettlementsPanel.forkSample: load the sample's
+  // Identical wiring to the Library's SettlementsPanel.forkSample: hand over the sample's
   // config minus its seed (forkConfigFor), run the engine with a seed suffixed by WHO IS
   // FORKING (so two people forking the same sample get mechanically-different towns), and
   // reveal the dossier.
@@ -76,14 +75,14 @@ export default function useSampleFork({ onNavigate }) {
     setBusyId(sample.id);
     try {
       const seed = forkSeedFor(sample, forkIdentity(authUserId));
-      // The seed is the generation argument, never a config key (forkConfigFor); the
-      // INTENT is an argument for the same reason: the config is persisted, so an
-      // exemption stamped there would outlive the fork that earned it.
-      updateConfig({ ...normalizeConfig(forkConfigFor(sample)), _forkedFromSample: sample.id });
+      // The seed, the INTENT and the sample's own config are all arguments of this one
+      // forge (MEND 2 (A)): the stored form is persisted, so anything written there would
+      // outlive the fork and name every later settlement after the sample.
+      const config = { ...normalizeConfig(forkConfigFor(sample)), _forkedFromSample: sample.id };
       // `at` names WHERE the reader clicked (REVIEW-P F12): the cards render beside
       // the hero on /create and beside the hero AND §02 on /home, and all three used to
       // paint the same record. The gate stamps it; only this surface says it.
-      const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
+      const forged = await generate(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
       // A refusal is already recorded by the gate that made it; rendering it is all
       // that is left, and NAVIGATING AWAY FROM IT is what left the reader with nothing.
       if (!forged) return;

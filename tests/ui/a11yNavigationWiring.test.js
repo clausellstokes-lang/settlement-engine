@@ -35,6 +35,18 @@ describe('a11y navigation is wired into App', () => {
     expect(css).toMatch(/^\.skip-link\s*\{/m);
     expect(css).toMatch(/\.skip-link:focus\s*\{/m);
   });
+
+  // The second pass, row 1025: one ground and one ink, the top bar's plates', at rest and on focus.
+  test('the skip-link wears the pale gold on near-black, and no other sheet repaints it', () => {
+    const rule = (css) => css.slice(css.search(/^\.skip-link\s*\{/m)).match(/\{([^}]*)\}/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
+    const own = rule(read('src/index.css'));
+    expect(own).toMatch(/background: #1c1409;/);
+    expect(own).toMatch(/\bcolor: #e8c98a;/);
+    expect(own).toMatch(/--sf-link-ink: #e8c98a;/);
+    const later = rule(read('src/styles/a11y.css'));
+    expect(later).toMatch(/min-height: 44px/); // presence control: the later rule was read
+    expect(later).not.toMatch(/background|color/); // anchored: its height is read above
+  });
 });
 
 describe('previously-bare aria-modal modals now back the promise with the shared focus trap', () => {

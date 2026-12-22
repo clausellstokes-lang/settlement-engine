@@ -41,6 +41,9 @@ const { handleCreateCheckout } = await import('./index.ts');
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
 
+/** No purchase was paid with the token: the paid purchases' record, asked by its hash. */
+const NONE = () => Promise.resolve({ data: [], error: null });
+
 /** Recording Stripe stub: captures the params handed to checkout.sessions.create. */
 function makeStripe() {
   const created: Array<Record<string, unknown>> = [];
@@ -57,12 +60,14 @@ function makeStripe() {
         return Promise.resolve({ id, deleted: true });
       },
     },
+    subscriptions: { list: () => Promise.resolve({ data: [] }) }, // no plan stands
     checkout: {
       sessions: {
         create: (params: Record<string, unknown>) => {
           created.push(params);
           return Promise.resolve({ url: 'https://stripe.test/session', id: 'cs_stub' });
         },
+        list: () => Promise.resolve({ data: [] }), // and no other page is open
       },
     },
   };
@@ -71,9 +76,18 @@ function makeStripe() {
 }
 
 /** supabase user-client stub: getUser() returns the given user (the verified JWT). */
-function makeUserClient(user: { id: string; email?: string | null } | null, authError = false) {
+function makeUserClient(
+  user: { id: string; email?: string | null } | null,
+  authError = false,
+  rights: { held?: boolean; error?: { message: string }; asked?: unknown[] } = {},
+) {
   // deno-lint-ignore no-explicit-any
   return (_authHeader: string): any => ({
+    // MEND 1 (L1): the right the PDF is opened with (108's has_dossier_entitlement), read as the buyer
+    rpc: (fn: string, args: unknown) => {
+      rights.asked?.push([fn, args]);
+      return Promise.resolve(rights.error ? { data: null, error: rights.error } : { data: rights.held === true, error: null });
+    },
     auth: {
       getUser: () => Promise.resolve({
         data: { user: authError ? null : user },
@@ -93,7 +107,7 @@ function makeAdminClient(
   // deno-lint-ignore no-explicit-any
   return (): any => ({
     from: (_t: string) => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({
         data: {
           stripe_customer_id: customerId,
           banned_at: null,
@@ -105,7 +119,8 @@ function makeAdminClient(
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string) => Promise.resolve(
-      fn === 'founder_seats_taken'
+      fn === 'ingest_check_rate' ? { data: true, error: null }
+        : fn === 'founder_seats_taken'
         ? { data: seatsTaken, error: null }
         : { data: null, error: { message: `unexpected rpc ${fn}` } },
     ),
@@ -299,10 +314,11 @@ function makeRedeemAdminClient(cfg: {
   // deno-lint-ignore no-explicit-any
   const client: any = {
     from: (_t: string) => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string, args: Record<string, unknown> = {}) => {
+      if (fn === 'ingest_check_rate') return Promise.resolve({ data: true, error: null }); // under the account's count
       rpcCalls.push({ fn, args });
       if (fn === 'founder_seats_taken') return Promise.resolve({ data: 0, error: null });
       if (fn === 'reserve_redemption') {
@@ -410,6 +426,127 @@ scopedEnv.test('a mode_mismatch reservation returns a notice WITHOUT reverting (
   assertEquals(typeof body.redeemNotice, 'string');
 });
 
+// ── The same person's older checkout still holds the code (239) ──
+// One stateful world: the ledger's row as migration 239 moves it, and the payment service's sessions. Real calls in, real order kept.
+
+/** @param older the older session's own state at the payment service; null: the row holds no session yet. */
+function makeCodeWorld(older: 'open' | 'expired' | 'paid' | 'unpaid' | 'unreachable' | null, row = 'reserved') {
+  const log: string[] = [];
+  const created: Array<Record<string, unknown>> = [];
+  const state = { row, session: older === null ? null : 'cs_older', seats: row === 'reverted' ? 0 : 1, older };
+  // deno-lint-ignore no-explicit-any
+  const stripeClient: any = {
+    customers: { create: () => Promise.resolve({ id: 'cus_new' }), del: () => Promise.resolve({}) },
+    subscriptions: { list: () => Promise.resolve({ data: [] }) }, // no plan stands
+    checkout: { sessions: {
+      list: () => Promise.resolve({ data: [] }), // the older page is the code's own matter here
+      create: (params: Record<string, unknown>) => {
+        created.push(params);
+        log.push('create');
+        return Promise.resolve({ url: 'https://stripe.test/session', id: `cs_new_${created.length}` });
+      },
+      expire: (id: string) => {
+        log.push(`expire ${id}`);
+        if (state.older !== 'open') return Promise.reject(new Error('only an open session can be expired'));
+        state.older = 'expired';
+        return Promise.resolve({ id, status: 'expired' });
+      },
+      retrieve: (id: string) => {
+        if (state.older === 'unreachable') return Promise.reject(new Error('no answer'));
+        const complete = state.older === 'paid' || state.older === 'unpaid';
+        return Promise.resolve({ id, status: complete ? 'complete' : state.older, payment_status: state.older === 'paid' ? 'paid' : 'unpaid' });
+      },
+    } },
+  };
+  const answer = (fn: string, args: Record<string, unknown>) => {
+    if (fn === 'ingest_check_rate') return true; // under the account's count
+    log.push(fn);
+    if (fn === 'reserve_redemption') {
+      if (state.row === 'applied') return { ok: false, reason: 'already_used' };
+      if (state.row === 'reserved') return { ok: false, reason: 'checkout_open', stripe_session_id: state.session };
+      Object.assign(state, { row: 'reserved', session: null, seats: state.seats + 1 });
+      return { ok: true, stripe_coupon_id: 'coupon_free_month', kind: 'free_month', credit_amount: null, applies_to: 'subscription', redemption_id: 'red_1' };
+    }
+    if (fn === 'revert_redemption') {
+      if (state.row !== 'reserved' || state.session !== args.p_session_id) return { ok: false, reason: 'no_reserved_redemption' };
+      Object.assign(state, { row: 'reverted', seats: state.seats - 1 });
+      return { ok: true, redemption_id: 'red_1' };
+    }
+    if (fn === 'bind_redemption_session') {
+      if (state.row !== 'reserved' || state.session !== null) return { ok: false, reason: 'not_found' };
+      state.session = args.p_session_id as string;
+      return { ok: true };
+    }
+    return null;
+  };
+  // deno-lint-ignore no-explicit-any
+  const admin: any = {
+    from: () => ({
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }) }) }),
+      update: () => ({ eq: () => Promise.resolve({ error: null }) }),
+    }),
+    rpc: (fn: string, args: Record<string, unknown> = {}) => Promise.resolve({ data: answer(fn, args), error: null }),
+  };
+  const press = async () => {
+    const res = await handleCreateCheckout(
+      req({ product: 'premium', redeemCode: 'SFC-TURNEDBACK00' }, { Authorization: 'Bearer jwt' }),
+      { stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: () => admin },
+    );
+    assertEquals(res.status, 200); // whatever the code does, the checkout opens
+    return (await res.json()) as { url: string; redeemNotice?: string };
+  };
+  return { log, created, state, press };
+}
+const withCode = (w: ReturnType<typeof makeCodeWorld>) => w.created.filter((p) => 'discounts' in p).length;
+
+scopedEnv.test('an older checkout left open is ended at the payment service FIRST, then the code rides the new one', async () => {
+  const w = makeCodeWorld('open');
+  assertEquals((await w.press()).redeemNotice, undefined);
+  assertEquals(w.log.filter((l) => l !== 'founder_seats_taken'), [
+    'reserve_redemption', 'expire cs_older', 'revert_redemption', 'reserve_redemption', 'create', 'bind_redemption_session',
+  ]);
+  assertEquals([withCode(w), w.state.session, w.state.seats], [1, 'cs_new_1', 1]);
+});
+
+scopedEnv.test('an older checkout already expired there is no hindrance, and a code turned back is simply taken again', async () => {
+  for (const w of [makeCodeWorld('expired'), makeCodeWorld('expired', 'reverted')]) {
+    assertEquals((await w.press()).redeemNotice, undefined);
+    assertEquals([withCode(w), w.state.session, w.state.seats], [1, 'cs_new_1', 1]);
+  }
+});
+
+scopedEnv.test('an older checkout that was in fact paid: the code is used, and rides nothing', async () => {
+  const w = makeCodeWorld('paid');
+  const notice = (await w.press()).redeemNotice!;
+  assertEquals(notice, 'This account has used that code.');
+  assertEquals([withCode(w), w.log.includes('revert_redemption'), w.state.session], [0, false, 'cs_older']);
+});
+
+scopedEnv.test('a payment still on its way, a service that does not answer, or a checkout between its two steps: nothing is taken, and the code is not called used', async () => {
+  for (const older of ['unpaid', 'unreachable', null] as const) {
+    const w = makeCodeWorld(older);
+    const notice = (await w.press()).redeemNotice!;
+    assertEquals(notice.startsWith('That code could not be applied'), true, String(older));
+    assertEquals([withCode(w), w.log.includes('revert_redemption'), w.state.row], [0, false, 'reserved'], String(older));
+  }
+});
+
+scopedEnv.test('two tabs at once: the code rides one checkout and no more, and one seat is held', async () => {
+  for (const w of [makeCodeWorld('open'), makeCodeWorld('expired', 'reverted')]) {
+    const said = await Promise.all([w.press(), w.press()]);
+    assertEquals(withCode(w), 1);
+    assertEquals(said.filter((b) => b.redeemNotice).length, 1);
+    assertEquals([w.state.row, w.state.seats], ['reserved', 1]);
+  }
+});
+
+scopedEnv.test('a code already bought with is never taken twice, from two tabs at once included', async () => {
+  const w = makeCodeWorld('paid', 'applied');
+  const said = await Promise.all([w.press(), w.press()]);
+  assertEquals([withCode(w), w.log.some((l) => l.startsWith('expire'))], [0, false]);
+  assertEquals(said.map((b) => b.redeemNotice), ['This account has used that code.', 'This account has used that code.']);
+});
+
 scopedEnv.test('an anonymous single_dossier purchase IGNORES the redeem code (never reserves)', async () => {
   const stripe = makeStripe();
   const admin = makeRedeemAdminClient();
@@ -439,7 +576,7 @@ scopedEnv.test('an admin-lookup failure FAILS CLOSED (400, no session)', async (
   // deno-lint-ignore no-explicit-any
   const adminClient = (): any => ({
     from: () => ({
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: null, error: { message: 'profiles unavailable' } }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: null, error: { message: 'profiles unavailable' } }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: { message: 'profiles unavailable' } }) }),
     }),
     rpc: () => Promise.resolve({ data: null, error: { message: 'counter unavailable' } }),
@@ -470,6 +607,7 @@ function makeSaveAdminClient(save: { id: string; user_id: string } | null) {
     from: (table: string) => ({
       select: (_cols?: string) => ({
         eq: (_col: string, val: string) => ({
+          limit: NONE,
           // profiles read → stripe_customer_id via .single()
           single: () => Promise.resolve({ data: { stripe_customer_id: 'cus_existing' }, error: null }),
           // settlements read → id + user_id via .maybeSingle()
@@ -485,7 +623,8 @@ function makeSaveAdminClient(save: { id: string; user_id: string } | null) {
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (fn: string) => Promise.resolve(
-      fn === 'founder_seats_taken' ? { data: 0, error: null } : { data: null, error: { message: `unexpected rpc ${fn}` } },
+      fn === 'ingest_check_rate' ? { data: true, error: null }
+        : fn === 'founder_seats_taken' ? { data: 0, error: null } : { data: null, error: { message: `unexpected rpc ${fn}` } },
     ),
   });
   return { factory, settlementLookups };
@@ -505,6 +644,35 @@ scopedEnv.test('a signed-in single_dossier binds save_id ONLY after ownership ve
   assertEquals(metadata.product, 'single_dossier');
   assertEquals(metadata.supabase_user_id, 'u1');
   assertEquals(metadata.save_id, 'save_1');            // the verified save id rode the metadata
+  // MEND 1 (G): the durable right is theirs; the return carries no one-shot mark, and still names the purchase
+  const back = new URL(String(stripe.created[0].success_url));
+  assertEquals(back.searchParams.has('dt'), false);
+  assertEquals([back.searchParams.get('checkout'), back.searchParams.get('product')], ['success', 'single_dossier']);
+});
+
+scopedEnv.test('MEND 1 (L1): a settlement whose PDF this buyer already holds is not sold again (409, its own code), no session', async () => {
+  const stripe = makeStripe();
+  const asked: unknown[] = [];
+  const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'u1' });
+  const res = await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40), saveId: 'save_1' }, { Authorization: 'Bearer jwt' }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }, false, { held: true, asked }), adminClient: admin.factory },
+  );
+  assertEquals(res.status, 409);
+  assertEquals(await res.json(), { error: 'already_entitled' });
+  assertEquals(stripe.created.length, 0);
+  assertEquals(asked, [['has_dossier_entitlement', { p_save_id: 'save_1' }]]);  // the PDF's own right, for that settlement
+});
+
+scopedEnv.test('MEND 1 (L1): where the right cannot be read nothing is sold (400), no session', async () => {
+  const stripe = makeStripe();
+  const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'u1' });
+  const res = await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40), saveId: 'save_1' }, { Authorization: 'Bearer jwt' }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }, false, { error: { message: 'down' } }), adminClient: admin.factory },
+  );
+  assertEquals(res.status, 400);
+  assertEquals(stripe.created.length, 0);
 });
 
 scopedEnv.test('a FORGED saveId (a save the buyer does not own) is rejected (400), no session', async () => {
@@ -542,10 +710,11 @@ scopedEnv.test('a signed-in single_dossier WITHOUT a saveId stays valid (one-sho
   assertEquals(res.status, 200);
   const metadata = (stripe.created[0].metadata as Record<string, string>);
   assertEquals(metadata.save_id, '');                  // no binding, but the purchase proceeds
+  assertEquals(new URL(String(stripe.created[0].success_url)).searchParams.get('dt'), token);  // a one-shot: its mark stands
   assertEquals(admin.settlementLookups.length, 0);     // no ownership read attempted
 });
 
-scopedEnv.test('an ANONYMOUS single_dossier IGNORES saveId (never reads settlements, empty save_id)', async () => {
+scopedEnv.test('an ANONYMOUS single_dossier with a saveId is refused (400): a saved settlement is its account\'s (never reads settlements)', async () => {
   const stripe = makeStripe();
   const token = 'x'.repeat(40);
   const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'whoever' });
@@ -553,10 +722,8 @@ scopedEnv.test('an ANONYMOUS single_dossier IGNORES saveId (never reads settleme
     req({ product: 'single_dossier', checkoutToken: token, saveId: 'save_1' }),  // no auth → anonymous
     { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: admin.factory },
   );
-  assertEquals(res.status, 200);
-  const metadata = (stripe.created[0].metadata as Record<string, string>);
-  assertEquals(metadata.anonymous, 'true');
-  assertEquals(metadata.save_id, '');                  // anonymous never binds durable rights
+  assertEquals(res.status, 400);
+  assertEquals(stripe.created.length, 0);              // nothing is sold
   assertEquals(admin.settlementLookups.length, 0);     // anonymous never reads settlements
 });
 
@@ -576,7 +743,7 @@ function makeStashAdmin() {
         upserts.push({ row, opts });
         return Promise.resolve({ error: null });
       },
-      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { stripe_customer_id: null }, error: null }) }) }),
+      select: () => ({ eq: () => ({ limit: NONE, single: () => Promise.resolve({ data: { stripe_customer_id: null }, error: null }) }) }),
       update: () => ({ eq: () => Promise.resolve({ error: null }) }),
     }),
     rpc: (_fn: string) => Promise.resolve({ data: 0, error: null }),
@@ -587,7 +754,7 @@ function makeStashAdmin() {
 scopedEnv.test('an OVERSIZED settlement is rejected (413) BEFORE any Stripe call or persist', async () => {
   const stripe = makeStripe();
   const admin = makeStashAdmin();
-  const huge = { blob: 'x'.repeat(520 * 1024) };   // > MAX_DOSSIER_BYTES (512KB)
+  const huge = { blob: 'x'.repeat(1040 * 1024) };   // > MAX_DOSSIER_BYTES (1024KB)
   const res = await handleCreateCheckout(
     req({ product: 'single_dossier', checkoutToken: 't'.repeat(40), settlement: huge }),
     { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: admin.adminClient },
@@ -796,3 +963,70 @@ scopedEnv.test('ACTIVE + a FAILED token is rejected (403) before Stripe', async 
     Deno.env.delete('TURNSTILE_SECRET_KEY');
   }
 });
+
+// SHEET 7, ROWS 760 AND 762: a signed-in buyer comes back to the page the checkout was opened from; the one-shot buyer's road stands.
+const backOf = (created: Record<string, unknown>, which: string) => {
+  const u = new URL(String(created[which]));
+  return [u.pathname, u.searchParams.get('checkout'), u.searchParams.get('product'), u.searchParams.has('dt'), u.searchParams.get('section')];
+};
+
+scopedEnv.test('rows 760, 762: a saved settlement\'s buyer returns to that settlement\'s own page, paid or turned back', async () => {
+  const stripe = makeStripe();
+  const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'u1' });
+  const res = await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40), saveId: 'save_1' }, { Authorization: 'Bearer jwt' }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: admin.factory },
+  );
+  assertEquals(res.status, 200);
+  assertEquals(backOf(stripe.created[0], 'success_url'), ['/settlements/save_1', 'success', 'single_dossier', false, null]);
+  assertEquals(String(stripe.created[0].success_url).includes('session_id={CHECKOUT_SESSION_ID}'), true);
+  assertEquals(backOf(stripe.created[0], 'cancel_url'), ['/settlements/save_1', 'cancelled', 'single_dossier', false, null]);
+});
+
+scopedEnv.test('row 762: a pack or a plan turned back returns to Pricing, or to Account where it was opened there; never elsewhere', async () => {
+  const roads: [Record<string, unknown>, string, string | null][] = [
+    [{ product: 'credits_25' }, '/pricing', null],
+    [{ product: 'premium' }, '/pricing', null],
+    [{ product: 'credits_25', startedFrom: 'account' }, '/account', 'subscription'],
+    [{ product: 'credits_25', startedFrom: 'https://elsewhere.test/' }, '/pricing', null],
+  ];
+  for (const [body, path, section] of roads) {
+    const stripe = makeStripe();
+    const res = await handleCreateCheckout(
+      req(body, { Authorization: 'Bearer jwt' }),
+      { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: makeAdminClient() },
+    );
+    assertEquals(res.status, 200);
+    assertEquals(backOf(stripe.created[0], 'cancel_url'), [path, 'cancelled', String(body.product), false, section]);
+    assertEquals(new URL(String(stripe.created[0].success_url)).pathname, '/');  // where a paid pack lands is as it was
+  }
+});
+
+scopedEnv.test('row 762: a buyer without an account keeps today\'s two addresses', async () => {
+  const stripe = makeStripe();
+  await handleCreateCheckout(
+    req({ product: 'single_dossier', checkoutToken: 'x'.repeat(40) }),
+    { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: makeAdminClient() },
+  );
+  assertEquals(backOf(stripe.created[0], 'success_url'), ['/', 'success', 'single_dossier', true, null]);
+  assertEquals(backOf(stripe.created[0], 'cancel_url'), ['/', 'cancelled', null, false, null]);
+});
+
+// SHEET 7, ROW 726: what a code that brought nothing is told, letter for letter; the purchase goes on either way.
+const CODE_ANSWERS: [string, Record<string, unknown> | null, { message: string } | null, string][] = [
+  ['used by this account', { ok: false, reason: 'already_used' }, null, 'This account has used that code.'],
+  ['not valid', { ok: false, reason: 'invalid_code' }, null, 'That code is not valid. Check it and try again.'],
+  ['a reservation that could not be read', null, { message: 'down' }, 'The code was not checked. Try again.'],
+];
+for (const [name, reservation, reserveError, notice] of CODE_ANSWERS) {
+  scopedEnv.test(`row 726: ${name}`, async () => {
+    const stripe = makeStripe();
+    const res = await handleCreateCheckout(
+      req({ product: 'credits_25', redeemCode: 'SFC-ONE' }, { Authorization: 'Bearer jwt' }),
+      { stripeClient: stripe.stripeClient, userClient: makeUserClient({ id: 'u1', email: 'u1@x.com' }), adminClient: makeRedeemAdminClient({ reservation, reserveError }).adminClient },
+    );
+    assertEquals(res.status, 200);
+    assertEquals(stripe.created.length, 1);
+    assertEquals((await res.json()).redeemNotice, notice);
+  });
+}

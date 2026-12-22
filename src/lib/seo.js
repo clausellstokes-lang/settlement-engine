@@ -80,7 +80,7 @@ export const VIEW_DESCRIPTIONS = {
   // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the clause that
   // sells the Realm is withheld while its door is closed.
   pricing:    doorClosed(DOOR.REALM)
-    ? "Plans and prices: forge and save settlements free; Cartographer and the Surveyor's AI tasks are paid."
+    ? 'Plans and prices: forge and save settlements free; Cartographer, a dossier’s PDF and credit packs are paid.'
     : 'Plans and prices: forge and save settlements free; Cartographer, the Realm and AI tasks are paid.',
   // THE ABOUT SPLIT: the trust page keeps the old /how-to description (it kept
   // the content); the Practical Guide gets its own, task-shaped one. `howto`

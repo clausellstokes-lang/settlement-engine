@@ -15,25 +15,25 @@
 import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, screen, fireEvent } from '@testing-library/react';
 
-import { navigate } from '../../src/hooks/useRoute.js';
+import { navigatePath } from '../../src/hooks/useRoute.js';
 vi.mock('../../src/hooks/useRoute.js', () => ({ navigate: vi.fn(), navigatePath: vi.fn() }));
 
 import StaffOnlyPage from '../../src/components/StaffOnlyPage.jsx';
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
+// RE-AIMED (the second pass, rows 1017 and 1022): the page not found's sheet and its one gold press, to the home page; it was
+// one underlined link, "Forge a settlement", 700 px from its sentence.
 describe('the staff-only refusal (P27)', () => {
-  test('it ends in one link onward, to Create, in the words the product prints', () => {
+  test('it ends in one press onward, to the home page, in the words the product prints', () => {
     render(<StaffOnlyPage />);
-    const links = screen.getAllByRole('link');
-    expect(links).toHaveLength(1);
-    const [onward] = links;
-    expect(onward.textContent).toBe('Forge a settlement');
-    // RE-AIMED (CURES AFTER 7): STRICT L 1 unit (F): the Forge page's address is /forge (/create its alias)
-    expect(onward.getAttribute('href')).toBe('/forge');
-    expect(onward.style.color).toBe('inherit');
-    expect(onward.style.textDecoration).toContain('underline');
-    fireEvent.click(onward);
-    expect(navigate).toHaveBeenCalledWith('generate');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Admin panel');
+    expect(screen.getByRole('alert').textContent).toContain('Only the SettlementForge team can open this page.');
+    expect(screen.queryAllByRole('link')).toEqual([]); // anchored: the heading and the press of the same page
+    const presses = screen.getAllByRole('button');
+    expect(presses.map((b) => b.textContent)).toEqual(['Go to the home page']);
+    expect(presses[0].style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotgold)');
+    fireEvent.click(presses[0]);
+    expect(navigatePath).toHaveBeenCalledWith('/home');
   });
 });

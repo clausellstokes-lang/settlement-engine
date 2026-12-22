@@ -11,10 +11,10 @@
  *
  * EAGER, AND SMALL: the stale-deploy notice is for a tab that can load no lazy chunk (components/StaleDeployNotice.jsx).
  */
-import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
-import { CARD, SP } from './theme.js';
-import IconButton from './primitives/IconButton.jsx';
+import { CARD, FS, RED, SP, sans } from './theme.js';
+import Button from './primitives/Button.jsx';
 
 /** The place the page on screen names, or null: { node, light }. */
 let head = null;
@@ -22,18 +22,32 @@ const readers = new Set();
 const subscribe = (f) => { readers.add(f); return () => { readers.delete(f); }; };
 const setHead = (next) => { head = next; readers.forEach((f) => f()); };
 
-const Light = createContext(false);
-/** Whether the notices stand on a dark ground (the landing's hero): a notice hands its controls the light ink there. */
-export const useNoticeLight = () => useContext(Light);
-
 /**
- * A notice's icon control (POP-UPS 10, (f3)): on a dark head (the landing's hero) it takes the inverse (light) tone, as
- * the sync notice's control does; elsewhere the tone it is given.
- * @param {{ tone?: string } & Record<string, any>} props the IconButton's own props
+ * ONE NOTICE, ONE DRESS (the second pass, rows 1020 and 1023): a line on the page's paper at 14 px, plain, in the ink of body
+ * text, red where it says what failed; its presses after it, and the word "Dismiss" last. No layer, frame or ground of its
+ * own. On a dark head (the landing's hero) the line and its Dismiss take the light ink.
+ * @param {{ role?: string, live?: 'polite'|'assertive', failed?: boolean, onDismiss?: (() => void)|null, actions?: any, children?: any }} props
  */
-export function NoticeIconButton({ tone, ...rest }) {
-  const light = useNoticeLight();
-  return <IconButton tone={light ? 'inverse' : tone} {...rest} />;
+export function Notice({ role, live, failed = false, onDismiss = null, actions = null, children }) {
+  return (
+    <div role={role} aria-live={live} className="sf-notice" style={{
+      display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
+      color: `var(--sf-notice-ink, ${failed ? RED : 'var(--oc-ink-body)'})`,
+      fontFamily: sans, fontSize: FS['14'], fontWeight: 400, lineHeight: 1.5,
+    }}>
+      <span style={{ flex: '1 1 200px' }}>{children}</span>
+      {(actions || onDismiss) && (
+        <span style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexShrink: 0 }}>
+          {actions}
+          {onDismiss && (
+            <Button variant="ghost" size="lg" onClick={onDismiss} style={{ minHeight: 44, color: 'var(--sf-notice-ink, var(--oc-ink-strong))' }}>
+              Dismiss
+            </Button>
+          )}
+        </span>
+      )}
+    </div>
+  );
 }
 
 /**
@@ -74,7 +88,7 @@ export default function SiteNotices({ children }) {
   useEffect(() => () => { node?.remove(); }, [node]);
   return (
     <div ref={home} data-notices-home="" style={{ display: 'contents' }}>
-      {node ? createPortal(<Light.Provider value={light}>{children}</Light.Provider>, node) : null}
+      {node ? createPortal(children, node) : null}
     </div>
   );
 }

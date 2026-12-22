@@ -6,12 +6,14 @@
  */
 import { describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { BORN_TO_IT, bornToTheTitle, personShownOf, rulerTitleOn } from '../../../src/domain/seat/rulerTitleShown.js';
+import { BORN_IN_LINE, bornToTheTitle, personShownOf, rulerTitleOn } from '../../../src/domain/seat/rulerTitleShown.js';
 import { governanceAccountOf } from '../../../src/domain/display/governanceAccount.js';
 import { seatHeadOf } from '../../../src/domain/dossier/seatHead.js';
 import { dmPowerViewOf } from '../../../src/domain/people/patronage.js';
 import { personOf } from '../../../src/components/new/tabs/peopleView.js';
 import { gridPowerOf } from '../../../src/data/governmentGrid.js';
+import { governmentPersonOf } from '../../../src/data/people/governmentPerson.js';
+import { rootsOf } from '../../../src/domain/voices/roots.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 
 const copy = (/** @type {any} */ x) => JSON.parse(JSON.stringify(x));
@@ -34,7 +36,7 @@ describe('who the ruler is', () => {
       expect(s.npcs.filter((/** @type {any} */ c) => bornToTheTitle(s, c)).length).toBe(crowned.includes(s) ? 1 : 0);
       if (crowned.includes(s)) {
         expect(ruler.institution.kind === 'power' || ruler.institution.family === 'Royal seat', `${s.name}: ${ruler.institution.key}`).toBe(true);
-        expect(entry(s, ruler)).toMatchObject({ born: BORN_TO_IT, cardDoor: null, titled: rulerTitleOn(s, ruler) });
+        expect(entry(s, ruler)).toMatchObject({ born: BORN_IN_LINE, cardDoor: null, titled: rulerTitleOn(s, ruler) });
       }
     }
   }, 120_000);
@@ -72,6 +74,51 @@ describe('who the ruler is', () => {
     expect(now.id).not.toBe(was.id);
     expect([rulerTitleOn(next, now) !== null, bornToTheTitle(next, now)]).toEqual([true, false]);
   }, 60_000);
+});
+
+describe('a place whose government is named for the one who rules', () => {
+  const QUEENS = forge('city', 'pick-45', { culture: 'germanic', ...struck('under_siege') });
+  const person = [...PLACES, QUEENS].map((s) => ({ s, words: governmentPersonOf(s.powerStructure.government) })).filter(({ words }) => words);
+
+  test('the account names the ruler in one sentence and never says "it" of them', () => {
+    expect(person.length).toBeGreaterThan(1);
+    for (const { s, words } of person) {
+      const ruler = rulerOf(s);
+      const title = rulerTitleOn(s, ruler);
+      const first = governanceAccountOf(s)?.text.split('. ')[0];
+      const who = seatHeadOf(s)?.ruler?.name;
+      expect([`${who}, ${title}, rules ${s.name}`, `${s.name} is ruled by ${who}, ${title}`, `${who}, ${title}, answers to the occupiers of ${s.name}`]).toContain(first);
+      const at = (/** @type {string} */ label) => governanceAccountOf({ ...s, powerStructure: { ...s.powerStructure, publicLegitimacy: { ...s.powerStructure.publicLegitimacy, label, breakdown: { prosperity: -20, safety: -12, defense: 0, food: 0 } } } })?.text ?? '';
+      const crisis = at('Legitimacy Crisis');
+      expect(crisis.includes(`${words.its} standing. Few in ${s.name} still accept ${words.its} right to rule.`) || / (is|are) the reason\./.test(crisis), crisis).toBe(true);
+      expect(crisis).not.toMatch(/\b(its|cost it|holds its seat|at odds with it)\b.*(standing|seat|right to rule)/);
+      const { npcs: _npcs, ...bare } = s;
+      expect(governanceAccountOf({ ...bare, npcs: [] })?.text ?? '').not.toMatch(/its seat|governs without a head/);
+    }
+  });
+
+  test('the besieged city of a born queen, word for word; under an occupation she answers to the occupiers', () => {
+    const queen = rulerOf(QUEENS);
+    expect([QUEENS.name, QUEENS.powerStructure.government, queen.name]).toEqual(['Rundreuth', 'Warrior Queen', 'Vilbirg Weise']);
+    const say = (/** @type {any} */ s) => governanceAccountOf(s)?.text;
+    expect(say(QUEENS)).toMatch(/^Vilbirg Weise, Heerkönigin, rules Rundreuth\. Poverty and insecurity have cost the Warrior Queen her standing\. Few in Rundreuth still accept her right to rule\. /);
+    expect(say({ ...QUEENS, stress: [{ type: 'occupied' }] })).toMatch(/^Vilbirg Weise, Heerkönigin, answers to the occupiers of Rundreuth\. /);
+    const seen = entry(QUEENS, queen);
+    expect([seen.shownName, seen.titled, seen.born, seen.cardDoor, seen.cardPowerTail]).toEqual(['Vilbirg Weise', 'Heerkönigin', 'born to the title', null, 'first of Military']);
+    expect(rootsOf(QUEENS).get(String(queen.id))?.kind).toBe('old-family');
+  });
+
+  test('one born to the title did not arrive: of the old family, where the place is old enough to have one', () => {
+    let old = 0;
+    for (const s of PLACES) {
+      const ruler = rulerOf(s);
+      const kind = rootsOf(s).get(String(ruler.id))?.kind;
+      if (!bornToTheTitle(s, ruler) || !kind || kind === 'withheld') continue;
+      expect(['old-family', 'born-here', 'founding'], s.name).toContain(kind);
+      if (s.history.age >= 100) { old += 1; expect(kind, s.name).toBe('old-family'); }
+    }
+    expect(old).toBeGreaterThan(0);
+  });
 });
 
 describe('a crisis\'s council is one power\'s', () => {

@@ -25,6 +25,7 @@ import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
+import { withPrintedFigures } from '../../src/domain/display/printedFigures.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const OWNER = '23300000-0000-4000-8000-000000000001';
@@ -275,7 +276,7 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
         if (hideAll) expect([...read].filter((x) => /Ash Lane/.test(x)), `${size}, Yes: the removed house`).toEqual([]);
         const whole = plain(toPublicSafe(record));
         for (const address of DEFAULT) GROUPING_REMOVERS[address](whole);
-        const kept = leavesOf(whole);
+        const kept = leavesOf(withPrintedFigures(whole), '', leavesOf(whole)); // 250: with the shares the page deals over the rows it prints
         const held = [...leavesOf(plain(toPublicSafe(record)))].filter((x) => !kept.has(x));
         expect(held.length, `${size}: the default set holds something`).toBeGreaterThan(5);
         const sent = held.filter((x) => read.has(x));

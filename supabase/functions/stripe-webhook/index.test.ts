@@ -208,6 +208,7 @@ function makeStub(
         calls.profileUpdates.push(vals);
         const chain: Record<string, unknown> = {
           eq: () => chain, is: () => Promise.resolve({ error: null }),
+          select: () => Promise.resolve({ data: [{}], error: null }),
           then: (res: (v: { error: null }) => unknown) => res({ error: null }),
         };
         return chain;
@@ -850,13 +851,78 @@ scopedEnv.test('a REDELIVERED delete on an already-free user is a no-op (no rete
   assertEquals(stub.rpc.some((c) => c.fn === 'handle_premium_downgrade'), false);  // idempotent — not re-downgraded
 });
 
+// ── A Founder whose own subscription ends: the id goes, premium stays ────────
+/** One profile row; an update reaches it only where every filter matches, as the database's would. */
+function makeFounderRowStub(recorded: string, updateError: { message: string } | null = null) {
+  const claims = makeClaimTable();
+  const row: Record<string, unknown> = { id: 'founder_u', is_founder: true, stripe_customer_id: 'cus_sub', stripe_subscription_id: recorded, tier: 'premium' };
+  const rpc: string[] = [];
+  const authUpdates: unknown[] = [];
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    auth: { admin: { updateUserById: (_id: string, attrs: unknown) => { authUpdates.push(attrs); return Promise.resolve({ error: null }); } } },
+    from: (table: string) => table === 'processed_webhook_events' ? claims.builder() : ({
+      select: () => {
+        const b = { eq: () => b, ilike: () => b, maybeSingle: () => Promise.resolve({ data: table === 'profiles' ? { ...row } : null, error: null }) };
+        return b;
+      },
+      update: (vals: Record<string, unknown>) => {
+        const wants: Array<[string, unknown]> = [];
+        // deno-lint-ignore no-explicit-any
+        const b: any = {
+          eq: (col: string, v: unknown) => { wants.push([col, v]); return b; },
+          then: (done: (v: unknown) => unknown) => {
+            if (!updateError && wants.every(([col, v]) => row[col] === v)) Object.assign(row, vals);
+            return Promise.resolve({ error: updateError }).then(done);
+          },
+        };
+        return b;
+      },
+    }),
+    rpc: (fn: string) => { rpc.push(fn); return Promise.resolve({ error: null }); },
+  };
+  return { row, rpc, authUpdates, claims, adminClient: () => client };
+}
+const ended = async (stub: ReturnType<typeof makeFounderRowStub>, subId: string) => {
+  const body = subscriptionDeletedEvent(subId);
+  return await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
+};
+
+scopedEnv.test('a FOUNDER whose subscription ends: its id goes, and premium stays', async () => {
+  const stub = makeFounderRowStub('sub_F');
+  assertEquals((await ended(stub, 'sub_F')).status, 200);
+  assertEquals(stub.row, { id: 'founder_u', is_founder: true, stripe_customer_id: 'cus_sub', stripe_subscription_id: null, tier: 'premium' });
+  assertEquals([stub.rpc.includes('handle_premium_downgrade'), stub.authUpdates.length], [false, 0]);
+});
+
+scopedEnv.test("a FOUNDER's older subscription reported late: nothing changes", async () => {
+  const stub = makeFounderRowStub('sub_NEW');
+  const before = { ...stub.row };
+  assertEquals((await ended(stub, 'sub_OLD')).status, 200);
+  assertEquals(stub.row, before);
+  assertEquals([stub.rpc.includes('handle_premium_downgrade'), stub.authUpdates.length], [false, 0]);
+});
+
+scopedEnv.test("a FOUNDER's id that could not be cleared fails loud, so that the notice comes again", async () => {
+  const stub = makeFounderRowStub('sub_F', { message: 'write refused' });
+  // It is thrown out of the handler (the platform answers 500), and the event's claim is given back for the next delivery.
+  let said = '';
+  await ended(stub, 'sub_F').catch((e) => { said = String(e.message); });
+  assertEquals(said, "Clearing a Founder's subscription id failed: write refused");
+  assertEquals(stub.claims.releases, ['evt_del_sub_F']);
+  assertEquals(stub.row.stripe_subscription_id, 'sub_F');
+});
+
 // ── customer.subscription.updated: pause / resume (downgrade audit + addendum) ─
 // Stripe's portal "pause" sets pause_collection WITHOUT a .deleted — so a paused
 // Cartographer sub must downgrade (it no longer pays), and resumption must restore.
 // Discriminate surveyor subs (they live only in surveyor_entitlements); honor the
 // founder + stale-sub guards; idempotent both directions.
 // deno-lint-ignore no-explicit-any
-function makePauseStub(cfg: { isSurveyor?: boolean; profile: Record<string, unknown> | null }) {
+function makePauseStub(cfg: { isSurveyor?: boolean; profile: Record<string, unknown> | null; live?: Record<string, unknown> }) {
+  // The subscription as the payment service has it at the minute it is asked: the tier moves by that answer.
+  // deno-lint-ignore no-explicit-any
+  const stripeClient = { subscriptions: { retrieve: (id: string) => Promise.resolve({ id, ...cfg.live }) } } as any;
   const claims = makeClaimTable();
   const rpc: Array<{ fn: string; args: unknown }> = [];
   const authUpdates: Array<Record<string, unknown>> = [];
@@ -885,7 +951,7 @@ function makePauseStub(cfg: { isSurveyor?: boolean; profile: Record<string, unkn
     },
     rpc: (fn: string, args: unknown) => { rpc.push({ fn, args }); return Promise.resolve({ error: null }); },
   };
-  return { rpc, authUpdates, profileUpdates, adminClient: () => client };
+  return { rpc, authUpdates, profileUpdates, adminClient: () => client, stripeClient };
 }
 
 const subUpdatedEvent = (subId: string, opts: { customer?: string; pause?: unknown; status?: string } = {}) =>
@@ -896,7 +962,7 @@ const subUpdatedEvent = (subId: string, opts: { customer?: string; pause?: unkno
   });
 
 scopedEnv.test('a PAUSED Cartographer subscription downgrades the user to free (no silent premium retention)', async () => {
-  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'premium' } });
+  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'premium' }, live: { status: 'active', pause_collection: { behavior: 'void' } } });
   const body = subUpdatedEvent('sub_x', { pause: { behavior: 'void' } });
   const res = await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
   assertEquals(res.status, 200);
@@ -905,7 +971,7 @@ scopedEnv.test('a PAUSED Cartographer subscription downgrades the user to free (
 });
 
 scopedEnv.test('a RESUMED subscription restores premium for a previously-paused (non-premium) user', async () => {
-  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'free' } });
+  const stub = makePauseStub({ profile: { id: 'u1', is_founder: false, stripe_subscription_id: 'sub_x', tier: 'free' }, live: { status: 'active', pause_collection: null } });
   const body = subUpdatedEvent('sub_x', { pause: null, status: 'active' });
   const res = await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
   assertEquals(res.status, 200);
@@ -996,7 +1062,10 @@ function makeEmailFallbackStub() {
     }),
     rpc: (fn: string, args: unknown) => { rpc.push({ fn, args }); return Promise.resolve({ error: null }); },
   };
-  return { emailFilters, rpc, adminClient: () => client };
+  // The subscription, asked, names no account.
+  // deno-lint-ignore no-explicit-any
+  const stripeClient = { subscriptions: { retrieve: (id: string) => Promise.resolve({ id, status: 'active', metadata: {} }) } } as any;
+  return { emailFilters, rpc, adminClient: () => client, stripeClient };
 }
 
 const invoiceEventForEmail = (email: string) =>
@@ -1075,6 +1144,7 @@ function makeReferralWorld(cfg: {
             eq: (col: string, val: string) => { chain[col] = val; return builder; },
             ilike: () => builder,
             in: (col: string, vals: string[]) => { chain[`in:${col}`] = vals; return builder; },
+            is: () => builder,
             order: () => builder,
             limit: () => builder,
             maybeSingle: () => {
@@ -1196,6 +1266,7 @@ function makeReferralWorld(cfg: {
       },
       deleteDiscount: (id: string) => { deletedDiscounts.push(id); return Promise.resolve({ id }); },
     },
+    invoices: { retrieve: (id: string) => Promise.resolve({ id, billing_reason: 'subscription_create', subscription: 'sub_1' }) },
     checkout: { sessions: { list: () => Promise.resolve({ data: [] }) } },
     charges: { retrieve: (id: string) => Promise.resolve({ id, invoice: null, payment_intent: null }) },
     subscriptions: { retrieve: (id: string) => Promise.resolve({ id, status: 'active' }) },
@@ -1693,8 +1764,10 @@ async function sha256hexTest(s: string): Promise<string> {
  *  plus the grant/clawback RPCs. `grantResult` / `grantError` drive the grant
  *  outcome; `clawResult` drives the clawback outcome. */
 function makeDossierStub(cfg: {
-  grantResult?: Record<string, unknown>;
+  grantResult?: Record<string, unknown> | null;
   grantError?: { message: string } | null;
+  grantThrows?: boolean;                    // the road itself breaks
+  redemption?: Record<string, unknown>;     // a code bound to the session: applied once, as the database does (107)
   clawResult?: Record<string, unknown>;
 } = {}) {
   const claims = makeClaimTable('track');
@@ -1704,16 +1777,26 @@ function makeDossierStub(cfg: {
   // Delivery-stash (122) session binds: dossier_purchases.stripe_session_id set by
   // checkout_token. Records each bind so a test can assert the backfill.
   const binds: Array<{ vals: Record<string, unknown>; token: string }> = [];
+  const rights = new Set<string>();                                // one right for each payment (108)
+  const money = new Map<string, Record<string, unknown>>();        // money_events, one row for each event_key
   const client = {
     auth: { admin: { updateUserById: () => Promise.resolve({ error: null }) } },
     from: (table: string) => {
       if (table === 'processed_webhook_events') return claims.builder();
+      if (table === 'money_events') {
+        return {
+          upsert: (row: Record<string, unknown>) => {
+            if (!money.has(row.event_key as string)) money.set(row.event_key as string, row);
+            return Promise.resolve({ error: null });
+          },
+        };
+      }
       if (table === 'dossier_purchases') {
         return {
           update: (vals: Record<string, unknown>) => ({
             eq: (_col: string, val: string) => {
               binds.push({ vals, token: val });
-              return Promise.resolve({ error: null });
+              return { select: () => Promise.resolve({ data: [{ checkout_token: val }], error: null }) }; // the row it was bound on
             },
           }),
         };
@@ -1741,8 +1824,15 @@ function makeDossierStub(cfg: {
     rpc: (fn: string, args: Record<string, unknown>) => {
       rpc.push({ fn, args });
       if (fn === 'grant_dossier_entitlement') {
+        if (cfg.grantThrows) return Promise.reject(new Error('connection lost'));
         if (cfg.grantError) return Promise.resolve({ data: null, error: cfg.grantError });
-        return Promise.resolve({ data: cfg.grantResult ?? { ok: true, already_existed: false, entitlement_id: 'ent_1' }, error: null });
+        if (cfg.grantResult === undefined || cfg.grantResult?.ok) rights.add(args.p_session_id as string);
+        return Promise.resolve({ data: cfg.grantResult === undefined ? { ok: true, already_existed: false, entitlement_id: 'ent_1' } : cfg.grantResult, error: null });
+      }
+      if (fn === 'apply_redemption' && cfg.redemption) {
+        const once = cfg.redemption;
+        cfg.redemption = { ok: false, reason: 'no_reserved_redemption' };
+        return Promise.resolve({ data: once, error: null });
       }
       if (fn === 'clawback_dossier_entitlement') {
         // Poison the voucher (mirrors the RPC) so an idempotency assertion holds.
@@ -1754,7 +1844,7 @@ function makeDossierStub(cfg: {
       return Promise.resolve({ data: null, error: null });
     },
   };
-  return { rpc, purchases, upserts, binds, claims, adminClient: () => client };
+  return { rpc, purchases, upserts, binds, claims, rights, money, adminClient: () => client };
 }
 
 const dossierCheckoutEvent = (id: string, metadata: Record<string, string>, extra: Record<string, unknown> = {}) =>
@@ -1789,13 +1879,43 @@ scopedEnv.test('a REPLAYED signed-in dossier session does NOT double-grant (even
   assertEquals(stub.rpc.filter((c) => c.fn === 'grant_dossier_entitlement').length, 1);
 });
 
-scopedEnv.test('a grant FAILURE does not break fulfilment (single_dossier still acks 200)', async () => {
-  const stub = makeDossierStub({ grantError: { message: 'transient rpc failure' } });
-  const body = dossierCheckoutEvent('cs_dossier_grantfail', { supabase_user_id: 'u1', save_id: 'save_1' });
-  const res = await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
-  assertEquals(res.status, 200);                       // fulfilment survives a durable-grant error
-  assertEquals(await res.text(), JSON.stringify({ received: true }));
-});
+// MEND 1 (P): a payment is never taken for a right that was not written. A failure of the road is thrown on, so the payment
+// service sends the same event again; a refusal by the rule is logged and answered.
+for (const [how, broken] of [
+  ['answers an error', { grantError: { message: 'transient rpc failure' } }], ['throws', { grantThrows: true }], ['answers nothing', { grantResult: null }],
+] as Array<[string, Record<string, unknown>]>) {
+  scopedEnv.test(`a right whose write ${how} is tried again: then one right, and one of everything else`, async () => {
+    // deno-lint-ignore no-explicit-any
+    const cfg: any = { ...broken, redemption: { ok: true, redemption_id: 'r1', kind: 'credits', user_id: 'u1', credit_amount: 5 } };
+    const stub = makeDossierStub(cfg);
+    const body = dossierCheckoutEvent('cs_dossier_again', { supabase_user_id: 'u1', save_id: 'save_1', checkout_token: 't'.repeat(40) }, { amount_total: 299 });
+    const send = async () => handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
+    await assertRejects(send);                                             // no 200: the payment service keeps it
+    assertEquals([stub.rights.size, stub.money.size, stub.binds.length], [0, 0, 0]);
+    Object.assign(cfg, { grantError: null, grantThrows: false, grantResult: undefined });
+    assertEquals((await send()).status, 200);
+    assertEquals(await (await send()).text(), '[duplicate]');              // and once written, never again
+    assertEquals([...stub.rights], ['cs_dossier_again']);
+    assertEquals([...stub.money.keys()], ['sess:cs_dossier_again']);
+    assertEquals(stub.binds.length, 1);
+    assertEquals(stub.rpc.filter((c) => c.fn === 'system_grant_credits').length, 1);
+  });
+}
+
+for (const reason of ['save_not_found', 'already_entitled', 'refunded']) {
+  scopedEnv.test(`a right refused by the rule (${reason}) is logged and answered, not tried again`, async () => {
+    const stub = makeDossierStub({ grantResult: { ok: false, reason } });
+    const body = dossierCheckoutEvent('cs_dossier_refused', { supabase_user_id: 'u1', save_id: 'save_1' });
+    const send = async () => handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
+    const logged: string[] = [];
+    const real = console.error;
+    console.error = (...a: unknown[]) => { logged.push(a.map(String).join(' ')); };
+    try { assertEquals((await send()).status, 200); } finally { console.error = real; }
+    assertEquals(logged.filter((l) => l.includes(reason) && l.includes('cs_dossier_refused')).length, 1);
+    assertEquals(await (await send()).text(), '[duplicate]');
+    assertEquals(stub.rpc.filter((c) => c.fn === 'grant_dossier_entitlement').length, 1);
+  });
+}
 
 scopedEnv.test('an ANONYMOUS single_dossier records the purchase (email lowercased, token hashed, amount)', async () => {
   const stub = makeDossierStub();
@@ -1933,6 +2053,7 @@ function makeFounderStub(
       update(p: Record<string, unknown>) { q._isUpdate = true; q._payload = p; return q; },
       eq(col: string, val: unknown) { q._filters[col] = val; return q; },
       in() { return q; },
+      is() { return q; },
       order() { return q; },
       limit() { return q; },
       maybeSingle() {

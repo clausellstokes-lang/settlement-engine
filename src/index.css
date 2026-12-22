@@ -338,6 +338,7 @@ button {
   padding: 10px 18px;
   background: #1c1409;
   color: #e8c98a;
+  --sf-link-ink: #e8c98a; /* the links' sign on focus keeps its own ink on its dark ground (styles/a11y.css) */
   border: 1px solid rgba(160, 118, 42, 0.6);
   border-radius: 6px;
   text-decoration: none;

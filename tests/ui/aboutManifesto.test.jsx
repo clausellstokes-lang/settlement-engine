@@ -131,6 +131,6 @@ describe('About: the exact-town replay', () => {
     fireEvent.click(getByRole('button', { name: 'Forge this exact settlement' }));
     await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));
     expect(landingFixture.forge.randomSliderMode, 'the frozen birth rolled its priorities').toBe(true);
-    expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK, forkPriorities: FORK_PRIORITIES_ROLLED });
+    expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config: landingFixture.forge.config, forkPriorities: FORK_PRIORITIES_ROLLED });
   });
 });

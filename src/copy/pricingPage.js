@@ -22,8 +22,12 @@ export const pricingPage = {
   band1: {
     // The no-hidden-fees line (Stripe pattern), rendered under the header.
     noHiddenFees: 'The price on this page is the price at checkout, before tax. Prices are in US dollars.',
-    // The checkout's failure on this page; its retry stands under it (the strict pass, unit B, row 9).
+    // The checkout's failure on this page; its retry stands under it (the strict pass, unit B, row 9). A pack's own
+    // failure stands beside the pack's button (PricingTierCards.jsx PackRow).
     checkoutFailed: 'Checkout could not start.',
+    planStands: 'This account already has a plan.',
+    portalFailed: 'The billing page did not open.',
+    refunds: 'Refunds and cancellation',
   },
 
   // ── Band 2 — subscriptions ────────────────────────────────────────────────
@@ -35,9 +39,9 @@ export const pricingPage = {
     serviceLine: 'Set a realm to living. When you come back, time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
       name: 'Surveyor AI tasks',
-      lead: 'Comes with Cartographer. Narration needs only credits, on any plan.',
+      lead: 'The Surveyor comes with Cartographer. Narration needs only credits, on any plan.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
-      byok: 'Bring your own key: with your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
+      byok: 'With your own Anthropic key, Anthropic bills you for the AI, and each task still costs its credits.',
       menuLink: 'See the task menu',
     },
     charter: {
@@ -52,16 +56,12 @@ export const pricingPage = {
       //
       // ⛔ EACH FACT ONCE (2026-09-18). The band said "{seats} chairs" three times
       // and "all by invitation" twice inside five rendered lines: the lead, the
-      // sustainability sentence, and the counter (whose unavailable-count fallback
-      // was a VERBATIM repeat of the lead's second clause). Repetition on a band
-      // that sells nothing reads as insistence. The lead is now the one place that
-      // states the cap and the invitation; the sustainability line makes its own
-      // point; the fallback says what it is actually for, which is that the live
-      // count could not be read.
+      // sustainability sentence, and the counter. Repetition on a band that sells
+      // nothing reads as insistence. The lead is now the one place that states the
+      // cap and the invitation; where the live count cannot be read, no line stands.
       name: 'Founder chairs',
-      lead: 'Everything in Cartographer, with no renewal. {seats} chairs, given by invitation.',
+      lead: 'The Cartographer plan’s features, with no renewal. {seats} chairs, given by invitation.',
       chairsHeld: '{held} of {seats} chairs held.',
-      chairsFallback: 'Chairs held are counted in the Hall.',
       cta: 'Request a chair',
     },
   },
@@ -69,56 +69,45 @@ export const pricingPage = {
   // ── Band 3 — the one-time lane ────────────────────────────────────────────
   band3: {
     heading: 'One-time purchases',
-    // The $2.99 bundle LEADS the lane (the mourned a-la-carte pattern).
+    // The $2.99 dossier PDF LEADS the lane (the mourned a-la-carte pattern).
     bundle: {
-      name: 'The settlement bundle',
+      name: 'Dossier PDF',
       lead: '{price} buys one settlement’s dossier as a PDF.',
       // RULED by the twenty-first chair at 11:32 UTC on 2026-12-16 (CURES LOOK B 3, unit (64)): "Buy this dossier" is hidden for
       // release, so a visitor without an account can no longer buy; the bundle is bought from a saved settlement's page.
       body: 'You can download it again while the settlement stays in your Library, on any plan.',
-      where: 'You buy it from a saved settlement’s page, with “Export dossier”.',
+      where: 'You buy it from a saved settlement’s page, with “Export dossier”, on a tablet or larger screen.',
       cta: 'Forge a settlement',
+      // For a person signed in: where a saved settlement is opened.
+      ctaSignedIn: 'Go to Library',
     },
     packs: {
       heading: 'Credit packs',
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
-      heads: { pack: 'Pack', each: 'Per credit', buy: 'Buy' },
+      heads: { pack: 'Pack', price: 'Price', each: 'Per credit', buy: 'Buy' },
+      // What the plan's own monthly credits buy, its three figures from config (PricingPage.jsx).
+      monthly: 'Cartographer’s {credits} credits a month pay for {narrations} narrations, or {fast} on a fast model.',
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
-      heading: 'The task menu',
-      intro: 'Each task has a set price in credits.',
+      heading: 'What each task costs',
       // The task menu's column heads (the sample's): each task's credits and its dollar estimate in a cell of its own.
       heads: { task: 'Task', credits: 'Credits', estimate: 'Dollars' },
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
-      // + the narrative schedule). Names only — costs interpolate from config.
+      // + the narrative schedule). Names only — costs interpolate from config. A task no page runs has no
+      // name here and no row (pricing/PricingBands.jsx TASKS_NOT_PRINTED).
       tasks: {
-        analysis:            'Ask the analyst',
-        brief:               'Compose a prose brief',
-        interpret:           'Interpret a session',
-        parley:              'Parley in character',
-        customContent:       'Compile homebrew content',
+        analysis:            'Ask the Surveyor',
+        interpret:           'Read a session recap',
+        customContent:       'Draft custom content',
         // ⚰ 'Design a bespoke map style' REMOVED — ODQ §763.2, Q-STYLE arm 2. This is the
         // PUBLIC task menu; leaving the row would have advertised, by name and price, a
         // capability with no surface left to invoke it.
-        constructSettlement: 'Construct a settlement from intent',
-        constructRealm:      'Construct a realm from intent',
-        narrative:           'Narrate a settlement',
-        dailyLife:           'Narrate daily life',
-        progression:         'Narrate a progression',
-        autonomy:            'Compose an autonomous run',
+        constructSettlement: 'Draft a settlement you describe',
+        constructRealm:      'Draft a realm you describe',
+        autonomy:            'Draft a run of time you describe',
       },
       estimate: 'Dollar figures use the {credits}-credit pack’s price per credit.',
-      // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
-      // refundPolicy.ts): a failed task refunds automatically. Partial-success
-      // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
-      workedHeading: 'What a month costs',
-      worked: [
-        { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
-        { persona: 'A worldbuilder between campaigns', formula: 'constructSettlement ×2 + analysis ×4', tasks: [['constructSettlement', 2], ['analysis', 4]] },
-      ],
-      workedLine: '{persona}: {detail} = {credits} credits {approx}.',
     },
   },
 
@@ -143,13 +132,16 @@ export const pricingPage = {
     rows: {
       'every-size':       'Every size',
       'saves':            'Saved settlements',
-      'custom-content':   'Custom gods, guilds, and goods',
-      'gallery-viewing':  'Gallery viewing',
+      'custom-content':   'Custom content (gods, guilds, and goods)',
+      'campaigns':        'Campaigns',
+      'gallery-sharing':  'Sharing to the Gallery',
+      'gallery-import':   'Importing from the Gallery',
       'same-engine':      'The full simulator',
       'living-realm':     'The living Realm (advance time, neighbours)',
-      'map-chains':       'Map chains',
+      'map-chains':       'Supply chains on the map',
       'interiors':        'Building interiors',
-      'export-bundle':    'The settlement bundle',
+      'export-bundle':    'Dossier PDF',
+      'narration':        'Narration',
       'surveyor-stages':  'Surveyor AI tasks',
     },
     // A monthly plan's period beside its price (the strict pass, unit B, row 24); the price slot's own key is also
@@ -160,6 +152,11 @@ export const pricingPage = {
     narrativeCreditsRow: 'Credits every month',
     // Under the subscribing plan's button: the Terms' own two halves (TermsPage, Cartographer subscription).
     billing: 'Billed monthly. Cancel at any time; access continues to the end of the period paid for.',
+    currentPlan: 'Current plan',
+    // In the button's place for a Founder, who pays for no subscription.
+    founderPlan: 'Your chair includes this plan’s features, but not its monthly credits.',
+    openingCheckout: 'Opening checkout…',
+    openingBilling: 'Opening billing…',
     included: 'Included',
     notIncluded: 'Not included',
     // ⛔ SURVEYOR SITS IN THE TIER ROW AND HAD NO COLUMN HERE, so a reader who
@@ -180,19 +177,11 @@ export const pricingPage = {
         q: 'What happens to my settlements if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept.',
-      },
-      {
-        q: 'Do credits expire?',
-        a: 'No, not those bought in a pack. Monthly Cartographer credits end with their billing period.',
-      },
-      {
-        q: 'Can I buy a Founder chair?',
-        a: 'No. The Founders’ Hall gives its {seats} chairs by invitation. Ask for one by letter in the Hall.',
+        a: 'Your saved settlements are frozen, and you can reactivate up to {freeSaves}. The rest can be exported for {retentionMonths} months, then are removed. A settlement whose PDF you bought is kept. Campaigns are frozen too. Subscribe again within {retentionMonths} months and everything comes back.',
       },
       {
         q: 'What if an AI task fails?',
-        a: 'Its credits come back, except for a daily-life narration that fails after a paragraph has reached you. If a later step fails, you keep what was made.',
+        a: 'Its credits come back, and you keep any text that had already arrived. They are spent if most of it was written, or if you leave the page while it runs.',
       },
       {
         q: 'Do I need a card to try it?',

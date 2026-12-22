@@ -204,7 +204,7 @@ describe('SettlementsPanel — single delete neighbour cleanup', () => {
     fireEvent.click(screen.getByLabelText('Delete Brackwater'));
     fireEvent.click(await screen.findByRole('button', { name: 'Delete', exact: true }));
 
-    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/^That change could not be saved\. The Library is back as it was\.$/));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/^That change was not saved\. The Library is back as it was\.$/));
     expect(screen.getByText('Brackwater')).toBeTruthy();
     expect(storeState.removeSavedSettlement).not.toHaveBeenCalled();
   });

@@ -21,7 +21,6 @@
  */
 import { sendForgeFromBar } from './lib/forgeFromBar.js';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { X } from 'lucide-react';
 import useIsMobile from './hooks/useIsMobile';
 import { PRESSED_FLOOR } from './design/proseScale.js';
 import useCustomContentCloudSync from './hooks/useCustomContentCloudSync.js';
@@ -30,10 +29,10 @@ import { useStore } from './store/index.js';
 import { initOutbox } from './store/campaignSliceShared.js';
 import { useRoute, navigate, replacePath } from './hooks/useRoute.js';
 import { useFocusOnViewChange } from './hooks/useFocusOnViewChange.js';
-import { allowsFloatingFeedback, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
+import { allowsFloatingFeedback, authReturnRefusal, barNav, guardForView, redirectForView, viewToPath, NAV_FLOW, NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { applyDocumentHead, setViewStateTitle } from './lib/seo.js';
 import {
-  GOLD, INK, INK_DEEP, PARCH_100, BORDER, BODY, sans, SP, R, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
+  GOLD, INK, INK_DEEP, PARCH_100, BODY, sans, SP, FS, CHROME, bottomClearance, aboveFooter, FOOTER_TUCKED_BOTTOM,
   ARROW_HANG, BOTTOM_NAV_H, BOTTOM_NAV_ATTR, aboveBottomNav,
 } from './components/theme.js';
 import { resolveViewBackground, paintsPageBackground } from './config/pageBackgrounds.js';
@@ -47,6 +46,8 @@ import Button from './components/primitives/Button.jsx';
 import PageFailed from './components/PageFailed.jsx';
 import { purchasesOpen } from './lib/launchGate.js';
 import { DOOR, doorClosed } from './lib/underDevelopment.js';
+import { isSupportRole } from './lib/staffEntitlements.js';
+import { onCheckAgain, paidReturn, startPaidReturn, tellPaidReturn } from './lib/paidReturn.js';
 import { IconBlotContext } from './components/primitives/IconButton.jsx';
 // The route→component registry + shared Loading live in AppViews (extracted so
 // the shell stays legible; the view table has one home).
@@ -58,7 +59,7 @@ const AuthModal     = lazy(() => import('./components/AuthModal.jsx'));
 // never first-paint critical — lazy so its code + icons stay off the entry's
 // static closure (first-paint byte budget).
 import StaleDeployNotice from './components/StaleDeployNotice.jsx';
-import SiteNotices, { NoticeIconButton } from './components/SiteNotices.jsx';
+import SiteNotices, { Notice } from './components/SiteNotices.jsx';
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
@@ -117,6 +118,24 @@ function RouteErrorTitle({ view }) {
   return null;
 }
 
+// THE CHECKOUT'S WORDS, one of each for every purchase: while it waits, when the wait has run out, and where Support is the way.
+const WAITING = 'Confirming your purchase…';
+const NOT_YET_CONFIRMED = 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.';
+const UNCONFIRMED = 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.';
+
+/** One reading of the credits (row 1015): a count is kept, a failure is said to the store and never printed as nought. */
+const readCredits = async (fetchCreditBalance, setCreditBalance, live = () => true) => {
+  try {
+    const count = await fetchCreditBalance();
+    if (typeof count !== 'number') return null; // nobody is signed in
+    if (live()) setCreditBalance(count);
+    return count;
+  } catch {
+    if (live()) setCreditBalance(null, { failed: true });
+    return null;
+  }
+};
+
 export default function App() {
   const isMobile = useIsMobile();
   // THE PAINTED ARROW'S SWITCH (owner orders 2026-09-16): from 1024 px the header is the
@@ -145,6 +164,8 @@ export default function App() {
   // A FAILED PAGE STANDS ON ABOUT'S GROUND (NOT FOUND 1, unit (n4) (i)): set while the route's boundary shows its sheet.
   const [routeFailed, setRouteFailed] = useState(false);
   const [showScrollBottom, setShowScrollBottom] = useState(false);
+  // What a provider or an emailed sign-in link refused, read from the address the reader came back to (row 892).
+  const [authReturn, setAuthReturn] = useState(/** @type {'expired'|'refused'|null} */ (null));
   // Auth-modal visibility lives on the store's uiSlice (restoration #16) so the
   // signup/unlock PricingMomentCard can open sign-in, not the buy-credits wall.
   const authModalOpen = useStore(s => s.authModalOpen);
@@ -156,6 +177,8 @@ export default function App() {
   const authUserId = useStore(s => s.auth.user?.id || null);
   const authLoading = useStore(s => s.auth.loading);
   const isElevated = useStore(s => s.isElevated());
+  // The admin panel's refusal stands on the page not found's ground, whose sheet it wears (components/StaffOnlyPage.jsx; row 1022).
+  const staffOnly = useStore(s => !s.auth.loading && !s.isElevated() && !isSupportRole(s.auth.role)) && view === 'admin';
   // Drive the per-view painted background (and the generation-flow override).
   const wizardMode = useStore(s => s.wizardMode);
   // F40: resolveViewBackground only reads `settlement` for TRUTHINESS (it treats
@@ -207,6 +230,9 @@ export default function App() {
       // params, after which a later run of this effect redirects normally.
       if (window.location.search.includes('checkout=')) return;
       if (window.location.pathname === '/' || window.location.pathname === '') {
+        // A refusal stands in this address alone: it is read before the address is rewritten.
+        const refused = authReturnRefusal();
+        if (refused) setAuthReturn(refused);
         replacePath('/home');
       }
     } catch { /* private mode → fall through to the default */ }
@@ -226,30 +252,43 @@ export default function App() {
       const result = checkCheckoutResult();
 
       // Prime the balance on every mount (and capture it as the reconcile baseline).
-      const primed = await fetchCreditBalance().catch(() => 0);
-      if (!cancelled) setCreditBalance(primed);
+      const primed = await readCredits(fetchCreditBalance, setCreditBalance, () => !cancelled);
 
+      // A saved settlement's PDF waits for its right in lib/awaitPaidPdf.js, with this page's words (MEND 1 (L2), (O)).
+      const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
+        verifySession: (sid) => stripeLib.verifyCheckoutSession(sid), store: useStore, toast: setCheckoutToast, stopped: () => cancelled,
+        words: { waiting: WAITING, notYetConfirmed: NOT_YET_CONFIRMED, unconfirmed: UNCONFIRMED, unlocked: 'Your dossier PDF is unlocked. Download it with “Export dossier”.' },
+      })).catch(() => { // the wait's own file did not load: the page says so in its words, and "Check again" can be pressed
+        const mark = paidReturn();
+        if (cancelled || !mark) return;
+        setCheckoutToast({ text: NOT_YET_CONFIRMED, persistent: true });
+        tellPaidReturn({ says: NOT_YET_CONFIRMED, over: true });
+      });
+      if (!cancelled) onCheckAgain(awaitPdf);
+
+      if (!result && paidReturn() && !cancelled) await awaitPdf(); // the reload its own words ask for
       if (!result) return;
 
       if (result.status === 'success') {
         if (result.product === 'single_dossier') {
-          const { attachPendingDossierCheckout, readPendingDossier } = await import('./lib/pendingDossier.js');
+          const { attachPendingDossierCheckout } = await import('./lib/pendingDossier.js');
           // Two single_dossier checkouts land on the SAME return URL. The ANON
-          // one-shot is fingerprinted by its dt token (or a pending-dossier stash
-          // written before the Stripe redirect) — NOT the live auth tier: a buyer
+          // one-shot is fingerprinted by its dt token, which create-checkout puts on
+          // the address only where no saved settlement was verified (MEND 1 (G); an
+          // old stash in this browser says nothing) — NOT the live auth tier: a buyer
           // who signed in DURING the round-trip is still an anonymous one-shot
           // (no durable right was granted server-side, its PDF lives only in the
           // stash). Keying on auth tier would strand their download.
-          const isAnonOneShot = !!(result.dossierToken || readPendingDossier());
+          const isAnonOneShot = !!result.dossierToken;
           if (!isAnonOneShot) {
-            // No token, no stash → a SIGNED-IN buyer of a SAVED dossier bought a
+            // No token → a SIGNED-IN buyer of a SAVED dossier bought a
             // DURABLE right (108), granted server-side by the webhook keyed to the
-            // saveId they picked. Drop the durable-rights read cache so the saved
-            // dossier refetches its (now true) right on next view, and confirm
-            // calmly — no landing page, no navigation.
+            // saveId they picked, a little after this return (MEND 1 (L2)). Drop the
+            // durable-rights read cache and wait for the right as for any payment
+            // (awaitPdf, above). No landing page, no navigation.
+            startPaidReturn(result.sessionId, WAITING);
             useStore.getState().clearDossierEntitlements?.();
-            setCheckoutToast({ text: 'Your dossier PDF is unlocked. It stays yours while this settlement is saved.', persistent: false });
-            setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
+            await awaitPdf();
             return;
           }
           // Bind Stripe's session to THIS purchase's token (the dt param) so
@@ -274,13 +313,13 @@ export default function App() {
         }
 
         // Account-bound product: reconcile the entitlement instead of the URL.
-        if (!cancelled) setCheckoutToast({ text: 'Confirming your purchase…', persistent: true });
+        if (!cancelled) setCheckoutToast({ text: WAITING, persistent: true });
         const { reconcileCheckout, OUTCOME } = await import('./lib/checkoutReconcile.js');
         const outcome = await reconcileCheckout(result, {
           verifySession: (sid) => stripeLib.verifyCheckoutSession(sid),
           fetchCreditBalance: stripeLib.fetchCreditBalance,
           fetchTier: stripeLib.fetchProfileTier,
-          baselineBalance: primed,
+          baselineBalance: primed ?? Infinity, // unread, it proves no gain: the verified session alone answers
           onCreditBalance: (bal) => { if (!cancelled) setCreditBalance(bal); },
           onEntitlement: () => initAuth(),   // land the fresh tier/credits in the store
         });
@@ -290,6 +329,8 @@ export default function App() {
           // from the ?checkout=success URL alone). checkCheckoutResult() already
           // consumed the URL params, so a remount can never double-fire.
           stripeLib.trackCheckoutSuccess(result.product);
+          // The code typed for it has done its work (PAGES 1, A5).
+          import('./lib/referralRedeem.js').then(({ clearPendingRedeemCode }) => clearPendingRedeemCode()).catch(() => {});
           // STRICT J 1 (the chair's ruling of 05:36 UTC on 2026-12-16): a founder's chair is given, never bought, so no
           // purchase lands on a founder's line and none is printed.
           const msg = result.product === 'premium'
@@ -302,17 +343,15 @@ export default function App() {
             setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 4000);
           }
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
-          const ref = (result.sessionId || '').slice(0, 12);
-          setCheckoutToast({
-            text: `Payment received, not yet confirmed. Reload later${ref ? ` (ref ${ref})` : ''}.`,
-            persistent: true,
-          });
+          setCheckoutToast({ text: NOT_YET_CONFIRMED, persistent: true });
         } else {
-          setCheckoutToast({
-            text: 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.',
-            persistent: true,
-          });
+          setCheckoutToast({ text: UNCONFIRMED, persistent: true });
         }
+      } else if (result.status === 'cancelled' && result.product) {
+        // A signed-in buyer turned back: they are on the page they started from (create-checkout names the product on this
+        // address and on no other cancelled one), and it says that nothing was bought.
+        if (!cancelled) setCheckoutToast({ text: 'The purchase was cancelled.', persistent: false });
+        setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
       } else if (result.status === 'cancelled') {
         // Restore-on-cancel (F21): the buyer bailed out of Stripe. Their in-flight
         // settlement lived only in the stash across the redirect; if the editor is
@@ -322,13 +361,21 @@ export default function App() {
         if (!cancelled && restorable?.settlement && !useStore.getState().settlement) {
           useStore.getState().setSettlement(restorable.settlement);
           navigate('generate', { replace: true });
-          setCheckoutToast({ text: 'The settlement you were about to buy is back.', persistent: false });
+          setCheckoutToast({ text: 'The purchase was cancelled. Your settlement is back.', persistent: false });
           setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
         }
       }
     });
     return () => { cancelled = true; };
   }, [initAuth, setCreditBalance]);
+
+  // A line that belongs to one page leaves with it (the paid PDF's, lib/awaitPaidPdf.js: a settlement's own page, or the page the wait ended on).
+  useEffect(() => {
+    const [on, here] = [checkoutToast?.onPage, window.location.pathname];
+    if (!on || here === on || (on !== '/' && here.startsWith(`${on}/`))) return undefined;
+    const id = setTimeout(() => setCheckoutToast(null), 0);
+    return () => clearTimeout(id);
+  }, [route, checkoutToast]);
 
   // Auto-dismiss the dossier retro-claim confirmation toast after a short read.
   useEffect(() => {
@@ -349,9 +396,10 @@ export default function App() {
   // mount-only fetch above left a user who signed in after load with a stale
   // balance — blocking AI actions and pushing the purchase modal despite credits.
   useEffect(() => {
-    if (authLoading) return;
-    import('./lib/stripe.js').then(({ fetchCreditBalance }) =>
-      fetchCreditBalance().then(bal => setCreditBalance(bal)));
+    if (authLoading) return undefined;
+    let live = true;
+    import('./lib/stripe.js').then(({ fetchCreditBalance }) => readCredits(fetchCreditBalance, setCreditBalance, () => live)).catch(() => {});
+    return () => { live = false; };
   }, [authLoading, authUserId, setCreditBalance]);
 
   // F23: refetch credits + tier on tab focus / visibility (throttled to once per
@@ -367,7 +415,7 @@ export default function App() {
       if (now - last < 15000) return;
       last = now;
       import('./lib/stripe.js').then(async ({ fetchCreditBalance, fetchProfileTier }) => {
-        try { setCreditBalance(await fetchCreditBalance()); } catch { /* ignore */ }
+        await readCredits(fetchCreditBalance, setCreditBalance);
         // Only chase a tier flip for non-premium accounts (elevated/premium have
         // nothing to gain, anon has no profile).
         if (authTier !== 'anon' && authTier !== 'premium') {
@@ -409,6 +457,15 @@ export default function App() {
       navigate('signin', { replace: true, search: `?next=${encodeURIComponent(viewToPath(view))}` });
     }
   }, [view, authTier, authLoading]);
+
+  // ── A sign-in that was refused on its way back ───────────────────────
+  // The reader stands on the home page, signed out: the sign-in opens again and says so. A person who is signed in
+  // already (an old link, opened twice) is told nothing.
+  useEffect(() => {
+    if (authLoading || !authReturn) return;
+    if (authTier === 'anon') setAuthModalOpen(true);
+    else setAuthReturn(null);
+  }, [authReturn, authLoading, authTier, setAuthModalOpen]);
 
   // ── A refusal does not travel ────────────────────────────────────────
   // ⛔ IT LEAKED ACROSS PAGES (adversarial review of the second wave). `lastRefusal` is
@@ -595,7 +652,7 @@ export default function App() {
 
   // Per-view painted background. On the Create page a generation flow blows up the
   // chosen settlement scene; see src/config/pageBackgrounds.js + index.css.
-  const pageBg = resolveViewBackground({ view: routeFailed ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
+  const pageBg = resolveViewBackground({ view: routeFailed || staffOnly ? NOT_FOUND_VIEW : SIGNIN_ADDRESS_MODE[view] ? 'home' : view, wizardMode, settlement: hasSettlement, params, search: typeof window !== 'undefined' ? window.location.search : '' });
   // EVERY PAGE'S SHEET ITS OWN EDGE (PAPER 1, unit P2; src/styles/siteWash.css): a page on the wash takes its number from its
   // address, which shifts each of the four strips of edge along its side, so no two pages show the same edge and the same page
   // the same edge every time.
@@ -792,23 +849,11 @@ export default function App() {
                 with the site's notices, in the page's flow, word for word (it was a fixed toast on a green or amber
                 gradient over the page). */}
             {checkoutToast && (
-              <div className="sf-notice" style={{
-                display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
-                color: 'var(--sf-notice-ink, var(--oc-ink-body))',
-                fontSize: FS.md, fontWeight: 700, fontFamily: sans, lineHeight: 1.4,
-              }}>
-                <span>{checkoutToast.text}</span>
-                {checkoutToast.persistent && (
-                  <NoticeIconButton
-                    Icon={X}
-                    label="Dismiss"
-                    tone="ghost"
-                    size="sm"
-                    onClick={() => setCheckoutToast(null)}
-                  />
-                )}
-              </div>
+              <Notice failed={checkoutToast.text === UNCONFIRMED} onDismiss={checkoutToast.persistent ? () => setCheckoutToast(null) : null}>{checkoutToast.text}</Notice>
             )}
+            {/* A PDF bought before sign-up was just attached to a saved settlement (the retro-claim): the same line, said once, leaving by
+                itself (rows 1020 and 1023; it was a rounded, shadowed box fixed over the page's foot). */}
+            {dossierClaimToast && <Notice role="status">{dossierClaimToast}</Notice>}
           </SiteNotices>
           <FeatureErrorBoundary
             label="App.route"
@@ -911,7 +956,8 @@ export default function App() {
       {(authModalOpen || SIGNIN_ADDRESS_MODE[view]) && authTier === 'anon' && (
         <Suspense fallback={null}>
           <IconBlotContext.Provider value={false}><AuthModal
-            onClose={() => setAuthModalOpen(false)}
+            onClose={() => { setAuthReturn(null); setAuthModalOpen(false); }}
+            returned={authReturn}
             address={SIGNIN_ADDRESS_MODE[view] ? view : null}
           /></IconBlotContext.Provider>
         </Suspense>
@@ -947,28 +993,6 @@ export default function App() {
       <Suspense fallback={null}>
         <FloatingAffordances visible={allowsFloatingFeedback(view)} />
       </Suspense>
-
-      {/* ── Dossier retro-claim confirmation ──────────────────────
-          A quiet, single confirmation that a durable PDF right silently attached
-          to a just-saved settlement bought before sign-up. Calm parchment styling
-          (not the green success gradient) — it is a gentle grace, not a purchase
-          receipt. role="status" so it is announced. */}
-      {dossierClaimToast && (
-        <div
-          role="status"
-          style={{
-            position: 'fixed', bottom: aboveFooter(isMobile ? SP.xxl : aboveBottomNav(SP.xxl)), left: '50%', transform: 'translateX(-50%)',
-            zIndex: 2000, maxWidth: 'min(92vw, 420px)',
-            padding: `${SP.md}px ${SP.lg}px`,
-            background: PARCH_100, color: BODY,
-            border: `1px solid ${BORDER}`, borderRadius: R.lg,
-            fontSize: FS.sm, fontWeight: 600, fontFamily: sans, lineHeight: 1.45,
-            boxShadow: '0 6px 24px rgba(0,0,0,0.18)',
-          }}
-        >
-          {dossierClaimToast}
-        </div>
-      )}
 
       {/* THE SAVE'S SLIP IS SAID BY ITS CONTROL (POP-UPS 6, unit (7), S1): "Saved to the Library as (name)." is printed under the
           Save line (generate/SaveToLibraryButton.jsx), in the page's flow; no layer here draws it. The effect above still clears

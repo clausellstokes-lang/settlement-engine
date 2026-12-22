@@ -86,7 +86,7 @@ describe('getAccessTokenSafe — skew tolerance and refresh fallback', () => {
 
     vi.stubGlobal('fetch', vi.fn());
     await expect(generateNarrative('narrative', settlement, 's1', {}))
-      .rejects.toThrow(/not signed in/i);
+      .rejects.toThrow('Sign in to narrate this settlement.');
     expect(fetch).not.toHaveBeenCalled();
   });
 });

@@ -38,7 +38,8 @@ describe('the bulk bar at a phone\'s width', () => {
       expect(screen.getByRole('button', { name: /^Delete$/ }), 'Delete stays').toBeTruthy();
       expect(screen.getByRole('button', { name: /^Done$/ }), 'Done stays').toBeTruthy();
       const moves = screen.queryAllByRole('button', { name: /^(Add to campaign|Canonize)$/ }).length;
-      expect(moves, w <= 600 ? 'no move and no canonize at a phone\'s width' : 'both drawn above a phone\'s width').toBe(w <= 600 ? 0 : 2);
+      // RE-AIMED (MEND 2 (H)): "Canonize" stands behind its closed switch (config/bookmarkLines.js): OLD 2 above a phone's width, NEW 1, "Add to campaign".
+      expect(moves, w <= 600 ? 'no move and no canonize at a phone\'s width' : 'the move alone drawn above a phone\'s width').toBe(w <= 600 ? 0 : 1);
     });
   }
 });

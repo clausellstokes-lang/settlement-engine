@@ -127,7 +127,8 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
     // recipe's step 7: a page lane moves its view out of this table to a view no lane lists).
     // and moved again (CURES REDS 2, at the third merge): ACCOUNT SHEET 1 put the account on its own wash (VIEW_GROUNDS
     // `account`); the calm painted example is now `admin`, which shares the account's painting and no lane lists.
-    ['admin', '/admin', ['parchment-bg', 'page-painted', 'scrim-calm']],
+    // For the staff who open it, that is: refused, it wears the page not found's sheet and ground (the second pass, row 1022; below).
+    ['admin', '/admin', ['parchment-bg', 'page-painted', 'scrim-calm'], undefined, { isElevated: () => true }],
     // The Compendium is listed by its pages (SITE-PAGE COMPENDIUM 3): its custom content page is the one it does
     // not name, so it is this row's example of today's ground.
     ['compendium', '/compendium/custom', ['parchment-bg', 'page-painted', 'scrim-dark'], { section: 'custom' }],
@@ -156,6 +157,19 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
 });
 
 describe('a view on the wash', () => {
+  test('the admin panel, refused, stands on the page not found\'s ground', () => {
+    const ground = (view, path) => {
+      cleanup();
+      H.route = { view, params: {}, legacy: false, notFound: false };
+      window.history.replaceState(null, '', path);
+      const w = wrapperOf(render(<App />).container);
+      return [[...w.classList], w.getAttribute('data-wash'), w.getAttribute('data-sheet')];
+    };
+    const refused = ground('admin', '/admin');
+    expect(refused).toEqual(ground('not-found', '/zq-none'));
+    expect(refused[1]).toBe('about');
+  });
+
   for (const [view, path, wash] of [['terms', '/terms', 'terms'], ['refunds', '/refunds', 'terms'], ['privacy', '/privacy', 'privacy']]) {
     for (const isMobile of [false, true]) {
       test(`${view} (${isMobile ? 'phone' : 'desk'}): the wash class and both attributes from the config; main yields its padding`, () => {

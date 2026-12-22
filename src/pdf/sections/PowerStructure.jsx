@@ -57,8 +57,8 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
       <PlainHead>Who runs this settlement</PlainHead>
       {p.head ? (
         <>
-          <Fact name="Government" value={p.head.government} />
-          <Fact name="The seat" value={withBand(p.head.seat, governing)} modifier={governingModifier} />
+          <Fact name="Government" value={p.head.governmentListed} />
+          <Fact name="The seat" value={withBand(p.head.seatListed, governing)} modifier={governingModifier} />
           <Fact name="Ruler" value={p.head.ruler} />
         </>
       ) : (
@@ -198,7 +198,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, settlement = 
     >
       {/* row 1505: "Officials · Holds the seat · 47% · Strong"; the figures of a settlement add up to 100, so each is a share */}
       <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.muted, marginBottom: 3 }}>
-        <Text style={{ ...type.body_em, fontSize: pt['10.5'], color: palette.ink }}>{f.name}</Text>
+        <Text style={{ ...type.body_em, fontSize: pt['10.5'], color: palette.ink }}>{f.listed}</Text>
         {[f.isGoverning && 'Holds the seat', `${f.power}%`, f.powerLabel].filter(Boolean).map((part) => ` · ${part}`).join('')}
       </Text>
       {f.crisisNote && (

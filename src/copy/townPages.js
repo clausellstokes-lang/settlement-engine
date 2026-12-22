@@ -19,6 +19,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   changeTrade: 'Change trade goods',
   // THE ADDING ACTIONS IN THE BOOKMARK (TOWN SECOND 2, R1): one line each, on its own page; the page each opens keeps its heading
   actPerson: 'Add NPC',
+  // THE POWERS' PAGE (the owner's words of 08:21 UTC on 2026-12-22): its line in the Power page's Actions and its heading
+  actPowers: 'Change powers',
   // THE CRISIS PAGE WITH NO CRISIS (TOWN SECOND 2, R2; the owner's words of about 05:37 UTC on 2026-12-20)
   noCrisis: 'No crisis at present.',
   // THE RUMOURS TAB WITH NO RUMOUR SHOWN (the owner's words of 2026-12-21), as the crisis page with no crisis
@@ -54,7 +56,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   coreTitle: 'Always appears at this size.',
   sizes: 'Sizes',
   changes: 'What changes',
-  governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
+  governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
   powersHeading: 'The Powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
   // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
   rumoursHeading: 'Rumours',

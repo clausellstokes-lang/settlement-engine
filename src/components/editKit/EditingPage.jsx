@@ -134,13 +134,25 @@ export default function EditingPage({ address }) {
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     window.history.pushState({ editKitPage: true }, '');
+    // A SECTION LINK OF THE BOOKMARK moves the address's hash, which the browser tells as it tells its Back: a move to a part of this page is
+    // a place of the page, `depth` places after its first; nothing is asked there and nothing closes
+    let depth = 0;
+    const aPartHere = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      return !!id && [...(pageRef.current?.querySelectorAll('[id][data-lk-mark]') || [])].some((el) => el.id === id);
+    };
+    const backToTheDossier = () => { if (window.history.state?.editKitPage) { if (depth) window.history.go(-(depth + 1)); else window.history.back(); } };
     const onPop = () => {
+      const place = window.history.state;
+      if (place?.editKitPage && (depth || place.depth)) { depth = place.depth || 0; return; }
+      if (!place?.editKitPage && aPartHere()) { depth += 1; window.history.replaceState({ editKitPage: true, depth }, ''); return; }
+      depth = 0;
       if (changedRef.current) { window.history.pushState({ editKitPage: true }, ''); raise(() => leaveFromHistory()); }
       else { window.removeEventListener('popstate', onPop); leave(); }
     };
-    const leaveFromHistory = () => { clearGuard.current(); window.removeEventListener('popstate', onPop); if (window.history.state?.editKitPage) window.history.back(); leave(); };
+    const leaveFromHistory = () => { clearGuard.current(); window.removeEventListener('popstate', onPop); backToTheDossier(); leave(); };
     window.addEventListener('popstate', onPop);
-    closeHistory.current = () => { window.removeEventListener('popstate', onPop); if (window.history.state?.editKitPage) window.history.back(); };
+    closeHistory.current = () => { window.removeEventListener('popstate', onPop); backToTheDossier(); };
     return () => window.removeEventListener('popstate', onPop);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -307,7 +319,7 @@ export default function EditingPage({ address }) {
           </span>
           {linkOpen && (
             <span className="ek-tools__link">
-              <input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} aria-label="Link URL" placeholder="https://\u2026"
+              <input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} aria-label="Link URL" placeholder={'https://\u2026'}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyLink(); } if (e.key === 'Escape') setLinkOpen(false); }}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the link field opens to be typed in, as the Description editor's does
                 autoFocus />
@@ -320,12 +332,12 @@ export default function EditingPage({ address }) {
         </div>
       </div>
       <div className="ek-page__body">
-        <div className="ek-page__words">
+        <div className="ek-page__words" id={fields.some((f) => f.lead) ? undefined : 'ek-words'} data-lk-mark={fields.some((f) => f.lead) ? undefined : frame.heading}>
           {frame.fixed.map((f) => <p key={f.key} className="ek-page__fixed">{f.words}</p>)}
           {fields.map((f) => {
             const k = f.field.join('.');
             return (
-              <div key={k} className="ek-page__line">
+              <div key={k} id={f.lead ? `ek-line-${k}` : undefined} data-lk-mark={f.lead ? fieldName(f.field, f.lead) : undefined} className="ek-page__line">
                 {f.lead && <span className="ek-page__lead">{f.lead}</span>}
                 <EditingField ref={(r) => { refs.current[k] = r; }} id={`ek-field-${k}`} name={fieldName(f.field, f.lead)} state={now[k]}
                   seed={seeds[k] || 0} maker={makerAt(k)} onFocus={() => setActive(k)} onPutBack={() => putBack(k)}

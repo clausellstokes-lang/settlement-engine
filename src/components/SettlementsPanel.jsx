@@ -70,6 +70,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
   const maxSaves = useStore(s => s.maxSaves());
   const canSave = useStore(s => s.canSave());
   const authTier = useStore(s => s.auth.tier);
+  const planUnread = useStore(s => Boolean(s.auth.planUnread));
   const isElevated = useStore(s => s.isElevated());
   const authUser = useStore(s => s.auth.user);
   const applyCosmeticRename = useStore(s => s.applyCosmeticRename);
@@ -135,7 +136,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
    * Fork a Tier 8.2 sample. "Generate" on a sample card now actually
    * produces the settlement (it used to only pre-fill the wizard and
    * navigate, which read as a no-op). The flow:
-   *   1. Load the sample's config, minus its seed, into generator state
+   *   1. Hand the sample's config, minus its seed, to that one forge
    *      (forkConfigFor: a seed is the generation argument, never a
    *      config key).
    *   2. Run the engine with a user-suffixed seed (generateSettlement(seed))
@@ -171,7 +172,6 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       ...migrateConfig(forkConfigFor(sample)),
       _forkedFromSample: sample.id,
     };
-    updateConfig(forkedConfig);
 
     let result = null;
     try {
@@ -183,7 +183,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
       // exemption has to be asked for by its exact name, which is why the omission was
       // silent. The intent rides the ARGUMENT and never the persisted config: `config` is
       // persisted, so an exemption stamped there would outlive the fork that earned it.
-      result = await generateSettlement(seed, { intent: GENERATION_INTENT_SAMPLE_FORK });
+      result = await generateSettlement(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config: forkedConfig });
     } catch (e) {
       console.error('[SettlementsPanel] fork generate failed:', e);
     }
@@ -247,7 +247,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
     setForkingId(null);
     onNavigate?.('generate');
   }, [
-    authUser?.id, updateConfig, generateSettlement, canSave,
+    authUser?.id, generateSettlement, canSave,
     clearLoadedFromSave, onNavigate, forkingId,
     setActiveSaveId, clearRefusal,
   ]);
@@ -807,7 +807,7 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
           not hardcoded. 'Sign in' routes to the sign-in flow; 'Upgrade' to pricing.
           Tight to the header above (one funnel cluster); the loose content
           break lives on the toolbar/list region below, not here. */}
-      <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves}
+      <SaveQuotaMeter tier={authTier} used={activeSlotsUsed} max={maxSaves} planUnread={planUnread && !isElevated}
         onUpgrade={() => onNavigate?.('pricing')} />
 
       {/* Library toolbar (search + sort + Filters▾ + Select). The loose break

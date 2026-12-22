@@ -201,9 +201,13 @@ describe('the row rules and the pages\' own calls are answered as before', () =>
     }
   });
   it('the lists that may be empty answer without raising', async () => {
-    for (const sql of [`select * from public.list_gallery_comments('${ASH.id}')`, 'select * from public.list_curated_dossiers()', 'select * from public.list_featured_dossiers()',
-      'select * from public.list_featured_maps()', 'select public.founders_roll()', 'select * from public.list_founder_seats_public()', 'select public.founder_seats_taken()']) {
+    for (const sql of [`select * from public.list_gallery_comments('${ASH.id}')`, 'select * from public.list_featured_dossiers()',
+      'select * from public.list_featured_maps()', 'select public.founders_roll()', 'select public.founder_seats_taken()']) {
       expect((await visitor(sql)).error, sql).toBeUndefined();
+    }
+    // RE-AIMED (253, the second chair's named change of 2026-12-22): these two answer no client
+    for (const sql of ['select * from public.list_curated_dossiers()', 'select * from public.list_founder_seats_public()']) {
+      expect(String((await visitor(sql)).error), sql).toMatch(/permission denied for function/);
     }
   });
 });

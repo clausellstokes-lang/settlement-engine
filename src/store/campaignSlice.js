@@ -57,6 +57,7 @@ import {
   captureCampaignSession, isCurrentCampaignSession, persistCampaignState,
   deletePersistedCampaignState,
   clearCampaignSyncBookkeeping,
+  resendUnsentCampaigns,
   retryOutboxPersist,
   newCampaignId, isUuid, uuidFromLegacyId, findActiveCampaign,
 } from './campaignSliceShared.js';
@@ -435,7 +436,7 @@ export const createCampaignSlice = (set, get) => {
   /** Retry affordance: revive parked ops and re-drain, clearing the warning. */
   retryOutbox: () => {
     set(state => { state.campaignSyncError = null; });
-    return retryOutboxPersist();
+    return Promise.all([retryOutboxPersist(), resendUnsentCampaigns(get())]).then(([saves]) => saves);
   },
 
   // ── Actions ────────────────────────────────────────────────────────────────
@@ -563,12 +564,14 @@ export const createCampaignSlice = (set, get) => {
    */
   pinLegacyCampaignContentBindings: (customContent) => {
     let changed = false;
+    // Read before the change begins: the binding keeps this very value (PAGES 1, B2).
+    const environment = get().activeContentEnvironment;
     set(state => {
       for (const campaign of state.campaigns || []) {
         if (campaign.contentBinding) continue;
         campaign.contentBinding = legacyCampaignContentBinding(
           customContent,
-          state.activeContentEnvironment,
+          environment,
         );
         campaign.contentBindingHistory = [];
         campaign.contentBindingStatus = 'pinned';

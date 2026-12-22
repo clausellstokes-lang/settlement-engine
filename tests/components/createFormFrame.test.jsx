@@ -185,7 +185,10 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       const section = [...container.querySelectorAll('h2')].find((h) => h.textContent === 'Archetype').parentElement;
       const chips = [...section.querySelectorAll('button[aria-pressed]')];
       expect(chips.length, 'the archetypes').toBeGreaterThanOrEqual(17);
-      const on = chips.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      const chosen = () => chips.filter((b) => b.getAttribute('aria-pressed') === 'true');
+      expect(chosen(), 'on arrival the priorities are drawn by chance: none chosen (MEND 1 (D))').toEqual([]);
+      fireEvent.click(chips.find((b) => b.textContent === 'Balanced'));
+      const on = chosen();
       expect(on.map((b) => b.textContent), 'one chosen, printed bare').toEqual(['Balanced']);
       expect(on[0].style.fontWeight).toBe('800');
       for (const b of chips.filter((x) => x.getAttribute('aria-pressed') === 'false')) {
@@ -372,7 +375,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       ]);
       for (const b of heads) fireEvent.click(b);
       const hints = folds.map((f) => f.querySelector(':scope > .sheet-fold-body > p.sg-help-line')?.textContent);
-      expect(hints).toEqual([undefined, 'A forced service brings its institution.', undefined]);
+      expect(hints).toEqual([undefined, 'A forced service is always offered where its institution stands.', undefined]);
       // (e) is rebuilt a panel a commit (SITE-PAGE CREATE I): a panel not yet rebuilt is left out here; Trade's is in
       const pending = folds.filter((f) => !PANELS_REBUILT.includes(f.querySelector(':scope > button .sheet-fold-title')?.textContent));
       const panelInside = (el) => pending.some((f) => f.contains(el.closest('.sheet-fold-body > :not(.sg-help-line)'))) || !!el.closest('button[aria-label^="Help: "]');
@@ -550,7 +553,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect([h2.tagName, h2.firstChild.textContent, h2.querySelector('.cr-h2-note')?.textContent]).toEqual(['H2', 'Place in region', 'Cartographer']);
       expect(section.getAttribute('aria-labelledby')).toBe(h2.id);
       expect(h2.nextElementSibling.matches('p.sg-help-line')).toBe(true);
-      expect(h2.nextElementSibling.textContent.trim()).toBe('Choose where this settlement is born and who its people pray to. Both can change later.');
+      expect(h2.nextElementSibling.textContent.trim()).toBe('Choose the campaign this settlement joins.');
       const fields = (root) => [...root.querySelectorAll('select')].map((sel) => {
         const field = sel.closest('.sg-field');
         expect(field?.parentElement.classList.contains('cr-grid'), `"${sel.id}" is a field of the page's grid`).toBe(true);
@@ -563,7 +566,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       drawsNothing(part(), 'Place in Region');
       // a campaign chosen: the outcome line is drawn, on the paper
       act(() => { useStore.setState({ campaigns: [{ id: 'c1', name: 'The Marches' }] }); useStore.getState().updateConfig({ targetCampaignId: 'c1' }); });
-      expect(card().querySelector('.cr-place-outcome')?.textContent).toBe('On save, this settlement will be offered to The Marches.');
+      expect(card().querySelector('.cr-place-outcome')?.textContent).toBe('Once saved, this settlement joins The Marches.');
       drawsNothing(part(), 'Place in Region, a campaign chosen');
       // the pages opened: the patron's field joins the grid, drawn the same way
       cleanup(); doors.open = true; seatTier(tier);

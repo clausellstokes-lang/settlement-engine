@@ -32,7 +32,7 @@ const PROPS = {
   profileError: null, profileSaving: false, profileSaved: false, handleSaveProfilePreferences: vi.fn(),
   auth: { displayName: 'Aldric', user: { id: 'u1', email: 'aldric@example.com' }, role: 'user', avatarUrl: '' },
 };
-const WORDS = /Show my name and image on the First Hundred|appear on the First Hundred page|That change could not be saved/;
+const WORDS = /Show my name and image on the First Hundred|appear on the First Hundred page|That change was not saved/;
 const choice = (on) => maybeSingle.mockResolvedValue({ data: { first_hundred_shown: on }, error: null });
 const setterOk = () => rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? holderRoll : { error: null }));
 const setterRefuses = () => rpc.mockImplementation(async (name) => (name === 'first_hundred_roll' ? holderRoll : { error: { message: 'refused' } }));

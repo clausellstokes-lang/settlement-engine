@@ -1,6 +1,6 @@
 /**
  * autoReloadClient.test.js — the account auto-reload data layer (M-3e, §4.6).
- * Fail-closed reads + the settings write, over a mocked supabase.
+ * The reads (one that fails is never answered as OFF or as nought) + the settings write, over a mocked supabase.
  */
 import { describe, expect, test, beforeEach, vi } from 'vitest';
 
@@ -45,9 +45,9 @@ describe('fetchAutoReloadSettings', () => {
     const s = await fetchAutoReloadSettings();
     expect(s).toEqual({ ...AUTO_RELOAD_DEFAULTS, exists: false });
   });
-  test('fails closed to defaults on error', async () => {
+  test('a reading that fails is thrown, never answered as OFF (row 936)', async () => {
     h.settings = { data: null, error: { message: 'relation does not exist' } };
-    expect((await fetchAutoReloadSettings()).exists).toBe(false);
+    await expect(fetchAutoReloadSettings()).rejects.toThrow('The auto-reload settings did not load.');
   });
 });
 
@@ -57,6 +57,7 @@ describe('fetchAutoReloadStatus', () => {
     h.attempts = { data: [
       { state: 'pending', amount_cents: 459, credits_delta: 23, month_bucket: bucket },
       { state: 'succeeded', amount_cents: 500, credits_delta: 25, month_bucket: bucket },
+      { state: 'requires_action', amount_cents: 700, credits_delta: 35, month_bucket: bucket }, // the bank's word is waited for: not charged
       { state: 'failed', amount_cents: 300, credits_delta: 10, month_bucket: bucket },       // not counted
       { state: 'succeeded', amount_cents: 999, credits_delta: 50, month_bucket: '2000-01' }, // other month
     ], error: null };
@@ -64,9 +65,9 @@ describe('fetchAutoReloadStatus', () => {
     expect(st.thisMonthSpentCents).toBe(959);              // 459 + 500
     expect(st.openAttempt).toEqual({ state: 'pending', creditsDelta: 23, amountCents: 459 });
   });
-  test('fails closed to empty on error', async () => {
+  test('a reading that fails answers null, never nought spent (row 936)', async () => {
     h.attempts = { data: null, error: { message: 'nope' } };
-    expect(await fetchAutoReloadStatus()).toEqual({ thisMonthSpentCents: 0, openAttempt: null });
+    expect(await fetchAutoReloadStatus()).toBeNull();
   });
 });
 

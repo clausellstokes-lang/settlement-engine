@@ -61,7 +61,7 @@ describe('the client mirrors a server-authoritative balance (R-5b, owner queue #
   // said, and prices a pre-flight check off that echo.
   it('setCreditBalance is the balance writer and takes the server value verbatim', () => {
     const store = makeStore();
-    expect(store.getState().creditBalance).toBe(0);
+    expect(store.getState().creditBalance).toBeNull(); // unread is never nought (the second pass, row 1015)
     store.getState().setCreditBalance(37); // as returned in `creditsRemaining`
     expect(store.getState().creditBalance).toBe(37);
     store.getState().setCreditBalance(0);  // a server-side burn to empty

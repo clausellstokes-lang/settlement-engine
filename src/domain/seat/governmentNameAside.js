@@ -61,3 +61,20 @@ export function renameSeatKeys(power, oldName, newName) {
   move(seat.crisis?.government, 'name', SEAT_RENAME_SURFACES[1].path);
   return moved;
 }
+
+/**
+ * THE RULER'S TITLE IS NOT THE GOVERNMENT'S NAME, though one word may be both (High Guildmaster, Archmage, Wizard King): where a government is
+ * renamed, a title that is that very word stays the person's. @param {any} settlement @param {string} oldName
+ * @returns {() => void} what puts the titles back once the rename has run
+ */
+export function titlesHeld(settlement, oldName) {
+  const power = settlement?.powerStructure;
+  const seat = seatOf(power);
+  const named = !!seat && [power.government, seat.name].some((n) => text(n) === oldName);
+  if (!named || (Array.isArray(power.factions) ? power.factions : []).some((/** @type {any} */ r) => text(r?.faction || r?.name) === oldName)) return () => {};
+  /** @type {Array<[any, string]>} */ const held = [];
+  const hold = (/** @type {any} */ of, /** @type {string[]} */ keys) => { for (const row of Array.isArray(of) ? of : []) for (const key of keys) if (row && text(row[key]) === oldName) held.push([row, key]); };
+  hold(settlement.npcs, ['role', 'title']);
+  hold(settlement.relationships, ['npc1Role', 'npc2Role']);
+  return () => { for (const [row, key] of held) row[key] = oldName; };
+}

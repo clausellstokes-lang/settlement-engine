@@ -103,3 +103,15 @@ export const EAST_AFRICAN_PEOPLES = Object.freeze({
 export const peopleGivens = (/** @type {Record<string, any>} */ people, /** @type {'male' | 'female'} */ sex) => [...new Set(people.classes
   ? people.classes.flatMap((/** @type {Record<string, readonly string[]>} */ c) => c[sex])
   : [...people.given[sex], ...people.praise[sex]])];
+
+/** The titles each culture's peoples set before a name, the longest first. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
+const TITLES_BEFORE_NAMES = Object.freeze(Object.fromEntries(Object.entries({ west_african: WEST_AFRICAN_PEOPLES, east_african: EAST_AFRICAN_PEOPLES })
+  .map(([culture, peoples]) => [culture, Object.values(peoples).flatMap((p) => Object.values(p.titles)).flatMap((t) => (typeof t === 'string' ? [t] : Object.values(t)))
+    .sort((a, b) => b.length - a.length)])));
+
+/** A name without the title its people set before it; any other name as it is. @param {string} name @param {string | null | undefined} culture @returns {string} */
+export function nameWithoutPeoplesTitle(name, culture) {
+  const titles = culture && Object.hasOwn(TITLES_BEFORE_NAMES, culture) ? TITLES_BEFORE_NAMES[culture] : [];
+  const title = titles.find((t) => name.startsWith(`${t} `));
+  return title ? name.slice(title.length + 1) : name;
+}

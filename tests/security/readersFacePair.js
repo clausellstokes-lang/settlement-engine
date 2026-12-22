@@ -56,6 +56,14 @@ export function pairOf(seed, settType, by) {
   return { honest, held };
 }
 
+/** One place born with another power than the folk in the seat, which the maker then hides. @param {string} seed @param {string} settType @param {Record<string, number>} [dials] */
+export function hiddenHolder(seed, settType, dials = {}) {
+  const s = forged(seed, settType, '', dials);
+  if (s.powerStructure.seat.kind === 'government') throw new Error(`${seed}: the folk hold this seat`);
+  s.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).hidden = true;
+  return s;
+}
+
 /** Places born with another power than the folk in the seat, which the maker then hides. @param {number} many */
 export function hiddenHolders(many) {
   /** @type {any[]} */ const found = [];

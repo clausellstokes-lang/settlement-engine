@@ -78,8 +78,7 @@
 import { useState, useRef, useEffect, useId, useLayoutEffect } from 'react';
 import { Settings, CreditCard, MessageSquare } from 'lucide-react';
 import {
-  GOLD, GOLD_BG, GOLD_TXT, GREEN, INK, BORDER, FS, PARCH_100, SLATE, SP, sans, swatch,
-} from './theme.js';
+  GOLD, GOLD_BG, GOLD_TXT, GREEN, INK, FS, PARCH_100, SLATE, SP, sans, } from './theme.js';
 import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill from './primitives/AvailableAtLaunchPill.jsx';
 import ArrowControl from './nav/ArrowControl.jsx';
@@ -157,7 +156,7 @@ function MenuRow({ icon = null, label, onClick, badge = null, trailing = null, a
         padding: `${SP.sm}px ${SP.md}px`,
         background: hover && !locked ? GOLD_BG : 'transparent',
         border: 'none',
-        color: INK, fontSize: FS.sm, fontWeight: 600,
+        color: INK, fontSize: FS['14'], fontWeight: 600,
         ...(locked ? { opacity: 0.62, cursor: 'not-allowed' } : null),
       }}
     >
@@ -177,7 +176,7 @@ function MenuRow({ icon = null, label, onClick, badge = null, trailing = null, a
  *   displayName?: string | null,
  *   isElevated?: boolean,
  *   unreadCount?: number,
- *   creditBalance?: number,
+ *   creditBalance?: number|null,
  *   showUpgrade?: boolean,
  *   upgradeLocked?: boolean,
  *   onSignIn?: () => void,
@@ -196,7 +195,7 @@ export default function AccountMenu({
   avatarUrl = null,
   isElevated = false,
   unreadCount,
-  creditBalance = 0,
+  creditBalance = null, // null: never read, so no count is printed (row 1015)
   showUpgrade = false,
   upgradeLocked = true,
   onSignIn,
@@ -207,6 +206,8 @@ export default function AccountMenu({
   onAdmin,
 }) {
   const [open, setOpen] = useState(false);
+  // Its paper's sheet comes with the first opening, off the first paint.
+  useEffect(() => { if (open) import('../styles/paperPop.css').catch(() => { /* the flat paper stands without its edge */ }); }, [open]);
   const ref = useRef(null);
   const plateRef = useRef(null);
   const menuRef = useRef(null);
@@ -440,15 +441,15 @@ export default function AccountMenu({
           ref={menuRef}
           id={menuId}
           role="menu"
+          className="paper-pop" data-paper-pop="account"
           aria-labelledby={plateId}
           tabIndex={-1}
           onKeyDown={onMenuKey}
           style={{
             position: 'absolute', top: 'calc(100% + 6px)', right: px(-menuShift(plate.x + plate.w, layout.width)),
             minWidth: Math.min(236, layout.width - 16), maxWidth: px(layout.width - 16),
-            background: swatch.white,
-            border: `1px solid ${BORDER}`,
-            padding: 6, zIndex: 1200,
+            background: 'var(--sem-page-bg)', // the site's paper, running on past the box (styles/paperPop.css; row 1024)
+            padding: 7, zIndex: 1200,
           }}
         >
           {PREVIEW_PERSONA_LABEL && (
@@ -490,8 +491,8 @@ export default function AccountMenu({
           <MenuRow
             icon={<CreditCard size={15} />}
             label="Plan & credits"
-            ariaLabel={`Plan & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
-            trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
+            ariaLabel={creditBalance == null ? undefined : `Plan & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
+            trailing={creditBalance == null ? undefined : <span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />
           {showUpgrade && (

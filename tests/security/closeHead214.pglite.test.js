@@ -23,6 +23,7 @@ import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { replaceOustedNpcs } from '../../src/domain/worldPulse/successorNpc.js';
 import { projectShareVeil, writeShareVeil, applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
 import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+import { sharesOfPrinted } from '../../src/domain/display/wholeShares.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
@@ -153,7 +154,24 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   // RE-AIMED (10), by the chair's word of 00:22 UTC on 2026-12-22: the last definer is 233, which re-states 217's body with exactly
   // these lines added and none of 217's lost; 217 beside 214, below, as it stood
   const LAST = files.find((f) => f.startsWith('233_'));
-  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(LAST);
+  // RE-AIMED, by the second chair's word of 2026-12-22: the last definer is 243, which re-states 233's body with exactly these lines
+  // in the place of 233's; 233 beside 217, below, as it stood
+  const NEWEST = files.find((f) => f.startsWith('243_'));
+  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(NEWEST);
+  const [of233, of243] = [sanitizerOf(LAST), sanitizerOf(NEWEST)];
+  expect(of243.filter((l) => !of233.includes(l)).map((l) => l.trim())).toEqual([
+    "gathered jsonb[]; -- 243: a list's kept parts, laid down once",
+    '-- 243: a value that holds nothing is itself (the last line of this function), and is not asked for',
+    "sanitized := case when jsonb_typeof(child) in ('object', 'array') then public._gallery_sanitize_public_json(child, path || key) else child end;",
+    "gathered := '{}';",
+    "sanitized := case when jsonb_typeof(child) in ('object', 'array') then public._gallery_sanitize_public_json(child, path) else child end; -- 243",
+    'gathered := gathered || sanitized;',
+    'return to_jsonb(gathered);',
+  ]);
+  const taken = ['      sanitized := public._gallery_sanitize_public_json(child, path || key);', "    out := '[]'::jsonb;", '      sanitized := public._gallery_sanitize_public_json(child, path);', '        out := out || jsonb_build_array(sanitized);'];
+  expect(of233.filter((l) => !of243.includes(l)), "233's four lines").toEqual(taken);
+  expect(of243.filter((l) => of233.includes(l)), "every other line of 233's, in its place (its list's last `return out;` with the four)")
+    .toEqual(of233.filter((l, i) => !taken.includes(l) && i !== of233.lastIndexOf('    return out;')));
   const [was, is] = [sanitizerOf(RESTATER), sanitizerOf(LAST)];
   const at = is.findIndex((l, i) => l !== was[i]);
   const cut = is.length - was.length;
@@ -244,6 +262,11 @@ function pageHolds(rec, served) {
   // the server no longer serves (the page prints neither: printedFigures.js): a power's `rawPower`, an income row's `weight`
   for (const f of Array.isArray(exp?.powerStructure?.factions) ? exp.powerStructure.factions : []) if (f && typeof f === 'object') delete f.rawPower;
   for (const r of Array.isArray(exp?.economicState?.incomeSources) ? exp.economicState.incomeSources : []) if (r && typeof r === 'object') delete r.weight;
+  // RE-AIMED (250, the second chair's word of 2026-12-22): both families of shares are dealt over the rows the record carries, by the
+  // page's own rule (wholeShares.js), as the page prints them
+  for (const [rows, figure] of [[exp?.powerStructure?.factions, 'power'], [exp?.economicState?.incomeSources, 'percentage']]) {
+    sharesOfPrinted(rows, figure)?.forEach((share, i) => { rows[i][figure] = share; });
+  }
   return exp;
 }
 

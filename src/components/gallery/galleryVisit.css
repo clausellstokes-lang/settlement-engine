@@ -148,11 +148,11 @@
 
 /* (56) A SETTLEMENT THAT DOES NOT OPEN: the paper sheet on the Gallery's own painting, its height by its text; its title and the
    two presses, the same on every road. */
-.sg.gv-gone { min-height: 0; }
+.sg.gv-gone.gv-page { min-height: 0; padding-top: 0; } /* its paper begins where the page not found's does: main's own room below the header (the second pass, row 1048) */
 /* THE SITE'S PAPER (the chair's ruling of 13:05 UTC, choice 53 struck): the paper in the page tone, opaque over the sheet's box and
    dissolving through the Gallery's own generated outline (styles/wash/wash-gallery.css :: --wash-mask) across the bands round it,
    as styles/siteWash.css draws the paper on every page that stands on a painting; its height by its text. */
-.gv-gone__wash { position: relative; isolation: isolate; max-width: var(--sg-sheet-read); margin: calc(var(--wash-dt) + var(--space-6)) auto calc(var(--wash-db) + var(--space-6)); }
+.gv-gone__wash { position: relative; isolation: isolate; max-width: var(--sg-sheet-read); margin: var(--wash-dt) auto calc(var(--wash-db) + var(--space-6)); }
 .gv-gone__wash::before {
   content: ''; position: absolute; z-index: -1; pointer-events: none;
   top: calc(0px - var(--wash-dt)); bottom: calc(0px - var(--wash-db)); left: calc(0px - var(--wash-dl)); right: calc(0px - var(--wash-dr));
@@ -195,6 +195,7 @@
 }
 .sg.gv-gone .gv-gone__sheet { max-width: none; background: transparent; }
 .gv-gone__ground::after { background: color-mix(in srgb, var(--oc-page-ground, #fbf5e6) 35%, transparent); }
-.sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.75rem; line-height: 1.25; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.sg .gv-gone__title, .gv-gone__title { margin: 0 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+@media (max-width: 600px) { .sg .gv-gone__title, .gv-gone__title { font-size: 28px; } } /* the size of every page's heading (the second pass, row 1048) */
 .sg .gv-gone__line, .gv-gone__line { margin: calc(0px - var(--space-3)) 0 var(--space-6); font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.1rem; line-height: 1.55; color: var(--oc-ink-body, #4A3B22); }
 .gv-gone__acts { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }

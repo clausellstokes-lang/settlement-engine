@@ -51,7 +51,16 @@ export const COMPENDIUM_TABS = Object.freeze([
  * @property {string} tab
  * @property {string} anchor
  * @property {string} [keywords]
+ * @property {boolean} [offered] false: the section does not print this name, so the search does not offer it (its address stands)
  */
+
+// A NAME IS OFFERED ONLY WHERE ITS SECTION HAS IT TO SHOW (MEND 2 (L)): a chosen name is typed into its section's own field, so
+// a name the section does not print opened an empty section. These keep their addresses and are not offered; what they were
+// about is found under the names the sections print (the prosperity ladder, the living systems). Held, for every name the search
+// can offer, by tests/ui/compendiumSearchOffersWhatStands.test.jsx.
+const NOT_PRINTED = new Set(['Prosperity Tiers', 'Advance Time', 'The Self-Ending War', 'The Living Pantheon']);
+/** @param {string} term @returns {{ offered?: false }} */
+const offeredWhere = (term) => (NOT_PRINTED.has(term) ? { offered: false } : {});
 
 // kebab-case slug for stable entry ids and anchor fallbacks.
 /** @param {unknown} s @returns {string} */
@@ -112,13 +121,15 @@ const THREAT_ENTRIES = [
 const ECONOMY_ENTRIES = [
   ['Prosperity Tiers', 'subsistence to wealthy derived output wealth'],
   ['Priority Sliders', 'shift institutional probability economy military religion magic criminal'],
-  ['Exports & Imports', 'surplus production gaps trade vulnerability dependency'],
+  ['Exports and imports', 'surplus production gaps trade vulnerability dependency', 'exports-imports'],
   ['Supply Chains', 'linked production sequences broken input degrades'],
   ['Coherence Check', 'viability score coherent marginal not coherent economic logical sense fragile supporting prosperity'],
-].map(([term, kw]) => ({
-  id: `econ-${slug(term)}`, term, category: 'Economy', keywords: kw,
+].map(([term, kw, address]) => ({
+  // the address stands where the name took the section's own words
+  id: `econ-${address || slug(term)}`, term, category: 'Economy', keywords: kw,
   // sheet 11, row 1295: the priorities stand on Powers, before the archetypes they shape; the entry keeps its id
   ...(term === 'Priority Sliders' ? { tab: 'power', anchor: 'class-priorities' } : { tab: 'economy', anchor: 'economy' }),
+  ...offeredWhere(term),
 }));
 
 const ARCANE_ENTRIES = [
@@ -133,11 +144,11 @@ const ARCANE_ENTRIES = [
 
 const STRESS_ENTRIES = [
   ['Famine', 'food supply failure grain exports collapse'],
-  ['Plague', 'disease population loss social trust collapsed'],
+  ['Disease Outbreak', 'plague disease population loss social trust collapsed', 'plague'],
   ['Siege', 'military encirclement imports cut defense'],
   ['Political Fracture', 'governance contested factions powers legitimacy'],
-].map(([term, kw]) => ({
-  id: `stress-${slug(term)}`, term, category: 'Stress', tab: 'stress', anchor: 'stress', keywords: kw,
+].map(([term, kw, address]) => ({
+  id: `stress-${address || slug(term)}`, term, category: 'Stress', tab: 'stress', anchor: 'stress', keywords: kw,
 }));
 
 const CROSS_SETTLEMENT_ENTRIES = [
@@ -160,7 +171,7 @@ const LIVING_ENTRIES = [
   ['The Living Pantheon', 'deity contest converts seats cult major faith rises alignment corruption'],
   ['The Chronicle', 'history pulse record scrubbable what happened self-writing'],
 ].map(([term, kw]) => ({
-  id: `living-${slug(term)}`, term, category: 'Living world', tab: 'living', anchor: 'living-world', keywords: kw,
+  id: `living-${slug(term)}`, term, category: 'Living world', tab: 'living', anchor: 'living-world', keywords: kw, ...offeredWhere(term),
 }));
 
 // ── Derived entries from the shared arrays (zero-drift) ────────────────────

@@ -6,7 +6,7 @@
  *
  * CANONIZE_LINE_SHOWN ("Gide the canonize for campaign but to"): while closed, no control whose words are the line
  * `detail.canonizeCta` is drawn (`settlement/NextActionRail.jsx :: computeItems`, the one source of the bookmark's box and of
- * its docked row). Nothing else of a town's standing changes: no handler, gate or stored value is touched.
+ * its docked row; the Library's card and, since MEND 2 (H), its Select bar). Nothing else of a town's standing changes: no handler, gate or stored value is touched.
  *
  * FULL_EDITOR_LINE_SHOWN ("Why is there an edit and full editor button? That's highly redundant"): while closed, the paid
  * editor's line "Full editor" is drawn for no one (`organic/DossierRail.jsx`, `organic/editModeVerbs.jsx`). Nothing of the

@@ -90,4 +90,16 @@ describe('operator message service-record export', () => {
     const { getMyOperatorServiceExport } = await load({ configured: true, rpc });
     await expect(getMyOperatorServiceExport()).rejects.toThrow(/could not be loaded/i);
   });
+
+  // NEW WORDS 13, row 937: a half that is missing from the answer is a failure, never "none", and each has its own line.
+  it.each([
+    [null, 'Your messages did not load, so nothing was exported. Try again.'],
+    [{ consent_changes: [] }, 'Your messages did not load, so nothing was exported. Try again.'],
+    [{ operator_messages: [] }, 'Your consent records did not load, so nothing was exported. Try again.'],
+  ])('an answer of %j says which record did not load', async (data, line) => {
+    const { getMyOperatorServiceExport } = await load({ configured: true, rpc: vi.fn().mockResolvedValue({ data, error: null }) });
+    const { exportFailureLine } = await import('../../src/lib/accountData.js');
+    const failure = await getMyOperatorServiceExport().then(() => null, (e) => e);
+    expect(exportFailureLine(failure)).toBe(line);
+  });
 });

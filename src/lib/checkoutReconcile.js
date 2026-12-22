@@ -49,6 +49,7 @@ const DEFAULT_BASE_DELAY_MS = 900;
  *        Server confirmation; may throw an Error with `.transient` set.
  * @param {() => Promise<number>} [deps.fetchCreditBalance]
  * @param {() => Promise<string>}  [deps.fetchTier]
+ * @param {() => Promise<boolean>} [deps.fetchDossierRight]  A saved settlement's PDF (single_dossier): is its right written?
  * @param {number} [deps.baselineBalance]  Credit balance captured before polling.
  * @param {(n: number) => void} [deps.onCreditBalance]  Applied on every fresh read.
  * @param {() => (void|Promise<void>)} [deps.onEntitlement]  Fired once on SUCCESS.
@@ -62,6 +63,7 @@ export async function reconcileCheckout(result, deps) {
     verifySession,
     fetchCreditBalance,
     fetchTier,
+    fetchDossierRight,
     baselineBalance = 0,
     onCreditBalance,
     onEntitlement,
@@ -90,7 +92,8 @@ export async function reconcileCheckout(result, deps) {
     // No session id to verify (shouldn't happen for a real Stripe return).
     verify = { verified: false, transient: true };
   }
-  if (verify && verify.verified === false && !verify.transient) {
+  //    So is a payment on its way ('processing': the checkout is complete and not yet paid): the polls, then PROCESSING.
+  if (verify && verify.verified === false && !verify.transient && verify.status !== 'processing') {
     return { outcome: OUTCOME.FAILED, product, sessionId };
   }
 
@@ -112,6 +115,8 @@ export async function reconcileCheckout(result, deps) {
       } else if (premium && typeof fetchTier === 'function') {
         const tier = await fetchTier();
         if (tier === 'premium') return await succeed();
+      } else if (typeof fetchDossierRight === 'function') {
+        if (await fetchDossierRight()) return await succeed();
       } else if (verify?.verified) {
         // Unknown/other product: a verified paid session is success enough.
         return await succeed();

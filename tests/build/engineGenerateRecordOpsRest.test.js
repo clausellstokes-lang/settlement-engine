@@ -45,7 +45,7 @@ const { regenerateWithLayerRemote } = await import('../../src/store/settlementRe
 const { storedConfigFor } = await import('../../src/store/editSlice.js');
 
 const REST_CAP = 32 * 1024;
-const WHOLE_CAP = 1024 * 1024;
+const WHOLE_CAP = 2 * 1024 * 1024;
 const TOGGLE_BAGS = ['_institutionToggles', '_categoryToggles', '_goodsToggles', '_servicesToggles'];
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 /** A character JSON.stringify writes as a six-byte escape (the worst per character). */
@@ -123,7 +123,7 @@ describe('every metered op holds the body outside its bags to 32 KB', () => {
     expect(made).toBe(0);
   }, 120_000);
 
-  it('the record bags keep the whole-body cap: pins, settlement and locks past 32 KB are admitted, past 1 MiB refused', async () => {
+  it('the record bags keep the whole-body cap: pins, settlement and locks past 32 KB are admitted, past 2 MiB refused', async () => {
     const pad = 'x'.repeat(300 * 1024);
     const derive = await answer({ op: 'derive', seed: 's', config: { settType: 'thorp', _institutionToggles: { pad } }, pins: { pad } });
     expect(derive.status, JSON.stringify(derive.reply).slice(0, 200)).toBe(200);

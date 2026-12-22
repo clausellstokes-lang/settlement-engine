@@ -85,7 +85,7 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
     const mesh = await screen.findByRole('navigation', { name: /^more collections$/i });
     expect(mesh.querySelector('.sg-roll-group').textContent).toBe('More collections');
     const links = mesh.querySelectorAll('ul.sg-roll > li > a[href^="/gallery/"]');
-    expect(links).toHaveLength(13); // RE-AIMED (51), the owner's word of 2026-12-16: was 14; the most-alive collection is gone
+    expect(links).toHaveLength(12); // RE-AIMED (the second pass, row 1045), was 13: at-war stands with the Realm's door; (51), the owner's word of 2026-12-16: was 14; the most-alive collection is gone
     expect([...links].map((a) => a.textContent)).toContain('Forest');
   });
 

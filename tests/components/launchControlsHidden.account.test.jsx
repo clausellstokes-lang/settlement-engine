@@ -69,8 +69,7 @@ const SUBSCRIPTION_PROPS = {
   inactiveSaves: 0,
   maxSaves: 3,
   portalBusy: false,
-  purchaseError: null,
-  purchasing: null,
+  billingError: null,
 };
 
 beforeEach(() => {
@@ -96,13 +95,12 @@ describe('the Account, with the switch off', () => {
         {...SUBSCRIPTION_PROPS}
         auth={{ tier: 'free', loading: false }}
         isElevated={false}
-        handlePurchase={vi.fn()}
         handleManageBilling={vi.fn()}
         onNavigatePricing={vi.fn()}
       />,
     );
     expect(screen.queryByRole('button', { name: /See Cartographer/i })).toBeNull();
-    expect(screen.queryByText(t('account.purchaseCreditsLabel'))).toBeNull();
+    expect(screen.queryByText(t('account.seeCreditPacks'))).toBeNull();
     for (const p of Object.values(getActivePacks())) expect(screen.queryByText(p.price), p.key).toBeNull();
     expect(document.querySelector('[data-skin="launch"]')).toBeNull();
     expect(document.querySelector('[data-launch-pill]')).toBeNull();
@@ -124,6 +122,12 @@ describe('the Account, with the switch off', () => {
     expect(screen.queryByRole('button', { name: /Save auto-reload/ })).toBeNull();
     fireEvent.click(enable);
     expect(await screen.findByRole('button', { name: /Save auto-reload/ })).toBeTruthy();
+  });
+
+  test('settings that did not load are said to have not, the switch off or on (NEW WORDS 13, row 936)', async () => {
+    mocks.fetchSettings.mockRejectedValue(new Error('down'));
+    render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
+    expect(await screen.findByText('Your auto-reload settings did not load. Reload the page.')).toBeTruthy();
   });
 
   test('row 8: the nominee "Accept: email me a code" is not drawn; the statement that a transfer waits stays', async () => {

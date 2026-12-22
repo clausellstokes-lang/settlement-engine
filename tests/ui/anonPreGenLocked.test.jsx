@@ -55,7 +55,7 @@ import { immer } from 'zustand/middleware/immer';
 
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { TIER_GATE, createAuthSlice } from '../../src/store/authSlice.js';
-import { accountHolderPhrase, ANON_SIZES, SIZE_LADDER, signInUnlocksSizes } from '../../src/config/tierFacts.js';
+import { accountHolderPhrase, ANON_SIZES, SIZE_LADDER } from '../../src/config/tierFacts.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../../src/data/sampleSettlements.js';
 import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
 import { refusalCopy } from '../../src/components/primitives/RefusalNotice.jsx';
@@ -98,38 +98,29 @@ describe('THE GATE — one range, one capability flag', () => {
     expect(TIER_GATE.free.preGenOptions).not.toBe(TIER_GATE.free.customContent);
   });
 
-  test('the FLOOR and the CEILING are different refusals, and say opposite things', () => {
-    // ⛔ ONE BOOLEAN OVER A RANGE COULD ONLY RAISE ONE SENTENCE, AND IT WAS THE WRONG
-    // ONE HERE (§934.34). A thorpe is refused from BELOW; the ceiling's copy reads
-    // "A Thorpe is past what this account forges; it reaches up to a Town".
-    const floor = refusalCopy(REFUSAL_REASONS.TIER_TOO_SMALL, { size: 'Thorpe', min: 'Hamlet' });
+  test('the FLOOR and the CEILING are different refusals, and one sentence is true of both', () => {
+    // RE-AIMED (the second pass, row 1034): each letter for letter; it names no floor and no ceiling, so neither can be
+    // said of the other (§934.34).
+    const floor = refusalCopy(REFUSAL_REASONS.TIER_TOO_SMALL, { size: 'thorpe' });
     expect(floor, 'the floor reason renders nothing').not.toBeNull();
-    expect(floor.body).toContain('A Thorpe takes an account');
-    expect(floor.body).toContain('starts at a Hamlet');
-    expect(floor.body).toMatch(/sign in with a free account/i); // STRICT J 1, row 70 (T-49 4 (c))
-    // floor.body is proven on the three lines above to be the real, filled sentence, so
-    // anchored: what it does NOT say is a real absence rather than an empty string.
-    expect(floor.body, 'the floor still wears the ceiling\'s words').not.toContain('past what this account forges');
-
-    const ceiling = refusalCopy(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
-    expect(ceiling.body).toContain('past what this account forges');
-    // anchored: ceiling.body is proven on the line above to carry the ceiling sentence.
-    expect(ceiling.body, 'the ceiling borrowed the floor\'s words').not.toContain('takes an account');
-    expect(ceiling.rubric).not.toBe(floor.rubric);
+    expect(floor).toEqual({ rubric: 'Size needs an account', body: 'A thorpe needs an account. Without one you can forge a town. Sign in with a free account to forge any size.' });
+    const ceiling = refusalCopy(REFUSAL_REASONS.TIER, { size: 'city' });
+    expect(ceiling).toEqual({ rubric: 'Size needs an account', body: 'A city needs an account. Without one you can forge a town. Sign in with a free account to forge any size.' });
+    expect(REFUSAL_REASONS.TIER).not.toBe(REFUSAL_REASONS.TIER_TOO_SMALL);
   });
 
   test('the refusal that explains it resolves to real words', () => {
     const copy = refusalCopy(REFUSAL_REASONS.PRE_GEN_LOCKED);
     expect(copy, 'the reason renders nothing — the notice would be blank').not.toBeNull();
-    expect(copy.body).toContain('every dial rolled');
-    // The sizes come from the shared derivation, so the two halves of the offer agree.
-    expect(copy.body).toContain(signInUnlocksSizes());
-    expect(copy.body).toContain('thorpe, hamlet, village, city, and metropolis');
+    // RE-AIMED (the second pass, row 1033): the sentence letter for letter; "any size" says the five sizes the short way.
+    expect(copy.rubric).toBe('These options need an account');
+    expect(copy.body).toBe('Without one, every settlement is a town left to chance. To name it, shape it and choose any size, sign in with a free account.');
+    expect(SIZE_LADDER.every((size) => allowedFor('free', size)), '"any size" is true of a free account').toBe(true);
     // …and it no longer offers an anonymous visitor a size choice they do not have.
-    // anchored: copy.body is proven above to carry "every dial rolled" and the derived sizes.
+    // anchored: copy.body is proven above, letter for letter.
     expect(copy.body, 'the locked notice still says the visitor chooses the size').not.toMatch(/choose the size/i);
     expect(copy.body).toMatch(/\btown\b/i);
-    // anchored: copy.body was just proven to carry the derived sizes, so an unreplaced {sizes} would be a real leak in a real body.
+    // anchored: copy.body is proven above, letter for letter.
     expect(copy.body, 'the sentence still carries an uninterpolated placeholder').not.toContain('{sizes}');
   });
 });
@@ -391,9 +382,8 @@ describe('THE LANE — what an anonymous forge actually generates', () => {
     // ⛔ AND IT NAMES WHOSE FORGE IT IS TALKING ABOUT (REVIEW-P F13, 2026-09-20). The phrase
     // is DERIVED from the same single home the gate reads (config/tierFacts.js).
     expect(store.state.lastRefusal.vars.holder).toBe(accountHolderPhrase('anon'));
-    expect(said).toContain(`A City is past what ${accountHolderPhrase('anon')} forges`);
-    expect(said).toContain('it reaches up to a Town');
-    // anchored: the two lines above prove `said` is the resolved ceiling sentence, so the absence below is real.
+    expect(said).toBe('A city needs an account. Without one you can forge a town. Sign in with a free account to forge any size.');
+    // anchored: the line above proves `said` is the resolved ceiling sentence, so the absence below is real.
     expect(said).not.toContain(accountHolderPhrase('free'));
   });
 

@@ -321,10 +321,11 @@ export function needNotBroughtInOf(record) {
  * ore"). A wide word of the good ("Metal ore") asks nothing of a need: the smith's metal is had where iron comes in, though
  * copper does not.
  * @param {unknown} record @param {unknown} good
+ * @param {string[]} [list] the record's need list where the caller holds it, else it is worked out here
  * @returns {boolean}
  */
-export function goodNeededNotBroughtIn(record, good) {
-  return goodsNeededNotBroughtIn(record, good).length > 0;
+export function goodNeededNotBroughtIn(record, good, list) {
+  return goodsNeededNotBroughtIn(record, good, list).length > 0;
 }
 
 /**
@@ -332,10 +333,11 @@ export function goodNeededNotBroughtIn(record, good) {
  * in the list's order and words, so a line that says what a house lacks names what the page prints under "Needed, and not
  * brought in", never the dependency's whole compound ("stone + iron + grain" where only the iron is wanting). [] where none.
  * @param {unknown} record @param {unknown} good
+ * @param {string[]} [list] the record's need list where the caller holds it, else it is worked out here
  * @returns {string[]}
  */
-export function goodsNeededNotBroughtIn(record, good) {
+export function goodsNeededNotBroughtIn(record, good, list) {
   const g = typeof good === 'string' ? good.trim() : '';
   if (!g) return [];
-  return needListOf(record).filter((need) => fold(need) === fold(g) || meets(need, g));
+  return (list ?? needListOf(record)).filter((need) => fold(need) === fold(g) || meets(need, g));
 }

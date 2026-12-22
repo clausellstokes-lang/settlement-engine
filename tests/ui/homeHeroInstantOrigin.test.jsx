@@ -115,7 +115,7 @@ describe('HomeHero — instant generation preserves the (null) instant origin', 
     const button = screen.getByRole('button', { name: /forge a /i });
     fireEvent.click(button);
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/The settlement could not be forged\. Try again\./);
+    expect((await screen.findByRole('alert')).textContent).toBe('Not forgedTry again.');
     expect(button.disabled).toBe(false);
     expect(Funnel.anonGenerationCompleted).not.toHaveBeenCalled();
     consoleError.mockRestore();

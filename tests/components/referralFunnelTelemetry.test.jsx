@@ -323,7 +323,7 @@ describe('WEB-3 — the referral loop emit wiring', () => {
       .filter((f) => /^\d+_.*\.sql$/.test(f))
       .filter((f) => /(insert\s+into|update)\s+public\.referrals\b/i.test(readFileSync(join(migDir, f), 'utf8')))
       .sort();
-    expect(writers).toEqual(['107_referral_redeem.sql']);
+    expect(writers).toEqual(['107_referral_redeem.sql', '244_limits.sql']);
     // The client library reads the table and never writes it.
     const lib = read('src/lib/referralRedeem.js');
     const tableCalls = [...lib.matchAll(/\.from\('referrals'\)\.(\w+)\(/g)].map((m) => m[1]);

@@ -44,7 +44,7 @@ async function renderPage() {
 }
 
 function fields() {
-  return screen.getAllByPlaceholderText(/password/i); // [0] new, [1] confirm
+  return [screen.getByLabelText('New password', { selector: 'input' }), screen.getByLabelText('Confirm new password', { selector: 'input' })];
 }
 
 describe('SetNewPasswordPage', () => {
@@ -54,15 +54,15 @@ describe('SetNewPasswordPage', () => {
     fireEvent.change(pw, { target: { value: 'abc' } });
     fireEvent.change(confirm, { target: { value: 'abc' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
-    expect(screen.getByText(/at least six characters/i)).toBeTruthy();
+    expect(screen.getByText('Your password must be at least eight characters.')).toBeTruthy();
     expect(authUpdatePassword).not.toHaveBeenCalled();
   });
 
   it('rejects a mismatch between the two fields', async () => {
     await renderPage();
     const [pw, confirm] = fields();
-    fireEvent.change(pw, { target: { value: 'hunter2' } });
-    fireEvent.change(confirm, { target: { value: 'hunter3' } });
+    fireEvent.change(pw, { target: { value: 'hunter22' } });
+    fireEvent.change(confirm, { target: { value: 'hunter33' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
     expect(screen.getByText(/do not match/i)).toBeTruthy();
     expect(authUpdatePassword).not.toHaveBeenCalled();
@@ -71,11 +71,33 @@ describe('SetNewPasswordPage', () => {
   it('updates the password and shows the success close on a valid match', async () => {
     await renderPage();
     const [pw, confirm] = fields();
-    fireEvent.change(pw, { target: { value: 'hunter2' } });
-    fireEvent.change(confirm, { target: { value: 'hunter2' } });
+    fireEvent.change(pw, { target: { value: 'hunter22' } });
+    fireEvent.change(confirm, { target: { value: 'hunter22' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
-    expect(authUpdatePassword).toHaveBeenCalledWith('hunter2');
+    expect(authUpdatePassword).toHaveBeenCalledWith('hunter22');
     expect(await screen.findByText(/^password set\.$/i)).toBeTruthy();
+  });
+
+  // NEW WORDS 13, rows 891, 893, 896, 898.
+  it('each field keeps its name above it, and the length is said before anything is typed', async () => {
+    await renderPage();
+    for (const field of fields()) expect(field.getAttribute('placeholder')).toBeNull(); // anchored: each found by its name
+    expect(fields()[0].getAttribute('aria-describedby')).toBe(screen.getByText('At least eight characters.').id);
+  });
+
+  it.each([
+    ['the password the account already has', { code: 'same_password', message: 'New password should be different from the old password.' },
+      'That is already your password. Choose another.'],
+    ['any other refusal', { message: 'session expired' },
+      'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.'],
+  ])('%s has its own line, and the service is never quoted', async (_what, extra, line) => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    authUpdatePassword.mockRejectedValueOnce(Object.assign(new Error(extra.message), extra));
+    await renderPage();
+    for (const field of fields()) fireEvent.change(field, { target: { value: 'hunter22' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /^set password$/i })); });
+    expect(screen.getByRole('alert').textContent).toBe(line);
+    log.mockRestore();
   });
 });
 
@@ -145,7 +167,7 @@ describe('SetNewPasswordPage — configured authorization gating', () => {
     // No recovery signal: settle to no-session, never the form.
     await act(async () => { await new Promise(r => setTimeout(r, 1300)); });
     expect(screen.queryByRole('button', { name: /^set password$/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /send a reset link/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Reset password' })).toBeTruthy();
   });
 
   it('does NOT authorize on a FORGED type=recovery URL marker with no event', async () => {
@@ -154,7 +176,7 @@ describe('SetNewPasswordPage — configured authorization gating', () => {
     await renderConfigured({ url: '#access_token=abc&type=recovery' });
     await act(async () => { await new Promise(r => setTimeout(r, 1300)); });
     expect(screen.queryByRole('button', { name: /^set password$/i })).toBeNull();
-    expect(screen.getByRole('button', { name: /send a reset link/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Reset password' })).toBeTruthy();
   });
 
   it('authorizes on the live PASSWORD_RECOVERY event', async () => {
@@ -174,6 +196,6 @@ describe('SetNewPasswordPage — configured authorization gating', () => {
     expect(await screen.findByRole('button', { name: /^set password$/i })).toBeTruthy();
     await act(async () => { await new Promise(r => setTimeout(r, 1300)); });
     expect(screen.getByRole('button', { name: /^set password$/i })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /send a reset link/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reset password' })).toBeNull();
   });
 });

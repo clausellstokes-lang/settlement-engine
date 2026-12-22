@@ -47,7 +47,7 @@ describe("the open reload's line carries its state in its ink", () => {
   test('requires_action: the line is in the danger ink', async () => {
     mocks.fetchStatus.mockResolvedValue({ thisMonthSpentCents: 459, openAttempt: { state: 'requires_action', creditsDelta: 23, amountCents: 459 } });
     render(<AccountAutoReloadPanel auth={{ user: { id: 'u1' } }} />);
-    const line = await lineOf(/needs your card confirmed/i);
+    const line = await lineOf(/did not go through, and nothing was charged/);
     expect(getComputedStyle(line).color, 'the danger ink').toBe(DANGER);
     expect(line.style.borderLeft || '', 'no side bar').toBe('');
   });

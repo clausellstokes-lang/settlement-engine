@@ -9,12 +9,15 @@
  *
  * FLAT MATERIALS (organic-craft / kill-list): rule-framed rows, no rounded
  * corners, no drop shadows, no rgba washes, no tinted callouts — ink tones from
- * the ramp, refund/dispute status shown plainly in danger ink.
+ * the ramp, a refund's or a dispute's word in the date's quiet ink.
  */
 import { useCallback, useEffect, useState } from 'react';
 import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import { INK, BODY, MUTED, SECOND, BORDER, SP, FS, swatch } from '../theme.js';
+
+// The word beside an item that was paid back or is in dispute, in the date's quiet ink (NEW WORDS 13, row 1009).
+const STATUS_WORDS = { refunded: 'Refunded', disputed: 'In dispute', reversed: 'Reversed' };
 
 const COL_DATE = '0 0 92px';
 const COL_AMOUNT = '0 0 84px';
@@ -30,7 +33,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
 
   useEffect(() => {
     // Signed-out renders null anyway (below); don't fetch. fetchPurchaseHistory
-    // itself fails closed to empty when the backend isn't configured, so all
+    // itself answers with an empty page when the backend isn't configured, so all
     // setState happens inside the async callback (never synchronously in the
     // effect body).
     if (!signedIn) return undefined;
@@ -53,6 +56,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
   const showEarlier = useCallback(async () => {
     if (!nextBefore || loadingMore) return;
     setLoadingMore(true);
+    setFailed(false);
     try {
       const { fetchPurchaseHistory } = await import('../../lib/purchaseHistory.js');
       const res = await fetchPurchaseHistory({ before: nextBefore });
@@ -70,7 +74,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
   if (!signedIn) return null;
 
   return (
-    <Section title="Past purchases">
+    <Section part title="Past purchases">
       {rows === null ? (
         <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], padding: `${SP.sm}px 0` }}>Loading your purchases…</div>
       ) : rows.length === 0 ? (
@@ -85,7 +89,6 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
               display: 'flex', gap: SP.md, padding: `${SP.xs}px 0`,
               borderBottom: `1px solid ${BORDER}`,
               fontSize: FS['14'], fontWeight: 700, color: MUTED,
-              textTransform: 'uppercase', letterSpacing: '0.06em',
             }}
           >
             <span role="columnheader" style={{ flex: COL_DATE }}>Date</span>
@@ -109,11 +112,8 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
                 <span role="cell" style={{ flex: 1, minWidth: 0 }}>
                   {r.label}
                   {r.status !== 'paid' && (
-                    <span style={{
-                      marginLeft: SP.xs, fontSize: FS['14'], fontWeight: 700,
-                      textTransform: 'uppercase', letterSpacing: '0.04em', color: swatch.danger,
-                    }}>
-                      {r.status}
+                    <span style={{ marginLeft: SP.sm, fontSize: FS['14'], color: BODY }}>
+                      {STATUS_WORDS[r.status] || r.status}
                     </span>
                   )}
                 </span>
@@ -149,6 +149,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
               <Button variant="secondary" size="sm" onClick={showEarlier} disabled={loadingMore}>
                 {loadingMore ? 'Loading earlier purchases…' : 'Show earlier purchases'}
               </Button>
+              {failed && <div role="alert" style={{ marginTop: SP.sm, fontSize: FS['14'], color: swatch.danger }}>Your purchases did not load. Reload the page.</div>}
             </div>
           )}
         </div>

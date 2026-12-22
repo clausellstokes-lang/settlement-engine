@@ -139,6 +139,91 @@ scopedEnv.test('a request with NO authorization header is rejected 401 before an
   assertEquals(stub.rpc.length, 0);
 });
 
+// A STANDING SESSION AND A STANDING ACCOUNT (161, 057).
+// Asked of every caller who holds a staff role, above the reading of the body:
+// the shared session gate, then the three flags of the caller's own profile.
+
+const STANDING_SESSION = '11111111-1111-4111-8111-111111111111';
+const OTHER_SESSION = '22222222-2222-4222-8222-222222222222';
+
+/** Admin stub that answers only the columns a read names, so a flag the function
+ *  does not ask for is a flag it does not see. */
+function makeStandingAdminClient(options: {
+  flags?: Record<string, string>;
+  currentSession?: string | null;
+} = {}) {
+  const rpc: string[] = [];
+  const row: Record<string, unknown> = {
+    role: 'admin', email: 'caller@x.com',
+    banned_at: null, disabled_at: null, deleted_at: null, ...options.flags,
+  };
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: (table: string) => ({
+      select: (columns: string) => ({
+        eq: () => ({
+          single: () => Promise.resolve({
+            data: Object.fromEntries(columns.split(',').map((c) => c.trim()).map((c) => [c, row[c]])),
+            error: null,
+          }),
+          maybeSingle: () => Promise.resolve({
+            data: table === 'current_account_session' && options.currentSession
+              ? { session_id: options.currentSession }
+              : null,
+            error: null,
+          }),
+        }),
+      }),
+      upsert: () => Promise.resolve({ error: null }),
+    }),
+    rpc: (fn: string) => { rpc.push(fn); return Promise.resolve({ data: [], error: null }); },
+  };
+  return { rpc, adminClient: () => client };
+}
+
+/** A bearer whose token names its session, as every signed-in token does. */
+function bearerOfSession(sessionId: string): string {
+  const b64 = btoa(JSON.stringify({ session_id: sessionId }))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return `Bearer header.${b64}.sig`;
+}
+
+for (const flag of ['banned_at', 'disabled_at', 'deleted_at']) {
+  scopedEnv.test(`the caller's own account must stand: ${flag} is refused 403 before the body is read`, async () => {
+    const stub = makeStandingAdminClient({ flags: { [flag]: '2026-12-01T00:00:00Z' } });
+    const request = req({ action: 'get_analytics_summary' }, { Authorization: 'Bearer jwt' });
+    const res = await handleAdminActions(request, {
+      userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient,
+    });
+    assertEquals(res.status, 403);
+    assertEquals(await res.json(), { error: 'Account is not active' });
+    assertEquals(request.bodyUsed, false);
+    assertEquals(stub.rpc, []);
+  });
+}
+
+scopedEnv.test("the caller's session must be the account's current one: any other is refused 401 before the body is read", async () => {
+  const stub = makeStandingAdminClient({ currentSession: STANDING_SESSION });
+  const request = req({ action: 'get_analytics_summary' }, { Authorization: bearerOfSession(OTHER_SESSION) });
+  const res = await handleAdminActions(request, {
+    userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient,
+  });
+  assertEquals(res.status, 401);
+  assertEquals(await res.json(), { error: 'session_superseded' });
+  assertEquals(request.bodyUsed, false);
+  assertEquals(stub.rpc, []);
+});
+
+scopedEnv.test("a standing account on its current session is answered", async () => {
+  const stub = makeStandingAdminClient({ currentSession: STANDING_SESSION });
+  const res = await handleAdminActions(
+    req({ action: 'get_analytics_summary' }, { Authorization: bearerOfSession(STANDING_SESSION) }),
+    { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
+  );
+  assertEquals(res.status, 200);
+  assertEquals(stub.rpc, ['report_summary']);
+});
+
 scopedEnv.test('a valid admin update_user_credits routes to service_set_credits with the verified actor', async () => {
   const stub = makeAdminClient('admin');
   const res = await handleAdminActions(
@@ -206,6 +291,145 @@ scopedEnv.test('a SUPPORT-role caller CANNOT update_user_metadata (highest-only 
   assertEquals(res.status, 403);
   assertEquals(stub.rpc.length, 0); // no service_update_profile_metadata dispatched
 });
+
+// THE ANSWER TO A CHANGE OF NAME OR OF PLAN. The database answers with the whole row, before and
+// after; the function answers with the changed fields alone, as the database left them.
+
+/** Admin stub whose change answers with whole rows, as the database does; the mirror can fail. */
+function makeProfileChangeAdminClient(changed: Record<string, unknown>, mirrorFails = false) {
+  const before = {
+    id: 'target1', role: 'user', tier: 'free', is_founder: false, display_name: 'Old Name', credits: 5,
+    email: 'target@example.com', account_number: 'SF-0000001', stripe_customer_id: 'cus_target', stripe_subscription_id: 'sub_target',
+  };
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: () => ({
+      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { role: 'admin', email: 'caller@x.com' }, error: null }) }) }),
+    }),
+    auth: { admin: { updateUserById: () => Promise.resolve({ error: mirrorFails ? { message: 'the mirror failed' } : null }) } },
+    rpc: (fn: string) => Promise.resolve({
+      data: fn === 'service_update_profile_metadata' ? { before, after: { ...before, ...changed } } : null,
+      error: null,
+    }),
+  };
+  return () => client;
+}
+
+for (const [what, metadata, changed] of [
+  ['a name', { display_name: '  New Name  ' }, { display_name: 'New Name' }],
+  ['a name taken away', { display_name: '' }, { display_name: null }],
+  ['a plan and a seat', { tier: 'premium', is_founder: true }, { tier: 'premium', is_founder: true }],
+  ['a role', { role: 'developer' }, { role: 'developer' }],
+  ['a plan, as the database left it', { tier: 'premium' }, { tier: 'free' }],
+] as Array<[string, Record<string, unknown>, Record<string, unknown>]>) {
+  scopedEnv.test(`a change answers with what was changed and nothing else: ${what}`, async () => {
+    for (const mirrorFails of [false, true]) {
+      const res = await handleAdminActions(
+        req({ action: 'update_user_metadata', userId: 'target1', metadata, ...confirmFor('target1') }, twoKeyHeaders()),
+        {
+          userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }),
+          adminClient: makeProfileChangeAdminClient(changed, mirrorFails),
+        },
+      );
+      assertEquals(res.status, 200);
+      assertEquals(await res.json(), {
+        success: true,
+        profile: changed,
+        ...(mirrorFails ? { warning: 'Profile updated, but auth metadata mirror failed' } : {}),
+      });
+    }
+  });
+}
+
+// WHO MAY SET A ROLE, AND WHICH. An admin or a developer, with both keys, may set any of the four
+// roles an account can hold (050). Nobody else may set any, and no other word is a role.
+
+const ROLES_AN_ACCOUNT_CAN_HOLD = ['user', 'support', 'developer', 'admin'];
+
+/** One caller asks for one role: the status answered, and every call the database was sent. */
+async function setRole(callerRole: string, role: unknown, bothKeys = true) {
+  const stub = makeAdminClient(callerRole);
+  const res = await handleAdminActions(
+    req(
+      { action: 'update_user_metadata', userId: 'target1', metadata: { role }, ...(bothKeys ? confirmFor('target1') : {}) },
+      bothKeys ? twoKeyHeaders() : { Authorization: 'Bearer jwt' },
+    ),
+    { userClient: makeUserClient({ id: 'caller1', email: 'caller@x.com' }), adminClient: stub.adminClient },
+  );
+  return { status: res.status, rpc: stub.rpc };
+}
+
+for (const callerRole of ['admin', 'developer']) {
+  scopedEnv.test(`an account's role is set by the highest roles with both keys: ${callerRole} sets each of the four`, async () => {
+    for (const role of ROLES_AN_ACCOUNT_CAN_HOLD) {
+      const { status, rpc } = await setRole(callerRole, role);
+      assertEquals([role, status], [role, 200]);
+      assertEquals(rpc.filter((c) => c.fn !== 'write_audit'), [{
+        fn: 'service_update_profile_metadata',
+        args: { actor_user: 'caller1', target_user: 'target1', profile_patch: { role }, reason: null },
+      }]);
+    }
+  });
+}
+
+scopedEnv.test('nobody else sets any role, both keys or not, and the highest roles set none without them', async () => {
+  for (const role of ROLES_AN_ACCOUNT_CAN_HOLD) {
+    for (const callerRole of ['support', 'user', '']) {
+      for (const bothKeys of [true, false]) {
+        assertEquals([callerRole, role, bothKeys, await setRole(callerRole, role, bothKeys)], [callerRole, role, bothKeys, { status: 403, rpc: [] }]);
+      }
+    }
+    for (const callerRole of ['admin', 'developer']) {
+      assertEquals([callerRole, role, await setRole(callerRole, role, false)], [callerRole, role, { status: 403, rpc: [] }]);
+    }
+  }
+});
+
+scopedEnv.test('no other word is a role: it is refused 400 and the database is not asked', async () => {
+  for (const word of ['owner', 'Support', ' support', 'supporter', '', null, { role: 'support' }]) {
+    assertEquals([word, await setRole('admin', word)], [word, { status: 400, rpc: [] }]);
+  }
+});
+
+// THE SIX READS OF THE STAFF'S PAGES. Each is asked as the signed-in staff member: it goes
+// out through the caller's own client, made from the caller's own header, and its answer is
+// the one that client got. The service client is asked for none of them.
+const READS_UNDER_OWN_SIGN_IN = [
+  { body: { action: 'get_user_summary', userId: 'target1' }, fn: 'admin_user_summary', args: { target_user: 'target1' }, answers: 'summary' },
+  { body: { action: 'get_user_full', userId: 'target1', reason: 'a support case' }, fn: 'admin_user_full', args: { target_user: 'target1', p_reason: 'a support case' }, answers: 'user' },
+  { body: { action: 'list_support_messages', metadata: { status: 'new' } }, fn: 'admin_support_messages', args: { p_status: 'new', p_limit: 100 }, answers: 'messages' },
+  { body: { action: 'list_warnings', userId: 'target1' }, fn: 'admin_list_warnings', args: { p_target: 'target1' }, answers: 'warnings' },
+  { body: { action: 'list_internal_notes', userId: 'target1' }, fn: 'admin_list_internal_notes', args: { p_target: 'target1' }, answers: 'notes' },
+  { body: { action: 'list_ticket_pool', status: 'assigned' }, fn: 'list_ticket_pool', args: { p_status: 'assigned', p_limit: 100 }, answers: 'tickets' },
+];
+
+for (const read of READS_UNDER_OWN_SIGN_IN) {
+  scopedEnv.test(`${read.body.action} is read under the staff member's own sign-in`, async () => {
+    const stub = makeAdminClient('admin');
+    const madeFrom: string[] = [];
+    const own: Array<{ fn: string; args: unknown }> = [];
+    // deno-lint-ignore no-explicit-any
+    const userClient = (authHeader: string): any => {
+      madeFrom.push(authHeader);
+      return {
+        ...makeUserClient({ id: 'admin1', email: 'admin@x.com' })(authHeader),
+        rpc: (fn: string, args: unknown) => {
+          own.push({ fn, args });
+          return Promise.resolve({ data: [{ answered: 'to the caller' }], error: null });
+        },
+      };
+    };
+    const res = await handleAdminActions(
+      req(read.body, { Authorization: 'Bearer jwt' }),
+      { userClient, adminClient: stub.adminClient },
+    );
+    assertEquals(res.status, 200);
+    assertEquals((await res.json())[read.answers], [{ answered: 'to the caller' }]);
+    assertEquals(own, [{ fn: read.fn, args: read.args }]);
+    assertEquals(madeFrom, ['Bearer jwt']);
+    assertEquals(stub.rpc, []);
+  });
+}
 
 // ── Operational obligation health (migration 182) ───────────────────────────
 
@@ -360,8 +584,8 @@ const REDEEM_CODE_SHAPE = /^SFC-[0-9A-HJKMNP-TV-Z]{12}$/;
 scopedEnv.test('an admin mints a credits code: high-entropy SFC code, server-shaped row, code never audited', async () => {
   const stub = makeMintAdminClient('admin');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 5 },
-      { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 5, confirm: { typedMintPhrase: 'MINT A CODE' } },
+      twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 200);
@@ -389,8 +613,8 @@ scopedEnv.test('an admin mints a credits code: high-entropy SFC code, server-sha
 scopedEnv.test('a free_month mint defaults applies_to to subscription and requires the operator coupon id', async () => {
   const stub = makeMintAdminClient('developer');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'free_month', stripe_coupon_id: 'referral_free_month', max_uses: 1 },
-      { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'free_month', stripe_coupon_id: 'referral_free_month', max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } },
+      twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'dev1', email: 'dev@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 200);
@@ -405,7 +629,7 @@ scopedEnv.test('a free_month mint defaults applies_to to subscription and requir
 scopedEnv.test('a free_month mint WITHOUT a stripe_coupon_id is rejected 400 before any insert', async () => {
   const stub = makeMintAdminClient('admin');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'free_month', max_uses: 1 }, { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'free_month', max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } }, twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 400);
@@ -415,7 +639,7 @@ scopedEnv.test('a free_month mint WITHOUT a stripe_coupon_id is rejected 400 bef
 scopedEnv.test('a credits mint without a positive credit_amount is rejected 400 before any insert', async () => {
   const stub = makeMintAdminClient('admin');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 0, max_uses: 1 }, { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 0, max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } }, twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 400);
@@ -425,13 +649,60 @@ scopedEnv.test('a credits mint without a positive credit_amount is rejected 400 
 scopedEnv.test('a SUPPORT-role caller CANNOT mint redeem codes (highest-only edge gate)', async () => {
   const stub = makeMintAdminClient('support');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 1 },
-      { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } },
+      twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'support1', email: 'support@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 403);
   assertEquals(stub.inserts.length, 0);
   assertEquals(stub.rpc.length, 0);   // no audit, no RPC — rejected at the gate
+});
+
+// THE SECOND KEY OF A MINT. A code names no account, so what is retyped is a phrase of its own,
+// letter for letter, beside the same fresh password every account action asks.
+
+const mintBody = (confirm?: Record<string, unknown>) => ({
+  action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 1, ...(confirm ? { confirm } : {}),
+});
+const mintAs = (stub: ReturnType<typeof makeMintAdminClient>, body: unknown, headers: Record<string, string>) =>
+  handleAdminActions(req(body, headers), {
+    userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient,
+  });
+
+scopedEnv.test('a code is minted with the second key: the phrase, typed whole, and a fresh password', async () => {
+  const stub = makeMintAdminClient('admin');
+  const res = await mintAs(stub, mintBody({ typedMintPhrase: 'MINT A CODE' }), { Authorization: bearerWithPasswordAmr(12) });
+  assertEquals(res.status, 200);
+  assertEquals(stub.inserts.length, 1);
+  assertEquals(stub.inserts[0].code, (await res.json()).code);
+  // The row in the log says that the second key was asked, and how old the password was.
+  const audits = stub.rpc.filter((c) => c.fn === 'write_audit');
+  assertEquals(audits.length, 1);
+  const { twoKey, amrAgeS } = (audits[0].args as { p_after: { twoKey?: boolean; amrAgeS?: number } }).p_after;
+  assertEquals(twoKey, true);
+  assert(typeof amrAgeS === 'number' && amrAgeS >= 12 && amrAgeS <= 20, `the password's age is logged: ${amrAgeS}`);
+});
+
+for (const [what, confirm, headers] of [
+  ['no phrase', undefined, bearerWithPasswordAmr(0)],
+  ['the phrase in another case', { typedMintPhrase: 'mint a code' }, bearerWithPasswordAmr(0)],
+  ['the phrase typed for another action', { typedBroadcastPhrase: 'MINT A CODE', typedTargetId: 'MINT A CODE' }, bearerWithPasswordAmr(0)],
+  ['the phrase and a password older than the window', { typedMintPhrase: 'MINT A CODE' }, bearerWithPasswordAmr(400)],
+  ['the phrase and a sign-in without a password', { typedMintPhrase: 'MINT A CODE' }, 'Bearer jwt'],
+] as Array<[string, Record<string, unknown> | undefined, string]>) {
+  scopedEnv.test(`no code is minted without the second key: ${what}`, async () => {
+    const stub = makeMintAdminClient('admin');
+    const res = await mintAs(stub, mintBody(confirm), { Authorization: headers });
+    assertEquals(res.status, 403);
+    assertEquals([stub.inserts, stub.rpc], [[], []]);
+  });
+}
+
+scopedEnv.test('the second key adds to the role a mint asks and does not stand in for it', async () => {
+  const stub = makeMintAdminClient('support');
+  const res = await mintAs(stub, mintBody({ typedMintPhrase: 'MINT A CODE' }), twoKeyHeaders());
+  assertEquals(res.status, 403);
+  assertEquals([stub.inserts, stub.rpc], [[], []]);
 });
 
 // ── AI pricing NIGHTLY cron status/toggle (migration 115) ────────────────────
@@ -839,7 +1110,7 @@ function makeOperatorAdminClient(options: {
         select: (columns: string) => ({
           eq: () => ({
             single: () => Promise.resolve({
-              data: columns === 'role, email'
+              data: columns === 'role, email, banned_at, disabled_at, deleted_at'
                 ? { role: options.callerRole ?? 'admin', email: 'operator@example.com' }
                 : { email: 'target@example.com' },
               error: null,
@@ -1169,6 +1440,194 @@ scopedEnv.test('broadcast list and cancellation remain highest-role RPC routes w
   assertEquals(support.calls.length, 0);
 });
 
+// THE SIGN-IN AND THE LOCKS ON AN ACCOUNT (053, 054, 057). An account can carry three locks: a
+// ban, a disable and a closing by deletion. The sign-in service keeps one, so it is opened when the
+// last of the three is gone.
+
+type Locks = { banned: boolean; disabled: boolean; closed: boolean };
+/** The two words the sign-in service is sent: a hundred years, and none. */
+const CLOSED = '876000h';
+const OPEN = 'none';
+
+/** Admin stub holding one account's locks. The staff's two verbs move them as the database does,
+ *  account_is_active answers from them, and each word sent to the sign-in service is kept in order. */
+function makeLocksAdminClient(held: Partial<Locks> = {}, read: 'answered' | 'failed' | 'empty' = 'answered') {
+  const locks: Locks = { banned: false, disabled: false, closed: false, ...held };
+  const signIn: string[] = [];
+  const rpc: string[] = [];
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: () => ({
+      select: () => ({
+        eq: (_column: string, id: string) => ({
+          single: () => Promise.resolve(id !== 'target1'
+            ? { data: { role: 'admin', email: 'caller@x.com' }, error: null }
+            : read === 'failed'
+            ? { data: null, error: { message: 'the read failed' } }
+            : { data: { email: 'target@example.com', banned_at: locks.banned ? '2026-12-01T00:00:00Z' : null }, error: null }),
+        }),
+      }),
+    }),
+    auth: {
+      admin: {
+        updateUserById: (_id: string, patch: { ban_duration: string }) => {
+          signIn.push(patch.ban_duration);
+          return Promise.resolve({ error: null });
+        },
+      },
+    },
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      rpc.push(fn);
+      if (fn === 'set_account_disabled') locks.disabled = args.p_disabled === true;
+      if (fn === 'set_account_banned_with_message') locks.banned = args.p_banned === true;
+      if (fn === 'account_is_active') {
+        return Promise.resolve({
+          data: read === 'answered' ? !locks.banned && !locks.disabled && !locks.closed : null,
+          error: read === 'failed' ? { message: 'the read failed' } : null,
+        });
+      }
+      return Promise.resolve({ data: {}, error: null });
+    },
+  };
+  return { locks, signIn, rpc, adminClient: () => client };
+}
+
+/** One press of a lock's verb on the held account: `lift` takes the lock off, else it is laid. */
+const pressLock = (
+  stub: ReturnType<typeof makeLocksAdminClient>,
+  action: string,
+  lift: boolean,
+  mailAdapter?: () => MailAdapter,
+) =>
+  handleAdminActions(
+    req({ action, userId: 'target1', enabled: lift, ...confirmFor('target1') }, twoKeyHeaders()),
+    { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient, mailAdapter },
+  );
+
+for (const [first, last] of [
+  ['set_account_disabled', 'set_account_banned'],
+  ['set_account_banned', 'set_account_disabled'],
+]) {
+  scopedEnv.test(`a sign-in opens when no lock on the account is left: ${first} lifted, then ${last}`, async () => {
+    const stub = makeLocksAdminClient();
+    for (const action of ['set_account_banned', 'set_account_disabled']) assertEquals((await pressLock(stub, action, false)).status, 200);
+    assertEquals(stub.signIn, [CLOSED, CLOSED]);
+    assertEquals((await pressLock(stub, first, true)).status, 200);
+    assertEquals(stub.signIn.at(-1), CLOSED);
+    assertEquals((await pressLock(stub, last, true)).status, 200);
+    assertEquals(stub.signIn.at(-1), OPEN);
+  });
+}
+
+scopedEnv.test('an account closed by deletion keeps its sign-in closed whichever lock is lifted', async () => {
+  for (const action of ['set_account_disabled', 'set_account_banned']) {
+    const stub = makeLocksAdminClient({ closed: true });
+    assertEquals((await pressLock(stub, action, true)).status, 200);
+    assertEquals(stub.signIn, [CLOSED]);
+  }
+});
+
+scopedEnv.test('a lift that cannot read the locks leaves the sign-in as it is, and says so', async () => {
+  const stub = makeLocksAdminClient({ banned: true, disabled: true }, 'failed');
+  const res = await pressLock(stub, 'set_account_disabled', true);
+  assertEquals(res.status, 200);
+  assertEquals((await res.json()).sessionRevoked, false);
+  assertEquals(stub.signIn, []);
+});
+
+scopedEnv.test('only a plain yes opens a sign-in: an empty answer about the locks keeps it closed', async () => {
+  const stub = makeLocksAdminClient({ disabled: true }, 'empty');
+  assertEquals((await pressLock(stub, 'set_account_disabled', true)).status, 200);
+  assertEquals(stub.signIn, [CLOSED]);
+});
+
+// A STATE THAT STANDS IS NOT MAILED AGAIN: the owner of an account or of a ticket is written to
+// when its state changes, and pressing the state it already has writes to nobody.
+
+scopedEnv.test('a ban is mailed once: the same ban again mails nobody, and closes the sign-in again', async () => {
+  const stub = makeLocksAdminClient();
+  const mailer = recordingMailer([]);
+  const first = await (await pressLock(stub, 'set_account_banned', false, mailer.factory)).json();
+  assertEquals([first.success, first.notified, first.sessionRevoked], [true, true, true]);
+  assertEquals(mailer.messages.length, 1);
+
+  const again = await pressLock(stub, 'set_account_banned', false, mailer.factory);
+  assertEquals(again.status, 200);
+  assertEquals(await again.json(), {
+    success: true, banned: true, notified: false, emailReason: 'already_banned', sessionRevoked: true, messageId: null,
+  });
+  assertEquals(mailer.messages.length, 1);
+  assertEquals(stub.rpc.filter((fn) => fn === 'set_account_banned_with_message').length, 1);
+  assertEquals(stub.signIn, [CLOSED, CLOSED]);
+
+  // Lifted and laid again it is a new state, and its owner is written to.
+  await pressLock(stub, 'set_account_banned', true, mailer.factory);
+  assertEquals(stub.signIn.at(-1), OPEN);
+  await pressLock(stub, 'set_account_banned', false, mailer.factory);
+  assertEquals(mailer.messages.length, 2);
+  assertEquals(stub.signIn.at(-1), CLOSED);
+});
+
+scopedEnv.test('a ban goes through when the standing state cannot be read', async () => {
+  const stub = makeLocksAdminClient({}, 'failed');
+  const res = await pressLock(stub, 'set_account_banned', false);
+  assertEquals(res.status, 200);
+  assertEquals(stub.rpc, ['set_account_banned_with_message']);
+  assertEquals(stub.signIn, [CLOSED]);
+});
+
+/** Admin stub holding one ticket: a status is set as the database sets it, which answers with the one before. */
+function makeTicketAdminClient(status: string) {
+  const ticket = { status };
+  const rpc: string[] = [];
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: (table: string) => ({
+      select: () => ({
+        eq: (_column: string, id: string) => ({
+          single: () => Promise.resolve({
+            data: table === 'support_messages'
+              ? { user_id: 'owner1', ticket_number: 'SF-000042' }
+              : id === 'owner1' ? { email: 'owner@example.com' } : { role: 'support', email: 'caller@x.com' },
+            error: null,
+          }),
+        }),
+      }),
+    }),
+    rpc: (fn: string, args: { p_status: string }) => {
+      rpc.push(fn);
+      const previous = ticket.status;
+      ticket.status = args.p_status;
+      return Promise.resolve({ data: { id: 'ticket-1', status: ticket.status, previous }, error: null });
+    },
+  };
+  return { rpc, adminClient: () => client };
+}
+
+scopedEnv.test("a ticket's state is mailed once: the same state again mails nobody, whichever it is", async () => {
+  for (const status of ['assigned', 'waiting_on_user', 'resolved', 'closed', 'reopened']) {
+    const stub = makeTicketAdminClient('new');
+    const mailer = recordingMailer([]);
+    const answers: Array<{ notified: boolean; previous: string }> = [];
+    for (let press = 0; press < 2; press += 1) {
+      const res = await handleAdminActions(
+        req({ action: 'set_ticket_status', ticketId: 'ticket-1', status }, { Authorization: 'Bearer jwt' }),
+        {
+          userClient: makeUserClient({ id: 'support1', email: 'support@x.com' }),
+          adminClient: stub.adminClient,
+          mailAdapter: mailer.factory,
+        },
+      );
+      assertEquals(res.status, 200);
+      answers.push(await res.json());
+    }
+    assertEquals(answers.map((a) => [a.previous, a.notified]), [['new', true], [status, false]]);
+    assertEquals(mailer.messages.map((m) => m.to), ['owner@example.com']);
+    // The status is set each time it is pressed; only the mail is sent once.
+    assertEquals(stub.rpc, ['set_ticket_status', 'set_ticket_status']);
+  }
+});
+
 // ── T9 (2026-10-30): get_stats fails loudly and counts by count query (S1);
 // list_users matches an exact user id (S2). Each test is named for the defect
 // it pins. The stubs below model only the query chains those two arms build.
@@ -1193,7 +1652,7 @@ function makeStatsAdminClient(options: {
     from: (_table: string) => ({
       select: (columns: string, opts?: Record<string, unknown>) => {
         selects.push({ columns, options: opts ?? null });
-        if (columns === 'role, email') {
+        if (columns === 'role, email, banned_at, disabled_at, deleted_at') {
           return {
             eq: () => ({
               single: () => Promise.resolve({ data: { role: 'admin', email: 'admin@x.com' }, error: null }),
@@ -1289,7 +1748,7 @@ function makeListUsersAdminClient(callerRole = 'support') {
   // deno-lint-ignore no-explicit-any
   const client: any = {
     from: (_table: string) => ({
-      select: (columns: string) => (columns === 'role, email'
+      select: (columns: string) => (columns === 'role, email, banned_at, disabled_at, deleted_at'
         ? { eq: () => ({ single: () => Promise.resolve({ data: { role: callerRole, email: 'caller@x.com' }, error: null }) }) }
         : { order: () => ({ limit: () => listQuery }) }),
     }),

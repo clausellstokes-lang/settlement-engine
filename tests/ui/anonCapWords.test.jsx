@@ -28,7 +28,7 @@ describe('the teaser beneath the cap (w10)', () => {
 
 describe('the draft\'s refusal at the day\'s limit (w11)', () => {
   it('says the new words, its rubric unchanged', () => {
-    expect(en.refusals.dailyCap.body).toBe('Sign in with a free account to keep forging and to reach {sizes}.');
+    expect(en.refusals.dailyCap.body).toBe('Sign in with a free account to keep forging, in any size.');
     expect(en.refusals.dailyCap.rubric).toBe('Daily limit reached');
   });
 });

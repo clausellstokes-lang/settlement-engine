@@ -641,6 +641,21 @@ async function supabaseRead(id) {
 }
 
 /**
+ * THE ONE FROZEN SETTLEMENT'S OWN RECORD, FOR ITS EXPORT ALONE (MEND 2 (C)). The list and `supabaseRead` hand a frozen row
+ * over without its record, so it can be neither opened nor changed; Pricing and the Terms promise its export. This read
+ * returns that record to the export and to nothing else: no entry, no store, no diagnostics. The server's own row rule
+ * ("Users read own settlements") decides whose row it is. No row answers null; a failure throws.
+ * @param {string|number} id @returns {Promise<Record<string, any>|null>}
+ */
+async function supabaseReadForExport(id) {
+  const { data, error } = await supabase.from('settlements').select('id, name, tier, data, access_state').eq('id', id).limit(1);
+  if (error) throw error;
+  const admitted = await admitSupabaseSavedSettlementRows((Array.isArray(data) ? data : [])
+    .map((row) => ({ ...row, access_state: ACTIVE_SAVE_STATE, version_history: null, gallery_tags: null })));
+  return admitted.entries.find((entry) => String(entry?.id) === String(id))?.settlement || null;
+}
+
+/**
  * F42: metadata-only projection for painting the library grid. Selects ONLY the
  * light columns needed for cards + access/gallery state — deliberately NONE of
  * the blob columns (data, config, toggles, ai_data, campaign_state,
@@ -1280,6 +1295,8 @@ export const saves = {
   list:     isConfigured ? supabaseList     : localList,
   /** The one saved row of an id, read fresh (the list's own table, columns and entry); null where there is none. */
   read:     isConfigured ? supabaseRead     : localRead,
+  /** A frozen settlement's own record for its export alone (MEND 2 (C)); the device's own library freezes nothing. */
+  readForExport: isConfigured ? supabaseReadForExport : async (id) => (await localRead(id))?.settlement || null,
   /** F42: metadata-only library projection (no blob columns) for grid paint. */
   listMeta: isConfigured ? supabaseListMeta : localListMeta,
   save:     isConfigured ? supabaseSave     : localSaveEntry,

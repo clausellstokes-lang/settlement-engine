@@ -26,16 +26,19 @@ import { t } from '../copy/index.js';
  * @param {object} props
  * @param {string} [props.action] the gold button's words (default: the copy's "Go to Home")
  * @param {string} [props.to]     the address the button goes to (default: /home)
+ * @param {string} [props.title]  the heading, and (props.body) the one line, of another page drawn as this one (StaffOnlyPage.jsx)
+ * @param {string} [props.body]
+ * @param {string} [props.role]   'alert' where the page is a refusal
  */
-export default function NotFoundPage({ action = t('notFound.toHome'), to = '/home' }) {
+export default function NotFoundPage({ action = t('notFound.toHome'), to = '/home', title = t('notFound.title'), body = t('notFound.body'), role }) {
   return (
-    <div className="sg" data-not-found="">
+    <div className="sg" data-not-found="" role={role}>
       <div className="sg-sheet sg-sheet--reading">
         <div className="sg-head">
-          <h1>{t('notFound.title')}</h1>
+          <h1>{title}</h1>
         </div>
         <div className="sg-prose">
-          <p>{t('notFound.body')}</p>
+          <p>{body}</p>
         </div>
         <p className="sg-actions">
           {/* `primary` is the main action's gold blot (primitives/Button.jsx BLOTS); `gold` there is drawn sepia. */}

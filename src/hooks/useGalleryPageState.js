@@ -89,6 +89,7 @@ function routeOwnerToLibrary(dossier) {
 
 export function useGalleryPageState(routeSlug = null) {
   const auth = useStore(s => s.auth);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   useEnsureSavedSettlementsLoaded(auth?.user?.id);
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
@@ -458,11 +459,7 @@ export function useGalleryPageState(routeSlug = null) {
   }, []);
 
   const voteOn = useCallback(async (item) => {
-    if (!auth?.user) {
-      setActionError('Sign in to like.'); // the chair's ruling of 08:59 UTC on 2026-12-16 (STRICT D, D71): as errors.signInToVote
-      setActionNotice(null);
-      return;
-    }
+    if (!auth?.user) { setAuthModalOpen?.(true); return; } // the press opens the sign-in itself (the second pass, row 1047)
     if (!item?.id || voteBusyId) return;
     setVoteBusyId(item.id);
     setActionError(null);
@@ -478,7 +475,7 @@ export function useGalleryPageState(routeSlug = null) {
     } finally {
       setVoteBusyId(null);
     }
-  }, [auth?.user, voteBusyId]);
+  }, [auth?.user, setAuthModalOpen, voteBusyId]);
 
   // Toggle one of the six structured reactions (mirrors voteOn: guard → RPC →
   // patch the list tile AND the open dossier from the returned full state).

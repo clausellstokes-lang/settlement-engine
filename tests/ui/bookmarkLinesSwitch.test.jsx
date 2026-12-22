@@ -20,6 +20,7 @@ import { editModeActs } from '../../src/components/organic/editModeVerbs.jsx';
 import * as SWITCHES from '../../src/config/bookmarkLines.js';
 import { t } from '../../src/copy/index.js';
 import { SettlementCard } from '../../src/components/settlements/SettlementCard.jsx';
+import BulkActionBar from '../../src/components/settlements/BulkActionBar.jsx';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
 
 beforeAll(async () => {
@@ -147,5 +148,19 @@ describe('the bookmark\'s two switches', () => {
     cleanup();
     BL.canonize = true;
     expect(menu(save('draft'), vi.fn(), { canManageCampaigns: true }).filter((w) => w !== 'Canonize'), 'nothing else of the menu moves').toEqual(closed);
+  });
+
+  it('(A1), in the Library\'s Select bar (MEND 2 (H)): closed, no "Canonize"; opened, drawn after "Add to campaign", as before', () => {
+    const bulk = { selectedIds: new Set(['a', 'b']), addToCampaignBulk: vi.fn(), canonizeBulk: vi.fn(), exportBulk: vi.fn(),
+      setDeleteConfirm: vi.fn(), clear: vi.fn(), confirmDelete: vi.fn(), deleteConfirm: false, exportError: null };
+    const words = () => { render(<BulkActionBar bulk={bulk} campaigns={[{ id: 'c1', name: 'Ravens' }]} canManageCampaigns />);
+      const out = screen.getAllByRole('button').map((b) => (b.textContent || '').trim()); cleanup(); return out; };
+    const closed = words();
+    expect(closed, 'anchored: the bar\'s own acts are read').toEqual(expect.arrayContaining(['Add to campaign', 'Delete', 'Done']));
+    expect(closed).not.toContain('Canonize');
+    BL.canonize = true;
+    const opened = words();
+    expect(opened.indexOf('Canonize')).toBe(opened.indexOf('Add to campaign') + 1);
+    expect(opened.filter((w) => w !== 'Canonize'), 'nothing else moves').toEqual(closed);
   });
 });

@@ -63,6 +63,19 @@ describe('GalleryPage', () => {
     mocks.storeState.auth = { user: { id: 'user-1' } };
   });
 
+  // The second pass, row 1047: signed out, the like opens the sign-in itself, and nothing is asked of the server.
+  test('a like pressed signed out in the Gallery opens the sign-in', async () => {
+    mocks.storeState.auth = { user: null };
+    mocks.storeState.setAuthModalOpen = vi.fn();
+    mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [{ id: 's-1', slug: 'zq-ford', name: 'Zq Ford', tier: 'town', publishedAt: '2026-01-01', updatedAt: '2026-01-02', viewCount: 1, description: '', imageUrl: '', tags: [], population: 900, netVotes: 0, commentCount: 0 }], total: 1, hasMore: false });
+    render(<GalleryPage onNavigate={vi.fn()} />);
+    await screen.findByText('Zq Ford');
+    fireEvent.click(screen.getByRole('button', { name: /sign in to like|^like/i }));
+    expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledWith(true);
+    expect(mocks.galleryApi.toggleGalleryVote).not.toHaveBeenCalled();
+    expect(screen.queryByText('Sign in to like.')).toBeNull(); // anchored: the sign-in above
+  });
+
   test('renders filterable cards and opens a gallery detail page', async () => {
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({
       items: [{

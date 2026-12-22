@@ -219,6 +219,9 @@ setCrashForensics(() => buildCrashForensics(useStore.getState()));
 export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
   registerHandler(INTENTS.SAVE_SETTLEMENT, async (payload, ctx) => {
     if (!payload || !payload.settlement) return null;
+    useStore.setState({ signupSaveError: null });
+    let raiseLine = () => {};
+    const lineRaised = new Promise((resolve) => { raiseLine = () => resolve(undefined); });
     try {
       const result = await savesService.save({
         name: payload.name || 'Untitled Settlement',
@@ -244,6 +247,10 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       // claim in it which was not true.
       try { useStore.getState().setActiveSaveId?.(result); }
       catch (e) { console.warn('[authIntent.save-settlement] binding the save id failed:', e); }
+      // The campaign chosen on the Forge page (MEND 1, unit (E)): never waited on.
+      import('./joinChosenCampaign.js')
+        .then(({ joinChosenCampaign }) => joinChosenCampaign({ saveId: result, config: payload.config, store: useStore, name: payload.name, after: lineRaised }))
+        .catch(() => { /* never block the save */ });
       // F34 — this is the REAL post-signup save chokepoint. Fire the
       // first_save/third_save pricing moment + 'saved' research capture here
       // (the dead store saveSettlement action used to host them). Fire-and-forget.
@@ -271,8 +278,12 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       return result;
     } catch (e) {
       console.warn('[authIntent.save-settlement] failed:', e);
+      // Said under the Save line (row 1026): the reader signed in for this one thing.
+      useStore.setState({ signupSaveError: {
+        name: payload.settlement.name, says: /save limit reached/i.test(String(e?.message || '')) ? 'libraryFull' : 'saveFailed',
+      } });
       return null;
-    }
+    } finally { raiseLine(); }
   });
 }
 

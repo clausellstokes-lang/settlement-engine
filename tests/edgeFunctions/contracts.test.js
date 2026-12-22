@@ -42,6 +42,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { stripGuidanceFences } from '../../supabase/functions/generate-narrative/prompts.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -393,7 +394,8 @@ describe('Tier 3.3 — generate-narrative credit handling', () => {
   });
 
   it('handles insufficient-credit case with clear error', () => {
-    expect(src).toMatch(/Insufficient credits/);
+    // RE-AIMED (sheet 10, row 1191): OLD "Insufficient credits"; NEW the sheet's sentence.
+    expect(src).toMatch(/You need \$\{cost\} \$\{cost === 1 \? 'credit' : 'credits'\} for this\. You have \$\{balance\}\./);
   });
 
   it('refunds credits on failure via refund_credits RPC', () => {
@@ -425,55 +427,47 @@ describe('Tier 3.3 — generate-narrative credit handling', () => {
   });
 });
 
-describe('Tier 3.3 — generate-narrative folds daily life into the single narrative spend', () => {
+describe('Tier 3.3 — generate-narrative spends once, and a narration writes no daily life', () => {
   let src;
   beforeAll(() => { src = readFunction('generate-narrative'); });
 
   it('spends credits exactly once (single spend_credits call in the whole function)', () => {
-    // MONEY PATH: the narrative run now also produces daily life. There must be
-    // exactly ONE spend_credits call for the whole request — a second spend
-    // would double-charge the bundled run.
+    // MONEY PATH: there must be exactly ONE spend_credits call for the whole
+    // request — a second spend would double-charge the run.
     const spendCalls = src.match(/\.rpc\(\s*['"]spend_credits['"]/g) || [];
     expect(spendCalls.length).toBe(1);
   });
 
-  it('the narrative branch runs the daily-life passes (DAILY_LIFE_FIELDS) too', () => {
-    // The narrative path must iterate DAILY_LIFE_FIELDS and build daily-life
-    // prompts so daily life is generated inside the narrative run.
+  it('the narrative branch does not run the daily-life passes (DAILY_LIFE_FIELDS)', () => {
+    // The page keeps no daily life from a narration, so the narrative path neither
+    // iterates DAILY_LIFE_FIELDS nor builds their prompts. The type's own run does.
     const narrativeMarker = src.indexOf('NARRATIVE: thesis + refinement passes');
     expect(narrativeMarker).toBeGreaterThan(-1);
-    const narrativeBranch = src.slice(narrativeMarker);
-    expect(narrativeBranch).toMatch(/DAILY_LIFE_FIELDS/);
-    expect(narrativeBranch).toMatch(/buildDailyLifePrompt/);
+    const narrativeBranch = src.slice(narrativeMarker, src.indexOf('persistAiUsageEvents(supabaseAdmin', narrativeMarker));
+    expect(narrativeBranch).toMatch(/REFINEMENT_PASSES/);
+    expect(narrativeBranch).not.toMatch(/DAILY_LIFE_FIELDS/);
+    expect(narrativeBranch).not.toMatch(/buildDailyLifePrompt/);
   });
 
-  it('streams daily-life beats under a dailyLife.<beat> field path', () => {
-    // The client routes `dailyLife.<beat>` messages into aiDailyLife state.
-    expect(src).toMatch(/field:\s*`dailyLife\.\$\{beat\}`/);
+  it('streams no daily-life beat under a dailyLife.<beat> field path', () => {
+    expect(src).not.toMatch(/field:\s*`dailyLife\.\$\{beat\}`/);
   });
 
-  it('returns daily life on the narrative done payload', () => {
-    // The bundled daily life must ride home in the done event so the client
-    // can persist both halves of the run.
+  it('returns no daily life on the narrative done payload', () => {
     const doneIdx = src.lastIndexOf('done: true');
     expect(doneIdx).toBeGreaterThan(-1);
-    // The done block that closes the narrative run includes a dailyLife key.
-    const tail = src.slice(doneIdx, doneIdx + 600);
-    expect(tail).toMatch(/dailyLife/);
+    // The done block that closes the narrative run carries no dailyLife key.
+    // Read to the message's own end, whatever it comes to hold.
+    const end = src.indexOf('\n          });', doneIdx);
+    expect(end).toBeGreaterThan(doneIdx);
+    const tail = src.slice(doneIdx, end);
+    expect(tail).toMatch(/aiUsage,\s*$/);
+    expect(tail).toMatch(/free: usedFreeNarrative/);
+    expect(tail).not.toMatch(/dailyLife/);
   });
 
-  it('a daily-life beat failure does NOT refund (partial-result policy)', () => {
-    // The folded daily-life loop must not call refund() on a beat failure —
-    // it records the failed field and continues, matching the refinement
-    // passes. The beat catch handler pushes the failed beat to failedFields
-    // (and logs it) rather than refunding.
-    expect(src).toMatch(/failedFields\.push\(`dailyLife\.\$\{beat\}`\)/);
-    // And the daily-life fold must not refund inline.
-    const foldIdx = src.indexOf('Phase 3: daily-life beats');
-    expect(foldIdx).toBeGreaterThan(-1);
-    const doneIdx = src.indexOf('done: true', foldIdx);
-    const foldBlock = src.slice(foldIdx, doneIdx);
-    expect(foldBlock).not.toMatch(/await refund\(\)/);
+  it('a narration counts no daily-life beat among its failed fields', () => {
+    expect(src).not.toMatch(/failedFields\.push\(`dailyLife\.\$\{beat\}`\)/);
   });
 });
 
@@ -864,7 +858,7 @@ describe('generate-narrative DM campaign context contract', () => {
 
   it('strips the literal fence tokens from user text so it cannot break out', () => {
     expect(src).toMatch(/function stripGuidanceFences/);
-    expect(src).toMatch(/split\(GUIDANCE_FENCE_OPEN\)\.join\(''\)\.split\(GUIDANCE_FENCE_CLOSE\)\.join\(''\)/);
+    expect(stripGuidanceFences('a<<<DM_CAMPAIGN_CONTEXT>>>b<<<END_DM_CAMPAIGN_CONTEXT>>>c')).toBe('abc');
     // Applied at BOTH the request-parse site and inside guidanceBlock.
     expect(guidanceBlockBody()).toMatch(/stripGuidanceFences\(aiGuidance\)/);
     expect(src).toMatch(/confirmedAiGuidance[\s\S]{0,80}stripGuidanceFences\(aiGuidance\)/);
@@ -874,24 +868,13 @@ describe('generate-narrative DM campaign context contract', () => {
     // A single split/join pass (or any fixed number of passes) is defeatable
     // by one more nesting depth: '<<<END_DM_CAMPAIGN_' + token + 'CONTEXT>>>'
     // reconstructs a live close fence after the inner token is removed. The
-    // sanitizer must loop until the text stops changing.
-    expect(src).toMatch(/do\s*\{[\s\S]{0,200}split\(GUIDANCE_FENCE_OPEN\)[\s\S]{0,120}\}\s*while\s*\(\s*out !== prev\s*\)/);
-    // Behavioral replica of the production sanitizer against the verifier's
-    // depth-2 payload — no live token may survive.
+    // server's own sanitizer is run here (its 100,000 built strings stand in
+    // supabase/functions/generate-narrative/fenceMarks.test.ts).
     const OPEN = '<<<DM_CAMPAIGN_CONTEXT>>>';
     const CLOSE = '<<<END_DM_CAMPAIGN_CONTEXT>>>';
-    const strip = (text) => {
-      let out = String(text);
-      let prev;
-      do {
-        prev = out;
-        out = out.split(OPEN).join('').split(CLOSE).join('');
-      } while (out !== prev);
-      return out;
-    };
+    const strip = stripGuidanceFences;
     const nested = '<<<END_DM_CAMPAIGN_<<<END_DM_CAMPAIGN_<<<END_DM_CAMPAIGN_CONTEXT>>>CONTEXT>>>CONTEXT>>>';
-    expect(strip(nested)).not.toContain(CLOSE);
-    expect(strip(nested)).not.toContain(OPEN);
+    expect(strip(nested)).toBe('');
     expect(strip(`${OPEN}${OPEN}x${CLOSE}${CLOSE}`)).toBe('x');
   });
 

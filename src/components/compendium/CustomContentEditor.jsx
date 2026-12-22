@@ -217,7 +217,7 @@ function CustomContentFieldControl({
         value={value}
         onChange={next => setDraft(current => ({ ...current, satisfies: next }))}
         placeholder="Does not fold into a trade category"
-        newLabel="+ Other category…"
+        newLabel="Other category…"
         maxLength={spec?.maxLength}
         style={CONTROL_STYLE}
       />
@@ -301,7 +301,7 @@ function CustomContentFieldControl({
               ? 'Any founding image…'
               : field === 'motifAct'
                 ? 'Any observance…'
-                : 'Select…'}
+                : 'Choose…'}
         onChange={change}
       />
     );

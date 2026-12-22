@@ -163,7 +163,9 @@ function composeRoots(s) {
     const fk = `${key}::voices.roots::${fam}`;
     // THE FAMILY'S DRAW: came, or stayed (old, or born here)
     const maxYears = townYears === null ? eldest - GROWN_AT : Math.min(townYears, eldest - GROWN_AT);
-    const came = maxYears >= 1 && drawOf(`${fk}::came`) < (noble ? cameShare / 3 : cameShare);
+    // ONE BORN TO THE TITLE DID NOT ARRIVE, nor did their kin: of the old family, where the place is old enough to have one
+    const crowned = members.some((m) => bornToTheTitle(s, m.npc));
+    const came = !crowned && maxYears >= 1 && drawOf(`${fk}::came`) < (noble ? cameShare / 3 : cameShare);
     if (came) {
       const years = 1 + Math.floor(drawOf(`${fk}::years`) * maxYears);
       const weights = Object.entries(T.why).filter(([w]) => w !== 'posted' || posts);
@@ -180,8 +182,8 @@ function composeRoots(s) {
       }
       continue;
     }
-    const old = townYears !== null && townYears >= OLD_FAMILY_MIN_YEARS && eldest < townYears
-      && drawOf(`${fk}::old`) < (noble ? T.oldOfNoble : T.oldOfStayed);
+    const old = townYears === null ? crowned : townYears >= OLD_FAMILY_MIN_YEARS && eldest < townYears
+      && (crowned || drawOf(`${fk}::old`) < (noble ? T.oldOfNoble : T.oldOfStayed));
     for (const { npc, lower } of members) {
       out.set(str(npc.id), townYears !== null && lower >= townYears ? { kind: 'founding', years: townYears, why: null, how: null }
         : { kind: old ? 'old-family' : 'born-here', years: null, why: null, how: null });
@@ -236,3 +238,4 @@ export function rootsLineOf(settlement, npc) {
   return forms[Math.floor(drawOf(`${key}::voices.roots.line::${str(npc.id)}`) * forms.length)](r);
 }
 import { readNameParts } from '../../data/people/nameParts.js'; // NAME FORMS BUILD 6: familyNameOf reads a name's parts through the one reader; at the end of the file, so no cited line moves
+import { bornToTheTitle } from '../seat/rulerTitleShown.js'; // the one who wears a crown, at the end for the same reason

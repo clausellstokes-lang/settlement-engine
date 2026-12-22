@@ -46,7 +46,7 @@ describe('"From the maker": the paged read on the client', () => {
     await act(async () => { c = render(<FromTheMaker slug="zq-src" first={first} onOpen={vi.fn()} />); });
     expect(c.container.querySelectorAll('li.gx-card').length).toBe(20);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Show more' })); });
-    expect(calls.at(-1)).toEqual(['list_gallery_from_maker', { source_slug: 'zq-src', ...fromMakerCursor(first[19]) }]);
+    expect(calls.filter(([fn]) => fn === 'list_gallery_from_maker').at(-1)).toEqual(['list_gallery_from_maker', { source_slug: 'zq-src', ...fromMakerCursor(first[19]) }]);
     expect(c.container.querySelectorAll('li.gx-card').length).toBe(22);
     expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull(); // anchored: the two new cards are counted on the line above
   });

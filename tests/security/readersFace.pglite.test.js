@@ -7,7 +7,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { hiddenHolders, pairOf } from './readersFacePair.js';
+import { hiddenHolder, hiddenHolders, pairOf } from './readersFacePair.js';
 import { forged, laid, holderFor, wayAt, seatRow } from './readersFaceTowns.js';
 import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerSeat, seatBesideClosed } from '../../src/domain/seat/readerFace.js';
 import { READER_SEAT_KEYS, toPublicSafe } from '../../src/domain/display/publicSafe.js';
@@ -95,10 +95,109 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect(apart).toEqual([]);
   }, 180_000);
 
+  it('places born with another power in the seat, by every way of ruling: the same record and the same ids, word for word', async () => {
+    const born = [['real-199', 'town', { priorityMilitary: 95 }], ['real-27', 'city', { priorityMagic: 95 }], ['real-118', 'city', { priorityEconomy: 95 }], ['real-170', 'village', { priorityReligion: 95 }],
+      ['real-74', 'hamlet', { priorityReligion: 95 }], ['real-14', 'village', { priorityReligion: 95 }], ['real-43', 'town', { priorityMilitary: 95 }], ['real-255', 'town', { priorityMagic: 95 }]].map(([seed, size, dials]) => hiddenHolder(seed, size, dials));
+    const places = [...born, ...hiddenHolders(14)];
+    const ruler = (s) => s.npcs.find((c) => (c.memberships ?? []).some((m) => m.power === s.powerStructure.governingName && m.rank === 1));
+    expect([...new Set(places.map((s) => s.powerStructure.seat.way))].sort()).toEqual(expect.arrayContaining(['council', 'crown', 'office', 'steward']));
+    expect(born.map((s) => ruler(s).id)).toEqual(['npc_seat', 'npc_royal_seat', 'npc_royal_seat', 'npc_seat', 'npc_seat', 'npc_parish_church', 'npc_town_watch', 'npc_lord_s_appointee']);
+    const apart = [];
+    for (const [n, s] of places.entries()) {
+      const want = readerFaceOf(s);
+      const ps = want.powerStructure;
+      if (n < born.length) expect(ruler(want), n).toMatchObject({ id: 'npc_seat', category: 'government', institution: { kind: 'power', key: ps.governingName, family: null, veiled: false } });
+      const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]);
+      try { expect(j).toEqual(clone({ ...want, powerStructure: { ...ps, seat: readerSeat(ps.seat, ps.factions, ps.governingName) } })); } catch (e) { apart.push(`${n} ${s.tier}: ${String(e.message).slice(0, 300)}`); }
+    }
+    expect(apart).toEqual([]);
+  }, 120_000);
+
+  it('a person\'s own tie is named by the person, in both faces', async () => {
+    const town = clone(TOWN);
+    const was = 'npc_power_red_hand';
+    town.npcs[0].id = was;
+    town.npcs.push({ id: 'npc_well_1', name: 'Bea', role: 'Well keeper', category: 'economy' });
+    town.relationships = [{ id: `tie_${was}`, from: was, to: 'npc_well_1', type: 'friend', npc1Name: 'Ada', npc2Name: 'Bea' }, { id: 'tie_npc_well_1', from: 'npc_well_1', to: was, type: 'friend', npc1Name: 'Bea', npc2Name: 'Ada' }];
+    const browser = clone(readerFaceOf(town));
+    const told = browser.npcs[0].id;
+    expect(told).not.toBe(was);
+    expect(browser.relationships.map((t) => [t.id, t.from, t.to])).toEqual([[`tie_${told}`, told, 'npc_well_1'], ['tie_npc_well_1', 'npc_well_1', told]]);
+    const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(town)]);
+    expect(j.relationships).toEqual(browser.relationships);
+    for (const face of [browser, j]) expect(JSON.stringify(face)).not.toMatch(/red_hand/i);
+  });
+
+  /** A town whose seat an honest power holds, which the maker hides. @param {string} holder @param {string} kind @param {any} seat @param {any} [more] */
+  const hidden = (holder, kind, seat, more = {}) => {
+    const s = clone(TOWN);
+    Object.assign(s.powerStructure.seat, { kind, captureState: null, crisis: null, ...seat });
+    s.powerStructure.governingName = holder;
+    s.powerStructure.government = seat.crisis?.government.name ?? s.powerStructure.seat.name;
+    s.powerStructure.factions[1] = { faction: holder, power: 30, category: 'other', isGoverning: true, hidden: true, desc: 'HOLDER ROW' };
+    s.powerStructure.conflicts = [];
+    s.npcs[0].memberships[0].power = holder;
+    return { ...s, history: {}, pressureSentence: 'Nobody has asked for bread.', ...more };
+  };
+  const facedBoth = async (/** @type {any} */ s) => {
+    const f = readerFaceOf(s);
+    const browser = clone({ ...f, powerStructure: { ...f.powerStructure, seat: readerSeat(f.powerStructure.seat, f.powerStructure.factions, f.powerStructure.governingName) } });
+    return [(await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]))[0].j, browser];
+  };
+
+  it('a crisis\'s government is told as the browser tells it: where the folk\'s own could have it, and nowhere else', async () => {
+    const body = { ruler: 'HOLDER', body: true, office: [], form: {} };
+    const war = { kind: 'under_siege', part: 0, government: { way: 'council', box: null, name: 'War Council', title: null, desc: 'WAR WORDS', modifier: null, modifiers: [], verdicts: body } };
+    const regency = { kind: 'succession_void', part: 0, government: { way: 'crown', box: null, name: 'Regency', title: 'Regent', desc: 'A regent governs.', modifier: null, modifiers: [], verdicts: body } };
+    const chieftain = { ...FOLK, way: 'crown', box: 'folk.small.crown', name: 'Chieftain', title: 'Chieftain' };
+    const besieged = hidden('Military', 'military', { way: 'council', title: null, crisis: war }, { pressureSentence: 'Nobody has asked the War Council for bread.' });
+    const places = [besieged, hidden('Nobility', 'noble', { way: 'crown', crisis: regency, vacant: true, folk: chieftain }), hidden('Nobility', 'noble', { way: 'crown', crisis: regency, vacant: true })];
+    for (const s of places) { const [server, browser] = await facedBoth(s); expect(server).toEqual(browser); }
+    await shared(id(11), besieged);
+    const { data } = await page(11);
+    expect([data.powerStructure.government, data.powerStructure.seat.crisis, data.pressureSentence]).toEqual(['Town Mayor', null, 'Nobody has asked the Town Mayor for bread.']);
+    expect(data).toEqual(clone(toPublicSafe(besieged)));
+  });
+
+  it('the title of a council\'s first is the folk\'s own, or absent, as the browser\'s is', async () => {
+    const council = { ...FOLK, way: 'council', box: 'folk.town.council', name: 'Town Council', title: null };
+    const firsts = [];
+    for (const folk of [{ ...council, first: 'First Councillor' }, council]) {
+      const [server, browser] = await facedBoth(hidden('Religion of the Well', 'religious', { way: 'council', title: null, first: 'HOLDER FIRST', folk }));
+      expect(server).toEqual(browser);
+      firsts.push(server.powerStructure.seat.first);
+    }
+    expect(firsts).toEqual(['First Councillor', undefined]);
+  });
+
+  it('the ruler\'s title in a sentence is the folk\'s, as the browser tells it and as a reader reads it', async () => {
+    const said = {
+      relationships: [{ id: 't1', from: 'npc_den_1', to: 'npc_well_1', type: 'rivals', description: 'Ada and Bea have fallen out, and the holder title lies awake over it.', tension: "The holder title knows what Ada owes, and the HOLDER TITLE's word stands." }],
+      prominentRelationship: { npc1: 'Ada', npc2: 'Bea', phrasing: 'Ada wants more. The HOLDER TITLE says so.', full: 'Ada, the HOLDER TITLE, waits.', tension: 'The acting holder title is Ada.' },
+      pressureSentence: "Face Ford's HOLDER TITLE says nothing, and the HOLDER TITLE who first saw it has gone quiet." };
+    const s = hidden('Nobility', 'noble', { way: 'crown' }, said);
+    s.npcs[0].goal = { short: 'See the holder title of the next town.', long: 'Let Ada be the HOLDER TITLE and no more.' };
+    s.npcs.push({ id: 'npc_well_1', name: 'Bea', role: 'Well keeper', category: 'economy', goal: { short: "Get the holder title's seal from Ada, the Regent.", long: 'Drink with Ada at the Regent Arms.' } });
+    // a council's first of the holder's, a title with signs of its own, and a small place whose folk's government gives no title
+    const signs = hidden('Nobility', 'noble', { way: 'council', title: null, first: "Ra'is (of $1 & more)", folk: { ...FOLK, way: 'council', name: 'Town Council', title: null } }, { pressureSentence: "Ada, the Ra'is (of $1 & more), waits for the ra'is (of $1 & more)'s word." });
+    const named = [['Wizard Queen', 'Queen'], ['Archmage', 'Archmage']].map(([name, title]) => hidden('Mages', 'arcane', { name, title }, { pressureSentence: `Ada, the ${title}, waits, and nobody has asked the ${name} for bread.` }));
+    for (const each of [s, signs, { ...signs, tier: 'village' }, ...named]) { const [server, browser] = await facedBoth(each); expect(server).toEqual(browser); }
+    expect((await facedBoth(signs))[0].pressureSentence).toBe("Ada, the First Councillor, waits for the first councillor's word.");
+    const [face] = await facedBoth(s);
+    expect([face.relationships[0].tension, face.prominentRelationship.full, face.prominentRelationship.tension]).toEqual(["The mayor knows what Ada owes, and the Mayor's word stands.", 'Ada, the Mayor, waits.', 'The acting mayor is Ada.']);
+    expect(face.npcs.map((c) => c.goal)).toEqual([{ short: 'See the holder title of the next town.', long: 'Let Ada be the Mayor and no more.' }, { short: "Get the mayor's seal from Ada, the Acting Mayor.", long: 'Drink with Ada at the Regent Arms.' }]);
+    await shared(id(12), s);
+    const { data } = await page(12);
+    expect(JSON.stringify(data)).not.toMatch(/holder|regent/i); // anchored: the same sentences are read on the next line
+    expect([data.pressureSentence, data.relationships[0].description, data.prominentRelationship.phrasing]).toEqual(["Face Ford's Mayor says nothing, and the Mayor who first saw it has gone quiet.", 'Ada and Bea have fallen out, and the mayor lies awake over it.', 'Ada wants more. The Mayor says so.']);
+  });
+
   it('the words, the lists of keys and the closed seats are the browser\'s', async () => {
     const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
     for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));
     for (const [n, w] of Object.entries(BASE_POWER_WORDS)) expect((await q('select public._reader_face_word($1) as w', [n]))[0].w, n).toBe(w.article ? 'articled' : 'bare');
+    // the power of the mages by either of its names
+    expect(await q("select n, public._reader_face_word(n) as w, public._reader_face_many(n) as m from unnest(array['Mages', 'Arcane']) as n")).toEqual([{ n: 'Mages', w: 'articled', m: true }, { n: 'Arcane', w: 'articled', m: false }]);
     const { seat } = TOWN.powerStructure;
     const [{ a, b }] = await q("select public._reader_seat($1::jsonb, '[]'::jsonb, null) as a, public._reader_seat_closed($1::jsonb) as b", [JSON.stringify(seat)]);
     expect(Object.keys(a).sort()).toEqual(READER_SEAT_KEYS.filter((k) => k in seat).sort());
@@ -170,6 +269,25 @@ describe('254: every road a reader has', () => {
     const [{ m }] = await as('anon', '', () => q("select public.get_gallery_map('m-1') as m"));
     expect(m.members.map((x) => x.settlement.powerStructure.governingName)).toEqual(['Officials', 'Officials']);
     expect(namesHolder(m.members)).toBe(false);
+  });
+
+  it('a shared map asks for the faces of its own members alone', async () => {
+    for (let n = 40; n < 80; n += 1) await q("insert into public.settlements(id, user_id, name, tier, data) values ($1, $2, $3, 'town', $4::jsonb)", [id(n), OWNER, n < 42 ? 'Member' : 'Another', JSON.stringify(TOWN)]);
+    await q('analyze public.settlements');
+    await q(`insert into public.saved_maps(user_id, name, map_data, is_public, public_slug, share_kind, gallery_share_campaign) values ($1, 'M', $2::jsonb, true, 'm-few', 'map_with_campaign', true)`,
+      [OWNER, JSON.stringify({ campaign: { settlementIds: [id(40), id(41)], mapState: {} } })]);
+    await q('begin');
+    try {
+      await q('create sequence public.faces_asked');
+      await q('grant all on sequence public.faces_asked to public');
+      await q('alter function public._reader_faced_row(public.settlements, boolean) rename to _reader_faced_row_itself');
+      await q(`create function public._reader_faced_row(s public.settlements, always boolean) returns public.settlements language plpgsql stable set search_path = public, pg_temp
+        as $f$ begin perform nextval('public.faces_asked'); return public._reader_faced_row_itself(s, always); end $f$`);
+      await q('set local join_collapse_limit = 1'); // whatever order the planner would choose
+      const [{ m }] = await q("select public.get_gallery_map('m-few') as m");
+      expect(m.members.map((x) => x.name)).toEqual(['Member', 'Member']);
+      expect(Number((await q('select last_value as n from public.faces_asked'))[0].n)).toBe(2);
+    } finally { await q('rollback'); }
   });
 
   it('a record nobody has opened since', async () => {

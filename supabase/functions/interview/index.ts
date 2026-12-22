@@ -44,6 +44,8 @@ import {
   classifyProviderError, classifyProviderThrow, healthFromClass, refusalForClass,
 } from '../ai-analyst/providerErrors.ts';
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
+import { ownKeyAnswered } from '../_shared/ownKeyHealth.ts';
+import { creditsNotReturned, OWN_DAY_FULL } from '../_shared/promptEfficiency.ts';
 import {
   buildRetrievalBundle, bundleIsPlayerSafe, buildInterviewPrompt,
   parseInterviewAnswer, resolveInterview, interviewLogRecord,
@@ -194,6 +196,8 @@ export async function handleInterview(
     let capturedPrompt = '';
     let capturedResolved: ReturnType<typeof resolveInterview> | null = null;
     let capturedRefused = false;
+    let ownDayFull = false;                            // the account's own day had no room (migration 247)
+    let refundFailed = false;                          // the credits were spent and could not be given back
     let capturedUsage: { input: number | null; output: number | null } = { input: null, output: null };
     let capturedRefusalClass: RefusalClass | null = null;
     let capturedRefusalMessage: string | null = null;
@@ -261,6 +265,7 @@ export async function handleInterview(
         const { data, error } = await supabaseAdmin.rpc('reserve_ai_spend', { p_user: user.id, p_estimate: INTERVIEW_SPEND_ESTIMATE_USD });
         if (error) logError('interview', user.id, `reserve_ai_spend errored: ${error.message}`, { stage: 'spend-cap' });
         const allowed = (data as { allowed?: boolean } | null)?.allowed === true;
+        ownDayFull = (data as { reason?: string } | null)?.reason === 'account_day';
         return { allowed, reservationId: (data as { reservation_id?: string | null } | null)?.reservation_id ?? null };
       },
       async rateLimit() {
@@ -295,6 +300,7 @@ export async function handleInterview(
           throw new Error(`Anthropic ${resp.status}`);
         }
         const data = await resp.json();
+        await ownKeyAnswered(supabaseAdmin, supabaseUser, { userId: user.id, provider: INTERVIEW_PROVIDER, byok: providerKey.byok }, (note) => logError('interview', user.id, note, { stage: 'health' }));
         capturedUsage = {
           input: typeof data?.usage?.input_tokens === 'number' ? data.usage.input_tokens : null,
           output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,
@@ -309,8 +315,8 @@ export async function handleInterview(
         if (!spendId || elevated) return;
         try {
           const { error } = await supabaseAdmin.rpc('refund_credits', { spend_ledger_row: spendId, refund_reason: reason });
-          if (error) logError('interview', user.id, error.message, { stage: 'refund', spend_id: spendId });
-        } catch (e) { logError('interview', user.id, e, { stage: 'refund', spend_id: spendId }); }
+          if (error) { refundFailed = true; logError('interview', user.id, error.message, { stage: 'refund', spend_id: spendId }); }
+        } catch (e) { refundFailed = true; logError('interview', user.id, e, { stage: 'refund', spend_id: spendId }); }
       },
       async release(id) {
         if (!id) return;
@@ -356,6 +362,7 @@ export async function handleInterview(
 
     switch (outcome.outcome) {
       case 'cap':
+        if (ownDayFull) return json({ error: OWN_DAY_FULL }, 429, cors);
         return json({ error: 'The Interview is temporarily unavailable (daily capacity reached). No credits were charged.' }, 503, cors);
       case 'rate_limited':
         return json({ error: "You have reached today's AI limit. Please try again tomorrow. No credits were charged." }, 429, cors);
@@ -363,11 +370,11 @@ export async function handleInterview(
         return json({ error: outcome.reason === 'spend_failed' ? 'Credit spend failed — no credits were charged.' : 'Insufficient credits', balance: outcome.balance }, 402, cors);
       case 'model_failed':
         return json({
-          error: capturedRefused
+          error: refundFailed ? creditsNotReturned(capturedSpendId) : capturedRefused
             ? 'The chronicler declined this request.'
             : (capturedRefusalMessage || 'The Interview failed. Your credits were refunded.'),
-          refused: capturedRefused, refunded: outcome.refunded,
-          refusalClass: capturedRefusalClass, doors: capturedRefusalDoors,
+          refused: capturedRefused, refunded: outcome.refunded && !refundFailed,
+          refusalClass: capturedRefusalClass, doors: refundFailed ? [] : capturedRefusalDoors,
         }, 502, cors);
       case 'ok': {
         scheduleAutoReload(supabaseAdmin, user.id);
