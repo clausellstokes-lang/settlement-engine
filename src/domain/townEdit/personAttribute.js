@@ -741,33 +741,9 @@ function apply(settlement, change) {
     const oldTo = old ? people.find((p) => String(p.id) === String(old.to)) : null;
     if (target) asked.push(String(target.id));
     if (oldTo) asked.push(String(oldTo.id));
-    // below the tie: a goal aimed as a tie's goal at a person with whom its holder no longer stands in such a tie (the
-    // person's, the old target's), dealt again from that part's own options, the short first, then a long sharing its family
-    for (const holder of [card, oldTo]) {
-      if (!holder) continue;
-      for (const part of /** @type {const} */ (['short', 'long'])) {
-        const it = rec(rec(rec(holder.goal).intent)[part]);
-        const clash = part === 'long' && text(it.family) && text(it.family) === text(rec(rec(rec(holder.goal).intent).short).family);
-        if (!clash && !(it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(next, holder, it))) continue;
-        const hid = String(holder.id);
-        if (dealGoalPart(settlement, holder, part, key.fork(`goal-${hid}-${part}`))) delta.push({ op: 'change', thing: { kind: 'person', id: hid }, field: 'goal', cause: 'tie_goal_redealt' });
-        else left.push({ thing: { kind: 'person', id: hid }, cause: 'goal_unfit' });
-      }
-    }
-    // the rumour of the prominent tie, then the pressure line that reads it, each written again by its writer only where
-    // it names the old pair and no tie between them stands
-    if (oldTo && String(oldTo.id) !== value && !next.some((t) => (t.from === oldTo.id && t.to === card.id) || (t.from === card.id && t.to === oldTo.id))) {
-      const tests = [card, oldTo].map((p) => wholeNameTest(text(p.name).replace(/\s*\(.*\)$/, '').trim()));
-      const namesPair = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return tests.every((re) => !!re && re.test(t)); };
-      if (settlement.prominentRelationship && namesPair(settlement.prominentRelationship)) {
-        settlement.prominentRelationship = onStream(key.fork('prominent'), () => genRelNarrative(settlement)) ?? null;
-        delta.push({ op: 'change', thing: { kind: 'part', name: 'prominentRelationship' }, cause: 'line_named_old_tie' });
-      }
-      if (settlement.pressureSentence && namesPair(settlement.pressureSentence)) {
-        settlement.pressureSentence = onStream(key.fork('pressure'), () => generatePressureSentence(settlement)) ?? null;
-        delta.push({ op: 'change', thing: { kind: 'part', name: 'pressureSentence' }, cause: 'line_named_old_tie' });
-      }
-    }
+    const told = belowTheTie(settlement, card, oldTo ?? null, value, key);
+    delta.push(...told.delta);
+    left.push(...told.left);
   }
   // a very rare secret one no longer holds by the writer's own reading is listed, not dealt again (no writer deals one
   // card's rare secret alone)
@@ -779,6 +755,65 @@ function apply(settlement, change) {
     if (!standing[row.family].some((r) => r.key === row.row.key)) left.push({ thing: { kind: 'person', id: who }, cause: 'secret_unfit' });
   }
   return { ok: true, settlement, delta, left };
+}
+
+/**
+ * WHAT STANDS ON A TIE, once it is another or gone. A goal aimed as a tie's goal at a person with whom its holder no longer stands in such a
+ * tie (the person's, the old target's) is dealt again from that part's own options, the short first, then a long sharing its family; the
+ * rumour of the prominent tie, then the pressure line that reads it, are each written again by their writer only where they name the old
+ * pair and no tie between them stands.
+ * @param {Rec} settlement the ties laid already @param {Rec} card @param {Rec | null} oldTo whom the old tie was to @param {string} value whom the new one is to @param {any} key the change's stream
+ * @param {Rec | null} [gone] the tie that went, whose own words neither line may go on repeating though another tie stands between the two
+ * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
+ */
+function belowTheTie(settlement, card, oldTo, value, key, gone = null) {
+  /** @type {DeltaLine[]} */
+  const delta = [];
+  /** @type {LeftLine[]} */
+  const left = [];
+  const next = list(settlement.relationships);
+  for (const holder of [card, oldTo]) {
+    if (!holder) continue;
+    for (const part of /** @type {const} */ (['short', 'long'])) {
+      const it = rec(rec(rec(holder.goal).intent)[part]);
+      const clash = part === 'long' && text(it.family) && text(it.family) === text(rec(rec(rec(holder.goal).intent).short).family);
+      if (!clash && !(it.family === 'TIES' && rec(it.target).kind === 'npc' && !tieGoalStands(next, holder, it))) continue;
+      const hid = String(holder.id);
+      if (dealGoalPart(settlement, holder, part, key.fork(`goal-${hid}-${part}`))) delta.push({ op: 'change', thing: { kind: 'person', id: hid }, field: 'goal', cause: 'tie_goal_redealt' });
+      else left.push({ thing: { kind: 'person', id: hid }, cause: 'goal_unfit' });
+    }
+  }
+  if (oldTo && String(oldTo.id) !== value) {
+    const tied = next.some((t) => (t.from === oldTo.id && t.to === card.id) || (t.from === card.id && t.to === oldTo.id));
+    const words = [gone?.description, gone?.tension].map(text).filter(Boolean);
+    const tests = [card, oldTo].map((p) => wholeNameTest(text(p.name).replace(/\s*\(.*\)$/, '').trim()));
+    const repeats = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return tied ? words.some((w) => t.includes(JSON.stringify(w).slice(1, -1))) : tests.every((re) => !!re && re.test(t)); };
+    if (settlement.prominentRelationship && repeats(settlement.prominentRelationship)) {
+      settlement.prominentRelationship = onStream(key.fork('prominent'), () => genRelNarrative(settlement)) ?? null;
+      delta.push({ op: 'change', thing: { kind: 'part', name: 'prominentRelationship' }, cause: 'line_named_old_tie' });
+    }
+    if (settlement.pressureSentence && repeats(settlement.pressureSentence)) {
+      settlement.pressureSentence = onStream(key.fork('pressure'), () => generatePressureSentence(settlement)) ?? null;
+      delta.push({ op: 'change', thing: { kind: 'part', name: 'pressureSentence' }, cause: 'line_named_old_tie' });
+    }
+  }
+  return { delta, left };
+}
+
+/**
+ * A TIE TAKEN OUT FROM ITS OWN CARD (REMOVING 1, (q)), as "None" on a person's page takes it, and any tie the page prints: also one a
+ * maker may not choose anew. The other person's own tie back, where there is one, is a card of its own and stays.
+ * @param {Rec} settlement written in place @param {Rec} tie one row of its `relationships` @param {string} id the card's id @param {any} stream the change's own
+ * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
+ */
+export function takeTie(settlement, tie, id, stream) {
+  settlement.relationships = list(settlement.relationships).filter((t) => t !== tie);
+  /** @type {DeltaLine[]} */
+  const delta = [{ op: 'remove', thing: { kind: 'tie', id }, cause: 'removed' }];
+  const [card, oldTo] = [tie.from, tie.to].map((who) => list(settlement.npcs).find((p) => who != null && String(p.id) === String(who)) ?? null);
+  if (!card) return { delta, left: [] };
+  const told = belowTheTie(settlement, card, oldTo, NO_TIE, stream, tie);
+  return { delta: [...delta, ...told.delta], left: told.left };
 }
 
 /** A line's key in TYPED_BOUNDS. @param {string} attribute @param {unknown} part */

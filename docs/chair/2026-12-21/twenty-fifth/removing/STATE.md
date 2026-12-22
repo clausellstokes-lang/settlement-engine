@@ -14,6 +14,25 @@ CASES: `removalKeepsTheSeat` 8, `removalLeavesNoWords` 2, `townChangingPage` 5, 
 `personAttributeTie`, and the re-aimed ones below.
 PICTURES at 1280, looked at: `pictures/change-institutions-1280.jpg`, `npc-delete-1280.jpg`, `rumour-1280.jpg`.
 
+THE LAST PIECE, (q) to (t), by the chair's order of 09:13 and 09:16 UTC on 2026-12-22:
+- (q) `src/domain/townEdit/removeEntry.js`: `remove-event`, `remove-tension`, `remove-tie`, `remove-quarrel`, each `{ kind, id }`, the id the
+  card's own. An id that no entry has, or that two share, answers `unknown_entry`. A line said again takes its own writer on a stream keyed
+  by the entry, so the same deletion always says the same.
+- (r) `src/domain/townEdit/removalStep.js :: removalStepOf(address)`: npc, event, tension, relationship and conflict give a step, else null.
+- For the page of one part: `src/components/townPages/useDeletePart.js` gives the question, "Yes" and "No", "What changes" and the save.
+- (s) `src/components/townPages/partRemoval.js :: saveRemoval`: the record first, then the maker's words and the hide of what went, through the
+  kit's two doors; it hands back both halves as they stood, `held: { record, half }`. Taken back: the record laid again, THEN
+  `moveRowHalf(saveId, half, { back: true })` in `editKitState.js`, since an eye closes only on a card the record holds.
+- (t) an NPC's page prints "Title" as the person's own card does (a ruler's title for a ruler), and "Title" and "Standing" begin with a capital.
+CASES: `removeEntry` 8 (every size), `deletePart` 2, and (t) in `townPagesDelete`.
+MEASURE of (q): 90 settlements of every size, 1005 deletions (411 events, 149 tensions, 387 ties, 58 quarrels): none refused, no difference
+untold, nothing still names what went; each of the 28 notes between two powers, given its quarrel back, is the note that stood. About 4 ms each.
+NOT AS THE LETTER of (q), each told on the page before Save:
+- A tie's own goal is dealt again (161 of 387), as "None" does. A goal that speaks of a quarrel stays (9 of 58), since no other person moves.
+- A HIGH quarrel had turned the direction of the powers' note; what it was before is not on the record, so it goes back to the one its writer
+  gives in a quiet year ("declining" beside a landholding power, else "stable").
+- The economy's own sentence of a shortage is the economy's, and stays where a tension that said the same goes.
+
 MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences.mjs`, about 960 removals in runs of seven):
 - No error, no refusal. The seat moved by a removal: before, 27 of 56 crises and 2 of 59 institutions; now only where Occupiers leave.
 - New findings of the record's battery on single removals: one, "the town can pay" in a city, a line the birth wrote. In the runs: words
@@ -53,7 +72,11 @@ RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20:
 
 RED, NOT SORTED:
 - `tests/security/townPagesConnectionsReaders.pglite.test.jsx`, (PC): red at 76fdb4ebf0 too (1 failed, 2 passed there).
-- `personAttributeSecret`: "some want is refused beside a new secret", got 0.
+- `personAttributeSecret`: "some want is refused beside a new secret", got 0. Looked at once: it counts goals refused on fresh births beside a
+  new secret; neither "None" nor a new sentence is on that road. Left here.
+- `entropyRootCensus` (2): the count of seeded roots in the domain was past its figure at my base already (41 for 39); two more are mine,
+  `goneWords.js` and `removeEntry.js`, each a keyed root of its own. The figure is not moved here.
+- `proseWiringCensus` (9), `conflictRelationsTwin` (2), `seatHolderLines` (1): on record as red before this lane (births, STATE); no line they cite was moved.
 - `playerFilesAtRest` (f), names `briefs/composers.js`; `finalLinesPrintGate` ARM 3b, names `DossierSearchBar.jsx`; `proseNumerics` (4), names
   `OutputContainer.jsx` and the account pages; `noClampOnDossierText` ARM 2b; `silentFamilyRenders`; `dossierWordsHold`. None of these
   files is changed here.
