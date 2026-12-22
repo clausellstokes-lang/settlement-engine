@@ -53,7 +53,7 @@ export default function PartMarks({ address, label, eyeAddress = address, eye = 
   const kit = useEditKit();
   const door = useTownPagesOpen();
   const quill = asksQuill && kit.owner && ((!!door && address.startsWith('card:npc:')) || kit.hasPart(address));
-  if (!kit.owner || (!eye && !quill)) return null;
+  if (!kit.owner || kit.marksHidden || (!eye && !quill)) return null;
   // a card the share holds back to start with: closed and inert (the chair's ruling of 01:13 UTC, point 4)
   const heldBack = eye && typeof kit.cardEye === 'function' && kit.cardEye(eyeAddress).inert;
   const hidden = eye && (heldBack || kit.isHidden(eyeAddress));

@@ -439,6 +439,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
   return useMemo(() => ({
     owner: !!owner,
     editing: !!owner && editing,
+    marksHidden: false, // the page lays the device's choice over it (SettlementDetail.jsx)
     isHidden: (address) => cardEye(address).closed,
     cardEye,
     hasPart: parts,

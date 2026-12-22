@@ -86,12 +86,12 @@ export const COMPENDIUM_DATA = Object.freeze({
     {"id":"magic-legality","concept":"Magic legality","blurb":"How the law treats magic. The more magic there is, the looser the law; a strong temple makes it stricter, and strong mages looser.","tab":"arcane","anchor":"magic","levels":[{"name":"Forbidden","reading":"Magic is outlawed; practising it is a crime."},{"name":"Restricted","reading":"Magic is tightly controlled, permitted only in narrow licensed forms."},{"name":"Regulated","reading":"Magic is legal but overseen, with rules on who may practise and how."},{"name":"Tolerated","reading":"Magic is accepted as an ordinary part of life."},{"name":"Celebrated","reading":"Magic is embraced and openly honoured."}]}
   ],
   "operations": {
-    "count": 159,
+    "count": 160,
     "exemptCount": 69,
     "byKlass": {
       "canon": 6,
       "macro": 46,
-      "mechanical": 107
+      "mechanical": 108
     },
     "scopes": ["campaign","global","save"],
     "entries": [
@@ -150,6 +150,7 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"opType":"setRealmMagicChoice","label":"Remember the realm magic answer","description":"Remembers which answer the Instant World's magic question starts on for this browser: a world of magic, or a mundane one. The question is still asked before every realm, and the realm follows the answer given then.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"setInstantKnobPin","label":"Pin a realm knob against Surprise me","description":"Keeps one of the Instant World's three knobs (size, tone, map kind) held while Surprise me rerolls the rest. A preference about this browser, not about any realm.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"setBookmarksSide","label":"Choose the side of the dossier bookmarks","description":"Puts the list of sections, and your actions, at the left or the right of a settlement's page on this browser.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
+      {"opType":"setDossierMarks","label":"Show or hide the marks","description":"Shows or hides the eyes and quills on your own settlements' pages on this browser. What readers see does not change.","klass":"mechanical","slice":"displayPrefsSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"setAdvanceAutoResolve","label":"Set the auto-resolve mode","description":"Chooses whether the world resolves major events on its own while time advances. When it is on, advancing time never stops to ask, and every major decision the world raises is settled on its own and recorded as a ruling. When it is off, time stops at the first major decision and those decisions wait for you. The choice is remembered for this browser.","klass":"mechanical","slice":"campaignWorldPulseSlice","targetScope":"global","receiptRef":null,"undoToken":null},
       {"opType":"queueEdit","label":"Queue an edit","description":"Adds a single pending edit to the settlement, to be committed later. The edit can be reverted on its own.","klass":"mechanical","slice":"settlementSlice","targetScope":"save","receiptRef":null,"undoToken":"revertSingleEdit"},
       {"opType":"revertSingleEdit","label":"Revert a single edit","description":"Removes one queued pending edit from the settlement.","klass":"mechanical","slice":"settlementSlice","targetScope":"save","receiptRef":null,"undoToken":null},

@@ -82,7 +82,13 @@ export const DEFAULT_DISPLAY_PREFS = Object.freeze({
   instantKnobPins: Object.freeze({ realmSize: false, tone: false, mapKind: false }),
   // FIRST SCREEN 2 (T-26 point 2 (j), signed in point 3): the side the dossier's bookmarks stand on, 'left' or 'right'.
   bookmarksSide: 'left',
+  // THE MAKER'S MARKS (the owner's order of 2026-12-22, about 15:18 UTC: "New action in bookmark show/hide marks which shows or hides the marks
+  // for the DMs view"): whether the eyes and the quills are drawn on the maker's own pages, 'shown' or 'hidden'.
+  dossierMarks: 'shown',
 });
+
+/** Whether the maker's marks are put away on this device: only where the stored word is 'hidden'. */
+export const marksHiddenOf = (prefs) => prefs?.dossierMarks === 'hidden';
 
 /** The bookmarks' side as stored: 'right' only where the stored word is 'right'; anything else, or nothing, reads 'left'. */
 export const bookmarksSideOf = (prefs) => (prefs?.bookmarksSide === 'right' ? 'right' : 'left');
@@ -120,6 +126,10 @@ export const createDisplayPrefsSlice = (set, get) => ({
   /** FIRST SCREEN 2 (T-26 point 2 (j)): the side of the dossier's bookmarks; 'right' only for 'right', anything else the left. */
   setBookmarksSide: (side) =>
     set(state => { state.displayPrefs.bookmarksSide = side === 'right' ? 'right' : 'left'; }),
+
+  /** The bookmark's "Hide marks" and "Show marks": hidden only for 'hidden', anything else shown. */
+  setDossierMarks: (marks) =>
+    set(state => { state.displayPrefs.dossierMarks = marks === 'hidden' ? 'hidden' : 'shown'; }),
 
   /**
    * VAR-3 — pin (or unpin) one of the wizard's three basic knobs against the
