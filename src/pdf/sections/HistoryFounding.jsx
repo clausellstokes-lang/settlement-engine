@@ -24,7 +24,7 @@ import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
 import { cap, label, humanize } from '../lib/format.js';
-import { eventKindNameOf, tensionNameOf } from '../../domain/display/historyKindNames.js';
+import { eventKindBesideName, eventKindNameOf, tensionNameOf } from '../../domain/display/historyKindNames.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 // THE STILL-RELEVANT MARK, read from the screen's own derivation (owner addendum X-14b): an
 // event carries an open thread when it has a plot hook or a current tension names it.
@@ -227,9 +227,9 @@ function EventRow({ ev, idx }) {
         {(ev.title || ev.type) && (
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9.5'] }}>
             {ev.title || eventKindNameOf(ev.type)}
-            {ev.title && ev.type && !String(ev.title).toLowerCase().includes(eventKindNameOf(ev.type).toLowerCase()) ? (
+            {ev.title && eventKindBesideName(ev.title, ev.type) ? (
               <Text style={{ ...type.caption, color: palette.faint, fontSize: pt['8'] }}>
-                {`  · ${eventKindNameOf(ev.type)}`}
+                {`  · ${eventKindBesideName(ev.title, ev.type)}`}
               </Text>
             ) : null}
           </Text>

@@ -45,3 +45,6 @@ export const tensionNameOf = (type) => (typeof type === 'string' && Object.hasOw
 
 /** An event's kind; one the table does not hold, its token as a phrase; '' for none. @param {unknown} type @returns {string} */
 export const eventKindNameOf = (type) => (typeof type === 'string' && Object.hasOwn(EVENT_KIND_NAMES, type) ? EVENT_KIND_NAMES[type] : String(nameOrTokenCase(type) || ''));
+
+/** The kind printed beside an event's name; '' where the name already holds it. @param {unknown} name @param {unknown} type @returns {string} */
+export const eventKindBesideName = (name, type) => { const kind = eventKindNameOf(type); return String(name || '').toLowerCase().includes(kind.toLowerCase()) ? '' : kind; };
