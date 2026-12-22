@@ -6,7 +6,7 @@
  * WHAT MOVES: the seat's way, name, line, form and ruler's title, the verdicts of the box, and the reader's face of it (the folk's box of the
  * same way); the sentences that say the old name follow it. WHAT DOES NOT: who rules, any power's figure, any institution. The reasons
  * for the old way go: a maker's choice needs none. While a crisis's council governs, the choice is laid on the government that comes back;
- * a regent stands over a crown alone, so a regency ends with the crown it stood for.
+ * whether one governs is told by the crises that stand and the power in the seat (`data/governmentGrid.js :: governmentOfCrisis`).
  *
  * REFUSALS, the record untouched: `bad_change`; `not_an_option` (no seat on the record, a name the grid does not leave open here, or the
  * government the seat has); `name_held_power`, `name_held_person`: another already goes by that name.
@@ -14,15 +14,15 @@
  */
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 import { powerNameHeldBy } from '../powerNameHeld.js';
-import { crownedByHand } from '../seat/changeOfRuler.js';
 import { decisionOf, layGovernment, seatPowerOf, withoutCrisis } from '../seat/governmentRecord.js';
+import { crownedByHand, rolesAfterTheSeat } from '../seat/changeOfRuler.js';
 import { defenseFactsOf } from '../defense/defenseFacts.js';
 import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
 import { GOVERNMENT_BOXES, boxHasTwoForms, folkBoxFor, governmentOfBox, governmentOfCrisis, gridPowerOf } from '../../data/governmentGrid.js';
 import { officeTitleOfSeat } from '../../data/cultureOfficeTitles.js';
 import { withSeatTitle } from '../../data/seatTitles.js';
-import { NAME_FORM_ROWS } from '../../data/people/nameFormRows.js';
-import { peopleOfTown } from '../../generators/people/nameMaker.js';
+import { peopleKeyOf } from '../../generators/people/peopleKeyOf.js';
+import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
 
 /** @typedef {Record<string, any>} Rec */
@@ -42,10 +42,10 @@ function gridFactsHere(s) {
 
 /** The ruler's sex, as their card has it; else as the seat has it. @param {Rec} s @returns {'male' | 'female' | null} */
 export function rulerSexOf(s) {
-  const ps = s.powerStructure;
+  const power = seatPowerOf(s);
   const card = (Array.isArray(s.npcs) ? s.npcs : []).find((n) => Array.isArray(n?.memberships)
-    && n.memberships.some((/** @type {Rec} */ m) => m?.power === seatPowerOf({ powerStructure: ps }) && m?.rank === 1));
-  const sex = card?.gender ?? ps.seat.sex;
+    && n.memberships.some((/** @type {Rec} */ m) => m?.power === power && m?.rank === 1));
+  const sex = card?.gender ?? s.powerStructure.seat.sex;
   return sex === 'male' || sex === 'female' ? sex : null;
 }
 
@@ -79,7 +79,7 @@ export function boxOfSeat(seat, open) {
  */
 function governmentHere(s, box, sex) {
   const culture = resolveSettlementCulture(s);
-  return withSeatTitle(governmentOfBox(box, { sex }), box, { tier: String(s.tier ?? '').toLowerCase(), culture, people: peopleOfTown(culture ? NAME_FORM_ROWS[culture] : undefined, s._seed ?? s.id), sex });
+  return withSeatTitle(governmentOfBox(box, { sex }), box, { tier: String(s.tier ?? '').toLowerCase(), culture, people: peopleKeyOf(culture, s._seed ?? s.id), sex });
 }
 
 /** The governments a maker may choose, in the grid's own order; none where the record names no seat. @param {Rec} settlement @returns {GovernmentChoice[]} */
@@ -109,9 +109,13 @@ export function chosenGovernmentOf(settlement) {
 export function layBox(settlement, box, said, why) {
   const sex = rulerSexOf(settlement);
   let ps = settlement.powerStructure;
-  const crisis = ps.seat.crisis;
-  const pressed = crisis ? governmentOfCrisis([crisis.kind], governmentOfBox(box, { sex }), ps.seat.kind) : null;
-  if (crisis && !pressed) ps = withoutCrisis(ps);
+  // A CRISIS'S GOVERNMENT IS LAID OR LIFTED BY THE CRISES THAT STAND and the power now in the seat, never by the one the seat held before
+  // (R89); a regency comes with a birth alone, and ends with the crown it stood for
+  const held = ps.seat.crisis;
+  const kinds = activeCrisisTypes(settlement).filter((type) => type !== 'succession_void' || held?.kind === type);
+  const pressed = governmentOfCrisis(kinds, governmentHere(settlement, box, sex), ps.seat.kind);
+  const stays = !!held && held.kind === pressed?.kind;
+  if (held && !stays) ps = withoutCrisis(ps);
   const decision = /** @type {import('../seat/governmentRecord.js').SeatDecision} */ (decisionOf(ps));
   const { tier } = settlement;
   // what a crisis said of whoever governs stands after the box's own line, and stays
@@ -123,7 +127,9 @@ export function layBox(settlement, box, said, why) {
     ?? folkBoxFor({ tier, way: box.way, facts: gridFactsHere(settlement) });
   settlement.powerStructure = layGovernment(ps, {
     ...decision, ...laid(box), sex: boxHasTwoForms(box) ? sex : null, folk: laid(folkBox),
-    crisis: decision.crisis && pressed ? { ...decision.crisis, government: { ...decision.crisis.government, way: pressed.government.way, verdicts: pressed.government.verdicts } } : null,
+    crisis: !pressed ? null : stays && decision.crisis
+      ? { ...decision.crisis, government: { ...decision.crisis.government, way: pressed.government.way, verdicts: pressed.government.verdicts } }
+      : { kind: pressed.kind, part: 0, government: /** @type {any} */ (pressed.government) },
     why,
   });
 }
@@ -160,16 +166,12 @@ function apply(settlement, change) {
   if (held && held.kind !== 'carried') return { ok: false, code: `name_held_${held.kind}` };
 
   const before = structuredClone(settlement);
+  // one born to a crown keeps it under another crown
+  if (box.way !== 'crown' || old.way !== 'crown') settlement.npcs = /** @type {any} */ (rolesAfterTheSeat(settlement.npcs, { power: seatPowerOf(settlement), title: old.title ?? null })); // the old office's word leaves the ruler's card
   governmentNameFollows(settlement, old.name, chosen.name); // the sentences first, as a rename of the government has them
   layBox(settlement, box, old, old.why ? { ...old.why, way: [] } : null);
   if (box.way === 'crown' && old.way !== 'crown') settlement.npcs = /** @type {any} */ (crownedByHand(settlement.npcs, seatPowerOf(settlement)));
   return { ok: true, settlement, delta: choiceDelta(before, settlement, 'government') };
-}
-
-/** The town as this choice would leave it, for a page to tell what changes; the town handed is untouched. null where the choice is refused. @param {Rec} settlement @param {string} name @returns {Rec | null} */
-export function previewGovernment(settlement, name) {
-  const done = apply(structuredClone(settlement), { kind: CHOOSE_GOVERNMENT, name });
-  return done.ok ? done.settlement : null;
 }
 
 export default { kind: CHOOSE_GOVERNMENT, apply };

@@ -655,7 +655,7 @@ export const generatePowerStructure = (
       : arcanePower;
   arcaneAdjPower > 5 &&
     factions.push({
-      faction: 'Mages',
+      faction: 'Arcane',
       power: arcaneAdjPower,
       desc:
         arcaneAdjPower > 22

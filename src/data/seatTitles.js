@@ -3,13 +3,14 @@
  * "the titles (culturally dependent) should reflect the government type"). Asked once, at a birth or at a maker's choice, and stored on
  * the seat; a place saved before keeps the title it has.
  *
- * THE ORDER: the people's word for the box (`cultureSeatTitles.js`), the culture's word for it, the culture's word of the older table
+ * THE ORDER: the people's word for the box (`cultureSeatTitles.js`, 'mages.crown'), the culture's; the people's general word for the way
+ * ('*.crown'), the culture's; the culture's word of the older table
  * (`cultureOfficeTitles.js`) for the family that is true of the box, the grid's own. So the answer is never blank, and never another
  * culture's word.
  *   A CROWN'S WORD STANDS UNDER A CROWN ALONE: the older table's `sovereign` row is asked for no other way. A city's and a metropolis's
  *   crown read the city's word, since no box of the grid makes an emperor.
  *   ORGANIZED CRIME reads the folk's words, as its boxes bear the folk's names: its title tells no reader whose seat it is.
- *   AN OCCUPIER'S OFFICER comes from elsewhere, so the older table's word for a ruler this people sends is not theirs.
+ *   AN OCCUPIER'S OFFICER comes from elsewhere, so no word but one written for the occupiers is theirs.
  * Pure: no roll, no clock.
  * @enforced-by tests/data/seatTitles.test.js
  */
@@ -35,14 +36,15 @@ const formOf = (cell, sex) => (cell && typeof cell === 'object' ? (sex === 'fema
  * @returns {string}
  */
 export function seatTitleOf(box, { tier, culture = null, people = null, sex = null }) {
-  const key = `${box.power === 'crime' ? 'folk' : box.power}.${box.way}`;
-  for (const who of [people, culture]) {
+  const sent = box.power === 'occupiers';
+  const keys = [`${box.power === 'crime' ? 'folk' : box.power}.${box.way}`, ...(sent ? [] : [`*.${box.way}`])];
+  for (const key of keys) for (const who of [people, culture]) {
     const word = formOf(own(own(own(CULTURE_SEAT_TITLES, who), key), box.band), sex);
     if (word) return word;
   }
   const family = own(FAMILY_OF_WAY, box.way) ?? verdictsOfBox(box).form.family;
   const size = box.way === 'crown' && tier === 'metropolis' ? 'city' : tier;
-  const word = box.power === 'occupiers' ? null : formOf(own(own(own(CULTURE_OFFICE_TITLES, culture), family), size), sex);
+  const word = sent ? null : formOf(own(own(own(CULTURE_OFFICE_TITLES, culture), family), size), sex);
   return word || (sex === 'female' && box.femaleRuler) || box.ruler;
 }
 

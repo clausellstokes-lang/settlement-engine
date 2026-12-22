@@ -5,7 +5,8 @@
  * table pairs it with (`bornNameOf`), so a town born before reads exactly as it did. The road of `data/boughtHallNames.js`.
  *
  * The closed list, letter for letter. "Thieves' Guild" is a house; the POWER of the criminals is "Organized Crime" (the
- * owner's word of 2026-12-22), read by every reader as the power "Thieves' Guild" was. The house keeps its own name.
+ * owner's word of 2026-12-22), read by every reader as the power "Thieves' Guild" was. The house keeps its own name. The power
+ * of the mages is "Arcane" (the owner's word of the same day: "Mages should just be Arcane"); its people stay mages.
  *
  * Two old names fold into "Military" and two into "Nobility". No birth holds both of a pair (the military twins exclude
  * each other by the sibling table, `data/factionLabelSiblings.js`; the noble name is one a size), so the new name is read
@@ -26,7 +27,7 @@ export const BASE_POWER_RENAMES = Object.freeze({
   'Craft Guilds': 'Artisans',
   'Military/Guard': 'Military',
   'Military Party': 'Military',
-  'Arcane Orders': 'Mages',
+  'Arcane Orders': 'Arcane',
   'Noble Houses': 'Nobility',
   'Noble Families': 'Nobility',
   'Landed Gentry': 'Gentry',
@@ -40,7 +41,7 @@ const BORN_NAME = Object.freeze({
   Merchants: 'Merchant Guilds',
   Artisans: 'Craft Guilds',
   Military: 'Military Party',
-  Mages: 'Arcane Orders',
+  Arcane: 'Arcane Orders',
   Nobility: 'Noble Families',
   Gentry: 'Landed Gentry',
   Manor: 'Manor Household',
@@ -61,7 +62,7 @@ export const BASE_POWER_WORDS = Object.freeze({
   Merchants: Object.freeze({ article: true, plural: true }),
   Artisans: Object.freeze({ article: true, plural: true }),
   Military: Object.freeze({ article: true, plural: false }),
-  Mages: Object.freeze({ article: true, plural: true }),
+  Arcane: Object.freeze({ article: true, plural: false }),
   Nobility: Object.freeze({ article: true, plural: false }),
   Gentry: Object.freeze({ article: true, plural: false }),
   Manor: Object.freeze({ article: true, plural: false }),

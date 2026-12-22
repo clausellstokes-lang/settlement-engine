@@ -19,8 +19,7 @@ import { nameOf } from '../rulingPower.js';
 import { settleClergyAfterTransfer } from '../factions/clergyLines.js';
 import { blocLeansOn } from '../seat/blocRows.js';
 import { crownedByHand, plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
-import { decisionOf, layGovernment, seatPowerOf } from '../seat/governmentRecord.js';
-import { FOLK_WEIGHT } from '../seat/seatContest.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
 import { seatOfficeOf } from '../seat/seatOffice.js';
 import { HOLDER_LINES } from '../../generators/power/seatedRoster.js';
 import { dualHatHouseOf } from '../../generators/people/representatives.js';
@@ -92,13 +91,6 @@ function apply(settlement, change) {
   const plain = plainHolderOf(settlement.tier);
   const born = old.from === 'born';
 
-  // the Elders or the Officials come onto the list with the seat, at their own weight
-  if (!rowsOf(settlement).some((row) => nameOf(row) === winner)) {
-    const weight = born ? FOLK_WEIGHT[String(settlement.tier).toLowerCase()] ?? FOLK_WEIGHT.town : 0;
-    const like = rowsOf(settlement)[0] || {};
-    settlement.powerStructure.factions.push({ faction: plain, category: 'government', desc: HOLDER_LINES.folk, power: weight,
-      ...('rawPower' in like ? { rawPower: weight } : {}), ...('powerLabel' in like ? { powerLabel: '' } : {}) });
-  }
   const own = rowsOf(settlement).find((row) => nameOf(row) === winner);
   const words = own && 'modifiers' in own ? own.modifiers : null;
   let ps = /** @type {Rec} */ (seatPassedTo(/** @type {any} */ (settlement), { winner, cause: 'appointment', tick: null, gain: 0, fallen: null }));
@@ -108,9 +100,7 @@ function apply(settlement, change) {
     const { modifiers: _risen, ...rest } = row;
     return words ? { ...rest, modifiers: words } : rest;
   });
-  // and they leave it with the seat (a place saved before keeps its list)
-  if (born && from === plain) ps = /** @type {Rec} */ (layGovernment({ ...ps, factions: ps.factions.filter((/** @type {any} */ row) => nameOf(row) !== plain) }, /** @type {any} */ (decisionOf(ps))));
-  const factions = ps.factions.map((/** @type {Rec} */ row) => ({ ...row }));
+  const factions = ps.factions.map((/** @type {Rec} */ row) => ({ ...row, ...(nameOf(/** @type {any} */ (row)) === plain && !row.desc ? { desc: HOLDER_LINES.folk } : {}) }));
   const holder = factions.find((/** @type {Rec} */ row) => row.isGoverning);
   const labels = new Map(rowsOf(before).map((row) => [nameOf(row), row.powerLabel]));
   settleClergyAfterTransfer(factions, new Set(factions.filter((/** @type {any} */ row) => row === holder || labels.get(nameOf(row)) !== row.powerLabel)), holder);
@@ -127,12 +117,6 @@ function apply(settlement, change) {
   if (born) settlement.powerStructure.seat.why = { seat: whyFromTheFacts(settlement), way: [] };
   governmentNameFollows(settlement, String(old.name || ''), settlement.powerStructure.seat.name);
   return { ok: true, settlement, delta: choiceDelta(before, settlement, 'ruler') };
-}
-
-/** The settlement as this choice would leave it; the one handed is untouched. null where the choice is refused. @param {Rec} settlement @param {string} power @returns {Rec | null} */
-export function previewRuler(settlement, power) {
-  const done = apply(structuredClone(settlement), { kind: CHOOSE_RULER, power });
-  return done.ok ? done.settlement : null;
 }
 
 export default { kind: CHOOSE_RULER, apply };

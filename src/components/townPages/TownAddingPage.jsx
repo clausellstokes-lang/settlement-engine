@@ -350,7 +350,7 @@ function AddingPage({ kind, saveId, onClose }) {
             {/* ONE SET, the page's whole list: one name is black under the mouse, and what is chosen turns grey meanwhile, in whatever group */}
             <div data-blot-set="">
               {groups.map((g) => (
-                <section key={g.id || 'one-run'} id={g.word ? `tp-class-${slugify(g.id)}` : 'tp-one-run'} data-lk-mark={g.word || undefined} className="tp-class">
+                <section key={g.id || 'one-run'} id={g.word ? `tp-class-${slugify(g.id)}` : 'tp-one-run'} data-lk-mark={g.word || heading} className="tp-class">
                   {g.word && <h3 className="tp-class__head">{g.word}</h3>}
                   <Names entries={g.entries} chosen={chosenKeys} onPress={onPress} says={teller.says} />
                 </section>
