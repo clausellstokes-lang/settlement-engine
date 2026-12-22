@@ -16,6 +16,7 @@
 --   12. a hide is served only where its card is served (225's body).
 --   4. a map no reader can open is not judged again for what it stored (091's body).
 --   5. one account does not fill the report lists (059's, 022's and 173's bodies).
+--   6. a name in the report lists, to a length.
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -919,9 +920,9 @@ as $$
     r.id as report_id,
     s.id as settlement_id,
     s.public_slug,
-    s.name as settlement_name,
-    s.tier,
-    s.gallery_image_url,
+    left(s.name, 480) as settlement_name, -- 253: a name, a tier and a picture's address to a length
+    left(s.tier, 64) as tier,
+    case when char_length(s.gallery_image_url) <= 1000 then s.gallery_image_url end as gallery_image_url,
     s.is_public,
     r.reason as report_reason,
     r.body as report_body,
@@ -982,7 +983,7 @@ as $$
   )
   select case when g.kind = 'map' and m.share_kind = 'map_with_campaign' then 'campaign' else g.kind end,
          g.target_id,
-         case g.kind when 'settlement' then s.name when 'map' then m.name else left(c.body, 140) end,
+         case g.kind when 'settlement' then left(s.name, 480) when 'map' then left(m.name, 480) else left(c.body, 140) end,
          case g.kind when 'settlement' then s.is_public when 'map' then m.is_public else (cs.is_public and c.hidden_at is null) end,
          g.c, g.reasons, g.latest
     from g
@@ -992,3 +993,6 @@ as $$
     left join public.settlements cs on cs.id = c.settlement_id
    order by g.n, g.latest desc;
 $$;
+
+-- -- 6. a name in the report lists, to a length ----------------------------------------------------------------------
+-- the lengths stand in the two lists above, under 5

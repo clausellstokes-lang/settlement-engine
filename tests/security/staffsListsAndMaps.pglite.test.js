@@ -268,3 +268,18 @@ describe('5. one account does not fill the report lists', () => {
     await db.exec('delete from public.gallery_map_reports; delete from public.gallery_comment_reports; delete from public.user_action_rate_limits;');
   });
 });
+
+describe('6. a name in the report lists, to a length', () => {
+  it('a name, a tier and an address of any length', async () => {
+    const id = await town(MAKER, { more: { gallery_image_url: `https://example.test/${'p'.repeat(5000)}` } });
+    await q('update public.settlements set name = $2, tier = $3 where id = $1', [id, 'N'.repeat(100_000), 't'.repeat(5000)]);
+    const m = await map(MAKER, { name: 'M'.repeat(100_000) });
+    await signedIn(MAKER, 'select public.publish_map($1)', [m]);
+    await signedIn(READER, "select public.report_gallery_dossier($1, 'spam')", [id]);
+    await signedIn(READER, "select public.report_gallery_map($1, 'spam')", [m]);
+    const [r] = await signedIn(ADMIN, 'select settlement_name, tier, gallery_image_url from public.list_gallery_reports()');
+    expect(r).toEqual({ settlement_name: 'N'.repeat(480), tier: 't'.repeat(64), gallery_image_url: null });
+    expect((await signedIn(ADMIN, 'select label from public.list_open_report_targets()')).map((x) => x.label.length)).toEqual([480, 480]);
+    await db.exec('delete from public.gallery_reports; delete from public.gallery_map_reports; delete from public.user_action_rate_limits;');
+  });
+});
