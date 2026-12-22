@@ -63,8 +63,8 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
             <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.danger,marginBottom:5}}>Tensions</div>
             {link.tensions.map((t,i)=><div key={i} style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag2,marginBottom:3,lineHeight:1.4}}>• <MentionText text={t} selfId={neighbourId}/></div>)}
           </div>}
-          {link.opportunities?.length>0&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #a8d8b0',padding:'8px 10px'}}>
-            <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.success,marginBottom:5}}>Opportunities</div>
+          {link.opportunities?.length>0&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',padding:'8px 10px'}}>
+            <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.inkMag,marginBottom:5}}>Opportunities</div>
             {link.opportunities.map((o,i)=><div key={i} style={{fontSize:proseFontSize(FS.sm,mobile),color:swatch.inkMag,marginBottom:3,lineHeight:1.4}}>• <MentionText text={o} selfId={neighbourId}/></div>)}
           </div>}
         </div>}
@@ -98,7 +98,7 @@ export function NeighbourLinkCard({link,settlement,styleFor}) {
         </div>}
         {link.tradeGoods?.length>0&&<div style={{marginTop:8}}>
           <div style={{fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:700,color:swatch.inkMag3,marginBottom:5}}>Trade goods</div>
-          <div style={{display:'flex',flexWrap:'wrap',gap:4}}>{link.tradeGoods.map((g,i)=><Tag key={i} color="#1a5a28">{g}</Tag>)}</div>
+          <div style={{display:'flex',flexWrap:'wrap',gap:4}}>{link.tradeGoods.map((g,i)=><Tag key={i} color="#1c1409">{g}</Tag>)}</div>
         </div>}
         {link.plotHooks?.length>0&&<div style={{marginTop:8}}>
           {link.plotHooks.map((h,i)=><PlotHook key={i} text={typeof h==='string'?h:Ti(h)}/>)}

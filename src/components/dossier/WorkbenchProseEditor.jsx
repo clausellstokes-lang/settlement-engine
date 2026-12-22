@@ -174,7 +174,7 @@ function FieldRow({ field, entity, entityKind, entityIndex }) {
           role={note.tone === 'warn' ? 'alert' : 'status'}
           style={{
             margin: '4px 0 0',
-            color: note.tone === 'warn' ? swatch.danger : swatch.success,
+            color: note.tone === 'warn' ? swatch.danger : swatch.inkMag2,
             fontSize: proseFontSize(FS.xxs, mobile),
             lineHeight: 1.45,
           }}

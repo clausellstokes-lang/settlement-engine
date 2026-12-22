@@ -15,13 +15,13 @@ Object.values(SUPPLY_CHAIN_NEEDS || {}).forEach(cat => {
 
 // ── Status config ─────────────────────────────────────────────────────────────
 export const STATUS = {
-  active:      { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Active',      dot: '●' },
+  active:      { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Active',      dot: '●' },
   confirmed:   { color: '#6b5340', bg: '#f8f5f0', border: '#c8b898', label: 'Reviewed',    dot: '✓' },
   stale:       { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', label: 'Needs Review', dot: '◐' },
   blocked:     { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', label: 'Blocked',     dot: '◐' },
   ineligible:  { color: '#6b5340', bg: '#f8f5f0', border: '#c8b898', label: 'Ineligible',  dot: '○' },
-  running:     { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running',     dot: '●' },
-  operational: { color: '#1a5a28', bg: '#f0faf2', border: '#a8d8b0', label: 'Running',     dot: '●' },
+  running:     { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
+  operational: { color: '#1c1409', bg: '#faf8f4', border: '#d8c8a8', label: 'Running',     dot: '●' },
   vulnerable:  { color: '#8a5010', bg: '#fdf8ec', border: '#e0c070', dot: '◐' }, // W2: no word here (the panel prints colour and the dot); a line's word is supplyLineWord.js's
   impaired:    { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Supply disrupted', dot: '○' },
   broken:      { color: '#8b1a1a', bg: '#fdf4f4', border: '#e8b0b0', label: 'Broken',      dot: '✕' },
@@ -98,16 +98,16 @@ const OutputNode = ({ label, isExport }) => {
   return (
   <div style={{
     display: 'flex', alignItems: 'center', gap: 3,
-    background: isExport ? '#f0faf2' : '#faf8f4',
-    border: `1px solid ${isExport ? '#88c880' : '#d8c8a8'}`,
+    background: swatch['#FAF8F4'],
+    border: '1px solid #d8c8a8',
     padding: '3px 8px', flexShrink: 0,
   }}>
-    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.success }}>↗</span>}
+    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag }}>↗</span>}
     <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: isExport ? 700 : 500,
-      color: isExport ? '#1a5a28' : '#6b5340' }}>
+      color: isExport ? '#1c1409' : '#6b5340' }}>
       {label}
     </span>
-    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.success, marginLeft: 2, textTransform: 'uppercase' }}>Export</span>}
+    {isExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag, marginLeft: 2, textTransform: 'uppercase' }}>Export</span>}
   </div>
   );
 };
@@ -203,7 +203,7 @@ export function ChainRow({ chain, instNames, primaryExports, mobile }) {
             An unguarded span emitted an empty box that still ate the flex gap. */}
         {chain.resourceIcon && <span style={{ fontSize: FS.sm }}>{chain.resourceIcon}</span>}
         <span style={{ fontSize: FS.sm, fontWeight: 700, color: st.color, flex: 1 }}>{chain.label}</span>
-        {hasExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.success, background: swatch['#E8F5EC'], border: '1px solid #a8d8b0', padding: '1px 5px', textTransform: 'uppercase' }}>Export</span>}
+        {hasExport && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.inkMag, padding: '1px 5px', textTransform: 'uppercase' }}>Export</span>}
         <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 700, color: st.color }}>{st.dot}</span>
       </div>
     );

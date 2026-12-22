@@ -167,7 +167,7 @@ function SummaryTab({ settlement:r }) {
   };
 
   // Economy situation tile values
-  const ecoTileColor=eco.prosperity==='Thriving'||eco.prosperity==='Prosperous'?'#1a5a28':eco.prosperity==='Struggling'||eco.prosperity==='Poor'||eco.prosperity==='Impoverished'?'#8b1a1a':'#a0762a';
+  const ecoTileColor=eco.prosperity==='Thriving'||eco.prosperity==='Prosperous'?'#1c1409':eco.prosperity==='Struggling'||eco.prosperity==='Poor'||eco.prosperity==='Impoverished'?'#8b1a1a':'#a0762a';
   const ecoSub=foodCanon.deficit>0?`Food deficit ${foodCanon.deficitPct}%`:foodCanon.surplus>0?'Food surplus':'';
 
   // Defense tile. R-5b item #20: the sub-line was "Avg. score N/100" — the raw
@@ -180,7 +180,7 @@ function SummaryTab({ settlement:r }) {
 
   // Power stability color
   const powStab=ps?.stability||'';
-  const powColor=powStab.toLowerCase().includes('stable')&&!powStab.toLowerCase().includes('unstable')?'#1a5a28':powStab.toLowerCase().includes('critical')||powStab.toLowerCase().includes('desperate')?'#8b1a1a':'#a0762a';
+  const powColor=powStab.toLowerCase().includes('stable')&&!powStab.toLowerCase().includes('unstable')?'#1c1409':powStab.toLowerCase().includes('critical')||powStab.toLowerCase().includes('desperate')?'#8b1a1a':'#a0762a';
 
   return (
     <div>
@@ -349,11 +349,11 @@ function SummaryTab({ settlement:r }) {
       </div>}
 
       {/* ── SETTING accordion ─────────────────────────────────────────────── */}
-      {(firstQuarter||spatial?.layout||hist?.historicalCharacter||Array.isArray(reason))&&<div style={{border:'1px solid #c8d8b0',overflow:'hidden',marginBottom:10}}>
-        <Button variant="ghost" aria-expanded={settingOpen} aria-pressed={settingOpen} onClick={()=>setSettingOpen(v=>!v)} fullWidth trailingIcon={<span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}>{settingOpen?'▾':'▴'}</span>} style={{justifyContent:'space-between',padding:'9px 13px',background:settingOpen?'#edf5e8':'#f4faf0',border:'none',borderRadius:0,WebkitTapHighlightColor:'transparent'}}>
-          <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch['#1A4A2A'],textTransform:'uppercase',letterSpacing:'0.06em'}}>Setting & Context</span>
+      {(firstQuarter||spatial?.layout||hist?.historicalCharacter||Array.isArray(reason))&&<div style={{border:'1px solid #e0d0b0',overflow:'hidden',marginBottom:10}}>
+        <Button variant="ghost" aria-expanded={settingOpen} aria-pressed={settingOpen} onClick={()=>setSettingOpen(v=>!v)} fullWidth trailingIcon={<span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:muted}}>{settingOpen?'▾':'▴'}</span>} style={{justifyContent:'space-between',padding:'9px 13px',background:swatch['#FAF8F4'],border:'none',borderRadius:0,WebkitTapHighlightColor:'transparent'}}>
+          <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag,textTransform:'uppercase',letterSpacing:'0.06em'}}>Setting & Context</span>
         </Button>
-        {settingOpen&&<div style={{padding:'12px 14px',borderTop:'1px solid #c8d8b0'}}>
+        {settingOpen&&<div style={{padding:'12px 14px',borderTop:'1px solid #e0d0b0'}}>
           {/* Layout + historical character */}
           {(spatial?.layout||hist?.historicalCharacter)&&<div style={{display:'flex',gap:16,flexWrap:'wrap',marginBottom:8}}>
             {spatial?.layout&&<p style={{fontSize:proseFontSize(FS.xs, isMobile),fontWeight:600,color:swatch.inkMag2,margin:0,flex:'1 1 140px'}}>{churchLineShown(spatial.layout, r)}</p>}
@@ -362,7 +362,7 @@ function SummaryTab({ settlement:r }) {
           {/* All quarters listed compactly */}
           {spatial?.quarters?.length>0&&<div style={{display:'flex',flexDirection:'column',gap:5,marginBottom:10}}>
             {spatial.quarters.map((q,i)=><div key={i} style={{display:'flex',gap:8,alignItems:'baseline'}}>
-              <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch['#1A4A2A'],flexShrink:0,minWidth:130}}>{q.name}</span>
+              <span style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag,flexShrink:0,minWidth:130}}>{q.name}</span>
               <span style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3}}>{q.location}</span>
               {/* The quarter's landmarks are raw catalogue keys (see OverviewTab's note). */}
               {q.landmarks?.length>0&&<span style={{fontSize:chromeFontSize(FS.xxs, isMobile),color:MUTED}}>{q.landmarks.slice(0,2).map(l=>institutionDisplayNameShownIn(l, r)).join(', ')}</span>}
@@ -402,7 +402,7 @@ function SummaryTab({ settlement:r }) {
                     keeps the RAW institution, because it is an identity, not a word. NAMES BUILD 1, unit 2: through the
                     door, so the A-to-Z order reads the name as this town prints it (N-8 point 4 (b)). */}
                 {[...instByCat[cat]].sort((a,b)=>institutionDisplayNameShownIn(a, r).localeCompare(institutionDisplayNameShownIn(b, r))).map((inst,i)=>{
-                  const srcColor=inst.source==='required'?gold:inst.source==='forced'?'#1a5a28':inst.source==='auto-resolved'?'#2a3a7a':'#6b5340';
+                  const srcColor=inst.source==='required'?gold:inst.source==='forced'?'#1c1409':inst.source==='auto-resolved'?'#2a3a7a':'#6b5340';
                   return <span id={entityAnchor('institution', inst)} key={i} style={{fontSize:chromeFontSize(FS.xs, isMobile),padding:'2px 8px',background:`${srcColor}10`,border:`1px solid ${srcColor}30`,color:ink,fontWeight:500,scrollMarginTop:ANCHOR_OFFSET}}>{institutionDisplayNameShownIn(inst, r)}</span>;
                 })}
               </div>

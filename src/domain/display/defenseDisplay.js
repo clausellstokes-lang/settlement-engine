@@ -392,7 +392,7 @@ export function deriveSupportingCapabilities(settlement) {
       status: facts.hasHospital ? 'Hospital present'
         : facts.hasHealer ? (healerSubject(facts.healerName) === 'A healer' ? 'Healer' : 'Infirmary')
           : clergyHere(r) ? 'Clergy care' : 'None', // W2-C-LEAVES item 3: clergy who live here, by the faith's home
-      color: facts.hasHospital ? '#1a5a28' : (facts.hasHealer || clergyHere(r)) ? '#7a5010' : '#8b1a1a', score: null,
+      color: facts.hasHospital ? '#1c1409' : (facts.hasHealer || clergyHere(r)) ? '#7a5010' : '#8b1a1a', score: null,
       note: facts.hasHospital ? 'Casualty treatment, outbreak containment, recovery capacity.'
         // W2-C-LEAVES-12, the chair's ruling (H): NO SURFACE PRINTS A CATALOGUE NAME'S BRACKET ("Major monasteries (5-10)."):
         // the healer is named by its display label, its count band struck (`healerLabel`)

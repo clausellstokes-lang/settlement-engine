@@ -53,7 +53,7 @@ const VARIANTS = Object.freeze({
   },
   'generated/canon': {
     glyph: '●', label: 'canon',
-    bg: 'rgba(26,74,32,0.10)', fg: '#1a4a20', bdr: 'rgba(26,74,32,0.35)',
+    bg: 'transparent', fg: swatch.inkMag, bdr: 'transparent',
   },
   'generated/optional': {
     glyph: '○', label: 'optional',

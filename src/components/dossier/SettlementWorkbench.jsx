@@ -591,7 +591,7 @@ function ChangeDock({ readOnly = false }) {
                 {undoButtonLabel(undoStatus)}
               </Button>
               {undoStatus === 'succeeded' && (
-                <span role="status" style={{ color: swatch.success, fontSize: chromeFontSize(FS.xxs, mobile) }}>
+                <span role="status" style={{ color: swatch.inkMag2, fontSize: chromeFontSize(FS.xxs, mobile) }}>
                   The last applied batch was undone. The settlement now reflects its earlier snapshot.
                 </span>
               )}

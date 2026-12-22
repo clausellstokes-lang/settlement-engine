@@ -19,7 +19,7 @@ import { tierNounFor, weaveBlock } from '../../../domain/display/stateProse/weav
 // 884 births at aac79b808, every one); they now read the words TENSION_META below gives those templates.
 export const ALL_EC = {
   ...EVENT_COLORS,
-  demographic: {color:'#1a5a28',bg:'#f0faf2',border:'#a8d8b0',label:'Demographic'},
+  demographic: {color:'#1c1409',bg:'#faf8f4',border:'#e0d0b0',label:'Demographic'},
   exile_return: {color:'#7a4010',bg:'#faf4ec',border:'#d8c090',label:'Occupation Legacy'},
   occupation_infiltration: {color:'#3a1a6a',bg:'#f4f0fd',border:'#c0b0e0',label:'Infiltration Fear'},
 };

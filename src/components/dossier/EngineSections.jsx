@@ -178,7 +178,7 @@ export function DefenseWarFrontSection({ settlement, warStatus = null, nameFor =
         <ul style={{ margin: `0 0 ${SP.sm}px`, padding: '0 0 0 14px', listStyle: 'none' }}>
           {model.contributors.slice(0, 6).map((c, i) => (
             <li key={i} style={{ fontSize: FS.xs, color: BODY, marginBottom: 2 }}>
-              <span style={{ color: c.delta > 0 ? BAND_COLOR.adequate : c.delta < 0 ? BAND_COLOR.critical : MUTED, fontWeight: 700 }}>
+              <span style={{ color: c.delta > 0 ? BODY : c.delta < 0 ? BAND_COLOR.critical : MUTED, fontWeight: 700 }}>
                 {c.delta > 0 ? `+${c.delta}` : c.delta < 0 ? `${c.delta}` : '·'}
               </span>{' '}{c.reason}
             </li>
@@ -250,7 +250,7 @@ export function PowerSuccessionSection({ settlement }) {
   const riskColor = riskLabel === 'Critical. The seat could fall' ? RED
     : riskLabel === 'Contested' ? AMBER
       : riskLabel === 'Holding' ? GOLD
-        : GREEN;
+        : INK;
 
   return (
     <SectionShell title="Rule and succession" accent={GOLD} literary testid="power-succession-section">
