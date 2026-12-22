@@ -86,15 +86,15 @@ describe('a reason the record denies is not said', () => {
 describe('where no line is owed', () => {
   test('a folded place, a changed seat, no seat', () => {
     const s = place();
-    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, from: 'folded' } } })).toBe('');
-    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, why: null } } })).toBe('');
-    expect(whyLineOf({})).toBe('');
-    expect(whyLineOf(null)).toBe('');
+    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, from: 'folded' } } })).toBeNull();
+    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, why: null } } })).toBeNull();
+    expect(whyLineOf({})).toBeNull();
+    expect(whyLineOf(null)).toBeNull();
   });
   test('a reader is told nothing from a record that was not faced', () => {
     const s = place({ name: 'Organized Crime', kind: 'criminal' });
-    expect(whyLineOf(s, { audience: 'reader' })).toBe('');
-    expect(whyLineOf(s)).not.toBe('');
+    expect(whyLineOf(s, { audience: 'reader' })).toBeNull();
+    expect(whyLineOf(s)).not.toBeNull();
   });
 });
 

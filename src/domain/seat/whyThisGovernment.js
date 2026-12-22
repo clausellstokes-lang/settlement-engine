@@ -166,26 +166,26 @@ function reasonWords(s, reasons, seatKey) {
 }
 
 /**
- * THE LINE THAT SAYS WHY, or '' where none is owed.
+ * THE LINE THAT SAYS WHY, or null where none is owed.
  * @param {any} settlement the record as it stands (for another reader, the SERVED record)
  * @param {{ audience?: 'owner'|'reader' }} [options]
- * @returns {string}
+ * @returns {string|null}
  */
 export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const seat = settlement?.powerStructure?.seat;
   const why = seat?.why;
-  if (!why || seat.from === 'folded' || !seat.way) return '';
+  if (!why || seat.from === 'folded' || !seat.way) return null;
   const kind = String(seat.kind ?? '');
-  if (audience === 'reader' && kind === 'criminal') return '';
+  if (audience === 'reader' && kind === 'criminal') return null;
   const { seat: holder, others } = sharesOf(settlement);
-  if (!holder) return '';
+  if (!holder) return null;
   // On another reader's page the last other power may be hidden: "no other power stands here" is then what the page shows.
   const seatKey = why.seat ?? (others.length ? 'strongest' : 'alone');
   const first = seatSentence(settlement, holder, others, seatKey, holder.share);
-  if (seatKey === 'occupied') return first;
+  if (seatKey === 'occupied') return first || null;
   const words = wordsKeyOf(settlement, kind);
   const plain = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
-  if (!plain) return first;
+  if (!plain) return first || null;
   const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonHolds(settlement, r)).slice(0, MOST_REASONS);
   const reasons = held.length ? reasonWords(settlement, held, seatKey) : '';
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
