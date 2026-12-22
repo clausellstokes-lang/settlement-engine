@@ -485,8 +485,8 @@ const REDEEM_CODE_SHAPE = /^SFC-[0-9A-HJKMNP-TV-Z]{12}$/;
 scopedEnv.test('an admin mints a credits code: high-entropy SFC code, server-shaped row, code never audited', async () => {
   const stub = makeMintAdminClient('admin');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 5 },
-      { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 25, max_uses: 5, confirm: { typedMintPhrase: 'MINT A CODE' } },
+      twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 200);
@@ -514,8 +514,8 @@ scopedEnv.test('an admin mints a credits code: high-entropy SFC code, server-sha
 scopedEnv.test('a free_month mint defaults applies_to to subscription and requires the operator coupon id', async () => {
   const stub = makeMintAdminClient('developer');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'free_month', stripe_coupon_id: 'referral_free_month', max_uses: 1 },
-      { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'free_month', stripe_coupon_id: 'referral_free_month', max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } },
+      twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'dev1', email: 'dev@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 200);
@@ -530,7 +530,7 @@ scopedEnv.test('a free_month mint defaults applies_to to subscription and requir
 scopedEnv.test('a free_month mint WITHOUT a stripe_coupon_id is rejected 400 before any insert', async () => {
   const stub = makeMintAdminClient('admin');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'free_month', max_uses: 1 }, { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'free_month', max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } }, twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 400);
@@ -540,7 +540,7 @@ scopedEnv.test('a free_month mint WITHOUT a stripe_coupon_id is rejected 400 bef
 scopedEnv.test('a credits mint without a positive credit_amount is rejected 400 before any insert', async () => {
   const stub = makeMintAdminClient('admin');
   const res = await handleAdminActions(
-    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 0, max_uses: 1 }, { Authorization: 'Bearer jwt' }),
+    req({ action: 'mint_redeem_code', kind: 'credits', credit_amount: 0, max_uses: 1, confirm: { typedMintPhrase: 'MINT A CODE' } }, twoKeyHeaders()),
     { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
   );
   assertEquals(res.status, 400);
