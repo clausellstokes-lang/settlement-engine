@@ -182,6 +182,11 @@ describe('a failed act prints the page\'s own line, never the program\'s words',
     fireEvent.change(screen.getByLabelText('Your reply'), { target: { value: 'Hello' } });
     fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
     await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Your reply was not sent. Try again.'));
+    // A reply that was sent is never said to have not been: only the thread's second reading fails here.
+    failing('list_ticket_thread');
+    fireEvent.click(screen.getByRole('button', { name: 'Reply' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('This ticket did not load. Go back to tickets and open it again.'));
+    expect(/** @type {HTMLTextAreaElement} */ (screen.getByLabelText('Your reply')).value).toBe('');
   });
 
   test('a new ticket', async () => {

@@ -211,11 +211,19 @@ export default function AccountTickets({ operatorMessage = null }) {
     try {
       await callAccount({ action: 'reply_ticket', ticketId: active.id, body: replyBody.trim() });
       setReplyBody('');
-      const data = await callAccount({ action: 'list_ticket_thread', ticketId: active.id });
-      setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
       logged('reply', e);
       setError('Your reply was not sent. Try again.');
+      setReplying(false);
+      return;
+    }
+    // The reply is sent: a thread that does not load again is its own failure, never the reply's.
+    try {
+      const data = await callAccount({ action: 'list_ticket_thread', ticketId: active.id });
+      setEvents(Array.isArray(data?.events) ? data.events : []);
+    } catch (e) {
+      logged('open', e);
+      setError('This ticket did not load. Go back to tickets and open it again.');
     } finally {
       setReplying(false);
     }
