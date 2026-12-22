@@ -116,11 +116,11 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   // door's two words and no launch pill (ONE DOOR, ONE MARK, N-136 point 2 (c);
   // tests/components/oneDoorOneMark.test.jsx). These two pins carry the card's launch lock
   // with that door opened by the one helper, as FaithSection's does.
-  it('CustomContentUpsell: "Upgrade to Premium" (signed-in free user)', () => {
+  it('CustomContentUpsell: "See Cartographer" (signed-in free user)', () => {
     DOORS_OPEN.names = ['custom-content'];
     setStore({ setPurchaseModalOpen: vi.fn() });
     render(<CustomContentUpsell existingCount={0} isAnon={false} />);
-    expectLockedWithPill(screen.getByText('Upgrade to Premium', { selector: 'button' }));
+    expectLockedWithPill(screen.getByText('See Cartographer', { selector: 'button' }));
   });
 
   // The ANONYMOUS arm used to be a bare sentence with no control at all. It now
