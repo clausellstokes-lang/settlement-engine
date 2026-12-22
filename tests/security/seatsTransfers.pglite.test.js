@@ -256,6 +256,41 @@ describe('E: a reversal', () => {
   });
 });
 
+describe('E2: a payment taken back after the seat has gone on', () => {
+  const gone = async (form) => {
+    await founder(SELLER);
+    const id = await finished(SELLER, BUYER, form);
+    expect((await call('claim_founder_seat_buyback', BUYER, 'account_credits')).ok).toBe(true);
+    expect((await call('claim_next_founder_seat', THIRD)).assigned).toBe(true);
+    return id;
+  };
+  const record = (id) => q("select actor, detail->>'reason' as reason, detail->>'note' as note from public.founder_transfer_events where case_id = $1 and event = 'payment_taken_back'", [id]);
+  const due = (id) => q("update public.founder_transfer_cases set payout_due_at = now() - interval '9 days', updated_at = now() - interval '2 days' where id = $1", [id]);
+  it.each([['scheduled', 'connect_cash'], ['scheduled', 'account_credits'], ['held', 'connect_cash'], ['held', 'account_credits']])('a payout %s, %s, is stopped, said once, and never claimed or chosen again', async (status, form) => {
+    const id = await gone(form);
+    await q('update public.founder_transfer_cases set payout_status = $2 where id = $1', [id, status]);
+    for (let twice = 0; twice < 2; twice += 1) expect(await call('transfer_case_reverse', id, 'dispute_or_refund')).toEqual({ ok: false, reason: 'seat_moved_on' });
+    expect(await caseOf(id)).toMatchObject({ state: 'finalized', payout_status: 'failed' });
+    expect(await record(id)).toEqual([{ actor: 'system', reason: 'dispute_or_refund', note: 'The payment was taken back after the seat had gone on; the payout was stopped.' }]);
+    await due(id);
+    expect((await call('claim_due_transfer_payout')).reason).toBe('none_due');
+    expect((await call('reelect_transfer_payout', id, SELLER)).reason).toBe('not_reelectable');
+  });
+  it.each(['released', 'releasing'])('a payout %s stays as it is, and the record says so', async (status) => {
+    const id = await gone('connect_cash');
+    await q('update public.founder_transfer_cases set payout_status = $2 where id = $1', [id, status]);
+    expect(await call('transfer_case_reverse', id, 'dispute_or_refund')).toEqual({ ok: false, reason: 'payout_released' });
+    expect(await caseOf(id)).toMatchObject({ state: 'finalized', payout_status: status });
+    expect((await record(id)).map((r) => r.note)).toEqual([`The payment was taken back after the seat had gone on; the payout stands as it is: ${status}.`]);
+  });
+  it('a reversal that gives the seat back writes no such line', async () => {
+    await founder(SELLER);
+    const id = await finished(SELLER, BUYER);
+    expect((await call('transfer_case_reverse', id, 'dispute_or_refund')).ok).toBe(true);
+    expect(await record(id)).toEqual([]);
+  });
+});
+
 describe('F: a purchase', () => {
   it('holds the profile of its buyer before it looks for a seat, and answers with the same seat again', async () => {
     const { seat_id: seat } = await call('claim_next_founder_seat', BUYER);

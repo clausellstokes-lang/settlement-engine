@@ -426,6 +426,19 @@ begin
   select * into v_case from public.founder_transfer_cases where id = p_case;
   if not found then return jsonb_build_object('ok', false, 'reason', 'no_case'); end if;
   if v_case.state <> 'finalized' then return jsonb_build_object('ok', false, 'reason', 'wrong_state'); end if;
+  -- 252: where the seat has gone on, a payout that has not begun is stopped, and the case's record says so once
+  if exists (select 1 from public.founder_seats where seat_id = v_case.seat_id
+              and holder_user_id is not null and holder_user_id not in (v_case.to_user, v_case.from_user))
+     and not exists (select 1 from public.founder_transfer_events where case_id = p_case and event = 'payment_taken_back') then
+    update public.founder_transfer_cases set payout_status = 'failed', updated_at = now()
+      where id = p_case and state = 'finalized' and payout_status in ('scheduled','held')
+      returning id into v_updated;
+    perform public._log_founder_transfer_event(p_case, 'system', 'payment_taken_back',
+      jsonb_build_object('seat_id', v_case.seat_id, 'reason', p_reason, 'note', case when v_updated is not null
+        then 'The payment was taken back after the seat had gone on; the payout was stopped.'
+        else 'The payment was taken back after the seat had gone on; the payout stands as it is: '
+             || (select payout_status from public.founder_transfer_cases where id = p_case) || '.' end));
+  end if;
   if v_case.payout_status in ('released','releasing') then
     return jsonb_build_object('ok', false, 'reason', 'payout_released');
   end if;
