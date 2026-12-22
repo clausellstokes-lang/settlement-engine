@@ -39,7 +39,7 @@ const PAGES = [
   // lines 2 and 4); no sentence of the legal text moved. Before: e341d1c2…ad69.
   // Re-pinned (LONG PAGES 3, 2026-12-22) for the whole page's new text, sent to the owner with every changed promise
   // named. Before: 30744ac7…8675.
-  ['Privacy', PrivacyPage, '2667f2c64130a92f2966128cf839a6df07a5eb94cf30a5d41941fa4433ce91d4'],
+  ['Privacy', PrivacyPage, '5215a684cdc2946f560391e262c669b664cb14da28733f6e4de80652be362a70'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
