@@ -110,7 +110,7 @@ describe('a page that changes its kind', () => {
     expect(part(page, '[data-town-pressed="add"]')).toMatch(/^Add\S/);
     expect(page.told().indexOf('Add')).toBeLessThan(page.told().indexOf('What changes'));
     expect(black(page)).toContain(put);
-    expect(black(page)).not.toContain(out);
+    expect(black(page)).not.toContain(out); // anchored: the same names are found to hold the one put in on the line above
     // a second press takes a press back
     page.press(out);
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
@@ -150,7 +150,8 @@ describe('a page that changes its kind', () => {
     expect(part(page, '[data-town-ruler-now="Government"]')).toBe(`GovernmentWar Council, now ${town.powerStructure.seat.name}`);
     expect(page.q('[data-town-ruler-now="Who rules"]')).toBeNull();
     expect(part(page, '[data-town-left]')).toContain(`The history of ${town.name} stays as it was.`);
-    expect(page.told()).not.toContain('One more thing stays as it was.');
+    expect(page.told()).toMatch(/\S/);
+    expect(page.told()).not.toContain('One more thing stays as it was.'); // anchored: the same column is found to tell something on the line above
     fireEvent.click(page.act('Cancel'));
     fireEvent.click(await page.findByText('Discard edit'));
     await waitFor(() => expect(page.onClose).toHaveBeenCalled());

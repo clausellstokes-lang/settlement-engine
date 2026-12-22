@@ -61,8 +61,8 @@ describe('O2: the eye beside each rumour', () => {
     const { container } = mount([liftable[0].id]);
     await waitFor(() => expect(container.querySelectorAll('.ek-mark--eye')).toHaveLength(liftable.length));
     expect(container.querySelector('[data-rumours-lift]')).toBe(null);
-    expect(container.textContent).not.toContain('Hidden from readers, by default');
-    expect(container.textContent).not.toContain('Shown, by you');
+    expect(container.textContent).not.toContain('Hidden from readers, by default'); // anchored: this same render is found to hold one eye per liftable rumour on the lines above
+    expect(container.textContent).not.toContain('Shown, by you'); // anchored: this same render is found to hold one eye per liftable rumour above
     const entries = screen.getAllByTestId('town-rumor');
     entries.forEach((entry, i) => {
       const eyes = entry.querySelectorAll('.ek-mark--eye');

@@ -375,7 +375,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect(css).toMatch(/\.sg \.cx-note \{[^}]*max-width: 34\.5rem;/);
     // RE-AIMED (CURES AFTER 14, C3 part two, the chair's order: one order on every section page): the heading is the bare h2 and the room above it is
     // the roll's, left by the field list. Before, it read `.sg h2.cx-sec { margin-top: var(--space-8); }`.
-    expect(css).not.toMatch(/h2\.cx-sec/);
+    expect(css).not.toMatch(/h2\.cx-sec/); // anchored: the same sheet is found to hold the pop and note rules above
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side \{[^}]*margin-bottom: var\(--space-7\);/);
     expect(css).toMatch(/\.sg \.sg-fields\.cx-side > div \{[^}]*scroll-margin-top: calc\(var\(--sf-header-h\) \+ var\(--space-4\)\);/);
     // Row 1403: on a phone each name stands above its text, in all four lists.
@@ -383,7 +383,7 @@ describe('the entry page /compendium/tier-village in the sample\'s form', () => 
     expect(phone, 'the 390 rule').toBeTruthy();
     expect(phone[1]).toMatch(/grid-template-columns: 1fr;/);
     // anchored: the same phone rule is matched three lines above, so the sheet was read
-    expect(css).not.toMatch(/grid-template-columns: 112px/);
+    expect(css).not.toMatch(/grid-template-columns: 112px/); // anchored: the same sheet is found to hold the pop and note rules above
   });
 });
 
@@ -528,7 +528,7 @@ describe('the Powers section on the Institutions page\'s pattern', () => {
       ['Office', 'Mage Warden (Village), Archmage (Town and larger)'], ['Steward', 'Tower Stewardship (Village and larger)'],
     ]);
     expect(facts['The Occupiers']).toEqual([['Office', 'Occupation Authority (Thorpe and larger)']]);
-    expect(h.parentElement.textContent).not.toMatch(/Organi[sz]ed Crime/);
+    expect(h.parentElement.textContent).not.toMatch(/Organi[sz]ed Crime/); // anchored: the same section's rows are found to read each government above
   });
 
   it('under a search, shows the rows that hold the word, each roll in its order, open, its counts equal to its rows', () => {

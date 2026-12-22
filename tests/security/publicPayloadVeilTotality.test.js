@@ -49,6 +49,7 @@ import {
 } from '../../src/lib/gallery.js';
 import { buildWorldExport } from '../../src/lib/worldExport.js';
 import { toPublicSafe, veilPublicPayload } from '../../src/domain/display/publicSafe.js';
+import { PLAIN_COUNCIL } from '../../src/domain/seat/readerFace.js';
 import { VEIL_MARK } from '../../src/lib/civility.js';
 import { TERMS } from '../../src/data/civilityLists.js';
 
@@ -270,19 +271,20 @@ describe('the public prose projection carries no private text (SW-B7b)', async (
   const { composePublicProse } = await import('../../src/components/new/publicProseCompose.js');
   const { withPublicProse } = await import('../../src/domain/display/publicProse.js');
   await ensureLaws();
-  const towns = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ({ i, owner: birth(i).settlement }));
+  const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
+  // the older law, for whose saved settlements the rule was written; the settlements of today are read in the last case
+  const towns = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => { const b = birth(i); return { i, today: b.settlement, owner: generateSettlementPipeline({ ...b.config, _seatLawVersion: 2 }, null, { seed: b.seed }) }; });
+
+  /** The plain council's own names: a page prints one of them for every hidden holder of the seat, so it hides nothing by itself. */
+  const PLAIN = new Set([...Object.values(PLAIN_COUNCIL), 'Elders', 'Officials']);
+  const hiding = (owner, row) => ({ ...owner, powerStructure: { ...owner.powerStructure, factions: owner.powerStructure.factions.map((f) => (f === row ? { ...f, hidden: true } : f)) } });
+  const pageProse = (rec) => JSON.stringify(toPublicSafe(withPublicProse(rec, composePublicProse(rec))).publicProse);
 
   test.each(towns.map(({ i }) => [i]))('soak1k-%i: no secret, goal, seed or hidden power name in the shipped text', (i) => {
     const owner = towns.find((t) => t.i === i).owner;
     const shippedText = JSON.stringify(composePublicProse(owner));
-    const spoken = (owner.powerStructure?.factions || []).find((f) => f?.faction && shippedText.includes(f.faction));
-    const planted = spoken ? {
-      ...owner,
-      powerStructure: {
-        ...owner.powerStructure,
-        factions: owner.powerStructure.factions.map((f) => (f === spoken ? { ...f, hidden: true } : f)),
-      },
-    } : owner;
+    const spoken = (owner.powerStructure?.factions || []).find((f) => f?.faction && !PLAIN.has(f.faction) && shippedText.includes(f.faction));
+    const planted = spoken ? hiding(owner, spoken) : owner;
     const projected = JSON.stringify(toPublicSafe(withPublicProse(planted, composePublicProse(planted))).publicProse);
     expect(projected.length).toBeGreaterThan(100);
     expect(projected.includes('"_seed"')).toBe(false); // anchored: the projection is non-empty (above)
@@ -295,11 +297,20 @@ describe('the public prose projection carries no private text (SW-B7b)', async (
     }
     // anchored: the unplanted shipped text speaks this name (the `spoken` find above)
     if (spoken) expect(projected.includes(spoken.faction)).toBe(false);
+    else {
+      // the plain council alone is spoken of: a hidden holder of another kind is told by that same name
+      const plain = owner.powerStructure.factions.find((f) => f.isGoverning);
+      const other = JSON.parse(JSON.stringify(owner).split(plain.faction).join('Night Court'));
+      const page = pageProse(hiding(other, other.powerStructure.factions.find((f) => f.isGoverning)));
+      const council = plain.faction;
+      expect([page, projected].map((x) => [x.includes(council), x.includes('Night Court')])).toEqual([[true, false], [true, false]]);
+    }
   });
 
   test('a shipped sentence naming a HIDDEN power is masked on the way out (the whole-projection mask covers publicProse)', () => {
-    const owner = towns[0].owner;
-    const power = (owner.powerStructure?.factions || []).find((f) => f?.faction);
+    const ofAnother = (o) => (o.powerStructure?.factions || []).find((f) => f?.faction && !PLAIN.has(f.faction));
+    const { owner } = towns.find((t) => ofAnother(t.owner));
+    const power = ofAnother(owner);
     expect(power).toBeTruthy();
     const line = `The town answers to ${power.faction} in all but name.`;
     const planted = {
@@ -314,6 +325,14 @@ describe('the public prose projection carries no private text (SW-B7b)', async (
     expect(shown).toContain(power.faction); // the control: unhidden, the name prints
     const projected = JSON.stringify(toPublicSafe(planted).publicProse);
     expectAbsentWithAnchorText(projected, power.faction, 'in all but name');
+    // a settlement of today: every power but the plain council's own, whose name is what the page prints for a hidden holder
+    const told = towns.flatMap(({ today }) => today.powerStructure.factions.filter((f) => !PLAIN.has(f.faction)).map((f) => {
+      const ps = { ...today.powerStructure, factions: today.powerStructure.factions.map((x) => (x === f ? { ...x, hidden: true } : x)) };
+      const prose = { v: 'pp-1', blocks: { 'general:overview': { situationLine: `The town answers to ${f.faction} in all but name.` } } };
+      const text = JSON.stringify(toPublicSafe({ ...today, powerStructure: ps, publicProse: prose }).publicProse);
+      return [text.includes('in all but name'), text.includes(f.faction)].join(' ');
+    }));
+    expect([...new Set(told)]).toEqual(['true false']);
   });
 });
 

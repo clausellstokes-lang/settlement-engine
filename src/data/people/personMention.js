@@ -276,7 +276,8 @@ function isSubject(sentence, start, end) {
 function oneSentence(sentence, people) {
   /** @type {Array<{ p: { name: string, gender: string, role: string, shared: boolean }, start: number, end: number }>} */
   const hits = [];
-  for (const p of [...people].sort((a, b) => b.name.length - a.name.length)) {
+  // a name the sentence does not hold builds no pattern: the most of them, and the pattern was a tenth of a birth's time
+  for (const p of people.filter((x) => sentence.includes(x.name)).sort((a, b) => b.name.length - a.name.length)) {
     const re = new RegExp(`${NOT_AFTER_LETTER}${esc(p.name)}${NOT_BEFORE_LETTER}`, 'gu');
     for (let m = re.exec(sentence); m; m = re.exec(sentence)) {
       const start = m.index; const end = start + p.name.length;
@@ -323,7 +324,7 @@ export function qualifiedPossessives(text, cards) {
   let out = text;
   for (const c of cards || []) {
     const name = str(c?.name);
-    if (!qualifiedPossessiveOf(name)) continue;
+    if (!qualifiedPossessiveOf(name) || !out.includes(name)) continue;
     out = out.replace(new RegExp(`${NOT_AFTER_LETTER}${esc(name)}(['’])s${NOT_BEFORE_LETTER}`, 'gu'), (_w, q) => /** @type {string} */ (qualifiedPossessiveOf(name, q)));
   }
   return out;

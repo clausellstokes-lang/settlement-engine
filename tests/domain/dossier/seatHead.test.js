@@ -50,9 +50,9 @@ describe('the government, the seat, the ruler', () => {
     const s = town('Artisans', 'craft', 'council', {}, [{ faction: 'Artisans', category: 'economy', power: 40 }, { faction: 'Religion', category: 'religious', power: 30 }]);
     const { powers, roster } = derivePowerStrata(s);
     expect(powers[0]).toMatchObject({ name: 'Artisans', role: 'ruler', archetype: 'craft' });
-    expect(powers[0]).not.toHaveProperty('seatOf');
+    expect(powers[0]).not.toHaveProperty('seatOf'); // anchored: the same row is found to hold its name, role and kind on the line above
     expect(roster.map((r) => r.name)).toEqual(['Artisans', 'Religion']);
-    expect(roster.map((r) => r.name)).not.toContain(s.powerStructure.government);
+    expect(roster.map((r) => r.name)).not.toContain(s.powerStructure.government); // anchored: the same names are read as the two powers on the line above
   });
   test('a crisis rules: its government is printed, its line, and the standing ruler keeps the title', () => {
     const s = town('Military', 'military', 'office');

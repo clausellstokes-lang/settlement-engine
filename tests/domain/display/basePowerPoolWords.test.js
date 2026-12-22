@@ -5,7 +5,7 @@
  * "the Military" with a singular one, "Religion" with no article. The two homes:
  *   - `domain/display/stateProse/generalStateProse.js`: DS-GEN-2 (the quarrel lines, "{faction} and {faction2} are at odds")
  *     and DS-REL-1's cross-settlement engagement ("{faction} of {settlement} is feuding with its rivals").
- *   - `domain/worldPulse/factionCompetition.js`: the power's moves ("X is maneuvering", "X has the weight now", the
+ *   - `domain/worldPulse/factionCompetition.js`: the power's moves ("X is manoeuvring", "X has the weight now", the
  *     headlines, the summaries and the reasons).
  * A town stored before (old names) prints exactly as it did.
  */
@@ -13,6 +13,7 @@ import { describe, expect, test } from 'vitest';
 import { generalStateProse } from '../../../src/domain/display/stateProse/generalStateProse.js';
 import { DOSSIER_STATE_PROSE_GENERAL } from '../../../src/data/dossierStateProse/general.generated.js';
 import { evaluateFactionRules, pressureIndex } from '../../../src/domain/worldPulse/index.js';
+import { variantByVid } from '../../helpers/drawnProse.js';
 
 /** name -> [inside a sentence, opening one, plural] (the table's words) */
 const BORN = {
@@ -61,10 +62,10 @@ describe('DS-GEN-2: every quarrel line names a born power as the table gives', (
         }
         for (const line of /** @type {string[]} */ (lines)) {
           for (const name of [a, b]) {
-            if (BORN[name][0] === name) expect(line, line).not.toMatch(new RegExp(`\\b[Tt]he ${name}\\b`));
-            else expect(line, line).not.toMatch(new RegExp(`(?<!\\b[Tt]he )\\b${name}\\b`));
+            if (BORN[name][0] === name) expect(line, line).not.toMatch(new RegExp(`\\b[Tt]he ${name}\\b`)); // anchored: the same lines are each found a sentence, matching their variants, above
+            else expect(line, line).not.toMatch(new RegExp(`(?<!\\b[Tt]he )\\b${name}\\b`)); // anchored: the same lines are each found a sentence, matching their variants, above
           }
-          expect(line, line).not.toMatch(/(^|[.!?]\s+)the /);
+          expect(line, line).not.toMatch(/(^|[.!?]\s+)the /); // anchored: the same lines are each found a sentence, matching their variants, above
         }
       }
     });
@@ -90,15 +91,19 @@ describe('DS-REL-1: the cross-settlement engagement line', () => {
   const draws = (/** @type {string} */ name) => SEEDS.map((seed) => generalStateProse({ name: 'Thornwall' }, {
     crossEngagements: [{ type: 'faction_engagement', partnerSettlement: 'Eastmarch', factionName: name }],
   }, { seed, audience: 'dm' }).relationships.engagements[0]?.sentence ?? '');
-  const LINE = (/** @type {string} */ who, /** @type {string} */ verb) => `${who} of Thornwall ${verb} in Eastmarch; the quarrel is between the two houses, not the two towns.`;
+  // the banked sentence, with the verb turned for a plural house
+  const LINE = (/** @type {string} */ who, /** @type {boolean} */ plural = false) => {
+    const said = variantByVid({ leaf: 'general', blockId: 'DS-REL-1', poolKey: 'cross-settlement engagements', vid: 1, slots: { faction: who, settlement: 'Thornwall', counterpart: 'Eastmarch' } });
+    return plural ? said.replace(/ is (\w+) with its /, ' are $1 with their ') : said;
+  };
 
   test.each([
-    ['Merchants', LINE('The Merchants', 'are feuding with their rivals')],
-    ['Arcane', LINE('The Arcane', 'is feuding with its rivals')],
-    ['Military', LINE('The Military', 'is feuding with its rivals')],
-    ['Religion', LINE('Religion', 'is feuding with its rivals')],
-    ['Merchant Guilds', LINE('The Merchant Guilds', 'are feuding with their rivals')],
-    ['Military/Guard', LINE('The Guard', 'is feuding with its rivals')],
+    ['Merchants', LINE('The Merchants', true)],
+    ['Arcane', LINE('The Arcane')],
+    ['Military', LINE('The Military')],
+    ['Religion', LINE('Religion')],
+    ['Merchant Guilds', LINE('The Merchant Guilds', true)],
+    ['Military/Guard', LINE('The Guard')],
   ])('%s', (name, expected) => {
     const lines = draws(name);
     expect(lines.some((line) => line.includes(expected)), expected).toBe(true);
@@ -145,20 +150,20 @@ describe('factionCompetition: a power\'s moves name it as the table gives', () =
   for (const [name, [inside, head, plural]] of Object.entries(BORN)) {
     test(`${name}: the article, the head, the verb and the pronoun`, () => {
       const said = sentencesOf(name);
-      const kinds = ['maneuvering', 'the weight now', 'feeding and tending', 'challenge to the government', 'institution', 'chance against', 'worn out'];
+      const kinds = ['manoeuvring', 'the weight now', 'feeding and tending', 'challenge to the government', 'institution', 'chance against', 'worn out'];
       for (const kind of kinds) expect(said.some((s) => s.includes(kind)), kind).toBe(true);
-      expect(said).toContain(`${head} ${plural ? 'are' : 'is'} maneuvering to change local power dynamics.`);
+      expect(said).toContain(`${head} ${plural ? 'are' : 'is'} manoeuvring to change local power dynamics.`);
       expect(said).toContain(`${head} ${plural ? 'have' : 'has'} the weight now to push for curfew.`);
       for (const s of said) {
-        if (inside === name) expect(s, s).not.toMatch(new RegExp(`\\b[Tt]he ${name}\\b`));
-        else expect(s, s).not.toMatch(new RegExp(`(?<!\\b[Tt]he )\\b${name}\\b`));
-        expect(s, s).not.toMatch(/^the /);
+        if (inside === name) expect(s, s).not.toMatch(new RegExp(`\\b[Tt]he ${name}\\b`)); // anchored: the same sentences are found to hold the power's moves above
+        else expect(s, s).not.toMatch(new RegExp(`(?<!\\b[Tt]he )\\b${name}\\b`)); // anchored: the same sentences are found to hold the power's moves above
+        expect(s, s).not.toMatch(/^the /); // anchored: the same sentences are found to hold the power's moves above
         // the verb right after the power's name agrees with its number
         const after = new RegExp(`\\b${name}('s|')? (\\w+)`).exec(s)?.[2];
-        if (after && new RegExp(`\\b${name} \\w`).test(s)) expect(after, s).not.toMatch(plural ? ONE : MANY);
-        if (plural && s.startsWith(head)) expect(s, s).not.toMatch(/\b(its|itself)\b/);
+        if (after && new RegExp(`\\b${name} \\w`).test(s)) expect(after, s).not.toMatch(plural ? ONE : MANY); // anchored: the word is captured from this sentence on the line above, and the if holds only where it is there
+        if (plural && s.startsWith(head)) expect(s, s).not.toMatch(/\b(its|itself)\b/); // anchored: the sentence is found to open with the power's head by the if on this line
         // a second verb of the same subject ("X has turned against them and is pressing") agrees too
-        if (s.startsWith(`${head} `)) expect(s, s).not.toMatch(plural ? /\band (is|has)\b/ : /\band (are|have)\b/);
+        if (s.startsWith(`${head} `)) expect(s, s).not.toMatch(plural ? /\band (is|has)\b/ : /\band (are|have)\b/); // anchored: the sentence is found to open with the power's head by the if on this line
       }
     });
   }
@@ -178,14 +183,14 @@ describe('factionCompetition: a power\'s moves name it as the table gives', () =
 
   test('a town stored before: the old names take their article and their number too (row 1450)', () => {
     const guilds = sentencesOf('Merchant Guilds', 'Noble Families');
-    expect(guilds).toContain('The Merchant Guilds are maneuvering to change local power dynamics.');
+    expect(guilds).toContain('The Merchant Guilds are manoeuvring to change local power dynamics.');
     expect(guilds).toContain('The Merchant Guilds have the weight now to push for curfew.');
     expect(guilds).toContain('The Merchant Guilds are pressing a challenge to the government');
     expect(guilds).toContain('The Merchant Guilds are feeding and tending people through the hard times, and they will remember who helped.');
     expect(guilds).toContain("The Merchant Guilds' people are worn out from campaigning and handing out aid.");
     expect(guilds.filter((s) => /(?<!\b[Tt]he )\bMerchant Guilds\b/.test(s))).toEqual([]);
     const guard = sentencesOf('Military/Guard', 'Noble Families');
-    expect(guard).toContain('The Guard is maneuvering to change local power dynamics.');
+    expect(guard).toContain('The Guard is manoeuvring to change local power dynamics.');
     expect(guard).toContain('The Guard has the weight now to push for curfew.');
     expect(guard.some((s) => /\bMilitary\b/.test(s))).toBe(false);
   });

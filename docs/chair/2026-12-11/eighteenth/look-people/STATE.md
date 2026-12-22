@@ -1,4 +1,7 @@
 # THE PEOPLE'S MEASURE (LOOK LEDGER 4, unit M; the eighteenth chair; measured at 9b34c8543 on lane/dossier-look-f2-2026-12-05, 23:05 to 23:25 UTC; NOTHING BUILT)
+
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-4.txt`, unit M. Two tabs: People
 (`src/components/new/tabs/NPCsTab.jsx`) and Relationships (`src/components/new/tabs/RelationshipsTab.jsx`). Read in the
 code, the parts each tab imports to print a line read whole, and both live tabs rendered in a scratch worktree on both

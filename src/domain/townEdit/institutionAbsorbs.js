@@ -17,7 +17,7 @@ import { isProtectedGenerationEntity } from '../generationOwnership.js';
  */
 
 /**
- * @param {Record<string, any>} town a saved town record (read, never changed)
+ * @param {Record<string, unknown>} town a saved town record (read, never changed)
  * @param {string} name an institution's name
  * @returns {InstitutionAbsorbs}
  */

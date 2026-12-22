@@ -11,6 +11,7 @@ import { generateHistory } from '../../src/generators/historyGenerator.js';
 import { eventOfReason, eventsTheSeatNames, pastReasonsOf } from '../../src/domain/seat/pastReasons.js';
 import { getActiveRng, setActiveRng, clearActiveRng } from '../../src/kernel/rngContext.js';
 import { createPRNG } from '../../src/kernel/prng.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const ROUTES = ['road', 'river', 'port', 'crossroads', 'isolated'];
@@ -127,6 +128,6 @@ describe('a siege says whether it held (R-11)', () => {
     const timeline = [{ templateType: 'external_threat', severity: 'major', description: 'Word came', yearsAgo: 3 }];
     expect(withSiegeEndings(timeline, {}, [])).toBe(timeline);
     expect(withSiegeEndings(timeline, { _seatLawVersion: 2 }, [])).toBe(timeline);
-    for (const { settlement } of PLACES) expect(JSON.stringify(settlement.history)).not.toContain('The siege came, and');
+    for (const { settlement } of PLACES) expectAbsentWithAnchor(JSON.stringify(settlement.history), 'The siege came, and', '"historicalEvents"');
   });
 });

@@ -9,6 +9,7 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { crisesOf } from '../../../src/domain/townEdit/houseCrisis.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
+import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 let towns = [];
 const town = (label) => towns.find((t) => t.label === label).settlement;
@@ -67,8 +68,8 @@ describe('the crisis kinds', () => {
       n += 1;
       const r = change(s, { kind: 'remove-crisis', type }, t.label);
       const next = r.town.settlement;
-      expect(types(next), t.label).not.toContain(type);
-      expect(next.config.stressTypes, t.label).not.toContain(type);
+      expectPresentThenAbsent(types(s), types(next), type, t.label);
+      expectPresentThenAbsent(s.config.stressTypes, next.config.stressTypes, type, t.label);
       for (const home of ['config', '_config']) expect(next[home].stressorEdits.resolved, t.label).toContain(type);
       // the founding's one line about the crisis of today leaves with it (REMOVING 1, (g)); the rest of the history is held
       expect(next.history.founding.stressNote, t.label).not.toBe(s.history.founding.stressNote);

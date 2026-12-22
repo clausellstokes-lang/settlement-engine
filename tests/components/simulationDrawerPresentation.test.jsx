@@ -24,7 +24,8 @@ describe('Simulation drawer — reader language', () => {
 
     fireEvent.click(trigger);
     const dialog = screen.getByRole('dialog', { name: 'How it was made' });
-    expect(dialog.textContent).not.toMatch(/same choices|rebuild|Open a stage|decided and why/i);
-    expect(dialog.textContent).not.toMatch(/simulat|pure-functional|deterministic|fourteen|seventeen/i);
+    expect(dialog.textContent).toContain('How it was made');
+    expect(dialog.textContent).not.toMatch(/same choices|rebuild|Open a stage|decided and why/i); // anchored: the same dialog text is found to hold its title on the line above
+    expect(dialog.textContent).not.toMatch(/simulat|pure-functional|deterministic|fourteen|seventeen/i); // anchored: the same dialog text is found to hold its title above
   });
 });

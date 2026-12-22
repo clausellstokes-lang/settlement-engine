@@ -1,5 +1,7 @@
 # Create: the tables that span both pages (SITE-PAGE CREATE M1): (i), (iv), (vi), and the build order
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Base `abf124ea21`. Lines cited at the base.
 
 ## (i) THE SAMPLE'S CHANGES AGAINST THE BASE (rulings/create.md and SECOND-PASS.md, rows for Basic and the first screen)

@@ -221,7 +221,7 @@ describe('the reader\'s face: what the maker closed, and the words beside the re
     expect([r.powerStructure.government, r.powerStructure.seat.crisis]).toEqual(['Town Mayor', null]);
     const held = seatOf('occupation', { name: 'Occupation Authority', standing: { power: RED, kind: 'criminal', sex: null, officePart: 0, government: { name: 'HOLDER GOVERNMENT' } } });
     const o = toPublicSafe(town('The Occupiers', [['The Occupiers', 70, 'military'], ['Merchants', 30, 'economy']], held));
-    expect(JSON.stringify(o)).not.toMatch(/Red Hand|HOLDER GOVERNMENT/);
+    expect(JSON.stringify(o)).not.toMatch(/Red Hand|HOLDER GOVERNMENT/); // anchored: the same reading is found to tell the open seat on the line below
     expect(o.powerStructure.governingName, 'an open seat is told as it stands').toBe('The Occupiers');
   });
 

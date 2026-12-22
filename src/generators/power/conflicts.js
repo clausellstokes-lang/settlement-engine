@@ -275,8 +275,9 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
   for (let i = 0; i < conflictCount; i++) {
     const { factionA, factionB, ties } = rivalPairs[i];
     const { applicableTemplates, offered } = issuesOpenTo(factionA, factionB, { issueTemplates, stressFlags, worldLaw }),
-      issueDraw = { facts, key: `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::conflict-issue`, poolId: 'conflicts:ISSUES', surface: 'power', keepRefused: true },
-      picked = drawDeclared(offered, { ...issueDraw, draw: (pool) => pick(pool), drawKind: 'R' }).line || offered[0],
+      seedPairKey = `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::conflict-issue`, // the draw's own key: the seed and the pair
+      issueDraw = { facts, poolId: 'conflicts:ISSUES', surface: 'power', keepRefused: true },
+      picked = drawDeclared(offered, { ...issueDraw, key: seedPairKey, draw: (pool) => pick(pool), drawKind: 'R' }).line || offered[0],
       // TIES 1 (the owner's order of 2026-12-21, unit (c)): NO CAUSE STANDS TWICE IN A TOWN. The pick above is the draw,
       // as before. A cause an earlier quarrel of this town holds is resolved again BY THE DRAW'S OWN KEY (the seed and
       // the pair, hashed with each free cause; the greatest that the town's facts admit): first among the causes the
@@ -285,10 +286,10 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
       chosen = !takenCauses.has(picked.id) ? picked
         : [offered, applicableTemplates].reduce((found, pool) => found || pool
           .filter((row) => !takenCauses.has(row.id))
-          .map((row) => ({ row, rank: fnv1a32(`${issueDraw.key}::${row.id}`) }))
+          .map((row) => ({ row, rank: fnv1a32(`${seedPairKey}::${row.id}`) }))
           .sort((x, y) => y.rank - x.rank)
           .map(({ row }) => row)
-          .find((row) => drawDeclared([row], { facts, key: issueDraw.key, poolId: issueDraw.poolId, surface: issueDraw.surface, draw: () => row, drawKind: 'H' }).line === row)
+          .find((row) => drawDeclared([row], { facts, key: seedPairKey, poolId: issueDraw.poolId, surface: issueDraw.surface, draw: () => row, drawKind: 'H' }).line === row)
           || null, /** @type {any} */ (null)) || picked,
       intensity = ties > 1 ? 'high' : 'moderate';
     takenCauses.add(chosen.id);

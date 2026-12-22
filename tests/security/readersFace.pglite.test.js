@@ -150,7 +150,7 @@ describe('254: the server\'s face is the browser\'s', () => {
     };
     for (const beside of [null, 'The Hidden Hand', "The Thieves' Pact"]) {
       const said = await told(place(holder.name, {}, beside));
-      for (const note of NOTES) expect(said, String(beside)).not.toContain(note.slice(0, 30));
+      for (const note of NOTES) expect(said, String(beside)).not.toContain(note.slice(0, 30)); // anchored: the same telling is found to hold its other two notes on the lines below
       expect(said).toContain('Soldiers.');
       expect(said).toContain('Traders.');
     }
@@ -172,7 +172,7 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect(browser.relationships.map((t) => [t.id, t.from, t.to])).toEqual([[`tie_${told}`, told, 'npc_well_1'], ['tie_npc_well_1', 'npc_well_1', told]]);
     const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(town)]);
     expect(j.relationships).toEqual(browser.relationships);
-    for (const face of [browser, j]) expect(JSON.stringify(face)).not.toMatch(/red_hand/i);
+    for (const face of [browser, j]) expect(JSON.stringify(face)).not.toMatch(/red_hand/i); // anchored: both faces' ties are found equal above
   });
 
   /** A town whose seat an honest power holds, which the maker hides. @param {string} holder @param {string} kind @param {any} seat @param {any} [more] */

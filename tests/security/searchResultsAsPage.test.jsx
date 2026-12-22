@@ -290,11 +290,13 @@ describe('a result prints nothing its page\'s own entry does not print, kind by 
     if (veiled) CASES.push({ label: `${CASES[0].label}, a power veiled`, town: veiled });
     for (const c of CASES.slice(0, TOWN_ROWS.length)) { const hidden = withHiddenPower(c.town); if (hidden) CASES.push({ label: `${c.label}, powers hidden`, town: hidden }); }
     // a town whose services name a power the town does not rule (its houses carry the power's name), that power hidden
-    const named = withHiddenPower(linked(born('C', 'dp-city-1'), born('V', 'dp-city-104')));
+    const cityOne = linked(born('C', 'dp-city-1'), born('V', 'dp-city-104'));
+    const named = withHiddenPower(cityOne);
     if (named) CASES.push({ label: 'C:dp-city-1, powers hidden', town: named });
     const undescribed = withHousesUndescribed(CASES[0].town);
     if (undescribed) CASES.push({ label: `${CASES[0].label}, houses undescribed`, town: undescribed });
-    for (const c of CASES.slice(0, TOWN_ROWS.length)) { const words = withHiddenPowerNamed(c.town); if (words) CASES.push({ label: `${c.label}, a hidden power named in its words`, town: words }); }
+    // the last holds, beside the power hidden, a conflict of two powers that are not
+    for (const c of [...CASES.slice(0, TOWN_ROWS.length), { label: 'C:dp-city-1', town: cityOne }]) { const words = withHiddenPowerNamed(c.town); if (words) CASES.push({ label: `${c.label}, a hidden power named in its words`, town: words }); }
   }, 240000);
 
   for (const [kind, k] of Object.entries(KINDS)) {

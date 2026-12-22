@@ -41,7 +41,8 @@ describe('the Rumours tab draws no mark while the Realm is closed', () => {
           const { container } = render(<RumorsTab settlement={settlement} saveId="r-1" {...face} />);
           expect(container.querySelector('[data-under-development-mark]')).toBe(null);
           expect(screen.queryByTestId('rumors-teaser')).toBe(null);
-          expect(container.textContent).not.toContain(MARK);
+          expect(container.textContent.trim().length).toBeGreaterThan(0);
+          expect(container.textContent).not.toContain(MARK); // anchored: the same tab is found to draw words on the line above
           cleanup();
         }
       });

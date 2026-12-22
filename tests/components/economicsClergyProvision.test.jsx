@@ -51,7 +51,7 @@ const notesOf = (town, tradition) => (town.economicState.activeChains || []).map
 /** @param {any} town @param {string} tradition @returns {string[]} those notes as the card prints them (`magicNoteShown`), the silent left out */
 const shownNotesOf = (town, tradition) => (town.economicState.activeChains || []).filter((/** @type {any} */ c) => c.magicNote && MAGIC_NOTE_TRADITION[c.magicNote] === tradition)
   .map((/** @type {any} */ c) => magicNoteShown(c, town)).filter(Boolean);
-import { magicNoteShown } from '../../src/domain/display/magicProvisionShown.js';
+import { magicNoteShown } from '../../src/domain/display/magicNoteShown.js';
 
 afterEach(cleanup);
 

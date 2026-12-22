@@ -219,7 +219,8 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/StaleNarrativeModal.jsx',
   // src/components/TableView.jsx LEFT (2026-11-04, REGISTERS-4 door 8): the Tonight dialog closes through the house's
   // DialogClose (lane hygiene A1, 27dd2937a), so its lucide `X` import is gone; the instrument's CLEARED, banked.
-  'src/components/new/npcComponents.jsx',
+  // src/components/new/npcComponents.jsx and src/components/settlements/LivingWorldGates.jsx LEFT (2026-12-22): neither imports a lucide icon
+  // any more (read: no `lucide` in either file); the instrument's CLEARED, banked.
   // src/components/new/tabs/NPCsTab.jsx LEFT (2026-12-14, TABS SWITCH A 1, T-19): the old People tab's code left at the switch,
   // and the rebuilt tab at its path imports no lucide icon; the offender is gone, banked.
   // src/components/new/tabs/NotesTab.jsx LEFT (2026-12-15, LOOK NOTES C 1): the notes' tab set in the kit's devices saves through
@@ -241,7 +242,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/settlements/BulkActionBar.jsx',
   'src/components/settlements/CampaignFolder.jsx',
   'src/components/settlements/CampaignImportPanel.jsx',
-  'src/components/settlements/LivingWorldGates.jsx',
   // src/components/settlements/SampleDashboard.jsx LEFT (2026-12-14, FIRST SCREENS WORDS 1 unit 3): the note's dismiss control, its one `X`, left with the note.
   'src/components/settlements/SettlementCard.jsx',
   'src/components/settlements/StructuredCampaignReconciliation.jsx',

@@ -186,7 +186,8 @@ export const LEAVES = Object.freeze({
   // TAIL-CRISIS-2 (the chair's ruling K6): a power not the governing one, by its own standing
   rivalPower: home('rivalPower', 3, ['powerStructure']),
   // BIRTH-1 D7 (the tenth chair's ruling G18): a power of the crisis's own on the roster (`crisisBody.js`)
-  crisisBody: home('crisisBody', 3, ['powerStructure'], { call: 'factsCall' }),
+  // R81 (7b6fc62f02): under the grid's law a crisis's own people stand without a row, so the crisis itself (`stress`, layer 0) is asked
+  crisisBody: home('crisisBody', 3, ['powerStructure', 'stress'], { call: 'factsCall' }),
   // BAR5-POWERS (the chair's ruling SO1): a power above the seat, by its own standing
   seatOutranked: home('seatOutranked', 3, ['powerStructure']),
   // BAR6-POWERS (6d-members): the seat's members as the page counts them (the cast's memberships), else the government's label
@@ -226,7 +227,7 @@ export const LEAVES = Object.freeze({
   beastsReadiness: leaf({ layer: 3, module: 'domain/facts/beastsReadiness.js', exported: 'beastsReadinessOf', call: 'record', reads: ['config', 'defenseProfile'] }),
   leaderLead: leaf({ layer: 3, module: 'domain/facts/leaderLead.js', exported: 'leaderLeadOfRecord', call: 'record', reads: ['powerStructure'] }),
   // ── layer 4: over the cast ──
-  powersList: leaf({ layer: 4, module: 'domain/dossier/powerStrata.js', exported: 'derivePowerStrata', call: 'record', reads: ['powerStructure', 'config', '_config', 'economicState', 'npcs', 'stress', 'stressors', 'tier'],
+  powersList: leaf({ layer: 4, module: 'domain/dossier/powerStrata.js', exported: 'derivePowerStrata', call: 'record', reads: ['powerStructure', 'config', '_config', 'economicState', 'institutions', 'npcs', 'stress', 'stressors', 'tier'],
     note: 'the one derivation of both lists the Power tab prints (the contenders and the roster); the fault of 16b is that both are titled alike, not a second derivation' }),
   importsAsPrinted: leaf({ layer: 4, module: 'domain/display/tradeListDisplay.js', exported: 'importsAsPrinted', call: 'record', reads: ['activeConditions', 'availableServices', 'config', 'economicState', 'economicViability', 'history', 'institutions', 'npcs', 'powerStructure', 'resourceAnalysis', 'stress', 'stressors', 'tier'] }), // W2-C-LEAVES-4 item 2: the pills read the chain cards' crisis state (chainStateShown.js :: crisisOf); W2-C-LEAVES R2: a need the town makes (its live roster, through localProductionAsPrinted); W2-C-LEAVES-3 P1-a: the chain leaf's WORKED_BY_HOUSE reads the town's own live resources (config); CLOSE-SWEEP S2: and the viability (layer 3); BAR8 J-INCOME item 4: a live house's printed service row (dealtInHere reads availableServices, stratum 1)
   // BAR6-HOUSES (the chair's ruling SV1): a sovereign given by the government, a power, a house, a person or the founding, or a

@@ -52,7 +52,7 @@ const WHOLE = 1 + 1e-9;
 
 describe('a reader\'s sums of a house\'s backing', () => {
   for (const [name, road] of DOORS) {
-    it(`B1 B2 ${name}: every house is read over the shown powers alone, and none sums above the whole`, () => {
+    it(`B1 B2 ${name}: the houses are read over the shown powers alone, and none sums above the whole`, () => {
       const served = road(made());
       const shown = new Set(served.powerStructure.factions.map((f) => f.faction));
       expect(shown.has(HIDDEN)).toBe(false);

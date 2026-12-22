@@ -1,5 +1,7 @@
 # TAIL HANDOVER: point 124b's tail, from RENAME-BUILD to a second seat (the chair's word, 01:13 UTC on 2026-11-29)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 RENAME-BUILD (session_01ACmDYZf5H7Wm25sRmifNnm) keeps the K3 line:
 - the K3 page proof after K3-3, K3-3 (d), and K8 (i)'s table;
 - K3-2 (4)'s routing, as ruled at 01:13;

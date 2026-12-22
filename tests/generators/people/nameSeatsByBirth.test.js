@@ -8,6 +8,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { governingSeatOf, makeName, seatsFor } from '../../../src/generators/people/nameMaker.js';
 import { NOBLE_GOVERNING_POWERS } from '../../../src/data/people/nameFormRows.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
 const { birthConfig, loadGenerationLawPayloads } = await import('../../../src/domain/density/densityCreateBoundary.js');
@@ -29,10 +30,10 @@ describe('N-43, find 2: the seat is keyed by the birth as well, on the pure make
     const borne = SEEDS.map(own).filter((n) => / von /.test(n));
     expect(borne.length).toBeGreaterThan(20);
     expect(new Set(borne).size).toBeGreaterThan(borne.length / 2);
-    for (const seed of SEEDS) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const seats = seatsFor('germanic', ['Feudal Stewardship', 'House Adler', 'House Brand', 'House Falke'], undefined, new Set(), seed);
       expect(new Set(seats.values()).size).toBe(4);
-    }
+    }), 'four houses of one town take four seats');
   });
 });
 
@@ -79,13 +80,13 @@ describe('N-43, find 2: on the product\'s births', () => {
     for (const id of often) expect(/** @type {Set<string>} */ (byId.get(id)).size).toBeGreaterThan(1);
   });
   it('no two powers of one town share a seat: a seat borne by two cards is borne only by the governing power\'s noble cards', () => {
-    for (const { seed, town } of births) {
+    expectNoSeedFailures(collectSeedFailures(births, ({ seed, town }) => {
       const power = String(town.powerStructure?.governingName || '');
       const gov = NOBLE_GOVERNING_POWERS.includes(power) ? governingSeatOf('germanic', power, undefined, seed) : null;
       /** @type {Map<string, number>} */ const bearers = new Map();
       for (const n of town.npcs) { const seat = / von (\S+)/.exec(String(n.name))?.[1]; if (seat) bearers.set(seat, (bearers.get(seat) || 0) + 1); }
       for (const [seat, c] of bearers) if (c > 1) expect(seat).toBe(gov);
-    }
+    }), 'a seat is shared only by the governing power\u0027s noble cards');
   });
   it('two births of one seed bear the same names, byte for byte', () => {
     for (const { town, again } of births.filter((b) => b.again)) expect(again.npcs.map((/** @type {any} */ n) => n.name)).toEqual(town.npcs.map((/** @type {any} */ n) => n.name));

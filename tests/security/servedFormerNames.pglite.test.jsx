@@ -49,6 +49,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { createAiSlice } from '../../src/store/aiSlice.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const snake = (s) => String(s).replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase();
@@ -233,7 +234,8 @@ describe('(ii) the field is the maker\'s', () => {
           // RE-AIMED (254, the second chair's named change of 2026-12-22): the page folds an old place's council into the power that holds the seat and keeps the
           // council's name on that row, a name the record it was served says itself; no earlier name of any power (was: the field on no page)
           const council = (s.gallery.data || {}).powerStructure.factions.find((f) => f.isGoverning).faction;
-          expect(c.earlier, c.label).not.toContain(council);
+          expect(c.earlier.length, c.label).toBeGreaterThan(0);
+          expect(c.earlier, c.label).not.toContain(council); // anchored: the same list of earlier names is found non-empty on the line above
           expect(keptOn(s.pages).filter((n) => n !== council), `${c.label} ${JSON.stringify(opts.dm || false)}: the page`).toEqual([]);
         }
       }
@@ -275,7 +277,7 @@ begin
 end;
 $$;`;
 const dmFullBefore = () => readFileSync(resolve(process.cwd(), 'supabase/migrations/129_strip_latent_pantheon_gallery_dm_full.sql'), 'utf8')
-  .match(/create or replace function public\._gallery_dm_full_json\(j jsonb\)[\s\S]*?\n\$\$;/)[0].replace('public._gallery_dm_full_json', 'veil_before.dm_full_json');
+  .match(/^create or replace function public\._gallery_dm_full_json\(j jsonb\)[\s\S]*?\n\$\$;/m)[0].replace('public._gallery_dm_full_json', 'veil_before.dm_full_json');
 
 describe('(iii) a record that carries no earlier name is served as before', () => {
   it('each changed body answers on such a record as its body before the field', async () => {
@@ -348,10 +350,11 @@ describe('(v) the rename writes the field in its own write', () => {
   }, 600_000);
 
   it('the three writers that cannot write it write none: the birth\'s label close, the partner save, the narrated copy', async () => {
-    for (const seed of ['veil-18-0', 'veil-18-1']) {
+    const births = collectSeedFailures(['veil-18-0', 'veil-18-1'], (seed) => {
       const born = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed, customContent: {} });
       expect(born.powerStructure.factions.filter((f) => f && FIELD in f), seed).toEqual([]);
-    }
+    });
+    expectNoSeedFailures(births, 'a birth writes no key of the field');
     // each writer moved the name (anchored), and wrote no key of the field anywhere
     const partner = { name: 'Rivermouth', interSettlementRelationships: [{ partnerSettlement: 'Saltford', partnerFactionName: 'Thornwood Compact', factionName: 'Dock Guild' }] };
     const linked = applyFactionRenameToPartner(partner, 'Saltford', 'Thornwood Compact', 'Ashen Circle').settlement;

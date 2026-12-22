@@ -168,7 +168,8 @@ const KNOWN_UNCONVERTED = Object.freeze({
   // authored, imported and legacy quarter — so the member is untouched, not fixed.
   // Converting it is the separate measured wave R-BLD-5 names: 18 of 276 rows move,
   // and a naive anchor loses `archmage`.
-  'src/domain/districtProfile.js:122':
+  // RE-POINTED 122 -> 124 on 2026-12-22: two imports of the government's one record above it; the pattern is byte-identical.
+  'src/domain/districtProfile.js:124':
     'TRUE MEMBER. District name → category: a "Tower District" or "College Row" is masonry and teaching, and reads arcane. Same shape as L10, one layer over.',
   // RE-POINTED 333 → 334 and 374 → 375 on 2026-08-24 (TE-CH-5, ODQ §541). The pattern
   // text is byte-identical in both places; the car added ONE import at line 27

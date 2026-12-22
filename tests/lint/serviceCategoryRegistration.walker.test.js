@@ -321,7 +321,7 @@ describe('service-classifier registration ratchet (structural-prevention Pattern
       ['Civic administration', 'City administration', 'legal'], // RS-3
       ['Gated entry', 'Palisade or earthworks', 'legal'], // RS-3, one home for gatekeeping
       ['Law enforcement', 'Professional city watch', 'legal'], // RS-3
-      ['Last refuge', 'Citadel', 'employment'], // RS-4
+      ['Last refuge', 'Citadel', 'legal'], // RS-4, re-filed with 'Perimeter defense' by the second pass (356806d764, 2026-12-22)
       ['Standing question', 'Listening post', 'information'], // RS-5, 'quest' in "question"
       ['Commissioned maps', "Cartographer's guild", 'information'], // RS-5, behind the guild arm
       ['Horse change', 'Coaching inn', 'transport'], // RS-6, the false metropolis absence

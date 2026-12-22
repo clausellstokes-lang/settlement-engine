@@ -34,7 +34,7 @@ describe('town editor: the forge\'s passes after the goals, for the newcomer alo
         if (row) {
           rare += 1;
           // a family another person of the town already holds is filled: the newcomer is never dealt a second of it
-          expect(s.npcs.map((/** @type {any} */ n) => rareRowOf(n.secret)?.family).filter(Boolean), `${town.label} add ${i}`).not.toContain(row.family);
+          expect(s.npcs.map((/** @type {any} */ n) => rareRowOf(n.secret)?.family).filter(Boolean), `${town.label} add ${i}`).not.toContain(row.family); // anchored: the same reading is found to give the newcomer's row above; a town with no very rare secret yet is a pass
         }
         s = result.town.settlement;
       }

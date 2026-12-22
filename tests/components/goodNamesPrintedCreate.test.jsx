@@ -42,7 +42,7 @@ describe('Create and the pickers print a good\'s name in British spelling; a key
       const printed = GOOD_NAMES_PRINTED[stored];
       const word = printed.split(' ').pop() || '';
       expect(cardNames(word)).toContain(printed);
-      expect(cardNames(word)).not.toContain(stored);
+      expect(cardNames(word)).not.toContain(stored); // anchored: the same names are found to hold the British word on the line above
     }
   });
 
@@ -61,7 +61,7 @@ describe('Create and the pickers print a good\'s name in British spelling; a key
     const onChange = vi.fn();
     const { container } = render(<EntityPicker category="tradeGoods" value={[refId]} onChange={onChange} />);
     expect(container.textContent).toContain('Fine metalwork and jewellery');
-    expect(container.textContent).not.toContain('Fine metalwork and jewelry');
+    expect(container.textContent).not.toContain('Fine metalwork and jewelry'); // anchored: the same text is found to hold the British word on the line above
     cleanup();
     for (const typed of ['metalwork and jewelry', 'metalwork and jewellery']) {
       const r = render(<EntityPicker category="tradeGoods" value={[]} onChange={onChange} />);
@@ -69,7 +69,7 @@ describe('Create and the pickers print a good\'s name in British spelling; a key
       fireEvent.focus(input);
       fireEvent.change(input, { target: { value: typed } });
       expect(r.container.textContent, typed).toContain('Fine metalwork and jewellery');
-      expect(r.container.textContent, typed).not.toContain('Fine metalwork and jewelry');
+      expect(r.container.textContent, typed).not.toContain('Fine metalwork and jewelry'); // anchored: the same text is found to hold the British word on the line above
       cleanup();
     }
   });

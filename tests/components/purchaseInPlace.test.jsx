@@ -65,6 +65,6 @@ describe('MONEY $1: the purchase part unfolds in the page\'s flow', () => {
     expect(main).toBeGreaterThan(0);
     expect(app.indexOf('<SiteNotices>', main), 'the site\'s notices stand').toBeGreaterThan(main);
     expect(app.match(/<PurchaseModal\b/g)).toBeNull();
-    expect(app).not.toMatch(/PurchaseModal/);
+    expect(app).not.toMatch(/PurchaseModal/); // anchored: the same source is found to hold <main> and <SiteNotices> above
   });
 });

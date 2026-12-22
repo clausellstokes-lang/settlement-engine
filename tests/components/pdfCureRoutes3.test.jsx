@@ -146,12 +146,14 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
   test('the players\' surface is the one that hands the rail a record: the public band hands the served record, no owner mount hands one', () => {
     const src = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
     // RE-AIMED BY POP-UPS 3 (the chair's M-ACT (2)): "How it was made" leaves the shared pages; the public dossier mounts no band.
-    expect(src('src/components/OutputContainer.jsx')).not.toMatch(/<PublicSimulationBand\b/);
+    expect(src('src/components/OutputContainer.jsx')).toMatch(/OutputContainer/);
+    expect(src('src/components/OutputContainer.jsx')).not.toMatch(/<PublicSimulationBand\b/); // anchored: the same source is read and found to name its own component on the line above
     expect(src('src/components/dossier/PublicSimulationBand.jsx')).toMatch(/<SimulationDrawer settlement=\{settlement\} \/>/);
     expect(src('src/components/dossier/SimulationDrawer.jsx')).toMatch(/<PipelineRail compact=\{false\} settlement=\{settlement\} \/>/);
     expect(src('src/components/dossier/DossierActionBand.jsx')).toMatch(/<SimulationDrawer \/>/);
     // RE-AIMED BY POP-UPS 2 (the chair's M-ACT (2)): "How it was made" leaves a made town's Actions; the draft mounts no drawer.
-    expect(src('src/components/organic/DraftActions.jsx')).not.toMatch(/<SimulationDrawer\b/);
+    expect(src('src/components/organic/DraftActions.jsx')).toMatch(/DraftActions/);
+    expect(src('src/components/organic/DraftActions.jsx')).not.toMatch(/<SimulationDrawer\b/); // anchored: the same source is read and found to name its own component on the line above
     expect(src('src/components/PipelineRail.jsx')).toMatch(/const exportsShown = settlementProp \? exportsAsPrinted\(settlementProp\) : null;/);
     expect(src('src/pdf/sections/EconomicsTrade.jsx')).toMatch(/chainYieldRefused\(printedChains\[i\]\)/);
   });

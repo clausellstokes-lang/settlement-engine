@@ -54,7 +54,7 @@ import { walkUserEdits } from '../userEdits.js';
 import { isCriminalInstitution } from '../corruption.js';
 import { editedValueOf } from '../servedEditRecords.js';
 import { BACKS_SEPARATOR, backsNamesOf, formatBacksValue, parseBacksPush, parseBacksValue } from '../userEditLines.js';
-import { orderByName } from '../../design/organic/lookOrder.js'; // the editing page's order of the powers, A to Z (TOWN SECOND 5)
+import { orderByName } from '../display/nameOrder.js'; // the editing page's order of the powers, A to Z (TOWN SECOND 5)
 import { backingRowFor } from '../../data/institutionBacking.js'; import { baseRowOf } from '../institutions/backingBase.js'; // POWER LAW (unit 5): the base of a house's support, in layers
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict

@@ -39,13 +39,14 @@ function lawOf(s) {
   const names = rowsOf(s).map((/** @type {any} */ f) => f.faction);
   expect(rowsOf(s).filter((/** @type {any} */ f) => f.isGoverning).length).toBe(1);
   expect(ps.governingName).toBe(seatPowerOf(s));
-  expect(names).not.toContain(ps.government);
+  expect(names).not.toContain(ps.government); // anchored: one governing row of these names is counted two lines above
   expect(names.filter((/** @type {string} */ n) => GOVERNMENTS.has(n))).toEqual([]);
   expect(new Set(names).size).toBe(names.length);
   expect(rowsOf(s).reduce((/** @type {number} */ sum, /** @type {any} */ f) => sum + f.power, 0)).toBe(100);
   for (const rel of ps.factionRelationships || []) {
     expect(rel.pair[0]).not.toBe(rel.pair[1]);
-    expect(String(rel.narrative)).not.toContain('is the power behind the');
+    expect(rel.narrative).toBeTruthy();
+    expect(String(rel.narrative)).not.toContain('is the power behind the'); // anchored: the same narrative is found to hold words on the line above
   }
 }
 
@@ -108,7 +109,8 @@ describe('a bloc never holds a seat the ranking decided', () => {
     expect(seatPowerOf(/** @type {any} */ (transferRulingPower(s, 'A bloc of the test', { cause: 'coup', tick: 2 })).settlement)).toBe(rival.faction);
     expect(seatPowerOf(/** @type {any} */ (transferRulingPower(withBloc(born, 'government'), 'A bloc of the test', { cause: 'coup', tick: 2 })).settlement)).toBe('Officials');
     expect(transferRulingPower(withBloc(born, 'of no kind here'), 'A bloc of the test', { cause: 'coup', tick: 2 }).error).toBe('faction_not_found');
-    expect(/** @type {any[]} */ (AFFORDANCE_MANIFEST.CHANGE_RULING_POWER.targetOptions(s)).map((o) => o.name)).not.toContain('A bloc of the test');
+    expect(AFFORDANCE_MANIFEST.CHANGE_RULING_POWER.targetOptions(s).length).toBeGreaterThan(0);
+    expect(/** @type {any[]} */ (AFFORDANCE_MANIFEST.CHANGE_RULING_POWER.targetOptions(s)).map((o) => o.name)).not.toContain('A bloc of the test'); // anchored: the same options are found to offer other powers on the line above
   });
 });
 

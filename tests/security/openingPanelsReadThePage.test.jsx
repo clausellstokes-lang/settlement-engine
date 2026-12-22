@@ -79,7 +79,7 @@ describe("what stands open when a reader's page opens is the page's own choice a
     for (const make of [...FACES.map(([, m]) => m), () => <OutputContainer settlement={town} readOnly saveId={SID} />]) {
       const view = render(make());
       await waitFor(() => expect(view.container.querySelector('.lk-head')).toBeTruthy(), { timeout: 60000 });
-      await waitFor(() => expect(view.container.querySelector('[role="status"]')?.textContent || '').not.toMatch(/^Opening/), { timeout: 60000 });
+      await waitFor(() => expect(view.container.querySelector('[role="status"]')?.textContent || '').not.toMatch(/^Opening/), { timeout: 60000 }); // anchored: the page's own head is found drawn on the line above; a page with no status line is a pass
       view.unmount();
     }
     cleanup();

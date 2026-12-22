@@ -1,4 +1,7 @@
 # LOOK FRAME 7 (the eighteenth chair; seated 06:07 UTC 2026-12-12; `git rev-parse HEAD` at seating: fded677660f1f8fc2c9dcae953f83cff11cfbd1d)
+
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Start file `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-FRAME-7.txt` on the record (e0aa432d2a; "written 05:12 UTC on
 2026-12-12"), with its seating message's five newer things: the first message (the tip, the reds, the seating message held); nothing
 newer on the record changes the frame, the rail, the ribbon or the kit (E-89 to E-91 are not this seat's); the owner waits on unit

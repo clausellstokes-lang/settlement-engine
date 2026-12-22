@@ -9,7 +9,7 @@
  * nothing when there are none. One leaf, read by the screen (SubstrateTab) and by print
  * (SystemStateSnapshot), so the two can never disagree on the words.
  */
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 import { deriveAllActiveConditions } from '../activeConditions.js';
 import { archetypeForStressor } from '../conditionPromotion.js';
 import { STRESS_TYPE_META } from '../../data/stressTypesMeta.js';

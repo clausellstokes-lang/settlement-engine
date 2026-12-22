@@ -1,5 +1,7 @@
 # SURFACES-1 HAND-BACK (kept current after every item)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat SURFACES-1, session session_01ACmDYY4e42qgTGxPJkYTLt; chair session_01ACmDYZrFEVXyZEUg1NDxxC. Branch
 `lane/join-surfaces-2026-11-14`, cut from `lane/join-2026-11-14` at **035159bc7** (the tip on origin when I began; it has
 since moved to b6a5f97ab: not merged, the lane lands on the chair's word).

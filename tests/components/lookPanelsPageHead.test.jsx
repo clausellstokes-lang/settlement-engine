@@ -135,9 +135,11 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
     expect(phase.getAttribute('title'), 'the draft chip carries no hover note').toBeNull();
     // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": no "Raw" in the bar's facts; the
     // phase mark above is its positive control
+    expect(facts.textContent).toContain('Saved');
+    // anchored: the same line of facts is found to hold "Saved" on the line above
     expect(facts.textContent).not.toContain('Simulated'); // RE-AIMED (WORDS 2, group A row 3): the raw state's word is now "Simulated"
     // RE-AIMED (row 459): the count of hand edits left the bar; the phase mark above is its positive control
-    expect(facts.textContent).not.toContain('hand edit');
+    expect(facts.textContent).not.toContain('hand edit'); // anchored: the same line of facts is found to hold "Saved" above
     expect([...facts.querySelectorAll('span[title]')].filter((s) => /^Edited NPCs/.test(s.title))).toEqual([]);
     expect(facts.querySelectorAll('svg').length, 'no icon in the line of facts').toBe(0);
   });

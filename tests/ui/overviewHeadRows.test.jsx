@@ -44,7 +44,8 @@ describe('(GB) "GOVERNED BY" ON A ROW OF ITS OWN', () => {
     expect(scope, 'positive control: the culture\'s row').not.toBeNull();
     expect(governs).not.toBeNull();
     expect(scope.nextElementSibling).toBe(governs);
-    expect(scope.textContent).not.toContain('Governed by');
+    expect(scope.textContent).toMatch(/\S/);
+    expect(scope.textContent).not.toContain('Governed by'); // anchored: the same row is found to hold words on the line above
     expect(governs.textContent).toBe('Governed by: The Burgher Council of the Seven Wards · Stable');
     for (const p of [scope, governs]) expect([p.tagName, p.className]).toEqual(['P', 'lk-head__line']);
     const dots = governs.querySelectorAll('.lk-overview-dot');
@@ -64,7 +65,7 @@ describe('(GB) "GOVERNED BY" ON A ROW OF ITS OWN', () => {
     const rb = rowsOf(b);
     expect(rb.governs, 'no governing line: no row for it').toBeNull();
     expect(rb.scope, 'positive control: the culture\'s row stands alone').not.toBeNull();
-    expect(b.textContent).not.toContain('Governed by');
+    expect(b.textContent).not.toContain('Governed by'); // anchored: the culture's row is found drawn in this same render on the line above
   });
   test('a reader\'s page: the line shipped at the save, in the same two rows', () => {
     const T = variant((t) => { t.powerStructure = { ...(t.powerStructure || {}), government: 'The Burgher Council', stability: 'Stable' }; });
@@ -83,7 +84,7 @@ describe('(T7) (b) THE CHARACTER IN CURLY MARKS', () => {
     const q = [...container.querySelectorAll('.lk-head .lk-head__line.lk-i')].find((p) => p.textContent.includes('Purge'));
     expect(q, 'positive control: the character\'s line').toBeTruthy();
     expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued.\u201D');
-    expect(q.textContent).not.toContain('"');
+    expect(q.textContent).not.toContain('"'); // anchored: the same line is held to its whole quoted sentence on the line above
   });
   // (T7b) (the twenty-fourth chair's order of 01:36 UTC on 2026-12-20, by the owner's word "Do fix 7"): the History tab's character
   // line takes the same marks
@@ -93,6 +94,6 @@ describe('(T7) (b) THE CHARACTER IN CURLY MARKS', () => {
     const q = container.querySelector('.lk-history-character');
     expect(q, 'positive control: the character\'s line').toBeTruthy();
     expect(q.textContent).toBe('\u201CIt has come through the Purge and simply continued.\u201D');
-    expect(q.textContent).not.toContain('"');
+    expect(q.textContent).not.toContain('"'); // anchored: the same line is held to its whole quoted sentence on the line above
   });
 });

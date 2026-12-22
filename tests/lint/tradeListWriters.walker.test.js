@@ -41,6 +41,10 @@ const WRITERS = Object.freeze({
   'src/generators/steps/generateEconomy.js': ['TAKES_AWAY', 2, 'keeps and folds the list it is given'],
   'src/domain/worldPulse/calamityKernel.js': ['TAKES_AWAY', 2, 'drops the exports a severed chain no longer makes'],
   'src/generators/economy/neighbourEconomicBias.js': ['ADDS_UNASKED', 3, 'a dependent economy exports the good its patron weights; trims the list to its cap'],
+  // 2026-12-22, the editing kit and the metered engine: each site opened and read.
+  'src/domain/townEdit/goodFit.js': ['COPIES', 1, 'the export writer\'s inputs, asked again: hands out the record\'s own export list, read whole'],
+  'src/domain/townEdit/houseWorking.js': ['COPIES', 1, 'the trade lists held: copies the working\'s own two lists before the narratives step and sets the same back after it; adds no good'],
+  'supabase/functions/engine-generate/index.ts': ['COPIES', 1, 'no list: the most entries a posted list of that name may hold, measured before the body is read'],
   'src/generators/economy/tradeGoods.js': ['COPIES', 1, 'a local list of the land\'s commodities, read for the necessity imports'],
   'src/generators/historyGenerator.js': ['COPIES', 1, 'the history\'s economic context'],
   'src/generators/neighbourGenerator.js': ['COPIES', 1, 'a neighbour\'s record read'],

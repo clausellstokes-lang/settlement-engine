@@ -921,7 +921,10 @@ describe('SILENCE — no corpus, no Callout', () => {
     const callouts = React.Children.toArray(el.props.children);
     expect(callouts).toHaveLength(1);
     // no box, no ground and no edge (rows 1469 and 1472)
-    for (const k of ['border', 'borderLeft', 'backgroundColor', 'padding']) expect(callouts[0].props.style).not.toHaveProperty(k);
+    for (const k of ['border', 'borderLeft', 'backgroundColor', 'padding']) {
+      expect(callouts[0].props.style).toBeTruthy();
+      expect(callouts[0].props.style).not.toHaveProperty(k); // anchored: the callout's style object is found present on the line above
+    }
     // The heading is the page's own, with one capital.
     const [kickerNode, proseNode] = React.Children.toArray(callouts[0].props.children);
     expect(kickerNode.props.children).toBe('Food security');

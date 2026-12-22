@@ -197,16 +197,18 @@ describe.runIf(allExist)('reader picks: the migration\'s text', () => {
   const src = allExist ? readFileSync(MIG_219, 'utf-8') : '';
   const code = src.replace(/--[^\n]*/g, '');
   it('restates the toggle with the same signature and grants: authenticated only, revoked from public', () => {
-    expect(code).toMatch(/create or replace function public\.toggle_gallery_reaction\(target_settlement_id uuid, reaction text\)\s+returns table \(reaction_key text, reaction_count integer, mine boolean\)/);
+    expect(code).toMatch(/^create or replace function public\.toggle_gallery_reaction\(target_settlement_id uuid, reaction text\)\s+returns table \(reaction_key text, reaction_count integer, mine boolean\)/m);
     expect(code).toMatch(/revoke execute on function public\.toggle_gallery_reaction\(uuid, text\) from public;/);
     expect(code).toMatch(/grant execute on function public\.toggle_gallery_reaction\(uuid, text\) to authenticated;/);
     expect(code).toMatch(/security definer\s+set search_path = public, pg_temp/);
   });
   it('adds no rule for an end user on the table (213 PART 2 stands)', () => {
-    expect(code).not.toMatch(/create policy/i);
-    expect(code).not.toMatch(/grant\s+(insert|update|delete|all)/i);
+    expect(code).toMatch(/toggle_gallery_reaction/);
+    expect(code).not.toMatch(/create policy/i); // anchored: the same code is found to hold the toggle on the line above
+    expect(code).not.toMatch(/grant\s+(insert|update|delete|all)/i); // anchored: the same code is found to hold the toggle above
   });
   it('leaves the state read and the tiles\' reader alone', () => {
-    expect(code).not.toMatch(/get_gallery_reaction_state|_gallery_tile/);
+    expect(code).toMatch(/toggle_gallery_reaction/);
+    expect(code).not.toMatch(/get_gallery_reaction_state|_gallery_tile/); // anchored: the same code is found to hold the toggle on the line above
   });
 });

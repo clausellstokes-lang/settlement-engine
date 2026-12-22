@@ -62,7 +62,7 @@ describe('one settlement\'s PDF is sold once', () => {
     await waitFor(() => expect(N.asks).toBe(1));
     await waitFor(() => expect(screen.getByRole('button', { name: /continue to checkout/i }).disabled).toBe(false));
     expect(onClose).not.toHaveBeenCalled();
-    expect(document.body.textContent).not.toContain('already_entitled');
+    expect(document.body.textContent).not.toContain('already_entitled'); // anchored: the open question's checkout button is found in this body on the line above
     N.held = true;
     fireEvent.click(screen.getByRole('button', { name: /continue to checkout/i }));
     await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
@@ -87,7 +87,7 @@ describe('no second purchase while the first is still arriving (unit (O))', () =
     startPaidReturn('cs_1', WAITS);
     render(<ExportUnlockDialog open saveId="s1" onClose={onClose} />);
     expect(screen.getByText(WAITS)).toBeTruthy();
-    expect(document.body.textContent).not.toContain('$');
+    expect(document.body.textContent).not.toContain('$'); // anchored: the waiting words are found in this body on the line above
     expect(button(/continue to checkout/i)).toBeNull(); // anchored: the waiting words above
     expect(button('Check again').disabled).toBe(true);
     act(() => tellPaidReturn({ over: true, says: LATE }));

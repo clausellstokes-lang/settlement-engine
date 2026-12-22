@@ -118,7 +118,8 @@ const audienceOf = (span) => {
     'src/components/SettlementDetail.jsx': ["'owner'", "'owner'"], // the plain copy and the narrated one (row 1454)
     'src/components/settlements/CampaignFolder.jsx': ["'owner'", "'owner'"],
     'src/components/dossier/DossierSearchResults.jsx': ["'owner'"],
-    'src/components/dossier/DossierSearchBar.jsx': ["'owner'"],
+    // the search and, since 3027abe8ee, the field's example: one gate for both, the shared page's own record handed as it is; both ask with the page's viewer
+    'src/components/dossier/DossierSearchBar.jsx': ["'owner'", "'owner'"],
     'src/components/new/tabs/HistoryTab.jsx': ["'owner'"],
     'src/components/session/SessionMode.jsx': ["'owner'"],
     'src/components/TableView.jsx': ['audience'],

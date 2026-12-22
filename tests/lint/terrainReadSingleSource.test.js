@@ -41,7 +41,9 @@ const CONFIG_TERRAIN_READ = /config\s*\??\.\s*terrain\b/;
 const ROUTED = Object.freeze([
   { rel: 'src/lib/gallery.js', allowedReceivers: ['row'] },
   { rel: 'src/lib/shareImage.js', allowedReceivers: ['p'] },
-  { rel: 'src/components/gallery/GalleryDetail.jsx', allowedReceivers: [] },
+  // `resourceAnalysis` (GALLERY VISITOR 1, 8df047d821): the bar prints the sheet's own word for the land, the generator's resource
+  // reading (a record of its own, dispositioned in the header; never a config key), with resolveSettlementTerrain behind it.
+  { rel: 'src/components/gallery/GalleryDetail.jsx', allowedReceivers: ['resourceAnalysis'] },
 ]);
 /** The page's head and the crawler's, its twin: NO TERRAIN AT ALL since the shared link's sentence names none (NEW WORDS 4,
  *  row 263), so the rule on them is the stricter one: no read of any terrain, by any road. */

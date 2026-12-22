@@ -52,7 +52,8 @@ describe('the save stamps the rumours the row\'s share lifts', () => {
     // RE-AIMED (R5, the chair's ruling: the save reads the row's way as well): was no select equal to 'gallery_member_overrides'; now no select naming it (the way alone is read)
     expect(H.reads.some((c) => c.includes('gallery_member_overrides'))).toBe(false);
     expect(H.updated?.data?.publicProse?.blocks?.['town:rumors']).toBeUndefined();
-    expect(Object.keys(H.updated || {})).not.toContain('memberOverrides');
+    expect(Object.keys(H.updated || {})).toContain('data');
+    expect(Object.keys(H.updated || {})).not.toContain('memberOverrides'); // anchored: the same written row is found to hold its data on the line above
   }, 120_000);
   // READER 2 on R5, the chair's ruling (fail closed): an unread way reads as a private link, so handed overrides lift nothing
   it('a save handed overrides that lift every liftable rumour, its row\'s way unread: no rumour in the stamp', async () => {

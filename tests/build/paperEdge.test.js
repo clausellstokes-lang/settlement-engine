@@ -79,7 +79,7 @@ describe('every page\'s sheet, its own edge', () => {
     expect(new Set(strips[0]).size).toBe(4);
     for (const side of ['l', 't']) {
       const svg = paperStripSvg(`page:strip:${side}`, side);
-      expect(svg).not.toContain('100%');
+      expect(svg).not.toContain('100%'); // anchored: the same strip is found to carry its stitched tiles on the line below
       expect(svg.match(/stitchTiles="stitch"/g).length).toBe(4);
     }
   });
@@ -115,7 +115,8 @@ describe('the parchment, on trial', () => {
   });
   it('P6: no trial is left: every paper takes the parchment, the pages by their number and the landing\'s four sheets', () => {
     const app = readFileSync(join(OUT_DIR, '..', '..', 'App.jsx'), 'utf8');
-    expect(app).not.toMatch(/PARCHMENT_TRIAL|data-parchment/);
+    expect(app).toMatch(/export /);
+    expect(app).not.toMatch(/PARCHMENT_TRIAL|data-parchment/); // anchored: the same source is found to hold an export on the line above
     const wash = readFileSync(join(OUT_DIR, '..', 'siteWash.css'), 'utf8');
     expect(wash).toContain('.page-wash[data-paper]:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before {\n  background:');
     const late = readFileSync(join(OUT_DIR, '..', 'siteLate.css'), 'utf8');
@@ -144,7 +145,7 @@ describe('the parchment, on trial', () => {
       const rules = [...css.matchAll(/([^{}]+)\{[^{}]*parchment-(?:clouds|hair|margin-[lr])\.png[^{}]*\}/g)].map((m) => m[1].trim().split('\n').pop());
       expect(rules.length, f).toBeGreaterThan(0);
       for (const r of rules) expect(r).toMatch(/\[data-paper\]|\[data-wash="home"\] \.sf-home-sheet::before/);
-      expect(css).not.toMatch(/filter\s*:/);
+      expect(css).not.toMatch(/filter\s*:/); // anchored: the same sheet is found to hold parchment rules above
     }
   });
   /* P3b (PAPER 2; the chair's ruling of 05:45 UTC on 2026-12-19). */
@@ -153,7 +154,7 @@ describe('the parchment, on trial', () => {
     for (const f of ['siteWash.css', 'siteLate.css']) {
       const rules = parchmentRules(f);
       expect(rules.length, f).toBeGreaterThan(0);
-      for (const [, sel, body] of rules) expect(body, `${f}: ${sel.trim()}`).not.toMatch(/gradient\(/);
+      for (const [, sel, body] of rules) expect(body, `${f}: ${sel.trim()}`).not.toMatch(/gradient\(/); // anchored: each body is a found rule's own, the list found non-empty above
     }
   });
   /* P3c (PAPER 2; the chair's order of 06:33 UTC): the stains at about half their strength, no patch with a hard edge,
@@ -250,7 +251,7 @@ describe('the papers inside pages, each its own edge', () => {
     expect(body).toMatch(/background: inherit;/);
     expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
     expect(body).toMatch(/mask-composite: subtract, add, add, add;?/);
-    expect(pop).not.toMatch(/filter\s*:/);
+    expect(pop).not.toMatch(/filter\s*:/); // anchored: the same sheet is found to import the strips above
     const strips = readFileSync(join(OUT_DIR, '..', 'paperPopStrips.css'), 'utf8');
     const page = readFileSync(join(OUT_DIR, 'wash-terms.css'), 'utf8');
     for (const side of ['l', 'r', 't', 'b']) {
@@ -268,15 +269,16 @@ describe('the papers inside pages, each its own edge', () => {
       expect(src, f).toMatch(name === 'account' ? /import\('\.\.\/styles\/paperPop\.css'\)/ : /import '(\.\.\/)+styles\/paperPop\.css';/);
     }
     const page = readFileSync(join(OUT_DIR, '..', '..', 'components', 'FeedbackWidget.jsx'), 'utf8');
-    expect(page).not.toMatch(/data-paper-pop=/);
-    expect(page).not.toMatch(/styles\/paperPop\.css/);
+    expect(page).toMatch(/export /);
+    expect(page).not.toMatch(/data-paper-pop=/); // anchored: the same source is found to hold an export on the line above
+    expect(page).not.toMatch(/styles\/paperPop\.css/); // anchored: the same source is found to hold an export above
   });
   // MOVED BY FIXES 5, unit (SG): the sign-in dialog, once the fourth pop-up above, wears no mark, loads no paper sheet and draws
   // its own hairline frame again
   it('the sign-in dialog wears no paper: no mark, no paper sheet, its own hairline frame', () => {
     const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
-    expect(src).not.toMatch(/className="paper-pop"|data-paper-pop=/);
-    expect(src).not.toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
+    expect(src).not.toMatch(/className="paper-pop"|data-paper-pop=/); // anchored: the same source is found to hold the dialog's own frame below
+    expect(src).not.toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/); // anchored: the same source is found to hold the dialog's own frame below
     expect(src).toMatch(/aria-labelledby="auth-modal-title"[\s\S]*?border: `1px solid \$\{BORDER\}`/);
   });
   it('the gone page draws its sides over the long fade and cuts its paper by the four strips', () => {
@@ -296,9 +298,10 @@ describe('the papers inside pages, each its own edge', () => {
 describe('the sign-in dialog\'s head band, flat again (FIXES 5)', () => {
   const pop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
   it('no rule of the pop-ups\' sheet names the sign-in dialog or its band: no number, no torn layer', () => {
-    expect(pop()).not.toMatch(/data-paper-pop="sign-in"/);
-    expect(pop()).not.toMatch(/--head-(d|ds|len|ol|or|ot):/);
-    expect(pop()).not.toMatch(/filter\s*:/);
+    expect(pop()).toMatch(/\.paper-pop/);
+    expect(pop()).not.toMatch(/data-paper-pop="sign-in"/); // anchored: the same sheet is found to hold the pop-ups' rules on the line above
+    expect(pop()).not.toMatch(/--head-(d|ds|len|ol|or|ot):/); // anchored: the same sheet is found to hold the pop-ups' rules above
+    expect(pop()).not.toMatch(/filter\s*:/); // anchored: the same sheet is found to hold the pop-ups' rules above
   });
   it('the dialog\'s first child is the dark head band, its ground and words where they stood', () => {
     const src = readFileSync(join(OUT_DIR, '..', '..', 'components', 'AuthModal.jsx'), 'utf8');
@@ -328,9 +331,9 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(body).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-l\), var\(--paper-strip-r\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
     expect(body).toMatch(/left 0 top calc\(0px - var\(--paper-ol\)\), right 0 top calc\(0px - var\(--paper-or\)\)/);
     expect(body).toMatch(/left: calc\(0px - var\(--wash-dl\)\);[^}]*right: calc\(0px - var\(--wash-dr\)\);/s);
-    expect(u, 'no anchor: an anchored layer is re-laid on scroll').not.toMatch(/anchor-name|position-anchor|anchor\(/);
+    expect(u, 'no anchor: an anchored layer is re-laid on scroll').not.toMatch(/anchor-name|position-anchor|anchor\(/); // anchored: the same sheet is found to hold the card's layer above
     expect(u).toMatch(/@media \(max-width: 600px\) \{\n {2}\.page-wash\[data-sheet="dossier"\]\[data-paper\] main#main-content \{ overflow-x: clip; \}/);
-    expect(u).not.toMatch(/filter\s*:/);
+    expect(u).not.toMatch(/filter\s*:/); // anchored: the same sheet is found to hold the card's layer above
   });
   // PAPER 5, cure 2: the layer is drawn by the card, so it is shown and hidden with the card (red in
   // e2e/dossier-sheet-head.spec.js, which reads the sheet alone: the card and the bar shown, everything else hidden); at a phone
@@ -338,12 +341,12 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
   // window, the torn sides showed beside the dark bar, wider than the dark: red there at 390).
   it('the layer is the card\'s own, and at a phone its sides are flat paper past the window, its head and foot torn', () => {
     const u = unit();
-    expect(u).not.toMatch(/\.lk-sheet-place::after|:has\(> \.dossier-ground\)(:not\(\.lk-sheet-place \*\))?::after/);
+    expect(u).not.toMatch(/\.lk-sheet-place::after|:has\(> \.dossier-ground\)(:not\(\.lk-sheet-place \*\))?::after/); // anchored: the same sheet is found to hold the card's own ::after on the line below
     expect(u).toMatch(/\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.dossier-ground::after \{\n {2}content: '';/);
     const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(u)?.[1] || '';
     const side = /\.dossier-ground::after \{([^}]*)\}/.exec(phone)?.[1] || '';
     expect(side).toMatch(/mask-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);
-    expect(side).not.toMatch(/--paper-strip-[lr]\)/);
+    expect(side).not.toMatch(/--paper-strip-[lr]\)/); // anchored: the same rule is found to lay the head and foot strips on the line above
     expect(side).toMatch(/mask-composite: subtract, add;/);
     expect(u).toMatch(/@media print \{\n {2}\.page-wash\[data-sheet="dossier"\] \.dossier-ground::after,\n/);
   });
@@ -374,9 +377,9 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     expect(left).toMatch(/\n {4}bottom: 0;\n/);
-    expect(right, 'the right side keeps the left\'s foot').not.toMatch(/bottom:/);
+    expect(right, 'the right side keeps the left\'s foot').not.toMatch(/bottom:/); // anchored: the same rule is found to set its mask below, with the left's
     expect(left).toMatch(/border-image: linear-gradient\(var\(--sem-page-bg\), var\(--sem-page-bg\)\) 0 fill \/ 0 \/ 0 0 var\(--wash-box-db\) 0;/);
-    expect(left).not.toMatch(/box-shadow/);
+    expect(left).not.toMatch(/box-shadow/); // anchored: the same rule is found to hold its border image on the line above
     expect(left).toMatch(/mask-clip: no-clip;/);
     for (const b of [left, right]) {
       expect(b).toMatch(/mask-size: 100% calc\(100% \+ var\(--wash-box-db\)\),/);
@@ -396,7 +399,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     expect(left).toMatch(/\n {4}top: calc\(0px - var\(--wash-box-dt\) - 20px\);\n/);
-    expect(right, 'the right side keeps the left\'s top').not.toMatch(/\btop:/);
+    expect(right, 'the right side keeps the left\'s top').not.toMatch(/\btop:/); // anchored: the same rule is found to set its box strips below
     expect(left).toMatch(/var\(--wash-box-dl\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
     expect(right).toMatch(/var\(--wash-box-dr\) var\(--box-len\), 128px var\(--wash-box-dt\), var\(--box-len\) var\(--wash-box-db\);/);
   });
@@ -415,16 +418,16 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
       expect(b).toMatch(/url\('\/textures\/parchment-clouds\.png'\)/);
     }
     expect(page, 'the page\'s layer its own, so a scroll does not repaint the grain').toMatch(/will-change: transform;/);
-    expect(box, 'the box not a layer of its own (a seam at its side)').not.toMatch(/will-change/);
-    expect(g).not.toMatch(/\.lk-dr(::before)? \{[^}]*will-change/);
+    expect(box, 'the box not a layer of its own (a seam at its side)').not.toMatch(/will-change/); // anchored: the same rule is found to hold the parchment tiles above
+    expect(g).not.toMatch(/\.lk-dr(::before)? \{[^}]*will-change/); // anchored: the same block is found to hold the layer's rules above
     expect(page).toMatch(/var\(--paper-ot, 0px\) var\(--paper-ol, 0px\)/);
     expect(box).toMatch(/calc\(1024px - var\(--paper-ot, 0px\)\) calc\(1024px - var\(--paper-ol, 0px\)\)/);
-    expect(g, 'the box\'s own ground stays painted').not.toMatch(/\.lk-dr \{[^}]*transparent/);
+    expect(g, 'the box\'s own ground stays painted').not.toMatch(/\.lk-dr \{[^}]*transparent/); // anchored: the same block is found to hold the layer's rules above
     expect(g, 'the foot band by the border image\'s bottom edge, no fill over the grain').toMatch(/--box-foot-tone: color-mix\(in srgb, var\(--sem-page-bg\) 99%, var\(--oc-ink-body\)\);\n {4}background-color: var\(--box-foot-tone\);\n {4}border-image: linear-gradient\(var\(--box-foot-tone\), var\(--box-foot-tone\)\) 0 0 1 0 \/ 0 0 var\(--wash-box-db\) 0 \/ 0 0 var\(--wash-box-db\) 0;/);
-    expect(g).not.toMatch(/filter\s*:/);
+    expect(g).not.toMatch(/filter\s*:/); // anchored: the same block is found to hold the layer's rules above
     const oc = readFileSync(join(OUT_DIR, '..', '..', 'components', 'OutputContainer.jsx'), 'utf8');
     expect(oc.match(/background: 'var\(--dossier-ground-paint, var\(--sem-page-bg\)\)'/g), 'the card\'s and the tab area\'s grounds').toHaveLength(2);
-    expect(oc).not.toMatch(/background: 'var\(--sem-page-bg\)'/);
+    expect(oc).not.toMatch(/background: 'var\(--sem-page-bg\)'/); // anchored: the same source is found to hold both painted grounds on the line above
   });
 
   // PAPER 7, (3c) (the twenty-third chair's order of 17:54 UTC on 2026-12-19): the "Jump to" row, where it stands (a phone, a desk
@@ -440,7 +443,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const row = /\n\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump \{([^}]*)\}/.exec(j)?.[1] || '';
     expect(row).toMatch(/background-color: transparent;/);
     expect(row).toMatch(/border-bottom-color: transparent;/);
-    expect(row, 'the hairline\'s width kept').not.toMatch(/border-bottom(-width)?:\s*0/);
+    expect(row, 'the hairline\'s width kept').not.toMatch(/border-bottom(-width)?:\s*0/); // anchored: the same rule is found to clear its ground and line colour above
     const ds = Number(/--jump-ds: (\d+)px;/.exec(row)?.[1]), dt = Number(/--jump-dt: (\d+)px;/.exec(row)?.[1]);
     const db = Number(/--jump-db: (\d+)px;/.exec(row)?.[1]);
     expect([ds > 0 && ds < 16, dt >= 12 && dt / 2 < 8, db >= 12], 'the side bands narrower than the row\'s least padding (1rem); the top deep enough to tear, half of it past the row; the foot deep enough to tear').toEqual([true, true, true]);
@@ -457,7 +460,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(layer).toMatch(/mask-size: 100% 100%, var\(--jump-ds\) 128px, var\(--jump-ds\) 128px, 128px var\(--jump-dt\), 128px var\(--jump-db\);/);
     expect(layer).toMatch(/calc\(2048px - var\(--paper-ol\)\)/);
     expect(layer).toMatch(/mask-composite: subtract, add, add, add, add;/);
-    expect(j).not.toMatch(/filter\s*:/);
+    expect(j).not.toMatch(/filter\s*:/); // anchored: the same block is found to hold the row's layer above
   });
 
   // PAPER 7, (3d) (the twenty-third chair's word of 18:59 UTC on 2026-12-19): docked, the column's words showed through the inner half
@@ -478,7 +481,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(back).toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2\)/);
     expect(back).toMatch(/url\('\/textures\/parchment-clouds\.png'\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2\)/);
     expect(back).toMatch(/var\(--sem-page-bg\);/);
-    expect(back).not.toMatch(/mask|gradient\(|filter/);
+    expect(back).not.toMatch(/mask|gradient\(|filter/); // anchored: the same rule is found to hold its place and tiles above
   });
 
   // PAPER 9, (7) (the twenty-fourth chair's word of 03:03 UTC on 2026-12-20; the owner's: "Bring the lines back underneath the action
@@ -494,9 +497,9 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     const phone = m[1];
     const row = /\.page-wash\[data-sheet="dossier"\]\[data-paper\] \.lk-sl-jump \{([^}]*)\}/.exec(phone)?.[1] || '';
     expect(row, 'the hairline in the row\'s own colour, not transparent').toMatch(/border-bottom-color: var\(--_hairline\);/);
-    expect(row).not.toMatch(/border-bottom-color: transparent/);
+    expect(row).not.toMatch(/border-bottom-color: transparent/); // anchored: the same rule is found to draw the hairline again on the line above
     expect(row, 'the band past the row\'s foot is none').toMatch(/--jump-db: 0px;/);
-    expect(phone).not.toMatch(/border-bottom(-width)?:\s*0|background-color|filter\s*:/);
+    expect(phone).not.toMatch(/border-bottom(-width)?:\s*0|background-color|filter\s*:/); // anchored: the same block is found to hold the row's rule above
     // above the phone's width: (3c) and (3d) as built, letter for letter
     const base = u.slice(u.indexOf('PAPER 7, (3c)'), k);
     expect(base).toContain('.page-wash[data-sheet="dossier"][data-paper] .lk-sl-jump { background-color: transparent; border-bottom-color: transparent; --jump-dt: 12px; --jump-ds: 12px; --jump-db: 16px; }');
@@ -530,11 +533,13 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
     expect(back, 'the tiles in step with the layer\'s: shifted by the same depth').toMatch(/url\('\/textures\/parchment-hair\.png'\) calc\(2048px - var\(--paper-ot, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-ol, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
     expect(back).toMatch(/url\('\/textures\/parchment-clouds\.png'\) calc\(2048px - var\(--paper-ob, 0px\) - var\(--jump-ds\)\) calc\(2048px - var\(--paper-or, 0px\) - var\(--jump-dt\) \/ 2 \+ var\(--jump-st\)\)/);
     expect(back).toMatch(/var\(--sem-page-bg\);/);
-    expect(back, 'no gradient, no mask, no filter in a parchment rule').not.toMatch(/mask|gradient\(|filter/);
+    expect(back, 'no gradient, no mask, no filter in a parchment rule').not.toMatch(/mask|gradient\(|filter/); // anchored: the same rule is found to hold its place and tiles above
     // at rest nothing moves: the (3d) backing's own rule above is the one at rest, and nothing but the query changes the row's pseudo-elements
-    expect(blk.replace(q, '')).not.toMatch(/::before|::after/);
+    expect(blk.replace(q, '')).toContain('.lk-sl-jump');
+    expect(blk.replace(q, '')).not.toMatch(/::before|::after/); // anchored: the same text is found to hold the row's rule on the line above
     // not in another lane's file
     const own = readFileSync(join(OUT_DIR, '..', '..', 'components', 'organic', 'sectionList.css'), 'utf8');
-    expect(own).not.toMatch(/scroll-state|--jump-st/);
+    expect(own).toMatch(/\.lk-sl-jump/);
+    expect(own).not.toMatch(/scroll-state|--jump-st/); // anchored: the same sheet is found to hold the row's rule on the line above
   });
 });

@@ -909,7 +909,7 @@ describe('EM-P2 — generation census by execution: the instrument, the classifi
       grid.push(row);
     }
     expect(grid.length, 'the Tier-2 corpus is every tier x terrain once').toBe(42);
-    expect(GENERATION_TIER2.length, 'the declared Tier-2 rows').toBe(10);
+    expect(GENERATION_TIER2.length, 'the declared Tier-2 rows').toBe(11);
 
     const holders = [...new Set(GENERATION_TIER2.map((row) => row.step))];
     const occupancy = new Map(GENERATION_TIER2.map((row) => [row.outputKey, 0]));
@@ -961,8 +961,9 @@ describe('EM-P2 — generation census by execution: the instrument, the classifi
     // RE-KEYED 2026-11-08 (ALLEGIANCE-CAR2, the guild's push): 7 -> 6. The role list moves under the population step's
     // perturbed stream again (7/42, measured by ARM C above): the flaws drawn there decide the hidden agents, whom the push
     // now weights in the rank deal (src/domain/generation/generationForkRegistry.js names the chain), so it is `drawn`.
+    // RE-KEYED 2026-12-22 (GOVERNMENT ONE 8): 6 -> 7, the government's name, which moves under no perturbation of its step (ARM C above).
     expect(GENERATION_TIER2.filter((row) => row.origin === 'computed').length,
-      'the power structure consumes zero draws, the placeholder\'s status is the appender\'s, and all ten rows stay editable anyway').toBe(6);
+      'the power structure consumes zero draws, the placeholder\'s status is the appender\'s, and all eleven rows stay editable anyway').toBe(7);
 
     // ── THE ANCHORED NEGATIVE. `powerStructure.seats[].holder` is the path the version-2 design
     // joined on and it exists NOWHERE; `powerStructure.governingName` is the real seat and

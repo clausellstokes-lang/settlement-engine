@@ -168,6 +168,9 @@ export function isCriminalOrThievesPower(seat) {
   return seat.category === 'criminal' || seat.faction.toLowerCase().includes('thieves');
 }
 
+/** Whether a power is a criminal one by its seat's mark alone (the signal's own mark), as the pass of weight asks it. @param {{ category?: unknown } | null | undefined} seat @returns {boolean} */
+export const isCriminalSeat = (seat) => seat?.category === 'criminal';
+
 /**
  * The roster's crime faction by name: the first seat whose category is 'criminal', or whose name is a thieves', criminal,
  * smuggling or underworld power (TAIL-CLOSE-SRC-4: moved verbatim from `generators/people/castPowers.js`'s cast of the

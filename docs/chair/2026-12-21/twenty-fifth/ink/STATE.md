@@ -58,7 +58,7 @@ strike either. Lines as they stand at `d9706a627d`, so that one later commit can
    - `src/components/generate/SaveToLibraryButton.jsx:184` "Save to Library"
    - `src/components/gallery/VoteButton.jsx:15` the vote, once given
    - `src/components/gallery/GalleryModerationPanel.jsx:146` "Mark resolved"
-   - `src/components/compendium/SupplyChainsManager.jsx:181` a supply chain's confirm
+   - `src/components/compendium/SupplyChainsManager.jsx` (line 181 then) a supply chain's confirm
    - `src/components/GenerateWizard.jsx:632` the forge wizard's press
    - `src/components/settlement/eventComposer/ApplyControls.jsx:54` the event page's apply
    - `src/components/settlement/eventComposer/BatchCart.jsx:69` the event page's cart

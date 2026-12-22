@@ -1,5 +1,7 @@
 # LOOK BUTTONS 1: STATE (lane `lane/look-buttons-2026-12-15`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seated 2026-12-15 by the twenty-first chair (session_019yED1Q88q87QZZumdG6rAK). Cut at
 `8a78c5af15727cd529278f32aa1874c5c1155caf` (`lane/fifth-join-2026-12-13`, the join at its batch four), checked letter
 for letter. Seating message: the chair's `seats/SEAT-LOOK-BUTTONS-1.txt` once written; its point 5 is the start file.

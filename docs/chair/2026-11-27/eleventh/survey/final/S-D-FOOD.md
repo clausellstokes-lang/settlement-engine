@@ -1,5 +1,7 @@
 # S-D FOOD — plenty against want, on the final record (MEASURE ONLY; SURVEY-FINAL, 2026-11-28)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Measured 13:21–15:45 UTC (`date -u`) on the code tip **b2a9010fe** (held; this file is a docs commit after it). No code
 changed, no birth moved, no register re-recorded.
 

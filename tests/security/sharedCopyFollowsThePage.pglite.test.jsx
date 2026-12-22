@@ -26,6 +26,7 @@ import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
 import { fetchPublicDossier, fetchPartyLinkDossier } from '../../src/lib/gallery.js';
 import { withPrintedFigures } from '../../src/domain/display/printedFigures.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const OWNER = '23300000-0000-4000-8000-000000000001';
@@ -117,7 +118,7 @@ describe('Hide all secrets at Yes: every read, and the readers\' page', () => {
   for (const [shape, make] of Object.entries(shapes)) {
     it(`${shape}: no read sends a part, and neither page draws Plot hooks`, async () => {
       const record = make();
-      expect(partsOf(record).length, 'the town holds them').toBeGreaterThan(1);
+      expect(partsOf(record).length, 'they stand in the town').toBeGreaterThan(1);
       const id = await share(record);
       expect(partsOf((await q('select shared_copy -> \'data\' as d from public.settlements where id = $1', [id]))[0].d), 'and so does its stored copy').toEqual(partsOf(record));
       const read = await listed(id);
@@ -227,7 +228,9 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
     expect(read.data, 'the record let out, less what the page takes for the tab').toEqual(open);
     expect(read.data.config.hookDensity, 'a setting of the town').toBe('many');
     expect(read.data.npcs.some((n) => n.secret), 'the people\'s secrets stay let out').toBe(true);
-    expect(pageText(await fetchPublicDossier(null, { answer: read }))).not.toMatch(/Plot hooks/i);
+    const told = pageText(await fetchPublicDossier(null, { answer: read }));
+    expect(told).toContain(record.name);
+    expect(told).not.toMatch(/Plot hooks/i); // anchored: the same text is found to name the town on the line above
     await close(id, 'tab:plot_hooks', false);
     expect(hookKeysOf((await listed(id)).data).length, 'opened again').toBeGreaterThan(20);
   });
@@ -261,6 +264,7 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
   it('on a copy from before 225, what the share holds back to start with is held back as on a pressed one: Yes sends nothing of it, No sends what the maker let out', async () => {
     const DEFAULT = ['services.criminal', 'defense.criminalStructure', 'power.criminalUnderside', 'housekeeping.structuralIssues', 'housekeeping.coherenceNotes'].map((k) => `block:${k}`);
     const leavesOf = (v, p = '', out = new Set()) => { if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) leavesOf(x, `${p}.${Array.isArray(v) ? '' : k}`, out); else out.add(`${p}=${JSON.stringify(v)}`); return out; };
+    const cases = [];
     for (const [size, seed] of [['town', 'default-set-town'], ['city', 'default-set-city']]) {
       const record = plain(generateSettlementPipeline({ settType: size, stressTypes: ['infiltrated'], priorityCriminal: 95 }, null, { seed, customContent: {} }));
       record.coherenceNotes = ['A note of the engine.'];
@@ -272,20 +276,23 @@ describe('a tab or a box the maker closed is closed for every reader, whatever t
         await db.exec('alter table public.settlements disable trigger user');
         await q("update public.settlements set shared_copy = (shared_copy - 'pressed') || jsonb_build_object('before_225', true) where id = $1", [id]);
         await db.exec('alter table public.settlements enable trigger user');
-        const read = leavesOf((await listed(id)).data);
-        if (hideAll) expect([...read].filter((x) => /Ash Lane/.test(x)), `${size}, Yes: the removed house`).toEqual([]);
-        const whole = plain(toPublicSafe(record));
-        for (const address of DEFAULT) GROUPING_REMOVERS[address](whole);
-        const kept = leavesOf(withPrintedFigures(whole), '', leavesOf(whole)); // 250: with the shares the page deals over the rows it prints
-        const held = [...leavesOf(plain(toPublicSafe(record)))].filter((x) => !kept.has(x));
-        expect(held.length, `${size}: the default set holds something`).toBeGreaterThan(5);
-        const sent = held.filter((x) => read.has(x));
-        if (hideAll) {
-          expect(sent, `${size}, Yes`).toEqual([]);
-          expect([...read].filter((x) => !pressed.has(x)), `${size}, Yes: nothing more than a pressed copy sends`).toEqual([]);
-        } else expect([...pressed].filter((x) => /secret/.test(x)).every((x) => read.has(x)), `${size}, No: the secrets the maker let out are still sent`).toBe(true);
+        cases.push({ size, hideAll, record, pressed, read: leavesOf((await listed(id)).data) });
       }
     }
+    const failures = collectSeedFailures(cases, ({ size, hideAll, record, pressed, read }) => {
+      if (hideAll) expect([...read].filter((x) => /Ash Lane/.test(x)), `${size}, Yes: the removed house`).toEqual([]);
+      const whole = plain(toPublicSafe(record));
+      for (const address of DEFAULT) GROUPING_REMOVERS[address](whole);
+      const kept = leavesOf(withPrintedFigures(whole), '', leavesOf(whole)); // 250: with the shares the page deals over the rows it prints
+      const held = [...leavesOf(plain(toPublicSafe(record)))].filter((x) => !kept.has(x));
+      expect(held.length, `${size}: the default set holds something`).toBeGreaterThan(5);
+      const sent = held.filter((x) => read.has(x));
+      if (hideAll) {
+        expect(sent, `${size}, Yes`).toEqual([]);
+        expect([...read].filter((x) => !pressed.has(x)), `${size}, Yes: nothing more than a pressed copy sends`).toEqual([]);
+      } else expect([...pressed].filter((x) => /secret/.test(x)).every((x) => read.has(x)), `${size}, No: the secrets the maker let out are still sent`).toBe(true);
+    });
+    expectNoSeedFailures(failures, 'on a copy from before 225 what is held back to start with is held back as on a pressed one');
   }, PGLITE_BOOT_TIMEOUT_MS);
   it('a kind of house is asked of a house held back once a read, not once for every line of that kind', async () => {
     const record = plain(generateSettlementPipeline({ settType: 'city', stressTypes: ['infiltrated'], priorityCriminal: 95 }, null, { seed: 'default-set-city', customContent: {} }));

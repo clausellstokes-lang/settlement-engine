@@ -224,10 +224,10 @@ export const HOLDER_SOURCES = Object.freeze({
   flags: Object.freeze({ kind: 'watch', cite: 'src/generators/safetyProfile.js :: generateSafetyProfile', read: true }),
 
   // ── the court: the seat, its legitimacy, the blocs under it and the treaties it signs ──
-  govMultiplier: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:110', read: true }),
-  governanceFractured: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:116', read: true }),
-  breakdown: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js:162', read: true }),
-  blocs: Object.freeze({ kind: 'court', cite: 'src/domain/worldPulse/settlementPolitics.js:997', read: true }),
+  govMultiplier: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js :: legitimacyBandFor', read: true }),
+  governanceFractured: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js :: legitimacyBandFor', read: true }),
+  breakdown: Object.freeze({ kind: 'court', cite: 'src/generators/factionDynamics.js :: computePublicLegitimacy', read: true }),
+  blocs: Object.freeze({ kind: 'court', cite: 'src/domain/worldPulse/settlementPolitics.js :: advanceSettlementPolitics', read: true }),
   // LANDING-R2 (ODQ §934.105): these three rows cited rulingStructure.js BY LINE (718, 718, 814); the module's split
   // moves those lines, so they are re-addressed to the SYMBOL that holds the writes (rule 32), and stay true.
   stability: Object.freeze({ kind: 'court', cite: 'src/generators/power/rulingStructure.js :: generatePowerStructure', read: true }),
@@ -241,7 +241,7 @@ export const HOLDER_SOURCES = Object.freeze({
   unaffiliated: Object.freeze({ kind: 'parish', cite: 'src/domain/worldPulse/religionState.js:647', read: true }),
 
   // ── the elders: how long ago a thing happened ──
-  yearsAgo: Object.freeze({ kind: 'elders', cite: 'src/generators/historyGenerator.js:334', read: true }), // BAR3-CLOSE-DOORS-2 (2026-11-16): :328 -> :333 by identity (the line byte-identical, sha256 a4bc6f0c…), moved by the five lines BAR3-CLOSE-SWEEP-B letter a (5bb670f5a) added above it
+  yearsAgo: Object.freeze({ kind: 'elders', cite: 'src/generators/historyGenerator.js :: generateEventNarrative', read: true }), // BAR3-CLOSE-DOORS-2 (2026-11-16): :328 -> :333 by identity (the line byte-identical, sha256 a4bc6f0c…), moved by the five lines BAR3-CLOSE-SWEEP-B letter a (5bb670f5a) added above it
 
   // ── the road: the look of the country, which anyone travelling it can see ──
   terrainType: Object.freeze({ kind: 'road', cite: 'src/generators/steps/resolveConfig.js:211', read: true }),

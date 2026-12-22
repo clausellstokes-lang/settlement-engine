@@ -28,6 +28,9 @@ export const CRIMINAL_POWER_TUNING = Object.freeze({
   floor: 2,
 });
 
+/** The supply chain the watch is kept by, as the chains' table names it (`supplyChainData.js`): the chain whose breaking `brokenChain` weighs. */
+export const WATCH_SUPPLY_CHAIN = 'garrison';
+
 /**
  * A CORNERED MARKET (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22: "the underground market in a cornered market
  * has more opportunity to grow"). EVERY NUMBER IS THE OWNER'S TO STRIKE. Read by `economy/incomeShares.js ::

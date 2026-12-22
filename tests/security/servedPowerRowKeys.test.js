@@ -13,6 +13,7 @@
 import { describe, it, expect } from 'vitest';
 import { toPublicSafe, publicVeiledRecordOf, READER_POWER_KEYS } from '../../src/domain/display/publicSafe.js';
 import { withRulerPlaceCut } from '../../src/domain/factions/legitimacyPlace.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 /** One value for each listed key, as a writer of that key writes it. */
 const LISTED = {
@@ -47,7 +48,7 @@ const DOORS = [
 describe('a reader\'s row of a shown power is built from a list of keys', () => {
   it('the list names each key once', () => {
     expect(new Set(READER_POWER_KEYS).size).toBe(READER_POWER_KEYS.length);
-    for (const key of Object.keys(NOT_LISTED)) expect(READER_POWER_KEYS).not.toContain(key);
+    for (const key of Object.keys(NOT_LISTED)) expect(READER_POWER_KEYS).not.toContain(key); // anchored: the same list is found to hold every listed key on the line below
     for (const key of Object.keys(LISTED)) expect(READER_POWER_KEYS, key).toContain(key);
   });
 
@@ -60,7 +61,7 @@ describe('a reader\'s row of a shown power is built from a list of keys', () => 
         for (const key of Object.keys(NOT_LISTED)) expect(Object.hasOwn(row, key), key).toBe(false);
       }
       // and the carried figure's key stands nowhere in the whole served copy
-      expect(JSON.stringify(road(TOWN()))).not.toContain('backsShift');
+      expectAbsentWithAnchor(JSON.stringify(road(TOWN())), 'backsShift', 'faction');
     });
 
     it(`K2 ${name} serves every listed key a row carries`, () => {
@@ -84,7 +85,7 @@ describe('a reader\'s row of a shown power is built from a list of keys', () => 
   it('K3 the whole share serves the rows as before, without the carried figure', () => {
     const served = rows(toPublicSafe(TOWN(), { full: true }));
     for (const row of served) expect(Object.hasOwn(row, 'backsShift')).toBe(false);
-    expect(JSON.stringify(toPublicSafe(TOWN(), { full: true }))).not.toContain('backsShift');
+    expectAbsentWithAnchor(JSON.stringify(toPublicSafe(TOWN(), { full: true })), 'backsShift', 'faction');
     expect(served[1]).toEqual({ ...LISTED, tallyNobodyListed: 3, anotherNewFigure: { at: 2 } });
   });
 

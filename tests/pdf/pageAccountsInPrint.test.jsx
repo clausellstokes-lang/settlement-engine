@@ -15,6 +15,7 @@ import { economicsViewOf, neededNamesOf } from '../../src/components/new/tabs/ec
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -41,19 +42,19 @@ describe('the print gives the page\'s own accounts', () => {
 
   test('what is lacking: the page\'s line, once, and none where nothing is lacking (row 1514)', () => {
     const lacking = [];
-    for (const seed of SEEDS) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const v = economicsViewOf({ settlement: TOWNS[seed], offerAudience: 'owner' });
       const want = neededNamesOf(v.unmetNeeds);
       const got = print(EconomicsTrade, TOWNS[seed]);
       expect(got.filter((l) => l.startsWith('Needed, and not brought in: ')), seed).toEqual(want.length ? [curly(`Needed, and not brought in: ${want.join(', ')}.`)] : []);
       expect(got.filter((l) => /critical dependencies|necessity imports|^entrepôt$/i.test(l)), `${seed}: the marks with no names are gone`).toEqual([]);
       lacking.push(want.length > 0);
-    }
+    }), 'what is lacking prints once, and not where nothing is lacking');
     expect([lacking.includes(true), lacking.includes(false)], 'anchored: towns that lack something and towns that do not').toEqual([true, true]);
   });
 
   test('food: the page\'s rows in order after the unit, adding up, then its sentence (row 1515)', () => {
-    for (const seed of SEEDS) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const { food, fb } = economicsViewOf({ settlement: TOWNS[seed], offerAudience: 'owner' });
       const got = print(EconomicsTrade, TOWNS[seed]);
       const at = got.indexOf('Food security');
@@ -61,7 +62,7 @@ describe('the print gives the page\'s own accounts', () => {
       expect(got.slice(at + 1, at + 3 + food.rows.length * 2), seed).toEqual(['lbs/day', ...food.rows.flatMap((r) => [curly(r.name), r.figure]), curly(food.sentence)]);
       if (fb.deficit > 0) expect(fb.dailyProduction + fb.importCoverage + fb.magicFoodOffset + fb.deficit, `${seed}: the lines add up`).toBe(fb.dailyNeed);
       expect(got.filter((l) => /^(PRODUCED|NEEDED|DEFICIT|Surplus)$|% of need/.test(l)), seed).toEqual([]);
-    }
+    }), 'the food rows print in the page\u0027s order');
     expect(SEEDS.some((s) => print(EconomicsTrade, TOWNS[s]).includes('Imported')), 'anchored: a town that buys food in').toBe(true);
   });
 
@@ -81,7 +82,7 @@ describe('the print gives the page\'s own accounts', () => {
 
   test('what the land yields: a worked resource is no row of dashes, and its state stands once (row 1516)', () => {
     let worked = 0;
-    for (const seed of SEEDS) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const got = print(ResourcesProduction, TOWNS[seed]);
       expect(got.filter((l) => l === '–' || l === '»' || /^(FULLY|PARTIALLY) EXPLOITED|^UNEXPLOITED/.test(l)), seed).toEqual([]);
       const entries = got.filter((l) => / · (Fully exploited|Partially exploited|Unexploited|Failed this year|Supply disrupted)/.test(l));
@@ -89,7 +90,7 @@ describe('the print gives the page\'s own accounts', () => {
       expect(names.length, `${seed}: each resource once`).toBe(new Set(names).size);
       for (const l of entries) if (!/Failed this year/.test(l)) expect(l, seed).toMatch(/ value$/);
       worked += entries.filter((l) => /Fully|Partially/.test(l)).length;
-    }
+    }), 'a worked resource is no row of dashes and states itself once');
     expect(worked, 'anchored: worked resources print').toBeGreaterThan(3);
   });
 

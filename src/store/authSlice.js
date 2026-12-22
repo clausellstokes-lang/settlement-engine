@@ -44,7 +44,7 @@ import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
 import { activateOutboxOwner } from './outbox.js';
 import { normalizeSavedSettlementsOwnerId } from './savedSettlementsHydration.js';
 import { rememberEvictedSave, forgetEvictedSave, takeEvictedSaveFor, markGivenBack, holdsEvictedSave } from './evictedSaveMemory.js';
-import { pendingEditRevisionOf, reownEvictedDraftEdits } from './settlementPendingEditActions.js';
+import { reownEvictedDraftEdits } from './settlementPendingEditActions.js'; import { pendingEditRevisionOf } from './pendingEditRevision.js';
 import { readSaveAtReturn } from './evictedSaveReturnRead.js';
 
 // Source of truth for tier ceilings is src/config/pricing.js — TIERS.{key}.maxSize.

@@ -18,7 +18,7 @@ import { crisisFit, crisisTownFacts } from './crisisFit.js';
 
 /**
  * THE CRISES A MAKER PICKS FROM.
- * @param {Record<string, any>} town a saved town record (read, never changed)
+ * @param {Record<string, unknown>} town a saved town record (read, never changed)
  * @param {{ search?: string }} [options] `search` the page's search: a crisis is kept where its name, its note or its
  *   line at the table holds the typed words (case folded), as StressTab's filter reads them
  * @returns {{ count: number, rows: CrisisChoice[] }}

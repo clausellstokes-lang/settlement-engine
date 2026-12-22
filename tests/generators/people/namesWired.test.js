@@ -186,7 +186,10 @@ describe('the name pools wired, list by list', () => {
     }
   });
   it('the Brittonic given names are Welsh only: Yves (Breton) stands in no Celtic given list', () => {
-    for (const l of [celtic.CELTIC_POOLS.givens.male, celtic.CELTIC_POOLS.givens.female, celtic.CELTIC_BRITTONIC.givens]) expect(l).not.toContain('Yves');
+    for (const l of [celtic.CELTIC_POOLS.givens.male, celtic.CELTIC_POOLS.givens.female, celtic.CELTIC_BRITTONIC.givens]) {
+      expect(l.length).toBeGreaterThan(0);
+      expect(l).not.toContain('Yves'); // anchored: the same list is found to hold names on the line above
+    }
   });
   it('the Breton and Cornish rows stand apart: no Celtic list holds them', () => {
     const celticLists = [

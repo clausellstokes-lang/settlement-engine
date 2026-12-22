@@ -256,6 +256,7 @@ const DISCOVERY_EXEMPT = Object.freeze([
   { symbol: 'keepOfRecord', reason: 'a pure READ of the standing prosperity label (economicState.prosperityStanding, else the label) into what the place can keep up ({ bought, funded }, domain/facts/keep.js), handed to generateDefenseProfile; it writes nothing at all (COHERENCE-UPKEEP-5, R3).' },
   // COHERENCE-POWERS-3 (F1, F2), classed by COHERENCE-POWERS-4 (2026-11-12), each read from its own body.
   { symbol: 'seatFacesFoldedByDualHat', reason: 'a pure READ over the record (0 or 1: the seat\'s face the dual hat folded), handed to the density law as part of the mass; it writes nothing at all.' },
+  { symbol: 'seatedRulerOf', reason: 'a pure READ of the power structure (seat/seatOffice.js): the name of the power in the seat, or null, handed to the title and tie writers; it writes nothing at all.' },
   { symbol: 'standingRosterOf', reason: 'a pure READ: the roster the standing sentences were written on, copied before the resize; it returns a new array and writes nothing.' },
   { symbol: 'standingForceOf', reason: 'a pure READ of the institutions for the standing sentence\'s force word; it returns a new object and writes nothing.' },
   { symbol: 'settleTensionsToRoster', reason: 're-names a tension\'s parties inside `history` for the final roster (copy-on-write, no draw); `history` is not a held key.' },  // TAIL-HOUSES-5 (the chair's ruling H20): the late re-read of a house's description (`readHouseDescsLate`, the file's own
@@ -298,6 +299,7 @@ function liveStepRows() {
 // ALLEGIANCE-CAR1 (2026-11-08): 14 -> 13, `corruptionPass|npcs|mutates` RETIRED with the step (J-2): the allegiance
 // is dealt at the coherence seam, inside assembleSettlement (whose row names `npcs` through generateCoherence), measured.
 // DEBT-2 · D2 (2026-11-17): 13 -> 14, `assembleSettlement|npcs|mutates` (point 33: the step declares the write it already made; measured, the row's note).
+// 2026-12-22: 15 -> 16, `powerEconomyReconcilePass|institutions|mutates` (the row's note).
 // LASTCLOSE-DOORS (2026-11-19, the last close): 14 -> 15, `assembleSettlement|institutions|mutates` (FAULTS-ROWS, point 65, FR14: the step declares the late re-read's write; the row's note).
 const STEP_ROSTER = Object.freeze([
   'assembleInstitutions|institutions|provides',
@@ -322,6 +324,9 @@ const STEP_ROSTER = Object.freeze([
   'generatePower|powerStructure|provides',
   'isolationPass|institutions|mutates',
   'neighbourFactions|powerStructure|mutates',
+  'powerEconomyReconcilePass|institutions|mutates', // 2026-12-22 (GOVERNMENT TWO 8): under the grid's law (seat law 3) the house that fits the
+  // government may take another's place. A HELD ROSTER IS NEVER REWRITTEN: the swap stands behind `chooseOrPin(pins, 'institutions', ...)`
+  // in the step (added the same day; before it, held houses under a power structure not held were swapped, measured). 11 writer steps still.
   'powerEconomyReconcilePass|powerStructure|mutates',
   'subsumptionPass|institutions|mutates',
 ]);

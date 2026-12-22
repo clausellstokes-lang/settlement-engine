@@ -39,7 +39,8 @@ describe("the maker's words beside the reader's face of the seat", () => {
     await seat('The Red Hand');
     for (const words of ['OWN the Red Hand holds the well.', "OWN The Red Hand's well is deep.", 'OWN by the RED HAND alone.', 'OWN by the Red Council.']) {
       const twin = await forgedTwin(words);
-      expect(JSON.stringify(twin), 'positive control').not.toMatch(/red.?hand/i);
+      expect(JSON.stringify(twin)).toContain('OWN');
+      expect(JSON.stringify(twin), 'positive control').not.toMatch(/red.?hand/i); // anchored: the same twin is found to hold the written words on the line above
       expect(await written(words), words).toEqual(twin);
     }
     const twin = await forgedTwin('OWN the Red Hand holds the well.');
@@ -98,7 +99,7 @@ describe("the maker's words beside the reader's face of the seat", () => {
     await w.press();
     const all = await w.roads();
     for (const road of RECORD_ROADS) {
-      expect(JSON.stringify(all[road]), road).not.toMatch(/red.?hand/i);
+      expect(JSON.stringify(all[road]), road).not.toMatch(/red.?hand/i); // anchored: the same road's history is found to hold the maker's words below
       const history = plain(all[road]).history;
       expect([history.founding.reason, history.founding.foundedBy], road).toEqual(['OWN the Officials hold the well.', 'OWN words.']);
       expect(history.historicalEvents[0].description, road).toBe('OWN plain words.');
@@ -114,7 +115,7 @@ describe("the maker's words beside the reader's face of the seat", () => {
     for (const road of RECORD_ROADS) {
       const events = plain(all[road]).history.historicalEvents;
       expect(events.map((e) => e.description), road).toEqual(['FORGED FAIR', 'OWN FLOOD', 'OWN RISE']);
-      expect(JSON.stringify(all[road]), road).not.toMatch(/red.?hand/i);
+      expect(JSON.stringify(all[road]), road).not.toMatch(/red.?hand/i); // anchored: the same road's events are found to hold the three descriptions above
     }
   });
 
@@ -125,6 +126,10 @@ describe("the maker's words beside the reader's face of the seat", () => {
     await w.press();
     const all = await w.roads();
     for (const road of ['listed', 'import', 'previewGallery']) expect(plain(all[road]).history.founding.reason, road).toBe('OWN the Red Hand holds the well.');
-    for (const road of ['players', 'previewLink']) expect(JSON.stringify(rec(all[road]).history), road).not.toMatch(/red.?hand/i);
+    for (const road of ['players', 'previewLink']) {
+      const history = JSON.stringify(rec(all[road]).history);
+      expect(history, road).toContain('founding');
+      expect(history, road).not.toMatch(/red.?hand/i); // anchored: the same history is found present on the line above
+    }
   });
 });

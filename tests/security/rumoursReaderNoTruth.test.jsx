@@ -61,11 +61,12 @@ describe('a reader\'s faces draw no truth, kind or card, ever', () => {
       const { container } = render(<RumorsTab settlement={stamped} saveId="zq-row" {...props} />);
       const text = container.textContent || '';
       const rows = /** @type {any[]} */ (publicProseOf(stamped, 'town:rumors'));
+      expect(rows.length).toBeGreaterThan(0);
       for (const r of rows) expect(text, 'the positive control: the rumour is drawn').toContain(r.telling);
       for (const s of secretsOf()) expect(text.includes(s), s).toBe(false);
-      expect(text).not.toContain('DM truth');
-      expect(text).not.toContain(TRUTH.trueHeadline);
-      expect(text).not.toContain(TRUTH.divergence[0]);
+      expect(text).not.toContain('DM truth'); // anchored: the same text is found to hold each rumour's telling above
+      expect(text).not.toContain(TRUTH.trueHeadline); // anchored: the same text is found to hold each rumour's telling above
+      expect(text).not.toContain(TRUTH.divergence[0]); // anchored: the same text is found to hold each rumour's telling above
       expect(container.querySelectorAll('[data-dm-truth-label]')).toHaveLength(0);
     });
   }

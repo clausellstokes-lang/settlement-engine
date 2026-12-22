@@ -25,14 +25,14 @@ describe('no share line on a reading page', () => {
         </EditKitContext.Provider>);
       const words = [...container.querySelectorAll('.lk-act__words')].map((w) => w.textContent);
       expect(words.length, 'anchored: the lines are read').toBeGreaterThan(0);
-      expect(words).not.toContain('Share');
-      expect(words).not.toContain('Update shared page');
+      expect(words).not.toContain('Share'); // anchored: the same words are found read on the line above
+      expect(words).not.toContain('Update shared page'); // anchored: the same words are found read on the line above
       unmount();
     }
   });
   it('the live panel\'s rungs hold no share rung, handed a share handler or not', () => {
     const items = computeItems({ phase: 'draft', eventCount: 0, narrated: false, simulated: false, settlement: {}, save: { id: 's1' }, handlers: HANDLERS, canEdit: false });
     expect(items.length, 'anchored: the rungs are read').toBeGreaterThan(0);
-    expect(items.map((i) => i.id)).not.toContain('share');
+    expect(items.map((i) => i.id)).not.toContain('share'); // anchored: the same rungs are found read on the line above
   });
 });

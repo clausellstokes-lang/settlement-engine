@@ -37,21 +37,21 @@ describe('a narrated copy prints the narration', () => {
     // Row 1577 prints the same word at the head of every page of a narrated copy, so each passage's own head is read above it.
     const printed = on.split('\n');
     for (const k of PAGES) expect(printed[printed.indexOf(`The ${k} passage of the page.`) - 1], k).toBe('Narrated');
-    expect(on).not.toContain('⟦');
+    expect(on).not.toContain('⟦'); // anchored: the same text is found to hold each chapter's passage above
   });
   test('the crisis prints the paragraph written for it', () => {
     expect(on).toContain('The narrated famine empties the lofts.');
   });
   test('the copy without the narration prints none of it', () => {
     expect(off).toContain('Tonight');
-    expect(off).not.toContain('passage of the page');
-    expect(off).not.toContain('The narrated famine');
+    expect(off).not.toContain('passage of the page'); // anchored: the same text is found to hold "Tonight" on the line above
+    expect(off).not.toContain('The narrated famine'); // anchored: the same text is found to hold "Tonight" above
   });
   test('a reader\'s record holds no narrated passage, so its print holds none', () => {
     const readers = toPublicSafe(narrated);
     const page = text({ settlement: readers, aiSettlement: readers, narrativeMode: true });
     expect(page).toContain('Economics');
-    expect(page).not.toContain('passage of the page');
+    expect(page).not.toContain('passage of the page'); // anchored: the same page is found to hold "Economics" on the line above
   });
 });
 
@@ -65,7 +65,7 @@ describe('the scene the page opens on', () => {
   test('a record whose scene is held back prints neither the scene nor its heading', () => {
     const page = text({ settlement: { ...town, arrivalScene: undefined } });
     expect(page).toContain('Systems health');
-    expect(page).not.toContain('Arrival scene');
+    expect(page).not.toContain('Arrival scene'); // anchored: the same page is found to hold "Systems health" on the line above
   });
 });
 

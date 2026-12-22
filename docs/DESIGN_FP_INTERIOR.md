@@ -676,7 +676,7 @@ the faction record's existing writer (INT-3 consumes it).
 - **THE DOSSIER ROUND-TRIP PIN:** the town page's power-transfer history — the
   previousGovernments surface, VERIFIED IN THE TREE [CORRECTED 2026-08-02
   (fp-audit)]: it renders at src/components/dossier/EngineSections.jsx:225 and
-  src/pdf/sections/PowerStructure.jsx:291 — shows the organizing decision on each
+  src/pdf/sections/PowerStructure.jsx:147 — shows the organizing decision on each
   verdict row: "Year 34: the seat fell; the peace of Ashford is named in the
   verdict." Open the town, read WHY the seat fell, walk to the decision's own
   receipt.

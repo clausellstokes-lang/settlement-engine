@@ -16,7 +16,7 @@ import { plainGoodName, tradeListsAsPrinted } from './tradeListDisplay.js';
 import { goodNamePrinted } from './goodNamesPrinted.js'; // row 1455
 import { upperFirst } from './labelCase.js';
 import { resourceDisplayName } from './resourceDisplayName.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 
 /**
  * @param {Parameters<typeof tradeListsAsPrinted>[0]} settlement the record

@@ -33,7 +33,7 @@ describe('the store\'s guard of a backs line reads a hidden power\'s name as eve
     }
   });
 
-  it('the hidden power\'s name with a leading article is refused in every form: nothing is written', () => {
+  it('the hidden power\'s name with a leading article is refused in each form tried: nothing is written', () => {
     for (const line of ['The Quiet Hand', 'the quiet hand', 'THE QUIET_HAND', 'Merchant Council · The Quiet Hand', 'The  Quiet Hand',
       'The Quiet Hand +40 · Merchant Council -40', 'Merchant Council -40 · the quiet_hand +40']) {
       write(line);

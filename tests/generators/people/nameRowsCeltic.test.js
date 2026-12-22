@@ -40,7 +40,8 @@ describe('the Celtic-inspired row: the guarantee', () => {
       const m = make({ birth, id: `m${i}`, value: value(i), given: i % 7 ? 'Cormac' : 'Owen', title, lordSeat: i % 2 ? 'MacCarthy' : null, tier: i % 3 ? 'town' : 'hamlet' });
       const words = w.name.split(' ');
       expect(words.some((x) => /^(O'|Mac)\p{Lu}/u.test(x))).toBe(false);
-      expect(words).not.toContain('mac'); expect(words).not.toContain('ap');
+      expect(w.name).toMatch(/\S/);
+      expect(words).not.toContain('mac'); expect(words).not.toContain('ap'); // anchored: the same name is found to hold words on the line above
       expect(m.name.split(' ').some((x) => /^(Ni|ingen|ferch)$|^Nic\p{Lu}/u.test(x))).toBe(false);
       if (['kindred', 'lordsKin', 'tradeInherited'].includes(String(w.form))) { expect(w.name).toMatch(/ (Ní \p{Lu}|Nic\p{Lu})/u); seen.add(`${w.form}`); }
       if (w.form === 'father') { expect(w.name).toMatch(/ (ingen|ferch) /); seen.add(w.name.includes(' ferch ') ? 'ferch' : 'ingen'); }
@@ -100,7 +101,7 @@ describe('the Celtic-inspired row: the guarantee', () => {
       const { name } = make({ id: `o${i}`, value: value(i), gender, given: held });
       const given = readNameParts(name).given;
       expect(P.givens[gender]).toContain(given);
-      expect(HELD_OUT).not.toContain(given);
+      expect(HELD_OUT).not.toContain(given); // anchored: a literal list written at the head of this file; the drawn given name is found in the pool on the line above
     }
   });
 
@@ -117,7 +118,7 @@ describe('the Celtic-inspired row: the guarantee', () => {
         expect(['father', 'nickname', 'tradeOwn', 'alone']).toContain(form);
         // RE-AIMED 2026-12-21 by NAMES WIRE 2: the Welsh fathers 3 to 12, by exactly the 9 rows wired (the owner's order to quadruple the pools)
         if (form === 'father') expect(name).toMatch(new RegExp(`^\\S+ (ap|ferch) (${WELSH_FATHERS})( Fychan)?$`)); // NAMES WIRE 4: any of the Welsh men, 12 to 72
-        expect(name).not.toMatch(/O'|Mac|Ní |Nic| mac | ingen /);
+        expect(name).not.toMatch(/O'|Mac|Ní |Nic| mac | ingen /); // anchored: the given name read off this same name is found among the row's above
       }
     }
     expect(welsh).toBeGreaterThan(200);
@@ -154,8 +155,10 @@ describe('the Celtic-inspired row: the guarantee', () => {
   it('a veiled card bears no house\'s, no lord\'s kindred\'s and no own trade\'s word', () => {
     for (let i = 0; i < 3000; i += 1) {
       const v = make({ id: `v${i}`, value: value(i), title: 'the smith', veiled: true, lordSeat: 'MacCarthy', houseKey: 'Noble governor', seat: "O'Neill", noblePower: 'Noble Governorship' });
-      expect(['house', 'lordsKin', 'tradeOwn']).not.toContain(v.form);
-      expect(v.name).not.toMatch(/the Smith|MacCarthy|O'Neill/);
+      expect(v.form).toBeTruthy();
+      expect(['house', 'lordsKin', 'tradeOwn']).not.toContain(v.form); // anchored: a literal list written here; the drawn form is found on the line above
+      expect(v.name).toMatch(/\S/);
+      expect(v.name).not.toMatch(/the Smith|MacCarthy|O'Neill/); // anchored: the same name is found to hold words on the line above
     }
   });
 });

@@ -10,6 +10,7 @@ import { withOwnWords, openOwnWords } from '../../../src/domain/editKit/ownWords
 import { collectPlotHooks } from '../../../src/domain/dossier/plotHooks.js';
 import { deriveSafetyLine, deriveGuardAssessment } from '../../../src/domain/display/defenseDisplay.js';
 import { powerDescShownOf } from '../../../src/domain/dossier/powerStrata.js';
+import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 let towns = [];
 beforeAll(async () => {
@@ -59,7 +60,7 @@ describe('the table', () => {
       const laid = withOwnWords(t, [edit(address, f.field, 'WRITTEN here')]);
       expect(JSON.stringify(laid), address).toContain('WRITTEN here');
       const gone = withOwnWords(t, [edit(address, f.field, '')]);
-      expect(partFields(gone, address).map((x) => x.words), address).not.toContain(f.words);
+      expectPresentThenAbsent(partFields(t, address).map((x) => x.words), partFields(gone, address).map((x) => x.words), f.words, address);
     }
   });
 });
@@ -88,8 +89,9 @@ describe("a maker's words are printed as written", () => {
     expect(said(t)).toContain('A letter names the man who paid.');
     const mine = said(withOwnWords(t, [edit(address, ['plotHooks', 0], OWN)]));
     expect(mine.filter((x) => x === OWN)).toHaveLength(1);
-    expect(mine).not.toContain('A letter names the man who paid.');
-    expect(said(withOwnWords(t, [edit(address, ['plotHooks', 0], '')]))).not.toContain('A letter names the man who paid.');
+    expect(mine).not.toContain('A letter names the man who paid.'); // anchored: the same list is found to hold the written words on the line above
+    expect(said(withOwnWords(t, [edit(address, ['plotHooks', 0], '')])).length).toBeGreaterThan(0);
+    expect(said(withOwnWords(t, [edit(address, ['plotHooks', 0], '')]))).not.toContain('A letter names the man who paid.'); // anchored: the same list is found to hold other hooks on the line above
   });
 
   it('a tie that is the maker\'s own lends its forged words to neither line of the Overview', () => {
@@ -119,7 +121,7 @@ describe('what says a reworded text again follows it', () => {
       conflicts: [{ parties: ['Merchants', 'Military'], issue: 'The gate toll', plotHooks: ['A neutral figure is being pressured by both the Merchants and the Military to take a side before the next council session.', 'A letter has turned up showing that someone outside both powers paid for the last clash between them.'] }] };
     const said = collectPlotHooks(t).map((h) => h.text);
     expect(said).toHaveLength(1);
-    expect(t.conflicts[0].plotHooks).not.toContain(said[0]);
+    expect(t.conflicts[0].plotHooks).not.toContain(said[0]); // anchored: the two fixed hooks are the literal list written above, and one drawn hook is held said
   });
 });
 

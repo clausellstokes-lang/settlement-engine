@@ -43,6 +43,10 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   ['src/pdf/lib/viewModel.js', 'primaryImports:     ec?.primaryImports || []', 'a CARRIER, not a print: the view model carries the record (the PDF\'s Imports print tradeListsAsPrinted)'],
   ['src/pdf/sections/ResourcesProduction.jsx', '`primaryImports` key was never consulted, so the depleted-resources', 'a comment inside a JSX block, not a read'],
   ['src/components/new/generalDeskRead.js', 'primaryImports: tradeListsAsPrinted(', 'DS-GEN-18\'s reading BY ITS NAME: its value is the page\'s printed import list (ROUTES 4)'],
+  // the pages that take a good out (REMOVING 1, 2026-12-22): the lists say WHICH goods are the settlement's own; the words are the page's own
+  ['src/components/townPages/heldNames.js', "side === 'export' ? [eco.primaryExports, 'exports'] : [eco.primaryImports", 'the stored labels a removal is keyed by, kept to those the printed lists show (tradeListsAsPrinted, the line below it; all of them where a stop of trade prints a side empty), each named by the page\'s own word (tradePillWord, goodNamePrinted)'],
+  ['src/components/townPages/heldNames.js', "tradePillWord(label, side === 'primaryExports'", 'the side\'s key in a test, not a read: the good is named by the page\'s own word'],
+  ['src/components/townPages/heldNames.js', "...goods('primaryExports'), ...goods('primaryImports')", 'a COMPARISON, not a print of the list: the goods that stood before a removal and do not after it, each named by the page\'s own word'],
 ]);
 
 /** @param {string} dir @returns {string[]} */
@@ -78,6 +82,6 @@ describe('MS-1 ROUTES: no printing surface reads the raw trade lists past their 
     expect(src('src/pdf/lib/viewModel.js')).toMatch(/topExport: labelOfThing\(exportsAsPrinted\(s\)\[0\]\)/);
     const flow = src('src/pdf/sections/SupplyChainFlow.jsx'); // row 1522: the page's card marks no output as exported, and neither does the print
     expect(flow).toContain('chainOutputsOnCard(chain, town)');
-    expect(flow).not.toMatch(/isExport|EXPORT|primaryExports/);
+    expect(flow).not.toMatch(/isExport|EXPORT|primaryExports/); // anchored: the same source is found to call chainOutputsOnCard on the line above
   });
 });

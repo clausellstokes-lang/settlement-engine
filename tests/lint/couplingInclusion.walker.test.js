@@ -429,6 +429,11 @@ const LAYER_PATTERNS = Object.freeze({
     // ⛔ AN EXACT-PATH REGEX, NOT AN `irregular[A-Z]` PREFIX: the standing rule above — a
     // prefix would claim files nobody has designed and silently widen a frozen family.
     /^src\/domain\/worldPulse\/irregularForce\.js$/,
+    // THE GOVERNMENTS, ONE 12 (2026-12-22): the Realm's stored keys of a power (its state, the ledger of two powers, the
+    // ladder of its people, the blocs) follow a council that a saved settlement folded into the power in the seat. Who holds
+    // the seat, and what a power did at home, is INTERIOR's subject; its two layered reads, npcLadderFactionMembership.js and
+    // factionPairLedger.js, are INTERIOR's own. An exact path, by the standing rule above.
+    /^src\/domain\/worldPulse\/seatKeysFold\.js$/,
   ],
 });
 

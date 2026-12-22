@@ -436,6 +436,8 @@ export const computeBaseProsperity = (tier, tradeRoute, institutions, config, _i
  * (that prose desk stays out of the generators' first-paint graph, so the cut is read here, and
  * `tests/generators/tailDefeconBatch3Lines.test.js` pins the two to agree). */
 export const INCOME_LEADER_FROM = 20;
+/** The words of a house's name that count as a market for the complexity label: the reckoner's, and the pass of weight's when it reads the label again. */
+export const COMPLEXITY_MARKET_WORDS = Object.freeze(['market', 'trading', 'merchant', 'guild']);
 export const deriveEconomicComplexity = (tier, incomeSourceCount, exportCount, hasMarketInst, foodRecord = null, incomeSources = null) => {
   const spread = !incomeSources || incomeSources.every((row) => !(Number(row?.percentage) >= INCOME_LEADER_FROM));
   // BAR2-LABELS LB3 (C4306): where one source is half the income or more, the label reads that concentration too: the

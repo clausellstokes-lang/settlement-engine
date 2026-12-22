@@ -70,6 +70,14 @@
     "unread"
    ]
   ],
+  "src/components/new/tabs/InstitutionsTab.jsx": [
+   [
+    "defense",
+    "6d3b491cc4b3b8c9",
+    1,
+    "stored-or-matched"
+   ]
+  ],
   "src/components/new/tabs/OverviewTab.jsx": [
    [
     "defense",
@@ -94,12 +102,26 @@
     "unread"
    ]
   ],
+  "src/data/blocNames.js": [
+   [
+    "defense",
+    "72971dc7c89a1ca1",
+    1,
+    "stored-or-matched"
+   ]
+  ],
   "src/data/categoryVocabulary.js": [
    [
     "defense",
     "6d3b491cc4b3b8c9",
     1,
     "town-voice"
+   ],
+   [
+    "defense",
+    "353d6d06df62e3d6",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/data/crisisDependence.js": [
@@ -780,20 +802,6 @@
    [
     "traveling",
     "b826486bfded0550",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/data/historyDescVariants.js": [
-   [
-    "laborers",
-    "1ef588c60f3c93c7",
-    1,
-    "town-voice"
-   ],
-   [
-    "maneuvered",
-    "5b147c4a025a32bc",
     1,
     "town-voice"
    ]
@@ -1740,26 +1748,6 @@
     "town-voice"
    ]
   ],
-  "src/data/narrativeData.js": [
-   [
-    "center",
-    "2270c7558c955a85",
-    1,
-    "town-voice"
-   ],
-   [
-    "travelers",
-    "8ee4c63bba9a262c",
-    1,
-    "town-voice"
-   ],
-   [
-    "traveling",
-    "9324c4704fcc4a3c",
-    1,
-    "town-voice"
-   ]
-  ],
   "src/data/npcData.js": [
    [
     "judgment",
@@ -1774,6 +1762,14 @@
     "49978f9e47913e7e",
     1,
     "town-voice"
+   ]
+  ],
+  "src/data/people/nameFormRows.js": [
+   [
+    "honor",
+    "22ea092e7643557e",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/data/proseNorms.generated.js": [
@@ -2704,216 +2700,12 @@
     "unread"
    ]
   ],
-  "src/domain/compendium/bandLadders.js": [
-   [
-    "defense",
-    "d242a61d4f89a307",
-    1,
-    "unread"
-   ],
-   [
-    "defenses",
-    "347826e069997f0e",
-    1,
-    "unread"
-   ],
-   [
-    "favor",
-    "36cf8aeff4934a30",
-    1,
-    "unread"
-   ]
-  ],
-  "src/domain/compendium/catalogData.js": [
-   [
-    "center",
-    "32cc4c31b46ce6b7",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
-    "65c2a6877efe194f",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
-    "ad7a609de226a78d",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
-    "d12ffc76d904680d",
-    1,
-    "unread"
-   ],
-   [
-    "neighbor",
-    "ad7a609de226a78d",
-    1,
-    "unread"
-   ],
-   [
-    "neighbor",
-    "f35d0ce1065eb81d",
-    1,
-    "unread"
-   ]
-  ],
-  "src/domain/compendium/generated/compendiumData.generated.js": [
-   [
-    "center",
-    "32cc4c31b46ce6b7",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
-    "65c2a6877efe194f",
-    1,
-    "unread"
-   ],
+  "src/domain/compendium/institutionFacts.js": [
    [
     "defense",
     "6d3b491cc4b3b8c9",
     1,
-    "unread"
-   ],
-   [
-    "defense",
-    "ad7a609de226a78d",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
-    "d12bcb88f39a8219",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
-    "d12ffc76d904680d",
-    1,
-    "unread"
-   ],
-   [
-    "defense",
-    "d242a61d4f89a307",
-    1,
-    "unread"
-   ],
-   [
-    "defenses",
-    "347826e069997f0e",
-    1,
-    "unread"
-   ],
-   [
-    "favor",
-    "36cf8aeff4934a30",
-    1,
-    "unread"
-   ],
-   [
-    "favors",
-    "34b4afb452152d13",
-    1,
-    "unread"
-   ],
-   [
-    "favors",
-    "d51c2d3b3f0b8d44",
-    1,
-    "unread"
-   ],
-   [
-    "flavor",
-    "ad441f24d1a2bd72",
-    1,
-    "unread"
-   ],
-   [
-    "honor",
-    "5e3c58cc95aaaf8c",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "7b6b969c8bc42eca",
-    1,
-    "unread"
-   ],
-   [
-    "labor",
-    "7e5b77dec43f7bcb",
-    1,
-    "unread"
-   ],
-   [
-    "laborers",
-    "29a492d4e8c18499",
-    1,
-    "unread"
-   ],
-   [
-    "modeling",
-    "9f21978179cd2064",
-    1,
-    "unread"
-   ],
-   [
-    "neighbor",
-    "ad7a609de226a78d",
-    1,
-    "unread"
-   ],
-   [
-    "neighbor",
-    "f35d0ce1065eb81d",
-    1,
-    "unread"
-   ],
-   [
-    "neighbors",
-    "1329772f04d7f86e",
-    1,
-    "unread"
-   ],
-   [
-    "neighbors",
-    "69f2facefcf00de5",
-    1,
-    "unread"
-   ],
-   [
-    "traveler",
-    "0cf88a1ef0f5dc04",
-    1,
-    "unread"
-   ],
-   [
-    "travelers",
-    "7d6338ad4d55b886",
-    1,
-    "unread"
-   ]
-  ],
-  "src/domain/compendium/searchIndex.js": [
-   [
-    "defense",
-    "6b3dcb60e773206f",
-    1,
-    "unread"
-   ],
-   [
-    "rumor",
-    "c793f217ae7f4c5e",
-    1,
-    "unread"
+    "stored-or-matched"
    ]
   ],
   "src/domain/content/customContentManifest.generated.js": [
@@ -2994,14 +2786,6 @@
     "unread"
    ]
   ],
-  "src/domain/display/deityEffects.js": [
-   [
-    "favors",
-    "34b4afb452152d13",
-    1,
-    "unread"
-   ]
-  ],
   "src/domain/display/galleryVeil.js": [
    [
     "catalog",
@@ -3074,6 +2858,12 @@
    [
     "woolen",
     "490a6eb41273404c",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "armor",
+    "87a9db5b0301bc28",
     1,
     "stored-or-matched"
    ]
@@ -3166,24 +2956,62 @@
     "unread"
    ]
   ],
+  "src/domain/display/institutionDescPlain.js": [
+   [
+    "travelers",
+    "72f4b5611fb5bbe2",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "travelers",
+    "151e543fe6639e01",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "travelers",
+    "7471dda0aa324ff4",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "armorers",
+    "c3a6d57e890fffde",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "jewelers",
+    "c3a6d57e890fffde",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "center",
+    "ba5f719eed081e77",
+    1,
+    "stored-or-matched"
+   ]
+  ],
   "src/domain/display/institutionDisplayName.js": [
    [
     "center",
     "ddcab81dd928f3b4",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "defense",
     "7a09fbeed6d1726c",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "defense",
     "da165240cfd8e893",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "gray",
@@ -3194,20 +3022,20 @@
    [
     "labor",
     "1c495c07430f8549",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "labor",
     "226ff590fc1c28c4",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "labor",
     "6322ec0e6f8c43f0",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "labor",
@@ -3218,14 +3046,14 @@
    [
     "labor",
     "fdf61816abbd42b8",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "laborer",
     "3f536711ef30ae2d",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "parlor",
@@ -3242,26 +3070,26 @@
    [
     "specialties",
     "062969b410342719",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "specialty",
     "9f2a61debee40621",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "specialty",
     "a2a68e6ff2f62b6f",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "specialty",
     "b90452eca59df7bc",
-    1,
-    "unread"
+    2,
+    "stored-or-matched"
    ],
    [
     "theater",
@@ -3298,66 +3126,6 @@
     "7077dab32aa4c85d",
     1,
     "unread"
-   ],
-   [
-    "laborer",
-    "3f536711ef30ae2d",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "labor",
-    "1c495c07430f8549",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "labor",
-    "6322ec0e6f8c43f0",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "labor",
-    "226ff590fc1c28c4",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "labor",
-    "fdf61816abbd42b8",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "defense",
-    "7a09fbeed6d1726c",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "defense",
-    "da165240cfd8e893",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "specialty",
-    "9f2a61debee40621",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "specialty",
-    "b90452eca59df7bc",
-    1,
-    "stored-or-matched"
-   ],
-   [
-    "specialty",
-    "a2a68e6ff2f62b6f",
-    1,
-    "stored-or-matched"
    ]
   ],
   "src/domain/display/institutionVocabulary.js": [
@@ -3450,14 +3218,6 @@
     "town-voice"
    ]
   ],
-  "src/domain/display/noForceLine.js": [
-   [
-    "defense",
-    "0ea7a821484624d9",
-    1,
-    "unread"
-   ]
-  ],
   "src/domain/display/parityContract.js": [
    [
     "behavior",
@@ -3484,6 +3244,50 @@
     "1251f10b43efe481",
     1,
     "unread"
+   ]
+  ],
+  "src/domain/display/printedNames.js": [
+   [
+    "armor",
+    "87a9db5b0301bc28",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "defense",
+    "353d6d06df62e3d6",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "theater",
+    "51b86d9fa5659e1b",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "armor",
+    "64f4602747c79233",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "armor",
+    "1251f10b43efe481",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "jewelers",
+    "74bce7a28ef6847e",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "jewelers",
+    "480d9d3f2c3164f8",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/domain/display/stateProse/defenseStateProse.js": [
@@ -3564,30 +3368,12 @@
     "town-voice"
    ]
   ],
-  "src/domain/display/threatAssessment.js": [
+  "src/domain/display/systemsHealthShown.js": [
    [
     "defense",
-    "1a7afbafcdf6784b",
+    "6d3b491cc4b3b8c9",
     1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "956519cd53eddf29",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "f3b6d5a3c09b3e31",
-    1,
-    "town-voice"
-   ],
-   [
-    "defenses",
-    "3ab37a264c572625",
-    1,
-    "town-voice"
+    "stored-or-matched"
    ]
   ],
   "src/domain/display/tradeListDisplay.js": [
@@ -3618,6 +3404,38 @@
     "2f52a8de9048f7ad",
     1,
     "unread"
+   ]
+  ],
+  "src/domain/dossier/dossierSearchWords.js": [
+   [
+    "travelers",
+    "f6a3ec72db4137cd",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "traveling",
+    "3044bcfcdbaa96d3",
+    2,
+    "stored-or-matched"
+   ],
+   [
+    "theaters",
+    "dc2fef697e28ea8e",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "theaters",
+    "236085ec0d3cb684",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "center",
+    "ddcab81dd928f3b4",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/domain/edit/fieldDeclarations.js": [
@@ -3966,6 +3784,14 @@
     "unread"
    ]
   ],
+  "src/domain/rumors/rumorWords.js": [
+   [
+    "rumors",
+    "138eb0d17ccab4c6",
+    2,
+    "stored-or-matched"
+   ]
+  ],
   "src/domain/rumors/townRumors.js": [
    [
     "rumor",
@@ -3978,14 +3804,6 @@
    [
     "catalog",
     "8d847bf60bdb0ae2",
-    1,
-    "unread"
-   ]
-  ],
-  "src/domain/spatial/generosityEV.js": [
-   [
-    "defense",
-    "c86ec1cceb421fed",
     1,
     "unread"
    ]
@@ -4596,14 +4414,6 @@
     "town-voice"
    ]
   ],
-  "src/foundry/journalPages.js": [
-   [
-    "defense",
-    "353d6d06df62e3d6",
-    1,
-    "unread"
-   ]
-  ],
   "src/generators/aiLayer.js": [
    [
     "color",
@@ -4690,14 +4500,6 @@
     "town-voice"
    ]
   ],
-  "src/generators/economy/economicState.js": [
-   [
-    "neighboring",
-    "027563807c315ad4",
-    1,
-    "town-voice"
-   ]
-  ],
   "src/generators/economy/viability.js": [
    [
     "traveling",
@@ -4728,12 +4530,6 @@
     "6d3b491cc4b3b8c9",
     1,
     "town-voice"
-   ],
-   [
-    "neighboring",
-    "15bcf4e7387acd4e",
-    1,
-    "town-voice"
    ]
   ],
   "src/generators/institutionProbability.js": [
@@ -4746,20 +4542,6 @@
    [
     "parlor",
     "02dfb51e123e43ad",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/generators/narrative/foundingRowAdmits.js": [
-   [
-    "center",
-    "2270c7558c955a85",
-    1,
-    "town-voice"
-   ],
-   [
-    "travelers",
-    "8ee4c63bba9a262c",
     1,
     "town-voice"
    ]
@@ -4800,14 +4582,6 @@
    [
     "harbor",
     "54e1a65a0eddc9fa",
-    1,
-    "town-voice"
-   ]
-  ],
-  "src/generators/power/conflictIssues.js": [
-   [
-    "labor",
-    "57c85580bbbac1d5",
     1,
     "town-voice"
    ]
@@ -5088,6 +4862,20 @@
     "d339dc55a5432376",
     1,
     "unread"
+   ]
+  ],
+  "src/lib/surveyorRefusal.js": [
+   [
+    "rumors",
+    "a96c491e99f91d13",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "rumors",
+    "268f3c21b53d9d1f",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/pdf/lib/cultureOnPage.js": [

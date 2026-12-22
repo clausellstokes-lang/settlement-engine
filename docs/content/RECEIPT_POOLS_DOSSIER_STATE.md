@@ -3964,7 +3964,7 @@ street, the unfolding).
 ### DS-DEF-9: `Viability › Magic dependency` · `defenseProfile.magicDependency + economicState.activeChains[].magicNote`
 > *whether the town would still work if the practitioners left*
 
-**RECEIPT:** `src/components/new/tabs/ViabilityTab.jsx:171-191` · twin badge `src/components/new/tabs/OverviewTab.jsx:188-194`
+**RECEIPT:** `src/components/new/tabs/ViabilityTab.jsx` (its magic-dependency block) · twin badge `src/components/new/tabs/OverviewTab.jsx:188-194`
 **STATE-KEY:** `magicDependency` boolean · `activeChains[].magicNote` (which
 chains name a magical input).
 **SLOTS:** `{settlement}` `{good}` `{band}` `{institution}`

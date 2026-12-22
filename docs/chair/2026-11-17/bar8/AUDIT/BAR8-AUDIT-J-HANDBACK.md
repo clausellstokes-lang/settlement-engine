@@ -1,5 +1,7 @@
 # BAR8-AUDIT-J · HAND-BACK · LAW 11: THE SUPPLY STORY ON EVERY LINE
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seat J of BRIEF-BAR8-AUDIT (family F1 of the seventh read: 16 of the 46). Base `lane/point33-candidate-2026-11-17` at
 e0242a12a (tree 4a9735d2f9). Branch `lane/bar8-audit-j-2026-11-17`. I CURED NOTHING: no line under `src/` changed.
 

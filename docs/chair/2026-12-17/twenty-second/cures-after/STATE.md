@@ -1,5 +1,7 @@
 # CURES AFTER 1: STATE (lane `lane/cures-after-2026-12-17`)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Seated by the twenty-second chair (session_01FbPLbfjrq77mcznY6dmY6W) on 2026-12-17. Start file
 `docs/chair/2026-12-17/twenty-second/prompts/START-CURES-AFTER-1.txt` on the record at `3c4a0939b7f7`, sha256
 `fd2d0ce08e8cd82b3e2b2c34e21f50c24d38b75a14f0beaaa95508c372225305` (matched at seating). Base: THE TWELFTH MERGE

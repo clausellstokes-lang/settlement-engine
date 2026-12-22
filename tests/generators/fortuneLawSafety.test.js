@@ -56,6 +56,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { legacyConfig } from '../helpers/fortuneLegacyConfig.js';
 import { legitimacyCutForPlace, rulerPlaceOf } from '../../src/domain/factions/rulerPlace.js';
 import { PLACE_BREAKDOWN_KEY } from '../../src/domain/factions/legitimacyPlace.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const STANDING = /** @type {any} */ (FORTUNE_LAW_TUNING.standing);
 const LIT = SIZE_RELATIVE_FORTUNE_LAW_VERSION;
@@ -341,7 +342,7 @@ describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of th
     expect(SEEDS).toHaveLength(25);
     const rows = Object.fromEntries(SEEDS.map(({ seed }) => [seed, births[seed].lit.powerStructure.publicLegitimacy.breakdown[PLACE_BREAKDOWN_KEY]]).filter(([, row]) => row !== undefined));
     expect(rows).toEqual(PLACE_ROWS);
-    for (const seed of Object.keys(PLACE_ROWS)) expect(rulerPlaceOf(births[seed].lit), seed).toBe(2);
+    expectNoSeedFailures(collectSeedFailures(Object.keys(PLACE_ROWS), (seed) => { expect(rulerPlaceOf(births[seed].lit), seed).toBe(2); }), 'each town of the place rows has its ruler in place 2');
   });
 });
 

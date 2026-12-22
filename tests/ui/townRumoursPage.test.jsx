@@ -195,7 +195,7 @@ describe('the Rumours page', () => {
     const house_ = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-ek-name]')].find((b) => counted.some((/** @type {string} */ n) => n.startsWith(`${b.textContent} (`))));
     fireEvent.click(house_);
     expect(words.value, 'a house goes in as it is printed').toContain(String(house_.textContent));
-    expect(words.value).not.toMatch(/\(\d/);
+    expect(words.value).not.toMatch(/\(\d/); // anchored: the same words are found to hold the house's name on the line above
     fireEvent.change(words, { target: { value: `They say ${other.name} is a thief.` } });
     // "Heard at": one name on the black blot, the house the rumour holds, else "None"; a press on another takes the blot
     const heard = () => [...part().querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.getAttribute('data-town-choice'));
@@ -242,7 +242,7 @@ describe('the Rumours page', () => {
     expect(page.querySelectorAll('[data-town-rumour]')).toHaveLength(before + 1);
     const added = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-town-rumour]')].find((s) => String(s.getAttribute('data-town-rumour')).startsWith(OWN_RUMOUR_PREFIX)));
     const line = /** @type {HTMLTextAreaElement} */ (within(added).getByRole('textbox', { name: 'Words' })).value;
-    expect(line).not.toMatch(/\u2026|[{}]/);
+    expect(line).not.toMatch(/\u2026|[{}]/); // anchored: the same line is found to name two people below
     // two of the town's people stand in it, and where it is heard is a choice
     expect([...rumorFactsOf(TOWN).people.values()].filter((n) => line.includes(String(spokenNameOf(n)))).length).toBeGreaterThanOrEqual(2);
     expect(within(added).getByRole('group', { name: 'Heard at' })).toBeTruthy();
@@ -265,11 +265,14 @@ describe('the Rumours page', () => {
     await waitFor(() => expect(pageOf(container)).toBeNull());
     expect(stored().dmNotes.rumours).toEqual({ edits: {}, added: [], ...(added ? {} : { removed: [id] }) });
     expect(net.saved).toHaveLength(1);
-    expect(JSON.stringify(net.saved[0].memberOverrides)).not.toContain(id);
+    expect(net.saved[0].memberOverrides).toBeTruthy();
+    expect(JSON.stringify(net.saved[0].memberOverrides)).not.toContain(id); // anchored: the write is found to carry its overrides on the line above
     expect(net.meta).toHaveLength(1);
-    expect(JSON.stringify(net.meta[0].memberOverrides)).not.toContain(id);
+    expect(net.meta[0].memberOverrides).toBeTruthy();
+    expect(JSON.stringify(net.meta[0].memberOverrides)).not.toContain(id); // anchored: the write is found to carry its overrides on the line above
     expect(net.pressed).toEqual(['s1']);
-    expect(JSON.stringify(useStore.getState().savedSettlements[0].gallery_member_overrides)).not.toContain(id);
+    expect(useStore.getState().savedSettlements[0].gallery_member_overrides).toBeTruthy();
+    expect(JSON.stringify(useStore.getState().savedSettlements[0].gallery_member_overrides)).not.toContain(id); // anchored: the row is found to carry its overrides on the line above
   });
 
   // RE-AIMED at the joining (REMOVING 1): "Delete", "Yes" on the rumour's own page (it was "Remove" on the page of all), and every case for a
@@ -530,8 +533,9 @@ describe('the Rumours page', () => {
     expect([nameAt(pick(debt, 'Named')), nameAt(pick(debt, 'Also named'))]).toEqual(was);
     expect(namesOf(pick(debt, 'Named'))[0]).toMatchObject({ id: '', name: 'None' });
     // the second list leaves out the one the first names, and the first the second's
-    expect(namesOf(pick(debt, 'Also named')).map((o) => o.name)).not.toContain(was[0]);
-    expect(namesOf(pick(debt, 'Named')).map((o) => o.name)).not.toContain(was[1]);
+    expect(namesOf(pick(debt, 'Also named')).length).toBeGreaterThan(0);
+    expect(namesOf(pick(debt, 'Also named')).map((o) => o.name)).not.toContain(was[0]); // anchored: the same list is found to hold names on the line above
+    expect(namesOf(pick(debt, 'Named')).map((o) => o.name)).not.toContain(was[1]); // anchored: the same list is found to open on "None" above
     choose(pick(debt, 'Named'), ''); choose(pick(debt, 'Also named'), '');
     expect([nameAt(pick(debt, 'Named')), nameAt(pick(debt, 'Also named')), wordsOf(debt).value]).toEqual(['None', 'None', 'Somebody owes somebody.']);
     expect(pageOf(container).querySelector('select, [role="combobox"]')).toBeNull();
@@ -554,7 +558,7 @@ describe('the Rumours page', () => {
     const card = (/** @type {string} */ telling) => [...container.querySelectorAll('[data-testid="town-rumor"]')].find((e) => e.textContent?.includes(telling))?.textContent || '';
     expect(card('A wolf was seen at the ford.')).toContain(`NPCs: ${first.name}`);
     expect(card('Somebody owes somebody.')).toContain('Somebody owes somebody.');
-    expect(card('Somebody owes somebody.')).not.toMatch(/NPCs|: /);
+    expect(card('Somebody owes somebody.')).not.toMatch(/NPCs|: /); // anchored: the same card is found to hold its words on the line above
     const target = String(TOWN.npcs.find((/** @type {any} */ n) => n.id === /** @type {any} */ (made.find((r) => r.id === small)).target)?.name);
     expect(card('Nobody weighs fair.')).toContain(`NPCs: ${target}`);
   });

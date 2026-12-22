@@ -18,6 +18,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 
 import { customContentShown } from '../../src/lib/launchGate.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => { cleanup(); vi.unstubAllEnvs(); window.history.replaceState(null, '', '/'); });
 
@@ -53,7 +54,7 @@ describe('HIDDEN (the build as it is)', () => {
     const { container } = render(<CompendiumPanel standalone />);
     const names = tileNames(container);
     expect(names).toContain('A–Z index');
-    expect(names).not.toContain('Custom content');
+    expect(names).not.toContain('Custom content'); // anchored: the same names are found to hold the A to Z tile on the line above
     // RE-AIMED (CURES AFTER 16, item (32)): eleven tiles before; the Operations tile is hidden too as the build stands
     // (lib/compendiumOperationsGate.js compendiumOperationsShown), so ten.
     expect(names).toHaveLength(10);
@@ -65,7 +66,7 @@ describe('HIDDEN (the build as it is)', () => {
     window.history.replaceState(null, '', '/compendium/custom');
     const { container, queryByLabelText } = render(<CompendiumPanel standalone routeSection="custom" />);
     expect(container.querySelector('nav[aria-label="Compendium sections"]'), 'the front page is drawn').not.toBeNull();
-    expect(container.textContent).not.toMatch(/Under development/);
+    expect(container.textContent).not.toMatch(/Under development/); // anchored: the front page's section nav is found drawn in this container on the line above
     expect(queryByLabelText('Search custom content')).toBeNull();
     expect(here()).toBe('/compendium');
   });
@@ -81,7 +82,7 @@ describe('HIDDEN (the build as it is)', () => {
 
   it('no sitemap or prerender list names it, and the search has no destination in it', async () => {
     const { COMPENDIUM_TABS } = await import('../../src/domain/compendium/searchIndex.js');
-    expect(COMPENDIUM_TABS).not.toContain('custom');
+    expectAbsentWithAnchor(COMPENDIUM_TABS, 'custom', COMPENDIUM_TABS[0]);
     const fs = await import('node:fs');
     const sitemap = fs.readFileSync('scripts/generate-sitemap.mjs', 'utf8');
     const prerender = fs.readFileSync('scripts/prerender-routes.mjs', 'utf8');

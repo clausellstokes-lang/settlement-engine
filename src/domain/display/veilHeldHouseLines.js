@@ -11,7 +11,7 @@ import { DOSSIER_STATE_PROSE_DEFENSE } from '../../data/dossierStateProse/defens
 import { TIER_ORDER } from '../../data/constants.js';
 import { fillSlots, speakTierNoun } from './stateProse/stateProseKernel.js';
 import { HELD_KIND_FORMER_LINES } from './veilHeldHouseFormerLines.js';
-import { processorPatternIdSet } from '../institutions/processorMatch.js';
+import { institutionMatchesProcessor, processorPatternIdSet } from '../institutions/processorMatch.js';
 import { isHideableHouse } from '../people/cardVeil.js';
 
 /** The server generator's table (kindLines.mjs, 225): each pool by the patterns of the forge's own test of its kind. */
@@ -25,8 +25,8 @@ const SITE = 'defense:criminal';
 
 /** @param {unknown} v @returns {v is Record<string, any>} */
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
-/** The twelve-letter rule of the server's `_runs_pattern`. @param {unknown} name @param {string} pattern */
-const runs = (name, pattern) => typeof name === 'string' && name.toLowerCase().includes(pattern.toLowerCase().slice(0, 12));
+/** The twelve-letter rule of the server's `_runs_pattern`: a name alone, by the one matcher that holds the rule. @param {unknown} name @param {string} pattern */
+const runs = (name, pattern) => typeof name === 'string' && institutionMatchesProcessor({ name }, pattern);
 /** Every text one held kind's variants hold or have held, slot or none. @param {string} key @returns {string[]} */
 const textsOf = (key) => {
   const pools = /** @type {Record<string, {text?: unknown}[]>} */ (/** @type {any} */ (DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-4']).pools || {});

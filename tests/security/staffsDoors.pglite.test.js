@@ -177,9 +177,12 @@ const ACTIONS = [
 describe("7: the staff's actions through the server", () => {
   it('a standing admin does every one, and a standing support its own', async () => {
     for (const [call, params, least] of ACTIONS) {
-      expect(String(await server(`select to_jsonb(public.${call}) as r`, [id('admin'), ...params])), call).not.toMatch(RAISED);
+      const done = String(await server(`select to_jsonb(public.${call}) as r`, [id('admin'), ...params]));
+      expect(done, call).toMatch(/\S/);
+      expect(done, call).not.toMatch(RAISED); // anchored: the same answer is found returned on the line above
       const said = String(await server(`select to_jsonb(public.${call}) as r`, [id('support'), ...params]));
-      if (least === 'admin') expect(said, call).toMatch(REFUSED); else expect(said, call).not.toMatch(RAISED);
+      expect(said, call).toMatch(/\S/);
+      if (least === 'admin') expect(said, call).toMatch(REFUSED); else expect(said, call).not.toMatch(RAISED); // anchored: the same answer is found returned on the line above
     }
   });
   it.each([...Object.keys(PEOPLE).filter((p) => PEOPLE[p][2]), 'stranger', 'nobody'])('%s does none', async (who) => {

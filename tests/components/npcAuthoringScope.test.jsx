@@ -227,7 +227,8 @@ describe('a save that still holds old pins shows none of them', () => {
     expect(await screen.findByText('Mara', { selector: '.lk-entry__name' }, { timeout: 15000 })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /inspect person/i })[0]).toBeTruthy();
     const said = [...container.querySelectorAll('*')].flatMap((el) => [el.getAttribute('title'), el.getAttribute('aria-label'), el.id]).filter(Boolean);
-    expect(container.textContent).not.toMatch(/\b(Pin|Pinned|pinned)\b/);
+    expect(container.textContent).toContain('Mara');
+    expect(container.textContent).not.toMatch(/\b(Pin|Pinned|pinned)\b/); // anchored: the same page is found to hold the person's name on the line above
     expect(said.filter((w) => /\bpin(ned)?\b/i.test(w))).toEqual([]);
   });
 });

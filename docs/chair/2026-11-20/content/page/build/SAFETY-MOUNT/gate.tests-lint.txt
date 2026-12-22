@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 gate-mutex: acquired atomic lock at /tmp/settlementforge-vitest-gate.0.lock as PID 12580 after 0 atomic poll(s) + 0 legacy poll(s) + 0 shared-drain poll(s).
 
  RUN  v4.1.8 /home/user/settlement-engine/.claude/worktrees/agent-a44384be88bcfd7d8

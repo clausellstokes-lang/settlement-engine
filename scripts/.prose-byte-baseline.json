@@ -55,38 +55,38 @@
   },
   "leaves": {
     "src/data/dossierStateProse/defense.generated.js": {
-      "raw": 287394,
-      "gzip": 37962,
+      "raw": 303768,
+      "gzip": 40184,
       "ceilingRaw": 488168,
       "ceilingGzip": 108482
     },
     "src/data/dossierStateProse/economy.generated.js": {
-      "raw": 196627,
-      "gzip": 26784,
+      "raw": 217290,
+      "gzip": 29297,
       "ceilingRaw": 393810,
       "ceilingGzip": 87513
     },
     "src/data/dossierStateProse/general.generated.js": {
-      "raw": 307568,
-      "gzip": 38822,
+      "raw": 312501,
+      "gzip": 39483,
       "ceilingRaw": 796761,
       "ceilingGzip": 177058
     },
     "src/data/dossierStateProse/power.generated.js": {
-      "raw": 136414,
-      "gzip": 18762,
+      "raw": 140146,
+      "gzip": 19241,
       "ceilingRaw": 357097,
       "ceilingGzip": 79355
     },
     "src/data/dossierStateProse/stressors.generated.js": {
-      "raw": 148435,
-      "gzip": 20910,
+      "raw": 149042,
+      "gzip": 21015,
       "ceilingRaw": 258858,
       "ceilingGzip": 57524
     },
     "src/data/dossierStateProse/warFaith.generated.js": {
-      "raw": 180478,
-      "gzip": 25143,
+      "raw": 182097,
+      "gzip": 25317,
       "ceilingRaw": 505306,
       "ceilingGzip": 112290
     },
@@ -755,6 +755,54 @@
       "toRaw": 136414,
       "gzipAfter": 18762,
       "reason": "+1016 B raw over the committed 135398 (gzip level 9: 18681 -> 18762), measured on disk at cc11c9504 (raw; gzip level 9), each landing's delta read off the leaf at its first-parent merge: DESKS-ECO/-DEF/-2 (points 51, 52, 59, ae4f90835) +1016; they compose exactly (135398 -> 136414); 38.2 per cent of its ceilingRaw"
+    },
+    {
+      "car": "THE ONE GROUND (2026-12-22, at c9cd959862): the landings of 2026-11-20 to 2026-12-22 in this leaf, re-recorded once",
+      "leaf": "src/data/dossierStateProse/defense.generated.js",
+      "fromRaw": 287394,
+      "toRaw": 303768,
+      "gzipAfter": 40184,
+      "reason": "+16374 B raw over the committed 287394 (gzip level 9: 37962 -> 40184), measured on disk; each commit's delta read off the leaf against its parent: 0f86cd1e46 +15308, 3d6dac0dff -2, ef9ff3f27d -2815, b34c50cd09 +3976, eed24a1cfc -1282, e3ede01d4f -38, 678d8d2554 -35, 4c0d73d1c6 +648, 83da617433 +11, 1624b3a4eb +58, 034b34f992 +545; they compose exactly; 62.2 per cent of its ceilingRaw"
+    },
+    {
+      "car": "THE ONE GROUND (2026-12-22, at c9cd959862): the landings of 2026-11-20 to 2026-12-22 in this leaf, re-recorded once",
+      "leaf": "src/data/dossierStateProse/economy.generated.js",
+      "fromRaw": 196627,
+      "toRaw": 217290,
+      "gzipAfter": 29297,
+      "reason": "+20663 B raw over the committed 196627 (gzip level 9: 26784 -> 29297), measured on disk; each commit's delta read off the leaf against its parent: 0f86cd1e46 +19409, 3d6dac0dff -44, 7d2161b7b1 +275, ef9ff3f27d -2299, 9513ba0246 +12, 9ae0140148 +23, 8280ffa618 -17, 8ec5aa4eb3 +26, 8413326b00 +26, 3647bae532 +368, 9511c9bd93 -15, bc312a455f +8, 6cb01c8815 +229, 4c0d73d1c6 +1740, 83da617433 -30, 2713591551 +2, 4ff4979d7b +837, 8c92dc6171 +4, 8f17e456ea +102, be60cf914a +7; they compose exactly; 55.2 per cent of its ceilingRaw"
+    },
+    {
+      "car": "THE ONE GROUND (2026-12-22, at c9cd959862): the landings of 2026-11-20 to 2026-12-22 in this leaf, re-recorded once",
+      "leaf": "src/data/dossierStateProse/general.generated.js",
+      "fromRaw": 307568,
+      "toRaw": 312501,
+      "gzipAfter": 39483,
+      "reason": "+4933 B raw over the committed 307568 (gzip level 9: 38822 -> 39483), measured on disk; each commit's delta read off the leaf against its parent: 0f86cd1e46 +4997, 3d6dac0dff -24, 9513ba0246 -26, b34c50cd09 +27, eed24a1cfc -27, 678d8d2554 -6, f530dce16d -37, d90765fdce +8, be60cf914a +21; they compose exactly; 39.2 per cent of its ceilingRaw"
+    },
+    {
+      "car": "THE ONE GROUND (2026-12-22, at c9cd959862): the landings of 2026-11-20 to 2026-12-22 in this leaf, re-recorded once",
+      "leaf": "src/data/dossierStateProse/power.generated.js",
+      "fromRaw": 136414,
+      "toRaw": 140146,
+      "gzipAfter": 19241,
+      "reason": "+3732 B raw over the committed 136414 (gzip level 9: 18762 -> 19241), measured on disk; each commit's delta read off the leaf against its parent: 0f86cd1e46 +5056, 3d6dac0dff -13, ef9ff3f27d -1530, 6b68bbd080 +198, c80742a91a -117, 5b94c6cb32 -1, dfd0b1413f -9, 82e20ba4ec -50, 845048afbd +198; they compose exactly; 39.2 per cent of its ceilingRaw"
+    },
+    {
+      "car": "THE ONE GROUND (2026-12-22, at c9cd959862): the landings of 2026-11-20 to 2026-12-22 in this leaf, re-recorded once",
+      "leaf": "src/data/dossierStateProse/stressors.generated.js",
+      "fromRaw": 148435,
+      "toRaw": 149042,
+      "gzipAfter": 21015,
+      "reason": "+607 B raw over the committed 148435 (gzip level 9: 20910 -> 21015), measured on disk; each commit's delta read off the leaf against its parent: 0f86cd1e46 +608, 3d6dac0dff -1; they compose exactly; 57.6 per cent of its ceilingRaw"
+    },
+    {
+      "car": "THE ONE GROUND (2026-12-22, at c9cd959862): the landings of 2026-11-20 to 2026-12-22 in this leaf, re-recorded once",
+      "leaf": "src/data/dossierStateProse/warFaith.generated.js",
+      "fromRaw": 181741,
+      "toRaw": 182097,
+      "gzipAfter": 25317,
+      "reason": "+356 B raw over the end of the declared chain (181741), +1619 over the committed 180478 (a later shrink had lowered the row alone) (gzip level 9: 25143 -> 25317), measured on disk; each commit's delta read off the leaf against its parent: 0f86cd1e46 +1491, ca1d3fa704 +27, 6c83c5c293 -10, 7e3ed3dd93 +102, df5fd348d5 +9; they compose exactly; 36.0 per cent of its ceilingRaw"
     }
   ],
   "ceilingTransfersNewLeaves": [

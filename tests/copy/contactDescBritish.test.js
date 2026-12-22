@@ -19,7 +19,7 @@ describe('SPELLING 4 (L): the allied contact sentence prints British', () => {
     for (const f of ['src/domain/relationships/neighbourBackLink.js', 'src/components/SettlementDetail.jsx']) {
       const src = readFileSync(f, 'utf8');
       expect(src, f).toContain('on matters of mutual defence and policy.');
-      expect(src, f).not.toContain('on matters of mutual defense and policy.');
+      expect(src, f).not.toContain('on matters of mutual defense and policy.'); // anchored: the same source is found to hold the British sentence on the line above
     }
   });
 });

@@ -433,6 +433,11 @@ const CENSUS = Object.freeze([
     file: 'src/store/settlementSlice.js', fn: 'adoptPublicProseAck', sites: 1, shapes: 'W1', kind: FORWARD,
     why: 'SW-B7b\'s ADOPTION ON ACK (STYLE-RULINGS-2 B10(a); the chair\'s grant of STOP 1, 2026-11-09 13:5x): the settlement written is the cached row\'s OWN live settlement with ONE key set, `publicProse`, to the stamp the save service just wrote to the server for a record byte-equal to that row less the stamp (`{ ...held, publicProse: projection }`, `held` read off finalized state an instant earlier). The stamp is composed from the record being written, never read from a timeline, ring, version history or draft history, and the write lands only where the row still holds the written record, so nothing a snapshot substrate could hold can reach a saved record through it.',
   },
+  {
+    // 2026-12-22 (UNDO 1): the one write of "Undo" that names a saved row directly; its class is the trace's own (A3).
+    file: 'src/components/lastChange/takeBack.js', fn: 'layName', sites: 1, shapes: 'W2', kind: FORWARD,
+    why: 'the settlement is `row.settlement`, the LIVE row as this same call read it off the store (`rowOfSave`) before it asked for the rename; both renames could not be written, so the row is laid as it stood when the press began. No timeline, ring or draft history is read; the held change (`lastChange`, in memory alone) gives this function a NAME and no settlement. The other halves of a held change go through the session writer and `updateSavedSettlement`, which this census does not trace.',
+  },
 ]);
 
 const DECLARED = CENSUS.map((row) => `${row.file}::${row.fn}\t${row.sites}\t${row.shapes}`).sort();

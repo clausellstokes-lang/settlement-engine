@@ -11,11 +11,13 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { outline, fogSvg, SETTINGS, OUT_DIR } from '../../scripts/generate-wash-outlines.mjs';
 
 const home = readFileSync(join(OUT_DIR, 'wash-home.css'), 'utf8');
-const late = readFileSync(join(process.cwd(), 'src/styles/siteLate.css'), 'utf8');
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const late = readFileSync(join(ROOT, 'src/styles/siteLate.css'), 'utf8');
 const NAMES = [
   'forge-head', 'forge-head-wisp', 'forge-foot', 'forge-foot-wisp',
   'voice-head', 'voice-head-wisp', 'voice-foot', 'voice-foot-wisp',
@@ -63,7 +65,7 @@ describe('the landing\'s fog: its outlines, generated', () => {
     expect(image('forge-head')).toContain('numOctaves="2"');
     expect(wisp.amp).toBeGreaterThan(bank.amp);
     expect(image('forge-head-wisp')).toContain('mask="url(#m)"');
-    expect(image('forge-head')).not.toContain('mask="url(#m)"');
+    expect(image('forge-head')).not.toContain('mask="url(#m)"'); // anchored: the same image is found to hold numOctaves="2" above
     // the generator's own function, on a control key: the same key, the same image; another key, another
     expect(fogSvg('control:a', bank, true)).toBe(fogSvg('control:a', bank, true));
     expect(fogSvg('control:a', bank, true)).not.toBe(fogSvg('control:b', bank, true));

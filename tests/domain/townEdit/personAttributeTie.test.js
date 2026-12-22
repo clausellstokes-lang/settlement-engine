@@ -49,8 +49,8 @@ describe('town editor: a person\'s tie, another option', () => {
         expect(personAttributeOptions(s, card.id, 'tie'), label).toEqual(first);
         const own = (s.relationships || []).find((/** @type {any} */ t) => t.id === `tie_${card.id}`);
         expect(first.current, label).toBe(own ? own.to : null);
-        expect(first.options, label).not.toContain(card.id);
-        if (own) expect(first.options, label).not.toContain(own.to);
+        expect(first.options, label).not.toContain(card.id); // anchored: the same options are counted offered over forty times below, and a forced tie is held empty
+        if (own) expect(first.options, label).not.toContain(own.to); // anchored: the same options are counted offered over forty times below, and a forced tie is held empty
         if (own?.handler || card.institution?.kind === 'power') { forced += 1; expect(first.options, `${label}: a forced tie`).toEqual([]); }
         if (!first.options.length) return;
         offered += 1;

@@ -21,6 +21,7 @@ import { closedCardAddresses, overridesAfterEye, switchDrawn, secretEyeState, ov
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { PUBLIC_PROSE_VERSION, PUBLIC_PROSE_LAW } from '../../src/domain/display/publicProse.js';
+import { thorpePrinted } from '../../src/domain/display/thorpePrinted.js';
 import { SITE, BLOCK, linesOf, said, bornSpokenWitness, cutTexts } from './heldLineForms.js';
 
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: { from: () => { throw new Error('rpc only'); }, rpc: () => { throw new Error('no read here'); } } }));
@@ -192,10 +193,11 @@ async function agreeOn(label, id, rec, houses, open, { closedName = false, only 
   }
   for (const [road, p] of Object.entries(await pages(all))) {
     const text = drawn(p.record);
-    if (open) for (const f of forms) expect(text.includes(f), `${label} ${road} (P) positive control: drawn`).toBe(true);
+    // the page prints the size word "thorpe" where a stored line says "thorp": a line is looked for in both spellings
+    if (open) for (const f of forms) expect(text.includes(thorpePrinted(f)), `${label} ${road} (P) positive control: drawn`).toBe(true);
     else {
       expect(sends(p.record, forms), `${label} ${road} (P)`).toEqual([]);
-      for (const f of forms) expect(text.includes(f), `${label} ${road} (P) drawn`).toBe(false);
+      for (const f of forms) expect(text.includes(f) || text.includes(thorpePrinted(f)), `${label} ${road} (P) drawn`).toBe(false);
       if (!closedName && rec.publicProse.blocks[SITE].structure.sentence.startsWith(SPINE(rec.name))) expect(text.includes(SPINE(rec.name)), `${label} ${road} (P) the rest drawn`).toBe(true);
     }
   }
@@ -305,12 +307,14 @@ describe('THE AGREEMENT OVER THREE LAYERS: the maker\'s page, the read and the r
     const all = await reads();
     for (const [road, r] of Object.entries(all)) {
       const ps = dataOf(road, r).powerStructure;
-      expect(JSON.stringify(ps), `${road} (R)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/);
+      expect(JSON.stringify(ps), `${road} (R)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/); // anchored: the same structure is found to hold its three powers on the line below
       expect(ps.factions.map((f) => f.faction), `${road} (R) A to Z`).toEqual(['Ark Wardens', 'Salt Ring', 'Town Council']);
       expect(Object.keys(ps.factions[1]).filter((k) => k !== 'faction' && k !== 'id'), `${road} (R) by name`).toEqual([]);
     }
     for (const [road, p] of Object.entries(await pages(all))) {
-      expect(JSON.stringify(p.record.data?.powerStructure ?? p.record.powerStructure ?? null), `${road} (P)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/);
+      const ps = p.record.data?.powerStructure ?? p.record.powerStructure ?? p.record.settlement?.powerStructure ?? null;
+      expect(ps?.factions, `${road} (P)`).toHaveLength(3);
+      expect(JSON.stringify(ps), `${road} (P)`).not.toMatch(/"(power|rawPower|powerLabel|ratio)":/); // anchored: the same structure is found to hold its three powers on the line above
       expect(sends(p.record, ['RING WORDS']), `${road} (P) the closed one by name`).toEqual([]);
     }
   }, 120_000);

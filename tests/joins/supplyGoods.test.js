@@ -294,12 +294,15 @@ describe('supplyGoods: the arm on the look\'s move of the supply lines\' tables 
   });
 });
 
-describe('supplyGoods (h): read by nothing under src but the recipes\' table and the account (unit T)', () => {
-  test('no file under src imports the table but src/data/supplyRecipes.js and files under src/domain/supply/', () => {
+describe('supplyGoods (h): read by nothing under src but the recipes\' table, the account (unit T) and the rumours', () => {
+  // THE RUMOURS (RUMORS 1, 2026-12-13): domain/rumors/townRumors.js reads SUPPLY_FACTION_WANTS alone, to leave out a want whose
+  // label names no carried good or an enslaved person; it reads no other export of the table and writes nothing.
+  test('no file under src imports the table but src/data/supplyRecipes.js, src/domain/rumors/townRumors.js and files under src/domain/supply/', () => {
     const readers = [];
     const walk = (dir) => { for (const e of readdirSync(dir)) { const p = join(dir, e); if (statSync(p).isDirectory()) walk(p); else if (/\.(m?jsx?|tsx?)$/.test(e) && /supplyGoods(\.js)?['"]/.test(readFileSync(p, 'utf8'))) readers.push(relative(ROOT, p)); } };
     walk(join(ROOT, 'src'));
-    expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js' && !r.startsWith('src/domain/supply/'))).toEqual([]);
+    expect(readers.filter((r) => r !== 'src/data/supplyGoods.js' && r !== 'src/data/supplyRecipes.js' && r !== 'src/domain/rumors/townRumors.js' && !r.startsWith('src/domain/supply/'))).toEqual([]);
+    expect(/import \{([^}]*)\} from '[^']*supplyGoods\.js'/.exec(readFileSync(join(ROOT, 'src/domain/rumors/townRumors.js'), 'utf8'))?.[1].trim()).toBe('SUPPLY_FACTION_WANTS');
   });
 });
 
@@ -319,9 +322,11 @@ const packSlots = () => {
 };
 
 describe('supplyGoods: LIST P, THE CULTURE PACKS\' WANTS (E-115 point 3 (j); the chair\'s rulings of 18:01 and 18:28 UTC)', () => {
-  test('one entry a label of the packs, exactly the 195 the engine writes (198 slots), each a frozen list of carried goods of the table, no class', () => {
+  // RE-AIMED (CULTURES WIRE 1, 2026-12-21): two cultures more, 31 slots and 28 labels more: 195 labels to 223, 198 slots to 229
+  test('one entry a label of the packs, exactly the 223 the engine writes (229 slots), each a frozen list of carried goods of the table, no class', () => {
     const slots = packSlots();
-    expect([...slots.values()].reduce((n, s) => n + s.length, 0)).toBe(198);
+    expect([...slots.values()].reduce((n, s) => n + s.length, 0)).toBe(229);
+    expect(slots.size).toBe(223);
     expect(Object.keys(SUPPLY_FACTION_WANTS).sort()).toEqual([...slots.keys()].sort());
     expect(Object.isFrozen(SUPPLY_FACTION_WANTS)).toBe(true);
     for (const [label, goods] of Object.entries(SUPPLY_FACTION_WANTS)) {
@@ -330,11 +335,11 @@ describe('supplyGoods: LIST P, THE CULTURE PACKS\' WANTS (E-115 point 3 (j); the
       for (const g of goods) { expect(CARRIED_KINDS, `${label}: ${g}`).toContain(SUPPLY_GOODS[g]?.kind); expect(SUPPLY_GOODS[g].class, `${label}: ${g}`).toBeUndefined(); }
     }
   });
-  test('(b2) THE WHOLE CRIMINAL CATEGORY GOES: every label of a criminal slot wants nothing; 148 labels want, 47 go', () => {
+  test('(b2) THE WHOLE CRIMINAL CATEGORY GOES: every label of a criminal slot wants nothing; 167 labels want, 56 go', () => {
     const slots = packSlots();
     for (const [label, where] of slots) if (where.some((w) => w.startsWith('criminal/'))) expect(SUPPLY_FACTION_WANTS[label], label).toEqual([]);
-    expect([...slots.values()].filter((w) => w.every((x) => x.startsWith('criminal/'))).length).toBe(33);
-    expect(Object.values(SUPPLY_FACTION_WANTS).filter((g) => g.length > 0).length).toBe(148);
+    expect([...slots.values()].filter((w) => w.every((x) => x.startsWith('criminal/'))).length).toBe(37); // the two cultures' four with them
+    expect(Object.values(SUPPLY_FACTION_WANTS).filter((g) => g.length > 0).length).toBe(167);
   });
   test('(d) the three amended rows; (b) spices of the far road and the forged papers gone', () => {
     expect(SUPPLY_FACTION_WANTS['Dried and salted provisions']).toEqual(['meat', 'salted_fish']);

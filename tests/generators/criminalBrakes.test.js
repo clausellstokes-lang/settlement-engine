@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { criminalBrakesOf, crimeReadingOf, orderAfterCrimeOf } from '../../src/generators/economy/criminalPower.js';
 import { CRIMINAL_POWER_TUNING as T } from '../../src/data/criminalPowerTuning.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const THREE = [
   ['town', 'pl-occupied-town-13', { selectedStressesRandom: false, selectedStresses: ['occupied'] }],
@@ -36,12 +37,12 @@ describe('the brakes leave a share of crime, in one fixed order', () => {
     });
   }
   it('R5: the reader\'s reading counts the criminal houses\' own part alone, never more than the maker\'s', () => {
-    for (const [, seed] of THREE) {
+    expectNoSeedFailures(collectSeedFailures(THREE, ([, seed]) => {
       const maker = criminalBrakesOf(made[seed]);
       const reader = criminalBrakesOf(made[seed], { part: 'own' });
       expect(reader.capture).toBeCloseTo(maker.own, 10);
       expect(reader.crime).toBeLessThanOrEqual(maker.crime + 1e-9);
-    }
+    }), 'the reader\u0027s reading counts the houses\u0027 own part alone');
   });
   it('the besieged city reads under 100 and above the fractured city', () => {
     expect(criminalBrakesOf(made['c24-city-0']).crime).toBeGreaterThan(criminalBrakesOf(made['pl-politically_fractured-city-0']).crime);

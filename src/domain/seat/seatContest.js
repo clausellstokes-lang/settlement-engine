@@ -80,17 +80,17 @@ export function oldOrderOf(houses) {
  */
 export function seatOf({ own, office, houses, legitimacy, crisis = [] }) {
   const old = oldOrderOf(houses);
-  const mine = own[old] ?? 0;
+  const oldOwn = own[old] ?? 0;
   const others = CHALLENGERS.filter((p) => p !== old && p !== 'folk' && (own[p] ?? 0) > 0); // the folk challenge nobody: they stand while they hold
   const best = others.reduce((/** @type {GridPower|null} */ top, p) => (top === null || (own[p] ?? 0) > (own[top] ?? 0) ? p : top), null);
   const most = best === null ? 0 : own[best] ?? 0;
-  const kept = best === null || (mine + office) * legitimacy >= most;
+  const kept = best === null || (oldOwn + office) * legitimacy >= most;
   const standing = kept || best === null ? old : best;
   /** @type {SeatWhyKey} */ let standingWhy;
   if (best === null) standingWhy = 'alone';
-  else if (kept) standingWhy = mine > most ? 'strongest' : mine === most ? 'old_order' : legitimacy > 1 ? 'good_name' : 'old_order_over';
-  else if (mine + office >= most) standingWhy = 'bad_name';
-  else standingWhy = others.some((p) => p !== best && own[p] === most) || (old !== 'folk' && mine === most) ? 'none_stronger' : 'strongest';
+  else if (kept) standingWhy = oldOwn > most ? 'strongest' : oldOwn === most ? 'old_order' : legitimacy > 1 ? 'good_name' : 'old_order_over';
+  else if (oldOwn + office >= most) standingWhy = 'bad_name';
+  else standingWhy = others.some((p) => p !== best && own[p] === most) || (old !== 'folk' && oldOwn === most) ? 'none_stronger' : 'strongest';
   const occupied = crisis.includes('occupied');
   return { power: occupied ? 'occupiers' : standing, standing, kept, why: occupied ? 'occupied' : standingWhy, standingWhy };
 }

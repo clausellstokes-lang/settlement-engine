@@ -95,7 +95,7 @@ const bootIntact = (h) =>
 
 // The static PATH routes we prerender (home '/' + the rest), and the entries.
 const STATIC = staticRouteViews();
-const SAMPLE_ENTRIES = ['tier-thorp', 'arch-plague-of-beasts', 'deity', 'op']
+const SAMPLE_ENTRIES = ['tier-thorp', 'arch-beset-by-creatures', 'deity', 'op']
   .flatMap((p) => COMPENDIUM_INDEX.filter((e) => e.id === p || e.id.startsWith(p + '-')).slice(0, 2))
   .filter((e, i, a) => a.indexOf(e) === i);
 

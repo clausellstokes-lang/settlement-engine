@@ -34,6 +34,7 @@ import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 /** Every element under a react(-pdf) tree, function components executed. @param {any} node @param {(n: any) => boolean} pred @param {any[]} acc */
 const find = (node, pred, acc = []) => {
@@ -75,10 +76,11 @@ async function printed(s, variant) {
 describe('the printed dossier: the two lines of a person card', () => {
   it('1. every person card the Canon Dossier prints carries the maker\'s roots\' line and bond\'s line, letter for letter, or none', async () => {
     let cards = 0; let withRoots = 0; let withBond = 0;
-    for (const { seed, s } of towns) {
+    const dossiers = [];
+    for (const { seed, s } of towns) dossiers.push({ seed, s, doc: await printed(s, 'canon_dossier') });
+    expectNoSeedFailures(collectSeedFailures(dossiers, ({ seed, s, doc }) => {
       const byId = new Map((s.npcs || []).map((/** @type {any} */ n) => [String(n.id), n]));
       const every = new Set((s.npcs || []).flatMap((/** @type {any} */ n) => [rootsLineOf(s, n), bondLineOf(s, n)]).filter(Boolean));
-      const doc = await printed(s, 'canon_dossier');
       for (const card of find(doc, (n) => typeof n.type === 'function' && CARD.has(n.type.name))) {
         const npc = byId.get(String(card.props.npc?.id));
         expect(npc, `${seed}: a printed card's person is the town's`).toBeTruthy();
@@ -91,7 +93,7 @@ describe('the printed dossier: the two lines of a person card', () => {
         if (roots) withRoots += 1;
         if (bond) withBond += 1;
       }
-    }
+    }), 'every printed card holds its own lines and no other');
     expect(cards).toBeGreaterThan(10);
     expect(withRoots).toBeGreaterThan(0);
     expect(withBond).toBeGreaterThan(0);
@@ -99,12 +101,13 @@ describe('the printed dossier: the two lines of a person card', () => {
 
   it('2. the Canon Dossier holds the chapter "Rumors in <town>": every rumor of the maker\'s tab, in its order, with the tab\'s fold', async () => {
     let rumors = 0;
-    for (const { seed, s } of towns) {
+    const dossiers = [];
+    for (const { seed, s } of towns) dossiers.push({ seed, s, doc: await printed(s, 'canon_dossier') });
+    expectNoSeedFailures(collectSeedFailures(dossiers, ({ seed, s, doc }) => {
       const words = townRumorWordsOf(s);
-      const doc = await printed(s, 'canon_dossier');
       const chapters = find(doc, (n) => typeof n.type === 'function' && n.type.name === 'TownRumors');
       const head = `Rumours in ${s.name}`; // SPELLING 3 (K), the chair's ruling of 01:49 UTC on 2026-12-20: the chapter heads as the tab does
-      if (!words.length) { expect(chapters, `${seed}: no rumor, no chapter`).toEqual([]); continue; }
+      if (!words.length) { expect(chapters, `${seed}: no rumor, no chapter`).toEqual([]); return; }
       expect(chapters.length, `${seed}: one chapter`).toBe(1);
       const said = texts(chapters[0]).join('');
       expect(said.startsWith(head) || said.includes(head), `${seed}: the chapter's head`).toBe(true);
@@ -118,7 +121,7 @@ describe('the printed dossier: the two lines of a person card', () => {
         }
         rumors += 1;
       }
-    }
+    }), 'every rumor prints in its town\'s chapter, in order');
     expect(rumors).toBeGreaterThan(5);
   }, 300_000);
 
@@ -136,14 +139,13 @@ describe('the printed dossier: the two lines of a person card', () => {
   }, 120_000);
 
   it('3. the Timeline Packet and the Campaign State print no roots\' line, no bond\'s line and no rumor', async () => {
-    for (const { seed, s } of towns) {
+    const sheets = [];
+    for (const { seed, s } of towns) for (const variant of ['timeline_packet', 'campaign_state']) sheets.push({ seed, s, variant, said: texts(await printed(s, variant)) });
+    expectNoSeedFailures(collectSeedFailures(sheets, ({ seed, s, variant, said }) => {
       const every = new Set([...(s.npcs || []).flatMap((/** @type {any} */ n) => [rootsLineOf(s, n), bondLineOf(s, n)]),
         ...townRumorWordsOf(s).flatMap((w) => [w.telling, w.heard])].filter(Boolean));
-      for (const variant of ['timeline_packet', 'campaign_state']) {
-        const said = texts(await printed(s, variant));
-        expect(said.filter((t) => every.has(t)), `${seed} ${variant}`).toEqual([]);
-      }
-    }
+      expect(said.filter((t) => every.has(t)), `${seed} ${variant}`).toEqual([]);
+    }), 'neither paper prints a roots line, a bond line or a rumor');
   }, 300_000);
 });
 

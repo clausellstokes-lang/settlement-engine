@@ -1,3 +1,5 @@
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 SITE-PAGE PRICING 9 STOP <unit 4: its table sent to the chair, nothing of it built; the seat's context line> | units 1 to 3 DONE and pushed (`5eda3601b`: the merge `d42471073`, its cure `a0007fe72`). Lane `lane/site-page-pricing-2026-12-08`, seated at `8e7e6dc1f44beeb37b2ba7dcc6dcc09530e1b74a`.
 
 # SITE-PAGE PRICING 9: STATE

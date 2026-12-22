@@ -1,5 +1,7 @@
 # Every new word a DM reads from PAGE-1's units, beside what it replaces (for the chair, BEFORE any merge)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Kept by PAGE-1; first written 13:43 UTC 2026-11-20. Each unit's lines as its builder reported them verbatim.
 
 ## CARD (S1, S2): branch `worktree-agent-a14e0a85d3b9f8873` at `c03e48972` (pushed as `lane/page-1-2026-11-20-card`)

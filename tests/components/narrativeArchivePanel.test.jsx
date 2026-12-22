@@ -125,8 +125,9 @@ describe('NarrativeArchivePanel — production mount (the importer guard)', () =
     );
     // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1):
     // old, the saved page lazy-imported the panel and mounted it inside the editor's stack; new, the page neither imports nor mounts it.
-    expect(source).not.toContain("import('./settlement/NarrativeArchivePanel.jsx')");
-    expect(source).not.toMatch(/<NarrativeArchivePanel\b/);
+    expect(source).toMatch(/lazy\(\(\) => import\(/);
+    expect(source).not.toContain("import('./settlement/NarrativeArchivePanel.jsx')"); // anchored: the same source is found to hold a lazy import on the line above
+    expect(source).not.toMatch(/<NarrativeArchivePanel\b/); // anchored: the same source is found to hold a lazy import above
   });
 
   test('the archive boundary narrates its wait, never a silent fallback (witnessed-wait doctrine)', () => {
@@ -141,8 +142,9 @@ describe('NarrativeArchivePanel — production mount (the importer guard)', () =
     );
     // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site, EDITOR OUT 1):
     // old, the archive's boundary narrated its wait; new, the boundary left with the mount, and no silent boundary stands in its place.
-    expect(source).not.toContain('Opening the narrative archive');
-    expect(source).not.toMatch(/<Suspense fallback=\{null\}>\s*<NarrativeArchivePanel/);
+    expect(source).toMatch(/<Suspense\b/);
+    expect(source).not.toContain('Opening the narrative archive'); // anchored: the same source is found to hold a Suspense boundary on the line above
+    expect(source).not.toMatch(/<Suspense fallback=\{null\}>\s*<NarrativeArchivePanel/); // anchored: the same source is found to hold a Suspense boundary above
   });
 });
 

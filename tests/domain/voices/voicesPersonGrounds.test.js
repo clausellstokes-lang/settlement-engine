@@ -20,6 +20,7 @@ import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
 import { rootsOf, ageLowerOf } from '../../../src/domain/voices/roots.js';
 import { CHILD_YEARS } from '../../../src/domain/voices/personGrounds.js';
 import { rankIn } from '../../../src/domain/people/membership.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const TOWNS = Object.freeze([
   ['pv-village-3', 'village', 'isolated'], ['pv-village-7', 'village', 'port'], ['pv-town-1', 'town', 'river'], ['pv-town-4', 'town', 'crossroads'],
@@ -53,7 +54,7 @@ describe('a person\'s card on its grounds', () => {
   });
 
   it('every ground is a fact of the record', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       const seat = s.powerStructure.governingName;
       for (const card of plan.cards.filter((c) => c.kind === 'person')) {
@@ -78,12 +79,12 @@ describe('a person\'s card on its grounds', () => {
           }
         }
       }
-    }
+    }), 'every ground is a fact of the record');
   });
 
   it('on a page: no two cards on one ground while another stood open; one side of a tie; missing home once', () => {
     let repeats = 0; let quotes = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       const seen = new Set(); const ties = new Set(); let home = 0;
       for (const q of personQuotes(plan)) {
@@ -102,7 +103,7 @@ describe('a person\'s card on its grounds', () => {
         if (g.pool === MISSING_HOME_POOL) home += 1;
       }
       expect(home, `${seed}: missing home`).toBeLessThanOrEqual(1);
-    }
+    }), 'no two cards on one ground while another stood open');
     expect(quotes).toBeGreaterThan(8);
     // a repeat stands only where the card had no other ground with a free line: rare across the set
     expect(repeats / quotes, `${repeats} of ${quotes}`).toBeLessThan(0.2);

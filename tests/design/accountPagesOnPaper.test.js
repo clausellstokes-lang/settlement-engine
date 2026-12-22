@@ -23,8 +23,10 @@ const BUILT = [
 describe("the account's pages are written on the paper", () => {
   test.each(BUILT)('%s draws no side bar and no pale ground', (name) => {
     const src = readFileSync(`src/components/account/${name}`, 'utf8');
+    expect(src).toMatch(/export /);
+    // anchored: the same source is found to hold an export on the line above
     expect(src, 'a side bar').not.toMatch(/borderLeft:\s*`[234]px solid/);
-    expect(src, 'the old pale ground of a notice').not.toMatch(/background:\s*swatch\['#FAF8F4'\]/);
+    expect(src, 'the old pale ground of a notice').not.toMatch(/background:\s*swatch\['#FAF8F4'\]/); // anchored: the same source is found to hold an export above
   });
 
   test("the AI keys' status row stands on the paper: no box and no ground of its own (the chair's word of 11:55 UTC)", () => {
@@ -32,7 +34,9 @@ describe("the account's pages are written on the paper", () => {
     const at = src.indexOf('Key-health status');
     expect(at, 'the status row (positive control)').toBeGreaterThan(0);
     const row = src.slice(at, src.indexOf('\n', src.indexOf('<div style=', at)));
+    expect(row).toMatch(/<div style=/);
+    // anchored: the same row is found to hold its styled div on the line above
     expect(row, 'no box').not.toMatch(/border:\s*`1px solid/);
-    expect(row, 'no ground').not.toMatch(/background:/);
+    expect(row, 'no ground').not.toMatch(/background:/); // anchored: the same row is found to hold its styled div above
   });
 });

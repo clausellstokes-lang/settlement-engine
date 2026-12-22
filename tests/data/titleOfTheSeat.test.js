@@ -55,6 +55,6 @@ describe('the owner\'s standing case: a Wizard Queen who works no magic', () => 
     expect(seated.npcs[0]).toEqual(widow);
     expect(practising(seated)).toEqual(practising(plain));
     expect(practising(seated).includes('widow')).toBe(false);
-    expect(JSON.stringify(governmentHeadOf(seated))).not.toMatch(/\b(?:cast\w*|spell\w*)\b/i);
+    expect(JSON.stringify(governmentHeadOf(seated))).not.toMatch(/\b(?:cast\w*|spell\w*)\b/i); // anchored: the same head is found to say "Wizard Queen" above
   });
 });

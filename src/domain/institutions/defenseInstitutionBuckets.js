@@ -146,14 +146,25 @@ export const DEFENSE_BUCKET_KEYS = Object.freeze(Object.keys(DEFENSE_BUCKET_KEYW
 export function partitionDefenseInstitutions(institutions) {
   /** @type {ReadonlyArray<unknown>} */
   const list = Array.isArray(institutions) ? institutions : [];
-  const lowered = list.map((inst) => nativeSemanticName(inst).toLowerCase());
+  const holds = list.map((inst) => bucketsOfName(nativeSemanticName(inst).toLowerCase()));
   /** @type {Record<string, unknown[]>} */
   const buckets = {};
-  for (const bucket of DEFENSE_BUCKET_KEYS) {
-    const keywords = DEFENSE_BUCKET_KEYWORDS[bucket];
-    buckets[bucket] = list.filter((_, i) => keywords.some((kw) => lowered[i].includes(kw)));
-  }
+  for (const bucket of DEFENSE_BUCKET_KEYS) buckets[bucket] = list.filter((_, i) => holds[i].includes(bucket));
   return buckets;
+}
+
+/** The answers given, by the lower-cased name: an answer follows from the name and the table alone, and a birth asks the same few hundred names thousands of times. @type {Map<string, ReadonlyArray<string>>} */
+const ANSWERS = new Map();
+const MOST_ANSWERS = 4000;
+/** The buckets a lower-cased name stands in. @param {string} name @returns {ReadonlyArray<string>} */
+function bucketsOfName(name) {
+  let held = ANSWERS.get(name);
+  if (!held) {
+    held = DEFENSE_BUCKET_KEYS.filter((bucket) => DEFENSE_BUCKET_KEYWORDS[bucket].some((kw) => name.includes(kw)));
+    if (ANSWERS.size >= MOST_ANSWERS) ANSWERS.clear();
+    ANSWERS.set(name, held);
+  }
+  return held;
 }
 
 /**

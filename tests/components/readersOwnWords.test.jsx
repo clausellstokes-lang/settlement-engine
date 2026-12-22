@@ -17,6 +17,7 @@ import { HistoryTab } from '../../src/components/new/tabs/HistoryTab.jsx';
 import { openOwnWords } from '../../src/domain/editKit/ownWords.js';
 import { TERMS } from '../../src/data/civilityLists.js';
 import { editKitTown } from '../fixtures/editKitTown.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => cleanup());
 
@@ -35,23 +36,25 @@ describe('the readers\' page', () => {
       t.history.historicalEvents[0].name = `${BODY}The High Water`;
       t.history.historicalEvents[0].id = 'event.the-long-flood';
     })) });
-    expect(JSON.stringify(d.settlement)).not.toMatch(/[\ue000-\ue0ff]/);
+    expect(JSON.stringify(d.settlement)).toContain('The High Water');
+    expect(JSON.stringify(d.settlement)).not.toMatch(/[\ue000-\ue0ff]/); // anchored: the same record is found to hold the renamed event on the line above
     const c = draw(d);
     const drawn = [...c.querySelectorAll('.ek-words')].find((e) => e.textContent.includes('WRITTEN'));
     expect(drawn.className).toBe('ek-words ek-font-nunito ek-size-large ek-ink-red');
     expect(drawn.innerHTML).toContain('<b>words</b>');
-    expect(c.innerHTML).not.toContain('script');
+    expect(c.innerHTML).not.toContain('script'); // anchored: the same markup is found to hold the maker's <b>words</b> above
     expect(c.textContent).toContain('The High Water');
-    expect(c.textContent).not.toContain(FORGED.historicalEvents[0].description);
+    expect(c.textContent).not.toContain(FORGED.historicalEvents[0].description); // anchored: the same text is found to hold the event's name on the line above
     expect(c.querySelector('[data-mark], .ek-marks')).toBeNull();
-    expect(c.textContent).not.toMatch(/[\ue000-\ue0ff]/);
+    expect(c.textContent).not.toMatch(/[\ue000-\ue0ff]/); // anchored: the same text is found to hold the event's name above
   });
 
   it('a part whose words were taken out is left out, its lead with it', async () => {
     const d = await fetchPublicDossier(null, { answer: served(town((t) => { t.history.founding.reason = BODY; })) });
     const c = draw(d);
-    expect(c.textContent).not.toContain(FORGED.founding.reason);
-    expect(c.textContent).not.toMatch(/Origin(?! )/);
+    expect(c.textContent).toContain(FORGED.historicalEvents[0].name);
+    expect(c.textContent).not.toContain(FORGED.founding.reason); // anchored: the same page is found to hold an event's name on the line above
+    expect(c.textContent).not.toMatch(/Origin(?! )/); // anchored: the same page is found to hold an event's name above
   });
 
   it('the words pass the mask every shared word passes, and the private link and the import are opened too', async () => {
@@ -59,7 +62,7 @@ describe('the readers\' page', () => {
     const data = town((t) => { t.history.historicalEvents[0].description = `${BODY}<p>a ${word} thing</p>`; });
     const gallery = await fetchPublicDossier(null, { answer: served(data) });
     expect(gallery.ownWords).toHaveLength(1);
-    expect(JSON.stringify(gallery)).not.toContain(word);
+    expectAbsentWithAnchor(JSON.stringify(gallery), word, '"ownWords"');
     const link = await fetchPartyLinkDossier(null, { answer: { id: 'r1', name: 'Town', tier: 'town', slug: 's', dossier: town((t) => { t.history.founding.reason = `${BODY}WRITTEN`; }), pressed: true } });
     expect(link.ownWords.map((e) => [e.part, e.field, e.html])).toEqual([['part:history.founding', ['reason'], 'WRITTEN']]);
     row.value = { id: 'r1', name: 'Town', tier: 'town', data: town((t) => { t.history.founding.reason = `${BODY}<b>WRITTEN</b>`; }) };

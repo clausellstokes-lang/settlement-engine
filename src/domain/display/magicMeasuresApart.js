@@ -21,7 +21,7 @@
  *
  * Pure: reads the record, writes nothing, draws nothing. Every clause is read from the record.
  */
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 import { scoreBand } from './defenseScoreBands.js';
 import { deriveMagicPosture, deriveMagicRelianceView, deriveMagicSupplyView, magicRowsGated } from './dossierViewModel.js';
 import { foodAmongMagicDependents, magicDependentChainsShown } from './magicProvisionShown.js';

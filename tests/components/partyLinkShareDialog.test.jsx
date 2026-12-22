@@ -50,7 +50,8 @@ describe('the share dialog: the private link (row (e))', () => {
     expect(gallery.publishSettlement).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: /^make new link$/i })).toBeTruthy();
     expect(screen.getByRole('radio', { name: 'Stop sharing' })).toBeTruthy();
-    expect(document.body.textContent).not.toMatch(/An unlisted link is for your players|Rotate it to get a new link|at the same time/);
+    expect(document.body.textContent).toContain('Stop sharing');
+    expect(document.body.textContent).not.toMatch(/An unlisted link is for your players|Rotate it to get a new link|at the same time/); // anchored: the same body is found to hold "Stop sharing" on the line above
   });
 });
 

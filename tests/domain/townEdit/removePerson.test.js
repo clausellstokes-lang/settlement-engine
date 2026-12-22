@@ -12,6 +12,7 @@ import { unlistedDifferences } from '../../helpers/townEditProof.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
 import { seatCandidatesOf } from '../../../src/domain/dossier/seatHolder.js';
 import { forgeTowns, frozenSave } from './townEditTowns.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 let towns;
 beforeAll(() => { towns = forgeTowns(); }, 120_000);
@@ -54,7 +55,7 @@ describe('town editor: remove a person', () => {
         // Q-1 (the chair, 23:45 UTC): only a quarrel naming the person is touched; the dealer names powers alone, so
         // every quarrel stays letter for letter and none names the person
         expect(after.conflicts).toEqual(s.conflicts);
-        expect(JSON.stringify(after.conflicts ?? [])).not.toContain(person.id);
+        expect(JSON.stringify(after.conflicts ?? [])).not.toContain(person.id); // anchored: the same conflicts are held equal to the stored ones on the line above
         // R-6: each power the person stood in keeps its ranks unbroken, 1 up to at most 3
         for (const m of person.memberships || []) {
           const ranks = after.npcs.flatMap((n) => (n.memberships || []).filter((x) => x.power === m.power && typeof x.rank === 'number').map((x) => x.rank)).sort();
@@ -107,7 +108,7 @@ describe('town editor: remove a person', () => {
           const filled = cast.roles.some((r) => r.role === row.role);
           const dropped = result.left.some((l) => l.cause === 'role_empty' && l.where === `${e.type}:${row.role}`);
           expect(filled || dropped, `${town.label} ${e.type} ${row.role}`).toBe(true);
-          if (Object.hasOwn(result.town.settlement, 'stressors')) expect(JSON.stringify(result.town.settlement.stressors)).not.toContain(`"${row.id}"`);
+          if (Object.hasOwn(result.town.settlement, 'stressors')) expectAbsentWithAnchor(JSON.stringify(result.town.settlement.stressors), `"${row.id}"`, `"${e.type}"`);
           seen += 1;
         }
       }

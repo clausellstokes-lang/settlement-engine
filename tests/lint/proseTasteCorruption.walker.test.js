@@ -108,10 +108,16 @@ describe('the corruption closure is re-measured, and refused above the precedent
     // one fact src/domain/facts/houseInputAtHand.js (BAR4-SCENES-2 HW1 6dd18224a, "this house is short" read by the mark and the scene),
     // which imports lib/entities.js :: institutionHasAnyTag (BAR4-RECORD R1 b7d3da983), so the desk ships lib/entities.js too: re-keyed
     // by that cause (the byte arm above unmoved).
+    // THE ONE GROUND (2026-12-22): the governments' and the shares' work put three small homes behind the import (powerBands.js,
+    // seat/governmentRecord.js, display/wholeShares.js), and the desk ships all three itself. The leaf's cost is 201,597 B and the
+    // desk's 47,936 B, both under the precedent (the byte arms, unmoved).
     expect(leaf.filter((f) => !desk.includes(f)), 'what the desk already ships').toEqual([
       'src/data/entityTags.js',
+      'src/domain/display/wholeShares.js',
+      'src/domain/factions/powerBands.js',
       'src/domain/people/membership.js',
       'src/domain/prosperityRank.js',
+      'src/domain/seat/governmentRecord.js',
       'src/domain/settlement.schema.js',
       'src/lib/entities.js',
     ]);

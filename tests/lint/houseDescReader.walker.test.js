@@ -105,6 +105,7 @@ const audienceOf = (span) => {
     'src/domain/display/defenseDisplay.js': ['audience', 'options.audience'],
     'src/domain/display/guardLineUnderTheLaw.js': ['options.audience'],
     'src/foundry/journalPages.js': ["'owner'", "'owner'"], // the maker's own module, its page Defence (row 1589)
+    'src/components/editKit/printedWords.js': ["'owner'", "'owner'", "'owner'"], // the editing page of the maker's own settlement, as their page prints the two lines
   };
   it('ARM 3b (S-D-Y1-e): each caller of the own-words helper and the three rewriters states the audience its surface is', () => {
     /** @type {Record<string, string[]>} */ const live = {};
@@ -140,8 +141,8 @@ const audienceOf = (span) => {
     'src/components/new/dailyLifeLogic.js': { c: [1, 'a Daily Life row'] },
     'src/components/new/npcComponents.jsx': { c: [2, 'an NPC\'s tie or constraint'] },
     'src/components/new/serviceComponents.jsx': { svc: [1, 'a service row'] },
-    'src/components/new/tabs/DefenseTab.jsx': { i: [2, 'a force card\'s house: the presence test and the margin; the line prints through institutionDescShown'] },
-    'src/components/new/tabs/EconomicsTab.jsx': { r: [1, 'a revenue row'] },
+    'src/components/new/tabs/DefenseTab.jsx': { i: [2, 'a force card\'s house: the presence test and the margin; the line prints through institutionDescShown'], ct: [2, 'a kind of crime of the safety record: its line, and whether it has one to change'] },
+    'src/components/new/tabs/EconomicsTab.jsx': { r: [1, 'a revenue row'], src: [1, 'an income line: whether it has words to change; they print through incomeDescShown'] },
     // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for the same read).
     'src/components/organic/proving/EconomicsLedger.jsx': { r: [1, 'a revenue row (EconomicsTab.jsx\'s read, in its proving twin)'] },
     // THE REBUILT RELATIONSHIPS TAB (LOOK WORLD A 3, 2026-12-15) draws ConflictCard's reads from the kit: npcComponents.jsx's classification for the same read.
@@ -163,7 +164,10 @@ const audienceOf = (span) => {
     'src/components/new/tabs/servicesView.js': { svc: [3, 'a service row (the old ServicesTab.jsx\'s two reads and ServiceItem\'s one, carried by the tab switched in place)'] },
     // LOOK HOUSES 6 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of PowerTab.jsx and its strata
     // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
-    'src/components/new/tabs/PowerTab.jsx': { f: [1, 'a power (PowerStrata.jsx\'s read, in the register, the Power tab since TABS SWITCH F 1)'] },
+    'src/components/new/tabs/PowerTab.jsx': { f: [3, 'a power (PowerStrata.jsx\'s read, in the register, the Power tab since TABS SWITCH F 1), printed through powerDescShownOf; whether it has words to change (two)'] },
+    // the editing kit (QUILLS 1): three keys of its table of readers, `<part>.desc`, no read of a field
+    'src/components/editKit/printedWords.js': { power: [1, 'a key: a power\'s words'], crimePattern: [1, 'a key: a kind of crime\'s words'], income: [1, 'a key: an income line\'s words'] },
+    'src/components/townPages/AddingNames.jsx': { told: [2, 'what the adding page says first of a name: a house\'s line comes through institutionDescShown with `owner` (TownAddingPage.jsx :: descOf), a crisis\'s from its own page'] },
   };
 
   it('ARM 2: every .desc read in the print layers is in the inventory, at its count', () => {

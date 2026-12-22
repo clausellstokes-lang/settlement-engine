@@ -88,7 +88,7 @@ describe('SPELLING 3 (K): the labels that only print turn British; the matched o
     const { container } = render(<CurateMode payload={s} deltas={[]} onDone={() => {}} onCancel={() => {}} />);
     const heads = [...container.querySelectorAll('h4')].map((h) => (h.textContent || '').trim());
     expect(heads).toContain('Rumours');
-    expect(heads).not.toContain('Rumors & News');
+    expect(heads).not.toContain('Rumors & News'); // anchored: the same heads are found to hold "Rumours" on the line above
     expect([...container.querySelectorAll('section')].map((x) => x.getAttribute('aria-label'))).toContain('Rumours');
   });
 });

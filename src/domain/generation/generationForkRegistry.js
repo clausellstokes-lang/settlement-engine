@@ -281,6 +281,8 @@ export const GENERATION_TIER2 = Object.freeze(/** @type {GenerationTier2Row[]} *
   { cardShape: 'faction', outputKey: 'powerStructure.factions[].category', forkId: 'generatePower', step: 'generatePower', key: 'powerStructure', module: 'src/generators/steps/generatePower.js', symbol: 'generatePower', origin: 'computed' },
   { cardShape: 'faction', outputKey: 'powerStructure.factions[].power', forkId: 'generatePower', step: 'generatePower', key: 'powerStructure', module: 'src/generators/steps/generatePower.js', symbol: 'generatePower', origin: 'computed' },
   { cardShape: 'powerSeat', outputKey: 'powerStructure.governingName', forkId: 'generatePower', step: 'generatePower', key: 'powerStructure', module: 'src/generators/steps/generatePower.js', symbol: 'generatePower', origin: 'computed' },
+  // 2026-12-22 (GOVERNMENT ONE 8, c259c72a86): the government's name, a field of its own beside the power's; the same step lays it, with no draw.
+  { cardShape: 'powerSeat', outputKey: 'powerStructure.government', forkId: 'generatePower', step: 'generatePower', key: 'powerStructure', module: 'src/generators/steps/generatePower.js', symbol: 'generatePower', origin: 'computed' },
   { cardShape: 'powerSeat', outputKey: 'powerStructure.factions[].isGoverning', forkId: 'generatePower', step: 'generatePower', key: 'powerStructure', module: 'src/generators/steps/generatePower.js', symbol: 'generatePower', origin: 'computed' },
 ]).map((row) => Object.freeze(row)));
 

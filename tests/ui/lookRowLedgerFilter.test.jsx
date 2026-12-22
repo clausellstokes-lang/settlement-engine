@@ -47,6 +47,6 @@ describe('the ledger\'s filter (L2)', () => {
   });
   test('the chosen filter draws no line under its word in its own sheet', () => {
     expect(chosenRule, 'anchored: the chosen rule').toBeTruthy();
-    expect(chosenRule).not.toMatch(/border-bottom-color:\s*var\(--_rubric\)/);
+    expect(chosenRule).not.toMatch(/border-bottom-color:\s*var\(--_rubric\)/); // anchored: the same rule is found on the line above
   });
 });

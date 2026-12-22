@@ -9,7 +9,7 @@ import { generateSafetyProfile } from '../safetyProfile.js';
 import { TRADE_DEPENDENCY_NEEDS } from '../../data/goods/chains.js';
 import { computeActiveChains, deriveExportsFromChains, deriveImportsFromChains, deriveLocalProductionFromChains, deriveInstitutionalServices, deriveServiceExports, strikeExcludedGood } from '../computeActiveChains.js';
 import { generateTradeIncomeStreams } from './tradeGoods.js';
-import { computeBaseProsperity, deriveEconomicComplexity, deriveProsperityLabels, standingBaseProsperity, deriveEconomicSituationDesc } from './prosperity.js';
+import { COMPLEXITY_MARKET_WORDS, computeBaseProsperity, deriveEconomicComplexity, deriveProsperityLabels, standingBaseProsperity, deriveEconomicSituationDesc } from './prosperity.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
 import { resolveNativeEconomicInputs } from './nativeEconomicInputs.js';
 import { applyFinishedGoodsDemandWithOwnership, applySubsistenceTradeBoundary,
@@ -876,7 +876,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
         tier,
         incomeNormalized.length,
         primaryExports.length,
-        hasInst('market', 'trading', 'merchant', 'guild'),
+        hasInst(...COMPLEXITY_MARKET_WORDS),
         _foodSec?.foodRecord ?? null, incomeNormalized,
       ),
     };

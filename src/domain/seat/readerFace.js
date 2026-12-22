@@ -26,6 +26,7 @@ import { CARD_KINDS } from '../display/galleryVeil.js';
 import { veiledCardIdFor } from '../people/cardVeil.js';
 import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
+import { slugify } from '../../kernel/slugify.js';
 import { governmentNameOf } from './governmentRecord.js';
 import { ruledByTheGrid } from './seatLaw.js';
 
@@ -111,8 +112,7 @@ const ARRIVAL_LINES = Object.freeze([
 ]);
 
 /** Two pieces of the patterns below, as patterns and not as words: the words of one sentence, and what ends it. */
-const ANY_WORDS = /[^.!?]*/.source;
-const SENTENCE_END = /[.!?]/.source;
+const ANY_WORDS = /[^.!?]*/.source, SENTENCE_END = /[.!?]/.source;
 /** Each a pattern both sides read alike: one power's row speaks of another in it, by the kind of the power it speaks of (generators/power/factionStanding.js); the server's twin is `_reader_rival_notes`. */
 export const RIVAL_NOTES = Object.freeze({
   merchant: Object.freeze([
@@ -594,7 +594,7 @@ function whyFor(why, list, power, face) {
   const rows = listOf(list).filter(isRec);
   const figure = (/** @type {Rec} */ f) => (typeof f.power === 'number' && Number.isFinite(f.power) ? f.power : 0);
   const seat = rows.filter((f) => factionDisplayNameOf(f) === power).reduce((n, f) => Math.max(n, figure(f)), 0);
-  const others = rows.filter((f) => factionDisplayNameOf(f) !== power && f.hidden !== true && !f.of).map(figure);
+  const others = rows.filter((f) => factionDisplayNameOf(f) !== power && f.hidden !== true && !f.of && typeof f.power === 'number' && Number.isFinite(f.power)).map(figure);
   const next = Math.max(0, ...others);
   const stand = others.length > 0;
   const farAhead = stand && next * 100 <= seat * 40;
@@ -913,7 +913,7 @@ function holdersHouses(s) {
   const houses = (row ? rowKinds(row) : []).flatMap((k) => (Object.hasOwn(HOLDERS_HOUSES, k) ? HOLDERS_HOUSES[k] : []));
   if (!houses.length) return new Set();
   const slugs = houses.map(slugOf);
-  return new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.includes(str(i.catalogId)) ? [i.name] : []))].map((n) => foldCase(n)));
+  return new Set([...houses, ...listOf(s.institutions).flatMap((i) => (isRec(i) && typeof i.name === 'string' && slugs.some((id) => id === str(i.catalogId)) ? [i.name] : []))].map((n) => foldCase(n)));
 }
 
 /** Whether a person's card says they live by one of the houses. @param {unknown} card @param {Set<string>} names @returns {card is Rec & { institution: Rec }} */
@@ -1012,7 +1012,7 @@ export function seatCut(record, deltas) {
 export const leftOfNames = (h) => (h.row.hidden === true ? [...h.own, ...listOf(h.row.formerNames).map(str).filter((n) => h.names.includes(n))] : []);
 
 /** The id a power's card is addressed by (lib/entities.js :: factionIdFromName). @param {string} name */
-const cardIdOf = (name) => `faction.${name.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}`;
+const cardIdOf = (name) => `faction.${slugify(name, { sep: '_', asciiLower: true })}`;
 
 /**
  * WHERE THE CARDS OF THE RECORD STAND ON THE FACE: each card's true address ('<kind>:<id>') to every address its cards are told at. A card

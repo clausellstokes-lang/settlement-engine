@@ -13,6 +13,7 @@ import * as maker from '../../../src/generators/people/nameMaker.js';
 import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 import { readNameParts } from '../../../src/data/people/nameParts.js';
 import { familyNameOf } from '../../../src/domain/voices/roots.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const LISTS = NAMING_DATA.latin;
 /** NAME FORMS CHECK 1's five pairs that the first table's pools rebuild (N-23 point 4 (b)). */
@@ -35,23 +36,29 @@ describe('the Latin-inspired pools: each pool holds its own kind', () => {
     for (const [key, pool] of Object.entries(POOLS)) expect(new Set(pool).size, key).toBe(pool.length);
     expect(new Set(ALL).size).toBe(ALL.length);
     const women = P.LATIN_FAMILY_NAMES.map(feminine);
-    for (const w of women) expect(ALL, w).not.toContain(w);
+    for (const w of women) expectAbsentWithAnchor(ALL, w, P.LATIN_FAMILY_NAMES[0]);
   });
   it('the forenames are what the age held, about eighteen; "Hostus", "Mamercus" and "Vibius" are no forenames', () => {
     expect(P.LATIN_FORENAMES.length).toBeGreaterThanOrEqual(15);
     expect(P.LATIN_FORENAMES.length).toBeLessThanOrEqual(18);
-    for (const n of ['Hostus', 'Mamercus', 'Vibius']) expect(P.LATIN_FORENAMES).not.toContain(n);
+    for (const n of ['Hostus', 'Mamercus', 'Vibius']) expect(P.LATIN_FORENAMES).not.toContain(n); // anchored: the same list is found to hold about eighteen forenames above
     expect(P.LATIN_FAMILY_NAMES).toContain('Vibius');
   });
   it('a family name ends in "-ius" and its feminine in "-ia"; no third name does, nor a man\'s single name (a woman\'s stands alone: "Tertia")', () => {
     for (const f of P.LATIN_FAMILY_NAMES) expect(f, f).toMatch(/ius$/);
-    for (const n of [...P.LATIN_THIRD_NAMES, ...P.LATIN_SINGLE_MEN]) expect(n, n).not.toMatch(/ius$/);
-    for (const n of P.LATIN_THIRD_NAMES_WOMEN) expect(n, n).not.toMatch(/ia$/);
+    for (const n of [...P.LATIN_THIRD_NAMES, ...P.LATIN_SINGLE_MEN]) {
+      expect(n, n).toMatch(/^[A-Z]/);
+      expect(n, n).not.toMatch(/ius$/); // anchored: the same name is found to be a capitalised name on the line above
+    }
+    for (const n of P.LATIN_THIRD_NAMES_WOMEN) {
+      expect(n, n).toMatch(/^[A-Z]/);
+      expect(n, n).not.toMatch(/ia$/); // anchored: the same name is found to be a capitalised name on the line above
+    }
   });
   it('a woman\'s third name is no man\'s third name in "-a"', () => {
     const mensA = P.LATIN_THIRD_NAMES.filter((n) => /a$/.test(n));
     expect(mensA.length).toBeGreaterThan(0);
-    for (const n of mensA) expect(P.LATIN_THIRD_NAMES_WOMEN, n).not.toContain(n);
+    for (const n of mensA) expectAbsentWithAnchor(P.LATIN_THIRD_NAMES_WOMEN, n, P.LATIN_THIRD_NAMES_WOMEN[0]);
   });
   it('each great family is a family name of the pool with a branch name of the men\'s third names, one branch a family; the woman\'s branch is its "-us" made "-a" or none', () => {
     expect(P.LATIN_GREAT_FAMILIES.length).toBe(12);
@@ -72,12 +79,13 @@ describe('the Latin-inspired pools: no pair of history', () => {
   });
   it('no great family\'s pair, man\'s or woman\'s, is a pair of history', () => {
     for (const g of P.LATIN_GREAT_FAMILIES) {
-      expect(P.LATIN_PAIRS_OF_HISTORY, g.family).not.toContain(`${g.family} ${g.branch}`);
-      if (g.woman) expect(P.LATIN_PAIRS_OF_HISTORY, g.family).not.toContain(`${feminine(g.family)} ${g.woman}`);
+      expect(P.LATIN_PAIRS_OF_HISTORY.length).toBeGreaterThan(0);
+      expect(P.LATIN_PAIRS_OF_HISTORY, g.family).not.toContain(`${g.family} ${g.branch}`); // anchored: the same list is found non-empty on the line above
+      if (g.woman) expect(P.LATIN_PAIRS_OF_HISTORY, g.family).not.toContain(`${feminine(g.family)} ${g.woman}`); // anchored: the same list is found non-empty above
     }
   });
   it('none of the 22 famous men stands in any pool', () => {
-    for (const n of FAMOUS) expect(ALL, n).not.toContain(n);
+    for (const n of FAMOUS) expectAbsentWithAnchor(ALL, n, P.LATIN_FORENAMES[0]);
   });
 });
 
@@ -98,7 +106,7 @@ describe('the Latin-inspired pools: no authored name without its ground; nothing
     }
   });
   it('no name the record marks stands in a pool', () => {
-    for (const n of MARKED) expect(ALL, n).not.toContain(n);
+    for (const n of MARKED) expectAbsentWithAnchor(ALL, n, P.LATIN_FORENAMES[0]);
   });
 });
 
@@ -131,7 +139,7 @@ describe('the Latin-inspired row, wired: the guarantee', () => {
       if (['servant', 'noble', 'sovereign'].includes(standing)) continue;
       for (const { name, form } of many(2000, () => ({ gender: 'female', ...over }))) {
         const words = name.split(' ');
-        expect(P.LATIN_FORENAMES, name).not.toContain(words[0]);
+        expectAbsentWithAnchor(P.LATIN_FORENAMES, words[0], P.LATIN_FORENAMES[0], name);
         if (form === 'humble' || form === 'alone') continue;
         all += 1;
         expect(P.LATIN_FAMILY_NAMES.map(feminine), name).toContain(words[0]);
@@ -205,7 +213,8 @@ describe('the Latin-inspired row, wired: the guarantee', () => {
     for (const [, over] of STANDINGS) {
       for (const sex of ['male', 'female']) {
         for (const { name } of many(1000, () => ({ gender: sex, ...over }))) {
-          expect(name, name).not.toMatch(/\b[IVX]+$/);
+          expect(name).toMatch(/\S/);
+          expect(name, name).not.toMatch(/\b[IVX]+$/); // anchored: the same name is found to hold words on the line above
           if (/ Minor$/.test(name)) { expect(sex, name).toBe('male'); younger += 1; }
           if (sex === 'male') men += 1;
         }

@@ -52,7 +52,7 @@
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { faceOfTitle } from '../../data/holderTitleForms.js';
 import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent, sameJson } from './houseWorking.js';
-import { unitLines, powersLeft } from './houseAdd.js';
+import { unitLines, powersLeft } from './houseLines.js';
 import { heldSeatOf } from './heldSeat.js';
 import { crisisWordsLeave } from './goneWords.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';

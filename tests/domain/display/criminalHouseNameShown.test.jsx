@@ -14,6 +14,7 @@ import { Institutions } from '../../../src/pdf/sections/Institutions.jsx';
 import { buildViewModel } from '../../../src/pdf/lib/viewModel.js';
 import { criminalHouseNameShown } from '../../../src/domain/display/criminalHouseNameShown.js';
 import { curlyMarks } from '../../../src/domain/display/curlyMarks.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const TOWNS = [
   ['east_asian', 'metropolis', 'crime-name-east_asian-6', 'Pleasure quarter'],
@@ -35,7 +36,7 @@ afterEach(cleanup);
 
 describe('a listed criminal house prints the name of its house', () => {
   test('the page and the print, in two cultures', () => {
-    for (const [, , seed, name] of TOWNS) {
+    expectNoSeedFailures(collectSeedFailures(TOWNS, ([, , seed, name]) => {
       const town = born.get(seed);
       const listed = town.economicState.safetyProfile.criminalInstitutions;
       expect(listed, `${seed}: the stored words stay`).toContain('Red Light District');
@@ -56,7 +57,7 @@ describe('a listed criminal house prints the name of its house', () => {
         expect(inPrint, `${seed}: the print names ${house} another way`).toContain(curlyMarks(house));
       }
       cleanup();
-    }
+    }), 'each town prints the name of its criminal house');
   }, 120000);
 });
 

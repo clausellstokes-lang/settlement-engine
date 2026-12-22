@@ -19,6 +19,7 @@
  *     no copy of it, and whether a record holds one is asked of the door.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 /** The strings hashed while a case collects them: by the rumors' own hash, and by the door's. */
 const { HASHED } = vi.hoisted(() => ({ HASHED: /** @type {{ on: boolean, fnv: string[], door: string[] }} */ ({ on: false, fnv: [], door: [] }) }));
@@ -64,7 +65,7 @@ describe('the key\'s reach on the rumors', () => {
       expect(s._seed, seed).toBe(seed);
       const twin = copyOf(s, { _seed: `${seed}-twin` });
       const served = JSON.stringify(playersRecordAtRest(copyOf(s)));
-      expect(served, `${seed}: the players' record carries the seed`).not.toContain(seed);
+      expectAbsentWithAnchor(served, seed, '"npcs"', `${seed}: the players' record carries the seed`);
       expect(JSON.stringify(playersRecordAtRest(twin)), seed).toBe(served);
       expect(townRumorsOf(twin).length, seed).toBe(townRumorsOf(s).length);
       if (dealOf(twin) !== dealOf(s)) apart += 1;

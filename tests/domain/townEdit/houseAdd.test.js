@@ -136,8 +136,12 @@ describe('add-institution (H1)', () => {
     expect(applyTownChange(t.save, { kind: 'add-institution', name: 'No such row' })).toEqual({ ok: false, code: 'unknown_institution' });
     for (const x of towns) {
       const after = x.result.town.settlement;
-      expect(after.institutions.at(-1)).not.toHaveProperty('id');
-      for (const f of after.powerStructure.factions) expect(f).not.toHaveProperty('id');
+      expect(after.institutions.at(-1)).toHaveProperty('name');
+      expect(after.institutions.at(-1)).not.toHaveProperty('id'); // anchored: the same institution is found to hold its name on the line above
+      for (const f of after.powerStructure.factions) {
+        expect(f).toHaveProperty('faction');
+        expect(f).not.toHaveProperty('id'); // anchored: the same power is found to hold its name on the line above
+      }
     }
   });
 

@@ -54,7 +54,8 @@ describe('soak prose repetition — the surface filter', () => {
   });
 
   it('sourcePoolOf names the file and symbol a skeleton\'s words live in (a tab\'s own copy lives under src/components/)', () => {
-    const src = sourcePoolOf('beside each telling, what the dm knows to be true.', resolve(__dirname, '../..'));
+    // RE-AIMED (2026-12-22): the tab no longer says "Beside each telling ..."; the sentence is one it says today
+    const src = sourcePoolOf('no word concerning this settlement has arrived.', resolve(__dirname, '../..'));
     expect(src?.file).toBe('src/components/new/tabs/RumorsTab.jsx');
     expect(sourcePoolOf('@ @ # @', resolve(__dirname, '../..'))).toBeNull();
   });

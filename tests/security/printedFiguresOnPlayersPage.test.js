@@ -39,10 +39,12 @@ import { searchDossier } from '../../src/domain/dossier/dossierSearch.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** The pinned corpus: half at the store's dials, half at the criminal dial; and the named case figures-metropolis-30. */
+/** The older law: a settlement saved under it may hold a hidden power of the forge's own; the first thirty are of today and hold none. */
+const OLDER = { _seatLawVersion: 2 };
 const CORPUS = [
   ...Array.from({ length: 30 }, (_, i) => ({ seed: `printed-figures-${i}`, tier: TIERS[i % 6], extra: {} })),
-  ...Array.from({ length: 30 }, (_, i) => ({ seed: `printed-figures-crim-${i}`, tier: TIERS[i % 6], extra: { priorityCriminal: 60 + (i * 7) % 41 } })),
-  { seed: 'figures-metropolis-30', tier: 'metropolis', extra: {} },
+  ...Array.from({ length: 30 }, (_, i) => ({ seed: `printed-figures-crim-${i}`, tier: TIERS[i % 6], extra: { priorityCriminal: 60 + (i * 7) % 41 }, law: OLDER })),
+  { seed: 'figures-metropolis-30', tier: 'metropolis', extra: {}, law: OLDER },
 ];
 
 const sum = (xs) => xs.reduce((a, b) => a + b, 0);
@@ -64,8 +66,8 @@ function playersRecordsOf(seed, s) {
 let TOWNS = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  TOWNS = CORPUS.map(({ seed, tier, extra }) => {
-    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...extra }), null, { seed, customContent: {} });
+  TOWNS = CORPUS.map(({ seed, tier, extra, law }) => {
+    const s = generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...extra }), ...law }, null, { seed, customContent: {} });
     return { seed, s, ownerJson: JSON.stringify(s) };
   });
 }, 600000);
@@ -553,6 +555,10 @@ describe('the guards', () => {
       'src/domain/people/allegiance.js': ['return { power: a.power, rank: null, share: a.share, hidden: true };'],
       'src/domain/display/unseenCaptureIds.js': ['return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };'],
       'src/components/editKit/editKitState.js': [': [...rest, { address, hidden: true }];'],
+      // a hide the stored row holds, kept when an older copy of the page is written: an address, no power
+      'src/domain/display/rumorLift.js': ['keep.push({ address, hidden: true });'],
+      // the fold of an older roster: the hide a taken-out row holds goes to the row that takes its place, so the fold opens nothing
+      'src/domain/seat/foldSeat.js': ['if (council.hidden === true) target.hidden = true;'],
       'src/components/townPages/carryHides.js': ["const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));"],
     });
     const WRITE = /\bhidden\s*[:=]\s*(?:true|!0)\b/;
@@ -577,5 +583,6 @@ describe('the guards', () => {
     const other = [];
     for (const { seed, s } of TOWNS) for (const f of powersOf(s)) if (f?.hidden === true && f.category !== 'other') other.push(`${seed}: ${f.category}`); // seed-loop: collected
     expect(other).toEqual([]);
+    expect(TOWNS.slice(0, 30).flatMap(({ s }) => powersOf(s)).filter((f) => f?.hidden), 'a settlement of today holds no hidden power').toEqual([]);
   });
 });

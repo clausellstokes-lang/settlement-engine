@@ -1,5 +1,7 @@
 # SIGNIN ONE CONTAINER 1: the census and the plan (MEASURE seat; no product file changed)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 `git rev-parse HEAD` at seating: **`d19051166703993526e8182352986688af2b4f1e`** (the sign-in lane's tip, as expected). Branch
 `lane/signin-one-container-2026-12-09`, made from it. Seat: SIGNIN ONE CONTAINER 1, a MEASURE seat of the seventeenth
 chair, from 2026-12-09 03:06 UTC. The pick under measure (the chair's, the owner's to strike): THE POP-UP is the one

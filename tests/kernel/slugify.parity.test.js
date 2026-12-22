@@ -67,6 +67,12 @@ describe('slugify primitive — every migrated site is byte-identical (id-join s
     proveParity(old, { sep: '_' });
   });
 
+  test('chronicleHouseForms.js, seat/readerFace.js and powerEconomyReconcilePass.js: sep "_", stripped before it is lowered', () => {
+    const old = (s) => String(s || '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase();
+    proveParity(old, { sep: '_', asciiLower: true });
+    for (const v of ['\u212a\u0130x', '\u00c9lan Hall']) expect(slugify(v, { sep: '_', asciiLower: true })).toBe(old(v));
+  });
+
   test('reviewed supply-chain ids — ASCII-only lowercasing matches PostgreSQL', () => {
     const old = (value) => String(value || '')
       .replace(/[A-Z]/g, character => (

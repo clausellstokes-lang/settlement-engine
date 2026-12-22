@@ -165,7 +165,7 @@ describe('the comments, their likes, the names and the notices', () => {
         const said = JSON.stringify(await reads(db, who));
         expect(COMMENTS.filter((c) => c.id === FIRST || c.thread === FIRST).filter((c) => said.includes(c.id)).map((c) => c.id), String(who)).toEqual([]);
         expect(said, String(who)).toContain(THIRD);
-        expect(said, 'nor by its words').not.toMatch(/Reply \d/);
+        expect(said, 'nor by its words').not.toMatch(/Reply \d/); // anchored: the same reading is found to hold the third comment on the line above
       }
     } finally { await db.exec('rollback'); }
   });

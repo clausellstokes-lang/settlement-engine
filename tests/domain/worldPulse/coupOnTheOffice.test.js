@@ -10,6 +10,7 @@ import { coupContenders, resolveCoupVerdict } from '../../../src/domain/rulingPo
 import { transferRulingPower } from '../../../src/domain/rulingPower.js';
 import { governmentHouseStands, officeInTheContestOf } from '../../../src/domain/seat/officeInTheContest.js';
 import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const RAW = ['village', 'town', 'city', 'metropolis'].flatMap((settType) => [0, 1, 2].map((n) => generateSettlementPipeline({ settType }, null, { seed: `coup-office-${settType}-${n}`, customContent: {} })));
 const town = RAW.find((t) => t.powerStructure.factions.some((/** @type {any} */ f) => f.faction === 'Military' && !f.isGoverning) && t.tier !== 'village');
@@ -30,7 +31,8 @@ describe('the office in the contest', () => {
       const field = coupContenders(withHouses(institutions));
       expect(field.incumbent.power).toBe(share + office);
       expect(field.incumbent.amplifiedWeight).toBeCloseTo((share + office) * field.incumbent.govMultiplier, 1);
-      expect(field.challengers.map((c) => c.name)).not.toContain('Military');
+      expect(field.challengers.length).toBeGreaterThan(0);
+      expect(field.challengers.map((c) => c.name)).not.toContain('Military'); // anchored: the same field is found to hold challengers on the line above
       for (const c of field.challengers) expect(c.power).toBe(born.powerStructure.factions.find((/** @type {any} */ f) => f.faction === c.name).power);
     }
   });
@@ -46,7 +48,8 @@ describe('the office in the contest', () => {
   test('no ruler of a saved town rises against itself: where the draw falls to the power in the seat, the seat has held', () => {
     let met = 0;
     // under the first law of the seat the holder stood in the field against its own council
-    for (const t of [0, 1, 2, 3].map((n) => generateSettlementPipeline({ settType: 'city', _seatLawVersion: 1 }, null, { seed: `coup-office-law1-${n}`, customContent: {} }))) {
+    expectNoSeedFailures(collectSeedFailures([0, 1, 2, 3], (n) => {
+      const t = generateSettlementPipeline({ settType: 'city', _seatLawVersion: 1 }, null, { seed: `coup-office-law1-${n}`, customContent: {} });
       const s = foldedOf(t);
       const inSeat = s.powerStructure.governingName;
       for (let i = 0; i < 20; i += 1) {
@@ -55,7 +58,7 @@ describe('the office in the contest', () => {
         if (verdict.challengers.some((c) => c.name === inSeat)) met += 1;
         expect(verdict.winner?.name).not.toBe(inSeat);
       }
-    }
+    }), 'no ruler rises against itself in a saved city');
     expect(met).toBeGreaterThan(0);
   });
 });

@@ -34,6 +34,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 import * as hall from '../../src/lib/foundersHall.js';
 import { NOT_FOUND_VIEW, resolveLocation } from '../../src/lib/routes.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const { default: FoundersHallPage } = await import('../../src/components/founders/FoundersHallPage.jsx');
 const { AppViews } = await import('../../src/AppViews.jsx');
@@ -81,7 +82,7 @@ describe("the Founders' Hall link", () => {
     const { container } = await renderHall();
     expect(screen.queryByRole('link', { name: 'The First Hundred' })).toBeNull();
     expect(container.querySelector('a[href="/first-hundred"]')).toBeNull();
-    expect(container.textContent).not.toMatch(/First Hundred/);
+    expectAbsentWithAnchor(container.textContent, 'First Hundred', 'The Founders’ Hall');
   });
 });
 

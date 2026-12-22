@@ -13,6 +13,7 @@ import {
 import { formatBacksPush, parseBacksPush, rekeyBacksLine } from '../../../src/domain/userEditLines.js';
 import { applyUserEdit } from '../../../src/domain/userEdits.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const TOWN = () => ({
   name: 'Orderby', tier: 'village', population: 300,
@@ -88,7 +89,7 @@ describe('the reading: base points plus push', () => {
   test('a power the town keeps hidden is never inside the hundred: its tie stands beside it, and the parts never pass the whole', () => {
     const town = write(TOWN(), 2, 'Merchant Council -30 · Town Council +30');
     const points = houseBackPointsOf(town, 'Pawnbroker');
-    expect(points?.listed).not.toContain('The Quiet Hand');
+    expectAbsentWithAnchor(points?.listed, 'The Quiet Hand', 'Merchant Council');
     expect(points?.base).toEqual([100, 0, 0]);
     expect(read(town, 'Pawnbroker')).toEqual([['Merchant Council', 0.49, 'authored'], ['The Quiet Hand', 0.3, 'aligned'], ['Town Council', 0.21, 'authored']]);
     const sum = (houseBacksOf(town).get('Pawnbroker') || []).reduce((acc, b) => acc + b.share, 0);

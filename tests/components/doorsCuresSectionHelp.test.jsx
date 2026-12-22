@@ -55,7 +55,8 @@ describe('(b) row 8: the Institutions help', () => {
     expect(SECTION_HELP.institutions).toBeUndefined();
     const { container } = render(<InfoPill text={SECTION_HELP.institutions} />);
     expect(pillWords(container).trim()).toBe('');
-    expect(Object.values(SECTION_HELP).join(' ')).not.toContain(LINE);
+    expect(Object.keys(SECTION_HELP)).toEqual(['systemsHealth']);
+    expect(Object.values(SECTION_HELP).join(' ')).not.toContain(LINE); // anchored: the same record's keys are found to be the one entry on the line above
   });
 
   test('the Realm opened by the helper: still none', () => {

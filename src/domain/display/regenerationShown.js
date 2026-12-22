@@ -4,7 +4,7 @@
  * listed, and nothing is counted twice: a thing that left and came back under the same name (a new inside id) is neither new nor
  * gone, and a measure is named once however many layers of the delta moved with it.
  */
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 import { VARIABLE_LABEL } from '../causalState.js';
 import { institutionHouseLabelShownIn } from './institutionDisplayNameShown.js';
 import { withStop } from './townText.js';

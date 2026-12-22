@@ -8,6 +8,7 @@ import { CRISIS_GOVERNMENTS, GOVERNMENT_BOXES } from '../../../src/data/governme
 import { NAMES_A_PERSON, governmentPersonOf, personWord } from '../../../src/data/people/governmentPerson.js';
 import { fillAgreement } from '../../../src/data/people/powerSentenceName.js';
 import { RULER_SEAMS, seamSaid, withRulerPronouns } from '../../../src/domain/display/stateProse/rulerPronouns.js';
+import { variantByVid } from '../../helpers/drawnProse.js';
 
 describe('a government named for a person', () => {
   // where one rules, by a crown, an office or a post, but the name is a body's or an authority's
@@ -55,7 +56,9 @@ describe('a government named for a person', () => {
 
   test('a ruler nobody sees: the banked line speaks of the office', () => {
     const office = { name: 'office of Town Mayor', person: null, ofPerson: true };
-    expect(withRulerPronouns({ text: 'Weide puts up with the Town Mayor. Nothing it asks is refused.' }, office)?.text).toBe('Weide puts up with the office of Town Mayor. Nothing it asks is refused.');
+    const banked = variantByVid({ leaf: 'power', blockId: 'DS-POW-1', poolKey: 'Tolerated', vid: 2, slots: { settlement: 'Weide', seat: 'Town Mayor' } });
+    expect(banked).toContain('the Town Mayor');
+    expect(withRulerPronouns({ text: banked }, office)?.text).toBe(banked.replace('the Town Mayor', 'the office of Town Mayor'));
     expect(withRulerPronouns({ text: "The Town Mayor's writ runs to the gate." }, office)?.text).toBe('The writ of the office of Town Mayor runs to the gate.');
   });
 });

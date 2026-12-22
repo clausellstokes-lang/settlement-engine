@@ -333,7 +333,7 @@ export const ENGINE_FIELD_REGISTRY = Object.freeze([
       'src/domain/worldPulse/stressorGates.js',
       'src/components/new/tabs/EconomicsTab.jsx',
       // TAIL-DISPLAY-ECON · 1 (6e36000a): the Magic tab prints the card's own note through the one leaf
-      // (magicProvisionShown.js :: magicNoteShown), which reads the field; MagicTab.jsx reads it no longer
+      // (magicProvisionShown.js :: magicNoteStanding), which reads the field; MagicTab.jsx reads it no longer
       'src/domain/display/magicProvisionShown.js',
     ],
   },

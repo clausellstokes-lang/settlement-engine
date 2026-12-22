@@ -5,6 +5,7 @@
  * has used. T6: no hide and no maker's word is written. T7: the change cannot set how a person looks, talks or fidgets.
  */
 import { beforeAll, describe, expect, test, vi } from 'vitest';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 vi.mock('../../../src/lib/civility.js', async (load) => {
   const real = await load();
@@ -68,14 +69,14 @@ describe('town editor: add a person', () => {
         const speech = new Set(others.map((n) => heldCardLine(n.personality?.speech)));
         if (MANNERISMS.some((l) => !tells.has(heldCardLine(l)))) expect(tells.has(heldCardLine(card.personality.tell)), town.label).toBe(false);
         if (SPEECH_PATTERNS.some((l) => !speech.has(heldCardLine(l)))) expect(speech.has(heldCardLine(card.personality.speech)), town.label).toBe(false);
-        expect(others.map((n) => n.plotHooks?.[0])).not.toContain(card.plotHooks[0]);
-        if (card.secret) expect(others.map((n) => n.secret?.what)).not.toContain(card.secret.what);
-        expect(others.map((n) => n.goal?.short)).not.toContain(card.goal.short);
-        expect(others.map((n) => n.name)).not.toContain(card.name);
+        expectAbsentWithAnchor(others.map((n) => n.plotHooks?.[0]), card.plotHooks[0], others.find((n) => n.plotHooks?.[0])?.plotHooks[0], town.label);
+        if (card.secret) expectAbsentWithAnchor(others.map((n) => n.secret?.what), card.secret.what, others.find((n) => n.secret?.what)?.secret.what, town.label);
+        expectAbsentWithAnchor(others.map((n) => n.goal?.short), card.goal.short, others.find((n) => n.goal?.short)?.goal.short, town.label);
+        expectAbsentWithAnchor(others.map((n) => n.name), card.name, others[0].name, town.label);
         // 5c (the chair, 21:36 UTC): the "How they deal" line too, through the title's settle step
         // (a repeat only where every line the title's declarations admit in this town is already held, as the forge repeats)
         const held = new Set(others.map((n) => n.presentation?.behaviour));
-        if (card.presentation?.behaviour && !titleLinesSpent(s, card.title, held)) expect([...held], town.label).not.toContain(card.presentation.behaviour);
+        if (card.presentation?.behaviour && !titleLinesSpent(s, card.title, held)) expectAbsentWithAnchor([...held], card.presentation.behaviour, [...held][0], town.label);
       }
     }
   });
@@ -96,7 +97,7 @@ describe('town editor: add a person', () => {
     const first = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
     const id1 = first.delta[0].thing.id;
     expect(id1).toBe('npc_added_1');
-    expect(s.npcs.map((n) => n.id)).not.toContain(id1);
+    expectAbsentWithAnchor(s.npcs.map((n) => n.id), id1, s.npcs[0].id);
     // the person taken out again by hand: the counter is kept, so the next one never takes that id
     const without = structuredClone(first.town.settlement);
     without.npcs = without.npcs.filter((n) => n.id !== id1);
@@ -115,7 +116,8 @@ describe('town editor: add a person', () => {
     const result = applyTownChange(frozenSave(s), { kind: 'add-person', role: 'the fishmonger', institution: null });
     expect(result.town.settlement._userEdits).toEqual(s._userEdits);
     expect(result.town.settlement.userCanon).toEqual(s.userCanon);
-    expect(result.delta.map((l) => l.thing.name).filter(Boolean)).not.toContain('_userEdits');
+    expect(result.delta.map((l) => l.thing.kind)).toContain('person');
+    expect(result.delta.map((l) => l.thing.name).filter(Boolean)).not.toContain('_userEdits'); // anchored: the same delta lines are found to add a person on the line above
   });
 
   test('T7: a change that carries looks, a tell or speech sets none of them; the simulator draws its own', () => {
@@ -125,7 +127,7 @@ describe('town editor: add a person', () => {
       kind: 'add-person', role: 'the fishmonger', institution: null,
       physical: { age: 'MAKER AGE' }, personality: { tell: 'MAKER TELL', speech: 'MAKER SPEECH' }, tell: 'MAKER TELL', speech: 'MAKER SPEECH',
     });
-    expect(JSON.stringify(pushed.town.settlement)).not.toMatch(/MAKER/);
+    expectAbsentWithAnchor(JSON.stringify(pushed.town.settlement), 'MAKER', '"npcs"');
     expect(pushed.town.settlement.npcs.at(-1)).toEqual(plain.town.settlement.npcs.at(-1));
   });
 
@@ -146,7 +148,7 @@ describe('town editor: add a person', () => {
         const result = applyTownChange(frozenSave(s), change);
         expect(result.ok, `${town.label}: ${result.code}`).toBe(true);
         expect(unlistedDifferences(s, result.town.settlement, result.delta), town.label).toEqual([]);
-        expect(JSON.stringify(result.town.settlement), town.label).not.toMatch(/MAKER/);
+        expectAbsentWithAnchor(JSON.stringify(result.town.settlement), 'MAKER', '"npcs"', town.label);
         const added = result.delta.filter((l) => l.op === 'add');
         expect(added, town.label).toEqual([{ op: 'add', thing: { kind: 'person', id: added[0].thing.id }, cause: 'added' }]);
         const card = result.town.settlement.npcs.find((n) => n.id === added[0].thing.id);
@@ -156,7 +158,7 @@ describe('town editor: add a person', () => {
         expect(card.institution?.key ?? null).toBe(change.institution);
         expect(result.town.settlement.relationships).toEqual(s.relationships);
         if (change.name) expect(card.name).toBe(change.name);
-        expect(s.npcs.map((n) => n.name), town.label).not.toContain(card.name);
+        expectAbsentWithAnchor(s.npcs.map((n) => n.name), card.name, s.npcs[0].name, town.label);
       }
     }
   });
@@ -172,7 +174,7 @@ describe('town editor: add a person', () => {
     // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the twenty-fifth chair, 23:04 UTC): the rule asked, no list built
     expect(isPoolName(s, {}, name)).toBe(true);
     expect(two.town.settlement.npcs.at(-1).name).toBe(name);
-    expect(s.npcs.map((n) => n.name)).not.toContain(name);
+    expectAbsentWithAnchor(s.npcs.map((n) => n.name), name, s.npcs[0].name);
   });
 
   test('refusals: an unknown role or institution, a name the guard refuses, a typed name the town carries', () => {

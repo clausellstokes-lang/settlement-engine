@@ -34,7 +34,7 @@ describe("the crisis's second unit", () => {
     const next = r.town.settlement;
     const g = person(next, 'npc_garrison');
     expect(powersOf(g)).toContain('War Council');
-    expect(powersOf(g)).not.toContain('Military/Guard');
+    expect(powersOf(g)).not.toContain('Military/Guard'); // anchored: the same powers are found to hold "War Council" on the line above
     expect(r.delta).toContainEqual({ op: 'change', thing: { kind: 'person', id: 'npc_garrison' }, field: 'memberships', cause: 'landing_moved' });
     expect(next.npcs.some((p) => p.memberships?.some((m) => m.power === 'War Council' && m.rank === 1))).toBe(true);
     expect(causes(r, 'power_faces_not_made')).toEqual([]);

@@ -36,7 +36,8 @@
   "after-base: spelling-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: the owner's order of 2026-12-19 (\"British spelling everywhere\"; the chair's rulings Z-32 point 4 and Z-33 point 9 of the twenty-third chair, AA-2 point 3 of the twenty-fourth): the line's SPELLING ALONE changed (rumour, harbour, defences, neighbours, armourer), no word chosen anew. The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
   "after-base: site-legal-2026-12": "the legal pages' own note names a real-world lawyer, not a notary of a town: it prints in the site's chrome and in no town's page (the twenty-fifth chair's ruling of 2026-12-21, WORDS 3 group B)",
   "after-base: long-pages-2026-12": "a line of the whole text of About, the Guide or the Roadmap, written after the instrument's base by the owner's word of 2026-12-21, 21:55 UTC, and placed letter for letter (docs/chair/2026-12-21/twenty-fifth/long-pages-2/STATE.md): it prints on a page about the site and in no town's text, so it presumes nothing of a town; the word is an example, a page's name or the site's own verb. Banked BY HAND under the twenty-fifth chair's order to this lane that the registers follow the pages' words.",
-  "after-base: whole-copy-2026-12": "a line of a lane that joined the whole copy between 2026-12-14 and 2026-12-22 (the governments, the ready texts the editor offers, the plain words of the institutions, the new cultures' names and scenes, the crime power, the prints), written after the instrument's base and banked once by this door over c9cd959862 under the twenty-fifth chair's order (C) to DIAL 1: \"a list that must grow gets the reason beside the row\". IT IS DEBT, WRITTEN DOWN AND NOT READ LINE BY LINE BY THIS SEAT: each lane read its own words, a ready text is offered only where its table admits it, and a display table's line stands where the line it replaces stood; owed after the release: each declares what it names, or its row stays with its own reason."
+  "after-base: whole-copy-2026-12": "a line of a lane that joined the whole copy between 2026-12-14 and 2026-12-22 (the governments, the ready texts the editor offers, the plain words of the institutions, the new cultures' names and scenes, the crime power, the prints), written after the instrument's base and banked once by this door over c9cd959862 under the twenty-fifth chair's order (C) to DIAL 1: \"a list that must grow gets the reason beside the row\". IT IS DEBT, WRITTEN DOWN AND NOT READ LINE BY LINE BY THIS SEAT: each lane read its own words, a ready text is offered only where its table admits it, and a display table's line stands where the line it replaces stood; owed after the release: each declares what it names, or its row stays with its own reason.",
+  "after-base: long-pages-3-2026-12": "a line of Privacy or Terms written after the instrument's base by the owner's word of 2026-12-21 (docs/chair/2026-12-21/twenty-fifth/long-pages-3/STATE.md, BANK AT THE FULL RUN, the chair's yes; five lines, no other): it prints on a page about the site and in no settlement's text; the word is the site's own name or verb, or the page of saved settlements. Banked BY HAND, as the lines of About and the Guide."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -221,6 +222,12 @@
     "after-base: whole-copy-2026-12",
     "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
     "cd8bdd71fcd9fb49"
+   ],
+   [
+    "market",
+    "after-base: words-2026-12",
+    "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
+    "cd8bdd71fcd9fb49"
    ]
   ],
   "src/components/ShareToGallery.jsx": [
@@ -305,6 +312,12 @@
    [
     "house: library",
     "after-base: whole-copy-2026-12",
+    "Your Library has room for ",
+    "33f0cad1b83ed62d"
+   ],
+   [
+    "house: library",
+    "family",
     "Your Library has room for ",
     "33f0cad1b83ed62d"
    ]
@@ -457,6 +470,12 @@
    [
     "garrison",
     "after-base: whole-copy-2026-12",
+    ". The garrison is thinning under sustained assault.",
+    "3d99d85789614645"
+   ],
+   [
+    "garrison",
+    "root",
     ". The garrison is thinning under sustained assault.",
     "3d99d85789614645"
    ]
@@ -831,6 +850,24 @@
     "after-base: whole-copy-2026-12",
     "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
     "099ad1ef2bdab989"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event",
+    "76473b22453fd462"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
+    "516b686eb8195fc7"
+   ],
+   [
+    "house: library",
+    "after-base: long-pages-3-2026-12",
+    "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
+    "099ad1ef2bdab989"
    ]
   ],
   "src/components/legal/TermsPage.jsx": [
@@ -843,6 +880,18 @@
    [
     "smith",
     "after-base: whole-copy-2026-12",
+    "You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an a",
+    "71a3c3e9c7bd4a14"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
+    "SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from c",
+    "d1da66ba19755932"
+   ],
+   [
+    "smith",
+    "after-base: long-pages-3-2026-12",
     "You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an a",
     "71a3c3e9c7bd4a14"
    ]
@@ -1065,6 +1114,18 @@
    [
     "streets",
     "after-base: whole-copy-2026-12",
+    "There are defences, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
+    "8ceccff3a00975eb"
+   ],
+   [
+    "docks",
+    "root",
+    "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watche",
+    "8588e5a16bb8a991"
+   ],
+   [
+    "streets",
+    "family",
     "There are defences, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
     "8ceccff3a00975eb"
    ]
@@ -3345,6 +3406,12 @@
     "after-base: whole-copy-2026-12",
     "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the",
     "04fc59094c161ede"
+   ],
+   [
+    "siege",
+    "family",
+    "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the",
+    "04fc59094c161ede"
    ]
   ],
   "src/data/dossierStateProse/power.generated.js": [
@@ -4334,6 +4401,30 @@
     "family",
     "Between the sickness and the short harvests, that seat holds a title the streets no longer honour",
     "45e649f1270a42c2"
+   ],
+   [
+    "plague",
+    "word",
+    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
+    "6edb86dfa1fb6769"
+   ],
+   [
+    "plague",
+    "word",
+    "Plague is at its onset, and a quarantine council governs until it passes.",
+    "8e06bd5125d012e7"
+   ],
+   [
+    "house: thieves' guild",
+    "family",
+    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
+    "6edb86dfa1fb6769"
+   ],
+   [
+    "streets",
+    "family",
+    "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. ",
+    "6edb86dfa1fb6769"
    ]
   ],
   "src/data/geographyData.js": [
@@ -7926,6 +8017,12 @@
     "after-base: whole-copy-2026-12",
     "grew as an agricultural market centre",
     "71e49b85d87e1b3d"
+   ],
+   [
+    "house: waystation",
+    "family",
+    "was established as a waystation for travellers",
+    "c73a1b28be290019"
    ]
   ],
   "src/data/npcData.js": [
@@ -13128,6 +13225,12 @@
     "after-base: whole-copy-2026-12",
     "They want the same markets and resources, and watch each other.",
     "6904bc4453fb1a19"
+   ],
+   [
+    "garrison",
+    "root",
+    "The garrison, the guard, or another armed force.",
+    "81a280bda124127d"
    ]
   ],
   "src/domain/compendium/sectionLists.js": [
@@ -19024,6 +19127,12 @@
     "after-base: whole-copy-2026-12",
     "Smuggling Network Revenue",
     "1c6e6eb0b5a49f7e"
+   ],
+   [
+    "temple",
+    "after-base: culture-true-127",
+    "Temple tithes & rents",
+    "14276a2d5ff924f9"
    ]
   ],
   "src/domain/display/incomeOrdinaryLines.js": [
@@ -21432,6 +21541,90 @@
     "after-base: whole-copy-2026-12",
     "Mineral hot springs",
     "c36fc91d807b3b93"
+   ],
+   [
+    "docks",
+    "root",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "resource: deep_harbour",
+    "family",
+    "Deep natural harbour",
+    "837cbba9e6d75b0d"
+   ],
+   [
+    "resource: foraging_areas",
+    "family",
+    "Wild foraging areas",
+    "8324501eda8f6b6c"
+   ],
+   [
+    "resource: grain_fields",
+    "family",
+    "Extensive grain fields",
+    "328c19b87ddb4667"
+   ],
+   [
+    "resource: grazing_land",
+    "family",
+    "Open grazing land",
+    "26850f1436a93dad"
+   ],
+   [
+    "resource: iron_deposits",
+    "family",
+    "Iron ore deposits",
+    "be44174a624ea897"
+   ],
+   [
+    "resource: precious_metals",
+    "family",
+    "Precious metal veins",
+    "5b974285b2aa4fe8"
+   ],
+   [
+    "resource: coal_deposits",
+    "family",
+    "Coal or peat deposits",
+    "5331a0578e121d7a"
+   ],
+   [
+    "resource: hot_springs",
+    "family",
+    "Hot springs / healing waters",
+    "47955767bc89a3c4"
+   ],
+   [
+    "resource: magical_node",
+    "family",
+    "Magical ley line node",
+    "60abe7e2ab3a2e72"
+   ],
+   [
+    "resource: oasis_water",
+    "family",
+    "Oasis and water rights",
+    "890fdba290f88372"
+   ],
+   [
+    "resource: date_palms",
+    "family",
+    "Date palms and orchards",
+    "d09d399b670b1251"
+   ],
+   [
+    "resource: glass_sand",
+    "family",
+    "Fine glass sand",
+    "1011e9f0cacee4e3"
+   ],
+   [
+    "resource: hot_springs_mineral",
+    "family",
+    "Mineral hot springs",
+    "c36fc91d807b3b93"
    ]
   ],
   "src/domain/display/rumorFallbackPhrasePools.js": [
@@ -22826,6 +23019,18 @@
     "after-base: whole-copy-2026-12",
     "Disasters and famine",
     "2650dc44dfba9555"
+   ],
+   [
+    "garrison",
+    "root",
+    "The charter hall handles anything beyond the garrison’s usual work. ",
+    "9e5cbc33bb31617b"
+   ],
+   [
+    "garrison",
+    "root",
+    "A professional garrison, but no walls: enough against raiders, not against a siege.",
+    "7efa00bd384a6c51"
    ]
   ],
   "src/domain/display/townText.js": [

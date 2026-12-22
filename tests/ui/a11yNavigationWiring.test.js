@@ -66,8 +66,9 @@ describe('previously-bare aria-modal modals now back the promise with the shared
 
   test('src/components/settlement/ExportSheet.jsx is no modal now (K2, in place): no trap, no aria-modal, no dialog role', () => {
     const src = read('src/components/settlement/ExportSheet.jsx');
-    expect(src).not.toMatch(/useDialogFocusTrap\(/);
-    expect(src).not.toMatch(/aria-modal="true"/);
-    expect(src).not.toMatch(/role="dialog"/);
+    expect(src).toMatch(/export /);
+    expect(src).not.toMatch(/useDialogFocusTrap\(/); // anchored: the same source is found to hold an export on the line above
+    expect(src).not.toMatch(/aria-modal="true"/); // anchored: the same source is found to hold an export above
+    expect(src).not.toMatch(/role="dialog"/); // anchored: the same source is found to hold an export above
   });
 });

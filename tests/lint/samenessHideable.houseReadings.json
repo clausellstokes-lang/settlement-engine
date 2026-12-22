@@ -418,6 +418,8 @@
  "hand": [
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::arabic","sha":"84a8067ae75f","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::arabic","sha":"d1ee48af0c6b","house":"market"},
+  {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::east_african","sha":"8746fdbbef47","house":"market"},
+  {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::east_african","sha":"a4043d8e4a6c","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::east_asian","sha":"480a515d984a","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::germanic","sha":"7dffb10f96a8","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::greek","sha":"1ec06ea47599","house":"institution: bank"},
@@ -427,6 +429,8 @@
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::mesoamerican","sha":"afa5bee0edf3","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::south_asian","sha":"1d50a591eafb","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::steppe","sha":"d5c90cf9b9d8","house":"market"},
+  {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::west_african","sha":"b0a5b936d567","house":"market"},
+  {"pool":"src/data/arrivalProse.js :: ARRIVAL_PEOPLE::west_african","sha":"f227e63a0f6a","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_SENSES::lines","sha":"05e3b1bdf77d","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_SENSES::lines","sha":"1503d74ef54b","house":"market"},
   {"pool":"src/data/arrivalProse.js :: ARRIVAL_SENSES::lines","sha":"25388993ab24","house":"market"},

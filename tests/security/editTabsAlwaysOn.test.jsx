@@ -61,6 +61,6 @@ describe('(3) no "Edit" in the bookmark', () => {
       </EditKitContext.Provider>);
     const words = [...container.querySelectorAll('.lk-act__words')].map((w) => w.textContent);
     expect(words, 'anchored: the lines are read').toContain('Full editor');
-    expect(words).not.toContain('Edit');
+    expect(words).not.toContain('Edit'); // anchored: the same words are found to hold "Full editor" on the line above
   });
 });

@@ -146,7 +146,7 @@ describe('a person\'s settlements: the page in the form of a collection', () => 
     expect(document.title).toMatch(/^Settlements by Ashen_Quill/);
     view.unmount();
     applyDocumentHead('gallery', {});
-    expect(document.head.querySelector('meta[name="robots"]').getAttribute('content')).not.toMatch(/noindex/);
+    expect(document.head.querySelector('meta[name="robots"]').getAttribute('content')).not.toMatch(/noindex/); // anchored: the same robots line is found to say noindex above, so this reads the real line after it is given back
   });
 
   test('no site map lists the page; it is its own lazy chunk; its file sets nothing inline', () => {

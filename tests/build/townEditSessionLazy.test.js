@@ -28,6 +28,7 @@ describe('the town edit rides the lazy side', () => {
   it('the working copy asks for the door by a dynamic import alone', () => {
     const src = readFileSync(resolve(ROOT, SESSION), 'utf8');
     expect(src).toMatch(/import\(\s*'\.\.\/domain\/townEdit\/door\.js'\s*\)/);
+    // anchored: the same source is found to import the door dynamically on the line above
     expect(src).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*townEdit\//m);
   });
 });
@@ -39,6 +40,6 @@ describe('"Undo" is loaded with its first press (UNDO 1)', () => {
     }
     const src = readFileSync(resolve(ROOT, 'src/components/lastChange/pressLastChange.js'), 'utf8');
     expect(src).toMatch(/import\(\s*'\.\/takeBack\.js'\s*\)/);
-    expect(src).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*(?:takeBack|townEditSession)/m);
+    expect(src).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*(?:takeBack|townEditSession)/m); // anchored: the same source is found to import takeBack dynamically on the line above
   });
 });

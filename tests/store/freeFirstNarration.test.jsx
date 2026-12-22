@@ -96,13 +96,13 @@ describe('the line beside the press', () => {
     const read = line({ onPolishAi: vi.fn() });
     await waitFor(() => expect(read()).toContain(FREE));
     expect(read()).toContain('Narrate with AI');
-    expect(read()).not.toMatch(/\d+ credits/);
+    expect(read()).not.toMatch(/\d+ credits/); // anchored: the same line is found to offer the narration above
     cleanup();
     mark.row = USED;
     const read2 = line({ onPolishAi: vi.fn() });
     await act(async () => { await new Promise((r) => { setTimeout(r, 20); }); });
     expect(read2()).toMatch(/\d+ credits/);
-    expect(read2()).not.toContain(FREE);
+    expect(read2()).not.toContain(FREE); // anchored: the same line is found to show a credit price on the line above
   });
 
   test('a fast model, or a staff account: the price, and the mark is not asked', async () => {

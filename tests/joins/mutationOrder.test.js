@@ -28,6 +28,10 @@ const CANONICAL_INSTITUTION_CHAIN = [
   'isolationPass',
   'factionCorrelationPass',
   'coherenceRepairPass',
+  // THE GOVERNMENTS (2026-12-22): where a place is born under the law of the governments, the step decides the government over
+  // the final economy and may give the seat the one house that fits it (seatDecision.js :: fitTheHouse); a place born under an
+  // older law leaves the step before that, and its roster as it was.
+  'powerEconomyReconcilePass',
   // LASTCLOSE-DOORS (2026-11-19, the last close): assembleSettlement joins the chain, last: it declares mutates:['institutions']
   // for the late re-read (readHouseDescsLate, FAULTS-ROWS point 65, the chair's FR14), which corrects a refused description in
   // place after every roster write and is gated off a held roster (assembleSettlement.js:457). It adds or removes no house.

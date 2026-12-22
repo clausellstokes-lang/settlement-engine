@@ -29,7 +29,9 @@ describe('command palette stays lazy (Vision V-H, R-20)', () => {
 
   // RE-AIMED (POP-UPS 8, unit (6), G1: "Go to" leaves): App imported the tiny host; it imports it no more.
   it('App imports no palette host ("Go to" leaves)', () => {
-    expect(read('src/App.jsx')).not.toMatch(/from\s+['"]\.\/components\/CommandPaletteHost\.jsx['"]/);
+    const app = read('src/App.jsx');
+    expect(app).toMatch(/from\s+['"]\.\/[\w/]+\.jsx['"]/);
+    expect(app).not.toMatch(/from\s+['"]\.\/components\/CommandPaletteHost\.jsx['"]/); // anchored: the same source is found to import a .jsx module on the line above
   });
 
   it('the host reaches the body only through a dynamic import()', () => {

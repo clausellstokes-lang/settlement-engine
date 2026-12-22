@@ -1,6 +1,5 @@
 [
   "src/domain/activeConditions.js",
-  "src/domain/compendium/searchIndex.js",
   "src/domain/contradictions.js",
   "src/domain/counterfactual.js",
   "src/domain/dailyLife.js",

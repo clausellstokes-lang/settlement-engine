@@ -23,6 +23,7 @@ import { settlementCredibility, realmCredibility } from '../display/credibilityR
 import { settlementRumors } from '../display/settlementRumors.js';
 import { warCausalBrief } from '../worldPulse/peaceReasons.js';
 import { playersRecordAtRest } from '../display/playersRecordAtRest.js';
+import { playersFeedAtRest } from '../display/playersFeedAtRest.js';
 import { tonightAtTheTable } from '../summary/tonightAtTheTable.js';
 import { collectPlotHooks } from '../dossier/plotHooks.js';
 import { plantIsExposed, projectPlants } from '../worldPulse/brokerageServicesPlant.js';
@@ -182,7 +183,8 @@ export function playerSafeBrief({ settlement, worldState = null, tick = 0 } = {}
   // A file made for players is made from the same record as the players' page at rest.
   const publicProjection = playersRecordAtRest(settlement);
   const blocs = settlementBlocs({ worldState, settlementId: sid, includeCovert: false, includeGroundTruth: false });
-  const blocArr = (blocs && Array.isArray(blocs.blocs)) ? blocs.blocs : [];
+  // The world's record names the powers as the owner's does; the players' feed reads it as it reads the realm's news.
+  const blocArr = playersFeedAtRest((blocs && Array.isArray(blocs.blocs)) ? blocs.blocs : [], [{ id: sid, settlement }]);
   const cred = settlementCredibility({ worldState, settlementId: sid, tick, includeGroundTruth: false });
   const rumors = settlementRumors({ worldState, settlementId: sid, includeGroundTruth: false });
 
@@ -217,7 +219,9 @@ export function factionBrief({ worldState = null, settlements = [], audience = '
   const nameFor = nameResolver(settlements);
   const heg = hegemonyRead({ worldState, settlements, nameFor, includeGroundTruth: false });
   const dm = audience === 'dm';
-  const politics = realmPolitics({ worldState, includeCovert: dm, nameFor });
+  const standing = realmPolitics({ worldState, includeCovert: dm, nameFor });
+  const members = (Array.isArray(settlements) ? settlements : []).filter(Boolean).map((s) => ({ id: s.id ?? /** @type {{ id?: unknown } | null | undefined} */ (s.settlement)?.id, settlement: s.settlement ?? s }));
+  const politics = dm ? standing : playersFeedAtRest(standing, members);
 
   return assembleBrief({
     kind: 'faction',

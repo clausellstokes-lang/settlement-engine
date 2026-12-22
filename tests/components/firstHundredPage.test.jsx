@@ -123,8 +123,8 @@ describe('the First Hundred page, from the server\'s roll', () => {
     expect(container.textContent).toContain('The roll did not load. Reload the page.');
     expect(container.querySelectorAll('.sg-roll').length).toBe(0);
     expect(container.querySelectorAll('.sg-roll-group').length).toBe(0);
-    expect(container.textContent).not.toContain('Places remaining');
-    expect(container.textContent).not.toContain('No one is named yet.');
+    expect(container.textContent).not.toContain('Places remaining'); // anchored: the same text is found to hold the failed-roll line above
+    expect(container.textContent).not.toContain('No one is named yet.'); // anchored: the same text is found to hold the failed-roll line above
     expect(container.querySelectorAll('.sg button').length).toBe(0);
   });
 });

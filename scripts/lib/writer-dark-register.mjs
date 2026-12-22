@@ -756,27 +756,21 @@ export const WRITER_DARK_REGISTER = Object.freeze([
     reason: 'engine-internal',
     consumer: Object.freeze({
       file: 'src/generators/safetyProfile.js',
-      symbol: 'the opening of the shadow economy, read from crime before any crisis multiplier',
+      symbol: 'the opening of the hidden trade (`baseShadowPercent`), read before any crisis multiplier',
     }),
-    // Re-aimed 2026-12-22 (DIAL 1): the read left the defence generator on 2026-12-21, when its Crime part became a share cut
-    // of the order score (04556a41c8), and the safety profile took it the same day (012c1d4397).
-    why: 'The crime reading before any crisis multiplier, stamped with the institution flags (economicState.compound, and '
-      + 'the safety profile\'s own compound). generateSafetyProfile reads it (safetyProfile.js:693, '
-      + 'flags.criminalPreStress) as the opening of the shadow economy, to which each crisis then adds its own lift; '
-      + 'that read is on its own getInstFlags call, the recomputed twin of the stored copy, inside src/generators '
-      + 'behind the closure STOP. What a player sees is the share that opening yields (blackMarketCapture), never the '
-      + 'reading.',
+    // 2026-12-22: RE-AIMED. The defence generator reads it no more (04556a41c8, the crime part is a share cut of order); the
+    // safety profile's opening does (012c1d4397).
+    why: 'The crime reading before the stress multiplier, stamped on the economy\'s institution flags '
+      + '(economicState.compound). The safety profile\'s opening reads it (safetyProfile.js, `baseShadowPercent`) and a '
+      + 'crisis lifts it by its own table after; that read is inside src/generators behind the closure STOP. '
+      + 'What a player sees is the share the reading yields, never the reading.',
     charter: '§934 the chair\'s ruling WR1 of 2026-11-15 (the close of the round; the chair\'s record 455), consumer '
-      + 'CONFIRMED at src/generators/safetyProfile.js:693 (re-aimed 2026-12-22, DIAL 1)',
+      + 'PLAUSIBLE at src/generators/safetyProfile.js :: baseShadowPercent',
   }),
-  // 2026-12-22 (DIAL 1): SEVEN ROWS LEFT this register by clause S, all of the war's own plumbing: `recallTargetId` on metadata,
-  // selected and autoApplied; `rivalTriumphBand` on warTerminationReads, metadata and pulseHistory; `warReturnedSettlementIds` on
-  // pulseHistory. MEASURED: no shape of the executed corpus carries any of the three names now (10,107 metadata rows, 1,551
-  // pulseHistory rows, 85 war termination reads), so the seven identities left the judged population. COVERAGE WAS LOST, NOT
-  // REACH: the writers (settlementStrategy.js, warTermination.js, pulseKernel.js) and their readers (applyWorldPulse.js,
-  // warRulingsEvidence.js) still stand; on the present towns no corpus war sends an army home or holds a rival who would profit.
-  // OWED COVERAGE: a corpus seed whose besieger goes home, and one whose war a rival gains by. If a seed brings a name back, it is
-  // judged DARK and refused until its row is written again (the rows' words: this file at b03042cb3e).
+  // STRUCK BY CLAUSE S (2026-12-22, the one ground at c9cd959862), seven rows: `recallTargetId` on metadata, selected and autoApplied,
+  // `rivalTriumphBand` on warTerminationReads, metadata and pulseHistory, `warReturnedSettlementIds` on pulseHistory. The corpus's
+  // births changed under the governments' law and its runs reach no recall, no rival's triumph and no returned settlement above
+  // MIN_ROWS any more: coverage lost, not reach (as LANDING-5's). Their writers are unchanged.
 ]);
 
 const SECTION = /§\d+/;

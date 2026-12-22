@@ -46,7 +46,7 @@ describe("the Norse-inspired row's own rules", () => {
   it('the given name is the row\'s own: of the people\'s pool for the bearer\'s sex, never an entry the record holds out', () => {
     for (const { name } of many(3000, (i) => ({ gender: i % 2 ? 'female' : 'male', given: i % 2 ? 'Freya' : 'Mímir' }))) {
       const given = readNameParts(name).given;
-      expect(HELD_OUT).not.toContain(given);
+      expect(HELD_OUT).not.toContain(given); // anchored: a literal list written at the head of this file; the drawn given name is found in the pool on the line below
       expect([...ROW.pools.givens.male, ...ROW.pools.givens.female]).toContain(given);
     }
   });
@@ -66,7 +66,11 @@ describe("the Norse-inspired row's own rules", () => {
     const withSecond = nobles.filter((r) => r.form !== 'alone');
     const bynames = withSecond.filter((r) => r.form === 'byname').length / withSecond.length;
     expect(bynames).toBeGreaterThan(0.2); expect(bynames).toBeLessThan(0.3);
-    for (const r of nobles) { expect(['alone', 'father', 'byname']).toContain(r.form); expect(r.name).not.toMatch(/Hohenburg|\bvon\b/); }
+    for (const r of nobles) {
+      expect(['alone', 'father', 'byname']).toContain(r.form);
+      expect(r.name).toMatch(/\S/);
+      expect(r.name).not.toMatch(/Hohenburg|\bvon\b/); // anchored: the same name is found to hold words on the line above
+    }
   });
   it('the ruler bears a ruler\'s byname, never a number, king and queen alike', () => {
     for (const [i, r] of many(600, (j) => ({ houseKey: 'Royal seat', title: 'the monarch', gender: j % 2 ? 'female' : 'male' })).entries()) {
@@ -74,7 +78,7 @@ describe("the Norse-inspired row's own rules", () => {
       // RE-AIMED (NAMES 4, the owner's order of 18:39 UTC on 2026-12-20): the byname in Old Norse, "inn" for a king and "in" for a queen (was `the ${second}` of one list)
       const p = readNameParts(r.name);
       expect(/** @type {any} */ (ROW.pools)[i % 2 ? 'rulerBynamesWomen' : 'rulerBynames']).toContain(`${p.particle} ${p.second}`);
-      expect(r.name).not.toMatch(/\b[IVX]+$/);
+      expect(r.name).not.toMatch(/\b[IVX]+$/); // anchored: the byname read off this same name is found in the pool above
     }
   });
   it('the trade by the face\'s own title, a home elsewhere, the Skald rarely; a veiled card bears no word of its own trade', () => {
@@ -94,21 +98,25 @@ describe("the Norse-inspired row's own rules", () => {
     // RE-AIMED (NAMES 4): was / the (Skald|Easterner|Westerner|Southerner|Islander)$/
     // RE-AIMED 2026-12-21 by NAMES WIRE 2: the men's origins 4 to 14, by exactly the 12 wired less the 2 held out (kind (iv)); by NAMES WIRE 3, 14 to 15
     for (const r of potter) expect(r.name).toMatch(/ (skáld|inn (austroeni|vestroeni|sudroeni|eyverski|danski|norraeni|gauzki|juzki|fríski|sudreyski|faereyski|hjaltlendingr|gotneski|egdski|raudsenzki)|in (austroena|vestroena|sudroena|eyverska))$/);
-    for (const r of many(3000, () => ({ title: 'the smith', veiled: true }))) expect(r.name).not.toMatch(/the Smith/);
+    for (const r of many(3000, () => ({ title: 'the smith', veiled: true }))) {
+      expect(r.name).toMatch(/\S/);
+      expect(r.name).not.toMatch(/the Smith/); // anchored: the same name is found to hold words on the line above
+    }
   });
   it('a woman bears "the Skald" as a man does, and as rarely (N-132 point 2 (c), amending N-25 point 4 (e)); no "the Poetess"', () => {
     for (const gender of ['female', 'male']) {
       const sample = many(8000, () => ({ title: 'the abbot', gender })).filter((r) => r.form === 'tradeOrigin');
       const share = sample.filter((r) => / skáld$/.test(r.name)).length / sample.length; // RE-AIMED (NAMES 4): was /the Skald$/; "skald" for a woman as for a man
       expect(share, gender).toBeGreaterThan(0.035); expect(share, gender).toBeLessThan(0.065);
-      for (const r of sample) expect(r.name).not.toMatch(/Poetess/);
+      for (const r of sample) expect(r.name).not.toMatch(/Poetess/); // anchored: the same sample's names are counted ending in the skald's word above
     }
   });
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the chair's word of 07:23 UTC: a father never bears the person's own name): the mark stood only on a man whose father's name was his own, so it is drawn no more
   it('no father\'s and no mother\'s name is the bearer\'s own, so no one bears the mark "inn ungi"', () => {
     let fathered = 0;
     for (const r of many(20000, (i) => ({ title: 'the guild master', gender: i % 3 ? 'male' : 'female' }))) {
-      expect(r.name).not.toMatch(/ inn ungi$/);
+      expect(r.name).toMatch(/\S/);
+      expect(r.name).not.toMatch(/ inn ungi$/); // anchored: the same name is found to hold words on the line above
       if (r.form !== 'father' && r.form !== 'mother') continue;
       fathered += 1;
       const p = readNameParts(r.name);

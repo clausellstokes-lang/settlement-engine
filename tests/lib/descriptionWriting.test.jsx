@@ -10,6 +10,7 @@ import DescriptionOnPaper from '../../src/components/gallery/DescriptionOnPaper.
 import GalleryDescriptionEditor from '../../src/components/GalleryDescriptionEditor.jsx';
 import EditingField from '../../src/components/editKit/EditingField.jsx';
 import { sanitizeGalleryHtml } from '../../src/lib/sanitizeGalleryHtml.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const had = document.execCommand;
 afterEach(() => { cleanup(); document.execCommand = had; });
@@ -82,5 +83,5 @@ describe.each(PLACES.slice(0, 2))('%s, its tools', (_name, Place) => {
 });
 
 it('an address of a kind the cleaner stops is stopped still', () => {
-  expect(sanitizeGalleryHtml('<a href="javascript:alert(1)">x</a>')).not.toContain('javascript');
+  expectAbsentWithAnchor(sanitizeGalleryHtml('<a href="javascript:alert(1)">x</a>'), 'javascript', 'x');
 });

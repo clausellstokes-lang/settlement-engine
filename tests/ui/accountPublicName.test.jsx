@@ -46,7 +46,7 @@ describe('the public name in Account, Profile', () => {
     const text = container.textContent || '';
     expect(text.indexOf('Public name')).toBeGreaterThan(-1);
     expect(text.indexOf(SENTENCE)).toBeGreaterThan(text.indexOf('QuietQuill418'));
-    expect(text).not.toContain(RULE);
+    expect(text).not.toContain(RULE); // anchored: the same text is found to hold "Public name" and its sentence above
   });
 
   test('"Change": the field, "Save", "Cancel" and the line; "Cancel" leaves everything as it was', async () => {

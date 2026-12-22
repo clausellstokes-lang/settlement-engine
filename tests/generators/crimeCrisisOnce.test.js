@@ -14,6 +14,7 @@ import { crimeReadingAt } from '../../src/generators/economy/crimeReading.js';
 import { defencePartsOf, defenceWillHoldOf } from '../../src/generators/defenseGenerator.js';
 import { CRIMINAL_POWER_TUNING as T, CRIME_READER_FROM_OWN_PART } from '../../src/data/criminalPowerTuning.js';
 import { DEFENCE_TUNING as W } from '../../src/data/defenceWeights.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const CRISES = Object.keys(W.crises).filter((k) => Object.hasOwn(W.crises[k], 'crime'));
 /** @type {Array<[string, string, any]>} */
@@ -32,27 +33,27 @@ describe('a crisis reaches crime by the opening\'s lift alone', () => {
     expect(made.filter(({ town }) => crisesOf(town).length > 0).length).toBeGreaterThan(10);
   });
   it('the crime strength every reader reads is the strength before any crisis, never below 2', () => {
-    for (const { seed, town } of made) {
+    expectNoSeedFailures(collectSeedFailures(made, ({ seed, town }) => {
       const f = getInstFlags(town.config || {}, town.institutions || []);
       expect(f.criminalEffective, seed).toBe(Math.max(2, clamp(f.criminalPreStress)));
-    }
+    }), 'the crime strength read is the one before any crisis');
   });
   it('defence\'s crime part is order before crime cut by the reading, no crisis row laid on it', () => {
     let seen = 0;
-    for (const { seed, town } of made) {
+    expectNoSeedFailures(collectSeedFailures(made, ({ seed, town }) => {
       const { parts } = defenceWillHoldOf(town);
       const orderBefore = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q.id === 'crime' ? 0 : (q.dims.int || 0)), 0)));
       const reading = crimeReadingAt(town, orderBefore, { part });
       const crime = parts.find((q) => q.id === 'crime');
       expect(crime?.dims.int ?? 0, seed).toBeCloseTo(-(orderBefore * T.orderCut * reading.crime) / 100, 9);
       if (crime && crisesOf(town).length) seen += 1;
-    }
+    }), 'the crime part is order cut by the reading, no crisis row');
     expect(seen, 'anchored: crisis towns hold a crime part').toBeGreaterThan(5);
   });
   it('the crime line carries no crisis shares', () => {
-    for (const { seed, town } of made) {
+    expectNoSeedFailures(collectSeedFailures(made, ({ seed, town }) => {
       const row = defencePartsOf(town).find((p) => p.id === 'crime');
       expect(row?.crisis, seed).toBeUndefined();
-    }
+    }), 'the crime line carries no crisis shares');
   });
 });

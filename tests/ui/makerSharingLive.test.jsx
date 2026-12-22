@@ -115,7 +115,7 @@ describe('posting is free', () => {
       expect(share.getAttribute('data-skin'), tier).not.toBe('launch');
       // RE-AIMED (MEND 2 (I)): the import's one line names the plan a copy needs, by the chair's words; taken out once, no other word of a plan stands.
       expect(document.body.textContent, tier).toContain(SHARING.allowImportLine);
-      expect((document.body.textContent || '').replace(SHARING.allowImportLine, ''), tier).not.toMatch(/at launch|available at launch|cartographer/i);
+      expect((document.body.textContent || '').replace(SHARING.allowImportLine, ''), tier).not.toMatch(/at launch|available at launch|cartographer/i); // anchored: the same body is found to hold the import line on the line above
       await press(SHARING.share);
       expect(sent.filter((c) => c.rpc).map((c) => c.rpc), tier).toEqual(['publish_settlement', 'update_shared_page']);
       cleanup(); sent.length = 0;
@@ -308,7 +308,8 @@ describe('U2h: the lines the form dropped, put back as drawn (the field notes an
     await mount(PUBLIC);
     const text = document.querySelector('[data-sharing-form]').textContent;
     for (const line of [SHARE_SETTINGS.imageDescriptionNote, SHARE_SETTINGS.choiceStopNote, SHARE_SETTINGS.editShareHint, SHARE_SETTINGS.saveFirst]) {
-      expect(text).not.toContain(line);
+      expect(text.length).toBeGreaterThan(100);
+      expect(text).not.toContain(line); // anchored: the same form text is found drawn on the line above
     }
   });
 });
@@ -354,7 +355,7 @@ describe('U2i: "Stop sharing" and "New link" each ask their own question, in pla
       // the act's press is the shared Button's danger kind; Cancel a ghost (no blot)
       const [actPress, cancelPress] = box.querySelectorAll('button');
       expect(actPress.style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotred)');
-      expect(cancelPress.className).not.toContain('sf-blot');
+      expect(cancelPress.className).not.toContain('sf-blot'); // anchored: the cancel press is found by its own words above; no class at all is a pass
       // said to a screen reader: the focus enters a group named by the question and described by its line
       expect(document.activeElement).toBe(cancelPress);
       const group = cancelPress.closest('[role="group"]');

@@ -1211,7 +1211,7 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
     // see. When no consumer exists yet the module is tree-shaken away entirely, there is
     // no chunk to check and the absence above is trivially true, which we say out loud
     // rather than dress up as a pass.
-    const detMathChunks = files.filter((f) => /^det-math-[A-Za-z0-9_-]+\.js$/.test(f));
+    const detMathChunks = files.filter((f) => /^det-math-(?!decay-)[A-Za-z0-9_-]+\.js$/.test(f)); // the core chunk, never its lazy sibling det-math-decay
     if (detMathChunks.length) {
       expect(
         DET_MATH_FINGERPRINT.test(readFileSync(join(assetsDir, detMathChunks[0]), 'utf-8')),

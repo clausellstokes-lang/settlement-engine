@@ -41,5 +41,5 @@ test('a card: the facts in their order, then the tags, cut first and then A to Z
   const at = ['Council', 'Low magic', 'Stable', 'Market', 'Zebra'] /* each in sentence case (NEW WORDS 3, rows 98 and 109) */.map((w) => text.indexOf(w));
   expect(at.every((n) => n >= 0)).toBe(true);
   expect(at).toEqual([...at].sort((a, b) => a - b));
-  expect(text).not.toMatch(/abbey/i);
+  expect(text).not.toMatch(/abbey/i); // anchored: the same text is found to hold the card's facts and tags above
 });

@@ -33,6 +33,7 @@ import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -239,7 +240,8 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       const top = await comment(ANN, 'A fine town.', OTHER_TOWN);
       const r = await reply(BEN, top, 'Hello');
       expect((await row(r)).settlement_id).toBe(OTHER_TOWN);
-      expect(src221).not.toMatch(/function\s+public\.reply_gallery_comment\s*\([^)]*settlement/i);
+      expect(src221).toMatch(/function\s+public\.reply_gallery_comment\s*\(/i);
+      expect(src221).not.toMatch(/function\s+public\.reply_gallery_comment\s*\([^)]*settlement/i); // anchored: the same source is found to declare the reply writer on the line above
     });
   });
 
@@ -305,7 +307,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       await hide(r);
       const shown = (await list()).find((x) => x.id === r);
       expect(shown).toMatchObject({ body: null, author_label: null, moderated: true, can_delete: false, is_maker: false });
-      expect(JSON.stringify(await list())).not.toContain('Agreed, says Ben.');
+      expect(JSON.stringify(await list())).not.toContain('Agreed, says Ben.'); // anchored: the same list is found to hold the reply's row on the lines above
     });
 
     it('its author may delete it as a comment, and nobody else', async () => {
@@ -320,9 +322,9 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
         where routine_schema = 'public' and routine_name = '${fn}' and privilege_type = 'EXECUTE' order by grantee`)).rows.map((r) => r.grantee);
       expect(await grants('reply_gallery_comment')).toEqual(expect.arrayContaining(['authenticated']));
       expect(await grants('reply_gallery_comment')).not.toEqual(expect.arrayContaining(['anon']));
-      expect(await grants('reply_gallery_comment')).not.toContain('PUBLIC');
-      expect(await grants('add_gallery_comment')).not.toContain('PUBLIC');
-      expect(await grants('add_gallery_comment')).not.toContain('anon');
+      expect(await grants('reply_gallery_comment')).not.toContain('PUBLIC'); // anchored: the same grants are found to hold authenticated above
+      expectAbsentWithAnchor(await grants('add_gallery_comment'), 'PUBLIC', 'authenticated');
+      expectAbsentWithAnchor(await grants('add_gallery_comment'), 'anon', 'authenticated');
       const writer = await grants('_gallery_comment_notify');
       expect(writer.filter((g) => ['PUBLIC', 'anon', 'authenticated'].includes(g))).toEqual([]);
     });
@@ -352,7 +354,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       const r3 = await reply(ANN, top, 'Thanks.');
       await remove(BEN, r1);
       expect((await list()).map((x) => x.id)).toEqual([top, r3]);
-      expect((await list()).map((x) => x.id)).not.toContain(r2);
+      expect((await list()).map((x) => x.id)).not.toContain(r2); // anchored: the same list is found to hold the two kept ids on the line above
     });
 
     it('a hidden comment stays in place as its tombstone, so the replies under it stand under the tombstone', async () => {
@@ -370,7 +372,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       const r2 = await reply(NONAME, r1, 'And to that reply.');
       const first = await page('newest');
       expect(tops(first)).toHaveLength(20);
-      expect(first.map((x) => x.id)).not.toContain(r1);
+      expect(first.map((x) => x.id)).not.toContain(r1); // anchored: the same page's twenty top comments are found on the line above
       const second = await page('newest', tops(first).at(-1));
       expect(second.map((x) => x.id)).toEqual(expect.arrayContaining([ids[0], r1, r2]));
       const seen = new Set([...first, ...second].map((x) => x.id));
@@ -440,8 +442,8 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
         const g = (await q(`select grantee from information_schema.routine_privileges
           where routine_schema = 'public' and routine_name = '${fn}' and privilege_type = 'EXECUTE'`)).rows.map((r) => r.grantee);
         expect(g, fn).toContain('authenticated');
-        expect(g, fn).not.toContain('anon');
-        expect(g, fn).not.toContain('PUBLIC');
+        expect(g, fn).not.toContain('anon'); // anchored: the same grants are found to hold authenticated above
+        expect(g, fn).not.toContain('PUBLIC'); // anchored: the same grants are found to hold authenticated above
       }
     });
   });
@@ -458,7 +460,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       expect(n.excerpt.length).toBeLessThanOrEqual(140);
       const flat = JSON.stringify(n);
       for (const withheld of [BEN, ANN, MAKER, TOWN, top, 'ben@example.test', 'private working name', 'the maker', 'END']) {
-        expect(flat).not.toContain(withheld);
+        expect(flat).not.toContain(withheld); // anchored: the same notice is found to hold its author's shown name above
       }
     });
 
@@ -758,7 +760,7 @@ describe.runIf(allExist)('gallery comment replies: execution against the real SQ
       await pin(MAKER, r2);
       await hide(c2);
       expect((await page('top'))[0]).toMatchObject({ id: r2, is_pinned: true, answering_label: 'A DM' });
-      expect(JSON.stringify(await page('top'))).not.toContain('BenOfTheHill');
+      expect(JSON.stringify(await page('top'))).not.toContain('BenOfTheHill'); // anchored: the same page is found to hold the pinned reply on the line above
     });
 
     it('one pin at a time across comments and replies together', async () => {

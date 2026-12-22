@@ -9,7 +9,7 @@
  */
 import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crimeKindShown, organizedShown } from './defenceWordsShown.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
+import { orderByName } from './nameOrder.js';
 
 /**
  * X-50: `text` without the sentences `printed` already carries verbatim — only a boilerplate

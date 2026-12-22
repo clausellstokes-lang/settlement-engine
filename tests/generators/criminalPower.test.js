@@ -31,7 +31,7 @@ describe('the brakes are multipliers that never lift crime', () => {
     expect(watchLeavesOf(1000, T)).toBe(T.watchFloor);
   });
   it('a watch that backs the criminal power cuts less; a broken chain halves the cut', () => {
-    expect(watchLeavesOf(85, T, { corrupt: 0.5 })).toBeCloseTo(0.75, 10);
+    expect(watchLeavesOf(85, T, { backsCrime: 0.5 })).toBeCloseTo(0.75, 10);
     expect(watchLeavesOf(85, T, { chainBroken: true })).toBeCloseTo(0.75, 10);
   });
   it('the faith leaves between its floor and the whole, never more', () => {

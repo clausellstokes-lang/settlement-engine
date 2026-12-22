@@ -307,7 +307,7 @@ describe('EM-A1 — the declaration walker: pools, the pencil, the root join and
 
   test('A6: ARM I-3 — every writer resolves to exactly one declaration, and three planted rows RED', () => {
     const writerRows = ALL_ROWS.filter((row) => Object.hasOwn(row, 'writer'));
-    expect(writerRows.length, 'no row carries a writer, so this arm would report zero offenders vacuously').toBe(9);
+    expect(writerRows.length, 'no row carries a writer, so this arm would report zero offenders vacuously').toBe(10); // 9 -> 10 on 2026-12-22: the government's name (GOVERNMENT ONE 8)
     expect(writerOffenders(ALL_ROWS)).toEqual([]);
 
     // ⭐⭐ THE REGRESSION CONTROL, and the ONE place the SUPERSEDED predicate survives.

@@ -61,8 +61,8 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // DOC WAVE 2/2: "Under the Hood" (derivation mechanics) and "DM Philosophy"
     // were folded UP into the About manifesto (the mechanism + philosophy bands),
     // and the orphaned howto/UnderTheHoodTab.jsx was reaped. They stay gone.
-    expect(headings).not.toContain('Under the Hood');
-    expect(headings).not.toContain('DM Philosophy');
+    expectAbsentWithAnchor(headings, 'Under the Hood', 'Design your next settlement');
+    expectAbsentWithAnchor(headings, 'DM Philosophy', 'Design your next settlement');
     // §0.2 — the page's OWN chrome carries no collapse/expand state: the two
     // card collapsibles and the tab strip are gone.
     expect(container.querySelectorAll('button[role="tab"]').length).toBe(0);
@@ -124,6 +124,7 @@ describe('What this Is — the trust page the manifesto moved to', () => {
     // RULED-2 M1 cut "This engine resolves constraints."; the paragraph keeps the method in its own words.
     // RE-AIMED (the strict pass, unit H, rows 16, 31, 32 and 38): the method in the reader's words, no machinery.
     expect(text).toContain('you set the conditions');
+    // anchored: the same text is found to hold "you set the conditions" on the line above
     expect(text).not.toContain('the settlement meets every condition you set at once'); // cut by the words pass of 2026-12-21; anchored by the lines asserted present beside it
     expect(text).toContain('measures');
     // The mechanism band's priorities line moved WITH the manifesto, not with the guide.

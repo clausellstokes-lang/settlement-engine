@@ -19,6 +19,7 @@ import { POWER_DESCRIPTION_LINES } from '../../../src/data/powerDescriptionLines
 import { SMALL_PLACE_PRESSURES } from '../../../src/data/smallPlacePressures.js';
 import { standingToday } from '../../../src/generators/power/rosterText.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const TOWNS = [
   ['thorp', 'germanic', null], ['thorp', 'norse', 'famine'], ['hamlet', 'celtic', null], ['hamlet', 'arabic', 'plague_onset'],
@@ -46,7 +47,7 @@ const KINDS = {
     const name = r.lay.find((l) => l.field[0] === 'name').words;
     const type = (TIMELINE_CATEGORY_TYPES[e.type] || []).find((t) => (template(t).name || EVENT_TYPE_NAMES[t]) === name);
     expect([template(type).severity].flat()).toContain(e.severity);
-    if (name !== e.name) expect(s.history.historicalEvents.map((x) => x.name)).not.toContain(name);
+    if (name !== e.name) expectAbsentWithAnchor(s.history.historicalEvents.map((x) => x.name), name, e.name);
     expect(r.lay.filter((l) => l.field[0] === 'lastingEffects')).toHaveLength(e.lastingEffects.length);
     expect(r.lay.filter((l) => l.field[0] === 'plotHooks')).toHaveLength(e.plotHooks.length);
   }]),
@@ -105,7 +106,7 @@ describe('each kind, on twelve settlements of every size', () => {
           expect(printed.has(r.words)).toBe(false);
           expect(r.lay.some((l) => l.words && String(l.field) === String(field) && r.words.includes(l.words))).toBe(true);
           for (const l of r.lay) expect(l.words.length).toBeLessThanOrEqual(4000);
-          expect(r.words).not.toMatch(/[{}]|undefined|\bnull\b/);
+          expect(r.words).not.toMatch(/[{}]|undefined|\bnull\b/); // anchored: the same words are found to hold a laid line's words above
           check?.(r);
         }
         if (all.length) expect(recordBatteryFindings({ ...s, picked: all[0].lay.map((l) => l.words) }).filter((f) => !known.has(JSON.stringify(f)))).toEqual([]);

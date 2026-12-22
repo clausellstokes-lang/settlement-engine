@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import { governmentOwnName, governmentOwnLabel, ownNameLabel, ownNameOfPower, powerNameListed } from '../../../src/domain/display/powerOwnName.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { boxFor, governmentOfBox } from '../../../src/data/governmentGrid.js';
+import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const row = (faction, category, formerNames, more = {}) => ({ faction, category, power: 20, ...(formerNames ? { formerNames } : {}), ...more });
 const town = (...factions) => ({ name: 'Keyburg', tier: 'town', powerStructure: { factions } });
@@ -32,7 +33,7 @@ describe('on the maker\'s own pages', () => {
 describe('on a reader\'s page', () => {
   const read = (...rows) => { const s = toPublicSafe(town(...rows)); return s.powerStructure.factions.map((f) => powerNameListed(s, f.faction, { reader: true })); };
   test('the word of the kind the page may show, by the size for the Nobility; no earlier name is served', () => {
-    expect(JSON.stringify(toPublicSafe(town(row('The Dawn Choir', 'religious', ['Religion']))))).not.toContain('formerNames');
+    expectAbsentWithAnchor(JSON.stringify(toPublicSafe(town(row('The Dawn Choir', 'religious', ['Religion'])))), 'formerNames', 'The Dawn Choir');
     expect(read(row('The Dawn Choir', 'religious', ['Religion']), row('The Old Blood', 'noble', ['Gentry']), row('Religious Authorities', 'religious')))
       .toEqual(['The Dawn Choir (Religion)', 'The Old Blood (Gentry)', 'Religious Authorities']);
     expect(read(row('The Loom', 'economy', ['Artisans'], { kind: { craftPower: true } }), row('The Purse', 'economy', ['Merchants'], { kind: {} }))).toEqual(['The Loom (Artisans)', 'The Purse (Merchants)']);

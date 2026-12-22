@@ -313,7 +313,7 @@ describe('a renamed power prints its own name behind the new one', () => {
       const read = drawn(toPublicSafe(town), props);
       expect(read).toContain('The Dawn Choir (Religion)');
       expect(read, 'anchored: the row is drawn').toContain('The Red Hand');
-      expect(read).not.toMatch(/crim|organi[sz]ed|The Red Hand \(/i);
+      expect(read).not.toMatch(/crim|organi[sz]ed|The Red Hand \(/i); // anchored: the same reading is found to hold both rows above
     }
   });
 });

@@ -23,7 +23,7 @@ import { deriveDefenseVulnerabilities } from '../../src/domain/display/defenseDi
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
 import { toScreenView } from '../../src/domain/display/dmScreen.js';
-import { playerSafeBrief } from '../../src/domain/briefs/composers.js';
+import { factionBrief, playerSafeBrief } from '../../src/domain/briefs/composers.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEAF = '../../src/domain/display/playersRecordAtRest.js';
@@ -197,12 +197,24 @@ describe('a file made for players is made from the same record as the players\' 
     expect(apart).toEqual([]);
   });
 
+  test('(e) the powers that stand together, as the briefs for players tell them: none by a name the page withholds; the owner\'s brief as the record holds it', () => {
+    const sv = saved(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'metropolis', priorityCriminal: 62 }), _seatLawVersion: 2 }, null, { seed: 'pf-crim-53' }));
+    const [name] = hiddenPowerNamesOf(sv);
+    const open = sv.powerStructure.factions.find((f) => f.hidden !== true).faction;
+    const settlement = { ...sv, id: 's1' };
+    const worldState = { politicsLedgers: { s1: { blocs: [{ id: 'b1', members: [open, name], glue: [], end: 'commerce', strain: 0.4, sinceTick: 3 }] } } };
+    const told = (/** @type {any} */ brief) => JSON.stringify(brief.sections.find((/** @type {any} */ s) => s.id === 'blocs').items);
+    const briefs = [playerSafeBrief({ settlement, worldState }), factionBrief({ worldState, settlements: [settlement], audience: 'player' }),
+      factionBrief({ worldState, settlements: [{ id: 's1', settlement: sv }], audience: 'player' }), factionBrief({ worldState, settlements: [settlement], audience: 'dm' })];
+    expect(briefs.map(told).map((x) => [x.includes(open), x.includes(name)])).toEqual([[true, false], [true, false], [true, false], [true, true]]);
+  });
+
   test('absolute: no house the page at rest withholds, by its exact name, and no hidden power, by its real name, in any file made for players', async () => {
     const { collectWorldBook } = await import(BOOK);
     const { buildWorldExport } = await import(EXPORT);
     // Read off the owner's record: the houses it holds that the page at rest does not print, and the powers it stamps hidden.
-    // The fixed set stamps no power hidden, so one infiltrated birth joins it here.
-    const infiltrated = saved(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'metropolis', priorityCriminal: 62 }), null, { seed: 'pf-crim-53' }));
+    // The fixed set stamps no power hidden, so one infiltrated birth of the older law joins it here (a settlement of today holds none).
+    const infiltrated = saved(generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'metropolis', priorityCriminal: 62 }), _seatLawVersion: 2 }, null, { seed: 'pf-crim-53' }));
     const towns = [...BORN, { seed: 'pf-crim-53', id: 'save-pf-crim-53', sv: infiltrated, page: pageAtRest(infiltrated) }];
     const quoted = (n) => JSON.stringify(n).slice(1, -1);
     const found = [];
@@ -229,6 +241,7 @@ describe('a file made for players is made from the same record as the players\' 
     }
     expect(houses).toBeGreaterThan(20);
     expect(powers).toBeGreaterThan(0);
+    expect(BORN.flatMap((t) => hiddenPowerNamesOf(t.sv)), 'the fixed set is of today: none holds a hidden power').toEqual([]);
     expect(unheld).toEqual([]);
     expect(found).toEqual([]);
   });
@@ -282,11 +295,14 @@ describe('a file made for players is made from the same record as the players\' 
       'src/utils/generateCampaignPDF.js': () => /printRecordOf\([^)]*audience: 'owner'/.test(code('src/components/settlements/CampaignFolder.jsx')),
       // The gallery's liveliness: a count of the pulse history, no line of it.
       'src/lib/galleryAliveness.js': (src) => !/pulseHistory\s*\.(map|filter|flatMap|forEach|find|reduce)|pulseHistory\[/.test(src),
-      // Rumors: the realm feed is read only when a caller hands it in; these callers never do. And the realm's politics
-      // (SHARE unit 4: not proven for the players' briefs; with the chair): until they read through the players' feed or
-      // are proven, this row does not hold.
-      'src/domain/briefs/composers.js': (src) => !/\bwizardNews\b/.test(src) && !/\b(settlementBlocs|realmPolitics)\(/.test(src),
       'src/pdf/lib/liveWorld.js': (src) => !/\bwizardNews\b/.test(src),
+      // The settlement's page: the campaign's record is read for a save the person holds, by its id; a page for players is
+      // mounted without one and prints the chronicle it is handed, veiled where it was read (gallery.js, below).
+      'src/components/OutputContainer.jsx': (src) => /if \(saveId == null \|\| typeof s\.getCampaignForSettlement !== 'function'\) return null;/.test(src)
+        && /saveId \? s\.savedSettlements\.find\(x => x\.id === saveId\) : null/.test(src)
+        && !/<OutputContainer[^>]*\bsaveId=/.test(code('src/components/PublicDossierView.jsx')),
+      // The maker's own sharing lines: whether the lists are empty, no line of any.
+      'src/components/gallery/MakerSharing.jsx': (src) => (src.match(/\bpulseHistory\b/g) || []).length === 2 && /world\?\.eventLog, world\?\.pulseHistory\]\.every\(none\);/.test(src),
       // Readers of what a producer above stored: they print it as stored.
       'src/components/gallery/CampaignStatePanel.jsx': (src) => !/\b(serializeWorldSnapshotPublic|wizardNews|pulseHistory)\b/.test(src),
       'src/components/gallery/CampaignWorldView.jsx': (src) => /atRestDossier\(/.test(src) && !/\b(wizardNews|pulseHistory)\b/.test(src),
@@ -317,9 +333,12 @@ describe('a file made for players is made from the same record as the players\' 
     const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
     expect(unread).toEqual([]);
     expect(rows.filter((f) => !through.includes(f) && !(f in READS_NONE) && !(f in OWN_CHRONICLE))).toEqual([]);
-    expect(through).toEqual(['src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
+    // The briefs read the realm's politics through the players' feed; the realm's news no caller hands them.
+    expect(/\bwizardNews\b/.test(code('src/domain/briefs/composers.js'))).toBe(false);
+    expect(through).toEqual(['src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/domain/briefs/composers.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
     // 17 -> 18 (EDIT PAGE 1, U2c): the census of readers grows by one reader under the same proof; no ceiling is raised.
-    // When ShareToGallery.jsx goes, its row goes and the pin returns to 17.
-    expect(rows.length).toBe(18);
+    // 18 -> 19: the maker's own sharing page (MakerSharing.jsx) asks whether the lists are empty; its row stands above.
+    // When ShareToGallery.jsx goes, its row goes and the pin falls by one.
+    expect(rows.length).toBe(19);
   });
 });

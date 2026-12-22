@@ -148,6 +148,13 @@ const AUTHORED = 'The institution was explicitly authored or required by the pla
 /** @param {string} word @returns {string} "a city", "an outpost" */
 const aOr = (word) => `${/^[aeiou]/i.test(word) ? 'an' : 'a'} ${word}`;
 
+/** What a `context_warning` says, by how its stored reason opens: the stored opening, and the line printed. @type {ReadonlyArray<readonly [string, string]>} */
+const CONTEXT_LINES = Object.freeze([
+  ['Magic does not function in this world:', 'There is no magic in this world, so it stands here as a ruin, a fraud or a mystery.'],
+  ['No magic is practised here:', 'Nobody here practises magic, so it has no one to work it.'],
+  ['Magic level is set to Low:', 'Magic is rare here, so it is a wonder, and people are likely to quarrel over it.'],
+]);
+
 /**
  * A choice the maker made (a `by_design` row) as printed: its name, its one line, and no slanted second line.
  * @param {unknown} row @returns {Record<string, any>}
@@ -177,9 +184,7 @@ export function choiceShown(row) {
   } else if (type === 'exclusion_violation') {
     line = turned(reason, /cannot coexist with (.*?)\./, (m) => `It does not usually stand beside ${m[1]}. It stands here by choice.`);
   } else if (type === 'context_warning') {
-    if (/^Magic does not function in this world:/.test(reason)) line = 'There is no magic in this world, so it stands here as a ruin, a fraud or a mystery.';
-    else if (/^No magic is practised here:/.test(reason)) line = 'Nobody here practises magic, so it has no one to work it.';
-    else if (/^Magic level is set to Low:/.test(reason)) line = 'Magic is rare here, so it is a wonder, and people are likely to quarrel over it.';
+    line = CONTEXT_LINES.find(([opens]) => reason.startsWith(opens))?.[1] ?? line;
   }
   return { ...it, institution: name, reason: line, suggestedFixes: [] };
 }

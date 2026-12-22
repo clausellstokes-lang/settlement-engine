@@ -357,7 +357,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role is indexed as it prints, through the one print door, by the tie's
   // person (this town's card, by id, else by name)
   const titled = peopleShownOf(view);
-  const titledAs = (/** @type {any[]} */ list, /** @type {unknown} */ id, /** @type {unknown} */ name) => (list.find((p) => id != null && p?.id === id) || list.find((p) => p?.name === name))?.titled === true;
+  const titledAs = (/** @type {ReadonlyArray<{ id?: unknown, name?: unknown, titled?: unknown }>} */ list, /** @type {unknown} */ id, /** @type {unknown} */ name) => (list.find((p) => id != null && p?.id === id) || list.find((p) => p?.name === name))?.titled === true;
   asList(view.relationships).forEach((tie, i) => {
     const rel = asRecord(tie);
     if (!rel) return;

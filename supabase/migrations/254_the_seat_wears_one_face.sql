@@ -662,9 +662,9 @@ declare
   no_folk boolean; -- two of the keys are never the folk's
 begin
   if jsonb_typeof(why) is distinct from 'object' then return coalesce(why, 'null'::jsonb); end if;
-  select coalesce(max(x.fig) filter (where x.nm = power), 0), coalesce(max(x.fig) filter (where x.nm <> power and x.open), 0), count(*) filter (where x.nm <> power and x.open)
+  select coalesce(max(x.fig) filter (where x.nm = power), 0), coalesce(max(x.fig) filter (where x.nm <> power and x.open), 0), count(*) filter (where x.nm <> power and x.open and x.figured)
     into seat, nxt, others
-    from (select public._gallery_power_name(f.v) as nm, case when jsonb_typeof(f.v -> 'power') = 'number' then (f.v ->> 'power')::numeric else 0 end as fig,
+    from (select public._gallery_power_name(f.v) as nm, case when jsonb_typeof(f.v -> 'power') = 'number' then (f.v ->> 'power')::numeric else 0 end as fig, coalesce(jsonb_typeof(f.v -> 'power') = 'number', false) as figured,
                  (f.v -> 'hidden') is distinct from 'true'::jsonb and coalesce(f.v -> 'of', 'null'::jsonb) in ('null'::jsonb, 'false'::jsonb, '""'::jsonb, '0'::jsonb) as open
             from jsonb_array_elements(case when jsonb_typeof(list) = 'array' then list else '[]'::jsonb end) as f(v) where jsonb_typeof(f.v) = 'object') as x;
   seat := greatest(seat, 0);

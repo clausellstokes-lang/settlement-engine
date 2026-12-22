@@ -1,5 +1,7 @@
 # W7 HOOKS — THE WORKLIST (WAVE-PREP, 2026-11-07)
 
+> HISTORICAL (a closed seat's record of its day): its file and line addresses are of the tree it read, not of today's.
+
 Measured by WAVE-PREP (measure-only) at `origin/lane/integration-2026-11-07` @ `1031233a4`. Section: hooks, causal joins, PDF chrome (§2b-6). NO prose here: every row points at the line to write or rewrite and at what it must declare; the proposed rewrites stay in `STYLE-AUDIT-2026-11-07.md` at the cited line (`audit L`) and are PROPOSALS under STYLE-RULINGS §2's five laws (read each against its block's READS before taking it; the audit's own estimate: one in five carries a clause the record does not hold). Method, instruments and what stayed ambiguous: `WAVE-PREP-2026-11-07.md` beside this directory.
 
 ## 0. The order of work

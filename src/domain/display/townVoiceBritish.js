@@ -10,7 +10,7 @@ import { TOWN_VOICE_PHRASES, TOWN_VOICE_WORDS } from './townVoiceBritish.data.js
 const SIZE = '(?:thorp|hamlet|village|town|city|metropolis)';
 const STORED = /** @type {Record<string, string>} */ (Object.fromEntries(Object.entries(TOWN_VOICE_WORDS).map(([was, is]) => [is, was])));
 
-/** @type {null | { any: RegExp, by: Map<string, RegExp[]> }} */
+/** @type {null | { met: RegExp, by: Map<string, RegExp[]> }} */
 let read = null;
 function phrases() {
   if (read) return read;
@@ -25,7 +25,7 @@ function phrases() {
     if (!by.has(was)) by.set(was, []);
     /** @type {RegExp[]} */ (by.get(was)).push(new RegExp(`(^|[^A-Za-z])(${spoken(before)})(${was})(?=${spoken(after)}(?![A-Za-z]))`, 'gi'));
   }
-  read = { any: new RegExp(`\\b(?:${[...by.keys()].join('|')})\\b`, 'gi'), by };
+  read = { met: new RegExp(`\\b(?:${[...by.keys()].join('|')})\\b`, 'gi'), by };
   return read;
 }
 
@@ -36,8 +36,9 @@ const inCase = (found, british) => (found === found.toUpperCase() ? british.toUp
 /** @param {string} text @returns {string} */
 export function townVoiceBritish(text) {
   if (typeof text !== 'string' || !text) return text;
-  const { any, by } = phrases();
-  const met = text.match(any);
+  const phrased = phrases();
+  const { by } = phrased;
+  const met = text.match(phrased.met);
   if (!met) return text;
   let out = text;
   for (const was of new Set(met.map((w) => w.toLowerCase()))) {
