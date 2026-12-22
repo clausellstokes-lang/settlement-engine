@@ -9,7 +9,7 @@
  * the edited one and running these arms again. Never adjust a capture to make an arm green: a red
  * here is the negative control failing, which is STOP condition 3.
  *
- * ⛔ TWO TOKENS ARE NORMALIZED, AND ONLY TWO, EACH NAMED.
+ * ⛔ THREE TOKENS ARE NORMALIZED, AND ONLY THREE, EACH NAMED (the third at `BLOTTED` below).
  * (1) THE ID (§9 A2, measured): BottomSheet calls useId() and renders
  * the value twice into the OPENED sheet (aria-labelledby on the section, id on the heading), and
  * React's client id counter is a module-level global that advances on every render in the module.
@@ -45,6 +45,22 @@ const normalizeId = (markup) => markup.replace(/_r_[0-9a-z]+_/g, '_ID_');
 
 /** The second token (2026-12-15, signed by the twentieth chair): the shared Button's corner, on the capture side only. */
 const squareButtonCorner = (capture) => capture.replace(/border-radius: 4px; --sf-btn-bg:/g, 'border-radius: 0px; --sf-btn-bg:');
+
+/**
+ * The third token (RE-AIMED 2026-12-22, RUN 2): the shared Button's blot (BLOT EACH 1, B1, f06cdb496a: no button shows its box before it is
+ * pointed at) and the words' floor (a button's words 14 px, its count 12). On the capture side only, whole declarations by their exact
+ * text, each found once in a capture; no other byte moves, so what the halo could move is held as before.
+ */
+const BLOTTED = Object.freeze([
+  ['border: 1px solid var(--blot-line, var(--oc-btn-blotsepia)); border-radius: 0px; --sf-btn-bg: var(--oc-btn-blotsepia); color: var(--oc-btn-blotsepiaink); font-family: &quot;Nunito&quot;, system-ui, sans-serif; font-size: 12px;',
+    'border: 1px solid var(--blot-line, transparent); border-radius: 0px; --sf-btn-bg: var(--blot-fill, transparent); color: var(--blot-on, var(--oc-ink-body)); font-family: &quot;Nunito&quot;, system-ui, sans-serif; font-size: 14px;'],
+  ['--blot-ink: var(--oc-btn-blotsepia);"', '--blot-ink: var(--oc-btn-blotsepia); --blot-words: var(--oc-btn-blotsepiaink);"'],
+  ['font-size: 10px; font-weight: 800; line-height: 1.2;', 'font-size: 12px; font-weight: 800; line-height: 1.2;'],
+]);
+const asDrawnNow = (capture) => BLOTTED.reduce((text, [was, is]) => {
+  expect(text.split(was).length - 1, `the capture holds "${was.slice(0, 60)}" once`).toBe(1);
+  return text.replace(was, is);
+}, squareButtonCorner(capture));
 
 /**
  * The expectation routed through the SAME CSS parser the assertion reads from. jsdom keeps
@@ -153,9 +169,9 @@ describe('the editor halo is an optional prop on two shared primitives', () => {
 
   it('A2a the phone sheet is byte-identical for the gallery consumer, closed and opened, when the prop is absent', () => {
     const { container } = render(galleryOf({}));
-    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetGallery.closed));
+    expect(normalizeId(container.innerHTML)).toBe(asDrawnNow(CAPTURE.sheetGallery.closed));
     openSheet(container);
-    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetGallery.opened));
+    expect(normalizeId(container.innerHTML)).toBe(asDrawnNow(CAPTURE.sheetGallery.opened));
     const dialog = container.querySelector('[role="dialog"]');
     const heading = container.querySelector('h2');
     expect(dialog.getAttribute('aria-labelledby')).toBe(heading.getAttribute('id'));
@@ -163,9 +179,9 @@ describe('the editor halo is an optional prop on two shared primitives', () => {
 
   it('A2b the phone sheet is byte-identical for the library consumer, closed and opened, when the prop is absent', () => {
     const { container } = render(libraryOf({}));
-    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetLibrary.closed));
+    expect(normalizeId(container.innerHTML)).toBe(asDrawnNow(CAPTURE.sheetLibrary.closed));
     openSheet(container);
-    expect(normalizeId(container.innerHTML)).toBe(squareButtonCorner(CAPTURE.sheetLibrary.opened));
+    expect(normalizeId(container.innerHTML)).toBe(asDrawnNow(CAPTURE.sheetLibrary.opened));
     const dialog = container.querySelector('[role="dialog"]');
     const heading = container.querySelector('h2');
     expect(dialog.getAttribute('aria-labelledby')).toBe(heading.getAttribute('id'));
