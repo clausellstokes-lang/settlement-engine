@@ -270,7 +270,7 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(row(after).narrative, 'W1, then the conflicts\' clause on the rewritten row')
       // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "The Elder Council's seats are filled by the Merchant Guilds. Even so, ..."
-      .toBe('The Merchants sit in the Elder Council and make its rulings. Even so, the two are now at odds over blame for a costly failure last season.');
+      .toBe('The Merchants sit in the Elder Council and make its rulings. Even so, the two are now at odds over a broken promise of support.');
     // anchored: the pre-U6 row had the seat need the holder's taxes and loans
     expectPresentThenAbsent(row(before).narrative, row(after).narrative, 'needs the taxes and loans', 'the R2 form<->holder row');
     expect(holder(after).desc, 'W3 on the R2 holder').toBe('The established merchants fund civic works. They sit in the Elder Council themselves, and its rulings are their own.');

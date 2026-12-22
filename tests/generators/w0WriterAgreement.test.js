@@ -31,7 +31,7 @@ beforeAll(() => {
 
 describe('ONE IMPORT SHARE (R-W7 c, cause 4a)', () => {
   it('the slice is not vacuous: a share above zero is carried somewhere', () => {
-    expect(births).toHaveLength(35);
+    expect(births).toHaveLength(41);
     expect(births.some(({ s }) => s.economicState.foodSecurity.importPct > 0)).toBe(true);
   });
 
@@ -61,21 +61,21 @@ describe('ONE FOOD-SOURCE COUNT (R-W7 c, cause 4b)', () => {
     // (`foodLand.js :: foodLandOf(...).worksOwnLand`), so a wrong predicate reddens it. Taken at the generator of
     // COHERENCE-AGREE-6's item 5; a row whose food sources move is re-keyed here with its cause.
     const NOTE = [null, 'single food source', 'two food source types', 'three food source types', 'highly diversified diet'];
+    // RE-KEYED 2026-12-22: the corpus holds the new peoples (35 rows of the slice are 41), so each row's people is another; the lines are as before
     const ZERO_NOTE = {
       'thorp|norse|forest|isolated|civilized|golden-master-v3': OWN_PLOTS_LINE,
-      'thorp|greek|mountain|road|civilized|golden-master-v3': OWN_PLOTS_LINE,
-      'hamlet|germanic|desert|road|civilized|golden-master-v3': OWN_PLOTS_LINE,
-      'hamlet|mesoamerican|forest|isolated|civilized|golden-master-v3': OWN_PLOTS_LINE,
-      'village|latin|mountain|road|civilized|golden-master-v3': OWN_PLOTS_LINE,
-      'village|arabic|desert|road|civilized|golden-master-v3': OWN_PLOTS_LINE,
-      'village|greek|forest|isolated|civilized|golden-master-v3': OWN_PLOTS_LINE,
-      'town|east_asian|desert|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
-      'city|latin|forest|isolated|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
-      'city|steppe|desert|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
-      'metropolis|germanic|plains|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
-      'metropolis|celtic|hills|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
-      'metropolis|norse|forest|isolated|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
-      'metropolis|greek|mountain|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'thorp|east_african|desert|road|civilized|golden-master-v3': OWN_PLOTS_LINE,
+      'hamlet|slavic|forest|isolated|civilized|golden-master-v3': OWN_PLOTS_LINE,
+      'hamlet|mediterranean|desert|road|civilized|golden-master-v3': OWN_PLOTS_LINE,
+      'village|east_asian|forest|isolated|civilized|golden-master-v3': OWN_PLOTS_LINE,
+      'town|germanic|desert|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'town|mesoamerican|forest|isolated|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'city|latin|desert|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'city|south_asian|forest|isolated|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'metropolis|germanic|mountain|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'metropolis|slavic|plains|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'metropolis|mesoamerican|hills|road|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
+      'metropolis|steppe|forest|isolated|civilized|golden-master-v3': NO_FOOD_CHAINS_LINE,
     };
     const zeroKeys = births.filter(({ s }) => typesOf(s.economicState.foodSecurity.foodRecord.foodSources).size === 0).map(({ key }) => key);
     expect(zeroKeys.sort(), 'the rows with no food source are the literal table\'s rows').toEqual(Object.keys(ZERO_NOTE).sort());
