@@ -224,7 +224,7 @@ describe('the parchment, on trial', () => {
 // owner's word of about 18:16 UTC on 2026-12-19, "Also revert the sign in back to its boxes and regular buttons. That is the
 // only place it's allowed to be geometric"): the sign-in dialog left again, it wears no paper (held below), and the three
 // pop-ups keep their own edges
-const POPS = ['feedback', 'go-to', 'how-it-was-made'];
+const POPS = ['account', 'feedback', 'go-to', 'how-it-was-made'];
 describe('the papers inside pages, each its own edge', () => {
   const readPop = () => readFileSync(join(OUT_DIR, '..', 'paperPop.css'), 'utf8');
   it('each pop-up is placed by its own number, and no two papers share a placing', () => {
@@ -260,11 +260,12 @@ describe('the papers inside pages, each its own edge', () => {
   });
   it('each pop-up wears the mark, its line laid aside, and loads the sheet in its own module', () => {
     // RE-AIMED (POP-UPS 7, K1): FeedbackWidget.jsx left this map; it is a page now and wears no mark and loads no sheet.
-    const files = { 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx' };
+    const files = { account: 'AccountMenu.jsx', 'go-to': 'CommandPalette.jsx', 'how-it-was-made': 'dossier/SimulationDrawer.jsx' };
     for (const [name, f] of Object.entries(files)) {
       const src = readFileSync(join(OUT_DIR, '..', '..', 'components', f), 'utf8');
       expect(src, f).toMatch(new RegExp(`className="paper-pop" data-paper-pop="${name}"`));
-      expect(src, f).toMatch(/import '(\.\.\/)+styles\/paperPop\.css';/);
+      // the account menu is in the first paint: it asks for the sheet with its first opening (the second pass, row 1024)
+      expect(src, f).toMatch(name === 'account' ? /import\('\.\.\/styles\/paperPop\.css'\)/ : /import '(\.\.\/)+styles\/paperPop\.css';/);
     }
     const page = readFileSync(join(OUT_DIR, '..', '..', 'components', 'FeedbackWidget.jsx'), 'utf8');
     expect(page).not.toMatch(/data-paper-pop=/);
