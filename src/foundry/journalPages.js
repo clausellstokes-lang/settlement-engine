@@ -71,11 +71,12 @@ import {
  * fontkit workaround. Every helper-derived string funnels through here, so the
  * journal markdown never carries the F24 corruption class (invisible characters
  * that break Foundry text search and contaminate copy-paste). It also takes out a narration's link marks, prints the
- * smallest size as the site spells it, and turns the typewriter's marks into a book's (rows 1456, 1463, 1462).
+ * smallest size as the site spells it, and turns the typewriter's marks into a book's (rows 1456, 1463, 1462); and the settlement's own
+ * words take the pages' last step, the one spelling (rows 472, 480).
  */
 export function esc(v) {
   if (v == null) return '';
-  return escapeMarkdown(curlyMarks(thorpePrinted(withoutMarks(stripZwnj(String(v))))));
+  return escapeMarkdown(curlyMarks(thorpePrinted(townPrinted(withoutMarks(stripZwnj(String(v)))))));
 }
 
 /** The marks that make a name a link on the settlement's page, taken out: the name alone is left (row 1456). */
@@ -606,7 +607,7 @@ function aiAppendixPage(vm) {
  * @returns {Array<{ name: string, markdown: string }>}
  */
 export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked = false, settlement = vm.raw } = {}) {
-  const spec = PDF_VARIANTS[variant] || PDF_VARIANTS.canon_dossier;
+  const spec = PDF_VARIANTS[variant] || PDF_VARIANTS.canon_dossier; keepAsTyped(settlement); // what the maker typed is printed as typed, as in the print
   const ctx = { phase: vm.phase, narrated: vm.narrativeMode, eventCount: vm.eventLog?.length ?? 0 };
   const inc = (key) => shouldInclude(spec.chapters[key], ctx);
 
@@ -869,3 +870,4 @@ import { thorpePrinted } from '../domain/display/thorpePrinted.js'; // row 1463
 import { tokenizeProse } from '../lib/entityRefTokenizer.js'; // row 1456
 import { criminalHouseNameShown } from '../domain/display/criminalHouseNameShown.js'; // row 1452
 import { arrivalPassage, narratedPassage } from './heldPassages.js'; // rows 1458, 1488
+import { keepAsTyped, townPrinted } from '../domain/display/townPrinted.js'; // rows 472, 480: the pages' last step

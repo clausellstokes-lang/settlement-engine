@@ -13,7 +13,10 @@ vi.mock('../../src/lib/researchCapture.js', async (o) => ({ ...(await o()), capt
 /** @type {{ el: any }} */ const CAUGHT = { el: null };
 vi.mock('@react-pdf/renderer', async (o) => ({ ...(await o()), pdf: (/** @type {any} */ el) => { CAUGHT.el = el; return { toBlob: async () => new Blob(['%PDF']) }; } }));
 
+import { townPrinted } from '../../src/domain/display/townPrinted.js';
 import { generateSettlementPDF } from '../../src/utils/generateSettlementPDF.js';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { buildFoundryModuleFiles } from '../../src/foundry/moduleBuilder.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -71,4 +74,15 @@ describe('the printed settlement', () => {
     const all = await printed(s);
     for (const words of ["Rook's Harbor", 'My color of honor, a harbor I organised myself']) expect(all.some((line) => line.includes(words)), words).toBe(true);
   }, 60_000);
+
+  it('the Foundry module takes the same last step, and keeps what the maker typed', () => {
+    /** @param {any} s @returns {string[]} */
+    const journal = (s) => buildFoundryModuleFiles({ settlement: s, vm: buildViewModel({ settlement: s, phase: 'canon' }) }).pages.flatMap((p) => p.markdown.split('\n'));
+    /** @type {string[]} */ const left = [];
+    for (const [i, [size, crisis]] of PLACES.entries()) left.push(...journal(forge(size, `one-spelling-${i}`, crisis)).filter((line) => townPrinted(line) !== line));
+    expect(left).toEqual([]);
+    const s = forge('town', 'one-spelling-typed');
+    s.institutions.push({ name: 'Color Harbor', category: 'Economy', source: 'custom', isCustom: true });
+    expect(journal(s).some((line) => line.includes('Color Harbor'))).toBe(true);
+  }, 120_000);
 });
