@@ -260,7 +260,7 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
     throw new Error(`Not enough save slots: this campaign needs ${members.length} settlement slot(s).`);
   }
 
-  const { normalizeSettlement } = await import('../domain/normalizeSettlement.js');
+  const { openSettlement } = await import('../domain/openSettlement.js');
   assertGalleryImportSession(get, session);
   const saveIdBySourceId = Object.create(null);
   const importedEntries = [];
@@ -287,7 +287,7 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
         // leaving it out here would have made "a gallery clone carries no foreign
         // scope record" true on one gallery path of two — the exact
         // one-path-only shape store-4 was, in the module whose header says so.
-        settlement: scrubGalleryImportOwnerMark(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ // point 124c (C): the owner's mark dropped
+        settlement: scrubGalleryImportOwnerMark(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(openSettlement({ // point 124c (C): the owner's mark dropped
           ...sourceSettlement,
           neighbourNetwork: [],
           neighborRelationship: null,

@@ -27,6 +27,7 @@
  */
 
 import { CIVIC_OFFICE_BY_SIZE, OFFICE_TITLES } from './officeTitles.js';
+import { GOVERNMENT_BOXES } from './governmentGrid.js';
 
 /** @typedef {string | Readonly<{ male: string, female: string }>} OfficeCell */
 /** @typedef {Readonly<Partial<Record<string, OfficeCell>>>} OfficeLadder tier → cell; an absent tier falls back */
@@ -234,13 +235,30 @@ export const todayOfficeTitle = (government, tier) =>
   own(OFFICE_TITLES, currentGovernmentName(government)) || own(CIVIC_OFFICE_BY_SIZE, tier) || 'Mayor'; // CULTURE-TRUE 127 (U6b): an old name reads as the new
 
 /**
- * THE TITLE, NEVER BLANK (the chair's CT1): the culture's word, else the base ladder's, else today's title for the
- * government at that size.
- * @param {{ family: string, tier: string, culture?: string | null, government?: string | null, sovereign?: boolean,
- *   sex?: string | null }} args @returns {string}
+ * THE TITLE OF A SEAT THE GRID NAMES (the governments, TWO 10): the grid's own title for its box, in the ruler's form; under
+ * a council or an assembly the title of its first member. A king or a queen stands in a city and in a metropolis alike:
+ * no box makes an emperor. Null where the seat holds no box (a name the grid does not know): the culture's word then stands.
+ * A title says nothing of what its holder can do, and is worked out from the seat alone.
+ * @param {{ box?: string|null, name?: string|null, title?: string|null, sex?: string|null }|null|undefined} seat
+ *   `powerStructure.seat`, or any government on it (the crisis's, the standing one, the reader's)
+ * @param {string|null} [sex] the ruler's, where the seat states none @returns {string|null}
  */
-export function officeTitleIn({ family, tier, culture = null, government = null, sovereign = false, sex = null }) {
-  return officeTitleOf({ family, tier, culture, sovereign, sex }) ?? todayOfficeTitle(government, tier);
+export function officeTitleOfSeat(seat, sex = null) {
+  if (typeof seat?.title === 'string' && seat.title) return seat.title;
+  if (!seat?.box) return null;
+  const boxes = GOVERNMENT_BOXES.filter((b) => b.key === seat.box);
+  const box = boxes.find((b) => b.name === seat.name || b.femaleName === seat.name) ?? boxes[0];
+  return box ? ((seat.sex ?? sex) === 'female' && box.femaleRuler) || box.ruler : null;
+}
+
+/**
+ * THE TITLE, NEVER BLANK (the chair's CT1): where the record holds a seat, the grid's; else the culture's word, else the
+ * base ladder's, else today's title for the government at that size.
+ * @param {{ family: string, tier: string, culture?: string | null, government?: string | null, sovereign?: boolean,
+ *   sex?: string | null, seat?: Parameters<typeof officeTitleOfSeat>[0] }} args @returns {string}
+ */
+export function officeTitleIn({ family, tier, culture = null, government = null, sovereign = false, sex = null, seat = null }) {
+  return officeTitleOfSeat(seat, sex) ?? officeTitleOf({ family, tier, culture, sovereign, sex }) ?? todayOfficeTitle(government, tier);
 }
 
 /** The criminals' group card's heading (the owner's word; the same in every culture until the owner rules). */

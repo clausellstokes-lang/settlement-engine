@@ -42,6 +42,9 @@ import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { relationshipEngagementCards } from '../../domain/display/stateProse/relationshipsDeskRead.js';
 import { buildDossierEntityIndex, entityIdFor, slugifyEntity } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
+import { printedGovernmentName } from '../../data/governmentGrid.js';
+import { governmentHeadOf } from '../../domain/display/governmentHead.js';
+import { blocLeansOn, blocsUnderTheirPowers } from '../../domain/seat/blocRows.js';
 import { cardHouseOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js';
 import { seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { cardStandingLine, cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
@@ -248,6 +251,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       power: {
         governanceType: s?.powerStructure?.governmentType || s?.governmentType || null,
         governingName: governing?.faction || governing?.name || null,
+        head: governmentHeadOf(s, { audience: 'owner' }), // the governments, ONE 9: null where the record holds no seat
       },
       economy: {
         complexity: complexityLabelShown(ec) || null,
@@ -297,6 +301,7 @@ function identitySlice(s, canonical = s) {
     age:            s?.history?.age || null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,
     governmentType: s?.powerStructure?.governmentType || s?.governmentType || null,
+    government: governmentHeadOf(s, { audience: 'owner' })?.government || null,
     founding:       s?.history?.founding || null,
     ...ownerGenerationContracts(canonical, s),
     quarters:       (s?.spatialLayout?.quarters || []).map(q => ({
@@ -476,7 +481,10 @@ function dailySlice(active, aiDailyLife) {
 function powerSlice(active) {
   const s = active || {};
   const factionList = s?.powerStructure?.factions || [];
-  const factions = factionList.map(f => ({
+  const head = governmentHeadOf(s, { audience: 'owner' }); // the governments, ONE 9: Government, The seat, Ruler, and the line why
+  const strongest = factionList.slice().sort((a, b) => (b?.power || 0) - (a?.power || 0));
+  const factions = (head ? blocsUnderTheirPowers(strongest, s?.powerStructure?.seat?.kind) : strongest).map(f => ({
+    of:          blocLeansOn(f), // ONE 13: a bloc stands under the power it leans on
     // Phase-D anchor identity — the canonical faction id (snake) the index keys
     // factions by and an NPC's `factionLink` resolves to. The faction card uses
     // it to set its own anchor target; mentions elsewhere link to it.
@@ -497,7 +505,7 @@ function powerSlice(active) {
       delta: typeof m === 'object' ? (m?.delta ?? m?.value ?? null) : null,
     })),
     subFactions: f?.subFactions || f?.matchedGroups || [],
-  })).sort((a, b) => (b.power || 0) - (a.power || 0));
+  }));
 
   // Stacked bar segments — total for normalisation
   const totalPower = factions.reduce((a, f) => a + (f.power || 0), 0);
@@ -547,6 +555,7 @@ function powerSlice(active) {
     governanceFractured: !!s?.powerStructure?.publicLegitimacy?.governanceFractured,
     criminalCapture: s?.powerStructure?.criminalCaptureState || null,
     governmentType:  s?.powerStructure?.governmentType || s?.governmentType || null,
+    head,
     // Rule & Succession lineage — the conquest/coup provenance the engine records
     // on `previousGovernments` (warDeployment mints a `conquest`-cause transfer
     // when a siege falls). Self-gating: an empty array renders nothing, so a
@@ -554,7 +563,7 @@ function powerSlice(active) {
     lineage: (Array.isArray(s?.powerStructure?.previousGovernments)
       ? s.powerStructure.previousGovernments
       : []).map(g => ({
-        government: g?.government || g?.governingName || g?.name || null,
+        government: printedGovernmentName(g?.government || g?.governingName || g?.name || null),
         cause: g?.cause || null,
         tick: Number.isFinite(g?.tick) ? g.tick : null,
         by: g?.by || g?.successor || null,

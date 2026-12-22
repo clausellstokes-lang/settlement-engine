@@ -126,7 +126,7 @@ export const OTHER_CARD_PREFIX = 'npc_power_';
 
 export function otherMintRowFor(power) {
   const name = String(power || '').trim();
-  const found = OTHER_MINT_ROWS[name];
+  const found = OTHER_MINT_ROWS[bornNameOf(name)]; // the governments, ONE 13: a bloc's new name mints as its old one
   if (found) return { ...found, fallback: false };
   return { title: headOf(name || 'the power'), ...OTHER_FALLBACK, fallback: true };
 }

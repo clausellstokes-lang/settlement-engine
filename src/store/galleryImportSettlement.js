@@ -17,7 +17,7 @@
  */
 
 import { fetchDossierForImport } from '../lib/gallery.js';
-import { normalizeSettlement } from '../domain/normalizeSettlement.js';
+import { openSettlement } from '../domain/openSettlement.js';
 import { saves as savesService } from '../lib/saves.js';
 import { activeSaveCount } from '../lib/saveAccess.js';
 import { track, EVENTS } from '../lib/analytics.js';
@@ -68,7 +68,7 @@ export async function importGallerySettlementImpl(get, set, slug) {
     // claiming a scope record the public projection already dropped (DEF-1).
     // This boundary has no archive-backed identity map, so a drop is the honest
     // act; the account-file path, which does have one, remaps instead.
-    settlement: scrubGalleryImportOwnerMark(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(normalizeSettlement({ // point 124c (C): the owner's mark dropped
+    settlement: scrubGalleryImportOwnerMark(scrubImportedEditState(scrubGalleryImportLivingContent(scrubImportedTreasury(openSettlement({ // point 124c (C): the owner's mark dropped
       ...src,
       neighbourNetwork: [],
       neighborRelationship: null,

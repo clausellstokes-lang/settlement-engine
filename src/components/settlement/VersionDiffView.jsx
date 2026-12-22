@@ -42,6 +42,7 @@ import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
 import { Surface } from '../organic/Manuscript.jsx';
 import { SectionHead, GroupLabel, Schedule, Verb } from '../organic/Devices.jsx';
+import { foldSeat } from '../../domain/openSettlement.js';
 
 /**
  * Identity and scale fields. These are not prose and not user-editable, but
@@ -121,8 +122,11 @@ export default function VersionDiffView({ earlier, later, onClose }) {
   // Hoisted so the memo dependencies name exactly the values the bodies read
   // (the React compiler refuses to preserve a memo whose declared deps are more
   // specific than the ones it infers from `earlier?.snapshot` inline).
-  const earlierPayload = earlier?.snapshot;
-  const laterPayload = later?.snapshot;
+  // both sides folded, or a version from before the government left the list of powers would show a change that nobody made
+  const earlierSnapshot = earlier?.snapshot;
+  const laterSnapshot = later?.snapshot;
+  const earlierPayload = useMemo(() => foldSeat(earlierSnapshot), [earlierSnapshot]);
+  const laterPayload = useMemo(() => foldSeat(laterSnapshot), [laterSnapshot]);
 
   const rows = useMemo(
     () => diffSnapshotFields(earlierPayload, laterPayload),

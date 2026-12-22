@@ -48,7 +48,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
         eyebrow="09"
         title="Power structure"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={p.governmentType ? cap(p.governmentType) : undefined}
+        sub={p.head?.government || (p.governmentType ? cap(p.governmentType) : undefined)}
       />
 
       <ChapterHeadline tone={powerTone(p)}>
@@ -77,7 +77,8 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
             {cap(stabilityPrinted(p.stability)) || '–'}
           </Text>
         </View>
-        {governing && (
+        {p.head && <GovernmentHead head={p.head} modifier={governingModifier} />}
+        {!p.head && governing && (
           <View style={{ flex: 2, padding: 6, backgroundColor: swatch['#FAF3E8'], border: `0.4pt solid ${palette.border}`, borderRadius: 2 }}>
             <Text style={{ ...type.label, fontSize: pt['7'], color: palette.muted }}>GOVERNING</Text>
             <Text style={{ ...type.body_em, fontSize: pt['11'], color: palette.ink, marginTop: 1 }}>
@@ -109,6 +110,11 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
           </View>
         )}
       </View>
+
+      {/* How this government rules, and the line that says why (the governments, ONE 9): the words under the page's head. */}
+      {[p.head?.how, p.head?.why].filter(Boolean).map((line) => (
+        <Text key={line} style={{ ...type.body, fontSize: pt['9.5'], color: palette.ink, marginBottom: space.sm }}>{line}</Text>
+      ))}
 
       {/* ── Governance, in one paragraph (OWNER-WORDS-DOSSIER item 3, 2026-11-09) ──────────
           The screen's governance paragraph (domain/display/governanceAccount.js), printed where the
@@ -154,7 +160,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
         POWERS
       </Text>
       {p.factions.map((f, i) => (
-        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} settlement={settlement} />
+        <FactionCard key={`f-${i}`} faction={f} index={i} entityIndex={index} voices={voices} settlement={settlement} seated={!!p.head} />
       ))}
 
       {/* Current tensions and active conflicts print in the History and Relationships
@@ -167,6 +173,24 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
       {/* ── Who really runs this town (the DM view, car 3; self-gating on vm.dm) ── */}
       <WhoRunsThisTown dm={vm?.dm} settlement={settlement} />
     </PageChrome>
+  );
+}
+
+/** The head of the Power page (the governments, ONE 9): the government, the power in the seat and the ruler, a line each. */
+function GovernmentHead({ head, modifier }) {
+  const rows = [['GOVERNMENT', head.government], ['THE SEAT', head.seat], ['RULER', head.ruler]].filter(([, value]) => value);
+  return (
+    <View style={{ flex: 2, padding: 6, backgroundColor: swatch['#FAF3E8'], border: `0.4pt solid ${palette.border}`, borderRadius: 2 }}>
+      {rows.map(([name, value]) => (
+        <View key={name} style={{ marginBottom: 2 }}>
+          <Text style={{ ...type.label, fontSize: pt['7'], color: palette.muted }}>{name}</Text>
+          <Text style={{ ...type.body_em, fontSize: pt['11'], color: palette.ink, marginTop: 1 }}>{value}</Text>
+        </View>
+      ))}
+      {modifier && (
+        <Text style={{ ...type.caption, color: palette.second, fontSize: pt['7.5'], fontStyle: 'italic' }}>{modifier}</Text>
+      )}
+    </View>
   );
 }
 
@@ -214,7 +238,7 @@ function RuleAndSuccession({ lineage, occupied }) {
   );
 }
 
-function FactionCard({ faction, index, entityIndex, voices = null, settlement = null }) {
+function FactionCard({ faction, index, entityIndex, voices = null, settlement = null, seated = false }) {
   const f = faction;
   const accent = factionColors[f.category] || (f.isGoverning ? palette.gold : palette.muted);
   // Phase-D: this card is the anchor TARGET for any faction id reference.
@@ -236,7 +260,7 @@ function FactionCard({ faction, index, entityIndex, voices = null, settlement = 
         <Text style={{ ...type.body_em, fontSize: pt['10.5'], color: palette.ink, flex: 1 }}>{f.name}</Text>
         <View style={{ flexDirection: 'row', gap: 4 }}>
           {f.category && <Tag tone="muted">{cap(f.category)}</Tag>}
-          {f.isGoverning && <Tag tone="gold">Governing</Tag>}
+          {f.isGoverning && <Tag tone="gold">{seated ? 'The seat' : 'Governing'}</Tag>}
           <Pill tone="gold">Power {f.power}</Pill>
         </View>
       </View>

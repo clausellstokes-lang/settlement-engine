@@ -25,6 +25,7 @@ import { seatsByHolder } from './seat/seatLaw.js';
 import { holderOf } from './seat/holderOfSeat.js';
 import { contestKindOf } from './seat/seatTable.js';
 import { SEAT_CONTEST_LIT, SEAT_CIRCUMSTANCE_TUNING, circumstanceFactorOf, seatCircumstancesOf } from './seat/seatCircumstances.js';
+import { weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 /** @typedef {import('./rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 
@@ -92,6 +93,7 @@ function byWeightDescThenName(a, b) { // the identifier is pinned by statBandsOv
  *                         amplifiedWeight:number, gated:boolean } }}
  */
 export function coupContenders(settlement) {
+  settlement = weighedRecord(settlement);
   const ps = settlement?.powerStructure || {};
   const factions = Array.isArray(ps.factions) ? ps.factions : [];
   const governing = governingFactionOf(settlement);

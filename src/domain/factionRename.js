@@ -103,7 +103,7 @@ import { factionDisplayNameOf } from './factionRefs.js'; // SERVER-VEIL 18: an e
 // 124e-12 (2): THE ONE MATCHER of a power's name in text, shared with the rename's door (`powerNameHeld.js`)
 import { substitutePowerName, powerNameHits, WORD_STARTS, WORD_ENDS, escapeForRegex } from './powerNameMatch.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
-import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js';
+import { kindFromName, GUILD_NAMED, THIEVES_GUILD_NAMED } from './facts/powerKind.js'; import { bornNameOf } from '../data/basePowerNames.js';
 import { boughtHallOldNameOfCriminalRow } from '../data/boughtHallNames.js';
 import { ruledByBodyOfLabel } from './facts/rulingBody.js';
 import { categoryArchetypeOf, factionArchetype } from './factionArchetypes.js';
@@ -1073,7 +1073,7 @@ function kindOfRecordBefore(record, label, oldName, governing) {
     form: formVerdicts(oldName, typeof label === 'string' && label.trim() !== '' ? label : oldName),
     sovereign: SOVEREIGN_WORDS.test(oldName), // R2 (20:17 UTC): the sovereign's words in the old name, per power
     // K3-2 (5)(6): the guild verdicts, by the ONE writer (READER 124b's stopper (1), the chair's ruling of 04:50 UTC on 2026-11-30)
-    dmGuild: GUILD_NAMED.test(oldName) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))),
+    dmGuild: GUILD_NAMED.test(bornNameOf(oldName)) || ((/** @type {string | null} */ (hallOld) => hallOld !== null && GUILD_NAMED.test(hallOld))(boughtHallOldNameOfCriminalRow(record))),
     dmThievesGuild: THIEVES_GUILD_NAMED.test(oldName),
   });
 }

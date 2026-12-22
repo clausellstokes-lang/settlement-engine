@@ -50,7 +50,7 @@ import {
   livingContentRosterFor,
 } from '../domain/content/livingContentSeam.js';
 import { createGenerationContext } from './generationContext.js';
-import { withRecordSeatLaw } from '../domain/seat/seatLaw.js'; // UK-LEGACY: a regen pass hands down the RECORD's seat law, never the handed one
+import { eventsTheSeatNames } from '../domain/seat/pastReasons.js'; import { withRecordSeatLaw } from '../domain/seat/seatLaw.js'; // UK-LEGACY: a regen pass hands down the RECORD's seat law, never the handed one
 import { withRecordTroubleLaw } from '../domain/trouble/troubleLaw.js'; // K4-JOIN: the history regen hands down the RECORD's trouble law
 
 // Side-effect: registers all pipeline steps
@@ -726,7 +726,7 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
     const fresh = generateHistory(
       settlement.tier, { ...config, _seed: settlement._seed ?? seed }, settlement.institutions || [],
       settlement.economicViability, settlement.economicState, settlement.powerStructure,
-      generationContext,
+      generationContext, { kept: eventsTheSeatNames(settlement) }, // the governments, TWO 4: an event the government's reason names stands
     );
     // Same-reference dormancy: a settlement whose world never advanced keeps the
     // exact array generateHistory returned, so its reroll is unchanged.
