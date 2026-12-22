@@ -107,10 +107,10 @@ export function ensureLaws() { lawsLoaded ??= loadGenerationLawPayloads(); retur
 
 export const sha = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex').slice(0, 16);
 
-/** Birth settlement i. */
-export function birth(i) {
+/** Birth settlement i; `laws` hands an older law's marker over the ones a birth mints today. @param {number} i @param {Record<string, unknown>} [laws] */
+export function birth(i, laws = {}) {
   const cell = cellFor(i);
-  const config = birthConfig(cell.input);
+  const config = { ...birthConfig(cell.input), ...laws };
   const settlement = generateSettlementPipeline(config, null, { seed: cell.seed });
   return { ...cell, config, settlement };
 }
