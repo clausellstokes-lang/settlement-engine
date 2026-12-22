@@ -584,9 +584,20 @@ export async function handleAdminActions(
     // soft-fail (the DB flag + RLS/trigger gate already closed the write boundary).
     const setGoTrueBan = async (target: string, banned: boolean): Promise<boolean> => {
       try {
+        // An account can carry several locks and the sign-in has one, so a lift opens the
+        // sign-in only when the database answers that no lock on the account is left (057).
+        let closed = banned;
+        if (!closed) {
+          const { data: active, error: activeErr } = await adminClient.rpc("account_is_active", { p_uid: target });
+          if (activeErr) {
+            console.warn("[admin-actions] lock read failed; the sign-in is left as it is:", activeErr.message);
+            return false;
+          }
+          closed = active !== true;
+        }
         const { error: banErr } = await adminClient.auth.admin.updateUserById(
           target,
-          { ban_duration: banned ? "876000h" : "none" },
+          { ban_duration: closed ? "876000h" : "none" },
         );
         if (banErr) {
           console.warn("[admin-actions] GoTrue ban toggle failed:", banErr.message);

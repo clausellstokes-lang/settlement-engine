@@ -1294,6 +1294,91 @@ scopedEnv.test('broadcast list and cancellation remain highest-role RPC routes w
   assertEquals(support.calls.length, 0);
 });
 
+// THE SIGN-IN AND THE LOCKS ON AN ACCOUNT (053, 054, 057). An account can carry three locks: a
+// ban, a disable and a closing by deletion. The sign-in service keeps one, so it is opened when the
+// last of the three is gone.
+
+type Locks = { banned: boolean; disabled: boolean; closed: boolean };
+
+/** Admin stub holding one account's locks. The staff's two verbs move them as the database does,
+ *  account_is_active answers from them, and each word sent to the sign-in service is kept in order. */
+function makeLocksAdminClient(held: Partial<Locks> = {}, read: 'answered' | 'failed' | 'empty' = 'answered') {
+  const locks: Locks = { banned: false, disabled: false, closed: false, ...held };
+  const signIn: string[] = [];
+  const rpc: string[] = [];
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    from: () => ({
+      select: () => ({ eq: () => ({ single: () => Promise.resolve({ data: { role: 'admin', email: 'caller@x.com' }, error: null }) }) }),
+    }),
+    auth: {
+      admin: {
+        updateUserById: (_id: string, patch: { ban_duration: string }) => {
+          signIn.push(patch.ban_duration === 'none' ? 'open' : 'closed');
+          return Promise.resolve({ error: null });
+        },
+      },
+    },
+    rpc: (fn: string, args: Record<string, unknown>) => {
+      rpc.push(fn);
+      if (fn === 'set_account_disabled') locks.disabled = args.p_disabled === true;
+      if (fn === 'set_account_banned_with_message') locks.banned = args.p_banned === true;
+      if (fn === 'account_is_active') {
+        return Promise.resolve({
+          data: read === 'answered' ? !locks.banned && !locks.disabled && !locks.closed : null,
+          error: read === 'failed' ? { message: 'the read failed' } : null,
+        });
+      }
+      return Promise.resolve({ data: {}, error: null });
+    },
+  };
+  return { locks, signIn, rpc, adminClient: () => client };
+}
+
+/** One press of a lock's verb on the held account: `lift` takes the lock off, else it is laid. */
+const pressLock = (stub: ReturnType<typeof makeLocksAdminClient>, action: string, lift: boolean) =>
+  handleAdminActions(
+    req({ action, userId: 'target1', enabled: lift, ...confirmFor('target1') }, twoKeyHeaders()),
+    { userClient: makeUserClient({ id: 'admin1', email: 'admin@x.com' }), adminClient: stub.adminClient },
+  );
+
+for (const [first, last] of [
+  ['set_account_disabled', 'set_account_banned'],
+  ['set_account_banned', 'set_account_disabled'],
+]) {
+  scopedEnv.test(`a sign-in opens when no lock on the account is left: ${first} lifted, then ${last}`, async () => {
+    const stub = makeLocksAdminClient();
+    for (const action of ['set_account_banned', 'set_account_disabled']) assertEquals((await pressLock(stub, action, false)).status, 200);
+    assertEquals(stub.signIn, ['closed', 'closed']);
+    assertEquals((await pressLock(stub, first, true)).status, 200);
+    assertEquals(stub.signIn.at(-1), 'closed');
+    assertEquals((await pressLock(stub, last, true)).status, 200);
+    assertEquals(stub.signIn.at(-1), 'open');
+  });
+}
+
+scopedEnv.test('an account closed by deletion keeps its sign-in closed whichever lock is lifted', async () => {
+  for (const action of ['set_account_disabled', 'set_account_banned']) {
+    const stub = makeLocksAdminClient({ closed: true });
+    assertEquals((await pressLock(stub, action, true)).status, 200);
+    assertEquals(stub.signIn, ['closed']);
+  }
+});
+
+scopedEnv.test('a lift that cannot read the locks leaves the sign-in as it is, and says so', async () => {
+  const stub = makeLocksAdminClient({ banned: true, disabled: true }, 'failed');
+  const res = await pressLock(stub, 'set_account_disabled', true);
+  assertEquals(res.status, 200);
+  assertEquals((await res.json()).sessionRevoked, false);
+  assertEquals(stub.signIn, []);
+});
+
+scopedEnv.test('only a plain yes opens a sign-in: an empty answer about the locks keeps it closed', async () => {
+  const stub = makeLocksAdminClient({ disabled: true }, 'empty');
+  assertEquals((await pressLock(stub, 'set_account_disabled', true)).status, 200);
+  assertEquals(stub.signIn, ['closed']);
+});
+
 // ── T9 (2026-10-30): get_stats fails loudly and counts by count query (S1);
 // list_users matches an exact user id (S2). Each test is named for the defect
 // it pins. The stubs below model only the query chains those two arms build.
