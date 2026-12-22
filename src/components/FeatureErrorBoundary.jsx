@@ -27,8 +27,7 @@ import { Component } from 'react';
 import { reportError } from '../lib/errorReporter.js';
 import { STALE_DEPLOY_EVENT, isChunkLoadError, isStaleDeployNoticeShown } from '../lib/staleDeploy.js';
 import Button from './primitives/Button.jsx';
-import HouseDevice from './brand/HouseDevice.jsx';
-import { FS, SP, sans, swatch } from './theme.js';
+import { FS, SP, sans } from './theme.js';
 
 /** Shallow per-element comparison of two resetKeys arrays. */
 function keysChanged(a, b) {
@@ -105,22 +104,11 @@ export default class FeatureErrorBoundary extends Component {
       return (
         <div
           role="alert"
-          style={{
-            margin: SP.md,
-            padding: SP.lg,
-            border: `1px solid ${swatch.danger}`,
-            background: swatch['#FAF8F4'],
-            color: swatch.danger,
-            fontSize: FS.sm,
-            fontFamily: sans,
-          }}
+          // A LINE ON THE PAGE'S OWN PAPER (the second pass, row 1043): no box, ground or seal; the page round it still stands.
+          style={{ margin: SP.md, color: 'var(--oc-ink-body)', fontSize: FS['14'], lineHeight: 1.5, fontFamily: sans }}
         >
-          {/* The clerk's-slip stamp — the house mark holds the fiction even when a
-              view fails (owner placement addendum #3). Decorative beside the title
-              that follows it, so it takes alt=''. */}
-          <HouseDevice size={22} alt="" style={{ display: 'block', marginBottom: SP.xs, opacity: 0.7 }} />
-          <div style={{ fontWeight: 700, marginBottom: SP.sm }}>{title}</div>
-          <Button variant="danger" size="sm" onClick={this.handleRetry} style={{ minHeight: 44 }}>
+          <div style={{ marginBottom: SP.sm }}>{title}</div>
+          <Button variant="secondary" size="sm" onClick={this.handleRetry} style={{ minHeight: 44 }}>
             Try again
           </Button>
         </div>
