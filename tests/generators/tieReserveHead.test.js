@@ -53,16 +53,16 @@ const trustOf = (archetype, i) => {
 /**
  * A town of one archetype: its first `head` ties each between two fresh cards (`h<k>` and `g<k>`), then the planted
  * overflow ties in order (each with the description and tension the draw wrote). @param {any} archetype
- * @param {Array<[string, string]>} overflow
+ * @param {Array<[string, string]>} overflow @param {string} [tag] joined to the head's cards' names, so that the cycle starts elsewhere
  * @returns {{ head: Array<{ from: string, to: string, v: number, d: string, t: string }>, after: Array<{ from: string, to: string, v: number, d: string, t: string }> }}
  */
-const townOf = (archetype, overflow) => {
+const townOf = (archetype, overflow, tag = '') => {
   const draw = createTieProseDraw(undefined, ADMIT_ALL);
   const deal = (/** @type {string} */ a, /** @type {string} */ b) => {
     const tie = draw(archetype, card(a), card(b));
     return { from: a, to: b, v: tie.proseVariant, d: tie.description, t: tie.tension };
   };
-  const head = Array.from({ length: archetype.tension.head }, (_, k) => deal(`h${k}`, `g${k}`));
+  const head = Array.from({ length: archetype.tension.head }, (_, k) => deal(`h${k}${tag}`, `g${k}${tag}`));
   return { head, after: overflow.map(([a, b]) => deal(a, b)) };
 };
 
@@ -70,7 +70,7 @@ const townOf = (archetype, overflow) => {
 const cycleFrom = (named, v) => named.map((_, k) => named[(named.indexOf(v) + k) % named.length]);
 
 /** The reserve's length in each archetype that carries one (the chair's 13 approved pairs; counts, never lines). */
-const RESERVE = Object.freeze({ mutual_leverage: 5, old_debt: 2, peer_rivalry: 2, wary_alliance: 2, mentor_legacy: 2 });
+const RESERVE = Object.freeze({ mutual_leverage: 4, old_debt: 1, peer_rivalry: 2, wary_alliance: 1, mentor_legacy: 1 }); // TIES 3 (2026-12-21, the chair's ruling (a) on the pools): four heads grew from 8 to 9 by their first reserve line
 /** @param {string} key @returns {any} */
 const archetypeOf = (key) => STRESS_ECONOMIC_EFFECTS[/** @type {keyof typeof STRESS_ECONOMIC_EFFECTS} */ (key)];
 /** The cycle's offset in a `townOf` town: the fnv of its first tie's directed pair and the archetype's key. @param {string} key */
@@ -154,27 +154,27 @@ describe('GR3 for ties: the head frozen, a repeat reaches past it (GOALS-1)', ()
   });
 
   it('(c) a candidate whose trust differs from today\'s index is passed over', () => {
-    // an archetype whose two-name head lines mix a declared trust and none
-    const found = Object.entries(STRESS_ECONOMIC_EFFECTS).find(([, a]) => namedOf(a).length === a.tension.head
-      && new Set(Array.from({ length: a.tension.head }, (_, i) => trustOf(a, i))).size > 1);
+    // an archetype whose two-name head lines mix a declared trust and none, each held by two lines or more (a line alone in its
+    // trust, as mutual_leverage's first, has nothing to move to)
+    const found = Object.entries(STRESS_ECONOMIC_EFFECTS).find(([, a]) => {
+      const trusts = Array.from({ length: a.tension.head }, (_, i) => trustOf(a, i));
+      return namedOf(a).length === a.tension.head && new Set(trusts).size > 1 && trusts.every((one) => trusts.filter((other) => other === one).length > 1);
+    });
     expect(found, 'an archetype mixing trust lines exists').toBeDefined();
     const [key, archetype] = /** @type {[string, any]} */ (found);
     const named = namedOf(archetype);
-    // fresh overflow ties spend the reserve first (rung (i): none where the pool has no reserve), then walk the overflow
-    // cycle; stop at the first whose next index in the cycle declares another trust
+    // fresh overflow ties spend the reserve first (rung (i): none where the pool has no reserve); then the first town whose
+    // cycle starts where the next index declares another trust, and a later one, printed once, today's
     /** @type {Array<[string, string]>} */
     const lead = overflowDealt(key).dealt.map((_, j) => /** @type {[string, string]} */ ([`o${j}-a`, `o${j}-b`]));
-    let probe = townOf(archetype, [...lead, ['fresh-0', 'fresh-1']]);
-    let today = probe.after[lead.length].v;
-    for (let n = 0; n < named.length && trustOf(archetype, cycleFrom(named, today)[1]) === trustOf(archetype, today); n++) {
-      lead.push([`lead-${n}`, `lead-${n}-b`]);
-      probe = townOf(archetype, [...lead, ['fresh-0', 'fresh-1']]);
-      today = probe.after[lead.length].v;
-    }
+    const todayOf = (/** @type {string} */ tag) => townOf(archetype, [...lead, ['fresh-0', 'fresh-1']], tag).after[lead.length].v;
+    const tag = /** @type {string} */ (Array.from({ length: 40 }, (_, n) => `-${n}`).find((x) => trustOf(archetype, cycleFrom(named, todayOf(x))[1]) !== trustOf(archetype, todayOf(x))));
+    const probe = townOf(archetype, [...lead, ['fresh-0', 'fresh-1']], tag);
+    const today = probe.after[lead.length].v;
     const order = cycleFrom(named, today);
     expect(trustOf(archetype, order[1]), `${key}: the next index declares another trust than ${today}`).not.toBe(trustOf(archetype, today));
     const earlier = /** @type {{ from: string }} */ (probe.head.find((t) => t.v === today));
-    const { head, after } = townOf(archetype, [...lead, [earlier.from, 'fresh-c']]);
+    const { head, after } = townOf(archetype, [...lead, [earlier.from, 'fresh-c']], tag);
     const planted = after[lead.length];
     const printedOnce = (/** @type {number} */ v) => [...head, ...after.slice(0, lead.length)].filter((t) => t.v === v).length === 1;
     const want = order.slice(1).find((v) => printedOnce(v) && trustOf(archetype, v) === trustOf(archetype, today));
@@ -244,8 +244,10 @@ describe('GR3 for ties: the reserve arms, with the chair\'s approved pairs (GOAL
       }
       // the reserve spent: a repeat planted on the card that printed today's index takes rung (ii)
       const named = namedOf(a);
-      const today = named[(baseOf(key) + dealt.length) % named.length];
-      const fresh = dealt.map((_, j) => /** @type {[string, string]} */ ([`o${j}-a`, `o${j}-b`]));
+      // (an index that is the only one of its trust has no rung (ii): one more fresh tie passes it, TIES 3)
+      const more = [0, 1].find((n) => { const v = named[(baseOf(key) + dealt.length + n) % named.length]; return named.some((i) => i !== v && trustOf(a, i) === trustOf(a, v)); }) ?? 0;
+      const today = named[(baseOf(key) + dealt.length + more) % named.length];
+      const fresh = Array.from({ length: dealt.length + more }, (_, j) => /** @type {[string, string]} */ ([`o${j}-a`, `o${j}-b`]));
       const by = /** @type {{ from: string }} */ (heads.find((t) => t.v === today));
       const town = townOf(a, [...fresh, [by.from, 'fresh-c']]);
       const planted = town.after[fresh.length];
@@ -275,7 +277,7 @@ describe('GR3 for ties: the reserve arms, with the chair\'s approved pairs (GOAL
         }
       }
     }
-    expect(checked, 'the five archetypes\' heads, both ways').toBe(Object.keys(RESERVE).length * 16);
+    expect(checked, 'the five archetypes\' heads, both ways').toBe(88); // four heads of nine and one of eight (TIES 3), each both ways
   });
 
   it('(d) a reserve index, and its exchanged form, resolves at every reader of proseVariant to the reserve\'s own line', () => {
