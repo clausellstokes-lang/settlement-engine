@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T17:00:02.962Z",
+  "generatedAt": "2026-12-22T17:33:59.117Z",
   "entry": "src/domain/aiOutputSchema.js",
-  "sourceHash": "2cef484443ca9f09",
+  "sourceHash": "3c39520f54208607",
   "inputs": [
     "node_modules/immer/dist/immer.mjs",
     "node_modules/seedrandom/seedrandom.js",
@@ -61,7 +61,6 @@
     "src/domain/display/exportPosture.js",
     "src/domain/display/humanizeEngineTokens.js",
     "src/domain/display/plainLetters.js",
-    "src/domain/display/stateProse/stateProseKernel.js",
     "src/domain/display/warStatus.js",
     "src/domain/display/wholeShares.js",
     "src/domain/entities/npcs.js",
@@ -74,16 +73,12 @@
     "src/domain/factions/clergyLines.js",
     "src/domain/factions/powerBands.js",
     "src/domain/facts/crisisKind.js",
-    "src/domain/facts/drawDeclared.js",
-    "src/domain/facts/factVocabulary.js",
     "src/domain/facts/powerKind.js",
-    "src/domain/facts/presumptionLedger.js",
     "src/domain/facts/rulerKindLabel.js",
     "src/domain/facts/storesMonths.js",
     "src/domain/foodLedger.js",
     "src/domain/governanceLedger.js",
     "src/domain/healingLedger.js",
-    "src/domain/hookThemes.js",
     "src/domain/instantWorld/genesisDiplomacy.js",
     "src/domain/instantWorld/worldPlan.js",
     "src/domain/institutionClassify.js",
@@ -167,7 +162,6 @@
     "src/kernel/detPow.js",
     "src/kernel/math.js",
     "src/kernel/prng.js",
-    "src/kernel/proseHash.js",
     "src/kernel/slugify.js",
     "src/lib/entities.js"
   ]

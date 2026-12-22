@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-22T17:00:03.301Z",
+  "generatedAt": "2026-12-22T17:33:59.536Z",
   "entry": "src/engine/serviceEntry.js",
-  "sourceHash": "43a00030b54ed8f0",
-  "engineVersion": "2b9b2fa6f88dfa11",
-  "builtFromCommit": "45ab18df4ea12d755cb21f7dd5012eab6a31fe5c",
+  "sourceHash": "b457a90c47eb0ba0",
+  "engineVersion": "21886761d9b09b64",
+  "builtFromCommit": "b9cecf83d8dc88533c4c999f2a1aa2486011f923",
   "inputs": [
     "node_modules/seedrandom/seedrandom.js",
     "src/data/arrivalProse.js",

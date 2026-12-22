@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T17:00:02.727Z",
+  "generatedAt": "2026-12-22T17:33:58.863Z",
   "entry": "src/domain/aiGrounding.js",
-  "sourceHash": "cde16abb864a9e9b",
+  "sourceHash": "4ee69d949646477d",
   "inputs": [
     "node_modules/seedrandom/seedrandom.js",
     "src/data/bandLadders.js",
