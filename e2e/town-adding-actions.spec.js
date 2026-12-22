@@ -182,8 +182,8 @@ test('at 1440 by 900 an adding page\'s warning draws no border on any side and n
   expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
   await (await actions(page)).locator('[data-town-add="institution"]').click();
   await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
-  const row = page.locator('[data-town-choice]').filter({ has: page.locator('.tp-warn') }).first();
-  const warn = row.locator('.tp-warn');
+  // RE-AIMED (NO FOLDS, F2): the warning is said once over a group's entries that do not fit, no longer under each
+  const warn = page.locator('.tp-list .tp-warning').first();
   await expect(warn, 'positive control: a warning is drawn').toBeVisible();
   const look = await warn.evaluate((e) => {
     const s = getComputedStyle(e);
