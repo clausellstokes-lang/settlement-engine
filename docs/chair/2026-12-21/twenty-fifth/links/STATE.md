@@ -139,16 +139,20 @@ BASE: `lane/words-base-2026-12-21` at 7d322e6ac9b0323df414b41bdc564c7ddb589a20, 
 - A crisis's name links from a row or a chip to the Crisis tab, where the reader has that tab.
 - A live voice's words and its speaker's name are links (an older ruling, E-38 point 6, drew none there).
 
-## QUESTION
+## RULED (the chair, 02:26 UTC on 2026-12-22; LINKS 2 builds 1)
 
-- Q1, the chair's 00:55 point 1 (one link, one place): the small house page goes, but `tests/security/houseDescEyeClosed.test.jsx` reads
-  that very page in 2 of its 4 cases. Proposed: they read the house's entry on Institutions instead, by the chair's name.
+1. YES, by the chair's name: the two cases of `tests/security/houseDescEyeClosed.test.jsx` that read the small house page read the house's
+   entry on Institutions instead, the same assertions (a closed description's words stand nowhere a reader can come to). Then the page leaves.
+   What the small page prints, read in the code (institutionProfile.js, lines 246 to 280): the house's one line; Backed by and Services
+   offered, which the entry has too; and three the entry's own code was not checked for: "Processes", "Gates production of", and the defence
+   kind with "Contributes to settlement defence."
+2. The live voice's words and its speaker's name STAY links; 64f52a830d stands.
 
 ## RESUME PLAN
 
 1. `git fetch origin lane/links-2026-12-21`, check it out, `npm ci`; read `seats/SEAT-LINKS-1.txt` on the record lane and this file.
 2. Run tests/pdf's files that name the entity index, and the bundle guards under tests/build, a file at a time.
-3. On Q1's answer: InstitutionLink becomes an EntityLink to the house's entry; InstitutionPageHost.jsx and InstitutionCard.jsx leave in
+3. By RULED 1: InstitutionLink becomes an EntityLink to the house's entry; InstitutionPageHost.jsx and InstitutionCard.jsx leave in
    a commit of their own; list here the facts that page alone printed.
 4. Point I, the pictures (Relationships, Power, History, People, 390 and 1280, old above new), and point J (crowded paragraphs).
 
