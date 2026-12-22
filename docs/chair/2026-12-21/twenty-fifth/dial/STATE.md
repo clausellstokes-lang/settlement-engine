@@ -50,23 +50,36 @@ MERGE 3's closing tip.
 - All 525 rows move. The corpus itself is 609 rows now: 84 more, 42 for each of the two new cultures. It is forged without `birthConfig`,
   under law 1, so the switch moves no row of it but for the stamp; `generatorGoldenMasterLit` alone reads law 3 and has never been recorded.
 - FIRST STRETCH, 2026-11-19 to 35e9048cb3 (2026-12-21 05:38): all 525 moved already, by the rounds landed between (about 560 commits touch
-  the forge or its data). NOT ON THE CAUSE LIST. Asked of the chair.
+  the forge or its data). Not on the seat page's list; the chair names it as one cause (RESUME PLAN 1).
 - SECOND STRETCH, 35e9048cb3 to this tip, twenty rows read old beside new and the families of all 525. Found by commit: the order score
   (513 rows) is 04556a41c8; the smallest places' crime and its economy (36) c55e10c732; the powers' figures 832888c3aa. Found by reading:
   names of towns and people and all that names them (525). NOT ON THE LIST by name: the base powers' simpler names (441 rows; the owner's order of
   2026-12-21); the ruler's place taken from legitimacy (73 rows; the owner's rule of 2026-12-20); the income's shares and their order
   (357 rows; not yet traced to its commit). A city's "the lord" is "the lady" where the new name is a woman's: the names.
 - The government, the houses, the imports, the exports and the resources of the twenty rows are the same in the second stretch.
-- THE TUNING. `npm run validate:tuning-bands`: nine bands, all valid, none moved. The frozen inventory is another matter
-  (`lint/tuningRegister.walker`, seven cases): two tables with no row (`CRIMINAL_POWER_TUNING`, `SMUGGLING_TUNING`); five measured and
-  not in the inventory (those two, `RUMORS_TUNING`, `BONDS_TUNING`, `ROOTS_TUNING`); 21 whose dependents alone moved; `VOICES_TUNING` 5 to 8
-  keys, 26 leaves with no unit; twelve files with bare decimals (51) where none stood; `priorityHelpers.js` 74 to 63, a win to bank; and
-  one CEILING that would rise, `UNREGISTERED_NAMED_CEILING` 541 to 572. The walker says a raised ceiling is no lane's act. Asked of the chair.
+- THE TUNING. `npm run validate:tuning-bands`: nine bands, all valid, none moved.
+- THE TUNING REGISTER, by the chair's word of 13:31 UTC on 2026-12-22, no value changed: 40 new draft rows (the two criminal tables, 31 named
+  constants, 7 unsuffixed tables, each by the register's own `homes` list; what is no dial says STRUCTURAL) and the units of three groups of
+  `VOICES_TUNING`. `UNREGISTERED_NAMED_CEILING` stays 541. In `townEdit/typedWords.js` one type comment moved, so that the table can be read.
+- LEFT, sent to the chair: 23 bare decimals in ten files that held none. The refreeze refuses while they stand, so the inventory is not
+  re-measured and the win of `priorityHelpers.js` (74 to 63) is not banked. Three cases of `lint/tuningRegister.walker` are red for it.
+  - `seat/wayOfRuling.js`, 7: the sex of who holds a one-person government (0.5, twice); far ahead 0.4; many small 0.255; near equal 0.75; how a
+    long past fades (0.5, 0.75).
+  - `seat/whyThisGovernment.js`, 4: far ahead 0.4 (twice), near equal 0.75, many small 25.5: the same three bounds, read back for the sentence.
+  - `generators/people/nameMaker.js`, 3: how often an Arabic elder of the country goes by the child's name 0.4; a consort of the imperial
+    clans 0.5; a sex where the card has none 0.5.
+  - `voices/roots.js`, 2: the most families that came 0.9; the share for a size not named 0.4.
+  - `townEdit/weightWorking.js`, 2: what a plague and an occupation leave where the settings are silent, 0.5 each.
+  - One each: `generators/economy/incomeShares.js` a hair above the floor 1.02; `dossier/powerSupport.js` a tenth and a hair 0.1;
+    `supply/listEntryGoods.js` how needed a good of a list is 0.35; `townEdit/addPerson.js` how often an added person has a secret 0.4;
+    `townEdit/typedWords.js` the share of family names for a size not named 0.6.
 
 ## NOT YET
 - (B) waits for MERGE 3's tip; (C) and (D) after it.
 
 ## RESUME PLAN
-1. (B) is prepared (above); the two questions to the chair stand open.
+1. (B) is prepared (above). THE CAUSES, by the chair's word of 13:31 UTC on 2026-12-22: first "the rounds landed from 2026-11-20 to
+   2026-12-20" as one cause; beside it by name the base powers' simpler names, the ruler's place in legitimacy, the income's shares; then the
+   causes of the seat page. The ceilings of the first load, the engine chunk and the worker are the chair's, at the very end.
 2. When the chair sends the tip: merge it whole, read again, then record each surface in a commit of its own through the signed door.
 3. (C), then (D), as the seat page says. After every build `node scripts/boot-smoke.mjs`.
