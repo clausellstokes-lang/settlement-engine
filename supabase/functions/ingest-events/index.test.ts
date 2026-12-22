@@ -212,6 +212,76 @@ scopedEnv.test('the IP gate stops device-token rotation: over-IP + under-device 
   }
 });
 
+/** An admin that counts each key as `ingest_check_rate` does, beginning from `from` for a day's key. */
+function makeCountingAdmin(from = 0) {
+  const base = makeLimiterAdmin({ data: true });
+  const counts = new Map<string, number>();
+  const calls: Array<{ key: string; max: unknown; seconds: unknown }> = [];
+  base.client.rpc = (_fn: string, args: Record<string, unknown>) => {
+    const key = String(args.p_key);
+    calls.push({ key, max: args.p_max, seconds: args.p_window_seconds });
+    const n = (counts.get(key) ?? (args.p_window_seconds === 86_400 ? from : 0)) + 1;
+    counts.set(key, n);
+    return Promise.resolve({ data: n <= Number(args.p_max ?? 120), error: null });
+  };
+  return { ...base, calls, day: () => calls.filter((c) => c.seconds === 86_400) };
+}
+/** One batch from an address, with a device token of its own. */
+async function batchFrom(address: string, n = 0): Promise<number> {
+  const res = await handleIngestEvents(new Request('https://edge/ingest-events', {
+    method: 'POST',
+    headers: { ...UA, 'cf-connecting-ip': address, 'x-forwarded-for': `198.51.100.${n}` },
+    body: JSON.stringify({ deviceToken: `dev-${n}`, events: [{ event: 'homepage_view', seq: 0 }] }),
+  }));
+  await res.text();
+  return res.status;
+}
+
+scopedEnv.test("a day's count for each address: the last batch it admits, then 429 with zero writes", async () => {
+  const admin = makeCountingAdmin(9_999);
+  __setSupabaseFactory(() => admin.client);
+  try {
+    assertEquals(await batchFrom('203.0.113.7'), 202);
+    const written = admin.upserts.length;
+    assertEquals(await batchFrom('203.0.113.7', 1), 429);
+    assertEquals(admin.upserts.length, written);
+    assertEquals(new Set(admin.day().map((c) => c.max)), new Set([10_000]));
+  } finally {
+    __setSupabaseFactory(null);
+  }
+});
+
+scopedEnv.test("the day's key is the counted address, hashed", async () => {
+  const admin = makeCountingAdmin();
+  __setSupabaseFactory(() => admin.client);
+  try {
+    for (const [i, a] of ['2001:db8:1:2::1', '2001:db8:1:2::ffff', '2001:db8:1:3::1', '203.0.113.7'].entries()) {
+      assertEquals(await batchFrom(a, i), 202);
+    }
+    const keys = admin.day().map((c) => c.key);
+    assertEquals(keys.length, 4);
+    assertEquals(keys[0], keys[1]);
+    assertEquals(new Set(keys).size, 3);
+    for (const key of keys) assertEquals(/^ipday:[0-9a-f]{64}$/.test(key), true, key);
+  } finally {
+    __setSupabaseFactory(null);
+  }
+});
+
+scopedEnv.test("a batch over the hour's count does not spend the day's", async () => {
+  const admin = makeCountingAdmin();
+  const count = admin.client.rpc;
+  admin.client.rpc = (fn: string, args: { p_key?: string }) =>
+    String(args.p_key).startsWith('ipall:') ? Promise.resolve({ data: false, error: null }) : count(fn, args);
+  __setSupabaseFactory(() => admin.client);
+  try {
+    assertEquals(await batchFrom('203.0.113.7'), 429);
+    assertEquals(admin.calls.length, 0);
+  } finally {
+    __setSupabaseFactory(null);
+  }
+});
+
 scopedEnv.test('rate limiter admits when underRate=true (control): not a 429', async () => {
   const admin = makeLimiterAdmin({ data: true });
   __setSupabaseFactory(() => admin.client);

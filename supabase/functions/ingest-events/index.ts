@@ -1,6 +1,7 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
+import { botGuard, edgeClientIp, readRequestMeta } from '../_shared/requestMeta.ts';
+import { countedAddress } from '../_shared/rateLimit.ts';
 import { EVENTS, EVENT_CLASS, EVENT_NAME_RE, EDIT_KINDS } from '../_shared/analyticsEventsBundle.js';
 // The ONE writer of the two actor mapping tables — first-contact claiming that
 // yields to the stored row instead of discarding a losing insert. Import-free so
@@ -216,6 +217,14 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
     p_key: `ipall:${meta.ip}`, p_max: 2000, p_window_seconds: 3600,
   });
   if (ipRateErr || ipUnderRate === false) return json({ error: 'rate_limited' }, 429, headers);
+
+  // The day's count for each address, by the address as the other doors count it, hashed.
+  // Fail CLOSED: only a definite `true` proceeds.
+  const { data: dayUnderRate, error: dayRateErr } = await admin.rpc('ingest_check_rate', {
+    p_key: `ipday:${await sha256hex(`${countedAddress(edgeClientIp(req))}|${PEPPER}`)}`,
+    p_max: 10_000, p_window_seconds: 86_400,
+  });
+  if (dayRateErr || dayUnderRate !== true) return json({ error: 'rate_limited' }, 429, headers);
 
   // ── Resolve actor (JWT → identity link, adopting device actor; else device) ──
   const authHeader = req.headers.get('Authorization') || '';
