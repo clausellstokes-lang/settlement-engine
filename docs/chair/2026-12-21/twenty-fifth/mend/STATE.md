@@ -180,6 +180,8 @@ Base: `9dfdb81e176e7555b9c8b749e53b877ba3c72d84` (join 27). Seat page: `seats/SE
 
 ## RED ON THE BASE
 
+- `tests/components/createAdvancedCensus.test.jsx`, the walk asked for by name: all 1357 and 1358 requests are the expected ones; it is
+  red on printed names alone (spelling, capitals, the curly mark, "Clear"), which the base's words lanes moved.
 - `tests/components/createAdvancedCensus.test.jsx` (both), `tests/components/campaignFolderAdvanceInterval.test.jsx`,
   `tests/ui/libraryLivingSurface.test.jsx` (one): the same four on the base.
 - Of the page files run by name, compared case by case with the base: the same reds there in deepCraftKillList,
