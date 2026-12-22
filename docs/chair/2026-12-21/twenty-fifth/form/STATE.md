@@ -8,7 +8,20 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21).
   STRUCTURE OF THE FORM IS FINAL: the word builders may cut from the tip that holds this line. The words of each group
   stand in the lists at the head of src/components/ConfigurationPanel.jsx; the group itself is
   src/components/generate/ChoiceGroup.jsx.
-- (e2) to (e8): NOT YET.
+- (e2) to (e8), the name: the commit "the name is filled in from the tradition". src/lib/formName.js draws it,
+  src/components/generate/FormNameField.jsx is its line, drawnName.js holds it beside the config.
+- (h) the eight pictures, 1440 and 820, Basic and Advanced, at rest and with Custom opened: form/pictures/.
+
+## THE NAME, HOW IT HOLDS AND WHAT WAS MEASURED
+- A tradition left to chance: the form draws it silently, then mints seeds until one rolls that very tradition by the
+  forge's first step (23 ms at most). Page and record say of it what they say today; no key is added to a record or a share.
+- A tradition whose towns are of one people or another (Slavic, Mesoamerican, West African): the name is of the people the
+  seed will give the town.
+- Every name every tradition can make: 24 letters at most, Mixed 25 at most; none has anything at its ends to trim.
+- (e7) the first load, base beside this lane: 4,213,370 and 4,213,372 bytes; compressed 1,221,288 and 1,221,276.
+- (e8) with the yield off: nobody from the very settlement in 390 settlements. By the lists it does happen, about one town in
+  3,000 of the Germanic-, Greek-, Steppe- and South-Asian-inspired; so the person yields, and that person alone.
+- Ninety settlements of every tradition and size, names typed and not, are the same to the byte on the base and here.
 
 ## THE ROADS OF (a)
 The store's `randomSliderMode`: null = nothing pressed; true = Random by hand; false = an archetype, Custom or a slider by
@@ -39,6 +52,10 @@ case of both is green on this lane).
 - store/sampleForkPriorities: the shipped slider mode, true to null; the same proofs.
 - createBasicCensus, createAdvancedCensus, helpers/createCensus.js: each dropdown's stored row is held as its group's (name,
   choices in order, the chosen one); Random's mark to Balanced's; the call says `form: true`.
+- lint/entropyRootCensus: 51 to 53 roots, 6 to 8 mints, all in src/lib/formName.js.
+- e2e/change-settings-line: the size's dropdown to its pressed choice.
+- e2e/fixtures/createSearchHeldRest.json, recorded again: stale on the base already (its section stood at 2392.94, the base
+  draws it at 2079.48 and this lane at 2618.48); every box inside the section is where the base draws it.
 - createFormFrame: eight selects to eight groups, under the archetypes' own label; nine controls as before.
 - ui/anonPreGenLocked, ui/compendiumMonsterThreat: the select and its options to the group and its list.
 
@@ -49,12 +66,19 @@ case of both is green on this lane).
 - Two long names take a second line in their column (Indebted to Outside Power, Depleted gemstone deposits): on one line a
   chosen neighbour's blot ran into the words.
 
+- "Apply Saved Configuration" of a settlement forged with a drawn name fills the line with that name, as with a typed one
+  (old: a new name). The record must hold the name for its later re-derivations, and may not say it was drawn.
+- Regenerate on a made town whose name was drawn takes a new name, as today; a typed name stays, as today.
+
+## UNSURE OF THE LOOK
+- The search field above Institutions keeps the paper's own ground (it covers the rows that pass under it), so at rest a
+  slightly lighter band shows round its line.
+- The writing lines are 460 px wide, as the sign-in page's; the choices take the whole width.
+
 ## NOT BUILT
 - "Your choices" says nothing of the name today, so nothing is added there.
 - Random, All and None beside Nearby resources and Stress stay at the right of their head; they are tools of the list.
 - The toggle "Use my custom content" keeps its box: it is drawn only when the custom content page opens.
 
 ## RESUME PLAN
-1. (e2) to (e8), the name.
-2. The browser cases that touch the form (e2e/create-search-held.spec.js and its stored boxes, blot-each, blot-reach).
-3. The pictures of (h).
+The list is done. If the chair rules on a line above, it is a change to one of the files named here.
