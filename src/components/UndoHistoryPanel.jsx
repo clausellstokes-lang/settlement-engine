@@ -46,7 +46,7 @@
  * the line below, exempts exactly that many hits of that class in this file, and
  * reds both ways — if the file grows one more, and if the allowance outlives the
  * sites it was granted for.
- * prose-leak-allowance: tick 1
+ * prose-leak-allowance: week 1
  */
 
 import { useState } from 'react';
@@ -89,7 +89,7 @@ function pointLabel(entry) {
     const season = typeof cal?.season === 'string' ? cal.season : null;
     return season ? `Year ${year}, ${season}` : `Year ${year}`;
   }
-  return `Tick ${entry?.tick ?? 0}`;
+  return `Week ${entry?.tick ?? 0}`;
 }
 
 // Catch-up delegates through the one-week interval API even when it advances up
@@ -227,25 +227,25 @@ export default function UndoHistoryPanel({ campaignId, onClose }) {
           background: `linear-gradient(to right, ${INK}, ${INK_DEEP})`, color: GOLD,
         }}>
           <h2 id="undo-history-title" style={{ margin: 0, fontSize: FS.lg, fontFamily: serif_, fontWeight: 600 }}>
-            Undo history
+            History
           </h2>
-          <IconButton Icon={X} label="Close undo history" onClick={onClose} tone="ghost" size="lg" />
+          <IconButton Icon={X} label="Close history" onClick={onClose} tone="ghost" size="lg" />
         </div>
 
         <div style={{ padding: SP.md, overflowY: 'auto' }}>
           {rows.length === 0 ? (
             <EmptyState
               heading="Nothing to undo yet."
-              body="Advance the realm or apply a proposal and each step is kept here for the session, so you can return to any point before it. A page reload makes the changes permanent, except for an advance still paused for your verdicts, which keeps its return point."
+              body="Your last advances and the changes you allowed are kept here until the page reloads. An advance that is paused for you stays after a reload too."
             />
           ) : (
             <>
               <p style={{ margin: `0 0 ${SP.sm}px`, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
-                Return the realm to any point below. Later steps are undone with it.
+                Choose a point to return to. Everything after it is undone.
                 {' '}
                 {parkedRowShown
-                  ? 'This advance is paused for your verdicts, so its return point survived the reload.'
-                  : 'Kept for this session only.'}
+                  ? 'The advance is paused for you, so it is still here after the reload.'
+                  : 'The list is lost when the page reloads.'}
               </p>
               <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' }}>
                 {rows.map(({ entry, kind, weeksAdvanced }, k) => (
@@ -262,19 +262,19 @@ export default function UndoHistoryPanel({ campaignId, onClose }) {
                         {/* A proposal apply does not move the calendar, so its
                             row leads with the ACT — never a date that would
                             read as a new calendar step. */}
-                        {kind === 'proposal' ? 'Proposal applied' : pointLabel(entry)}
+                        {kind === 'proposal' ? 'Change allowed' : pointLabel(entry)}
                       </div>
                       <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
                         {kind === 'proposal' ? (
                           <>
                             {entry.headline ? `${entry.headline} · ` : ''}
-                            Undoes one proposal apply
-                            {entry.now ? ` · captured ${ago(entry.now)}` : ''}
+                            Undoes one change
+                            {entry.now ? ` · ${ago(entry.now)}` : ''}
                           </>
                         ) : (
                           <>
                             Undoes {advanceSpanLabel(entry, weeksAdvanced)}
-                            {entry.now ? ` · captured ${ago(entry.now)}` : ''}
+                            {entry.now ? ` · ${ago(entry.now)}` : ''}
                           </>
                         )}
                       </div>
