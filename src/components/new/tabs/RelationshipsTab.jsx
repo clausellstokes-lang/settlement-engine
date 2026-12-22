@@ -305,7 +305,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
             <Verb key={name} onAction={()=>setFromFilter(name)} pressed={fromFilter===name}>{name==='all'?'All settlements':name}</Verb>
           ))}
         </p>}
-        {filteredRels.map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
+        {byKindThenName(filteredRels,{kindOf:rel=>rel.typeName||rel.type,nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}
       </SectionFold>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components

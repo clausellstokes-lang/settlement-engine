@@ -100,6 +100,7 @@ describe('Part 7: Relationships', () => {
     inOrder(text('.lk-relationships-neighbour'), ['Yarrow', 'Dulwich', 'Wick']);
     inOrder(text('.lk-relationships-neighbour'), ['Ada Pell', 'Oren Vask', 'Amber', 'Salt', 'Wool']);
     inOrder(text('.lk-relationships-contact'), ['Zed', 'Nell', 'Tam']);
+    expect(words(c, '.lk-relationships-tie').map((t) => ['Ivo', 'Ann', 'Zoe', 'Una'].find((n) => t.includes(n)))).toEqual(['Ivo', 'Ann', 'Zoe', 'Una']);
     expect(words(c, '.lk-relationships-conflict').map((t) => t.match(/Council|Temple|Carters|Weavers|Bakers/)?.[0])).toEqual(['Council', 'Temple', 'Carters', 'Weavers', 'Bakers']);
     const [types, from] = [...c.querySelectorAll('.lk-relationships-filters')].map((p) => words(p, 'button, [role="button"]'));
     expect(types).toEqual(['All (4)', 'Allies (3)', 'Rivals (1)']);

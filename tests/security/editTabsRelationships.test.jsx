@@ -173,7 +173,13 @@ describe('G-T5: a part\'s marks never leave with its words', () => {
     expect(container.textContent).not.toContain('Alda and Bran both want the ford toll.');
     expect(container.textContent).not.toContain('Bran has started keeping his own count of carts.');
     // the lines leave whole (Y-10 (e)): the tie's open fold holds no line at all
-    expect(container.querySelector('.lk-relationships-fold').querySelectorAll('p').length).toBe(0);
+    // RE-AIMED by the chair's name (2026-12-22, LISTS 2, row 46): the ties stand by kind and name, so the entry is found by its own name,
+    // its two people (Alda Reeve stands in two ties)
+    const own = [...container.querySelectorAll('.lk-relationships-tie')].find((el) => el.textContent.includes('Alda Reeve') && el.textContent.includes('Bran Smith'));
+    expect(own, 'the tie of Alda Reeve and Bran Smith stands on the page').toBeTruthy();
+    const fold = own.querySelector('.lk-relationships-fold');
+    expect(fold, 'and its fold').not.toBeNull();
+    expect(fold.querySelectorAll('p').length).toBe(0);
     expect(container.querySelector('[aria-label="Hide Alda Reeve and Bran Smith"]')).not.toBeNull();
   });
 });
