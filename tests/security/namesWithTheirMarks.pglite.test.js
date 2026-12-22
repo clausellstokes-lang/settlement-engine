@@ -61,6 +61,14 @@ describe('a withheld name with accents and its plain letters compare as one, on 
       ['OWN the shir\u014d loft.', 'OWN the shir\u014d loft.'], ['OWN the Shir\u014d Lofts.', 'OWN the Shir\u014d Lofts.'], ['OWN Shir\u014d kept a loft.', 'OWN Shir\u014d kept a loft.']]);
   });
 
+  it('a house whose name holds a quote or a backslash is found as any other is, in words and where it stands alone', async () => {
+    await readersAreGiven(named('Raven Court', 'Rosie "Red" \\ Tap'), [
+      ['OWN beside the Rosie "Red" \\ Tap.', null], ['OWN Ros\u00ede "Red" \\ Tap stood.', null], ['OWN Rosie "Red" Tap.', 'OWN Rosie "Red" Tap.'],
+      ['OWN words.', 'OWN words.'], ['OWN "more" words.', 'OWN "more" words.'], ['OWN last words.', 'OWN last words.']]);
+    const [{ x }] = await w.q('select public._closed_names_cut($1::jsonb, $2::text[]) as x', [JSON.stringify({ services: [{ by: 'Rosie "Red" \\ Tap', what: 'ale' }] }), ['rosie "red" \\ tap']]);
+    expect(x).toEqual({ services: [{ what: 'ale' }] });
+  });
+
   it("a shown house's longer name keeps its place, on its card and in the words, however either name is spelt", async () => {
     for (const [held, shown] of [['Bj\u00f6rn Cellar', 'Old Bjorn Cellar Inn'], ['Bjorn Cellar', 'Old Bj\u00f6rn Cellar Inn']]) {
       const town = named('Raven Court', held);

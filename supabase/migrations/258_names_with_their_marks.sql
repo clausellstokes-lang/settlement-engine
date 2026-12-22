@@ -16,6 +16,7 @@
 --     3. _gallery_mask_text: a hidden power's name is masked wherever its letters stand; a text that holds none is handed back as it came.
 --     4. _closed_strings_cut: a house held back whole is found by its own capitals, between the borders of words; a shown house's longer
 --        name keeps its place, however either is spelt. _closed_strings_plain_cut is its walk, the names made plain once.
+--        _closed_names_cut: a held house's name standing alone. A name that holds a quote or a backslash is found as any other is.
 --     5. _page_fold: the page's folding of a chronicle's line, and plain letters; 225's table stands under the name _page_fold_pairs.
 --
 -- -- WHAT THIS DOES NOT DO
@@ -24,7 +25,7 @@
 --
 -- @rollback: drop function public._gallery_fold_case(text), public._page_fold(text); alter function public._gallery_case_pairs(text)
 --   rename to _gallery_fold_case; alter function public._page_fold_pairs(text) rename to _page_fold; restate 243's _gallery_fold_near,
---   _gallery_mask_text and _closed_strings_cut; then drop function public._closed_strings_plain_cut(jsonb, text[], text[]),
+--   _gallery_mask_text, _closed_strings_cut and _closed_names_cut; then drop function public._closed_strings_plain_cut(jsonb, text[], text[]),
 --   public._plain_letters(text), public._odd_letters(text), public._one_letter(text).
 -- -----------------------------------------------------------------------------
 
@@ -254,7 +255,7 @@ begin
     return j;
   end if;
   whole := public._plain_letters(public._one_letter(j::text)); -- 243: written out once, not once a name; 258: its letters plain
-  if not exists (select 1 from unnest(hidden) as x(t) where position(x.t in whole) > 0) then
+  if not exists (select 1 from unnest(hidden) as x(t) where position(substring(to_jsonb(x.t)::text from '^"(.*)"$') in whole) > 0) then -- 258: a name as the written part holds it
     return j;
   end if;
   -- 243: a fence in each: a part is cut once, though its answer is read twice
@@ -294,6 +295,34 @@ begin
      cross join lateral unnest(case when exists (select 1 from unnest(held) as x where position(x in n.nm) > 0) then public._page_house_forms(i.v) end) as f(t)
      cross join lateral (select public._plain_letters(public._one_letter(f.t)) as p offset 0) as l
      where exists (select 1 from unnest(held) as x where char_length(l.p) > char_length(x) and position(x in l.p) > 0)));
+end;
+$$;
+
+-- a held house's name where it stands alone: 243's body, a name looked for as the written part holds it
+create or replace function public._closed_names_cut(j jsonb, names text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  whole text; -- 243: written out once, not once a name
+begin
+  if cardinality(names) = 0 or jsonb_typeof(j) not in ('object', 'array') then
+    return j;
+  end if;
+  whole := lower(j::text);
+  if not exists (select 1 from unnest(names) as i where position(substring(to_jsonb(i)::text from '^"(.*)"$') in whole) > 0) then -- 258
+    return j;
+  end if;
+  if jsonb_typeof(j) = 'object' then
+    return (select coalesce(jsonb_object_agg(e.key, public._closed_names_cut(e.value, names)), '{}'::jsonb)
+              from jsonb_each(j) as e
+             where not (jsonb_typeof(e.value) = 'string' and lower(e.value #>> '{}') = any(names)));
+  end if;
+  return (select coalesce(jsonb_agg(public._closed_names_cut(x.v, names) order by x.n), '[]'::jsonb)
+            from jsonb_array_elements(j) with ordinality as x(v, n)
+           where not (jsonb_typeof(x.v) = 'string' and lower(x.v #>> '{}') = any(names)));
 end;
 $$;
 
