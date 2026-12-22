@@ -103,6 +103,7 @@ const audienceOf = (span) => {
     'src/pdf/lib/viewModelBodySlices.js': ["'owner'"],
     'src/domain/display/defenseDisplay.js': ['audience', 'options.audience'],
     'src/domain/display/guardLineUnderTheLaw.js': ['options.audience'],
+    'src/foundry/journalPages.js': ["'owner'", "'owner'"], // the maker's own module, its page Defence (row 1589)
   };
   it('ARM 3b (S-D-Y1-e): each caller of the own-words helper and the three rewriters states the audience its surface is', () => {
     /** @type {Record<string, string[]>} */ const live = {};
