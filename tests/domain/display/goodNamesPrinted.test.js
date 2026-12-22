@@ -37,6 +37,10 @@ const IMPORTERS = [
   'src/components/EntityPicker.jsx',
   'src/components/TradeDynamicsPanel.jsx',
   'src/foundry/journalPages.js',
+  // LISTS 2, Part 9: these two sort their goods by the name printed
+  'src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/RelationshipsTab.jsx',
+  // LINKS 2, point B: the goods a house's entry says need it, by the name printed
+  'src/domain/display/houseWork.js',
   'src/pdf/sections/Cover.jsx',
   'src/pdf/sections/EconomicsTrade.jsx',
   'src/pdf/sections/Overview.jsx',

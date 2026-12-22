@@ -30,7 +30,7 @@ describe('a name with a mark in a sentence, with the real printing helper', () =
       </DossierEntityContext.Provider>,
     );
     expect(container.textContent).toBe('The town\u2019s gate. Sean O\u2019Brien');
-    const link = container.querySelector('button');
+    const link = container.querySelector('[role="link"]'); // RE-AIMED (merge B; LINKS 1, point E): a name that is a link is InlineLink's span
     expect(link.textContent).toBe('Sean O\u2019Brien');
     fireEvent.click(link);
     expect(go.mock.calls[0][0]).toBe(found[0].id);
