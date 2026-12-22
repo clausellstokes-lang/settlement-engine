@@ -47,6 +47,11 @@ function shareWords(e, line) {
   return e?.message === SAVE_FIRST ? SAVE_FIRST : line;
 }
 
+/** The tags field without the two tags that tell of the realm's wars. */
+function withoutWarTags(text) {
+  return text.split(',').map(tag => tag.trim()).filter(tag => tag && !/^(at war|peaceful)$/i.test(tag)).join(', ');
+}
+
 function publicUrlFor(slug) {
   const path = `/gallery?slug=${encodeURIComponent(slug)}`;
   if (typeof window === 'undefined') return path;
@@ -164,9 +169,11 @@ export default function MapShareEditor({
   const [description, setDescription] = useState(campaign?.galleryDescription || '');
   const [imageUrl, setImageUrl] = useState(galleryImageUrl || '');
   const [imageAlt, setImageAlt] = useState(galleryImageAlt || '');
-  const [tagsInput, setTagsInput] = useState(
-    ((campaign?.galleryTags?.length ? campaign.galleryTags : suggestedTagsForCampaign(campaign || {}, memberList)) || []).join(', '),
+  // The tags the form fills in, and what the maker wrote over them (null: nothing yet), with whether a war was told as they wrote.
+  const [filledTags] = useState(
+    () => ((campaign?.galleryTags?.length ? campaign.galleryTags : suggestedTagsForCampaign(campaign || {}, memberList)) || []).join(', '),
   );
+  const [writtenTags, setWrittenTags] = useState(/** @type {{ text: string, warTold: boolean } | null} */ (null));
   // Import opt-in: PRESERVE-ON-OMIT. Initialized to undefined (not a concrete
   // false), so a Save fired before the async gallery-field seed lands omits
   // gallery_importable from the metadata bag and the patch keeps the prior value.
@@ -256,6 +263,12 @@ export default function MapShareEditor({
   }, [isPublic, campaignId]);
 
   const shareCampaign = kind === 'map_with_campaign' && canShareCampaign;
+
+  // A filled-in tag tells of the realm's wars ("at war", "peaceful"), so it follows the box as the listing's mark does, and "Map only"
+  // tells of none. A campaign already shared whose settlements are not read yet keeps its stored tag. What the maker types with the box unticked stands.
+  const warTold = enabledSections.has('warNetwork') && (shareCampaign || (!canShareCampaign && campaign?.shareKind === 'map_with_campaign'));
+  const draftTags = writtenTags || { text: filledTags, warTold: true };
+  const tagsInput = draftTags.warTold && !warTold ? withoutWarTags(draftTags.text) : draftTags.text;
 
   // The realm-arc digest + facets are DERIVED from the live ledgers, never owner
   // free-text — the same posture ShareToGallery uses for the dossier.
@@ -491,7 +504,7 @@ export default function MapShareEditor({
           id="map-share-tags"
           aria-label="Gallery tags"
           value={tagsInput}
-          onChange={event => setTagsInput(event.target.value)}
+          onChange={event => setWrittenTags({ text: event.target.value, warTold })}
           placeholder="coastal, small realm, at war"
           style={{
             minHeight: 32, border: `1px solid ${BORDER}`,
