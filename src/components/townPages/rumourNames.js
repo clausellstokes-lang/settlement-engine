@@ -6,7 +6,7 @@
  *   - everywhere else it goes in at the mark, or at the end where nobody has written yet, and the words are the maker's own.
  */
 
-/** @typedef {{ id: string, name: string, group: 'institutions'|'npcs'|'powers' }} Name */
+/** @typedef {{ name: string, id?: string }} Name  `id`: an NPC's own, absent for any other name */
 /** @typedef {{ slot: string, id: string, said: string }} Told  an NPC a line of the pool names, by the words it is told with */
 
 /** The first place of a name in the words, whole. @param {string} text @param {string} name @param {number} [from] @returns {number} */
@@ -25,7 +25,7 @@ const inside = (/** @type {[number, number]} */ [a, b], /** @type {number} */ fr
  * @returns {{ people: Record<string, string> } | { words: string, mark: [number, number] }}
  */
 export function nameIn({ text, mark, name, told, names }) {
-  if (name.group === 'npcs' && told.length) {
+  if (name.id && told.length) {
     const stands = told.map((t) => ({ ...t, from: placeOf(text, t.said) }));
     const slot = mark ? stands.find((t) => t.from >= 0 && inside(mark, t.from, t.from + t.said.length)) : stands[0];
     if (slot) {

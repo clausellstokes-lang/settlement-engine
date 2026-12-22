@@ -27,7 +27,7 @@ import { publicVeiledRecordOf } from '../../domain/display/publicSafe.js';
 import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { seatLensOf } from '../../domain/spatial/cohesionWeave.js'; // SW-7 (STYLE-2 B7): DS-POW-5 reads the seat
 import { settlementBlocs as politicsBlocsOf } from '../../domain/display/politicsRead.js';
-import { governanceAccountOf, governanceStressTypesOf } from '../../domain/display/governanceAccount.js';
+import { governanceAccountOf, governanceStressTypesOf } from '../../domain/display/governanceAccount.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js';
 import { resolvePrimaryStress } from '../../generators/stressPriority.js';
 import { ladderRungsOf, ladderInstabilityOf, ladderFactionKeyOf } from '../../domain/townMap/ladderRead.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
 
@@ -145,17 +145,26 @@ export function powerDeskReadings(settlement, opts = {}) {
  * @param {any} settlement
  * @param {{publicDossier?: boolean, playerView?: boolean, veiledRecord?: any}} [options] `veiledRecord`:
  *   the stripped record the caller already built (the composer builds it once per save, R12)
- * @returns {{text?: string}|null}
+ * @returns {{text?: string, conflict?: string}|null} `conflict`: the recent conflict, where it is printed: a paragraph of its own
  */
 export function governanceAccountRead(settlement, options = {}) {
   if (!settlement) return null;
   if (options.publicDossier) {
     const shipped = publicProseOf(settlement, 'power:governance');
-    return shipped && typeof shipped === 'object' && !Array.isArray(shipped) ? /** @type {{text?: string}} */ (shipped) : null;
+    if (!shipped || typeof shipped !== 'object' || Array.isArray(shipped)) return null;
+    const { text, conflict } = /** @type {{text?: string, conflict?: unknown}} */ (shipped);
+    // the conflict is the served record's own line, so that it is held back and reworded there as every part is; the stamp says only whether it is printed
+    return { text, conflict: conflict === true ? String(churchLineShown(settlement?.powerStructure?.recentConflict, settlement) || '') : '' };
   }
   const record = options.playerView ? (options.veiledRecord ?? publicVeiledRecordOf(settlement)) : settlement;
   const account = governanceAccountOf(record, { primaryStress: resolvePrimaryStress(governanceStressTypesOf(record)) });
-  return account?.text ? { text: account.text } : null;
+  return account?.text ? { text: account.account, conflict: account.conflict } : null;
+}
+
+/** The account as the save ships it (`power:governance`): its words, and whether the recent conflict is printed under them. @param {any} settlement @param {any} options */
+export function governanceAccountShipped(settlement, options) {
+  const read = governanceAccountRead(settlement, options);
+  return read ? { text: read.text, conflict: !!read.conflict } : null;
 }
 
 /**

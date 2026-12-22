@@ -2,7 +2,7 @@
 import { expect, test } from 'vitest';
 import { nameIn } from '../../../src/components/townPages/rumourNames.js';
 
-const npc = (id, name) => ({ id, name, group: 'npcs' });
+const npc = (id, name) => ({ id, name });
 const told = [{ slot: 'person', id: 'a', said: 'Ada Brook' }, { slot: 'other', id: 'b', said: 'Ben Cole' }];
 const text = 'Ada Brook owes Ben Cole a cow.';
 const names = ['Ada', 'Ada Brook', 'Ben Cole', 'Cass', 'Old Mill'];
@@ -16,7 +16,7 @@ test('a line of the pool: the NPC the mark stands in, else the first, gives up i
 
 test('elsewhere the name goes in at the mark and the words are the maker\'s own; a house or a power always so', () => {
   expect(at({ mark: [text.length - 1, text.length - 1] })).toEqual({ words: 'Ada Brook owes Ben Cole a cow Cass.', mark: [34, 34] });
-  expect(at({ name: { id: 'h', name: 'Old Mill', group: 'institutions' } })).toEqual({ words: `${text} Old Mill`, mark: [39, 39] });
+  expect(at({ name: { name: 'Old Mill' } })).toEqual({ words: `${text} Old Mill`, mark: [39, 39] });
 });
 
 test('the maker\'s own words: the whole name the mark stands in, or the marked words, give way', () => {

@@ -15,7 +15,7 @@ Lane `lane/quills-2-2026-12-22`, cut from server-with-254 dd2bef52bb, removing 1
 - MEASURED: fourteen settlements of every size, eight with a crisis, forged before and after: the same letter for letter, whole; then seventy-two more on the base and on the lane, twenty-four of them with their NPCs and their history rolled again: the same.
 - CASES: `tests/domain/editKit/readyTexts.test.js` (twelve settlements of every size, every kind), `readyTextsLate.test.js` (no file of the door in the first paint).
 
-- THE RUMOUR'S PAGE in the form of the page of a text (`TownRumoursPage.jsx`, `NamesToPress.jsx`, `rumourNames.js`): the words; "Names" to press (in a line of the pool an NPC takes the place of the one the mark stands in, else the first, and the DM truth follows; elsewhere the name goes in at the mark); "Heard at" as names, the chosen one on the black blot; the truth; "Delete". At the right "Ready texts", up to six, "Use this", "In use", the die "Other texts" where there are more. The question on leaving is asked in place. Cases: `tests/ui/townRumoursPage.test.jsx`, `tests/domain/rumors/rumourNames.test.js`. Picture, looked at: `pictures/rumour-page-1280.jpg`.
+- THE RUMOUR'S PAGE in the form of the page of a text (`TownRumoursPage.jsx`, `rumourNames.js`, `NamesRun.jsx`), with QUILLS 1's two components, `editKit/ReadyTexts.jsx` and `editKit/NamesToPress.jsx`; the page to add a rumour takes the same names and no drop-down list: the words; "Names" to press (in a line of the pool an NPC takes the place of the one the mark stands in, else the first, and the DM truth follows; elsewhere the name goes in at the mark); "Heard at" as names, the chosen one on the black blot; the truth; "Delete". At the right "Ready texts", up to six, "Use this", "In use", the die "Other texts" where there are more. The question on leaving is asked in place. Cases: `tests/ui/townRumoursPage.test.jsx`, `tests/domain/rumors/rumourNames.test.js`. Picture, looked at: `pictures/rumour-page-1280.jpg`.
 - The NPC's page asks the same question in place already, on REMOVING 1's 46135c75c8, taken in here: nothing to change.
 
 ## WHAT A PICK LAYS (for QUILLS 1)
@@ -123,14 +123,14 @@ The pick keeps after the line the sentences on the power's place among the power
 - `safetyProfile.js :: COURT_AND_PRISON`, `COURT_NO_PRISON`: "Offenders the garrison and city watch catches", a plural with a singular verb.
 - `historyGenerator.js`, `historyTemplate.js`: "legal maneuvering", an American spelling a forged past event prints; the ready texts of an event can hold it too.
 
-- `linkMentions.js` links an institution by its stored name alone: written as the pages print it ("Bakers", "Mills") it is no link for 3 of 14, 13 of 37, 13 of 35, 16 of 80 and 20 of 87 institutions of five settlements. "It becomes a link to its card" is not true of those until the reader learns the printed name (QUILLS 1's leaf; sent to them).
+- The line "It becomes a link to its card." stands over the names on the rumour's page too, and there it is not true today: the Rumours page prints a telling as plain words (`RumorsTab.jsx :: TownRumorCard`), so no name in it is a link. ASKED OF THE CHAIR. Smallest answer proposed: the telling goes through `MentionText`; else the line loses its second sentence on this page. A house goes in by its printed name ("Bakers"), for the same reason; `linkMentions.js` knows only the stored one ("Bakers (5-15)").
 - `TownPowersPage.jsx` still asks its question on leaving in a pop-up (`ConfirmDialog`); not in my order.
 
 ## NOT BUILT
 
-- The rumour's "Ready texts" is drawn by its own page; it gives way to QUILLS 1's column when that stands, so that one component draws both.
+- Nothing of the order. Open: the question under SEEN on the line over the names.
 
 ## RESUME PLAN
 
-1. Take QUILLS 1's lane when its column stands; put it in the place of `ReadyLines` in `TownRumoursPage.jsx`, and its "Names" in the place of `NamesToPress.jsx` if it fits a plain field.
+1. The chair's answer on the line over the names: `RumorsTab.jsx`, or an optional note of `NamesToPress.jsx`.
 2. The owner's strikes on the fifty-four lines: `src/data/powerDescriptionLines.js` alone (the case counts six a kind).

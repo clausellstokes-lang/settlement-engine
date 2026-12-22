@@ -143,11 +143,9 @@
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 .tp-page .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
 
-/* the one line over the names to press, in the size of the page's other small lines */
-.tp-page .tp-class > .tp-lead { margin: 0 0 0.75rem; }
-/* THE READY TEXTS beside a rumour's words (QUILLS 2): each on its hairline, its press under it */
-.tp-pick .tp-ready { padding: 0.75rem 0; }
-.tp-pick .tp-ready > .tp-changes__run { margin: 0 0 0.5rem; }
-.tp-pick .tp-namerow > .tp-pick__head { flex: 1 1 auto; margin: 0; }
-/* the die's larger mark never pushes the heading off the line of the heading beside it */
-.tp-pick .tp-namerow > .ek-mark--die { margin-block: -0.5rem; }
+/* THE READY TEXTS beside a rumour (QUILLS 2; the column of the page of a text, editKit/ReadyTexts.jsx): their words as there, and their
+   heading on the line of the heading beside it */
+.tp-pick .ek-ready__words { font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin: 0 0 0.375rem; }
+.tp-pick .ek-ready__head { margin-top: -0.6rem; }
+.tp-page .tp-list .ek-names { margin: 0 0 1.75rem; }
+.tp-page .ek-names > .ek-page__note { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0 0 0.75rem; max-width: none; }

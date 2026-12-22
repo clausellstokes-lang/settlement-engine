@@ -31,3 +31,14 @@ describe('the town edit rides the lazy side', () => {
     expect(src).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*townEdit\//m);
   });
 });
+
+describe('"Undo" is loaded with its first press (UNDO 1)', () => {
+  it('neither the key\'s module nor the writers ride first paint, and the press asks for the writers by a dynamic import alone', () => {
+    for (const path of ['src/store/lastChange.js', 'src/components/lastChange/takeBack.js']) {
+      expectAbsentWithAnchor(eager, path, 'src/store/settlementSlice.js', `${path} rides first paint`);
+    }
+    const src = readFileSync(resolve(ROOT, 'src/components/lastChange/pressLastChange.js'), 'utf8');
+    expect(src).toMatch(/import\(\s*'\.\/takeBack\.js'\s*\)/);
+    expect(src).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*(?:takeBack|townEditSession)/m);
+  });
+});

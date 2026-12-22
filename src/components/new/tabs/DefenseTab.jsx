@@ -189,6 +189,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   const playerView = playerViewPassed === undefined ? false : playerViewPassed;
   // The Armed Forces section's own open state is the kit's section fold's now (open on first paint, as before); the old
   // tab's phone floor (useIsMobile with proseFontSize) left with its inline sizes: the kit's sheet sets the type on a phone.
+  const own = useOwnEdit(); const stands = useFieldStands(); const { editing } = useEditKit(); // QUILLS 1: the kit's reads, above the early return
   if (!r) return null;
 
   const d = r.defenseProfile || {};
@@ -348,6 +349,9 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // economic-capacity read per page, R2); the row with prose under its bar stays.
   const caps = deriveSupportingCapabilities(r).filter((cap) => cap.label !== 'Economic Backing');
   const pageAudience = safetyAudienceOf({ publicDossier: publicDossierPassed, playerView: playerViewPassed }); // S-D-Y1-e: the one audience of the three readers below
+  // THE MAKER'S OWN WORDS (QUILLS 1): the guard, the public order and each crime pattern take their marks and are printed as written
+  const orderOwn = own(DEFENSE_ORDER, ['safetyDesc']);
+  const orderMarks = { address: DEFENSE_ORDER, eyeAddress: 'block:defense.order', label: 'the public order', quill: true };
   const guardAssessment = deriveGuardAssessment(r, { audience: pageAudience });
   const safetyLine = safetyLineSaidOnce(deriveSafetyLine(r, { audience: pageAudience }), r, { audience: pageAudience }); // BAR6-CRIME (a) (c) (d): the public-order line as printed (a DM's own line by identity); G6 #11: told once; S-D-Y1: the audience as passed
   // X-52 FOOD ENDURANCE (lane DEFENSE-3): the one food record read for a siege, one sentence.
@@ -381,9 +385,9 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       <div className="lk-defense-posture">
         <p className="lk-entry__label">Defensive posture</p>
         <p className="lk-defense-posture__word"><Rating word={statusCase(readiness.label)} /></p>
-        {guardAssessment&&<>
-          <p className="lk-entry__label">Guard assessment</p>
-          <p className="lk-prose">{guardAssessment}</p>
+        {(guardAssessment||own(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&(editing||stands(DEFENSE_GUARD, ['guardEffectivenessDesc']))&&<>
+          <p className="ek-part"><span className="lk-entry__label">Guard assessment</span><PartMarks address={DEFENSE_GUARD} eyeAddress="block:defense.guard" label="the guard assessment" quill /></p>
+          {stands(DEFENSE_GUARD, ['guardEffectivenessDesc'])&&<p className="lk-prose"><FieldWords part={DEFENSE_GUARD} field={['guardEffectivenessDesc']}>{guardAssessment}</FieldWords></p>}
         </>}
         {postureLines.length>0&&<SystemsLines lines={postureLines} settlementName={r.name} tier={r.tier} className="lk-defense-desk lk-i"/>}
       </div>
@@ -464,7 +468,9 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 {safetyShown.qualifier&&<p data-testid="defense-safety-beside-law" className="lk-i">{safetyShown.qualifier}</p>}
                 {/* THE DM'S FIELD, rendered exactly as before and BY IDENTITY. The corpus line sits
                     BESIDE it and never in its place. */}
-                {sp.safetyDesc&&<p>{safetyLine}</p>}
+                {sp.safetyDesc&&(stands(DEFENSE_ORDER, ['safetyDesc'])
+                  ? <p className="ek-part"><FieldWords part={DEFENSE_ORDER} field={['safetyDesc']}>{safetyLine}</FieldWords><PartMarks {...orderMarks} /></p>
+                  : <TakenOut heading="Public order" {...orderMarks} />)}
                 {orderBeside&&<p className="lk-i lk-secondary">{orderBeside}</p>}
               </div>
             </div>
@@ -519,10 +525,12 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               // repeats a sentence the public-order paragraph above already printed (a slave
               // revolt's "Active armed conflict between revolt participants …") keeps its name
               // and the rest of its description; the sentence is said once, up there.
-              const desc = sentencesNotIn(churchLineShown(ct.desc, r), safetyLine); // SOUTH ASIAN BUILD 1, U1
+              const desc = sentencesNotIn(churchLineShown(ct.desc, r), orderOwn ? '' : safetyLine); // SOUTH ASIAN BUILD 1, U1
+              const at = itemPartAddress('crimePattern', ct);
+              const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (
-                <Entry key={i} name={ct.type}>
-                  {desc&&<p>{wholeSentencesWithin(desc, 200)}</p>}
+                <Entry key={i} name={<>{ct.type}{ct.desc&&at&&<PartMarks address={at} label={ct.type} quill />}</>}>
+                  {described&&<p><FieldWords part={at} field={['desc']}>{wholeSentencesWithin(desc, 200)}</FieldWords></p>}
                 </Entry>
               );
             })}
@@ -665,3 +673,4 @@ export default React.memo(DefenseTab);
 import { beastsReadinessOf } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the beasts grade read against the need; at the end of the file, so no cited line moves
 import { institutionDescShown } from '../../../domain/display/institutionDescShown.js'; // SURVEY S-A-4: the one reader of a house's description; at the END, so no cited line moves
 import { DOOR, doorClosed } from '../../../lib/underDevelopment.js'; // DOORS 27 (X3): the threat caption's clause on re-judging is the closed Realm's; at the END, so no cited line moves
+import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { itemPartAddress } from '../../../domain/editKit/partFields.js'; import { DEFENSE_GUARD, DEFENSE_ORDER } from '../../../domain/editKit/kinds/defense.js'; // QUILLS 1: the kit on Defence; at the end of the file, so no cited line moves

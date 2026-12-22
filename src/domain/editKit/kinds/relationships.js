@@ -6,8 +6,10 @@
  * of the tie, in the order its card prints them: its description and its line of tension, neither with a lead. Both are printed
  * through the kit wherever a page prints them: the tab and the dossier search's tie card (G-T7, the chair's grant of 21:16 UTC).
  *
- * NO KIND: a conflict (an eye only: its stakes are a word the engine picks, its sentence is printed elsewhere and not on the tab,
- * its parties and issue are its identity); the neighbours, the cross-settlement contacts and engagements, the neighbour mirror
+ * A QUARREL (QUILLS 1; row 12 of the one table) is a card of the kind `conflict` with TWO HOMES: found in the town's `conflicts`,
+ * its words laid in the powers' list too. Its issue is a part of its id, so a reworded one keeps the id its forged words gave it.
+ *
+ * NO KIND: the neighbours, the cross-settlement contacts and engagements, the neighbour mirror
  * (no card of the veil, so no address of their own).
  */
 
@@ -15,4 +17,6 @@
 export const RELATIONSHIP_KINDS = Object.freeze({
   tie: { card: 'relationship', lists: [['relationships']], heading: 'NPC Relationships',
     fields: [['description', null], ['tension', null]] },
+  quarrel: { card: 'conflict', lists: [['conflicts']], also: [['powerStructure', 'conflicts']], heading: 'Active Conflicts',
+    fields: [['issue', null], ['stakes', 'At stake'], ['plotHooks', 'Hook']] },
 });

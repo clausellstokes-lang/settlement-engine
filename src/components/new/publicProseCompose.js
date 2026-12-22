@@ -34,7 +34,7 @@ import { faithDeskReadings, warFaithDeskRungs } from './tabs/WarFaithDesk.jsx';
 import { magicDeskRead } from './magicDeskRead.js';
 import { isolationDeskRead, viabilityVerdictRead } from './viabilityDeskRead.js';
 import { flag } from '../../lib/flags.js';
-import { POWER_BLOC_RUNGS, governanceAccountRead, powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf } from './powerDeskRead.js';
+import { POWER_BLOC_RUNGS, governanceAccountShipped, powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf } from './powerDeskRead.js';
 import { populationTrendBand } from '../../domain/display/trendLens.js';
 import { computeChainSets } from './tabHelpers.js';
 import { isPhantomRecord } from '../../domain/edit/phantoms.js';
@@ -104,7 +104,7 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   }), POWER_BLOC_RUNGS)],
   // The governance account paragraph (OWNER-WORDS-DOSSIER item 3), as text: the player view,
   // drawn from the record after the public strip (VEIL-FIX R2).
-  ['power:governance', (s, publicDossier, ctx) => governanceAccountRead(s, { publicDossier, playerView: true, veiledRecord: ctx?.veiledRecord })],
+  ['power:governance', (s, publicDossier, ctx) => governanceAccountShipped(s, { publicDossier, playerView: true, veiledRecord: ctx?.veiledRecord })],
   // DS-POW-3, one line per faction with a ladder, as a list (a faction's NAME never becomes a
   // key, so the projection's key denylist cannot strip one).
   ['power:ladder', (s, publicDossier) => {

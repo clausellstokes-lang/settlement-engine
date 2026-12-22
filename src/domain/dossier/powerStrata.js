@@ -29,6 +29,7 @@
  * that flags `isPower` on the roster is name-identity, matching the domain.
  */
 
+import { isMakersWords } from '../display/makersWords.js';
 import { coupContenders } from '../rulingPowerCoup.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { factionArchetype } from '../factionArchetypes.js';
@@ -656,7 +657,7 @@ export function powerDescShownOf(settlement, faction, text) {
  * @param {{ isGoverning?: unknown } | null | undefined} faction @param {unknown} text @returns {string} */
 function powerDescClaimShown(settlement, faction, text) {
   const desc = typeof text === 'string' ? text : '';
-  if (!desc || faction?.isGoverning !== true) return desc;
+  if (!desc || faction?.isGoverning !== true || isMakersWords(settlement, desc)) return desc;
   const line = kindClaimLineOf(desc);
   if (!line) return desc;
   const kinds = KIND_CLAIM_LINES[line];

@@ -33,11 +33,10 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   saving: 'Saving\u2026',
   cancel: 'Cancel',
   add: 'Add',
-  // WHAT AN ADD COSTS, once a page, under its heading (NO FOLDS, G7; the chair's words, row 1213 of the second pass)
-  addStays: 'To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
   // THE PAGES THAT CHANGE A KIND (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22: "replace the action from add to change,
   // and the same pages can both add and remove"): the one line under the heading; what the pressing puts in and takes out
-  changeStays: 'What you take out does not come back as it was. To keep a way back, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  // (UNDO 1; the chair's words of 09:16 UTC on 2026-12-22: one sentence for every page that adds or takes out)
+  changeStays: '\u201cUndo\u201d takes back one change. To keep an older way back, take a snapshot under \u201cNotes\u201d, \u201cVersions\u201d.',
   remove: 'Remove',
   alsoRemoved: 'Also removed',
   working: 'Working\u2026',
@@ -72,15 +71,6 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   rumourOwnWords: 'Your own words',
   findRumour: 'Search the pool',
   searchRumours: 'Search this list: debt',
-  // the page of one rumour, in the form of the page of a text (QUILLS 2)
-  nameInstitutions: 'Institutions',
-  namesLine: 'Press a name and it goes in where you are writing. It becomes a link to its card.',
-  findName: 'Search names',
-  readyTexts: 'Ready texts',
-  useThis: 'Use this',
-  inUse: 'In use',
-  otherTexts: 'Other texts',
-  noReadyTexts: 'There are no ready texts for this. Write your own.',
   added: 'Added',
   changed: 'Changed',
   removed: 'Removed',
