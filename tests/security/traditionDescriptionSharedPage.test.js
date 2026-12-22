@@ -114,7 +114,9 @@ describe('PROVEN BORN: a lit coup — the mirror\'s owner is a criminal seat', (
     const served = toPublicSafe(withMirror, { full: true });
     expect(Array.isArray(served.traditions)).toBe(true); // the mirror does travel on a full share
     const d = describeTradition(served.traditions[0], served, { audience: 'reader' });
-    expect(d.named.powers).toEqual([]);
+    // the reader's face (2026-12-22, the chair): a seat a reader is not shown reads as the place's own council, here as on
+    // every other road, so the rite's keeper is the council that face shows
+    expect(d.named.powers).toEqual(['City Council']);
     // anchored: the arm above asserts the owner's page names the Thieves' Guild for this lit record
     expect(d.text).not.toMatch(/Thieves/);
   });
@@ -547,7 +549,7 @@ describe('TRAD-2 UNIT 2, PROVEN BORN: with EVERY address the curate screen can h
     expect(owner(hiddenFrom(t.raw, allHidden(t)))).not.toBe(owner(t.raw));
   }, 240000);
 
-  it('THE CHAIR\'S QUESTIONS (a) and (b): with everything hidden, every non-veiled power, the stress readings, every event row and the founding stand', () => {
+  it('THE CHAIR\'S QUESTIONS (a) and (b): with everything hidden, every non-veiled power, the stress readings, every event row and the founding\'s age stand', () => {
     for (const t of towns) {
       const veil = allHidden(t);
       // the served document against the projection it was veiled from; the record the rows are drawn over against the owner's
@@ -561,7 +563,10 @@ describe('TRAD-2 UNIT 2, PROVEN BORN: with EVERY address the curate screen can h
         const events = (s) => (s.history?.historicalEvents || []).map((e) => [e.name, e.templateType, e.severity, e.yearsAgo]);
         expect(events(doc), `${t.tier}: events`).toEqual(events(before));
         expect(doc.history?.founding?.age, `${t.tier}: founding`).toBe(before.history?.founding?.age);
-        expect(doc.history?.founding?.foundedBy, `${t.tier}: founding`).toBe(before.history?.founding?.foundedBy);
+        // the founding's words have an eye of their own since the owner's order of 08:26 UTC on 2026-12-22 (textEyes.js), and
+        // everything is hidden here: they leave, the age stays, and the drawn rows never read them (UNIT 4, PLANT 1 below)
+        expect(typeof before.history?.founding?.foundedBy, `${t.tier}: founding, not vacuous`).toBe('string');
+        expect(doc.history?.founding?.foundedBy, `${t.tier}: founding`).toBeUndefined();
       }
     }
   }, 240000);
@@ -1234,8 +1239,8 @@ describe('TRAD-4 UNIT 10: the drawn rows print no sentence twice, and the reader
     ['town', 'south_asian', 'trad-d-town-south_asian'], ['hamlet', 'celtic', 'trad-c-hamlet-celtic'], ['metropolis', 'east_asian', 'trad-d-metropolis-east_asian'],
   ].map(([tier, culture, seed]) => born(tier, culture, seed));
 
-  it('born towns the pool found repeating (Ringthwaite and Bergbrekka among them): no drawn row prints a sentence another row of its town prints', () => {
-    expect(towns.slice(0, 2).map((t) => t.name)).toEqual(['Ringthwaite', 'Bergbrekka']);
+  it('born towns the pool found repeating (Carnriabhach and Langsletten among them, by the names they are born with since the pools grew): no drawn row prints a sentence another row of its town prints', () => {
+    expect(towns.slice(0, 2).map((t) => t.name)).toEqual(['Carnriabhach', 'Langsletten']);
     const found = [];
     for (const t of towns) for (const s of twice((sharedTraditionRowsOf(t) || []).map((r) => r.text))) found.push(`${t.name}: ${s}`);
     expect(found).toEqual([]);

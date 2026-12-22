@@ -139,10 +139,12 @@ function withoutXmp(buf) {
 const FILES = {
   [STRIP_REL]: {
     size: [STRIP_W, STRIP_H],
-    bytes: 70230,
-    ceiling: 70500,
-    sha256: '427f9d98fb9a714c443f074b233ab9ec9cf494e2bd6f096b67d2691c08502dd2',
-    kitSha256: 'e2f7dc00d11a83af2618a553ff013782dcef28b8fc2b5aa0761f108756544dbf',
+    // The owner's repaint of 2026-12-16 (Create painted as Forge): 69,618 B as repainted, plus the
+    // credit put back on 2026-12-22. The ceiling moved with the file (70,500 for the first cut).
+    bytes: 71414,
+    ceiling: 71414,
+    sha256: '04894de53a083a48d053a7ef6a8597e29d6432ef3420898c7ff59920c9ec9743',
+    kitSha256: 'd59e986344b60b9d9497ba18555934091df10f634321e5ef53b9c8b5e40aa786',
     restored: '2026-09-16',
   },
   // The chair's re-cut (2026-09-17): the kit's arrow-filler-v3.q90.webp (6,366 B) plus the
@@ -471,8 +473,10 @@ describe('(f2) the hover glow boxes sit on the plates and words, clear of the co
       if (heavy && start < 0) start = x;
       if (!heavy && start >= 0) { cordRuns.push([start, x]); start = -1; }
     }
-    // The nock's binding, the plate's red wax seal (inside the plate) and binding 1 (two runs).
-    expect(cordRuns).toEqual([[79, 118], [368, 407], [514, 536], [537, 544]]);
+    // The nock's binding, the plate's red wax seal (inside the plate; two runs) and binding 1 (two
+    // runs). Re-read 2026-12-22 on the repaint's second encode: the seal was [368, 407] in one run
+    // and the nock's binding [79, 118]; no pixel there moved by more than 28 levels.
+    expect(cordRuns).toEqual([[81, 118], [369, 374], [375, 404], [514, 536], [537, 544]]);
     expect(LOGO_PLATE.x0).toBeGreaterThanOrEqual(118);
     expect(LOGO_PLATE.x1).toBeLessThanOrEqual(BINDINGS[0].x0);
     const failures = [];

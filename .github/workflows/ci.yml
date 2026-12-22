@@ -111,15 +111,15 @@ jobs:
   #
   # THE SHAPE. Two jobs, and the verdict is taken ONCE, as before:
   #   1. `check-tests-shard` runs the ratchet's OWN source-phase runner command with
-  #      `--shard=<i>/6` appended (scripts/test-ratchet-shard.mjs imports `runnerCommandOf` and
-  #      `runnerEnvOf` from scripts/check-test-ratchet.mjs, never a hand copy), six shards in
-  #      parallel. vitest's own sequencer splits the file set by a hash of each path, so the six
-  #      are a PARTITION of the serial run's files (measured at 8f3b8bf4b: 3,632 files =
+  #      `--shard=<i>/12` appended (scripts/test-ratchet-shard.mjs imports `runnerCommandOf` and
+  #      `runnerEnvOf` from scripts/check-test-ratchet.mjs, never a hand copy), twelve shards in
+  #      parallel (six until 2026-12-22). vitest's own sequencer splits the file set by a hash of each path, so the shards
+  #      are a PARTITION of the serial run's files (measured with six at 8f3b8bf4b: 3,632 files =
   #      606 + 606 + 605 + 605 + 605 + 605, none in two shards, none missing). A shard's exit is
   #      NOT a verdict — vitest exits non-zero on the census's banked reds — so the shard step does
   #      not go red on test failures; it uploads its report and its runner exit.
   #   2. `check-tests` (this id and name, so the `check` aggregate and any required check stay as
-  #      they are) downloads the six, MERGES them (scripts/merge-vitest-shard-reports.mjs: fails
+  #      they are) downloads them all, MERGES them (scripts/merge-vitest-shard-reports.mjs: fails
   #      CLOSED on a missing or unparseable report, a wrong report count, a file in two shards, an
   #      empty shard, a missing exit file, and a non-zero exit under a report that says success)
   #      and runs the ratchet's existing read-only verdict on the merged report:
@@ -129,9 +129,12 @@ jobs:
   #      says success AND every runner exited 0, because --from-log reads the runner's exit there.
   #      It runs even when a shard failed (`!cancelled()`), so it fails closed with a reason and
   #      never skips.
-  # Six is the house's shard count: the chair's local whole check (docs/chair/2026-11-17/tools/
-  # whole.sh on lane/chair-2026-11-08) splits the suite the same way, so a shard there and here
-  # hold the same files.
+  # Six was the house's shard count, as in the chair's local whole check; no seat runs that check any more.
+  #
+  # TWELVE SINCE 2026-12-22 (the chair). The suite holds 5,104 files now, and on the ground of the one join (run
+  # 51056404164) four of the six parts were CUT at the cap of 60; the two that concluded took 46m17s and 57m41s. A part
+  # of twelve holds half of one of six. The cap stays 60: 57m41s halved is 29 minutes, x 1.5 = 43m30s, rounded up to
+  # 45, and the four cut parts were longer than the longest that concluded. Re-take it at the first run that concludes.
   #
   # THE SHARD CAP BY THE HOUSE RULE (point 76, 2026-11-20): the longest CONCLUDED shard here is shard 6,
   # 36m04s in run 44659169256 at 85fccf898 (36m01s on the run before it; shards 1, 3 and 4 took 13m50s,
@@ -144,13 +147,13 @@ jobs:
   # (services, checkout, the ledger fetch, npm ci: 51 s in run 44295605654) = 26m20s;
   # × 1.5 = 39m30s → 45.
   check-tests-shard:  # deploy-gate: optional — required transitively: the `check-tests` verdict needs it and judges its reports
-    name: Gate / test ratchet · shard ${{ matrix.shard }} of 6
+    name: Gate / test ratchet · shard ${{ matrix.shard }} of 12
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     env:
       CUSTOM_CONTENT_CONCURRENCY_DATABASE_URL: >-
         postgresql://postgres:postgres@127.0.0.1:5432/postgres
@@ -208,12 +211,12 @@ jobs:
         shell: bash
         run: |
           sh scripts/gate-mutex.sh --run -- node scripts/test-ratchet-shard.mjs \
-            "${{ matrix.shard }}" 6 "$RUNNER_TEMP/test-ratchet-shards/shard-${{ matrix.shard }}-of-6.json"
+            "${{ matrix.shard }}" 12 "$RUNNER_TEMP/test-ratchet-shards/shard-${{ matrix.shard }}-of-12.json"
       - name: Upload this shard's report, exit and runner output
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-ratchet-shard-${{ matrix.shard }}-of-6
+          name: test-ratchet-shard-${{ matrix.shard }}-of-12
           path: ${{ runner.temp }}/test-ratchet-shards/
           if-no-files-found: warn
           retention-days: 14
@@ -241,14 +244,14 @@ jobs:
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
-          pattern: test-ratchet-shard-*-of-6
+          pattern: test-ratchet-shard-*-of-12
           path: ${{ runner.temp }}/test-ratchet-shards
           merge-multiple: true
-      - name: Merge the six shard reports (fails closed)
+      - name: Merge the twelve shard reports (fails closed)
         shell: bash
         run: |
           set -o pipefail
-          node scripts/merge-vitest-shard-reports.mjs --count 6 \
+          node scripts/merge-vitest-shard-reports.mjs --count 12 \
             --dir "$RUNNER_TEMP/test-ratchet-shards" --out "$RUNNER_TEMP/test-ratchet-merged.json" 2>&1 | tee test-ratchet-merge.log
       # The ratchet's red (which rows regressed, which failure class, the census verdict) is
       # otherwise visible only to a signed-in viewer of the raw log; the estate reads its own CI
@@ -292,7 +295,7 @@ jobs:
             const log = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : `(no ${file})`;
             console.log(`::error title=${title}::${enc(log.slice(-60000))}`);
           }
-          // The verdict judged the MERGED report of the six shards; under --from-log the ratchet
+          // The verdict judged the MERGED report of the twelve shards; under --from-log the ratchet
           // takes no stable copy, so the failed tests are read from the merged report itself.
           const merged = path.join(process.env.RUNNER_TEMP || '', 'test-ratchet-merged.json');
           if (!fs.existsSync(merged)) {
@@ -318,7 +321,8 @@ jobs:
   check-build:  # deploy-gate: optional — required transitively by the `check` aggregate
     name: Gate / build and dist
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 2026-12-22: 7m12s on run 51056404164; x 1.5, rounded UP to the next 15 = 15.
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -372,8 +376,17 @@ jobs:
             test "$result" = success || exit 1
           done
 
-  e2e:
-    name: Chromium end-to-end
+  # EIGHT PARTS AND ONE VERDICT SINCE 2026-12-22 (the chair). The project holds 627 cases and the runner takes about 22
+  # seconds a case: on the ground of the one join (run 51056404164) the one job was CUT at 45 minutes with 112 cases
+  # done, so it could never conclude, and the live site's gate (scripts/vercel-ignore-build.mjs) requires it green.
+  # `--shard=<i>/8` is Playwright's own partition (fullyParallel splits it by case): about 79 cases a part, 29 minutes.
+  # The verdict job below keeps the id and the name the two deploy gates read.
+  e2e-shard:  # deploy-gate: optional — required transitively: the `e2e` verdict needs it and passes on nothing less
+    name: Chromium end-to-end · part ${{ matrix.shard }} of 8
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     # PINNED to ubuntu-24.04, NOT ubuntu-latest (CI-FIT, 2026-11-10). GitHub moved `ubuntu-latest` to Ubuntu 26.04,
     # and the pinned Playwright 1.60.0 cannot install a browser there: master's scheduled run 42635256465
     # (2026-11-09 14:30 UTC, commit db832c892, the same commit green on 2026-11-07) failed this job in under a
@@ -454,7 +467,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npx playwright test --project=chromium --reporter=github,json 2>&1 | tee e2e-chromium.log
+          npx playwright test --project=chromium --shard=${{ matrix.shard }}/8 --reporter=github,json 2>&1 | tee e2e-chromium.log
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-chromium.json
 
@@ -464,9 +477,11 @@ jobs:
         run: node scripts/check-e2e-not-vacuous.mjs --results playwright-chromium.json
 
       - name: Guard mobile e2e is not vacuous (static)
+        if: ${{ !cancelled() && matrix.shard == 1 }}
         run: node scripts/check-e2e-not-vacuous.mjs --projects mobile-safari
 
       - name: Audit mobile pointer targets
+        if: ${{ !cancelled() && matrix.shard == 1 }}
         shell: bash
         run: |
           set -o pipefail
@@ -475,6 +490,7 @@ jobs:
           PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-mobile.json
 
       - name: Guard mobile e2e executed (runtime)
+        if: ${{ !cancelled() && matrix.shard == 1 }}
         run: node scripts/check-e2e-not-vacuous.mjs --results playwright-mobile.json
       # Readable without sign-in: every failing spec with its error, and the tails of both logs.
       - name: Failure receipt (e2e)
@@ -495,6 +511,35 @@ jobs:
           }
           EOF
           for f in e2e-chromium.log e2e-mobile.log; do [ -f "$f" ] && { echo "## $f (last 80 lines)"; echo '```'; tail -n 80 "$f"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; done
+      # The parts' own reports, so that one list of every red case can be made without a second run.
+      - name: Upload this part's reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-part-${{ matrix.shard }}-of-8
+          path: |
+            playwright-chromium.json
+            playwright-mobile.json
+          if-no-files-found: warn
+          retention-days: 14
+          overwrite: true
+
+  e2e:
+    name: Chromium end-to-end
+    runs-on: ubuntu-latest
+    needs: [e2e-shard]
+    if: ${{ !cancelled() }}
+    timeout-minutes: 5
+    steps:
+      # A matrix concludes `success` only when every part did; a red, a cut or a skipped part is anything else.
+      - name: Require every part to have concluded green
+        env:
+          PARTS_RESULT: ${{ needs.e2e-shard.result }}
+        run: |
+          if [ "$PARTS_RESULT" != success ]; then
+            echo "::error title=Chromium end-to-end::the browser parts concluded '$PARTS_RESULT', not success"
+            exit 1
+          fi
 
   performance:
     name: Production-build browser performance
@@ -601,6 +646,14 @@ jobs:
     # and is green, with three of the seven reporting byte-identical numbers to the
     # 2026-07-09 whole-suite baseline recorded in vite.config.js and the other four
     # reporting HIGHER (coverage grew since July). No floor is near.
+    # ⭐ THE SET IS NAMED, NOT GRAPHED (2026-12-22, the twenty-fifth chair). `vitest
+    # related` follows the import graph through the store, which nearly every page test
+    # loads: on run 51056404164 it was cut at 60 minutes with 298 test files done and no
+    # floor reported. The step now asks scripts/floored-suites.mjs for the test files that
+    # import one of the seven THEMSELVES: 125 files, 1,016 cases, four minutes on the
+    # chair's box, and every floor holds. The argument above carries it: fewer tests can
+    # only lower a percentage. And the ratchet is the sharper for it, because a money test
+    # that is deleted can no longer be covered up by a page that touches the same lines.
     # ⭐ THE EXHAUSTIVE FORM IS NOT RETIRED: the package.json script
     # `test:coverage:floors` still runs the WHOLE suite under coverage and is
     # unchanged, byte for byte. It is the local form to reach for when the question
@@ -663,10 +716,10 @@ jobs:
           cache: npm
       - run: npm ci
       # THE SEVEN PATHS ARE SPELLED ONCE, in FLOORED, and BOTH uses read that one
-      # array: the `related` positionals and the --coverage.include rows. They cannot
-      # drift from each other because there is only one list. Every expansion is
-      # quoted (`"${FLOORED[@]}"`), so a path containing a space could never be split
-      # into two arguments. The mutex is spelled here rather than reached through the
+      # array: the choice of the test files (scripts/floored-suites.mjs) and the
+      # --coverage.include rows. They cannot drift from each other because there is
+      # only one list. Every expansion is quoted (`"${FLOORED[@]}"`), so a path
+      # containing a space could never be split into two arguments. The mutex is spelled here rather than reached through the
       # npm script because that script is the exhaustive whole-suite form and stays
       # that way; this job is the scoped proof of it.
       - name: Coverage floors (scoped to the tests that can reach the seven floored files)
@@ -685,8 +738,10 @@ jobs:
           for floored_file in "${FLOORED[@]}"; do
             include+=("--coverage.include=$floored_file")
           done
-          sh scripts/gate-mutex.sh --run -- npx vitest related "${FLOORED[@]}" \
-            --run --coverage --coverage.reporter=text "${include[@]}"
+          suites="$(node scripts/floored-suites.mjs "${FLOORED[@]}")"
+          mapfile -t suite_files <<< "$suites"
+          sh scripts/gate-mutex.sh --run -- npx vitest run "${suite_files[@]}" \
+            --coverage --coverage.reporter=text "${include[@]}"
 
   deno-tests:
     name: Edge function execution tests (Deno)

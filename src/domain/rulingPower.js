@@ -43,7 +43,6 @@ import { FACES_127 } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (1
 // closure via `domain/events/mutateEntities.js`, which imports this same symbol.
 // @enforced-by tests/build/vendorPdfLazy.test.js (first-paint byte budget).
 import { rollsRegisterVii } from './density/densityLaw.js';
-import { resolveSibling } from './facts/drawDeclared.js';
 import { alternateFormOf, contestKindOf, formSlotOf, pairLicense, preferredFormOf } from './seat/seatTable.js';
 import { powerKindOf, storedFormOf, withoutGoverningVerdictsOf } from './facts/powerKind.js'; // R5 and READER 124b's stopper (2): the seat's stored form (the leaf seatTable.js already imports)
 // THE SEAT LAW'S ONE READER (SEAT-1 train 1, U1): an import-free leaf, so it carries nothing behind it into first paint.
@@ -496,7 +495,7 @@ const ASCENDANT_GAIN = 6;
  * THE CHANGE OF RULER on a record whose government stands apart from its powers (`seat/changeOfRuler.js`): the door's own work on it,
  * legitimacy, stability, the grudges of the losers, the lineage and the line that tells it.
  * @param {RulingPowerSettlement} settlement @param {RulingFaction} governing @param {string} newPowerName
- * @param {{ cause: keyof typeof LEGITIMACY_SEEDS, tick: number | null, losers: string[], opts: { demoteIncumbent?: boolean, facts?: object | (() => object) | null } }} at
+ * @param {{ cause: keyof typeof LEGITIMACY_SEEDS, tick: number | null, losers: string[], opts: { demoteIncumbent?: boolean } & Noting }} at
  * @returns {{ settlement: Object, transfer: Object|null, error: string|null }}
  */
 function passSeat(settlement, governing, newPowerName, { cause, tick, losers, opts }) {
@@ -551,7 +550,7 @@ function passSeat(settlement, governing, newPowerName, { cause, tick, losers, op
         previousGovernments: [...(ps.previousGovernments || []), { label: fromGovernment, power: fromPower, cause, tick }].slice(-MAX_PREVIOUS_GOVERNMENTS),
         publicLegitimacy,
         factionRelationships: [...ties, ...grudges],
-        stability: resolveSibling(STABILITY_BY_CAUSE[cause], RULING_POWER_SIBLINGS, { facts: opts.facts ?? null, poolId: 'rulingPower:STABILITY_BY_CAUSE', surface: 'power', drawKind: 'T' }),
+        stability: noted(STABILITY_BY_CAUSE[cause], 'rulingPower:STABILITY_BY_CAUSE', opts),
         recentConflict: cause === 'coup'
           ? `${powerNameWithArticle(winner, true)} overthrew ${from}. ${now}`
           : `Power passed to ${powerNameWithArticle(winner)} by ${cause}. ${now}`,
@@ -601,8 +600,9 @@ function passSeat(settlement, governing, newPowerName, { cause, tick, losers, op
  * @param {object | (() => object) | null} [opts.facts] CENSUS-1f (Appendix B row 116, T): the
  *   settlement's `factsOf`, handed by the caller (this module cannot import the facts home: its
  *   graph reaches this file). The new government's desc and the cause's stability line resolve
- *   through `resolveSibling(…, RULING_POWER_SIBLINGS, …)`; both sets carry no twin, so a refused
+ *   through `opts.resolve` (below); both sets carry no twin, so a refused
  *   text keeps its words and an unanswered record is unchanged (resolveSibling's rule).
+ * @param {typeof import('./facts/drawDeclared.js').resolveSibling} [opts.resolve] the resolver, handed by whoever keeps a ledger (`noted`)
  * @param {ReadonlyArray<string> | (() => ReadonlyArray<string>) | null} [opts.seatCircumstances] SEAT-1 train 1, U5: the
  *   circumstances the town's record holds (`seat/seatCircumstances.js :: seatCircumstancesOf`), a list or a thunk of
  *   one, read only under the seat law and only for a `licensed` pair (`keepsForm`). Absent: a licence reads NOT held.
@@ -687,7 +687,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
           faction: toGovernment,
           ...(f.name != null ? { name: toGovernment } : {}),
           ...(seatCategory ? { category: seatCategory } : {}),
-          desc: resolveSibling(GOVERNMENT_DESCS[archetype] || GOVERNMENT_DESCS[A.OTHER], RULING_POWER_SIBLINGS, { facts: opts.facts ?? null, poolId: 'rulingPower:GOVERNMENT_DESCS', surface: 'power', drawKind: 'T' }), // CENSUS-1f (row 116): the door is `opts.facts`
+          desc: noted(GOVERNMENT_DESCS[archetype] || GOVERNMENT_DESCS[A.OTHER], 'rulingPower:GOVERNMENT_DESCS', opts), // CENSUS-1f (row 116): the door is `opts.facts`
         }),
         isGoverning: true,
         modifiers: [...(f.modifiers || []), cause === 'coup' ? 'seized_power' : cause],
@@ -872,7 +872,7 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
         ...(kept ? {} : { previousGovernments }),
         publicLegitimacy,
         factionRelationships: [...renamedRelationships, ...extraRelationships],
-        stability: resolveSibling(STABILITY_BY_CAUSE[cause], RULING_POWER_SIBLINGS, { facts: opts.facts ?? null, poolId: 'rulingPower:STABILITY_BY_CAUSE', surface: 'power', drawKind: 'T' }), // CENSUS-1f (row 116)
+        stability: noted(STABILITY_BY_CAUSE[cause], 'rulingPower:STABILITY_BY_CAUSE', opts), // CENSUS-1f (row 116)
         // ⭐ THE THIRD BRANCH IS §810.8's WHOLE POINT SAID IN PLAIN WORDS. This is not a
         // news beat; it is the prose the dossier, the summary tab, the power tab and the
         // PDF's power section all read, so it is where a reader of the world actually
@@ -898,6 +898,18 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
     error: null,
   };
 }
+
+/**
+ * ONE OF THE TWO TABLES' LINES, NOTED. Neither set below carries a twin, so `facts/drawDeclared.js :: resolveSibling` changes no word
+ * here: it notes the line in the presumption ledger. The first load reads this file, and the import brought the facts' whole
+ * vocabulary with it; so whoever keeps a ledger hands the resolver in (`opts.resolve`), and without it the line stands as it is.
+ * @param {string} line @param {string} poolId @param {Noting} opts @returns {string}
+ */
+function noted(line, poolId, opts) {
+  return opts.resolve ? opts.resolve(line, RULING_POWER_SIBLINGS, { facts: opts.facts ?? null, poolId, surface: 'power', drawKind: 'T' }) : line;
+}
+
+/** @typedef {{ facts?: object | (() => object) | null, resolve?: typeof import('./facts/drawDeclared.js').resolveSibling }} Noting */
 
 /**
  * DECLARED SIBLINGS, CARRIED (CENSUS-5b unit 2, 2026-11-05; the chair's ruling R-C): a transfer
