@@ -8,14 +8,12 @@
  * a place saved before read as they did. Pure: no roll, no clock.
  * @enforced-by tests/domain/seat/seatOffice.test.js
  */
-import { GOVERNMENT_BOXES } from '../../data/governmentGrid.js';
-
 /**
  * @typedef {Object} SeatOffice
  * @property {string} kind        the archetype of the power in the seat
  * @property {string} government  the standing government's name
  * @property {string | null} title the title the seat gives; null under a council or an assembly
- * @property {string | null} first the title of a body's first member; null where one person rules
+ * @property {any} seat           the seat as the record holds it
  * @property {boolean} crown      the title is a crown's: printed from the seat, never written on a card
  * @property {'male' | 'female' | null} sex  set where the title has two forms
  * @property {boolean} vacant
@@ -28,10 +26,9 @@ export function seatOfficeOf(powerStructure) {
   if (!seat || typeof seat !== 'object') return null;
   const regent = seat.crisis?.government?.title || null;
   const body = seat.way === 'council' || seat.way === 'assembly';
-  const box = body ? GOVERNMENT_BOXES.find((b) => b.key === seat.box && b.name === seat.name) || GOVERNMENT_BOXES.find((b) => b.key === seat.box) : null;
   const kind = String(seat.kind || '');
   return {
-    kind, government: String(seat.name || ''), title: regent || (body ? null : seat.title || null), first: box ? box.ruler : null,
+    kind, government: String(seat.name || ''), title: regent || (body ? null : seat.title || null), seat,
     crown: !regent && seat.way === 'crown', sex: seat.sex === 'male' || seat.sex === 'female' ? seat.sex : null, vacant: seat.vacant === true,
     // a steward keeps the place for another; an occupier's officer and a crown's governor over the nobility's land are sent
     sendsItsOwn: seat.way === 'steward' || kind === 'occupation' || (kind === 'noble' && seat.way === 'office'),
@@ -49,17 +46,3 @@ const WIZARD_CROWNS = /\bwizard\s+(?:king|queen|lord|lady)\b/gi;
  * @param {string} text @returns {string}
  */
 export const withoutCrownTitles = (text) => text.replace(WIZARD_CROWNS, ' ');
-
-/**
- * The seat's title where this card is the one who sits in it and its own words do not say it: the first of the power in the seat.
- * null for any other card, for a body, for an empty seat and for a record that names no seat.
- * @param {any} settlement @param {any} card @returns {string | null}
- */
-export function seatTitleOnCard(settlement, card) {
-  const office = seatOfficeOf(settlement?.powerStructure);
-  if (!office?.title || office.vacant) return null;
-  const power = settlement.powerStructure.governingName;
-  if (!Array.isArray(card?.memberships) || !card.memberships.some((/** @type {any} */ m) => m?.power === power && m?.rank === 1)) return null;
-  const own = `${card.role || ''} ${card.title || ''} ${card.institution?.title || ''}`.toLowerCase();
-  return own.includes(office.title.toLowerCase()) ? null : office.title;
-}

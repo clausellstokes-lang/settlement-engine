@@ -29,12 +29,15 @@ const town = (power, kind, way, more = {}, rows = null) => {
 };
 
 describe('the government, the seat, the ruler', () => {
-  test('a council: the government by name, the power with its strength, the person by their own post', () => {
+  test('a council: the government by name, the power with its strength, the person by the title of its first', () => {
     const s = town('Military', 'military', 'council');
     const head = seatHeadOf(s);
     expect(head.government).toBe(s.powerStructure.government);
     expect(head.seat).toEqual({ name: 'Military', strength: s.powerStructure.factions.find((f) => f.isGoverning).powerLabel });
-    expect(head.ruler).toEqual({ name: 'Hild Bodmodsdottir', title: 'watch captain' });
+    expect(head.ruler).toEqual({ name: 'Hild Bodmodsdottir', title: 'First Captain' });
+    s.npcs[0].institution = { kind: 'house', key: 'Town watch', title: 'the watch captain' };
+    s.npcs[0].title = 'the watch captain';
+    expect(seatHeadOf(s).ruler.title).toBe('the watch captain and First Captain');
     expect(head.line).toBe(s.powerStructure.seat.desc);
     expect(head.why).toBe('');
   });

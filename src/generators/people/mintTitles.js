@@ -108,7 +108,7 @@ export function seatMintTitleFor(power, office = null) {
   const name = String(power || '').trim();
   if (office) {
     // a crown's title is never the person's: the card says what the person is in their own power
-    const given = office.crown ? SEAT_MINT_TITLES[bornNameOf(name)] || OWN_WORK_TITLES[name] : (office.title || office.first) && `the ${String(office.title || office.first).toLowerCase()}`;
+    const given = office.crown ? SEAT_MINT_TITLES[bornNameOf(name)] || OWN_WORK_TITLES[name] : (office.title || officeTitleOfSeat(office.seat)) && `the ${String(office.title || officeTitleOfSeat(office.seat)).toLowerCase()}`;
     if (given && !(office.crown && office.kind === 'noble')) return { title: given, fallback: false };
     return { title: headOf(powerNameWithArticle(name) || 'the seat'), fallback: true };
   }
@@ -132,5 +132,6 @@ export function otherMintRowFor(power) {
 }
 
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
+import { officeTitleOfSeat } from '../../data/cultureOfficeTitles.js';
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
