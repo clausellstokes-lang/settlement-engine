@@ -863,7 +863,7 @@
       "suite": "tests/property/heraldKnowledgeDeskGolden.test.js",
       "recordEnv": "UPDATE_GOLDEN",
       "proofForm": null,
-      "sha256": "d02bc35cf08aaeae49a38d1a3061144877e37b121cbf5202348abb27dbb98659",
+      "sha256": "b30f37a3cc02138aa9069a5086a7414c38db51d5955f96db0f98ca74be7ab5de",
       "rows": 372,
       "seedSet": null,
       "distinctFloor": null,
