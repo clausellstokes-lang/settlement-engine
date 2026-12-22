@@ -45,7 +45,7 @@ const SHELL = `<!doctype html>
     <title>SettlementForge</title>
     <meta name="description" content="Most generators roll on a table. This one simulates." />
     <meta property="og:site_name" content="SettlementForge" />
-    <meta property="og:title" content="SettlementForge — Forge a settlement worth running a campaign in." />
+    <meta property="og:title" content="SettlementForge: living settlements for game masters" />
     <meta property="og:description" content="Most generators roll on a table. This one simulates." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://settlementforge.com/" />
@@ -121,7 +121,7 @@ describe('prerender — pure render (build head == runtime head, the single sour
   it('the ROOT / preserves the hand-authored marketing card, only ADDING canonical + JSON-LD', () => {
     const html = renderStatic(SHELL, 'home', '/');
     // Marketing head is untouched (not overwritten with the generic per-view head).
-    expect(ogTitle(html)).toMatch(/Forge a settlement worth running a campaign in/);
+    expect(ogTitle(html)).toBe('SettlementForge: living settlements for game masters');
     // The two additions a scraper newly gets.
     expect(canonical(html)).toBe('https://settlementforge.com/');
     expect(jsonLdBlocks(html).find((b) => b.id === 'ld-site')).toBeTruthy();
