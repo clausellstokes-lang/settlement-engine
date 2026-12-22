@@ -14,6 +14,7 @@ import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { useLiveAiCostResolver } from '../../hooks/useLivePricing.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -84,9 +85,9 @@ export function useHandRailActions(acts) {
 }
 
 /** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
-const REGEN_ASK = (onConfirm, onCancel) => ({
+const REGEN_ASK = (price, onConfirm, onCancel) => ({
   tone: 'warning', title: 'Narrate again?',
-  body: 'The narrative is replaced, and this spends credits. The chronicle is kept.',
+  body: `The narration is replaced, and this spends ${price} credits. This cannot be undone.`,
   cancelLabel: 'Cancel', confirmLabel: 'Narrate again', onConfirm, onCancel,
 });
 
@@ -353,6 +354,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
     tier: authTier, canExportFreely, saveId, entitled: cachedEntitlement === true,
   }).allowed;
 
+  // Row 456: the price of the AI model chosen in the Account, the one the narration is charged at.
+  const priceOf = useLiveAiCostResolver();
   // THE CONFIRM, as the live panel holds it.
   const [confirmRegen, setConfirmRegen] = useState(false);
   // THE MONEY'S QUESTION BELONGS TO ITS TOWN (the chair's cure 3 of 21:17 UTC on 2026-12-20): handed another town, it is put away
@@ -383,7 +386,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-      purchasesAreOpen, exportIsPurchase,
+      purchasesAreOpen, exportIsPurchase, priceOf,
     });
     const first = items.findIndex((it) => it.primary);
     const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
@@ -411,7 +414,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // to the actions that stand (the rungs; in Edit mode its verbs), never in their place; a page's handed actions still replace all.
   if (adding) acts = [...acts, adding];
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
-  if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
+  if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(priceOf('narrative'), () => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
   const [handed, setHanded] = useState(/** @type {HandedAct[] | null} */ (null));
   if (handed) acts = handed;

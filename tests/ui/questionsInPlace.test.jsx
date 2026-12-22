@@ -55,7 +55,7 @@ describe('the bookmark\'s "Regenerate the narrative?" (organic/DossierRail.jsx) 
     noLayer();
     const q = li.querySelector('[data-question]');
     expect(q, 'the question in the line\'s place').toBeTruthy();
-    expect(words(q)).toBe('Narrate again? The narrative is replaced, and this spends credits. The chronicle is kept. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88)
+    expect(words(q)).toBe('Narrate again? The narration is replaced, and this spends 5 credits. This cannot be undone. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88)
     // RE-AIMED (WORDS 2, group A row 88): the answer now shares the line's words, so the line is sought outside the question
     expect(within(li).queryAllByRole('button', { name: /^Narrate again/ }).filter((x) => !x.closest('[data-question]')), 'the line gives its place').toEqual([]);
   });
