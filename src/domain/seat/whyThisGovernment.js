@@ -213,8 +213,10 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const first = seatSentence(settlement, holder, others, seatKey, holder.share);
   if (seatKey === 'occupied') return first || null;
   const words = wordsKeyOf(settlement, kind);
-  const plain = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
-  if (!plain) return first || null;
+  const ways = WAY_WHY_LINES[words][seat.way] ?? WAY_WHY_COMMON[seat.way];
+  if (!ways) return first || null;
+  // a power whose name is one ("Organized Crime") has leaders: "They" would have nobody to stand for
+  const plain = basePowerWordsOf(holder.name)?.plural === false ? ways.replace(/^They /, 'Its leaders ') : ways;
   const held = seat.way === 'steward' ? [] : (Array.isArray(why.way) ? why.way : []).filter((/** @type {WayReason} */ r) => reasonHolds(settlement, r)).slice(0, MOST_REASONS);
   const reasons = held.length ? reasonWords(settlement, held) : '';
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;

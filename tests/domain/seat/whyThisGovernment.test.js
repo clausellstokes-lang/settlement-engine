@@ -67,6 +67,12 @@ describe('how they rule', () => {
       ['They rule as a council', 'They decide by open vote'],
     ]);
   });
+  test('Organized Crime, one name with no lines of its own, rules by its leaders; the Elders keep "They"', () => {
+    const said = (name, kind, way) => whyLineOf(place({ name, kind, way, others: [['Artisans', 20]] })).split('. ')[1].replace(/,.*|\.$/, '');
+    expect(said('Organized Crime', 'criminal', 'council')).toBe('Its leaders rule as a council');
+    expect(said('Organized Crime', 'criminal', 'assembly')).toBe('Its leaders decide by open vote');
+    expect(said('Elders', 'government', 'council')).toBe('They rule as a council');
+  });
   test('two reasons at most, joined; a tyrant and an academy', () => {
     const mages = place({
       name: 'Mages', kind: 'arcane', institutions: [house('Academy of magic')], events: [{ templateType: 'tyranny', severity: 'major', yearsAgo: 26 }],

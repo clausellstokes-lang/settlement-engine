@@ -28,7 +28,7 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - F, the four pictures, `government-1/pictures/`, the new page alone (the owner, about 05:32 UTC), at 1280, device scale 2, the whole Power page, forged by the one lane under law 3: `merchants-under-mages` (city, Mages 26, Merchants 21 in the seat), `strongest-rules` (town, the Gentry), `village` (the Elders under a Headwoman, Religion a little stronger), `wizard-queen` (city), `besieged-city` (the Officials under a War Council, the Military stronger; the council is no row). The site's foot and the developer's button are left out of the picture.
 - Cured on the one lane while drawing: the tenth of its backing that every house owes whoever governs put 82 houses, the Mages' guild among them, behind the Merchants on the page (42 now, no share moves); three lines of "Rule and succession" said that the rulers weigh most where another power does; a plural power takes a plural verb in the power desk's lines ("the Elders keep it").
 
-- G, the four words seen in the pictures (abba8f13ad): the seat's key is read again from the last shares (`seatKeyOnTheShares`), at the birth and when the line is laid: 400 places forged under law 3 in all six sizes, 137 with a stronger power than the holder, none without the seat's sentence, none that says nobody is stronger where somebody is; council and open vote have lines of their own for the Nobility and the Gentry, Religion and the Military; "it" for Religion and Organized Crime; "the hall's orders". No draw moved. A copy that stores no key for the seat keeps what it said before.
+- G, the four words seen in the pictures (abba8f13ad): the seat's key is read again from the last shares (`seatKeyOnTheShares`), at the birth and when the line is laid: 400 places forged under law 3 in all six sizes, 137 with a stronger power than the holder, none without the seat's sentence, none that says nobody is stronger where somebody is; council and open vote have lines of their own for the Nobility and the Gentry, Religion and the Military; Organized Crime rules by "Its leaders" (the chair, 06:21 UTC); "it" for Religion and Organized Crime; "the hall's orders". No draw moved. A copy that stores no key for the seat keeps what it said before.
 
 ## STALE IN THE PICTURES
 - None: all five were shot again after G and after GOVERNMENT 4's tip; the ruler's title is now the culture's own (Lampikon: Demarch; Yerapatti: Nagarsheth; Xiaoyuan: Toshiyori; EasMadra: Queen under the Wizard Queen's name).
@@ -44,9 +44,9 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
   - tests/domain/tailDisplayCivicBatch3: the truce rows (3 seeds; each asks for a sentence with the place's name in it).
   - tests/generators/bar3PowersLines: C51168 r2r-town-34.
 - After the merge of GOVERNMENT 2 at bbc059d96c and GOVERNMENT 3 at 181c0daf18: 400 places again, none without the seat's sentence; ten besieged cities, no council in the list; the besieged city's page is the same to the last point. Green: crisisAddsNoPower, laterStepsOneSeat, whyThisGovernment, governmentRecord, readersFaceCases, readersFace.pglite.
-  - tests/security/readersFaceTwoPages (new with GOVERNMENT 3's tip): red, a STOP; red at GOVERNMENT 3's own tip too, so not from this join. Its particulars went to the chair by message.
+  - tests/security/readersFaceTwoPages (new with GOVERNMENT 3's tip): red, a STOP; red at GOVERNMENT 3's own tip too, so not from this join. Its cure is the second chair's; the particulars went there by message.
   - tests/lint/governmentNeverAPower.walker (d) and the case of (e) that counts on it: `readerFace.js` reads the marked row's name five times, the list holds four. A held file: neither it nor the list was touched. `crisisPeople.js`, `governmentChoose.js` and `rulerChoose.js` were cured (they ask `seatPowerOf` now). The other 37 cases passed before GOVERNMENT 4's tip; after it only the census was run again.
-- After the merge of GOVERNMENT 4 at 55e228ed3b (the maker's two choices, the titles by culture, LISTS 1): 400 places again, none without the seat's sentence. Green: governmentChoose, rulerChoose, governmentRename, seatTitles, whyThisGovernment, governmentRecord, crisisAddsNoPower, readersFaceCases. The rest of its files were not run here.
+- After the merge of GOVERNMENT 4 at 55e228ed3b (the maker's two choices, the titles by culture, LISTS 1): 400 places again, none without the seat's sentence. Green: governmentChoose, rulerChoose, governmentRename, seatTitles, whyThisGovernment, governmentRecord, crisisAddsNoPower, readersFaceCases. The rest of its files were not run here. The app builds (one build, no error; the pages after it were not laid out).
 
 ## NOT FOUND / NOT BUILT / CHOICES NOT BUILT
 - none
@@ -60,7 +60,7 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - The guard's list of readers of the marked row's name was taken again at the merge: 72 files to 73, 130 readings to 136. The ten that rose were written by the other seats before the guard reached them; they are read, not cured.
 
 ## LEFT
-- Organized Crime in the seat still says "They rule as a council": its name is singular too, and no line was ordered for it.
+- GOVERNMENT 3's 181c0daf18 stands in the one lane since 52f9403d9f, merged before the chair's word to wait; the second chair's cured tip merges on top of it.
 - The dial stays at 2. The bands of the seat's share (powerStateProse, coupRiskLabel) are not read under law 3. The guard's arm (c) is not laid here: the reader's face has GOVERNMENT 3's own tests. The cases of plan 5 and the test files of the plan's appendix are for the one full run.
 - `vite.config.js`: whether `foldSeat.js` and `openSettlement.js` stand in FIRSTPAINT2_LAZY_DOMAIN is to be seen in a build; no build was run on this lane.
 
