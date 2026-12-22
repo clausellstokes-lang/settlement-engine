@@ -864,42 +864,6 @@
     "snippet": "{score ?? '–'}"
   },
   {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 337,
-    "category": "floatInterpolation",
-    "snippet": "{flow}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 409,
-    "category": "floatInterpolation",
-    "snippet": "{iss.severity}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 508,
-    "category": "floatInterpolation",
-    "snippet": "{fb.deficitPct}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 508,
-    "category": "percentToken",
-    "snippet": "{fb.deficitPct}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 513,
-    "category": "floatInterpolation",
-    "snippet": "{fb.coveragePct}"
-  },
-  {
-    "path": "src/pdf/sections/EconomicsTrade.jsx",
-    "line": 513,
-    "category": "percentToken",
-    "snippet": "{fb.coveragePct}"
-  },
-  {
     "path": "src/pdf/sections/FaithWar.jsx",
     "line": 383,
     "category": "floatInterpolation",

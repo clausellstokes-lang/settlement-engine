@@ -72,11 +72,11 @@ const tabRow = (town) => {
 /** The PDF's FOOD SECURITY block, its leaves joined by "|". @param {any} town */
 const pdfBlock = (town) => {
   const lv = leaves(EconomicsTrade({ settlement: town, narrativeMode: false, vm: buildViewModel({ settlement: town }), stateProse: null }));
-  const k = lv.indexOf('FOOD SECURITY');
-  const end = lv.findIndex((x, i) => i > k && /^ECONOMIC FLOWS/.test(x));
+  const k = lv.indexOf('Food security');
+  const end = lv.findIndex((x, i) => i > k && /^Supply chains/.test(x));
   const b = k < 0 ? '' : lv.slice(k + 1, end > k ? end : k + 30).join('|');
-  return { b, production: fig(b, /PRODUCED\|([\d,]+)/), need: fig(b, /NEEDED\|([\d,]+)/), deficit: fig(b, /DEFICIT\|([\d,]+)/), cover: fig(b, /imports cover \|(\d+)\|/),
-    provision: fig(b, /provision covers \|([\d,]+)/) };
+  return { b, production: fig(b, /Production\|([\d,]+)/), need: fig(b, /\|Need\|([\d,]+)/), deficit: fig(b, /\|Short\|([\d,]+)/), imported: fig(b, /\|Imported\|([\d,]+)/),
+    provision: fig(b, /\|By \w+ provision\|([\d,]+)/) };
 };
 /** The journal's Economics page's Food row. @param {any} town @returns {string | null} */
 const journalFoodRow = (town) => {
@@ -92,22 +92,21 @@ describe('the food figures are one fact on the tab and the PDF; the journal prin
   beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of SEEDS) TOWNS[s] = birth(s); }, 120000);
   afterEach(cleanup);
 
-  test('every seed: the PDF block prints the tab row\'s production, need, Short, provision, and an import cover only where the row imports (every row)', () => {
+  test('every seed: the PDF block prints the tab row\'s production, need, Short, provision and import (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       try {
         const town = TOWNS[seed]; const tab = tabRow(town); const pdf = pdfBlock(town);
         expect(tab.t, `${seed}: the tab prints its row`).not.toBe('');
         expect(pdf.b, `${seed}: the PDF prints its block`).not.toBe('');
-        expect({ production: pdf.production, need: pdf.need, deficit: pdf.deficit, provision: pdf.provision }, `${seed}: PDF ${pdf.b} / tab ${tab.t}`)
-          .toEqual({ production: tab.production, need: tab.need, deficit: tab.short, provision: tab.provision });
-        if (pdf.cover != null) expect(tab.imported, `${seed}: the PDF's import cover where the tab's row brings nothing in`).toBeGreaterThan(0);
+        expect({ production: pdf.production, need: pdf.need, deficit: pdf.deficit, provision: pdf.provision, imported: pdf.imported }, `${seed}: PDF ${pdf.b} / tab ${tab.t}`)
+          .toEqual({ production: tab.production, need: tab.need, deficit: tab.short, provision: tab.provision, imported: tab.imported }); // row 1515: what is brought in is a row of the print too
       } finally { cleanup(); }
     }), 'every seed: the PDF block prints the tab row\'s food figures');
   });
 
-  test('the guard town keeps its import cover and its provision on the PDF', () => {
+  test('the guard town keeps its import and its provision on the PDF', () => {
     const pdf = pdfBlock(TOWNS['r2r-town-44']);
-    expect(pdf.cover).toBeGreaterThan(0);
+    expect(pdf.imported).toBeGreaterThan(0);
     expect(pdf.provision).toBeGreaterThan(0);
   });
 

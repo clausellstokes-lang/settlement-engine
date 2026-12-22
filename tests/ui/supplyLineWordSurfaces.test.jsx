@@ -143,7 +143,7 @@ describe('(1) NO SURFACE PRINTS THE OLD WORD FOR A LINE\'S STATE, on any town of
     expect(pages.filter((p) => OLD.test(p.liveText)).map((p) => `${p.at}: live`)).toEqual([]);
     expect(pages.filter((p) => OLD.test(p.twinText)).map((p) => `${p.at}: twin`)).toEqual([]);
   });
-  test('the print\'s chain cards and flow (its legend and captions), and the journal\'s helper', () => {
+  test('the print\'s chain cards and flow, and the journal\'s helper', () => {
     const faults = [];
     for (const p of pages) {
       for (const c of p.rec.economicState?.activeChains || []) if (OLD.test(chainCardOnPage(c, p.rec).word)) faults.push(`${p.at}: card ${c.chainId}`);
@@ -207,21 +207,20 @@ describe('(2) EVERY SURFACE PRINTS FOR ONE LINE THE ONE WORD', () => {
     expect(faults).toEqual([]);
     expect(pages.some((p) => Object.values(expectedWords(p.rec)).filter(Boolean).length >= 3)).toBe(true);
   });
-  test('the print\'s flow: its legend names the swatch by the words in use, A to Z; a group\'s caption counts by word', () => {
+  // RE-AIMED (row 1522): the key and the captions are gone; each line says its own word beside its name.
+  test('the print\'s flow: each line says its state\'s word beside its name, as often as the page has it, and no key stands over them', () => {
     const faults = [];
     for (const p of pages) {
       const chains = p.rec.economicState?.activeChains || [];
       const shown = chains.filter((c) => c && c.status !== 'unexploited').map((c) => chainCardOnPage(c, p.rec).chain);
       const inUse = LINE_WORD_ORDER.map((k) => LINE_WORDS[k]).filter((w) => shown.some((c) => c.status === 'vulnerable' && supplyLineWord(c, p.rec).word === w));
       const text = leaves(SupplyChainFlow({ chains, instNames: [], tier: p.settType, town: p.rec })).join('|');
-      if (inUse.length > 0 && !text.includes(`|${inUse.join(' / ')}|`)) faults.push(`${p.at}: legend wants ${inUse.join(' / ')}`);
+      if (inUse.length > 1 && text.includes(inUse.join(' / '))) faults.push(`${p.at}: a key prints ${inUse.join(' / ')}`);
       for (const w of WORDS) if (!inUse.includes(w) && text.includes(w)) faults.push(`${p.at}: ${w} printed, not in use`);
-      const town = ['town', 'city', 'metropolis'].includes(p.settType);
-      if (town && inUse.length > 0) {
-        const captions = text.split('|').filter((s) => /^ · \d+ [a-z]/.test(s)).join('');
-        const counted = Object.fromEntries(WORDS.map((w) => [w, [...captions.matchAll(new RegExp(` · (\\d+) ${w.toLowerCase()}(?= ·|$)`, 'g'))].reduce((a, m) => a + Number(m[1]), 0)]));
+      if (inUse.length > 0) {
+        const counted = Object.fromEntries(WORDS.map((w) => [w, text.split('|').filter((s) => s === ` · ${w}`).length]));
         const want = Object.fromEntries(WORDS.map((w) => [w, shown.filter((c) => c.status === 'vulnerable' && supplyLineWord(c, p.rec).word === w).length]));
-        if (JSON.stringify(counted) !== JSON.stringify(want)) faults.push(`${p.at}: captions ${JSON.stringify(counted)} / ${JSON.stringify(want)}`);
+        if (JSON.stringify(counted) !== JSON.stringify(want)) faults.push(`${p.at}: words ${JSON.stringify(counted)} / ${JSON.stringify(want)}`);
       }
     }
     expect(faults).toEqual([]);

@@ -48,6 +48,14 @@ const leaves = (node, acc = []) => {
   if (typeof node.type === 'function') return leaves(node.type(node.props), acc);
   return leaves(node.props?.children, acc);
 };
+/** Every Text of a react-pdf tree as one printed line, function components executed, the book's apostrophe read as the typewriter's. @param {any} node @param {string[]} acc @returns {string[]} */
+const printedLines = (node, acc = []) => {
+  if (node == null || typeof node !== 'object') return acc;
+  if (Array.isArray(node)) { for (const n of node) printedLines(n, acc); return acc; }
+  if (typeof node.type === 'function') return printedLines(node.type(node.props), acc);
+  if (node.type === 'TEXT') { acc.push(leaves(node).join('').replace(/\u2019/g, "'")); return acc; }
+  return printedLines(node.props?.children, acc);
+};
 const cache = new Map();
 /** @param {string} seed */
 const town = (seed) => { if (!cache.has(seed)) { const t = birth(seed); cache.set(seed, { t, vm: buildViewModel({ settlement: t }) }); } return cache.get(seed); };
@@ -55,7 +63,7 @@ const town = (seed) => { if (!cache.has(seed)) { const t = birth(seed); cache.se
 const text = (seed, where) => {
   const { t, vm } = town(seed);
   const props = { settlement: t, narrativeMode: false, vm, stateProse: null };
-  if (where === 'economics') return leaves(EconomicsTrade(props)).join('\n');
+  if (where === 'economics') return printedLines(EconomicsTrade(props)).join('\n');
   if (where === 'defense') return leaves(DefenseSecurity(props)).join('\n');
   if (where === 'institutions') return leaves(Institutions(props)).join('\n');
   if (where === 'services') return leaves(Services(props)).join('\n');
@@ -80,10 +88,11 @@ const NOT = [
   // tab's card renders (`crisisMarksOnPage.js :: chainCardOnPage`), which the famine leaves impaired with its yield refused,
   // so its outputs print as the tab's card prints them, under "Normally yields". The claim is kept: the false bare line is
   // not printed, and what prints instead is the famine's mark before the card's line.
-  ['11357', 'r2s-famine-town-1', 'services', /^Grain fields » Mills » Baked goods$/m, /^Scarce in the famine\. Grain fields » Mills » Normally yields: Baked goods$/m],
-  ['11346', 'r2s-famine-town-1', 'services', /^Grain fields » Brewery » Ale/m, /^Scarce in the famine\. Grain fields » Brewery » Normally yields: Ale/m],
-  ['25077', 'r2r-metropolis-14', 'services', /^Strategic Crossroads » Toll bridge/m, /^Stopped by the siege\. Strategic Crossroads » Toll bridge/m],
-  ['25075', 'r2s-plague_onset-city-0', 'services', /^Strategic Crossroads » Coaching inn » Transit trade profit$/m, /^Curtailed by the outbreak\. Strategic Crossroads » Coaching inn/m],
+  // RE-AIMED (rows 1522 and 1530): the chains print once, in Economics, each under its name with the mark on a line of its own
+  ['11357', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Mills\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Mills\nNormally yields: Baked goods$/m],
+  ['11346', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Brewery\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Brewery\nNormally yields: Ale/m],
+  ['25077', 'r2r-metropolis-14', 'economics', / · [^\n]*\nFrom: Strategic Crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Strategic Crossroads\nVia: Toll bridge/m],
+  ['25075', 'r2s-plague_onset-city-0', 'economics', / · [^\n]*\nFrom: Strategic Crossroads\nVia: Relay inn/, /^Curtailed by the outbreak\.\nFrom: Strategic Crossroads\nVia: Relay inn/m], // the house prints as "Relay inn" since the houses were renamed
   // E17: a house, a service row with its description, a pill with none, an income share; and each chapter's head line
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the chair's AMENDMENT 1 (2), the trade catalog's one good): this town's Tanners and
@@ -93,10 +102,11 @@ const NOT = [
   ['E17/service', 'r2s-famine-city-3', 'institutions', /^: Daily bread\./m, /^: Scarce in the famine\. Daily bread\./m],
   ['E17/pill', 'r2s-under_siege-town-2', 'services', /^Accommodation$/m, [/^Accommodation \(stopped\)$/m, HEAD_SIEGE]], // re-keyed BIRTH-3 2026-11-17 (above, E17/house) // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Magical trade conduits generate/m, [/^Stopped by the siege\. Magical trade conduits generate/m, HEAD_SIEGE]],
-  // E1: an output is badged EXPORT where the tab's Exports print it, by its own name (a good id is a family)
-  ['17065', 'r2s-mass_migration-hamlet-1', 'economics', /^Milled lumber\n {2}EXPORT$/m, /^Milled lumber$/m],
-  ['10234', 'r2r-hamlet-16', 'economics', /^Fish oil\n {2}EXPORT$/m, /^Fish oil$/m],
-  ['21452', 'r2s-religious_conversion-hamlet-2', 'economics', /^Peat fuel\n {2}EXPORT$/m, /^Coal\n {2}EXPORT$/m],
+  // E1, RE-AIMED (row 1522): the page's card marks no output as exported, and neither does the print: no EXPORT anywhere,
+  // each output on its chain's line of outputs
+  ['17065', 'r2s-mass_migration-hamlet-1', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Milled lumber/m],
+  ['10234', 'r2r-hamlet-16', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Fish oil/m],
+  ['21452', 'r2s-religious_conversion-hamlet-2', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Coal/m],
   // RE-KEYED BY IDENTITY (SEAM-ECON item 6, 2026-11-17; BRIEF-BAR6-SEAM rule S5): BAR6-RECORD's declared cures made both
   // anchors untrue. (a) fine arms are made only beside Blacksmiths (3-10) or Specialized metalworkers, so the infiltrated
   // village (a lone Blacksmith) no longer prints 'Master-crafted weapons': the claim (the fine arms printed, unbadged,
@@ -104,9 +114,9 @@ const NOT = [
   // need a cobbler, so r2r-village-52 (a Tannery) exports no 'Leather goods' and no town of the 720 prints the boots on a
   // card beside exported leather goods: the row keeps its town and its false line, and what prints instead is the
   // boots unbadged (the form of 17065 and 10234 above).
-  ['16334', 'r2r-town-5', 'economics', /^Master-crafted weapons\n {2}EXPORT$/m, /^Master-crafted weapons$/m],
-  ['05888', 'r2r-village-52', 'economics', /^Boots and shoes\n {2}EXPORT$/m, /^Boots and shoes$/m],
-  ['10202', 'r2s-slave_revolt-village-3', 'economics', /^Fired brick\n {2}EXPORT$/m, /^Pottery and ceramics\n {2}EXPORT$/m],
+  ['16334', 'r2r-town-5', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Master-crafted weapons/m],
+  ['05888', 'r2r-village-52', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Boots and shoes/m],
+  ['10202', 'r2s-slave_revolt-village-3', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Pottery and ceramics/m],
   // E15 (1): the cover names the tab's first export; under a siege that stops trade the tab's Exports print none
   ['29296', 'r2r-village-21', 'cover', /Top export: Salted fish/, null],
   // E18: a criminal house by its label (institutionHouseLabel), no catalogue grade beside it
@@ -114,7 +124,7 @@ const NOT = [
 ];
 // [seed, surface, must still print]
 const KEEP = [
-  ['r2s-famine-city-3', 'services', /^Strategic Crossroads » Coaching inn \+ Customs house » Transit trade profit$/m], // a famine stops no road
+  ['r2s-famine-city-3', 'economics', / · [^\n]*\nFrom: Strategic Crossroads\nVia: Coaching inn, Customs house\nOutputs: Transit trade profit$/m], // a famine stops no road
   ['r2s-famine-town-1', 'economics', /^Transit duties, warehouse fees, and re-export premiums/m],
   ['r2r-city-0', 'cover', /^Top export: Furs and pelts$/m],
   ['r2r-metropolis-23', 'cover', /^Top export: Recovered artefacts$/m],

@@ -86,7 +86,7 @@ export function economicsSlice(active) {
     tradeLinks:         ec.tradeLinks || [],   // §14 Phase 3b — good-level neighbour trade
     localProduction:    ec.localProduction || [],
     tradeDependencies:  ec.tradeDependencies || [],
-    necessityImports:   !!ec.necessityImports,
+    necessityImports:   Array.isArray(ec.necessityImports) ? ec.necessityImports.length > 0 : !!ec.necessityImports, // row 1513: an empty list is no necessity
     isEntrepot:         pageSaysEntrepot(ec.activeChains), // TAIL-EXPORTS-PDF-3 (ruling E21): the tag where a chain on the page is an entrepôt, as the Economics tab's flows say it
     safetyHooks:        sp?.plotHooks || [],
     // pdf-6: the COMPLEMENT of the Viability filter — only the dependency/
@@ -392,6 +392,7 @@ export function resourcesSlice(active) {
     exploitation:       exp,
     imports:            ra.imports || {},
     chainRows,
+    exploitationEntries: exploitationEntriesOf(s), // row 1516: what the PDF's Resource exploitation prints
     nearbyResources:    allNearby,
     nearbyDepleted:     depleted,
     nearbyAbundant:     abundant,
@@ -451,4 +452,36 @@ import { humanize as humanizeGround, label as groundLabel } from './format.js';
 /** Nearby grounds A to Z by the name both exports print. @param {string[]} keys @returns {string[]} */
 function byGroundName(keys) {
   return orderByName(keys, (k) => (Object.hasOwn(RESOURCE_DISPLAY_LABELS, k) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[k] : humanizeGround(goodNamePrinted(groundLabel(k)))));
+}
+import { fullCardWordUnderSiege } from '../../domain/display/economicsCrisisMarks.js';
+import { plainGoodName } from '../../domain/display/tradeListDisplay.js';
+import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
+import { upperFirst } from '../../domain/display/labelCase.js';
+
+/** The state each stage prints, in the order the chapter prints the stages. @type {ReadonlyArray<readonly ['full'|'partial'|'unexploited'|'failed', string]>} */
+const STAGE_WORDS = Object.freeze([['full', 'Fully exploited'], ['partial', 'Partially exploited'], ['unexploited', 'Unexploited'], ['failed', 'Failed this year']]);
+
+/**
+ * WHAT THE LAND YIELDS AND WHO WORKS IT (row 1516), as the Resources page's own entry says it (ResourcesTab.jsx ::
+ * LedgerCard, the same readers): the resource, its state (under a siege, the siege's word), what it is worth, the houses
+ * still needed, the goods and what it draws on. A worked resource names no goods the page's card does not; one whose
+ * filed state the record moved names its resource and value alone.
+ * @param {any} s the settlement record
+ */
+function exploitationEntriesOf(s) {
+  const groups = exploitationGroupsShown(s);
+  const listed = (/** @type {unknown[]} */ xs) => upperFirst(xs.filter((x) => typeof x === 'string' && x).join(', '));
+  return STAGE_WORDS.flatMap(([stage, word]) => orderByName(groups[stage].map(({ card, moved }) => {
+    const c = /** @type {any} */ (card);
+    const open = stage === 'unexploited';
+    const goods = moved || !(open || stage === 'partial') ? [] : [...(c.intermediateGoods || []).map(plainGoodName), ...(open ? (c.finalProducts || []).slice(0, 2) : [])];
+    return {
+      name: plainGoodName(resourceDisplayName(c.rawResource)),
+      state: String(upperFirst((stage === 'full' && fullCardWordUnderSiege(s, c)) || word)),
+      value: stage !== 'failed' && c.exportValue ? String(upperFirst(`${c.exportValue} value`)) : null,
+      needs: open ? orderByName(housesStillNeeded(s, c.processingInstitutions).map((n) => institutionDisplayNameShownIn(n, s) || n), String).join(', ') : '',
+      goods: listed(goods.map(goodNamePrinted)),
+      drawsOn: stage === 'failed' || (open && moved) ? '' : listed(Array.isArray(c.dependsOn) ? c.dependsOn : []),
+    };
+  }), (e) => e.name));
 }

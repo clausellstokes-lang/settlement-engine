@@ -12,7 +12,9 @@
  *
  * Display only: the record's lists do not change. Pure: no randomness, no clock, no write.
  */
-import { tradeListsAsPrinted } from './tradeListDisplay.js';
+import { plainGoodName, tradeListsAsPrinted } from './tradeListDisplay.js';
+import { resourceDisplayName } from './resourceDisplayName.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * @param {Parameters<typeof tradeListsAsPrinted>[0]} settlement the record
@@ -54,3 +56,11 @@ export const ONE_GOOD_NAMES = Object.freeze(/** @type {Record<string, ReadonlyAr
   timber: Object.freeze(['mountain timber', 'timber and building wood']),
   livestock: Object.freeze(['livestock for meat and draft']),
 }));
+
+/**
+ * The names the line "Needed, and not brought in" prints, each good once, A to Z (the owner's word of 2026-12-12): the
+ * Economics page and the printed dossier (row 1514) both print it. Moved from the page's view, which hands it on.
+ * @param {ReadonlyArray<string>} needs the needs no import meets (`tradeListsAsPrinted().needed`)
+ * @returns {string[]}
+ */
+export const neededNamesOf = (needs) => orderByName(neededNamesShown(needs.map((n) => plainGoodName(resourceDisplayName(n) || n)).map((n) => n.charAt(0).toLowerCase() + n.slice(1))), String);

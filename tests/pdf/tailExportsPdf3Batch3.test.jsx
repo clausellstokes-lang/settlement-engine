@@ -67,7 +67,7 @@ const text = (seed, where) => {
 
 const SUPPLIED = /A row marked short is what its house makes when supplied\./;
 /** A line each surface prints on every town (its section heading; the journal's overview list), read off the renders. */
-const SURFACE_HEAD = { economics: '\nEconomics & Trade\n', institutions: '\nInstitutions\n', services: '\nServices\n', overview: '\nOverview\n', journal: '- **Tier:** ' };
+const SURFACE_HEAD = { economics: '\nEconomics\n', institutions: '\nInstitutions\n', services: '\nServices\n', overview: '\nOverview\n', journal: '- **Tier:** ' };
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design)]
 const NOT = [
   // E22: the leaf's second cause: a house short of its input (the Resources tab's "No timber reaches the charcoal burner.")
@@ -81,19 +81,21 @@ const NOT = [
   ['E22/pill', 'r2s-religious_conversion-hamlet-2', 'services', /^Charcoal supply$/m, [/^Charcoal supply \(short\)$/m, SUPPLIED]],
   ['E22/house 23255', 'r2r-metropolis-58', 'institutions', /^Evaporation pans and brine-works/m, /^Short of salt\. Evaporation pans and brine-works/m],
   // E21: ENTREPÔT where a chain on the page is an entrepôt; a thorp whose record flags isEntrepot with no such chain
-  ['08499', 'r2s-under_siege-thorp-0', 'economics', /^ENTREPÔT$/m, null],
-  ['08499/thorp', 'r2r-thorp-2', 'economics', /^ENTREPÔT$/m, null],
+  ['08499', 'r2s-under_siege-thorp-0', 'economics', /^(ENTREPÔT| · Entrepôt)$/m, null],
+  ['08499/thorp', 'r2r-thorp-2', 'economics', /^(ENTREPÔT| · Entrepôt)$/m, null],
+  // Row 1513: the mark over the lists, which named no good, is gone everywhere
+  ['1513', 'r2r-city-0', 'economics', /^(ENTREPÔT|NECESSITY IMPORTS)$/m, /^Trade profile$/m],
   // E23: the origin line says where, not why: the Overview tab's heading over it
   ['E23/pdf', 'r2r-city-0', 'overview', /Reason settled:/, /^Settlement Origin: $/m],
   ['E23/journal', 'r2r-city-0', 'journal', /Why this place exists/, /^## Settlement Origin$/m],
 ];
 // [seed, surface, now prints (printed nowhere at the base)]
 const NOW = [
-  ['r2r-city-0', 'economics', /^ENTREPÔT$/m], // the tab's "Entrepôt (1)": the furs chain; the record's flag is absent
+  ['r2r-city-0', 'economics', /^Furs & pelts\n · Running$/m], // RE-AIMED (row 1513): the mark over the lists is gone; its furs chain prints its own state
 ];
 // [seed, surface, must still print]
 const KEEP = [
-  ['r2r-hamlet-17', 'economics', /^ENTREPÔT$/m], // the flag and an entrepôt chain both
+  ['r2r-hamlet-17', 'economics', /^ · Entrepôt$/m], // the flag and an entrepôt chain both
   ['r2r-metropolis-24', 'institutions', /^Charcoal burner$/m],
   ['r2s-famine-city-3', 'institutions', /^: Scarce in the famine\. Daily bread\./m], // the first cause stands
 ];

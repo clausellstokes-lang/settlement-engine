@@ -110,3 +110,11 @@ export function nameOrTokenCase(value) {
   if (typeof value !== 'string' || !value) return value;
   return /[A-Z]/.test(value) ? value : tokenCase(value);
 }
+
+/**
+ * The first letter in upper case, the rest exactly as the catalogue has it ("furs and pelts" reads "Furs and pelts").
+ * Moved from the Economics page's view (which hands it on), so that the print and the food account read it too.
+ * @template T
+ * @param {T} t @returns {T | string}
+ */
+export const upperFirst = (t) => (typeof t === 'string' && t.length > 0 ? t[0].toUpperCase() + t.slice(1) : t);

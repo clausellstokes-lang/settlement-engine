@@ -59,13 +59,13 @@
  * right WIDTH for its field is proved where the chart is rendered — for the food bar
  * that is `tests/ui/economicsTabFlow.test.js`, which asserts the three runs and the
  * tail against the owner's own numbers. This walker proves the weaker, broader
- * property no rendered test can: that across the twenty computed-geometry sites
- * this tree carries: seventeen real charts and three the detector reads as charts and
+ * property no rendered test can: that across the seventeen computed-geometry sites
+ * this tree carries: fourteen real charts and three the detector reads as charts and
  * the census names as layout — none is cut from a field its own caption does not name,
  * except the ONE that is, which is named with its arithmetic.
  *
  * THE CENSUS, BY VERDICT, so a reader can check the paragraph above against the rows
- * rather than trusting it: 19 rows = 12 one-source + 2 derived + 3 layout + 2 reported (the switch of the Economics tab took
+ * rather than trusting it: 17 rows = 10 one-source + 2 derived + 3 layout + 2 reported (row 1515 took the two runs of the print's food block; the switch of the Economics tab took
  * out its seven: five derived, two one-source; LOOK WORLD A 1 and TABS SWITCH F 1 took three more; the walk widened to the
  * kit's JSX Rating and the timeline's ticks brought two back, CURES AFTER 8, 2026-12-18).
  * (The sentence above said "the two that are" and had done since before the §934.29
@@ -255,18 +255,6 @@ const CHART_CENSUS = Object.freeze([
   {
     id: 'pdf-overview-needed',
     path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
-    verdict: 'one-source', sharedOn: ['need'],
-  },
-  {
-    id: 'pdf-economics-produced',
-    path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
-    verdict: 'one-source', sharedOn: ['production'],
-  },
-  {
-    id: 'pdf-economics-needed',
-    path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
     drawn: '`${needPct}%`', figure: 'foodFigure(need)',
     verdict: 'one-source', sharedOn: ['need'],
   },
@@ -607,7 +595,9 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
     // LOST `history-timeline-dot` and `history-timeline-year-label` (LOOK WORLD A 1, `d09b37a12`, merge 56) and
     // `power-standing-rung` (TABS SWITCH F 1, `76976ceea`, merge 65); BROUGHT BACK by the widening `power-legitimacy-rating`
     // and `history-timeline-tick`. 17 + 2 = 19.
-    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(19);
+    // 19 → 17 (row 1515, 2026-12-22): LOST `pdf-economics-produced` and `pdf-economics-needed`; the print's food account is
+    // the page's, rows of figures with no drawn run.
+    expect(CHART_CENSUS.length).toBeGreaterThanOrEqual(17);
     expect(new Set(CHART_CENSUS.map((r) => r.id)).size).toBe(CHART_CENSUS.length);
     for (const row of CHART_CENSUS) {
       expect(typeof row.id, JSON.stringify(row)).toBe('string');
@@ -632,7 +622,7 @@ describe('chart proportion census (ODQ §934.20) — every drawn run and the fig
 
   it('ARM 3 — a one-source pair really reads one field, and exactly the declared one', () => {
     const graded = CHART_CENSUS.filter((r) => r.verdict === 'one-source');
-    expect(graded.length).toBeGreaterThanOrEqual(12);
+    expect(graded.length).toBeGreaterThanOrEqual(10); // 12 → 10: the two runs of the print's food block (row 1515)
     for (const row of graded) {
       const bindings = bindingsOf(row.path);
       const drawn = resolvedFields(row.drawn, bindings);

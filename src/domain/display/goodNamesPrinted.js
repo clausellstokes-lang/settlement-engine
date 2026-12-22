@@ -27,6 +27,10 @@ export const GOOD_NAMES_PRINTED = Object.freeze({
   'Sulfur and alum': 'Sulphur and alum',
   'Sulfur and brimstone': 'Sulphur and brimstone',
   'woolen cloth': 'woollen cloth',
+  // The goods a land's own work ends in, as the print names them (row 1516).
+  jewelry: 'jewellery',
+  armor: 'armour',
+  'Weapons & Armor': 'Weapons & Armour',
 });
 
 /**

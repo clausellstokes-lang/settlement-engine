@@ -69,7 +69,7 @@ const cfgFor = (seed) => {
   return birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true });
 };
 
-const clean = (/** @type {unknown} */ t) => String(t).replace(/[\u200b-\u200d\u00ad\ufeff]/g, '').replace(/\s+/g, ' ').trim();
+const clean = (/** @type {unknown} */ t) => String(t).replace(/[\u200b-\u200d\u00ad\ufeff]/g, '').replace(/\s+/g, ' ').replace(/\u2019/g, "'").trim();
 const low = (/** @type {unknown} */ x) => clean(x ?? '').toLowerCase().replace(/_/g, ' ');
 /** One Text's leaves, function components executed. @param {any} node @param {string[]} acc @returns {string[]} */
 const textOf = (node, acc) => {
@@ -91,10 +91,10 @@ const walk = (node, out, cards) => {
   if (Array.isArray(node)) { for (const n of node) walk(n, out, cards); return; }
   if (typeof node.type === 'function') {
     const name = node.type.name;
-    if (name === 'ChainCard' || name === 'ChainRow') {
+    if (name === 'ChainRow') {
       const el = node.type(node.props); /** @type {string[]} */ const own = [];
       walk(el, own, cards); out.push(...own);
-      cards.push({ kind: name, chain: node.props.chain, statusLabel: name === 'ChainCard' ? (el?.props?.statusLabel ?? null) : null, lines: own });
+      cards.push({ kind: name, chain: node.props.chain, statusLabel: own[0]?.includes(' · ') ? own[0].slice(own[0].lastIndexOf(' · ') + 3) : '', lines: own });
       return;
     }
     walk(node.type(node.props), out, cards); return;
@@ -105,9 +105,9 @@ const walk = (node, out, cards) => {
 /** A card's printed tokens: its flow line's parts, each part's houses or outputs. @param {string[]} lines */
 const tokens = (lines) => {
   const out = new Set();
-  for (const l of lines) for (const a of l.split(' \u00bb ')) {
-    const b = a.replace(/^Normally yields: /, '').replace(/ {1,2}EXPORT$/, '').replace(/ \(depleted\)$/, '');
-    for (const c of b.split(/ \+ |, /)) out.add(low(c));
+  for (const l of lines.slice(1)) {
+    const b = l.replace(/^(From|Via|Outputs|Normally yields): /, '').replace(/ \(depleted\)$/, '');
+    out.add(low(b)); for (const c of b.split(', ')) out.add(low(c));
   }
   return out;
 };
@@ -160,23 +160,23 @@ const recordOf = (x, card) => {
 const econPage = (x) => (x.journal.find((p) => p.name === 'Economics & Trade') || { markdown: '' }).markdown;
 
 describe('PDF-2 item 1: no PDF chain card lists a house the tab\'s card leaves off a spent ground (BR10 (3))', () => {
-  test('the Services cards and the flow rows, over the sample', () => {
+  test('the chains\' entries, over the sample', () => {
     let withheldCards = 0;
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed); /** @type {string[]} */ const bad = [];
       const instNames = (x.t?.institutions || []).map((/** @type {any} */ i) => i?.name);
       for (const card of x.cards) {
         const rec = recordOf(x, card); if (!rec) continue;
-        const nameOf = card.kind === 'ChainCard' ? (/** @type {{ name: string }} */ h) => low(humanize(h.name)) : (/** @type {{ name: string }} */ h) => low(h.name);
+        const nameOf = (/** @type {{ name: string }} */ h) => low(h.name);
         const onTab = new Set(chainHousesOf(rec.processingInstitutions, instNames, { chain: tabCard(x.t, rec), town: x.t }).map(nameOf));
         const withheld = chainHousesOf(rec.processingInstitutions, instNames).map(nameOf).filter((n) => !onTab.has(n));
         if (withheld.length) withheldCards++;
-        const printed = card.kind === 'ChainCard' ? tokens(card.lines) : new Set(card.lines.map(low));
+        const printed = tokens(card.lines);
         for (const h of withheld) if (printed.has(h)) bad.push(`${card.kind} ${rec.chainId}: "${h}" the tab's card leaves off`);
       }
       expect(bad, seed).toEqual([]);
     }), 'every card of every town');
-    expect(withheldCards, 'the cards whose tab card leaves a house off (Services and flow)').toBeGreaterThanOrEqual(6);
+    expect(withheldCards, 'the chains whose tab card leaves a house off (each printed once since row 1530, twice before)').toBeGreaterThanOrEqual(3);
   });
 });
 
@@ -185,8 +185,8 @@ describe('PDF-2 item 2: the PDF\'s NEARBY RESOURCES prints every ground a house 
     let proven = 0;
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
-      const at = x.res.indexOf('NEARBY RESOURCES');
-      const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^[A-Z][A-Z &·0-9'-]{3,}$/.test(l));
+      const at = x.res.indexOf('Nearby resources');
+      const end = at < 0 ? -1 : x.res.slice(at + 1).findIndex((l) => /^(Export potential|Terrain effects|Gaps & opportunities)$/.test(l));
       const block = at < 0 ? [] : x.res.slice(at + 1, end < 0 ? x.res.length : at + 1 + end);
       const want = (x.vm.resources?.nearbyProven || []).map((/** @type {string} */ g) => clean(Object.hasOwn(RESOURCE_DISPLAY_LABELS, g) ? /** @type {Record<string, string>} */ (RESOURCE_DISPLAY_LABELS)[g] : humanize(label(g))));
       proven += want.length;
@@ -233,10 +233,9 @@ describe('PDF-2 item 6: the chain\'s state word is the tab card\'s on the PDF\'s
       for (const card of x.cards) {
         const rec = recordOf(x, card); if (!rec) continue;
         const T = tabCard(x.t, rec);
-        if (card.kind === 'ChainCard') {
-          if (String(T?.status) === 'impaired') impaired++;
-          if (String(card.statusLabel ?? '') !== tabWord(T, x.t)) bad.push(`card ${rec.chainId}: "${card.statusLabel}" / the tab's "${tabWord(T, x.t)}"`);
-        } else if (String(card.chain?.status ?? '') !== String(T?.status ?? '')) bad.push(`flow ${rec.chainId}: ${card.chain?.status} / the tab's ${T?.status}`);
+        if (String(T?.status) === 'impaired') impaired++;
+        if (low(card.statusLabel) !== low(tabWord(T, x.t))) bad.push(`words ${rec.chainId}: "${card.statusLabel}" / the tab's "${tabWord(T, x.t)}"`);
+        if (String(card.chain?.status ?? '') !== String(T?.status ?? '')) bad.push(`flow ${rec.chainId}: ${card.chain?.status} / the tab's ${T?.status}`);
       }
       const recs = x.t?.economicState?.activeChains || [];
       for (const l of (econPage(x).split('## Supply chains')[1] || '').split('\n## ')[0].split('\n').filter((r) => r.startsWith('- **'))) {

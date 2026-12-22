@@ -161,8 +161,8 @@ const PRINT_DEFERRED = [
   'src/pdf/sections/IdentityDailyLife.jsx',
   'src/pdf/sections/Institutions.jsx',
   'src/pdf/sections/Overview.jsx',
-  'src/pdf/sections/Services.jsx',
-  'src/pdf/sections/SupplyChainFlow.jsx',
+  // Services.jsx and SupplyChainFlow.jsx left (rows 1522 and 1530): the first prints no chain, the second is handed its
+  // chains, and neither reads the economy's record itself.
   'src/pdf/sections/TonightAtTheTable.jsx',
   'src/pdf/variants.js',
 ];
