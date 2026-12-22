@@ -36,7 +36,7 @@ import { STAKE_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { composeTonightSheet } from '../../src/domain/summary/tonightSheet.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { institutionBackers } from '../../src/domain/dossier/powerSupport.js';
-import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
+import { houseNameShownIn } from '../../src/domain/display/churchLinesElsewhere.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 // Recursively flatten an element tree to its text leaves. Function components are
@@ -256,7 +256,7 @@ describe('X-40 / X-45 — the PDF Institutions chapter prints the Backs line und
     for (const [raw, powers] of backers) {
       // RE-KEYED (R2-CODE-B round 3, ruling (a)): the chapter prints each house by its label, the one
       // display leaf (the display name less the catalogue's count range, gate or condition).
-      expect(on, `${raw} prints`).toContain(institutionHouseLabel(raw));
+      expect(on, `${raw} prints`).toContain(houseNameShownIn(raw, settlement)); // by the door the chapter prints it through: a culture's own name for the house
       for (const p of powers) expect(on, `${raw} backs ${p}`).toContain(powerSentenceName(p)); // row 1538: by the name the page's line prints
     }
   });

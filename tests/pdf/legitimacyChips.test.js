@@ -57,7 +57,7 @@ describe('PDF legitimacy breakdown chips carry factor labels', () => {
     // computePublicLegitimacy always emits all four factors.
     expect(byKey.prosperity).toBe('Prosperity');
     expect(byKey.safety).toBe('Safety');
-    expect(byKey.defense).toBe('Defense');
+    expect(byKey.defense).toBe('Defence');
     expect(byKey.food).toBe('Food security');
   });
 

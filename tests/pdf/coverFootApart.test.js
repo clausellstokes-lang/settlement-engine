@@ -43,17 +43,17 @@ async function foot(/** @type {string} */ now) {
     React.createElement(Cover, { settlement, vm: buildViewModel({ settlement }), now })));
   const page = layout.children[0];
   const all = texts(page);
-  return { page, row: ['SETTLEMENTFORGE', 'CAMPAIGN', 'PRINTED', now].map((w) => all.find((t) => t.words === w) || { words: `missing: ${w}` }) };
+  return { page, row: ['SettlementForge', 'Campaign', `Printed ${now}`].map((w) => all.find((t) => t.words === w) || { words: `missing: ${w}` }) };
 }
 
 describe('the foot of the cover', () => {
   for (const now of ['September 30, 2026', 'May 1, 2026']) {
     test(`its words stand apart, printed ${now}`, async () => {
       const { page, row } = await foot(now);
-      expect(row.map((t) => t.words)).toEqual(['SETTLEMENTFORGE', 'CAMPAIGN', 'PRINTED', now]);
+      expect(row.map((t) => t.words)).toEqual(['SettlementForge', 'Campaign', `Printed ${now}`]);
       for (const t of row) { expect(t.lines, `${t.words}: on one line`).toBe(1); expect(t.to - t.from, `${t.words}: measured`).toBeGreaterThan(20); }
       for (let i = 1; i < row.length; i += 1) expect(row[i].from - row[i - 1].to, `clear space between "${row[i - 1].words}" and "${row[i].words}"`).toBeGreaterThanOrEqual(5.5);
-      expect(row[3].to, 'inside the page\'s right margin').toBeLessThanOrEqual(page.box.width - page.box.paddingRight + 1);
+      expect(row[2].to, 'inside the page\'s right margin').toBeLessThanOrEqual(page.box.width - page.box.paddingRight + 1);
     }, 60_000);
   }
 });

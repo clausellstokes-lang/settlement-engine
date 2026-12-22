@@ -3,7 +3,7 @@
  * accountExportCarriesNoSeed.test.js: THE ACCOUNT'S EXPORT FILE CARRIES NO SEED, BY KEY OR BY
  * VALUE (ruling 129-S4).
  */
-import { describe, expect, test, vi } from 'vitest';
+import { beforeAll, describe, expect, test, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
@@ -25,6 +25,7 @@ import { buildAccountExport } from '../../src/lib/accountData.js';
 import { buildNewCampaign } from '../../src/store/campaignImportedCreation.js';
 import { createAccountImportSlice } from '../../src/store/accountImportSlice.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { ensureWorldState } from '../../src/domain/worldPulse/worldState.js';
 import { simulateCampaignWorldInterval } from '../../src/domain/worldPulse/advanceInterval.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
@@ -32,7 +33,7 @@ import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 const TOWN_SEED = 'account-export-town-seed';
 
 function account() {
-  const town = generateSettlementPipeline({ tier: 'town' }, null, { seed: TOWN_SEED, customContent: {} });
+  const town = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: TOWN_SEED, customContent: {} });
   const save = {
     id: 'save-1', name: town.name, tier: town.tier, seed: TOWN_SEED,
     config: { tier: 'town', _seed: TOWN_SEED }, settlement: town,
@@ -63,6 +64,8 @@ const exportOf = (savedSettlements, campaigns) => buildAccountExport({
 });
 
 describe('the account\'s export file carries no seed, by key or by value (129-S4)', () => {
+  // a settlement born today: an older record is folded into the powers of today as it comes in, which is that door's own write
+  beforeAll(async () => { await loadGenerationLawPayloads(); });
   test('the account\'s export file carries no seed, by key or by value', () => {
     const { save, campaign } = account();
     // ANCHORS: the file is not an emptied one.
@@ -123,7 +126,7 @@ describe('the account\'s export file carries no seed, by key or by value (129-S4
   test('the account\'s export file carries no seed, by key or by value: after the world goes on', async () => {
     const NOW = '2026-12-13T00:00:00.000Z';
     const towns = ['a', 'b'].map((id, i) => {
-      const s = generateSettlementPipeline({ tier: 'town' }, null, { seed: `${TOWN_SEED}-${i}`, customContent: {} });
+      const s = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: `${TOWN_SEED}-${i}`, customContent: {} });
       return { id, name: s.name, tier: s.tier, phase: 'canon', settlement: s, campaignState: { phase: 'canon', eventLog: [], locks: {} } };
     });
     const made = buildNewCampaign({}, 'Harrowmere', { settlementIds: ['a', 'b'] });
