@@ -12,7 +12,7 @@ import {
 
 export const CAMPAIGN_ADMISSION_ERROR_CODE = 'campaign_admission_unavailable';
 export const CAMPAIGN_FETCH_ERROR_CODE = 'campaign_fetch_failed';
-export const CAMPAIGN_ADMISSION_ERROR_MESSAGE = 'Your campaigns could not be loaded. Check your connection, then try again.';
+export const CAMPAIGN_ADMISSION_ERROR_MESSAGE = 'Your campaigns did not load. Check your connection, then try again.';
 
 const loadCampaignHydration = () => import('./campaignHydration.js');
 

@@ -361,7 +361,7 @@ describe('thin campaign entry parity', () => {
     expect(initSession).toHaveBeenCalledWith(store.get);
     expect(initFailure).toHaveBeenCalledWith(store.get, expect.any(Function));
     expect(initStatus).toHaveBeenCalledWith(store.get, expect.any(Function));
-    expect(store.state.campaignSyncError).toContain('could not be saved to your account');
+    expect(store.state.campaignSyncError).toBe('Some changes were not saved to your account. Check your connection, then try again.');
     expect(store.state.outboxStatus).toEqual({ queued: 3, failed: 1, inflight: 0 });
   });
 

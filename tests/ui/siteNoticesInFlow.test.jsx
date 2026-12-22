@@ -89,7 +89,7 @@ describe('the sync notice (S2)', () => {
     act(() => { useStore.setState({ outboxStatus: { queued: 0, failed: 2, inflight: 0 } }); });
     render(<CampaignSyncBanner />);
     const line = screen.getByRole('alert');
-    expect(line.textContent).toContain('Some changes could not be saved to your account.'); // presence control
+    expect(line.textContent).toContain('2 changes were not saved to your account.'); // presence control
     for (const prop of ['position', 'top', 'left', 'transform', 'zIndex', 'background', 'border', 'borderTop', 'borderLeft', 'boxShadow', 'maxWidth']) {
       expect(line.style[prop], prop).toBe('');
     }

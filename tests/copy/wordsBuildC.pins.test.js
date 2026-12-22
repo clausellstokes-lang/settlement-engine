@@ -32,11 +32,11 @@ export const ROWS = [
   ['RULED-9', 'RT3', 'src/components/pageFailedCopy.js', 'Reload the page to try again.', null],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
   ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Unsaved work stays only while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
-  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving changes…'"],
-  ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to the cloud.'", "'Some changes could not be saved to your account.'"],
-  ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${syncing} syncing`', '`${failed} not saved`'],
-  ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'They are applied locally but may not persist', "'Some changes could not be saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
-  ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Campaign data could not be safely loaded.', "'Your campaigns could not be loaded. Check your connection, then try again.'"], // STRICT J 1, row 137
+  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving changes…'", '`Saving ${changes(syncing)}…`'],
+  ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to your account.'", 'not saved to your account. Check your connection, then try again.`'],
+  ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${failed} not saved`', '`${changes(failed)} '],
+  ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'could not be saved to your account', "'Some changes were not saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
+  ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Your campaigns could not be loaded.', "'Your campaigns did not load. Check your connection, then try again.'"], // STRICT J 1, row 137
   ['RULED-9', 'CS6', 'src/components/CampaignSyncBanner.jsx', 'Dismiss cloud-sync warning', 'label="Dismiss"'], // STRICT J 1, row 52
   ['RULED-9', 'EA3', 'src/components/surveyor/surveyorPanelKit.jsx', '>Early access</Badge>', '>In testing</Badge>'],
   // RULED-7: the Library and the DM Screen.

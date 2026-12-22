@@ -7,7 +7,7 @@
  * fail-visible, never fail-silent:
  *   • while writes are in flight it shows a quiet "Saving n change(s)…";
  *   • when writes park after exhausting their backoff it turns to a warning with
- *     the failed count and a Retry action (revive the parked ops + re-drain).
+ *     the failed count and "Try again" (revive the parked ops + re-drain).
  *
  * It remains a live region (the auth Alert precedent): assertive when something
  * failed, polite while merely syncing. `campaignSyncError` (the pre-C3 boolean
@@ -36,15 +36,12 @@ export default function CampaignSyncBanner() {
   // Nothing pending and nothing failed → nothing to say.
   if (!danger && syncing === 0) return null;
 
-  const counts = [];
-  if (syncing > 0) counts.push(`${syncing} saving`);
-  if (failed > 0) counts.push(`${failed} not saved`);
-  const countsLabel = counts.join(', ');
-
-  const message = loadError?.message || error
-    || (danger
-      ? 'Some changes could not be saved to your account.'
-      : 'Saving changes…');
+  // ONE SENTENCE CARRIES THE COUNT, and a failure is told alone (the second pass, row 1018).
+  const changes = (n) => `${n} ${n === 1 ? 'change' : 'changes'}`;
+  const message = loadError?.message
+    || (failed > 0 && `${changes(failed)} ${failed === 1 ? 'was' : 'were'} not saved to your account. Check your connection, then try again.`)
+    || error
+    || `Saving ${changes(syncing)}…`;
   const retry = () => {
     const work = [];
     try {
@@ -76,10 +73,7 @@ export default function CampaignSyncBanner() {
         fontFamily: sans, fontSize: FS.sm, fontWeight: 700,
       }}
     >
-      <span style={{ flex: 1 }}>
-        {message}
-        {countsLabel ? ` (${countsLabel})` : ''}
-      </span>
+      <span style={{ flex: 1 }}>{message}</span>
       {danger && (
         <Button
           variant="danger"
