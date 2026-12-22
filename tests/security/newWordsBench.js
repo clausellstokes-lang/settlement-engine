@@ -37,7 +37,7 @@ export const TOWN = {
   history: { historicalCharacter: 'FORGED CHARACTER LINE', founding: { reason: 'FORGED FOUNDING REASON', foundedBy: 'FORGED FOUNDERS LINE' }, historicalEvents: [FAIR], currentTensions: [DUES],
     eventsTimeline: [{ year: 3, name: 'The Fair' }] },
   publicProse: { v: 1, blocks: { 'defense:posture': { posture: { field: 'FORGED GUARD ASSESSMENT', beside: 'STAMPED POSTURE' } }, 'defense:state': { publicOrder: { field: 'FORGED PUBLIC ORDER', beside: 'STAMPED ORDER' } },
-    'power:governance': { text: 'STAMPED ACCOUNT. FORGED RECENT CONFLICT' } } },
+    'power:governance': { text: 'STAMPED ACCOUNT. FORGED RECENT CONFLICT' }, 'power:desk': { stabilityHeader: 'STAMPED HEADER', stabilityLens: 'STAMPED LENS' } } },
 };
 const FAIR_AT = cardOf('event', FAIR);
 const DUES_AT = cardOf('tension', DUES);

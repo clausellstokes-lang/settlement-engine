@@ -59,7 +59,7 @@ describe('every text of the table on every road', () => {
     for (const road of ROADS) {
       const r = recordOf(all[road]);
       expect(r.prominentRelationship, road).toEqual({ npc1: 'Ana', npc2: 'Bo' });
-      if (r.publicProse) expect(r.publicProse.blocks, road).toEqual({ 'defense:posture': { posture: { beside: 'STAMPED POSTURE' } }, 'defense:state': { publicOrder: { beside: 'STAMPED ORDER' } }, 'power:governance': { text: 'STAMPED ACCOUNT.' } });
+      if (r.publicProse) expect(r.publicProse.blocks, road).toEqual({ 'defense:posture': { posture: { beside: 'STAMPED POSTURE' } }, 'defense:state': { publicOrder: { beside: 'STAMPED ORDER' } }, 'power:desk': TOWN.publicProse.blocks['power:desk'] });
       expect(r.economicViability.issues, road).toEqual([{}]);
       for (const c of [r.conflicts[0], r.powerStructure.conflicts[0]]) {
         expect('desc' in c, road).toBe(false);

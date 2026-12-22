@@ -16,7 +16,7 @@
 --   4. THE MAKER'S WORDS ARE LAID as 248 lays them, on every road, a shared map's settlements among them. Where they cannot be laid, the
 --      forged words they stand for are not sent either; and a line that repeats a text the maker wrote anew or took out goes with it.
 --   5. THE EYE OF A SINGLE TEXT: the door takes the table's own eyes, exactly those. A closed one leaves the text, and every line that
---      repeats it, out of every road at once; it opens with "Update shared page". None starts closed.
+--      repeats it, out of every road at once, the prose stamped at an older save included; it opens with "Update shared page". None starts closed.
 --   6. WHERE A WRITE RENAMES A POWER, the maker's words under its old address, and under the address of a quarrel, a tie or an item that
 --      bears its name, move with it in the same write, where exactly one answers; else they stay, and are laid nowhere.
 --
@@ -32,7 +32,7 @@
 --   _eye_press and get_gallery_map; then drop function public._closed_texts_cut(jsonb, jsonb, text[]), public._edit_marks(jsonb, text[], boolean),
 --   public._edit_marks_moved(jsonb, jsonb),
 --   public._text_repeats_cut(jsonb, text[], jsonb, jsonb, jsonb), public._text_repeats(jsonb, text[], text[]),
---   public._edit_part_places(jsonb, text[]), public._edit_item_words(jsonb, text), public._edit_part_key(text), public._edit_parts().
+--   public._stamped_texts_cut(jsonb, jsonb, boolean), public._edit_part_places(jsonb, text[]), public._edit_item_words(jsonb, text), public._edit_part_key(text), public._edit_parts().
 -- -----------------------------------------------------------------------------
 
 set local lock_timeout = '5s';
@@ -40,7 +40,8 @@ set local lock_timeout = '5s';
 -- -- 1. THE ONE TABLE. A key is a single part's whole address, a card's kind or an item's list. `homes`: where it stands in the record.
 -- `fields`: its texts, a list's by the line. `mark`: the key whose words mark an item ('' where the item is a string, its one field `line`).
 -- `eye`: the eye of a single text; `whole`: that eye takes the whole list. `alone`: fields whose same words elsewhere are another's own.
--- `twins`: a field's other keys in the same card, which take its words where they hold any.
+-- `twins`: a field's other keys in the same card, which take its words where they hold any. In the prose stamped at a save: `copies`, the places that
+-- hold the text again; `drawn`, a line drawn because the text stands; `account`, the paragraph that told it, before its stamp said so (`conflict`).
 create or replace function public._edit_parts()
 returns jsonb
 language sql
@@ -53,9 +54,9 @@ as $$
     "part:overview.arrival":   {"homes": [[]], "fields": ["arrivalScene"], "eye": "block:overview.arrival"},
     "part:overview.origin":    {"homes": [[]], "fields": ["settlementReason"], "eye": "block:overview.origin"},
     "part:overview.pressure":  {"homes": [[]], "fields": ["pressureSentence"], "eye": "block:overview.pressure"},
-    "part:power.conflict":     {"homes": [["powerStructure"]], "fields": ["recentConflict"], "eye": "block:power.conflict"},
-    "part:defense.guard":      {"homes": [["economicState", "safetyProfile"]], "fields": ["guardEffectivenessDesc"], "eye": "block:defense.guard"},
-    "part:defense.order":      {"homes": [["economicState", "safetyProfile"]], "fields": ["safetyDesc"], "eye": "block:defense.order"},
+    "part:power.conflict":     {"homes": [["powerStructure"]], "fields": ["recentConflict"], "eye": "block:power.conflict", "account": "power:governance", "drawn": [["power:desk", "stabilityLens"]]},
+    "part:defense.guard":      {"homes": [["economicState", "safetyProfile"]], "fields": ["guardEffectivenessDesc"], "eye": "block:defense.guard", "copies": [["defense:posture", "posture", "field"], ["defense:posture", "terrain", "field"]]},
+    "part:defense.order":      {"homes": [["economicState", "safetyProfile"]], "fields": ["safetyDesc"], "eye": "block:defense.order", "copies": [["defense:state", "publicOrder", "field"], ["defense:state", "firstSurvey", "field"]]},
     "card:event":              {"homes": [["history", "historicalEvents"]], "fields": ["name", "description", "lastingEffects", "plotHooks"], "alone": ["name"]},
     "card:tension":            {"homes": [["history", "currentTensions"]], "fields": ["description", "plotHooks"]},
     "card:npc":                {"homes": [["npcs"]], "fields": ["activeConstraint"], "alone": ["activeConstraint"]},
@@ -97,6 +98,34 @@ as $$
               when jsonb_typeof(item -> mark) = 'array' then (select string_agg(x.v, '|' order by x.n) from jsonb_array_elements_text(item -> mark) with ordinality as x(v, n)) end;
 $$;
 revoke all on function public._edit_item_words(jsonb, text) from public, anon, authenticated;
+
+-- The stamped prose of a record without the places a row of the table names: where the eye is closed, and where the maker's words stand.
+create or replace function public._stamped_texts_cut(j jsonb, r jsonb, eye boolean)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  blocks constant text[] := array['publicProse', 'blocks'];
+  a text[] := blocks || (r ->> 'account');
+  p jsonb;
+begin
+  if jsonb_typeof(j #> blocks) is distinct from 'object' then return j; end if;
+  for p in select x.v from jsonb_array_elements(coalesce(r -> 'copies', '[]'::jsonb) || case when eye then coalesce(r -> 'drawn', '[]'::jsonb) else '[]'::jsonb end) as x(v) loop
+    j := j #- (blocks || array(select jsonb_array_elements_text(p)));
+  end loop;
+  if r ? 'account' and jsonb_typeof(j #> a) = 'object' then
+    if not (j #> a) ? 'conflict' then
+      j := j #- a; -- a stamp that does not say which of its sentences is the text: the page has no account until the next save
+    elsif eye then
+      j := j #- (a || 'conflict'::text);
+    end if;
+  end if;
+  return j;
+end;
+$$;
+revoke all on function public._stamped_texts_cut(jsonb, jsonb, boolean) from public, anon, authenticated;
 
 -- Every card and item of a record under the table's `keys`, each by its address, with every place that answers to it: [home, place in it].
 create or replace function public._edit_part_places(rec jsonb, keys text[])
@@ -294,6 +323,7 @@ declare
   olds text[]; -- the forged words an entry stands for, and as the mask writes them
   laid boolean;
   said text[] := '{}'; -- the forged words the maker's stand for, wherever they are repeated
+  stamped text[] := '{}'; -- the rows whose stamped copies go
   hooks jsonb := '{}'::jsonb; -- a hook's forged line beside the maker's
   twin text;
   names jsonb := '{}'::jsonb; -- an event's forged name: its id and the name it is served by
@@ -364,6 +394,7 @@ begin
         if jsonb_typeof(was) = 'string' and btrim(was #>> '{}') <> '' then olds := olds || (was #>> '{}'); end if;
       end loop;
       continue when cardinality(olds) = 0;
+      stamped := stamped || k;
       -- where the read serves it: by its address; by the address its masked words give it; by the forged words, where one card holds them
       if cardinality(rat) = 1 and rat[1] <> '' then
         rp := home || rat[1];
@@ -475,6 +506,9 @@ begin
     end loop;
   end loop;
   served := served || w;
+  for r in select parts -> x.k from (select distinct u.k from unnest(stamped) as u(k)) as x loop
+    served := public._stamped_texts_cut(served, r, false);
+  end loop;
   -- 259: the timeline's row of an event its maker renamed, and what is remembered of it, by the name the maker wrote
   if names <> '{}'::jsonb then
     if jsonb_typeof(served #> '{history,eventsTimeline}') = 'array' then
@@ -516,6 +550,7 @@ begin
   end if;
   for r in select x.value from jsonb_each(public._edit_parts()) as x where (x.value ->> 'eye') = any(closed) loop
     home := array(select jsonb_array_elements_text(r #> '{homes,0}'));
+    j := public._stamped_texts_cut(j, r, true);
     if (r -> 'whole') = 'true'::jsonb then
       gone := gone || jsonb_build_array(to_jsonb(home));
       texts := texts || array(select x.v ->> f.v from jsonb_array_elements(case when jsonb_typeof(was #> home) = 'array' then was #> home else '[]'::jsonb end) as x(v)

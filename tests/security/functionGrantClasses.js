@@ -124,7 +124,7 @@
  * FIX 9 (2026-12-22), by hand, by the grants migration 259 states: the one table and what reads it, the cut of a single text and of a line that
  * repeats one, the words that follow a power's new name, and the two functions 259 keeps under a second name (`..._as_laid`), NOBODY (each
  * revoked from public, anon and authenticated); _dossier_edits_moved() TRIGGER (revoked likewise); _own_words_cards(jsonb) is dropped. The
- * functions 259 re-states keep their rows. NOBODY +12, TRIGGER +1.
+ * functions 259 re-states keep their rows. NOBODY +13, TRIGGER +1.
  * FIX 9 (2026-12-22), by hand, by the grants migration 260 states: the two tables of a hidden power's lines and houses and the three functions
  * that read them, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +5.
  */
@@ -371,6 +371,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_row_as_laid(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_frozen_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_stamped_texts_cut(jsonb,jsonb,boolean)": 'NOBODY', // 259
   "_text_repeats(jsonb,text[],text[])": 'NOBODY', // 259
   "_text_repeats_cut(jsonb,text[],jsonb,jsonb,jsonb)": 'NOBODY', // 259
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)

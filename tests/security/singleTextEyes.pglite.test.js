@@ -56,6 +56,32 @@ describe('the eye of a single text', () => {
     }
   });
 
+  it('prose stamped at an older save, worded a little otherwise, tells no closed text and none the maker wrote anew; a newer stamp keeps its account', async () => {
+    const older = structuredClone(TOWN);
+    const b = older.publicProse.blocks;
+    b['power:governance'] = { text: 'STAMPED ACCOUNT. TOLD OTHERWISE, the conflict.' };
+    for (const at of ['posture', 'terrain']) b['defense:posture'][at] = { field: 'TOLD OTHERWISE, the guard.', beside: 'STAMPED POSTURE' };
+    for (const at of ['publicOrder', 'firstSurvey']) b['defense:state'][at] = { field: 'TOLD OTHERWISE, the order.', beside: 'STAMPED ORDER' };
+    const newer = structuredClone(older);
+    newer.publicProse.blocks['power:governance'] = { text: 'STAMPED ACCOUNT.', conflict: true };
+    for (const town of [older, newer]) {
+      const isOlder = town === older;
+      await w.data(town);
+      const open = await w.served([]);
+      const shut = await w.served([], { hide: EYES.map(([, r]) => r.eye) });
+      const mine = await w.served(['recent', 'guard', 'order'].map((k) => entry(k)));
+      for (const road of ROADS.filter((x) => recordOf(open[x]).publicProse)) {
+        expect(says(open[road], 'TOLD OTHERWISE, the guard.') && says(open[road], 'STAMPED LENS'), `positive control: ${road}`).toBe(true);
+        for (const v of [shut[road], mine[road]]) expect(says(v, 'TOLD OTHERWISE') || says(v, 'FORGED RECENT') || says(v, 'FORGED GUARD') || says(v, 'FORGED PUBLIC'), road).toBe(false);
+        for (const [, r] of EYES) expect(says(shut[road], r.forged), `${road} ${r.eye}`).toBe(false);
+        const [a, m] = [recordOf(shut[road]).publicProse.blocks, recordOf(mine[road]).publicProse.blocks];
+        expect(a['power:governance'], road).toEqual(isOlder ? undefined : { text: 'STAMPED ACCOUNT.' });
+        expect(m['power:governance'], road).toEqual(isOlder ? undefined : { text: 'STAMPED ACCOUNT.', conflict: true });
+        expect([a['power:desk'], m['power:desk']], road).toEqual([{ stabilityHeader: 'STAMPED HEADER' }, TOWN.publicProse.blocks['power:desk']]);
+      }
+    }
+  });
+
   it('a settlement shared with its narration loses the narrated text too', async () => {
     const story = { ...TOWN, arrivalScene: 'NARRATED ARRIVAL SCENE', powerStructure: { ...TOWN.powerStructure, recentConflict: 'NARRATED RECENT CONFLICT' } };
     await w.q('update public.settlements set ai_data = $2::jsonb, gallery_share_narrated = true where id = $1', [T, JSON.stringify({ aiSettlement: story })]);
