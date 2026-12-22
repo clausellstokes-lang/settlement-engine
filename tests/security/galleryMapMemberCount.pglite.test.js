@@ -98,7 +98,10 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         is_public boolean default false,
         public_slug text,
         -- 217 (17): get_gallery_map reads each member through the share's hides
-        gallery_member_overrides jsonb
+        gallery_member_overrides jsonb,
+        -- 253: a member staff barred or took down is served by neither read
+        moderation_banned_at timestamptz,
+        admin_deleted_at timestamptz
       );
       create table public.saved_maps (
         id uuid primary key default gen_random_uuid(),
@@ -131,7 +134,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         -- Migration 147 columns (GALLERY-2 phase 2): the net-current publish_map
         -- (149) stamps these and list_gallery_maps (149) projects them.
         gallery_facet_aliveness integer,
-        gallery_facet_world_age text
+        gallery_facet_world_age text,
+        -- 253: publish_map asks whether the map's plan still covers it (024)
+        access_state text not null default 'active'
       );
       -- Migration 076 added a LEFT JOIN onto profiles.external_name to resolve
       -- the map AUTHOR by owner id. This test exercises member_count, not the
