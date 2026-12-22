@@ -3928,6 +3928,66 @@
     "7077dab32aa4c85d",
     1,
     "unread"
+   ],
+   [
+    "laborer",
+    "3f536711ef30ae2d",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "1c495c07430f8549",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "6322ec0e6f8c43f0",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "226ff590fc1c28c4",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "labor",
+    "fdf61816abbd42b8",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "defense",
+    "7a09fbeed6d1726c",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "defense",
+    "da165240cfd8e893",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "specialty",
+    "9f2a61debee40621",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "specialty",
+    "b90452eca59df7bc",
+    1,
+    "stored-or-matched"
+   ],
+   [
+    "specialty",
+    "a2a68e6ff2f62b6f",
+    1,
+    "stored-or-matched"
    ]
   ],
   "src/domain/display/institutionVocabulary.js": [
