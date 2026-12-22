@@ -988,7 +988,7 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   // trailing '-' and the file downloads as `campaign-…-cliffs-.pdf`. The re-trim is
   // therefore this caller's business, exactly as it is in generateSettlementPDF.js
   // and generateWorldBook.js.
-  const slug = slugify(realmNameOf(campaign), {
+  const slug = slugify(searchLetters(realmNameOf(campaign)), {
     max: 40, empty: 'campaign', fallback: 'campaign',
   }).replace(/-+$/, '') || 'campaign';
 
@@ -1016,3 +1016,4 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
   } catch { /* analytics never breaks export */ }
 }
 import { officeAsHeld } from '../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)

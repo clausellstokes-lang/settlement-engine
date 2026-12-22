@@ -352,7 +352,7 @@ function houseInProse(inst, record) {
   const label = houseSentenceName(institutionHouseLabelShownIn(inst, record)).replace(/^(multiple|major)\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
   if (!label) return '';
   const words = label.split(' ');
-  const proper = words.length > 1 && words.every((w) => /^[A-Z]/.test(w));
+  const proper = words.length > 1 && words.every((w) => /^\p{Lu}/u.test(w));
   return `the ${proper ? label : label[0].toLowerCase() + label.slice(1)}`;
 }
 

@@ -16,6 +16,7 @@ import {
 import { townCartographyActive } from '../../domain/townScene/cartographyContract.js';
 import { slugify } from '../../kernel/slugify.js';
 import { downloadBlob } from '../downloadBlob.js';
+import { searchLetters } from '../searchLetters.js'; // a file's name stands in plain letters (R92)
 
 export const TOWN_SCENE_EXPORT_LAZY_SENTINEL = 'settlementforge:town-scene-export:lazy-v1';
 
@@ -171,7 +172,7 @@ export async function downloadTownSceneArtifact({
     supersample: 1,
     includeInk: true,
   });
-  const safeName = slugify(settlement?.name, {
+  const safeName = slugify(searchLetters(settlement?.name), {
     max: 60,
     fallback: 'settlement',
   });

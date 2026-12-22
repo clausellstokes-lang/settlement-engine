@@ -28,6 +28,9 @@ export function replaceByPlainLetters(text, re, write) {
   return at ? out + shown.slice(at) : text;
 }
 
+/** Names whose plain letters are an English word ("Half the town" is not Hálf): these are found as they are printed alone. */
+const ENGLISH_WORDS_TOO = new Set(['Bard', 'Grim', 'Half', 'Mar', 'Pall']);
+
 /** Escape regex metacharacters so a user-supplied name can be safely embedded. */
 function escapeRegex(str) {
   return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -56,9 +59,11 @@ const WORD_CHAR = '[\\p{L}\\p{N}\\p{M}_]';
  */
 export function substituteWholeWord(text, oldName, newName) {
   if (!oldName || oldName === newName) return text;
-  const re = new RegExp(
-    `(?<!${WORD_CHAR})${escapeRegex(plainLetters(oneLetter(String(oldName))))}(?!${WORD_CHAR})`,
+  const wholeWord = (/** @type {string} */ name) => new RegExp(
+    `(?<!${WORD_CHAR})${escapeRegex(name)}(?!${WORD_CHAR})`,
     'gu',
   );
-  return replaceByPlainLetters(text, re, () => newName);
+  const plain = plainLetters(oneLetter(String(oldName)));
+  if (plain !== oldName && ENGLISH_WORDS_TOO.has(plain)) return text.replace(wholeWord(oldName), () => newName);
+  return replaceByPlainLetters(text, wholeWord(plain), () => newName);
 }

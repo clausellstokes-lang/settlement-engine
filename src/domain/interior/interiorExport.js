@@ -38,6 +38,7 @@
 import { buildInteriorSvg, hasDrawableInterior } from './interiorDraw.js';
 import { toPublicSafeInterior } from './interiorModel.js';
 import { slugify } from '../townMap/anchors.js';
+import { searchLetters } from '../../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
 
 /** The VTT grid: the interior 0..1000 view maps to a 20×20 cell scene at the same
  *  50-units-per-cell scale the town-map VTT lens uses (pixels_per_grid = token px). */
@@ -124,8 +125,8 @@ export function interiorExportSvg(model, opts = {}) {
  * @param {string} settlementName @param {string} institutionName @param {string} ext @param {string} [lens]
  * @returns {string} */
 export function interiorExportFilename(settlementName, institutionName, ext, lens) {
-  const s = slugify(settlementName) || 'settlement';
-  const i = slugify(institutionName) || 'institution';
+  const s = slugify(searchLetters(settlementName)) || 'settlement';
+  const i = slugify(searchLetters(institutionName)) || 'institution';
   const l = lens && lens !== 'parchment' ? `-${slugify(lens)}` : '';
   return `${s}-${i}-interior${l}.${ext || 'svg'}`;
 }

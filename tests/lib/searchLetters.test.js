@@ -9,6 +9,8 @@ import { rankAddingRows } from '../../src/components/townPages/addingSearch.js';
 import { everyWord, wordsOf } from '../../src/components/generate/searchWords.js';
 import { matchCompendium } from '../../src/components/compendium/CompendiumGlobalSearch.jsx';
 import { matchesQuery, sortGroupsAlphabetical } from '../../src/components/map/heraldFilter.js';
+import { shareCardFilename } from '../../src/lib/shareImage.js';
+import { interiorExportFilename } from '../../src/domain/interior/interiorExport.js';
 import { applyLibraryFilters } from '../../src/components/library/LibraryToolbar.jsx';
 
 /** One name of each people the maps mark, beside what a person types. */
@@ -40,8 +42,17 @@ describe('a name is found by its plain letters', () => {
     expect(substituteWholeWord('Ísólf met Bjorn; Björn\'s son and Björnsson.', 'Björn', 'Kári')).toBe('Ísólf met Kári; Kári\'s son and Björnsson.');
     expect(substituteWholeWord('Ísólf met Björn.', 'Bjorn', 'Kari')).toBe('Ísólf met Kari.');
     expect(substituteWholeWord('Ísólf slept.', 'Bjorn', 'Kari')).toBe('Ísólf slept.');
+    expect(substituteWholeWord('Half the town fears Hálf.', 'Hálf', 'Kári')).toBe('Half the town fears Kári.');
     expect(substituteWholeWord('Rusk and Ruskovia', 'Rusk', '$&')).toBe('$& and Ruskovia');
     expect(substitutePowerName('Ísólf serves the Björn Guard. The Bjorn Guard pays.', 'The Björn Guard', 'The Watch')).toBe('Ísólf serves the Watch. The Watch pays.');
     expect(powerNameHits('the Bjorn Guard', 'Björn Guard')).toBe(true);
+  });
+
+  it("a file's name stands in plain letters, one town of each people", () => {
+    for (const [name, stem] of [['Björnheim', 'bjornheim'], ['Weißermünde', 'weissermunde'], ['Dún Árann', 'dun-arann'], ['Tŷ Glas', 'ty-glas'], ['Stara Gradiška', 'stara-gradiska'], ['Bāb-al-Hayr', 'bab-al-hayr'],
+      ['Yamakyō', 'yamakyo'], ['Öndörkhot', 'ondorkhot'], ['Üchköl', 'uchkol'], ['Mahānagara', 'mahanagara'], ['Ọka-pupa', 'oka-pupa'], ['Chengshan', 'chengshan']]) {
+      expect(shareCardFilename(name)).toBe(`${stem}-settlementforge.png`);
+      expect(interiorExportFilename(name, 'Temple', 'svg')).toBe(`${stem}-temple-interior.svg`);
+    }
   });
 });

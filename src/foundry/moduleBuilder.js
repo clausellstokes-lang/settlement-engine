@@ -14,10 +14,11 @@
 
 import { buildJournalPages } from './journalPages.js';
 import { slugify as kernelSlugify } from '../kernel/slugify.js';
+import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
 
 /** Foundry module ids must be lowercase [a-z0-9-]. */
 function slugify(name) {
-  return kernelSlugify(name, { sep: '-', max: 40, fallback: 'settlement', empty: 'settlement' });
+  return kernelSlugify(searchLetters(name), { sep: '-', max: 40, fallback: 'settlement', empty: 'settlement' });
 }
 
 // Stable per-settlement id tail so two exported settlements install side by

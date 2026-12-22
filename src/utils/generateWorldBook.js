@@ -531,7 +531,7 @@ export async function generateWorldBook(campaign, allSaves = [], opts = {}) {
   // is a separator would download as `world-book-…-cliffs-.pdf`. Re-trimmed at the
   // call site (the kernel is deliberately untouched — several call sites mint
   // PERSISTED ids through its `max`), matching the two sibling exporters.
-  const slug = slugify(book.title || 'world', { max: 40, fallback: 'world' })
+  const slug = slugify(searchLetters(book.title || 'world'), { max: 40, fallback: 'world' })
     .replace(/-+$/, '') || 'world';
   d.save(`world-book-${slug}${book.mode === 'player' ? '-player' : ''}.pdf`);
 
@@ -558,3 +558,4 @@ export async function generateWorldBook(campaign, allSaves = [], opts = {}) {
   } catch { /* analytics never breaks export */ }
 }
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { searchLetters } from '../lib/searchLetters.js'; // a file's name stands in plain letters (R92)
