@@ -197,7 +197,8 @@ describe('gallery.js — import strip + metadata merge-patch', () => {
   it('an explicitly provided empty value still clears its column (omission preserves, empties clear)', async () => {
     const update = vi.fn().mockReturnThis();
     const eq = vi.fn().mockResolvedValue({ error: null });
-    supabase.from.mockReturnValueOnce({ update, eq });
+    // RE-AIMED (the second chair's word of 2026-12-22): a patch that names the cover reads the covers first (galleryCovers.js), then writes
+    supabase.from.mockReturnValueOnce({ update, eq }).mockReturnValueOnce({ update, eq });
     await updateGalleryMetadata('s1', { description: '', imageUrl: '' });
     const patch = update.mock.calls[0][0];
     expect(patch.gallery_description).toBeNull();

@@ -31,13 +31,13 @@ export const ROWS = [
   ['RULED-9', 'RT1', 'src/components/pageFailedCopy.js', '<h2>Render Error</h2>', "heading: 'This page could not be shown',"],
   ['RULED-9', 'RT3', 'src/components/pageFailedCopy.js', 'Reload the page to try again.', null],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
-  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Unsaved work stays only while this page is open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
-  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving changes…'"],
-  ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to the cloud.'", "'Some changes could not be saved to your account.'"],
-  ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${syncing} syncing`', '`${failed} not saved`'],
-  ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'They are applied locally but may not persist', "'Some changes could not be saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
-  ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Campaign data could not be safely loaded.', "'Your campaigns could not be loaded. Check your connection, then try again.'"], // STRICT J 1, row 137
-  ['RULED-9', 'CS6', 'src/components/CampaignSyncBanner.jsx', 'Dismiss cloud-sync warning', 'label="Dismiss"'], // STRICT J 1, row 52
+  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'Unsaved work stays only while this page is open.', 'To keep unsaved work, leave this page open and sign in here with your password,'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1; STRICT J 1, row 53 (the chair, 04:17 UTC)
+  ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving changes…'", '`Saving ${changes(syncing)}…`'],
+  ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to your account.'", 'not saved to your account. Check your connection, then try again.`'],
+  ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${failed} not saved`', '`${changes(failed)} '],
+  ['RULED-9', 'CS4', 'src/store/campaignEntryReporting.js', 'could not be saved to your account', "'Some changes were not saved to your account. '\n  + 'Check your connection, then try again.'"], // STRICT J 1, row 136
+  ['RULED-9', 'CS5', 'src/store/campaignLoadSession.js', 'Your campaigns could not be loaded.', "'Your campaigns did not load. Check your connection, then try again.'"], // STRICT J 1, row 137
+  ['RULED-9', 'CS6', 'src/components/SiteNotices.jsx', 'Dismiss cloud-sync warning', '              Dismiss\n'], // STRICT J 1, row 52
   ['RULED-9', 'EA3', 'src/components/surveyor/surveyorPanelKit.jsx', '>Early access</Badge>', '>In testing</Badge>'],
   // RULED-7: the Library and the DM Screen.
   ['RULED-7', 'N1', 'src/lib/routes.js', "title: 'Your Library'", "path: '/settlements',           title: 'Library',"],
@@ -55,7 +55,7 @@ export const ROWS = [
   ['RULED-7', 'T11', 'src/components/library/LibraryToolbar.jsx', '` · ${activeFilterCount} filter', '`, ${activeFilterCount} filter'],
   ['RULED-7', 'S4', 'src/copy/en.js', 'after freeing one of your three free slots', "'You have 3 active settlements, the limit. Delete one, then reactivate this one.'"],
   ['RULED-7', 'S5', 'src/copy/en.js', 'Your three free settlement slots are already active.', "'You have 3 active settlements, the limit. Delete one, then try again.'"],
-  ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated.'", "'That settlement could not be reactivated. Try again.'"],
+  ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated. Try again.'", "'That settlement was not reactivated. Try again.'"],
   ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>\n                  Upgrade\n"],
   ['RULED-7', 'C7', 'src/components/settlements/SettlementCard.jsx', "'Restoring...'", "'Reactivating…'"],
   ['RULED-7', 'C8', 'src/components/settlements/SettlementCard.jsx', 'yours to keep even while frozen', null],
@@ -79,20 +79,20 @@ export const ROWS = [
   // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
   // Re-aimed by ACCOUNT SHEET 1 (the page on the grammar's sheet): the same title and the same line, in the grammar's head.
   ['RULED-4', 'A1', 'src/components/AccountPage.jsx', 'eyebrow="Your account"', '          <h1>Account</h1>\n          <p className="sg-deck">{auth.user.email}</p>'],
-  ['RULED-4', 'E1', 'src/components/AccountPage.jsx', "'Profile update failed'", "'That name could not be saved. Try again.'"],
-  ['RULED-4', 'E2', 'src/components/AccountPage.jsx', "'Billing portal failed'", "'The billing page did not open. Try again, or write to Support.'"],
+  ['RULED-4', 'E1', 'src/copy/en.js', "'Profile update failed'", "'Your AI model was not saved. Try again.'"],
+  ['RULED-4', 'E2', 'src/copy/en.js', "'Billing portal failed'", "'The billing page did not open. Try again, or write to Support.'"],
   ['RULED-4', 'D4', 'src/components/account/AccountDataPrivacySection.jsx', 'never overwriting unrelated work', 'Nothing you have is overwritten.'],
-  ['RULED-4', 'D9', 'src/components/account/AccountDataPrivacySection.jsx', 'could not be loaded. Please try again.', "'Your saved settlements did not load, so nothing was exported. Try again.'"],
+  ['RULED-4', 'D9', 'src/lib/accountData.js', 'could not be loaded. Please try again.', "'Your saved settlements did not load, so nothing was exported. Try again.'"],
   ['RULED-4', 'D11', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently remove all your saved content.', 'Delete every saved settlement or every campaign. This cannot be undone.'],
-  ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', "{campaignCount === 1 ? '' : 's'}`}?\n"],
+  ['RULED-4', 'D12', 'src/components/account/AccountDataPrivacySection.jsx', 'This permanently removes', "{confirmWipe === 'settlements' && boughtPdf && ' Your right to download a PDF you bought goes with them.'}"],
   // D15: RULED-5 withdrew RULED-4's D15; the line is ruled by message. The withdrawn line must be gone too.
-  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'This requests permanent deletion', 'This asks for your account to be closed. After a short grace period, your sign-in, email address\n                and display name are removed. Support can stop it before then. Your saved work and what you have\n                shared are not deleted: do that first. The{\' \'}'],
-  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDataPrivacySection.jsx', 'and its saved work to be deleted', 'lists what is kept.'],
-  ['RULED-4', 'D16', 'src/components/account/AccountDataPrivacySection.jsx', 'Permanently delete', '                  Delete my account\n                </Button>'],
+  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDeleteAccount.jsx', 'This requests permanent deletion', 'This asks for your account to be deleted. After a {DELETION_GRACE_DAYS}-day grace period it is closed, any'],
+  ['BY-MESSAGE', 'D15', 'src/components/account/AccountDeleteAccount.jsx', 'and its saved work to be deleted', 'lists what is kept.'],
+  ['RULED-4', 'D16', 'src/components/account/AccountDeleteAccount.jsx', 'Permanently delete', "            Delete account\n"],
   // X7 (D17's line, ruled by message after RULED-4's D17).
-  ['BY-MESSAGE', 'X7', 'src/components/account/AccountDataPrivacySection.jsx', 'we are signing you out now. Contact support', 'Deletion requested. You are being signed out. Write to Support if this was a mistake.'],
-  ['BY-MESSAGE', 'X7', 'src/components/account/AccountDataPrivacySection.jsx', 'Your account is scheduled for removal', 'You are being signed out.'],
-  ['RULED-4', 'D18', 'src/components/account/AccountDataPrivacySection.jsx', 'erases your data per our privacy policy', null],
+  ['BY-MESSAGE', 'X7', 'src/components/account/AccountDeleteAccount.jsx', 'we are signing you out now. Contact support', 'Deletion requested. You are being signed out. Write to Support if this was a mistake.'],
+  ['BY-MESSAGE', 'X7', 'src/components/account/AccountDeleteAccount.jsx', 'Your account is scheduled for removal', 'You are being signed out.'],
+  ['RULED-4', 'D18', 'src/components/account/AccountDeleteAccount.jsx', 'erases your data per our privacy policy', null],
   ['RULED-4', 'AC4', 'src/components/account/AccountAiKeysSection.jsx', 'used only server-side, and never shown again', 'encrypted, read only on the server, and not shown again.'],
   ['RULED-4', 'T-1', 'src/components/account/AccountSeatTransferPanel.jsx', 'Transfers\n            are coming under the published terms.', 'if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;'],
   // RE-AIMED (the twenty-second chair's ruling for CURES AFTER 2, L8): the line STRICT K 1 built as ruled (row 25 of
@@ -103,10 +103,10 @@ export const ROWS = [
   ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', 'id="ai_prose" title="AI-prose research"'],
   ['RULED-6', 'P15', 'src/components/PrivacySettings.jsx', 'Reserved for future prose-quality research.', 'desc="This switch is off and controls nothing."'],
   ['RULED-6', 'P16', 'src/components/PrivacySettings.jsx', 'note="Not used yet."', null],
-  ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', 'anything your camera recorded in it, stays in this browser.'],
+  ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', "file, and anything your camera recorded in it, is not sent."],
   ['RULED-6', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'which is a perfectly good way to appear', null],
   ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', null],
-  ['RULED-6', 'SQ7', 'src/copy/en.js', 'we will ask one of them at random', "'If you forget your password, you answer one of these two, chosen at random, to show the account is yours.'"],
+  ['RULED-6', 'SQ7', 'src/copy/en.js', 'we will ask one of them at random', "you answer one of your two questions, chosen at random, to show the account is yours."],
   ['RULED-6', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'No consent setting was assumed.', "'Email preferences did not load.'"],
   ['RULED-6', 'EP6', 'src/lib/emailPreferences.js', 'Rare, never a newsletter.', "description: 'Notes when a new feature ships.',"],
   ['RULED-6', 'EP8', 'src/lib/emailPreferences.js', "label: 'Realm activity'", null],
@@ -118,15 +118,15 @@ export const ROWS = [
   ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Your words are kept as written; they do not change the effect.'],
   ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
   // The rows ruled by message: the privacy panel, Preferences, Profile, Support.
-  ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', 'Your campaign text and\n        notes are not collected.'],
-  ['BY-MESSAGE', 'P6', 'src/components/PrivacySettings.jsx', 'deleting your account erases your data', 'Research is pseudonymous and off until you turn it on. You can turn it\n        off at any time.'],
+  ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', "Whatever you choose here, your campaign text and notes are not collected."],
+  ['BY-MESSAGE', 'P6', 'src/components/PrivacySettings.jsx', 'deleting your account erases your data', "You can change these settings at any time."],
   ['BY-MESSAGE', 'P7', 'src/components/PrivacySettings.jsx', 'so all telemetry is off regardless of these toggles', 'so these switches are off and no usage or research data is sent.'],
   ['BY-MESSAGE', 'P11', 'src/components/PrivacySettings.jsx', 'studies the anonymous structure of settlements', 'desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write. It is off until you turn it on."'],
   ['BY-MESSAGE', 'P12', 'src/components/PrivacySettings.jsx', 'title="Anonymous market research"', 'id="market" title="Market research"'],
-  ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', 'desc="Include your usage in market research (which systems and settlement shapes players build) that may be shared or licensed to the worldbuilding market. Only totals across many players are shared."'],
+  ['BY-MESSAGE', 'P13', 'src/components/PrivacySettings.jsx', 'anonymous, aggregate market research', "desc=\"Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shared with the worldbuilding market or licensed to it, only as totals across many people. It is off until you turn it on.\""],
   ['BY-MESSAGE', 'EP7', 'src/lib/emailPreferences.js', "label: 'Referral rewards'", null],
-  ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', 'Mail about your account is sent whatever these settings say.'],
-  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', 'Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.'], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
+  ['BY-MESSAGE', 'EP9', 'src/components/account/AccountEmailPreferencesSection.jsx', 'are always sent and are not affected by these settings', "Email about your account is sent whatever these settings say."],
+  ['BY-MESSAGE', 'ID7', 'src/components/account/AccountIdentitySection.jsx', 'Show my name and image publicly', "Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your\n        image stands beside it on the settlements you share."], // (54), the chair's (52)(e): was 'Your public name appears on what you publish to the Gallery. Your image is shown only on this page.'
   ['BY-MESSAGE', 'TK9', 'src/components/account/AccountTickets.jsx', "{creating ? 'Creating…' : 'Create ticket'}\n          </Button>\n        </div>", 'The ticket records your browser and system.'],
   // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
   // a copy today (Account, Data and privacy, "Export data").
@@ -144,68 +144,68 @@ export const ROWS = [
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A plate is not a blog', 'return `Keep this under ${HALL_BIO_MAX} characters.`;'],
   ['RULED-8', 'FB4', 'src/components/account/FounderChairBio.jsx', 'That wording can’t be used here. Think this is wrong?', "'That wording cannot be used. If this is wrong, write to Support.'"],
   ['RULED-8', 'SE5', 'src/components/account/AccountSecuritySection.jsx', 'For your security we re-check', null],
-  ['RULED-8', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'one-time magic link', '{PROVIDER_LABELS.email} is linked.'],
+  ['RULED-8', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'one-time magic link', "{PROVIDER_LABELS.email}</span>"],
   ['RULED-8', 'SE11', 'src/components/account/AccountSecuritySection.jsx', 'Two-factor authentication', null],
   ['RULED-8', 'SE13', 'src/components/account/AccountSecuritySection.jsx', 'Lost a device? Sign out everywhere to revoke every session.', null],
   ['RULED-8', 'SE14', 'src/components/account/AccountSecuritySection.jsx', 'Sign out all', '              Sign out everywhere\n'],
-  ['RULED-8', 'RQ2', 'src/copy/en.js', "statusLoadFailed: 'You have not set", "statusLoadFailed: 'Your recovery questions did not load. Reload the page to try again.'"],
+  ['RULED-8', 'RQ2', 'src/copy/en.js', "statusLoadFailed: 'You have not set", "statusLoadFailed: 'Your recovery questions did not load. Reload the page.',"],
   // RULED-8 (group 2): Subscription, past purchases, auto-reload, referral and redeem.
   ['RULED-8', 'SB2', 'src/copy/en.js', "'Current Tier'", "cardCurrentTier:       'Plan',"],
   ['RULED-8', 'SB2', 'src/copy/en.js', "'Narrative Credits'", "cardCredits:           'Credits',"],
   ['RULED-8', 'SB2', 'src/copy/en.js', "'Saved Settlements'", "cardSaves:             'Saved settlements',"],
   ['RULED-8', 'SB2', 'src/copy/en.js', "'Full Access'", "fullAccess:            'Full access',"],
-  ['RULED-8', 'SB4', 'src/components/account/AccountSubscriptionSection.jsx', 'First credit free.', "<span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>"],
+  ['RULED-8', 'SB4', 'src/components/account/AccountSubscriptionSection.jsx', 'First credit free.', null],
   ['RULED-8', 'SB6', 'src/components/account/AccountSubscriptionSection.jsx', 'Cartographer = unlimited saves.', 'Cartographer has unlimited saved settlements.'],
-  ['RULED-8', 'SB9', 'src/copy/en.js', "'Purchase Credits (Volume Discounts)'", "purchaseCreditsLabel:  'Buy credits',"],
+  ['RULED-8', 'SB9', 'src/copy/en.js', "'Purchase Credits (Volume Discounts)'", "seeCreditPacks:        'See credit packs',"],
   ['RULED-8', 'PH2', 'src/components/account/AccountPurchaseHistoryPanel.jsx', "Couldn't load your purchases just now.", "'Your purchases did not load. Reload the page.'"],
   // RE-AIMED (POP-UPS 11, the chair's ruling of 17:46 UTC on 2026-12-21, under the owner's order of about 15:56 UTC,
   // "Remove this entirely"): the "Save my card" control left with the purchase part, so the sentence that named it is
   // cut. OLD NEW: the first sentence, then "To save or change a card, buy a credit pack with "Save my card" checked.";
   // NEW: the first sentence letter for letter, and the paragraph closes on it (the cut sentence cannot stand there).
-  ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', 'When your balance falls below the threshold, it is topped up to your target and your saved\n            card is charged.\n          </p>'],
+  ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', "When your balance falls below the amount you set, it is topped up and your saved card is\n            charged.\n          </p>"],
   ['RULED-8', 'AR6', 'src/components/account/AccountAutoReloadPanel.jsx', 'if (alive) setForm({ ...AUTO_RELOAD_DEFAULTS', 'Your auto-reload settings did not load. Reload the page.'],
   ['RULED-8', 'RF1', 'src/copy/en.js', "'Refer a Friend'", "referralLabel:         'Refer a friend',"],
-  ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they first subscribe and name it, you each get a free month of Cartographer; a Founder gets 10 credits.'"],
+  ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer.'"],
   ['RULED-8', 'RD1', 'src/copy/en.js', "'Redeem a Code'", "redeemLabel:           'Redeem code',"],
   ['RULED-8', 'RD2', 'src/copy/en.js', 'Enter a code and we will check it', null],
-  ['RULED-8', 'RD4', 'src/copy/en.js', 'It will be applied at checkout.', "'Code accepted. Choose a purchase to use it.'"],
-  ['RULED-8', 'RD6', 'src/copy/en.js', "'That code is not live.'", "'That code is not valid.'"],
+  ['RULED-8', 'RD4', 'src/copy/en.js', 'It will be applied at checkout.', "redeemValid:           'Code accepted.',"],
+  ['RULED-8', 'RD6', 'src/copy/en.js', "'That code is not live.'", "'That code is not valid. Check it and try again.'"],
   // RULED-8 (group 3): Messages, Support and tickets, Data, Preferences, AI and keys, the sign-out.
   ['RULED-8', 'MS2', 'src/components/account/OperatorMessagesProvider.jsx', "'Messages could not be loaded.'", "'Your messages did not load.'"],
   ['RULED-8', 'MS3', 'src/components/account/OperatorMessagesProvider.jsx', 'invalid pagination cursor', "error: 'Earlier messages did not load.' }"],
-  ['RULED-8', 'MS3', 'src/components/account/OperatorMessagesProvider.jsx', 'More messages could not be loaded.', "caught?.message || 'Earlier messages did not load.' }"],
-  ['RULED-8', 'MS5', 'src/components/account/AccountMessagesSection.jsx', 'SettlementForge · {senderRoleLabel', 'SettlementForge, {senderRoleLabel(selected.senderRole)}'],
+  ['RULED-8', 'MS3', 'src/components/account/OperatorMessagesProvider.jsx', 'More messages could not be loaded.', "error: 'Earlier messages did not load.' }"],
+  ['RULED-8', 'MS5', 'src/components/account/AccountMessagesSection.jsx', 'SettlementForge · {senderRoleLabel', "                SettlementForge\n              </div>"],
   ['RULED-8', 'MS6', 'src/components/account/AccountMessagesSection.jsx', 'Reply via Feedback &amp; support', 'Reply in Support'],
-  ['RULED-8', 'MS8', 'src/components/account/AccountMessagesSection.jsx', 'Bringing in earlier messages…', "{loadingMore ? 'Loading…' : 'Show earlier messages'}"],
-  ['RULED-8', 'SU2', 'src/components/account/AccountSupportSection.jsx', 'we will follow up here and by email', 'Replies to a ticket are sent to you by email. You can also write to{\' \'}'],
-  ['RULED-8', 'TK2', 'src/components/account/AccountTickets.jsx', "'Failed to load tickets'", "'Your tickets did not load.'"],
-  ['RULED-8', 'TK3', 'src/components/account/AccountTickets.jsx', "'Failed to load thread'", "'This ticket did not load. Go back to tickets and open it again.'"],
-  ['RULED-8', 'TK4', 'src/components/account/AccountTickets.jsx', "'Failed to create ticket'", "'Your ticket was not created. Try again.'"],
-  ['RULED-8', 'TK5', 'src/components/account/AccountTickets.jsx', "'Failed to send reply'", "'Your reply was not sent. Try again.'"],
+  ['RULED-8', 'MS8', 'src/components/account/AccountMessagesSection.jsx', 'Bringing in earlier messages…', "{loadingMore ? 'Loading earlier messages…' : 'Show earlier messages'}"],
+  ['RULED-8', 'SU2', 'src/components/account/AccountTickets.jsx', 'we will follow up here and by email', "Support answers here, and an email tells you when it has. You can also write to"],
+  ['RULED-8', 'TK2', 'src/copy/en.js', "'Failed to load tickets'", "'Your tickets did not load. Press “Reload”.'"],
+  ['RULED-8', 'TK3', 'src/copy/en.js', "'Failed to load thread'", "'This ticket did not load. Go back to tickets and open it again.'"],
+  ['RULED-8', 'TK4', 'src/copy/en.js', "'Failed to create ticket'", "'Your ticket was not created. Try again.'"],
+  ['RULED-8', 'TK5', 'src/copy/en.js', "'Failed to send reply'", "'Your reply was not sent. Try again.'"],
   ['RULED-8', 'TK7', 'src/components/account/AccountTickets.jsx', 'This support ticket will stay linked', 'This ticket is about a message from SettlementForge.'],
   ['RULED-8', 'DA1', 'src/copy/en.js', 'too large to import safely', "importTooLarge:      'That file is too large to import.',"],
   ['RULED-8', 'DA3', 'src/components/account/AccountDataPrivacySection.jsx', 'Import failed. Please try again.', "'The import did not finish. Check your Library before you try again.'"],
   ['RULED-8', 'DA4', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not delete your content.', "'Not everything was deleted. Try again.'"],
-  ['RULED-8', 'DA5', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not submit your request.', "'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.'"],
+  ['RULED-8', 'DA5', 'src/copy/en.js', 'Could not submit your request.', "'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.'"],
   ['RULED-8', 'DA10', 'src/components/account/AccountDataPrivacySection.jsx', 'Campaign import needs premium', 'Campaigns need Cartographer, so this file’s campaigns are skipped.'],
   ['RULED-8', 'DA11', 'src/store/accountImportBody.js', 'Campaign import needs premium', "reason: 'Importing campaigns needs Cartographer.',"],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', '<AccountPreferencesSection />', null],
   ['RULED-8', 'AK1', 'src/components/account/AccountAiKeysSection.jsx', '>AI provider &amp; keys</h2>', '>AI provider and keys</h2>'],
-  ['RULED-8', 'AK2', 'src/components/account/AccountAiKeysSection.jsx', 'Bring your own provider key so Surveyor runs inference', 'Add your own provider key, and the Surveyor’s tasks run on your provider account.'],
+  ['RULED-8', 'AK2', 'src/components/account/AccountAiKeysSection.jsx', 'Bring your own provider key so Surveyor runs inference', "Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does\n          not use it."],
   ['RULED-8', 'AK4', 'src/components/account/AccountAiKeysSection.jsx', "'Run capability probe'", "'Run the check'"],
   ['RULED-8', 'AK6', 'src/components/account/AccountAiKeysSection.jsx', 'The check files three sample requests', 'The check sends three sample requests through your key. It costs no credits; your provider\n              charges for the three requests.'],
-  ['RULED-8', 'AK8', 'src/components/account/AccountAiKeysSection.jsx', '{m.id} · retention:', '{m.id}, retention: {m.retentionClass}'],
-  ['RULED-8', 'AK9', 'src/components/account/AccountAiKeysSection.jsx', 'data-retention posture for that model, shown honestly', 'Retention is your provider’s data-retention class for that model.'],
+  ['RULED-8', 'AK8', 'src/components/account/AccountAiKeysSection.jsx', '{m.id} · retention:', "{modelNameOf(m.id)}</option>"],
+  ['RULED-8', 'AK9', 'src/components/account/AccountAiKeysSection.jsx', 'data-retention posture for that model, shown honestly', "Your provider’s own terms say how long it keeps what it is sent."],
   ['RULED-8', 'AK11', 'src/components/account/AccountAiKeysSection.jsx', "'Daily est-$'", "['daily_usd_cap', 'Daily cost estimate ($)'],"],
   ['RULED-8', 'AK11', 'src/components/account/AccountAiKeysSection.jsx', "'Weekly est-$'", "['weekly_usd_cap', 'Weekly cost estimate ($)'],"],
   ['RULED-8', 'AK13', 'src/components/account/AccountAiKeysSection.jsx', 'Pause all AI usage', "{paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}"],
-  ['RULED-8', 'AK14', 'src/components/account/AccountAiKeysSection.jsx', 'Caps are enforced at the edge', 'Over a cap or paused, a Surveyor task is refused before it runs, and nothing is charged. A\n            blank field means no cap.'],
-  ['RULED-8', 'AK15', 'src/components/account/AccountAiKeysSection.jsx', "'Something went wrong.'", "'That did not finish. Try again.'"],
-  ['RULED-8', 'AU2', 'src/components/account/AiUsageDashboard.jsx', "'Could not load usage.'", "'Your usage did not load. Reload the page.'"],
-  ['RULED-8', 'AU3', 'src/components/account/AiUsageDashboard.jsx', 'No provider exposes a live balance', 'Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged.'],
+  ['RULED-8', 'AK14', 'src/components/account/AccountAiKeysSection.jsx', 'Caps are enforced at the edge', "Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. A\n            narration is not stopped by either."],
+  ['RULED-8', 'AK15', 'src/components/account/AccountAiKeysSection.jsx', "'Something went wrong.'", "probe: 'The check did not run. Try again.',"],
+  ['RULED-8', 'AU2', 'src/copy/en.js', "'Could not load usage.'", "'Your usage did not load. Reload the page.'"],
+  ['RULED-8', 'AU3', 'src/components/account/AiUsageDashboard.jsx', 'No provider exposes a live balance', "Costs are <strong>estimates</strong>. Your provider’s account shows what you were charged. Narrations are counted\n        here too, and are paid in credits instead."],
   // Re-aimed by ACCOUNT SHEET 1 (the control moved to the menu's foot): the same words, in the menu's file.
   ['RULED-8', 'SO1', 'src/components/account/AccountNav.jsx', '          Sign Out\n', '            Sign out\n'],
-  ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', "preferences: 'Product Preferences',", "preferences: 'Email preferences',"],
+  ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', "preferences: 'Product Preferences',", "preferences: 'Preferences',"],
   ['RULED-8', 'AK1', 'src/components/AccountPage.jsx', "ai: 'AI provider & keys',", "ai: 'AI provider and keys',\n};"],
   // RULED-10: one verb and one name (this lane's rows, section 8).
   ['RULED-10', 'N5', 'src/components/account/AccountSubscriptionSection.jsx', "Turn this town's data", null],
@@ -228,13 +228,13 @@ export const ROWS = [
   // replaced absent (the row above it re-aimed to the new state, or to null where the line was cut).
   ['PLAIN-REST-1', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'Nothing was changed; press Retry.', "'Email preferences did not load.'"],
   ['PLAIN-REST-1', 'SE5', 'src/components/account/AccountSecuritySection.jsx', 'Your current password is checked before it is changed.', null],
-  ['PLAIN-REST-1', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'You can also ask the sign-in screen to email you a sign-in link.', '{PROVIDER_LABELS.email} is linked.'],
+  ['PLAIN-REST-1', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'You can also ask the sign-in screen to email you a sign-in link.', "{PROVIDER_LABELS.email}</span>"],
   ['PLAIN-REST-1', 'SE13', 'src/components/account/AccountSecuritySection.jsx', 'If you lose a device, press Sign out everywhere.', null],
-  ['PLAIN-REST-1', 'SB4', 'src/components/account/AccountSubscriptionSection.jsx', "{freeNarrationUnused && <>{' '}<span", "<span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>"],
+  ['PLAIN-REST-1', 'SB4', 'src/components/account/AccountSubscriptionSection.jsx', "{freeNarrationUnused && <>{' '}<span", null],
   ['PLAIN-REST-1', 'N5', 'src/components/account/AccountSubscriptionSection.jsx', 'Try Narrate.', null],
-  ['PLAIN-REST-1', 'SU2', 'src/components/account/AccountSupportSection.jsx', 'Most questions are answered below.', 'Replies to a ticket are sent to you by email. You can also write to{\' \'}'],
+  ['PLAIN-REST-1', 'SU2', 'src/components/account/AccountTickets.jsx', 'Most questions are answered below.', "Support answers here, and an email tells you when it has. You can also write to"],
   ['PLAIN-REST-1', 'TK7', 'src/components/account/AccountTickets.jsx', 'You are replying to a direct message from SettlementForge.', 'This ticket is about a message from SettlementForge.'],
-  ['PLAIN-REST-1', 'AU2', 'src/components/account/AiUsageDashboard.jsx', 'The figures below are empty.', "'Your usage did not load. Reload the page.'"],
+  ['PLAIN-REST-1', 'AU2', 'src/copy/en.js', 'The figures below are empty.', "'Your usage did not load. Reload the page.'"],
   ['PLAIN-REST-1', 'RD2', 'src/copy/en.js', "'Enter a code to check it before you choose a purchase.'", null],
   // PLAIN REST 1, unit 5 (the state layer and the screens): the line above that this lane ruled again, holding the
   // line it replaced absent (D6 above re-aimed to the new state).
@@ -249,9 +249,9 @@ export const ROWS = [
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
   ['PLAIN-REST-1', '402', 'src/components/FeedbackWidget.jsx', 'Tell us what you found, or ask a question.', null],
-  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Payment received, not yet confirmed. Reload later'], // STRICT J 1, the chair's ruling of 05:36 UTC
-  ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'The generator on the server has moved on from this page', "body:   'This page is out of date. Reload the page.',"],
-  ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'The admin panel is open to the team only.',"], // STRICT J 1, row 88
+  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Payment received, not yet confirmed. Reload later', 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.'], // STRICT J 1; re-aimed by the second pass, row 1014
+  ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'This page is out of date', "body:   'SettlementForge was updated. Reload the page.',"], // re-aimed: the second pass, row 1027
+  ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'Only the SettlementForge team can open this page.',"], // re-aimed: the second pass, row 1017
   ['PLAIN-REST-1', '9057', 'src/copy/en.js', "inputLabel:   'Jump to a page, a settlement, or a figure'", "inputLabel:   'Go to a page, a settlement or an NPC',"], // STRICT J 1, row 56
   ['PLAIN-REST-1', '9058', 'src/copy/en.js', "placeholder:  'Jump to a page, a settlement, or a figure…'", "placeholder:  'Search this site: Gallery',"], // STRICT J 1, row 57
   ['PLAIN-REST-1', '9062', 'src/copy/en.js', 'Nothing by that name in this realm.', "emptyNoMatch: 'No page, settlement or NPC by that name.',"],

@@ -315,7 +315,7 @@ function AddingPage({ kind, saveId, onClose }) {
             {/* DOZENS STAND CHOSEN: under the mouse a name not chosen is black and a chosen one grey, and no other name turns (styles/blot.css, (b)) */}
             <div data-blot-each="">
               {groups.map((g) => (
-                <section key={g.id || 'one-run'} id={g.word ? `tp-class-${slugify(g.id)}` : 'tp-one-run'} data-lk-mark={g.word || undefined} className="tp-class">
+                <section key={g.id || 'one-run'} id={g.word ? `tp-class-${slugify(g.id)}` : 'tp-one-run'} data-lk-mark={g.word || heading} className="tp-class">
                   {g.word && <h3 className="tp-class__head">{g.word}</h3>}
                   <Names entries={g.entries} chosen={chosenKeys} onPress={onPress} says={teller.says} />
                 </section>

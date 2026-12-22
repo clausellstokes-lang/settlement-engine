@@ -132,8 +132,9 @@ test.describe('Tier 3.7 Flow F — single-dossier recovery', () => {
 
     // Transient-failure UI: "Still confirming…" + a Try-again button.
     // RE-AIMED (CURES BROWSER 3): the heading's words are STRICT B's row 184, ruled by the chair's message of 05:35 UTC on 2026-12-16
-    // (OLD "Still confirming your purchase", NEW "The payment is not confirmed yet"; SingleDossierSuccessPage.jsx)
-    await expect(page.getByRole('heading', { name: /The payment is not confirmed yet/i })).toBeVisible({ timeout: 30_000 });
+    // (OLD "Still confirming your purchase", NEW "The payment is not confirmed yet"; SingleDossierSuccessPage.jsx); row 763 of the
+    // second pass's sheet 7 changed that to "Your purchase is not confirmed yet" (the owner's word of 2026-12-22 on every wording).
+    await expect(page.getByRole('heading', { name: /Your purchase is not confirmed yet/i })).toBeVisible({ timeout: 30_000 });
     const retry = page.getByRole('button', { name: /Try again/i });
     await expect(retry).toBeVisible();
 

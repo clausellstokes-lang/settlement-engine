@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 
 import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
-import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
+import { useStore } from '../store/index.js'; import { CREDITS_UNREAD } from '../store/creditsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
@@ -312,7 +312,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     ? null
     : (readOnly && !saveId ? (propSettlement?.aiSettlement ?? null) : storeAi);
   const setAiSettlement = readOnly ? null : storeSetAi;
-  const onRegenerate = readOnly ? null : storeRegenerate;
+  const savedOnForge = useStore(s => s.activeSaveId != null); // MEND 2 (G): once saved, a section's dice would change the saved settlement at once, so they are drawn on an unsaved draft alone
+  const onRegenerate = readOnly || savedOnForge ? null : storeRegenerate;
   // P142 / D-6 — Table View overlay state. The trigger lives on the Overview since the DM
   // Summary tab was removed (X-5; routed through renderTab's onOpenTableView); this reads
   // the pref reactively so the overlay mounts/unmounts on toggle.
@@ -808,7 +809,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
   // are closed DossierSessionNotices keeps the CTA disabled with its launch pill.
   // DossierSessionNotices owns the empty-band gating. (B1.)
-  const aiErrorIsCredits = !!aiError && /credit/i.test(String(aiError));
+  // A shortage alone: a narration that broke off speaks of its credits too, and they are not bought again (MEND 2 (Q)).
+  const aiErrorIsCredits = !!aiError && aiError !== CREDITS_UNREAD && /^You need \d+ credits? for this\.|(?:not enough|insufficient) credits/i.test(String(aiError));
   const openCreditsMoment = () => {
     navigate('pricing');
   };
@@ -952,7 +954,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             violations={storeAiViolations}
             onDismissViolations={clearAiViolations}
             regenDelta={storeLastRegenerationDelta}
-            onDismissRegenDelta={clearLastRegenerationDelta}
+            onDismissRegenDelta={clearLastRegenerationDelta} settlement={rawSettlement} narrated={aiLoading ? null : aiSettlement}
           />}
           {/* Regenerate overlay — floats progress above the dimmed existing content */}
           {(aiRegenerating || (aiLoading && !playerView && !publicDossier)) && ( /* the overlay also takes a first narration (LOOK FRAME 8) */

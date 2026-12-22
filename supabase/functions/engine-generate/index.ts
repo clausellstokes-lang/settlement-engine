@@ -15,7 +15,7 @@
  * return value as `parts` (the section, `_regenSeed`, and `_preservation` when the pass made
  * one; the client destructures it off as it does locally). No `birthConfig`: a regeneration
  * re-rolls one section of an EXISTING world. The body carries the whole settlement, so it is
- * held to the 1 MiB cap `derive` is. `seed` is optional (the pass mints one when absent).
+ * held to the 2 MiB cap `derive` is. `seed` is optional (the pass mints one when absent).
  *
  * THE TWO NON-BIRTH OPS (ENGINE-4 unit 1, the flag-on gaps). `derive` is the client's own
  * main-thread call `generateSettlementPipeline(config, null, { seed, pins? })` VERBATIM: no
@@ -55,7 +55,8 @@
  * THE SPINE (the order is the contract):
  *   CORS preflight → method gate (POST) → bot guard (403) → body cap (413: a declared length
  *   past it before any read; any other body read only up to it) + parse (413/400)
- *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → version pin (409 `engine_version_retired`, carrying the served
+ *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → the
+ *   length of every list and name a metered body carries (413) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
@@ -117,7 +118,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
 import { botGuard, edgeClientIp, UNKNOWN_CLIENT_IP } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
-import { checkUserIpRate } from '../_shared/rateLimit.ts';
+import { checkUserIpRate, countedAddress, readBodyWithin } from '../_shared/rateLimit.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 import {
   birthConfig,
@@ -166,19 +167,20 @@ const MAX_BODY_BYTES = 256 * 1024;
  * hardening item after the deploy).
  * THE SAME RULE HOLDS EVERY METERED OP (the sixteenth chair's cure 2, 2026-12-06): a `derive` or
  * `regenSection` body, serialised without its record bags (RECORD_BAGS) and its config's toggle
- * bags, is held to the same 32 KB with the same reply; the record bags keep the 1 MiB cap.
+ * bags, is held to the same 32 KB with the same reply; the record bags keep the 2 MiB cap.
  */
 const GENERATE_TOGGLE_BAGS: ReadonlyArray<string> = Object.freeze([
   '_institutionToggles', '_categoryToggles', '_goodsToggles', '_servicesToggles',
 ]);
 const MAX_GENERATE_REST_BYTES = 32 * 1024;
 /**
- * `derive` carries a pins bag cut from a whole settlement record (a city's record is ~250 KB);
+ * `derive` carries a pins bag cut from a whole settlement record (a city's record is ~250 KB, a
+ * town's forged with everything on ~1.5 MB);
  * `regenSection` carries the record itself. Both are held to this cap.
  */
-const MAX_DERIVE_BODY_BYTES = 1024 * 1024;
+const MAX_DERIVE_BODY_BYTES = 2 * 1024 * 1024;
 const OPS: ReadonlyArray<string> = Object.freeze(['generate', 'derive', 'stepMeta', 'regenSection']);
-/** The ops a whole settlement record may ride (the 1 MiB cap). */
+/** The ops a whole settlement record may ride (the 2 MiB cap). */
 const RECORD_OPS: ReadonlyArray<string> = Object.freeze(['derive', 'regenSection']);
 /** Each metered op's record bags: outside the 32 KB rule, inside the whole-body cap. */
 const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.freeze({
@@ -186,6 +188,21 @@ const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.free
   derive: Object.freeze(['pins']),
   regenSection: Object.freeze(['settlement', 'locks']),
 });
+/**
+ * A POSTED TOWN IS MEASURED BEFORE IT IS READ: the most entries a list of a metered body may hold.
+ * A named list holds its own number, any other list of words `words`, a list with a row in it
+ * `rows`. The longest list of a town the site forges is at most two thirds of each
+ * (tests/security/enginePostedLists.test.js).
+ */
+const NAMED_LISTS: Readonly<Record<string, number>> = Object.freeze({
+  critical: 60, primaryImports: 60, primaryExports: 60, stressTypes: 60,
+  tradeDependencies: 80, activeChains: 75,
+});
+const MAX_LIST_ENTRIES = Object.freeze({ words: 600, rows: 700 });
+const SHORT_WORD_KEYS: ReadonlyArray<string> = Object.freeze(['faction', 'resource', 'pair', 'parties']);
+const MAX_WORD_CHARS = 200;
+/** What a pins bag never carries: the run's own seed, clock, config and neighbour. */
+const NOT_PINS: ReadonlyArray<string> = Object.freeze(['config', 'importedNeighbour', '_seed', '_traceClock']);
 const REGEN_SECTIONS: ReadonlyArray<string> = Object.freeze(['npcs', 'history']);
 const MAX_SEED_CHARS = 256;
 
@@ -287,48 +304,6 @@ async function callerHash(identity: string): Promise<string> {
 }
 
 /**
- * THE ADDRESS A CALLER WITH NO ACCOUNT IS COUNTED BY (ENGINE-CURE 4, unit C): counted once.
- * An IPv4 address is itself, as before. An IPv6 address is its network, the first 64 bits,
- * written one way whatever way the edge wrote it (`<g0>:<g1>:<g2>:<g3>::/64`, lower-case hex,
- * no leading zeros). An IPv4 address written inside an IPv6 one (`::ffff:0:0/96`, dotted or in
- * hex) is its IPv4 address. The shared sentinel stays itself. `edgeClientIp` has already held
- * the value to an address's shape, so anything else is the sentinel.
- */
-export function countedAddress(ip: string): string {
-  if (ip === UNKNOWN_CLIENT_IP || !ip.includes(':')) return ip;
-  const groups = ipv6Groups(ip);
-  if (!groups) return UNKNOWN_CLIENT_IP;
-  if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
-    return [groups[6] >> 8, groups[6] & 0xff, groups[7] >> 8, groups[7] & 0xff].join('.');
-  }
-  return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
-}
-
-/** The eight 16-bit groups of an IPv6 address of `edgeClientIp`'s shape (an IPv4 tail allowed), or null. */
-function ipv6Groups(ip: string): number[] | null {
-  let text = ip;
-  const tail: number[] = [];
-  const last = text.slice(text.lastIndexOf(':') + 1);
-  if (last.includes('.')) {
-    const o = last.split('.').map(Number);
-    if (o.length !== 4 || o.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return null;
-    tail.push((o[0] << 8) | o[1], (o[2] << 8) | o[3]);
-    const head = text.slice(0, text.lastIndexOf(':') + 1); // ends '::' or one ':' to drop
-    text = head.endsWith('::') ? head : head.slice(0, -1);
-  }
-  const halves = text.split('::');
-  if (halves.length > 2) return null;
-  const part = (h: string) => (h === '' ? [] : h.split(':').map((g) => parseInt(g, 16)));
-  const head = part(halves[0]);
-  const rest = halves.length === 2 ? part(halves[1]) : [];
-  const want = 8 - tail.length;
-  const fill = halves.length === 2 ? want - head.length - rest.length : 0;
-  const groups = [...head, ...new Array(Math.max(0, fill)).fill(0), ...rest, ...tail];
-  if (groups.length !== 8 || groups.some((g) => !Number.isInteger(g) || g < 0 || g > 0xffff)) return null;
-  return groups;
-}
-
-/**
  * The rate guard's identity for a caller with no account: `ip:` and the keyed hash of the
  * edge-set address AS COUNTED (`countedAddress`; the same 16 hex the cost log writes as
  * caller_hash), so the limiter's key holds no address. The shared sentinel stays the literal
@@ -377,41 +352,38 @@ function storeVanillaContentRuntime(config: Record<string, unknown>) {
   };
 }
 
-/**
- * THE BODY IS HELD TO ITS CAP BEFORE IT IS READ (the sixteenth chair's ruling on part C,
- * 2026-12-06). A request whose `content-length` declares more than `cap` bytes is answered
- * without reading its body (null). Any other request — no `content-length`, or one the body does
- * not match — is read chunk by chunk and abandoned (null) as soon as the bytes read pass `cap`.
- * Otherwise the bytes, exactly as sent. A read error propagates, as `req.text()`'s did.
- */
-async function readBodyWithin(req: Request, cap: number): Promise<Uint8Array | null> {
-  const declared = (req.headers.get('content-length') ?? '').trim();
-  if (/^\d+$/.test(declared) && Number(declared) > cap) return null;
-  if (!req.body) return new Uint8Array(0);
-  const reader = req.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > cap) {
-      await reader.cancel().catch(() => {});
-      return null;
-    }
-    chunks.push(value);
-  }
-  const out = new Uint8Array(total);
-  let at = 0;
-  for (const chunk of chunks) {
-    out.set(chunk, at);
-    at += chunk.byteLength;
-  }
-  return out;
-}
-
 function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+/**
+ * The refusal of the first list or word of `body` past its limit, or null when all hold. A list
+ * inside a named list is held as the named list is; a word inside a named list, or under one of
+ * SHORT_WORD_KEYS, holds MAX_WORD_CHARS. The walk keeps its own stack, so a body of any depth is
+ * measured.
+ */
+function pastItsLength(body: unknown): { maxEntries: number } | { maxChars: number } | null {
+  const stack: Array<{ value: unknown; named: number; short: boolean }> = [{ value: body, named: 0, short: false }];
+  for (let at = stack.pop(); at; at = stack.pop()) {
+    const { value, named, short } = at;
+    if (typeof value === 'string') {
+      if (short && value.length > MAX_WORD_CHARS) return { maxChars: MAX_WORD_CHARS };
+    } else if (Array.isArray(value)) {
+      const isRow = (v: unknown) => typeof v === 'object' && v !== null;
+      const max = named || (value.some(isRow) ? MAX_LIST_ENTRIES.rows : MAX_LIST_ENTRIES.words);
+      if (value.length > max) return { maxEntries: max };
+      for (const v of value) stack.push({ value: v, named, short });
+    } else if (isPlainObject(value)) {
+      // An object that says it has a length is held as a list of that length.
+      const said = value.length;
+      if ((typeof said === 'object' && said !== null) || Number(said) > MAX_LIST_ENTRIES.words) return { maxEntries: MAX_LIST_ENTRIES.words };
+      for (const [k, v] of Object.entries(value)) {
+        const own = Object.hasOwn(NAMED_LISTS, k) ? NAMED_LISTS[k] : 0;
+        stack.push({ value: v, named: own, short: own > 0 || SHORT_WORD_KEYS.includes(k) });
+      }
+    }
+  }
+  return null;
 }
 
 export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promise<Response> {
@@ -467,6 +439,8 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (restBytes > MAX_GENERATE_REST_BYTES) {
       return json({ error: 'payload_too_large', maxBytes: MAX_GENERATE_REST_BYTES }, 413, cors);
     }
+    const past = pastItsLength(body);
+    if (past) return json({ error: 'payload_too_large', ...past }, 413, cors);
   }
   if (op === 'regenSection') {
     if (typeof section !== 'string' || !REGEN_SECTIONS.includes(section)) {
@@ -477,7 +451,8 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
       return json({ error: 'invalid_locks' }, 400, cors);
     }
   }
-  if (op === 'derive' && pins !== undefined && !isPlainObject(pins)) {
+  if (op === 'derive' && pins !== undefined
+    && (!isPlainObject(pins) || NOT_PINS.some((k) => Object.hasOwn(pins, k)))) {
     return json({ error: 'invalid_pins' }, 400, cors);
   }
   if (engineVersion !== undefined && typeof engineVersion !== 'string') {

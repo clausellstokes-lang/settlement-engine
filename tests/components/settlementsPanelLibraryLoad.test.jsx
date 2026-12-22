@@ -126,6 +126,16 @@ describe('SettlementsPanel library load — correctness-3', () => {
     expect(alert.textContent).toMatch(/could not be loaded/i);
   });
 
+  test('A PLAN THAT DID NOT LOAD is said beside the count, with no limit (NEW WORDS 13, row 950)', async () => {
+    storeState = baseStore({ id: 'owner-A' });
+    storeState.auth.planUnread = true;
+    storeState.maxSaves = () => 3;
+    saves.list.mockResolvedValue([{ id: 'save-A', name: 'Aldermoor', settlement: { name: 'Aldermoor' } }]);
+    render(<SettlementsPanel onNavigate={() => {}} />);
+    expect((await screen.findByTestId('quota-label')).textContent).toBe('Your plan did not load. Reload the page.');
+    saves.list.mockResolvedValue([]);
+  });
+
   test('CONTROL: with no owner switch, the loaded saves ARE applied', async () => {
     storeState = baseStore({ id: 'owner-A' });
     const rows = [{ id: 'save-A', name: 'Aldermoor', settlement: { name: 'Aldermoor' } }];

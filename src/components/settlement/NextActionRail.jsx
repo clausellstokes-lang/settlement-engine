@@ -33,7 +33,7 @@ import {
   Save, BookMarked, Zap, Sparkles, FileText, MapPin, Edit3, Drama, Lock,
 } from 'lucide-react';
 import { useStore } from '../../store/index.js';
-import { getAiCost, getTierDisplayName } from '../../config/pricing.js';
+import { getAiCostForModel, getTierDisplayName } from '../../config/pricing.js';
 import ActionRail from '../primitives/ActionRail.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
@@ -81,6 +81,7 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
   const purchasesAreOpen = purchasesOpen();
   const saveId = save?.id ?? null;
   const authTier = useStore(s => s.auth?.tier);
+  const modelPreference = useStore(s => s.auth?.modelPreference); // the price shown is the price charged (MEND 2 (E))
   const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
     || (typeof s.canExport === 'function' && s.canExport()));
   const cachedEntitlement = useStore(s => (saveId ? s.dossierEntitlements?.[saveId] : undefined));
@@ -99,7 +100,7 @@ export default function NextActionRail({ settlement, save, handlers, simulated =
 
   const items = computeItems({
     phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-    purchasesAreOpen, exportIsPurchase,
+    purchasesAreOpen, exportIsPurchase, modelPreference,
   });
   if (!items.length) return null;
   return (
@@ -146,7 +147,7 @@ function lockForLaunch(item) {
 /** Pure derivation — testable without the store. */
 export function computeItems({
   phase, eventCount, narrated, simulated, settlement, save, handlers, canEdit = false, galleryPublished = false,
-  purchasesAreOpen = true, exportIsPurchase = false,
+  purchasesAreOpen = true, exportIsPurchase = false, narrationFree = false, modelPreference = null,
 }) {
   // `settlement` is destructured (previously dropped as `_settlement`) so callers
   // that branch on it can. The current ladder reads phase/event/narrated facts;
@@ -242,7 +243,7 @@ export function computeItems({
     items.push({
       id: 'polish', Icon: Sparkles,
       label: t('ai.polishCta'),
-      hint:  t('ai.inlineHint', { cost: getAiCost('narrative') }),
+      hint:  narrationFree ? t('ai.freeHint') : t('ai.inlineHint', { cost: getAiCostForModel('narrative', modelPreference) }),
       onClick: handlers.onPolishAi,
     });
   }
@@ -254,7 +255,7 @@ export function computeItems({
     items.push({
       id: 'regenerate', Icon: Sparkles,
       label: t('ai.regenerateCta'),
-      hint:  t('ai.regenerateHint', { cost: getAiCost('narrative') }),
+      hint:  narrationFree ? t('ai.freeHint') : t('ai.regenerateHint', { cost: getAiCostForModel('narrative', modelPreference) }),
       onClick: handlers.onRegenerateAi,
     });
   }
@@ -264,7 +265,7 @@ export function computeItems({
     // purchase lock below (the owner's 2026-09-16 rule), which the teaser does not replace.
     const exportItem = {
       id: 'export', Icon: FileText,
-      label: t('export.primaryCta'),
+      label: handlers.exportWords ?? t('export.primaryCta'),
       onClick: handlers.onExport,
       exportGate: true,
     };

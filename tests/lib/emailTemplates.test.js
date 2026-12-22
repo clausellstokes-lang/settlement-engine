@@ -184,10 +184,10 @@ describe('Tier 8.5 — Edge function parity (client templates ↔ server templat
     }
   });
 
-  it('the edge function declares ANON_OK_TEMPLATES containing cap_warning', () => {
-    if (!edgeSource) return;
-    expect(edgeSource).toMatch(/ANON_OK_TEMPLATES.*=.*new Set\(\[/s);
-    expect(edgeSource).toMatch(/["']cap_warning["']/);
+  it('the edge function declares an open list, and it is empty', () => {
+    const list = edgeSource.match(/const ANON_OK_TEMPLATES = new Set<string>\(\[([^\]]*)\]\);/);
+    expect(list, 'the list is declared').toBeTruthy();
+    expect(list[1].trim()).toBe('');
   });
 
   // Founder seat-count parity (finding lib-infra-8): the "first N supporters"

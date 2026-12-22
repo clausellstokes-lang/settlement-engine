@@ -94,7 +94,8 @@ describe('generateNarrative transport — abort / watchdog (F18)', () => {
 
     expect(err).toBeTruthy();
     expect(err.name).toBe('AbortError'); // → errorKindFromError classifies 'aborted'
-    expect(err.message).toMatch(/stalled/i);
+    // RE-AIMED (sheet 10, rows 1192 and 1193): the page's own sentence, in place of the program's.
+    expect(err.message).toBe('The narration stopped before it was finished. Try again.');
   });
 
   it('an external cancel signal tears the stream down (AbortError, "cancelled")', async () => {
@@ -183,6 +184,35 @@ describe('generateNarrative transport — completion / truncation', () => {
     const err = await generateNarrative('narrative', SETTLEMENT, 's1', {})
       .then(() => null, (e) => e);
     expect(err).toBeTruthy();
-    expect(err.message).toMatch(/completion marker|truncat/i);
+    expect(err.message).toBe('The narration did not arrive whole. Try again.'); // RE-AIMED (row 1193)
+  });
+});
+
+describe('generateNarrative transport: the key against a double press', () => {
+  const keyOf = (n) => JSON.parse(global.fetch.mock.calls[n][1].body).idempotencyKey;
+  const DONE = ['{"done":true,"result":{"ok":1}}\n'];
+
+  it('two presses of one narration under way carry one key; another settlement or another kind carries its own', async () => {
+    global.fetch = mockFetchYielding(DONE);
+    await Promise.all([
+      generateNarrative('narrative', SETTLEMENT, 's1', {}),
+      generateNarrative('narrative', SETTLEMENT, 's1', {}),
+      generateNarrative('narrative', SETTLEMENT, 's2', {}),
+      generateNarrative('progression', SETTLEMENT, 's1', {}),
+    ]);
+    const keys = [0, 1, 2, 3].map(keyOf);
+    expect(keys.every((k) => typeof k === 'string' && k.length >= 8 && k.length <= 200)).toBe(true);
+    expect(keys[1]).toBe(keys[0]);
+    expect(new Set(keys).size).toBe(3);
+  });
+
+  it('once it has ended, well or badly, the next press has a key of its own', async () => {
+    global.fetch = mockFetchYielding(DONE);
+    await generateNarrative('narrative', SETTLEMENT, 's1', {});
+    await generateNarrative('narrative', SETTLEMENT, 's1', {});
+    global.fetch.mockResolvedValueOnce({ ok: false, status: 400, text: async () => '{"error":"You need 5 credits for this. You have 0."}' });
+    await expect(generateNarrative('narrative', SETTLEMENT, 's1', {})).rejects.toThrow('You need 5 credits');
+    await generateNarrative('narrative', SETTLEMENT, 's1', {});
+    expect(new Set([0, 1, 2, 3].map(keyOf)).size).toBe(4);
   });
 });

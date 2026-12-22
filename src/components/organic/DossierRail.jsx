@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
+import useFreeNarration from '../../hooks/useFreeNarration.js';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
@@ -276,6 +277,10 @@ const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'ob
 
 /** The narration's first verb, on the read page's list (`polish`) and in edit mode (`edit-generate`). */
 const NARRATE_IDS = new Set(['polish', 'edit-generate']);
+/** Every line that asks for a narration: the first, and the narration again. */
+const NARRATION_IDS = new Set([...NARRATE_IDS, 'regenerate', 'edit-regenerate']);
+/** What leaving costs, under the running narration's own line in the quiet ink (MEND 2 (Q); refundPolicy.ts, rule 2). */
+const NARRATION_RUNS = 'If you leave this page before it is done, its credits are spent.';
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
@@ -310,6 +315,7 @@ function Verbs({ acts, place, asks = true }) {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
+          reason: a.busy && NARRATION_IDS.has(a.id) ? NARRATION_RUNS : null,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
         };
         return (
@@ -363,6 +369,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
     : handlers;
 
+  // THE FREE FIRST NARRATION (MEND 2 (D)): asked only where the press is drawn; its line then stands in the price's place.
+  const modelPreference = useStore(s => s.auth?.modelPreference); // the price shown is the price charged (MEND 2 (E))
+  const narrationFree = useFreeNarration({ asked: owner && !editMode && !phone && purchasesAreOpen, running: aiLoading });
+
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
@@ -383,7 +393,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-      purchasesAreOpen, exportIsPurchase,
+      purchasesAreOpen, exportIsPurchase, narrationFree, modelPreference,
     });
     const first = items.findIndex((it) => it.primary);
     const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
@@ -391,7 +401,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
       const busy = it.id === running;
       // "Full editor" WITHOUT THE RIGHT TO EDIT (the chair's ruling of 2026-12-21): its one word, the plan's name, is the line's
       // quiet word, letter for letter; a line locked for launch (its hint a node) keeps its at-launch word alone.
-      const plan = it.id === 'edit' && !canEdit && typeof it.hint === 'string' ? it.hint : null;
+      // The free narration's sentence is such a quiet word too, in the price's place (MEND 2 (D)).
+      const plan = ((it.id === 'edit' && !canEdit) || (narrationFree && !busy && (it.id === 'polish' || it.id === 'regenerate'))) && typeof it.hint === 'string' ? it.hint : null;
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: plan ? null : busy && displayProgress ? displayProgress : (it.hint ?? null), ...(plan ? { state: plan } : null), gate: !!it.exportGate };
     });
@@ -403,6 +414,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (visit?.acts) {
     acts = visit.acts;
   }
+  // AT A PHONE'S WIDTH NO NARRATION IS ASKED FOR (MEND 2 (F)): a phone reads and does not change; what is drawn alone.
+  if (phone) acts = acts.filter((a) => !NARRATION_IDS.has(a.id));
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
   if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
   // AT A PHONE'S WIDTH NO "Export dossier" (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone

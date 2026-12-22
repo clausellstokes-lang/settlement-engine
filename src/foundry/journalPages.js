@@ -267,8 +267,8 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
     lede(powerHeadline(p, vm.identity)),
     '',
     // The head of the Power page (the governments, ONE 9).
-    kv('Government', p.head?.government || p.governmentType),
-    p.head ? kv('The seat', p.head.seat) : null,
+    kv('Government', p.head?.governmentListed || p.governmentType),
+    p.head ? kv('The seat', p.head.seatListed) : null,
     p.head ? kv('Ruler', p.head.ruler) : null,
     kv('Stability', stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability)),
     // The band in words, not the score (the machinery off the reader's page; B4).
@@ -276,7 +276,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
     p.head?.how || p.head?.why ? md('', esc([p.head.how, p.head.why].filter(Boolean).join(' '))) : null,
     p.factions.length ? md('', '## Powers', p.factions.map(f =>
       // No "power N": the score is the engine's, not the reader's (the owner's style law of 2026-11-07).
-      `- **${esc(f.name)}**${f.isGoverning ? (p.head ? ' *(the seat)*' : ' *(governing)*') : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,
+      `- **${esc(f.listed)}**${f.isGoverning ? (p.head ? ' *(the seat)*' : ' *(governing)*') : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,
     p.tensions.length ? md('', '## Tensions', p.tensions.map(tn =>
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
       `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,

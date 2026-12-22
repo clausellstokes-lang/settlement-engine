@@ -215,8 +215,14 @@ describe('(q) a town that hides no power is served as before; the maker\'s row i
       expect(row.o, `${c.label}: the maker's overrides`).toEqual(ov);
       expect(row.data, `${c.label}: the maker's town`).toEqual(c.after);
       if (PLAIN.includes(c)) {
-        expect(s.gallery.gallery_member_overrides.$veil.deltas, `${c.label}: the gallery road`).toEqual(ov.$veil.deltas);
-        expect(s.link.gallery_member_overrides.$veil.deltas, `${c.label}: the party link`).toEqual(ov.$veil.deltas);
+        // RE-AIMED (253, the second chair's named change of 2026-12-22): a hide is served only where its card is served
+        for (const [road, o, rec] of [['the gallery road', s.gallery.gallery_member_overrides, s.gallery.data], ['the party link', s.link.gallery_member_overrides, s.link.dossier]]) {
+          const ids = drawn(rec, o.$veil.snapshot);
+          const cardOf = (a) => /^card:([^:]+):([\s\S]+)$/.exec(a) || /^field:([^:]+):([\s\S]+):([^:]+)$/.exec(a);
+          const kept = ov.$veil.deltas.filter((d) => { const m = cardOf(d.address); return !m || !KINDS.includes(m[1]) || ids.has(`${m[1]}:${m[2]}`); });
+          expect(kept.length, `${c.label}: ${road} serves hides`).toBeGreaterThan(0);
+          expect(o.$veil.deltas, `${c.label}: ${road}`).toEqual(kept);
+        }
       }
     }
   }, 1_800_000);

@@ -204,10 +204,8 @@ const GATE_PRIMITIVES = Object.freeze([
  * Delete a row when you clear its file. Never add one.
  */
 const FROZEN_DIRECT_IMPORTERS = Object.freeze([
-  'src/App.jsx',
   'src/components/AccountMenu.jsx',
   'src/components/BuyThisDossier.jsx',
-  'src/components/CampaignSyncBanner.jsx',
   'src/components/ChroniclePanel.jsx',
   'src/components/CompendiumPanel.jsx',
   'src/components/ControlsStrip.jsx',
@@ -217,14 +215,12 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/HomeHero.jsx',
   'src/components/InterviewPanel.jsx',
   'src/components/PublicDossierView.jsx',
-  'src/components/SessionEvictedBanner.jsx',
   'src/components/SettlementsPanel.jsx',
   'src/components/ShareToGallery.jsx',
   'src/components/SingleDossierSuccessPage.jsx',
   'src/components/StaleNarrativeModal.jsx',
   // src/components/TableView.jsx LEFT (2026-11-04, REGISTERS-4 door 8): the Tonight dialog closes through the house's
   // DialogClose (lane hygiene A1, 27dd2937a), so its lucide `X` import is gone; the instrument's CLEARED, banked.
-  'src/components/UndoHistoryPanel.jsx',
   'src/components/new/npcComponents.jsx',
   // src/components/new/tabs/NPCsTab.jsx LEFT (2026-12-14, TABS SWITCH A 1, T-19): the old People tab's code left at the switch,
   // and the rebuilt tab at its path imports no lucide icon; the offender is gone, banked.

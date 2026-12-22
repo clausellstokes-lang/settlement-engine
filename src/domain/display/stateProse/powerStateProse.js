@@ -86,7 +86,7 @@ import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js';
 import { weighedRows } from '../../seat/governmentRecord.js';
-import { printedRuleNameOf, seatOfRecord } from '../../seat/seatRead.js';
+import { printedRuleNameOf, seatOfRecord } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 
 /**
@@ -1035,7 +1035,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // the verb and the pronoun after a power's name take its number ("the Elders keep it only because the office is still their own"):
   // the lines were written when the slot held one government's name
   /** @template {{text?: unknown}|null} L @param {L} line @returns {L} */
-  const numbered = (line) => headed(withPossessiveTurnedLine(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS), governingSeat));
+  const numbered = (line) => headed(withRulerPronouns(withPossessiveTurnedLine(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS), governingSeat), governingSeat));
 
   // ⭐ ROUTED THROUGH THE COMPOSER (SEAM car 3e), all six block helpers below. The spine key
   // is this desk's own key function and every bag is unchanged; the candidates leaf offers

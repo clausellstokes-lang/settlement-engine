@@ -34,6 +34,7 @@ import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/displ
 import { lowerGaps, unseenCaptureIds, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
 import { orderByName } from '../../src/design/organic/lookOrder.js';
+import { sharesOfPrinted } from '../../src/domain/display/wholeShares.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -341,6 +342,11 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
     const asBuilt = (dm, ov, forImport) => sql(`select public._gallery_apply_member_overrides(
         case when $3 then public._gallery_dm_full_json($1::jsonb) else public._gallery_sanitize_public_json($1::jsonb) end,
         public._gallery_dm_full_json($1::jsonb), $2::jsonb, $3, true, $4) as r`, [JSON.stringify(rec), JSON.stringify(ov), dm, forImport]);
+    // RE-AIMED (250, the second chair's word of 2026-12-22): shares are dealt over the rows a served record carries, by the page's own rule
+    const dealt = (v) => {
+      for (const [rows, figure] of [[v?.powerStructure?.factions, 'power'], [v?.economicState?.incomeSources, 'percentage']]) sharesOfPrinted(rows, figure)?.forEach((share, i) => { rows[i][figure] = share; });
+      return v;
+    };
     // (c) the whole-share switch, a person revealed beside it and the control (no person revealed)
     for (const ov of [REVEAL(), writeShareVeil({}, [])]) {
       const s = await serve(rec, ov);
@@ -349,19 +355,19 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
       await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [s.slug]);
       await served.press(s.slug); // 225 (Y-4 point 4): Reveal DM reaches readers at the press
       const g = await served.anon(async () => (await served.q('select data from public.get_gallery_dossier($1)', [s.slug]))[0].data);
-      expect(g, 'Reveal DM: the gallery read').toEqual(await veiled(await asBuilt(true, ov, false)));
+      expect(g, 'Reveal DM: the gallery read').toEqual(dealt(await veiled(await asBuilt(true, ov, false))));
       await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);
       let imp;
       try { imp = (await served.q('select data from public.import_gallery_dossier($1)', [s.slug]))[0].data; } finally { await chain.exec('reset role'); await chain.exec("set test.uid = ''"); }
-      expect(imp, 'Reveal DM: the import').toEqual(await veiled(await asBuilt(true, ov, true)));
+      expect(imp, 'Reveal DM: the import').toEqual(dealt(await veiled(await asBuilt(true, ov, true))));
     }
     // (e) no person revealed: an entry that reveals nobody, and none
     // RE-AIMED by the chair's ruling by message (E1 card by card): read as before, less what a closed card no longer sends
     for (const [ov, closed] of [[writeShareVeil({ npc_1: { revealDm: false } }, []), ['npc_1']], [writeShareVeil({}, []), []], [{}, []]]) {
       const s = await serve(rec, ov);
       const veiled = async (v) => sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(v), JSON.stringify(rec), JSON.stringify(ov)]);
-      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(lessClosed(await veiled(await asBuilt(false, ov, false)), closed));
-      expect(s.imported.data, 'no person revealed: the import').toEqual(lessClosed(await veiled(await asBuilt(false, ov, true)), closed));
+      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(dealt(lessClosed(await veiled(await asBuilt(false, ov, false)), closed)));
+      expect(s.imported.data, 'no person revealed: the import').toEqual(dealt(lessClosed(await veiled(await asBuilt(false, ov, true)), closed)));
     }
   }, 600_000);
 

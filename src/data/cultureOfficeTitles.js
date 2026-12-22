@@ -97,7 +97,7 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
   germanic: Object.freeze({
     sovereign: ladder(null, null, null, pair('Graf', 'Gräfin'), pair('König', 'Königin'), pair('Kaiser', 'Kaiserin')),
     appointed: ladder('Vogt', 'Vogt', 'Vogt', 'Vogt', 'Landvogt', 'Statthalter'),
-    headman: ladder('Bauermeister', 'Bauermeister', 'Schultheiss', 'Burgomaster', 'Burgomaster', 'Burgomaster'), // TITLES-3 at thorp and hamlet: the village's head
+    headman: ladder('Bauermeister', 'Bauermeister', 'Schultheiß', 'Burgomaster', 'Burgomaster', 'Burgomaster'), // TITLES-3 at thorp and hamlet: the village's head
     council: ladder(null, null, null, 'Burgomaster', 'Burgomaster', 'Burgomaster'),
     guild: ladder(null, null, null, 'Zunftmeister', 'Zunftmeister', 'Zunftmeister'), // TITLES-2: the guild's master
     military: ladder(null, null, null, null, 'Marschall', 'Marschall'), // TITLES-2: the army's marshal
@@ -120,12 +120,12 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
   }),
   arabic: Object.freeze({
     sovereign: ladder(null, null, pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Emir', 'Emira'), pair('Sultan', 'Sultana')),
-    appointed: ladder(null, null, null, null, 'Wali', 'Wali'),
-    headman: ladder('Mukhtar', 'Mukhtar', 'Mukhtar', "Ra'is", "Ra'is", "Ra'is"),
-    council: ladder(null, null, null, "Ra'is", "Ra'is", "Ra'is"), // TITLES-2: head of the notables
+    appointed: ladder(null, null, null, null, 'Wālī', 'Wālī'),
+    headman: ladder('Mukhtār', 'Mukhtār', 'Mukhtār', "Ra'īs", "Ra'īs", "Ra'īs"),
+    council: ladder(null, null, null, "Ra'īs", "Ra'īs", "Ra'īs"), // TITLES-2: head of the notables
     elders: ladder(pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha')),
-    merchant: ladder(null, null, null, 'Shahbandar', 'Shahbandar', 'Shahbandar'),
-    military: ladder(null, null, 'Qaid', 'Qaid', 'Amir al-Juyush', 'Amir al-Juyush'), // TITLES-2 at city and up: commander of the armies
+    merchant: ladder(null, null, null, 'Shāhbandar', 'Shāhbandar', 'Shāhbandar'),
+    military: ladder(null, null, 'Qāid', 'Qāid', 'Amīr al-Juyūsh', 'Amīr al-Juyūsh'), // TITLES-2 at city and up: commander of the armies
   }),
   norse: Object.freeze({
     sovereign: ladder(null, null, 'Jarl', 'Jarl', pair('King', 'Queen'), pair('High King', 'High Queen')),
@@ -145,10 +145,10 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
     military: ladder(null, null, 'Voivode', 'Voivode', 'Voivode', 'Voivode'),
   }),
   east_asian: Object.freeze({
-    sovereign: ladder(null, null, null, 'Daimyo', 'Daimyo', null),
-    appointed: ladder(null, null, 'Daikan', 'Bugyo', 'Bugyo', 'Bugyo'),
+    sovereign: ladder(null, null, null, 'Daimyō', 'Daimyō', null),
+    appointed: ladder(null, null, 'Daikan', 'Bugyō', 'Bugyō', 'Bugyō'),
     headman: ladder('Nanushi', 'Nanushi', 'Nanushi', 'Toshiyori', 'Toshiyori', 'Toshiyori'), // TITLES-2 at town and up: the town elder
-    council: ladder(null, null, null, 'Toshiyori', 'Toshiyori', 'Tairo'), // TITLES-2: the town elder; the great elder
+    council: ladder(null, null, null, 'Toshiyori', 'Toshiyori', 'Tairō'), // TITLES-2: the town elder; the great elder
     elders: ladder(null, null, null, 'Toshiyori', 'Toshiyori', 'Toshiyori'), // TITLES-2: the town elder (Otona below town struck by the chair: shrine-parish origin)
     military: ladder(null, null, 'Kumigashira', 'Obangashira', 'Obangashira', 'Obangashira'), // TITLES-2: the squad's leader; captain of the guard
   }),
@@ -160,15 +160,15 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
     military: ladder(null, null, null, 'Tlacateccatl', 'Tlacateccatl', 'Tlacateccatl'), // TITLES-2: the army's general
   }),
   south_asian: Object.freeze({
-    sovereign: ladder(null, null, null, pair('Raja', 'Rani'), pair('Maharaja', 'Maharani'), pair('Samrat', 'Samrajni')),
+    sovereign: ladder(null, null, null, pair('Rājā', 'Rānī'), pair('Mahārāja', 'Mahārānī'), pair('Samrāt', 'Samrājnī')),
     appointed: ladder(null, null, null, 'Faujdar', 'Subahdar', 'Subahdar'),
     headman: ladder('Mukhiya', 'Mukhiya', 'Mukhiya', null, null, null),
     council: ladder(null, null, 'Sarpanch', 'Sarpanch', null, null),
     elders: ladder('Sarpanch', 'Sarpanch', 'Sarpanch', 'Sarpanch', null, null), // TITLES-2: head of the panchayat
-    assembly: ladder(null, null, 'Sabhapati', 'Sabhapati', 'Sabhapati', 'Sabhapati'),
+    assembly: ladder(null, null, 'Sabhāpati', 'Sabhāpati', 'Sabhāpati', 'Sabhāpati'),
     merchant: ladder(null, null, null, 'Nagarsheth', 'Nagarsheth', 'Nagarsheth'),
     guild: ladder(null, null, null, 'Jetthaka', 'Jetthaka', 'Jetthaka'), // TITLES-2: the craft guild's chief
-    military: ladder(null, null, null, 'Senapati', 'Senapati', 'Senapati'),
+    military: ladder(null, null, null, 'Senāpati', 'Senāpati', 'Senāpati'),
   }),
   steppe: Object.freeze({
     sovereign: ladder(null, null, null, pair('Khan', 'Khatun'), pair('Khan', 'Khatun'), pair('Khagan', 'Khatun')),
@@ -290,6 +290,9 @@ export const CULTURE_OFFICE_WORDS = Object.freeze((() => {
   return [...out.values()];
 })());
 
+/** A word with its accents taken off, in small letters. @param {string} w @returns {string} */
+const plainLetters = (w) => w.normalize('NFD').replace(new RegExp('[\\u0300-\\u036f]', 'g'), '').replace(/ß/g, 'ss').toLowerCase();
+
 /** Today's crown words (domain/people/cardPowers.js :: CROWN_OFFICES): an empty crown is kept by a regent. */
 const TODAY_CROWN_WORDS = Object.freeze(['King', 'Queen', 'Monarch']);
 
@@ -305,7 +308,7 @@ const TODAY_CROWN_WORDS = Object.freeze(['King', 'Queen', 'Monarch']);
 export function officeWordInfo(word) {
   const w = typeof word === 'string' ? word.trim().toLowerCase() : '';
   if (!w) return null;
-  const rows = CULTURE_OFFICE_WORDS.filter((r) => r.word.toLowerCase() === w);
+  const rows = CULTURE_OFFICE_WORDS.filter((r) => plainLetters(r.word) === plainLetters(w)); // a place saved before the accents holds the plain word
   /** @type {Set<string>} */
   const families = new Set(rows.map((r) => r.family));
   for (const [name, title] of Object.entries(OFFICE_TITLES)) if (title.toLowerCase() === w) families.add(own(GOVERNMENT_FAMILY, name) || 'headman');

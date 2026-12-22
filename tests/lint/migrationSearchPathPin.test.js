@@ -247,7 +247,7 @@ describe('SECURITY DEFINER search_path pin — structural ratchet (backend-3)', 
   });
 
   it('parses a plausible number of migration functions (sanity — the walker is not silently empty)', () => {
-    // Guards against a parser regression that would make the ratchet vacuously pass.
-    expect(Object.keys(baseline).length).toBeGreaterThan(50);
+    // Guards against a parser regression that would make the ratchet vacuously pass. (The list only shrinks: 44 stand after 257.)
+    expect(Object.keys(baseline).length).toBeGreaterThan(40);
   });
 });

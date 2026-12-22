@@ -27,7 +27,7 @@ import { NOT_FOUND_VIEW, SIGNIN_ADDRESS_MODE } from './lib/routes.js';
 import { hasActiveRecoveryFlow } from './lib/supabase.js';
 import { IconsContext } from './components/primitives/IconsContext.js';
 import { IconBlotContext } from './components/primitives/IconBlotContext.js';
-import { MUTED, sans } from './components/theme.js';
+import { sans } from './components/theme.js';
 import HouseDevice from './components/brand/HouseDevice.jsx';
 import { useStore } from './store/index.js';
 import { isSupportRole } from './lib/staffEntitlements.js';
@@ -108,6 +108,12 @@ const FoundersHallPage  = lazy(() => import('./components/founders/FoundersHallP
 const FirstHundredPage  = lazy(() => import('./components/founders/FirstHundredPage.jsx'));
 const RoadmapPage       = lazy(() => import('./components/howto/RoadmapPage.jsx'));
 
+const FADE = 'transparent 0, #000 64px, #000 calc(100% - 64px), transparent 100%';
+const LOADING_PAPER = {
+  position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none', background: 'var(--sem-page-bg)',
+  maskImage: `linear-gradient(${FADE}), linear-gradient(to right, ${FADE})`, maskComposite: 'intersect',
+};
+
 export function Loading() {
   // The diegetic loading emblem — the still house mark over the plain word (owner
   // placement addendum #2: no spinner-replacement theatrics; a still mark,
@@ -117,7 +123,10 @@ export function Loading() {
   // its footer render before the lazy view, so a test that measures the page end must wait for
   // this fallback to leave first (e2e/pinned-footer.spec.js, e2e/arrow-header.spec.js settleRoute).
   return (
-    <div data-sf-route-loading="" style={{ padding: 40, textAlign: 'center', color: MUTED, fontFamily: sans }}>
+    // ON THE PAGE'S OWN PAPER (the second pass, row 1021): the paper of the page to come, flat under the words and dissolving outward,
+    // so that no word stands on the painting. It is drawn here, for the sheet that draws a page's own edge arrives with that page.
+    <div data-sf-route-loading="" style={{ position: 'relative', isolation: 'isolate', width: '100%', maxWidth: 666, boxSizing: 'border-box', margin: '0 auto', padding: '88px 40px', textAlign: 'center', color: 'var(--oc-ink-body)', fontFamily: sans }}>
+      <span aria-hidden="true" data-sf-loading-paper="" style={LOADING_PAPER} />
       <HouseDevice size={40} alt="" style={{ display: 'block', margin: '0 auto 10px', opacity: 0.85 }} />
       Opening the page…
     </div>

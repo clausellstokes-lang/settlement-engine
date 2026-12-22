@@ -580,13 +580,13 @@ describe("5b. support_messages: the ticket owner's direct update rule", () => {
     for (const w of WRITES) expect(await as(after.db, 'authenticated', OTHER, `update public.support_messages set ${w} where id = '${id}'`)).toMatchObject({ count: 0 });
     expect(await one(after.db, `select message, category from public.support_messages where id = '${id}'`)).toEqual({ message: 'Hello.', category: 'general' });
   });
-  it("after 213: the owner still reads his ticket; staff still set its status by their road (set_ticket_status, as the admin edge function calls it with the service role); the staff update rule stands", async () => {
+  it("after 213: the owner still reads his ticket; staff still set its status by their road (set_ticket_status, as the admin edge function calls it with the service role), and by that road alone (256)", async () => {
     const id = await fileTicket(after.db);
     expect((await as(after.db, 'authenticated', OTHER, `select id from public.support_messages where id = '${id}'`)).rows).toEqual([{ id }]);
     const r = await as(after.db, 'service_role', null, 'select public.set_ticket_status($1, $2, $3, $4)', [SUPPORT, id, 'resolved', 'closing the loop']);
     expect(r.error).toBeUndefined();
     expect((await one(after.db, `select status from public.support_messages where id = '${id}'`)).status).toBe('resolved');
-    expect(await policyNames(after.db, 'public', 'support_messages')).toContain('Elevated update support message status');
+    expect(await policyNames(after.db, 'public', 'support_messages')).toEqual(['Users create support messages', 'Users read own support messages']);
   });
 });
 
@@ -636,8 +636,13 @@ describe('6. a refusal of privilege on storage.objects (213 PART 4 in its own bl
         '_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)',
         '_gallery_sanitize_public_json(jsonb,text[])',
         '_gallery_world_snapshot_is_safe(jsonb)',
+        // FIX 8: before 244 and 256 a client is handed these three (NOBODY since 256; SERVER since 244)
+        'admin_grant_credits(uuid,integer,text)', 'admin_set_role(uuid,text)', 'bump_map_import(text)',
         // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
         'has_role(uuid,text[])',
+        // FIX 6: and before 253 these two (SERVER since 253)
+        'list_curated_dossiers()',
+        'list_founder_seats_public()',
         'profile_has_premium_access(uuid)',
         'rule storage.objects [SELECT]: Avatar images are publicly readable',
         'rule storage.objects [SELECT]: gallery images are publicly readable',

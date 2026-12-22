@@ -42,7 +42,7 @@ import {
 } from '../../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../../domain/people/cardDoor.js';
 import { seatKeeperOf, seatedKeeperForm } from '../../../domain/people/seatKeeper.js';
-import { BORN_TO_IT, bornToTheTitle, personShownOf, rulerTitleOn, seatTitleOnCard } from '../../../domain/seat/rulerTitleShown.js';
+import { BORN_IN_LINE, bornToTheTitle, personShownOf, rulerNameShown, rulerTitleOn, seatTitleOnCard } from '../../../domain/seat/rulerTitleShown.js';
 import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegiance.js';
 import { officeAsHeld } from '../../../data/officeHolderForms.js';
@@ -141,13 +141,12 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   const traits = normalizeNpcTraits(npcGoalShownOf(page, npc));
   const roleFacet = npcFacetOf(shownCategory === npc.category ? npc : { ...npc, category: undefined }, 'role');
   const roleArchetype = NPC_ROLE_ARCHETYPES.includes(roleFacet) ? humanizeNpcFacet(roleFacet) : '';
-  const born = bornToTheTitle(page, npc) ? BORN_TO_IT : ''; // R90: in the place of the house they come from, for they come from none
+  const born = bornToTheTitle(page, npc) ? BORN_IN_LINE : ''; // R90: in the place of the house they come from, for they come from none
   const cardDoor = born ? null : cardInstitutionDoorOf(npc, town);
   const titled = rulerTitleOn(page, npc) || ''; // R90: the official title stands in place of the trade
   // the title is the seat's and never on the card (GOVERNMENT ONE 7): it stands beside the name, and the standings follow without it
-  const standings = titled ? powerTailOf(personShownOf(page, npc), governingNameOf(town), false)
+  const cardPowerTail = titled ? powerTailOf(personShownOf(page, npc), governingNameOf(town), false)
     : powerTailOf(npc, governingNameOf(town), !!npc?.id && seatKeeperOf(town)?.id === npc.id, { title: seatTitleOnCard(town, npc), keeperForm: seatedKeeperForm(town) });
-  const cardPowerTail = born && standings ? standings.charAt(0).toUpperCase() + standings.slice(1) : standings;
   const cardLineTail = cardDoor || cardPowerTail;
   const honorific = titled ? '' : shownHonorificOf(npc, town, page) || cardRoleWordWithheldOf(npc, page);
   const nativeRole = cardDoor || born ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : officeAsHeld(personShownOf(page, npc)) || '';
@@ -190,6 +189,7 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   ];
 
   return {
+    shownName: rulerNameShown(page, npc),
     npcId, wLine, wBadge, ties, authorEditMode, canEditSecret, editIndex, secretText, secretIsEdited, secretOriginal,
     roleArchetype, showRoleArchetype, born, titled, cardDoor, cardPowerTail, cardLineTail, honorific, nativeRole, hasSubline, wants,
     standingWords, dispositionShown, dealing, houseMark, publicTraits, compromiseLc, allegiance, allegianceGuild, allegianceHandler,

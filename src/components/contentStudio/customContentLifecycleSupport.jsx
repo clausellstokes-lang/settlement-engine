@@ -22,8 +22,7 @@ export function readableFailure(receipt, fallback) {
   if (receipt?.status === 'stale') {
     return 'This definition changed before the action completed. Reload it and try again.';
   }
-  const reason = String(receipt?.reason || '').replaceAll('_', ' ').trim();
-  return reason ? `${fallback}: ${reason}.` : `${fallback}.`;
+  return fallback; // each fallback is its whole line (the second pass, rows 1067 and 1069)
 }
 
 export function StatusNotice({ children }) {

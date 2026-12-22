@@ -1,6 +1,6 @@
 /**
  * purchaseHistory.test.js — the account "Past purchases" read (M-2, §3).
- * Tests the pure formatters/normalizer and the fail-closed fetch (owner-SELECT
+ * Tests the pure formatters/normalizer and the fetch (owner-SELECT
  * money_events, cursor pager). The supabase client is mocked with a thenable
  * query builder whose resolved value the test controls.
  */
@@ -34,8 +34,8 @@ const rawRow = (over = {}) => ({
 
 describe('pure helpers', () => {
   test('kindLabel maps known kinds and falls back for unknown', () => {
-    expect(kindLabel('founder_seat')).toBe('Founder Lifetime seat');
-    expect(kindLabel('auto_reload')).toBe('AI credit auto-reload');
+    expect(kindLabel('founder_seat')).toBe('Founder chair');
+    expect(kindLabel('auto_reload')).toBe('Credit pack, auto-reload');
     expect(kindLabel('nonsense')).toBe('Purchase');
   });
 
@@ -46,14 +46,14 @@ describe('pure helpers', () => {
   });
 
   test('formatPurchaseDate handles ISO and bad input', () => {
-    expect(formatPurchaseDate('2026-06-01T12:00:00Z')).toMatch(/2026/);
+    expect(formatPurchaseDate('2026-06-01T12:00:00Z')).toBe('1 Jun 2026');
     expect(formatPurchaseDate('')).toBe('');
     expect(formatPurchaseDate('garbage')).toBe('');
   });
 
   test('normalizePurchaseRow maps fields, defaults status paid, drops unusable rows', () => {
     const n = normalizePurchaseRow(rawRow());
-    expect(n.label).toBe('AI credits');
+    expect(n.label).toBe('Credit pack');
     expect(n.amountLabel).toBe('$5.00');
     expect(n.receiptUrl).toBe('https://r/1');
     expect(n.status).toBe('paid');
@@ -78,7 +78,7 @@ describe('fetchPurchaseHistory', () => {
     expect(res.rows.length).toBe(PURCHASE_PAGE_SIZE);   // the +1 is trimmed
     expect(res.hasMore).toBe(true);
     expect(res.nextBefore).toBe(res.rows[res.rows.length - 1].occurredAt);
-    expect(res.rows[0].label).toBe('AI credits');
+    expect(res.rows[0].label).toBe('Credit pack');
   });
 
   test('surfaces refunded status plainly', async () => {
@@ -94,9 +94,8 @@ describe('fetchPurchaseHistory', () => {
     expect(h.ltCalls).toEqual([{ col: 'occurred_at', val: '2026-05-01T00:00:00.000Z' }]);
   });
 
-  test('fails closed (empty) when the query errors — no throw', async () => {
+  test('a reading that fails is thrown, never answered with an empty page (row 912)', async () => {
     h.result = { data: null, error: { message: 'relation "money_events" does not exist' } };
-    const res = await fetchPurchaseHistory({});
-    expect(res).toEqual({ rows: [], hasMore: false, nextBefore: null });
+    await expect(fetchPurchaseHistory({})).rejects.toThrow('The purchases did not load.');
   });
 });

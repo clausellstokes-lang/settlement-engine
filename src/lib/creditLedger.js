@@ -45,14 +45,25 @@ const SOURCE_LABELS = Object.freeze({
 });
 
 /**
+ * Whose balance is read: the signed-in user, or null where nobody is signed in. A question that failed (no connection) also
+ * comes back with no user; it is thrown, never answered as "nobody" (row 1015).
+ */
+export async function readBalanceOwner() {
+  const { data, error } = await supabase.auth.getUser();
+  if (data?.user) return data.user;
+  if (error && error.name !== 'AuthSessionMissingError') throw error;
+  return null;
+}
+
+/**
  * Get the user's current credit balance from the server. Returns 0 if
  * Supabase is not configured (local-only mode) or the user is signed
- * out.
+ * out; throws where the reading failed.
  */
 export async function fetchCreditBalanceFromLedger() {
   if (!isConfigured) return 0;
 
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await readBalanceOwner();
   if (!user) return 0;
 
   // The RPC is `get_credit_balance(target_user uuid)`. Supabase v2
@@ -84,6 +95,8 @@ export async function fetchRecentTransactions(limit = 50) {
     .from('credit_ledger')
     .select('id, kind, amount, source, metadata, expires_at, created_at')
     .eq('user_id', user.id)
+    // What the account owes, paid by a month's credits (246): two rows that come to nought, no gift and no use.
+    .neq('source', 'debt_payment')
     .order('created_at', { ascending: false })
     .limit(limit);
 
@@ -126,7 +139,7 @@ export function formatLedgerRow(row) {
 // migration. Once the migration is live everywhere, delete these.
 
 async function fetchLegacyBalance() {
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await readBalanceOwner();
   if (!user) return 0;
 
   const { data, error } = await supabase
@@ -135,8 +148,8 @@ async function fetchLegacyBalance() {
     .eq('id', user.id)
     .single();
 
-  if (error) return 0;
-  return Number(data?.credits) || 0;
+  if (error || !data) throw error || new Error('The credits could not be read.');
+  return Number(data.credits) || 0;
 }
 
 async function fetchLegacyTransactions(limit) {

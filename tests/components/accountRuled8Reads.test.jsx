@@ -39,7 +39,7 @@ afterEach(cleanup);
 
 const PROPS = {
   isElevated: false, creditBalance: 0, activeSaves: 0, inactiveSaves: 0, maxSaves: 3, portalBusy: false,
-  handleManageBilling: vi.fn(), purchaseError: null, purchasing: null, handlePurchase: vi.fn(), onNavigatePricing: vi.fn(),
+  handleManageBilling: vi.fn(), billingError: null, onNavigatePricing: vi.fn(),
 };
 const CLAUSE = 'Your first narration is free.';
 
@@ -47,34 +47,48 @@ function renderCard() {
   return render(<AccountSubscriptionSection {...PROPS} auth={{ tier: 'free', user: { id: 'u1' } }} />);
 }
 
-describe('SB4: the credits card footer', () => {
-  test('the free narration unclaimed: the clause prints', async () => {
-    profileRead.mockResolvedValue({ data: { free_narrative_claimed_at: null }, error: null });
-    renderCard();
-    expect(await screen.findByText(CLAUSE)).toBeTruthy();
-  });
-
-  test('the free narration claimed: the clause is cut, and no selling stands in its place', async () => {
-    profileRead.mockResolvedValue({ data: { free_narrative_claimed_at: '2026-12-01T00:00:00Z' }, error: null });
+// RE-AIMED (NEW WORDS 13, row 962): the free first narration is promised in the Terms alone; whatever the account's claim
+// holds, the section promises nothing and sells nothing in its place.
+describe('SB4: the credits row', () => {
+  test('no clause and no selling under the credits', async () => {
     const { container } = renderCard();
-    await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
+    // The credits row's own label is the anchor: the row rendered, and nothing was sold under it.
     expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Credits');
     expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Credits');
-    expect(screen.queryByText(CLAUSE)).toBeNull();
+    expectAbsentWithAnchor(container.textContent, CLAUSE, 'Credits');
   });
+});
 
-  test('a failed read: the clause is cut, and no selling stands in its place', async () => {
-    profileRead.mockResolvedValue({ data: null, error: { message: 'denied' } });
-    const { container } = renderCard();
+// NEW WORDS 13, row 915: a Founder read another plan's name, and was offered a subscription they do not have.
+describe('a Founder in Subscription', () => {
+  const founder = () => render(<AccountSubscriptionSection {...PROPS} maxSaves={Infinity} auth={{ tier: 'premium', isFounder: true, user: { id: 'u1' } }} />);
+  const MANAGE = { name: 'Manage subscription' };
+
+  test('the plan is "Founder", and nothing is offered to manage', async () => {
+    profileRead.mockResolvedValue({ data: { stripe_subscription_id: null }, error: null });
+    const { container } = founder();
     await waitFor(() => expect(profileRead).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 0));
-    // The credits card's own label is the anchor: the card rendered, and its footer's selling did not.
-    expectAbsentWithAnchor(container.textContent, "Turn a settlement's data", 'Credits');
-    expectAbsentWithAnchor(container.textContent, 'Try Narrate.', 'Credits');
-    expect(screen.queryByText(CLAUSE)).toBeNull();
+    expect(container.querySelector('.acct-list__value')?.textContent).toBe('Founder');
+    expect(screen.queryByRole('button', MANAGE)).toBeNull(); // anchored: the plan's row above
   });
+
+  test.each([
+    ['one that still runs', { data: { stripe_subscription_id: 'sub_x' }, error: null }],
+    ['a reading that failed: the road to cancelling is never closed', { data: null, error: { message: 'down' } }],
+  ])('%s keeps the press', async (_what, answer) => {
+    profileRead.mockResolvedValue(answer);
+    founder();
+    expect(await screen.findByRole('button', MANAGE)).toBeTruthy();
+  });
+});
+
+// PAGES 1 (A1): whatever the account's plan is.
+test('a free account whose profile names a subscription has "Manage subscription"', async () => {
+  profileRead.mockResolvedValue({ data: { stripe_subscription_id: 'sub_x' }, error: null });
+  renderCard();
+  expect(await screen.findByRole('button', { name: 'Manage subscription' })).toBeTruthy();
 });
 
 describe('AR6: the auto-reload settings that did not load', () => {

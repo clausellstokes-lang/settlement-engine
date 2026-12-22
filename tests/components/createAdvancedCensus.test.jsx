@@ -13,9 +13,12 @@
  * SITE-PAGE CREATE S (cure (m), the owner's word; the chair's ruling E-71): re-made by takeAdvanced at its tip, the rows
  * its measure named alone moved: Institutions' 11 category heads and Trade's two list heads say they are shut (opened,
  * `expanded: "false"`), so the walk opens them where it pressed them and presses every card and good (1415, 1416 acts).
+ * MEND 1 (F5) (the twenty-fifth chair's order of 2026-12-21): Trade's one list is "Exports"; the head "Imports" and its 57 presses,
+ * a second drawing of the same, are out (385, 386 opened; 1358, 1359 acts); no other row moved.
+ * MEND 1 (F6): the list offers what the chosen theme allows: one good fewer (57 to 56 allowed; 1357, 1358 acts).
  *
  * THE REQUEST FOR EVERY CHOICE (the config and the four toggle bags the forge reads, store/settlementGenerateAction.js):
- * 1415 acts free, 1416 paid (SITE-PAGE CREATE S), every row inside a constraint section opened in its turn. About five minutes a tier on
+ * 1357 acts free, 1358 paid (MEND 1), every row inside a constraint section opened in its turn. About five minutes a tier on
  * this machine, so it runs when asked by name: CREATE_ADVANCED_REQUESTS=1 (the seat's proofs run it before and after).
  *
  * A rebuild's ruled changes (ruling (2): the ticks off) re-record the rows they name, old beside new in STATE.
@@ -46,7 +49,7 @@ const drawOf = (seat) => () => { cleanup(); useStore.setState(seat, true); retur
 
 afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
 
-describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 387/388 with every section open)', () => {
+describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 385/386 with every section open)', () => {
   for (const tier of ['free', 'premium']) {
     test(`${tier}: every control, its kind, name, states, order and choices, folded and opened`, () => {
       const container = drawOf(seatOf(tier, []))();

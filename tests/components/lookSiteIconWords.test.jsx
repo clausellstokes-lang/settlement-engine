@@ -44,8 +44,8 @@ describe('the profile\'s name: Edit, Save, Cancel', () => {
   test('at rest: "Edit", and its press opens the editor as before', () => {
     const setEditingName = vi.fn();
     render(<AccountProfileSection {...props} auth={auth} editingName={false} setEditingName={setEditingName} handleSaveName={vi.fn()} />);
-    const edit = screen.getByRole('button', { name: 'Edit name' });
-    expectWord(edit, 'Edit', 'Edit name');
+    const edit = screen.getByRole('button', { name: 'Change display name' });
+    expectWord(edit, 'Change', 'Change display name');
     fireEvent.click(edit);
     expect(setEditingName).toHaveBeenCalledWith(true);
   });

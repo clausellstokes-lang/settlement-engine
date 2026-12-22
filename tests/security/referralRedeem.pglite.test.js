@@ -45,6 +45,9 @@ const SRC = have ? readFileSync(MIG, 'utf-8') : '';
 // 107 so the mode-gate tests run against the real, current function.
 const MIG_112 = resolve(process.cwd(), 'supabase', 'migrations', '112_reserve_redemption_mode_gate.sql');
 const SRC_112 = existsSync(MIG_112) ? readFileSync(MIG_112, 'utf-8') : '';
+// 239 recreates reserve_redemption and validate_redeem_code: "once per user, EVER" becomes one seat a person. Laid on top of
+// 112 so that these cases run on the current functions (its own cases: redeemCodeTakenAgain.pglite.test.js).
+const SRC_239 = readFileSync(resolve(process.cwd(), 'supabase', 'migrations', '239_redeem_code_taken_again.sql'), 'utf-8');
 // 199 (WEB-3) adds the READ half — report_referral_funnel over these same tables.
 // Applied here rather than in a suite of its own because the fixtures that make a
 // funnel row true are exactly the intents/grants/clawbacks this file already drives
@@ -208,6 +211,7 @@ describe.runIf(have)('107 referral + redeem codes — real SQL (pglite)', () => 
     // 112 on top: recreates reserve_redemption with the mode gate (drops the 2-arg
     // overload, creates the 3-arg p_mode form).
     if (SRC_112) await db.exec(SRC_112);
+    await db.exec(SRC_239);
     // 199 on top: the read-only funnel report. It adds no writer — proven below.
     if (SRC_199) await db.exec(SRC_199);
 
@@ -476,17 +480,22 @@ describe.runIf(have)('107 referral + redeem codes — real SQL (pglite)', () => 
       }
     });
 
-    it("a code the caller already used (even reverted) reads 'already_used'", async () => {
+    // RE-AIMED (239, 2026-12-22): OLD any row of the caller's, even a reverted one, read 'already_used'; NEW a paid one alone.
+    it("a code the caller bought with reads 'already_used'; one whose checkout is open or was turned back does not", async () => {
       await seedCode({ code: 'ONCECODE' });
       const res = await reserve('ONCECODE', REFEREE);
       expect(res.ok).toBe(true);
-      expect((await validate(REFEREE, 'ONCECODE')).reason).toBe('already_used');
-      // After a revert the unique row remains — once per user, ever.
+      expect((await validate(REFEREE, 'ONCECODE')).valid).toBe(true);
       expect((await bind(res.redemption_id, 'cs_v1')).ok).toBe(true);
       expect((await revert('cs_v1')).ok).toBe(true);
-      expect((await validate(REFEREE, 'ONCECODE')).reason).toBe('already_used');
-      // A DIFFERENT user still validates true (the seat was handed back).
+      expect((await validate(REFEREE, 'ONCECODE')).valid).toBe(true);
+      // A DIFFERENT user validates true as well (the seat was handed back).
       expect((await validate(MALLORY, 'ONCECODE')).valid).toBe(true);
+      // Taken again and paid: used, and nothing opens it again.
+      const paid = await reserve('ONCECODE', REFEREE);
+      expect((await bind(paid.redemption_id, 'cs_v2')).ok).toBe(true);
+      expect((await apply('cs_v2')).ok).toBe(true);
+      expect((await validate(REFEREE, 'ONCECODE')).reason).toBe('already_used');
     });
 
     it('unauthenticated caller raises', async () => {
@@ -530,13 +539,14 @@ describe.runIf(have)('107 referral + redeem codes — real SQL (pglite)', () => 
       expect(body).toMatch(/update public\.redeem_codes[\s\S]*?set uses_count = uses_count \+ 1[\s\S]*?and uses_count < max_uses[\s\S]*?returning/i);
     });
 
-    it('the once-per-user conflict hands the incremented seat straight back', async () => {
+    // RE-AIMED (239): OLD a second claim read 'already_used'; NEW 'checkout_open', as nothing was bought. The seat is one, as it was.
+    it('two claims of one person still give one, and one seat is held', async () => {
       await seedCode({ code: 'MULTI', max_uses: 10 });
       expect((await reserve('MULTI', REFEREE)).ok).toBe(true);
       expect(await usesCount('MULTI')).toBe(1);
       const dup = await reserve('MULTI', REFEREE);
       expect(dup.ok).toBe(false);
-      expect(dup.reason).toBe('already_used');
+      expect(dup.reason).toBe('checkout_open');
       expect(await usesCount('MULTI')).toBe(1); // NOT 2 — the increment rolled back
     });
 
@@ -613,7 +623,8 @@ describe.runIf(have)('107 referral + redeem codes — real SQL (pglite)', () => 
       expect(await usesCount('RACEME')).toBe(1); // the consumed seat stays consumed
     });
 
-    it('a reverted user cannot re-reserve the code (once per user, EVER) and holds no phantom seat', async () => {
+    // RE-AIMED (239): OLD once per user, EVER, a checkout turned back included; NEW one seat a person.
+    it('one seat a person: turned back, the code is taken again on the same row; paid, never again', async () => {
       await seedCode({ code: 'ONCEEVER', max_uses: 5 });
       const r = await reserve('ONCEEVER', REFEREE);
       expect((await bind(r.redemption_id, 'cs_once_1')).ok).toBe(true);
@@ -621,9 +632,17 @@ describe.runIf(have)('107 referral + redeem codes — real SQL (pglite)', () => 
       expect(await usesCount('ONCEEVER')).toBe(0);
 
       const again = await reserve('ONCEEVER', REFEREE);
-      expect(again.ok).toBe(false);
-      expect(again.reason).toBe('already_used');
-      expect(await usesCount('ONCEEVER')).toBe(0); // increment rolled back — no leaked seat
+      expect(again.ok).toBe(true);
+      expect(again.redemption_id).toBe(r.redemption_id);
+      expect(await usesCount('ONCEEVER')).toBe(1);
+      expect(await redemptionCount('ONCEEVER', REFEREE)).toBe(1);
+
+      expect((await bind(again.redemption_id, 'cs_once_2')).ok).toBe(true);
+      expect((await apply('cs_once_2')).ok).toBe(true);
+      const third = await reserve('ONCEEVER', REFEREE);
+      expect(third.ok).toBe(false);
+      expect(third.reason).toBe('already_used');
+      expect(await usesCount('ONCEEVER')).toBe(1); // no leaked seat
     });
   });
 

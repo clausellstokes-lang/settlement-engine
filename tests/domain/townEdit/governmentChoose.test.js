@@ -3,7 +3,7 @@
  * who rules, every figure and every institution stay; the reasons for the old way go; under a crisis the choice waits for it to pass.
  */
 import { describe, expect, test } from 'vitest';
-import choose, { governmentChoicesOf, previewGovernment } from '../../../src/domain/townEdit/governmentChoose.js';
+import choose, { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { GOVERNMENT_BOXES, boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis, verdictsOfBox } from '../../../src/data/governmentGrid.js';
 import { withoutCrisis } from '../../../src/domain/seat/governmentRecord.js';
@@ -62,7 +62,7 @@ describe('the choice', () => {
   });
   test('while a crisis\'s council governs it is laid on the government that comes back', () => {
     const plain = seatOf('military', 'town', 'council');
-    const besieged = () => town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain, 'military'), part: 0 } });
+    const besieged = () => ({ ...town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain, 'military'), part: 0 } }), stress: [{ type: 'under_siege' }] });
     const s = besieged();
     const office = boxFor({ kind: 'military', tier: 'town', way: 'office' }).name;
     expect(change(s, office).ok).toBe(true);
@@ -73,12 +73,22 @@ describe('the choice', () => {
     expect(change(crowned, boxFor({ kind: 'military', tier: 'town', way: 'crown' }).name).ok).toBe(true);
     expect(crowned.powerStructure.seat).toMatchObject({ way: 'crown', crisis: null });
   });
+  test('a crisis that no longer stands lifts its government at the next choice', () => {
+    const plain = seatOf('military', 'town', 'council');
+    const s = town({ ...plain, crisis: { ...governmentOfCrisis(['under_siege'], plain, 'military'), part: 0 } });
+    const office = boxFor({ kind: 'military', tier: 'town', way: 'office' }).name;
+    expect(change(s, office).ok).toBe(true);
+    expect(s.powerStructure).toMatchObject({ government: office, seat: { crisis: null } });
+  });
   test('a regency ends with the crown it stood for', () => {
     const crown = seatOf('arcane', 'town', 'crown');
-    const s = town({ ...crown, crisis: { ...governmentOfCrisis(['succession_void'], crown, 'arcane'), part: 0 } });
+    const s = { ...town({ ...crown, crisis: { ...governmentOfCrisis(['succession_void'], crown, 'arcane'), part: 0 } }), stress: [{ type: 'succession_void' }] };
     const council = boxFor({ kind: 'arcane', tier: 'town', way: 'council' }).name;
     expect(change(s, council).ok).toBe(true);
     expect(s.powerStructure).toMatchObject({ government: council, seat: { crisis: null } });
+    // and a crown given while the heir is still not agreed has its regent
+    expect(change(s, 'Wizard Lord').ok).toBe(true);
+    expect(s.powerStructure).toMatchObject({ government: 'Regency', seat: { name: 'Wizard Lady', crisis: { kind: 'succession_void', part: 0 } } });
   });
   test('through the one door; refused, the record untouched, for a closed box, the one that stands and a power\'s own name', () => {
     const row = { id: 'r', name: 'Keyburg', settlement: town() };
@@ -93,6 +103,5 @@ describe('the choice', () => {
     const s = town();
     s.powerStructure.factions[2].faction = 'Wizard Lady';
     expect(change(s, 'Wizard Lord')).toEqual({ ok: false, code: 'name_held_power' });
-    expect(previewGovernment(s, 'Wizard Lord')).toBe(null);
   });
 });

@@ -279,7 +279,8 @@ describe('thin campaign entry parity', () => {
     })).resolves.toEqual([{ id: 'cached' }]);
 
     expect(store.state.campaignsLoaded).toBe(true);
-    expect(store.state.campaignLoadError).toBeNull();
+    // The cache stands and the reader is told (the second pass, row 1016); it is no admission failure.
+    expect(store.state.campaignLoadError).toMatchObject({ code: 'campaign_fetch_failed' });
     warning.mockRestore();
   });
 
@@ -360,7 +361,7 @@ describe('thin campaign entry parity', () => {
     expect(initSession).toHaveBeenCalledWith(store.get);
     expect(initFailure).toHaveBeenCalledWith(store.get, expect.any(Function));
     expect(initStatus).toHaveBeenCalledWith(store.get, expect.any(Function));
-    expect(store.state.campaignSyncError).toContain('could not be saved to your account');
+    expect(store.state.campaignSyncError).toBe('Some changes were not saved to your account. Check your connection, then try again.');
     expect(store.state.outboxStatus).toEqual({ queued: 3, failed: 1, inflight: 0 });
   });
 

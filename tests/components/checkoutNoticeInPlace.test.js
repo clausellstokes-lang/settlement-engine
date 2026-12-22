@@ -19,26 +19,32 @@ describe('MONEY $5: the checkout notice is a line in the page\'s flow', () => {
     expect(notices).toContain('{checkoutToast && (');
   });
 
+  // RE-AIMED (the second pass, rows 1020 and 1023): the line is the notices' one dress (components/SiteNotices.jsx, `Notice`).
+  const code = (src) => src.replace(/\{\/\*[\s\S]*?\*\/\}|\/\*[\s\S]*?\*\/|\/\/.*$/gm, '');
+  const drawn = code(notices).slice(code(notices).indexOf('{checkoutToast && ('));
+  const line = drawn.slice(0, drawn.indexOf('</Notice>'));
+  const shared = code(readFileSync(join(process.cwd(), 'src/components/SiteNotices.jsx'), 'utf8'));
+  const dress = shared.slice(shared.indexOf('export function Notice('), shared.indexOf('export function NoticeHead('));
   test('no layer, ground, shadow or rounding of its own', () => {
-    const own = notices.slice(notices.indexOf('{checkoutToast && ('));
-    const line = own.slice(0, own.indexOf('</div>'));
-    expect(line.length).toBeGreaterThan(0);
-    for (const mark of ['position', 'fixed', 'zIndex', 'gradient', 'boxShadow', 'borderRadius', 'transform', 'animation']) {
-      expect(line, mark).not.toContain(mark);
+    expect(line).toContain('<Notice ');
+    expect(dress).toContain('className="sf-notice"');
+    for (const mark of ['position', 'fixed', 'zIndex', 'gradient', 'boxShadow', 'borderRadius', 'transform', 'animation', 'background']) {
+      expect(line, mark).not.toContain(mark); // anchored: the notice's own part is found in it above
+      expect(dress, mark).not.toContain(mark); // anchored: its class is found in it above
     }
     expect(line).toContain('{checkoutToast.text}');
-    expect(line).toContain('label="Dismiss"');
   });
 
   test('its words, letter for letter', () => {
     for (const words of [
-      'Your dossier PDF is unlocked. It stays yours while this settlement is saved.',
+      'Your dossier PDF is unlocked. Download it with “Export dossier”.', // RE-AIMED (sheet 7, row 760)
+      'The purchase was cancelled.', // row 762
       'Confirming your purchase\u2026',
       'You are on Cartographer.',
       'Credits added.',
-      'Payment received, not yet confirmed. Reload later',
+      'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.',
       'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.',
-      'The settlement you were about to buy is back.',
+      'The purchase was cancelled. Your settlement is back.',
     ]) expect(app).toContain(words);
     expect(block.length).toBeGreaterThan(0);
   });
@@ -46,13 +52,12 @@ describe('MONEY $5: the checkout notice is a line in the page\'s flow', () => {
   // (f2), POP-UPS 10 (the second reader's finding on $5): a confirmed success leaves by itself and draws no "Dismiss"; only
   // a notice that waits (persistent) keeps one.
   test('Dismiss only on a waiting notice', () => {
-    const own = notices.slice(notices.indexOf('{checkoutToast && ('));
-    const line = own.slice(0, own.indexOf('</div>'));
-    expect(line.match(/label="Dismiss"/g)).toHaveLength(1);
-    const gate = line.indexOf('{checkoutToast.persistent && (');
-    expect(gate).toBeGreaterThan(-1);
-    const gated = line.slice(gate, line.indexOf('\n                )}', gate));
-    expect(gated).toContain('label="Dismiss"');
-    expect(line.slice(0, gate)).not.toContain('Dismiss');
+    expect(line.match(/onDismiss=/g)).toHaveLength(1);
+    expect(line).toContain('onDismiss={checkoutToast.persistent ? () => setCheckoutToast(null) : null}');
+    expect(dress).toMatch(/\{onDismiss && \([\s\S]*Dismiss\s*<\/Button>/);
+  });
+
+  test('red for the purchase that failed, and for no other line of the checkout', () => {
+    expect(line).toContain('failed={checkoutToast.text === UNCONFIRMED}');
   });
 });

@@ -1,4 +1,4 @@
-import { useEditKit } from './EditKitContext.jsx';
+import { useEditKit } from './EditKitContext.jsx'; import { useOwnWords } from './OwnWordsContext.jsx'; import { sameField } from '../../domain/editKit/editEntry.js';
 import { OpenEye, ClosedLid, Quill } from './editMarks.jsx';
 import { noteRiseFrom } from './editKitMotion.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
@@ -96,24 +96,27 @@ function visible(html) {
 
 /**
  * WHERE AN EDIT COMES FROM, in one function: on the maker's own page, the kit's edit of that field of that part, where the
- * saved record holds the part. (The readers' half of the drawing, Z-7 point 12, hands the look in here alone.)
- * @param {ReturnType<typeof useEditKit>} kit @param {string} part @param {Array<string|number>} field
+ * saved record holds the part; on a shared page, the maker's words it was served there (row 1223; OwnWordsContext.jsx).
+ * @param {ReturnType<typeof useEditKit>} kit @param {ReturnType<typeof useOwnWords>} own @param {string} part @param {Array<string|number>} field
  */
-function editFor(kit, part, field) {
-  return kit.owner && typeof part === 'string' && Array.isArray(field) && kit.hasPart(part) ? kit.editOf(part, field) : null;
+function editFor(kit, own, part, field) {
+  if (typeof part !== 'string' || !Array.isArray(field)) return null;
+  if (kit.owner) return kit.hasPart(part) ? kit.editOf(part, field) : null;
+  return own.find((e) => e.part === part && sameField(e.field, field)) ?? null;
 }
 
 /**
  * ONE PART DRAWS A FIELD'S WORDS EVERYWHERE (unit K3; K4b: handed the part and the field): the generated words as the tab
  * draws them (`children`), or, on the maker's own page where the field holds an edit, the maker's words, cleaned by the
  * Description's own cleaner and set in their fixed font, size and ink classes, never a free style. An edit whose words are all
- * deleted leaves the field out (null), and the caller leaves its lead out with it. On every other page the generated words
- * alone.
+ * deleted leaves the field out (null), and the caller leaves its lead out with it. A shared page draws the words it was served
+ * the same way. On every other page the generated words alone.
  * @param {{ part: string, field: Array<string|number>, children?: React.ReactNode, as?: 'span'|'div' }} props
  */
 export function FieldWords({ part, field, children = null, as: Tag = 'span' }) {
   const kit = useEditKit();
-  const edit = editFor(kit, part, field);
+  const own = useOwnWords();
+  const edit = editFor(kit, own, part, field);
   if (!edit) return <>{children}</>;
   if (!visible(edit.html)) return null;
   const pick = (set, v, d) => (set.includes(v) ? v : d);
@@ -125,8 +128,9 @@ export function FieldWords({ part, field, children = null, as: Tag = 'span' }) {
 /** Whether a field drawn through FieldWords stands at all (an edit whose words are all deleted leaves its line out). */
 export function useFieldStands() {
   const kit = useEditKit();
+  const own = useOwnWords();
   return (/** @type {string} */ part, /** @type {Array<string|number>} */ field) => {
-    const edit = editFor(kit, part, field);
+    const edit = editFor(kit, own, part, field);
     return !edit || !!visible(edit.html);
   };
 }

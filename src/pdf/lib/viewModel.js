@@ -45,6 +45,8 @@ import { factionIdFromName } from '../../lib/entities.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { governmentHeadOf } from '../../domain/display/governmentHead.js';
 import { blocLeansOn, blocsUnderTheirPowers } from '../../domain/seat/blocRows.js';
+import { powerNameListed } from '../../domain/display/powerOwnName.js';
+import { rulerNameShown } from '../../domain/seat/rulerTitleShown.js';
 import { cardHouseOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js';
 import { seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { cardStandingLine, cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
@@ -269,7 +271,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
     })),
     tensionsCount: (s?.history?.currentTensions || []).length,
     keyFigures: top4.map(npc => ({
-      name: npc.name,
+      name: rulerNameShown(s, npc),
       title: npc.title,
       race: npc.race,
       faction: labelOfFactionRef(firstPowerOf(npc, powerOrderOf(s))),
@@ -490,6 +492,7 @@ function powerSlice(active) {
     // it to set its own anchor target; mentions elsewhere link to it.
     id:          factionIdFromName(f?.faction || f?.name || f?.label) || null,
     name:        f?.faction || f?.name || '',
+    listed:      powerNameListed(s, f?.faction || f?.name || ''), // a renamed power, its own name behind it
     power:       f?.power || 0,
     rawPower:    f?.rawPower ?? null,
     powerLabel:  f?.powerLabel || null,
@@ -510,7 +513,7 @@ function powerSlice(active) {
   // Stacked bar segments — total for normalisation
   const totalPower = factions.reduce((a, f) => a + (f.power || 0), 0);
   const distribution = factions.map(f => ({
-    name: f.name,
+    name: f.listed,
     power: f.power,
     pct: totalPower ? (f.power / totalPower) * 100 : 0,
     isGoverning: f.isGoverning,
@@ -783,7 +786,7 @@ function npcsSlice(active) {
     return {
       id: n?.id || entityIdFor('npc', n),
       factionLink: factionRefName ? factionIdFromName(factionRefName) : null,
-      name: n?.name || 'Unnamed',
+      name: rulerNameShown(s, n) || 'Unnamed',
       title: personShownOf(s, n)?.title || n?.role || n?.presentation || null,
       race: npcRace,
       gender: n?.gender || null,

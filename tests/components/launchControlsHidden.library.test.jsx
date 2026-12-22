@@ -23,6 +23,13 @@ vi.mock('../../src/lib/launchGate.js', () => ({
   purchasesClosedError: () => new Error('closed'),
   launchControlsShown: () => gate.open || gate.shown,
 }));
+// The Realm's page is closed in this build, and while it is "Import notes" is not drawn (MEND 1 (F8)); this file pins the menu as it
+// is when that page is open, but for its last cases.
+const realm = vi.hoisted(() => ({ open: true }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, doorClosed: (name) => (name === actual.DOOR.REALM && realm.open ? false : actual.doorClosed(name)) };
+});
 vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true, supabase: null }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 vi.mock('../../src/lib/analytics.js', () => ({
@@ -40,7 +47,7 @@ vi.mock('../../src/utils/generateSettlementPDF.js', () => ({ generateSettlementP
 import { CampaignFolder } from '../../src/components/settlements/CampaignFolder.jsx';
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
-beforeEach(() => { gate.open = false; gate.shown = false; });
+beforeEach(() => { gate.open = false; gate.shown = false; realm.open = true; });
 
 const SETTLEMENT = Object.freeze({ id: 'f1', name: 'Stoneford', tier: 'town', npcs: [], factions: [], neighbourNetwork: [] });
 

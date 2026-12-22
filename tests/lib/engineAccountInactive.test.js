@@ -94,7 +94,7 @@ const words = (rec) => { const c = rec ? refusalCopy(rec.reason, rec.vars ?? nul
 describe('B2: the account that is not active', () => {
   it('the forge says the account is not active, and no settlement was made', async () => {
     const { state, typed } = await forge(INACTIVE);
-    expect(words(state.lastRefusal)).toBe('Account not active | The forge needs an active account, so no settlement was made.');
+    expect(words(state.lastRefusal)).toBe('Account not active | No settlement was made. If this is wrong, write to Support.');
     expect(engineRefusalOf(typed), 'the hero leaves it to the lane\'s notice').not.toBeNull();
     expect(state.settlement, 'no settlement was made').toBeNull();
   }, 120_000);
@@ -102,7 +102,7 @@ describe('B2: the account that is not active', () => {
   for (const section of ['npcs', 'history']) {
     it(`the ${section} re-roll says the account is not active, and the settlement is unchanged`, async () => {
       const r = await reroll(section, INACTIVE);
-      expect(words(r.said)).toBe('Account not active | The forge needs an active account, so the settlement is unchanged.');
+      expect(words(r.said)).toBe('Account not active | The settlement is unchanged. If this is wrong, write to Support.');
       expect(r.rejected, 'the failure ends in the lane').toBe(false);
       expect(r.townWritten, 'the town is unchanged').toBe(false);
       expect(r.saved + r.persisted, 'nothing saved').toBe(0);

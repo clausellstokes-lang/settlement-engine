@@ -1,51 +1,55 @@
 /**
- * refundPolicy.ts — the money-critical rule for WHEN a failed generation refunds.
+ * refundPolicy.ts: the money-critical rule for WHEN a run gives its credits back.
  *
- * Credits are spent up-front (the atomic `spend_credits` RPC) BEFORE streaming,
- * so a failure mid-generation must decide whether to give them back. The rule:
+ * Credits are spent up-front (the atomic `spend_credits` RPC) BEFORE streaming, so a
+ * run that breaks off, or ends with most of its parts missing, must decide whether to
+ * give them back. The rule, first match wins:
  *
- *   - thesis failure        → FULL REFUND. The thesis is the atomic core; if it
- *                             fails the user got nothing usable.
- *   - dailyLife field fail   → FULL REFUND only when NOTHING was streamed. dailyLife
- *                             has no thesis; its paragraphs are streamed as each
- *                             finishes, so a paragraph the user already received is
- *                             kept and charged (shouldRefundDailyLifeRun).
- *   - refinement/polish fail → NO REFUND. The thesis already succeeded; the user
- *                             keeps it plus whatever passes completed (partial
- *                             success, surfaced via `partialFailure`/`failedFields`).
+ *   1. nothing was delivered                       -> BACK.
+ *   2. the reader has gone (the request's own abort
+ *      signal, or the body cancelled) after
+ *      something was delivered                     -> SPENT.
+ *   3. the run breaks with the reader still there  -> BACK.
+ *   4. the run ends with fewer than half of the
+ *      parts it asked for made                     -> BACK; half or more, SPENT.
+ *      Made is counted against made plus failed: a part that was skipped, having
+ *      nothing to refine, counts for neither.
  *
- * (Elevated/unlimited accounts are never charged, so the refund() closure itself
- * no-ops for them — that is an orthogonal concern from this stage policy.)
+ * The text that arrived is kept by the reader in every case.
  *
- * This is the single source of truth for the rule; index.ts consults it at every
- * failure site, and refundPolicy.test.ts pins the table so a future edit that, say,
- * starts refunding partial failures (or stops refunding thesis failures) fails the
- * Deno gate instead of silently changing what users are charged.
+ * The server decides by what it sees itself, never by the browser's word. Elevated
+ * accounts are never charged and a duplicate run charges nothing, so the refund()
+ * closure itself is a no-op for them; a free first narration is released by this same
+ * rule. Those gates are orthogonal to the rule here.
+ *
+ * This is the ONE place that decides; index.ts asks it at every ending, and
+ * refundPolicy.test.ts pins the table so that an edit which changes who is charged
+ * fails the Deno gate instead of silently changing it.
  */
 
-/**
- * The stages at which a generation failure can occur — the SINGLE runtime source of the
- * union. `FailureStage` is DERIVED from this array, so adding a new pipeline stage means
- * adding it here (and only here). refundPolicy.test.ts derives its exhaustiveness check
- * from FAILURE_STAGES, so a stage added without an explicit refund verdict fails the Deno
- * gate instead of silently defaulting.
- */
-export const FAILURE_STAGES = ["thesis", "dailyLifeField", "refinement"] as const;
-
-/** The point in the generation pipeline at which a failure occurred. */
-export type FailureStage = (typeof FAILURE_STAGES)[number];
-
-/** True iff a failure at `stage` should refund the up-front credit spend. */
-export function shouldRefundOnFailure(stage: FailureStage): boolean {
-  // Atomic-core failures (thesis, or any all-or-nothing dailyLife paragraph) are
-  // fatal → refund. Post-thesis refinement failures are partial success → keep.
-  return stage === "thesis" || stage === "dailyLifeField";
+/** What the server saw of a run at the moment it stops. */
+export interface RunEnding {
+  /** Content lines the stream accepted. */
+  delivered: number;
+  /** The reader left: the request was aborted, or the body was cancelled. */
+  readerGone: boolean;
+  /** The run reached its own end (false: it broke off). */
+  ended: boolean;
+  /** Parts written. */
+  made: number;
+  /** Parts asked for and not written. */
+  failed: number;
 }
 
-/**
- * A failed standalone dailyLife run refunds only when NOTHING was streamed: its paragraphs go to the
- * user as each finishes, and one the user already received is kept and charged.
- */
-export function shouldRefundDailyLifeRun(paragraphsStreamed: number): boolean {
-  return shouldRefundOnFailure("dailyLifeField") && paragraphsStreamed === 0;
+/** True iff the up-front credit spend goes back for a run that stopped as `run` says. */
+export function shouldRefundOnFailure(run: RunEnding): boolean {
+  if (run.delivered === 0) return true;
+  if (run.readerGone) return false;
+  if (!run.ended) return true;
+  return mostPartsMissing(run.made, run.failed);
+}
+
+/** Fewer than half of the parts asked for were made. The closing line says so, whoever paid. */
+export function mostPartsMissing(made: number, failed: number): boolean {
+  return made * 2 < made + failed;
 }

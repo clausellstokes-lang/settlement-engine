@@ -35,7 +35,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 
 const AutoSaveChip = lazy(() => import('./AutoSaveChip.jsx'));
-// Vision V-H (R-21): the visible session undo history — lazy overlay reading the
+// Vision V-H (R-21): the visible session undo history — lazy, a row under the bar, reading the
 // session pulseUndoStack AND (R-1) the proposalUndoStack ring, restoring through
 // the existing undoLastPulse / undoLastProposalApply walk-back, one verb per row.
 const UndoHistoryPanel = lazy(() => import('../UndoHistoryPanel.jsx'));
@@ -498,8 +498,8 @@ function WorldMapToolbarImpl({
               {(canUndoPulse || hasProposalUndo) && (
                 <IconButton
                   data-tour="history"
-                  onClick={() => setShowHistory(true)}
-                  aria-label="Open undo history"
+                  onClick={() => setShowHistory(open => !open)}
+                  aria-expanded={showHistory}
                   disabled={worldPulseBusy}
                 >
                   <History size={13} /> History

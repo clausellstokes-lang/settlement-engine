@@ -8,7 +8,7 @@ import { preloadCampaignRuntimeForStore } from './campaignRuntimeBridge.js';
 
 function incompleteCampaignLoadError(detail) {
   return Object.assign(
-    new Error(detail?.message || 'Your campaigns could not be loaded. Try again.'),
+    new Error(detail?.message || 'Your campaigns did not load. Check your connection, then try again.'),
     {
       name: 'CampaignRuntimeViewLoadError',
       code: detail?.code || 'campaign_load_incomplete',

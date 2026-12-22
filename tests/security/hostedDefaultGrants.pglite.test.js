@@ -91,10 +91,10 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
     // SERVER-VEIL 7: the save's checker joins the staff three (217 revokes it from anon and public; the guard calls it as the writing user)
     // EDIT MODE 10 (225): the five functions of Edit mode's maker join, each revoked from anon and public by 225
     // CHAIN 3 (228, the chair's ruling of 2026-12-21): the press of several eyes joins, revoked from anon and public by 228
-    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
+    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'set_founder_chair_bio(text)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
     expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
-    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(10);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(11);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;
@@ -140,10 +140,9 @@ describe('the register guard: every class known, and both client roles held to i
     const open = fns.filter((f) => FUNCTION_CLASSES[f.sig] === 'USER' && f.anon).map((f) => f.sig).sort();
     expect(open.filter((sig) => sig in SIGNED_IN_ONLY)).toEqual([]);
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
-    expect({ count: open.length, digest }).toEqual({ count: 55, digest: 'c2603f224310fa52e21101ba4bd1730495db6163def56554c2e87a27a3ce67e4' });
+    expect({ count: open.length, digest }).toEqual({ count: 53, digest: '00d084a9ef11f5ba982a24884ae79e450d9dbc8cc50324c5d04d0543ef28c355' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
-    // RE-AIMED, by the chair's word of 2026-12-22 (was: 59): first_hundred_roll (230) and list_gallery_by_maker_name (231) both stand.
-    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(60);
+    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(56); // 244 and 256: two fewer; 253: three to SERVER; 255: one more
   });
   // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
   // direct call raises as anon and as authenticated.
@@ -297,8 +296,13 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
         '_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)',
         '_gallery_sanitize_public_json(jsonb,text[])',
         '_gallery_world_snapshot_is_safe(jsonb)',
+        // FIX 8: before 244 and 256 a client is handed these three (NOBODY since 256; SERVER since 244)
+        'admin_grant_credits(uuid,integer,text)', 'admin_set_role(uuid,text)', 'bump_map_import(text)',
         // FIX 4: before 232 the hosted default hands a client these two (NOBODY since 232)
         'has_role(uuid,text[])',
+        // FIX 6: before 253 the hosted default hands a client these two (SERVER since 253)
+        'list_curated_dossiers()',
+        'list_founder_seats_public()',
         'profile_has_premium_access(uuid)',
         'rule public.founder_seats [UPDATE]: Holder updates own founder seat',
         'rule public.gallery_comment_reports [INSERT]: Users can report gallery comments',
@@ -391,8 +395,8 @@ describe('the standing check (the owner runs it after every deploy): EXPECT NO R
     "create policy zz_or_folder on storage.objects for select using ((bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text) or true)",
     'drop policy zz_or_folder on storage.objects', 'rule storage.objects [SELECT]: zz_or_folder'));
   it('re-opened, the staff status rule on tickets re-opened to every caller under its own name: the check returns its row', () => reopened(
-    'alter policy "Elevated update support message status" on public.support_messages using (true) with check (true)',
-    'alter policy "Elevated update support message status" on public.support_messages using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())',
+    'create policy "Elevated update support message status" on public.support_messages for update using (true) with check (true)',
+    'drop policy "Elevated update support message status" on public.support_messages',
     'rule public.support_messages [UPDATE]: Elevated update support message status'));
   it('a staff-only rule on one of those tables is not a row (every expression calls a staff test)', async () => {
     await chain.db.exec('create policy zz_staff on public.gallery_comments for update using (public.current_user_is_support_or_higher()) with check (public.current_user_is_support_or_higher())');

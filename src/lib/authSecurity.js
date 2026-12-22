@@ -12,18 +12,18 @@
  * exposes each on the `auth` service via a thin `import('./authSecurity.js')`
  * wrapper, so callers still route through the auth service exactly as before.
  *
- * This module imports ONLY from ./supabase.js — deliberately NOT from ./auth.js.
+ * This module imports ./supabase.js and the one pure leaf ./passwordRule.js — deliberately NOT from ./auth.js.
  * A static back-edge to auth.js (which dynamically imports THIS file) would form
  * a cycle that forces Rollup to co-locate this code back into the eager entry
  * chunk, defeating the split. The two tiny helpers it needs from auth.js
- * (the mock-store read/write) and describeOAuthError are therefore inlined
- * below (mock-mode / error-copy only; no behavioral divergence).
+ * (the mock-store read/write) are therefore inlined
+ * below (mock-mode only; no behavioral divergence).
  *
- * Errors are mapped to safe, non-leaky messages — a security surface must never
- * disclose which factor failed.
+ * Errors are mapped to the site's own lines (`userMessage`); the service's words go to the log alone.
  */
 
 import { supabase, isConfigured } from './supabase.js';
+import { isSamePasswordError } from './passwordRule.js';
 
 // Mirror of auth.js' mock-store constants/helpers (inlined to keep this module
 // off the eager chunk — see the header note). MUST match auth.js' key so mock
@@ -39,18 +39,17 @@ function mockSaveAuth(data) {
 }
 
 /**
- * Map a raw Supabase OAuth error to a safe, non-leaky display string (inlined
- * copy of auth.js' describeOAuthError, used by linkIdentity).
- * @param {{ message?: string } | null} error
- * @returns {string}
+ * A failure in the site's own words. The service's message goes to the log and is never printed: a page prints
+ * `userMessage` alone, and its own line where there is none.
+ * @param {string} line
+ * @param {unknown} [cause]
+ * @returns {Error & { userMessage: string }}
  */
-function describeOAuthError(error) {
-  const raw = String(error?.message || '').toLowerCase();
-  if (raw.includes('not enabled') || raw.includes('unsupported provider')) {
-    return 'That sign-in option isn’t available right now. Use your email instead.';
-  }
-  return 'Sign-in did not complete. Try again.';
+function told(line, cause) {
+  if (cause) console.error('Account security:', cause);
+  return Object.assign(new Error(line), { userMessage: line });
 }
+const PASSWORD_NOT_CHANGED = 'Your password was not changed. Try again.';
 
 // ── Supabase implementations ─────────────────────────────────────────────────
 
@@ -59,71 +58,65 @@ function describeOAuthError(error) {
  * sensitive change (password rotation). Verified by attempting a password
  * sign-in against the user's own email; signInWithPassword refreshes the
  * session for the SAME user, so it is safe mid-session and logs no one else in.
- * A failure throws ONE generic error so we never disclose email-exists vs.
- * wrong-password.
+ * The signed-in person is told when it is the current password that is wrong (row 973); any other failure, no network
+ * among them, says only that the password was not changed.
  *
  * @param {string} currentPassword
  */
 async function supabaseReauthenticateWithPassword(currentPassword) {
   const { data: { user } } = await supabase.auth.getUser();
   const email = user?.email;
-  if (!email || !currentPassword) {
-    throw new Error('Re-authentication failed. Please check your password and try again.');
-  }
+  if (!email || !currentPassword) throw told(PASSWORD_NOT_CHANGED);
   const { error } = await supabase.auth.signInWithPassword({ email, password: currentPassword });
   if (error) {
-    throw new Error('Re-authentication failed. Please check your password and try again.');
+    const wrong = error.code === 'invalid_credentials' || (!error.code && /invalid login credentials/i.test(error.message || ''));
+    throw told(wrong ? 'That is not your current password. Check it and try again.' : PASSWORD_NOT_CHANGED, error);
   }
+  // The password made a NEW session. It is claimed for the account before this answers (161), so
+  // what the caller sends next goes out on the account's current session. Never throws.
+  await supabaseClaimCurrentSession();
 }
 
 /**
  * Change password with a current-password re-auth gate. Verifies the current
  * password first (so a hijacked, still-open session can't silently rotate the
- * password), then updates. Errors map to safe, generic messages.
+ * password), then updates. Errors map to the site's own lines.
  *
  * @param {{ currentPassword: string, newPassword: string }} args
  */
 async function supabaseChangePassword({ currentPassword, newPassword }) {
   await supabaseReauthenticateWithPassword(currentPassword);
   const { error } = await supabase.auth.updateUser({ password: newPassword });
-  if (error) {
-    throw new Error(error.message || 'Could not update your password. Please try again.');
-  }
+  if (error) throw told(isSamePasswordError(error) ? 'That is already your password. Choose another.' : PASSWORD_NOT_CHANGED, error);
 }
 
 /**
  * List the OAuth/email identities linked to this account. Drives the Linked
- * Accounts UI. Returns a plain array (empty on any failure) so the UI degrades
- * gracefully.
+ * Accounts UI. A failed reading THROWS: answered with an empty list, it offered a person signed in with Google the
+ * press "Link Google", and said that nothing held their account (row 924).
  *
  * @returns {Promise<Array<{ id: string, provider: string, identity_id?: string, email?: string }>>}
  */
 async function supabaseGetIdentities() {
-  try {
-    const { data, error } = await supabase.auth.getUserIdentities();
-    if (error || !data) return [];
-    return data.identities || [];
-  } catch {
-    return [];
-  }
+  const { data, error } = await supabase.auth.getUserIdentities();
+  if (error || !data) throw told('Your sign-in methods did not load. Reload the page.', error);
+  return data.identities || [];
 }
 
 /**
  * Link an additional OAuth provider to the current account. Supabase begins a
  * redirect dance just like sign-in; on return the new identity is attached.
- * Constrained to our own origin (mirrors auth.js' sign-in redirect).
+ * Constrained to our own origin, and to the place the act began: Account, Security, whose row then says "Linked" (row 929).
+ * The sign-in service must be told to allow that address.
  *
  * @param {'google' | 'discord'} provider
  */
 async function supabaseLinkIdentity(provider) {
   const { data, error } = await supabase.auth.linkIdentity({
     provider,
-    options: { redirectTo: `${window.location.origin}` },
+    options: { redirectTo: `${window.location.origin}/account?section=security` },
   });
-  if (error) {
-    /** @type {any} */ (error).userMessage = describeOAuthError(error);
-    throw new Error(/** @type {any} */ (error).userMessage);
-  }
+  if (error) throw told('This sign-in method was not linked. Try again.', error);
   return data;
 }
 
@@ -136,9 +129,7 @@ async function supabaseLinkIdentity(provider) {
  */
 async function supabaseUnlinkIdentity(identity) {
   const { error } = await supabase.auth.unlinkIdentity(/** @type {any} */ (identity));
-  if (error) {
-    throw new Error('Could not unlink this provider. You must keep at least one sign-in method.');
-  }
+  if (error) throw told('This sign-in method was not unlinked. Try again.', error);
 }
 
 /**

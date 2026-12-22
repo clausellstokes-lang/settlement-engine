@@ -8,7 +8,7 @@
 /** @type {Readonly<Record<string, string>>} */
 const CROWN_FACE_WORDS = Object.freeze({
   Military: 'the commander', Religion: 'the high priest', Merchants: 'the guild master', Artisans: 'the craft-guild master',
-  Mages: 'the magister', Elders: 'the eldest',
+  Arcane: 'the magister', Elders: 'the eldest',
 });
 
 /** The word of a power's born ruler, or null for a power whose ruler is its head. @param {unknown} power @returns {string | null} */

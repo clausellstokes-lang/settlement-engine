@@ -18,6 +18,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { toPublicSafe, HIDDEN_POWER_MASK } from '../../src/domain/display/publicSafe.js';
+import { dealtShares } from '../helpers/dealtShares.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -104,7 +105,8 @@ beforeAll(async () => {
   };
 }, PGLITE_BOOT_TIMEOUT_MS);
 
-const client = (town) => JSON.parse(JSON.stringify(toPublicSafe(town)));
+// RE-AIMED (250, the second chair's word of 2026-12-22): its shares dealt as a served record holds them
+const client = (town) => dealtShares(JSON.parse(JSON.stringify(toPublicSafe(town))));
 /** Each marker is in the stored record (the liveness anchor) and absent from what is served. */
 const servedWithout = (stored, served, markers, context) => {
   for (const m of markers) expectPresentThenAbsent(JSON.stringify(stored), JSON.stringify(served), m, `${context}: ${m}`);

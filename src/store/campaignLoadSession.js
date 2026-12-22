@@ -6,11 +6,13 @@ import {
   isCurrentCampaignSession,
   loadCampaignSyncTools,
   localWrite,
+  noteCampaignUnsent,
   syncCampaignSnapshot,
 } from './campaignSliceShared.js';
 
 export const CAMPAIGN_ADMISSION_ERROR_CODE = 'campaign_admission_unavailable';
-export const CAMPAIGN_ADMISSION_ERROR_MESSAGE = 'Your campaigns could not be loaded. Check your connection, then try again.';
+export const CAMPAIGN_FETCH_ERROR_CODE = 'campaign_fetch_failed';
+export const CAMPAIGN_ADMISSION_ERROR_MESSAGE = 'Your campaigns did not load. Check your connection, then try again.';
 
 const loadCampaignHydration = () => import('./campaignHydration.js');
 
@@ -103,7 +105,8 @@ export async function runCampaignLoad({
       console.warn('[campaignSlice] campaign cloud load failed', remoteResult.error);
       set(state => {
         state.campaignsLoaded = true;
-        state.campaignLoadError = null;
+        // The kept copy stands, and the reader is told that it is all there is (the second pass, row 1016).
+        state.campaignLoadError = { code: CAMPAIGN_FETCH_ERROR_CODE, message: CAMPAIGN_ADMISSION_ERROR_MESSAGE };
       });
       return cached;
     }
@@ -132,6 +135,7 @@ export async function runCampaignLoad({
       () => isCurrentCampaignSession(get(), session),
     ).catch(error => {
       console.warn('[campaignSlice] campaign cloud backfill failed', error);
+      noteCampaignUnsent(error, ownerId);
     });
     return merged;
   } catch (error) {

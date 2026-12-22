@@ -3,6 +3,7 @@ import { useTownPagesOpen } from './townPagesOpen.js';
 import { useStore } from '../../store/index.js';
 import { isCanonSave } from '../../domain/campaign/canon.js';
 import { TOWN_PAGE_WORDS } from '../../copy/townPages.js';
+import { POWERS_PAGE_OPEN } from './powersPageOpen.js';
 import './addingActions.css'; // R1 (d): no adding action at a phone's width
 
 /**
@@ -33,6 +34,9 @@ const ADDING_OF = Object.freeze({
   crisis: ['crisis', TOWN_PAGE_WORDS.changeCrises],
   economics: ['trade', TOWN_PAGE_WORDS.changeTrade],
   rumors: ['rumours:add', TOWN_PAGE_WORDS.actRumour], // RUMOURS EDIT 1: "Add rumour" with the other adding actions
+  // THE POWERS' PAGE (the owner's words of 08:21 UTC on 2026-12-22: "Change powers is a new one we'll add to action"): who rules, the
+  // government and the powers' names; listed only while that page is open (powersPageOpen.js)
+  ...(POWERS_PAGE_OPEN ? { power: ['powers', TOWN_PAGE_WORDS.actPowers] } : null),
 });
 
 /**

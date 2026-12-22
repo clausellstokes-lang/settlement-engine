@@ -234,7 +234,7 @@ scopedEnv.test('verify consumes a TIGHTER per-email cap than lookup', async () =
     pick_recovery_question: { data: [{ account_exists: true, slot: 1, question_id: 'first_pet' }] },
   });
   await handleAuthRecovery(req({ action: 'lookup', email: 'u@x.com' }), { adminClient: a1.adminClient });
-  const lookupArgs = a1.rpc.find((c) => c.fn === 'consume_recovery_rate_limit')!.args as Record<string, number>;
+  const lookupArgs = a1.rpc.findLast((c) => c.fn === 'consume_recovery_rate_limit')!.args as Record<string, number>;
 
   // verify
   const a2 = makeAdminClient({
@@ -247,9 +247,9 @@ scopedEnv.test('verify consumes a TIGHTER per-email cap than lookup', async () =
     req({ action: 'verify', email: 'u@x.com', slot: 1, answer: 'x' }),
     { adminClient: a2.adminClient },
   );
-  const verifyArgs = a2.rpc.find((c) => c.fn === 'consume_recovery_rate_limit')!.args as Record<string, number>;
+  const verifyArgs = a2.rpc.findLast((c) => c.fn === 'consume_recovery_rate_limit')!.args as Record<string, number>;
 
-  // The per-email cap on verify must be strictly lower than on lookup.
+  // The per-email cap on verify must be strictly lower than on lookup (the email is counted last).
   assertEquals(verifyArgs.p_email_limit < lookupArgs.p_email_limit, true);
 });
 

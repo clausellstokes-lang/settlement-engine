@@ -28,11 +28,13 @@ const EMPTY_SAVES = Object.freeze([]);
  * can update the shared store only while the same owner/generation is current.
  *
  * @param {string|number|null|undefined} ownerId
+ * @returns {boolean} whether the reading failed, and none stands: a page that counts the settlements says so
  */
 export function useEnsureSavedSettlementsLoaded(ownerId) {
   const owner = normalizeSavedSettlementsOwnerId(ownerId);
   const savesLoaded = useStore(state => state.savedSettlementsLoaded);
   const setSavedSettlements = useStore(state => state.setSavedSettlements);
+  const [failedOwner, setFailedOwner] = useState(/** @type {string|null} */ (null));
 
   useEffect(() => {
     if (savesLoaded) return;
@@ -47,9 +49,12 @@ export function useEnsureSavedSettlementsLoaded(ownerId) {
       .catch(error => {
         if (isCurrentSavedSettlementsHydration(useStore.getState(), hydration)) {
           console.error('[saved settlements] Hydration failed:', error);
+          setFailedOwner(owner);
         }
       });
   }, [owner, savesLoaded, setSavedSettlements]);
+
+  return !savesLoaded && failedOwner !== null && failedOwner === owner;
 }
 
 /**

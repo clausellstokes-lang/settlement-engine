@@ -17,18 +17,28 @@ const GUIDANCE_FENCE_OPEN = '<<<DM_CAMPAIGN_CONTEXT>>>';
 const GUIDANCE_FENCE_CLOSE = '<<<END_DM_CAMPAIGN_CONTEXT>>>';
 
 function stripGuidanceFences(text: string): string {
-  // Strip to a FIXPOINT: a single split/join pass can reconstruct a live
-  // token at the join seam from nested payloads (e.g. '<<<END_DM_CAMPAIGN_'
-  // + '<<<END_DM_CAMPAIGN_CONTEXT>>>' + 'CONTEXT>>>'), so one pass — or any
-  // fixed number of passes — is defeatable at one more nesting depth. Loop
-  // until the text stops changing; bounded by the input cap upstream.
-  let out = String(text);
-  let prev: string;
-  do {
-    prev = out;
-    out = out.split(GUIDANCE_FENCE_OPEN).join('').split(GUIDANCE_FENCE_CLOSE).join('');
-  } while (out !== prev);
-  return out;
+  // Strip to a FIXPOINT in ONE pass: a removed token can bring the two halves of
+  // another together at the join (e.g. '<<<END_DM_CAMPAIGN_' +
+  // '<<<END_DM_CAMPAIGN_CONTEXT>>>' + 'CONTEXT>>>'), at any nesting depth. The text
+  // is laid down letter by letter, and a token that stands whole at its end is
+  // taken off again, so the letters before it meet those after it at once. No token
+  // overlaps another, so the order of the removals cannot change what is left.
+  const s = String(text);
+  if (!s.includes(GUIDANCE_FENCE_OPEN) && !s.includes(GUIDANCE_FENCE_CLOSE)) return s;
+  const out: string[] = [];
+  const endsWith = (fence: string): boolean => {
+    let at = out.length - fence.length;
+    if (at < 0) return false;
+    for (let i = 0; i < fence.length; i++, at++) if (out[at] !== fence[i]) return false;
+    return true;
+  };
+  for (let i = 0; i < s.length; i++) {
+    out.push(s[i]);
+    if (s[i] !== '>') continue;
+    if (endsWith(GUIDANCE_FENCE_OPEN)) out.length -= GUIDANCE_FENCE_OPEN.length;
+    else if (endsWith(GUIDANCE_FENCE_CLOSE)) out.length -= GUIDANCE_FENCE_CLOSE.length;
+  }
+  return out.join('');
 }
 
 function guidanceBlock(aiGuidance: string): string {

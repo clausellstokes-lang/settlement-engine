@@ -1139,7 +1139,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
   }
   const mark = (/** @type {string} */ surface, /** @type {boolean} */ moved) => {
     if (moved && !touched.includes(surface)) touched.push(surface);
-  };
+  }; const putTitlesBack = titlesHeld(settlement, oldName); // a government's name may be its ruler's title too: a person's stays
 
   const power = isRecord(settlement.powerStructure) ? settlement.powerStructure : null;
   // 124e-8 (3): whether the power's own entity tokens may move (no other power derives the old or the new name's id)
@@ -1341,7 +1341,7 @@ export function applyFactionRenameToSettlement(settlement, oldName, newName, opt
     mark(`institutions[]._userEdits.${BACKS_PATH}`, rekeyUserEdit(edit.entity, BACKS_PATH, (value) => rekeyBacksLine(value, oldName, newName)));
   }
 
-  return { changed: touched.length > 0, touched };
+  putTitlesBack(); return { changed: touched.length > 0, touched };
 }
 
 /**
@@ -1787,4 +1787,4 @@ export function applyNpcRenameToPartner(partnerSettlement, hostName, oldName, ne
     changed: true,
   };
 }
-import { governmentNamesHeld, renameSeatKeys, SEAT_RENAME_SURFACES, withNamesAside } from './seat/governmentNameAside.js'; // GOVERNMENT ONE 8; at the end of the file, so no cited line moves
+import { governmentNamesHeld, renameSeatKeys, SEAT_RENAME_SURFACES, titlesHeld, withNamesAside } from './seat/governmentNameAside.js'; // GOVERNMENT ONE 8; at the end of the file, so no cited line moves

@@ -48,6 +48,7 @@ import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.j
 import { GENERATION_INTENT_SAMPLE_FORK, forkPrioritiesRolled, intentOf } from '../lib/generationIntent.js';
 import { isChunkLoadError } from '../lib/staleDeploy.js';
 import { DEFAULT_CONFIG } from './configSlice.js';
+import { userContentTunableIntentForPatch } from '../domain/content/userContentTunableIntent.js';
 import { anonDraftExpired } from './persistMerge.js';
 
 /**
@@ -59,6 +60,8 @@ import { anonDraftExpired } from './persistMerge.js';
  */
 const sizeLabelOf = (token) => (token
   ? (/** @type {Record<string, string>} */ (SIZE_LABEL)[token] || token) : '');
+/** The size's name as it stands inside a sentence, in small letters (row 1034). @param {string|undefined} token */
+const sizeInSentence = (token) => sizeLabelOf(token).toLowerCase();
 /** @param {string|undefined} tier */
 const ceilingLabelOf = (tier) => (tier
   ? (/** @type {Record<string, { maxSizeLabel: string }>} */ (TIER_FACTS)[tier]?.maxSizeLabel || '') : '');
@@ -105,7 +108,7 @@ import {
   GENERATION_PROTOCOL_VERSION,
   GENERATION_REQUEST_KIND,
 } from '../lib/generationProtocol.js';
-import { loadSettlementContentRuntimeOptions } from './settlementContentRuntime.js';
+import { curatedForgeContentState, loadSettlementContentRuntimeOptions } from './settlementContentRuntime.js';
 import { customContentMayDraw } from '../lib/customContentDraw.js';
 import {
   carryLockedSections, remapLocksAfterGenerate,
@@ -202,7 +205,7 @@ async function inThreadGeneration(request, onStep) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {() => any} get
  * @param {string} [seedOverride]
- * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string }} [options] `promote`
+ * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string, config?: Record<string, any> }} [options] `promote`
  *   names a SAVED ROW this forge lands on instead of a fresh draft — the phantom
  *   promotion of design §2.8, resolved and gated below. `intent` names WHO is asking
  *   (lib/generationIntent.js); only the anonymous daily cap reads it, and only to
@@ -213,6 +216,8 @@ async function inThreadGeneration(request, onStep) {
  *   which is the behaviour every caller had before the field existed. `forkPriorities`
  *   is read only under the sample fork's intent: `FORK_PRIORITIES_ROLLED` says the fork's
  *   frozen birth rolled its priorities, so they are rolled again (lib/generationIntent.js).
+ *   `config`, read only under the same intent, is the curated settlement's own facts: that
+ *   one forge starts from an empty form with them and reads nothing the reader chose.
  * @returns {Promise<any>} the activated settlement, or null when a gate refused
  */
 export async function generateSettlementAction(set, get, seedOverride, options) {
@@ -244,6 +249,10 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // exactly as it was, said by everyone, so nothing outside the keyed surfaces moves.
   // Compared, never rendered: it cannot reach a sentence, so no id can reach a reader.
   const at = typeof options?.at === 'string' ? options.at : null;
+  // A CURATED FORGE'S FACTS ARE ITS ARGUMENT (MEND 2 (A), (B)). They used to be written into the
+  // stored form, which is persisted: every later forge in that browser kept them, and the reader's
+  // own bags, neighbour and content travelled into a forge that promised the exact settlement.
+  const curated = isSampleFork && options?.config && typeof options.config === 'object' ? options.config : null;
   /** Every reason this lane records carries the click that earned it. */
   const refusedAt = (reason, vars = null) => refusalOf(reason, vars, at);
   const state = get();
@@ -253,7 +262,13 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     categoryToggles: storedCategoryToggles,
     goodsToggles: storedGoodsToggles,
     servicesToggles: storedServicesToggles,
-  } = state;
+  } = curated ? {
+    config: { ...DEFAULT_CONFIG, ...curated },
+    institutionToggles: {},
+    categoryToggles: {},
+    goodsToggles: {},
+    servicesToggles: {},
+  } : state;
   // ⛔ AN ANONYMOUS GENERATION IS EVERYTHING ON RANDOM (the owner, §934.34: "only hamlet,
   // village, and town can be accessed without signing in and only with everything on
   // random"). Every dial rolls, and the size is a Town (see `baseConfig` below).
@@ -351,7 +366,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // An IMPORTED NEIGHBOUR is a pre-generation input too — and it is already premium-only
   // (TIER_GATE.{tier}.neighbour is false for anon and free), so it is left exactly as it
   // was: a second gate here would be a second source for a rule that already has one.
-  const neighbor = state.importedNeighbour ? (await loadSettlementDoor()).foldSeat(state.importedNeighbour) : state.importedNeighbour;
+  const neighbor = curated ? null : (state.importedNeighbour ? (await loadSettlementDoor()).foldSeat(state.importedNeighbour) : state.importedNeighbour);
 
   // Tier gate check
   const settType = config.settType;
@@ -384,11 +399,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       set(s => {
         s.lastRefusal = belowFloor(state, settType)
           ? refusedAt(REFUSAL_REASONS.TIER_TOO_SMALL, {
-            size: sizeLabelOf(settType),
+            size: sizeInSentence(settType),
             min: sizeLabelOf(state.minAllowedTier?.()),
           })
           : refusedAt(REFUSAL_REASONS.TIER, {
-            size: sizeLabelOf(settType),
+            size: sizeInSentence(settType),
             max: ceilingLabelOf(state.auth?.tier) || sizeLabelOf(state.maxAllowedTier?.()),
             holder: accountHolderPhrase(state.auth?.tier),
           });
@@ -545,7 +560,10 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     ...(neighbor ? { _importedNeighbor: neighbor } : {}),
   });
 
-  const contentRuntimeOptions = await loadSettlementContentRuntimeOptions(state);
+  // A curated forge reads its own config for the content switch and no content of the reader's.
+  const contentRuntimeOptions = await loadSettlementContentRuntimeOptions(curated
+    ? curatedForgeContentState(state, config, userContentTunableIntentForPatch(curated, {}))
+    : state);
   // THE CREATE BOUNDARY'S OTHER HALF (see `loadGenerationLawPayloads`). The
   // config above has just been minted under this build's laws, and one of those
   // laws is obeyed by a module behind a lazy seam: a lit config reaching the
@@ -677,11 +695,11 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     set(s => {
       s.lastRefusal = belowFloor(rolled, withRoster?.tier)
         ? refusedAt(REFUSAL_REASONS.TIER_TOO_SMALL, {
-          size: sizeLabelOf(withRoster?.tier),
+          size: sizeInSentence(withRoster?.tier),
           min: sizeLabelOf(rolled.minAllowedTier?.()),
         })
         : refusedAt(REFUSAL_REASONS.RESOLVED_TIER, {
-          size: sizeLabelOf(withRoster?.tier),
+          size: sizeInSentence(withRoster?.tier),
           // The same measured phrase as the pre-flight above (F13): this is the other
           // door onto the same false sentence, and an anonymous 'random' roll is
           // exactly who arrives through it.
@@ -726,7 +744,8 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // second door. (It is also what keeps the promoted record at parity with a fresh forge:
   // a carried crisis would be a fact the seed never produced.)
   const locked = carryLockedSections(state.locks, state.settlement, withRoster);
-  const reconciled = (state.activeSaveId || promoting)
+  // A curated forge is another identity too, so it takes the same branch.
+  const reconciled = (state.activeSaveId || promoting || curated)
     ? locked
     : reconcileSettlementChange(locked, state.settlement, {
         source: 'regenerate', changeType: 'GENERATE_SETTLEMENT', changeLabel: locked?.name,

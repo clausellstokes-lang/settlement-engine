@@ -139,10 +139,6 @@ export function Chip({ rubric = false, children, style }) {
 // output is the frozen artifact or the lane's refusal, said under the button.
 function ForgeExactButton({ onNavigate }) {
   const generate = useStore(s => s.generateSettlement);
-  const updateConfig = useStore(s => s.updateConfig);
-  const setWizardMode = useStore(s => s.setWizardMode);
-  const setRandomSliderMode = useStore(s => s.setRandomSliderMode);
-  const clearNeighbour = useStore(s => s.clearNeighbour);
   // ⛔ THE LANE REFUSES AND SAYS WHY (ODQ §934.24(c)). The hand-rolled cap pre-flight
   // that used to sit in this handler navigated to /create with NOTHING said — one of
   // four copies of the same silent refusal the 2026-09-19 walk found. The gate lives
@@ -161,13 +157,9 @@ function ForgeExactButton({ onNavigate }) {
     trackLandingFixtureForge({ seed: fixture.seed });
     setForging(true);
     try {
-      // Replay EVERY recorded generation input (mode, slider mode, neighbour,
-      // full config) so the button's output can never disagree with the frozen
-      // artifact — the fixture script generated through this exact shape.
-      setWizardMode(fixture.forge.mode);
-      setRandomSliderMode(fixture.forge.randomSliderMode);
-      clearNeighbour();
-      updateConfig({ ...fixture.forge.config });
+      // Replay EVERY recorded generation input as this one forge's argument, so the
+      // button's output can never disagree with the frozen artifact, and the reader's
+      // own form is neither read nor changed (MEND 2 (B)).
       // `at` names WHERE the reader clicked (REVIEW-P F12): one store record was
       // painted by every mount on the page, so one refusal was announced twice. The
       // gate stamps this key; only this surface says what it raised.
@@ -175,6 +167,7 @@ function ForgeExactButton({ onNavigate }) {
       // frozen birth's own recorded mode, so the replay rolls what the birth rolled.
       const forged = await generate(fixture.seed, {
         intent: GENERATION_INTENT_SAMPLE_FORK,
+        config: fixture.forge.config,
         ...(fixture.forge.randomSliderMode === true ? { forkPriorities: FORK_PRIORITIES_ROLLED } : {}),
         at: REFUSAL_SURFACES.LANDING_ARTIFACTS,
       });

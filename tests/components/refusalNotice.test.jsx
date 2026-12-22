@@ -101,8 +101,8 @@ async function runLane(store, seed, options) {
  * is live.
  */
 const EVERY_VAR = Object.freeze({
-  size: 'City', max: 'Town', min: 'Hamlet', page: 'Account', path: '/this-page-does-not-exist',
-  what: 'inside a campaign',
+  size: 'city', max: 'Town', min: 'Hamlet', page: 'Account', path: '/this-page-does-not-exist',
+  what: 'in a campaign',
 });
 
 describe('the refusal register reaches a reader', () => {
@@ -112,7 +112,9 @@ describe('the refusal register reaches a reader', () => {
       const copy = refusalCopy(reason, EVERY_VAR);
       expect(copy, `${reason} resolves to nothing`).not.toBeNull();
       expect(copy.rubric.length, `${reason} rubric is blank`).toBeGreaterThan(2);
-      expect(copy.body.length, `${reason} body is blank`).toBeGreaterThan(20);
+      // The second pass, row 1031: the plain failed forge says its news in its heading and its one act here, exactly.
+      if (reason === REFUSAL_REASONS.GENERATION_FAILED) expect(copy).toEqual({ rubric: 'Not forged', body: 'Try again.' });
+      else expect(copy.body.length, `${reason} body is blank`).toBeGreaterThan(20);
       // A dotted key path is what `t()` renders when it cannot resolve.
       expect(/^[a-z]+(\.[a-zA-Z]+)+$/.test(copy.body), `${reason} body is a raw key`).toBe(false);
       // An un-substituted placeholder is loud on purpose in `t()`; it must not ship.
@@ -159,19 +161,17 @@ describe('the lane records a reason for every gate it closes', () => {
   // ⛔ A FREE-FORM ANONYMOUS FORGE NO LONGER MEETS EITHER BOUND: the lane clamps it to a
   // Town first (the owner, 2026-10-30). The bounds still judge a SAMPLE FORK, which keeps
   // its curated size (chair ruling, 2026-10-30), so the two sentences are driven there.
-  test('TIER: a size above the ceiling is refused BEFORE the engine, naming the size and the ceiling', async () => {
+  test('TIER: a size above the ceiling is refused BEFORE the engine, naming the size and what is reached without an account', async () => {
     const store = makeStore({ settType: 'city', maxTier: 'town' });
     const result = await runLane(store, undefined, { intent: GENERATION_INTENT_SAMPLE_FORK });
     expect(result).toBeNull();
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER);
-    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'City', max: 'Town' });
+    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'city', max: 'Town' });
     expect(engine.run).not.toHaveBeenCalled();
     // …and it renders as words a reader can act on.
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('City');
-    expect(said).toContain('Town');
-    expect(said).toMatch(/sign in/i);
+    expect(said).toContain('A city needs an account. Without one you can forge a town. Sign in with a free account to forge any size.');
   });
 
   test('TIER TOO SMALL: the FLOOR refusal says the opposite of the ceiling\'s', async () => {
@@ -187,15 +187,14 @@ describe('the lane records a reason for every gate it closes', () => {
     const result = await runLane(store);
     expect(result).toBeNull();
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.TIER_TOO_SMALL);
-    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'Thorpe', min: 'Hamlet' });
+    expect(store.state.lastRefusal.vars).toMatchObject({ size: 'thorpe', min: 'Hamlet' });
     expect(engine.run, 'the engine ran despite the floor').not.toHaveBeenCalled();
 
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('Thorpe');
-    expect(said).toContain('Hamlet');
-    expect(said).toMatch(/sign in/i);
-    // `said` is proven three lines up to carry Thorpe, Hamlet and a sign-in door, so it is
+    // RE-AIMED (the second pass, row 1034): the sentence letter for letter.
+    expect(said).toContain('A thorpe needs an account. Without one you can forge a town. Sign in with a free account to forge any size.');
+    // `said` is proven one line up to carry the floor's whole sentence, so it is
     // anchored: a real sentence, and the absence below is a real absence in it.
     expect(said, 'the floor refusal still speaks the ceiling\'s sentence').not.toContain('past what this account forges');
   });
@@ -232,7 +231,7 @@ describe('the lane records a reason for every gate it closes', () => {
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.ENGINE_VERSION_RETIRED);
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('This page is out of date. Reload the page.');
+    expect(said).toContain('SettlementForge was updated. Reload the page.');
     // anchored: `said` is proven above to carry the retired sentence; the generic one must not ride with it.
     expect(said).not.toContain(t('errors.forgeStart'));
   });
@@ -282,13 +281,13 @@ describe('the lane records a reason for every gate it closes', () => {
   // The chair's two examples (2026-11-10), as PLAIN REST 1 words them (rulings a and i), and the third phrase on its own.
   test('engine_remote_unsupported inside a campaign: the chair\'s first example, verbatim', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'campaign',
-      'A settlement cannot be forged inside a campaign.'));
+      'A settlement cannot be forged in a campaign yet. Leave that out, then forge again.'));
   test('engine_remote_unsupported with a neighbour and homebrew: the chair\'s second example, verbatim, in order', () =>
     unsupportedSaysWhatWasAskedFor(['customContent', 'neighbour'], 'standalone',
-      'A settlement cannot be forged with a neighbour active and with your custom content.'));
+      'A settlement cannot be forged with a neighbour and with your custom content yet. Leave that out, then forge again.'));
   test('engine_remote_unsupported with an account\'s own environment names the custom content switch', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'standalone',
-      'A settlement cannot be forged with your custom content.'));
+      'A settlement cannot be forged with your custom content yet. Leave that out, then forge again.'));
 
   // remote-path R3, kept after FU-4 struck the clause from the sentence:
   // a failed forge or regenerate leaves the draft that was on the page exactly in place.

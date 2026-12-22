@@ -235,15 +235,18 @@ describe('The Library fork — a null is not always a price, and a fork is not a
     // has passed the intent since the ruling; this door had not, so forking Mossgate from
     // the Library spent the day's allowance while forking it from /create did not.
     storeState.generateSettlement = vi.fn(async () => ({ name: 'Forked', tier: 'town' }));
+    storeState.updateConfig.mockClear();
     fireEvent.click(await renderPanel());
 
     await waitFor(() => expect(storeState.generateSettlement).toHaveBeenCalledTimes(1));
     const [seed, options] = storeState.generateSettlement.mock.calls[0];
     expect(typeof seed, 'the seed is still the generation ARGUMENT').toBe('string');
     expect(options, 'the Library fork is capped like an ordinary generation')
-      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK });
+      // RE-AIMED (MEND 2 (A)): the sample's own config is an argument of the forge, no patch of the stored form.
+      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, config: expect.objectContaining({ _forkedFromSample: expect.any(String) }) });
     // …and it never rides the persisted config, where it would outlive the fork.
-    const patch = storeState.updateConfig.mock.calls.at(-1)[0];
+    expect(storeState.updateConfig).not.toHaveBeenCalled();
+    const patch = options.config;
     expect(Object.hasOwn(patch, 'intent'), 'the INTENT reached the persisted config').toBe(false);
   });
 

@@ -9,14 +9,16 @@
  *
  * Trust posture: ANONYMOUS by design (sendBeacon cannot set an Authorization
  * header, and a crash may happen before/after auth). So it is hardened like the
- * other anon endpoints — bot-guarded, payload length-bounded, IP hashed (never
- * stored raw), and per-IP rate-limited so it cannot be flooded into a storage
- * bill. Deploy with verify_jwt = false (config.toml).
+ * other anon endpoints — bot-guarded, its body held to a cap before it is read,
+ * payload length-bounded, the address hashed (never stored raw), and each address
+ * counted by the minute and by the day on the shared limiter. Deploy with
+ * verify_jwt = false (config.toml).
  */
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
+import { botGuard, edgeClientIp } from '../_shared/requestMeta.ts';
+import { checkUserIpRate, countedAddress, readBodyWithin } from '../_shared/rateLimit.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
@@ -25,9 +27,14 @@ const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 // across tables without the secret.
 const PEPPER = Deno.env.get('ANALYTICS_HASH_PEPPER') || '';
 
-// Per-IP throttle: at most this many reports per rolling minute. A genuine crash
-// loop emits a handful; this only stops a deliberate flood.
-const RATE_PER_MINUTE = 60;
+// The count of one address, on the shared limiter (`ingest_check_rate`): the minute's, then the
+// day's. A report over the minute's count does not spend the day's.
+const RATE_WINDOWS = [
+  { prefix: 'lcem', max: 60, windowSeconds: 60 },
+  { prefix: 'lced', max: 300, windowSeconds: 86_400 },
+];
+
+const MAX_BODY_BYTES = 64 * 1024;
 
 function corsHeaders(req: Request) {
   return sharedCorsHeaders(req, { methods: 'POST, OPTIONS' });
@@ -45,10 +52,11 @@ async function sha256hex(s: string): Promise<string> {
   return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-/** Bound a free-text field: coerce to string, cap length, else null. */
+/** Bound a free-text field: coerce to string, cap length, else null. What is kept is text the
+ *  table can hold: no NUL, and no half of a letter written in two units. */
 function strBound(v: unknown, max: number): string | null {
   if (typeof v !== 'string') return null;
-  const s = v.slice(0, max);
+  const s = v.replaceAll('\0', '').slice(0, max).replace(/[\uD800-\uDBFF]$/, '').toWellFormed();
   return s.length ? s : null;
 }
 
@@ -78,37 +86,27 @@ export async function handleLogClientError(
 
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    const wire = await readBodyWithin(req, MAX_BODY_BYTES);
+    if (wire === null) return json({ error: 'payload_too_large', maxBytes: MAX_BODY_BYTES }, 413, cors);
+    body = JSON.parse(new TextDecoder().decode(wire));
   } catch {
     return json({ error: 'Invalid JSON' }, 400, cors);
   }
   if (!body || typeof body !== 'object') return json({ error: 'Invalid body' }, 400, cors);
 
-  const meta = readRequestMeta(req);
-  const ipHash = await sha256hex(`${meta.ip}|${PEPPER}`);
+  // The edge-set address as the other doors count it, hashed: the limiter's keys and the row
+  // hold the hash alone.
+  const ipHash = await sha256hex(`${countedAddress(edgeClientIp(req))}|${PEPPER}`);
 
   const admin = makeAdminClient();
 
-  // Per-IP rate limit. FAIL CLOSED on a limiter error: the count query and the
-  // insert run through the same client against the same table, so if counting
-  // can't run, storing almost certainly can't either — dropping loses no report
-  // we could have kept, while failing open would let a limiter hiccup remove
-  // the only throttle on this anonymous service-role insert path. Over-window
-  // and limiter-error reports alike get a 202 accepted-but-not-stored; the
-  // fire-and-forget reporter never sees an error.
-  try {
-    const since = new Date(Date.now() - 60_000).toISOString();
-    const { count, error } = await admin
-      .from('client_error_events')
-      .select('id', { count: 'exact', head: true })
-      .eq('ip_hash', ipHash)
-      .gte('created_at', since);
-    if (error || typeof count !== 'number' || count >= RATE_PER_MINUTE) {
-      return json({ ok: true, throttled: true }, 202, cors);
-    }
-  } catch {
-    // Same posture as a returned limiter error: drop, never surface a failure.
-    return json({ ok: true, throttled: true }, 202, cors);
+  // FAIL CLOSED: a report over the count and a limiter error alike get a 202
+  // accepted-but-not-stored; the fire-and-forget reporter never sees an error.
+  for (const { prefix, max, windowSeconds } of RATE_WINDOWS) {
+    const under = await checkUserIpRate(admin, {
+      prefix, userId: `ip:${ipHash}`, userMax: max, userWindowSeconds: windowSeconds,
+    });
+    if (!under) return json({ ok: true, throttled: true }, 202, cors);
   }
 
   const row = {
@@ -117,7 +115,7 @@ export async function handleLogClientError(
     stack: strBound(body.stack, 4000),
     component_stack: strBound(body.componentStack, 4000),
     url: strBound(body.url, 2000),
-    ua: strBound(meta.ua, 500),
+    ua: strBound(guard.meta.ua, 500),
     release: strBound(body.release, 100),
     ip_hash: ipHash,
   };

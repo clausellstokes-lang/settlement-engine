@@ -421,7 +421,7 @@ test.describe('SIGNIN 12 step 3: the three addresses open the pop-up over the la
 
 // ── P5 (SIGNIN 14; the start file's P5 and the chair's ruling (ii)): THE STAYING PAGES' WAYS TO THE SIGN-IN, AND THE
 // POP-UP'S OWN TABS. Since step 3 the mail pages' "Go to sign in" (Verify, Confirmed), New password's "Back to sign in"
-// and its "Send a reset link" travel to an address that opens the pop-up over the landing: each is shown to reach the
+// and its "Reset password" travel to an address that opens the pop-up over the landing: each is shown to reach the
 // pop-up in its form (sign in; forgot password for the reset link). Ruling (ii): the retired foot links of the three
 // pages are held by the pop-up's own controls: at /signin the "Create Account" tab shows the create form, at /register
 // the "Sign In" tab shows the sign-in form, at /reset-password "Back to sign in" shows the sign-in form. New password's
@@ -457,10 +457,10 @@ test.describe('SIGNIN 14 P5: the staying pages and the pop-up\'s own controls re
     await popUpAt(page, SIGN_IN);
   });
 
-  test('/set-new-password with no reset session: "Send a reset link" opens the pop-up in forgot password', async ({ page }) => {
+  test('/set-new-password with no reset session: "Reset password" opens the pop-up in forgot password', async ({ page }) => {
     await wireSession(page);
     await page.goto('/set-new-password');
-    await page.locator('main#main-content').getByRole('button', { name: 'Send a reset link', exact: true }).click({ timeout: 8000 });
+    await page.locator('main#main-content').getByRole('button', { name: 'Reset password', exact: true }).click({ timeout: 8000 });
     await popUpAt(page, FORGOT);
   });
 
@@ -513,7 +513,7 @@ test('SIGNIN 14 P6: /register, the "check your inbox" step\'s "Back to sign in" 
   await d.getByRole('button', { name: 'Create account', exact: true, pressed: false }).click();
   // RE-AIMED (CURES BROWSER 1, the chair's ruling of 17:03 UTC on 2026-12-18): the step prints "Check <email> for a
   // confirmation link." since plain build 3, unit 3 (OLD-NEW section 0); it read "... Check your inbox and click the link ...".
-  await expect(d.getByText(`Check ${EMAIL} for a confirmation link.`, { exact: true }), 'the "check your inbox" step').toBeVisible({ timeout: 8000 });
+  await expect(d.getByText(`Check ${EMAIL} for a confirmation link. It works for one hour.`, { exact: true }), 'the "check your inbox" step').toBeVisible({ timeout: 8000 });
   await d.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(d.locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
   await expect(d.locator('input[type=email]')).toHaveCount(1);
@@ -915,10 +915,10 @@ const SHORT_STATES = [
   ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set a new password'); await fillNewPassword(p); await shows(p, 'Password set.'); }],
   ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This reset link is missing or expired.'); }],
   ['Verify email', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/verify-email'); await shows(p, 'Confirming your email'); }],
-  ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'Email confirmed.'); }],
+  ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'You are signed in.'); }],
   ['Verify email', 'expired', async (p) => { await wireShort(p); await p.goto('/verify-email'); await shows(p, 'It may have expired or already been used'); }],
   ['Email confirmed', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/confirm-email'); await shows(p, 'Confirming'); }],
-  ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'Email confirmed.'); }],
+  ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'You are signed in.'); }],
   ['Email confirmed', 'failed', async (p) => { await wireShort(p); await p.goto('/confirm-email'); await shows(p, 'did not confirm your email'); }],
 ];
 
@@ -1317,3 +1317,19 @@ test.describe('SIGNIN 19 unit 1: a next not in its plainest form is refused by t
     }
   });
 });
+
+// A SIGN-IN REFUSED ON ITS WAY BACK (NEW WORDS 13, row 892): the refusal comes back in the address of the home page, signed
+// out. The sign-in opens again with its own line; closed, it stays closed. Red before: the page said nothing.
+for (const [what, back, line] of [
+  ['an emailed link that expired', '/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired', 'That link did not sign you in. It may have expired or already been used. Press “Email me a sign-in link” for a new one.'],
+  ['a refusal by a provider', '/?error=access_denied&error_description=The+user+has+denied+access', 'Sign-in did not complete. Try again.'],
+]) {
+  test(`${what} opens the sign-in with its line`, async ({ page }) => {
+    await wire(page);
+    await page.goto(back);
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('alert')).toHaveText(line, { timeout: 15000 });
+    await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+  });
+}

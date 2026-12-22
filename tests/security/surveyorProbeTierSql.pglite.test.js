@@ -135,6 +135,7 @@ describe.runIf(haveMigration)('191 surveyor probe tier — real SQL (pglite)', (
       $fn$;
       -- The 159 entitlement-gate rider's two dependencies.
       create table public.profiles (id uuid primary key, is_founder boolean not null default false);
+      create or replace function public.account_is_active(p_uid uuid) returns boolean language sql stable as $fn$ select true $fn$; -- a stand-in for 057's function
       create or replace function public.has_surveyor_entitlement() returns boolean
         language sql stable as $fn$ select coalesce(current_setting('test.entitled', true), 'true') = 'true' $fn$;
       create table public.surveyor_byok_keys (

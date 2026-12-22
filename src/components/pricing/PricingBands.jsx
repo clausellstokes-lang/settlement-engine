@@ -14,36 +14,41 @@
  * pricing.* keys where the old cards already own them. Numbers: config only.
  */
 
-import { getActiveAiCosts, getActivePacks, getTierDisplayName, TIERS } from '../../config/pricing.js';
-import { resolveLiveStandardCost } from '../../config/livePricing.js';
+import { getActivePacks, getTierDisplayName, TIERS } from '../../config/pricing.js';
 import {
   approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { FOUNDER_SEAT_CAP } from '../../lib/founderSeats.js';
-import { purchasesOpen } from '../../lib/launchGate.js';
+import { purchasesOpen, surveyorButtonShown } from '../../lib/launchGate.js';
 import { tp } from '../../copy/pricingPage.js';
 import { t, tierPriceSlot } from '../../copy/index.js';
-import { GOLD_SOFT } from '../theme.js';
+import { GOLD_SOFT, SP } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a row that sells a
 // closed thing wears the two words beside its name while its door is closed.
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
-import { PlanLines, PlanTagline } from './PricingTierCards.jsx';
+import AvailableAtLaunchMark from './AvailableAtLaunchMark.jsx';
+import { PlanTagline } from './PricingTierCards.jsx';
 
-/** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. */
+/** The comparison rows (ENTITLEMENT_LADDER ids) that sell a closed thing, and its doors. The Realm's part
+ *  wears its one mark beside its heading (ComparisonTable), and no line under it wears one. */
 export const CLOSED_LADDER_ROWS = Object.freeze({
   'custom-content': [DOOR.CUSTOM_CONTENT],
-  'living-realm': [DOOR.REALM],
-  'map-chains': [DOOR.REALM],
 });
-/** The task menu's tasks (copy keys) that build a closed thing, and its doors. */
+/**
+ * The task menu's tasks (copy keys) that build a closed thing, and its doors. While the Surveyor itself is closed
+ * (lib/launchGate.js surveyorButtonShown) its heading wears the one mark and no task under it wears one.
+ */
 export const CLOSED_TASKS = Object.freeze({
   customContent: [DOOR.CUSTOM_CONTENT],
   constructRealm: [DOOR.REALM],
+  autonomy: [DOOR.REALM],
 });
+/** The configured tasks no page runs: a price and no screen, so the task table does not print them. */
+export const TASKS_NOT_PRINTED = Object.freeze(['brief', 'parley']);
 /**
  * The FAQ's sentences that say a closed thing runs, and their doors (the census's class W,
  * the chair's T-4 (d) as corrected): each is NOT RENDERED while any of its doors is closed,
@@ -85,7 +90,8 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
   // THE LAUNCH GATE (lib/launchGate.js), narrowed to the CHECKOUT action: only a 'purchase' CTA
   // (Cartographer's Subscribe) is closed until launch; 'manage', 'current' and 'navigate' stay live.
   const launchLocked = !purchasesOpen() && cta.kind === 'purchase';
-  return (
+  const busyWords = tp(cta.kind === 'manage' ? 'band4.openingBilling' : 'band4.openingCheckout');
+  const button = (
     <Button
       type="button"
       onClick={cta.onCta}
@@ -93,10 +99,10 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
       variant={gold ? 'primary' : 'secondary'}
       size="lg"
       fullWidth
-      style={{ minHeight: 44, ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
+      style={{ minHeight: 44, ...(cta.state ? { marginTop: SP.sm } : null), ...(launchLocked ? { flexWrap: 'wrap' } : null) }}
       aria-disabled={notConfigured || undefined}
     >
-      {loading ? 'Opening checkout…' : cta.label}
+      {loading ? busyWords : cta.label}
       {/* CURES LOOK 1, unit (5) (X-8 point 6 (5)): no pale box; the words on a line of their own under the label,
           small light letters on the purple. The launch skin is otherwise unchanged. */}
       {launchLocked && (
@@ -106,6 +112,8 @@ function PlanButton({ cta, gold, loading, ctaDisabled, notConfigured }) {
       )}
     </Button>
   );
+  // The plan the reader is on says so above its button (row 734).
+  return cta.state ? <><p className="pr-terms">{cta.state}</p>{button}</> : button;
 }
 
 // THE PLAN TABLE (sample 2, rulings 1 to 5): the two plans as columns; their names and prices; their
@@ -137,7 +145,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
         {/* Row 61, RULED (the chair, 04:12 UTC on 2026-12-16): a plan's missing cell prints no words, only a hyphen in the
             secondary ink, its meaning "Not included" for a screen reader alone. */}
         {text === null ? <Tick /> : v === false ? <NotIncluded /> : text}
-        {lockedCell(text) && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+        {lockedCell(text) && <AvailableAtLaunchMark />}
       </td>
     );
   };
@@ -167,6 +175,7 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
                   <PlanTagline tierKey={tier.key} audienceLine={audienceLine} simulationVariant={simulationVariant} />
                   <span className="pr-price">{label}</span>
                   {sub && <> <span className="pr-per">{tier.billing === 'monthly' ? tp('band4.period') : sub}</span></>}
+                  {tier.priceCents > 0 && <AvailableAtLaunchMark />}
                 </td>
               );
             })}
@@ -182,19 +191,14 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
               </td>
             ))}
           </tr>
-          <tr className="pr-lines pr-stack">
-            <td className="pr-label" aria-hidden="true" />
-            {plans.map((p) => (
-              <td key={p.tier.key}>
-                <PlanLines tierKey={p.tier.key} simulationVariant={simulationVariant} />
-              </td>
-            ))}
-          </tr>
         </tbody>
         {ENTITLEMENT_LADDER.map((group) => (
           <tbody key={group.area}>
             <tr className="sg-group">
-              <th scope="rowgroup" colSpan={3}>{areas[group.area] || group.area}</th>
+              <th scope="rowgroup" colSpan={3}>
+                {areas[group.area] || group.area}
+                {group.area === 'simulation' && <UnderDevelopmentMark doors={DOOR.REALM} />}
+              </th>
             </tr>
             {group.area === 'ai' && (
               // THE PAGE'S OWN ROW, NOT A LADDER ROW (the chair's ruling (a)): the monthly allowance a card
@@ -207,15 +211,14 @@ export function ComparisonTable({ plans = [], simulationVariant = false }) {
             )}
             {group.area === 'simulation' && (
               <tr className="pr-note">
-                <td colSpan={3}>
-                  {tp('band2.serviceLine')}<UnderDevelopmentMark doors={DOOR.REALM} />
-                </td>
+                <td colSpan={3}>{tp('band2.serviceLine')}</td>
               </tr>
             )}
             {group.rows.filter((row) => !LADDER_ROWS_NOT_PRINTED.includes(row.id)).map((row) => (
               <tr key={row.id}>
                 <th scope="row">
                   {rowLabels[row.id] || row.id}
+                  {row.id === 'surveyor-stages' && <UnderDevelopmentMark closed={!surveyorButtonShown()} />}
                   {CLOSED_LADDER_ROWS[row.id] && <UnderDevelopmentMark doors={CLOSED_LADDER_ROWS[row.id]} />}
                 </th>
                 {valueCell(row.free, 'free')}
@@ -239,11 +242,9 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
       <h3 id="founder-charter-name">{tp('band2.charter.name')}</h3>
       <div className="sg-prose">
         <p>{tp('band2.charter.lead', { seats })}</p>
-        <p>
-          {typeof founderSeatsRemaining === 'number'
-            ? tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })
-            : tp('band2.charter.chairsFallback', { seats })}
-        </p>
+        {typeof founderSeatsRemaining === 'number' && (
+          <p>{tp('band2.charter.chairsHeld', { held: seats - founderSeatsRemaining, seats })}</p>
+        )}
       </div>
       <p className="sg-actions pr-gap">
         {/* One button to the Hall (the strict pass, unit B, row 99): a second to the same place went. */}
@@ -257,51 +258,31 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
 
 // The Surveyor's section (the AI lane: task-priced + BYOK, never a lookalike subscription), with the
 // task menu directly under it.
-export function SurveyorBand({ livePricing = null }) {
+export function SurveyorBand() {
   return (
     <section className="sg-block" aria-labelledby="tier-surveyor-name">
       <hr className="sg-rule" />
-      <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}</h2>
+      <h2 id="tier-surveyor-name">{tp('band2.surveyor.name')}<UnderDevelopmentMark closed={!surveyorButtonShown()} /></h2>
       <div className="sg-prose">
         <p>{tp('band2.surveyor.lead')}</p>
         <p>{tp('band2.surveyor.byok')}</p>
       </div>
-      <TaskMenu livePricing={livePricing} />
+      <TaskMenu />
     </section>
   );
 }
 
 // The task menu: named tasks · flat credits · ≈-dollar anchor. Rows derive from
-// SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued) + the active narrative schedule; the ≈$
+// SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued), the narration's price standing under the credit packs; the ≈$
 // derives from the starter-pack anchor. A ruled table.
-export function TaskMenu({ livePricing = null }) {
+export function TaskMenu() {
   // The pack whose price per credit the dollar figures use (`approxDollarsForCredits`): the starter pack.
   const starterPack = Object.values(getActivePacks()).find((p) => p.tier === 'starter') || Object.values(getActivePacks())[0];
-  const narrativeCosts = Object.fromEntries(
-    Object.keys(getActiveAiCosts()).map((feature) => [
-      feature,
-      resolveLiveStandardCost(feature, livePricing),
-    ]),
-  );
-  const rows = [
-    ...Object.entries(SURVEYOR_SURFACE.taskCosts),
-    ...Object.entries(narrativeCosts),
-  ];
+  const rows = Object.entries(SURVEYOR_SURFACE.taskCosts).filter(([key]) => !TASKS_NOT_PRINTED.includes(key));
   const taskNames = tp('band3.taskMenu.tasks') || {};
-  const workedRows = (tp('band3.taskMenu.worked') || []).map((w) => {
-    const credits = w.tasks.reduce((sum, [key, n]) => {
-      const cost = SURVEYOR_SURFACE.taskCosts[key] ?? narrativeCosts[key] ?? 0;
-      return sum + cost * n;
-    }, 0);
-    const detail = w.tasks
-      .map(([key, n]) => `${taskNames[key] || key} ×${n}`)
-      .join(' + ');
-    return { persona: w.persona, detail, credits, approx: approxDollarsForCredits(credits) };
-  });
   return (
     <>
       <h3 id="task-menu" className="pr-h3-gap">{tp('band3.taskMenu.heading')}</h3>
-      <div className="sg-prose"><p>{tp('band3.taskMenu.intro')}</p></div>
       <div className="sg-table-wrap">
         <table className="sg-table pr-tasks">
           <thead>
@@ -316,7 +297,7 @@ export function TaskMenu({ livePricing = null }) {
               <tr key={key}>
                 <th scope="row">
                   {taskNames[key] || key}
-                  {CLOSED_TASKS[key] && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
+                  {CLOSED_TASKS[key] && surveyorButtonShown() && <UnderDevelopmentMark doors={CLOSED_TASKS[key]} />}
                 </th>
                 <td className="sg-num">{credits}</td>
                 <td className="sg-num">{approxDollarsForCredits(credits)}</td>
@@ -328,15 +309,6 @@ export function TaskMenu({ livePricing = null }) {
       <div className="sg-prose pr-after">
         {starterPack && <p>{tp('band3.taskMenu.estimate', { credits: starterPack.credits })}</p>}
       </div>
-      <h3 className="pr-h3-gap">{tp('band3.taskMenu.workedHeading')}</h3>
-      <div className="sg-prose">
-        {workedRows.map((w) => (
-          <p key={w.persona}>
-            {tp('band3.taskMenu.workedLine', { persona: w.persona, detail: w.detail, credits: w.credits, approx: w.approx })}
-          </p>
-        ))}
-        <p>{tp('band3.taskMenu.failurePolicy')}</p>
-      </div>
     </>
   );
 }
@@ -345,7 +317,7 @@ export function TaskMenu({ livePricing = null }) {
 // interpolated.
 export function PricingFaq() {
   const items = tp('band5.items') || [];
-  const vars = { seats: FOUNDER_SEAT_CAP, freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
+  const vars = { freeSaves: FREE_SAVE_LIMIT, retentionMonths: RETENTION_MONTHS };
   const fill = (s) => String(s).replace(/\{(\w+)\}/g, (m, name) =>
     Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : m);
   return (

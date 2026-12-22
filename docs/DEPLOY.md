@@ -606,8 +606,10 @@ override is safe; an unset **key** is not.
 ```
 ANTHROPIC_API_KEY            # generate-narrative, generate-chronicle, ai-analyst and
                              #   every Surveyor compiler
-# BYOK (ai-analyst): also set the DB secret `app.settings.byok_secret` (pgcrypto passphrase
-# for surveyor_byok_keys); BYOK is fail-closed/unavailable until it is configured.
+# BYOK (ai-analyst): also set the pgcrypto passphrase for surveyor_byok_keys. The vault's
+# entry `surveyor_byok_secret` is read first (migration 251), the DB setting
+# `app.settings.byok_secret` second; where keys were already saved under the setting, give the
+# entry that same word. BYOK is fail-closed/unavailable until one of them is configured.
 OPENAI_API_KEY               # ⛔ generate-narrative's OpenAI arm. Unset => '' => that
                              #   provider path cannot authenticate.
 ANTHROPIC_CLAUDE_OPUS_4_8_MODEL     # optional per-deploy model overrides
@@ -847,9 +849,15 @@ Events: checkout.session.completed,
         invoice.payment_failed,
         charge.refunded,
         charge.dispute.created,
+        charge.dispute.funds_withdrawn,
         customer.subscription.updated,
         customer.subscription.deleted
 ```
+
+Make the endpoint with API version `2023-10-16`, the version every function's calls are
+pinned to (`scripts/deploy.sh` sends it as `api_version`). An endpoint that already stands
+keeps the version it was made with: make it anew, and take the older one away.
+`stripe-webhook` logs one `api_version` line for each notice in another version.
 
 Copy the signing secret into `STRIPE_WEBHOOK_SECRET` (above).
 

@@ -25,7 +25,7 @@ import { nativeSemanticName } from '../../domain/content/customContentSemanticAu
 /** The power's row name -> its row of the grid. @type {Readonly<Record<string, GridPower>>} */
 const GRID_POWER_OF_ROW = Object.freeze({
   Merchants: 'merchants', Nobility: 'nobility', Gentry: 'nobility', Manor: 'nobility', Military: 'military', Religion: 'religion',
-  Artisans: 'artisans', Mages: 'mages', 'Organized Crime': 'crime', Elders: 'folk', Officials: 'folk', 'The Occupiers': 'occupiers',
+  Artisans: 'artisans', Arcane: 'mages', 'Organized Crime': 'crime', Elders: 'folk', Officials: 'folk', 'The Occupiers': 'occupiers',
 });
 const SMALL = Object.freeze(['thorp', 'hamlet', 'village']);
 
@@ -106,7 +106,7 @@ export function seatTheRoster(factions, { tier, seat, settled, brought, institut
   const said = { modifiers: /** @type {string[]} */ (office.modifiers || []), tail: String(office.desc || '').trim() };
   const eased = office.power / OFFICE_SCALE;
   for (let i = factions.length - 1; i >= 0; i -= 1) if (factions[i] === office || councils.includes(factions[i].faction)) factions.splice(i, 1);
-  for (const f of factions) if (f.faction === 'Mages') f.power = Math.round(f.power + strongMagicWeight(magic, tier));
+  for (const f of factions) if (f.faction === 'Arcane') f.power = Math.round(f.power + strongMagicWeight(magic, tier));
 
   /** @type {Partial<Record<GridPower, number>>} */
   const own = { folk: Math.round((FOLK_WEIGHT[tier] ?? FOLK_WEIGHT.town) * eased) };

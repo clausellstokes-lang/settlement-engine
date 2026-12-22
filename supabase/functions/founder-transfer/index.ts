@@ -285,12 +285,33 @@ export async function handleFounderTransfer(req: Request, deps: Deps = {}): Prom
 
         // Resolve/create the incoming holder's Stripe customer.
         let customerId: string | null = null;
-        const { data: prof } = await admin.from('profiles').select('stripe_customer_id').eq('id', user.id).maybeSingle();
-        customerId = (prof?.stripe_customer_id as string | null) ?? null;
+        const { data: prof, error: profErr } = await admin.from('profiles').select('stripe_customer_id').eq('id', user.id).maybeSingle();
+        if (profErr || !prof) throw new Error(`Transfer profile lookup failed: ${profErr?.message ?? 'profile missing'}`);
+        customerId = (prof.stripe_customer_id as string | null) ?? null;
         if (!customerId) {
           const created = await stripeApi.customers.create({ email: user.email ?? undefined, metadata: { supabase_user_id: user.id } });
-          customerId = created.id;
-          await admin.from('profiles').update({ stripe_customer_id: customerId }).eq('id', user.id);
+          // ONE ACCOUNT, ONE CUSTOMER: written only where the account names none.
+          const { data: written, error: writeErr } = await admin.from('profiles')
+            .update({ stripe_customer_id: created.id })
+            .eq('id', user.id).is('stripe_customer_id', null)
+            .select('stripe_customer_id').maybeSingle();
+          if (writeErr || !written) {
+            // A customer that no account names is taken away again.
+            try {
+              await stripeApi.customers.del(created.id);
+            } catch (e) {
+              logError('founder-transfer', user.id, e, { stage: 'cleanup_unbound_stripe_customer', stripe_customer_id: created.id });
+            }
+            if (writeErr) throw new Error(`Stripe customer binding failed: ${writeErr.message}`);
+            // The account names one by now, written by another request: that one is used.
+            const { data: standing, error: standErr } = await admin.from('profiles').select('stripe_customer_id').eq('id', user.id).maybeSingle();
+            if (standErr || typeof standing?.stripe_customer_id !== 'string') {
+              throw new Error(`Stripe customer binding failed: ${standErr?.message ?? 'no customer stands'}`);
+            }
+            customerId = standing.stripe_customer_id;
+          } else {
+            customerId = created.id;
+          }
         }
 
         const session = await stripeApi.checkout.sessions.create({

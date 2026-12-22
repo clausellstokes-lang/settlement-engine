@@ -8,7 +8,7 @@
  *                     picks NEW_AI_COSTS (standard) or FAST_AI_COSTS (fast).
  *                     This is the pre-flight number the UI shows the buyer.
  *   · SERVER charge — the net-current spend_credits(feature) RPC (migration
- *                     192, carrying 174's forward reprice) has its
+ *                     245, carrying 174's forward reprice) has its
  *                     OWN internal CASE fee schedule and is the ONLY thing that
  *                     actually debits the ledger. The edge function passes just
  *                     the feature STRING; the RPC decides the price.
@@ -21,14 +21,14 @@
  * client's quote and the database's actual charge.)
  *
  * This runs the REAL net-current RPC body (extracted verbatim from migration
- * 192, with
- * get_credit_balance from 018) inside in-process Postgres (pglite) — the same
+ * 245, with
+ * get_credit_balance from it too) inside in-process Postgres (pglite) — the same
  * house pattern as creditLedger.pglite.test.js — and, for every feature × model
  * the client can request, asserts the ledger debit equals pricing.js's quote.
  *
  * The pin FAILS IF EITHER SOURCE CHANGES ALONE:
  *   · bump a number in pricing.js only → quote ≠ ledger debit → red.
- *   · bump a number in the 192 CASE only → ledger debit ≠ quote → red.
+ *   · bump a number in the 245 CASE only → ledger debit ≠ quote → red.
  * Restore parity (change both) and it goes green again — which is the point:
  * the two must move together.
  */
@@ -47,8 +47,7 @@ const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget —
 
 const dir = resolve(process.cwd(), 'supabase', 'migrations');
 const MIG = {
-  '018': resolve(dir, '018_account_billing_models_credits.sql'),
-  '192': resolve(dir, '192_tier_credit_multiplier.sql'),
+  '245': resolve(dir, '245_balance_read_faster.sql'),
 };
 const allExist = Object.values(MIG).every(existsSync);
 
@@ -116,7 +115,7 @@ describe.runIf(allExist)('fee-schedule parity — pricing.js quote == spend_cred
   beforeAll(async () => {
     db = new PGlite();
     // Minimal harness: auth.uid()/privilege stubs + the four credit tables, then
-    // the REAL get_credit_balance (018) and net-current spend_credits (192)
+    // the REAL get_credit_balance and spend_credits (245), the net-current
     // bodies. Historical 024/057/114 remain immutable at their applied prices.
     await db.exec(`
       create schema if not exists auth;
@@ -159,8 +158,8 @@ describe.runIf(allExist)('fee-schedule parity — pricing.js quote == spend_cred
         select exists(select 1 from public.profiles where id = p_user_id)
       $fn$;
     `);
-    await db.exec(extractFn('018', 'get_credit_balance'));
-    await db.exec(extractFn('192', 'spend_credits'));
+    await db.exec(extractFn('245', 'get_credit_balance'));
+    await db.exec(extractFn('245', 'spend_credits'));
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   beforeEach(async () => {
@@ -195,7 +194,7 @@ describe.runIf(allExist)('fee-schedule parity — pricing.js quote == spend_cred
       await grant(UID, START);
 
       const { r } = await scalar(`select public.spend_credits('${spendFeature}') as r`);
-      expect(r.ok, `RPC rejected feature "${spendFeature}" (unknown to the 192 CASE?)`).toBe(true);
+      expect(r.ok, `RPC rejected feature "${spendFeature}" (unknown to the 245 CASE?)`).toBe(true);
 
       // The amount the ledger actually debited — the SERVER's charged price.
       const charged = (await scalar(

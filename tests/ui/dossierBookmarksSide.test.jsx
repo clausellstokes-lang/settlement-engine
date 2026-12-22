@@ -12,6 +12,8 @@ import { resolve } from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
 vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
+let phoneNow = false;
+vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => phoneNow }));
 import { useStore } from '../../src/store/index.js';
 import { DEFAULT_DISPLAY_PREFS, bookmarksSideOf } from '../../src/store/displayPrefsSlice.js';
 import { mergePersistedState } from '../../src/store/persistMerge.js';
@@ -60,6 +62,13 @@ describe('THE ONE BLOCK IN "Preferences"', () => {
     await act(async () => { fireEvent.click(radios[1]); });
     expect(useStore.getState().displayPrefs.bookmarksSide).toBe('right');
     expect(radios[1].checked).toBe(true);
+  });
+  test('on a phone the whole part is not drawn: the choice would change nothing there (NEW WORDS 13, row 946)', async () => {
+    phoneNow = true;
+    let c;
+    await act(async () => { c = render(<AccountBookmarksSideSection />).container; });
+    expect(c.innerHTML).toBe('');
+    phoneNow = false;
   });
   test('mounted under the mail preferences; the withheld product defaults block is still not mounted', () => {
     const page = read('src/components/AccountPage.jsx');
