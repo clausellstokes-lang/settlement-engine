@@ -413,7 +413,7 @@ const TIER_LABELS_REDESIGN = Object.freeze({
   wanderer:     'Wanderer',
   premium:      'Cartographer',
   cartographer: 'Cartographer',
-  founder:      'Founder Lifetime',
+  founder:      'Founder',
 });
 
 /**

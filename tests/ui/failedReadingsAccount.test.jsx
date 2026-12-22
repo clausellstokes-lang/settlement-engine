@@ -4,7 +4,7 @@
  * that failed is never shown as one (rows 949, 950). The readings of the other sections are held beside their own cases.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 
 const signOut = vi.hoisted(() => vi.fn());
 vi.mock('../../src/lib/auth.js', async (importOriginal) => {
@@ -13,6 +13,7 @@ vi.mock('../../src/lib/auth.js', async (importOriginal) => {
 });
 
 import { useStore } from '../../src/store/index.js';
+import { saves as savesService } from '../../src/lib/saves.js';
 import AccountNav from '../../src/components/account/AccountNav.jsx';
 import AccountSubscriptionSection from '../../src/components/account/AccountSubscriptionSection.jsx';
 import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
@@ -43,6 +44,7 @@ describe('signing out (row 949)', () => {
 
 describe('the plan that did not load (row 950)', () => {
   test('Subscription names no plan, no limit, and sells nothing', () => {
+    useStore.setState({ savedSettlementsLoaded: true });
     render(<AccountSubscriptionSection auth={{ ...PERSON, tier: 'free', planUnread: true }} isElevated={false} creditBalance={5} activeSaves={12} inactiveSaves={0} maxSaves={3} />);
     expect(screen.getByRole('alert').textContent).toBe(PLAN);
     expect(document.body.textContent).toContain('12');
@@ -53,5 +55,30 @@ describe('the plan that did not load (row 950)', () => {
     render(<SaveQuotaMeter tier="free" used={12} max={3} planUnread />);
     expect(screen.getByTestId('quota-label').textContent).toBe(PLAN);
     expect(screen.queryByTestId('quota-bar')).toBeNull(); // anchored: the label above
+  });
+});
+
+describe('the count of saved settlements, on a page opened first (row 926)', () => {
+  const show = () => render(<AccountSubscriptionSection auth={PERSON} isElevated={false} creditBalance={5} activeSaves={0} inactiveSaves={0} maxSaves={3} />);
+  const count = () => [...document.querySelectorAll('.acct-list__row')].at(-1)?.textContent;
+  const unread = () => useStore.setState({ savedSettlements: [], savedSettlementsLoaded: false, savedSettlementsOwnerId: 'u1' });
+
+  test('until it is read the row says that it is loading; a reading that fails says so, and prints no nought', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    let fail = (/** @type {Error} */ _e) => {};
+    vi.spyOn(savesService, 'list').mockReturnValue(new Promise((_r, reject) => { fail = reject; }));
+    unread();
+    show();
+    expect(count()).toBe('Saved settlementsLoading…');
+    fail(new Error('down'));
+    expect((await screen.findByRole('alert')).textContent).toBe('Your saved settlements did not load. Reload the page.');
+    expect(count()).not.toMatch(/0/); // anchored: the row's own line above
+  });
+
+  test('once it is read the count stands', async () => {
+    vi.spyOn(savesService, 'list').mockResolvedValue([]);
+    unread();
+    show();
+    await waitFor(() => expect(count()).toBe('Saved settlements0 / 3'));
   });
 });

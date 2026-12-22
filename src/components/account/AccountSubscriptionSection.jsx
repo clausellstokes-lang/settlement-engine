@@ -4,8 +4,9 @@
  * page.
  *
  * Extracted verbatim from AccountPage.jsx during decomposition. Purely
- * presentational: all state, handlers, and store access stay in AccountPage
- * and arrive via props.
+ * presentational: all state and handlers stay in AccountPage and arrive via
+ * props, but for the two readings the section owes itself: whether a Founder's
+ * subscription still runs, and the settlements it counts.
  */
 import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react';
 import { getTierDisplayName } from '../../config/pricing.js';
@@ -16,6 +17,8 @@ import Section from './AccountSection.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { useStore } from '../../store/index.js';
+import { useEnsureSavedSettlementsLoaded } from '../../hooks/useOwnerScopedSaves.js';
 import { useFounderTileEligible } from '../../hooks/useFounderTileEligible.js';
 // P116 / X-8 — Founder Lifetime tile, audience-gated to worldbuilder
 // behavior. Self-gates inside; renders null for non-worldbuilder users.
@@ -55,24 +58,30 @@ export default function AccountSubscriptionSection({
   // pill, and the way to the credit packs is not drawn.
   // 'Manage subscription' is not gated: billing stays reachable.
   const purchasesAreOpen = purchasesOpen();
-  // RULED-8 SB4: "Your first narration is free." prints only while the account's free narration is unused, read
-  // from the profile's own claim column; no read, or a failed one, leaves the clause out.
+  // A FOUNDER PAYS NOTHING, so no subscription is offered to manage unless one is still running (row 915): the profile names
+  // the one that is, and the server clears it when it ends. A reading that failed keeps the press: it is the one road to
+  // cancelling.
   const userId = auth?.user?.id || null;
-  const [freeNarrationUnused, setFreeNarrationUnused] = useState(false);
+  const isFounder = Boolean(auth?.isFounder);
+  const [subscriptionRuns, setSubscriptionRuns] = useState(false);
   useEffect(() => {
-    if (!isConfigured || !userId) return undefined;
+    if (!isConfigured || !userId || !isFounder) return undefined;
     let alive = true;
     (async () => {
       try {
         const { data, error } = await supabase
-          .from('profiles').select('free_narrative_claimed_at').eq('id', userId).maybeSingle();
-        if (alive) setFreeNarrationUnused(!error && Boolean(data) && data.free_narrative_claimed_at === null);
+          .from('profiles').select('stripe_subscription_id').eq('id', userId).maybeSingle();
+        if (alive) setSubscriptionRuns(Boolean(error) || !data || Boolean(data.stripe_subscription_id));
       } catch {
-        if (alive) setFreeNarrationUnused(false);
+        if (alive) setSubscriptionRuns(true);
       }
     })();
     return () => { alive = false; };
-  }, [userId]);
+  }, [userId, isFounder]);
+  // The settlements are asked for here too (row 926): a person who came straight to this section read that all their work was
+  // gone. Until they are read no count is printed.
+  const savesFailed = useEnsureSavedSettlementsLoaded(userId);
+  const savesRead = useStore((s) => s.savedSettlementsLoaded) || !userId;
   return (
     <Section title={t('account.subscriptionHeading')} tone="feature">
       {/* THE THREE TILES AS ONE LIST ON THE PAPER (ACCOUNT SHEET 1): a row each for the plan, the credits and the
@@ -91,14 +100,13 @@ export default function AccountSubscriptionSection({
               color: isElevated ? '#7c3aed' : auth.tier === 'premium' ? '#2a7a2a' : swatch['#6B5340'], // FIXES 7, i-4: the plan's name in the house ink (it was the gold, 2.2 to 1)
               textTransform: 'uppercase',
             }}>
-              {isElevated ? t('account.fullAccess') : getTierDisplayName(auth.tier)}
+              {isElevated ? t('account.fullAccess') : getTierDisplayName(isFounder ? 'founder' : auth.tier)}
             </div>
             )}
           </div>
         </div>
 
-        {/* The credits' row: the free-narration note when the balance is 0 and the free narration is unused.
-            PLAIN REST 1 (the owner's point 15): the promise of the free first narration stays, and prints only with it. */}
+        {/* The credits' row. The free first narration is promised in the Terms alone (row 962). */}
         <div className="acct-list__row">
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardCredits')}</div>
@@ -106,11 +114,6 @@ export default function AccountSubscriptionSection({
               {isElevated ? '\u221E' : creditBalance}
             </div>
           </div>
-          {!isElevated && creditBalance === 0 && freeNarrationUnused && (
-            <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
-              <span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>
-            </div>
-          )}
           {/* Packs are sold on the Pricing page and nowhere else: one press leads there, once purchases open (row 968). */}
           {!isElevated && purchasesAreOpen && (
             <div className="acct-list__note">
@@ -124,15 +127,18 @@ export default function AccountSubscriptionSection({
           <div className="acct-list__head">
             <div className="acct-list__label">{t('account.cardSaves')}</div>
             <div className="acct-list__value" style={{ color: swatch['#2A7A2A'] }}>
-              {activeSaves}{planUnread ? null : ` / ${maxSaves === Infinity ? '\u221E' : maxSaves}`}
+              {!savesRead ? (savesFailed ? null : 'Loading…') : <>{activeSaves}{planUnread ? null : ` / ${maxSaves === Infinity ? '\u221E' : maxSaves}`}</>}
             </div>
           </div>
-          {inactiveSaves > 0 && (
+          {savesFailed && !savesRead && (
+            <div role="alert" className="acct-list__note" style={{ color: swatch.danger }}>Your saved settlements did not load. Reload the page.</div>
+          )}
+          {savesRead && inactiveSaves > 0 && (
             <div className="acct-list__note" style={{ color: MUTED }}>
-              {inactiveSaves} inactive retained
+              {inactiveSaves} frozen
             </div>
           )}
-          {!isElevated && !planUnread && maxSaves !== Infinity && activeSaves >= maxSaves - 1 && (
+          {savesRead && !isElevated && !planUnread && maxSaves !== Infinity && activeSaves >= maxSaves - 1 && (
             <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
               <b style={{ color: AMBER }}>
                 {activeSaves >= maxSaves ? 'Library full.' : 'Room for one more.'}
@@ -163,7 +169,7 @@ export default function AccountSubscriptionSection({
         </div>
       )}
 
-      {auth.tier === 'premium' && !isElevated && (
+      {auth.tier === 'premium' && !isElevated && (!isFounder || subscriptionRuns) && (
         <div style={{ marginTop: SP.lg }}>
           <Button
             variant="secondary"
