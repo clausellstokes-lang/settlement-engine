@@ -7,18 +7,9 @@
  * src/lib/emailLifecycle.js → supabase.functions.invoke('send-email').
  *
  * Authorization:
- *   - For every template EXCEPT cap_warning, the recipient is read
- *     from auth.uid() — only authenticated users can email themselves.
- *     This prevents a malicious client from spamming arbitrary
- *     addresses via the welcome/save/etc. paths.
- *   - cap_warning accepts an explicit `recipient` payload because
- *     anonymous users (who hit the cap) have no auth.uid(). To keep
- *     this from becoming a spam relay it is gated by a real per-IP
- *     AND per-recipient rate limit (consume_email_rate_limit, migration
- *     034) checked via the service-role client before dispatch, on top
- *     of the per-request botGuard. Its caller-supplied placeholders are
- *     schema-validated (digit-only counters) so the rendered mail can
- *     never carry attacker-controlled text.
+ *   - The recipient is read from auth.uid() — only authenticated users can
+ *     email themselves. The open list (ANON_OK_TEMPLATES) is empty: no
+ *     template is sent without a session or the sweep's secret.
  *   - retention_warning is sent for ONE caller alone: the nightly sweep
  *     (retention-warning-cron), which proves its own secret in the
  *     x-cron-secret header. See SWEEP_TEMPLATE below. The signed-in path
@@ -182,25 +173,15 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
   },
 };
 
-// Templates that don't require an authenticated caller. These accept
-// `recipient` in the request body.
-//
-// SECURITY NOTE: cap_warning is an unauthenticated mailer to a caller-supplied
-// recipient, so it is defended in depth:
-//   1. botGuard rejects obvious bots (does NOT throttle — that's why it alone
-//      was insufficient).
-//   2. consume_email_rate_limit (migration 034) enforces a real fixed-window
-//      per-IP AND per-recipient limit via the service-role client BEFORE any
-//      send. A caller over either limit gets 429 and no email leaves.
-//   3. ANON_PLACEHOLDER_RULES below rejects any payload value that is not the
-//      exact shape the template calls for (cap_warning: two small counters).
-//      An anonymous caller therefore cannot place ANY free text — no URLs, no
-//      phishing copy — into an email sent from our Resend identity.
-// The blast radius is also bounded by design: a single fixed-content "you hit
-// your cap" template with no caller-supplied body. Do NOT add free-text
-// templates here, and do NOT add a template to this set without a rate-limit
-// path AND a placeholder rule set of its own.
-const ANON_OK_TEMPLATES = new Set(["cap_warning"]);
+// The open list: templates sent without an authenticated caller, to a `recipient`
+// in the request body. It is EMPTY: the app has no sender for one. A template
+// joins it only with all three of these, which the open path below still holds:
+//   1. botGuard;
+//   2. consume_email_rate_limit (migration 034), per IP and per recipient,
+//      consumed BEFORE any send, failing closed;
+//   3. a rule set of its own in ANON_PLACEHOLDER_RULES, so that no free text of
+//      the caller's reaches a letter.
+const ANON_OK_TEMPLATES = new Set<string>([]);
 
 // THE SIGNED-IN PATH SENDS ONLY WHAT THE APP SENDS. Today the app sends one
 // template on it, the welcome (src/store/authSlice.js, on a first sign-in). Any
@@ -446,7 +427,7 @@ export async function handleSendEmail(
     }
 
     // Recipient resolution. Authenticated paths read the user's email
-    // from auth; anonymous paths (cap_warning) accept an explicit
+    // from auth; a template on the open list accepts an explicit
     // recipient string from the payload.
     let to: string | null = null;
     let displayName: string | null = null;
@@ -512,8 +493,7 @@ export async function handleSendEmail(
         );
       }
       // Real rate limit (per-IP AND per-recipient) before this unauthenticated
-      // path can dispatch. botGuard above only blocks obvious bots; this is the
-      // throttle that keeps cap_warning from becoming a spam relay. Consumed
+      // path can dispatch. botGuard above only blocks obvious bots. Consumed
       // here (not after a successful send) so a caller can't probe for free.
       const limit = await consumeRateLimit(ip, recipient);
       if (!limit.ok) {
