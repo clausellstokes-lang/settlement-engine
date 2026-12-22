@@ -22,6 +22,7 @@
 --   9. a comment has one date (237's bodies).
 --   10. a visit moves the count and no date.
 --   11. three reads no page calls answer no client.
+--   14. a hide names a comment that is there (169's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1298,3 +1299,37 @@ create trigger set_updated_at_saved_maps
 revoke execute on function public.list_curated_dossiers() from public, anon, authenticated;
 revoke execute on function public.list_founder_seats_public() from public, anon, authenticated;
 revoke execute on function public.get_private_link_target(text) from public, anon, authenticated;
+
+-- -- 14. a hide names a comment that is there (169's body) -----------------------------------------------------------
+create or replace function public.set_gallery_comment_hidden(
+  target_comment_id uuid,
+  hide boolean,
+  hidden_reason_text text default null,
+  moderator_id uuid default null
+)
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if hide then
+    update public.gallery_comments
+      set hidden_at = now(),
+          hidden_by = moderator_id,
+          hidden_reason = left(trim(coalesce(hidden_reason_text, '')), 200),
+          updated_at = now()
+      where id = target_comment_id;
+  else
+    update public.gallery_comments
+      set hidden_at = null,
+          hidden_by = null,
+          hidden_reason = null,
+          updated_at = now()
+      where id = target_comment_id;
+  end if;
+  if not found then
+    raise exception 'comment not found'; -- 253
+  end if;
+end;
+$$;

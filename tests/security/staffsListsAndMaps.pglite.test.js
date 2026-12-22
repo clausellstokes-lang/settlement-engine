@@ -362,3 +362,9 @@ describe('11. three reads no page calls answer no client', () => {
     }
   });
 });
+
+describe('14. a hide names a comment that is there', () => {
+  it('hiding, or showing, one that is not there says so', async () => {
+    for (const hide of [true, false]) await expect(server("select public.set_gallery_comment_hidden($1, $2, 'why', $3)", [next(), hide, ADMIN])).rejects.toThrow(/comment not found/);
+  });
+});
