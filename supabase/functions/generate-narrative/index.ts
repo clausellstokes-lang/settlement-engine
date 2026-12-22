@@ -591,6 +591,16 @@ function combineSignals(timeoutSignal: AbortSignal, external?: AbortSignal | nul
   return timeoutSignal;
 }
 
+/** Wait `ms`, or reject as soon as `signal` stops the run. */
+function waitUnlessStopped(ms: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(signal.reason);
+    const stop = () => { clearTimeout(id); reject(signal!.reason); };
+    const id = setTimeout(() => { signal?.removeEventListener('abort', stop); resolve(); }, ms);
+    signal?.addEventListener('abort', stop, { once: true });
+  });
+}
+
 async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, reqSignal?: AbortSignal | null): Promise<Response> {
   const deadline = Date.now() + TOTAL_BUDGET_MS;
   // Each attempt gets its OWN controller+timer (a retry must not inherit a spent
@@ -622,7 +632,7 @@ async function fetchAiWithRetry(url: string, init: RequestInit, maxRetries = 4, 
     try { await res.text(); } catch { /* drain the body so the socket frees */ }
     // Don't start a retry we can't finish within the overall budget.
     if (Date.now() + backoffMs >= deadline) break;
-    await new Promise(resolve => setTimeout(resolve, backoffMs));
+    await waitUnlessStopped(backoffMs, reqSignal);
     res = await fetchOnce();
   }
   return res;
@@ -900,6 +910,9 @@ async function callModel(
     });
   };
 
+  // A run that has stopped asks nobody, and counts no call that did not go out.
+  reqSignal?.throwIfAborted();
+
   // ── Primary: the SELECTED preference (peer, not a default) ──
   const startedPrimary = Date.now();
   try {
@@ -910,8 +923,9 @@ async function callModel(
     record(modelPreference, startedPrimary, null, false, false);
 
     // ── Safety-net peer fallback: ONLY on a provider-down class error ──
+    // Never once the run has stopped: the peer serves a reader who is there.
     const peer = PEER_FALLBACK_PREFERENCE[modelPreference];
-    if (!peer || !isProviderDownError(primaryErr)) throw primaryErr;
+    if (!peer || reqSignal?.aborted || !isProviderDownError(primaryErr)) throw primaryErr;
 
     const startedPeer = Date.now();
     try {
@@ -1500,11 +1514,15 @@ export async function handleGenerateNarrative(
 
     // Streaming NDJSON response
     const encoder = new TextEncoder();
-    // The reader has gone: the request's own signal, or the body cancelled.
+    // The reader has gone: the request's own signal, or the body cancelled. Either one stops the run.
     let bodyCancelled = false;
     const readerGone = () => bodyCancelled || clientAbortSignal?.aborted === true;
+    const runStop = new AbortController();
     const stream = new ReadableStream({
-      cancel() { bodyCancelled = true; },
+      cancel() {
+        bodyCancelled = true;
+        runStop.abort();
+      },
       async start(controller) {
         // How many CONTENT lines (a field's value, or the final result) the stream accepted. Counted
         // only after the write succeeds: a refund needs nothing delivered.
@@ -1606,7 +1624,6 @@ export async function handleGenerateNarrative(
         let resultSent = false;
 
         // The run stops for the reader's going or for its own deadline, whichever comes first.
-        const runStop = new AbortController();
         const stopForReader = () => runStop.abort();
         if (clientAbortSignal?.aborted) runStop.abort();
         else clientAbortSignal?.addEventListener('abort', stopForReader, { once: true });
