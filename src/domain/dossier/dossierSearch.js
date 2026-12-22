@@ -330,7 +330,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     const faction = asRecord(factionList[i]) || {};
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
-      names: [entry.currentName, ...asList(entry.printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
+      names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
       text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       prominence: asNumber(faction.power),
       raw: faction, meta: {},
