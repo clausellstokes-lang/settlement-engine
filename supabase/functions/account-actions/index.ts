@@ -296,10 +296,10 @@ export async function handleAccountActions(
         const ticket = (data ?? {}) as Record<string, unknown>;
         const notified = await sendEmail(
           callingUser.email ?? null,
-          `Support request ${ticket.ticket_number ?? ""} received`,
+          `Support ticket ${ticket.ticket_number ?? ""} received`,
           `Your ticket ${ticket.ticket_number ?? ""} is open.\n\n` +
           `Subject: ${subject.trim()}\n\n` +
-          `Replies come by email and in Account > Support.`,
+          `Replies come by email, and in Account, under Support.`,
         );
         return json({ success: true, ticket: data, notified });
       }

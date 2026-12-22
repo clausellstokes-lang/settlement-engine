@@ -10,7 +10,7 @@ Deno.test("service operator mail is plain text and has no marketing headers", ()
   });
   assertEquals(rendered.subject, "Account notice");
   assertEquals(rendered.text.includes("<img src=x onerror=alert(1)>"), true);
-  assertEquals(rendered.text.includes("Account > Messages"), true);
+  assertEquals(rendered.text.includes("Account, under Messages"), true);
   assertEquals(rendered.headers, undefined);
 });
 Deno.test("announcement mail carries visible and RFC 8058 unsubscribe routes", () => {

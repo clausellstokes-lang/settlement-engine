@@ -1781,7 +1781,7 @@ export async function handleAdminActions(
         // Resolve the ticket owner to notify them of the lifecycle change.
         let notified = false;
         const NOTIFY_STATES: Record<string, string> = {
-          assigned: "An agent is now looking at your ticket.",
+          assigned: "Support is now looking at your ticket.",
           waiting_on_user: "Support needs more information from you.",
           resolved: "Your ticket is resolved.",
           closed: "Your ticket has been closed.",
@@ -1796,7 +1796,7 @@ export async function handleAdminActions(
               ownerId,
               `Update on your support ticket ${ticketRow?.ticket_number ?? ""}`,
               `${NOTIFY_STATES[status]}${auditReason ? `\n\nNote: ${auditReason}` : ""}\n\n` +
-              `View and reply in Account > Support.`,
+              `Read and reply in Account, under Support.`,
             );
           }
         }
@@ -1827,7 +1827,7 @@ export async function handleAdminActions(
             notified = await notifyTargetEmail(
               ownerId,
               `New reply on your support ticket ${ticketRow?.ticket_number ?? ""}`,
-              `Support replied to your ticket.\n\nView and reply in Account > Support.`,
+              `Support replied to your ticket.\n\nRead and reply in Account, under Support.`,
             );
           }
         }

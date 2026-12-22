@@ -37,20 +37,16 @@ export function renderOperatorMessageEmail(
   const accountUrl = cleanRequired(input.accountUrl, "account URL");
 
   if (input.messageClass === "service") {
+    const feedbackUrl = `${new URL(accountUrl).origin}/feedback`;
     return {
       subject,
       text: [
-        "SettlementForge",
-        "Service message",
-        "",
-        subject,
-        "",
         body,
         "",
-        "This notice is also available in Account > Messages:",
+        "This notice is also in Account, under Messages:",
         accountUrl,
         "",
-        "For help, open Feedback & support.",
+        `Support: ${feedbackUrl}`,
         "",
         "SettlementForge",
       ].join("\n"),
@@ -64,14 +60,9 @@ export function renderOperatorMessageEmail(
   return {
     subject,
     text: [
-      "SettlementForge",
-      "Announcement",
-      "",
-      subject,
-      "",
       body,
       "",
-      "This announcement is also available in Account > Messages:",
+      "This announcement is also in Account, under Messages:",
       accountUrl,
       "",
       "Manage email preferences from your account, or unsubscribe from product updates:",
