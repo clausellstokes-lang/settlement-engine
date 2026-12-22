@@ -121,6 +121,11 @@ describe('Tier 8.5 — Voice contract (anti-AI positioning lives in emails too)'
     expect(text).toContain('A free account keeps three saved settlements. Cartographer keeps any number.');
   });
 
+  it('the retention warning writes its date out', () => {
+    const { text } = renderTemplate('retention_warning', { displayName: 'x', retentionUntil: '2027-01-04' });
+    expect(text).toContain('deleted after 4 January 2027.');
+  });
+
   it('credit_low email reminds the user that settlements are credit-free', () => {
     const text = TEMPLATES.credit_low.text;
     // Should reinforce that credits pay for narration alone, not let the user

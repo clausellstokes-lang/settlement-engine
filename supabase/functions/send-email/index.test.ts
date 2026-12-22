@@ -365,6 +365,13 @@ scopedEnv.test('the date is held to its shape: free text, a false day or any oth
   assertEquals(sent.length, 0);
 });
 
+scopedEnv.test('the date is printed written out', async () => {
+  const { deps, sent } = makeDeps();
+  const res = await handleSendEmail(sweepPost(warningBody({ retentionUntil: '2027-01-04' })), deps);
+  assertEquals(res.status, 200);
+  assertStringIncludes(sent[0].text, 'deleted after 4 January 2027.');
+});
+
 scopedEnv.test('keys beyond the date are dropped: the greeting is never the caller\'s', async () => {
   const { deps, sent } = makeDeps();
   const res = await handleSendEmail(

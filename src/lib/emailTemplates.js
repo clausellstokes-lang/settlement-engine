@@ -34,6 +34,14 @@ function interpolate(str, vars) {
   );
 }
 
+/** A stored date (YYYY-MM-DD) as a mail prints it: 4 January 2027. Any other value stands. */
+function writtenDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return new Date(`${value}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
+}
+
 // ── Template inventory ─────────────────────────────────────────────────────
 export const TEMPLATES = Object.freeze({
   welcome: {
@@ -191,10 +199,13 @@ export function renderTemplate(key, payload = {}) {
   if (!tmpl) {
     throw new Error(`Unknown email template: ${key}`);
   }
+  const vars = payload?.retentionUntil === undefined
+    ? payload
+    : { ...payload, retentionUntil: writtenDate(payload.retentionUntil) };
   return {
-    subject: interpolate(tmpl.subject, payload),
-    text:    interpolate(tmpl.text,    payload),
-    html:    tmpl.html ? interpolate(tmpl.html, payload) : null,
+    subject: interpolate(tmpl.subject, vars),
+    text:    interpolate(tmpl.text,    vars),
+    html:    tmpl.html ? interpolate(tmpl.html, vars) : null,
   };
 }
 

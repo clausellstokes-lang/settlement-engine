@@ -239,6 +239,15 @@ function interpolate(str: string, vars: Record<string, unknown>): string {
   );
 }
 
+/** A stored date (YYYY-MM-DD) as a mail prints it: 4 January 2027. Any other value stands.
+ *  Kept in sync with src/lib/emailTemplates.js. */
+function writtenDate(value: unknown): unknown {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return new Date(`${value}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+  });
+}
+
 // A cap-usage counter: a small non-negative integer, as a number or a digit
 // string (the client sends `String(capUsed ?? 3)`). Returns the canonical
 // digit string, or null when the value is anything else.
@@ -599,7 +608,8 @@ export async function handleSendEmail(
       : ANON_OK_TEMPLATES.has(template)
       ? anonPayload!
       : {};
-    const fullPayload = { displayName: displayName || "there", ...safePayload };
+    const fullPayload: Record<string, unknown> = { displayName: displayName || "there", ...safePayload };
+    if (fullPayload.retentionUntil !== undefined) fullPayload.retentionUntil = writtenDate(fullPayload.retentionUntil);
     const tmpl = TEMPLATES[template];
     const subject = interpolate(tmpl.subject, fullPayload);
     const text = interpolate(tmpl.text, fullPayload);
