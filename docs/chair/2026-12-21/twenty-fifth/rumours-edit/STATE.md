@@ -18,17 +18,17 @@
   it); "Heard at" stood above its field where "Named" stands beside (now both beside); the pool's found lines stood centred
   and bold, and its search drew the browser's own cross (now drawn as the person's page draws options and the adding page
   its search). One case ADDED to tests/ui/townRumoursPage.test.jsx (a pool line found, pressed, added), 7 of 7 green.
-- READER 4's THREE CURES, the cases and the nits, with the chair's order on "Named" (HELD for READER 4 where said):
-  - F1 and F2: d9253651e0 (HELD). rumourTakeBack.js reads the row first; what the row or the store's copy still lifts and the
+- READER 4's THREE CURES, the cases and the nits, with the chair's order on "Named" (each read by READER 4, and stands):
+  - F1 and F2: d9253651e0. rumourTakeBack.js reads the row first; what the row or the store's copy still lifts and the
     record no longer holds is taken back, the row's own hides and eyes kept; a row not read is a refusal. What is owed is kept
     past the page's closing and tried again at its next Save, alone; the page says it in the chair's words. 12 cases, 11 red
     before it. The record's own save refused now also leaves Save live (it was disabled under "Try again").
-  - F2's LAST ROAD (READER 4 on 69fb849154; HELD): "rumours-edit F2, the two debts side by side", the commit after 11c125edda.
+  - F2's LAST ROAD (READER 4 on 69fb849154): 4324b2cad6.
     A take-back owed and a press owed are kept side by side; the press owed is cleared by a press that landed, or where the
     town is no longer shared. 2 cases, both red before it (the two removals; the same with a refusal between them).
-  - F3 and "Named" beside the maker's own words: 6651f55d79 (HELD). The people named there change no word; they are the "NPCs:"
+  - F3 and "Named" beside the maker's own words: 6651f55d79. The people named there change no word; they are the "NPCs:"
     line of the DM's truth; a place may be left empty, and with none the line goes; they are what is checked. Cases red before.
-  - THE CASES: f6af0acec0 (HELD), tests/security/rumourEditsServed.pglite.test.jsx, 8 of 8; the quill for a reader stands in
+  - THE CASES: f6af0acec0, tests/security/rumourEditsServed.pglite.test.jsx, 8 of 8; the quill for a reader stands in
     tests/ui/townRumoursPage.test.jsx (d9253651e0), the fact of an added rumour in tests/domain/rumors/rumourEdits.test.js.
     PLANTS, each red and taken out: the name check off; the house check off; the people check off; F3 undone (added, edited);
     a showing left behind told; the quill on every face.
@@ -57,7 +57,7 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   Rumours tab; copy/townPages.js: the drafted words below. tests/ui/townRumoursPage.test.jsx NEW, green 6; red 2 with the
   quill taken out of the tab (a plant), put back. RumorsTab.jsx in ONE SMALL COMMIT of its own: the quill at the tab's head
   on the maker's face, and Q3 (the truth leaves out an empty kind and an empty card line).
-- (3) THE SHARE (HELD for READER 2, a commit of its own): rumorWords.js :: rumorLiftable judges an added rumour (told, each
+- (3) THE SHARE (read, and stands; a commit of its own): rumorWords.js :: rumorLiftable judges an added rumour (told, each
   person chosen one the lift's name check admits) and an edited one (the same of its chosen people); rumourNamesOf (NEW)
   reads what a rumour names after the maker's choices; publicProseCompose.js :: liftedRumorRowsOf stamps from the told
   words (the maker's where edited, an added rumour at its own address) where all it names stands on the share's page.
@@ -65,7 +65,7 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   publicProseCompose.js at 9f5d90893f) the opened case is red (the added rumour not liftable); each road's check is shown
   able to fail by an in-file plant (the store on a top-level key: gallery with the Reveal on, the client's full mode, the
   DM export; a truth copied into the stamp: gallery at rest, map member, link, import, client public, player export).
-  Committed as a594282398 (HELD for READER 2).
+  Committed as a594282398.
 
 ## RED ON THE BASE, BEFORE ANY CHANGE (4634dfc17b; the 82 files naming rumorWords, townRumors.js, kindTable or door.js)
 - (2)'s 55 files (naming RumorsTab, AddMark, TownAddingPage, copy/townPages): red, each traced to the base: proseNumerics 3,
@@ -232,6 +232,8 @@ and O2 pushed: CUT at 4634dfc17b (the chair's sha; O1 to O3 in).
   00:16 UTC on 2026-12-22): a limit truly named, no build; the Sharing page says there that the shared page is behind.
 
 ## RESUME PLAN
-1. THE ORDER'S LIST IS BUILT, (0) to (4), with F1 to F3, the cases, "Named" and the nits.
-2. READ and standing (READER 4): F1, F3, the served cases, the PDF. HELD for READER 4: F2's last road alone. A fault found there
-   is the only work left: red first, then the cure.
+1. CLOSED (the chair, 00:32 UTC on 2026-12-22). The order's list is built, (0) to (4), with F1 to F3, the cases, "Named" and the
+   nits. READ BY READER 4 AND STANDING, every unit: a594282398, d9253651e0, 6651f55d79, f6af0acec0, ed31ded263, 4324b2cad6.
+   Nothing is held and nothing is owed.
+2. FOR THE JOIN: the one limit above stays named; the lines under FOR STRIKING are the owner's; the 17 reds of the named run are
+   the base's.
