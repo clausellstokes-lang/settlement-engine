@@ -141,10 +141,11 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 describe('F12 — one click raises exactly one notice', () => {
-  test('forking the city card says it ONCE, on the strip that was clicked', async () => {
+  test('a refused fork says it ONCE, on the strip that was clicked', async () => {
     useStore.setState((s) => { s.generateSettlement = refusesWith(REFUSAL_REASONS.TIER, CITY_VARS); });
     await renderCreateLandingPair();
-    fireEvent.click(await screen.findByRole('button', { name: /^Forge your own Black Crag/i })); // the CITY card, by name (the owner's 2026-10-30 reorder moved it to the third slot)
+    // Row 280 of the second pass: a visitor's Black Crag button asks for the sign-in, so the mocked refusal is raised from Mossgate's.
+    fireEvent.click(await screen.findByRole('button', { name: /^Forge your own Mossgate/i }));
 
     const alerts = await screen.findAllByRole('alert');
     expect(alerts, 'one refusal was announced by more than one surface').toHaveLength(1);
@@ -180,7 +181,8 @@ describe('F12 — one click raises exactly one notice', () => {
       });
     });
     await renderCreateLandingPair();
-    fireEvent.click(await screen.findByRole('button', { name: /^Forge your own Black Crag/i })); // the CITY card, by name (the owner's 2026-10-30 reorder moved it to the third slot)
+    // Row 280 of the second pass: a visitor's Black Crag button asks for the sign-in, so the mocked refusal is raised from Mossgate's.
+    fireEvent.click(await screen.findByRole('button', { name: /^Forge your own Mossgate/i }));
 
     expect(
       (await screen.findAllByRole('alert')).length,
