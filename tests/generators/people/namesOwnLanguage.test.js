@@ -208,7 +208,7 @@ describe('the Norse-inspired block (ROWS-1 (iii) and (vi); ROWS-1b)', () => {
       expect(tail, r.name).toMatch(/^(inn [a-záéíóúýö]+|in [a-záéíóúýö]+|skeggi|skáld)$/);
       seen.add(tail.split(' ')[0]);
     }
-    expect([...seen].sort()).toEqual(['in', 'inn', 'skáld', 'skeggi']);
+    expect([...seen].sort()).toEqual(['in', 'inn', 'skeggi', 'skáld']);
     for (const [i, r] of many(4000, (j) => ({ gender: j % 2 ? 'female' : 'male', title: 'the abbot' })).entries()) {
       if (/ in [a-z]+$/.test(r.name)) expect(i % 2, `${r.name}: "in" on a woman alone`).toBe(1);
       if (/ (inn [a-záéíóúýö]+|skeggi)$/.test(r.name)) expect(i % 2, `${r.name}: "inn" on a man alone`).toBe(0);
