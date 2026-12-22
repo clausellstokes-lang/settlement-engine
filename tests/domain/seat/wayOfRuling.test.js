@@ -2,8 +2,8 @@
  * tests/domain/seat/wayOfRuling.test.js: the one roll (GOVERNMENT TWO 5), its draw and the roll of a new holder (R-14).
  */
 import { describe, expect, test } from 'vitest';
-import { WAYS, WAY_ROWS, boxFor, boxHasTwoForms } from '../../../src/data/governmentGrid.js';
-import { rollWayOnce, wayAt } from '../../../src/domain/seat/wayOfRuling.js';
+import { GOVERNMENT_HOUSES, WAYS, WAY_ROWS, boxFor, boxHasTwoForms } from '../../../src/data/governmentGrid.js';
+import { WAY_LEANINGS, leaningsThatHold, makeupOf, rollWayOnce, wayAt, wayBoundBy, wayOdds, wayOfABirth } from '../../../src/domain/seat/wayOfRuling.js';
 
 describe('the draw', () => {
   test('one number gives the way by weight and the place inside it; a closed way is never drawn', () => {
@@ -34,5 +34,74 @@ describe('a new holder rolls its way once', () => {
         expect(rolled?.sex !== null).toBe(boxHasTwoForms(box));
       }
     }
+  });
+});
+
+describe('the leanings', () => {
+  test('the makeup is one of three or none, and nothing where one power stands alone', () => {
+    expect(makeupOf(50, [20, 5])).toBe('far_ahead');
+    expect(makeupOf(50, [21])).toBe(null);
+    expect(makeupOf(40, [30])).toBe('near_equal');
+    expect(makeupOf(22, [21, 20, 19, 18])).toBe('many_small');
+    expect(makeupOf(100, [])).toBeNull();
+  });
+
+  test('each is read where it stands: walls to a town, the citadel above; the tower only for the Mages, and only alone', () => {
+    const keys = (over) => leaningsThatHold({ kind: 'military', tier: 'town', seat: 50, others: [30], stands: {}, ...over }).map((l) => l.key);
+    expect(keys({ stands: { walls: true, garrison: true, citadel: true } })).toEqual(['walls', 'garrison']);
+    expect(keys({ tier: 'city', stands: { walls: true, garrison: true } })).toEqual([]);
+    expect(keys({ tier: 'city', stands: { citadel: true } })).toEqual(['walls']);
+    expect(keys({ stands: { loneTower: true, academy: true } })).toEqual([]);
+    expect(keys({ kind: 'arcane', stands: { loneTower: true } })).toEqual(['lone_tower']);
+    expect(keys({ kind: 'arcane', stands: { loneTower: true, academy: true } })).toEqual(['academy']);
+    const past = [{ key: 'tyranny', years: 26, type: 'tyranny' }, { key: 'magic_disaster', years: 9, type: 'wild_magic' }];
+    expect(leaningsThatHold({ kind: 'military', tier: 'town', seat: 50, others: [30], stands: {}, past })).toEqual([{ key: 'tyranny', years: 26 }]);
+    expect(leaningsThatHold({ kind: 'arcane', tier: 'town', seat: 50, others: [30], stands: {}, past })).toEqual([{ key: 'tyranny', years: 26 }, { key: 'magic_disaster', years: 9 }]);
+  });
+
+  test('the product stays between two fifths and two and a half, an open way keeps two in a hundred, a closed one stays closed', () => {
+    const all = Object.keys(WAY_LEANINGS).map((key) => ({ key }));
+    for (const byTier of Object.values(WAY_ROWS)) for (const row of Object.values(byTier)) for (const held of [[], all, [{ key: 'tyranny' }], [{ key: 'far_ahead' }, { key: 'monsters' }]]) {
+      const odds = wayOdds(row, held);
+      expect(odds.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
+      row.forEach((w, i) => (w === 0 ? expect(odds[i]).toBe(0) : expect(odds[i]).toBeGreaterThanOrEqual(0.0199)));
+    }
+    expect(wayOdds([50, 50, 0, 0, 0], [{ key: 'lone_tower' }, { key: 'far_ahead' }])[0]).toBeCloseTo(125 / (125 + 65), 9);
+    // the past fades
+    const at = (years) => wayOdds([50, 0, 0, 50, 0], [{ key: 'tyranny', years }])[3];
+    expect(at(10)).toBeGreaterThan(at(200));
+    expect(at(200)).toBeGreaterThan(at(300));
+  });
+});
+
+describe('the way of a birth', () => {
+  const from = { kind: 'arcane', tier: 'city', seed: 'birth-1', leanings: [{ key: 'lone_tower' }] };
+  test('one seed, one answer; the odds hold over many seeds', () => {
+    expect(wayOfABirth(from)).toEqual(wayOfABirth(from));
+    const odds = wayOdds(WAY_ROWS.mages.city, from.leanings);
+    const seen = Object.fromEntries(WAYS.map((w) => [w, 0]));
+    for (let i = 0; i < 4000; i += 1) seen[String(wayOfABirth({ ...from, seed: `birth-${i}` })?.way)] += 1;
+    WAYS.forEach((w, i) => expect(Math.abs(seen[w] / 4000 - odds[i])).toBeLessThan(0.03));
+  });
+
+  test('a house the maker forced binds the way whoever holds the seat; a closed box stays closed and the roll goes on; the plain houses bind nothing', () => {
+    for (let i = 0; i < 30; i += 1) {
+      const at = { ...from, seed: i, kind: 'military', leanings: [{ key: 'walls' }] };
+      expect(wayOfABirth({ ...at, forced: ['Merchant oligarchy'] })).toMatchObject({ way: 'council', bound: true });
+      expect(wayOfABirth({ ...at, forced: ['Royal seat'] })?.way).toBe('crown');
+      expect(wayOfABirth({ ...at, forced: ['City administration'] })).toEqual(wayOfABirth(at));
+      expect(wayOfABirth({ ...at, kind: 'criminal', forced: ['Royal seat'] })).toEqual(wayOfABirth({ ...at, kind: 'criminal' }));
+    }
+    expect(wayBoundBy(["Lord's reeve"], WAY_ROWS.folk.thorp)).toBe('steward');
+    const binding = Object.entries(GOVERNMENT_HOUSES).filter(([, h]) => h.binds).map(([n]) => n);
+    expect(binding).toHaveLength(13);
+  });
+
+  test('the ruler\'s sex is dealt only where the box has two forms, and both come', () => {
+    const sexes = new Set();
+    for (let i = 0; i < 40; i += 1) sexes.add(wayOfABirth({ ...from, seed: i, forced: ['Royal seat'] })?.sex);
+    expect([...sexes].sort()).toEqual(['female', 'male']);
+    expect(wayOfABirth({ ...from, forced: ['Merchant oligarchy'] })?.sex).toBeNull();
+    expect(wayOfABirth({ ...from, kind: 'noble', tier: 'thorp' })).toBeNull();
   });
 });

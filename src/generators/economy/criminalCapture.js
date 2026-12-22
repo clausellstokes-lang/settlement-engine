@@ -27,7 +27,7 @@ import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { isCriminalInstitution } from '../../domain/corruption.js';
 import { criminalPowersOf } from '../../domain/people/allegiance.js';
-import { INCOME_SHARE_SETTINGS, chainGrade, incomeLineKind, sizeCount } from './incomeShares.js';
+import { INCOME_SHARE_SETTINGS, chainGrade, criminalHouseWorking, incomeLineKind, sizeCount } from './incomeShares.js';
 import { markIsThePower, weighedRecord } from '../../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
 
 /**
@@ -60,9 +60,11 @@ export function criminalCaptureOf(town, given = {}) {
   const countOf = (inst) => sizeCount(String(inst.name), tier, s) * houseStateFactor(inst, town);
   /** @type {CaptureHouse[]} */
   const houses = [];
+  /** A criminal house's count on the criminal line: how far it works in that trade (SIEGE 1, the take's own rule). @param {any} inst */
+  const crimeCountOf = (inst) => sizeCount(String(inst.name), tier, s) * criminalHouseWorking(inst, town);
   /** A line's points shared among its working houses. @param {string | null} line @param {number} points @param {any[]} made */
   const share = (line, points, made) => {
-    const counts = made.map(countOf);
+    const counts = made.map(line === null ? crimeCountOf : countOf);
     const sum = counts.reduce((a, v) => a + v, 0);
     if (!(sum > 0) || !(points > 0)) return;
     made.forEach((inst, k) => {

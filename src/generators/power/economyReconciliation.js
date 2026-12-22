@@ -34,11 +34,16 @@ import {
 // generation worker's closure and imports nothing from `src/generators/power/**`, so this edge
 // adds no module to any bundle and opens no cycle.
 import { chooseOrPin } from '../pipeline.js';
+import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
+import { decisionOf } from '../../domain/seat/governmentRecord.js';
+import { heldSeatOf, layTheSeat } from './seatDecision.js';
 
 // v2: the neighbour-relationship slot was renamed off its old `tradeRoute`
 // misnomer. The intent is transient, so the version exists only to reject a
 // stale intent object handed across the seam mid-run — nothing is persisted.
-const POWER_INTENT_VERSION = 2;
+// v3: under the grid's law the seat is decided in the last power pass and held on the structure, and the schism's pick rides the
+// crisis's entry.
+const POWER_INTENT_VERSION = 3;
 const POWER_PROJECTION_VERSION = 1;
 const POWER_STREAM = 'power-structure';
 const NEIGHBOUR_SOURCES = new Set([
@@ -51,6 +56,9 @@ const TRANSIENT_PROJECTION_FIELDS = [
   'legitimacyCrisis',
   'crisisNote',
 ];
+
+const ROSTER_CHANGED = 'Power intent replay changed the generated faction identity roster. '
+  + 'Only economy-dependent projections may change during finalization.';
 
 // THE UNPINNED SENTINEL. `chooseOrPin` returns the thunk's value only when the key is ABSENT
 // from the bag, and a held power structure is an object a `null`/`undefined` sentinel could
@@ -100,6 +108,11 @@ function factionIntentKey(faction) {
     normalizedFactionName(faction),
   ].join('::');
 }
+
+/** Under the grid's law a row is its category and its name; which row is marked is the seat's matter, not the row's. */
+const gridRowKey = (faction) => factionIntentKey({ ...faction, isGoverning: false });
+/** @param {any} intent */
+const rowKeyOf = (intent) => (ruledByTheGrid(intent?.config) ? gridRowKey : factionIntentKey);
 
 function isNeighbourFaction(faction) {
   return NEIGHBOUR_SOURCES.has(faction?.source);
@@ -193,7 +206,7 @@ export function projectPowerGenerationIntent(
 function projectPower(
   intent,
   economicState,
-  { defenseLabel = null, militaryGate = null, forces = null, sentenceInstitutions = null } = {}, // PP11 (BAR2-PEOPLE-3): the funding gate rides beside the readiness label; BAR5-POWERS (PW1): the settled defence atoms; BIRTH-1 D3: the settled roster, for the sentence alone
+  { defenseLabel = null, militaryGate = null, forces = null, sentenceInstitutions = null, seat = null, told = null } = {}, // PP11 (BAR2-PEOPLE-3): the funding gate rides beside the readiness label; BAR5-POWERS (PW1): the settled defence atoms; BIRTH-1 D3: the settled roster, for the sentence alone
 ) {
   assertIntent(intent);
   const previousRng = setActiveRng(createPRNG(intent.rngSeed));
@@ -206,7 +219,8 @@ function projectPower(
       intent.institutions,
       {
         ...(defenseLabel ? { defenseLabel } : {}), ...(militaryGate != null ? { militaryGate } : {}), ...(forces ? { forces } : {}), ...(sentenceInstitutions ? { sentenceInstitutions } : {}),
-        ...(Array.isArray(intent.stressEntries) ? { stressEntries: intent.stressEntries } : {}),
+        ...(Array.isArray(intent.stressEntries) ? { stressEntries: withSchismPicked(intent) } : {}),
+        ...(seat ? { seat } : {}), ...(told ? { told } : {}), // the grid's law: the decided seat, replayed; or the contest's telling
       },
     );
     powerStructure.powerProjectionVersion = POWER_PROJECTION_VERSION;
@@ -220,31 +234,52 @@ function projectPower(
   }
 }
 
-function factionKeyCounts(factions) {
+/**
+ * THE SCHISM'S STORY, UNDER THE GRID'S LAW: one number of a stream of its own, stored on the crisis's entry and read by both
+ * writers (`stressFactions.js`, `governingStressVignettes.js`), which under the old laws read it off the length of the
+ * governing name: a name that the last pass may still change. The intent's own stream is not touched.
+ * @param {any} intent @returns {Array<any>}
+ */
+function withSchismPicked(intent) {
+  if (!ruledByTheGrid(intent.config)) return intent.stressEntries;
+  return intent.stressEntries.map((e) => (e.type === 'religious_conversion'
+    ? { ...e, schism: createPRNG(`${intent.rngSeed}::schism`).randInt(0, 2) } : e));
+}
+
+function factionKeyCounts(factions, keyOf = factionIntentKey) {
   const counts = new Map();
   for (const faction of factions) {
-    const key = factionIntentKey(faction);
+    const key = keyOf(faction);
     counts.set(key, (counts.get(key) || 0) + 1);
   }
   return [...counts.entries()]
     .sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
 }
 
-function assertStableGeneratedRoster(currentFactions, projectedFactions) {
-  const current = factionKeyCounts(currentFactions);
-  const projected = factionKeyCounts(projectedFactions);
+/**
+ * @param {Array<any>} currentFactions @param {Array<any>} projectedFactions
+ * @param {{ keyOf?: (f: any) => string, deciding?: boolean }} [law] the grid's law: rows keyed without the mark, and, IN THE
+ *   DECIDING PASS ALONE, one difference accepted: a row that stands by the office only (the Officials, the Elders, a lord with
+ *   no weight of its own) comes or goes with the seat, so it is the marked row of the side that holds it
+ */
+function assertStableGeneratedRoster(currentFactions, projectedFactions, { keyOf = factionIntentKey, deciding = false } = {}) {
+  /** @param {Array<any>} mine @param {Array<any>} other */
+  const kept = (mine, other) => {
+    if (!deciding) return mine;
+    const theirs = new Set(other.map(keyOf));
+    return mine.filter((f) => !(f.isGoverning === true && !theirs.has(keyOf(f))));
+  };
+  const current = factionKeyCounts(kept(currentFactions, projectedFactions), keyOf);
+  const projected = factionKeyCounts(kept(projectedFactions, currentFactions), keyOf);
   if (JSON.stringify(current) !== JSON.stringify(projected)) {
-    throw new Error(
-      'Power intent replay changed the generated faction identity roster. '
-      + 'Only economy-dependent projections may change during finalization.',
-    );
+    throw new Error(ROSTER_CHANGED);
   }
 }
 
-function queueByFactionKey(factions) {
+function queueByFactionKey(factions, keyOf = factionIntentKey) {
   const queues = new Map();
   for (const faction of factions) {
-    const key = factionIntentKey(faction);
+    const key = keyOf(faction);
     const queue = queues.get(key) || [];
     queue.push(faction);
     queues.set(key, queue);
@@ -256,6 +291,10 @@ function queueByFactionKey(factions) {
  * Merge a fresh economy/defense projection into the live power structure.
  * Generated factions come from replay; neighbour factions retain their names,
  * prose, sources, and raw random weights.
+ *
+ * UNDER THE GRID'S LAW a structure that carries its `seat` is replayed with that seat held and laid again as it stands: nothing
+ * is asked. Where it carries none and the caller hands `options.decide` (the last power pass alone), the contest is told over
+ * this economy, `decide` answers once, and the answer is laid.
  *
  * @returns {{ beforeFactions: Array<any>, afterFactions: Array<any> }}
  */
@@ -285,18 +324,31 @@ export function reconcilePowerStructure(
     faction => !isNeighbourFaction(faction),
   );
   const neighbourFactions = powerStructure.factions.filter(isNeighbourFaction);
+  const { decide = null, ...projecting } = options;
+  const keyOf = rowKeyOf(intent);
+  const held = decisionOf(powerStructure);
+  // a seat that stands is held by the row the record names: a mark that moved since the decision is a fault, never an answer
+  if (held && held.power !== powerStructure.governingName) throw new Error(ROSTER_CHANGED);
+  const deciding = !held && decide !== null && keyOf === gridRowKey;
+  let decision = held;
+  if (deciding) {
+    /** @type {any} */ let told = null;
+    projectPowerGenerationIntent(intent, economicState, { ...projecting, told: (/** @type {any} */ t) => { told = t; } });
+    decision = decide(told);
+  }
   const projected = projectPowerGenerationIntent(
     intent,
     economicState,
-    options,
+    decision ? { ...projecting, seat: heldSeatOf(decision) } : projecting,
   );
 
-  assertStableGeneratedRoster(generatedFactions, projected.factions);
-  const currentByKey = queueByFactionKey(generatedFactions);
+  assertStableGeneratedRoster(generatedFactions, projected.factions, { keyOf, deciding });
+  const currentByKey = queueByFactionKey(generatedFactions, keyOf);
+  const transient = keyOf === gridRowKey ? [...TRANSIENT_PROJECTION_FIELDS, 'isGoverning'] : TRANSIENT_PROJECTION_FIELDS;
   const reconciledGenerated = projected.factions.map((projection) => {
-    const current = currentByKey.get(factionIntentKey(projection))?.shift();
+    const current = currentByKey.get(keyOf(projection))?.shift();
     const merged = { ...current, ...projection };
-    for (const field of TRANSIENT_PROJECTION_FIELDS) {
+    for (const field of transient) {
       if (!(field in projection)) delete merged[field];
     }
     return merged;
@@ -335,11 +387,12 @@ export function reconcilePowerStructure(
   // BIRTH-1 D3 (the tenth chair's PRERELEASE-LIST D3, intake 2): the power step wrote the sentence over its own roster, before
   // the coherence repair added houses; where the replay is handed the settled roster (the assembly's, only) it is re-written
   // over it, so it never tells the branch of a roster the place no longer has (governanceLabelRoster.js)
-  if (options.sentenceInstitutions) powerStructure.recentConflict = projected.recentConflict;
+  if (options.sentenceInstitutions || deciding) powerStructure.recentConflict = projected.recentConflict;
   powerStructure.factionRelationships = projected.factionRelationships;
   powerStructure.powerProjectionVersion = projected.powerProjectionVersion;
   powerStructure.economyInputFingerprint =
     projected.economyInputFingerprint;
+  if (decision) layTheSeat(powerStructure, decision);
 
   return {
     beforeFactions,
@@ -363,14 +416,15 @@ export function refreshPowerGenerationTraces(
   );
   if (!traces.length) return;
 
+  const keyOf = rowKeyOf(intent);
   const beforeByKey = queueByFactionKey(
-    (beforeFactions || []).filter(faction => !isNeighbourFaction(faction)),
+    (beforeFactions || []).filter(faction => !isNeighbourFaction(faction)), keyOf,
   );
   const usedTraces = new Set();
   for (const faction of powerStructure.factions.filter(
     item => !isNeighbourFaction(item),
   )) {
-    const previousFaction = beforeByKey.get(factionIntentKey(faction))?.shift();
+    const previousFaction = beforeByKey.get(keyOf(faction))?.shift();
     if (!previousFaction) continue;
     const previousId = deriveFactionProfile(previousFaction, {
       powerStructure,

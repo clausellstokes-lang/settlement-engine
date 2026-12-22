@@ -181,9 +181,10 @@ export function carryBornQuarrels(born, regen) {
   return { conflicts: [...kept, ...drawn], drawn };
 }
 
-export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null) => { // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
+export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null) => { // seat: the grid's law, `powerStructure.seat`: whose seat it is and whether a body rules, which a power's own name does not say
+  // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
   const named = (Array.isArray(powers) ? powers : [])
-    .map((row) => ({ name: nameOf(row), category: row?.category, isGoverning: row?.isGoverning === true }))
+    .map((row) => ({ name: nameOf(row), category: row?.category, isGoverning: row?.isGoverning === true, ...(seat && row?.isGoverning === true ? { council: seat.way === 'council' || seat.way === 'assembly' } : {}) }))
     .filter((row) => row.name !== '');
   if (named.length < 2) return [];
   const rivalPairs = crossFactionRivalPairs(named, relationships, npcs);
@@ -192,7 +193,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
     tradeRoute: config.tradeRouteAccess,
     terrainType: config.terrainType,
   });
-  const instFlags = getInstFlags(config, institutions),
+  const instFlags = seat ? { ...getInstFlags(config, institutions), _govFacName: { noble: 'Noble', religious: 'Clergy' }[seat.kind] ?? '' } : getInstFlags(config, institutions), // where the quarrel is heard: a lord's court, a chapter, a council
     stressFlags = getStressFlags(config, institutions),
     conflicts = [],
     takenCauses = new Set(), // TIES 1 (unit (c)): the causes this town's quarrels hold, by the issue's stable id

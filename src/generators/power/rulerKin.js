@@ -89,19 +89,10 @@ export function settleHouselessPowers(factions, institutions) {
   const governing = view.powerStructure.factions.find((f) => f.isGoverning);
   if (!governing) return { folded: [], dropped: [] };
   const rulerKind = backingArchetypeOf(governing);
-  const faced = faceBearingHouseNames(institutions);
-  const housed = new Set();
-  for (const [house, list] of dealDoubledNiches(view, houseOwnBacksOf(view))) {
-    if (faced.has(house)) for (const back of list) if (back.share > 0) housed.add(back.faction);
-  }
   /** @type {string[]} */ const folded = [];
   /** @type {string[]} */ const dropped = [];
-  for (const f of view.powerStructure.factions) {
-    if (f.isGoverning || housed.has(f.faction)) continue;
-    if (!BASE_ROSTER_NAMES.includes(bornNameOf(f.faction)) && !f.contestsNiche) continue;
-    const kind = backingArchetypeOf(f);
-    if (kind === 'other' || kind === 'criminal') continue;
-    (RULER_KINDS.includes(rulerKind) && kind === rulerKind ? folded : dropped).push(f.faction);
+  for (const { row, kind } of houselessIn(view, institutions)) {
+    if (!row.isGoverning) (RULER_KINDS.includes(rulerKind) && kind === rulerKind ? folded : dropped).push(row.faction);
   }
   const ruler = factions.find((f) => f.isGoverning);
   for (const name of [...folded, ...dropped]) {
@@ -110,4 +101,26 @@ export function settleHouselessPowers(factions, institutions) {
     factions.splice(at, 1);
   }
   return { folded, dropped };
+}
+
+/** The roster's own powers of a house kind that no house stands behind: the test the fold and the birth's contest share.
+ *  @param {{ institutions: Array<any>, powerStructure: { factions: Array<any> } }} view the roster, its categories stamped
+ *  @param {Array<any>} institutions @returns {Array<{ row: any, kind: string }>} */
+function houselessIn(view, institutions) {
+  const faced = faceBearingHouseNames(institutions);
+  const housed = new Set();
+  for (const [house, list] of dealDoubledNiches(view, houseOwnBacksOf(view))) {
+    if (faced.has(house)) for (const back of list) if (back.share > 0) housed.add(back.faction);
+  }
+  return view.powerStructure.factions
+    .filter((f) => !housed.has(f.faction) && (BASE_ROSTER_NAMES.includes(bornNameOf(f.faction)) || f.contestsNiche))
+    .map((row) => ({ row, kind: backingArchetypeOf(row) }))
+    .filter(({ kind }) => kind !== 'other' && kind !== 'criminal');
+}
+
+/** The names of the roster's own powers that no house stands behind (a criminal power needs none).
+ *  @param {Array<any>} factions @param {Array<any>} institutions @returns {Set<string>} */
+export function houselessPowersOf(factions, institutions) {
+  const view = { institutions, powerStructure: { factions: factions.map((f) => ({ ...f, category: f.category || inferFactionCategory(f.faction || '') })) } };
+  return new Set(houselessIn(view, institutions).map(({ row }) => row.faction));
 }

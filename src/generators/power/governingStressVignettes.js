@@ -78,10 +78,10 @@ export const buildWartimeNarrative = (institutionFlags, governingFactionName, in
   return 'Conscription has taken the workers, and every household is short-handed. Crown supply carts take what they need first, and local needs come second. Prices have risen and will rise again. A crown officer came last week and left with a list of what will be taken next month, and those in charge signed it because they saw no other choice.';
 };
 
-export const buildReligiousConversionNarrative = (governingFactionName) => {
+export const buildReligiousConversionNarrative = (governingFactionName, schism = null) => { // schism: the grid's law's stored pick (economyReconciliation.js)
   // The governing label has historically selected the stable prose variant.
   // Keep that deterministic selector until a seeded narrative selector owns it.
-  const variant = governingFactionName ? governingFactionName.length % 3 : 0;
+  const variant = schism ?? (governingFactionName ? governingFactionName.length % 3 : 0);
   if (governingFactionName) governingFactionName = powerNameWithArticle(governingFactionName, variant === 1); // NAMES-1 (CN1): the seat opens variant 1's sentence, and stands inside variant 2's
   if (variant === 0) {
     return 'The new faith does not yet have a building. It has kitchens, meeting rooms in private homes, and a preacher who travels a circuit. The old faith has the building, the records, the donations of generations, and a congregation that is quietly slipping away to the new one. Neither side is ready to force a confrontation, and both are counting who comes on holy days.';

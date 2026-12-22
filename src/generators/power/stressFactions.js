@@ -64,7 +64,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
       ((bornNameOf(N.faction).toLowerCase().includes('military') || bornNameOf(N.faction).toLowerCase().includes('guard')) &&
         (N.power = Math.round(N.power * 2)),
         N.isGoverning && (N.power = Math.round(N.power * 1.5)),
-        (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) &&
+        (bornNameOf(N.faction).toLowerCase().includes('merchant') || bornNameOf(N.faction).toLowerCase().includes('guild')) && !isCriminalOrThievesPower(N) && // SIEGE 1: 'guild' matched the Thieves' Guild; a siege halves trade, not crime
           (N.power = Math.round(N.power * 0.5)));
     }),
     factions.push({
@@ -363,7 +363,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
                 return he.isGoverning;
               }) || {}
             ).faction || null,
-          ye = N ? N.length % 3 : Math.floor(_rng() * 3);
+          ye = _stressEntries.find((e) => e?.type === 'religious_conversion')?.schism ?? (N ? N.length % 3 : Math.floor(_rng() * 3)); // the grid's law: the pick of its own stream, stored on the entry
         (factions.forEach(function (he) {
           ((bornNameOf(he.faction).toLowerCase().includes('religious') ||
             governmentMatchName(he.faction).toLowerCase().includes('church') ||

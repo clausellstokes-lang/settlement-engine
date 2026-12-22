@@ -147,7 +147,14 @@ registerStep('economyReconcilePass', {
   reads: ['economicState', 'generationContext'], // ctx keys this step consumes that another step produces (A+ generators.3 data-flow contract)
   provides: ['economicState', 'spatialLayout', 'availableServices'],
   phase: 'economy',
-}, (ctx, rng) => {
+}, (ctx, rng) => reconcileEconomy(ctx, rng));
+
+/**
+ * The step's own reckoning over the roster it is handed. `powerEconomyReconcilePass` asks it once more, on the same stream,
+ * where the house that fits the government took another's place (the grid's law, TWO 8).
+ * @param {any} ctx @param {any} rng @returns {{ economicState: any, spatialLayout: any, availableServices: any }}
+ */
+export function reconcileEconomy(ctx, rng) {
   const {
     tier, institutions, tradeRoute, effectiveConfig,
     servicesToggles, powerStructure, generationContext,
@@ -372,4 +379,4 @@ registerStep('economyReconcilePass', {
   emitChainTraces(ctx, economicState, tier);
 
   return { economicState, spatialLayout, availableServices };
-});
+}

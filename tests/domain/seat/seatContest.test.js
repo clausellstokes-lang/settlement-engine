@@ -482,8 +482,8 @@ describe('(9) the old law is byte-identical to the base', () => {
   // `coupContenders` on merchantCityCouncil() at the base d61c05637, before this unit's code (recorded by the builder).
   const BASE_JSON = '{"governing":{"faction":"City Council","category":"government","power":30,"isGoverning":true,"modifiers":[]},"challengers":[{"name":"Merchant Guilds","archetype":"merchant","power":25,"weight":23.75},{"name":"Noble Houses","archetype":"noble","power":20,"weight":22},{"name":"Temple of the Dawn","archetype":"religious","power":15,"weight":15}],"incumbent":{"name":"City Council","power":30,"govMultiplier":0.9,"amplifiedWeight":27,"gated":true}}';
 
-  test('the law absent, 1, the string "2" (a foreign value) or an unshipped 3 reads the old law, byte for byte', () => {
-    for (const [label, version] of [['absent', undefined], ['1', 1], ['"2"', '2'], ['3', 3]]) {
+  test('the law absent, 1, the string "2" (a foreign value) or an unshipped 4 reads the old law, byte for byte', () => {
+    for (const [label, version] of [['absent', undefined], ['1', 1], ['"2"', '2'], ['4', 4]]) {
       expect(JSON.stringify(coupContenders(withLaw(merchantCityCouncil(), version))), label).toBe(BASE_JSON);
     }
   });
