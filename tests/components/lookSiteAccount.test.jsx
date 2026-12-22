@@ -61,7 +61,7 @@ describe('the consent switches stand square and keep what they do', () => {
   test('every switch: square track and knob; its role, name, state and press kept', () => {
     render(<PrivacySettings bare />);
     const switches = screen.getAllByRole('switch');
-    expect(switches.length).toBe(4);
+    expect(switches.length).toBe(3); // row 988: "AI-prose research" left; was 4
     for (const sw of switches) {
       expect(square(sw.style.borderRadius), `track ${sw.style.borderRadius}`).toBe(true);
       const knob = sw.querySelector('span');
