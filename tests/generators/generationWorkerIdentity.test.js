@@ -73,7 +73,7 @@ function sampleRows() {
     rows.push({
       ...BASE,
       settType: TIERS[i % TIERS.length],
-      culture: CULTURES[(i + Math.floor(i / TIERS.length)) % CULTURES.length],
+      culture: CULTURES[(i + 2 * Math.floor(i / TIERS.length)) % CULTURES.length], // two a sweep: with fourteen cultures one a sweep met itself after twelve rows
     });
   }
   return rows;
