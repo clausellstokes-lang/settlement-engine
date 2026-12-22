@@ -2,11 +2,13 @@
 
 LANE `lane/words-and-eyes-2026-12-22`, cut from the server lane at dd2bef52bb; its tip at 0862afbfd2 is merged in.
 
-BUILT. READER 4: 259, 261 and the lines of 260 STAND at 7c48ffa3ba. HELD for READER 4 and READER 5: 5f902d5e11
+BUILT. READER 4: 259, 261 and the lines of 260 STAND at 7c48ffa3ba. HELD for READER 4 and READER 5: 5f902d5e11 (260) and 6c6622c6cd (259)
 - 1d0f8e7c34, 3224a8585a, d161561ab2, 59fc9e61c5, db31469175, 183402b3f9: `supabase/migrations/259_new_words_and_single_eyes.sql`: (a) to (e) of the order, one table read by the write, the reads, the eye's door and the cut.
 - The cases: `newWordsEveryRoad`, `singleTextEyes`, `wordsFollowARename` (`.pglite.test.js`, 25 cases) with `newWordsBench.js`. `functionGrantClasses.js`: the new functions' rows, by the grants 259 states.
 - db219c33fe, 5f902d5e11: `supabase/migrations/260_hidden_powers_unsaid.sql` and its twin in `src/domain/seat/readerFace.js`: the reader's face. Cases: `tests/security/hiddenPowersUnsaid.pglite.test.js`, `tests/domain/seat/hiddenPowersUnsaid.test.js`.
 - 160365fde7: `supabase/migrations/261_gallery_search_plain_letters.sql`: the Gallery's two searches read a name, a Summary and a tag by their plain letters. Case: `gallerySearchPlainLetters.pglite.test.js`.
+
+- The two points of READER 5 on 259 (6c6622c6cd): a closed eye closes on every road. Case: `singleTextEyes`, on a town with a new stamp; red at 7c48ffa3ba. The maker's own page reads its hides from its own row, which keeps them.
 
 MEASURED
 - 261: a search over 400 listed settlements, two in three of them with a marked name or Summary: 9 thousandths of a second before, 17 after; an empty search 9 and 9. Plain searches answer row for row as before.
@@ -22,6 +24,8 @@ THE TESTS RE-AIMED, each by the chair's named ruling, a commit a line or a file
 - `editModeSharedCopy.pglite.test.js`: 197 (the notes' edit is refused), 1945 (a list of the one table; the other is refused), 1978 to 1998 (no kind: refused, and sent by no read; a power's description: given), 3858 (the shared map gives the plain edit).
 - `editTabsServerKinds.test.js`: reads the newest `_edit_parts`.
 - `readersFaceNames.pglite.test.js`, its first case, four rows (the second chair's named word): the line leaves the row (260).
+
+- `singleTextEyes.pglite.test.js` (this lane's own), one row: a newer stamp's account, by the chair's named order.
 
 RED UNTIL THE PAGE'S HALF STANDS BESIDE IT
 - `editTabsServerKinds.test.js`: this lane holds the kit without QUILLS 1's rows. Beside the kit of `lane/quills-1-2026-12-22` (dba03f9ad5) it is green.
@@ -51,5 +55,5 @@ WHERE THE PAGE'S TWIN DOES LESS (`withOwnWords`, QUILLS 1): it takes out a repea
 
 RESUME PLAN
 1. READER 4 read 259 whole at d161561ab2: one fault, cured in 254 by the second chair (95ccd8f494); my double of it left 259 and 260 at db31469175, and the case in `newWordsEveryRoad` is green on theirs.
-2. READER 4 and READER 5 read 5f902d5e11; GOVERNMENT 1 merges the lane last, at the tip.
+2. READER 4 and READER 5 read 5f902d5e11 and 6c6622c6cd; GOVERNMENT 1 merges the lane last, at the tip.
 3. At the end: merge the server lane's tip once more, run the three new files and `editTabsServerKinds` beside the page's half.
