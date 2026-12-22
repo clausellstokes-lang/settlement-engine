@@ -1,0 +1,38 @@
+# THE SERVER'S LANE: STATE
+
+Lane `lane/server-base-2026-12-22`, the second chair's. It holds the whole server side of the program and the pages a person buys on. No migration in it
+is applied by anybody.
+
+## WHAT IT HOLDS (closed tips, by plain merges)
+- The ground of 04:25: FIX 5's list, MEND 1, MEND 2, 226 and 227, 228, 230 (071a692849).
+- FIX 5 d9964c425a. FIX 6 a03ab29193 (243, 253, 255). FIX 7 17bd735b0c (245, 249, 251). FIX 8 f0850b30aa (228's carry, 244, 250, 252, 256, 257).
+- EDGE 1 03ceafd8b1 (246, the payment functions). EDGE 2 fea2f8b1cc (247, the AI tasks). EDGE 3 89cec14b4a (the staff's function and three beside it).
+  EDGE 4 c0dd0c6dbf (the open doors).
+- OWN WORDS 1 ac04f56858 (248, the maker's words). PAGES 1 355a946eb2 (the pages a person buys on, the keeping of a campaign), with NEW WORDS 9, 13, 14.
+
+## A HOLE IN THE COUNT
+- 254, the seat wears one face, is not here: it comes as its own last piece, with the governments, from `lane/government-3-2026-12-22`. It states again
+  `get_gallery_map` (253's body, with its own lines) and `_eye_press` (228's), and wraps eight functions as they stand. 255 to 257 state none of them.
+
+## HOW THE CLASHES WERE MET
+- The list of functions without a set search path: every row a side had taken out stays out; its floor follows, 50 to 40 (44 stand).
+- `tests/security/ledgerLeakSql.pglite.test.js`: both sides' measures are asked, one inside the other.
+- `src/lib/avatarUpload.js`: the full count says its own sentence, every other refusal the words lanes' one.
+- `supabase/functions/create-checkout`: a code held by an older open checkout keeps its own sentence; a used code has row 726's.
+- The register of grants: both sides' rows and remarks; its pin 56 (rows anybody may call), the visitor's set 53.
+
+## RE-AIMED HERE (the second chair's word, each named in its commit)
+- `tests/lib/picturesFull.test.js`: a profile picture's refusal in the words lanes' sentence, the reason kept as its cause.
+- `tests/security/closeHead214.pglite.test.js`: the shares dealt over the rows that are served (250).
+- `tests/security/staffsDoors.pglite.test.js`: the census gains `reserve_ai_spend` (247) and `list_founder_chairs_public` (255), no staff right in either.
+- `supabase/functions/create-checkout/index.test.ts`: two cases of a used code, row 726's sentence.
+
+## RED AND WHY
+- `tests/docs/deployRunbookFreshness.test.js`: the head of the migrations in `docs/DEPLOY.md`, set once at the join.
+- `supabase/functions/send-email/index.test.ts`, one case: an older word of a mail; `lane/new-words-1-2026-12-21` (d8a94e57eb) cures it.
+- `tests/ui/pricingPageBands.test.jsx`, one case: listed by NEW WORDS 9 and 13.
+
+## FOR THE JOIN
+- The edge bundles are rebuilt once (the engine's need list is worked out once, fd843ed35f).
+- `create-checkout` says one sentence in a second place, for a code that rode an ended page: the chair's to word.
+- The database goes first, whole, in the order of its numbers; then the pages, the staff's page before the staff's function; then the functions.
