@@ -15,7 +15,7 @@ Order: sheet 3, rows 195 to 278, but for 209 (MEND 2) and 273 (the chair keeps i
 | 199 | b1e5a08799 |
 | 200 | b1e5a08799 |
 | 201 | 35320adee5 |
-| 202 | b1e5a08799 08be1df881 |
+| 202 | b1e5a08799 08be1df881 a069809c8d |
 | 203 | 2851a36ab1 |
 | 204 | f953079e47 |
 | 205 | f953079e47 |
@@ -109,6 +109,7 @@ Not in the table: none.
 
 - e59b53e395: share: the re-aim under tests/security
 - 08be1df881: row 202: a stored log is kept when an older settlement is brought forward (`src/lib/saves.js`; `tests/ui/storedLogKept.test.jsx`)
+- a069809c8d: row 202: a stored log is kept only where it is a list (the same two files)
 
 ## PICTURES (each: old beside new, 1440 above, 390 below)
 
