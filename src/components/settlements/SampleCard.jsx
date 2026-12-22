@@ -1,6 +1,7 @@
 import { INK, SECOND, BORDER, sans, serif_, FS, BODY, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { tierStockImage } from '../../domain/display/tierStockImage.js';
+import { useStore } from '../../store/index.js';
 
 // ⛔ THE LIBRARY'S EMPTY STATE SHOWED THREE TEXT PLATES (owner order ODQ
 // §934.32). This is the first screen an account with no saves ever sees, and it
@@ -16,6 +17,11 @@ const SAMPLE_CARD_IMAGE_H = 96;
 // loads the sample's config into the wizard with a user-suffixed seed.
 
 export function SampleCard({ sample, onFork, forking }) {
+  // Second pass, row 777: a sample whose size a visitor is refused (Black Crag is a city) says to sign in, and its press
+  // opens the sign-in instead of a forge that would answer nothing.
+  // The ceiling alone: a curated sample under the floor (a village) still forges for a visitor.
+  const signInFirst = useStore(state => state.auth?.tier === 'anon' && state.isTierAllowed?.(sample.tier) === false && state.isTierBelowFloor?.(sample.tier) !== true);
+  const setAuthModalOpen = useStore(state => state.setAuthModalOpen);
   return (
     <article style={{
       // Single-elevation surface: the 1px perimeter contains the card; the boxShadow is
@@ -69,11 +75,11 @@ export function SampleCard({ sample, onFork, forking }) {
       <Button
         variant="gold"
         size="sm"
-        onClick={() => onFork(sample)}
+        onClick={() => (signInFirst ? setAuthModalOpen?.(true) : onFork(sample))}
         busy={forking}
         style={{ alignSelf: 'flex-start', marginTop: 4 }}
       >
-        {forking ? 'Forging…' : `Forge your own ${sample.name}`}
+        {forking ? 'Forging…' : signInFirst ? `Sign in to forge ${sample.name}` : `Forge your own ${sample.name}`}
       </Button>
     </article>
   );
