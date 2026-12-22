@@ -28,11 +28,22 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - F, the four pictures, `government-1/pictures/`, the new page alone (the owner, about 05:32 UTC), at 1280, device scale 2, the whole Power page, forged by the one lane under law 3: `merchants-under-mages` (city, Mages 26, Merchants 21 in the seat), `strongest-rules` (town, the Gentry), `village` (the Elders under a Headwoman, Religion a little stronger), `wizard-queen` (city), `besieged-city` (the Officials under a War Council, the Military stronger; the council is no row). The site's foot and the developer's button are left out of the picture.
 - Cured on the one lane while drawing: the tenth of its backing that every house owes whoever governs put 82 houses, the Mages' guild among them, behind the Merchants on the page (42 now, no share moves); three lines of "Rule and succession" said that the rulers weigh most where another power does; a plural power takes a plural verb in the power desk's lines ("the Elders keep it").
 
+- G, the four words seen in the pictures (abba8f13ad): the seat's key is read again from the last shares (`seatKeyOnTheShares`), at the birth and when the line is laid: 400 places forged under law 3 in all six sizes, 137 with a stronger power than the holder, none without the seat's sentence, none that says nobody is stronger where somebody is; council and open vote have lines of their own for the Nobility and the Gentry, Religion and the Military; "it" for Religion and Organized Crime; "the hall's orders". No draw moved. A copy that stores no key for the seat keeps what it said before.
+
 ## STALE IN THE PICTURES
-- None known.
+- None: all five were shot again after G.
 
 ## RED, NOT SORTED
 - NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
+
+- Run by name after G. Green: whyThisGovernment with its three new cases and birthContest (29), governmentRecord, seatRead, governanceAccount, powerGovernanceAccount, laterStepsOneSeat, readersFaceCases, tailPowers3Labels, tailDisplayCivic3V1, vocabularyPageFindings, bar7Lines, and the governance account's case of powerKindKeepsOnRename (its other 48 were not run).
+- Red after G, none of them on a word of G by the text each one prints; the base was not run, so where each began is not known:
+  - tests/domain/r3c9ReaderLinesTrue: two cases of n240 (Berg-holt has no faith tie or voice now) and n15 (Ereendelger hunts nobody now).
+  - tests/generators/power/occupiedSeatReads: r2r-metropolis-15 (the place is named Madhuadam, the case asks for Nandamala).
+  - tests/components/tailDisplayCivicBatch1: the cured account sentences (4 seeds) and the true siblings (3 seeds).
+  - tests/domain/tailDisplayCivicBatch3: the truce rows (3 seeds; each asks for a sentence with the place's name in it).
+  - tests/generators/bar3PowersLines: C51168 r2r-town-34.
+  - tests/security/readersFace.pglite: one case, a STOP, named to the chair by message.
 
 ## NOT FOUND / NOT BUILT / CHOICES NOT BUILT
 - none
@@ -42,10 +53,11 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - A criminal government that no power holds folds into Organized Crime, not into the Officials (the plan names no case; the veil stays closed).
 
 ## SIGNED BY THE SEAT (tests re-aimed)
-- none
+- To the new value of the same line, for G: whyThisGovernment (two lines that were silent where another power is stronger), tailPowers3Labels, occupiedSeatReads, tailDisplayCivic3V1, r3c9ReaderLinesTrue (n15) and powerKindKeepsOnRename ("the hall's orders" for "its orders").
 - The guard's list of readers of the marked row's name was taken again at the merge: 72 files to 73, 130 readings to 136. The ten that rose were written by the other seats before the guard reached them; they are read, not cured.
 
 ## LEFT
+- Organized Crime in the seat still says "They rule as a council": its name is singular too, and no line was ordered for it.
 - The dial stays at 2. The bands of the seat's share (powerStateProse, coupRiskLabel) are not read under law 3. The guard's arm (c) is not laid here: the reader's face has GOVERNMENT 3's own tests. The cases of plan 5 and the test files of the plan's appendix are for the one full run.
 - `vite.config.js`: whether `foldSeat.js` and `openSettlement.js` stand in FIRSTPAINT2_LAZY_DOMAIN is to be seen in a build; no build was run on this lane.
 
