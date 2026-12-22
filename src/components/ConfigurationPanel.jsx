@@ -5,7 +5,7 @@ import {
   CULTURE_PROFILES,
   CULTURE_PROFILE_KEYS,
 } from '../domain/cultureProfiles.js';
-import {getCompatibleResources} from '../generators/terrainHelpers';
+import {getCompatibleResources,getResourceTerrain} from '../generators/terrainHelpers';
 import { GOLD, INK, MUTED, SECOND, BODY, BORDER2, CARD, sans, FS, swatch } from './theme.js';
 import { useStore } from '../store/index.js';
 import { ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../config/tierFacts.js';
@@ -151,7 +151,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
       updateConfig({ nearbyResources: selected.filter(k=>k!==key), nearbyResourcesState: newState });
     }
   };
-  const terrain=config.terrainOverride&&config.terrainOverride!=='auto'?config.terrainOverride:null;
+  const terrain=getResourceTerrain(route,config.terrainOverride); // PORTS 1: the terrain the resources step deals from
   const allResources=useMemo(()=>{try{return getCompatibleResources(route,terrain);}catch{return[];}},[route,terrain]);
   const compatible=allResources.filter(r=>{
     if(!r.offered&&!(terrain&&r.terrain===terrain))return false; // COHERENCE-AGREE-3: the wizard's answer (a required access counts)
@@ -213,11 +213,12 @@ export function NearbyResourcesPanel({config,updateConfig}){
             }
 
             if (isRandom) {
-              // RANDOM MODE: all in pool — clearly shown as included/active
+              // RANDOM MODE: what the roll can deal; what the route or the terrain rules out stands dim (a route left to chance rules nothing out)
+              const ruledOut = !r.offered && !(route==='random_trade' && (!terrain || r.requires));
               return(
                 <Button key={r.key} disabled
-                  title="May be chosen at random"
-                  {...resChip('random')}>
+                  title={ruledOut?'Not available on this trade route.':'May be chosen at random'}
+                  {...resChip(ruledOut?'incompatible':'random')}>
                   {r.name||r.key.replace(/_/g,' ')}
                 </Button>);
             }
