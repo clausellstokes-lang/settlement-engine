@@ -13,7 +13,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { law10f, law10h } from '../helpers/pageLaws/law10.mjs';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { deriveFactionSupport, formatBacksValue, houseBacksOf, houseBacksShownOf, institutionBackers, seatHouseName } from '../../src/domain/dossier/powerSupport.js';
 import { applyUserEdit } from '../../src/domain/userEdits.js';
@@ -22,6 +22,9 @@ import { collectPlotHooks } from '../../src/domain/dossier/plotHooks.js';
 import { seatMembersOf } from '../../src/domain/facts/seatMembers.js';
 import { COUNCIL_BODIES, MERCHANTS_OF_LITTLE_WEIGHT_LARGE, marketDayLineOf } from '../../src/generators/power/militaryForceLine.js';
 import { DOSSIER_STATE_PROSE_POWER } from '../../src/data/dossierStateProse/power.generated.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 /** the census's dials (CENSUS-3 :: seedcfg.mjs, verbatim) */
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };

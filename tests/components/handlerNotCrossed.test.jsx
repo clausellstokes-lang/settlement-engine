@@ -28,7 +28,7 @@ vi.mock('../../src/lib/saves.js', () => ({
 }));
 
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { criminalPowersOf, handlerNameableOf } from '../../src/domain/people/allegiance.js';
@@ -37,6 +37,9 @@ import WhoRunsThisTownPanel from '../../src/components/new/tabs/WhoRunsThisTownP
 import { WhoRunsThisTown } from '../../src/pdf/sections/WhoRunsThisTown.jsx';
 import { NPCInlineCard } from '../../src/components/new/npcComponents.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
+const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 afterEach(cleanup);
 
