@@ -71,12 +71,16 @@ describe('a reason the record denies is not said', () => {
   test('the strength of the ruler, where another power has grown past it', () => {
     expect(whyLineOf(place({ others: [['Religion', 45]] }))).toBe('They rule as a council, as merchants like it.');
     expect(whyLineOf(place({ others: [['Religion', 45]], why: { seat: 'good_name', way: [{ key: 'near_equal' }] } })))
-      .toBe('The Merchants rule because the town still trusts them, though Religion is stronger. They rule as a council because Religion is too strong to be left out.');
+      .toBe('The Merchants rule because the town still trusts them, though Religion is stronger. They rule as a council because a power that strong cannot be left out.');
   });
   const far = { way: [{ key: 'far_ahead' }] };
   test('the printed shares', () => {
     expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share it with');
     expect(whyLineOf(place({ way: 'crown', power: 40, others: [['Religion', 30]], why: far }))).toMatch(/One family keeps the seat\.$/);
+  });
+  test('no other power stands here, only where none does', () => {
+    expect(whyLineOf(place({ why: { seat: 'alone' } }))).toMatch(/^The Merchants rule because no other power here is as strong\./);
+    expect(whyLineOf(place({ others: [['Religion', 46]], why: { seat: 'alone' } }))).toBe('They rule as a council, as merchants like it.');
   });
   test('a bloc is not counted among the powers', () => {
     expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20], ['The Trade Compact', 50, 'merchant']], why: far }))).toContain('no one they must share it with');
