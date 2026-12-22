@@ -508,6 +508,7 @@ export async function handleAdminActions(
       messageClass: OperatorMessageClass;
       subject: string;
       body: string;
+      accountClosed?: boolean;
     }): Promise<TargetMailResult> => {
       let unsubscribeUrl: string | null = null;
       if (input.messageClass === "announcement") {
@@ -551,6 +552,7 @@ export async function handleAdminActions(
         body: input.body,
         accountUrl: `${clientUrl}/?view=account&section=messages`,
         unsubscribeUrl,
+        accountClosed: input.accountClosed,
       });
       const result = await deliverTargetEmail(
         input.target,
@@ -1127,7 +1129,7 @@ export async function handleAdminActions(
         if (!auditReason) return json({ error: "A warning reason is required" }, 400);
         const sev = typeof severity === "string" ? severity : "notice";
         const warningSubject = "A notice about your SettlementForge account";
-        const warningBody = `SettlementForge issued a ${sev} warning on your account.\n\nReason: ${auditReason}\n\nUse Feedback & support from your account if you believe this is in error.`;
+        const warningBody = `SettlementForge has given your account a ${sev} warning.\n\nReason: ${auditReason}\n\nIf this is wrong, write to Support.`;
         const { data, error } = await adminClient.rpc(OPERATOR_MESSAGE_RPCS.issueWarning, {
           p_actor: callingUser.id, p_target: userId,
           p_severity: sev, p_reason: auditReason,
@@ -1465,7 +1467,7 @@ export async function handleAdminActions(
         if (!userId) return json({ error: "Missing userId" }, 400);
         const wantBanned = !(enabled === true);
         const banSubject = "Your SettlementForge account has been suspended";
-        const banBody = `Your account has been suspended.${auditReason ? `\n\nReason: ${auditReason}` : ""}\n\nUse Feedback & support to appeal.`;
+        const banBody = `Your account has been suspended.${auditReason ? `\n\nReason: ${auditReason}` : ""}\n\nIf this is wrong, write to Support.`;
         const { data, error } = await adminClient.rpc(OPERATOR_MESSAGE_RPCS.setBanned, {
           p_actor: callingUser.id, p_target: userId,
           p_banned: wantBanned, p_reason: auditReason,
@@ -1489,6 +1491,7 @@ export async function handleAdminActions(
             messageClass: "service",
             subject: banSubject,
             body: banBody,
+            accountClosed: true,
           })
           : { status: "skipped", sent: false, reason: "not_applicable", provider: makeMailAdapter().id, providerId: null };
         return json({

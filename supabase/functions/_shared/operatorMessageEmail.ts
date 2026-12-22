@@ -16,6 +16,8 @@ export interface OperatorMessageEmailInput {
   body: string;
   accountUrl: string;
   unsubscribeUrl?: string | null;
+  /** The notice of a suspension: its reader cannot sign in, so no Account line. */
+  accountClosed?: boolean;
 }
 export interface RenderedOperatorMessageEmail {
   subject: string;
@@ -43,9 +45,11 @@ export function renderOperatorMessageEmail(
       text: [
         body,
         "",
-        "This notice is also in Account, under Messages:",
-        accountUrl,
-        "",
+        ...(input.accountClosed ? [] : [
+          "This notice is also in Account, under Messages:",
+          accountUrl,
+          "",
+        ]),
         `Support: ${feedbackUrl}`,
         "",
         "SettlementForge",
