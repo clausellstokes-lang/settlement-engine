@@ -22,6 +22,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   actPerson: 'Add NPC',
   actCrisis: 'Add crisis',
   actTrade: 'Add trade good',
+  // THE POWERS' PAGE (the owner's words of 08:21 UTC on 2026-12-22): its line in the Power page's Actions and its heading
+  actPowers: 'Change powers',
   // THE CRISIS PAGE WITH NO CRISIS (TOWN SECOND 2, R2; the owner's words of about 05:37 UTC on 2026-12-20)
   noCrisis: 'No crisis at present.',
   // THE RUMOURS TAB WITH NO RUMOUR SHOWN (the owner's words of 2026-12-21), as the crisis page with no crisis

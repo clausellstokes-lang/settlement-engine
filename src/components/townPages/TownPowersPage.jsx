@@ -33,7 +33,7 @@ import './townPages.css';
  * townPages/TownPowersPage.jsx: THE TOWN'S POWERS BY NAME (TOWN SECOND 7, unit 6; the owner's words of 2026-12-20, about 18:41 UTC: "A
  * user should be able to rename the town's power.", and 18:44 UTC: "one quill placed in the powers tab for a page that lists all of the
  * powers out as they are written with some form to edit them"; the chair's ruling of 19:03 UTC, point 2). Drawn by the adding pages'
- * frame (TownAddingPage.jsx) in the tab's place, as `powers`, from the quill on the Power tab (PowersQuill.jsx), on the maker's own page,
+ * frame (TownAddingPage.jsx) in the tab's place, as `powers`, from "Change powers" in the Power page's Actions (AddMark.jsx), on the maker's own page,
  * at a desk's and a tablet's width.
  *
  * THE GOVERNMENT HAS A FIELD OF ITS OWN, first (GOVERNMENT ONE 8; the owner's word of 2026-12-22: "The power should be different than the
@@ -311,7 +311,7 @@ export default function TownPowersPage({ saveId, onClose }) {
   ], [saving, saveOff, working, count, held, blocked, moved, typed, typedRule, pick, pickRuler, owed]);
   useHandRailActions(acts);
 
-  const heading = W.powersHeading;
+  const heading = W.actPowers;
   const changed = after ? whatMoves(town, after, seated, pickedRuler ?? seated) : [];
   return (
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="powers">

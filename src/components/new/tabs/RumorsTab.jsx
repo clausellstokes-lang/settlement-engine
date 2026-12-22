@@ -194,6 +194,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
+        {includeGroundTruth && <RumoursQuill />}
         {includeGroundTruth ? <TownRumors settlement={settlement} saveId={sid} /> : <LiftedRumors settlement={settlement} />}
         {!realmClosed &&<div data-testid="rumors-teaser" className="lk-rumors-teaser">
           {!realmClosed && <AvailableAtLaunchPill />}
@@ -205,15 +206,14 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     );
   }
 
-  // the quill stands at the line below where the town itself holds no rumour and only the realm's words are drawn
-  const quillAtTheLine = includeGroundTruth && !townRumorWordsOf(settlement).length && view.mine.length + view.elsewhere.length > 0;
   return (
     <Surface as="article" className="lk-page lk-rumors-page" data-testid="rumors-tab">
+      {includeGroundTruth && <RumoursQuill />}
       {includeGroundTruth
         ? <TownRumors settlement={settlement} saveId={sid} realmWords={view.mine.length + view.elsewhere.length} />
         : <LiftedRumors settlement={settlement} />}
       <p className="lk-rumors-line">
-        What {settlement?.name || 'this settlement'} has heard, as it believes it.{quillAtTheLine && <RumoursQuill />}
+        What {settlement?.name || 'this settlement'} has heard, as it believes it.
       </p>
       <div className="lk-rumors-realm">
         <Column
@@ -263,11 +263,11 @@ function TownRumorCard({ words, eye = null }) {
 function TownRumors({ settlement, saveId = null, realmWords = 0 }) {
   const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
   const lift = useLiftEyes(saveId);
-  if (!words.length) return realmWords > 0 ? null : <NoRumours quill />;
+  if (!words.length) return realmWords > 0 ? null : <NoRumours />;
   return (
     <section data-testid="town-rumors" className="lk-rumors-block">
       <SectionHead id="rumors-town" headCase="today">
-        <>{`Rumours in ${settlement?.name || 'this settlement'}`}<RumoursQuill /></>
+        {`Rumours in ${settlement?.name || 'this settlement'}`}
       </SectionHead>
       <div>
         {words.map(w => <TownRumorCard key={w.id} words={w} eye={lift.eyeOf(w.id)} />)}
@@ -310,8 +310,8 @@ import { TOWN_PAGE_WORDS } from '../../../copy/townPages.js';
 
 /** NO RUMOURS AT PRESENT (the owner's words of 2026-12-21), as the crisis page with no crisis: one line in the body's own type
  *  and ink, no head; on a reader's face the same whether the town holds none or none is lifted. */
-function NoRumours({ quill = false }) {
-  return <p className="lk-rumors-line ek-part">{TOWN_PAGE_WORDS.noRumours}{quill && <RumoursQuill />}</p>;
+function NoRumours() {
+  return <p className="lk-rumors-line">{TOWN_PAGE_WORDS.noRumours}</p>;
 }
 import { useEditKit } from '../../editKit/EditKitContext.jsx';
 import useIsMobile from '../../../hooks/useIsMobile.js';
