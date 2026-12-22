@@ -33,6 +33,7 @@ function backToGallery(event) {
 
 function GalleryMakerContent({ routeMaker }) {
   const auth = useStore(s => s.auth);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   const [name, setName] = useState(null);
   const [missing, setMissing] = useState(false);
   const [items, setItems] = useState([]);
@@ -87,7 +88,7 @@ function GalleryMakerContent({ routeMaker }) {
   }, []);
 
   const voteOn = useCallback(async (item) => {
-    if (!auth?.user) { setNotice(t('errors.signInToVote')); return; }
+    if (!auth?.user) { setAuthModalOpen?.(true); return; } // the press opens the sign-in itself (the second pass, row 1047)
     if (!item?.id || voteBusyId) return;
     setVoteBusyId(item.id); setNotice(null);
     try {
@@ -98,7 +99,7 @@ function GalleryMakerContent({ routeMaker }) {
     } finally {
       setVoteBusyId(null);
     }
-  }, [auth?.user, voteBusyId]);
+  }, [auth?.user, setAuthModalOpen, voteBusyId]);
 
   if (missing) {
     return <NotFoundPage action={t('notFound.toGallery')} to="/gallery" />;

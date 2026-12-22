@@ -1096,7 +1096,6 @@ export const en = Object.freeze({
     // their components so the ratchet keeps shrinking toward zero.
     reportSendFail: 'Report could not be sent.',
     galleryLoadFail: 'The Gallery could not be loaded.',
-    signInToVote:   'Sign in to like.',
     voteSaveFail:   'Your like could not be saved.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
     commentsLoadFail:  'Comments did not load. Try again.',
