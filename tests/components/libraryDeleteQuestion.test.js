@@ -21,3 +21,17 @@ describe('the neighbour sentence (row 772)', () => {
     expect(deleteDetails([bare])).toBe('This cannot be undone.');
   });
 });
+
+describe('a shared settlement (row 779)', () => {
+  const listed = { settlement: {}, is_public: true, public_slug: 'a' };
+  const priv = { settlement: {}, visibility: 'unlisted', unlisted_slug: 'b' };
+  test('one listed: its Gallery page goes too', () => {
+    expect(deleteDetails([listed])).toBe('Its page in the Gallery is deleted too, with its likes and comments. This cannot be undone.');
+  });
+  test('one shared by private link: the link stops', () => {
+    expect(deleteDetails([priv])).toBe('Its private link stops working. This cannot be undone.');
+  });
+  test('several: how many are in the Gallery', () => {
+    expect(deleteDetails([listed, listed, bare])).toBe('2 of them are in the Gallery: their pages, likes and comments are deleted too. This cannot be undone.');
+  });
+});
