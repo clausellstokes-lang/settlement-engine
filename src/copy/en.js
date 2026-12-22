@@ -985,7 +985,7 @@ export const en = Object.freeze({
     backToList:   'Back to the Gallery',
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
-    hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
+    hidingIsNotProtection: 'A person, institution, power, past event or tension you hide keeps its name on the page. Someone who inspects the data may still find the rest.',
   },
 
   // ── The page not found (NOT FOUND 1, units (n1) and (n2); the owner's word of 2026-12-16, which replaces the

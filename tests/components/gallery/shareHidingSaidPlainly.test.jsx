@@ -37,7 +37,8 @@ vi.mock('../../../src/lib/mapThumb.js', () => ({
   captureCampaignThumb: vi.fn(async () => null),
 }));
 
-const SENTENCE = 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.';
+// RE-AIMED by the chair's order (NEW WORDS 4, row 198): what hiding does, kind by kind
+const SENTENCE = 'A person, institution, power, past event or tension you hide keeps its name on the page. Someone who inspects the data may still find the rest.';
 const timesPrinted = () => document.body.textContent.replace(/\s+/g, ' ').split(SENTENCE).length - 1;
 
 const town = {
