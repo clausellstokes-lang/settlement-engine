@@ -8,7 +8,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 
 vi.mock('../../src/store/index.js', () => ({ useStore: (sel) => sel({ sessionEvicted: true }) }));
-vi.mock('../../src/components/SiteNotices.jsx', () => ({ useNoticeLight: () => false }));
+// RE-AIMED 2026-12-22 (RUN 2, row 1023): the banner draws through the shared notice line (SiteNotices :: Notice), so that is mounted as it is
 
 import SessionEvictedBanner from '../../src/components/SessionEvictedBanner.jsx';
 import { SIGNED_OUT_SENTENCE } from '../../src/lib/surveyorRefusal.js';

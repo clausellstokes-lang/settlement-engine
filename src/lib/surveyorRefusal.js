@@ -49,9 +49,8 @@ export const SURVEYOR_UNAVAILABLE_SENTENCE = 'The Surveyor is unavailable. Wait 
  * prints them and does nothing else: who is signed out, and when, stays with the store. The test holds the two equal.
  */
 export const SIGNED_OUT_SENTENCE = 'Signed out: your account signed in on another device. '
-  + 'Unsaved work stays only while this page is open. '
-  + 'To keep it, sign in here with your password, or open an emailed sign-in link in another tab; '
-  + 'any other way reloads the page and loses it.';
+  + 'To keep unsaved work, leave this page open and sign in here with your password, '
+  + 'or open an emailed sign-in link in another tab. Any other way loses it.';
 
 /** The session only ran out, or none was sent: no other device is known (the chair's ruling on row 1823). */
 export const NO_SESSION_SENTENCE = 'You are signed out. Sign in, then try again.';
