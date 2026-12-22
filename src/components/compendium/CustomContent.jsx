@@ -273,7 +273,8 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleReviewKey(reviewKey);
     } catch (error) {
       if (error?.name !== 'AbortError') {
-        setManualSampleError(t('errors.customContentSampleFail')); // never the program's own message
+        console.error('[custom content]', error); // the program's own message is the log's, never the page's
+        setManualSampleError(t('errors.customContentSampleFail'));
         setManualSampleErrorReviewKey(reviewKey);
       }
     } finally {
@@ -327,7 +328,8 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleReviewKey(null);
       setManualSampleErrorReviewKey(null);
       setJustSaved(draft.name.trim());
-    } catch {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setCommandError(t('errors.customContentSaveFail'));
     } finally {
       setSaveBusy(false);
@@ -355,7 +357,8 @@ export function CustomContentManager({ search, initialCat }) {
         return;
       }
       setDeleteId(null);
-    } catch {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setCommandError(t('errors.customContentArchiveFail'));
     }
   };

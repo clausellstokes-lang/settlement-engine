@@ -189,7 +189,8 @@ export default function ArchivedContentLibrary() {
       const noun = count === 1 ? 'definition' : 'definitions';
       setStatus(`Loaded ${count} archived ${noun}.`);
       return next;
-    } catch {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setLoaded(false);
       setError(t('errors.customContentArchiveLoadFail'));
       return {};
@@ -241,10 +242,12 @@ export default function ArchivedContentLibrary() {
         if (latestError) throw new Error(latestError);
         setSnapshot(next);
         setLoaded(true);
-      } catch {
+      } catch (dropped) {
+        console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
         setError(t('errors.customContentRestoreRefreshFail'));
       }
-    } catch {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setError(t('errors.customContentRestoreFail'));
     } finally {
       setRestoreBusyId(null);

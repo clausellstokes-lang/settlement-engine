@@ -203,7 +203,8 @@ export default function ContentDefinitionHistory({ category, item }) {
       const noun = next.length === 1 ? 'version' : 'versions';
       setStatus(`Loaded ${next.length} immutable ${noun}.`);
       return next;
-    } catch {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setLoaded(false);
       setError(t('errors.customContentHistoryLoadFail'));
       return [];
@@ -250,10 +251,12 @@ export default function ContentDefinitionHistory({ category, item }) {
         if (!Array.isArray(next)) throw new Error();
         setRevisions(next);
         setLoaded(true);
-      } catch {
+      } catch (dropped) {
+        console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
         setError(t('errors.customContentHistoryRefreshFail'));
       }
-    } catch {
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
       setError(t('errors.customContentVersionRestoreFail'));
     } finally {
       setRollbackBusy(false);

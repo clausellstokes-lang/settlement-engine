@@ -189,6 +189,7 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
       dispatch({ type: 'sample.succeeded', sample });
     } catch (error) {
       if (error?.name === 'AbortError') return;
+      console.error('[custom content]', error); // the program's own message is the log's, never the page's
       dispatch({
         type: 'sample.failed',
         error: t('errors.customContentSampleFail'),
