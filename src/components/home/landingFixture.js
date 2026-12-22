@@ -111,7 +111,7 @@ export const fixture = {
         "text": "blacksmith · selected (Base chance 4% lifted by ×2.50 from nearby resources + terrain.)"
       }
     ],
-    "narrated": "The road made Cnocby by a coin’s width, three chances of it against two of nothing, and the mountain stands are being cleared faster than they grow back. The village keeps a smith on four chances in a hundred, more than doubled by the mountain and by what lies near it."
+    "narrated": "The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps one smith, for the mountain favours the craft."
   },
   "realm": {
     "whyTrace": [
@@ -183,7 +183,7 @@ export const fixture = {
         "text": "After a long contest of devotion, Korl has become the patron creed of Aryagrad."
       },
       {
-        "kind": "stressor",
+        "kind": "war",
         "tone": "war",
         "week": "Week 3",
         "text": "Cnocby is mustering its levies and doubling its watch."

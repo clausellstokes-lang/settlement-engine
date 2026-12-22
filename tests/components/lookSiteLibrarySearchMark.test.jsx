@@ -27,9 +27,9 @@ describe('the Library\'s search field draws no clear mark of the browser\'s own'
   test('the toolbar imports the Library\'s own sheet', () => {
     const source = read('src/components/library/LibraryToolbar.jsx');
     expect(source).toMatch(/^import '\.\.\/\.\.\/styles\/libraryToolbar\.css';$/m);
-    // The phone's stack is the third face; each of the three search inputs carries the class.
-    expect(source.match(/type="search"/g)).toHaveLength(3);
-    expect(source.match(/className="sf-library-search"/g)).toHaveLength(3);
+    // RE-AIMED (the second pass, sheet 8, row 799): two faces draw a field (the desk's and the phone's); each carries the class.
+    expect(source.match(/type="search"/g)).toHaveLength(2);
+    expect(source.match(/className="sf-library-search"/g)).toHaveLength(2);
   });
 
   test('the sheet sets the field\'s cancel mark to no appearance and no display', () => {
@@ -45,8 +45,9 @@ describe('the Library\'s search field draws no clear mark of the browser\'s own'
   for (const [name, overrides] of faces) {
     test(`${name}: the field carries the class; the word "Clear" alone clears`, () => {
       const setQuery = vi.fn();
-      render(<LibraryToolbar query="green" setQuery={setQuery} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
+      const { container } = render(<LibraryToolbar query="green" setQuery={setQuery} sort="recent" setSort={vi.fn()} filters={{}} setFilters={vi.fn()}
         totalCount={6} visibleCount={6} selectMode={false} onToggleSelectMode={vi.fn()} {...overrides} />);
+      if (overrides.minimal) { expect(container.innerHTML).toBe(''); return; }
       const field = screen.getByRole('searchbox', { name: 'Search' });
       expect(field.getAttribute('type')).toBe('search');
       expect(field.classList.contains('sf-library-search')).toBe(true);

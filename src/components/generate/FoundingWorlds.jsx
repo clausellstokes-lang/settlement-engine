@@ -102,7 +102,7 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
                 /* The painting stands for the TIER, and says so: it is not a
                    picture of this settlement, and the alt text must not pretend
                    it is (the same rule the gallery card follows). */
-                alt={`A ${sample.tier} of the kind ${sample.name} is`}
+                alt={`A ${sample.tier} like ${sample.name}`}
                 loading="lazy"
                 style={{ width: '100%', height: SAMPLE_PLATE_IMAGE_H, objectFit: 'cover', display: 'block' }}
               />

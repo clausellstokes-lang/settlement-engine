@@ -284,7 +284,6 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           <a
             href={supportMailto('Dossier PDF not confirmed')}
             className="sg-btn sg-btn--main"
-            style={{ '--blot-ink': 'var(--oc-btn-blotgold)', color: 'var(--oc-btn-blotgoldink)' }}
           >
             Email support
           </a>

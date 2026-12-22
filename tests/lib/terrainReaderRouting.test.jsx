@@ -135,7 +135,7 @@ describe('P-6 · share-card terrain (src/lib/shareImage.js)', () => {
     const svg = buildShareCardSvg(settlementToShareSummary({
       name: 'Ashford', tier: 'town', config: LEGACY_CONTRADICTION,
     }));
-    expect(svg).toContain('Riverside');
+    expect(svg).toContain('River valley');
     expect(svg).not.toContain('Coastal');
   });
 });
@@ -151,21 +151,20 @@ describe('P-6 · shared-dossier head terrain (src/lib/seoDossier.js)', () => {
     return document.querySelector('meta[property="og:description"]')?.getAttribute('content') || '';
   }
 
-  it('describes a contradicting legacy save by its engine terrain', async () => {
-    const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: LEGACY_CONTRADICTION } });
-    expect(text).toContain('riverside terrain');
-    expect(text).not.toContain('coastal');
+  // RE-AIMED (NEW WORDS 2, row 23): the line names no terrain (the picture beside it does), so each record that once
+  // decided which terrain was printed now prints none, to the letter.
+  const LINE = 'Ashford, a settlement forged and shared on SettlementForge.';
+
+  it('a contradicting legacy save prints neither of its terrains', async () => {
+    expect(await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: LEGACY_CONTRADICTION } })).toBe(LINE);
   });
 
-  it('a fresh save now gets the "on <terrain> terrain" clause the dead first leg dropped', async () => {
-    const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: FRESH } });
-    expect(text).toContain('riverside terrain');
+  it('a fresh save prints none', async () => {
+    expect(await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: FRESH } })).toBe(LINE);
   });
 
-  it("a dossier-level 'auto' sentinel falls through to the resolved terrain", async () => {
-    const text = await describeFor({ name: 'Ashford', slug: 'a1', terrain: 'auto', settlement: { config: FRESH } });
-    expect(text).toContain('riverside terrain');
-    expect(text).not.toContain('auto');
+  it("a dossier-level 'auto' sentinel is not printed", async () => {
+    expect(await describeFor({ name: 'Ashford', slug: 'a1', terrain: 'auto', settlement: { config: FRESH } })).toBe(LINE);
   });
 });
 

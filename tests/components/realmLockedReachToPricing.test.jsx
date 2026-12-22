@@ -42,7 +42,7 @@ const campaign = { id: 'k1', worldState: {}, settlementIds: [], simulationRules:
 
 const reaches = [
   ['InstantWorldEntry "See Cartographer"', () => { render(<InstantWorldEntry />); return screen.getByRole('button', { name: /See Cartographer/ }); }],
-  ['a living-world gate', () => { render(<LivingWorldGates campaign={campaign} canWrite={false} />); return screen.getByLabelText('Relationship drift'); }],
+  ['a living-world gate', () => { render(<LivingWorldGates campaign={campaign} canWrite={false} />); return screen.getByLabelText('Diplomacy'); }],
   ['"Map geography"', () => { render(<LivingWorldGates campaign={campaign} canWrite={false} />); return screen.getByTestId('spatial-canon-gate'); }],
 ];
 
@@ -79,7 +79,7 @@ describe('G1: every press on a Realm locked reach leads on', () => {
       state.canonizeCampaignWorldSpatial = vi.fn(async () => ({ ok: false, reason: 'not_entitled' }));
       render(<LivingWorldGates campaign={campaign} canWrite />);
       await act(async () => { fireEvent.click(screen.getByTestId('spatial-canon-gate')); });
-      expect(screen.getByText('Cartographer feature locked')).toBeTruthy();
+      expect(screen.getByText('This comes with Cartographer.')).toBeTruthy();
     });
   }
 });

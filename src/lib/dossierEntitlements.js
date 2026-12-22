@@ -46,6 +46,23 @@ export async function fetchHasDossierEntitlement(saveId) {
 }
 
 /**
+ * The same reading with its third answer kept: true (bought), false (not), or null when the reading failed, so nothing is
+ * known. For the lines that speak of a loss (the Library's frozen line and delete question): a failed reading is not a
+ * "no". The purchase's guard above throws there.
+ *
+ * @param {string|null|undefined} saveId
+ * @returns {Promise<boolean|null>}
+ */
+export async function fetchDossierBought(saveId) {
+  try {
+    return await fetchHasDossierEntitlement(saveId);
+  } catch (e) {
+    console.error('[dossierEntitlements] has_dossier_entitlement failed:', e);
+    return null;
+  }
+}
+
+/**
  * The saved settlement whose durable right this very payment wrote, or null while it is not written. The caller's own rows
  * alone (108's owner-read policy). It throws where the read fails: a failed read is not a "no".
  * @param {string|null|undefined} sessionId

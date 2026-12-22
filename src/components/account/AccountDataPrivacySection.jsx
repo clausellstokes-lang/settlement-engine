@@ -490,14 +490,14 @@ export default function AccountDataPrivacySection({
                     || importResult?.campaignContentWarnings?.length) ? (
                     <details style={{ marginTop: SP.xs }}>
                       <summary style={{ cursor: 'pointer', fontWeight: 700 }}>
-                        {(
+                        What was left out ({(
                           (importResult.settlementsSkipped?.length || 0)
                           + (importResult.campaignsSkipped?.length || 0)
                           + namedSkips.length
                           + (importResult.settlementContentWarnings?.length || 0)
                           + (importResult.settlementRestoreNotices?.length || 0)
                           + (importResult.campaignContentWarnings?.length || 0)
-                        )} notices
+                        )})
                       </summary>
                       <ul style={{ margin: `${SP.xs}px 0 0`, paddingLeft: SP.lg, fontSize: FS['14'], color: BODY }}>
                         {(importResult.settlementsSkipped || []).map((s, i) => (
@@ -529,9 +529,18 @@ export default function AccountDataPrivacySection({
                 </div>
               )}
               <div>
-                <Button variant="ghost" size="md" style={GHOST_LINE.md} onClick={resetImport}>
-                  {importError ? 'Try another file' : 'Done'}
-                </Button>
+                {/* After an error the press opens the choice of a file at once, as the first step's does (row 828). */}
+                {importError ? (
+                  <>
+                    <Button variant="secondary" size="md" disabled={!canSave} onClick={() => importInputRef.current?.click()}>
+                      Choose export file
+                    </Button>
+                    <input ref={importInputRef} id="account-import-again" type="file" accept="application/json,.json" aria-label="Choose export file"
+                      disabled={!canSave} onChange={handleImportFile} style={{ display: 'none' }} />
+                  </>
+                ) : (
+                  <Button variant="ghost" size="md" style={GHOST_LINE.md} onClick={resetImport}>Done</Button>
+                )}
               </div>
             </div>
           )}

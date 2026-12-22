@@ -13,7 +13,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
 import { SampleCard } from '../../src/components/settlements/SampleCard.jsx';
 import { SampleDashboard } from '../../src/components/settlements/SampleDashboard.jsx';
-import { BORDER, swatch } from '../../src/components/theme.js';
+import { BORDER, SECOND } from '../../src/components/theme.js';
 
 beforeAll(() => {
   if (typeof window !== 'undefined' && !window.matchMedia) {
@@ -46,7 +46,8 @@ describe('the Library\'s sample card: the mark a word, the stripe gone, the hair
       // Every word and the one control stay.
       expect(screen.getByRole('heading', { name: sample.name })).toBeTruthy();
       // RE-AIMED BY STRICT F 1 (row 30): the act is Create's, as the chair ruled it there.
-      expect(screen.getByRole('button', { name: `Forge your own ${sample.name}` })).toBeTruthy();
+      // RE-AIMED (the second pass, sheet 8, row 777): this render is a visitor's, and a city is refused one.
+      expect(screen.getByRole('button', { name: sample.tier === 'city' ? `Sign in to forge ${sample.name}` : `Forge your own ${sample.name}` })).toBeTruthy();
       // RE-AIMED BY LIBRARY SHEET 1 (unit 4, L-T; the chair's order of 01:07 UTC on 2026-12-16): the tags are one line of
       // plain words parted by a dot, as the Gallery's line of tags; every word kept, no box and no capitals by style.
       const line = screen.getByTestId('sample-tags');
@@ -73,7 +74,8 @@ describe('the Library\'s samples: one mark over the group, a word in the kit\'s 
     expect(mark.style.letterSpacing).toBe('0.06em');
     expect(mark.style.fontWeight).toBe('800');
     // RE-AIMED to the ruled ink (the Library's letters of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): the samples' ink
-    expect(mark.style.color).toBe(css('color', swatch['#6B5340']));
+    // RE-AIMED (the second pass, sheet 8, row 805): one ink for the page's small capitals, the table heads'.
+    expect(mark.style.color).toBe(css('color', SECOND));
     expect(screen.queryAllByText('Sample'), 'no card repeats it').toHaveLength(0);
   });
 });

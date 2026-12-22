@@ -65,6 +65,7 @@ function HallCounter({ count }) {
 
 export default function FoundersHallPage({ onNavigate }) {
   const auth = useStore((s) => s.auth);
+  const isFounder = useStore((s) => s.isFounder?.() ?? false);
   // null until the server answers (RULED-4 HC4): with no answer the Hall cannot know
   // how many chairs are held, so it prints no count and no empty line.
   const [chairs, setChairs] = useState(null);
@@ -133,13 +134,18 @@ export default function FoundersHallPage({ onNavigate }) {
           {/* THE PRESENCE LAW (§5b): at thirty held the Request control is ABSENT —
               not disabled — and the completed truth stands in its place. Both arms
               derive from the SAME count the glance line renders. */}
-          <hr className="sg-rule" />
-          {letterboxOpen ? (
-            <RequestChairLetter auth={auth} onSubmit={submitLetter} onLoadStanding={loadStanding} />
-          ) : (
-            <div className="sg-prose">
-              <p>The Hall is full: all {HALL_CHAIR_COUNT} chairs are held.</p>
-            </div>
+          {!letterboxOpen ? (
+            <>
+              <hr className="sg-rule" />
+              <div className="sg-prose">
+                <p>The Hall is full: all {HALL_CHAIR_COUNT} chairs are held.</p>
+              </div>
+            </>
+          ) : isFounder ? null : ( // a founder holds a chair already: nothing is asked of them (NEW WORDS 2, row 26)
+            <>
+              <hr className="sg-rule" />
+              <RequestChairLetter auth={auth} onSubmit={submitLetter} onLoadStanding={loadStanding} />
+            </>
           )}
 
           {/* THE RETURN LEG (2026-09-18). /first-hundred already said "the founder
@@ -158,7 +164,7 @@ export default function FoundersHallPage({ onNavigate }) {
                   >
                     The First Hundred
                   </a>{' '}
-                  is a separate roll, and not for sale.
+                  is a separate roll, for the first hundred people to sign in.
                 </p>
               </div>
             </>

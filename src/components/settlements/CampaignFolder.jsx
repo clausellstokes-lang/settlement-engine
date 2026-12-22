@@ -1,6 +1,6 @@
 import { t } from '../../copy/index.js';
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
-import {ChevronDown, ChevronUp, Edit3, Check, X, Map as MapIcon, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
+import {Check, X, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
 // Campaign PDF export pulls in jsPDF (~200KB) plus the campaign layout.
 // Lazy-load on user action so the Settlements first paint stays light —
@@ -18,7 +18,7 @@ const generateWorldBook = (campaign, saves, ...rest) =>
 // V-17 THE CAMPAIGN IMPORT — the paste/upload → review → commit surface. Lazy so
 // its schema wall + review UI stay off the Settlements first paint.
 const CampaignImportPanel = lazy(() => import('./CampaignImportPanel.jsx'));
-import { GOLD, INK, MUTED, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS } from '../theme.js';
+import { GOLD, INK, MUTED, BODY, SECOND, BORDER, CARD, RED, RED_BG, sans, serif_, FS, swatch } from '../theme.js';
 import { isCampaignActive } from '../../lib/campaigns.js';
 import { useStore } from '../../store/index.js';
 import { resolveFaithUnlocked } from '../settlementDetail/resolveExportSeam.js';
@@ -37,7 +37,7 @@ import { track, EVENTS } from '../../lib/analytics.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
-import { formatDate } from '../gallery/galleryUtils.js';
+import { frozenUntil } from './frozenDate.js';
 
 // Screen-reader-only clip (the hidden caption + column heads) and a zero-box
 // <th> style so the folder table carries accessible column semantics without
@@ -79,6 +79,10 @@ ExportItem.launchSkinned = true;
 export function CampaignFolder({
   campaign,
   settlements,
+  // Every settlement the campaign holds, whatever the search and filters leave in `settlements` (the list's rows).
+  allSettlements = settlements,
+  noSettlementSaved = false,
+  showStatus = true,
   allModifiers,
   onViewSettlement,
   deleteId,
@@ -159,7 +163,7 @@ export function CampaignFolder({
       // an intent count with no completion count. Adding that counterpart is an
       // analytics-surface change, not this repair.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
-      await generateWorldBook(campaign, settlements, { mode, faithUnlocked });
+      await generateWorldBook(campaign, allSettlements, { mode, faithUnlocked });
     } catch (err) {
       setWbError(t('errors.worldBookFail'));
     } finally {
@@ -178,7 +182,7 @@ export function CampaignFolder({
       // HERE, before the exporter's dynamic import, so a chunk that never loads
       // still counts as an export the user asked for.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
-      await generateCampaignPDF(campaign, settlements, { faithUnlocked });
+      await generateCampaignPDF(campaign, allSettlements, { faithUnlocked });
     } catch (err) {
       setPdfError(t('errors.libraryPdfFail'));
     } finally {
@@ -209,22 +213,27 @@ export function CampaignFolder({
   const active = !retainedInactive && canManageCampaigns;
 
   if (!active) {
-    const retainedUntil = campaign.retentionExpiresAt
-      ? formatDate(campaign.retentionExpiresAt) // the site's day form (MEND 1 (F4))
-      : null;
+    const retainedUntil = frozenUntil(campaign.retentionExpiresAt);
     return (
       <div style={{
         display:'flex', alignItems:'center', gap:8, padding:'12px 0',
         borderTop:`1px solid ${BORDER}`,
-        opacity:0.72, color:MUTED, fontFamily:sans,
+        opacity: retainedInactive ? undefined : 0.72, color:MUTED, fontFamily:sans,
       }}>
         <FolderOpen size={14}/>
-        <span style={{ flex:1, fontFamily:serif_, fontWeight:700, color:SECOND }}>{realmNameOf(campaign)}</span>
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700 }}>
-          {retainedInactive
-            ? `Frozen${retainedUntil ? ` until ${retainedUntil}` : ''}`
-            : 'Available again with Cartographer'}
+        {/* Second pass, rows 768 and 803: a frozen campaign says under its name, in the body's ink and unfaded, when it
+            is deleted and what keeps it. */}
+        <span style={{ flex:1, minWidth:0 }}>
+          <span style={{ display:'block', fontFamily:serif_, fontWeight:700, color:SECOND }}>{realmNameOf(campaign)}</span>
+          {retainedInactive && (
+            <span style={{ display:'block', fontSize:FS['14'], color:BODY }}>
+              Frozen.{retainedUntil && <> Subscribe to Cartographer again before <strong>{retainedUntil}</strong>, or it is deleted.</>}
+            </span>
+          )}
         </span>
+        {!retainedInactive && (
+          <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), fontWeight:700 }}>Available again with Cartographer</span>
+        )}
       </div>
     );
   }
@@ -253,13 +262,12 @@ export function CampaignFolder({
               // eslint-disable-next-line jsx-a11y/no-autofocus -- inline rename field appears on user action; focus lets them type the new name immediately
               style={{ flex:1, padding:'2px 2px', border:'none', borderBottom:`1px solid ${GOLD}`, background:'transparent', fontSize:FS.sm, fontFamily:sans, outline:'none' }} autoFocus/>
             <IconButton Icon={Check} label="Save name" onClick={() => { onRenameCampaign(campaign.id, editDraft); setEditing(false); }} tone="ghost" size="sm"/>
-            <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="danger" size="sm"/>
+            <IconButton Icon={X} label="Cancel rename" onClick={() => setEditing(false)} tone="ghost" size="sm"/>
           </div>
         ) : (
           <span style={{ flex:1, fontSize:FS.md, fontWeight:700, color:INK, fontFamily:serif_ }}>{realmNameOf(campaign)}</span>
         )}
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED, fontFamily:sans }}>{settlements.length} settlement{settlements.length !== 1 ? 's' : ''}</span>
-        {campaign.mapState && <MapIcon size={11} color={GOLD} title="Map saved"/>}
+        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:BODY, fontFamily:sans }}>{settlements.length !== allSettlements.length ? `${settlements.length} of ` : ''}{allSettlements.length} settlement{allSettlements.length !== 1 ? 's' : ''}{campaign.mapState ? ', map saved' : ''}</span>
         {!editing && (
           // On a phone the row wraps and the actions stand alone on the second line, after the fold, which keeps the first
           // line's right end beside the count (LOOK PANELS 8's pin: at 360 the actions and the fold together outran the
@@ -292,7 +300,7 @@ export function CampaignFolder({
                   aria-haspopup="menu"
                   aria-expanded={exportOpen}
                   onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
-                  {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
+                  {wbBusy ? 'Making the book…' : pdfBusy ? 'Making the PDF…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
                 </Button>
                 {exportOpen && (
                   <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>
@@ -301,9 +309,9 @@ export function CampaignFolder({
                     <LaunchGatedExport block>
                       <ExportItem
                         Icon={BookOpen}
-                        label={wbBusy ? 'Binding…' : 'World book'}
+                        label={wbBusy ? 'Making the book…' : 'World book'}
                         desc="the full record, for the DM"
-                        disabled={settlements.length === 0 || wbBusy}
+                        disabled={allSettlements.length === 0 || wbBusy}
                         onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
                     </LaunchGatedExport>
                     <LaunchGatedExport block>
@@ -311,15 +319,15 @@ export function CampaignFolder({
                         Icon={BookOpen}
                         label="Player book"
                         desc="for the players"
-                        disabled={settlements.length === 0 || wbBusy}
+                        disabled={allSettlements.length === 0 || wbBusy}
                         onClick={(e) => { setExportOpen(false); handleWorldBook('player')(e); }} />
                     </LaunchGatedExport>
                     <LaunchGatedExport block>
                       <ExportItem
                         Icon={FileText}
-                        label={pdfBusy ? 'Exporting…' : 'Campaign PDF'}
-                        desc="a printable dossier"
-                        disabled={settlements.length === 0 || pdfBusy}
+                        label={pdfBusy ? 'Making the PDF…' : 'Campaign PDF'}
+                        desc="a short overview, for the DM"
+                        disabled={allSettlements.length === 0 || pdfBusy}
                         onClick={(e) => { setExportOpen(false); handleExportPdf(e); }} />
                     </LaunchGatedExport>
                     {!importShut && <ExportItem
@@ -331,16 +339,18 @@ export function CampaignFolder({
                 )}
               </div>
             )}
-            {!phone && <IconButton Icon={Edit3} label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }} tone="ghost" size="sm"/>}
-            {!phone && <IconButton Icon={X} label="Delete campaign" onClick={() => setConfirmDelete(!confirmDelete)} tone="danger" size="sm" pressed={confirmDelete}/>}
+            {/* One form for both lines (second pass, row 807): the settlement row's own. */}
+            {!phone && <Button variant="ghost" size="sm" aria-label="Rename campaign" onClick={() => { setEditing(true); setEditDraft(realmNameOf(campaign)); }}>Rename</Button>}
+            {!phone && <Button variant="ghost" size="sm" aria-label="Delete campaign" aria-pressed={confirmDelete} onClick={() => setConfirmDelete(!confirmDelete)} style={{ color:swatch.danger }}>Delete</Button>}
           </div>
         )}
         {/* THE FOLD (L9): the same control, its word and its spoken name as before, at the head's right end with the
             site's mark after its word (open: the down-pointing triangle; folded: the up-pointing one). */}
         <span style={{ marginLeft:'auto', display:'inline-flex' }}>
-          <IconButton Icon={collapsed ? ChevronUp : ChevronDown} label={collapsed ? 'Expand campaign' : 'Collapse campaign'}
-            word={`${collapsed ? 'Expand' : 'Collapse'} ${collapsed ? '▴' : '▾'}`} aria-expanded={!collapsed}
-            onClick={() => toggleCollapsed(campaign.id)} tone="ghost" size="md"/>
+          <Button variant="ghost" size="sm" aria-label={collapsed ? 'Expand campaign' : 'Collapse campaign'} aria-expanded={!collapsed}
+            onClick={() => toggleCollapsed(campaign.id)}>
+            {collapsed ? 'Expand ▴' : 'Collapse ▾'}
+          </Button>
         </span>
       </div>
 
@@ -377,7 +387,11 @@ export function CampaignFolder({
       {confirmDelete && (
         <DeleteConfirmation
           entityName={realmNameOf(campaign)}
-          details={`Its ${settlements.length} ${settlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone.`}
+          details={[
+            allSettlements.length > 0 && `Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`,
+            (campaign.mapState || campaign.worldState || campaign.wizardNews) && 'Its map and its events are deleted with it.',
+            'This cannot be undone.',
+          ].filter(Boolean).join(' ')}
           onConfirm={() => { onDeleteCampaign(campaign.id); setConfirmDelete(false); }}
           onCancel={() => setConfirmDelete(false)}
           confirmLabel="Delete" cancelLabel="Keep"
@@ -408,8 +422,10 @@ export function CampaignFolder({
       {!collapsed && (
         <div style={{ padding:'6px 8px 8px' }}>
           {settlements.length === 0 ? (
-            <div style={{ padding:'10px 8px', fontSize:chromeFontSize(FS.xs, mobile), color:MUTED, textAlign:'center', fontStyle:'italic' }}>
-              {phone ? 'No settlements in this campaign.' : 'No settlements in this campaign. Add one from a settlement’s Actions.'}
+            <div style={{ padding:'10px 15px', fontSize:FS['14'], color:BODY }}>
+              {allSettlements.length > 0 ? 'No settlements in this campaign match.'
+                : noSettlementSaved && !phone ? 'No saved settlements. Save one, then add it from its Actions.'
+                  : phone ? 'No settlements in this campaign.' : 'No settlements in this campaign. Add one from a settlement’s Actions.'}
             </div>
           ) : (
           // L3: the folder's register spans the sheet as the unassigned one does, so its hairlines meet the same edge.
@@ -429,7 +445,7 @@ export function CampaignFolder({
                   <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Settlement</span></th>
                   {/* Folded at phone width, exactly as the visible ledger's heads are. */}
                   {!mobile && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Size</span></th>}
-                  {!mobile && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Status</span></th>}
+                  {!mobile && showStatus && <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Status</span></th>}
                   <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Health</span></th>
                   <th scope="col" style={HIDDEN_TH}><span style={SR_ONLY}>Actions</span></th>
                 </tr>
@@ -462,6 +478,7 @@ export function CampaignFolder({
               selectMode={selectMode}
               selected={!!selectedIds?.has?.(String(settlement.id))}
               onToggleSelect={onToggleSelect}
+              showStatus={showStatus}
             />
           ))}
               </tbody>

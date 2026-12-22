@@ -37,7 +37,7 @@ import {
 } from '../../lib/importReconciliationRecovery.js';
 import { readImportCommandJournal } from '../../lib/importReconciliationCommandPersistence.js';
 import {
-  BODY, BORDER, CARD_ALT, GOLD, GREEN, INK, MUTED, RED,
+  BODY, GOLD, GREEN, INK, MUTED, RED,
   FS, SP, sans, serif_,
 } from '../theme.js';
 import Button from '../primitives/Button.jsx';
@@ -159,9 +159,12 @@ export default function StructuredCampaignReconciliation({
           recovery,
         );
         nextSession = restored.session;
-        notice = `${restored.restoredProposalIds.length} earlier choice${
-          restored.restoredProposalIds.length === 1 ? '' : 's'
-        } restored from this device.`;
+        // Said only where something was brought back (second pass, sheet 8, row 842).
+        if (restored.restoredProposalIds.length > 0) {
+          notice = `${restored.restoredProposalIds.length} earlier choice${
+            restored.restoredProposalIds.length === 1 ? '' : 's'
+          } restored from this device.`;
+        }
         const summary = reconciliationDecisionSummary(nextSession);
         if (summary.undecided === 0 && recovery.reviewedDrafts.length > 0) {
           const preview = previewImportReconciliation(nextSession);
@@ -353,10 +356,7 @@ export default function StructuredCampaignReconciliation({
 
       {recoveryNotice && (
         <div role="status" style={{
-          border: `1px solid ${BORDER}`,
-          padding: SP.sm,
           color: BODY,
-          background: CARD_ALT,
           fontFamily: sans,
           fontSize: proseFontSize(FS.xs, mobile),
           lineHeight: 1.45,
@@ -388,7 +388,7 @@ export default function StructuredCampaignReconciliation({
             onClick={() => fileRef.current?.click()}
             disabled={busy}
           >
-            {busy ? 'Reading the file…' : 'Choose an export file'}
+            {busy ? 'Reading the file…' : 'Choose export file'}
           </Button>
           <input
             ref={fileRef}
@@ -430,17 +430,19 @@ export default function StructuredCampaignReconciliation({
             disabled={!sourceCampaignId || busy}
             onClick={() => admitSource(ingest, sourceCampaignId)}
           >
-            Compare
+            Compare with your Library
           </Button>
         </>
       )}
 
       {phase === 'review' && session && decisionSummary && (
         <>
-          <div role="status" style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
-            {decisionSummary.total - decisionSummary.undecided} of {decisionSummary.total}
-            {' '}settlements chosen.
-          </div>
+          {session.proposals.length > 0 && (
+            <div role="status" style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
+              {decisionSummary.total - decisionSummary.undecided} of {decisionSummary.total}
+              {' '}settlements chosen.
+            </div>
+          )}
           <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
             {session.proposals.map(proposal => (
               <ImportProposalRow
@@ -458,22 +460,25 @@ export default function StructuredCampaignReconciliation({
           </ul>
           {session.proposals.length === 0 && (
             <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile) }}>
-              No settlements could be read from the file.
+              No settlements could be read from the file. Go back and choose another.
             </p>
           )}
-          {session.unsupported.length > 0 && (
+          {/* The settlements' own notes stand by each above; here only the campaign's things and a settlement that could
+              not be read (row 839). */}
+          {session.unsupported.some(issue => !issue.proposalId) && (
             <details style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
               <summary>
-                {session.unsupported.length} item
-                {session.unsupported.length === 1 ? '' : 's'} not added
+                {session.unsupported.filter(issue => !issue.proposalId).length} item
+                {session.unsupported.filter(issue => !issue.proposalId).length === 1 ? '' : 's'} not added
               </summary>
               <ul>
-                {session.unsupported.map(issue => (
-                  <li key={issue.issueId}>Not added: {issue.message}</li>
+                {session.unsupported.filter(issue => !issue.proposalId).map(issue => (
+                  <li key={issue.issueId}>{issue.message}</li>
                 ))}
               </ul>
             </details>
           )}
+          {session.proposals.length > 0 && (
           <Button
             variant="primary"
             size="sm"
@@ -483,6 +488,7 @@ export default function StructuredCampaignReconciliation({
           >
             Preview changes
           </Button>
+          )}
         </>
       )}
 
@@ -497,10 +503,7 @@ export default function StructuredCampaignReconciliation({
           <ImportMembershipTransfers session={session} />
           {!canExecute && (
             <div role="status" style={{
-              border: `1px solid ${BORDER}`,
-              padding: SP.sm,
               color: BODY,
-              background: CARD_ALT,
               fontFamily: sans,
               fontSize: proseFontSize(FS.xs, mobile),
               lineHeight: 1.45,
@@ -538,20 +541,8 @@ export default function StructuredCampaignReconciliation({
           </p>
           {session && ownerId && (
             <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-              Your choices and their results are kept on this device, but not the file&apos;s
-              settlements. To open them again, choose the same file.
-            </p>
-          )}
-          {journalSummary && !journalSummary.unavailable && (
-            <p role="status" style={{
-              margin: 0,
-              color: BODY,
-              fontFamily: sans,
-              fontSize: proseFontSize(FS.xs, mobile),
-            }}>
-              On your account: {journalSummary.applied} applied,
-              {' '}{journalSummary.unresolved} unconfirmed,
-              {' '}{journalSummary.found} recorded.
+              Your choices and their results are kept on this device; the file’s
+              settlements are not. To see your choices again, choose the same file.
             </p>
           )}
           {journalSummary?.unavailable && (

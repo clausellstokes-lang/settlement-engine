@@ -40,7 +40,7 @@ import PublicAvatar from '../primitives/PublicAvatar.jsx';
 import { viewToPath } from '../../lib/routes.js';
 import { useStore } from '../../store/index.js';
 import { readFirstHundredRoll } from '../../lib/firstHundredRoll.js';
-import { FIRST_HUNDRED_CAP, firstHundredRemaining } from '../../config/firstHundred.js';
+import { FIRST_HUNDRED_CAP } from '../../config/firstHundred.js';
 
 /** One row of the ruled list: the public name, and the image beside it (the standard rung, the letter circle when none). */
 function Honoree({ honoree }) {
@@ -67,7 +67,6 @@ export default function FirstHundredPage({ onNavigate }) {
   }, []);
 
   const honorees = roll ? roll.shown : [];
-  const remaining = roll ? firstHundredRemaining(roll.taken) : 0;
 
   return (
     <div className="sg">
@@ -80,10 +79,10 @@ export default function FirstHundredPage({ onNavigate }) {
         <div className="sg-prose">
           <p>
             A place here is a thank-you to the first hundred people to sign in to SettlementForge.
-            It grants no chair and no licence. When the roll is full, it closes.
+            It grants no chair and no plan. When the roll is full, it closes.
           </p>
           <p>
-            The founder chairs are separate:{' '}
+            The founder chairs are a separate roll, in{' '}
             <a
               href={viewToPath('founders')}
               onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('founders'); } }}
@@ -97,14 +96,14 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         {roll === null ? (
           <div className="sg-notice sg-prose">
-            <p>The roll did not load.</p>
+            <p>The roll did not load. Reload the page.</p>
           </div>
         ) : roll === undefined ? null : honorees.length > 0 ? (
           <>
             <div aria-live="polite" className="sg-roll-group">
-              {`${honorees.length} of ${FIRST_HUNDRED_CAP} named`}
+              {`${roll.taken} of ${FIRST_HUNDRED_CAP} places held`}
             </div>
-            <ul className="sg-roll">
+            <ul className="sg-roll sg-roll--faces">
               {honorees.map((h, i) => <Honoree key={`${h.name}-${i}`} honoree={h} />)}
             </ul>
           </>
@@ -116,7 +115,7 @@ export default function FirstHundredPage({ onNavigate }) {
             <div className="sg-actions">
               {signedIn ? (
                 <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
-                  Forge your first settlement
+                  Go to Forge
                 </Button>
               ) : (
                 <Button variant="primary" size="lg" onClick={() => setAuthModalOpen(true)}>
@@ -130,7 +129,7 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         <div className="sg-prose">
           <p>
-            Members appear by their public name, never by their account.{roll && <> Places remaining: {remaining}.</>}
+            Members appear by their public name, never by their account.
           </p>
         </div>
       </div>

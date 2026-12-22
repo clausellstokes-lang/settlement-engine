@@ -428,7 +428,7 @@ describe('E-E proseLeak JSX extension — component engine-token ratchet (shrink
     // special-cased by directory (that would be a judgment call outside this
     // enforcer's mandate) — but recorded here so nobody re-discovers it as a
     // mystery. NEVER raise.
-    const BUDGET = { flagKey: 29, tick: 0, week: 0, schema: 0, rawId: 0 };
+    const BUDGET = { flagKey: 28, tick: 0, week: 0, schema: 0, rawId: 0 };
     const totals = Object.values(currentJsxLeaks).reduce((t, c) => {
       for (const k of Object.keys(ZERO_LEAKS)) t[k] += c[k];
       return t;

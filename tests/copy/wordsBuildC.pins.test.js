@@ -56,16 +56,16 @@ export const ROWS = [
   ['RULED-7', 'S4', 'src/copy/en.js', 'after freeing one of your three free slots', "'You have 3 active settlements, the limit. Delete one, then reactivate this one.'"],
   ['RULED-7', 'S5', 'src/copy/en.js', 'Your three free settlement slots are already active.', "'You have 3 active settlements, the limit. Delete one, then try again.'"],
   ['RULED-7', 'S6', 'src/copy/en.js', "'That settlement could not be reactivated. Try again.'", "'That settlement was not reactivated. Try again.'"],
-  ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>\n                  Upgrade\n"],
+  ['RULED-7', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or Upgrade', "color:GOLD_TXT, fontWeight:700 }}>\n                    Upgrade\n"],
   ['RULED-7', 'C7', 'src/components/settlements/SettlementCard.jsx', "'Restoring...'", "'Reactivating…'"],
   ['RULED-7', 'C8', 'src/components/settlements/SettlementCard.jsx', 'yours to keep even while frozen', null],
   // RE-AIMED (JOIN 23, the chair; the approved row of the bulk bar's campaign menu with none): the line's new words stand,
   // the ruled words of before are held absent.
-  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with New campaign.</div>'],
-  ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'That export could not be created. Try again.'"],
+  ['RULED-7', 'B3', 'src/components/settlements/BulkActionBar.jsx', 'No campaigns. Make one with New campaign.', '>No campaigns yet. Create one with “New campaign”.</div>'],
+  ['RULED-7', 'B5', 'src/hooks/useLibraryBulkSelect.js', 'or export settlements individually', "'The file was not made. Try again.'"],
   ['RULED-7', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Give it a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
   ['RULED-7', 'F6', 'src/components/settlements/CampaignFolder.jsx', 'the full record, for your eyes', 'desc="the full record, for the DM"'],
-  ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone."],
+  ['RULED-7', 'F11', 'src/components/settlements/CampaignFolder.jsx', 'They will become unassigned, not deleted.', "`Its ${allSettlements.length} ${allSettlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library.`"],
   ['RULED-7', 'D1', 'src/components/screen/DmScreen.jsx', 'eyebrow="At the table"', 'title="DM Screen"'],
   ['RULED-7', 'D3', 'src/components/screen/DmScreen.jsx', 'the two faces of the table', 'title="DM Screen"'],
   ['RULED-7', 'D5', 'src/components/screen/DmScreen.jsx', 'Nothing on the table yet', '<h3>No settlement open</h3>'],
@@ -131,9 +131,14 @@ export const ROWS = [
   // C17 and B6 (ruled by message): the Library's delete confirms. The export sentence stays: a free account can export
   // a copy today (Account, Data and privacy, "Export data").
   // SPELLING 1 (the owner, 2026-12-19, "Do British spelling everywhere"; the chair's ruling of 17:09 UTC): the word moved to its British form.
-  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', 'Deleting it will remove those relationships from linked settlements.', "? `Its ${s.settlement.neighbourNetwork.length} neighbour links go with it. This cannot be undone.`"],
-  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', "'This settlement will be gone for good.", ": 'This cannot be undone.'}"],
-  ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', "details={selectedCount === 1 ? 'Its neighbour links go with it. This cannot be undone.' : 'Their neighbour links go with them. This cannot be undone.'}"],
+  // RE-AIMED (the second pass, sheet 8, row 772): the question's line moved to its one helper, which both presses call,
+  // and the bulk press says the neighbour sentence only where a chosen settlement has a link.
+  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', 'Deleting it will remove those relationships from linked settlements.', 'details={deleteDetails([s], [bought])}'],
+  ['BY-MESSAGE', 'C17', 'src/components/settlements/SettlementCard.jsx', "'This settlement will be gone for good.", null],
+  ['BY-MESSAGE', 'C17', 'src/components/settlements/deleteQuestion.js', 'Deleting it will remove those relationships', 'lost.push(`Its ${linked[0]} neighbour links go with it.`)'],
+  ['BY-MESSAGE', 'C17', 'src/components/settlements/deleteQuestion.js', 'gone for good', "'This cannot be undone.'"],
+  ['BY-MESSAGE', 'B6', 'src/components/settlements/BulkActionBar.jsx', 'These settlements will be gone for good', 'details={deleteDetails(chosenSaves, chosenSaves.map(save => bought(save.id)))}'],
+  ['BY-MESSAGE', 'B6', 'src/components/settlements/deleteQuestion.js', 'These settlements will be gone for good', "lost.push('Their neighbour links go with them.')"],
   // L11 (ruled by message): the clerk's affordance is withheld; the panel renders it only behind the constant.
   ['BY-MESSAGE', 'L11', 'src/components/tableLedger/TableLedgerPanel.jsx', '        <TableClerkAffordance\n', '{TABLE_CLERK_OFFERED && <TableClerkAffordance'],
   ['BY-MESSAGE', 'L11', 'src/lib/tableClerkOffered.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
@@ -183,12 +188,12 @@ export const ROWS = [
   ['RULED-8', 'TK4', 'src/copy/en.js', "'Failed to create ticket'", "'Your ticket was not created. Try again.'"],
   ['RULED-8', 'TK5', 'src/copy/en.js', "'Failed to send reply'", "'Your reply was not sent. Try again.'"],
   ['RULED-8', 'TK7', 'src/components/account/AccountTickets.jsx', 'This support ticket will stay linked', 'This ticket is about a message from SettlementForge.'],
-  ['RULED-8', 'DA1', 'src/copy/en.js', 'too large to import safely', "importTooLarge:      'That file is too large to import.',"],
+  ['RULED-8', 'DA1', 'src/copy/en.js', 'too large to import safely', "importTooLarge:      'That file is over 32 MB, the most that can be imported.',"],
   ['RULED-8', 'DA3', 'src/components/account/AccountDataPrivacySection.jsx', 'Import failed. Please try again.', "'The import did not finish. Check your Library before you try again.'"],
   ['RULED-8', 'DA4', 'src/components/account/AccountDataPrivacySection.jsx', 'Could not delete your content.', "'Not everything was deleted. Try again.'"],
   ['RULED-8', 'DA5', 'src/copy/en.js', 'Could not submit your request.', "'Your deletion request was not sent, and you are still signed in. Try again, or write to Support.'"],
   ['RULED-8', 'DA10', 'src/components/account/AccountDataPrivacySection.jsx', 'Campaign import needs premium', 'Campaigns need Cartographer, so this file’s campaigns are skipped.'],
-  ['RULED-8', 'DA11', 'src/store/accountImportBody.js', 'Campaign import needs premium', "reason: 'Importing campaigns needs Cartographer.',"],
+  ['RULED-8', 'DA11', 'src/store/accountImportBody.js', 'Campaign import needs premium', "reason: 'Campaigns come with Cartographer.',"],
   ['RULED-8', 'PP1-PP6', 'src/components/AccountPage.jsx', '<AccountPreferencesSection />', null],
   ['RULED-8', 'AK1', 'src/components/account/AccountAiKeysSection.jsx', '>AI provider &amp; keys</h2>', '>AI provider and keys</h2>'],
   ['RULED-8', 'AK2', 'src/components/account/AccountAiKeysSection.jsx', 'Bring your own provider key so Surveyor runs inference', "Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does\n          not use it."],
@@ -221,7 +226,7 @@ export const ROWS = [
   ['PLAIN-REST-1', 'FE2', 'src/components/FeatureErrorBoundary.jsx', 'The rest of the page still works.', null],
   ['PLAIN-REST-1', 'H1', 'src/components/SettlementsPanel.jsx', 'Your saved settlements and campaigns.', null],
   ['PLAIN-REST-1', 'N6', 'src/components/SettlementsPanel.jsx', 'Group settlements into one world.', null],
-  ['PLAIN-REST-1', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or upgrade', "fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>\n                  Upgrade\n"],
+  ['PLAIN-REST-1', 'C6', 'src/components/settlements/SettlementCard.jsx', 'Free a slot or upgrade', "color:GOLD_TXT, fontWeight:700 }}>\n                    Upgrade\n"],
   ['PLAIN-REST-1', 'C8', 'src/components/settlements/SettlementCard.jsx', 'Export this settlement as a PDF.', null],
   ['PLAIN-REST-1', 'B8', 'src/components/settlements/libraryDeleteHandlers.js', 'Try again in a moment.', "'Another deletion is still updating this campaign. Try again when it finishes.'"],
   // PLAIN REST 1, unit 4 (the account pages): the lines above that this lane ruled again, each row holding the line it
@@ -244,7 +249,7 @@ export const ROWS = [
   ['PLAIN-REST-1', '44991', 'src/hooks/useGalleryPageState.js', 'Report sent to the moderation queue.', "setActionNotice('Report sent.');"],
   ['PLAIN-REST-1', '46889', 'src/store/accountImportBody.js', 'Sign in or upgrade to import your data.', "error: 'Sign in to import settlements.'"],
   ['PLAIN-REST-1', '46939', 'src/store/accountImportBody.js', 'The durable campaign import service is unavailable.', "reason: 'It could not be imported.',"],
-  ['PLAIN-REST-1', '46940', 'src/store/accountImportBody.js', 'Campaign persistence was not confirmed.', "|| 'Its save to your account was not confirmed.',"],
+  ['PLAIN-REST-1', '46940', 'src/store/accountImportBody.js', 'Campaign persistence was not confirmed.', "reason: 'It may not have been saved. Look for it in your Library.'"],
   // PLAIN REST 1, unit 7 (the shell): the two lines above that this lane ruled again (FW2 and FW3 re-aimed), and the
   // unit's other lines, by the census row's id.
   ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Message sent.'],
@@ -288,10 +293,10 @@ export const ROWS = [
   // RE-AIMED (HUNDRED 1, the owner's order of 2026-12-21, "For the first 100 it requires them to sign in."): NEW was
   // '...the first hundred people to make a home in SettlementForge.', now the order's sentence, letter for letter.
   ['PLAIN-REST-1', '2811', 'src/components/founders/FirstHundredPage.jsx', 'thank-you, nothing more', 'A place here is a thank-you to the first hundred people to sign in to SettlementForge.'],
-  ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are separate:'],
-  ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'remaining: {remaining}.'],
+  ['PLAIN-REST-1', '2812', 'src/components/founders/FirstHundredPage.jsx', 'a separate thing, with their own page', 'The founder chairs are a separate roll, in'], // NEW WORDS 2, row 40
+  ['PLAIN-REST-1', '2817', 'src/components/founders/FirstHundredPage.jsx', 'quietly counted', 'places held`}'], // NEW WORDS 2, rows 32, 33
   ['PLAIN-REST-1', '2822', 'src/components/founders/FoundersHallPage.jsx', 'could carry itself.', null],
-  ['PLAIN-REST-1', '2827', 'src/components/founders/FoundersHallPage.jsx', 'a different roll, and an open one', 'is a separate roll, and not for sale.'],
+  ['PLAIN-REST-1', '2827', 'src/components/founders/FoundersHallPage.jsx', 'a different roll, and an open one', 'is a separate roll, for the first hundred people to sign in.'], // NEW WORDS 2, row 39
   ['PLAIN-REST-1', '2835', 'src/components/founders/RequestChairLetter.jsx', 'This is a letter.', "return 'Write a line or two more.';"],
   ['PLAIN-REST-1', '2842', 'src/components/founders/RequestChairLetter.jsx', 'There is nothing to track.', '<p>Letter sent.</p>'],
   ['PLAIN-REST-1', '45561', 'src/lib/foundersHall.js', 'nothing to qualify on', null],

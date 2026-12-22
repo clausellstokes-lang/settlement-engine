@@ -34,7 +34,7 @@ import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 /** The reasons this lane may record (engineRefusal.js), as a set. */
 const ENGINE_REASONS = new Set(SECTION_REROLL_REFUSAL_REASONS);
 import {
-  cloneJson, persistSaveUpdate, pickleCampaignState, sectionLocked, foldRegeneratedRoster,
+  cloneJson, persistSaveUpdate, pickleCampaignState, sectionLocked, foldRegeneratedRoster, foldRegeneratedHistory,
 } from './settlementSliceHelpers.js';
 
 /**
@@ -165,6 +165,12 @@ function clearSaidReroll(set) {
   });
 }
 
+/** H1: the share's hides could not be written first, so nothing landed; this lane's own failure line. @param {(fn: (s: any) => void) => void} set @param {string} section */
+function hidesNotWritten(set, section) {
+  set((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.REROLL_FAILED); });
+  return makeActionResult('regenSection', { ok: false, before: { reason: REFUSAL_REASONS.REROLL_FAILED, section, code: 'hides_not_written' } });
+}
+
 /** The active save's row in the library, or null. @param {() => any} get */
 function savedRowOf(get) {
   const saveId = get().activeSaveId;
@@ -187,7 +193,23 @@ function savedRowOf(get) {
  *   `remote` defaults to the build flag; `remoteOptions` are the transport's seams (both for tests)
  * @returns {Promise<unknown>}
  */
-export async function regenSectionAction(set, get, section, { remote = remoteFlagOpen(), remoteOptions } = {}) {
+export async function regenSectionAction(set, get, section, opts = {}) {
+  // H4 (LIFT 3): the share's last write waits for the record's own save, which this body sends at its end; a body that ends
+  // without sending one answers false, so that write is never left waiting
+  /** @type {(answer: unknown) => void} */
+  let landed = () => {};
+  const record = new Promise((resolve) => { landed = resolve; });
+  try {
+    return await regenSectionBody(set, get, section, opts, { record, landed });
+  } finally { landed(false); }
+}
+
+/**
+ * The body (above). @param {RegenSet} set @param {RegenGet} get @param {string} section
+ * @param {{ remote?: boolean, remoteOptions?: import('../lib/engineRemote.js').RemoteOptions }} opts
+ * @param {{ record: Promise<unknown>, landed: (answer: unknown) => void }} save the record's save: its answer, and its teller
+ */
+async function regenSectionBody(set, get, section, { remote = remoteFlagOpen(), remoteOptions }, { record, landed: tellRecord }) {
   const state = get();
   const { settlement, config, locks } = state;
   if (!settlement) return;
@@ -261,12 +283,9 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     const result = eng ? eng.regenNPCsPipeline(settlement, cfg, { locks }) : /** @type {{ parts: Record<string, unknown> }} */ (served).parts;
     const { _preservation, ...parts } = result;
     preservation = _preservation;
-    const landed = await foldRegeneratedRoster(get, set, parts, /** @type {PreservationReport} */ (_preservation));
+    const landed = await foldRegeneratedRoster(get, set, parts, /** @type {PreservationReport} */ (_preservation), record);
     // H1 (LIFT 3): the share's hides could not be written first, so nothing landed: this lane's own failure line, nothing written
-    if (landed && typeof landed === 'object') {
-      set((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.REROLL_FAILED); });
-      return makeActionResult('regenSection', { ok: false, before: { reason: REFUSAL_REASONS.REROLL_FAILED, section, code: 'hides_not_written' } });
-    }
+    if (landed && typeof landed === 'object') return hidesNotWritten(set, section);
     clearSaidReroll(set);
   } else if (section === 'history') {
     // This branch still assigns the whole history object, but the pipeline now
@@ -306,10 +325,10 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     /** @type {Record<string, unknown>} */
     const result = eng ? eng.regenHistoryPipeline(settlement, cfg) : /** @type {{ parts: Record<string, unknown> }} */ (served).parts;
     const { history, _regenSeed } = result;
-    set((s) => {
-      const draft = /** @type {RegenSettlement} */ (s.settlement);
-      draft.history = history; draft._regenSeed = _regenSeed;
-    });
+    // F6 (LIFT 3): the share's showings of events and tensions follow by the same order, the hides first
+    const landed = await foldRegeneratedHistory(get, set, { history, _regenSeed }, record);
+    if (landed && typeof landed === 'object') return hidesNotWritten(set, section);
+    clearSaidReroll(set);
   }
 
   // Compute the delta against the post-regen settlement.
@@ -351,9 +370,9 @@ export async function regenSectionAction(set, get, section, { remote = remoteFla
     if (typeof afterState.updateSavedSettlement === 'function') {
       afterState.updateSavedSettlement(activeSaveId, savePartial);
     }
-    persistSaveUpdate(activeSaveId, {
+    tellRecord(persistSaveUpdate(activeSaveId, {
       settlement: savePartial.settlement,
       campaignState: savePartial.campaignState,
-    });
+    }));
   }
 }

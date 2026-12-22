@@ -27,12 +27,10 @@
  * unfolds and back to the plate that opened it.
  */
 import { useLayoutEffect, useRef } from 'react';
-import { HALL, RING_TONE, RING_LABEL, numeralStyle, covenantProseStyle, quietLineStyle } from './hallRegister.js';
+import { HALL, RING_LABEL, covenantProseStyle, quietLineStyle } from './hallRegister.js';
 import { chairNumeral, seatedLabel } from '../../lib/foundersHall.js';
 import IconButton from '../primitives/IconButton.jsx';
-import { SP, FS, serif_, sans } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { SP, FS, serif_ } from '../theme.js';
 
 /**
  * @param {Object} props
@@ -40,7 +38,6 @@ import { chromeFontSize } from '../../design/proseScale.js';
  * @param {() => void} props.onClose
  */
 export default function ChairDrawer({ chair, onClose }) {
-  const mobile = useIsMobile();
   const open = Boolean(chair);
   const partRef = useRef(/** @type {HTMLElement | null} */ (null));
   const fromRef = useRef(/** @type {HTMLElement | null} */ (null));
@@ -84,7 +81,8 @@ export default function ChairDrawer({ chair, onClose }) {
     >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: SP.md }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs, minWidth: 0 }}>
-            <span style={numeralStyle(mobile)}>Chair {numeral}</span>
+            {/* the chair and the role in the roll's own row's inks and sizes (foundersHall.css, 3): NEW WORDS 2, row 29 */}
+            <span className="sg-hall-seat">Chair {numeral}</span>
             <h2
               id={titleId}
               style={{
@@ -96,15 +94,8 @@ export default function ChairDrawer({ chair, onClose }) {
             >
               {named ? chair.displayName : 'This chair is held'}
             </h2>
-            {ring && (
-              <span style={{
-                fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700,
-                letterSpacing: '0.08em', textTransform: 'uppercase', color: RING_TONE[ring],
-              }}>
-                {RING_LABEL[ring]}
-              </span>
-            )}
-            {seated && <span style={quietLineStyle(mobile)}>{seated}</span>}
+            {ring && <span className="sg-hall-role">{RING_LABEL[ring]}</span>}
+            {seated && <span style={quietLineStyle}>{seated}</span>}
           </div>
           <IconButton glyph="×" label="Close" onClick={onClose} tone="ghost" size="lg" />
         </div>
@@ -112,16 +103,12 @@ export default function ChairDrawer({ chair, onClose }) {
         <hr style={{ border: 0, borderTop: `1px solid ${HALL.rule}`, margin: 0, width: '100%' }} />
 
         {chair.bio ? (
-          <p style={{ ...covenantProseStyle, color: 'var(--oc-ink-body)' }}>{chair.bio}</p>
+          <p style={covenantProseStyle}>{chair.bio}</p>
         ) : (
-          <p style={{ ...covenantProseStyle, color: 'var(--oc-ink-body)', fontStyle: 'italic' }}>
+          <p style={{ ...covenantProseStyle, fontStyle: 'italic' }}>
             This founder has not written a line for their plate.
           </p>
         )}
-
-        <p style={{ ...quietLineStyle(mobile), color: HALL.faint, marginTop: 'auto' }}>
-          Nothing on this plate is shown without its holder&rsquo;s consent.
-        </p>
     </section>
   );
 }

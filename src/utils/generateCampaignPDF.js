@@ -156,7 +156,7 @@ function buildCover(d, campaign, settlements, generatedLabel) {
   d.text('CAMPAIGN DOSSIER', centerX, titleY, { align: 'center' });
 
   d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(28); st(d, INK);
-  const titleLines = wrap(d, realmNameOf(campaign, 'Untitled Campaign'), CW - 20, 28);
+  const titleLines = wrap(d, realmNameOf(campaign, 'Untitled campaign'), CW - 20, 28);
   let ty = titleY + 16;
   for (const line of titleLines.slice(0, 3)) {
     d.text(line, centerX, ty, { align: 'center' });

@@ -48,7 +48,9 @@ const PAIRS = [
   ['r2r-metropolis-78', "Thieves' Guild", CRIM_OLD, CRIM_NEW],
   ['r2s-under_siege-town-0', "Thieves' Guild", CRIM_OLD, CRIM_NEW],
   ['r2r-town-31', "Thieves' Guild", UND_OLD, UND_NEW],
-  ['r2s-under_siege-town-3', "Thieves' Guild", UND_OLD, UND_NEW],
+  // RE-PICKED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22: a siege makes the underground grow): town-3's guild is no
+  // longer below its seat's label, so its card keeps the claim (KEEP below); the lowest siege town below it is town-58
+  ['r2s-under_siege-town-58', "Thieves' Guild", UND_OLD, UND_NEW],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-religious_conversion-metropolis-0's seat lit no longer ranks
   // above the guild's label; the lowest r2s-religious_conversion-metropolis whose Thieves' Guild draws the underworld line
   // beside a seat ranked above it is metropolis-19 (Strong over Significant: 19 58 128 137 of 200)
@@ -59,6 +61,7 @@ const KEEP = [
   ['r2r-city-17', 'Religion', ARC_ORDERS], // re-keyed by identity at SR4: the same sibling, the old special case's "The arcane orders have" retired
   ['r2r-city-16', "Thieves' Guild", CRIM_OLD],
   ['r2r-town-8', "Thieves' Guild", UND_OLD],
+  ['r2s-under_siege-town-3', "Thieves' Guild", UND_OLD],
 ];
 /** @type {Record<string, any>} */
 const births = {};

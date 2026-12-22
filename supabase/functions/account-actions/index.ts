@@ -307,10 +307,10 @@ export async function handleAccountActions(
         const ticket = (data ?? {}) as Record<string, unknown>;
         const notified = await sendEmail(
           callingUser.email ?? null,
-          `Support request ${ticket.ticket_number ?? ""} received`,
+          `Support ticket ${ticket.ticket_number ?? ""} received`,
           `Your ticket ${ticket.ticket_number ?? ""} is open.\n\n` +
           `Subject: ${subject.trim()}\n\n` +
-          `Replies come by email and in Account > Support.`,
+          `Replies come by email, and in Account, under Support.`,
         );
         return json({ success: true, ticket: data, notified });
       }
@@ -507,10 +507,10 @@ export async function handleAccountActions(
                 to: [to],
                 subject: "Your account deletion request",
                 text:
-                  `We received your request to delete your account.\n\n` +
-                  `Your account will be anonymised and locked after a ` +
-                  `${graceDays()}-day grace period. If this wasn't you, or you ` +
-                  `change your mind, contact support before then to cancel.`,
+                  `You asked for your account to be deleted. After a ` +
+                  `${graceDays()}-day grace period it is closed, and your sign-in, ` +
+                  `email address and display name are removed. If this wasn’t you, ` +
+                  `or you change your mind, write to Support before then.`,
               }),
             });
           }

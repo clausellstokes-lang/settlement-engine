@@ -117,6 +117,7 @@ function noscriptSummary({ heading, description, extraHtml = '' }) {
     .join(' · ');
   return (
     '<noscript>\n' +
+    '      <p>SettlementForge needs JavaScript. Turn it on in your browser, then reload the page.</p>\n' +
     `      <h1>${escapeText(heading)}</h1>\n` +
     `      <p>${escapeText(description)}</p>\n` +
     (extraHtml ? `      ${extraHtml}\n` : '') +

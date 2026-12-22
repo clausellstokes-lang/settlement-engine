@@ -42,7 +42,7 @@ import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { CLOSED_LINES } from '../../src/components/pricing/closedLines.js';
 import AnonTierTeaser from '../../src/components/AnonTierTeaser.jsx';
-import SaveQuotaMeter, { PREMIUM_PITCH } from '../../src/components/settlements/SaveQuotaMeter.jsx';
+import SaveQuotaMeter from '../../src/components/settlements/SaveQuotaMeter.jsx';
 import DossierLadderModal from '../../src/components/dossier/DossierLadderModal.jsx';
 import LandingBelowFold from '../../src/components/home/LandingBelowFold.jsx';
 
@@ -222,17 +222,19 @@ describe('row 30 — the save meter (SaveQuotaMeter.jsx)', () => {
       const onUpgrade = vi.fn();
       render(<SaveQuotaMeter tier="free" used={3} max={3} onUpgrade={onUpgrade} />);
       expect(screen.queryByTestId('premium-pitch')).toBeNull();
-      expect(screen.queryByText(PREMIUM_PITCH)).toBeNull();
+      expect(screen.queryByText(/Unlock the simulation/)).toBeNull();
       expect(screen.getByTestId('quota-bar')).toBeTruthy();
       expect(screen.getByTestId('quota-label').textContent).toMatch(/No room for more saved settlements/);
       expect(screen.queryByRole('button', { name: /Upgrade/ })).toBeNull();
       cleanup();
     }
   });
-  test('both doors opened by the double: the pitch returns', () => {
+  // RE-AIMED (the second pass, sheet 8, rows 791 and 792): the pitch and the living-world clause left the page.
+  test('both doors opened by the double: still no pitch', () => {
     ALL_OPEN();
     render(<SaveQuotaMeter tier="free" used={1} max={3} onUpgrade={() => {}} />);
-    expect(screen.getByTestId('premium-pitch').textContent).toBe(PREMIUM_PITCH);
+    expect(screen.queryByTestId('premium-pitch')).toBeNull();
+    expect(screen.queryByText(/Unlock the simulation/)).toBeNull();
   });
 });
 
@@ -246,10 +248,10 @@ describe("the save meter's Cartographer line (SaveQuotaMeter.jsx)", () => {
       cleanup();
     }
   });
-  test("the Realm's door opened by the double: the clause returns", () => {
+  test("the Realm's door opened by the double: the line is the same", () => {
     H.open = [DOOR.REALM];
     render(<SaveQuotaMeter tier="premium" used={12} max={Infinity} />);
-    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements · the living world is unlocked.');
+    expect(screen.getByTestId('quota-label').textContent).toBe('Unlimited saved settlements');
   });
 });
 

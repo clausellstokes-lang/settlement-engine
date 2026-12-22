@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { lazy, Suspense, useContext, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
 import {FolderOpen, ArrowRight, Unlock, BookMarked, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
@@ -19,7 +19,6 @@ import LivingWorldSignalRow from './LivingWorldSignalRow.jsx';
 import HealthPip from './HealthPip.jsx';
 import Button from '../primitives/Button.jsx';
 import { useLockedShareStop, LockedSharePress, LockedShareQuestion } from '../gallery/LockedShareStop.jsx';
-import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import { emblem } from '../../design/organic/ornament/compose.js';
@@ -37,6 +36,10 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 // THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
 // never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
 import { TIER_LABELS } from '../new/design.js';
+import { frozenUntil } from './frozenDate.js';
+import { deleteDetails } from './deleteQuestion.js';
+import { RowError } from './rowError.js';
+import { useBoughtAnswers } from './useBoughtAnswers.js';
 import { INK as OINK } from '../../design/organic/ink.js'; // CARDS 3: the kit's hairline above the frozen notice
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
@@ -73,9 +76,11 @@ const plainModeOf = (editor) =>
 // Renders a <tr>: both call sites (the unassigned pile + each CampaignFolder) wrap
 // it in a <table class ledger>, so a bare-mounted card is a <tr> under the test's
 // container (jsdom-tolerant; every query is by text/label/testid, not tag).
-export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect }) {
+export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId, deleteConfirmed, campaigns, addToCampaign, removeFromCampaign, currentCampaignId, regionalCounts, onReactivate, canReactivate, reactivatingId, onCanonize, worldState = null, regionalGraph = null, nameFor, onCreateCampaign, onNavigate, canManageCampaigns = false, selectMode = false, selected = false, onToggleSelect, showStatus = true }) {
   const mobile = useIsMobile();
   const phone = useIsMobile(601); // PHONE VIEW 1: at a phone's width (`max-width: 600px`) a town is opened and deleted, not changed
+  const rowError = useContext(RowError);
+  const errorLine = rowError && String(rowError.saveId) === String(s.id) ? rowError.text : null;
   const [menuOpen, setMenuOpen] = useState(false);
   const [destroyOpen, setDestroyOpen] = useState(false);
   const menuRef = useRef(null);
@@ -84,7 +89,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // Pre-launch lockout (lib/launchGate.js): the two upgrade routes on this row
   // render disabled and wear the pill until purchases open.
   const purchasesAreOpen = purchasesOpen();
-  const ts = (t) => {
+  const ts = (t, withHour = true) => {
     // An absent or unparseable timestamp must NEVER render the literal "Invalid
     // Date": new Date(undefined).toLocaleDateString() returns that string WITHOUT
     // throwing, so the try/catch alone never fires. Guard on getTime() NaN and
@@ -99,7 +104,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
     // The year in full (site defects B, section G, measured 2026-12-06: "Dec 6, 26,
     // 10:14 AM" read the year as a day): the product's date form elsewhere (the
     // Gallery's, the purchase ledger's "Dec 6, 2026"), with the row's time kept.
-    try { return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}); } catch { return ''; }
+    try { return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',...(withHour && {hour:'2-digit',minute:'2-digit'})}); } catch { return ''; }
   };
   const active = isSaveActive(s);
   const planInactive = isPlanInactiveSave(s);
@@ -114,10 +119,16 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // destruction, which the canon mark already answers.
   const menuHasLine = isCanon || CANONIZE_LINE_SHOWN || !!currentCampaignId
     || (campaigns || []).some(c => c.id !== currentCampaignId) || (canManageCampaigns && !(campaigns || []).length);
-  const retentionUntil = s.retentionExpiresAt ? ts(s.retentionExpiresAt) : null;
+  // THE FROZEN SETTLEMENT'S DATE (second pass, rows 767 and 803): the day the plan's end deletes it (migration 024), in the
+  // British long form. A settlement whose PDF was bought is kept (migration 165) and says only that it is frozen; while
+  // that is not known the deletion is said with the exception it has.
+  const retentionUntil = frozenUntil(s.retentionExpiresAt);
+  // Asked for a frozen row's line and, when its delete question opens, for what the delete would take: yes, no, or not
+  // known (a reading still on its way, or failed).
+  const bought = useBoughtAnswers((planInactive && !!retentionUntil) || deleteId === s.id ? [s.id] : [])(s.id);
   // The saved-on line: prefer the durable `timestamp` (Supabase updated_at), fall
   // back to the numeric `savedAt` epoch that the local save path always stamps.
-  const savedWhen = ts(s.timestamp ?? s.savedAt);
+  const savedWhen = ts(s.timestamp ?? s.savedAt, !mobile);
   const campaignMutationVersion = useStore(state => {
     const advances = (state.advanceInFlight || []).map(String).join(',');
     const deletions = (state.campaignMutationLocks || []).map(lock => lock.token).join(',');
@@ -284,13 +295,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const stressObj = s.settlement?.stress
     ? (Array.isArray(s.settlement.stress) ? s.settlement.stress[0] : s.settlement.stress)
     : null;
-  const memoLine = stressObj?.label || null;
-
-  // The row's "world" after the interpunct — its owning campaign's name (the
-  // ledger idiom "name · world"), resolved from the campaigns roster. Null for an
-  // unassigned row (no campaign ⇒ just the name). A stored default realm name prints
-  // plain: the found campaign is printed by realmNameOf (point 129).
-  const campaignName = currentCampaignId ? (realmNameOf((campaigns || []).find(c => c.id === currentCampaignId)) || null) : null;
+  // A crisis's name is written with one capital (row 795).
+  const memoLine = stressObj?.label ? stressObj.label.charAt(0) + stressObj.label.slice(1).toLowerCase() : null;
 
   // Whole-row click is a MOUSE-ONLY convenience: the explicit Open button (and,
   // in select mode, the checkbox) is the real accessible affordance, so the row
@@ -315,7 +321,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const rowBg = active ? undefined : swatch['#EEE9DF'];
   // Column count for the full-width confirmation / recovery rows. The tally column
   // exists only in select mode: [tally?] settlement · tier · phase · standing · actions.
-  const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : 4) + 1;
+  const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : showStatus ? 4 : 3) + 1;
   const door = useLockedShareStop(s); // EDIT PAGE 2 (4a): a locked, shared town's share can be ended here
 
   // Destructive: quiet, separated by a scale-based gap. Named by its WORD (site defects B, section G, measured
@@ -344,7 +350,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       <tr
         data-testid="settlement-card"
         onClick={handleCardActivate}
-        style={{ background: rowBg, cursor: active ? 'pointer' : 'default', opacity: active ? 1 : 0.68 }}
+        style={{ background: rowBg, cursor: active ? 'pointer' : 'default', opacity: active || planInactive ? 1 : 0.68 }}
       >
         {selectMode && (
           // The margin tally — the select checkbox re-vehicled to the ledger's
@@ -393,8 +399,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     style={{ display:'inline', padding:0, minHeight:0, maxWidth:'100%', overflow:'hidden', textOverflow:'ellipsis', whiteSpace: mobile ? 'normal' : 'nowrap', textAlign:'left', fontFamily:serif_, fontSize:'inherit', fontWeight:'inherit', color:INK, textDecorationLine:'underline', textDecorationColor:BORDER, textDecorationThickness:'1px', textUnderlineOffset:'0.2em' }}>{s.name}</Button>
                 : s.name}
             </h3>
-            {/* The owning campaign after the name, no mark before it (MEND 1 (J)). */}
-            {campaignName && <span style={{ fontSize:FS.sm, color:SECOND, whiteSpace: mobile ? 'normal' : 'nowrap', flexShrink: mobile ? 1 : 0 }}>{campaignName}</span>}
           </div>
           {/* ⛔ THE FOLDED COLUMNS (browser pass 3, 2026-09-19). At phone width the Size and
               Status cells below do not render — six columns of ledger measured 547 px inside a
@@ -406,10 +410,14 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           {mobile && (
             <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
               <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
-              <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
-              {isCanon
-                ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
-                : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved').toLowerCase()}</span>}
+              {showStatus && (
+                <>
+                  <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
+                  {isCanon
+                    ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
+                    : <span style={{ color:SECOND }}>{t('lifecycle.labels.saved').toLowerCase()}</span>}
+                </>
+              )}
               {alreadyDestroyed && (
                 <>
                   <span aria-hidden="true" style={{ color:MUTED, marginInlineStart:-SP.xs }}>,</span>
@@ -418,8 +426,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               )}
             </div>
           )}
-          {/* Memo-line — the settlement's live situation, in the surveyor's italic. */}
-          {memoLine && <div style={{ marginTop:2, fontStyle:'italic', fontSize:FS.sm, color:SECOND }}>{memoLine}</div>}
+          {/* Memo-line — the settlement's live situation, upright, at the size of the date under it (second pass, row 795). */}
+          {memoLine && <div style={{ marginTop:2, fontSize:FS['14'], color:SECOND }}>{memoLine}</div>}
 
           {/* Living-world detail — retained verbatim; the row is self-gating so a
               peaceful, non-campaign, deity-free card shows only the identity line. */}
@@ -431,8 +439,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             {!active && (
               // ON THE PAPER (CARDS 3, AA-9 point 4; the notice's form, the chair's ruling of 06:56 UTC): one line in the second
               // ink under the kit's hairline; no ground. The hairline's 1 px comes out of the top padding, so the words keep their place.
-              <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:SECOND, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
-                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}.
+              <div style={{ fontSize:FS['14'], color:BODY, borderTop:`1px solid ${OINK.hairline}`, padding:'1px 6px 2px', alignSelf:'flex-start' }}>
+                Frozen.{retentionUntil && bought !== true && <> Reactivate it before <strong>{retentionUntil}</strong>, or it is deleted{bought === null && ', unless you bought its PDF'}.</>}
               </div>
             )}
             {/* EDIT PAGE 2 (the chair's ruling (4a)): a locked town that is shared can still end its share, here */}
@@ -445,15 +453,15 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 the path forward render as a VISIBLE line (not the hover-only title),
                 scoped to the blocked state so reactivatable/active rows stay clean. */}
             {!active && planInactive && !canReactivate && (
-              <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap', fontSize:chromeFontSize(FS.xs, mobile), color:BODY }}>
-                <span>You have {FREE_SAVE_LIMIT} active settlements, the limit.</span>
-                {/* The pill wraps below the label (closed only) so the Settlement
-                    column keeps its width. */}
-                <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
-                  style={{ padding:'6px 10px', fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                  Upgrade
-                  {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
-                </Button>
+              <div style={{ display:'flex', alignItems:'center', gap:6, flexWrap:'wrap', fontSize:FS['14'], color:BODY }}>
+                <span>You have {FREE_SAVE_LIMIT} active settlements, the limit. Delete one, then reactivate this one.</span>
+                {/* Second pass, row 786: until plans are sold no Upgrade is drawn here, as at the head of the page. */}
+                {purchasesAreOpen && (
+                  <Button variant="ghost" size="sm" onClick={() => onNavigate?.('pricing')}
+                    style={{ padding:'6px 10px', fontSize:FS['14'], color:GOLD_TXT, fontWeight:700 }}>
+                    Upgrade
+                  </Button>
+                )}
               </div>
             )}
 
@@ -493,17 +501,17 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   <div style={{ display:'flex', gap:SP.xs, flexWrap:'wrap' }}>
                     {regionalCounts.queued > 0 && (
                       <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
-                        {regionalCounts.queued} changes queued
+                        {regionalCounts.queued} {regionalCounts.queued === 1 ? 'change' : 'changes'} waiting
                       </span>
                     )}
                     {regionalCounts.applied > 0 && (
                       <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
-                        {regionalCounts.applied} applied
+                        {regionalCounts.applied} {regionalCounts.applied === 1 ? 'change' : 'changes'} applied
                       </span>
                     )}
                     {regionalCounts.resolved > 0 && (
                       <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:500, color:SECOND, padding:'1px 6px', whiteSpace:'nowrap', display:'inline-flex', alignItems:'center', gap:2 }}>
-                        {regionalCounts.resolved} resolved
+                        {regionalCounts.resolved} {regionalCounts.resolved === 1 ? 'change' : 'changes'} resolved
                       </span>
                     )}
                   </div>
@@ -525,7 +533,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 and its "AM" or "PM" broke onto a line alone; it no longer breaks, and the table gives the cell the few px it needs. */}
             {savedWhen && (
               <div style={{ fontSize:FS['14'], color:BODY, display:'flex', alignItems:'center', gap:6, whiteSpace:'nowrap' }}>
-                {savedWhen}
+                Updated {savedWhen}
               </div>
             )}
           </div>
@@ -553,7 +561,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             derivation that hides the destroy affordance, so the mark appears in the
             same repaint the affordance disappears in. A standing row renders exactly
             as before — the guard yields nothing. */}
-        {!mobile && (
+        {!mobile && showStatus && (
         <td style={LEDGER_CELL}>
           {/* THE FLOORS (FIXES 1, row i-42): "Saved" at 14 px, size only. */}
           {isCanon
@@ -612,7 +620,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
                 >
-                  {exportBusy ? 'Exporting…' : 'Export PDF'}
+                  {exportBusy ? 'Making the PDF…' : 'Export PDF'}
                 </Button>
               </LaunchGatedExport>
               {deleteControl}
@@ -671,7 +679,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                           campaign meets campaigns on the plans' page. */}
                       {!currentCampaignId && !canManageCampaigns && campaigns.length === 0 ? null : (
                         <>
-                          <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />
+                          {/* A line only between two groups (second pass, row 800): none before the first choice. */}
+                          {(isCanon || CANONIZE_LINE_SHOWN) && <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />}
 
                           {/* Constructive campaign membership — add / move. */}
                           {campaigns.map(c => c.id === currentCampaignId ? null : (
@@ -699,12 +708,12 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                       {/* Destructive removal sits last, behind its own divider. */}
                       {currentCampaignId && (
                         <>
-                          <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />
+                          {(isCanon || CANONIZE_LINE_SHOWN || (campaigns || []).some(c => c.id !== currentCampaignId)) && <div style={{ height:1, background:BORDER, margin:'2px 4px' }} />}
                           <Button variant="ghost" fullWidth disabled={mutationBlocks.removal} onClick={() => {
                             const result = removeFromCampaign(currentCampaignId, s.id);
                             if (result?.ok !== false) setMenuOpen(false);
                           }}
-                            style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', fontSize:FS.sm, color:swatch.danger, fontWeight:500 }}>
+                            style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', fontSize:FS.sm, color:INK, fontWeight:500 }}>
                             Remove from campaign
                           </Button>
                         </>
@@ -741,6 +750,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         </td>
       </tr>
 
+      {/* Row 798: what went wrong with this settlement, under it. */}
+      {errorLine && <tr aria-label={errorLine}><td colSpan={colCount} style={{ padding:`0 ${SP.md}px ${SP.sm}px` }}><div role="alert" style={{ fontSize:FS['14'], color:swatch.danger, fontFamily:sans }}>{errorLine}</div></td></tr>}
+
       {/* EDIT PAGE 2 (4a, cure (ii)): the door's question, a full-width ledger row under the card's row */}
       {door.asking && <tr><td colSpan={colCount} style={{ padding: 0, borderTop: LEDGER_CELL.borderTop }}><LockedShareQuestion door={door} /></td></tr>}
 
@@ -751,11 +763,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
           <td colSpan={colCount} style={{ padding:`0 ${SP.md}px`, borderTop: LEDGER_CELL.borderTop }}>
             <DeleteConfirmation
               entityName={s.name}
-              details={(s.settlement?.neighbourNetwork||[]).length > 1
-                ? `Its ${s.settlement.neighbourNetwork.length} neighbour links go with it. This cannot be undone.`
-                : (s.settlement?.neighbourNetwork||[]).length === 1
-                  ? 'Its neighbour link goes with it. This cannot be undone.'
-                  : 'This cannot be undone.'}
+              details={deleteDetails([s], [bought])}
               confirmLabel="Delete" cancelLabel="Keep"
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}

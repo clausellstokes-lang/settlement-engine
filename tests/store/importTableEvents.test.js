@@ -81,7 +81,7 @@ describe('importTableEvents store action', () => {
     const entry = store.getState().campaigns[0].wizardNews.entries.find(e => e.source === 'table');
     expect(entry.summary).toBe('the steward embezzled the tithe'); // verbatim flavor
     expect(entry.headline).not.toContain('embezzled');              // headline is typed-only
-    expect(entry.headline).toMatch(/Exposure/);
+    expect(entry.headline).toBe('From your table: a secret laid bare'); // row 861
     expect(entry.significance).toBe('notable');                     // from band, not text
   });
 

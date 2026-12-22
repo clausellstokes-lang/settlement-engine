@@ -131,10 +131,24 @@ function titleCase(s: string): string {
   return s.replace(/(^|[\s_-])([a-z])/g, (_m, sep, ch) => sep.replace(/_/g, ' ') + ch.toUpperCase());
 }
 
-/** Fit a long name onto the card: hard-cap length, ellipsize the overflow. */
-function fitName(name: string): string {
-  const clean = name.replace(/\s+/g, ' ').trim();
-  return clean.length > 34 ? `${clean.slice(0, 33)}…` : clean;
+// The words a reader is shown for the stored tokens. Kept in sync with src/config/tierFacts.js
+// (SIZE_LABEL, TERRAIN_LABELS).
+const SIZE_WORDS: Record<string, string> = {
+  thorp: 'Thorpe', hamlet: 'Hamlet', village: 'Village',
+  town: 'Town', city: 'City', capital: 'Metropolis', metropolis: 'Metropolis',
+};
+const TERRAIN_WORDS: Record<string, string> = {
+  plains: 'Farmland', forest: 'Forest', hills: 'Rolling hills', riverside: 'River valley',
+  coastal: 'Coastal', mountain: 'Mountain', desert: 'Desert',
+};
+
+/** A glyph's widest advance in ems, by class (measured on the card's bold faces). */
+const EM: Array<[RegExp, number]> = [[/[ijlI .,:;'’!|()-]/, 0.42], [/[mwMW@]/, 1.12], [/[A-HJ-LN-VX-Z]/, 0.83], [/[a-z0-9]/, 0.66]];
+
+/** The size at which a line stands inside `room` px: `full` until it is too long for it. */
+function fitSize(text: string, room: number, full: number): number {
+  const ems = [...text].reduce((n, ch) => n + (EM.find(([re]) => re.test(ch))?.[1] ?? 1), 0);
+  return Math.min(full, Math.floor(room / Math.max(ems, 1)));
 }
 
 /** Build up to three coarse stat chips from the fields that are present. */
@@ -150,15 +164,17 @@ function statChips(p: OgProjection): Array<{ label: string; value: string }> {
 }
 
 export function buildCardSvg(p: OgProjection): string {
-  const name = esc(fitName(p.name || 'A Settlement'));
+  const rawName = (p.name || '').replace(/\s+/g, ' ').trim() || 'A settlement';
+  const name = esc(rawName);
+  const nameSize = fitSize(rawName, OG_WIDTH - 120, 76);
   const tierTerrain = esc(
-    [p.tier ? titleCase(p.tier) : '', p.terrain ? titleCase(p.terrain) : '']
+    [p.tier ? SIZE_WORDS[p.tier] || titleCase(p.tier) : '', p.terrain ? TERRAIN_WORDS[p.terrain] || titleCase(p.terrain) : '']
       .filter(Boolean)
       .join('  ·  ') || 'Living settlement',
   );
   const chips = statChips(p);
 
-  // Chip band: center a row of up to three fixed-width plates.
+  // The facts: a centred row of up to three, on the paper, a hairline between them.
   const chipW = 330;
   const chipGap = 24;
   const rowW = chips.length * chipW + (chips.length - 1) * chipGap;
@@ -167,11 +183,12 @@ export function buildCardSvg(p: OgProjection): string {
   const chipsSvg = chips
     .map((c, i) => {
       const x = startX + i * (chipW + chipGap);
+      const rule = i === 0 ? '' : `
+      <line x1="${x - chipGap / 2}" y1="${chipY + 8}" x2="${x - chipGap / 2}" y2="${chipY + 88}" stroke="#E2CE9F" stroke-width="1.5"/>`;
       return `
-    <g>
-      <rect x="${x}" y="${chipY}" width="${chipW}" height="96" rx="10" fill="#FFFFFF" stroke="#E2CE9F" stroke-width="1.5"/>
+    <g>${rule}
       <text x="${x + chipW / 2}" y="${chipY + 34}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="19" letter-spacing="1.5" fill="#9A7B34">${esc(c.label.toUpperCase())}</text>
-      <text x="${x + chipW / 2}" y="${chipY + 70}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="30" fill="#3A2E18">${esc(c.value)}</text>
+      <text x="${x + chipW / 2}" y="${chipY + 70}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="${fitSize(c.value, chipW - chipGap, 30)}" fill="#3A2E18">${esc(c.value)}</text>
     </g>`;
     })
     .join('');
@@ -198,7 +215,7 @@ export function buildCardSvg(p: OgProjection): string {
   <text x="60" y="98" font-family="Nunito, sans-serif" font-weight="600" font-size="20" letter-spacing="2" fill="#C4B48A">A SHARED SETTLEMENT</text>
 
   <!-- Settlement name (serif display) -->
-  <text x="${OG_WIDTH / 2}" y="292" text-anchor="middle" font-family="Lora, Georgia, serif" font-weight="700" font-size="76" fill="#8C6F32">${name}</text>
+  <text x="${OG_WIDTH / 2}" y="292" text-anchor="middle" font-family="Lora, Georgia, serif" font-weight="700" font-size="${nameSize}" fill="#8C6F32">${name}</text>
   <!-- Tier · terrain subtitle -->
   <text x="${OG_WIDTH / 2}" y="352" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="600" font-size="30" fill="#4A3B22">${tierTerrain}</text>
 

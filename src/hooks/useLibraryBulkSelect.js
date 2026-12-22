@@ -15,6 +15,7 @@
 
 import { useCallback, useState } from 'react';
 import { filesWithoutSeeds } from '../lib/exportSeedStrip.js';
+import { ACCOUNT_EXPORT_VERSION } from '../lib/accountTransferContract.js';
 
 /**
  * @param {{
@@ -105,8 +106,9 @@ export function useLibraryBulkSelect({
     try {
       setExportError('');
       const blob = new Blob(
-        // Point 129 (decision SEED-3, ruling 129-S4): the file carries no seed.
-        [JSON.stringify(filesWithoutSeeds({ saves: selectedSaves }).saves, null, 2)],
+        // Point 129 (decision SEED-3, ruling 129-S4): the file carries no seed. It wears the account export's own
+        // envelope, so "Import data" in the Account takes it back (second pass, row 776).
+        [JSON.stringify({ version: ACCOUNT_EXPORT_VERSION, exportedAt: new Date().toISOString(), settlements: filesWithoutSeeds({ saves: selectedSaves }).saves, campaigns: [] }, null, 2)],
         { type: 'application/json' },
       );
       const url = URL.createObjectURL(blob);
@@ -122,7 +124,7 @@ export function useLibraryBulkSelect({
       // recoverable error and KEEP the selection so the user can retry — do not
       // clear() on the failure path.
       console.error('[useLibraryBulkSelect] export failed:', error);
-      setExportError('That export could not be created. Try again.');
+      setExportError('The file was not made. Try again.');
       return;
     }
     clear();
@@ -144,6 +146,8 @@ export function useLibraryBulkSelect({
   return {
     selectMode,
     selectedIds,
+    // The chosen settlements themselves: the delete question names what they lose (deleteQuestion.js).
+    selectedSaves: saves.filter(save => selectedIds.has(String(save.id))),
     deleteConfirm,
     setDeleteConfirm,
     exportError,

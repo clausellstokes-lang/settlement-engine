@@ -500,7 +500,6 @@ function withNeighbourNetworkFromRelationship(settlement) {
       neighbourTier: nr.tier || '',
       tier: nr.tier || '',
       relationshipType: nr.relationshipType || 'neutral',
-      description: `Generated as ${(nr.relationshipType || 'neutral').replace(/_/g, ' ')} of this settlement.`,
       fromGeneration: true,
     }, ...net],
   };

@@ -18,7 +18,6 @@
 
 import { SECOND, FS, SP, sans, swatch } from '../theme.js';
 import { BAND_COLOR } from '../../domain/state/bands.js';
-import { REALM_CONTEST_RECORD_HELP, REALM_CONTEST_RECORD_LABEL } from '../../domain/display/warStatus.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -81,6 +80,7 @@ export default function LivingWorldSignalRow({ model }) {
   const names = {
     besiegedBy: safeNames(model.names?.besiegedBy),
     besiegingTargets: safeNames(model.names?.besiegingTargets),
+    occupiedBy: model.names?.occupiedBy ? safeName(model.names.occupiedBy) : null,
   };
 
   return (
@@ -91,7 +91,7 @@ export default function LivingWorldSignalRow({ model }) {
       {/* Siege / occupied / at-war — the must-not-miss crisis states get the
           loudest (solid-fill) pip so they lead the row, not whisper alongside it. */}
       {war?.occupied && (
-        <Pip crisis color={RED} title={`Occupied by ${names.besiegedBy.join(', ')}`}>
+        <Pip crisis color={RED} title={names.occupiedBy ? `Occupied by ${names.occupiedBy}` : undefined}>
           Occupied
         </Pip>
       )}
@@ -100,10 +100,10 @@ export default function LivingWorldSignalRow({ model }) {
           crisis
           color={RED}
           title={names.besiegedBy.length >= 2
-            ? `Besieged by a coalition: ${names.besiegedBy.join(', ')}`
+            ? `Under siege by ${names.besiegedBy.join(', ')}`
             : `Under siege by ${names.besiegedBy[0]}`}
         >
-          {names.besiegedBy.length >= 2 ? `Besieged ×${war.besiegedBy.length}` : 'Under siege'}{war.fresh ? ' · new' : ''}
+          {names.besiegedBy.length >= 2 ? `Under siege by ${war.besiegedBy.length} settlements` : 'Under siege'}{war.fresh ? ' · new' : ''}
         </Pip>
       )}
       {war && war.besiegingTargets.length > 0 && (
@@ -117,7 +117,7 @@ export default function LivingWorldSignalRow({ model }) {
       {faith && (
         <Pip
           color={faith.color}
-          title={`Patron faith: ${faith.name}${faith.rank ? ` (${faith.rank})` : ''}`}
+          title={`Patron deity: ${faith.name}${faith.rank ? ` (${faith.rank})` : ''}`}
         >
           {faith.glyph ? <span aria-hidden="true">{faith.glyph} </span> : null}{faith.name}{faith.rank ? ` · ${faith.rank}` : ''}
         </Pip>
@@ -133,8 +133,8 @@ export default function LivingWorldSignalRow({ model }) {
 
       {/* War-weary pip */}
       {warWeary && (
-        <Pip color={WAR_WEARY} title={`War-weariness: ${warWeary.band} (${warWeary.value.toFixed(2)})`}>
-          {warWeary.band}
+        <Pip color={WAR_WEARY} title={`War weariness: ${warWeary.band.charAt(0).toUpperCase()}${warWeary.band.slice(1)}`}>
+          {warWeary.band.charAt(0).toUpperCase()}{warWeary.band.slice(1)}
         </Pip>
       )}
 
@@ -144,7 +144,7 @@ export default function LivingWorldSignalRow({ model }) {
       {standing && (standing.wins > 0 || standing.losses > 0) && (
         <Pip
           color={standing.score > 0 ? STANDING_WIN : standing.score < 0 ? RED : SECOND}
-          title={`${REALM_CONTEST_RECORD_LABEL}: ${standing.wins} wins, ${standing.losses} losses (net ${standing.score > 0 ? '+' : ''}${standing.score}). ${REALM_CONTEST_RECORD_HELP}`}
+          title="Victories and defeats. Sieges given up, defences held, towns conquered, and markets taken from a rival supplier."
         >
           won {standing.wins}, lost {standing.losses}
         </Pip>

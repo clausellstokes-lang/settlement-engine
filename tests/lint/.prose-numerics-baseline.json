@@ -841,7 +841,7 @@
   },
   {
     "path": "src/lib/shareImage.js",
-    "line": 83,
+    "line": 88,
     "category": "floatInterpolation",
     "snippet": "Math.round(population)"
   },

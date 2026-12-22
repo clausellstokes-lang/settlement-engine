@@ -24,13 +24,13 @@ const { DOOR } = await import('../../src/lib/underDevelopment.js');
 const OPEN = {
   guide: 'How to forge, keep and share settlements in SettlementForge, from a first settlement to the living world.',
   gallery: 'Browse settlements and realms shared by the SettlementForge community.',
-  fallback: 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.',
+  fallback: 'Living tabletop-RPG settlements with economies, powers, NPCs and history, simulated as a world that keeps running.',
   server: 'Browse living settlements and realms shared by the SettlementForge community.',
 };
 const CLOSED = {
   guide: 'How to forge, keep and share settlements in SettlementForge.',
   gallery: 'Browse settlements shared by the SettlementForge community.',
-  fallback: 'Living tabletop-RPG settlements with economies, factions, NPCs and history.',
+  fallback: 'Living tabletop-RPG settlements with economies, powers, NPCs and history.',
 };
 
 // A shell in index.html's shape (the prerender's own pins use the same order).

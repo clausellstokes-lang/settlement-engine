@@ -12,7 +12,7 @@
  * already renders reach the head. No seed, DM note, or raw settlement blob.
  */
 import { ORIGIN, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
-import { resolveSettlementTerrain, terrainOrNull } from '../domain/resolveTerrain.js';
+import { SIZE_LABEL } from '../config/tierFacts.js';
 
 /** Minimal humanizer for slug/enum values (river_valley → River Valley). */
 function humanize(v) {
@@ -34,31 +34,18 @@ export function setSharedDossierMeta(dossier) {
   if (!name) return;
 
   const slug = dossier.slug;
-  const tier = humanize(dossier.tier);
-  // THE ONE terrain read (domain/resolveTerrain.js). The dossier-level facet stays
-  // first (callers may hand one in; sanitizeDossier does not set it today), guarded
-  // against the 'auto' UI sentinel the server facet column can carry.
-  // R-4 lane P-6, DECLARED COPY SHIFT (measured, vetoable by restoring the old
-  // chain here): the old chain led with the never-written config.terrain, so the
-  // "on <terrain> terrain" clause was dropped from the description of every
-  // wizard-generated share — the sentence read "Ashford, a town, with about 2,400
-  // people." It now reads "Ashford, a town, on riverside terrain, with about 2,400
-  // people." This is a CRAWLED surface (og/twitter/meta description + CreativeWork
-  // JSON-LD); no prerendered document is affected (scripts/prerender-routes.mjs
-  // bakes only route/hub heads, never a per-dossier one).
-  const terrain = humanize(
-    terrainOrNull(dossier.terrain) || resolveSettlementTerrain(dossier.settlement),
-  );
+  const tier = SIZE_LABEL[dossier.tier] || humanize(dossier.tier);
   const population = Number(dossier.settlement?.population) || null;
 
-  const facts = [
-    tier ? `a ${tier.toLowerCase()}` : '',
-    terrain ? `on ${terrain.toLowerCase()} terrain` : '',
-    population ? `with about ${population.toLocaleString('en-US')} people` : '',
-  ].filter(Boolean);
-  const description = facts.length
-    ? `${name}, ${facts.join(', ')}. A living settlement generated and shared on SettlementForge.`
-    : `${name}, a living settlement generated and shared on SettlementForge.`;
+  // What it is and how many live there: the figure is exact, so no "about"; the picture beside the line names the terrain.
+  // The crawler's head says the same line (api/_galleryMeta.js).
+  const kind = [
+    tier ? `a ${tier.toLowerCase()}` : 'a settlement',
+    population ? `of ${population.toLocaleString('en-US')} people` : '',
+  ].filter(Boolean).join(' ');
+  const description = tier || population
+    ? `${name}, ${kind}. Forged and shared on SettlementForge.`
+    : `${name}, a settlement forged and shared on SettlementForge.`;
 
   const pageTitle = `${name} · ${SITE_NAME}`;
   const canonical = slug ? `${ORIGIN}/gallery/${encodeURIComponent(slug)}` : `${ORIGIN}/gallery`;

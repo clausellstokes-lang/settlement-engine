@@ -207,7 +207,7 @@ describe('BulkActionBar — free tier hides the campaign actions', () => {
 
 // ── 3. SaveQuotaMeter reads the real cap ───────────────────────────────────
 describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async () => {
-  const { default: SaveQuotaMeter, PREMIUM_PITCH } = await import('../../src/components/settlements/SaveQuotaMeter.jsx');
+  const { default: SaveQuotaMeter } = await import('../../src/components/settlements/SaveQuotaMeter.jsx');
   // The anon line's number is the FREE tier's derived cap (this viewer's own
   // `max` is 0), so the pin reads the same module the component does.
   const { FREE_SAVE_LIMIT } = await import('../../src/config/tierFacts.js');
@@ -242,9 +242,11 @@ describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async 
       .toContain(`Save up to ${FREE_SAVE_LIMIT} settlements`);
   });
 
-  test('the premium pitch names the SIMULATION, never a size cap', () => {
-    expect(PREMIUM_PITCH).toMatch(/advance time|campaign|simulation|pantheon/i);
-    expect(PREMIUM_PITCH).not.toMatch(/metropolis|larger|bigger size/i);
+  // RE-AIMED (the second pass, sheet 8, row 791): the meter sells nothing.
+  test('no pitch stands beside the meter', () => {
+    render(<SaveQuotaMeter tier="free" used={1} max={3} />);
+    expect(screen.queryByTestId('premium-pitch')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/simulation|metropolis|larger|bigger size/i);
   });
 });
 
@@ -310,10 +312,11 @@ describe('living-world signals — dormancy-quiet', async () => {
     );
     const pip = screen.getByText('won 2, lost 1');
     expect(container.firstChild).not.toBeNull();
-    expect(pip.getAttribute('title')).toContain('Realm contest record');
+    // RE-AIMED (the second pass, sheet 8, row 847): the hover note's words.
+    expect(pip.getAttribute('title')).toContain('Victories and defeats.');
     // re-keyed by identity to SW-3 REALM-PROSE's REALM_CONTEST_RECORD_HELP (0991cc9e5), STYLE-2-MERGE point 5
     expect(pip.getAttribute('title')).toContain('markets taken from a rival supplier');
-    expect(pip.getAttribute('title')).toContain('not time at war or the dead');
+    expect(pip.getAttribute('title')).toBe('Victories and defeats. Sieges given up, defences held, towns conquered, and markets taken from a rival supplier.');
   });
 
   test('healthPip is null-safe (no settlement → null)', () => {

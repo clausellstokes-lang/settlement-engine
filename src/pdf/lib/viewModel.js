@@ -912,7 +912,8 @@ function relationshipsSlice(active) {
         // neighbour ("Overlord of X"); null for symmetric links / legacy rows,
         // so the card keeps its plain titled label.
         directionalLabel: directionalRelationshipLabel(n, name),
-        description: n?.description || null,
+        // A stored link written at forging says nothing under its name (second pass, sheet 8, row 830).
+        description: /^Generated as .+ of this settlement\.$/.test(n?.description || '') ? null : n?.description || null,
         hooks: n?.plotHooks || [],
         lastEvent: n?.lastEvent || null,
         flavour: n?.flavour || n?.flavor || null,
