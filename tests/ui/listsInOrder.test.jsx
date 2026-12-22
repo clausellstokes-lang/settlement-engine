@@ -28,6 +28,8 @@ import { timelineOf } from '../../src/components/new/tabs/historyView.js';
 import HistoryTab from '../../src/components/new/tabs/HistoryTab.jsx';
 import DMCompassTab from '../../src/components/new/tabs/DMCompassTab.jsx';
 import { groupPlotHooksBySourcePage } from '../../src/domain/dossier/plotHooks.js';
+import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
+import { RELATIONSHIP_CHOICES, RELATIONSHIP_SELECTIONS } from '../../src/domain/relationships/canonicalRelationship.js';
 import RelationshipsTab from '../../src/components/new/tabs/RelationshipsTab.jsx';
 
 const EMPTY = { campaigns: [], savedSettlements: [] };
@@ -248,5 +250,26 @@ describe('Part 18: Plot hooks and Guidance', () => {
     inOrder(c.textContent, ['Bakers', 'Smiths']);
     expect(words(c, '.lk-guidance-edge').map((e) => e.replace(/[^A-Za-z]+/g, ' ').split('n')).length).toBe(3);
     inOrder(words(c, '.lk-guidance-edge').join(' | '), ['Y', 'Z', 'Tam']);
+  });
+});
+
+describe('Part 4: Overview', () => {
+  test('the health of the place, its words and then its bars, each run A to Z; the conflicts worst first', () => {
+    const forged = generateSettlementPipeline({ settType: 'city', terrain: 'riverside', tradeRouteAccess: 'road' }, null, { seed: 'lists-2-overview', customContent: {} });
+    const conflicts = [{ intensity: 'low', parties: ['Bakers', 'Watch'] }, { intensity: 'high', parties: ['Temple', 'Watch'] }, { intensity: 'moderate', parties: ['Artisans', 'Watch'] }, { intensity: 'high', parties: ['Council', 'Watch'] }];
+    const c = draw(<OverviewTab settlement={frozen({ ...forged, conflicts })} />);
+    const rows = [...c.querySelectorAll('tr')].map((tr) => ({ label: tr.querySelector('th')?.textContent.replace(/:$/, ''), bar: !!tr.querySelector('[data-look-bar]') })).filter((r) => r.label);
+    const run = (bar) => rows.filter((r) => r.bar === bar).map((r) => r.label);
+    for (const bar of [false, true]) { expect(run(bar).length).toBeGreaterThan(2); expect(run(bar)).toEqual([...run(bar)].sort(compareNames)); }
+    inOrder(c.textContent, ['Council against', 'Temple against', 'Artisans against', 'Bakers against']);
+  });
+});
+
+describe("Part 19: the maker's own pages", () => {
+  test('the kinds of a tie between neighbours: Neutral, then A to Z, and none lost', () => {
+    const labels = RELATIONSHIP_CHOICES.map((o) => o.label);
+    expect(labels[0]).toBe('Neutral');
+    expect(labels.slice(1)).toEqual([...labels.slice(1)].sort(compareNames));
+    expect(new Set(RELATIONSHIP_CHOICES)).toEqual(new Set(RELATIONSHIP_SELECTIONS));
   });
 });
