@@ -1520,6 +1520,15 @@ export async function handleGenerateNarrative(
       if (!result.ok) {
         // Most common reason: insufficient_funds. Surface the balance so
         // the client UI can show "need N more credits" cleanly.
+        // Nothing was charged and nothing will be made of it, so its key is free for the
+        // next press. Best-effort: a key that stays is refused until its time runs out.
+        if (confirmedIdempotencyKey) {
+          try {
+            const { error: freeErr } = await supabaseAdmin.from('ai_request_claims').delete()
+              .eq('user_id', user.id).eq('request_key', confirmedIdempotencyKey).is('spend_id', null);
+            if (freeErr) logError('generate-narrative', user.id, freeErr.message, { stage: 'idempotency' });
+          } catch (e) { logError('generate-narrative', user.id, e, { stage: 'idempotency' }); }
+        }
         throw new Error(creditsShortWords(cost, result.balance));
       }
       isElevated = Boolean(result.elevated);

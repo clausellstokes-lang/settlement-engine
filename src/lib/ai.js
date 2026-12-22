@@ -125,6 +125,10 @@ async function getAccessTokenSafe() {
   return readStored();
 }
 
+/** The key of each narration under way, by its kind and settlement: a second press of it carries the same one, and the server makes it once. */
+const keysUnderWay = new Map();
+const newKey = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+
 /**
  * Generate an AI narrative for a settlement.
  * @param {'narrative' | 'dailyLife' | 'progression'} type
@@ -166,7 +170,10 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
 
   // Build the request body. Progression carries extra fields the server needs
   // to do its diff-aware thesis + subset-of-passes run.
-  const body = { type, settlement, settlementId, pinnedNpcIds };
+  const press = `${type}:${settlementId}`;
+  const pressedAgain = keysUnderWay.has(press);
+  if (!pressedAgain) keysUnderWay.set(press, newKey());
+  const body = { type, settlement, settlementId, pinnedNpcIds, idempotencyKey: keysUnderWay.get(press) };
   if (typeof opts.aiGuidance === 'string' && opts.aiGuidance.trim()) {
     body.aiGuidance = opts.aiGuidance.trim();
   }
@@ -425,6 +432,7 @@ export async function generateNarrative(type, settlement, settlementId, opts = {
     throw withText(controller.signal.aborted ? makeAbortError() : err);
   } finally {
     disarmWatchdog();
+    if (!pressedAgain) keysUnderWay.delete(press);
     if (externalSignal) externalSignal.removeEventListener('abort', onExternalAbort);
   }
 
