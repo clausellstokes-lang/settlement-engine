@@ -614,29 +614,31 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
   const LADDERS = CD.bandLadders.filter((l) => l.tab === 'stress');
   const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
 
-  it('an index of its classes; the stresses a head, its line and a roll; the ladders under "Reading a Settlement"', async () => {
+  it('an index of its classes; the stresses a head, its line and a roll; the ladders beside them', async () => {
     const { STRESS_TYPE_MAP } = await import('../../src/data/stressTypes');
     const STRESSES = Object.values(STRESS_TYPE_MAP);
     const c = page();
     expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
     const root = c.querySelector('[data-compendium-filter-root]');
     const ix = root.querySelector('nav.sg-index');
-    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Stresses', ...LADDERS.map((l) => l.concept)]);
-    const h2s = [...root.querySelectorAll('section > h2')];
-    expect(h2s.map((h) => h.textContent)).toEqual(['Stresses', 'Reading a settlement']);
-    expect(h2s[0].id).toBe('stress');
-    const h3s = [...h2s[1].parentElement.querySelectorAll('section > h3')];
-    expect(h3s.map((h) => h.textContent)).toEqual(LADDERS.map((l) => l.concept));
-    const targets = [h2s[0], ...h3s];
+    // LISTS 114: one run of parts A to Z by heading, the stresses among them; no heading stands over the ladders.
+    const CLASSES = orderByName(['Stresses', ...LADDERS.map((l) => l.concept)], (w) => w);
+    expect([...ix.querySelectorAll('a')].map((a) => a.textContent)).toEqual(CLASSES);
+    const targets = [...root.querySelectorAll('section > h2')];
+    expect(targets.map((h) => h.textContent)).toEqual(CLASSES);
+    expect(root.querySelectorAll('h3')).toHaveLength(0);
+    const by = (word) => targets.find((h) => h.textContent === word);
+    const stresses = by('Stresses');
+    expect(stresses.id).toBe('stress');
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(targets.map((h) => `#${h.id}`));
     targets.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
-    expect(h2s[0].parentElement.querySelector(':scope > p').textContent).toBe('Stresses compound: under Famine and Political Fracture at once, the powers fight over the food.');
-    expect(rowsUnder(h2s[0]).map((li) => li.querySelector('.cx-name').textContent)).toEqual(STRESSES.map((s) => s.label));
-    expect(rowsUnder(h2s[0]).map((li) => [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)))
+    expect(stresses.parentElement.querySelector(':scope > p').textContent).toBe('Stresses compound: under Famine and Political Fracture at once, the powers fight over the food.');
+    expect(rowsUnder(stresses).map((li) => li.querySelector('.cx-name').textContent)).toEqual(STRESSES.map((s) => s.label));
+    expect(rowsUnder(stresses).map((li) => [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)))
       .toEqual(STRESSES.map((s) => [s.viabilityNote, ...(s.crisisHook ? [`At the table: ${s.crisisHook}`] : [])]));
-    LADDERS.forEach((l, i) => {
-      expect(h3s[i].parentElement.querySelector(':scope > p').textContent, l.id).toBe(l.blurb);
-      expect(rowsUnder(h3s[i]).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), l.id)
+    LADDERS.forEach((l) => {
+      expect(by(l.concept).parentElement.querySelector(':scope > p').textContent, l.id).toBe(l.blurb);
+      expect(rowsUnder(by(l.concept)).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]), l.id)
         .toEqual(l.levels.map((v) => [v.name, v.reading]));
     });
     expect(ownInlineBreaches(root)).toEqual([]);
@@ -644,12 +646,12 @@ describe('the Stress section on the Institutions page\'s pattern', () => {
 
   it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
     const before = {
-      siege: ['Under Siege', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
-      food: ['Under Siege', 'Famine', 'Mass Migration', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent'],
+      siege: ['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous', 'Under Siege'],
+      food: ['Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Under Siege', 'Famine', 'Mass Migration'],
       trade: ['Under Siege', 'Beast & Raider Threat', 'Religious Conversion', 'Wartime'],
       safety: ['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
-      war: ['Wartime', 'Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Minor', 'Moderate', 'Severe', 'Strong', 'Adequate', 'Weak', 'Critical'],
-      crisis: ['Stable', 'Strained', 'Vulnerable', 'Critical', 'Minor', 'Moderate', 'Severe', 'Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous'],
+      war: ['Surplus', 'Adequate', 'Strained', 'Critical', 'Collapsed', 'Absent', 'Strong', 'Adequate', 'Weak', 'Critical', 'Wartime', 'Minor', 'Moderate', 'Severe'],
+      crisis: ['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous', 'Stable', 'Strained', 'Vulnerable', 'Critical', 'Minor', 'Moderate', 'Severe'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -678,7 +680,7 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
   const page = () => render(<CompendiumPanel standalone routeSection="calamity" />).container;
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
   const CAL = CD.calamity;
-  const CLASSES = ['Kinds', 'Severity bands', 'Kind by terrain'];
+  const CLASSES = ['Kind by terrain', 'Kinds', 'Severity bands']; // LISTS 116: A to Z by heading
   const rowsUnder = (h) => [...h.parentElement.querySelectorAll('ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
   const pairs = (h) => rowsUnder(h).map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]);
 
@@ -695,20 +697,20 @@ describe('the Calamity section on the Institutions page\'s pattern', () => {
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
     // STRICT E 2 (part 6): a kind's row names the terrains that draw it, no longer its key in code type (old [title, key]).
-    expect(pairs(heads[0])).toEqual(CAL.flavors.map((f) => [f.title, `The kind for ${CAL.terrainMap.filter((t) => t.type === f.key).map((t) => t.terrain).join(' and ')}.`]));
-    expect(pairs(heads[0])).toEqual([['Great Flood', 'The kind for riverside.'], ['Great Fire', 'The kind for forest and plains.'], ['Great Quake', 'The kind for mountain and hills.'], ['Great Storm', 'The kind for coastal and desert.']]);
-    expect(rowsUnder(heads[0]).map((li) => li.id)).toEqual(CAL.flavors.map((f) => `calamity-${f.key}`));
-    expect(heads[1].parentElement.querySelector(':scope > p').textContent).toMatch(/^Scale multiplies the deaths and the exodus a calamity brings/);
-    expect(pairs(heads[1])).toEqual(CAL.severityBands.map((b) => [b.key, `Scale ×${b.scale} · rebuild cap ${b.kFactor}`]));
+    expect(pairs(heads[1])).toEqual(orderByName(CAL.flavors, (f) => f.title).map((f) => [f.title, `The kind for ${CAL.terrainMap.filter((t) => t.type === f.key).map((t) => t.terrain).join(' and ')}.`]));
+    expect(pairs(heads[1])).toEqual([['Great Fire', 'The kind for forest and plains.'], ['Great Flood', 'The kind for riverside.'], ['Great Quake', 'The kind for mountain and hills.'], ['Great Storm', 'The kind for coastal and desert.']]);
+    expect(rowsUnder(heads[1]).map((li) => li.id)).toEqual(orderByName(CAL.flavors, (f) => f.title).map((f) => `calamity-${f.key}`));
+    expect(heads[2].parentElement.querySelector(':scope > p').textContent).toMatch(/^Scale multiplies the deaths and the exodus a calamity brings/);
+    expect(pairs(heads[2])).toEqual(CAL.severityBands.map((b) => [b.key, `Scale ×${b.scale} · rebuild cap ${b.kFactor}`]));
     // STRICT E 2 (part 6): a terrain's row names its kind by the kind's name, not its key (old [terrain, key]).
-    expect(pairs(heads[2])).toEqual(CAL.terrainMap.map((t) => [t.terrain, CAL.flavors.find((f) => f.key === t.type).title]));
-    expect(pairs(heads[2])[0]).toEqual(['riverside', 'Great Flood']);
+    expect(pairs(heads[0])).toEqual(orderByName(CAL.terrainMap, (t) => t.terrain).map((t) => [t.terrain, CAL.flavors.find((f) => f.key === t.type).title]));
+    expect(pairs(heads[0]).find(([t]) => t === 'riverside')).toEqual(['riverside', 'Great Flood']);
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows exactly the rows the page showed before its rebuild, its counts equal to its rows', () => {
     const before = {
-      flood: ['Great Flood', 'riverside'], fire: ['Great Fire', 'forest', 'plains'], minor: ['minor'],
+      flood: ['riverside', 'Great Flood'], fire: ['forest', 'plains', 'Great Fire'], minor: ['minor'],
       scale: ['minor', 'moderate', 'severe'], river: ['riverside'], the: [], 'rebuild cap': ['minor', 'moderate', 'severe'],
     };
     const c = page();
@@ -737,8 +739,8 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
   afterEach(() => cleanup());
   const page = () => render(<CompendiumPanel standalone routeSection="neighbours" />).container;
   const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
-  const REL = CD.relationships.entries;
-  const CROSS = ['NPC Contacts', 'Cross-Settlement Conflicts', 'Bidirectional Cascade', 'Delink Cleanup'];
+  const REL = orderByName(CD.relationships.entries, (r) => r.label); // LISTS 119
+  const CROSS = ['Bidirectional Cascade', 'Cross-Settlement Conflicts', 'Delink Cleanup', 'NPC Contacts']; // LISTS 120
   const pairs = (sec) => [...sec.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl)
     .map((li) => [li.querySelector('.cx-name').textContent, li.querySelector('.cx-body').textContent]);
 
@@ -756,16 +758,16 @@ describe('the Neighbours section on the Institutions page\'s pattern', () => {
     expect([...root.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['Between linked settlements']);
     expect(secs[1].querySelector(':scope > h2').textContent).toBe('Between linked settlements');
     expect(pairs(secs[1]).map(([n]) => n)).toEqual(CROSS);
-    expect(pairs(secs[1])[3][1]).toBe('Removing a link removes all cross-settlement contacts and conflicts from both settlements.');
+    expect(pairs(secs[1]).find(([n]) => n === 'Delink Cleanup')[1]).toBe('Removing a link removes all cross-settlement contacts and conflicts from both settlements.');
     expect(ownInlineBreaches(root)).toEqual([]);
   });
 
   it('under a search, shows exactly the rows the page showed before its rebuild, open', () => {
     const before = {
-      trade: ['Trade Partner', 'Client'], military: ['Allied', 'Cold War', 'Hostile'], npc: ['NPC Contacts', 'Bidirectional Cascade'],
+      trade: ['Client', 'Trade Partner'], military: ['Allied', 'Cold War', 'Hostile'], npc: ['Bidirectional Cascade', 'NPC Contacts'],
       conflict: ['Cold War', 'Hostile', 'Cross-Settlement Conflicts', 'Delink Cleanup'],
-      both: ['Allied', 'Cold War', 'NPC Contacts', 'Delink Cleanup'], the: ['Trade Partner', 'Patron', 'Client', 'Rival', 'Neutral', 'Cross-Settlement Conflicts'], // STRICT E 2: the two lines it rewrote now hold "the" (old: the first four)
-      settlement: ['Patron', 'Neutral', 'NPC Contacts', 'Cross-Settlement Conflicts', 'Delink Cleanup'], // STRICT E 2: Neutral's rewritten line holds "settlement" 'war ': [], cold: ['Cold War'],
+      both: ['Allied', 'Cold War', 'Delink Cleanup', 'NPC Contacts'], the: ['Client', 'Neutral', 'Patron', 'Rival', 'Trade Partner', 'Cross-Settlement Conflicts'], // STRICT E 2: the two lines it rewrote now hold "the" (old: the first four)
+      settlement: ['Neutral', 'Patron', 'Cross-Settlement Conflicts', 'Delink Cleanup', 'NPC Contacts'], // STRICT E 2: Neutral's rewritten line holds "settlement" 'war ': [], cold: ['Cold War'],
     };
     const c = page();
     const field = c.querySelector('input.cx-search');
@@ -810,7 +812,7 @@ describe('the Operations section on the Institutions page\'s pattern', () => {
     expect(heads.map((h) => h.textContent)).toEqual(['Canon', 'Macro', 'Mechanical']);
     expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
     heads.forEach((h, i) => {
-      const want = OPS.filter((o) => o.klass === h.textContent.toLowerCase());
+      const want = orderByName(OPS.filter((o) => o.klass === h.textContent.toLowerCase()), (o) => o.label); // LISTS 121
       expect(ix.querySelectorAll('.cx-count')[i].textContent).toBe(String(want.length));
       expect(rowsUnder(h).map((li) => [li.id, li.querySelector('.cx-name').textContent, [...li.querySelectorAll('.cx-body p')].map((p) => p.textContent)]))
         .toEqual(want.map((o) => [`op-${o.opType.toLowerCase()}`, o.label, [o.description, o.undoToken ? 'Can be undone' : 'Cannot be undone']]));

@@ -306,13 +306,12 @@ export function ArcaneTab({ search='' }) {
 
 // The Stress page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): an index of its
 // classes; "Stresses Compound" a head (anchor `stress`), its line and a roll of the stress types (each folding its note
-// and its "At the table" line); "Reading a Settlement" a head over the six ladders, each a head of the next rank, its
-// blurb and a roll of its levels. The words as the page printed them. UNDER A SEARCH the rows shown are the rows the
+// and its "At the table" line); each of the six ladders a head, its blurb and a roll of its levels (LISTS 114: one run of
+// parts A to Z; the heading "Reading a settlement" that stood over the ladders is gone). The words as the page printed them. UNDER A SEARCH the rows shown are the rows the
 // page showed before its rebuild: a stress by its own match (its name, note or table line); each ladder whole by its
 // own printed text, as the panel's in-place filter kept or hid each ladder.
 const STRESS_LINE = 'Stresses compound: under Famine and Political Fracture at once, the powers fight over the food.';
 const STRESS_HEAD = 'Stresses';
-const READING_HEAD = 'Reading a settlement';
 export function StressTab({ search='' }) {
   const stresses = Object.values(STRESS_TYPE_MAP || {});
   const list = stresses.length > 0 ? stresses : [
@@ -327,14 +326,10 @@ export function StressTab({ search='' }) {
   const shown = list.filter(s=>!search||(s.label||'').toLowerCase().includes(search)||(s.viabilityNote||s.description||s.desc||'').toLowerCase().includes(search)||(s.crisisHook||'').toLowerCase().includes(search));
   const showStress = shown.length > 0 || holds(`${STRESS_HEAD}${STRESS_LINE}`);
   const ladders = laddersFor('stress').filter((l) => holds(ladderText(l)));
-  const showReading = ladders.length > 0 || holds(READING_HEAD);
-  return <>
-    <SectionIndex label="Stress and stability by class" items={[
-      ...(showStress ? [{ id: 'stress', word: STRESS_HEAD, count: shown.length }] : []),
-      ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
-    ]} />
-    {showStress && (
-      <section>
+  // The parts A to Z by heading, one list for the index and the page (LISTS 114).
+  const parts = orderByName([
+    ...(showStress ? [{ id: 'stress', word: STRESS_HEAD, count: shown.length, body: (
+      <section key="stress">
         <h2 id="stress">{STRESS_HEAD}</h2>
         <p>{STRESS_LINE}</p>
         {shown.length > 0 && (
@@ -347,23 +342,13 @@ export function StressTab({ search='' }) {
                 {s.crisisHook && <p>At the table: {s.crisisHook}</p>}
               </RollRow>))}
           </ul>)}
-      </section>)}
-    {/* How the resulting state reads: the settlement-stability and capacity-strain ladders. */}
-    {showReading && (
-      <section>
-        <h2 id={classAnchor(READING_HEAD)}>{READING_HEAD}</h2>
-        <div>
-          {ladders.map((l) => (
-            <section key={l.id}>
-              <h3 id={classAnchor(l.concept)}>{l.concept}</h3>
-              <p>{l.blurb}</p>
-              <ul className="cx-roll">
-                {l.levels.map((v) => (
-                  <RollRow key={v.name} name={v.name} open={open}>{v.reading}</RollRow>))}
-              </ul>
-            </section>))}
-        </div>
-      </section>)}
+      </section>) }] : []),
+    // How the resulting state reads: the settlement-stability and capacity-strain ladders.
+    ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length, body: <LadderClass key={l.id} l={l} open={open} /> })),
+  ], (k) => k.word);
+  return <>
+    <SectionIndex label="Stress and stability by class" items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
+    {parts.map((k) => k.body)}
   </>;
 }
 
@@ -381,10 +366,10 @@ export function NeighbourTab({ search='' }) {
   const q = String(search || '').trim().toLowerCase();
   const holds = (text) => !q || text.toLowerCase().includes(q);
   const open = !!q;
-  const rels = CD.relationships.entries.filter(r=>!search||r.label.toLowerCase().includes(search)||r.effect.toLowerCase().includes(search))
+  const rels = orderByName(CD.relationships.entries, (r) => r.label).filter(r=>!search||r.label.toLowerCase().includes(search)||r.effect.toLowerCase().includes(search))
     .filter((r) => holds(`${r.label}${r.effect}`));
   const showRels = rels.length > 0 || holds(NEIGHBOUR_LEAD);
-  const systems = CROSS_SYSTEMS.filter(([label, desc]) => holds(`${label}${desc}`));
+  const systems = orderByName(CROSS_SYSTEMS, ([label]) => label).filter(([label, desc]) => holds(`${label}${desc}`));
   const showSystems = systems.length > 0 || holds(CROSS_HEAD);
   return <>
     {showRels && (

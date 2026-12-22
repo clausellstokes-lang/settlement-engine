@@ -19,6 +19,7 @@
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
 import { SectionIndex, RollRow, NamedEntry, classAnchor } from './CompendiumRoll.jsx';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 // ── CALAMITY — the one unified bucket, honestly ──────────────────────────────
 // On the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): the lead as the page's note; an
@@ -38,11 +39,12 @@ export function CalamityHub({ search = '' }) {
   // STRICT E 2 (row of part 6): a kind's row names the terrains that draw it, not its key in code type.
   const drawnBy = (k) => `The kind for ${calamity.terrainMap.filter((t) => t.type === k).map((t) => t.terrain).join(' and ')}.`;
   const severity = (b) => <>Scale ×{b.scale} · rebuild cap {b.kFactor}</>;
-  const classes = [
-    { head: 'Kinds', rows: calamity.flavors.filter((f) => holds(`${f.title}${f.key}`)).map((f) => ({ key: f.key, id: `calamity-${slug(f.key)}`, name: f.title, body: drawnBy(f.key) })) },
+  // The parts, the kinds and the lands A to Z as printed (LISTS 116 to 118); the bands keep their steps.
+  const classes = orderByName([
+    { head: 'Kinds', rows: orderByName(calamity.flavors, (f) => f.title).filter((f) => holds(`${f.title}${f.key}`)).map((f) => ({ key: f.key, id: `calamity-${slug(f.key)}`, name: f.title, body: drawnBy(f.key) })) },
     { head: 'Severity bands', note: SEVERITY_NOTE, rows: calamity.severityBands.filter((b) => holds([b.key, 'Scale ×', b.scale, ' · rebuild cap ', b.kFactor].join(''))).map((b) => ({ key: b.key, name: b.key, body: severity(b) })) },
-    { head: 'Kind by terrain', rows: calamity.terrainMap.filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: <NamedEntry to={flavourAddress(t.type)}>{calamity.flavors.find((f) => f.key === t.type)?.title || t.type}</NamedEntry> })) },
-  ].map((k) => ({ ...k, id: classAnchor(k.head) })).filter((k) => k.rows.length || holds(`${k.head}${k.note || ''}`));
+    { head: 'Kind by terrain', rows: orderByName(calamity.terrainMap, (t) => t.terrain).filter((t) => holds(`${t.terrain}${t.type}`)).map((t) => ({ key: t.terrain, name: t.terrain, body: <NamedEntry to={flavourAddress(t.type)}>{calamity.flavors.find((f) => f.key === t.type)?.title || t.type}</NamedEntry> })) },
+  ], (k) => k.head).map((k) => ({ ...k, id: classAnchor(k.head) })).filter((k) => k.rows.length || holds(`${k.head}${k.note || ''}`));
   return (
     <>
       <div id="calamity" className="cx-anchor" />

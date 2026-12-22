@@ -15,6 +15,7 @@ import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compend
 import { slug } from './registrySlug.js';
 import { SectionIndex, RollRow, NamedList, classAnchor } from './CompendiumRoll.jsx';
 import Button from '../primitives/Button.jsx';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { DOOR } from '../../lib/underDevelopment.js';
 import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
@@ -76,7 +77,7 @@ export function OperationsHub({ search = '' }) {
     () => ops.entries.filter((o) => (klass === 'all' || o.klass === klass) && (!q || opPrinted(o, showKeys).toLowerCase().includes(q))),
     [ops.entries, klass, q, showKeys],
   );
-  const classes = Object.keys(ops.byKlass).map((k) => ({ word: k, id: classAnchor(k), rows: shown.filter((o) => o.klass === k) })).filter((k) => k.rows.length);
+  const classes = Object.keys(ops.byKlass).map((k) => ({ word: k, id: classAnchor(k), rows: orderByName(shown.filter((o) => o.klass === k), (o) => o.label) })).filter((k) => k.rows.length);
   const open = !!q;
   return <>
     <div id="operations" className="cx-anchor" />
