@@ -168,7 +168,7 @@ export function derivePowerStrata(settlement, options) {
   const ps = settlement?.powerStructure || {};
   const factions = /** @type {StrataFaction[]} */ (Array.isArray(ps.factions) ? ps.factions : []);
   const governing = /** @type {StrataFaction | null} */ (governingFactionOf(settlement));
-  const { challengers, incumbent } = coupContenders(settlement);
+  const { challengers: weighed, incumbent } = coupContenders(settlement);
 
   // Display-name -> raw faction, for enriching contenders (which carry no
   // powerLabel) back to their roster object. First spelling wins (deterministic).
@@ -178,6 +178,8 @@ export function derivePowerStrata(settlement, options) {
     const n = nameOf(f);
     if (n && !byName.has(n)) byName.set(n, f);
   }
+  // GOVERNMENT ONE 14: a saved place is weighed with the rows it was born with, a crisis's council among them; the page lists powers
+  const challengers = weighed.filter((c) => byName.has(c.name));
 
   /** @type {PowerEntry[]} */
   const powers = [];
