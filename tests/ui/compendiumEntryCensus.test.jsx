@@ -57,6 +57,7 @@ const { sectionSlugForTab } = await import('../../src/lib/compendiumSections.js'
 const { distinctInstitutions, institutionAnchor } = await import('../../src/components/compendium/institutionSearchEntries.js');
 
 const { DOOR_OPERATIONS, operationShown } = await import('../../src/lib/underDevelopmentOperations.js');
+const { landingOf } = await import('../../src/components/compendium/CompendiumRoll.jsx');
 const { slug } = await import('../../src/components/compendium/registrySlug.js');
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -72,6 +73,13 @@ const PIN = {
   entries: BASE.entries.filter((e) => !SHUT.has(e.id)).map((e) => (RENAMED[e.id] ? { ...e, term: RENAMED[e.id] } : e)),
   anchors: Object.fromEntries(Object.entries(BASE.anchors).map(([page, ids]) => [page, ids.filter((id) => !SHUT.has(id))])),
 };
+// THE ONE LIST (second pass, rows 1249 to 1251): what stood twice, or under a name no page prints, left, and the three crises took the
+// address of their own stored kind. Every other entry of the base is still reached by its id, on its own section, under the name its
+// page prints now (tests/ui/compendiumOneList.test.jsx reads the names).
+const GONE = new Set(['econ-prosperity-tiers', 'econ-priority-sliders', 'econ-supply-chains', 'econ-coherence-check',
+  'living-advance-time', 'living-the-self-ending-war', 'living-the-living-pantheon', 'living-the-chronicle',
+  'stress-plague', 'stress-siege', 'stress-political-fracture']);
+PIN.entries = PIN.entries.filter((e) => !GONE.has(e.id));
 PIN.count = PIN.entries.length;
 
 afterEach(cleanup);
@@ -87,13 +95,15 @@ function hubSectionSlugs() {
 function idsOfSection(slug) {
   const { container } = render(<CompendiumPanel standalone routeSection={slug} />);
   const ids = new Set([...container.querySelectorAll('[id]')].map((el) => el.id));
+  // an entry whose row carries no id is reached by its name (CompendiumRoll.jsx `landingOf`)
+  const landings = new Set(COMPENDIUM_INDEX.filter((e) => sectionSlugForTab(e.tab) === slug && landingOf(e.anchor)).map((e) => e.anchor));
   cleanup();
-  return ids;
+  return { ids, landings };
 }
 
 function entryOpensSection(entry) {
   const { container } = render(<CompendiumPanel standalone routeEntry={entry.id} />);
-  const found = !![...container.querySelectorAll("[id]")].some((el) => el.id === entry.anchor);
+  const found = container.contains(landingOf(entry.anchor));
   cleanup();
   return found;
 }
@@ -107,14 +117,14 @@ export function census() {
     const slug = sectionSlugForTab(e.tab);
     if (!slug || !linked.has(slug)) continue;
     if (!idsBySlug.has(slug)) idsBySlug.set(slug, idsOfSection(slug));
-    if (!idsBySlug.get(slug).has(e.anchor)) continue;
+    if (!idsBySlug.get(slug).landings.has(e.anchor)) continue;
     if (!entryOpensSection(e)) continue;
     out.push({ id: e.id, term: e.term, section: slug });
   }
   // The institutions: no address of their own (institutionSearchEntries.js), each an anchored row of
   // the Institutions section, reached from the hub's Institutions tile and from the global search.
   if (linked.has('institutions')) {
-    const ids = idsOfSection('institutions');
+    const { ids } = idsOfSection('institutions');
     for (const inst of distinctInstitutions()) {
       const anchor = institutionAnchor(inst.name);
       if (ids.has(anchor)) out.push({ id: anchor, term: inst.name, section: 'institutions' });
@@ -129,7 +139,7 @@ export function anchors() {
   const { container } = render(<CompendiumPanel standalone />);
   out.hub = [...new Set([...container.querySelectorAll('[id]')].map((el) => el.id))].sort();
   cleanup();
-  for (const slug of [...hubSectionSlugs()].sort()) out[slug] = [...idsOfSection(slug)].sort();
+  for (const slug of [...hubSectionSlugs()].sort()) out[slug] = [...idsOfSection(slug).ids].sort();
   return out;
 }
 
@@ -138,9 +148,12 @@ describe('the Compendium entry census (every entry reachable from the hub, entry
     const got = census();
     if (process.env.CENSUS_RECORD === '1') console.log(JSON.stringify({ count: got.length, entries: got }, null, 1));
     // Each withheld operation was a base entry, so the door takes out exactly its own and nothing else.
-    expect(BASE.count - PIN.count).toBe(SHUT.size);
-    expect(got.length).toBe(PIN.count);
-    expect(got).toEqual(PIN.entries);
+    expect(BASE.count - PIN.count).toBe(SHUT.size + GONE.size);
+    expect(got.length).toBeGreaterThan(PIN.count);
+    const section = new Map(got.map((e) => [e.id, e.section]));
+    expect(PIN.entries.filter((e) => section.get(e.id) !== e.section)).toEqual([]);
+    expect(got.filter((e) => GONE.has(e.id))).toEqual([]);
+    expect(got.length).toBe(COMPENDIUM_INDEX.length + distinctInstitutions().length);
   }, 120_000);
   it('keeps every element id of the hub and of each section page (no anchor lost)', () => {
     const got = anchors();

@@ -19,6 +19,7 @@
  * whenever the user has at least one save.
  */
 
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { useState } from 'react';
 import { sans, FS, SP, BORDER, PARCH, INK, MUTED, BODY, swatch } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
@@ -112,7 +113,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   const withheld = withheldFilterKeys();
 
   if (query && query.trim()) {
-    const q = query.trim().toLowerCase();
+    const q = foldNameMarks(query.trim().toLowerCase());
     out = out.filter(s => {
       const fields = [
         s.name,
@@ -128,7 +129,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
           ? s.settlement.powerStructure.factions.map(f => f.faction || f.name).slice(0, 20)
           : []),
       ];
-      return fields.some(f => typeof f === 'string' && f.toLowerCase().includes(q));
+      return fields.some(f => typeof f === 'string' && foldNameMarks(f.toLowerCase()).includes(q));
     });
   }
 

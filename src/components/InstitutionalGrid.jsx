@@ -140,7 +140,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
                   </div>
                   {instDef.desc && (
                     <div style={{ fontSize: FS.xxs, color: MUTED, marginTop: 1, lineHeight: 1.4 }}>
-                      {truncateAtWord(instDef.desc, 80)}
+                      {truncateAtWord(descPrintedBritish(instDef.desc), 80)}
                     </div>
                   )}
                 </div>
@@ -238,7 +238,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
         : isOutOfTier && !req   ? 'From another size'
         : isOutOfTier && req    ? 'Forced from another size'
         : def.required          ? 'Required. Press to exclude'
-        : def.desc
+        : descPrintedBritish(def.desc)
       }
     >
       <div className="cr-good-main">
@@ -255,7 +255,7 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
           {/* the word stands on the name's line, at its right, before the description, as the card printed it */}
           {labelText && <span className="cr-good-state">{labelText}</span>}
         </div>
-        {def.desc && <p className="cr-good-desc">{def.desc}</p>}
+        {def.desc && <p className="cr-good-desc">{descPrintedBritish(def.desc)}</p>}
       </div>
     </div>
   );
@@ -531,3 +531,4 @@ export function useInstitutionsMatchCount(query, filterMode = 'all') {
     .reduce((n, insts) => n + Object.keys(insts).length, 0), [catalog, config, query, filterMode, toggles, tier]);
 }
 import { printedGroupingOf } from '../data/categoryVocabulary.js'; // SPELLING 3 (J): the stored category printed through the one map; the stored word, its keys and comparisons stay
+import { descPrintedBritish } from '../domain/display/institutionDescBritish.js'; // second pass, rows 1308 to 1314: a house's line as every page prints it; at the foot for the same reason

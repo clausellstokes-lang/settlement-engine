@@ -16,6 +16,7 @@ import { describe, test, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 
 import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
+import { crisisNamePrinted } from '../../src/domain/display/crisisNamePrinted.js';
 import { StressTab } from '../../src/components/compendium/CatalogTabs.jsx';
 import { EMPTY_VALUE } from '../../src/components/theme.js';
 
@@ -40,9 +41,9 @@ describe('compendium stress rows — every stress type is legible', () => {
   test('the Stress tab renders each stress label with its viabilityNote body', () => {
     const { container } = render(<StressTab />);
     const text = container.textContent || '';
-    for (const s of entries) {
-      expect(text.includes(s.label), `Stress tab missing "${s.label}"`).toBe(true);
-      expect(text.includes(s.viabilityNote), `Stress tab missing body for "${s.label}"`).toBe(true);
+    for (const s of entries) { // the name with one capital and the curled mark, as the page prints them (second pass, rows 1249 and 1280)
+      expect(text.includes(crisisNamePrinted(s.label)), `Stress tab missing "${s.label}"`).toBe(true);
+      expect(text.includes(s.viabilityNote.replace(/'/g, '\u2019')), `Stress tab missing body for "${s.label}"`).toBe(true);
     }
     // The old bug rendered the bare placeholder for every row; with a real body on
     // each, the placeholder-only row is gone. (EMPTY_VALUE may still appear inside a

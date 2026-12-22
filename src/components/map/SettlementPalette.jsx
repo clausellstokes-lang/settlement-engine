@@ -6,6 +6,7 @@
  * Placed settlements show a "placed" badge and are visually muted.
  */
 
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Lock, MapPin, MapPinned, Search, GripVertical, PlusCircle } from 'lucide-react';
 import { useStore } from '../../store';
@@ -78,9 +79,9 @@ export default function SettlementPalette({
 
   const filtered = useMemo(() => {
     if (!query.trim()) return saves;
-    const q = query.trim().toLowerCase();
+    const q = foldNameMarks(query.trim().toLowerCase());
     return saves.filter(s => {
-      const name = (s.name || s.settlement?.name || '').toLowerCase();
+      const name = foldNameMarks((s.name || s.settlement?.name || '').toLowerCase());
       return name.includes(q);
     });
   }, [saves, query]);

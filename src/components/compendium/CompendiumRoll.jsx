@@ -1,29 +1,37 @@
 // The Compendium's section body in the site grammar (the accepted sample's `section-new.html`):
 // built ONCE here for every section that takes it. A section page is an index by class (`SectionIndex`),
 // one h2 per class with its anchor (`RollGroup`), and its entries as anchored rows of a ruled roll
-// (`RollRow`), each row folding the entry's own text; an entry's facts are a field list (`RollFacts`).
+// (`RollRow`), each name with its text beside it (an institution's row alone folds its text); an entry's facts are a field
+// list (`RollFacts`).
 // The look is `src/styles/compendiumPage.css` (rule C); no element here carries a style of its own.
 import { Fragment } from 'react';
-import { slugify } from '../../kernel/slugify.js';
+import { classAnchor } from '../../domain/compendium/sectionLists.js';
+import { foldNameMarks } from '../../domain/display/nameMarks.js';
+import { entryAt } from '../../domain/compendium/searchIndex.js';
 //
 // SEARCH: the panel's in-place filter (CompendiumPanel.jsx, `data-compendium-filter-root`) keeps or hides
 // each child of the page whole. A class is a `section` (its h2 and its roll: two children), so a search
 // for a class's own word keeps the whole class, as today's cards each printing their class did; a row is
 // a `data-filter-entry`, shown whole or hidden whole.
 
-/** The id of a class's heading: `class-<word>` (the index's links land here). */
-export const classAnchor = (word) => `class-${slugify(word)}`;
+export { classAnchor };
+
+/** Whether a text holds the typed words: case folded, either apostrophe read as one (row 1243). No words: every text. @param {unknown} search */
+export function searchHolder(search) {
+  const q = foldNameMarks(String(search || '').trim().toLowerCase());
+  return (text) => !q || foldNameMarks(String(text || '').toLowerCase()).includes(q);
+}
 
 /**
  * The index: one link to each class's heading, in the page's order. An item's `count` (a figure the
  * section computes from its rows, never a literal) prints beside its link, as the sample prints it.
- * An index whose items narrow with the search (every section's but the A to Z's, which passes `whole`) is kept by the
+ * It is spoken "Jump to", as the same list on a settlement's page is. Its items narrow with the search, so it is kept by the
  * panel's in-place filter (`data-filter-keep`): its links and counts are already the search's. With no items it is not
  * kept, and the filter hides it as before.
  */
-export function SectionIndex({ label, items, whole = false }) {
+export function SectionIndex({ items }) {
   return (
-    <nav className="sg-index" aria-label={label} data-filter-keep={whole || !items.length ? undefined : ''}>
+    <nav className="sg-index" aria-label="Jump to" data-filter-keep={items.length ? '' : undefined}>
       {items.map(({ id, word, count }) => (
         <span key={id} className="cx-ix"><a href={`#${id}`}>{word}</a>
           {count != null && <span className="cx-count">{count}</span>}</span>
@@ -35,11 +43,12 @@ export function SectionIndex({ label, items, whole = false }) {
 /**
  * One class: its heading (anchored) and its ruled roll of rows. `head` is the word over the rows' fact
  * column (the sample's "Size"): drawn for the eye only, since each row's fact carries the same word as
- * its own label for a screen reader (`RollRow`), so a reader of the list hears it once per row.
+ * its own label for a screen reader (`RollRow`), so a reader of the list hears it once per row. Its rows are the search's already
+ * (InstitutionsTab `shown`), so the panel's in-place filter leaves it whole.
  */
 export function RollGroup({ id, heading, head, children }) {
   return (
-    <section>
+    <section data-filter-keep="">
       <h2 id={id}>{heading}</h2>
       <ul className="cx-roll">
         {head && <li className="cx-rollhead" aria-hidden="true"><span className="sg-label">{head}</span></li>}
@@ -50,29 +59,24 @@ export function RollGroup({ id, heading, head, children }) {
 }
 
 /**
- * One entry: an anchored row whose summary carries the name (and the Core mark, with its title), and whose
- * fold holds the entry's own text. `open` opens the fold (a search in progress, so what matched is shown).
- * `fact` (`{ label, value }`) prints one fact on the row, under the roll's head of the same word; its label
- * is hidden from the eye (the head shows it) and kept for a screen reader, so the row is heard as
- * "<label> <value>", no less than the fold's field list said it.
+ * One entry of a roll. A row with a `fact` (`{ label, value }`: an institution and its size) folds its text under its name: its summary
+ * carries the name, the Core mark with its title, and the fact, spoken "<name>, core. <label>: <value>"; `open` opens the fold (a
+ * search in progress, so what matched is shown). Every other row prints its text beside its name, in two columns as Size and
+ * region has them (above it on a phone), with nothing to press. A name with no text of its own is a plain row. `mark`: a closed door's two words, after the name and its word.
  */
-export function RollRow({ id, name, core, coreTitle, open, fact, children }) {
-  const title = <>
-    <span className="cx-name">{name}</span>
-    {core && <span className="cx-core" title={coreTitle}>{core}</span>}
-  </>;
-  // A name with no text of its own (no children) is a plain row: nothing to fold.
+export function RollRow({ id, name, core, coreTitle, mark, open, fact, children }) {
+  const word = core && <><span className="sr-only">{`, ${fact ? core.toLowerCase() : core}`}</span><span aria-hidden="true" className="cx-core" title={coreTitle}>{core}</span></>;
+  const title = <><span className="cx-name">{name}</span>{word}{mark}</>;
   if (children == null) return <li id={id} data-filter-entry=""><span className="cx-plain">{title}</span></li>;
+  if (!fact) return <li id={id} data-filter-entry="" className="cx-pair"><span>{title}</span><div className="cx-body">{children}</div></li>;
   return (
     <li id={id} data-filter-entry="">
       <details className="cx-fold" open={open || undefined}>
         <summary>
-          {fact ? (
-            <span className="cx-row">
-              <span>{title}</span>
-              {fact.value && <span className="cx-fact" data-inst-fact={fact.label}><span className="sr-only">{`${fact.label} `}</span>{fact.value}</span>}
-            </span>
-          ) : title}
+          <span className="cx-row">
+            <span>{title}</span>
+            {fact.value && <span className="cx-fact" data-inst-fact={fact.label}><span className="sr-only">{`. ${fact.label}: `}</span>{fact.value}</span>}
+          </span>
         </summary>
         <div className="cx-body">{children}</div>
       </details>
@@ -114,11 +118,35 @@ export function revealFold(el) {
   if (fold && !fold.open) fold.open = true;
 }
 
+/**
+ * The element a hash names on the page: the one that carries the id; else, for an entry whose row carries none, the row that prints
+ * the entry's name, the first after the heading the entry stands under.
+ * @param {string} anchor @returns {Element | null}
+ */
+export function landingOf(anchor) {
+  const own = document.getElementById(anchor);
+  if (own) return own;
+  const entry = entryAt(anchor);
+  if (!entry) return null;
+  const part = entry.part ? document.getElementById(entry.part) : null;
+  const names = [...document.querySelectorAll('.cx-roll .cx-name, .sg-fields dt')];
+  const row = names.find((n) => (n.firstChild?.textContent || '').trim() === entry.term
+    && (!part || part.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING));
+  return row ? row.closest('li, .sg-fields > div') : part;
+}
+
+/** Opens the page at an entry, its text in view. @param {string} anchor */
+export function landOn(anchor) {
+  const el = landingOf(anchor);
+  revealFold(el);
+  if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 /** The frame's per-section settings for a section rebuilt in this form: its sheet and its deck. */
 export const REBUILT_SECTIONS = {
-  institutions: { reading: true, deck: 'Every institution a settlement can hold, and what selects it.' },
+  institutions: { reading: true, deck: 'Every institution a settlement can hold: what calls for it, what it brings, and how it ties to the others.' },
   tiers: { reading: true },
-  economy: { reading: true, deck: 'How prosperity is made, traded, and stressed.' },
+  economy: { reading: true, deck: 'How a settlement makes its living, feeds itself, and trades.' },
   powers: { reading: true },
   'magic-and-religion': { reading: true },
   stress: { reading: true },

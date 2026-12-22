@@ -275,6 +275,10 @@ const ALLOWED_WORD_SITES = Object.freeze({
   },
   // SIGNED BY THE CHAIR (2026-12-05, unit CL's tail): the row this census's own law prescribes, its precedent
   // institutionVocabulary.js above; the claim is pinned by tests/domain/display/institutionDescChurchTwins.test.js.
+  'src/domain/display/institutionDescPlain.js': {
+    count: 1,
+    why: 'A LOOKUP KEY, never a value: the catalogue\'s stored line; the line printed beside it says "temples" (second pass, row 1307)',
+  },
   'src/domain/display/institutionDescChurchTwins.js': {
     count: 8,
     why: 'LOOKUP KEYS, never values: the identity of a stored description line (its catalogue or variant path), never printed; every reader-facing value carries no church word (tests/domain/display/institutionDescChurchTwins.test.js)',

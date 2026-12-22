@@ -59,7 +59,7 @@ describe('InstitutionsTab — load failure vs empty search (RESTORATION #11)', (
 
     render(<InstitutionsTab search="" />);
     expect(screen.getByRole('alert')).toBeTruthy();
-    expect(screen.getByText(/could not load/i)).toBeTruthy();
+    expect(screen.getByText('The institutions did not load.')).toBeTruthy();
     expect(screen.getByRole('button', { name: /reload/i })).toBeTruthy();
   });
 

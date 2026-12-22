@@ -33,7 +33,7 @@ describe('Create controls — meaning before numeric precision', () => {
     expect(screen.getByLabelText('Economy').getAttribute('aria-valuetext'))
       .toBe('Economy priority: Medium, setting 50');
     expect(screen.getByText('Medium').textContent).toBe('Medium · 50');
-    expect(screen.getByText('Very High').textContent).toBe('Very High · 92');
+    expect(screen.getByText('Very high').textContent).toBe('Very high · 92');
   });
 
   // re-aimed (JOIN CURES 5, 2026-12-14): the page that makes a settlement no longer prints the Random state's sentence

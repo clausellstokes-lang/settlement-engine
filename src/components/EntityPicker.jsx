@@ -20,6 +20,7 @@
  *   maxSuggestions  - how many suggestions to show (default 12)
  */
 
+import { foldNameMarks } from '../domain/display/nameMarks.js';
 import { useId, useMemo, useState } from 'react';
 import { X, Search, AlertTriangle } from 'lucide-react';
 import { useStore } from '../store';
@@ -89,7 +90,8 @@ export default function EntityPicker({
   // Suggestion list: anything in this category not already selected, filtered
   // by the search query.
   const suggestions = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = foldNameMarks(query.trim().toLowerCase());
+    const holds = (text) => foldNameMarks((text || '').toLowerCase()).includes(q);
     const seen = new Set();
     const all = cats.flatMap(c => registry.listAll(c) || []).filter(e => {
       if (seen.has(e.refId)) return false;
@@ -100,11 +102,11 @@ export default function EntityPicker({
       if (selectedSet.has(e.refId) || !entryHasName(e)) return false;
       if (!q) return true;
       return (
-        (e.name || '').toLowerCase().includes(q) ||
-        (shownName(e) || '').toLowerCase().includes(q) ||
-        (e.subcategory || '').toLowerCase().includes(q) ||
-        entryKindPrinted(e).toLowerCase().includes(q) ||
-        (e.tags || []).some(t => (t || '').toLowerCase().includes(q))
+        holds(e.name) ||
+        holds(shownName(e)) ||
+        holds(e.subcategory) ||
+        holds(entryKindPrinted(e)) ||
+        (e.tags || []).some(holds)
       );
     });
     // custom items first when no query (encourage discovery of own content)

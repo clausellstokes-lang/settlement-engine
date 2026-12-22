@@ -38,7 +38,7 @@ import { buildDossierEntityIndex } from './entityLinks.js';
 import { toPublicSafe } from '../display/publicSafe.js';
 
 /**
- * @typedef {{ id: string, type: string, tab?: string, currentName?: string, identity?: { interactive?: boolean } }} MentionEntry
+ * @typedef {{ id: string, type: string, tab?: string, currentName?: string, printedNames?: string[], identity?: { interactive?: boolean } }} MentionEntry
  * @typedef {{ npcs?: MentionEntry[], factions?: MentionEntry[], institutions?: MentionEntry[],
  *   resources?: MentionEntry[], services?: MentionEntry[], neighbours?: MentionEntry[], events?: MentionEntry[],
  *   deities?: MentionEntry[] }} MentionIndex
@@ -128,13 +128,14 @@ function collectTargets(index, scope, structural) {
     const type = String(entry.type || '');
     const linkable = PROSE_TYPES.includes(type) || (structural && STRUCTURED_ONLY_TYPES.includes(type));
     if (!linkable || !isMentionAllowed(scope, entry)) continue;
-    const name = String(entry.currentName || '').trim();
-    // A one- or two-letter name is too likely to be a word; it never links.
-    if (name.length < 3) continue;
-    const prior = byName.get(name);
-    if (prior === undefined) byName.set(name, { name, id: String(entry.id), type });
-    // Two distinct objects answer to one name: the name links to neither.
-    else if (prior && (prior.id !== String(entry.id) || prior.type !== type)) byName.set(name, null);
+    for (const name of new Set([entry.currentName, ...(entry.printedNames || [])].map((n) => String(n || '').trim()))) {
+      // A one- or two-letter name is too likely to be a word; it never links.
+      if (name.length < 3) continue;
+      const prior = byName.get(name);
+      if (prior === undefined) byName.set(name, { name, id: String(entry.id), type });
+      // Two distinct objects answer to one name: the name links to neither.
+      else if (prior && (prior.id !== String(entry.id) || prior.type !== type)) byName.set(name, null);
+    }
   }
   return /** @type {MentionTarget[]} */ ([...byName.values()].filter(Boolean))
     .sort((a, b) => b.name.length - a.name.length || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));

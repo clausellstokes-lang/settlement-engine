@@ -25,12 +25,12 @@ describe('compendium power — legitimacy, factions, governance', () => {
     const ladder = CD.bandLadders.find((l) => l.id === 'legitimacy');
     expect(ladder, 'legitimacy ladder present').toBeTruthy();
     expect(ladder.levels.map((x) => x.name)).toEqual([
-      'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy Crisis',
+      'Endorsed', 'Approved', 'Tolerated', 'Contested', 'Legitimacy crisis',
     ]);
     // An ARRAY EQUALITY, in order, against the producer's own table — a strict upgrade on
     // the `src.includes` this replaced, which could not see a reordering or a duplicate.
     expect(ladder.levels.map((x) => x.name), 'the Compendium ladder IS the producer ladder, in order')
-      .toEqual(LEGITIMACY_BANDS.map((band) => band.label));
+      .toEqual(LEGITIMACY_BANDS.map((band) => band.label[0] + band.label.slice(1).toLowerCase())); // one capital, as a settlement's page prints it (second pass, row 1292)
   });
 
   test('CD.factionArchetypes covers every FACTION_ARCHETYPES value with a label + reading', () => {

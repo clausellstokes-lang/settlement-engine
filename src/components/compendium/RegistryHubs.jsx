@@ -13,7 +13,7 @@
 import { useState, useMemo } from 'react';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
-import { SectionIndex, RollRow, NamedList, classAnchor } from './CompendiumRoll.jsx';
+import { SectionIndex, RollRow, NamedList, classAnchor, searchHolder } from './CompendiumRoll.jsx';
 import Button from '../primitives/Button.jsx';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { DOOR } from '../../lib/underDevelopment.js';
@@ -107,7 +107,7 @@ export function OperationsHub({ search = '' }) {
     <div className="sg-prose cx-lead">
       <p><strong>{ops.count}</strong> operations</p>
     </div>
-    <SectionIndex label="Operations by class" items={classes.map((k) => ({ id: k.id, word: klassWord(k.word), count: k.rows.length }))} />
+    <SectionIndex items={classes.map((k) => ({ id: k.id, word: klassWord(k.word), count: k.rows.length }))} />
     <div data-blot-set className="cx-filters">
       {filters.map((f) => (
         <Button key={f} onClick={() => setKlass(f)} variant={klass === f ? 'primary' : 'ghost'} size="sm" aria-pressed={klass === f}>
@@ -133,17 +133,15 @@ export function OperationsHub({ search = '' }) {
   </>;
 }
 
-// ── THE LIVING WORLD — the causal substrate, pressures, systems, presets ──────
+// ── THE LIVING WORLD — pressures, systems, presets (the sixteen measures stand on Crises and safety: second pass, row 1354) ──
 // The Living World page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): the page's
-// lead as a note (its Realm mark kept) and the keys' toggle; an index of its classes; each class (the causal
-// substrate, the pressures, the endgame systems, the presets, birth and death, NPC goals) a head (its anchor kept), its
+// lead as a note (its Realm mark kept) and the keys' toggle; an index of its classes; each class (the
+// pressures, the endgame systems, the presets, birth and death, NPC goals) a head (its anchor kept), its
 // paragraph and a roll, each row folding its own words and its key when the keys are shown. The words as the page
-// printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: a variable, a system, a
+// printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: a system, a
 // preset, a remnant and a goal each by the text its card or row printed (joined as the browser joined it, the key in it
 // when shown); the pressures all or none, by the text of their block (its card and every pressure), as the panel's
 // in-place filter kept or hid that block whole.
-const causalTitle = (n) => `The ${n} measures`;
-const causalBody = (n, bands) => `Beneath every settlement sit ${n} measures, each with a score, a band (${bands.join(' / ')}), and the named causes that move it. Every other system reads them. As time advances they shift together.`;
 const pressTitle = (n) => `The ${n} pressures`;
 const pressBody = (n) => `Above the measures sit ${n} pressures, each scored from 0 to 1 with its own reasons: the strains that push a settlement to act.`;
 const SYSTEMS_HEAD = 'The endgame systems';
@@ -160,15 +158,12 @@ function KeyLine({ on, children }) {
   return on ? <p data-key=""><code>{children}</code></p> : null;
 }
 export function SystemsHub({ search = '' }) {
-  const { causal, pressures, systems, presets } = CD;
+  const { pressures, systems, presets } = CD;
   const [showKeys, setShowKeys] = useState(false);
-  const q = String(search || '').trim().toLowerCase();
-  const holds = (text) => !q || text.toLowerCase().includes(q);
-  const open = !!q;
+  const holds = searchHolder(search);
+  const open = !!search;
   const keyed = (k) => (showKeys ? k : '');
   // Every list A to Z by the name printed (LISTS 123 to 125).
-  const vars = orderByName(causal.variableEntries, (v) => v.label).filter((v) => holds(`${v.label}${keyed(v.id)}${v.description}`));
-  const showCausal = vars.length > 0 || holds(`${causalTitle(causal.variableCount)}${causalBody(causal.variableCount, causal.bands)}`);
   const pressBlock = `${pressTitle(pressures.count)}${pressBody(pressures.count)}${pressures.entries.map((p) => `${p.label}${keyed(p.id)}${p.description}`).join('')}`;
   const press = holds(pressBlock) ? orderByName(pressures.entries, (p) => p.label) : [];
   const sys = orderByName(systems, (x) => x.label).filter((x) => holds(`${x.label}${keyed(x.flag)}${x.blurb}${litLine(x)}`));
@@ -179,24 +174,11 @@ export function SystemsHub({ search = '' }) {
   const showLifecycle = remnants.length > 0 || holds(`${LIFECYCLE_HEAD}${CD.lifecycle.satellites}`);
   const goals = orderByName(CD.npcGoals.entries, (g) => g.label).filter((g) => holds(`${g.label}. ${g.reading}`));
   const showGoals = goals.length > 0 || holds(`${GOALS_HEAD}${CD.npcGoals.note}`);
-  const causalId = classAnchor(causalTitle(causal.variableCount));
   const presetKeys = new Set(presets.map((p) => p.id));
   const presetIdByLabel = new Map(presets.map((p) => [p.label, p.id]));
   const presetAddress = (name) => { const k = presetIdByLabel.get(name) || name; return presetKeys.has(k) ? `preset-${slug(k)}` : null; };
   // The parts A to Z by heading, one list for the index and the page (LISTS 122).
   const parts = orderByName([
-    ...(showCausal ? [{ id: causalId, word: causalTitle(causal.variableCount), count: vars.length, body: (
-      <section key={causalId}>
-        <h2 id={causalId}>{causalTitle(causal.variableCount)}</h2>
-        <p>{causalBody(causal.variableCount, causal.bands)}</p>
-        {vars.length > 0 && (
-          <ul className="cx-roll">
-            {/* Each variable with its authored label (not a split of the snake_case id) and a plain reading of what its
-                score captures. */}
-            {vars.map((v) => (
-              <RollRow key={v.id} name={v.label} open={open}><p>{v.description}</p><KeyLine on={showKeys}>{v.id}</KeyLine></RollRow>))}
-          </ul>)}
-      </section>) }] : []),
     ...(press.length > 0 ? [{ id: 'pressures', word: pressTitle(pressures.count), count: press.length, body: (
       <section key="pressures">
         <h2 id="pressures">{pressTitle(pressures.count)}</h2>
@@ -263,7 +245,7 @@ export function SystemsHub({ search = '' }) {
         switches it on. The living world never changes a settlement outside a campaign.
       </p>
     </div>
-    <SectionIndex label="Living world by class" items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
+    <SectionIndex items={parts.map(({ id, word, count }) => ({ id, word, count }))} />
     {/* C3, ONE ORDER (CURES AFTER 14): the keys' toggle directly above the list, after the index. */}
     <ShowKeysToggle on={showKeys} onChange={setShowKeys} />
     {parts.map((k) => k.body)}

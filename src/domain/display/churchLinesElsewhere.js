@@ -25,7 +25,7 @@ import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
-import { institutionHouseLabel } from './institutionDisplayName.js';
+import { institutionHouseLabel, earlierPrintedNames } from './institutionDisplayName.js';
 // THE NAMES' SEAM (SOUTH ASIAN BUILD 3; the chair's N-17 point 8 (b)): the door's table, the lines a renamed house needs and
 // a face's role word that follows it, each in a data file of its own, the names' seat's to write; read here.
 import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
@@ -220,7 +220,7 @@ export function houseNameFormsOf(instOrName) {
   const label = institutionHouseLabel(instOrName);
   if (!label) return [];
   const row = Object.hasOwn(HOUSE_NAMES_BY_CULTURE, storedNameOf(instOrName)) ? HOUSE_NAMES_BY_CULTURE[storedNameOf(instOrName)] : {};
-  return [...new Set([label, ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
+  return [...new Set([label, ...earlierPrintedNames(storedNameOf(instOrName)), ...Object.values(row), ...EVERY_CULTURE.map((culture) => houseNameShownIn(instOrName, { config: { culture } }))])];
 }
 
 /**
