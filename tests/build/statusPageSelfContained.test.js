@@ -17,7 +17,7 @@ const html = readFileSync(STATUS_HTML, 'utf8');
 describe('public/status.html is self-contained', () => {
   it('is a titled HTML document set to noindex', () => {
     expect(html).toMatch(/<!doctype html>/i);
-    expect(html).toMatch(/<title>SettlementForge Status<\/title>/);
+    expect(html).toMatch(/<title>SettlementForge status<\/title>/);
     expect(html).toMatch(/<meta[^>]+name="robots"[^>]+content="noindex"/);
   });
 
