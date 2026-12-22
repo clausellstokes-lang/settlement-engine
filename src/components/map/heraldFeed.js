@@ -19,6 +19,7 @@
 // (outcomeSubjectDescriptor / collectSettlementIds), so a HeraldItem carries exactly
 // what the AddressChain resolver needs — ids, never names.
 
+import { printedNotes } from '../../domain/display/buildersNotes.js';
 import { braidCascadesInto, cascadeGovernorActive } from '../../domain/display/cascadeBraid.js';
 import { heraldSectionOfRecord, HERALD_SECTIONS } from '../../domain/realm/heraldRouting.js';
 import {
@@ -133,7 +134,7 @@ export function toHeraldItem(record, forced) {
     severity,
     major,
     tick: record.tick != null ? num(record.tick) : (o.tick != null ? num(o.tick) : null),
-    reasons: Array.isArray(record.reasons) ? record.reasons : (Array.isArray(o.reasons) ? o.reasons : []),
+    reasons: printedNotes(Array.isArray(record.reasons) ? record.reasons : o.reasons),
     subject: outcomeSubjectDescriptor(record),
     affectedIds: collectSettlementIds(record),
     kind,
