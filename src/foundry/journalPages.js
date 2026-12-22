@@ -241,7 +241,8 @@ function plotHooksPage(vm) {
   const all = vm.hooks.all || [];
   if (!all.length) return null;
   // The one grouping the page and the book use: the page each hook's fact stands on, A to Z (row 1594).
-  const groups = orderByName(groupPlotHooksBySourcePage(all.map(h => ({ ...h, source: h.sourceName ?? h.source }))), g => g.page.label);
+  const rows = all.map(h => ({ ...h, source: h.sourceName ?? h.source }));
+  const groups = orderByName(/** @type {Array<{ page: { label: string }, hooks: typeof rows }>} */ (groupPlotHooksBySourcePage(rows)), g => g.page.label);
   return md(
     lede(hooksHeadline(vm.hooks)),
     groups.map(({ page, hooks }) => md(
@@ -294,11 +295,11 @@ function identityPage(vm, settlement = vm.raw) {
 function servicesPage(vm, settlement = vm.raw) {
   const s = vm.services;
   // The rows the owner's page and book list (townOffers.js), each kind by the page's name with its services (row 1584).
-  const available = servicesShownOf(settlement, { audience: 'owner', stored: s.available }) || {};
+  const available = /** @type {Record<string, any[]>} */ (servicesShownOf(settlement, { audience: 'owner', stored: s.available }) || {});
   const kinds = orderByName(Object.keys(available).filter(k => Array.isArray(available[k]) && available[k].length > 0), kindName);
   const rows = kinds.flatMap(k => available[k]).filter(svc => svc && typeof svc === 'object');
   const ordinaryLine = ordinaryTimesOnPage(settlement, rows.map(svc => /** @type {const} */ (['service', svc])));
-  const offered = (svc) => {
+  const offered = (/** @type {any} */ svc) => {
     const word = typeof svc === 'object' ? markWordOnPage(settlement, 'service', svc) : null;
     return `${institutionDisplayNameShownIn(typeof svc === 'string' ? svc : svc?.name || svc?.institution || '', settlement)}${word ? ` (${word})` : ''}`;
   };
