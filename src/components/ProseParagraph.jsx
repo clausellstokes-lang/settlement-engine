@@ -49,7 +49,8 @@ export function MentionText({ text: said, selfId = null, structural = false }) {
     <>
       {segments.map((seg, i) => (seg.type === 'link'
         ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim />
-        : townPrinted(seg.value)))}
+        // words that go on from a linked name: a mark that touches the name is its apostrophe or a closing one, never an opening one
+        : townPrinted(i > 0 ? seg.value.replace(/^'/, '\u2019') : seg.value)))}
     </>
   );
 }
