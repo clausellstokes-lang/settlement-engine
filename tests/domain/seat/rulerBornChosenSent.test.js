@@ -12,7 +12,7 @@ import { seatHeadOf } from '../../../src/domain/dossier/seatHead.js';
 import { dmPowerViewOf } from '../../../src/domain/people/patronage.js';
 import { personOf } from '../../../src/components/new/tabs/peopleView.js';
 import { gridPowerOf } from '../../../src/data/governmentGrid.js';
-import { governmentPersonOf } from '../../../src/data/people/governmentPerson.js';
+import { ruleSaidOf } from '../../../src/domain/seat/seatRead.js';
 import { rootsOf } from '../../../src/domain/voices/roots.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 
@@ -78,7 +78,7 @@ describe('who the ruler is', () => {
 
 describe('a place whose government is named for the one who rules', () => {
   const QUEENS = forge('city', 'pick-45', { culture: 'germanic', ...struck('under_siege') });
-  const person = [...PLACES, QUEENS].map((s) => ({ s, words: governmentPersonOf(s.powerStructure.government) })).filter(({ words }) => words);
+  const person = [...PLACES, QUEENS].map((s) => ({ s, words: ruleSaidOf(s, () => '').person })).filter(({ words }) => words);
 
   test('the account names the ruler in one sentence and never says "it" of them', () => {
     expect(person.length).toBeGreaterThan(1);
@@ -95,6 +95,21 @@ describe('a place whose government is named for the one who rules', () => {
       const { npcs: _npcs, ...bare } = s;
       expect(governanceAccountOf({ ...bare, npcs: [] })?.text ?? '').not.toMatch(/its seat|governs without a head/);
     }
+  });
+
+  test('a mayor takes "her" or "his" from the one in the seat; where nobody is seen there the sentence speaks of the office', () => {
+    const { s } = person.find(({ s: x }) => ruleSaidOf({ ...x, npcs: [] }, () => '').name.startsWith('office of ')) ?? {};
+    expect(s, 'NOT VACUOUS').toBeTruthy();
+    const name = s.powerStructure.government;
+    const ruler = rulerOf(s);
+    const low = { ...s.powerStructure, publicLegitimacy: { ...s.powerStructure.publicLegitimacy, label: 'Legitimacy Crisis', breakdown: {} } };
+    const say = (/** @type {any} */ npcs, /** @type {any} */ ps = low) => governanceAccountOf({ ...s, npcs, powerStructure: ps })?.text;
+    const of = (/** @type {string | null} */ gender) => s.npcs.map((/** @type {any} */ c) => (c === ruler ? { ...c, gender } : c));
+    expect([ruleSaidOf({ ...s, npcs: of('female') }, () => '').person?.its, ruleSaidOf({ ...s, npcs: of('male') }, () => '').person?.its]).toEqual(['her', 'his']);
+    expect(say(of('female'))).toContain(`Few in ${s.name} still accept the ${name}'s right to rule.`);
+    expect(say(of(null))).toContain(`Few in ${s.name} still accept the right of the office of ${name} to rule.`);
+    const blamed = say(of(null), { ...low, publicLegitimacy: { ...low.publicLegitimacy, breakdown: { prosperity: -20, safety: 0, defense: 0, food: 0 } } });
+    expect(blamed.includes(`Poverty has cost the office of ${name} its standing. Few in ${s.name} still accept its right to rule.`) || blamed.includes(`the right of the office of ${name} to rule. Poverty has cost it its standing.`), blamed).toBe(true);
   });
 
   test('the besieged city of a born queen, word for word; under an occupation she answers to the occupiers', () => {

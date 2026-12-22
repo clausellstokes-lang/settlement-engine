@@ -36,7 +36,7 @@
  */
 
 import { deriveAllSupplyChainStates } from './supplyChainState.js';
-import { printedRuleNameOf } from './seat/seatRead.js';
+import { ruleSaidOf } from './seat/seatRead.js';
 import { deriveAllFactionProfiles } from './factionProfile.js';
 import { deriveAllActiveConditions } from './activeConditions.js';
 import { deriveAllThreatProfiles } from './threatProfile.js';
@@ -567,8 +567,8 @@ const GRIEVANCE_REFS = Object.freeze({
  * @param {ReadonlyArray<T>} lines @param {DailyLifeSettlement} s @returns {T[]}
  */
 function withGovernment(lines, s) {
-  const gov = printedRuleNameOf(s, () => String(/** @type {{ powerStructure?: { government?: unknown } | null }} */ (s)?.powerStructure?.government ?? ''));
-  return lines.map((l) => ({ ...l, text: fillAgreement(l.text, { gov }).replace(/\{gov\}/g, powerNameWithArticle(gov)) }));
+  const { name: gov, person } = ruleSaidOf(s, () => String(/** @type {{ powerStructure?: { government?: unknown } | null }} */ (s)?.powerStructure?.government ?? ''));
+  return lines.map((l) => ({ ...l, text: fillAgreement(l.text, { gov }, { gov: person }).replace(/\{gov\}/g, powerNameWithArticle(gov)) }));
 }
 
 /**

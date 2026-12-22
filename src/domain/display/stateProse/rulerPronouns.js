@@ -1,11 +1,11 @@
 /**
  * display/stateProse/rulerPronouns.js: THE BANKED LINES THAT SAY "IT" OF THE SEAT, for a government that names a person ("the Warrior
- * Queen"; the one reading is `data/people/governmentPerson.js`). The banks are held byte for byte, so the turn is made on the composed
+ * Queen"; the one reading is `domain/seat/seatRead.js :: ruleSaidOf`). The banks are held byte for byte, so the turn is made on the composed
  * line: each seam is a run of words where "it" is the seat and nothing else (never the town, a contender or a quarrel).
  * `{it}` the subject, `{them}` the object, `{its}` the possessive. Any other government's line is returned as it is.
  * @enforced-by tests/data/people/governmentPerson.test.js
  */
-import { governmentPersonOf } from '../../../data/people/governmentPerson.js';
+import { withPossessiveTurned } from '../powerSentenceName.js';
 
 export const RULER_SEAMS = Object.freeze([
   'what {it} decides carries', 'what {it} asks for {it} generally gets', 'that {it} can make an unpopular decision',
@@ -24,11 +24,14 @@ export const RULER_SEAMS = Object.freeze([
 export const seamSaid = (seam, words) => seam.replace(/\{(it|them|its)\}/g, (_m, k) => words[/** @type {'it' | 'them' | 'its'} */ (k)]);
 const IT = Object.freeze({ it: 'it', them: 'it', its: 'its' });
 
-/** @template {{text?: unknown}|null} L @param {L} line @param {unknown} name the government's name as the line prints it @returns {L} */
-export function withRulerPronouns(line, name) {
-  const person = governmentPersonOf(name);
-  if (!person || !line || typeof line.text !== 'string') return line;
+/**
+ * The line as `ruleSaidOf` says the government: a person's words where one is seen in the seat; "the office of Town Mayor" where the name is a
+ * ruler's and nobody is. @template {{text?: unknown}|null} L @param {L} line @param {{ name: string, person: import('../../../data/people/governmentPerson.js').PersonWords | null, ofPerson: boolean }} said @returns {L}
+ */
+export function withRulerPronouns(line, said) {
+  if (!said.ofPerson || !line || typeof line.text !== 'string') return line;
   let text = line.text;
-  for (const seam of RULER_SEAMS) text = text.split(seamSaid(seam, IT)).join(seamSaid(seam, person));
+  if (said.person) for (const seam of RULER_SEAMS) text = text.split(seamSaid(seam, IT)).join(seamSaid(seam, said.person));
+  else text = withPossessiveTurned(text.replace(new RegExp(`\\b([Tt]he) ${said.name.replace(/^office of /, '')}\\b`, 'g'), `$1 ${said.name}`), said.name);
   return text === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text }));
 }

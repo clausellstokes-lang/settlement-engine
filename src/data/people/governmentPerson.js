@@ -1,26 +1,58 @@
 /**
- * data/people/governmentPerson.js: A GOVERNMENT NAMED FOR A PERSON IS NOT AN "IT". The grid gives some boxes two forms, one for a man and
- * one for a woman ("Warrior King", "Warrior Queen"; "High Priest", "High Priestess"): such a name is the ruler's own, so a sentence that
- * takes it says "her standing" and never "its standing". "Headman's Authority" has two forms too, but names an authority: it stays "it".
- * The one reading, off the printed name alone, held to the grid by its test. Light: the first page loads it with the powers' names.
+ * data/people/governmentPerson.js: A GOVERNMENT NAMED FOR A PERSON IS NOT AN "IT". Some names of the grid are the ruler's own ("Warrior
+ * Queen", "Town Mayor"), so a sentence that takes one says "her standing" and never "its standing". One row a government that names a
+ * person: whom the name itself says, a man or a woman, or 'either', which takes its word from the one in the seat. A name with no row is a
+ * body, a council or an authority ("Headman's Authority" too), and stays "it".
+ *
+ * Whom a record's government names, and what a sentence calls it where nobody is seen in the seat: `domain/seat/seatRead.js :: ruleSaidOf`.
  * @enforced-by tests/data/people/governmentPerson.test.js
  */
-const HERS = /^(?:(?:Ruling|Merchant|Priest|Warrior|Wizard|Artisan) (?:Lady|Queen)|Lady of the Manor|High Priestess)$/;
-const HIS = /^(?:(?:Ruling|Merchant|Priest|Warrior|Wizard|Artisan) (?:Lord|King)|Lord of the Manor|High Priest)$/;
+/** @type {Readonly<Record<string, 'male' | 'female' | 'either'>>} */
+export const NAMES_A_PERSON = Object.freeze({
+  'Lord of the Manor': 'male', 'Lady of the Manor': 'female',
+  'Ruling Lord': 'male', 'Ruling Lady': 'female',
+  'Merchant Lord': 'male', 'Merchant Lady': 'female',
+  'Merchant King': 'male', 'Merchant Queen': 'female',
+  'Priest Lord': 'male', 'Priest Lady': 'female',
+  'Priest King': 'male', 'Priest Queen': 'female',
+  'High Priest': 'male', 'High Priestess': 'female',
+  'Warrior Lord': 'male', 'Warrior Lady': 'female',
+  'Warrior King': 'male', 'Warrior Queen': 'female',
+  'Wizard Lord': 'male', 'Wizard Lady': 'female',
+  'Wizard King': 'male', 'Wizard Queen': 'female',
+  'Artisan Lord': 'male', 'Artisan Lady': 'female',
+  'Artisan King': 'male', 'Artisan Queen': 'female',
+  'Merchant Warden': 'either',
+  'Merchant Governor': 'either',
+  'High Commander': 'either',
+  'Mage Warden': 'either',
+  'Archmage': 'either',
+  'Guild Warden': 'either',
+  'High Guildmaster': 'either',
+  'Chieftain': 'either',
+  'Elected Overseer': 'either',
+  'Town Mayor': 'either',
+  'City Mayor': 'either',
+});
 
 /** @typedef {Readonly<{ it: string, them: string, its: string, itself: string }>} PersonWords `it` the subject, `them` the object */
 const HER = Object.freeze({ it: 'she', them: 'her', its: 'her', itself: 'herself' });
 const HIM = Object.freeze({ it: 'he', them: 'him', its: 'his', itself: 'himself' });
 
-/** The words for a government that names a person; null for every other name. @param {unknown} name @returns {PersonWords | null} */
-export function governmentPersonOf(name) {
-  const said = String(name ?? '').trim().replace(/^the /i, '');
-  return HERS.test(said) ? HER : HIS.test(said) ? HIM : null;
+/** @param {unknown} name @returns {boolean} */
+export const governmentNamesAPerson = (name) => Object.hasOwn(NAMES_A_PERSON, String(name ?? ''));
+
+/** The words for a government that names a person; null for every other, and where the sex is not known. @param {unknown} name @param {unknown} [seated] the sex of the one in the seat @returns {PersonWords | null} */
+export function governmentPersonOf(name, seated = null) {
+  if (!governmentNamesAPerson(name)) return null;
+  const said = NAMES_A_PERSON[String(name)];
+  const sex = said === 'either' ? seated : said;
+  return sex === 'female' ? HER : sex === 'male' ? HIM : null;
 }
 
 /**
- * A sentence's word in one number ("it", "its", "is itself"), where the name is a person's. "it" is the subject where its plural is
- * "they", else the object. @param {string} one @param {string} many @param {PersonWords} person @returns {string}
+ * A sentence's word in one number ("it", "its", "is itself"), for a person. "it" is the subject where its plural is "they", else the object.
+ * @param {string} one @param {string} many @param {PersonWords} person @returns {string}
  */
 export function personWord(one, many, person) {
   return one.replace(/\b(itself|its|it)\b/g, (word) => (word === 'it' ? (/\bthey\b/.test(many) ? person.it : person.them) : person[/** @type {'its' | 'itself'} */ (word)]));

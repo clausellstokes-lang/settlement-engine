@@ -86,7 +86,7 @@ import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js';
 import { weighedRows } from '../../seat/governmentRecord.js';
-import { printedRuleNameOf, seatOfRecord } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
+import { printedRuleNameOf, ruleSaidOf, seatOfRecord } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 
 /**
@@ -1015,7 +1015,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   const governing = powerFill(power.governingName);
   // {seat} follows its pool's own article: the same name with its own "The" struck (powerSeatFill)
   // and the seat is the GOVERNMENT, where the record holds it apart from the power in it: "The {seat} is {faction}'s"
-  const governingSeat = powerSeatFill(printedRuleNameOf(settlement, () => text(power.governingName)));
+  const governingSeat = powerSeatFill(printedRuleNameOf(settlement, () => text(power.governingName))), ruleSaid = ruleSaidOf(settlement, () => ''); // a person's words only where the record names its seat
 
   // ⚠ TWO BAGS, BECAUSE {seat} CARRIES TWO INCOMPATIBLE ROLES ACROSS THESE BLOCKS, AND ONE
   // FILL CANNOT SATISFY BOTH. In DS-POW-1 every {seat} seam is the governing BODY — "The
@@ -1035,7 +1035,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // the verb and the pronoun after a power's name take its number ("the Elders keep it only because the office is still their own"):
   // the lines were written when the slot held one government's name
   /** @template {{text?: unknown}|null} L @param {L} line @returns {L} */
-  const numbered = (line) => headed(withRulerPronouns(withPossessiveTurnedLine(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS), governingSeat), governingSeat));
+  const numbered = (line) => headed(withRulerPronouns(withPossessiveTurnedLine(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS), governingSeat), ruleSaid));
 
   // ⭐ ROUTED THROUGH THE COMPOSER (SEAM car 3e), all six block helpers below. The spine key
   // is this desk's own key function and every bag is unchanged; the candidates leaf offers

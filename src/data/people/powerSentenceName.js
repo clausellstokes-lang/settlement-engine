@@ -15,7 +15,7 @@
 import { boughtHallOldName } from '../boughtHallNames.js';
 import { blocPlural } from '../blocNames.js'; // the governments, ONE 13: the number of a bloc's new name
 import { basePowerWordsOf } from '../basePowerNames.js'; // the simpler names' article and number (a data leaf, no import)
-import { governmentPersonOf, personWord } from './governmentPerson.js'; // "the Warrior Queen": her, never its
+import { personWord } from './governmentPerson.js'; // "the Warrior Queen": her, never its
 
 /**
  * Every power name the estate writes with a slash or a bracket, and its prose form (the record's label is untouched).
@@ -119,8 +119,8 @@ export function withBornPowerLine(line, names, seams = []) {
   return said === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text: said }));
 }
 
-/** A name that already ends in a possessive with its noun: "Headwoman's Authority", "Merchants' Assembly". */
-const HOLDS_A_POSSESSIVE = /(?:['\u2019]s|s['\u2019]) \S/i;
+/** A name that already ends in a possessive with its noun: "Headwoman's Authority", "Merchants' Assembly"; and an office said of nobody, "the office of Town Mayor". */
+const HOLDS_A_POSSESSIVE = /(?:['\u2019]s|s['\u2019]) \S|^office of /i;
 
 /**
  * NO POSSESSIVE ON A POSSESSIVE (the chair's ruling, 06:44 UTC on 2026-12-22): "the Headwoman's Authority's right to rule" turns to
@@ -184,9 +184,7 @@ export function pluralPowerName(name) {
  * hands both forms; the name chooses. @param {unknown} name @param {string} one @param {string} many @returns {string}
  */
 export function powerVerb(name, one, many) {
-  if (pluralPowerName(name)) return many;
-  const person = governmentPersonOf(name); // "the Warrior Queen" takes "her", never "its"
-  return person ? personWord(one, many, person) : one;
+  return pluralPowerName(name) ? many : one;
 }
 
 /**
@@ -195,10 +193,11 @@ export function powerVerb(name, one, many) {
  * and filled by that power's own (`powerVerb`): "the people who lead {power|it|them}", "{faction} {faction|is|are} about".
  * `names` maps a slot to the power's name (bare or in its article form: the head word is the same); a slot it does not hold
  * takes `one`. Every plain `{slot}` is left as written, for the template's own filler. Draw-free.
- * @param {unknown} template @param {Readonly<Record<string, unknown>>} names @returns {string}
+ * `persons`: the words of a slot whose name is a person's (`domain/seat/seatRead.js :: ruleSaidOf`): "her", never "its".
+ * @param {unknown} template @param {Readonly<Record<string, unknown>>} names @param {Readonly<Record<string, import('./governmentPerson.js').PersonWords | null>>} [persons] @returns {string}
  */
-export function fillAgreement(template, names) {
-  return String(template ?? '').replace(/\{(\w+)\|([^|{}]*)\|([^|{}]*)\}/g, (_m, slot, one, many) => powerVerb(Object.hasOwn(names, slot) ? names[slot] : '', one, many));
+export function fillAgreement(template, names, persons = {}) {
+  return String(template ?? '').replace(/\{(\w+)\|([^|{}]*)\|([^|{}]*)\}/g, (_m, slot, one, many) => (persons[slot] ? personWord(one, many, /** @type {import('./governmentPerson.js').PersonWords} */ (persons[slot])) : powerVerb(Object.hasOwn(names, slot) ? names[slot] : '', one, many)));
 }
 
 /**

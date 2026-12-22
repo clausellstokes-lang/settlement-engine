@@ -85,7 +85,7 @@ import { powerNameInSentence, powerSentenceName, withBornPowerLine, withPossessi
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { defenceOf } from '../../facts/defence.js';
 import { marketOf } from '../../facts/market.js';
-import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
+import { crisisAnswered } from '../../crisis/crisisFacts.js'; import { printedRuleNameOf, ruleSaidOf } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { shapeYieldingKey } from '../../facts/shapingEvent.js'; // BAR4-HISTORY T1-SHAPE
 
 /** @typedef {import('./legibilityRung.js').LegibilityRung} LegibilityRung */
@@ -2205,7 +2205,7 @@ export function generalStateProse(settlement, readings = {}, options = {}) {
             ? legibilityRung('', withRulerPronouns(withPossessiveTurnedLine(composeStateProse(CORPUS, 'DS-HK-1', {
               ...options, slots: { ...slots, governing: properFill(rules) },
               spineKey: key, candidates: generalStateProseCandidates('DS-HK-1', readings),
-            }), rules), rules), [])
+            }), rules), ruleSaidOf(settlement, () => rules)), [])
             : null)),
       ].filter((line) => line && line.sentence)),
     }),

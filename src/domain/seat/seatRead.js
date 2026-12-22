@@ -10,6 +10,7 @@
  *                             marked row's, where a rename wrote it (`facts/powerKind.js :: storedFormOf`); null where neither holds one
  *   ruleNameOf(record)        the name of how the place is ruled, never the power's: what a word test reads for an old name
  *   printedRuleNameOf(record, rowName)  the same name as a sentence prints it, in its capitals (R-15)
+ *   ruleSaidOf(record, rowName)  that name as a sentence says it, and "her" or "his" where it names the one who rules
  *   seatPowerStandsApart(record)         whether the power in the seat is a power beside its office: true of every place decided by the
  *                             ranking; of a saved place only where the power had a row of its own beside the old council
  *   powersCounted(record)     how many powers stand, as the cuts of a size count them
@@ -18,9 +19,10 @@
  * Pure: no roll, no clock, no write.
  * @enforced-by tests/domain/seat/seatRead.test.js
  */
-import { governmentNameOf, weighedRows, withOwnMoved } from './governmentRecord.js';
+import { governmentNameOf, seatPowerOf, weighedRows, withOwnMoved } from './governmentRecord.js';
 import { storedFormOf } from '../facts/powerKind.js';
 import { capitalGovernmentName } from '../../data/governmentNameAliases.js';
+import { governmentNamesAPerson, governmentPersonOf } from '../../data/people/governmentPerson.js';
 
 /** @typedef {import('./governmentRecord.js').SeatRecord} SeatRecord */
 /** @typedef {import('./governmentRecord.js').SeatedSettlement} SeatedSettlement */
@@ -56,6 +58,29 @@ export function ruleNameOf(record, rowName) {
 /** @param {unknown} record @param {() => string} rowName @returns {string} */
 export function printedRuleNameOf(record, rowName) {
   return seatOfRecord(record) ? String(capitalGovernmentName(ruleNameOf(record, rowName))) : rowName();
+}
+
+/** The sex of the one in the seat, as this record's own card says it; null where nobody sits there or the reader may not see who does. @param {any} record @returns {unknown} */
+function sexOfTheSeated(record) {
+  if (record?.powerStructure?.seat?.vacant === true) return null;
+  const power = seatPowerOf(record);
+  const first = (Array.isArray(record?.npcs) ? record.npcs : []).find((/** @type {any} */ card) => !card?.ousted && Array.isArray(card?.memberships)
+    && card.memberships.some((/** @type {any} */ m) => m?.power === power && m?.rank === 1));
+  return first?.gender ?? null;
+}
+
+/**
+ * A GOVERNMENT NAMED FOR THE ONE WHO RULES, in a sentence: "the Town Mayor" with "her" or "his" from the one in the seat. Where nobody is seen
+ * there the sentence speaks of the office ("the office of Town Mayor", "its") and says nothing of a person. Every other government, and a
+ * record that names no seat, is said by its name and is an "it".
+ * @param {unknown} record @param {() => string} rowName
+ * @returns {{ name: string, person: import('../../data/people/governmentPerson.js').PersonWords | null, ofPerson: boolean }}
+ */
+export function ruleSaidOf(record, rowName) {
+  const name = printedRuleNameOf(record, rowName);
+  if (!seatOfRecord(record) || !governmentNamesAPerson(name)) return { name, person: null, ofPerson: false };
+  const person = governmentPersonOf(name, sexOfTheSeated(record));
+  return { name: person ? name : `office of ${name}`, person, ofPerson: true };
 }
 
 /** @param {unknown} record @returns {boolean} */
