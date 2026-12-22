@@ -32,9 +32,9 @@ Cut from `lane/words-base-2026-12-21` at 7d322e6ac9.
 - 439: the person page's choices take the serif face of the other pages, their ground standing out to the left.
 
 ## ELSEWHERE (the Rumours page, `lane/rumours-edit-2026-12-21`, not on this base)
-- `TownRumoursPage.jsx:270` asks "Leave this edit?" in a pop-up (row 450's form elsewhere): ask it in the bookmark.
+- `TownRumoursPage.jsx` (its ConfirmDialog) asks "Leave this edit?" in a pop-up (row 450's form elsewhere): ask it in the bookmark.
 - Rows 369, 370: the shared lines carry by themselves when joined.
-- `TownRumoursPage.jsx:213` prints "Nothing found." (row 384 names institutions and trade goods only).
+- `TownRumoursPage.jsx` also prints "Nothing found." (row 384 names institutions and trade goods only).
 
 ## Tests re-aimed (the owner's signing of 19:28:49 UTC on 2026-12-20)
 - tests/security/renameOntoHiddenName.test.js:44: "Another power in Orderby already has this name." / "A power in Orderby
