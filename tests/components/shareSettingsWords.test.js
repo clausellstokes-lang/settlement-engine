@@ -60,6 +60,7 @@ describe('the share settings, word for word', () => {
       newLinkFailed: 'Could not make a new link. Try again.',
       summaryTooLong: 'The summary is over 160 characters.',
       descriptionTooLong: 'The description is over 4,000 characters.',
+      takenDown: 'This settlement was taken down by moderation and cannot be shared. If this is wrong, write to Support.',
     });
     expect([SUMMARY_LIMIT, DESCRIPTION_LIMIT]).toEqual([160, 4000]);
   });
@@ -79,9 +80,9 @@ describe('the words a failed share write shows', () => {
       .toBe('The description is over 4,000 characters.');
   });
 
-  test('a settlement taken down keeps the server’s words (held)', () => {
+  test('a settlement taken down says by whom and what to do (RE-AIMED, NEW WORDS 4, row 222)', () => {
     expect(shareErrorWords(new Error('This settlement was taken down and cannot be shared'), SHARE_SETTINGS.shareFailed))
-      .toBe('This settlement was taken down and cannot be shared');
+      .toBe('This settlement was taken down by moderation and cannot be shared. If this is wrong, write to Support.');
   });
 
   test('anything else shows the page’s own error for that write, never the server’s message', () => {
@@ -114,7 +115,7 @@ describe('the new name and the other ruled rows, where the site prints them', ()
   });
 
   test('the consistency error says share (row 17) and a failed upload says its remedy (row 50)', () => {
-    expect(t('errors.publishBlocked', { count: 1, issues: 'issue', details: 'X' })).toBe('Can’t share yet: 1 consistency issue to resolve: X');
+    expect(t('errors.publishBlocked')).toBe('It was not shared: its food figures contradict each other. Write to Support.');
     // RE-AIMED to the ruled line (row 58 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19)
     expect(read('src/components/gallery/CoverImageField.jsx')).toContain("setError(t('errors.imageUploadFail'));");
     expect(t('errors.imageUploadFail')).toBe('The image was not uploaded. Try again.'); // RE-AIMED (NEW WORDS 4, row 197)

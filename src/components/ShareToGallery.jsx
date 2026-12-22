@@ -305,11 +305,7 @@ export default function ShareToGallery({
     // contradict across surfaces — public content must be internally consistent.
     const { blocking } = validateDossier(settlement);
     if (blocking.length > 0) {
-      setError(t('errors.publishBlocked', {
-        count: blocking.length,
-        issues: blocking.length === 1 ? 'issue' : 'issues',
-        details: blocking.map(b => b.description).join(' · '),
-      }));
+      setError(t('errors.publishBlocked'));
       return;
     }
     setBusy(true); setError(null);

@@ -84,7 +84,7 @@ describe('the publish gate, before the press lists a town', () => {
       await press(save === NEW ? SHARING.share : SHARING.update);
       expect(consistency.validateDossier, 'anchored: the check ran').toHaveBeenCalled();
       expect(sent).toEqual([]);
-      expect(screen.getByRole('alert').textContent).toContain('Zq contradiction');
+      expect(screen.getByRole('alert').textContent).toContain('It was not shared: its food figures contradict each other. Write to Support.');
       cleanup(); sent.length = 0; vi.clearAllMocks();
     }
   });

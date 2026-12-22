@@ -60,6 +60,7 @@ export const SHARE_SETTINGS = Object.freeze({
   newLinkFailed: 'Could not make a new link. Try again.',
   summaryTooLong: 'The summary is over 160 characters.',
   descriptionTooLong: 'The description is over 4,000 characters.',
+  takenDown: 'This settlement was taken down by moderation and cannot be shared. If this is wrong, write to Support.',
 });
 
 /** The Summary's limit, in characters (plain text, every character counted; migration 222). */
@@ -69,7 +70,7 @@ export const DESCRIPTION_LIMIT = 4000;
 
 /**
  * The words a failed share write shows. The server's two limits read as the page's own lines; a settlement taken
- * down keeps the server's words (held); anything else shows the page's own error for that write.
+ * down reads as the page's own line, by whom and what to do; anything else shows the page's own error for that write.
  * @param {unknown} error  what the write threw
  * @param {string} fallback  the page's own error for that write (one of the four above)
  * @returns {string}
@@ -78,6 +79,6 @@ export function shareErrorWords(error, fallback) {
   const message = String((error && /** @type {{message?: string}} */ (error).message) || '');
   if (/summary is longer than 160/i.test(message)) return SHARE_SETTINGS.summaryTooLong;
   if (/description is longer than 4,000/i.test(message)) return SHARE_SETTINGS.descriptionTooLong;
-  if (/taken down and cannot be shared/i.test(message)) return message;
+  if (/taken down and cannot be shared/i.test(message)) return SHARE_SETTINGS.takenDown;
   return fallback;
 }
