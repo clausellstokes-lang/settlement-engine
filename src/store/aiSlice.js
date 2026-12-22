@@ -59,10 +59,10 @@ import {
 import { appendChronicleEntryAction } from './aiChronicleAppend.js';
 import {
   aiRequestDisposition,
+  FIRST_AI_PROGRESS,
   NARRATIVE_FIELD_LABELS,
   rereadCreditBalance,
   resyncCreditBalanceAfterFailure,
-  ROTATING_AI_PROGRESS,
 } from './aiRequestLifecycle.js';
 // FP-2a first-paint reclaim (−2,448 B closure): lib/ai.js (the AI transport) and
 // narrativeMutations.js are SOLE-imported by this slice and only reached from
@@ -346,25 +346,15 @@ export const createAiSlice = (set, get) => ({
       state.aiLoading = true;
       state.aiRegenerating = isRegenerate;
       state.aiError = null;
-      state.aiProgress = ROTATING_AI_PROGRESS[0];
+      state.aiProgress = FIRST_AI_PROGRESS;
       state.aiPartialFailure = null;
       // First-time: clear old (so UI shows progressive fill-in)
       // Regenerate:   keep old aiSettlement in place (UI will dim it)
       if (!isRegenerate) state.aiSettlement = null;
     });
 
-    // Fallback rotation in case the stream stalls (e.g. long first TTFB)
-    let rotIdx = 0;
-    let lastFieldMsg = false;
-    const rotation = setInterval(() => {
-      const st = get();
-      if (!st.aiLoading) return;
-      if (lastFieldMsg) return; // don't clobber real field progress
-      rotIdx = (rotIdx + 1) % ROTATING_AI_PROGRESS.length;
-      set(state => { state.aiProgress = ROTATING_AI_PROGRESS[rotIdx]; });
-    }, 2500);
-
-    const totalFields = Object.keys(NARRATIVE_FIELD_LABELS).length;
+    // The server says how many parts this settlement asks for; until it does, every part there is.
+    let totalFields = Object.keys(NARRATIVE_FIELD_LABELS).length;
     let fieldsDone = 0;
 
     /** @type {any} the server's word that this run's credits could not be given back */
@@ -525,6 +515,9 @@ export const createAiSlice = (set, get) => ({
             refundNotice = notice;
             set(state => { state.aiRefundNotice = notice; });
           },
+          onStatus(msg) {
+            if (msg.status === 'started' && Number.isInteger(msg.totalFields) && msg.totalFields > 0) totalFields = msg.totalFields;
+          },
           onField(fieldName, value, error) {
             // F19 \u2014 a superseded/aborted request must stop writing progress or
             // partial prose into the store (it would clobber the new view).
@@ -533,15 +526,13 @@ export const createAiSlice = (set, get) => ({
             // the percentage reflects passes *attempted*, not successful.
             if (error) {
               fieldsDone += 1;
-              lastFieldMsg = true;
               set(state => {
-                state.aiProgress = `\u26a0 ${fieldName} fell back to raw (${fieldsDone}/${totalFields})`;
+                state.aiProgress = `One part keeps its simulated text (${fieldsDone}/${totalFields})`;
               });
               return;
             }
 
             fieldsDone += 1;
-            lastFieldMsg = true;
             const label = NARRATIVE_FIELD_LABELS[fieldName] || `Writing ${fieldName}`;
             set(state => {
               // During regenerate, don't overwrite the old aiSettlement — the
@@ -559,7 +550,6 @@ export const createAiSlice = (set, get) => ({
       // no prose/violations onto the now-active one, no chronicle. A view-moved
       // run ('release') frees the loading lock. Either way its text, already
       // written and paid for, is kept with its own save (keepInRow).
-      // `finally` still clears this run's rotation interval.
       const disposition = aiRequestDisposition(get, myRequestId, capturedSaveId);
       if (disposition === 'abandon') {
         await keepInRow(result, { written: !mostMissing });
@@ -626,8 +616,6 @@ export const createAiSlice = (set, get) => ({
       }
       // The reader has left this settlement's page: a first narration's text is kept with its save; an earlier one stays.
       if (text && disposition !== 'commit') await keepInRow(text);
-    } finally {
-      clearInterval(rotation);
     }
   },
 
@@ -708,19 +696,9 @@ export const createAiSlice = (set, get) => ({
       state.aiLoading = true;
       state.aiRegenerating = true;
       state.aiError = null;
-      state.aiProgress = ROTATING_AI_PROGRESS[0];
+      state.aiProgress = FIRST_AI_PROGRESS;
       state.aiPartialFailure = null;
     });
-
-    let rotIdx = 0;
-    let lastFieldMsg = false;
-    const rotation = setInterval(() => {
-      const st = get();
-      if (!st.aiLoading) return;
-      if (lastFieldMsg) return;
-      rotIdx = (rotIdx + 1) % ROTATING_AI_PROGRESS.length;
-      set(state => { state.aiProgress = ROTATING_AI_PROGRESS[rotIdx]; });
-    }, 2500);
 
     const pinnedNpcIds = Array.isArray(saveEntry?.aiData?.pinnedNpcs)
       ? saveEntry.aiData.pinnedNpcs
@@ -747,14 +725,12 @@ export const createAiSlice = (set, get) => ({
             if (!isCurrentRequest()) return;
             if (error) {
               fieldsDone += 1;
-              lastFieldMsg = true;
               set(state => {
                 state.aiProgress = `\u26a0 ${fieldName} fell back to prior (${fieldsDone})`;
               });
               return;
             }
             fieldsDone += 1;
-            lastFieldMsg = true;
             const label = NARRATIVE_FIELD_LABELS[fieldName] || `Evolving ${fieldName}`;
             set(state => { state.aiProgress = `${label}\u2026 (${fieldsDone})`; });
           },
@@ -853,8 +829,6 @@ export const createAiSlice = (set, get) => ({
           resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
         }
       }
-    } finally {
-      clearInterval(rotation);
     }
   },
 

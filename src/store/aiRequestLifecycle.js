@@ -9,26 +9,24 @@
 
 export const NARRATIVE_FIELD_LABELS = Object.freeze({
   thesis: 'Writing the settlement\u2019s identity',
+  opening: 'Writing the arrival scene',
+  coherenceNotes: 'Writing what the facts leave out',
   institutions: 'Polishing institution descriptions',
-  'powerStructure.factions': 'Reweaving faction blurbs',
+  'powerStructure.factions': 'Writing the powers',
   npcs: 'Voicing the NPCs',
-  stress: 'Grounding the stressors',
+  stress: 'Writing the crises',
   'powerStructure.conflicts': 'Sharpening the conflicts',
   history: 'Retelling the past',
-  economicViability: 'Rethinking the economy',
-  identityMarkers: 'Marking signature details',
+  safety: 'Writing safety and crime',
+  identityMarkers: 'Writing what sets it apart',
   frictionPoints: 'Surfacing local grievances',
-  connectionsMap: 'Mapping the political web',
+  connectionsMap: 'Writing the connections',
   dmCompass: 'Drafting DM guidance',
+  narrativeNotes: 'Writing a note for each page',
 });
 
-export const ROTATING_AI_PROGRESS = Object.freeze([
-  'Summoning the scribes\u2026',
-  'Consulting the archives\u2026',
-  'Weaving the threads\u2026',
-  'Polishing the prose\u2026',
-  'Almost there\u2026',
-]);
+/** The wait before the first part arrives. */
+export const FIRST_AI_PROGRESS = 'Reading the settlement\u2026';
 
 export function aiRequestDisposition(get, requestId, saveId) {
   if ((get().aiRequestId || 0) !== requestId) return 'abandon';

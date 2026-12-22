@@ -1823,7 +1823,13 @@ export async function handleGenerateNarrative(
 
           // ── NARRATIVE: thesis + refinement passes ─────────────────────────
           const passEntries = Object.entries(REFINEMENT_PASSES);
-          const totalFields = 1 + passEntries.length; // thesis + 9 passes
+          const passCtx: PassContext = { pinnedNpcIds: normalizedPinnedNpcIds };
+          // The parts THIS settlement asks for: the thesis, and every pass with something to refine. A pass
+          // with nothing is skipped and never arrives, so the page's count must not wait for it.
+          const asksFor = (spec: typeof REFINEMENT_PASSES[string]) => {
+            try { return !isEmptyPayload(spec.extract(settlement, passCtx)); } catch { return true; /* it fails, and arrives as failed */ }
+          };
+          const totalFields = 1 + passEntries.filter(([, spec]) => asksFor(spec)).length;
 
           send({ status: 'started', type, totalFields, phase: 'thesis' });
 
@@ -1867,7 +1873,6 @@ export async function handleGenerateNarrative(
           const succeededFields: string[] = [];
           const skippedFields: string[] = [];
 
-          const passCtx: PassContext = { pinnedNpcIds: normalizedPinnedNpcIds };
           // Bounded concurrency so the refinement burst doesn't trip the
           // provider's rate limit and fail every section (leaving only the
           // thesis). Each call also retries transient 429/overload via
