@@ -53,6 +53,9 @@ export const SIGNED_OUT_SENTENCE = 'Signed out: your account signed in on anothe
   + 'To keep it, sign in here with your password, or open an emailed sign-in link in another tab; '
   + 'any other way reloads the page and loses it.';
 
+/** The session only ran out, or none was sent: no other device is known (the chair's ruling on row 1823). */
+export const NO_SESSION_SENTENCE = 'You are signed out. Sign in, then try again.';
+
 /**
  * Sentences the service writes for a person about credits, limits and a declined request. No row rules on them and
  * they say what was or was not charged, so they print as they did. An exact list: anything else is a raw message.
@@ -92,7 +95,7 @@ export const KEPT_SENTENCES = Object.freeze([
  */
 export function surveyorRefusalSentence(status, body) {
   const sent = typeof body?.error === 'string' ? body.error : '';
-  if (status === 401) return SIGNED_OUT_SENTENCE;
+  if (status === 401) return sent === 'session_superseded' ? SIGNED_OUT_SENTENCE : NO_SESSION_SENTENCE;
   if (status === 413) return 'That is too long to send at once. Shorten it, then try again.';
   if (sent === 'Account is not active') return 'This account is not active, so the Surveyor cannot be used.';
   if (PLAN_REFUSALS.includes(sent)) return SURVEYOR_PLAN_SENTENCE;

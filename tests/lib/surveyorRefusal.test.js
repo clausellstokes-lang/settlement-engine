@@ -14,7 +14,7 @@ import { refusalForClass } from '../../supabase/functions/ai-analyst/providerErr
 import { killSwitchRefusal } from '../../supabase/functions/_shared/surveyorStage.ts';
 import { askInterview } from '../../src/lib/interview.js';
 import { compileCustomContent } from '../../src/lib/surveyorWrite.js';
-import { CLASS_SENTENCES, KEPT_SENTENCES, PLAN_REFUSALS, SIGNED_OUT_SENTENCE } from '../../src/lib/surveyorRefusal.js';
+import { CLASS_SENTENCES, KEPT_SENTENCES, NO_SESSION_SENTENCE, PLAN_REFUSALS, SIGNED_OUT_SENTENCE } from '../../src/lib/surveyorRefusal.js';
 
 /** The three transports, each through its own library. */
 const TRANSPORTS = [
@@ -66,8 +66,8 @@ describe('the service refuses the request itself (row 1823)', () => {
   const UNAVAILABLE = 'The Surveyor is unavailable. Wait a while, then try again.';
   const CASES = [
     [401, 'session_superseded', SIGNED_OUT_SENTENCE],
-    [401, 'Unauthorized', SIGNED_OUT_SENTENCE],
-    [401, 'Missing authorization', SIGNED_OUT_SENTENCE],
+    [401, 'Unauthorized', 'You are signed out. Sign in, then try again.'],
+    [401, 'Missing authorization', NO_SESSION_SENTENCE],
     [403, 'Account is not active', 'This account is not active, so the Surveyor cannot be used.'],
     [413, 'too_large', 'That is too long to send at once. Shorten it, then try again.'],
     [400, 'invalid_json', UNAVAILABLE],
