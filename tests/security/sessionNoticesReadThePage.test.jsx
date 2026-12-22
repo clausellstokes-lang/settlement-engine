@@ -106,7 +106,7 @@ describe('the session notices and the regeneration overlay draw from the record 
     const { container } = render(<OutputContainer settlement={page} />);
     const text = container.textContent || '';
     expect(text).toContain(ERROR);
-    expect(text).toContain('What changed in the rerun');
+    expect([...container.querySelectorAll('span')].map((s) => (s.textContent || '').trim()), "the rerun card's own heading").toContain('What changed');
     expect(text).toContain(PROGRESS);
   }, 120000);
 });
