@@ -2,7 +2,7 @@
  * TAIL-POWERS-3 · batch 1 (the chair's rulings P3 and P16 of 2026-11-14/15, each vetoable by the owner).
  *
  * (P3) A power named in a sentence takes its prose form from the one leaf (domain/display/powerSentenceName.js): the
- * governance account's powerNameInProse read the roster label raw: "The Military/Guard no longer takes its orders.",
+ * governance account's powerNameInProse read the roster label raw: "The Military/Guard no longer takes the hall's orders.",
  * "The Military/Guard is at odds with it." (62 towns of the census's 720 at 288be89f4), and its plural test read the
  * label too, so "The Third Bloc will back whichever side meets its price." (3) now reads "The Neutrals ... their price.".
  * (P16, RECORD-MEASURE-2's G2, G3, G5) the stability label (power/governanceNarrative.js; rulingStructure.js) said
@@ -34,9 +34,9 @@ describe('TAIL-POWERS-3 · batch 1: the account names a power by its prose form;
   /** seed -> [the account's sentence that must NOT print, the sentence that prints instead] */
   const ACCOUNT = /** @type {Record<string, [string, string]>} */ ({
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-hamlet-10's account lit says the Guard is at odds with the hall, and r2r-hamlet-18's names no
-    // Guard; the lowest r2r-hamlet whose account says the Guard no longer takes its orders is hamlet-128 (alone of 200), and
+    // Guard; the lowest r2r-hamlet whose account says the Guard no longer takes the hall's orders is hamlet-128 (alone of 200), and
     // the lowest that says it is at odds with the hall is hamlet-10 (10 27 of 200), each row's own pair restored
-    'r2r-hamlet-128': ['The Military/Guard no longer takes its orders.', 'The Military no longer takes its orders.'],
+    'r2r-hamlet-128': ["The Military/Guard no longer takes the hall's orders.", "The Military no longer takes the hall's orders."],
     'r2r-hamlet-10': ['The Military/Guard is at odds with it.', 'The Military is at odds with it.'],
     'r2s-politically_fractured-town-3': ['The Third Bloc will back whichever side meets its price.', 'The Neutrals will back whichever side meets their price.'],
   });

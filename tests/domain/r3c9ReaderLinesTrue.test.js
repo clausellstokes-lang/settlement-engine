@@ -25,7 +25,7 @@
  * n15 · the governance account (domain/display/governanceAccount.js, composed on display) names the powers that have
  *   broken with the hall and what that costs it. A criminal row at the adversarial capture rung is the hall hunting a
  *   rival it is beating (factionDynamics.js :: govCriminalRelation; the Power tab's "works against {ruler}, and {ruler}
- *   is winning", dmPowerLines.js): it is not a power that "no longer takes its orders", and the hall's orders hold.
+ *   is winning", dmPowerLines.js): it is not a power that "no longer takes the hall's orders", and the hall's orders hold.
  *   Shankou (bar0-metropolis-calm-rand-1): "It can no longer make its orders hold alone, though the hall still gives
  *   them." beside Ducal Governorship 30 (Strong) and the Thieves' Guild 8 (Suppressed).
  *
@@ -89,7 +89,7 @@ const BREWER_TOWNS = ['r2r-town-39', 'r2r-city-1', 'r2r-metropolis-3'];
  * 07ebe8bdc (COHERENCE-UPKEEP: the five upkeep gates read keepOf(prosperity), "86 readiness labels move"; landed by
  * 33b12cbef, JOIN-1 · 9): its weaker defence moves the legitimacy multipliers, the Merchant Council 36 Dominant -> 29
  * Strong and the Thieves' Guild 14 -> 17 Minor, and the hall's rung adversarial -> equilibrium (the tie "tense"), so it
- * hunts no rival and its account names none (holdAlone false, no "no longer takes its orders"). The town-size seat is
+ * hunts no rival and its account names none (holdAlone false, no "no longer takes the hall's orders"). The town-size seat is
  * taken by r2s-slave_revolt-town-3 (Zhongba: the Church Council's ONE tie, the Thieves' Guild, competitive at the
  * adversarial rung), the census's town whose only tie with the hall is that rung.
  */
@@ -208,7 +208,7 @@ describe('n15: a hunted underworld the hall is beating is not said to break its 
       const text = governanceAccountOf(s, { primaryStress: governanceStressTypesOf(s)[0] ?? null })?.text || '';
       const gov = s.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning)?.faction;
       const hunted = (s.powerStructure.factionRelationships || []).filter((/** @type {any} */ r) => r.pair.includes(gov) && r.captureState === 'adversarial');
-      return { town: s.name, hunted: hunted.length, account: text.length, holdAlone: HOLD_ALONE.test(text), noOrders: hunted.some((/** @type {any} */ r) => text.includes(`${r.pair.find((/** @type {string} */ n) => n !== gov)} no longer takes its orders`) || text.includes(`${r.pair.find((/** @type {string} */ n) => n !== gov)} takes its orders no longer`)) };
+      return { town: s.name, hunted: hunted.length, account: text.length, holdAlone: HOLD_ALONE.test(text), noOrders: hunted.some((/** @type {any} */ r) => text.includes(`${r.pair.find((/** @type {string} */ n) => n !== gov)} no longer takes the hall's orders`) || text.includes(`${r.pair.find((/** @type {string} */ n) => n !== gov)} takes the hall's orders no longer`)) };
     });
     // The arm reads towns whose hall hunts an underworld at the adversarial rung, and an account in each.
     expect(seen.filter((t) => !t.hunted || !t.account)).toEqual([]);

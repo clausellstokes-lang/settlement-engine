@@ -229,7 +229,7 @@ export function estrangedPowersOf(settlement, governing) {
     // rung (factionDynamics.js :: govCriminalRelation, "... is hunting {criminals} in earnest") is the hall pursuing a
     // rival it is beating (the same tab: "{criminals} works against {ruler}, and {ruler} is winning",
     // dmPowerLines.js); it has not broken with the hall, so the account names it neither as refusing the hall's orders
-    // nor as a cost to them ("It can no longer make its orders hold alone"). 30 of the reader's 1,722 accounts.
+    // nor as a cost to them ("The hall gives them still, but can no longer make them hold alone"). 30 of the reader's 1,722 accounts.
     if (rel.type === 'competitive' && rel.captureState === 'adversarial') continue;
     // TAIL-DISPLAY-CIVIC (READ-ALL 19954, 18 of the census's 720 towns at f663a2699): the criminal row at the truce rung
     // (`captureState: 'equilibrium'`) is the hall leaving the underworld alone, and its own narrative says so ("Guild Council
@@ -448,7 +448,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   const estranged = estrangedPowersOf(s, inSeat);
   // TAIL-DISPLAY-CIVIC-3 V1: each name's number is read off the form the sentence prints ("Third Bloc (Neutrals)" -> "The
   // Neutrals": "their"), here and in the fracture's blocs
-  // TAIL-POWERS-2 (P4): the occupier never took the hall's orders, so it is not among those who "take its orders no
+  // TAIL-POWERS-2 (P4): the occupier never took the hall's orders, so it is not among those who "take the hall's orders no
   // longer"; a rival occupier is at odds with the hall (the tense line), its tie and the consequence below unchanged.
   /** @param {{ name: string, tie: string }} e */
   const lineOf = (e) => (e.tie === 'competitive' && isOccupierNamed(s, e.name) ? 'tense' : e.tie);
@@ -471,8 +471,8 @@ export function governanceAccountOf(settlement, opts = {}) {
     `People inside the hall have been bought by ${lowerFirst(corrupted.names)}.`,
   ][pick('corrupted', 2)]);
   if (competitive) sentences.push([
-    `${competitive.names} no longer ${competitive.plural ? 'take' : 'takes'} its orders.`,
-    `${competitive.names} ${competitive.plural ? 'take' : 'takes'} its orders no longer.`,
+    `${competitive.names} no longer ${competitive.plural ? 'take' : 'takes'} the hall's orders.`,
+    `${competitive.names} ${competitive.plural ? 'take' : 'takes'} the hall's orders no longer.`,
   ][pick('competitive', 2)]);
   if (tense) sentences.push([
     `${tense.names} ${tense.plural ? 'are' : 'is'} at odds with it.`,
@@ -491,7 +491,7 @@ export function governanceAccountOf(settlement, opts = {}) {
     ],
     competitive: [
       'The hall still gives its orders, but it can no longer make them hold alone.',
-      'It can no longer make its orders hold alone, though the hall still gives them.',
+      'The hall gives them still, but can no longer make them hold alone.',
       'Alone, the hall can no longer make its orders hold, though it still gives them.',
     ],
     tense: [

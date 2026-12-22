@@ -8,7 +8,7 @@
  * lines speak of the power, of its houses and of the place. tests/domain/seat/whyThisGovernment.test.js holds the words.
  *
  * `{power}` opens its sentence with the article and number of its name; `{rules}` is its verb; `{rival}` is the strongest
- * other power, with its article; `{place}` is the size's own word (village, town).
+ * other power, with its article; `{them}` is "it" for Religion and Organized Crime; `{place}` is the size's own word (village, town).
  *
  * A leaf of the data layer: no import, pure.
  */
@@ -20,14 +20,14 @@ export const SEAT_WHY_LINES = Object.freeze({
   none_stronger: '{power} {rules} because no other power here is stronger.',
   old_order: '{power} {rules} because the {place} is used to it, and no other power here is stronger.',
   old_order_over: '{power} {rules} because the {place} is used to it, though {rival} {are} stronger.',
-  good_name: '{power} {rules} because the {place} still trusts them, though {rival} {are} stronger.',
+  good_name: '{power} {rules} because the {place} still trusts {them}, though {rival} {are} stronger.',
   bad_name: '{power} {rules} because the {place} lost its trust in those who held the seat before.',
   occupied: '{power} {rules} because they took the {place} by force.',
 });
 
 /** The two keys that name a stronger power, where the printed shares show none. @type {Readonly<Record<string, string>>} */
 export const SEAT_WHY_NOBODY_STRONGER = Object.freeze({
-  good_name: '{power} {rules} because the {place} still trusts them.',
+  good_name: '{power} {rules} because the {place} still trusts {them}.',
   old_order_over: '{power} {rules} because the {place} is used to it.',
 });
 
@@ -41,21 +41,23 @@ export const CRISIS_WHY_LINES = Object.freeze({
 
 /**
  * How they rule, by the power in the seat (its kind) and the way: the plain statement, without its full stop.
+ * A power whose name is one (the Nobility, Religion, the Military) names its people for the council and the open vote: "They"
+ * would have nobody to stand for. The plural names keep the common words below.
  * `folkSmall` is the Elders', `folkLarge` the Officials'; Organized Crime rules by the folk's boxes.
  * @type {Readonly<Record<string, Readonly<Record<string, string>>>>}
  */
 export const WAY_WHY_LINES = Object.freeze({
-  noble: Object.freeze({ office: 'One of the nobles is appointed to the seat', steward: 'A steward rules here for a lord elsewhere', like: 'as nobles like it' }),
+  noble: Object.freeze({ office: 'One of the nobles is appointed to the seat', steward: 'A steward rules here for a lord elsewhere', council: 'The families rule as a council', assembly: 'The families decide by open vote', like: 'as nobles like it' }),
   merchant: Object.freeze({ office: 'One of the merchants holds the seat', steward: 'A steward rules here for a company elsewhere', like: 'as merchants like it' }),
-  religious: Object.freeze({ office: 'One of the clergy holds the seat', steward: 'A steward rules here for a temple elsewhere', like: 'as temples like it' }),
-  military: Object.freeze({ office: 'One of the commanders holds the seat', steward: 'A steward rules here for an army elsewhere', like: 'as soldiers like it' }),
+  religious: Object.freeze({ office: 'One of the clergy holds the seat', steward: 'A steward rules here for a temple elsewhere', council: 'Its clergy rule as a council', assembly: 'Its faithful decide by open vote', like: 'as temples like it' }),
+  military: Object.freeze({ office: 'One of the commanders holds the seat', steward: 'A steward rules here for an army elsewhere', council: 'Its captains rule as a council', assembly: 'Its soldiers decide by open vote', like: 'as soldiers like it' }),
   arcane: Object.freeze({ office: 'One of the mages holds the seat', steward: "A steward rules here for a mages' tower elsewhere", like: 'as mages like it' }),
   craft: Object.freeze({ office: 'One of the guildmasters holds the seat', steward: 'A steward rules here for a guild elsewhere', like: 'as guilds like it' }),
   folkSmall: Object.freeze({ crown: 'One old family leads', office: 'One of them is trusted to decide', steward: 'A steward rules here for an owner elsewhere', like: 'as elders like it' }),
   folkLarge: Object.freeze({ office: 'One of the officials holds the seat', steward: 'A steward rules here for a ruler elsewhere', like: 'as officials like it' }),
 });
 
-/** The ways whose words are the same for every power. @type {Readonly<Record<string, string>>} */
+/** The ways whose words are the same for every power that has none of its own. @type {Readonly<Record<string, string>>} */
 export const WAY_WHY_COMMON = Object.freeze({
   crown: 'One family keeps the seat',
   council: 'They rule as a council',
