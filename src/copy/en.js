@@ -949,7 +949,7 @@ export const en = Object.freeze({
   account: {
     displayName:           'Display name',
     displayNameLine:       'What the site calls you. No one else sees it.',
-    setDisplayName:        'Set display name',
+    setDisplayName:        'Not set',
     // The public name's own form (MEND 2 (M); the chair's words, HELD). Each press's spoken name starts with its printed word.
     publicName: 'Public name',
     publicNameChange: 'Change public name',
@@ -1218,7 +1218,7 @@ export const en = Object.freeze({
     avatarReadFail:      'That image could not be read. Choose another.',
     avatarUploadSignIn:  'Sign in to upload a profile image.',
     avatarSaveFail:      'The profile image was not saved. Try again.',
-    avatarUploadFail:    'The image did not upload. Try again.',
+    avatarUploadFail:    'The image was not uploaded. Try again.',
     avatarRemoveSignIn:  'Sign in to change the profile image.',
     avatarRemoveFail:    'The profile image was not removed. Try again.',
     notesSaveFail:       'Those notes were not saved. Your text is still here. Try again.',

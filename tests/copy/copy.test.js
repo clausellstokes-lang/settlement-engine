@@ -179,7 +179,7 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
 // edits can't silently rip out the t() call without the test catching it.
 describe('Tier 7.14 migration coverage', () => {
   it('exposes all account card labels', () => {
-    expect(t('account.setDisplayName')).toBe('Set display name');
+    expect(t('account.setDisplayName')).toBe('Not set');
     // Section g (2026-12-06): the heading said 'Subscription & Credits' under the
     // section list's 'Subscription'; one name now (accountSubscriptionNameContract).
     expect(t('account.subscriptionHeading')).toBe('Subscription');
@@ -188,7 +188,7 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('account.cardCredits')).toBe('Credits');
     expect(t('account.cardSaves')).toBe('Saved settlements');
     expect(t('account.fullAccess')).toBe('Full access');
-    expect(t('account.purchaseCreditsLabel')).toBe('Buy credits');
+    expect(t('account.seeCreditPacks')).toBe('See credit packs');
   });
 
   it('exposes all gallery surface strings', () => {

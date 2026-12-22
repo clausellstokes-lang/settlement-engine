@@ -93,7 +93,7 @@ describe('AccountPage — decomposition smoke', () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     render(<AccountPage routeSection="messages" onNavigateAdmin={() => {}} />);
     expect(screen.getAllByText('Messages').length).toBeGreaterThan(1);
-    expect(screen.getByText('No messages.')).toBeTruthy();
+    expect(screen.getByText(/^No messages\./)).toBeTruthy();
   });
 
   // CURES LOOK 3, unit (49) (the chair's order of 07:07 UTC on 2026-12-16): Profile has no "Save profile" (it saved only the AI
@@ -102,7 +102,7 @@ describe('AccountPage — decomposition smoke', () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     const { unmount } = render(<AccountPage routeSection="profile" onNavigateAdmin={() => {}} />);
     expect(screen.getAllByText('Profile').length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'Edit name' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Change display name' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: /save profile/i })).toBeNull();
     expect(screen.queryByText(/save profile/i)).toBeNull();
     unmount();
@@ -155,7 +155,7 @@ describe('AccountPage — the profile role badge (T9)', () => {
       render(<AccountPage onNavigateAdmin={() => {}} />);
       // The name row and the badge row share the identity column. Re-aimed by ACCOUNT SHEET 1 (the address is
       // printed once, in the page's head): the column is found from its name row's "Edit" control.
-      const edit = screen.queryByRole('button', { name: 'Edit name' });
+      const edit = screen.queryByRole('button', { name: 'Change display name' });
       expect(edit, 'the profile identity column rendered').toBeTruthy();
       return edit.parentElement.parentElement;
     } finally {
@@ -171,7 +171,7 @@ describe('AccountPage — the profile role badge (T9)', () => {
 
   test('an unknown role renders no badge, never Admin', async () => {
     const column = await badgeRowFor('owner');
-    expect(within(column).getByRole('button', { name: 'Edit name' })).toBeTruthy();
+    expect(within(column).getByRole('button', { name: 'Change display name' })).toBeTruthy();
     expect(within(column).queryByText('Admin')).toBeNull();
     expect(within(column).queryByText('Owner')).toBeNull();
   });

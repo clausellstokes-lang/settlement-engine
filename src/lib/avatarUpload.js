@@ -62,7 +62,8 @@ export const ACCEPTED_AVATAR_TYPES = Object.freeze(['image/png', 'image/jpeg', '
 export const HEIC_TYPES = Object.freeze(['image/heic', 'image/heif']);
 
 /** Source caps (§3.1). */
-export const MAX_AVATAR_BYTES = 10 * 1024 * 1024;
+export const MAX_AVATAR_MB = 10;
+export const MAX_AVATAR_BYTES = MAX_AVATAR_MB * 1024 * 1024;
 export const MIN_AVATAR_DIMENSION = 128;
 
 /** The authored WebP quality band for the stored master and its rungs. */
@@ -70,6 +71,14 @@ export const AVATAR_WEBP_QUALITY = 0.9;
 
 /** The authored per-day upload band (§3.6). Enforced server-side; mirrored here for copy. */
 export const AVATAR_UPLOADS_PER_DAY = 20;
+
+/**
+ * A failure in the page's own words (NEW WORDS 13, rows 909, 976): seven sentences said one thing, most of them about the site's
+ * insides, and the reader can only try again. What the program said is the cause, for the log.
+ */
+const NOT_UPLOADED = 'The image was not uploaded. Try again.';
+const NOT_PREPARED = 'That image could not be prepared. Choose another.';
+const told = (line, cause) => Object.assign(new Error(line, { cause }), { userMessage: line });
 
 /**
  * Validate a user-picked source file BEFORE decoding it.
@@ -87,15 +96,15 @@ export function validateAvatarFile(file) {
   if (HEIC_TYPES.includes(type)) {
     // Reached only where the browser could not decode it; the caller converts
     // first where it can. Say what happened and what to do about it.
-    return { ok: false, error: 'This browser can’t read HEIC photos. Save it as JPEG or PNG and try again.' };
+    return { ok: false, error: 'This browser cannot read a HEIC photo. Save it as JPEG or PNG and try again.' };
   }
   if (!ACCEPTED_AVATAR_TYPES.includes(type)) {
     return { ok: false, error: 'Use a PNG, JPEG, or WebP image.' };
   }
   const size = Number(file.size) || 0;
-  if (size <= 0) return { ok: false, error: 'That file looks empty.' };
+  if (size <= 0) return { ok: false, error: 'That file is empty. Choose another.' };
   if (size > MAX_AVATAR_BYTES) {
-    return { ok: false, error: `That image is too large (max ${Math.round(MAX_AVATAR_BYTES / (1024 * 1024))} MB).` };
+    return { ok: false, error: `That image is over ${MAX_AVATAR_MB} MB. Choose a smaller one.` };
   }
   return { ok: true };
 }
@@ -113,7 +122,7 @@ export function validateAvatarDimensions({ width = 0, height = 0 } = {}) {
   if (width < MIN_AVATAR_DIMENSION || height < MIN_AVATAR_DIMENSION) {
     return {
       ok: false,
-      error: `That image is too small (at least ${MIN_AVATAR_DIMENSION}×${MIN_AVATAR_DIMENSION} pixels). Your initial will look better.`,
+      error: `That image is too small. Choose one at least ${MIN_AVATAR_DIMENSION} pixels square.`,
     };
   }
   return { ok: true };
@@ -175,12 +184,12 @@ export function encodeAvatarRung(imageSource, size) {
     canvas.width = size;
     canvas.height = size;
     const ctx = canvas.getContext('2d');
-    if (!ctx) { reject(new Error('Could not prepare that image.')); return; }
+    if (!ctx) { reject(told(NOT_PREPARED)); return; }
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(imageSource, 0, 0, size, size);
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('Could not process that image.'))),
+      (blob) => (blob ? resolve(blob) : reject(told(NOT_PREPARED))),
       'image/webp',
       AVATAR_WEBP_QUALITY,
     );
@@ -249,14 +258,14 @@ export async function buildAvatarLadder(squareSource, { encodeRung = encodeAvata
  * @returns {Promise<{ url: string, hash: string, paths: string[] }>}
  */
 export async function uploadAvatarLadder(ladder, { userId } = {}) {
-  if (!isConfigured || !supabase) throw new Error('Image hosting is not configured.');
-  if (!userId) throw new Error('You must be signed in to upload a profile image.');
-  if (!ladder?.master?.size) throw new Error('Nothing to upload.');
+  if (!isConfigured || !supabase) throw told(NOT_UPLOADED, 'image hosting is not configured');
+  if (!userId) throw told(NOT_UPLOADED, 'no account');
+  if (!ladder?.master?.size) throw told(NOT_UPLOADED, 'an empty image');
 
   // THE FOLDER IS THE PROFILE'S OWN RANDOM KEY (migration 223), read from the profile's own row: never the account id.
   const { data: own, error: keyError } = await supabase.from('profiles').select('avatar_key').eq('id', userId).maybeSingle();
   const folder = typeof own?.avatar_key === 'string' ? own.avatar_key : '';
-  if (keyError || !folder) throw new Error('Profile image storage isn’t set up yet.');
+  if (keyError || !folder) throw told(NOT_UPLOADED, keyError || 'no folder of its own');
 
   // The MASTER's bytes name the whole ladder — one hash, one sweep unit.
   const hash = await contentHash(ladder.master);
@@ -273,18 +282,13 @@ export async function uploadAvatarLadder(ladder, { userId } = {}) {
       cacheControl: '31536000',
       upsert: true,
     });
-    if (error) {
-      const message = /bucket/i.test(error.message || '')
-        ? 'Profile image storage isn’t set up yet (the avatars bucket is missing).'
-        : (error.message || 'Upload failed.');
-      throw new Error(message);
-    }
+    if (error) throw told(NOT_UPLOADED, error);
     paths.push(path);
   }
 
   const { data } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(avatarObjectPath(folder, hash, 'master'));
   const url = data?.publicUrl;
-  if (!url) throw new Error('Upload succeeded but no public URL was returned.');
+  if (!url) throw told(NOT_UPLOADED, 'no public address was returned');
   return { url, hash, paths };
 }
 

@@ -54,7 +54,7 @@ describe('the profile image', () => {
   test('an upload that fails', async () => {
     h.upload.mockRejectedValue(new Error(RAW));
     await commitAnImage();
-    expect(await said()).toMatch(/^The image (was|did) not upload(ed)?\. Try again\.$/);
+    expect(await said()).toBe('The image was not uploaded. Try again.');
   });
 
   test('an image that is not saved to the account', async () => {

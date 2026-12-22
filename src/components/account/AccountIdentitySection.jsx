@@ -47,7 +47,7 @@ import { useStore } from '../../store/index.js';
 // literal, so the app keeps one voice and the i18n door stays open.
 import { t } from '../../copy/index.js';
 import {
-  buildAvatarLadder, decodeImageSource, sweepAvatarLadder, uploadAvatarLadder,
+  MAX_AVATAR_MB, buildAvatarLadder, decodeImageSource, sweepAvatarLadder, uploadAvatarLadder,
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
@@ -239,9 +239,8 @@ export default function AccountIdentitySection() {
             in prose, which is the exact shape the prose-numerics ratchet refuses, and
             the humanized sentence carries the same requirement in plainer words. The
             number still comes off AVATAR_RUNGS so it cannot drift from the ladder. */}
-        PNG, JPEG, or WebP, at least {AVATAR_RUNGS.standard} pixels square.
-        Cropping happens on your device. The original
-        file, and anything your camera recorded in it, stays in this browser.
+        PNG, JPEG, or WebP, up to {MAX_AVATAR_MB} MB and at least {AVATAR_RUNGS.standard} pixels square. It is cropped on
+        your device: the original file, and anything your camera recorded in it, is not sent.
       </span>
 
       {error && <ErrorLine text={error} />}

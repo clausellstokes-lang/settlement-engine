@@ -131,10 +131,10 @@ export default function AccountProfileSection({
                 <Button
                   variant="ghost"
                   size="sm"
-                  aria-label="Edit name"
+                  aria-label="Change display name"
                   onClick={() => { setNameInput(auth.displayName || ''); setEditingName(true); }}
                 >
-                  Edit
+                  Change
                 </Button>
               </>
             )}

@@ -103,7 +103,7 @@ export const ROWS = [
   ['RULED-6', 'P14', 'src/components/PrivacySettings.jsx', 'AI-prose research (coming later)', 'id="ai_prose" title="AI-prose research"'],
   ['RULED-6', 'P15', 'src/components/PrivacySettings.jsx', 'Reserved for future prose-quality research.', 'desc="This switch is off and controls nothing."'],
   ['RULED-6', 'P16', 'src/components/PrivacySettings.jsx', 'note="Not used yet."', null],
-  ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', 'anything your camera recorded in it, stays in this browser.'],
+  ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', "file, and anything your camera recorded in it, is not sent."],
   ['RULED-6', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'which is a perfectly good way to appear', null],
   ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', null],
   ['RULED-6', 'SQ7', 'src/copy/en.js', 'we will ask one of them at random', "you answer one of your two questions, chosen at random, to show the account is yours."],

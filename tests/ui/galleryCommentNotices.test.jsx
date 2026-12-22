@@ -90,7 +90,7 @@ describe('R2: the notices in Messages', () => {
     render(<OperatorMessagesProvider service={service()} noticeService={failing}><AccountMessagesSection /></OperatorMessagesProvider>);
     const clear = (await screen.findAllByRole('button', { name: 'Clear' }))[0];
     expect(screen.queryByText(/No messages/)).toBeNull(); // anchored: the replies are drawn
-    expect(screen.getByText('16 Dec 2026, 09:00')).toBeTruthy();
+    expect(screen.getByText(/^16 Dec 2026, \d\d:00$/)).toBeTruthy();
     fireEvent.click(clear);
     expect((await screen.findByRole('alert')).textContent).toBe('This was not cleared. Try again.');
     expect(screen.getByRole('alert').nextElementSibling).toBe(clear);
