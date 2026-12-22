@@ -172,7 +172,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
         <div className="tp-body">
           <div className="tp-list">
             {!one && (
-              <section className="tp-class" data-town-rumour-adding="">
+              <section id="tp-rumour-add" data-lk-mark={W.actRumour} className="tp-class" data-town-rumour-adding="">
                 <h3 className="tp-class__head">{W.actRumour}</h3>
                 <div className="tp-part">
                   <div className="tp-find__field" id="tp-rumour-pool-head">{W.rumourFromPool}</div>
