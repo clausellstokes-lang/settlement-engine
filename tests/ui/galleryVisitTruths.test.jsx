@@ -126,12 +126,14 @@ describe('the comments', () => {
       const tab = makerCommunityPages({ save, saveId: 's1', auth: ME }).find((p) => p.id === 'community_comments');
       const view = render(tab.node);
       await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
-      return view.container.querySelector('#maker-comments-part');
+      return view.container;
     };
+    // RE-AIMED (MERGE 2, row 234 over row 150): the sentence stands alone, with no head over it and no field
     const shut = await show({ id: 's1', user_id: 'u1', is_public: false });
-    expect(shut.textContent).toBe('CommentsOnce this settlement is in the Gallery, readers can comment here.');
+    expect(shut.textContent).toBe('Once this settlement is in the Gallery, readers can comment here.');
+    expect(shut.querySelector('#maker-comments-part')).toBeNull();
     cleanup();
-    const open = await show({ id: 's1', user_id: 'u1', is_public: true });
+    const open = (await show({ id: 's1', user_id: 'u1', is_public: true, public_slug: 's' })).querySelector('#maker-comments-part');
     expect(within(open).getByRole('button', { name: 'Post comment' })).toBeTruthy();
     expect(open.textContent).toContain('No comments yet.');
   });

@@ -72,6 +72,7 @@ function ReportForm({ comment, onReport, onClose, onSent }) {
 
   return (
     <form onSubmit={submitReport} className="gv-comments__write gv-comments__write--reply" aria-label="Report comment">
+      {/* THE SETTLEMENT'S OWN REPORT FORM (row 250): its heading, its printed "Notes", and where a report goes */}
       <h3 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.lg, fontWeight: 950 }}>Report comment</h3>
       {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
       <label htmlFor={reasonId} style={label}>Reason</label>
@@ -92,6 +93,8 @@ function ReportForm({ comment, onReport, onClose, onSent }) {
   );
 }
 
+/** What a comment or reply not posted says: the hour's limit by its own name (row 241), anything else its own line (`own`). */
+const postFailWords = (err, own) => (/commenting too quickly/i.test(String(err?.message || '')) ? t('errors.commentTooMany') : own);
 /** A label the page prints that is a public name, so a reply may start with it (not "A DM", not "Creator"). */
 const NAMEABLE = /^[A-Za-z0-9_]{3,24}$/;
 const nameable = (label) => typeof label === 'string' && NAMEABLE.test(label) && label !== 'Creator';
@@ -178,18 +181,15 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     });
   }, []);
 
+  // Also the list read again after a press that did what it said: a read that fails then is the list's failure, never the press's.
   const loadFirst = useCallback(async () => {
     if (!dossierId) return;
-    const rows = await fetchGalleryComments(dossierId, { order, after: null });
+    /** @type {any[]} */ let rows;
+    try { rows = await fetchGalleryComments(dossierId, { order, after: null }); } catch { setLoadError(t('errors.commentsReadFail')); return; }
     setLoadError(null);
     setNextAfter(commentPageCursor(rows));
     ingest(rows, false);
   }, [dossierId, ingest, order]);
-
-  // The list read again after a press that did what it said: a read that fails then is the list's failure, never the press's.
-  const refresh = async () => {
-    try { await loadFirst(); } catch { setLoadError(t('errors.commentsLoadFail')); }
-  };
 
   useEffect(() => {
     let cancelled = false;
@@ -204,7 +204,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         ingest(rows, false);
       })
       .catch(() => {
-        if (!cancelled) setLoadError(t('errors.commentsLoadFail'));
+        if (!cancelled) setLoadError(t('errors.commentsReadFail'));
       })
       .finally(() => {
         if (!cancelled) setCommentsLoading(false);
@@ -275,9 +275,9 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       await addGalleryComment(dossierId, commentText);
       setCommentText('');
       setDelta((d) => d + 1);
-      await refresh();
-    } catch {
-      failAt('write', t('errors.commentPostFail'));
+      await loadFirst();
+    } catch (err) {
+      failAt('write', postFailWords(err, t('errors.commentPostFail')));
     } finally {
       setBusy(false);
     }
@@ -307,8 +307,8 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       setDelta((d) => d + 1);
       // posted: a thread that cannot be read again is told as that, or the reader writes the reply a second time
       try { await reloadThread(threadId); } catch { tellAt(`thread:${threadId}`, t('errors.replyUnread')); }
-    } catch {
-      failAt(at, t('errors.replyPostFail'));
+    } catch (err) {
+      failAt(at, postFailWords(err, t('errors.replyPostFail')));
     } finally {
       setBusy(false);
     }
@@ -324,7 +324,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       await deleteGalleryComment(commentId);
       setConfirmingId(null);
       setDelta((d) => d - 1 - repliesOf(commentId));
-      await refresh();
+      await loadFirst();
     } catch {
       failAt(at, t('errors.commentDeleteFail'));
     } finally {
@@ -338,7 +338,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
     setSaid(null);
     try {
       if (on) await pinGalleryComment(comment.id); else await unpinGalleryComment(comment.id);
-      await refresh();
+      await loadFirst();
     } catch {
       failAt(at, on ? 'The comment was not pinned. Try again.' : 'The comment is still pinned. Try again.');
     } finally {
@@ -421,7 +421,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       // never reach the client. Distinct from an author delete (which is hidden).
       return (
         <article aria-label="Removed comment">
-          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS['14'] }}>Removed by moderation.</p>
+          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: mobile ? FS.sm : FS['14'] }}>Removed by moderation.</p>
         </article>
       );
     }
@@ -443,14 +443,14 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           </p>
         )}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
+          <span style={{ color: INK, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 950 }}>
             {/* MAKERS 1 (d): the commenter's public name, one link ("A DM" and "Creator" stay words) */}
             {comment.moderated ? comment.authorLabel : <MakerLink name={comment.authorLabel} />}
           </span>
-          {comment.isMaker && <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>Maker</span>}
+          {comment.isMaker && <span style={{ color: BODY, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 600 }}>Maker</span>}
           {/* Date is read-content (a reader parses it), so BODY (AA), not the
               chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
-          <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
+          <span style={{ color: BODY, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 600 }}>
             {formatDate(comment.createdAt)}
           </span>
           {/* (40) "Report" and the author's "Delete" at the right end of the name-and-date line, in the date's ink (at the desk) */}
@@ -507,7 +507,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
         <div className="gv-comments__write">
           <GalleryCommentLine value={commentText} onChange={setCommentText} dossierId={dossierId} placeholder="Add a public comment" />
           {/* the count plain, at the right end under the line, as on Sharing */}
-          <span className="gv-comments__used">{`${commentText.length.toLocaleString('en-GB')} / 2,000`}</span>
+          <span className="gv-comments__left">{`${commentText.length.toLocaleString('en-GB')} / 2,000`}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Button
               variant="primary"

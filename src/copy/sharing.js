@@ -14,7 +14,9 @@ export const SHARING = Object.freeze({
   privateHint: SHARE_SETTINGS.choiceLinkNote,
   /** Under "Who can see this" while Public is chosen (the chair's rulings of 17:38 and 19:09 UTC): a line of privacy,
    *  worded as the chair ruled row 35 of the apple pass at 12:18 UTC on 2026-12-19. FOR THE OWNER with the rest of Sharing. */
-  chronicleLine: 'Your email stays private. The Gallery page shows your settlement’s chronicle: each event’s title and summary.',
+  publicYouLine: 'Your email stays private. The Gallery page shows your public name and picture.',
+  /** The same, where the record holds an event, or cannot say that it holds none (NEW WORDS 4, row 202). */
+  chronicleLine: 'Your email stays private. The Gallery page shows your public name and picture, and your settlement’s chronicle: each event’s title and summary.',
   /** The notes where the way changes (the old panel's, letter for letter): Public chosen on a town shared by link; Private
    *  chosen on a listed town. */
   toPublicNote: SHARE_SETTINGS.toPublicNote,
@@ -23,20 +25,26 @@ export const SHARING = Object.freeze({
   newLink: SHARE_SETTINGS.newLink,
   newLinkFailed: SHARE_SETTINGS.newLinkFailed,
   linkCaption: 'It stays the same until you make a new link. It shows the settlement as of your last update.',
-  /** On Private, above the sentence below it (U4-W, the chair's words of 02:55 UTC on 2026-12-19). */
-  privateNoSecrets: 'A private link shows no secrets, even one whose eye is open.',
   /** On Private, in place of the switch's own line (the chair's P1): the old caption's second sentence, letter for letter. */
-  privateWithholds: 'Players who open this link do not see what the settlement hides by default, such as criminal institutions.',
+  privateWithholds: 'A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.',
   /** The narrated switch (a town with a narration only), its label as it stood, and its lines, each where true. */
   narrated: 'Share the AI-narrated dossier',
   narratedOnWithheld: 'The page will show your AI-narrated dossier. Secrets, hooks and notes stay removed.',
-  narratedOnOpen: 'The page will show your AI-narrated dossier.',
+  narratedOnOpen: 'The page will show your AI-narrated dossier, its Guidance included.',
   /** @param {string} kinds "narrative", "daily-life" or "narrative and daily-life" */
   narratedOff: (kinds) => `The page shows the settlement as forged. Your AI ${kinds} prose stays private.`,
   copyLink: SHARE_SETTINGS.copyLink,
   copied: SHARE_SETTINGS.copied,
+  /** Where the browser does not let the page copy (NEW WORDS 4, row 208). */
+  copyFailed: 'The link was not copied. Select it and copy it.',
   hideAll: 'Hide all secrets',
   hideAllLine: 'Keeps every secret off the shared page. To show one, open its eye.',
+  /** Off pressed, and Off standing only because an eye is open (rows 199 and 200). */
+  hideAllOffLine: 'Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.',
+  hideAllOffLinePhone: 'Shows the secrets, the plot hooks and what each person wants.',
+  hideAllEyesLine: 'Shows the secrets and rumours whose eyes are open, and no others.',
+  /** The same line at a phone's width, where no eye is drawn (NEW WORDS 4, row 217). */
+  hideAllLinePhone: 'Keeps every secret off the shared page.',
   yes: 'On',
   no: 'Off',
   galleryTitle: 'Gallery title',
@@ -44,6 +52,8 @@ export const SHARING = Object.freeze({
   summary: SHARE_SETTINGS.summary,
   description: SHARE_SETTINGS.description,
   cover: 'Cover image',
+  /** While nothing is shared, alone on a phone's page (NEW WORDS 4, rows 196 and 207). */
+  notShared: 'This settlement is not shared.',
   upToDate: 'Your shared page is up to date.',
   changes: 'Your shared page does not show your latest changes.',
   /** U5-C, in the status line's place while the town's served copy was taken before the new rules (the chair's words, held,
@@ -54,14 +64,21 @@ export const SHARING = Object.freeze({
   preview: 'Preview as reader',
   share: 'Share',
   update: 'Update shared page',
+  /** The bookmark's lines while each works (NEW WORDS 4, row 210). */
+  sharing: 'Sharing…',
+  updating: 'Updating…',
+  opening: 'Opening…',
   stop: 'Stop sharing',
   /** "Stop sharing" and "New link" each ask first, in place (EDIT PAGE 2, U2i; the chair's words, HELD FOR THE OWNER). */
   stopQuestion: SHARE_SETTINGS.stopQuestion,
   stopNote: SHARE_SETTINGS.choiceStopNote,
+  stopLinkNote: SHARE_SETTINGS.choiceStopLinkNote,
   newLinkQuestion: SHARE_SETTINGS.newLinkQuestion,
   newLinkNote: SHARE_SETTINGS.newLinkNote,
   cancel: SHARE_SETTINGS.cancel,
   /** DRAFTED (EDIT PAGE 1), sent to the chair old beside new: the press's own error, with its remedy. */
+  /** A private link's settlement refused as public: the link still stands (READER 4's reading of row 220). */
+  notPublic: 'It was not made public. Try again.',
   updateFailed: 'The shared page was not updated. Try again.',
   /** EDIT PAGE 6, (V9) 3 (drafted, passed by the chair at 06:40 UTC): "Preview as reader" where no answer comes. */
   previewFailed: 'The preview did not open. Try again.',

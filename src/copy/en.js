@@ -988,7 +988,7 @@ export const en = Object.freeze({
     backToList:   'Back to the Gallery',
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
-    hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
+    hidingIsNotProtection: 'A person, institution, power, past event or tension you hide keeps its name on the page. Someone who inspects the data may still find the rest.',
   },
 
   // ── The page not found (NOT FOUND 1, units (n1) and (n2); the owner's word of 2026-12-16, which replaces the
@@ -1120,8 +1120,10 @@ export const en = Object.freeze({
     voteSaveFail:   'Your like was not saved. Try again.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
     commentsLoadFail:  'Comments did not load. Reload the page.',
+    commentsReadFail:  'Comments did not load. Reload the page.',
     commentsMoreFail:  'More comments did not load. Try again.',
     commentPostFail:   'The comment was not posted. Try again.',
+    commentTooMany:    'The comment was not posted: too many this hour. Try again later.',
     replyPostFail:     'The reply was not posted. Try again.',
     replyUnread:       'Your reply was posted. Reload the page to see it.',
     commentDeleteFail: 'The comment was not deleted. Try again.',
@@ -1141,7 +1143,8 @@ export const en = Object.freeze({
     worldBookFail:       'The world book could not be made. Try again.',
     feedbackSendFail:    'Message not sent. Try again.', // CURES AFTER 1 (L27): FeedbackWidget's line, its words unchanged
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
-    publishBlocked:      'Can’t share yet: {count} consistency {issues} to resolve: {details}',
+    publishBlocked:      'It was not shared: its food figures contradict each other. Write to Support.',
+    publicBlocked:       'It was not made public: its food figures contradict each other. Write to Support.',
     mapPlaceFail:        'That placement could not be saved. Try once more.',
     mapLoadFail:         'The map could not be loaded. Try once more.',
     mapNotReady:         'The map is not ready yet. Give it a moment, then try again.',
@@ -1165,9 +1168,10 @@ export const en = Object.freeze({
     pwEnterBoth:         'Enter your current and new password.',
     pwTooShort:          'Your new password must be at least 8 characters.',
     pwMismatch:          'The new passwords do not match.',
-    cropPrepFail:        'Could not prepare the image for cropping.',
-    cropExportFail:      'Could not export the cropped image. The source may not allow cross-origin use.',
-    imageLoadFail:       'Could not load the image.',
+    cropFail:            'The image was not cropped. Try again.',
+    imageLoadFail:       'That image could not be read. Choose another.',
+    imageUploadFail:     'The image was not uploaded. Try again.',
+    mapImageFail:        'The map image was not imported. Try again.',
     previewFail:         'Preview could not be generated.',
     realmAdvancingSaveLater: 'The realm is advancing. Give it a moment, then save your rules.',
     rulesSaveFail:       'Rules could not be saved.',

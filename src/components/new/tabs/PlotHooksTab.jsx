@@ -155,7 +155,7 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
   if (!groups.length) {
     return (
       <Surface as="article" className="lk-page lk-plothooks-page">
-        <p className="lk-plothooks-none lk-i">No plot hooks yet.</p>
+        <p className="lk-plothooks-none">No plot hooks yet.</p>
       </Surface>
     );
   }

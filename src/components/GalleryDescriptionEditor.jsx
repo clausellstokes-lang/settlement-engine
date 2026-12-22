@@ -13,13 +13,14 @@ import { useRef, useEffect, useState } from 'react';
 import { Bold, Italic, Underline, Heading, List, ListOrdered, Link2, Eraser, Check, X } from 'lucide-react';
 
 import { sanitizeGalleryHtml } from '../lib/sanitizeGalleryHtml.js';
+import { cleanWriting, dropWriting, pasteWriting, webAddress, writingCommand } from '../lib/descriptionWriting.js';
 import { AMBER_DEEP, BORDER2, CARD, CARD_ALT, INK, MUTED, FS, sans } from './theme.js';
 import IconButton from './primitives/IconButton.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 
 export const exec = (cmd, value = null) => {
-  try { document.execCommand(cmd, false, value); } catch { /* command unsupported */ }
+  try { writingCommand(cmd, value); } catch { /* command unsupported */ }
 };
 
 // Visible-text length of a sanitized HTML string — the cap counts what the
@@ -95,7 +96,7 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
     // We sanitize first, measure textContent, and — when over — trim whole
     // trailing text nodes (never mid-tag), re-sanitizing so the stored value
     // stays well-formed. The counter reflects the same visible measure.
-    let clean = sanitizeGalleryHtml(raw);
+    let clean = cleanWriting(raw);
     const capped = capVisible(clean, maxLength);
     // WYSIWYG: when the cap actually trimmed the value, write the trimmed HTML
     // back into the editable so the user isn't left wordsmithing a tail that's
@@ -150,7 +151,7 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
   const openLinkClick = (e) => { if (e.detail === 0) openLinkPopover(); };
 
   const applyLink = () => {
-    const url = linkUrl.trim();
+    const url = webAddress(linkUrl);
     setLinkOpen(false);
     if (!url) return;
     const sel = typeof window !== 'undefined' ? window.getSelection() : null;
@@ -201,6 +202,8 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
         tabIndex={0}
         onInput={emit}
         onBlur={emit}
+        onPaste={pasteWriting}
+        onDrop={dropWriting}
         onKeyUp={saveSelection}
         onMouseUp={saveSelection}
         style={{ minHeight: 80, maxHeight: 220, overflowY: 'auto', padding: 9, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: INK, lineHeight: 1.5, outline: 'none' }}

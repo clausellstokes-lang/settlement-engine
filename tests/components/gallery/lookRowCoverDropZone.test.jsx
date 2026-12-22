@@ -4,12 +4,12 @@
  * LOOK 1, row L3, STRUCK BY THE OWNER (about 15:25 UTC on 2026-12-21: "The cover image upload box can remain a box. It's
  * one of the things that has to remain. Recognizable"). The chair's named re-aim (LOOK 2): the cover picture's empty drop
  * zone is the box again, as on join 27: its dashed line (1.5px, BORDER; GOLD while a file is dragged over), its fill
- * (CARD; CARD_ALT while dragged over), its words in INK bold and MUTED; no blot. It still opens the picker.
+ * (CARD; CARD_ALT while dragged over), its words in INK bold and the notes' ink; no blot. It still opens the picker.
  */
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { BORDER, CARD, CARD_ALT, GOLD, INK, MUTED } from '../../../src/components/theme.js';
+import { BORDER, CARD, CARD_ALT, GOLD, INK } from '../../../src/components/theme.js';
 
 vi.mock('../../../src/lib/imageUpload.js', () => ({ uploadImage: vi.fn(), deleteImage: vi.fn() }));
 vi.mock('../../../src/components/gallery/ImageCropper.jsx', () => ({ default: () => null }));
@@ -35,7 +35,7 @@ describe('the cover picture\'s drop zone (L3 struck: the box)', () => {
     const [head, note] = zone.querySelectorAll('span');
     expect(head.style.color).toBe(as('color', INK));
     expect(head.style.fontWeight).toBe('800');
-    expect(note.style.color).toBe(as('color', MUTED));
+    expect(note.style.color).toBe('var(--oc-ink-secondary)'); // RE-AIMED (NEW WORDS 4, row 232): the page's other notes' ink
     fireEvent.dragOver(zone);
     expect(zone.style.border).toBe(as('border', `1.5px dashed ${GOLD}`));
     expect(zone.style.background).toBe(as('background', CARD_ALT));

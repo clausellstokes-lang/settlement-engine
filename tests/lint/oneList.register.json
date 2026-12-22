@@ -346,14 +346,6 @@
       "keeps": "the strict pass, unit D (the Gallery), cures it"
     },
     {
-      "rule": "tier",
-      "file": "src/components/gallery/WorldSectionToggles.jsx",
-      "text": "The deities, their tiers, and how many settlements hold each faith.",
-      "count": 1,
-      "unit": "D",
-      "keeps": "the strict pass, unit D (the Gallery), cures it"
-    },
-    {
       "rule": "british",
       "file": "src/components/home/landingFixture.js",
       "text": "· goal: have the old rights of the house of worship read out and recognised before anyone challenges them.",
@@ -456,6 +448,14 @@
       "count": 1,
       "unit": "G",
       "keeps": "the strict pass, unit G (the Account and the sign-in’s family), cures it (auth.password)"
+    },
+    {
+      "rule": "try-again-forms",
+      "file": "src/copy/en.js",
+      "text": "The comment was not posted: too many this hour. Try again later.",
+      "count": 1,
+      "unit": "G",
+      "keeps": "the second pass's sheet 3, row 241, letter for letter: trying again at once fails, so the act is later"
     },
     {
       "rule": "try-again-forms",

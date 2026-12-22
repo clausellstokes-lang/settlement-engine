@@ -17,6 +17,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
+import { cleanWriting, dropWriting, pasteWriting, webAddress } from '../../lib/descriptionWriting.js';
 import { exec, visibleText, capVisible } from '../GalleryDescriptionEditor.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from '../editKit/toolMarks.jsx';
 import Button from '../primitives/Button.jsx';
@@ -64,7 +65,7 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
 
   const emit = () => {
     const raw = ref.current?.innerHTML || '';
-    let clean = sanitizeGalleryHtml(raw);
+    let clean = cleanWriting(raw);
     const capped = capVisible(clean, maxLength);
     if (capped !== clean && ref.current) {
       ref.current.innerHTML = capped;
@@ -97,7 +98,7 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
 
   const openLinkPopover = () => { saveSelection(); setLinkUrl(''); setLinkOpen(true); };
   const applyLink = () => {
-    const url = linkUrl.trim();
+    const url = webAddress(linkUrl);
     setLinkOpen(false);
     if (!url) return;
     const sel = typeof window !== 'undefined' ? window.getSelection() : null;
@@ -152,7 +153,8 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
       )}
       <div ref={ref} className="ms-desc__area" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
         aria-label="Description" tabIndex={0} onInput={() => { emit(); readPressed(); }} onBlur={() => { emit(); readPressed(); }}
-        onKeyUp={() => { saveSelection(); readPressed(); }} onMouseUp={() => { saveSelection(); readPressed(); }} onFocus={readPressed} />
+        onKeyUp={() => { saveSelection(); readPressed(); }} onMouseUp={() => { saveSelection(); readPressed(); }} onFocus={readPressed}
+        onPaste={pasteWriting} onDrop={dropWriting} />
       <span className="ms-count" aria-live="polite">
         {used >= maxLength && <>The limit is {maxLength.toLocaleString('en-US')} characters. Anything past it is cut. </>}
         {used.toLocaleString('en-US')} / {maxLength.toLocaleString('en-US')}

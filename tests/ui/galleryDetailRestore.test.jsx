@@ -60,7 +60,7 @@ describe('GalleryDetail — restored affordances (RESTORATION #13)', () => {
 
   // RE-AIMED (EDIT PAGE 1, U2b; the chair's ruling of 17:10 UTC, point 2): was "defers the owner listing editor to desktop on
   // mobile" (the phone gate's words shown, the panel absent). The panel is mounted on no width now; one press leads to Sharing.
-  test('the owner card mounts no listing editor on any width: one press, "Sharing"', async () => {
+  test('the owner has no card and no listing editor on any width: one press, "Sharing", in the bookmark (RE-AIMED, NEW WORDS 4, row 257)', async () => {
     for (const m of [true, false]) {
       mobile = m;
       state.savedSettlements = [{ id: 's1', public_slug: 'x', is_public: true, settlement: { name: 'Xtown' } }];
@@ -72,7 +72,7 @@ describe('GalleryDetail — restored affordances (RESTORATION #13)', () => {
       expect(line.getByRole('button', { name: 'Sharing' })).toBeTruthy();
       expect(handed.rail.visit.acts.map((a) => a.id), 'no one is offered to report their own (row 136)').not.toContain('gv-report'); // anchored: 'gv-sharing' is found in the same list above
       line.unmount();
-      expect(view.queryByText('Gallery listing')).toBeNull();
+      expect(view.queryByText('Gallery listing')).toBeNull(); // anchored: its press is drawn, the line above
       expect(view.queryByTestId('share-to-gallery')).toBeNull();
       expect(view.queryByText(/Edit your listing on a larger screen/i)).toBeNull();
       view.unmount();

@@ -403,7 +403,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
       {/* ── THREAT ASSESSMENT ────────────────────────────────────────────── */}
       <section className="lk-block lk-defense-threat">
         <SectionHead id="defense-threat">Threat Assessment</SectionHead>
-        <div className="lk-defense-caption">{`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & Famine is re-judged as your campaign goes on'}.`}</div>
+        <div className="lk-defense-caption">{`How ready the settlement is for each threat, as judged at the first survey${doorClosed(DOOR.REALM) ? '' : '; Disasters & famine is re-judged as your campaign goes on'}.`}</div>
         {/* ⛔ NO SENTENCE STACK ABOVE THE BARS (owner finding 3, 2026-09-18). DS-DEF-2's five
             readiness sentences used to print here as five paragraphs, one per row, ABOVE the
             rows they describe — so a reader had to pair sentence to bar by counting, and all
@@ -422,7 +422,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               // and the funding note.
               <div key={i} className="lk-defense-at">
                 <Unfolded summary={
-                    <Entry name={label} particulars={<Rating {...rating}/>}>
+                    <Entry name={statusCase(label)} particulars={<Rating {...rating}/>}>
                       {/* DS-DEF-2 for THIS row, in the town's own voice, under the bar it is about.
                           A row whose pool the corpus is silent about shows nothing here (R-DST-K);
                           the bar, its band word and its assessment are untouched either way. */}

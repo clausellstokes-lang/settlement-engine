@@ -181,7 +181,7 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
     cleanup();
     statusRead.answer = { data: { shared: false, way: null, up_to_date: null }, error: null };
     await mount(sharedRow(), null);
-    expect(status(), 'the server says not shared').toBeNull();
+    expect(status(), 'the server says not shared').toBe('This settlement is not shared.'); // RE-AIMED by the chair's word (NEW WORDS 4, row 207)
   });
 
   test('U2f: asked once when Sharing opens, once after each write, never while typing; a field typed reads as a change', async () => {
@@ -204,8 +204,9 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
   });
 
   test('a town never shared: no line, and the press reads "Share"', async () => {
+    // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 207)
     await mount({ id: 'zq-save' }, { ...sharedRow(), is_public: false, public_slug: null, shared_copy: null });
-    expect(status()).toBeNull();
+    expect(status()).toBe('This settlement is not shared.');
     expect(pressOf(SHARING.share)).toBeTruthy();
     expect(pressOrNull(SHARING.stop)).toBeNull();
   });
@@ -248,14 +249,20 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
 
 describe('THE CHRONICLE\'S LINE (a line of privacy; the chair\'s ruling of 17:38 UTC)', () => {
   test('shown while Public is chosen, letter for letter; not on Private, whose read sends no chronicle', async () => {
-    await mount({ id: 'zq-save', gallery_share_dm: false }, null);
-    expect(screen.getByText(SHARING.chronicleLine)).toBeTruthy();
-    // RE-AIMED (the chair's ruling of 19:09 UTC, item 6): the old note returns whole, its first sentence with it
-    // RE-AIMED to the ruled line (row 35 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): the same two facts, the email private and the chronicle shown
-    expect(SHARING.chronicleLine).toBe('Your email stays private. The Gallery page shows your settlement\u2019s chronicle: each event\u2019s title and summary.');
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
-    expect(screen.getByText(SHARING.privateHint), 'anchored: Private is drawn').toBeTruthy();
-    expect(screen.queryByText(SHARING.chronicleLine)).toBeNull();
+    // RE-AIMED by the chair's word (NEW WORDS 4, row 202): the long line where the record cannot say it holds no event; the short one
+    // where it says so
+    for (const [over, line, words] of [
+      [{}, SHARING.chronicleLine, 'Your email stays private. The Gallery page shows your public name and picture, and your settlement\u2019s chronicle: each event\u2019s title and summary.'],
+      [{ campaignState: { eventLog: [] } }, SHARING.publicYouLine, 'Your email stays private. The Gallery page shows your public name and picture.'],
+    ]) {
+      await mount({ id: 'zq-save', gallery_share_dm: false, ...over }, null);
+      expect(line).toBe(words);
+      expect(screen.getByText(line)).toBeTruthy();
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
+      expect(screen.getByText(SHARING.privateHint), 'anchored: Private is drawn').toBeTruthy();
+      expect(screen.queryByText(line)).toBeNull();
+      cleanup();
+    }
   });
 });
 
@@ -272,7 +279,7 @@ describe('P1: on Private the form says what the private link withholds', () => {
     expect(no.disabled).toBe(true);
     await act(async () => { fireEvent.click(no); fireEvent.click(screen.getByRole('button', { name: SHARING.yes })); });
     expect(sent).toEqual([]);
-    expect(swLine()).toBe('Players who open this link do not see what the settlement hides by default, such as criminal institutions.');
+    expect(swLine()).toBe('A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.'); // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 227)
     expect(document.body.textContent).not.toContain(SHARING.hideAllLine);
   });
 
@@ -281,22 +288,23 @@ describe('P1: on Private the form says what the private link withholds', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.public })); });
     expect(pressed()).toEqual(['false', 'true']);
-    expect(swLine()).toBe(SHARING.hideAllLine);
+    expect(swLine()).toBe('Shows the secrets, the plot hooks and what each person wants. To hide one secret, close its eye.'); // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 199)
     expect(document.body.textContent).not.toContain(SHARING.privateWithholds);
   });
 
-  test('U4-W: on Private one line above the sentence, once, word for word; not on Public; back on Public the switch\'s line returns and it is gone', async () => {
-    expect(SHARING.privateNoSecrets).toBe('A private link shows no secrets, even one whose eye is open.');
+  test('U4-W: on Private one sentence, once, word for word; not on Public; back on Public the switch\'s line returns and it is gone', async () => {
+    // RE-AIMED by the chair's word of 00:14 UTC on 2026-12-22 (NEW WORDS 4, row 227): the two lines are one
+    expect(SHARING.privateWithholds).toBe('A private link never shows what the settlement hides by default, such as secrets and criminal institutions, even where the eye is open.');
     const hints = () => [...document.querySelector('[aria-labelledby="ms-hide"]').querySelectorAll('.ms-hint')].map((n) => n.textContent);
     await mount(sharedRow({ gallery_share_dm: false }), null);
-    expect(document.body.textContent, 'not on Public').not.toContain(SHARING.privateNoSecrets);
+    expect(document.body.textContent, 'not on Public').not.toContain(SHARING.privateWithholds);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.private })); });
-    expect(hints()).toEqual([SHARING.privateNoSecrets, SHARING.privateWithholds, t('gallery.hidingIsNotProtection')]);
-    expect(document.body.textContent.split(SHARING.privateNoSecrets).length - 1, 'once').toBe(1);
+    expect(hints()).toEqual([SHARING.privateWithholds, t('gallery.hidingIsNotProtection')]);
+    expect(document.body.textContent.split(SHARING.privateWithholds).length - 1, 'once').toBe(1);
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: SHARING.public })); });
     expect(swLine()).toBe(SHARING.hideAllLine);
     expect(hints()).toEqual([SHARING.hideAllLine, t('gallery.hidingIsNotProtection')]);
-    expect(document.body.textContent).not.toContain(SHARING.privateNoSecrets);
+    expect(document.body.textContent).not.toContain(SHARING.privateWithholds);
     expect(sent).toEqual([]);
   });
 

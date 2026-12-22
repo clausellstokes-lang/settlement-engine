@@ -297,19 +297,24 @@ export function hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen }) {
   });
 }
 
+/** THE ROW'S LIST SHUTS WHEN ONE OF ITS LINES IS PRESSED (NEW WORDS 4, row 231), so that what the press answers is not under it. A
+ *  line that answers in its own place leaves it open: a word or a count on the line, a narration's progress, the export's gate.
+ *  @param {any} a */
+const staysOpen = (a) => !!a.answersHere || !!a.gate || NARRATE_IDS.has(a.id);
+
 /**
  * The actions, one line each (organic/ActionLine.jsx, S3): `place` names the copy (the rail's, or the row's menu), so that each
  * line's own ids differ. A running action prints its progress words on its line where its price stood.
  */
-function Verbs({ acts, place, asks = true }) {
+function Verbs({ acts, place, asks = true, onPressed = null }) {
   return (
     <ul className="lk-dr__verbs">
       {acts.map((a) => {
         const launch = !!a.launch || lockedForLaunch(a);
         const line = {
-          id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
+          id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: onPressed && !staysOpen(a) ? () => { onPressed(); a.onAction?.(); } : a.onAction, words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
-          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
+          disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label, reason: a.reason ?? null,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
         };
         return (
@@ -474,6 +479,13 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // THE DRAFT'S LEAD opens what holds its controls: the box's actions, or the row's menu.
   const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
   const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), []);
+  const shutMenu = useCallback(() => {
+    const d = moreEl.current;
+    if (!d) return;
+    const held = d.contains(document.activeElement);
+    d.open = false;
+    if (held) d.querySelector('summary')?.focus();
+  }, []);
   const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
   // A QUESTION ASKED (POP-UPS 1, unit (2)) is shown where it stands: the actions unfolded, the row's menu opened.
   // EACH HELD MOVE BY ITS OWN KEY (the chair's cure 1): a question asked again (another Back, another site move) opens them again.
@@ -520,7 +532,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     <details className="lk-dr-row__more lk-secfold" ref={moreEl}>
       <summary className="lk-dr-row__ctl lk-secfold__summary">{ACTIONS}</summary>
       <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
-        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" asks={box === false} />}
+        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={shutMenu} />}
       </div>
     </details>
   ) : null;

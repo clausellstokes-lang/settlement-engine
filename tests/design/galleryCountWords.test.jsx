@@ -37,7 +37,7 @@ describe('P24: the Gallery counts in words', () => {
   it('a card gives the population in the dossier’s one form', () => {
     const { container } = render(<GalleryCard item={ITEM} onOpen={noop} onVote={noop} voting={false} />);
     expect(container.textContent).toContain('population 2,392');
-    // anchored: the line above holds the card to the page's own form
+    // anchored: the line above holds the card to the "population 2,392" form
     expect(container.textContent).not.toMatch(/2\.4k/);
   });
 

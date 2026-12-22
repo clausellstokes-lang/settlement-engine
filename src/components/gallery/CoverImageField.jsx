@@ -24,13 +24,11 @@ import ImageCropper from './ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
 import { validateImageFile, uploadGalleryCover } from '../../lib/imageUpload.js';
 import { BORDER, BORDER2, CARD, CARD_ALT, INK, BODY, GOLD, MUTED, RED, sans, FS, SP } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { t } from '../../copy/index.js';
 
 const COVER_ASPECT = 16 / 9;
 
 export default function CoverImageField({ value = '', onChange, ownerId, settlementId, alt = '' }) {
-  const mobile = useIsMobile();
   const inputRef = useRef(null);
   const objectUrlRef = useRef(null);
   const [editUrl, setEditUrl] = useState(null); // object URL while cropping
@@ -79,8 +77,8 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
       closeCropper();
       // Deliberately NO delete of the replaced URL: the published row may
       // still point at it until the parent persists this draft (see header).
-    } catch (e) {
-      setError(e.message || 'Could not upload the image. Try again.');
+    } catch {
+      setError(t('errors.imageUploadFail')); // never the storage's own message (row 197)
     } finally {
       setBusy(false);
     }
@@ -145,11 +143,11 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
           padding: `${SP.md}px ${SP.sm}px`, minHeight: 96, textAlign: 'center',
           border: `1.5px dashed ${dragOver ? GOLD : BORDER}`,
           background: dragOver ? CARD_ALT : CARD, color: BODY, cursor: 'pointer',
-          fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), transition: 'border-color 120ms, background 120ms',
+          fontFamily: sans, fontSize: FS['14'], transition: 'border-color 120ms, background 120ms',
         }}
       >
         <span style={{ color: INK, fontWeight: 800 }}>Choose an image</span>
-        <span style={{ color: MUTED }}>JPEG, PNG, WebP or GIF, up to 8&nbsp;MB.</span>
+        <span style={{ color: 'var(--oc-ink-secondary)' }}>JPEG, PNG, WebP or GIF, up to 8&nbsp;MB.</span>
       </div>
       {error && <ErrorLine text={error} />}
       <input ref={inputRef} type="file" accept="image/*" onChange={onPick} aria-label="Choose a cover image file" style={{ display: 'none' }} />
@@ -158,9 +156,8 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
 }
 
 function ErrorLine({ text }) {
-  const mobile = useIsMobile();
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>
+    <span role="alert" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: RED, fontFamily: sans, fontSize: FS['14'] }}>
       {text}
     </span>
   );

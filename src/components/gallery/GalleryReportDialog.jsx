@@ -21,7 +21,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
  * `trigger` (GALLERY VISITOR 1): a host that draws the press itself (the Gallery settlement's box draws it as an action line) hands
  * a function given `{ onClick, disabled }`; without one the press is the button below, as it was. The dialog is the same either way.
  */
-export default function GalleryReportDialog({ dossier, auth, disabled, onReport, label = 'settlement', trigger = null }) {
+export default function GalleryReportDialog({ dossier, auth, disabled, onReport, label = 'settlement', trigger = null, onSignIn = null }) {
   const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('unsafe_content');
@@ -45,9 +45,9 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
     if (open) formRef.current?.querySelector('select, textarea, button')?.focus();
   }, [open]);
 
-  const requestOpen = async () => {
+  const requestOpen = () => {
     if (!auth?.user) {
-      await onReport?.(dossier, 'other', '');
+      onSignIn?.(); // the sign-in, as on a listed page (NEW WORDS 4, row 260)
       return;
     }
     setError(null);

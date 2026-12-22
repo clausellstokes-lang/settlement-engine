@@ -29,9 +29,11 @@ export const NOT_OPEN_TITLE = 'This settlement is unavailable';
 /** Under that title: the likeliest reasons, which send the reader to its maker; with the doors open it stands alone. */
 export const NOT_OPEN_WHY = 'Its maker may have stopped sharing it or made a new link.';
 export const SHARE_LINK_NOT_AVAILABLE = `${NOT_OPEN_WHY} Shared maps and campaigns are under development.`;
+/** The same line once shared maps and campaigns open: its first sentence stays, the second goes (NEW WORDS 4, row 264). */
+export const SHARE_ENDED = NOT_OPEN_WHY;
 /** The longest a settlement's open is waited for before it is the same as any other that does not open. */
 export const OPEN_WAIT_MS = 20000;
-const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : NOT_AVAILABLE);
+const notOpenLine = () => (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? SHARE_LINK_NOT_AVAILABLE : SHARE_ENDED);
 /** A read that settles within OPEN_WAIT_MS or is refused. */
 const waited = (promise) => {
   let timer;
@@ -514,7 +516,7 @@ export function useGalleryPageState(routeSlug = null) {
       setActionNotice('Report sent.');
       return true;
     } catch {
-      return false; // the form says it, once, beside its own press
+      return false; // the form says it, once, beside its own press (NEW WORDS 4, row 238)
     } finally {
       setReportBusyId(null);
     }

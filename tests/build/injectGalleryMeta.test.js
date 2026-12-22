@@ -53,8 +53,9 @@ describe('buildGalleryMeta', () => {
       { origin: ORIGIN, supabaseUrl: SUPA },
     );
     expect(meta.title).toBe(`Oakmere · ${SITE_NAME}`);
-    // en-US grouped, device-stable. RE-AIMED (NEW WORDS 3, the second pass's row 132): the whole line
+    // en-US grouped, device-stable. RE-AIMED (NEW WORDS 3, the second pass's row 132; NEW WORDS 4, row 263): the whole line
     expect(meta.description).toBe('Oakmere, a town of 8,200 people. Forged and shared on SettlementForge.');
+    expect(meta.description).toContain('8,200');
     expect(meta.url).toBe(`${ORIGIN}/gallery/oakmere`);
     expect(meta.image).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere`);
     expect(meta.type).toBe('article');
@@ -341,6 +342,50 @@ describe('twin parity (crawler head = client head)', () => {
       const code = readFileSync(join(REPO, rel), 'utf8');
       expect(code.includes('sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population })'), rel).toBe(true);
       expect(/generated and shared/.test(code), rel).toBe(false);
+    }
+  });
+});
+
+// RE-AIMED (NEW WORDS 4, row 263): the sentence names no terrain on either head, whatever the row holds
+describe('row 263: neither head names a terrain', () => {
+  const REPO = join(dirname(fileURLToPath(import.meta.url)), '../..');
+  const stripped = (rel) => readFileSync(join(REPO, rel), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
+  const BARE = 'Oakmere, a town. Forged and shared on SettlementForge.';
+  test('terrainType beside the legacy config.terrain leg: neither is named', () => {
+    const meta = buildGalleryMeta(
+      'oakmere',
+      { name: 'Oakmere', tier: 'town', settlement: { config: { terrainType: 'riverside', terrain: 'coastal' } } },
+      { origin: ORIGIN },
+    );
+    expect(meta.description).toBe(BARE);
+  });
+
+  test("the 'auto' facet sentinel never reaches a crawler description", () => {
+    const meta = buildGalleryMeta(
+      'oakmere',
+      { name: 'Oakmere', tier: 'town', terrain: 'auto', settlement: { config: { terrainType: 'hills' } } },
+      { origin: ORIGIN },
+    );
+    expect(meta.description).toBe(BARE);
+  });
+
+  test('legacy fixture-only config.terrain is not named', () => {
+    const meta = buildGalleryMeta(
+      'oakmere',
+      { name: 'Oakmere', tier: 'town', settlement: { config: { terrain: 'river_valley' } } },
+      { origin: ORIGIN },
+    );
+    expect(meta.description).toBe(BARE);
+  });
+
+  test('TWIN PARITY: both heads spell the identical sentence, neither reads config.terrain', () => {
+    const EXPRESSION = 'sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population })';
+    for (const rel of ['api/_galleryMeta.js', 'src/lib/seoDossier.js']) {
+      const code = stripped(rel);
+      expect(code.includes(EXPRESSION), `${rel} no longer spells the shared sentence`).toBe(true);
+      expect(/config\s*\??\.\s*terrain\b/.test(code), `${rel} re-grew the dead config.terrain leg`).toBe(false);
     }
   });
 });

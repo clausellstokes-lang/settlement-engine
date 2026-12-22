@@ -43,6 +43,9 @@ const ROUTED = Object.freeze([
   { rel: 'src/lib/shareImage.js', allowedReceivers: ['p'] },
   { rel: 'src/components/gallery/GalleryDetail.jsx', allowedReceivers: [] },
 ]);
+/** The page's head and the crawler's, its twin: NO TERRAIN AT ALL since the shared link's sentence names none (NEW WORDS 4,
+ *  row 263), so the rule on them is the stricter one: no read of any terrain, by any road. */
+const NONE = Object.freeze(['src/lib/seoDossier.js', 'api/_galleryMeta.js']);
 
 // RE-AIMED (NEW WORDS 2, row 23, 2026-12-22): the two heads of a shared settlement (the page's own and the crawler's twin)
 // were routed readers; their line names no terrain now, so they read none in any spelling. A read that comes back goes
@@ -134,6 +137,13 @@ describe('P-6 — resolveTerrain is the ONE terrain read on the display surfaces
     const code = codeOf(join(ROOT, rel));
     expect(code, `${rel} read as empty`).toMatch(/sharedDossierLine/);
     expect(/terrain/i.test(code), `${rel} reads a terrain again: route it through resolveTerrain and list it in ROUTED`).toBe(false);
+  });
+
+  test.each(NONE)('%s reads no terrain at all', (rel) => {
+    const code = codeOf(join(ROOT, rel));
+    expect(code, `${rel} read as empty`).toMatch(/sharedDossierLine\(/);
+    // anchored: the call above proves `code` is the live file
+    expect(code).not.toMatch(/terrain/i);
   });
 
   test('THE DENOMINATOR: nothing under src/ OR api/ reads config.terrain any more', () => {

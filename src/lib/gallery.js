@@ -673,7 +673,10 @@ export async function fetchGalleryComments(settlementId, { order = 'top', after 
   // A failed read throws, or the page would say nobody has written when many have (the list-fetch failure contract).
   try {
     return (await fetchGalleryCommentPage(settlementId, { order, after })).comments;
-  } catch (error) { console.error('[gallery] comments failed:', error); throw error; }
+  } catch (error) {
+    console.error('[gallery] comments failed:', error);
+    throw error; // a failed read is never an empty one (NEW WORDS 4, rows 239 and 240)
+  }
 }
 
 export async function addGalleryComment(settlementId, body) {

@@ -141,7 +141,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting, voteFail
   );
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: item.slug, name: item.name });
-    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); }
+    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) setShared('no');
   };
   const name = item.name || t('gallery.untitled');
   // The facts line (RULED-1 G3): "Town · River valley · population 141", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word
@@ -195,11 +195,12 @@ export default function GalleryListCard({ item, onOpen, onVote, voting, voteFail
           )}
           {/* "Share", the owner's word for a press that shares (STRICT D, D87): the device's share sheet where there is one,
               else the link copied; its spoken name names the card's settlement. */}
-          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} aria-label={shared ? undefined : `Share ${name}`} style={AS_LINK}>
-            {shared === 'copy' ? 'Link copied' : shared ? 'Shared' : 'Share'}
+          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} aria-label={shared && shared !== 'no' ? undefined : `Share ${name}`} style={AS_LINK}>
+            {shared === 'copy' ? 'Link copied' : shared && shared !== 'no' ? 'Shared' : 'Share'}
           </Button>
         </div>
         {voteFailed && <p role="alert" className="gx-fail">{t('errors.voteSaveFail')}</p>}
+        {shared === 'no' && <p role="alert" className="gx-fail">The link was not copied. Open the settlement and copy its address.</p>}
       </div>
     </li>
   );
