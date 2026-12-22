@@ -1,0 +1,22 @@
+/**
+ * A HOUSE IS KNOWN BY ITS EARLIER NAMES TOO: the forms the door lists for a house keep every label it printed before the
+ * second pass's new words, so a line written under an earlier one is still found.
+ */
+import { describe, expect, test } from 'vitest';
+import { houseNameFormsOf } from '../../../src/domain/display/churchLinesElsewhere.js';
+import { HOUSE_LABEL_WORDS, institutionEarlierLabel } from '../../../src/domain/display/institutionDisplayName.js';
+import { ALL_CATALOG_NAMES } from '../../../src/domain/institutions/institutionCategory.js';
+
+describe('a house is known by its earlier names too', () => {
+  test('for every name of the catalogue, the earlier label stands in the list', () => {
+    const missing = [...ALL_CATALOG_NAMES].filter((name) => !houseNameFormsOf(name).includes(institutionEarlierLabel(name)));
+    expect(missing).toEqual([]);
+  });
+  test('every label the new words replaced stands in the list of the house that printed it', () => {
+    const forms = new Set([...ALL_CATALOG_NAMES].flatMap((name) => houseNameFormsOf(name)));
+    expect(Object.keys(HOUSE_LABEL_WORDS).filter((earlier) => !forms.has(earlier))).toEqual([]);
+  });
+  test('a culture cell that changed its capitals keeps its earlier form', () => {
+    expect(houseNameFormsOf('Druid Circle')).toEqual(expect.arrayContaining(['Grove Circle', 'Druid Circle']));
+  });
+});

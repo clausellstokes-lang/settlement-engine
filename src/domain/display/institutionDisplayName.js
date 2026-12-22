@@ -253,12 +253,20 @@ const PLURAL_BY_LOWER = new Map(
  * @returns {string}
  */
 export function institutionHouseLabel(instOrName) {
+  const earlier = institutionEarlierLabel(instOrName);
+  // the key letter for letter: a power's name in other capitals is not a house's label
+  return Object.hasOwn(HOUSE_LABEL_WORDS, earlier) ? HOUSE_LABEL_WORDS[earlier] : earlier;
+}
+
+/**
+ * THE LABEL BEFORE THE NEW WORDS above: what a house was printed as, kept among the forms it is known by
+ * (`churchLinesElsewhere.js :: houseNameFormsOf`). @param {unknown} instOrName @returns {string}
+ */
+export function institutionEarlierLabel(instOrName) {
   const label = institutionDisplayName(instOrName);
   const plural = PLURAL_BY_LOWER.get(label.toLowerCase());
   if (plural) return plural;
-  const bare = label.replace(CATALOGUE_MACHINERY_BRACKET, '').trim() || label;
-  // the key letter for letter: a power's name in other capitals is not a house's label
-  return Object.hasOwn(HOUSE_LABEL_WORDS, bare) ? HOUSE_LABEL_WORDS[bare] : bare;
+  return label.replace(CATALOGUE_MACHINERY_BRACKET, '').trim() || label;
 }
 
 /**
