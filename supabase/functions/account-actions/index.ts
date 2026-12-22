@@ -20,6 +20,9 @@
  * Authorization:
  *   request_deletion  — any authenticated user (acts on their own row only).
  *   process_deletions — role='developer'|'admin' (or the OWNER_EMAIL identity).
+ *                       The caller's own account stands, and the second key is given:
+ *                       the typed phrase and a fresh password. Never before the
+ *                       promised day.
  *
  * The unattended path is account-deletion-worker, dispatched via a secret-gated
  * pg_net cron. It never calls the SQL processor without also draining the durable
@@ -31,6 +34,7 @@
  *                          CORS allowlist (_shared/cors.ts); there is no wildcard
  *                          fallback, a disallowed origin is pinned and rejected.
  *   DELETION_GRACE_DAYS  — grace window before a request is processed (default 7).
+ *                          A closing by hand waits 7 days or more.
  *   RESEND_API_KEY / RESEND_FROM_EMAIL — when set, request_deletion sends a
  *                          best-effort confirmation; never blocks the request.
  *   STRIPE_SECRET_KEY    — lets the shared cleanup worker cancel all deleted-
@@ -43,6 +47,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.108.2";
 // Tier 0.10 — abuse defense baseline (shared with every edge function).
 import { botGuard } from "../_shared/requestMeta.ts";
 import { isSessionSuperseded, deviceLabelFromRequest } from "../_shared/sessionGate.ts";
+import { checkTwoKey, decodeJwtAmr } from "../_shared/twoKey.ts";
 import { logError } from "../_shared/logError.ts";
 import {
   defaultDeletionStripeClient,
@@ -89,6 +94,11 @@ function graceDays(): number {
   const raw = parseInt(Deno.env.get("DELETION_GRACE_DAYS") || "", 10);
   return Number.isFinite(raw) && raw >= 0 && raw <= 365 ? raw : 7;
 }
+
+// A CLOSING BY HAND (process_deletions): the fewest days it leaves a person to change their
+// mind, and the phrase its second key asks for, beside a fresh password.
+const PROMISED_GRACE_DAYS = 7;
+const DELETION_CONFIRMATION_PHRASE = "CLOSE ACCOUNTS";
 
 function errorMessage(err: unknown) {
   return err instanceof Error ? err.message : String(err);
@@ -226,7 +236,7 @@ export async function handleAccountActions(
       return json({ error: "The request could not be read." }, 400);
     }
     const {
-      action, graceDays: graceOverride,
+      action, graceDays: graceOverride, confirm,
       // A5 ticket params (user-facing self-service path).
       subject, message, category, priority, links, ticketId, body, metadata,
       // Dossier retro-claim, same-device token params (108).
@@ -236,7 +246,8 @@ export async function handleAccountActions(
     // A+ defense-in-depth (finding #1): a banned/disabled/soft-deleted account may
     // not write NEW support content (mirrors the account_is_active gate on the AI
     // edge functions). Fail-CLOSED on null/RPC-error (isActive !== true). Read-only
-    // ticket actions and the account-deletion lifecycle stay reachable.
+    // ticket actions and a person's own deletion request stay reachable;
+    // process_deletions asks for its caller's standing itself.
     // NOTE: the user-facing reply action handled HERE is "reply_ticket" (switch case
     // below); "post_ticket_reply" is the admin-actions name and never reaches this
     // function — gating on it would be dead. Both write paths must fail-closed.
@@ -512,6 +523,12 @@ export async function handleAccountActions(
 
       // ── process_deletions — HIGHEST role only; run the processor RPC ────────
       case "process_deletions": {
+        // The caller's own account must stand. Fail CLOSED, as on the ticket writes.
+        const { data: callerStands } = await adminClient.rpc("account_is_active", { p_uid: callingUser.id });
+        if (callerStands !== true) {
+          return json({ error: "Account is not active" }, 403);
+        }
+
         // Role gate: profiles.role developer|admin, or the owner identity.
         const { data: callerProfile, error: callerProfileErr } = await adminClient
           .from("profiles")
@@ -533,10 +550,31 @@ export async function handleAccountActions(
           return json({ error: "Insufficient privileges" }, 403);
         }
 
-        const grace = Number.isFinite(Number(graceOverride)) &&
+        // THE SECOND KEY, as a mass message has it (_shared/twoKey.ts): the phrase typed
+        // letter for letter, and a fresh password on the caller's own token. The phrase
+        // stands where an account's action has the account's id. The reason is logged,
+        // never answered.
+        const twoKey = checkTwoKey({
+          action,
+          targetUserId: DELETION_CONFIRMATION_PHRASE,
+          typedTargetId: confirm?.typedDeletionPhrase,
+          amr: decodeJwtAmr(authHeader.replace(/^Bearer\s+/i, "")),
+          nowS: Math.floor(Date.now() / 1000),
+        });
+        if (!twoKey.ok) {
+          logError("account-actions", callingUser.id, `two-key gate rejected process_deletions: ${twoKey.reason}`, {
+            stage: "deletion_two_key",
+          });
+          return json({ error: "The request could not be completed. Please try again." }, 403);
+        }
+
+        // Never before the promised day, which is the mail's own (graceDays()) and no sooner
+        // than PROMISED_GRACE_DAYS: more days may be asked, fewer are not taken.
+        const asked = Number.isFinite(Number(graceOverride)) &&
             Number(graceOverride) >= 0 && Number(graceOverride) <= 365
           ? Math.trunc(Number(graceOverride))
           : graceDays();
+        const grace = Math.max(asked, graceDays(), PROMISED_GRACE_DAYS);
 
         // Migration 175 makes this the LOCAL stage only: anonymise + lock and
         // transactionally enqueue a durable cleanup job. The request deliberately

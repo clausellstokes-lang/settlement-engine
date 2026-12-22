@@ -175,12 +175,13 @@ export async function handlePricingResyncCron(
     };
 
     // Compact last-run record (upsert so it's created on first run, overwritten after).
+    // A run whose rows were not saved is recorded as a failed run, with its reason.
     await upsertLastRun(adminClient, {
       at: report.updatedAt,
-      ok: true,
+      ok: report.success,
       trigger: "cron",
-      summary,
-      error: null,
+      summary: report.success ? summary : null,
+      error: report.saveError,
     });
 
     // One audit row (actor null — cron). write_audit is granted to service_role (051).
@@ -192,6 +193,7 @@ export async function handlePricingResyncCron(
         p_reason: "nightly cron",
         p_after: {
           priceChanges: summary.priceChanges,
+          priceChangesApplied: report.success,
           creditChanges: summary.creditChanges,
           creditChangesApplied: report.creditChangesApplied,
           staleModels: summary.staleModels,
@@ -201,6 +203,11 @@ export async function handlePricingResyncCron(
     } catch (auditErr) {
       // Auditing must never fail the run.
       logError("pricing-resync-cron", null, auditErr);
+    }
+
+    if (report.saveError) {
+      logError("pricing-resync-cron", null, report.saveError);
+      return json({ ok: false, error: "resync failed" }, 500);
     }
 
     return json({
