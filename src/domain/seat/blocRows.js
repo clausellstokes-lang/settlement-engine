@@ -8,7 +8,7 @@
  * Pure but for `nameBlocs`, which writes on the rows it is handed, at a birth.
  */
 import { blocNameAtBirth, blocRowOf } from '../../data/blocNames.js';
-import { factionArchetype } from '../factionArchetypes.js';
+import { factionArchetype } from '../factionArchetypes.js'; import { powerKindOf } from '../facts/powerKind.js';
 import { HOLDER_SEAT_LAW_VERSION, resolveSeatLawVersion } from './seatLaw.js';
 
 /** @typedef {{ faction?: unknown, name?: unknown, of?: unknown, neighbourName?: unknown, isGoverning?: unknown, movement?: unknown }} BlocLike */
@@ -64,12 +64,12 @@ export function blocLeansOn(row, { occupied = false } = {}) {
 
 /**
  * The kind of a power, for the blocs that lean on it. The category `economy` is the Merchants' and the Artisans' both, so
- * there the name decides. @param {any} row @param {unknown} seatKind the stored kind of the seat, for the marked row @returns {string}
+ * there the stored verdict decides, and the name only where none is stored. @param {any} row @param {unknown} seatKind the stored kind of the seat, for the marked row @returns {string}
  */
 function kindOfPower(row, seatKind) {
   if (row.isGoverning === true && typeof seatKind === 'string' && seatKind) return seatKind;
   if (row.category !== 'economy') return factionArchetype(row);
-  return factionArchetype(String(row.faction ?? row.name ?? '')) === 'craft' ? 'craft' : 'merchant';
+  return (powerKindOf(row)?.craftPower ?? factionArchetype(String(row.faction ?? row.name ?? '')) === 'craft') ? 'craft' : 'merchant';
 }
 
 /**

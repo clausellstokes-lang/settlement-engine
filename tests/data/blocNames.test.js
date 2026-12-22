@@ -6,7 +6,7 @@ import { BASE_POWER_NEW_NAMES, bornNameOf, oldNamesOf } from '../../src/data/bas
 import { ALL_GOVERNMENT_NAMES, OLD_GOVERNMENT_NAMES } from '../../src/data/governmentGrid.js';
 import { FACTION_ARCHETYPES, factionArchetype } from '../../src/domain/factionArchetypes.js';
 import { pluralPowerName, powerNameWithArticle } from '../../src/data/people/powerSentenceName.js';
-import { blocLeansOn, blocNameUnderLaw, layBlocs, nameBlocs } from '../../src/domain/seat/blocRows.js';
+import { blocLeansOn, blocNameUnderLaw, blocsUnderTheirPowers, layBlocs, nameBlocs } from '../../src/domain/seat/blocRows.js';
 import { getMirrorFactionLabel, getMundaneLoreFactionLabel, getOpposeFactionLabel } from '../../src/generators/neighbourGenerator.js';
 
 const RENAMED = BLOCS.filter((r) => r.name);
@@ -92,6 +92,10 @@ describe('the readers', () => {
     expect(blocLeansOn({ faction: 'The Harbour Traders' })).toBeNull();
     expect(blocLeansOn({ faction: 'Ashford Trading House', neighbourName: 'Ashford' })).toBe('merchant');
     expect(blocLeansOn({ faction: 'Trade Liaison Office', neighbourName: 'Ashford' }, { occupied: true })).toBe('occupation');
+  });
+  test('a renamed Artisans keeps its blocs under it: the stored verdict parts it from the Merchants, not the new name', () => {
+    const rows = [{ faction: 'The Long Table', category: 'economy', kind: { families: false, craftPower: true } }, { faction: 'Merchants', category: 'economy' }, { faction: 'Any Hands', of: 'craft' }, { faction: 'Any Traders', of: 'merchant' }];
+    expect(blocsUnderTheirPowers(rows).map((r) => r.faction)).toEqual(['The Long Table', 'Any Hands', 'Merchants', 'Any Traders']);
   });
   test('the number of a name in a sentence', () => {
     expect(pluralPowerName('The Undecided')).toBe(true);
