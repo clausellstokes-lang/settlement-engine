@@ -18,11 +18,13 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   none and the account names no other customer; one account, one customer, in stripe-webhook, create-checkout and create-customer-portal.
   noticesInAnyOrder: three cases more, 2 red on the base; create-checkout/purchaseDoor.test.ts, new, and two cases in the portal's own
   file: 3 red on the base. Eight plants red, taken out.
-- unit 4 (C) HELD: an account opens thirty payment pages an hour (create-checkout, by ingest_check_rate, fail-closed). Two cases in
+- 13931ae56d, unit 4 (C) HELD: an account opens thirty payment pages an hour (create-checkout, by ingest_check_rate, fail-closed). Two cases in
   purchaseDoor.test.ts, red on the base; three plants red, taken out.
-- unit 5 (A) HELD: a one-time payment is asked how it stands once it has given what it buys, and one already returned or disputed gives its
+- a98fc41d1f, unit 5 (A) HELD: a one-time payment is asked how it stands once it has given what it buys, and one already returned or disputed gives its
   credits back at once; its row says so. The PDF's half stands by 235 (the ground) and is not built again. noticesInAnyOrder: seven cases
   more, red on the base; six plants red, taken out.
+- unit 6 (C) HELD: one payment's token carries one settlement, the first one sent with it (create-checkout). One case in
+  purchaseDoor.test.ts, red on the base and on the ground; one plant red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).

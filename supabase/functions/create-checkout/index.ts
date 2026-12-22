@@ -448,7 +448,8 @@ export async function handleCreateCheckout(
           .from('dossier_purchases')
           .upsert(
             { checkout_token: checkoutToken, settlement, byte_size: byteSize },
-            { onConflict: 'checkout_token' },
+            // One payment's token carries one settlement: the first one sent with it stands.
+            { onConflict: 'checkout_token', ignoreDuplicates: true },
           );
         if (upsertErr) {
           console.warn('[create-checkout] dossier persist failed; client stash fallback:', upsertErr.message);

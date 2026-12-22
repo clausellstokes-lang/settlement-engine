@@ -130,3 +130,13 @@ scopedEnv.test('a count that could not be read opens no page (429)', async () =>
   assertEquals((await d.press({ product: 'credits_25' })).status, 429);
   assertEquals([d.made, d.pages], [[], []]);
 });
+
+scopedEnv.test('one payment\'s token carries one settlement: the first one sent with it stands', async () => {
+  const d = makeDoor();
+  const buy = (name: string) => d.press({ product: 'single_dossier', checkoutToken: 't'.repeat(40), settlement: { name } }, false);
+  for (const name of ['Ashford', 'Bramble', 'Coldwater']) assertEquals((await buy(name)).status, 200);
+  assertEquals(d.tables.dossier_purchases.map((r) => r.settlement), [{ name: 'Ashford' }]);
+  // Another purchase has a token of its own, and carries its own.
+  await d.press({ product: 'single_dossier', checkoutToken: 'u'.repeat(40), settlement: { name: 'Bramble' } }, false);
+  assertEquals(d.tables.dossier_purchases.length, 2);
+});
