@@ -118,6 +118,9 @@ beforeEach(async () => {
 // LINEAGE NOTE (master merge W6): the two setProductPref persistence tests were
 // removed — master's productPrefs store bag is a fenced system; this lineage
 // has no productPrefs (the section's other behaviors are pinned below).
+/** The question about a bought PDF is answered, so that "Delete all" is open (NEW WORDS 13, row 997). */
+const answered = () => waitFor(() => expect(/** @type {HTMLButtonElement} */ (screen.getByText('Delete all').closest('button')).disabled).toBe(false));
+
 describe('AccountDataPrivacySection — export', () => {
   it('downloads the user data on Download JSON', async () => {
     render(<AccountDataPrivacySection auth={AUTH} settlementCount={2} campaignCount={1} />);
@@ -352,6 +355,7 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
 
     fireEvent.click(screen.getByText('Delete all settlements (2)'));
     expect(onDeleteAllSettlements).not.toHaveBeenCalled(); // confirm step first
+    await answered();
     fireEvent.click(screen.getByText('Delete all'));
     await waitFor(() => expect(onDeleteAllSettlements).toHaveBeenCalledTimes(1));
   });
@@ -371,6 +375,7 @@ describe('AccountDataPrivacySection — bulk content deletion', () => {
     );
 
     fireEvent.click(screen.getByText('Delete all settlements (2)'));
+    await answered();
     fireEvent.click(screen.getByText('Delete all'));
 
     // The rejection is surfaced as an alert instead of silently finishing…
@@ -434,6 +439,22 @@ describe('AccountDataPrivacySection — a failure in one line, and what goes wit
     await waitFor(() => expect(screen.getByText(/^Delete all/, { selector: 'div' }).textContent).toBe(
       'Delete all 2 settlements? 2 of them are in the Gallery: their pages, likes and comments are deleted too. Your right to download a PDF you bought goes with them.'));
     holdsAnyDossierEntitlement.mockResolvedValue(false);
+  });
+
+  it('"Delete all" waits until the question about a bought PDF is answered; one that did not load says what goes if there is one', async () => {
+    let answer = (/** @type {boolean|null} */ _v) => {};
+    holdsAnyDossierEntitlement.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    const onDeleteAllSettlements = vi.fn();
+    storeState.savedSettlements = [];
+    show({ onDeleteAllSettlements });
+    fireEvent.click(screen.getByText('Delete all settlements (2)'));
+    fireEvent.click(screen.getByText('Delete all'));
+    expect(onDeleteAllSettlements).not.toHaveBeenCalled(); // anchored: the press is found, and is closed
+    answer(null);
+    await waitFor(() => expect(screen.getByText(/^Delete all/, { selector: 'div' }).textContent).toBe(
+      'Delete all 2 settlements? If you bought a PDF, your right to download it goes with them.'));
+    fireEvent.click(screen.getByText('Delete all'));
+    await waitFor(() => expect(onDeleteAllSettlements).toHaveBeenCalledTimes(1));
   });
 
   it('the question about all campaigns names their maps and events, only where there are any', () => {

@@ -114,7 +114,8 @@ export default function AccountDataPrivacySection({
   const campaigns = useStore(s => s.campaigns);
   const listed = (savedSettlements || []).filter(save => save?.is_public === true).length;
   const mapsOrEvents = (campaigns || []).some(c => c?.mapState || c?.worldState?.pulseHistory?.length || c?.worldState?.pendingEvents?.length);
-  const [boughtPdf, setBoughtPdf] = useState(false);
+  // undefined while it is asked, null when it did not load: "Delete all" waits for the answer.
+  const [boughtPdf, setBoughtPdf] = useState(/** @type {boolean|null|undefined} */ (undefined));
   useEffect(() => {
     if (confirmWipe !== 'settlements') return undefined;
     let alive = true;
@@ -585,17 +586,18 @@ export default function AccountDataPrivacySection({
                   ? ' 1 of them is in the Gallery: its page, likes and comments are deleted too.'
                   : ` ${listed} of them are in the Gallery: their pages, likes and comments are deleted too.`)}
                 {confirmWipe === 'settlements' && boughtPdf && ' Your right to download a PDF you bought goes with them.'}
+                {confirmWipe === 'settlements' && boughtPdf === null && ' If you bought a PDF, your right to download it goes with them.'}
                 {confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}
                 {confirmWipe === 'campaigns' && mapsOrEvents && ' Their maps and events are deleted with them.'}
               </div>
               <div style={{ display: 'flex', gap: SP.sm }}>
-                <Button variant="danger" size="md" busy={wipeBusy} onClick={runWipe}>Delete all</Button>
+                <Button variant="danger" size="md" busy={wipeBusy} disabled={confirmWipe === 'settlements' && boughtPdf === undefined} onClick={runWipe}>Delete all</Button>
                 <Button variant="ghost" size="md" disabled={wipeBusy} onClick={() => { setConfirmWipe(null); setWipeError(null); }}>Cancel</Button>
               </div>
             </div>
           ) : (
             <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', ...GHOST_LINE.md }}>
-              <Button variant="ghost" size="md" disabled={settlementCount === 0} onClick={() => setConfirmWipe('settlements')}>
+              <Button variant="ghost" size="md" disabled={settlementCount === 0} onClick={() => { setBoughtPdf(undefined); setConfirmWipe('settlements'); }}>
                 Delete all settlements ({settlementCount})
               </Button>
               <Button variant="ghost" size="md" disabled={campaignCount === 0} onClick={() => setConfirmWipe('campaigns')}>
