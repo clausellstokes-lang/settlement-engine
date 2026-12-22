@@ -4,14 +4,14 @@
  * through every LEGAL transition once and refuses every ILLEGAL one, plus the
  * challenge lockout, the recovery-lockout read, and the party-facing projection.
  *
- * pgcrypto is shimmed (pglite lacks it) with the same deterministic
- * crypt(x,stored)=stored contract the securityAnswers probe uses, so the challenge
+ * crypt() and gen_salt() are the real extension's (pgcryptoHosted.js), found by 241's line, so the challenge
  * hash/verify logic is exercised for real.
  */
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
+import { PGCRYPTO_SQL, WITH_PGCRYPTO, pathLinesOf } from './pgcryptoHosted.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -37,7 +37,8 @@ async function asUser(uid) {
 }
 
 beforeAll(async () => {
-  db = new PGlite();
+  db = new PGlite(WITH_PGCRYPTO);
+  await db.exec(PGCRYPTO_SQL);
   await db.exec(`
     create schema if not exists auth;
     do $do$ begin
@@ -59,19 +60,7 @@ beforeAll(async () => {
   `);
   await db.exec(readFileSync(MIG_137, 'utf-8'));
   await db.exec(readFileSync(MIG_160, 'utf-8'));
-  // pgcrypto shim (pglite lacks it) — preserves crypt(x, stored)=stored.
-  await db.exec(`
-    create or replace function public.gen_salt(p_type text) returns text
-      language sql volatile as $fn$ select 'shim$' || md5(random()::text || clock_timestamp()::text) $fn$;
-    create or replace function public.crypt(p_answer text, p_salt_or_stored text) returns text
-      language sql immutable as $fn$
-        select case
-          when p_salt_or_stored like 'shim$%' and length(p_salt_or_stored) > 5
-            then 'crypt$' || substr(p_salt_or_stored, 6, 32) || '$' || md5(substr(p_salt_or_stored, 6, 32) || p_answer)
-          when p_salt_or_stored like 'crypt$%'
-            then 'crypt$' || split_part(p_salt_or_stored, '$', 2) || '$' || md5(split_part(p_salt_or_stored, '$', 2) || p_answer)
-          else 'crypt$0$' || md5(p_answer) end $fn$;
-  `);
+  await db.exec(pathLinesOf('issue_transfer_challenge', 'verify_transfer_challenge'));
 }, PGLITE_BOOT_TIMEOUT_MS);
 
 beforeEach(async () => {

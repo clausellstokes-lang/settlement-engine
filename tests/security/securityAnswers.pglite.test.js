@@ -18,17 +18,14 @@
  *   (6) SENTINEL: a direct `select answer_hash` as the client role is denied — so
  *       (1) is load-bearing, not vacuously green.
  *
- * pgcrypto note: pglite does not ship pgcrypto, so crypt()/gen_salt() are stubbed
- * with a DETERMINISTIC salted-digest shim BEFORE the real RPC bodies load. The shim
- * preserves the crypt(answer, stored)=stored verification CONTRACT the RPCs rely on
- * (that is what we test here); bcrypt's cryptographic strength is a property of the
- * pgcrypto extension on the real DB, out of scope for a logic test. The RPC SQL
- * itself is loaded verbatim, so a logic regression in 066 fails here.
+ * pgcrypto note: crypt() and gen_salt() are the real extension's (pgcryptoHosted.js), found by 241's line. The RPC SQL itself is
+ * loaded verbatim, so a logic regression in 066 fails here.
  */
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { PGCRYPTO_SQL, WITH_PGCRYPTO, pathLinesOf } from './pgcryptoHosted.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -60,7 +57,8 @@ const tryExec = async (sql) => { try { await db.exec(sql); return 'ok'; } catch 
 
 describe.runIf(exists)('security-answer backend — execution against 066 (pglite)', () => {
   beforeAll(async () => {
-    db = new PGlite();
+    db = new PGlite(WITH_PGCRYPTO);
+    await db.exec(PGCRYPTO_SQL);
     await db.exec(`
       create schema if not exists auth;
       create or replace function auth.uid() returns uuid language sql stable as $fn$
@@ -68,28 +66,6 @@ describe.runIf(exists)('security-answer backend — execution against 066 (pglit
       $fn$;
       -- Minimal auth.users so the recovery RPCs can resolve email -> id.
       create table auth.users (id uuid primary key, email text);
-
-      -- pgcrypto shim: pglite lacks the extension. A deterministic salted digest
-      -- that preserves the crypt(answer, stored)=stored verification contract.
-      create or replace function public.gen_salt(p_type text) returns text
-        language sql volatile as $fn$
-          select 'shim$' || md5(random()::text || clock_timestamp()::text)
-        $fn$;
-      -- crypt(answer, salt-or-stored): the stored form is 'shim$' || md5(salt||answer),
-      -- carrying the salt as a prefix so a later crypt(answer, stored) recomputes the
-      -- same value iff the answer matches — exactly bcrypt's compare contract.
-      create or replace function public.crypt(p_answer text, p_salt_or_stored text) returns text
-        language sql immutable as $fn$
-          select case
-            when p_salt_or_stored like 'shim$%' and length(p_salt_or_stored) > 5
-              then 'crypt$' || substr(p_salt_or_stored, 6, 32) || '$' ||
-                   md5(substr(p_salt_or_stored, 6, 32) || p_answer)
-            when p_salt_or_stored like 'crypt$%'
-              then 'crypt$' || split_part(p_salt_or_stored, '$', 2) || '$' ||
-                   md5(split_part(p_salt_or_stored, '$', 2) || p_answer)
-            else 'crypt$0$' || md5(p_answer)
-          end
-        $fn$;
     `);
 
     // Real, verbatim RPC bodies from 066.
@@ -111,6 +87,7 @@ describe.runIf(exists)('security-answer backend — execution against 066 (pglit
     await db.exec(extractFn('get_my_security_question_ids'));
     await db.exec(extractFn('pick_recovery_question'));
     await db.exec(extractFn('verify_recovery_answer'));
+    await db.exec(pathLinesOf('set_my_security_answers', 'verify_recovery_answer'));
 
     // Non-superuser client role under FORCE RLS = the faithful direct-PostgREST path.
     await db.exec(`
