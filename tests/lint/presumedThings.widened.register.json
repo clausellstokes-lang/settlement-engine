@@ -830,9 +830,9 @@
   "src/components/map/WarFaithMapOverlay.jsx": [
    [
     "siege",
-    "word",
-    "Under siege: coalition of ",
-    "bf773567d6988fb5"
+    "after-base: words-2026-12",
+    "Under siege by ",
+    "c63298bd07742c8c"
    ]
   ],
   "src/components/map/WarResolveSection.jsx": [
@@ -847,6 +847,14 @@
     "word",
     "Resolve is the will to keep resisting; hope is the odds a besieged town faces; supply reads the granary and any circle o",
     "7e95cd52b248ca10"
+   ]
+  ],
+  "src/components/map/WorldMapStage.jsx": [
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    ". Choose one in the list beside the map, or open its dossier in the Library.",
+    "c2467c2cfedcee3b"
    ]
   ],
   "src/components/map/heraldRegister.js": [
