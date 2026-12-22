@@ -14,10 +14,13 @@
  * the DM.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { birth as birthToday, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { FACTION_DESCRIPTORS } from '../../src/data/powerData.js';
 import { applyStressEventFactions } from '../../src/generators/power/stressFactions.js';
 import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {number} i */
+const birth = (i) => birthToday(i, { _seatLawVersion: 2 });
 
 const PLACEHOLDER = /\b(?:Bloc|Faction) [A-Z]\b|Unknown Faction|^Unnamed power(?: \d+)?$/;
 const names = (s) => (s.powerStructure?.factions || []).map((f) => f.faction);

@@ -15,7 +15,7 @@
 import { describe, expect, it } from 'vitest';
 import { goldenCorpus } from '../../helpers/goldenMasterCorpus.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
-import { birth, ensureLaws } from '../../../scripts/audit/soak-review/corpus.mjs';
+import { birth as birthToday, ensureLaws } from '../../../scripts/audit/soak-review/corpus.mjs';
 import { backingArchetypeOf, dealDoubledNiches, houseBacksOf, RULER_KINDS } from '../../../src/domain/dossier/powerSupport.js';
 import { backingRowFor } from '../../../src/data/institutionBacking.js';
 import { faceOfInstitution, familyOfInstitution } from '../../../src/data/institutionalCatalog.js';
@@ -30,6 +30,9 @@ import { isSeatVacant } from '../../../src/domain/people/seatKeeper.js';
 import { coupContenders } from '../../../src/domain/rulingPowerCoup.js';
 import { stressPowerRowOf } from '../../../src/domain/people/stressPowerFaces.js';
 import { leaderHouseOf, officeLiteralOf } from '../../helpers/dualHatOracle.js'; // COHERENCE-POWERS-3 (F9): the expectation's own oracle, literals
+
+/** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {number} i */
+const birth = (i) => birthToday(i, { _seatLawVersion: 2 });
 
 /** Two military claimants (the density law's doubled niche), one seat, four military houses. */
 const FIXTURE = Object.freeze({
