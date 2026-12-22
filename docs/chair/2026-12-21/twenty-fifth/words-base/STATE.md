@@ -100,6 +100,25 @@ Cases that lay a changed record as the database's owner where the site lays it s
 
 - the witness moves and the measured values above, each in its own commit.
 
+## THE WHOLE SUITE (point E)
+
+- run once in chunks of 200 files, three workers, after a worker restart lost the first run; 4,919 files run. The list
+  is `REDS.json` beside this file (file, case, first line of the failure), with no lane or base column: the chair's word.
+- counts, cases / files, sorted BY RULE from the failure text and not read case by case:
+
+| kind | cases | files |
+|---|---|---|
+| a measured figure | 481 | 255 |
+| a word changed | 192 | 123 |
+| a real fault (mostly a guard naming a broken rule) | 84 | 52 |
+| a stored town | 37 | 27 |
+| not a red yet: timed out under load | 17 | 11 |
+| not a red: needs git history this checkout lacks, or a stray file under docs | 4 | 4 |
+
+- 45 files did not finish within four minutes (or lost their worker) and are named in `REDS.json`, unsorted.
+- `tests/property/editCorpusRatchet.test.js` runs alone, last.
+- no cure without the chair's word.
+
 ## NOT FOUND
 
 - an exchanged debt printed by the old coin line in any r2r village of 800: the witness stays on village-35 with the
@@ -108,6 +127,6 @@ Cases that lay a changed record as the database's owner where the site lays it s
 ## RESUME PLAN
 
 1. Branch `lane/words-base-2026-12-21`; `npm ci`; read this file and the seat page on the record lane.
-2. Done: order points A, B, C, D. Next: point E, the whole suite once, detached, three workers at most, to a log.
-3. Then its table (MERGE, KNOWN, STORED) here; cure the MERGE rows; push; one line to the chair.
-4. Then point F: keep the base; merge a lane's sha when the chair names it (B, C for its files, push, one line).
+2. Done: order points A to E. `REDS.json` holds the suite's reds; the long ratchet's result is the last line due.
+3. Curing comes by kinds, on the chair's word only, with agents of the seat's own. Never record a stored town.
+4. Point F: keep the base; merge a lane's sha when the chair names it (B, C for its files, push, one line).
