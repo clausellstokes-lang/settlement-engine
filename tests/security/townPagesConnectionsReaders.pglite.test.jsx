@@ -36,7 +36,7 @@ const VEILED = 'Cora Weir';
 /** The rows a page draws: each house's row words (InstitutionsTab drawn from the record the page holds) and the row helper's people. */
 function rowsOf(settlement) {
   const html = renderToStaticMarkup(<InstitutionsTab settlement={settlement} publicDossier />);
-  const rows = [...html.matchAll(/data-testid="institution-face"[^>]*>(.*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  const rows = [...html.matchAll(/data-testid="institution-face"[^>]*>(.*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').replaceAll('&#x27;', "'")); // the markup writes a name's apostrophe as a sign of its own
   const people = institutionsWithServices(settlement, { audience: 'player' }).flatMap((e) => [e.face, ...(e.connections || [])].filter(Boolean).map((c) => String(c.name)));
   return { rows, people };
 }

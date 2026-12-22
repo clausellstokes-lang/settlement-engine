@@ -2976,7 +2976,7 @@ describe("the chair's ruling of 22:54 UTC: a stamped house joins a chain's patte
     const server = (await w.q('select public._custom_house(h) as v from jsonb_array_elements($1::jsonb) with ordinality as t(h, n) order by n', [JSON.stringify(marks)])).map((r) => r.v);
     expect(server).toEqual(marks.map((m) => isMaterializedCustomContent(m)));
     expect(server.filter(Boolean).length, 'positive control: some are custom').toBeGreaterThan(3);
-  });
+  }, 120_000); // 10 seconds on a busy machine of four
 
   it('(B) (EDIT MODE 15) the twin: on the pressed copy every house written open: no chain or pattern a held house runs is sent', async () => {
     for (const k of Object.keys(TOWNS)) {

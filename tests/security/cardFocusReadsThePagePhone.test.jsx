@@ -151,7 +151,7 @@ describe("on a phone, a person's card on a reader's page is opened by the reader
       const link = await onSomeTab(() => container.querySelector('[id^="sf-panel-"] [role="link"][data-entity-type="npc"]'));
       expect(link, 'anti-vacuity: the page holds a link to a person').toBeTruthy();
       const name = String(/** @type {Element} */ (link).getAttribute('aria-label')).replace(/^Go to /, '');
-      const anchor = index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor;
+      const anchor = index.npcs.find((/** @type {any} */ n) => [n.label, n.currentName].some((l) => l && (l === name || name.endsWith(` ${l}`))))?.anchor; // the person whose label is the printed name, or ends it after the title
       expect(container.querySelector(`[id="${anchor}"] > details[open]`), 'not open before the click').toBeNull();
       fireEvent.click(/** @type {Element} */ (link));
       await settle();
