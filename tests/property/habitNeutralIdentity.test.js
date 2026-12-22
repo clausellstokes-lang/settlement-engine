@@ -151,7 +151,7 @@ describe('HB-2 — the cold-start fence, the four-fence dormancy set, and the li
     // (c) THE IMPORT RECEIPT: world simulation state is not imported, so an imported campaign
     // arrives with no habit ledger at all — its courts have shown no hand yet.
     const admission = readFileSync(join(ROOT, 'src/lib/importReconciliationAdmission.js'), 'utf8');
-    expect(admission).toContain("['worldState', 'world_state_not_imported', 'World simulation state']");
+    expect(admission).toContain("['worldState', 'world_state_not_imported', 'world']");
     // ⛔ AND THE OBLIGATION THIS RECORDS FOR HB-8: the doctrine sheet must render that absence
     // as "this court has not yet shown its hand", NEVER as a sheet of neutrals. HB-2 does not
     // build the sheet; it asserts the ledger hands back ABSENCE rather than a zero-filled shape.
