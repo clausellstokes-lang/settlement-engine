@@ -211,7 +211,7 @@ async function inThreadGeneration(request, onStep) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {() => any} get
  * @param {string} [seedOverride]
- * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string, form?: boolean }} [options] `promote`
+ * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string, form?: boolean, formName?: import('../lib/formName.js').FormName }} [options] `promote`
  *   names a SAVED ROW this forge lands on instead of a fresh draft — the phantom
  *   promotion of design §2.8, resolved and gated below. `intent` names WHO is asking
  *   (lib/generationIntent.js); only the anonymous daily cap reads it, and only to
@@ -222,7 +222,8 @@ async function inThreadGeneration(request, onStep) {
  *   which is the behaviour every caller had before the field existed. `forkPriorities`
  *   is read only under the sample fork's intent: `FORK_PRIORITIES_ROLLED` says the fork's
  *   frozen birth rolled its priorities, so they are rolled again (lib/generationIntent.js). `form` says the press came from
- *   the form that shows the archetypes (`prioritiesRolled` below).
+ *   the form that shows the archetypes (`prioritiesRolled` below), and
+ *   `formName` is the name that form drew, taken where the config holds none the maker typed.
  * @returns {Promise<any>} the activated settlement, or null when a gate refused
  */
 export async function generateSettlementAction(set, get, seedOverride, options) {
@@ -490,10 +491,15 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   const phantomHasSeed = (typeof phantomSeed === 'string' && phantomSeed !== '') || typeof phantomSeed === 'number';
   // One mint for both roads (the entropy census pins the call sites): a promotion offers its own
   // seed or nothing, an ordinary forge offers the caller's argument or nothing.
-  const offered = phantom ? (phantomHasSeed ? String(phantomSeed) : '') : seedOverride;
+  // THE NAME ON THE PAGE (the owner, 2026-12-22): a name the form drew is the town's, letter for letter. Its seed is minted
+  // for it (lib/formName.js :: seedFor), so a tradition left to chance rolls the one the name was drawn from.
+  const drawnName = canCustomize && !phantom && !String(config.customName || '').trim() ? options?.formName : undefined;
+  const offered = phantom ? (phantomHasSeed ? String(phantomSeed) : '')
+    : seedOverride || drawnName?.seedFor({ ...config, ...(settType === 'random' && allowedTiers ? { settType: ANON_FORGE_SIZE } : {}),
+      _randomizePriorities: prioritiesRolled(state, options) });
   const seed = offered || generateSeed();
 
-  const birthInputs = { ...config };
+  const birthInputs = { ...config, ...(drawnName ? { customName: drawnName.text } : {}) };
   delete birthInputs.seed;
   // ⛔ A STORED PATRON IS NOT GIVEN TO A NEW TOWN WHILE THE CUSTOM CONTENT PAGE IS CLOSED
   // (lib/customContentDraw.js). Every deity embed is custom content, and the stored config

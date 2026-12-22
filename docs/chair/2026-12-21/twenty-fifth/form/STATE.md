@@ -12,7 +12,8 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21).
 
 ## THE ROADS OF (a)
 The store's `randomSliderMode`: null = nothing pressed; true = Random by hand; false = an archetype, Custom or a slider by
-hand. It was never kept between visits by today's build; an older envelope that still carries it is not read.
+hand. It is kept between visits by no build (thirty
+versions of the store read), so a browser of the old default reads Balanced at its next visit with nothing to convert.
 
 | Road | What it shows | What it forges with, nothing pressed | Random by hand | an archetype by hand |
 |---|---|---|---|---|

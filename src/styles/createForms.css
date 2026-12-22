@@ -56,6 +56,10 @@
   -webkit-appearance: none; appearance: none;
 }
 .sg .sg-field input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
+/* the name's line with the die at its right end (townPages/DieMark.jsx), the die's outline meeting the line's end (dieMark.css) */
+.sg .cr-name { position: relative; }
+.sg .cr-name input[type="text"] { padding-right: 2.75rem; }
+.sg .cr-name > .ek-mark--die { position: absolute; right: calc(-0.75rem - 1.25rem * 2.5 / 24); top: 0; }
 .sg .cr-fixed { margin: 0 0 var(--space-4); font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; color: var(--oc-ink-strong); }
 
 /* ADVANCED AT A DESK (SITE-PAGE CREATE G, 2026-12-09), from the sample's extra.css E.

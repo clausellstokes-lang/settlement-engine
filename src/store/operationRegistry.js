@@ -543,7 +543,7 @@ export const EXEMPT_OPERATIONS = Object.freeze({
   setInstPanelOpen: { slice: 'configSlice', reason: 'institution-panel open flag; UI' },
   setSvcPanelOpen: { slice: 'configSlice', reason: 'service-panel open flag; UI' },
   setShowAdvanced: { slice: 'configSlice', reason: 'advanced-panel visibility; UI' },
-  setRandomSliderMode: { slice: 'configSlice', reason: 'slider-mode UI flag' },
+  setRandomSliderMode: { slice: 'configSlice', reason: 'slider-mode flag' },
   setCustomSlidersExplicit: { slice: 'configSlice', reason: 'custom-chip intent; session-only UI' },
   setLoadedFromSave: { slice: 'configSlice', reason: 'loaded-from-save indicator; transient' },
   clearLoadedFromSave: { slice: 'configSlice', reason: 'clears loaded-from-save indicator; transient' },
