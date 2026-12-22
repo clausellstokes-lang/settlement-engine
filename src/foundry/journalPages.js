@@ -26,7 +26,7 @@ import { stripViabilityToken } from '../domain/display/viabilityFilter.js';
 import { escapeMarkdown } from '../../foundry-module/scripts/markdownEscape.js';
 import { PDF_VARIANTS, shouldInclude, faithChapterVisible } from '../pdf/variants.js';
 import {
-  cap, humanize, hookText, label, stripZwnj,
+  cap, humanize, hookText, label, noteText, stripZwnj,
   prominentPair, prominentType, prominentProse,
 } from '../pdf/lib/format.js';
 import { gateFaithEvents } from '../domain/display/faithEventFilter.js';
@@ -269,6 +269,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
       `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
     p.conflicts.length ? md('', '## Active conflicts', worstFirst(p.conflicts).map(c =>
       `- **${esc((c.parties || []).join(' against '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(fullStop(c.issue))}` : ''}${c.stakes ? ` At stake: ${esc(fullStop(c.stakes))}` : ''}`)) : null,
+    whoRunsLines(vm.dm, settlement),
   );
 }
 
@@ -417,17 +418,23 @@ function defensePage(vm, settlement = vm.raw) {
   // iterates the same keys); entries carry name/desc/source.
   const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane']
     .flatMap(k => d.armedForces?.[k] || []);
+  const endurance = foodEnduranceLine(settlement);
   return md(
     lede(defenseHeadline(d, vm.identity, settlement)),
     '',
     kv('Defensive posture', d.readiness?.label),
     kv('Safety', d.safetyLabel),
     d.militaryStress ? kv('Active crisis', statusCase(d.militaryStress.label || humanize(d.militaryStress.type))) : null,
+    d.guardAssessment ? md('', '## Guard assessment', esc(d.guardAssessment)) : null,
+    (d.threatReadiness || []).length ? md('', '## Threat assessment', orderByName(d.threatReadiness, row => threatPrinted(row.label)).map(row =>
+      `- **${esc(threatPrinted(row.label))}** (${esc(statusCase(row.status))}): ${esc(row.assess)}`)) : null,
+    endurance ? md('', `**${esc(endurance.label)}:** ${esc(endurance.sentence)}`) : null,
     forces.length ? md('', '## Armed forces & fortifications', orderByName(forces, f => institutionHouseLabelShownIn(typeof f === 'string' ? f : f.name || '', settlement)).map(f =>
       // ⛔ NO PROVENANCE TAG (R2-CODE-B-13, the reader's M10): the force's `source` ('required', 'generated',
       // 'coherence_repair', …) is the generator's machinery, which the page never shows (the Defense tab's card
       // dropped its badge by R3-TABS ruling b1); the line prints the house and what it is. @enforced-by tests/pdf/journalForceNoProvenance.test.js
       bullet(typeof f === 'string' ? institutionHouseLabelShownIn(f, settlement) : `${institutionHouseLabelShownIn(f.name || '', settlement)}${f.desc ? `: ${f.desc}` : ''}`)) ) : null,
+    crimeLines(d, settlement),
     (d.criminalOps || []).length ? md('', '## Criminal institutions', d.criminalOps.map(o =>
       `- **${esc(institutionStoredNameShownIn(o.name, settlement))}**${o.note ? `: ${esc(o.note)}` : ''}`)) : null, // the house's stored name, through the door (NAMES BUILD 5)
     (d.vulnerabilities || []).length ? md('', '## Vulnerabilities',
@@ -457,13 +464,16 @@ function historyPage(vm) {
 function viabilityPage(vm, houses = [], settlement = vm.raw) {
   const v = vm.viability;
   const housed = (/** @type {unknown} */ text) => houseLabelsInTextShownIn(text, houses, settlement);
+  const warnings = (v.warnings || []).filter(Boolean).map(w => housed(noteText(w))).filter(Boolean);
   return md(
     lede(viabilityHeadline(v)),
     '',
     // The summary without its opening verdict token: the line above opens with it (row 1595).
     v.summary ? md('', esc(stripViabilityToken(v.summary))) : null,
     (v.issues || []).length ? md('', '## Issues', orderByName(v.issues, i => i.title || 'Issue').map(i =>
-      `- **${esc(i.title || 'Issue')}**${i.severity ? ` (${esc(i.severity)})` : ''}${i.description ? `: ${esc(housed(i.description))}` : ''}`)) : null,
+      `- **${esc(i.title || 'Issue')}**${i.severity ? ` (${esc(i.severity)})` : ''}${i.description ? `: ${esc(housed(i.description))}` : ''}${fixLines(i.suggestedFixes)}`)) : null,
+    warnings.length ? md('', '## Warnings', orderByName(warnings, w => w).map(bullet)) : null,
+    (v.stressConsequences || []).length ? md('', '## Crisis effects', v.stressConsequences.map(c => effectLine(c, housed))) : null,
   );
 }
 
@@ -593,6 +603,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('resourcesProduction')) push('Resources', resourcesPage(vm, settlement));
   if (inc('defenseSecurity'))     push('Defence', defensePage(vm, settlement));
   if (inc('historyFounding'))     push('History', historyPage(vm));
+  if (inc('rumors'))              push(`Rumours in ${settlement?.name || vm.identity.name}`, rumoursPage(settlement));
   if (inc('viabilityAssessment')) push('Outlook', viabilityPage(vm, settlement?.institutions, settlement));
   if (inc('relationships'))       push('Relationships', relationshipsPage(vm, settlement));
   if (inc('timeline'))            push('Timeline', timelinePage(vm, { faithUnlocked }));
@@ -654,6 +665,11 @@ import { statusCase, tokenCase } from '../domain/display/labelCase.js';
 import { powerNameWithArticle, withPowerSentenceNames } from '../domain/display/powerSentenceName.js';
 import { exploitationGroupsShown } from '../domain/display/validationOnPage.js';
 import { fullCardWordUnderSiege } from '../domain/display/economicsCrisisMarks.js';
+import { deriveSafetyLine, foodEnduranceLine } from '../domain/display/defenseDisplay.js';
+import { safetyLineSaidOnce } from '../domain/display/guardLineUnderTheLaw.js';
+import { threatPrinted } from '../domain/display/threatAssessment.js';
+import { boostWords, rulingHeadOf } from '../data/people/dmPowerLines.js';
+import { townRumorWordsOf } from '../domain/rumors/rumorWords.js';
 
 // ── the rows' small readers (PRINT 3) ────────────────────────────────────────
 
@@ -738,4 +754,75 @@ const tiePair = (rel) => (rel?.npc1Name && rel?.npc2Name ? `${rel.npc1Name} and 
 function tieLine(rel, settlement) {
   const words = [...new Set([rel?.description, rel?.tension].filter(w => typeof w === 'string' && w.trim()).map(w => String(churchLineShown(w.trim(), settlement))))];
   return `- **${esc(tiePair(rel))}**${tieKind(rel) ? ` · ${esc(fullStop(tieKind(rel)))}` : ''}${words.length ? ` ${words.map(w => esc(fullStop(w))).join(' ')}` : ''}`;
+}
+
+/** An issue's suggested fixes, nested under it. @param {any[] | undefined} fixes */
+function fixLines(fixes) {
+  const words = (fixes || []).map(f => label(f) || (typeof f === 'string' ? f : '')).filter(Boolean);
+  return words.length ? `\n  - Suggested fixes:\n${words.map(w => `    - ${esc(w)}`).join('\n')}` : '';
+}
+
+/** One thing a crisis does. @param {any} effect @param {(text: unknown) => string} housed */
+function effectLine(effect, housed) {
+  if (typeof effect === 'string') return bullet(housed(effect));
+  const said = effect?.description;
+  const words = housed(typeof said === 'object' ? said?.short || said?.text || '' : said || effect?.message || effect?.text || '');
+  return effect?.title ? `- **${esc(effect.title)}**${words ? `: ${esc(words)}` : ''}` : bullet(words || label(effect));
+}
+
+/** Crime & public order, as the page and the book print it. @param {any} d @param {any} settlement */
+function crimeLines(d, settlement) {
+  const order = safetyLineSaidOnce(deriveSafetyLine(settlement, { audience: 'owner' }), settlement, { audience: 'owner' });
+  const lines = [
+    order ? md(esc(order), '') : null,
+    d.criminalStructure ? `- **Criminal structure:** ${esc(fullStop(statusCase(d.criminalStructure.label)))} ${esc(d.criminalStructure.note)}` : null,
+    ...orderByName((d.crimeTypes || []).map((/** @type {any} */ c) => upFirst(label(c))).filter(Boolean), (/** @type {string} */ w) => w).map(bullet),
+    d.criminalFaction ? kv('Underworld', [d.criminalFaction.faction || d.criminalFaction.name, d.criminalFaction.powerLabel].filter(Boolean).join(' · ')) : null,
+  ].filter(Boolean);
+  return lines.length ? md('', '## Crime & public order', lines) : null;
+}
+
+const PLACE = Object.freeze({ 1: 'Head', 2: 'Second', 3: 'Third', steward: 'Steward' });
+const RANK_WORD = Object.freeze({ 1: 'first', 2: 'second', 3: 'third' });
+
+/**
+ * WHO REALLY RUNS THIS TOWN, for the DM only: the blocks of the book's chapter (`pdf/sections/WhoRunsThisTown.jsx`) from the
+ * same rows. Built only where the caller asked for the DM's layer (`vm.dm`). @param {any} dm @param {any} settlement
+ */
+function whoRunsLines(dm, settlement) {
+  if (!dm) return null;
+  const named = (/** @type {any} */ face) => {
+    const held = String(face?.name || '').toLowerCase(); const title = String(face?.title || '');
+    return `${face?.name || ''}${title && !held.includes(title.toLowerCase()) ? `, ${title}` : ''}`;
+  };
+  const housed = (/** @type {any} */ face) => `${named(face)}${face.house ? ` (${institutionHouseLabelShownIn(face.house, settlement)})` : ''}`;
+  return md(
+    '', '## For the DM only', '', `### Who really runs this ${esc(dm.tierNoun)}`,
+    '', `**${esc(rulingHeadOf(dm.rulingThree.length, dm.ruler))}**`, '',
+    dm.rulingThree.map((/** @type {any} */ f) => md(
+      `- ${esc([
+        `${f.place || /** @type {any} */ (PLACE)[f.rank]} · ${named(f)}`,
+        f.openPowers.length ? `also ${f.openPowers.map((/** @type {any} */ m) => (m.rank ? `${/** @type {any} */ (RANK_WORD)[m.rank]} in ${m.powerName}` : `in ${m.powerName}`)).join(', ')}` : '',
+        f.answersTo ? `answers to ${f.answersTo.guild}${f.answersTo.handler ? ` through ${f.answersTo.handler}` : ''}` : '',
+      ].filter(Boolean).join(' · '))}`,
+      f.lends.map((/** @type {any} */ l) => `  - ${esc(l.line)}`))),
+    dm.answers.length ? md('', '**Who answers to whom**', '', dm.answers.map((/** @type {any} */ g) => md(
+      `- ${esc(`${g.guild}${g.boss ? ` · led by ${named(g.boss)}` : ''}`)}`,
+      g.handlers.map((/** @type {any} */ h) => md(
+        `  - ${esc(`handled by ${housed(h)}`)}`,
+        h.agents.map((/** @type {any} */ a) => `    - ${esc(`${housed(a)} · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`)}`)))))) : null,
+    dm.fronts.length ? md('', '**The fronts**', '', dm.fronts.map((/** @type {any} */ f) =>
+      bullet(`${institutionHouseLabelShownIn(f.house, settlement)} · ${f.name} · fronts for ${f.guild}${f.handler ? ` · handled by ${f.handler}` : ''}`))) : null,
+    '', '**The hall**', '', bullet(`${dm.hall.label}. ${dm.hall.line}`),
+    dm.boosts.length ? md('', '**The boosts**', '', dm.boosts.map((/** @type {any} */ b) => md(
+      `- ${esc(`${b.powerName} · ${boostWords(b.base, b.boost)}`)}`, `  - ${esc(b.line)}`))) : null,
+  );
+}
+
+/** Every rumour of the town, and beside it what is so, as the maker's page and the book tell it (row 1588). @param {any} settlement */
+function rumoursPage(settlement) {
+  return townRumorWordsOf(settlement).map(r => md(
+    `- **${esc(r.telling)}** ${esc(r.heard)}`,
+    `  - **DM truth:** ${esc(fullStop(r.kind))} ${esc(r.so)} *(${esc(`${r.card.tab}: ${r.card.name}`)})*`,
+  )).join('\n') || null;
 }

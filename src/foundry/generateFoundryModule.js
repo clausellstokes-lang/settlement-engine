@@ -45,6 +45,7 @@ export async function generateFoundryModule(settlement, options = {}) {
   const vm = buildViewModel({
     settlement: normalized, aiSettlement, aiDailyLife, narrativeMode,
     systemState, eventLog, phase, campaign,
+    dmView: true, // the maker's own module: the page Power tells who really runs the town, as the book does (row 1589)
   });
 
   const { moduleId, files, pages } = buildFoundryModuleFiles({

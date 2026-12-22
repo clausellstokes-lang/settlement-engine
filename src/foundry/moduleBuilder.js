@@ -15,6 +15,9 @@
 import { buildJournalPages } from './journalPages.js';
 import { slugify as kernelSlugify } from '../kernel/slugify.js';
 
+/** Foundry's ownership level NONE (CONST.DOCUMENT_OWNERSHIP_LEVELS). */
+const NO_ONE = 0;
+
 /** Foundry module ids must be lowercase [a-z0-9-]. */
 function slugify(name) {
   return kernelSlugify(name, { sep: '-', max: 40, fallback: 'settlement', empty: 'settlement' });
@@ -125,8 +128,12 @@ export function buildFoundryModuleFiles({ settlement, vm, variant = 'canon_dossi
 
   const journal = {
     name: `${name}: Dossier`,
+    // THE DM'S OWN (rows 1588, 1589, HELD): the journal and each page are closed to every player's account until the DM
+    // opens that page by their own hand; a page left to inherit would open with the journal, its DM truth with it.
+    ownership: { default: NO_ONE },
     pages: pages.map((p, i) => ({
       name: p.name,
+      ownership: { default: NO_ONE },
       type: 'text',
       sort: (i + 1) * 100,
       title: { show: true, level: 1 },
