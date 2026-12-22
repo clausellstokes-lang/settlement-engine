@@ -21,10 +21,20 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 - TWO 6: War Council, Quarantine Council, Regency (a crown alone) in front of the standing government; the Occupiers' one government.
 - TWO 8: `src/domain/seat/houseThatFits.js`, `fitTheHouse`; the economy worked out once more on its own streams.
 - TWO 11, the rig: `scripts/audit/government-measure.mjs` (`--part N --of 4 --places 1440 --out F`, then `--read F...`).
-- Merged: GOVERNMENT 1 (e23158df10), GOVERNMENT 6 (8f913cd283), SIEGE 1 (6652f9def7).
-- Laws 1 and 2: 120 places each hash the same as on cb1d721e76, whole records.
+- The chair's point 2 (e1234eafc0): `alone` beside a listed power came from places forged without `birthConfig`, so without the density
+  law: the contest left out a power no house stands behind, which only that law takes off the list. It is now counted where that law
+  does not run; a rival that law trims leaves `alone`, not a rival's reason. `tests/generators/seatAloneOnTheList.test.js`.
+- 4a78ba87f4: the shape of `powerStructure.seat` in the schema; in `vite.config.js` GOVERNMENT 1's two doors beside `factionRename.js`,
+  and the grid with its reasons in the tables loaded after the first page.
+- Merged: GOVERNMENT 1 (0fa49d2e9b), GOVERNMENT 5 (0a3ae5ff76), GOVERNMENT 6 (17b88fd7d9), SIEGE 1 (90a261dd0e).
+- Laws 1 and 2, 60 places each against cb1d721e76, whole records: the same but for one label in three of them, below.
 
 ## For the other seats
+- WHOEVER FORGES TO CHECK: `{ ...birthConfig(config), _seatLawVersion: 3 }`. Without `birthConfig` no density law runs, and it is no
+  birth a user can have.
+- GOVERNMENT 5: `src/data/supplyChainData.js`, "Organised Crime" to "Organized Crime" (0a3ae5ff76), is stored in the birth of a place of
+  every law (`economicState.activeChains[].label`): it is the one thing that moves the old laws' bytes on this lane.
+- GOVERNMENT 1 at cc03b94bd9 meets GOVERNMENT 5 in `criminalCapture.js`, `incomeShares.js`, `pdf/lib/headlines.js`: left to the join.
 - GOVERNMENT 6: `why.seat` can be `old_order_over` (held before, another is stronger, no special trust): it needs its sentence; and a
   stored `near_equal` may stand beside a power that is STRONGER than the ruler, so "nearly as strong" is false there.
 - GOVERNMENT 5: hand `seatPower: powerStructure.governingName` and `govFaction: governmentNameOf(s)` to `genSuccessionNarr`
@@ -42,6 +52,15 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
   the file, the module ceiling, was red on the base and is green here.
 - `tests/lint/chooserRecordPathRegistry.walker.test.js`, A3: red on the base too.
 - `tests/lint/densityCreateBoundary.walker.test.js`, "every reacher declares who awaits ...": red on cb1d721e76 too (townEditSession.js).
+
+## RED, NOT SORTED
+- `tests/domain/seat/seatChainHolder.test.js` and `tests/generators/arcaneAdvisoryNotOnHolder.test.js` (persons' and towns' names): the same
+  cases are red on cb1d721e76.
+- `tests/architecture/factHomesLazy.test.js`, (a) and (b): the same two are red on cb1d721e76.
+- `tests/generators/bar4HistoryOneTelling.test.js`, (e), 1 of 8 seeds.
+- No answer within four minutes on a busy machine: `tests/domain/mergeLadderHeldKeys.test.js`, `tests/generators/bar8Powers.test.js`.
+- NOT RUN: the rest of the appendix's list for BUILDER TWO, `generationForkCensus.test.js` among them (it must confirm the four rows of the
+  register), by the chair's word that the one full run sorts them.
 
 ## NOT BUILT
 - `GENERATOR_VERSION` is not raised with TWO 2: no birth moves while the dial is at 2, and the stamp is in every birth's bytes.
@@ -71,11 +90,67 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
 - `tests/domain/seatLawWiring.test.js`: the versions [1, 2] to [1, 2, 3], the unshipped version 3 to 4 (law 3 is readable).
 - `tests/domain/seat/seatContest.test.js`, `seatLawSavedTown.test.js`, `tests/generators/seatBandFold.test.js`: the same, 3 to 4.
 
-## THE MEASURE (1,440 places, before R-16's step)
-- No fault. The strongest power rules in 56.8 of 236 places on the form's defaults, 59.8 of 219 on random sliders, 74.5 of 381 with a crisis
-  forced (the chair's rig: 60, 60, 78). 51 boxes no place reached, by size; the list with the 5,760.
+## THE MEASURE (1,440 places, over the final rule, R-16 at 0.45 and the siege's rule)
+- NO FAULT. The strongest power rules in 57.6 of 236 places on the form's defaults and 60.7 of 219 on random sliders (bound 55 to 65); 74.0
+  of 381 with a crisis forced (the chair's rig: 60, 60, 78).
+- The Elders or Officials hold it, defaults without a crisis: thorp 100, hamlet 85, village 82, town 52, city 32, metropolis 43 of a hundred.
+- Why: alone 36.4, strongest 29.0, old_order_over 11.1, bad_name 9.7, good_name 5.7, old_order 4.0, occupied 3.9, none_stronger 0.2.
+- Six Wizard crowns, all at magic 81 or higher. A house gave way in 27.9 of a hundred. No power alone beside a listed one.
+- Boxes no place reached, by size (51; the 5,760 on `lane/governments-2026-12-22` say the last word):
+  nobility city assembly: Nobles' Assembly
+  merchants hamlet office: Merchant Warden
+  merchants town assembly: Merchants' Assembly
+  merchants metropolis steward: Company Stewardship
+  religion hamlet office: Priestly Guidance
+  religion hamlet council: Temple Council
+  religion hamlet assembly: Assembly of the Faithful
+  religion hamlet steward: Temple Stewardship
+  military city crown: Warrior King
+  military hamlet office: Watch Command
+  military village steward: Army Stewardship
+  military town steward: Army Stewardship
+  military city steward: Army Stewardship
+  mages village crown: Wizard Lord
+  mages town crown: Wizard Lord
+  mages village office: Mage Warden
+  mages town office: Archmage
+  mages village council: Arcane Council
+  mages town council: Arcane Council
+  mages town assembly: Conclave of Mages
+  mages village steward: Tower Stewardship
+  mages town steward: Tower Stewardship
+  mages metropolis steward: Tower Stewardship
+  artisans town crown: Artisan Lord
+  artisans city crown: Artisan King
+  artisans village office: Guild Warden
+  artisans village council: Guild Council
+  artisans village steward: Guild Stewardship
+  artisans city steward: Guild Stewardship
+  crime hamlet office: Headman's Authority
+  crime village office: Headman's Authority
+  crime village office: Elected Overseer
+  crime town office: Town Mayor
+  crime metropolis office: City Mayor
+  crime hamlet council: Elder Council
+  crime village council: Elder Council
+  crime town council: Town Council
+  crime town council: Council of Notables
+  crime metropolis council: Senate
+  crime city council: City-State Council
+  crime metropolis council: City-State Council
+  crime village assembly: Household Council
+  crime village assembly: Commons Assembly
+  crime town assembly: Town Assembly
+  crime city assembly: City Assembly
+  crime metropolis assembly: City Assembly
+  crime hamlet steward: Elder Stewardship
+  crime village steward: Elder Stewardship
+  crime town steward: Civic Stewardship
+  crime city steward: Civic Stewardship
+  crime metropolis steward: Civic Stewardship
 
 ## RESUME PLAN
-1. The 5,760 places: `for p in 0 1 2 3; node scripts/audit/government-measure.mjs --part $p --of 4 --places 5760 --out F$p &`, then `--read`.
-2. The named tests of the plan's appendix for BUILDER TWO, one file at a time. 3. `generationForkCensus.test.js` must confirm the four
-   register rows (long). 4. The siege's lane again if it moves. 5. TWO 12 is the owner's.
+1. The 5,760 places, once, on `lane/governments-2026-12-22` when it stands (the chair's word), with the check that every government turns up:
+   `for p in 0 1 2 3; node scripts/audit/government-measure.mjs --part $p --of 4 --places 5760 --out F$p &`, then `--read F0 F1 F2 F3`.
+   A box still unreached there is listed here.
+2. TWO 12, the dial to 3, is the owner's. 3. A `BLOC` beside a ruler who rules `alone`: asked of the chair, blocks nothing.
