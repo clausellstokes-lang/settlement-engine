@@ -124,7 +124,9 @@ export function wordsFollowInRecord(before, after, follow = namesMoved(before, a
   const settlement = sayInRecord(before, after, follow.inText, (path, item, changed, depth) => {
     // an item its list knows by its words would be another item: its own words beside the record, and its eye, would lose it
     if (addressesOf(item, path, depth) !== addressesOf(changed, path, depth)) return false;
-    where.push(path.reduce((/** @type {string} */ said, key) => (typeof key === 'number' ? `${said}[${key}]` : said ? `${said}.${key}` : key), ''));
+    let place = '';
+    for (const key of path) place = typeof key === 'number' ? `${place}[${key}]` : place ? `${place}.${key}` : key;
+    where.push(place);
     return true;
   });
   return { settlement, where };
