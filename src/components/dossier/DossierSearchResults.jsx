@@ -138,7 +138,7 @@ const RENDERERS = Object.freeze({
     Component: House, page: 'lk-houses-page',
     props: (o, ctx) => {
       const found = ctx.page.houses.rolls.find(({ entry }) => entityIdFor('institution', entry.inst) === o.id);
-      return found ? { entry: found.entry, ctx: ctx.page.houses.ctx, kind: null, runAddress: null, bare: true } : null;
+      return found ? { entry: found.entry, ctx: ctx.page.houses.ctx, kind: found.kind, runAddress: null } : null;
     },
   },
   // THE RESULTS WITHOUT BOXES: the Services page's own entry, handed what that page hands a row its own search finds

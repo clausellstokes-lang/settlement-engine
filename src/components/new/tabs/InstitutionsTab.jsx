@@ -129,8 +129,8 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
   );
 }
 
-/** One house (InstitutionsTab :: InstitutionCard) as an entry. `bare`: a search result, which prints no kind and keeps no column for one (row 475). */
-export function House({ entry, ctx, kind, runAddress, bare = false }) {
+/** One house (InstitutionsTab :: InstitutionCard) as an entry. */
+export function House({ entry, ctx, kind, runAddress }) {
   const { inst, label, services, backs = [], authored = false, face = null, connections = [], fabric = false } = entry;
   const { settlement, sets, marks, audience, shared = false, canAuthor, powers, roster } = ctx;
   const card = houseCardOf(entry, { settlement, sets, crisisMark: marks.markOf(inst), audience, institutionDescription });
@@ -187,7 +187,7 @@ export function House({ entry, ctx, kind, runAddress, bare = false }) {
         name={<>{editing && houseMarks}<span title={title}>{label}</span>{card.isCustom
           ? <span className="lk-houses-mark">✦</span>
           : (card.badge.label && !(shared && card.badge.byHand) && <span className="lk-houses-mark" title={card.badge.title}>{card.badge.label}</span>)}{!editing && houseMarks}</>}
-        kind={bare ? undefined : runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
+        kind={runAddress ? <span id={runAddress}>{printedGroupingOf(kind)}</span> : printedGroupingOf(kind)}
         todayStripe={card.isCustom ? GOLD_DEEP : shared && card.badge.byHand ? PROVENANCE_TONE.none : card.badge.color}
         word={card.status ? card.status.label : null} lines={lines}>
         {card.description && <p data-testid="institution-desc"><RollMentions text={card.description} selfId={selfId} /></p>}
