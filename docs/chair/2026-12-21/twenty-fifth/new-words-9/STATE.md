@@ -58,7 +58,7 @@ Seat: `seats/SEAT-NEW-WORDS-9.txt`. Lane `lane/new-words-9-2026-12-21`, cut from
 | 760 | 5d484d0da2 |
 | 761 | 9c061f62ee |
 | 762 | 5d484d0da2, 9053aa9ba4 |
-| 763 | 9c061f62ee, 258611f496 |
+| 763 | 9c061f62ee, 258611f496, c132e1a6a4 |
 | 764 | 4eb94bc001 |
 | 765 | 36e30ce88e, c5935cfc7b |
 | 766 | b06dc8c453 |
@@ -84,6 +84,7 @@ Seat: `seats/SEAT-NEW-WORDS-9.txt`. Lane `lane/new-words-9-2026-12-21`, cut from
 - `8473b0101a` HELD (plans, money) rows 712, 725: the chair's words
 - `84d2411930` HELD (money) row 726: a reservation that could not be read is told as a code not checked
 - `9053aa9ba4` HELD (money) rows 726, 757, 762: the cases wanted by the reader
+- `c132e1a6a4` HELD (money) row 763: a settlement whose payment is still arriving says it in the same words
 
 ## RED ON THE BASE, before a line was touched, and red still
 
@@ -115,8 +116,6 @@ Red with MEND 1's lane, on its own tip before the merge, and not re-aimed here:
 - `src/copy/en.js`, the Founder's two feature lists: "Everything in Cartographer, with no renewal" (row 716's old words), printed by no page.
 - `src/copy/en.js`, the plan strip on Forge: "Campaigns: link settlements into one Realm" is row 279 of sheet 4 ("Campaigns"); left.
 
-- `src/lib/paidReturn.js` (MEND 1's): "The payment is not confirmed yet", row 763's old words, on the button and in the question of
-  a settlement whose payment is still arriving; left, for the chair's word. Proposed: "Your purchase is not confirmed yet".
 
 ## STORED
 
@@ -137,6 +136,8 @@ Red with MEND 1's lane, on its own tip before the merge, and not re-aimed here:
 - C: row 726, the server's third answer. D: rows 712 and 725, the chair's words.
 - E: a case for 757, for 762 (both pages through `src/lib/stripe.js`), for the server's three sentences and the signed-out
   reader's code; each was seen red with its own line broken.
+- By the chair's word of 02:13 UTC: `src/lib/paidReturn.js` says row 763's "Your purchase is not confirmed yet" too, with its case
+  in `tests/components/dossierNotSoldTwice.test.jsx`.
 - F: the map's allowlist, `src/copy/en.js` out of its row. G: the comment in `e2e/flow-f-single-dossier.spec.js`.
 
 ## FOR STRIKING
