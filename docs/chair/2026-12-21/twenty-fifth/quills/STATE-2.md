@@ -114,7 +114,6 @@ The pick keeps after the line the sentences on the power's place among the power
 
 ## RED, NOT SORTED
 
-- `tests/security/townPagesPersonOneDoor.test.jsx:182`, one case: comes with REMOVING 1's (v), merged here at 2122d26282 for `NameChoice.jsx`. Its re-aim is REMOVING 1's 8c3c57c3ef, HELD FOR READER 5, so it is not merged here.
 - `tests/build/domainGeneratorsBoundary.test.js`, two cases: the town editor's files were over the list already; the ready texts reach the engine by the order and add fifteen files.
 - `tests/lint/entropyRootCensus.walker.test.js`: `createPRNG(` in src/domain, 39 pinned, 42 before me, 43 with `ready/six.js`; and the `rngSeed` lines.
 - Naming nothing of mine (the two under `generators` read forged settlements, which are the same as on the base): `heldKeyWriterCensus` A2 and A3 (powerEconomyReconcilePass, seatedRulerOf), `ruinFilterRoster` (two), `powerKindNameReads` (two), `presumptionClasses` (two), `drawDeclaredKeys` (two), `proseCorpusBytes` (two), `proseWiringCensus` (nine), `oneSpelling` (three), `engineChunkLazy` (one), `generators/tieDrawDeclared` (one), `generators/conflictRulingIssue` (one).
@@ -124,15 +123,14 @@ The pick keeps after the line the sentences on the power's place among the power
 - `safetyProfile.js :: COURT_AND_PRISON`, `COURT_NO_PRISON`: "Offenders the garrison and city watch catches", a plural with a singular verb.
 - `historyGenerator.js`, `historyTemplate.js`: "legal maneuvering", an American spelling a forged past event prints; the ready texts of an event can hold it too.
 
-- The line "It becomes a link to its card." stands over the names on the rumour's page too, and there it is not true today: the Rumours page prints a telling as plain words (`RumorsTab.jsx :: TownRumorCard`), so no name in it is a link. ASKED OF THE CHAIR. Smallest answer proposed: the telling goes through `MentionText`; else the line loses its second sentence on this page. A house goes in by its printed name ("Bakers"), for the same reason; `linkMentions.js` knows only the stored one ("Bakers (5-15)").
+- The line "It becomes a link to its card." over the names: the chair's answer of 10:26 UTC: LINKS 2 (88a5fc13a6) prints a rumour's telling through `MentionText`, so it is true once the lanes are joined. `RumorsTab.jsx` is left alone here. A house goes in by its printed name ("Bakers").
 - `TownPowersPage.jsx` still asks its question on leaving in a pop-up (`ConfirmDialog`); not in my order.
 
 ## NOT BUILT
 
-- Nothing of the order. Open: the question under SEEN on the line over the names.
+- Nothing of the order.
 
 ## RESUME PLAN
 
-0. The last change of QUILLS 1 to its two parts (the groups' heads in small capitals): merge its lane when it says they stand.
-1. The chair's answer on the line over the names: `RumorsTab.jsx`, or an optional note of `NamesToPress.jsx`.
+1. When QUILLS 1 says that its two parts stand as last changed (the groups' heads in small capitals): merge its lane, take the picture again, give the chair the tip.
 2. The owner's strikes on the fifty-four lines: `src/data/powerDescriptionLines.js` alone (the case counts six a kind).
