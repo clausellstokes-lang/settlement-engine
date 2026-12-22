@@ -21,6 +21,9 @@ import { membershipsOf } from '../people/membership.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
 import { stablePart } from '../worldPulse/stablePart.js';
 import { foldCase, longestFirst } from '../display/publicSafe.js';
+import { CARD_KINDS } from '../display/galleryVeil.js';
+import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
+import { deepClone } from '../clone.js';
 import { governmentNameOf } from './governmentRecord.js';
 
 /** @typedef {Record<string, unknown>} Rec */
@@ -94,6 +97,9 @@ const ARRIVAL_LINES = Object.freeze([
   ['People step aside for a well-dressed group in the street, and nobody meets their eyes.', 'Doors are barred early here, and nobody lingers outside after dark.'],
   ['A posted notice of new duties carries a seal nobody here seems willing to name.', 'People keep their purses close and watch anyone they do not know.'],
 ]);
+
+/** The key a card's number is carried under while its record's face is laid (cardsFaced): no record uses it, and none a reader is given has it. */
+const CARD_NUMBER = '$card';
 
 /** @param {unknown} v @returns {v is Rec} */
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -480,7 +486,7 @@ function structureFaced(ps, h) {
   for (const k of ['power', 'rawPower']) {
     if (typeof row[k] === 'number') wears[k] = [row, ...twins].map((f) => (isRec(f) ? f[k] : 0)).reduce((/** @type {number} */ n, x) => n + (typeof x === 'number' ? x : 0), 0);
   }
-  if (Object.hasOwn(row, 'powerLabel')) wears.powerLabel = row.powerLabel;
+  for (const k of ['powerLabel', CARD_NUMBER]) if (Object.hasOwn(row, k)) wears[k] = row[k];
   if (h.born) wears.desc = [FOLK_LINE, OWN_STANDING.exec(str(row.desc))?.[0]].filter(Boolean).join(' ');
   else if (folk.desc !== null) wears.desc = folk.desc;
   if (folk.modifier !== null) wears.modifier = folk.modifier;
@@ -684,39 +690,113 @@ export function seatCut(record, deltas) {
 const cardIdOf = (name) => `faction.${name.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase()}`;
 
 /**
- * THE MAKER'S HIDES AT THE ADDRESSES THE FACE IS READ BY. A closing always stands: where several addresses become one, no
- * opening among them lifts a closing. The same object where nothing moves.
+ * WHERE THE CARDS OF THE RECORD STAND ON THE FACE: each card's true address ('<kind>:<id>') to every address its cards are told at. A card
+ * is known on the face by the number it carries while the face is laid, so no step of the face is named here; a card the face does not
+ * tell is not in the map. Beside it, the power's older names. Null where the record may be read as it stands (the twin's `_reader_face_stands`).
+ * @param {unknown} settlement @param {unknown} held
+ * @returns {{ stands: Map<string, string[]>, older: Map<string, string>, ids: Map<string, string> }|null}
+ */
+function cardsFaced(settlement, held) {
+  if (!isRec(settlement) || (!veiledHolderOf(settlement, held) && hallsPlain(settlement) === settlement)) return null;
+  const at = (/** @type {string} */ kind, /** @type {Rec} */ card) => { const id = veilCardId(kind, card); return id === null ? null : `${kind}:${id}`; };
+  const kinds = Object.keys(CARD_KINDS);
+  const copy = /** @type {Rec} */ (deepClone(settlement));
+  const cards = kinds.flatMap((kind) => veilCardsOf(copy, kind).map((card) => ({ card, from: at(kind, card) })));
+  cards.forEach(({ card }, n) => { card[CARD_NUMBER] = n; });
+  const face = faceOf(copy, held);
+  /** @type {Map<string, string[]>} */
+  const stands = new Map();
+  for (const kind of kinds) {
+    for (const { [CARD_NUMBER]: n, ...card } of veilCardsOf(face ? face.record : hallsPlain(copy), kind)) {
+      const from = cards[n]?.from;
+      const to = at(kind, card);
+      if (from && to) stands.set(from, [...new Set([...(stands.get(from) ?? []), to])].sort());
+    }
+  }
+  /** @type {Map<string, string>} */
+  const older = new Map();
+  const h = face?.holder;
+  if (h) for (const name of [...h.names, ...h.forms.map((f) => f.needle)]) older.set(`faction:${cardIdOf(name)}`, `faction:${cardIdOf(h.power)}`);
+  return { stands, older, ids: face?.ids ?? new Map() };
+}
+
+/**
+ * WHERE EACH CARD OF THE RECORD STANDS ON THE FACE: a card's true address in the record as stored ('card:<kind>:<id>', the id by that kind's own idOf) to its address on the face.
+ * Only the cards whose address moves. Empty where the seat may be read as it stands.
+ * @param {unknown} settlement @param {unknown} [held] the stored town beside an older copy of it (a narrated copy) @returns {Map<string, string>}
+ */
+export function faceAddressesOf(settlement, held = null) {
+  /** @type {Map<string, string>} */
+  const moved = new Map();
+  for (const [from, at] of cardsFaced(settlement, held)?.stands ?? []) {
+    const to = at.find((a) => a !== from);
+    if (to !== undefined) moved.set(`card:${from}`, `card:${to}`);
+  }
+  return moved;
+}
+
+/** What a person's entry says of their card: `false` closes, any other word opens. */
+const ENTRY_EYES = Object.freeze(['revealDm', 'allowImport']);
+/** Two entries that come to one key: what either closes stays closed. @param {unknown} a @param {unknown} b @returns {unknown} */
+const entriesAsOne = (a, b) => (isRec(a) && isRec(b)
+  ? { ...a, ...b, ...Object.fromEntries(ENTRY_EYES.filter((k) => a[k] === false || b[k] === false).map((k) => [k, false])) } : isRec(b) || a === undefined ? b : a);
+
+/** A hide's address in its parts: its word, its card ('<kind>:<id>') and its field (':<field>'; '' for the card itself); null for an address of no card. @param {string} address */
+function addressParts(address) {
+  const m = /^(card|field):([a-z]+:)(.+)$/s.exec(address);
+  if (!m) return null;
+  const cut = m[1] === 'field' ? m[3].lastIndexOf(':') : -1;
+  return { word: m[1], card: m[2] + (cut > 0 ? m[3].slice(0, cut) : m[3]), field: cut > 0 ? m[3].slice(cut) : '' };
+}
+
+/**
+ * THE MAKER'S HIDES AT THE ADDRESSES THE FACE IS READ BY: every hide of a card or of its field, of every kind, and every person's entry,
+ * goes where its card stands on the face. A closing always stands: where several addresses become one, no opening among them lifts a
+ * closing, and an opening opens no other card. The same object where nothing moves.
  * @template T @param {T} overrides the share's gallery_member_overrides @param {unknown} settlement the maker's own record @returns {T}
  */
 export function readerFaceOverridesOf(overrides, settlement) {
-  const face = faceOf(settlement);
-  if (!face || !isRec(overrides)) return overrides;
-  const { holder, ids } = face;
-  const to = cardIdOf(holder.power);
-  const old = new Set([...holder.forms.map((f) => cardIdOf(f.needle)), ...holder.names.map(cardIdOf)]);
-  /** @param {string} address @returns {string} */
-  const moved = (address) => {
-    const m = /^(card|field):([a-z]+):(.+)$/s.exec(address);
-    if (!m) return address;
-    const at = m[1] === 'field' ? m[3].lastIndexOf(':') : -1;
-    const id = at > 0 ? m[3].slice(0, at) : m[3];
-    const next = m[2] === 'faction' && old.has(id) ? to : ids.get(id);
-    return next === undefined ? address : `${m[1]}:${m[2]}:${next}${at > 0 ? m[3].slice(at) : ''}`;
+  const cards = isRec(overrides) ? cardsFaced(settlement, null) : null;
+  if (!cards || !isRec(overrides)) return overrides;
+  const { stands, older, ids } = cards;
+  /** Where a card's hide is read; one that names no card of the record, by the power's older names or by the id told anew. @param {string} card @returns {string[]} */
+  const readAt = (card) => {
+    const cut = card.indexOf(':') + 1;
+    return stands.get(card) ?? [older.get(card) ?? card.slice(0, cut) + (ids.get(card.slice(cut)) ?? card.slice(cut))];
   };
+  /** Whether another card is told at the address too. @param {string} card @param {string} to */
+  const anothers = (card, to) => [...stands].some(([from, at]) => from !== card && at.includes(to));
   /** @type {Rec} */
   const out = {};
-  for (const [k, entry] of Object.entries(overrides)) if (k !== '$veil') out[ids.get(k) ?? k] = entry;
+  for (const [k, entry] of Object.entries(overrides)) {
+    if (k === '$veil') continue;
+    for (const to of readAt(`npc:${k}`)) {
+      const said = isRec(entry) && anothers(`npc:${k}`, to) ? Object.fromEntries(Object.entries(entry).filter(([eye, v]) => !ENTRY_EYES.includes(eye) || v === false)) : entry;
+      const key = to.slice('npc:'.length);
+      out[key] = entriesAsOne(out[key], said);
+    }
+  }
   const veil = overrides.$veil;
   if (veil === undefined) return /** @type {T} */ (out);
   if (!isRec(veil) || !Array.isArray(veil.deltas)) return /** @type {T} */ ({ ...out, $veil: veil });
   const isDelta = (/** @type {unknown} */ d) => isRec(d) && typeof d.address === 'string' && typeof d.hidden === 'boolean';
-  /** @type {Map<string, boolean>} each old address's own last word */
-  const last = new Map();
-  for (const d of veil.deltas) if (isDelta(d)) last.set(d.address, d.hidden);
+  /** @type {Map<string, { hidden: boolean, card: string, at: Array<{ card: string, address: string }> }>} each address's own last word, and where it is read */
+  const said = new Map();
+  for (const d of veil.deltas) {
+    if (!isDelta(d)) continue;
+    const p = addressParts(d.address);
+    said.set(d.address, { hidden: d.hidden, card: p?.card ?? '', at: p ? readAt(p.card).map((card) => ({ card, address: `${p.word}:${card}${p.field}` })) : [{ card: '', address: d.address }] });
+  }
   /** @type {Set<string>} */
-  const closed = new Set([...last].filter(([a, hidden]) => hidden && moved(a) !== a).map(([a]) => moved(a)));
-  for (const [a, hidden] of last) if (hidden && [...last.keys()].some((b) => b !== a && moved(b) === a)) closed.add(a);
-  const deltas = veil.deltas.map((d) => (isDelta(d) ? { ...d, address: moved(d.address) } : d)).filter((d) => !(isDelta(d) && d.hidden === false
-    && (closed.has(d.address) || closed.has(d.address.replace(/^field:(.*):[^:]+$/s, 'card:$1')))));
+  const closed = new Set();
+  for (const [a, { hidden, at }] of said) {
+    for (const { address } of hidden ? at : []) if (address !== a || [...said].some(([other, o]) => other !== a && o.at.some((x) => x.address === address))) closed.add(address);
+  }
+  const lifts = (/** @type {string} */ card, /** @type {string} */ address) => closed.has(address) || closed.has(`card:${card}`)
+    || (address === `card:${card}` && [...closed].some((c) => c.startsWith(`field:${card}:`)));
+  const deltas = veil.deltas.flatMap((d) => {
+    const word = isDelta(d) ? said.get(d.address) : undefined;
+    return word ? word.at.filter((x) => d.hidden || !(lifts(x.card, x.address) || anothers(word.card, x.card))).map((x) => ({ ...d, address: x.address })) : [d];
+  });
   return /** @type {T} */ ({ ...out, $veil: { ...veil, deltas } });
 }
