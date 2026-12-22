@@ -49,17 +49,17 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
   // ⭐ ONE LABEL PER CHAPTER (RULINGS-CROSS X-8, the chair's reading of owner-queue #28,
   // vetoable; RULINGS-T2 T2-11 print parity). The chapter's verdict callout carries the vintage
   // once, the same words as the Outlook tab, and the section headers drop their suffix.
-  test('the chapter says the vintage ONCE, in the screen twin\'s words', () => {
+  test('the chapter says no vintage: its verdict stands on the bare paper (row 1576)', () => {
     const src = read(VIABILITY_PDF);
-    // RE-AIMED (WORDS 2, the chair's ruling on the sameness census): the line is read from its one home, copy/sectionHelp.js
-    expect(src).toMatch(/import \{ FIRST_SURVEY_SENTENCE \} from '\.\.\/\.\.\/copy\/sectionHelp\.js';/);
-    expect(src.match(/\{FIRST_SURVEY_SENTENCE\}/g) || [], 'the vintage is read once in this file').toHaveLength(1);
+    // RE-AIMED (row 1576 of the second pass): "Judged at the first survey." left the chapter with the box that held it
+    expect(src).toMatch(/name="viability\.summary"/);
+    expect(src).not.toMatch(/FIRST_SURVEY|first survey/i); // anchored: the summary it stood under is read in this same source above
   });
 
-  test('the STRUCTURAL VIOLATIONS and MAGIC DEPENDENCY headers carry no suffix', () => {
+  test('the STRUCTURAL VIOLATIONS and Reliance on magic headers carry no suffix', () => {
     const src = read(VIABILITY_PDF);
     expect(src).toMatch(/STRUCTURAL VIOLATIONS\s*<\/Text>/);
-    expect(src).toMatch(/MAGIC DEPENDENCY\s*<\/Text>/);
+    expect(src).toMatch(/Reliance on magic\s*<\/Text>/);
     expect(src).not.toMatch(/· FIRST SURVEY/); // anchored: the two bare headers are matched in this same source above
   });
 });

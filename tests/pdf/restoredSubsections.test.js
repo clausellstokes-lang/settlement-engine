@@ -13,6 +13,7 @@
  *   #20 SettlementPDF — campaign_state promotes Current State to causal-substrate
  *   #21 viewModel — the entity-anchor ids + lineage + magicProfile + collectPlotHooks
  */
+import { powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
 import { describe, it, expect, beforeAll } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
@@ -256,12 +257,12 @@ describe('X-40 / X-45 — the PDF Institutions chapter prints the Backs line und
     const backers = institutionBackers(settlement);
     expect(backers.size, 'fixture premise: the city has backed houses').toBeGreaterThan(0);
     const on = joined(Institutions({ settlement, vm }));
-    expect(on).toContain('Backs');
+    expect(on).toContain('Backs: ');
     for (const [raw, powers] of backers) {
       // RE-KEYED (R2-CODE-B round 3, ruling (a)): the chapter prints each house by its label, the one
       // display leaf (the display name less the catalogue's count range, gate or condition).
       expect(on, `${raw} prints`).toContain(institutionHouseLabel(raw));
-      for (const p of powers) expect(on, `${raw} backs ${p}`).toContain(p);
+      for (const p of powers) expect(on, `${raw} backs ${p}`).toContain(powerSentenceName(p)); // row 1538: by the name the page's line prints
     }
   });
 });
@@ -365,8 +366,9 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     expect(over).toContain('The Wharf / The Hall');
     expect(over).not.toContain('The guilds quarrel over the wharf.'); // anchored: the row's label and parties are asserted above
     const plot = joined(PlotHooks({ settlement, vm: { ...vm, hooks: { ...vm.hooks, tensions: [t] } } }));
-    expect(plot).toContain('UNDERLYING TENSIONS');
-    expect(plot).not.toContain('The guilds quarrel over the wharf.'); // anchored: the list's heading is asserted one line above
+    expect(plot).toContain('hooks to pull');
+    expect(plot).not.toContain('Guild Conflict\n'); // anchored: the chapter is on this render; row 1558: the bare list of tensions left it
+    expect(plot).not.toContain('The guilds quarrel over the wharf.'); // anchored: the same render
     const hist = joined(HistoryFounding({ settlement, vm: { ...vm, history: { ...vm.history, tensions: [t] } } }));
     expect(hist).toContain('The guilds quarrel over the wharf.');
   });
@@ -383,13 +385,14 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
     expect(over).not.toContain('Each holds a letter'); // anchored: the pair's names are asserted above
   });
 
-  it('the Relationships banner opens empty when the tie\'s own row prints the line', () => {
+  it('a tie\'s line prints once, on its own row: the box over the chapter is gone (row 1551)', () => {
     const line = 'Each holds a letter the other wants burned.';
     const rel = joined(Relationships({ settlement, vm: { ...vm, relationships: { ...vm.relationships,
       prominentRelationship: { npc1: 'Anna Weber', npc2: 'Karl Brandt', type: 'mutual leverage', tension: line },
       internal: [{ npc1Name: 'Anna Weber', npc2Name: 'Karl Brandt', typeName: 'Mutual Leverage', description: 'They work together.', tension: line }],
     } } }));
-    expect(rel).toContain('PROMINENT RELATIONSHIP');
+    expect(rel).toContain('Anna Weber and Karl Brandt');
+    expect(rel).not.toContain('PROMINENT RELATIONSHIP'); // anchored: the pair's own row is asserted one line above
     expect(rel.split(line).length - 1, 'the line prints once, on its row').toBe(1);
   });
 
@@ -413,10 +416,10 @@ describe('B4 — one home per sentence inside one export (the keep-on rules)', (
   it('the machinery leaves the reader\'s page: the assessment\'s counts, the anchor\'s units and score, the coherence box', () => {
     const via = joined(ViabilityAssessment({ settlement, vm: { ...vm, viability: { ...vm.viability,
       metrics: { criticalIssueCount: 1, dependencyCount: 2, warningCount: 0, tradeAccess: 'mountain_pass' } } } }));
-    expect(via).toContain('KEY METRICS');
-    expect(via).toContain('Mountain Pass');
-    expect(via).not.toMatch(/issue count|dependency count|warning count/i); // anchored: the metrics block is asserted above
-    expect(via).not.toContain('mountain_pass'); // anchored: same block
+    expect(via).toContain('Outlook');
+    expect(via).not.toMatch(/KEY METRICS|Trade access|Mountain Pass/i); // anchored: the chapter is on this render; row 1574: its figures stand in Economics
+    expect(via).not.toMatch(/issue count|dependency count|warning count/i); // anchored: same render
+    expect(via).not.toContain('mountain_pass'); // anchored: same render
   });
 
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): the home is History where the variant

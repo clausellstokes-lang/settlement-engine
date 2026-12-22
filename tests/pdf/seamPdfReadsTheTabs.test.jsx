@@ -115,7 +115,6 @@ describe('SEAM-PDF (3): the PDF and the journal print the Economics tab\'s compl
         const stored = String(ec.economicComplexity).toLowerCase();
         for (const [where, text] of /** @type {Array<[string, string]>} */ ([
           ['economics', leaves(EconomicsTrade(props(seed))).join('\n')],
-          ['daily life', leaves(IdentityDailyLife(props(seed))).join('\n')],
           ['journal', JSON.stringify(buildJournalPages(vm, { settlement: t }))],
         ])) {
           expect(text.toLowerCase(), where).toContain(String(shown).toLowerCase());

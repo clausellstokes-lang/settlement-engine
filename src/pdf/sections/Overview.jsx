@@ -62,7 +62,8 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
 
       {/* ── Thesis (AI mode only) ─────────────────────────────────── */}
       {o.thesis && (
-        <Callout tone="ai" kicker="THESIS">
+        <Callout tone="ai">
+          <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['7.5'], marginBottom: 3 }}>Narrated</Text>
           <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'] }}>
             {proseToPlainText(o.thesis)}
           </Text>
@@ -74,19 +75,16 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           passages but NO chapter rendered them — the docblock above promised
           them, the paid AI export dropped them. Mirrors OverviewTab. Raw/
           non-AI mode ⇒ both null ⇒ renders nothing ⇒ byte-identical. */}
-      {(o.arrivalScene || o.pressureSentence) && (
-        <Callout tone="ai" kicker="SITUATION">
-          {o.arrivalScene && (
-            <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'], marginBottom: o.pressureSentence ? 4 : 0 }}>
-              {proseToPlainText(o.arrivalScene)}
-            </Text>
-          )}
-          {o.pressureSentence && (
-            <Text style={{ ...type.italic, color: palette.second, fontSize: pt['9.5'] }}>
-              {proseToPlainText(o.pressureSentence)}
-            </Text>
-          )}
+      {o.arrivalScene && (
+        <Callout tone="ai">
+          <Text style={{ ...type.label_plain, color: palette.ai, fontSize: pt['7.5'], marginBottom: 3 }}>Arrival scene</Text>
+          <Text style={{ ...type.italic, color: palette.ink, fontSize: pt['10.5'] }}>
+            {proseToPlainText(o.arrivalScene)}
+          </Text>
         </Callout>
+      )}
+      {o.pressureSentence && (
+        <Text style={{ ...type.body, marginBottom: space.sm }}>{proseToPlainText(o.pressureSentence)}</Text>
       )}
 
       {/* ── Identity strip ───────────────────────────────────────── */}

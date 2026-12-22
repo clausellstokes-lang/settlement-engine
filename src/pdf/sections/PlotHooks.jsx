@@ -2,24 +2,23 @@
  * PlotHooks — chapter 11. Aggregates every hook the engine has surfaced
  * (NPC personal hooks, conflict hooks, underworld hooks, viability-crisis
  * hooks, tension hooks, relationship hooks, historical-event hooks) into a
- * single ledger grouped by source, with priority dots and category tags.
+ * single ledger grouped by source, each source's name once over its hooks.
  *
  * Editable fields:
  *   - hooks.<source>.<i>
  */
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
-import {
-  ChapterBand, ChapterHeadline, HairRule, Tag,
-} from '../primitives/Dense.jsx';
+import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { hooksHeadline } from '../lib/headlines.js';
-import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { cap, hookText, humanize } from '../lib/format.js';
+import { hookText, humanize } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 // The screen's grouping, from the same domain leaf, through the index the Tonight chapter
 // reads to point here (one grouping, one numbering: pdf/lib/plotHookIndex.js).
 import { plotHookPrintGroups } from '../lib/plotHookIndex.js';
+import { groupHooksBySource } from '../../domain/dossier/hookGroups.js';
+import { statusCase } from '../../domain/display/labelCase.js';
 
 // THE CARDS ARE GROUPED BY THE PAGE THEIR SOURCE FACT LIVES ON, as on the screen (chair
 // ruling, RULINGS-T1 Plot Hooks, 2026-10-30): domain/dossier/plotHooks.js ::
@@ -27,18 +26,14 @@ import { plotHookPrintGroups } from '../lib/plotHookIndex.js';
 // view model carries both as `category` and `sourceName`). The old per-token labels and
 // order, and the per-card category tag, are gone with the screen's.
 
-const PRIORITY_TONE = {
-  high: 'bad', critical: 'bad', major: 'bad',
-  medium: 'warn', moderate: 'warn',
-  low: 'muted', minor: 'muted',
-};
-
 export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
   const hooks = vm.hooks?.all || [];
-  const tensions = vm.hooks?.tensions || [];
 
   // Group by source page, the hooks with text only, as the Tonight chapter numbers them.
   const groups = plotHookPrintGroups(hooks);
+  // A crisis is a label, not a name: "Under siege"; every other source as the record spells it.
+  const crises = new Set((vm.overview?.stress || []).map((s) => s?.label).filter(Boolean));
+  const printed = (source) => (crises.has(source) ? statusCase(source) : humanize(source));
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
@@ -77,65 +72,39 @@ export function PlotHooks({ settlement, narrativeMode, vm, stateProse }) {
               }}
               wrap={false}
             >
-              <Pill tone="gold">{page.label}</Pill>
-              <Text style={{ ...type.caption, color: palette.muted, marginLeft: 5, fontSize: pt['8'] }}>
-                {list.length} hook{list.length === 1 ? '' : 's'}
-              </Text>
+              <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'] }}>{`${page.label} (${list.length})`}</Text>
             </View>
-            <HookGrid items={list} source={source} />
+            <HookGrid items={list} source={source} printed={printed} />
           </View>
         );
       })}
-
-      {/* ── Underlying tensions short list ──────────────────── */}
-      {tensions.length > 0 && (
-        <View style={{ marginTop: space.sm }}>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.warn, fontSize: pt['8'], marginBottom: 3 }}>
-            UNDERLYING TENSIONS
-          </Text>
-          {orderByName(tensions, (t) => humanize(t.label || t.type || 'Tension')).map((t, i) => (
-            <View
-              key={`ut-${i}`}
-              style={{ flexDirection: 'row', marginBottom: 2, alignItems: 'flex-start' }}
-              wrap={false}
-            >
-              <Text style={{ color: palette.warn, marginRight: 4, fontSize: pt['9'] }}>•</Text>
-              <Text style={{ ...type.body, flex: 1, fontSize: pt['9'] }}>
-                <Text style={{ ...type.body_em, color: palette.ink }}>
-                  {humanize(t.label || t.type || 'Tension')}
-                </Text>
-                {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3, STYLE-RULINGS-2 B4, 2026-11-09): the description
-                    prints on History › Live tensions only; this list keeps the labels, and the
-                    tension's hooks above are the content. tests/pdf/restoredSubsections.test.js (B4) */}
-              </Text>
-            </View>
-          ))}
-        </View>
-      )}
     </PageChrome>
   );
 }
 
+/** A source with more hooks than half a page holds may break over a page's foot, its row with it. */
+const isLong = (card) => !!card && card.hooks.length > 6;
+
 /**
- * HookGrid — 2-col layout for a hook source group. Each cell is a
- * HookCard. Pairs of cards share a row so the chapter stops being a tall
- * single-column scroll; long source groups now fit inside one page.
+ * HookGrid — 2-col layout for a hook source group. Each cell is one source: its
+ * name once, its hooks under it (row 1559), so the reader knows whose hook it is
+ * before reading it (row 1556). Pairs share a row.
  */
-function HookGrid({ items, source }) {
+function HookGrid({ items, source, printed }) {
+  const cards = groupHooksBySource(items.map((h) => ({ source: h.sourceName, hook: h.hook })));
   const rows = [];
-  for (let i = 0; i < items.length; i += 2) {
-    rows.push([items[i], items[i + 1] || null]);
+  for (let i = 0; i < cards.length; i += 2) {
+    rows.push([cards[i], cards[i + 1] || null]);
   }
   return (
     <View>
       {rows.map((pair, ri) => (
-        <View key={`hr-${source}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }}>
+        <View key={`hr-${source}-${ri}`} style={{ flexDirection: 'row', marginBottom: 3 }} wrap={pair.some(isLong)}>
           <View style={{ flex: 1, marginRight: 5 }}>
-            {pair[0] && <HookCard hook={pair[0]} number={ri * 2 + 1} />}
+            <HookCard card={pair[0]} printed={printed} wrap={pair.some(isLong)} />
           </View>
           <View style={{ flex: 1 }}>
-            {pair[1] && <HookCard hook={pair[1]} number={ri * 2 + 2} />}
+            {pair[1] && <HookCard card={pair[1]} printed={printed} wrap={pair.some(isLong)} />}
           </View>
         </View>
       ))}
@@ -143,62 +112,26 @@ function HookGrid({ items, source }) {
   );
 }
 
-function HookCard({ hook, number }) {
-  const text = hookText(hook.hook);
-  const pri  = (hook.priority || '').toLowerCase();
-  const priTone = PRIORITY_TONE[pri] || null;
-
+/** One source and its hooks. @param {{ card: { source: string, hooks: Array<{ hook: unknown }> }, printed: (source: string) => string, wrap: boolean }} props */
+function HookCard({ card, printed, wrap }) {
   return (
     <View
       style={{
-        flexDirection: 'row',
-        alignItems: 'flex-start',
         paddingVertical: 3,
         paddingHorizontal: 5,
         borderLeft: `1.5pt solid ${palette.gold}`,
         backgroundColor: palette.card,
-        minHeight: 44,
       }}
-      wrap={false}
+      wrap={wrap}
     >
-      <Text
-        style={{
-          ...type.label_em,
-          color: palette.gold,
-          width: 18,
-          fontSize: pt['8'],
-          paddingTop: 1,
-        }}
-      >
-        {String(number).padStart(2, '0')}
-      </Text>
-      <View style={{ flex: 1 }}>
-        {/* Hook prose — extractable, what the DM reads */}
-        <Text style={{ ...type.body, fontSize: pt['9'], color: palette.ink, lineHeight: 1.35 }}>
-          {text}
-        </Text>
-        {/* Provenance + tags demoted to a small follow-up line */}
-        {(hook.sourceName || priTone) && (
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              marginTop: 2,
-            }}
-          >
-            {hook.sourceName && (
-              <Text style={{ ...type.caption, color: palette.faint, fontSize: pt['7'], marginRight: 4 }}>
-                {humanize(hook.sourceName)}
-              </Text>
-            )}
-            {priTone && <Tag tone={priTone}>{cap(pri)}</Tag>}
-          </View>
-        )}
-      </View>
+      {card.source ? (
+        <Text style={{ ...type.body_em, fontSize: pt['9'], color: palette.ink }}>{printed(card.source)}</Text>
+      ) : null}
+      {card.hooks.map((h, i) => (
+        <Text key={i} style={{ ...type.body, fontSize: pt['9'], color: palette.ink, lineHeight: 1.35 }}>{hookText(h.hook)}</Text>
+      ))}
     </View>
   );
 }
 
 export default PlotHooks;
-import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves

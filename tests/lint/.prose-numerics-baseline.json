@@ -895,37 +895,31 @@
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 188,
+    "line": 181,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 340,
-    "category": "floatInterpolation",
-    "snippet": "{npc.power}"
-  },
-  {
-    "path": "src/pdf/sections/NotableNPCs.jsx",
-    "line": 393,
+    "line": 356,
     "category": "floatInterpolation",
     "snippet": "{npc.power}"
   },
   {
     "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
+    "line": 547,
     "category": "floatInterpolation",
     "snippet": "` · imports cover ${fb.coveragePct}% of gap`"
   },
   {
     "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
+    "line": 547,
     "category": "floatInterpolation",
     "snippet": "{fb.coveragePct != null ? ` · imports cover ${fb.coveragePct}% of gap` : ''}"
   },
   {
     "path": "src/pdf/sections/Overview.jsx",
-    "line": 548,
+    "line": 547,
     "category": "percentToken",
     "snippet": "` · imports cover ${fb.coveragePct}% of gap`"
   },

@@ -4,9 +4,9 @@
  *
  * Tiered relative to the cast (so a low-power-mostly settlement still gets
  * full-card treatment for its three top figures):
- *   - Major figures: top 3 by power → full editable card, all fields
- *   - Notable figures: next 4 → compact card with summary + motivation
- *   - Other names of note: remainder → one-line listing
+ *   - The most influential: top 3 by influence → full card, all fields
+ *   - Others with influence: next 4 → compact card
+ *   - Everyone else: the remainder → a line of who they are
  *
  * If absolute power is high enough (≥80) we still pull the figure into the
  * top tier even past the 3-cap, so a settlement with eight 90+ power players
@@ -23,43 +23,36 @@ import { ChapterBand, ChapterHeadline, KeyValRow, HairRule, Tag } from '../primi
 import { npcsHeadline } from '../lib/headlines.js';
 import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, pt } from '../theme.js';
-import { label, humanize, safe } from '../lib/format.js';
+import { humanize, safe } from '../lib/format.js';
 import { EntityRef, anchorTarget } from '../primitives/EntityRef.jsx';
 import { ProseText } from '../primitives/ProseText.jsx';
-import { tokenCase } from '../../domain/display/labelCase.js';
+import { secretPrinted } from '../../domain/people/secretSentence.js';
 import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
 // PDF-CURE AR-25a: a stored goal's raw resource key prints as its label (the read, not the birth)
 import { resourceKeysInLine } from '../../domain/display/resourceKeysInLine.js';
 
 /**
- * TextRow — Label · prose value pair, but the value is rendered as plain
- * text so PDF text extractors (and screen readers) see it. The previous
- * FieldRow primitive wrapped the value in a TextInput form field, which
- * displayed correctly but was invisible to pdftotext, leaving DMs with
- * "blank" sections when they grep'd the file.
+ * One of a person's lines, its label run in with one colon as on the page. Plain Text, so that a reader of the file's own
+ * words finds it. With an entity index the value may carry entity tokens (a goal's prose), which ProseText makes links.
  */
-function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBottom = 3, index = null, record = null }) {
+function PersonLine({ label: l, value, index = null, record = null, small = false }) {
   if (value == null || value === '') return null;
   return (
-    <View style={{ flexDirection: 'row', marginBottom, alignItems: 'flex-start' }}>
-      <Text
-        style={{
-          ...type.label_plain,
-          color: palette.muted,
-          fontSize: pt['7.5'],
-          width: labelWidth,
-          paddingTop: 2,
-        }}
-      >
-        {tokenCase(String(l || ''))}
-      </Text>
-      <Text style={{ ...type.body, fontSize: pt['9.5'], flex: 1, lineHeight: multiline ? 1.4 : 1.3 }}>
-        {/* When an entity index is supplied, the value may carry ⟦entity:…⟧
-            tokens (NPC goal prose) — render through ProseText so they become
-            inline EntityRef links; otherwise it's plain text. */}
-        {index ? <ProseText text={String(value)} index={index} record={record} /> : safe(value)}
-      </Text>
-    </View>
+    <Text style={{ ...type.body, fontSize: small ? pt['8'] : pt['9.5'], lineHeight: 1.35, marginTop: small ? 2 : 0, marginBottom: small ? 0 : 3 }}>
+      <Text style={{ ...type.label_plain, color: palette.muted, fontSize: small ? pt['7'] : pt['7.5'] }}>{`${l}: `}</Text>
+      {index ? <ProseText text={String(value)} index={index} record={record} /> : safe(value)}
+    </Text>
+  );
+}
+
+/** What a person wants, how they deal with strangers and their secret: a line each, in the order of the page's card. */
+function PersonLines({ npc, index = null, record = null, small = false }) {
+  return (
+    <>
+      <PersonLine label="Wants" value={resourceKeysInLine(npc.motivation)} index={index} record={record} small={small} />
+      <PersonLine label="How they deal" value={npc.dealing} small={small} />
+      {(npc.secrets || []).map((s, i) => <PersonLine key={`sec-${i}`} label="Secret" value={secretPrinted(s)} small={small} />)}
+    </>
   );
 }
 
@@ -101,14 +94,14 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, line
 
       {all.length === 0 && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          No NPCs detailed for this settlement.
+          No NPCs recorded.
         </Text>
       )}
 
       {major.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            MAJOR FIGURES
+          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+            The most influential
           </Text>
           {major.map((npc, i) => (
             <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} lines={lines} town={settlement} />
@@ -119,8 +112,8 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, line
       {notable.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            NOTABLE FIGURES
+          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+            Others with influence
           </Text>
           <CompactGrid items={notable} index={index} voices={voices} lines={lines} />
         </View>
@@ -129,8 +122,8 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, line
       {other.length > 0 && (
         <View>
           <HairRule />
-          <Text style={{ ...type.label, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
-            OTHER NAMES OF NOTE
+          <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
+            Everyone else
           </Text>
           <OtherNamesGrid items={other} index={index} />
         </View>
@@ -185,13 +178,13 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
             </Pill>
           )}
           <View style={{ width: 4 }} />
-          <Pill tone="gold">Power {npc.power}</Pill>
+          <Pill tone="gold">Influence {npc.power}</Pill>
         </View>
       </View>
       {/* THE CARD'S TWO LINES (N-145 point 5 (a)), above its quote, as the screen's person card carries them */}
       <CardRoots lines={lines} id={personCardId(npc)} />
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
-      <CardVoice quotes={voices} kind="person" id={personCardId(npc)} />
+      <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />
 
       {/* Identity meta line */}
       <KeyValRow
@@ -199,6 +192,8 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
           npc.race ? { label: 'Race', value: humanize(npc.race) } : null,
           npc.gender ? { label: 'Sex', value: humanize(npc.gender) } : null,
           npc.age ? { label: 'Age', value: npc.age } : null,
+          npc.temperament ? { label: 'Temperament', value: npc.temperament } : null,
+          npc.flaw ? { label: 'Flaw', value: npc.flaw } : null,
           // PAGE-1 CARD (F4, 2026-11-20): the record's fact as the people card's Standing row prints it (the view row's
           // `standingLine`, cardStandingRead.js), never the stored `influence` band ("Influence: low").
           npc.standingLine ? { label: 'Standing', value: npc.standingLine } : null,
@@ -230,38 +225,11 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
         </View>
       )}
 
-      {/* Personality and motivation — labeled prose blocks. X-48: no look, voice or tell. */}
+      {/* What they want, how they deal and their secret, in the page's words. X-48: no look, voice or tell. */}
       <View style={{ marginTop: 4 }}>
-        <TextRow label="PERSONALITY" value={npc.personality} multiline />
-        <TextRow label="MOTIVATION"  value={resourceKeysInLine(npc.motivation)}  multiline index={index} record={town} />
-        <TextRow label="HOW THEY DEAL" value={npc.dealing} multiline />
+        {!npc.temperament && !npc.flaw && <PersonLine label="Personality" value={npc.personality} />}
+        <PersonLines npc={npc} index={index} record={town} />
       </View>
-
-      {/* Secrets */}
-      {npc.secrets?.length > 0 && (
-        <View style={{ marginTop: 3 }}>
-          <Text style={{ ...type.label, color: palette.bad, fontSize: pt['7.5'], marginBottom: 1 }}>
-            SECRETS
-          </Text>
-          {npc.secrets.map((s, si) => {
-            // Mirror cleanSecrets' admittance criteria (viewModel.js): object secrets
-            // can carry only what/stakes/label. The old text||description-only read
-            // dropped those even though the slice deliberately preserved them.
-            const t = typeof s === 'string'
-              ? s
-              : (s?.text || s?.description ||
-                 (s?.what ? (s.stakes ? `${s.what}: ${s.stakes}` : s.what) : '') ||
-                 s?.stakes || s?.label || '');
-            if (!t) return null;
-            return (
-              <View key={`sec-${si}`} style={{ flexDirection: 'row', marginBottom: 1, alignItems: 'flex-start' }}>
-                <Text style={{ color: palette.bad, marginRight: 4, fontSize: pt['9'] }}>·</Text>
-                <Text style={{ ...type.body, fontSize: pt['9'], flex: 1 }}>{safe(t)}</Text>
-              </View>
-            );
-          })}
-        </View>
-      )}
 
       {/* VERIFIER N6 (X-2): an NPC's plot hooks print in the Plot Hooks chapter only. */}
 
@@ -274,8 +242,7 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
           {/* ⛔ B4 (2026-11-09): the tie's sentence prints once, in Relationships (14); the card names the person and the tie. */}
           {npc.relationships.map((r, ri) => (
             <Text key={`rel-${ri}`} style={{ ...type.caption, color: palette.second, fontSize: pt['8'] }}>
-              · {label(r?.with || r?.target || r?.name)}
-              {r?.type ? safe(` - ${r.type}`) : ''}
+              {safe(r?.words)}
             </Text>
           ))}
         </View>
@@ -286,7 +253,8 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
 
 /**
  * OtherNamesGrid — 2-col tight list for the long-tail "also exists" tier.
- * Each row is a single line: name · title · faction · PWR.
+ * Each row: name · title · the power they belong to, then their wants, how
+ * they deal and their secret, a line each, as on the page (row 1543).
  */
 function OtherNamesGrid({ items, index }) {
   const rows = [];
@@ -296,7 +264,7 @@ function OtherNamesGrid({ items, index }) {
   return (
     <View>
       {rows.map((pair, ri) => (
-        <View key={`og-${ri}`} style={{ flexDirection: 'row', marginBottom: 1 }}>
+        <View key={`og-${ri}`} style={{ flexDirection: 'row', marginBottom: 1 }} wrap={false}>
           <View style={{ flex: 1, marginRight: 6 }}>
             {pair[0] && <OtherNameRow npc={pair[0]} index={index} />}
           </View>
@@ -314,14 +282,10 @@ function OtherNameRow({ npc, index }) {
   return (
     <View
       id={anchor}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'baseline',
-        paddingVertical: 2,
-        borderBottom: `0.3pt solid ${palette.border}`,
-      }}
+      style={{ paddingVertical: 2, borderBottom: `0.3pt solid ${palette.border}` }}
       wrap={false}
     >
+      <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
       <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['9'] }}>
         {safe(npc.name || 'Unnamed')}
       </Text>
@@ -336,9 +300,8 @@ function OtherNameRow({ npc, index }) {
           {safe(npc.factionLabel)}
         </Text>
       )}
-      <Text style={{ ...type.label, color: palette.muted, marginLeft: 5, fontSize: pt['7'] }}>
-        {npc.power}
-      </Text>
+      </View>
+      <PersonLines npc={npc} index={index} small />
     </View>
   );
 }
@@ -390,7 +353,7 @@ function CompactCard({ npc, index, voices = null, lines = null }) {
         <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], flex: 1 }}>
           {name}
         </Text>
-        <Pill tone="gold">Power {npc.power}</Pill>
+        <Pill tone="gold">Influence {npc.power}</Pill>
       </View>
       {(title || npc.factionLabel) && (
         <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 1 }}>
@@ -411,13 +374,8 @@ function CompactCard({ npc, index, voices = null, lines = null }) {
       {/* THE CARD'S TWO LINES (N-145 point 5 (a)), above its quote, as the screen's person card carries them */}
       <CardRoots lines={lines} id={personCardId(npc)} />
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
-      <CardVoice quotes={voices} kind="person" id={personCardId(npc)} />
-      {npc.motivation && (
-        <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, marginTop: 2, lineHeight: 1.3 }}>
-          <Text style={{ color: palette.faint }}>Motive: </Text>
-          {safe(resourceKeysInLine(npc.motivation))}
-        </Text>
-      )}
+      <CardVoice quotes={voices} kind="person" id={personCardId(npc)} byline={false} />
+      <PersonLines npc={npc} index={index} small />
       {/* VERIFIER N6 (X-2): the compact card's two hooks print in the Plot Hooks chapter only. */}
     </View>
   );

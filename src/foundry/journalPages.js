@@ -161,7 +161,7 @@ function tonightPage(settlement) {
   const sheet = composeTonightSheet(settlement);
   // THE OWNER'S VETO 3 (no connective lines): each hook prints its own text here, as it does on the
   // Plot Hooks page; no line points from one page to the other.
-  const hookLine = (h) => `- ${esc(h.text)}${h.source ? ` *(${esc(h.source)})*` : ''}`;
+  const hookLine = (h) => `- ${h.source ? `**${esc(h.source)}**: ` : ''}${esc(h.text)}`; // whose hook it is, first (row 1556)
   return md(
     sheet.opening ? md(`## ${sheet.crisis ? TONIGHT_COPY.crisis : TONIGHT_COPY.urgent}`, esc(sheet.opening)) : null,
     sheet.people.length ? md('', `## ${TONIGHT_COPY.people}`, sheet.people.map(p =>
@@ -233,7 +233,7 @@ function notableNpcPage(n, record) {
     // ⛔ An NPC's hooks print on the Plot Hooks page only, under People (the PDF's VERIFIER N6 rule
     // and STYLE-0 §3's keep-on rule; STYLE-RULINGS-2 B4, 2026-11-09).
     n.relationships.length ? md('', '## Relationships', n.relationships.map(r =>
-      bullet(typeof r === 'string' ? r : `${r.with || r.target || r.name || ''}${r.type ? `: ${r.type}` : ''}${r.description ? `. ${r.description}` : ''}`)) ) : null,
+      bullet(typeof r === 'string' ? r : `${r.words}${r.description ? `. ${r.description}` : ''}`)) ) : null,
   ) || null;
 }
 
@@ -248,7 +248,7 @@ function plotHooksPage(vm) {
     groups.map(({ page, hooks }) => md(
       '', `## ${esc(page.label)}`,
       // The source in words, no priority key (the owner's style law of 2026-11-07: the machinery out).
-      orderByName(hooks, h => (h.sourceName ? cap(humanize(h.sourceName)) : '')).map(h => `- ${esc(hookText(h.hook))}${h.sourceName ? ` *(${esc(cap(humanize(h.sourceName)))})*` : ''}`),
+      orderByName(hooks, h => (h.sourceName ? cap(humanize(h.sourceName)) : '')).map(h => `- ${h.sourceName ? `**${esc(cap(humanize(h.sourceName)))}**: ` : ''}${esc(hookText(h.hook))}`),
     )),
   );
 }
@@ -287,7 +287,7 @@ function identityPage(vm, settlement = vm.raw) {
     // EXPORTS-B24 · B2: the PDF's notes box: the generated notes in a town or larger, held to their rows' declarations; the user's own always.
     kv('Cultural notes', cultureOnPage(settlement, id.anchor.culturalNotes).notes),
     // FOOD-4: the food record's foodways line, through the one reader — the PDF chapter's row.
-    kv('Foodways', foodwaysLineOf(settlement)),
+    kv('Food', foodwaysLineOf(settlement)),
     // ⛔ No '## Quarters' section before the plat (X-47); the view model keeps `id.quarters`.
   ) || null;
 }

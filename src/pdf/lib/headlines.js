@@ -354,11 +354,6 @@ export function defenseTone(def) {
 }
 
 // ── Services ───────────────────────────────────────────────────────────────
-const CATEGORY_WORDS = Object.freeze({
-  economy: 'trade and farming', crafts: 'crafts', religious: 'faith', government: 'government',
-  infrastructure: 'infrastructure', defense: 'defence', adventuring: 'adventuring', criminal: 'crime',
-  entertainment: 'entertainment', magic: 'magic', exotic: 'the exotic',
-});
 export function servicesHeadline(services, record = null) { // NAMES BUILD 6 (CN-4): handed the print's record, each house through the door on its STORED name
   if (!services) return null;
   const list = services.detailed || [];
@@ -379,7 +374,7 @@ export function servicesHeadline(services, record = null) { // NAMES BUILD 6 (CN
     byCat[c] = (byCat[c] || 0) + 1;
   }
   const sorted = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
-  const groups = sorted.slice(0, 2).map(([c, n]) => `${CATEGORY_WORDS[c] || humanize(c).toLowerCase()} (${n})`);
+  const groups = sorted.slice(0, 2).map(([c, n]) => `${printedGroupingOf(cap(humanize(c)))} (${n})`);
   return `${capFirst(countWord(total))} institutions; the largest groups are ${listOf(groups)}.`;
 }
 
@@ -436,7 +431,7 @@ export function viabilityHeadline(viability) {
   if (notViable) {
     const issues = viability.criticalIssues || [];
     const first = String(issues[0]?.description || issues[0]?.message || '').trim().replace(/\.$/, '');
-    const more = issues.length > 1 ? ` ${capFirst(countWord(issues.length - 1))} more problem${issues.length - 1 === 1 ? '' : 's'} as grave stand${issues.length - 1 === 1 ? 's' : ''} behind it.` : '';
+    const more = issues.length > 1 ? ` There ${issues.length === 2 ? 'is' : 'are'} ${countWord(issues.length - 1)} more critical issue${issues.length === 2 ? '' : 's'}.` : '';
     return first ? `Not viable. ${capFirst(first)}.${more}` : 'Not viable: it cannot last as it stands.';
   }
   if (!band && viability.viable !== true && !viability.verdict) return null;
@@ -449,12 +444,13 @@ export function viabilityHeadline(viability) {
       ? `Viable, but it cannot feed itself: ${shareWords} of the food it lacks comes in by ${channel}.`
       : 'Viable, but it cannot feed itself, and nothing comes in to close the gap; it lives on its stores.';
   }
-  // AR-21c (the fifteenth chair's ruling, 2026-12-04): "as long as the N trade routes … stay open" never over a town whose
+  // What `dependencyCount` counts is the kinds of goods the place must buy in, never its roads (row 1569).
+  // AR-21c (the fifteenth chair's ruling, 2026-12-04): the line that leans on trade never stands over a town whose
   // Trade tile reads isolated (the slice's `metrics.tradeAccess`, the economic record's own word, which the tile prints);
   // there the head is the verdict's first clause.
   const isolated = /isolated/i.test(String(viability.metrics?.tradeAccess || ''));
   if ((band ? band === 'VIABLE WITH CRITICAL DEPENDENCIES' : true) && deps > 0 && !isolated) {
-    return `Viable, as long as the ${countWord(deps)} trade ${deps === 1 ? 'route it depends on stays' : 'routes it depends on stay'} open.`;
+    return 'Viable, as long as the goods it must buy in keep arriving.';
   }
   return firstClause ? `Viable: ${firstClause}.` : 'Viable.';
 }
@@ -508,7 +504,7 @@ export function npcsHeadline(npcs) {
 // ── Hooks ──────────────────────────────────────────────────────────────────
 /** The group a reader knows, by the page the chapter prints the hook under (plotHooks.js :: PLOT_HOOK_SOURCE_PAGES). */
 const HOOK_GROUP_PLAIN = Object.freeze({
-  npcs: 'the people', relationships: 'the town\'s ties', history: 'its history and its tensions',
+  npcs: 'the people', relationships: 'the settlement’s ties', history: 'its history and its tensions',
   traditions: 'its traditions', viability: 'its outlook', defense: 'its defence',
 });
 export function hooksHeadline(hooks) {
@@ -524,7 +520,7 @@ export function hooksHeadline(hooks) {
     byPage[id] = (byPage[id] || 0) + 1;
   }
   const [topId, topCount] = Object.entries(byPage).sort((a, b) => b[1] - a[1])[0];
-  const where = HOOK_GROUP_PLAIN[topId] || 'the town';
+  const where = HOOK_GROUP_PLAIN[topId] || 'the settlement';
   const total = all.length;
   const count = total <= 12 ? capFirst(countWord(total)) : String(total);
   if (topCount === total) return `${count} hook${total === 1 ? '' : 's'} to pull, all of them belonging to ${where}.`;
@@ -549,3 +545,4 @@ export function relationshipsHeadline(rel) {
   if (internal.length) bits.push(`${countWord(internal.length)} tie${internal.length === 1 ? '' : 's'} among its own people`);
   return `${capFirst(listOf(bits))}.`;
 }
+import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // row 1533: a group by the word its heading prints

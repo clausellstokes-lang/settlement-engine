@@ -174,50 +174,38 @@ describe('IdentityDailyLife — the food balance reads as a tri-state, not a bin
   const SURPLUS  = { dailyProduction: 700, dailyNeed: 500, surplus: 200, deficit: 0 };
   const DEFICIT  = { dailyProduction: 300, dailyNeed: 500, surplus: 0, deficit: 200 };
 
-  test('a DEFICIT still reads as a deficit (control, unchanged)', () => {
+  // RE-KEYED (rows 1560 and 1568 of the second pass): the callout left the chapter whole, for Economics gives the account of
+  // the food and the callout could deny the paragraph above it. So each state reads as no verdict at all.
+  const VERDICTS = [/falls short of what people eat/, /More is grown and brought in/, /food supply is reliable/, /in balance/, /200 units/, /[+]0 units/];
+
+  test('a DEFICIT is no verdict of this chapter', () => {
     const text = chapterText(DEFICIT);
-    // re-keyed (STYLE-RULINGS-2 B4, 2026-11-09): the anchor row prints the state in a word, not the
-    // engine's daily units; the Economics chapter carries the figures.
-    // RE-KEYED (SURFACES-2 item 1, the chair's ruling (r2) of 2026-11-14): the anchor's Food row prints the food
-    // band's one home (domain/display/foodWordShown.js) or nothing; its own Deficit / Surplus / Balanced is gone. This
-    // save holds no food record, so no Food row; the Daily Life callout keeps the figures' verdict.
-    expect(text).toContain('falls short of what people eat each day');
-    expect(text).not.toContain('Food  Deficit'); // anchored: the callout is asserted present one line above
-    expect(text).not.toContain('200 units'); // anchored: same
+    expect(text).toContain('Balanceford');
+    for (const said of VERDICTS) expect(text).not.toMatch(said); // anchored: the chapter is on this render, a line above
   });
 
-  test('a SURPLUS still reads as a surplus (control, unchanged)', () => {
+  test('a SURPLUS is no verdict of this chapter', () => {
     const text = chapterText(SURPLUS);
-    // re-keyed (STYLE-RULINGS-2 B4, 2026-11-09): the state in a word, and the callout's surplus in
-    // words, not the engine's units.
-    // RE-KEYED (SURFACES-2 item 1, (r2)): no second vocabulary on the anchor row; the callout keeps its words.
-    expect(text).toContain('More is grown and brought in than people eat each day');
-    expect(text).not.toContain('Food  Surplus'); // anchored: the callout is asserted present one line above
-    expect(text).not.toContain('200 units'); // anchored: same
-    expect(text).toContain('The local food supply is reliable');
+    expect(text).toContain('Balanceford');
+    for (const said of VERDICTS) expect(text).not.toMatch(said); // anchored: the chapter is on this render, a line above
   });
 
   test('a BALANCED settlement is never told it runs a surplus of zero', () => {
     const text = chapterText(BALANCED);
-    // The anchor row and the Daily Life callout both stop claiming a surplus.
-    expect(text).not.toContain('+0 units'); // anchored: 'Balanced' + 'in balance' are asserted PRESENT below — the chapter rendered and chose the third word
-    expect(text).not.toContain('Surplus of 0 units'); // anchored: same — the callout rendered ('in balance' below)
-    expect(text).not.toContain('The local food supply is reliable'); // anchored: same — the verdict sentence rendered as 'in balance' below
-    // ...and the callout says the estate's own third state instead. RE-KEYED (SURFACES-2 item 1, (r2)): the anchor
-    // row no longer prints "Balanced", a word of its own: it prints the food band or nothing.
-    expect(text).toContain('in balance');
-    expect(text).not.toContain('Food  Balanced'); // anchored: 'in balance' asserted present one line above
+    expect(text).toContain('Balanceford');
+    expect(text).not.toContain('Surplus of 0 units'); // anchored: the chapter is on this render, a line above
+    for (const said of VERDICTS) expect(text).not.toMatch(said); // anchored: same
   });
 
-  test('the anchor\'s Food row prints the food band\'s word, the one the Tonight page prints (SURFACES-2 item 1)', () => {
+  test('the line of facts prints the food band\'s word, the one the Tonight page prints (SURFACES-2 item 1)', () => {
     const settlement = {
       name: 'Balanceford', tier: 'town', population: 900,
       economicViability: { metrics: { foodBalance: SURPLUS } },
       economicState: { foodSecurity: { label: 'Secure', foodRecord: { band: 'secure', gapPct: 3, normalImportPct: 10 } } },
     };
     const text = collectText(IdentityDailyLife({ settlement, vm: buildViewModel({ settlement }) })).join(' ');
-    expect(text).toContain('Food  Pressured');
-    expect(text).not.toContain('Food  Surplus'); // anchored: the row is asserted present one line above
+    expect(text).toContain('Food security: Pressured');
+    expect(text).not.toContain('Surplus'); // anchored: the word is asserted present one line above
   });
 
   test('a settlement whose food was never calculated asserts nothing about food', () => {
@@ -248,12 +236,16 @@ describe('IdentityDailyLife — the food balance reads as a tri-state, not a bin
  * are the exact surface the chip lived on, so that is what is read.
  */
 describe('IdentityDailyLife — the magic word-grade with no writer is gone', () => {
-  /** Every KeyValRow label in a chapter's element tree, in render order. */
+  /** Every KeyValRow label, and every label of the line of facts, in a chapter's element tree, in render order. */
   function chipLabels(node, out = []) {
     if (node == null || typeof node !== 'object') return out;
     if (Array.isArray(node)) { for (const c of node) chipLabels(c, out); return out; }
     if (Array.isArray(node?.props?.pairs)) {
       for (const pair of node.props.pairs) if (pair?.label) out.push(String(pair.label).toUpperCase());
+    }
+    // the chapter's facts are one line since row 1568: "Food security: Secure · Trade route: Road"
+    if (typeof node?.props?.children === 'string' && node.props.children.startsWith('Food security: ')) {
+      for (const fact of node.props.children.split(' · ')) out.push(fact.split(':')[0].toUpperCase());
     }
     if (typeof node?.type === 'function') { chipLabels(node.type({ ...node.props }), out); return out; }
     if (node?.props?.children != null) chipLabels(node.props.children, out);
@@ -286,16 +278,16 @@ describe('IdentityDailyLife — the magic word-grade with no writer is gone', ()
     // readiness prints on the Defense chapter, not here.)
     expectAbsentWithAnchor(chipLabels(IdentityDailyLife({
       settlement: villageSettlement, vm: villageVm,
-    })), 'MAGIC', 'FOOD', 'chapter 02 on a generated village');
+    })), 'MAGIC', 'FOOD SECURITY', 'chapter 02 on a generated village');
     expectAbsentWithAnchor(chipLabels(IdentityDailyLife({
       settlement: metropolisSettlement, vm: metropolisVm,
-    })), 'MAGIC', 'FOOD', 'chapter 02 on a generated metropolis');
+    })), 'MAGIC', 'FOOD SECURITY', 'chapter 02 on a generated metropolis');
   });
 
   test('D1 in print: the anchor facts no longer repeat what the Overview strip, Power and Defense print', () => {
     const labels = chipLabels(IdentityDailyLife({ settlement: villageSettlement, vm: villageVm }));
     for (const gone of ['GOVERNING', 'PROSPERITY', 'SAFETY', 'DEFENSE']) {
-      expectAbsentWithAnchor(labels, gone, 'FOOD', `chapter 02 anchor ${gone}`);
+      expectAbsentWithAnchor(labels, gone, 'FOOD SECURITY', `chapter 02 anchor ${gone}`);
     }
     // ⚠ THE THREADBARE SAVE IS NOT ASSERTED HERE, and the reason is the anchor rather than
     // the claim. Its whole anchor-facts panel is gated on having any anchor fact at all, so

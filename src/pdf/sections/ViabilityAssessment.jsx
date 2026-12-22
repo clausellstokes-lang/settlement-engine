@@ -1,30 +1,26 @@
 /**
- * ViabilityAssessment — chapter 10. Verdict banner, magic dependency callout
- * with active magic chains, by-design contradictions, issues with suggested
- * fixes per row, warnings, structural violations, active stress effects (the
- * stress itself and its hook are the Overview crisis card's, X-3), and key metrics.
+ * ViabilityAssessment — chapter 10. The verdict's line and its summary, reliance on
+ * magic, by-design contradictions, the critical issues and the others with suggested
+ * fixes per row, warnings, structural violations and the effects of a crisis (the
+ * crisis itself and its hook are the Overview crisis card's, X-3).
  *
  * Editable fields:
  *   - viability.summary
- *   - viability.issue.<i>.note
  *   - viability.contradiction.<i>
  */
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
-  ChapterBand, ChapterHeadline, BulletList, HairRule, Tag,
+  ChapterBand, ChapterHeadline, BulletList, HairRule,
 } from '../primitives/Dense.jsx';
 import { viabilityHeadline, viabilityTone } from '../lib/headlines.js';
-import { Pill } from '../primitives/Pill.jsx';
-import { FIRST_SURVEY_SENTENCE } from '../../copy/sectionHelp.js';
-import { Callout } from '../primitives/Callout.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
-import { type, palette, space, pt, swatch } from '../theme.js';
-import { cap, label, noteText, smart, humanize, stripZwnj, safe } from '../lib/format.js';
-import { tokenCase } from '../../domain/display/labelCase.js';
-import { viabilityVerdict } from '../../domain/display/viabilityVerdict.js';
+import { type, palette, space, pt } from '../theme.js';
+import { label, noteText, humanize, safe } from '../lib/format.js';
 import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js';
+import { statusCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
+import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { houseLabelsInTextShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4, CN-5): through the door
 
 const SEVERITY_TONE = {
@@ -35,7 +31,6 @@ const SEVERITY_TONE = {
 
 export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse }) {
   const v = vm.viability;
-  const verdict = viabilityVerdict(v);
   // ROUND THREE, ruling (a): a stored sentence that names a house (the siege's "N institutions
   // critically impaired by siege: Taverns (5-20), …", written at birth by viability.js) is read with
   // each held house's label, as the page's Outlook reads it; the record keeps its bytes.
@@ -50,6 +45,9 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
   const violations = v.structuralViolations || [];
   const stressCons = v.stressConsequences || [];
   const contradictions = v.byDesignContradictions || [];
+  const { 'viability.magicDependency': magicProse = null, ...proseHere } = stateProse?.viability || {};
+  const magicChains = orderByName((v.activeMagicChains || []).map((ch) => statusCase(label(ch) || humanize(String(ch)))).filter(Boolean), (w) => w).join(', ');
+  const isCritical = (/** @type {any} */ iss) => String(iss?.severity || '').toLowerCase() === 'critical';
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
@@ -57,64 +55,36 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         eyebrow="11"
         title="Outlook"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={verdict.label}
       />
 
       <ChapterHeadline tone={viabilityTone(v)}>
         {viabilityHeadline(v)}
       </ChapterHeadline>
 
-      {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}
-      <StateProse stateProse={stateProse} tab="viability" />
+      {/* The verdict is said once, on the bare paper (row 1576): the line above, then the summary. */}
+      <EditableProse
+        name="viability.summary"
+        defaultValue={trimViabilitySummary(stripViabilityToken(v.summary || ''))}
+        lines={2}
+        style={{ ...type.body, fontSize: pt['9.5'] }}
+      />
 
-      {/* ── Verdict callout ────────────────────────────────── */}
-      {/* UX consolidation 2026-10-30 (RULINGS-T2 T2-11, T2-12; X-8), print parity with the
-          Outlook tab: the summary drops the plot-hook count and the dependency clause (display
-          only, the DM-editable field keeps its name), and the chapter carries ONE vintage label
-          below; the section headers carry no "First Survey" suffix. */}
-      <Callout tone={verdict.tone} kicker="VERDICT" title={verdict.label}>
-        <EditableProse
-          name="viability.summary"
-          defaultValue={trimViabilitySummary(stripViabilityToken(v.summary || ''))}
-          lines={2}
-          style={{ ...type.body, fontSize: pt['9.5'] }}
-        />
-        <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
-          {FIRST_SURVEY_SENTENCE}
-        </Text>
-      </Callout>
+      {/* ── The mounted state prose (the screen's ProseBlock positions); the one on magic stands under its own head ── */}
+      <StateProse stateProse={{ viability: proseHere }} tab="viability" />
 
-      {/* ── Magic dependency ───────────────────────────────── */}
-      {(v.magicDependency || v.activeMagicChains?.length > 0) && (
-        <View
-          style={{
-            marginBottom: space.sm,
-            padding: 6,
-            borderLeft: `2pt solid ${palette.ai}`,
-            backgroundColor: swatch['#F5F0FF'],
-            borderRadius: 2,
-          }}
-          wrap={false}
-        >
-          {/* magicDependency is generation-frozen; the chapter's one vintage label covers it (X-8). */}
-          <Text style={{ ...type.label, color: palette.ai, fontSize: pt['8'], marginBottom: 2 }}>
-            MAGIC DEPENDENCY
+      {/* ── Reliance on magic: only where a chain is named or a paragraph speaks of it (row 1570) ── */}
+      {(magicChains || magicProse) && (
+        <View style={{ marginBottom: space.sm }} wrap={false}>
+          <HairRule />
+          <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
+            Reliance on magic
           </Text>
-          {/* T2-15 MERGE in print: DS-DEF-9's reading (printed with the chapter's state prose)
-              replaces this static explanation where it speaks. */}
-          {!stateProse?.viability?.['viability.magicDependency'] && (
-            <Text style={{ ...type.body, fontSize: pt['9.5'], color: palette.ink }}>
-              This settlement leans on arcane infrastructure. If magic-supporting institutions
-              are removed or their staff lost, the dependent chains below would fail.
-            </Text>
-          )}
-          {v.activeMagicChains?.length > 0 && (
-            <View style={{ marginTop: 3, flexDirection: 'row', flexWrap: 'wrap', gap: 3 }}>
-              {v.activeMagicChains.map((ch, i) => (
-                <Tag key={`amc-${i}`} tone="ai">{label(ch) || humanize(String(ch))}</Tag>
-              ))}
-            </View>
-          )}
+          {magicChains ? (
+            <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{`These supply chains run on magic: ${magicChains}.`}</Text>
+          ) : null}
+          {magicProse ? (
+            <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{proseToPlainText(magicProse)}</Text>
+          ) : null}
         </View>
       )}
 
@@ -171,18 +141,18 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
         </View>
       )}
 
-      {/* ── Issues ─────────────────────────────────────────── */}
-      {issues.length > 0 && (
-        <View style={{ marginBottom: space.sm }}>
+      {/* ── Issues: the page's two headings, so no word before a name (row 1573) ── */}
+      {[['Critical issues', issues.filter(isCritical)], ['Issues', issues.filter((iss) => !isCritical(iss))]].map(([head, rows]) => (rows.length > 0 ? (
+        <View key={head} style={{ marginBottom: space.sm }}>
           <HairRule />
-          <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
-            ACTIVE ISSUES · {issues.length}
+          <Text style={{ ...type.label_plain, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
+            {`${head} (${rows.length})`}
           </Text>
-          {orderByName(issues, (iss) => String(iss?.title || '')).map((iss, i) => (
+          {orderByName(rows, (iss) => String(iss?.title || '')).map((iss, i) => (
             <IssueRow key={`iss-${i}`} iss={iss} idx={i} lead={viabilityHeadline(v)} />
           ))}
         </View>
-      )}
+      ) : null))}
 
       {/* ── Warnings + structural violations (compact rows) ── */}
       {(warnings.length > 0 || violations.length > 0) && (
@@ -227,55 +197,16 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
           <Text style={{ ...type.label, color: palette.bad, fontSize: pt['8'], marginBottom: 3 }}>
             ACTIVE STRESS EFFECTS
           </Text>
-          <BulletList
-            items={stressCons}
-            tone="bad"
-            bullet="·"
-            itemRender={(c) => housed(label(c) || (typeof c === 'string' ? c : c?.text || ''))}
-          />
-        </View>
-      )}
-
-      {/* ── Metrics ────────────────────────────────────────── */}
-      {/* ⛔ THE MACHINERY OFF THE PAGE (STYLE-RULINGS-2 B4, 2026-11-09): the assessment's own tallies
-          (`criticalIssueCount`, `dependencyCount`, `warningCount`) are the engine's bookkeeping, and the
-          chapter already counts what it lists ("ACTIVE ISSUES · 1"); they leave. The labelled stats the
-          law keeps stay, a stored key read in words ("mountain_pass" reads "Mountain Pass").
-          tests/pdf/restoredSubsections.test.js (B4) */}
-      {readerMetrics(v.metrics).length > 0 && (
-        <View>
-          <HairRule />
-          <Text style={{ ...type.label, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
-            KEY METRICS
-          </Text>
-          {readerMetrics(v.metrics).slice(0, 12).map(([k, val]) => (
-            <View
-              key={`m-${k}`}
-              style={{
-                flexDirection: 'row',
-                alignItems: 'baseline',
-                paddingVertical: 3,
-                borderBottom: `0.3pt solid ${palette.border}`,
-              }}
-              wrap={false}
-            >
-              <Text
-                style={{
-                  ...type.label_plain,
-                  color: palette.muted,
-                  fontSize: pt['7.5'],
-                  width: 130,
-                }}
-              >
-                {tokenCase(stripZwnj(humanize(k)))}
-              </Text>
-              <Text style={{ ...type.body, flex: 1, fontSize: pt['9'], color: palette.ink }}>
-                {formatVal(val)}
-              </Text>
+          {/* each effect with its own sentence under its name, as on the page (row 1571) */}
+          {stressCons.map((c, i) => (
+            <View key={`sc-${i}`} style={{ marginBottom: 4 }} wrap={false}>
+              {stressName(c) ? <Text style={{ ...type.body_em, fontSize: pt['9.5'] }}>{housed(stressName(c))}</Text> : null}
+              {stressWords(c) ? <Text style={{ ...type.body, fontSize: pt['9.5'] }}>{housed(stressWords(c))}</Text> : null}
             </View>
           ))}
         </View>
       )}
+
     </PageChrome>
   );
 }
@@ -299,8 +230,7 @@ function IssueRow({ iss, idx, lead = '' }) {
       wrap={false}
     >
       <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 2 }}>
-        <Pill tone={tone}>{cap(iss.severity || 'note')}</Pill>
-        <Text style={{ ...type.body_em, fontSize: pt['10'], color: palette.ink, marginLeft: 6, flex: 1 }}>
+        <Text style={{ ...type.body_em, fontSize: pt['10'], color: palette.ink, flex: 1 }}>
           {iss.title || humanize(iss.type || 'Issue')}
         </Text>
       </View>
@@ -327,39 +257,18 @@ function IssueRow({ iss, idx, lead = '' }) {
           ))}
         </View>
       )}
-      <View style={{ marginTop: 3 }}>
-        <Text style={{ ...type.label, fontSize: pt['7'], color: palette.muted, marginBottom: 1 }}>
-          DM NOTE
-        </Text>
-        <EditableText
-          name={`viability.issue.${idx}.note`}
-          defaultValue={iss.priorityNote || ''}
-          style={{ ...type.body, fontSize: pt['8.5'] }}
-        />
-      </View>
+      {iss.priorityNote ? (
+        <Text style={{ ...type.body, fontSize: pt['8.5'], fontStyle: 'italic', marginTop: 3 }}>{safe(iss.priorityNote)}</Text>
+      ) : null}
     </View>
   );
 }
 
-/** The metrics a reader is shown: every entry but the assessment's own counts (`…Count`). */
-function readerMetrics(metrics) {
-  return Object.entries(metrics || {}).filter(([k]) => !/count$/i.test(k));
-}
-
-function formatVal(val) {
-  if (val == null || val === '') return '–';
-  if (typeof val === 'number') return smart(val);
-  if (typeof val === 'string') return /^[a-z]+(_[a-z]+)+$/.test(val) ? cap(humanize(val)) : val;
-  if (typeof val === 'boolean') return val ? 'yes' : 'no';
-  if (typeof val === 'object') {
-    if (val.deficit != null && val.deficit > 0) return `−${smart(val.deficit)}`;
-    if (val.surplus != null) return `+${smart(val.surplus)}`;
-    if (val.label) return val.label;
-    if (val.value != null) return formatVal(val.value);
-    return '–';
-  }
-  return String(val);
-}
+/** A crisis effect's name and its own sentence, as the page's row reads them. @param {any} c */
+const stressName = (c) => (typeof c === 'string' ? '' : c?.title || c?.label || '');
+/** @param {any} c @returns {string} */
+const stressWords = (c) => (typeof c === 'string' ? c
+  : (c?.description && typeof c.description === 'object' ? c.description.short || c.description.text : c?.description || c?.message) || c?.text || '');
 
 export default ViabilityAssessment;
 import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
