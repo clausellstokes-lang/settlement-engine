@@ -144,7 +144,7 @@ export const ROWS = [
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A plate is not a blog', 'return `Keep this under ${HALL_BIO_MAX} characters.`;'],
   ['RULED-8', 'FB4', 'src/components/account/FounderChairBio.jsx', 'That wording can’t be used here. Think this is wrong?', "'That wording cannot be used. If this is wrong, write to Support.'"],
   ['RULED-8', 'SE5', 'src/components/account/AccountSecuritySection.jsx', 'For your security we re-check', null],
-  ['RULED-8', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'one-time magic link', '{PROVIDER_LABELS.email} is linked.'],
+  ['RULED-8', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'one-time magic link', "{PROVIDER_LABELS.email}</span>"],
   ['RULED-8', 'SE11', 'src/components/account/AccountSecuritySection.jsx', 'Two-factor authentication', null],
   ['RULED-8', 'SE13', 'src/components/account/AccountSecuritySection.jsx', 'Lost a device? Sign out everywhere to revoke every session.', null],
   ['RULED-8', 'SE14', 'src/components/account/AccountSecuritySection.jsx', 'Sign out all', '              Sign out everywhere\n'],
@@ -228,7 +228,7 @@ export const ROWS = [
   // replaced absent (the row above it re-aimed to the new state, or to null where the line was cut).
   ['PLAIN-REST-1', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'Nothing was changed; press Retry.', "'Email preferences did not load.'"],
   ['PLAIN-REST-1', 'SE5', 'src/components/account/AccountSecuritySection.jsx', 'Your current password is checked before it is changed.', null],
-  ['PLAIN-REST-1', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'You can also ask the sign-in screen to email you a sign-in link.', '{PROVIDER_LABELS.email} is linked.'],
+  ['PLAIN-REST-1', 'SE10', 'src/components/account/AccountSecuritySection.jsx', 'You can also ask the sign-in screen to email you a sign-in link.', "{PROVIDER_LABELS.email}</span>"],
   ['PLAIN-REST-1', 'SE13', 'src/components/account/AccountSecuritySection.jsx', 'If you lose a device, press Sign out everywhere.', null],
   ['PLAIN-REST-1', 'SB4', 'src/components/account/AccountSubscriptionSection.jsx', "{freeNarrationUnused && <>{' '}<span", null],
   ['PLAIN-REST-1', 'N5', 'src/components/account/AccountSubscriptionSection.jsx', 'Try Narrate.', null],

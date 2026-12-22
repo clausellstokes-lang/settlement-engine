@@ -134,16 +134,14 @@ export default function AccountRecoveryQuestionsSection() {
 
         {done && <OkBanner>{t('auth.security.account.saved')}</OkBanner>}
 
-        {/* Status — set / not set, with the current questions listed when set. */}
+        {/* Status: none set, or not read. Once they are set the list below says it. */}
         {current === null ? (
           <div style={{ fontSize: FS['14'], color: BODY }}>Loading your questions…</div>
-        ) : (
+        ) : hasQuestions ? null : (
           <div style={{ fontSize: FS['14'], color: INK, fontWeight: 600 }}>
-            {hasQuestions
-              ? t('auth.security.account.statusSet')
-              : loadFailed
-                ? t('auth.security.account.statusLoadFailed')
-                : t('auth.security.account.statusNotSet')}
+            {loadFailed
+              ? t('auth.security.account.statusLoadFailed')
+              : t('auth.security.account.statusNotSet')}
           </div>
         )}
 

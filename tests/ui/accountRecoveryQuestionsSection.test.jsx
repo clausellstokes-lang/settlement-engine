@@ -49,7 +49,7 @@ describe('AccountRecoveryQuestionsSection — already-set status', () => {
     render(<AccountRecoveryQuestionsSection />);
 
     expect(authGetSecurityQuestionIds).toHaveBeenCalled();
-    await screen.findByText('Your recovery questions are set.');
+    await screen.findByText('Current questions');
     // Display text for the stored ids is resolved and listed.
     expect(screen.getByText(/name of your first pet/i)).toBeTruthy();
     expect(screen.getByText(/what city were you born/i)).toBeTruthy();

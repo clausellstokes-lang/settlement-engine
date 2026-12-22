@@ -83,10 +83,10 @@ describe('W4d — Security section wires the auth methods', () => {
     await waitFor(() => expect(authMock.getIdentities).toHaveBeenCalled());
     expect(screen.getByText('Security')).toBeTruthy();
     expect(screen.getByText('Sign-in methods')).toBeTruthy();
-    // M-9e (§7.4): the sign-out-everywhere control now lives in the "Active session"
+    // M-9e (§7.4): the sign-out-everywhere control now lives in the "Where you are signed in"
     // panel (device + signed-in-at), with the "Sign out all" button relocated beside it
     // (asserted by the next test). The standalone "Sign out everywhere" heading is gone.
-    expect(screen.getByText('Active session')).toBeTruthy();
+    expect(screen.getByText('Where you are signed in')).toBeTruthy();
   });
 
   test('"Sign out everywhere" calls signOutEverywhere', async () => {

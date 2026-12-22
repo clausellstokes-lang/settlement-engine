@@ -306,7 +306,6 @@ export const en = Object.freeze({
       account: {
         heading:     'Recovery questions',
         prose:       'If you forget your password, you answer one of your two questions, chosen at random, to show the account is yours.',
-        statusSet:    'Your recovery questions are set.',
         statusNotSet: 'No recovery questions set.',
         // RULED-8 RQ2: the read failed, so the page does not know whether questions are set.
         statusLoadFailed: 'Your recovery questions did not load. Reload the page.',

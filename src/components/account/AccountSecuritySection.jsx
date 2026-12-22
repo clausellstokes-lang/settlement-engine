@@ -319,8 +319,9 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                 );
               })}
               {connectedProviders.has('email') && (
-                <div style={{ fontSize: FS['14'], color: BODY, marginTop: SP.xs }}>
-                  {PROVIDER_LABELS.email} is linked.
+                <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.xs}px 0`, flexWrap: isMobile ? 'wrap' : 'nowrap' }}>
+                  <span style={{ flex: isMobile ? '1 1 100%' : 1, fontSize: FS['14'], color: INK, fontWeight: 600 }}>{PROVIDER_LABELS.email}</span>
+                  <span style={{ fontSize: FS['14'], color: swatch.success, fontWeight: 700 }}>Linked</span>
                 </div>
               )}
             </div>
@@ -333,11 +334,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
         <div>
           <div style={actionRow}>
             <div style={{ flex: 1 }}>
-              <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Active session</div>
+              <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Where you are signed in</div>
               <div style={{ fontSize: FS['14'], color: INK, marginTop: 2, lineHeight: 1.45 }}>
                 {activeSession?.deviceLabel || deviceFallback || 'This device'}
                 {accountDate(activeSession?.signedInAt)
-                  ? <span style={{ color: BODY }}> · signed in {accountDate(activeSession?.signedInAt)}</span>
+                  ? <span style={{ color: BODY }}> · since {accountDate(activeSession?.signedInAt)}</span>
                   : null}
               </div>
               <div style={{ fontSize: FS['14'], color: BODY, marginTop: 2, lineHeight: 1.45 }}>
@@ -353,10 +354,6 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               )}
             </div>
           </div>
-        </div>
-
-        <div style={{ fontSize: FS['14'], color: BODY, fontFamily: sans }}>
-          Signed in as <span style={{ color: SECOND, fontWeight: 700 }}>{auth.user?.email}</span>.
         </div>
       </div>
     </Section>

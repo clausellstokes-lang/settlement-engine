@@ -184,3 +184,12 @@ describe('AccountSecuritySection: a failure is said, and a failed reading is nev
     }
   });
 });
+
+// NEW WORDS 13, rows 957, 961, 982.
+it('the password is a method like the others: a row, its name and its state; the address is said at the page\'s head alone', async () => {
+  render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
+  const row = (await screen.findByText('Email and password')).parentElement;
+  expect(row.textContent).toBe('Email and passwordLinked');
+  expect(screen.getByText('Where you are signed in')).toBeTruthy();
+  expect(screen.queryByText(/me@example\.test/)).toBeNull(); // anchored: the section is drawn
+});
