@@ -10,13 +10,16 @@ Every commit below is HELD for READER 1.
   `countedAddress` and `readBodyWithin` moved letter for letter from `engine-generate/index.ts` to
   `_shared/rateLimit.ts`; `engine-generate` imports them.
 - B, `auth-recovery`: 60f2d0152a. Its counts. `tests/security/authRecoveryCounts.pglite.test.js` is new.
-- C, `engine-generate`: the commit after it. A posted town is measured before it is read: 60 entries for the five named
+- C, `engine-generate`: ef17f57221. A posted town is measured before it is read: 60 entries for the five named
   lists, 250 for another list of words, 500 for a list of rows. `tests/security/enginePostedLists.test.js` is new.
   The longest lists found in towns forged with everything on: 47, 248 and 463.
+- D, `send-email`: 902e782770, and its pin 94630ff47d. The open list is empty.
+- E, `ingest-events`: 8d5af6cd95. A day's count for each address.
+- F's second half, `health`: the commit after it. The deep probe reads one row.
 
 ## NOT BUILT YET
 
-- D `send-email`; E `ingest-events`; F `unsubscribe`, `health`.
+- F, `unsubscribe`: the page's words and the two shared files it needs are with the second chair.
 
 ## RED AND WHY
 
@@ -41,10 +44,21 @@ Every commit below is HELD for READER 1.
 
 - `supabase/functions/auth-recovery/index.test.ts`: the case of the two caps reads the last count of a call where it
   read the first; the account is counted last.
+- `supabase/functions/send-email/index.test.ts`: the cases of the daily-limit letter answer 403 where they answered
+  200 or 400, with nothing sent; the four cases of the limiter stand on the signed-in path, their statuses as they were.
+- `tests/lib/emailTemplates.test.js`: the pin of the open list, from one name to none, named by the page.
 
 ## CHOICES NOT BUILT
 
-- None.
+- D: the open path's code stands with nothing on its list; `notifyCapWarning` in `src/lib/emailLifecycle.js` has no
+  caller; `docs/abuse-model.md`, `docs/email-lifecycle.md` and a comment of `supabase/config.toml` still name the
+  letter on the open path.
+- E: the body is held to its cap as before; `readBodyWithin` stands ready for it.
+
+## AT THE JOIN
+
+- `supabase/functions/send-email/index.test.ts`: `lane/new-words-1-2026-12-21` changed the words of the first two
+  `cap_warning` cases; this lane's text stands there. Its other lines are untouched here.
 
 ## RESUME PLAN
 
