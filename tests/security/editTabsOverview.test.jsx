@@ -206,7 +206,7 @@ describe('G-T7: the census of the places that print the arrival scene, the origi
     const overview = readFileSync(join(ROOT, 'src/components/new/tabs/OverviewTab.jsx'), 'utf8');
     expect(overview).toMatch(/<FieldWords part=\{ARRIVAL\} field=\{\['arrivalScene'\]\}>/);
     expect(overview).toMatch(/<FieldWords key=\{j\} part=\{ORIGIN\} field=\{\['settlementReason', j\]\}>/);
-    expect(overview).toMatch(/<FieldWords part=\{address\} field=\{desc\}>\{tensionDescriptionShown\(r,t\)\}<\/FieldWords>/);
+    expect(overview).toMatch(/<FieldWords part=\{address\} field=\{desc\}><OverviewMentions text=\{tensionDescriptionShown\(r,t\)\} \/><\/FieldWords>/);
     expect(readFileSync(join(ROOT, 'src/components/new/tabs/HistoryTab.jsx'), 'utf8')).toMatch(/<FieldWords part=\{address\} field=\{desc\}><HistoryMentions text=\{v\.text\}\/><\/FieldWords>/);
   });
 });
