@@ -62,20 +62,21 @@ Lane `lane/accents-2026-12-22`, cut from `65a2563e34`. The towns for the owner: 
 
 ## SIGNED BY THE SEAT (the owner's word of 19:28:49 UTC on 2026-12-20; no test deleted, skipped or loosened)
 
-- a0789e88c6, 1a51603921, 2d733fda16: a plain name moved to the marked one, the same line. namesWired, namesOwnLanguage, culturesAfrican,
+- a0789e88c6, 1a51603921, 2d733fda16 and the last test commit: a plain name moved to the marked one, the same line. namesWired, namesOwnLanguage, culturesAfrican,
   nameRowsArabic, nameRowsCeltic, nameRowsCelticPeoples, nameRowsNorse, nameRowsSlavic, nameRowsSouthAsian, nameRowsSteppe, noOwnParent,
-  namingDecontamination, namingSignedSwaps, bar3People2Rows, bar4PeopleKinds. Where a line held a list to plain English letters it holds
+  namingDecontamination, namingSignedSwaps, bar3People2Rows, bar4PeopleKinds,
+  crisisStandInWords, powerSeatRender (one row). Where a line held a list to plain English letters it holds
   it to its people's own letters, and that no word of the map is left plain. The wired rows are read through the map
   (`tests/fixtures/peoplesAccents.json`), so a list is held letter for letter.
 - 30401fab5f and 54d690ddc8: two reviewed closures of the Herald gain the same two leaves, `plainLetters.js` and `searchLetters.js`.
 - 1e29dbedf9: `lookOrder.js` imported nothing; it imports the one table, and the case holds it to that line alone.
 
-## RED, NOT SORTED (none names what this lane changed, as far as each log tells)
+## RED, NOT SORTED (read by their logs alone; no run was made on the base)
 
 - tests/components: dossierLabelCase 1, handlerNotCrossed 1, npcCardAllegianceHandler 1, officeOneWord127 2,
   phoneChromeFloor.census 3, powerSeatRender 3.
 - tests/data: faceHonorificsHolder 2, tailHistoryBatch1 1, tailHistoryBatch2 2, tailHistoryBatch3 1, tailHistoryBatch6 1.
-- tests/domain: bar3Defecon2Lines 2, bar4SafetyKinds 1, bar7OrderUnderTheLaw 3, crisisRenameCascade 3, crisisStandInWords 1,
+- tests/domain: bar3Defecon2Lines 2, bar4SafetyKinds 1, bar7OrderUnderTheLaw 3, crisisRenameCascade 3,
   factionRename 2, powerProseNameInSentences 2, powerRenameCascadeHomes 2, supplyLineWord 1, tailCrisisBatch3 2, titleKeyDoor127 2,
   traditionDescription 2.
 - tests/domain/dossier: dossierSearchWords 1, storedHookShown 2.
