@@ -388,3 +388,11 @@ describe('16. support is a role', () => {
     await server(`select public.service_update_profile_metadata($1, $2, '{"role": "user"}'::jsonb, 'a reason')`, [ADMIN, SECOND]);
   });
 });
+
+describe("17. a broadcast's sign-in may stand a little ahead", () => {
+  const send = (age) => server("select public.queue_operator_broadcast($1, 'service', 'A subject', 'A body', 'custom_service', 'all', $2) as r", [ADMIN, age]);
+  it('a minute ahead is taken; more, an old one, or none is refused', async () => {
+    for (const age of [-1, 0, 300]) expect((await send(age))[0].r, String(age)).toBeTruthy();
+    for (const age of [-61, 301, null]) await expect(send(age), String(age)).rejects.toThrow(/fresh password verification/);
+  });
+});

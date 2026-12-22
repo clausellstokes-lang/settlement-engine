@@ -25,6 +25,7 @@
 --   14. a hide names a comment that is there (169's body).
 --   15. a settlement staff removed is picked no longer (053's body).
 --   16. support is a role (017's body).
+--   17. a broadcast's sign-in may stand a little ahead (194's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1480,5 +1481,81 @@ begin
     );
 
   return jsonb_build_object('before', before_row, 'after', after_row);
+end;
+$$;
+
+-- -- 17. a broadcast's sign-in may stand a little ahead (194's body) -------------------------------------------------
+create or replace function public.queue_operator_broadcast(
+  p_actor uuid,
+  p_class text,
+  p_subject text,
+  p_body text,
+  p_template text,
+  p_audience text,
+  p_two_key_amr_age_s integer
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_role text;
+  v_id uuid;
+  v_job uuid;
+  v_now timestamptz := now();
+  v_send_after timestamptz := v_now + interval '5 minutes';
+  v_count integer;
+  v_subject text := nullif(btrim(coalesce(p_subject, '')), '');
+  v_body text := nullif(btrim(coalesce(p_body, '')), '');
+  v_template text := coalesce(nullif(btrim(p_template), ''), 'custom_service');
+  v_template_class text;
+begin
+  select role into v_role from public.profiles where id = p_actor;
+  if v_role not in ('admin', 'developer') then raise exception 'not authorized'; end if;
+  if not public.account_is_active(p_actor) then raise exception 'operator account is not active'; end if;
+  if p_audience is distinct from 'all' then raise exception 'broadcast audience must be all'; end if;
+  if p_two_key_amr_age_s is null or p_two_key_amr_age_s not between -60 and 300 then -- 253: two clocks may differ by a minute
+    raise exception 'fresh password verification is required';
+  end if;
+  if p_class not in ('service', 'announcement') then raise exception 'invalid message class'; end if;
+  if v_subject is null or length(v_subject) > 160 then raise exception 'invalid subject'; end if;
+  if v_body is null or length(v_body) > 10000 then raise exception 'invalid body'; end if;
+  v_template_class := public.operator_message_class_for_template(v_template);
+  if v_template_class is null then
+    raise exception 'unknown operator message template: %', v_template using errcode = '22023';
+  end if;
+  if v_template_class is distinct from p_class then
+    raise exception 'operator message template % requires class %, not %',
+      v_template, v_template_class, p_class using errcode = '22023';
+  end if;
+
+  select count(*)::integer into v_count
+    from public.profiles p
+   where p.created_at <= v_now and p.deleted_at is null;
+  insert into public.operator_messages (
+    kind, message_class, sender_role, sender_user_id, subject, body, template_key,
+    audience, status, audience_snapshot_at, audience_count, created_at, send_after
+  ) values (
+    'broadcast', p_class, v_role, p_actor, v_subject, v_body, v_template,
+    'all', 'queued', v_now, v_count, v_now, v_send_after
+  ) returning id into v_id;
+  insert into public.operator_message_delivery_jobs (
+    message_id, audience_snapshot_at, next_attempt_at
+  ) values (v_id, v_now, v_send_after)
+  returning id into v_job;
+  perform public.write_audit(
+    p_action => 'queue_operator_broadcast', p_target_type => 'operator_message',
+    p_target_id => v_id::text,
+    p_after => jsonb_build_object(
+      'class', p_class, 'template', v_template, 'audience', 'all',
+      'audience_count', v_count, 'job_id', v_job, 'send_after', v_send_after
+    ),
+    p_user_notified => false, p_actor_id => p_actor
+  );
+  return jsonb_build_object(
+    'message_id', v_id, 'job_id', v_job, 'status', 'queued',
+    'send_after', v_send_after, 'audience_count', v_count
+  );
 end;
 $$;
