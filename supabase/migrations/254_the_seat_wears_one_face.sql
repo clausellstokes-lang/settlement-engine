@@ -416,7 +416,9 @@ begin
     taken := taken || free;
     out := out || jsonb_build_object(i, free);
   end loop;
-  return out;
+  -- a person's own tie is named by the person
+  return out || coalesce((select jsonb_object_agg(e.i, 'tie_' || (out ->> substr(e.i, 5))) from unnest(every) as e(i)
+                           where left(e.i, 4) = 'tie_' and out ? substr(e.i, 5)), '{}'::jsonb);
 end;
 $$;
 revoke all on function public._reader_face_ids(jsonb, jsonb, text) from public, anon, authenticated;

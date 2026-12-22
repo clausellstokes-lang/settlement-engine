@@ -95,6 +95,21 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect(apart).toEqual([]);
   }, 180_000);
 
+  it('a person\'s own tie is named by the person, in both faces', async () => {
+    const town = clone(TOWN);
+    const was = 'npc_power_red_hand';
+    town.npcs[0].id = was;
+    town.npcs.push({ id: 'npc_well_1', name: 'Bea', role: 'Well keeper', category: 'economy' });
+    town.relationships = [{ id: `tie_${was}`, from: was, to: 'npc_well_1', type: 'friend', npc1Name: 'Ada', npc2Name: 'Bea' }, { id: 'tie_npc_well_1', from: 'npc_well_1', to: was, type: 'friend', npc1Name: 'Bea', npc2Name: 'Ada' }];
+    const browser = clone(readerFaceOf(town));
+    const told = browser.npcs[0].id;
+    expect(told).not.toBe(was);
+    expect(browser.relationships.map((t) => [t.id, t.from, t.to])).toEqual([[`tie_${told}`, told, 'npc_well_1'], ['tie_npc_well_1', 'npc_well_1', told]]);
+    const [{ j }] = await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(town)]);
+    expect(j.relationships).toEqual(browser.relationships);
+    for (const face of [browser, j]) expect(JSON.stringify(face)).not.toMatch(/red_hand/i);
+  });
+
   it('the words, the lists of keys and the closed seats are the browser\'s', async () => {
     const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
     for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));

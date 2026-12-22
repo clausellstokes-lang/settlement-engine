@@ -320,6 +320,7 @@ function idsFaced(s, h, ruler) {
     taken.add(free);
     ids.set(id, free);
   }
+  for (const id of all) if (id.startsWith('tie_') && ids.has(id.slice(4))) ids.set(id, `tie_${ids.get(id.slice(4))}`); // a person's own tie is named by the person
   return ids;
 }
 
