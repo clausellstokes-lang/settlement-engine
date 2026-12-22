@@ -11,13 +11,13 @@
  *
  * The arms, in the brief's order:
  *   (1) per moved role: under the law the band moves (Guild Master, Thieves Guild Master -> high; Council
- *       Member -> moderate), without it (absent, 1, the string '2', an unshipped 3, no config) it does not;
+ *       Member -> moderate), without it (absent, 1, the string '2', an unshipped 4, no config) it does not;
  *   (2) the place-size case: a TOWN born under the law (and a city for the thieves' guildmaster): the cards
  *       of those roles read their corrected band; the same seed born dark (law 1 FORCED) reads them low; the
  *       one `_rng()` call of `generateNPCPowerLevel` holds (every card's id and name pair across the two births);
  *   (3) the old law is the old expression, by a differential in ONE tree and with NO stored digest (UK-FOLLOW,
  *       the chair's 22:01Z ruling on SEAT-9 item 81: goldens are the owner's, and a lane adds none):
- *       (a) every role the lists and the fold can meet reads, under absent, 1, '2', 3 and no config, the band of
+ *       (a) every role the lists and the fold can meet reads, under absent, 1, '2', 4 and no config, the band of
  *           a local restatement of the OLD expression; under the law it differs on EXACTLY a declared set;
  *       (b) a town and a city born with the key truly ABSENT (stripped off `birthConfig`'s output) and born
  *           with law 1 forced deep-equal, the one config key excepted, and that key is the only difference;
@@ -45,7 +45,7 @@ const LAW = Object.freeze({ _seatLawVersion: 2 });
 /** dark, FORCED: law 1 in the config itself, never what `birthConfig` mints today (UK-FOLLOW cure 2) */
 const DARK = Object.freeze({ _seatLawVersion: 1 });
 /** every config that reads the OLD law: absent, 1, a string, an unshipped version, and no config at all */
-const OLD_LAWS = [['absent', {}], ['1', { _seatLawVersion: 1 }], ['"2"', { _seatLawVersion: '2' }], ['3', { _seatLawVersion: 3 }], ['no config', undefined]];
+const OLD_LAWS = [['absent', {}], ['1', { _seatLawVersion: 1 }], ['"2"', { _seatLawVersion: '2' }], ['4', { _seatLawVersion: 4 }], ['no config', undefined]];
 
 /** a born card's pool role, read off its title (people/poolMap.js :: POOL_BY_TITLE, then the `other` mint's rows) */
 const ROLE_OF_TITLE = new Map(Object.entries(POOL_BY_TITLE).map(([title, row]) => [title, row[0]]));
@@ -73,7 +73,7 @@ describe('(1) per moved role: the band moves under the law, and only under it', 
       expect(powerBandOfRole(role, { config: LAW }), `${role}: a settlement carrying the law in its config`).toBe(band);
     }
   });
-  test('each of the three reads low without the law (absent, 1, "2", 3, no config)', () => {
+  test('each of the three reads low without the law (absent, 1, "2", 4, no config)', () => {
     for (const [role] of MOVED) {
       for (const [label, config] of OLD_LAWS) expect(powerBandOfRole(role, config), `${role}: ${label}`).toBe('low');
       expect(powerBandOfRole(role), `${role}: one argument`).toBe('low');
@@ -161,7 +161,7 @@ describe('(3) the old law is the old expression: every role\'s band, and a birth
     'Wealthy Merchant': 'moderate', 'wealthy merchant': 'moderate',
     'Wealthiest Merchant': 'moderate', 'wealthiest merchant': 'moderate',
   };
-  test('(a) every role reads the old expression under absent, 1, "2", 3 and no config; under the law EXACTLY the declared set moves', () => {
+  test('(a) every role reads the old expression under absent, 1, "2", 4 and no config; under the law EXACTLY the declared set moves', () => {
     expect(EVERY_ROLE.length, 'the role list').toBeGreaterThan(ROLES.length);
     expect(ROLES.length, 'the pool roles').toBeGreaterThan(0);
     const oldSide = collectSeedFailures(EVERY_ROLE, (role) => {
@@ -212,7 +212,7 @@ describe('(3) the old law is the old expression: every role\'s band, and a birth
 });
 
 describe('(4) UK (b), its own arm: the stem \'wealthiest merchant\' reads moderate under the law only', () => {
-  test('Wealthiest Merchant reads moderate under the law, and low without it (absent, 1, "2", 3, no config)', () => {
+  test('Wealthiest Merchant reads moderate under the law, and low without it (absent, 1, "2", 4, no config)', () => {
     expect(powerBandOfRole('Wealthiest Merchant', LAW)).toBe('moderate');
     expect(powerBandOfRole('Wealthiest Merchant', { config: LAW }), 'a settlement carrying the law in its config').toBe('moderate');
     for (const [label, config] of OLD_LAWS) expect(powerBandOfRole('Wealthiest Merchant', config), label).toBe('low');

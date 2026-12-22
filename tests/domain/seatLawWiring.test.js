@@ -30,6 +30,7 @@ import {
 } from '../../src/domain/density/densityCreateBoundary.js';
 import {
   DEFAULT_SEAT_LAW_VERSION,
+  GRID_SEAT_LAW_VERSION,
   HOLDER_SEAT_LAW_VERSION,
   NEW_SETTLEMENT_SEAT_LAW_VERSION,
   SEAT_LAW_CONFIG_KEY,
@@ -37,6 +38,7 @@ import {
   newSettlementSeatLaw,
   readSeatLawVersion,
   resolveSeatLawVersion,
+  ruledByTheGrid,
   seatsByHolder,
 } from '../../src/domain/seat/seatLaw.js';
 import { isAllowedConfigKey } from '../../src/store/configSlice.js';
@@ -71,12 +73,13 @@ function tearDownLitSeatLaw() {
 }
 
 describe('the seat law (CS10) is WIRED and lands DARK', () => {
-  it('the vocabulary: one key, two versions, the dial lit', () => {
+  it('the vocabulary: one key, three versions, the dial at the second', () => {
     expect(SEAT_LAW_CONFIG_KEY).toBe('_seatLawVersion');
-    expect([...SEAT_LAW_VERSIONS]).toEqual([1, 2]);
+    expect([...SEAT_LAW_VERSIONS]).toEqual([1, 2, 3]);
     expect(Object.isFrozen(SEAT_LAW_VERSIONS)).toBe(true);
     expect(DEFAULT_SEAT_LAW_VERSION).toBe(1);
     expect(HOLDER_SEAT_LAW_VERSION).toBe(2);
+    expect(GRID_SEAT_LAW_VERSION).toBe(3);
     // the lit dial (the flip, 2026-11-23): this arm pinned the default and a mint of {} until that day
     expect(
       NEW_SETTLEMENT_SEAT_LAW_VERSION,
@@ -144,7 +147,7 @@ describe('the seat law (CS10) is WIRED and lands DARK', () => {
     expect(seatsByHolder({ _config: { [SEAT_LAW_CONFIG_KEY]: 2 } })).toBe(true);
 
     // FAIL CLOSED — absent, a string, an unshipped version, null, NaN, an empty bag.
-    const failClosed = [undefined, '2', 3, null, Number.NaN, {}];
+    const failClosed = [undefined, '2', '3', 4, null, Number.NaN, {}];
     for (const value of failClosed) {
       expect(readSeatLawVersion(value), `readSeatLawVersion(${String(value)})`).toBe(1);
       for (const shape of [
@@ -160,6 +163,12 @@ describe('the seat law (CS10) is WIRED and lands DARK', () => {
       expect(resolveSeatLawVersion(bag), `resolve ${String(bag)}`).toBe(1);
       expect(seatsByHolder(bag)).toBe(false);
     }
+    // THE GRID'S LAW (3): it is the holder's law and more, and no other version answers it.
+    for (const shape of [{ [SEAT_LAW_CONFIG_KEY]: 3 }, { config: { [SEAT_LAW_CONFIG_KEY]: 3 } }]) {
+      expect(resolveSeatLawVersion(shape)).toBe(3);
+      expect([seatsByHolder(shape), ruledByTheGrid(shape)]).toEqual([true, true]);
+    }
+    for (const value of [undefined, 1, 2, '3', 4]) expect(ruledByTheGrid({ [SEAT_LAW_CONFIG_KEY]: value })).toBe(false);
     // The explicit default is a v1 world, not a marker of anything else.
     expect(resolveSeatLawVersion({ [SEAT_LAW_CONFIG_KEY]: 1 })).toBe(1);
     // A settlement's own `config` is read FIRST (the order `regenSection` reads), so a
