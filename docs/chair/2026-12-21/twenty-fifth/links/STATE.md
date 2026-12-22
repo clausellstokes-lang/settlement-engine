@@ -7,11 +7,13 @@ LINKS 2 CARRIES THIS LANE ON, from 9ed3c056a2 (LINKS 1's tip; its record stands 
 - A. RUN: the seven files of tests/pdf that name the entity index, all green. The bundle guards under tests/build that read the
   built site, 40 files: 36 green; four red, the same cases on the ground cb1d721e76 (built and run there), none touched:
   cultureProfilesLazy 1, engineChunkLazy 1, generationWorkerLazy 1 (3307361 bytes on both), vendorPdfLazy 8.
+  Built and run once more on the finished tip: the same 36 and four, case for case.
 - 7878e6b8a9 E: a link to a power printed otherwise ("The Guard" for "Military/Guard") brings that power's own row into view, on
   both faces, at a desk's width and a phone's: four cases, green before any cure; no code was needed.
 - 85ee83991a B: a house's name on Services, on Power and in the search's results is the one inline link to its entry.
 - 91d1b82ab8 B: the entry's two lines, on the maker's page alone (the chair's ruling of 04:06 UTC): "Needed to make" (the goods of
   this settlement's own size, printed names, A to Z) and, outside the Defence group, "Defence" with the Defence page's own word.
+- eec5e46658 those two lines are plain words, not a run of links.
 - PowerTab.jsx: only the houses' links, the host of the small page and the `audience` handed for it alone.
 
 ## LINKS 2: HELD, for READER 4
@@ -53,17 +55,44 @@ LINKS 2 CARRIES THIS LANE ON, from 9ed3c056a2 (LINKS 1's tip; its record stands 
   selector in institutionsRollProves, organicHousesTowns, everyNameIsALink and its walk.
 - SIGNED BY THE SEAT: institutionLabelSeam's roster 13 to 12; lucideTotality's gate roster, one name less; ruinFilterRoster, one row
   for the other (140 stands); basePowerHouseLink and urbanBandInstitutions, the import's path.
-- RED ON THE GROUND TOO: lucideTotality 1 (npcComponents.jsx is cleared); institutionLabelSeam.census 1.
+- SIGNED BY THE SEAT, b86c2a07f9, figures that follow the small page out: rawColorLiteral 844 to 840; deepCraftKillList borderRadius
+  37 to 36; lucideTotality's roster A 9 to 8; four rows of .prose-numerics-baseline.json for PowerStrata.jsx, five lines up.
+- 793552f9d3 powerTabSupport: OLD, the link's title read "Go to Grand Market"; NEW, its press goes to that house's entry.
+- THE WIDE NAMED RUN, 150 files that name what this lane touched (137 light, 13 heavy), each red file run on 9ed3c056a2 too, or read
+  against the red list of LINKS 1 below. Every red of this seat's own was cured. WHAT STAYS RED WAS RED BEFORE IT, in 34 light files
+  and 5 heavy ones: dossierPhoneFloorAllViews 3, organicHousesTowns 2, peopleRollProves 3, institutionsRollProves 1,
+  servicesBillProves 1. Three of the light files stand under tests/security or beside it: oldRosterShapeOnPlayersPage 1 (red on
+  9ed3c056a2 too, not touched).
+- SEEN, on the ground too, not touched: EconomicsTab.jsx line 226 draws a paragraph (CommaLine) inside a paragraph (the entry's line).
 
 ## LINKS 2: FOR STRIKING
 
 - `houseDescriptionLine.js` keeps its second answer (`identity`), which nothing asks for now: the guard's own leaf, not touched.
 
+## LINKS 2: G, THE PICTURES, `links/pictures/`
+
+- Koenigsing, a town (the walk's seed `links-own`: two neighbours and the maker's own foundry), the maker's page, one record on both
+  sides; OLD 2d1dd06fc4 above NEW, 390 and 1280: relationships, power, history, npcs; and institutions and services, which this seat
+  changed. The site's bar and footer are hidden in the pictures alone.
+
+## LINKS 2: H, THE CROWDED LINES (nothing changed for them)
+
+- Counted: a paragraph that is a sentence of six words or more, on six settlements and both faces, 2655 of them. More than one word in
+  six underlined: 436 (343 on the maker's page, 93 on the players').
+- By tab: Relationships 301, Rumours 52, People 32, Power 25, Plot Hooks 6, Daily Life 6, Overview 5, Traditions 4, Defence 2, Outlook 2,
+  Crisis 1. Nearly all are short sentences that name two people whose names are three or four words long.
+- The worst three on the page as it opens: crowded-2-outlook (9 of 16 words), crowded-1-rumours (8 of 16), crowded-3-rumours (5 of 14);
+  and crowded-commonest-relationships (6 of 14), the kind most of them are.
+
+## LINKS 2: I, THE PLAYERS' PAGE
+
+- Every tab of six settlements on the players' page, 9ed3c056a2 beside this tip: not one letter moved. On the maker's page only
+  Institutions moved, by the entry's two lines.
+
 ## LINKS 2: RESUME PLAN
 
-1. `git fetch origin lane/links-2026-12-21`, check it out, `npm ci`; read `seats/SEAT-LINKS-2.txt` on the record lane and this top part.
-2. Points A to F are built. OWED: the wide named run's result; G, the pictures; H, the crowded paragraphs; I, the players' words before
-   and after.
+1. THE LIST IS DONE, A to I. Nothing is open on this lane but READER 4's reading of 8ad974eff9 and 549b6bb355.
+2. A successor: `git fetch origin lane/links-2026-12-21`, check it out, `npm ci`; read `seats/SEAT-LINKS-2.txt` and this top part.
 
 ---
 
