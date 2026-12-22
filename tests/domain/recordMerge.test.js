@@ -72,13 +72,13 @@ function sample63() {
   const all = goldenCorpus();
   const seen = new Set();
   const oneEach = [];
-  for (const row of all.slice(0, 504)) {
+  for (const row of all.slice(0, 588)) {
     const pair = `${row.settType}|${row.terrainOverride}`;
     if (seen.has(pair)) continue;
     seen.add(pair);
     oneEach.push(row);
   }
-  return [...oneEach, ...all.slice(504)];
+  return [...oneEach, ...all.slice(588)];
 }
 
 const build = (row) => {
@@ -171,7 +171,8 @@ describe('EM-R0c — the merge: the consequence of an edit is the difference of 
     // lent are gone; 10 rows fall to one food entry) -> 51 at the review-intake lane's merge of rung 1 696ea58b6 (the
     // household-named housing menus). 51 at the integration tip and at each of the nine wave-lane tips, the same
     // histogram (12 rows at one entry), so the wave does not move it.
-    expect(subjects.length, 'the rows carrying a food collection the two re-derivations can outgrow').toBe(51);
+    // 2026-12-22 (THE WHOLE COPY, DIAL 1): 51 -> 49 of the same 63 rows, re-measured by `withFood()`.
+    expect(subjects.length, 'the rows carrying a food collection the two re-derivations can outgrow').toBe(49);
 
     const padded = [];
     const leaked = [];
@@ -198,7 +199,8 @@ describe('EM-R0c — the merge: the consequence of an edit is the difference of 
     // 2026-10-01, the urban band (ODQ §934.86): 54 -> 61, the same re-measured denominator as A3's.
     // 2026-10-30, the service re-map (RS-1..RS-13, ODQ §934.101): 61 -> 63, A3's re-measured denominator again.
     // 2026-11-08 (GREEN-BASE): 63 -> 51, A3's re-measured denominator again (69960e5d9, then 696ea58b6).
-    expect(subjects.length, 'the rows whose food collection has two entries to permute').toBe(51);
+    // 2026-12-22 (THE WHOLE COPY): 51 -> 49, A3's re-measured denominator again.
+    expect(subjects.length, 'the rows whose food collection has two entries to permute').toBe(49);
 
     const notJoined = [];
     const neighboursMoved = [];

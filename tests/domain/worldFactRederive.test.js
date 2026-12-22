@@ -211,6 +211,18 @@ const CULTURE_READERS = Object.freeze([
   'src/generators/npcStructure.js',
   'src/generators/people/rareSecrets.js',
   'src/generators/power/relationshipArchetypes.js',
+  // 2026-12-22 (THE WHOLE COPY, DIAL 1): eight files JOINED the set. Five read the culture for a person's name by its own people's rule
+  // (nameMaker.js, africanName.js, familyFirstName.js, ownNames.js, peopleKeyOf.js), the crisis's people read it for the same
+  // draw, and the seat's decision reads the culture's leaning to a way of ruling; mintTitles.js through a module's name alone
+  // (data/cultureOfficeTitles.js: the foodLand.js precedent: reported, not filtered).
+  'src/generators/people/africanName.js',
+  'src/generators/people/crisisPeople.js',
+  'src/generators/people/familyFirstName.js',
+  'src/generators/people/mintTitles.js',
+  'src/generators/people/nameMaker.js',
+  'src/generators/people/ownNames.js',
+  'src/generators/people/peopleKeyOf.js',
+  'src/generators/power/seatDecision.js',
 ]);
 
 describe('EM-B2b — world facts by consequence: the route, the refusals and the stated radius', () => {

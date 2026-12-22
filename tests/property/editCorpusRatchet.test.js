@@ -112,8 +112,8 @@ const movedKeys = (before, after) => HELD_KEYS.filter((key) => h(before[key]) !=
 /** The stride, by `tests/domain/recordMerge.test.js :: sample63`'s own rule, re-derived here. */
 function sample63() {
   const all = goldenCorpus(); const seen = new Set(); const oneEach = [];
-  for (const row of all.slice(0, 504)) { const pair = `${row.settType}|${row.terrainOverride}`; if (!seen.has(pair)) { seen.add(pair); oneEach.push(row); } }
-  return [...oneEach, ...all.slice(504)];
+  for (const row of all.slice(0, 588)) { const pair = `${row.settType}|${row.terrainOverride}`; if (!seen.has(pair)) { seen.add(pair); oneEach.push(row); } }
+  return [...oneEach, ...all.slice(588)];
 }
 const ROWS = sample63();
 /** @type {?Array<{ key: string, cfg: object, base: object }>} */
