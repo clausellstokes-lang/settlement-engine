@@ -677,8 +677,8 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
       const opening = printed.find((w) => /^(Viable|Not viable)\b/.test(w));
       expect(opening, `${town}: the outlook chapter's first line opens on no verdict`).toBeTruthy();
       expect(
-        // The tab's own vintage label since the UX consolidation (T2-11) replaced the caption.
-        screened.some((w) => w.startsWith('Judged at the first survey.')),
+        // The tab's own summary, which names the settlement (the vintage label left with row 1138).
+        screened.some((w) => w.includes(String(settlements.get(town)?.name)) && !isVerdict(wordOf(w))),
         `${town}: the viability tab rendered its empty state, so the parity below is vacuous`,
       ).toBe(true);
 

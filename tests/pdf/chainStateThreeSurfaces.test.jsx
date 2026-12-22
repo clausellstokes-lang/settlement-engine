@@ -111,7 +111,7 @@ const outputDisagreements = (town) => {
   const f = (/** @type {unknown} */ x) => String(x).toLowerCase().trim();
   // RE-KEYED BY IDENTITY (PDF-2 item 5, BRIEF-BAR8, 2026-11-17; rule R8): the tab's card hands `chainOutputsOnCard` the chain it
   // renders (`tabCard`), not the stored chain; the claim and its form are kept.
-  const tab = new Map(town.economicState.activeChains.map((/** @type {any} */ c) => [chainPrintName(c, town).label, chainOutputsOnCard(tabCard(c, town), town).slice(0, 3).map((/** @type {any} */ o) => f(goodNamePrinted(o)))])); // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
+  const tab = new Map(town.economicState.activeChains.map((/** @type {any} */ c) => [chainPrintName(c, town).label, chainOutputsOnCard(tabCard(c, town), town).slice(0, 3).map((/** @type {any} */ o) => f(printedName(goodNamePrinted(o))))])); // the tab's own last reader (row 618) // re-aimed to the printed spelling, the chair's signing of 14:00 UTC on 2026-12-20
   /** @type {string[]} */ const out = [];
   for (const row of find(EconomicsTrade({ settlement: town, narrativeMode: false, vm, stateProse: null }), (n) => typeof n.type === 'function' && n.type.name === 'ChainRow')) {
     const label = chainPrintName(row.props.chain, town).label; const want = tab.get(label) || [];
@@ -164,7 +164,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
     // "Quality tools and weapons"; r2r-thorp-38, a refused forage card); the five above held none.
     const seeds = ['r2r-thorp-0', 'r2r-hamlet-0', 'r2r-hamlet-16', 'r2r-metropolis-14', 'r2r-city-0', 'r2r-village-8', 'r2r-village-17', 'r2r-village-25', 'r2r-thorp-38'];
     const thorp = birth720('r2r-thorp-0');
-    const faith = thorp.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, thorp).label === 'Faith & Worship');
+    const faith = thorp.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, thorp).label === 'Faith & worship');
     expect(faith?.outputs, 'anchored: the record stores the parish outputs').toContain('Religious services');
     expect(chainOutputsShown(faith, thorp), 'anchored: the tab prints none (no church here)').toEqual([]);
     expect(seeds.map((seed) => ({ seed, out: outputDisagreements(birth720(seed)) }))).toEqual(seeds.map((seed) => ({ seed, out: [] })));
@@ -175,7 +175,7 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
 
   test('a chain run only through a neighbour\'s house prints no state on the card (r2r-thorp-0); the guard town agrees whole (r2r-city-0)', () => {
     const thorp = birth720('r2r-thorp-0');
-    const faith = cardOf(thorp, 'Faith & Worship');
+    const faith = cardOf(thorp, 'Faith & worship');
     expect(faith, 'anchored: the card prints').toBeTruthy();
     expect(faith?.statusLabel).toBe('');
     expect(disagreements(thorp)).toEqual([]);

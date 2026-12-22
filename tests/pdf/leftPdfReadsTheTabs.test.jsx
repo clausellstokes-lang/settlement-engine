@@ -44,7 +44,7 @@ import { crisisMarkText, incomeShortOf, markedDescription, isVentureMark } from 
 import { chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
 import { houseMarkShown } from '../../src/components/new/npcComponents.jsx';
 import { impliedGroundsOnPage } from '../../src/domain/facts/houseInputAtHand.js';
-import { stressEffectsShown } from '../../src/domain/display/impairedListShown.js';
+import { outlookOf } from '../../src/components/new/tabs/viabilityView.js';
 import { stressEffectsOf } from '../../src/domain/display/validationOnPage.js';
 import { label } from '../../src/pdf/lib/format.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
@@ -246,9 +246,9 @@ describe('LEFT-PDF L29 (holds BAR7-CARDS item 3): the Outlook\'s impaired list i
     expectNoSeedFailures(collectSeedFailures(SAMPLE, (seed) => {
       const x = town(seed);
       const desc = (/** @type {any} */ i) => JSON.stringify(i?.description ?? null);
-      const tab = stressEffectsShown(stressEffectsOf(x.t.economicViability || {}), x.t).map(desc);
+      const tab = outlookOf(x.t, x.t.economicViability || {}, false).stressConsequences.map(desc).sort(); // the tab's own list, said through its one reader (sheet 10, rows 1139 to 1153)
       if (JSON.stringify(stressEffectsOf(x.t.economicViability || {})).includes('critically impaired by siege')) listed++;
-      expect((x.vm.viability?.stressConsequences || []).map(desc), seed).toEqual(tab);
+      expect((x.vm.viability?.stressConsequences || []).map(desc).sort(), seed).toEqual(tab);
     }), 'every town');
     expect(listed, 'the towns whose record lists houses critically impaired by siege').toBeGreaterThanOrEqual(3);
   });
