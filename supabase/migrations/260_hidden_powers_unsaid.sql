@@ -328,7 +328,7 @@ begin
     continue when nxt = i;
     free := nxt;
     n := 2;
-    while free = any(taken) loop
+    while free = any(taken) and strpos(nxt, 'faction_capture') = 0 loop -- two captures of one season, told of one power, bear one id: what closes the one takes both lines
       free := nxt || '_' || n;
       n := n + 1;
     end loop;
