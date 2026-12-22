@@ -154,7 +154,6 @@ const MAP_SUBTREE = Object.freeze([
   'src/components/map/HeraldBody.jsx',
   'src/components/map/HeraldCommandBody.jsx',
   'src/components/map/HeraldForecast.jsx',
-  'src/components/map/HeraldHeadline.jsx',
   'src/components/map/HeraldJudgmentPointer.jsx',
   'src/components/map/HeraldMobileCompanion.jsx',
   'src/components/map/HeraldStrip.jsx',

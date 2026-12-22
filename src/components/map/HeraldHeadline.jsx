@@ -14,7 +14,6 @@
 // voice-family scans stay green.
 
 import { useMemo, useState } from 'react';
-import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useStore } from '../../store/index.js';
 
 import { BORDER, BORDER2, CARD, FS, GOLD, INK, MUTED, SECOND, sans, swatch } from '../theme.js';
@@ -148,7 +147,7 @@ export default function HeraldHeadline({ item, worldState, nameById, nested = fa
       {canTrace && !voiced && (
         <div>
           <IconButton onClick={() => setOpen(o => !o)} aria-expanded={open} size="sm">
-            {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+            <span aria-hidden="true">{open ? '▾' : '▴'}</span>
             {open ? 'Hide the causes' : 'Trace the causes'}
           </IconButton>
           {open && (
