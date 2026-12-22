@@ -1,4 +1,73 @@
-# LINKS: STATE, SEAT LINKS 1 (lane `lane/links-2026-12-21`)
+# LINKS: STATE (lane `lane/links-2026-12-21`)
+
+LINKS 2 CARRIES THIS LANE ON, from 9ed3c056a2 (LINKS 1's tip; its record stands below, whole).
+
+## LINKS 2: BUILT, by sha
+
+- A. RUN: the seven files of tests/pdf that name the entity index, all green. The bundle guards under tests/build that read the
+  built site, 40 files: 36 green; four red, the same cases on the ground cb1d721e76 (built and run there), none touched:
+  cultureProfilesLazy 1, engineChunkLazy 1, generationWorkerLazy 1 (3307361 bytes on both), vendorPdfLazy 8.
+- 7878e6b8a9 E: a link to a power printed otherwise ("The Guard" for "Military/Guard") brings that power's own row into view, on
+  both faces, at a desk's width and a phone's: four cases, green before any cure; no code was needed.
+- 85ee83991a B: a house's name on Services, on Power and in the search's results is the one inline link to its entry.
+- 91d1b82ab8 B: the entry's two lines, on the maker's page alone (the chair's ruling of 04:06 UTC): "Needed to make" (the goods of
+  this settlement's own size, printed names, A to Z) and, outside the Defence group, "Defence" with the Defence page's own word.
+- PowerTab.jsx: only the houses' links, the host of the small page and the `audience` handed for it alone.
+
+## LINKS 2: HELD, for READER 4
+
+- 8ad974eff9: the small page goes (InstitutionPageHost.jsx, InstitutionCard.jsx, institutionProfile.js), and
+  tests/security/houseDescReadCensus.test.js, named by the chair at 04:06 UTC. OLD, four rows: `institutionProfile.js
+  houseDescriptionLine` 1; `InstitutionCard.jsx deriveInstitutionProfile` 1; `InstitutionCard.jsx .oneLiner` 2;
+  `InstitutionLink.jsx deriveInstitutionProfile` 1; the total 21. NEW: the four rows gone; the total 16. No row added.
+- 549b6bb355, point C: tests/security/houseDescEyeClosed.test.jsx, cases 3 and 4. OLD: each house's link pressed, the small page
+  that opened read (`h2`, `header p`). NEW: each link pressed, the entry it goes to read where the players' Institutions tab draws
+  it (its name, its description line; a crisis mark alone is no description, as cases 1 and 2 read it). Case 3, the same
+  assertions: closed, no line. Case 4: at rest OLD each line is the house's one-liner, NEW each line is the house's own description
+  (the entry never printed the one-liner to a reader); open equals rest, as before; both floors of 1000 stand.
+  PLANT, run and taken out: a reader's entry drawing a line past the eye: both red, 66 of 66 settlements each. 4 of 4 green without.
+
+## LINKS 2: WHAT THE SMALL PAGE ALONE SAID, fact by fact (read on 30 settlements, thorp to metropolis, both faces)
+
+- The house's one line, a sentence of its own: another sentence than the entry's description on 1163 of 1164 houses. The entry's
+  description says what the house is. LEFT with the page.
+- "Processes" (414 houses): a broad match of the catalogue, often untrue (a fishing community "processes" grapes into aged wine).
+  LEFT, by the chair's ruling.
+- "Gates production of" (184 houses): now "Needed to make" on the entry.
+- The kind of defence, "Contributes to settlement defence.": the entry's Defence group says it; for the 40 houses filed elsewhere
+  (magic, adventurers' charters) the line "Defence" says it now.
+- "Backed by": the entry's "Backs" says whom the house backs. It is another reading: on 108 houses the small page named a power (the
+  leading one of the house's trade) that "Backs" does not list. LEFT, by the chair's ruling.
+- "Services offered" with a count: the entry names each service. LEFT.
+- The players' page: 1153 names opened the small page; each has its entry and its door there. No stop.
+
+## LINKS 2: TESTS
+
+- WITH THE PAGE THEY READ ALONE, gone: tests/ui/institutionPageInPlace.test.jsx; the profile cases of institutionProfile.test.js
+  (its lookup by name stands, as houseByName.test.js; its defence case, as houseWork.test.js); two cases of
+  institutionLinkBlockContainer (the page's Back, its Escape; the row that must not toggle is still pressed); the label " in its
+  catalogue" of siteLabelsBritish.
+- RE-AIMED, of one cause (the link goes to the entry): institutionLink, institutionLinkTabs.integration,
+  servicesInstitutionCardNesting, institutionLinkBlockContainer; the link's mark `[data-institution-link]` to
+  `[data-entity-type="institution"]` in servicesBillProves, peopleRollProves, powerRegisterProves, and off the second half of the
+  selector in institutionsRollProves, organicHousesTowns, everyNameIsALink and its walk.
+- SIGNED BY THE SEAT: institutionLabelSeam's roster 13 to 12; lucideTotality's gate roster, one name less; ruinFilterRoster, one row
+  for the other (140 stands); basePowerHouseLink and urbanBandInstitutions, the import's path.
+- RED ON THE GROUND TOO: lucideTotality 1 (npcComponents.jsx is cleared); institutionLabelSeam.census 1.
+
+## LINKS 2: FOR STRIKING
+
+- `houseDescriptionLine.js` keeps its second answer (`identity`), which nothing asks for now: the guard's own leaf, not touched.
+
+## LINKS 2: RESUME PLAN
+
+1. `git fetch origin lane/links-2026-12-21`, check it out, `npm ci`; read `seats/SEAT-LINKS-2.txt` on the record lane and this top part.
+2. Points A to F are built. OWED: the wide named run's result; G, the pictures; H, the crowded paragraphs; I, the players' words before
+   and after.
+
+---
+
+# LINKS 1'S RECORD
 
 BASE: `lane/words-base-2026-12-21` at 7d322e6ac9b0323df414b41bdc564c7ddb589a20, with `lane/no-folds-2026-12-21` at
 2d1dd06fc41b4beaca1d018a2775f18fdae3232d merged in (THE GROUND, the lane's first commit).
