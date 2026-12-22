@@ -1,10 +1,13 @@
 import { useMemo } from 'react';
 import { Names } from './AddingNames.jsx';
 import NameField from './NameField.jsx';
-import { QUIET } from './NameChoice.jsx';
 import WhatChanges, { anyTold } from './WhatChanges.jsx';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
+
+const nothing = () => {};
+/** Nothing is told of these names beside them, so they say nothing (useTeller.js). */
+const QUIET = Object.freeze({ enter: nothing, leave: nothing, focus: nothing, blur: nothing, press: nothing, gone: nothing });
 
 /**
  * townPages/PairChoices.jsx: THE TWO PARTS A TIE'S PAGE HAS OVER ITS WORDS (R115; the chair's answer of about 16:04 UTC on 2026-12-22, on the owner's

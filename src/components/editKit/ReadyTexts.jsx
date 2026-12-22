@@ -1,8 +1,8 @@
 import Button from '../primitives/Button.jsx';
 import DieMark from '../townPages/DieMark.jsx';
 
-/** The part's words (the chair's order; FOR THE OWNER). */
-export const READY_WORDS = Object.freeze({ head: 'Ready texts', others: 'Other texts' });
+/** The part's words: one ordinary word for a sentence, a role, a trait and a whole rumour alike; the die says what a press does. FOR THE OWNER. */
+export const READY_WORDS = Object.freeze({ head: 'Suggestions', others: 'Show other suggestions' });
 
 /** A ready text as a press: in the words' own face at the small size, its lines at the left; the shared Button draws the black blot of the one in use. */
 const AS_TEXT = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', width: '100%',
@@ -14,7 +14,7 @@ const AS_TEXT = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justify
  * (and not duplicated elsewhere in the dossier ... If people want more, you add the dice outline to the right"; about 16:00 UTC "individual
  * editable places should have their own corresponding selection of 5 ready texts"), under the words of a page where one text is written: up to
  * five, a hairline between them, each itself the press; the one that stands in the field on the black blot; the name a text opens with in
- * bold. ONE LIST FOLLOWS THE FIELD ONE WRITES IN, and its heading names that field ("Ready texts: Founded by"). The die at the heading's right
+ * bold. ONE LIST FOLLOWS THE FIELD ONE WRITES IN, and its heading names that field ("Suggestions: Founded by"). The die at the heading's right
  * brings five others, where there are others. Where there is no ready text the part leaves whole, its line in the bookmark with it. It draws
  * what it is handed and knows no page: the caller asks for the texts, says which stands, and lays the one pressed.
  *

@@ -144,13 +144,21 @@ describe('edit-rumours, through the one door', () => {
 
   // THE PEOPLE BESIDE THE MAKER'S OWN WORDS (the chair's order of 2026-12-21, with F3 of READER 4): they change no word of the telling,
   // they set the card line of the DM's truth, they may be left empty, and they are what the rumour names on the share's page
-  test('the maker\'s own words keep the people the rumour names: the card line is theirs, the telling unchanged, and none may be named', () => {
+  // RE-AIMED (the twenty-fifth chair, 2026-12-22, on the owner's words of about 14:20 UTC, "#" in place of every long list of names): the page has no list
+  // of people beside the words any more, so words with no people stored beside them say themselves whom the rumour names (was: whom the settlement's own
+  // rumour named, whatever the maker had written); people an earlier Save stored beside them stay as they were chosen
+  test('the maker\'s own words: whom they name is read from them, in their order, and none may be named; people stored beside them stay as chosen, the telling unchanged', () => {
     const r = /** @type {any} */ (townRumorsOf(town).find((x) => x.matter === 'debt'));
     const [p, q] = peopleOf(town).all.filter((id) => ![r.person, r.other, r.target, r.wrong].includes(id));
     const told = (/** @type {any} */ choice) => /** @type {any} */ (edit(town, { edits: { [r.id]: { words: 'The miller owes the moon.', ...choice } } })).town.settlement;
     const own = told({});
-    expect(rumourNamesOf(own, r.id)?.people.length).toBeGreaterThan(0);
-    expect(wordsOf(own, r.id)?.card).toEqual({ tab: 'NPCs', name: /** @type {any} */ (rumourNamesOf(own, r.id)).people.map((/** @type {string} */ id) => nameOf(town, id)).join(', ') });
+    expect([wordsOf(own, r.id)?.telling, wordsOf(own, r.id)?.card, rumourNamesOf(own, r.id)?.people]).toEqual(['The miller owes the moon.', { tab: '', name: '' }, []]);
+    const named = told({ words: `${nameOf(town, q)} owes ${nameOf(town, p)}, and ${nameOf(town, q)} knows it.` });
+    expect(rumourNamesOf(named, r.id)?.people).toEqual([q, p]);
+    expect(wordsOf(named, r.id)?.card).toEqual({ tab: 'NPCs', name: `${nameOf(town, q)}, ${nameOf(town, p)}` });
+    const [given, ...rest] = nameOf(town, p).split(' ');
+    expect(rest.length, 'NOT VACUOUS: a name of two words').toBeGreaterThan(0);
+    expect(rumourNamesOf(told({ words: `${given} owes the moon.` }), r.id)?.people, 'a name is read whole').toEqual([]);
     const chosen = told({ people: { person: p, other: q } });
     expect(wordsOf(chosen, r.id)?.telling).toBe('The miller owes the moon.');
     expect(rumourNamesOf(chosen, r.id)?.people).toEqual([p, q]);

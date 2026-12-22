@@ -245,7 +245,7 @@ function TownRumorCard({ words, eye = null, onEdit = null }) {
       <p className="lk-rumors-detail">
         <MentionText text={words.heard} />
       </p>
-      <RumourEye telling={words.telling} shown={eye?.shown} onPress={eye?.onPress} onEdit={onEdit} />
+      <RumourEye shown={eye?.shown} onPress={eye?.onPress} onEdit={onEdit} />
       <div className="lk-rumors-truth">
         <DmTruth>
           <div>{words.kind && <><strong className="lk-rumors-strong">{words.kind}.</strong> </>}<MentionText text={words.so} /></div>

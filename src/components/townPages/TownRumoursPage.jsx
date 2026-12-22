@@ -1,28 +1,23 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
-import Button from '../primitives/Button.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit } from '../../store/townEditSession.js';
-import { townRumorsOf, rumorFactsOf } from '../../domain/rumors/townRumors.js';
-import { townRumorWordsOf, rumorFrameOf, readyWordsOf, namedSlotsOf } from '../../domain/rumors/rumorWords.js';
-import { rumourEditsOf, toldIdsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, ADDABLE_POOLS, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../../domain/rumors/rumourEdits.js';
-import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
+import { townRumorsOf } from '../../domain/rumors/townRumors.js';
+import { townRumorWordsOf, readyRumoursOf } from '../../domain/rumors/rumorWords.js';
+import { rumourEditsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../../domain/rumors/rumourEdits.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
-import { spokenNameOf } from '../../domain/voices/personGrounds.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
-import { orderByName } from '../../design/organic/lookOrder.js';
-import { rankAddingRows } from './addingSearch.js';
-import DieMark from './DieMark.jsx';
+import { curly } from '../../domain/display/townText.js';
 import DeleteChoice from './DeleteChoice.jsx';
-import NamesToPress, { linkedNames } from '../editKit/NamesToPress.jsx';
+import NameField from './NameField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx';
-import NameChoice from './NameChoice.jsx';
-import { nameIn } from './rumourNames.js';
+import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
+import { handNow, otherHand, keepHand } from './readyHand.js';
 import { takeBackRemoved, owedOf, oweTakeBack, noLongerHeld } from './rumourTakeBack.js';
-import { TOWN_PAGE_WORDS as W, refusalLine, searchThisList } from '../../copy/townPages.js';
+import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
@@ -30,72 +25,58 @@ import './townPages.css';
 /**
  * townPages/TownRumoursPage.jsx: ONE RUMOUR, OR A NEW ONE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21, "so DMs
  * can edit content or choose from the pool and which NPCs are included. All of this should be made consistent with the other edit pages
- * and the themes."; REMOVING 1, (m), the owner's words of 2026-12-22, "an edit page that focuses specifically on that section of the page
- * you clicked for it"). Drawn by the adding pages' frame (TownAddingPage.jsx) in the tab's place, on the maker's own page, wider than a
+ * and the themes."). Drawn by the adding pages' frame (TownAddingPage.jsx) in the tab's place, on the maker's own page, wider than a
  * phone: `rumour:<id>` from the quill beside a rumour's eye (RumourEye.jsx), `rumours:add` from the bookmark's adding action.
  *
- * ONE RUMOUR, in the form of the page of a text (QUILLS 2), its parts by name (the bookmark's links): its words, a field; "Names", the
- * settlement's own, a press puts one in (rumourNames.js); beside the maker's own words the NPCs the truth names (RUMOURS EDIT 2: they change no
- * word, and a place may be left empty); where it is heard, a house the town holds; its truth (the maker's own field where
- * the maker wrote the words); "Delete" last (DeleteChoice.jsx); at the right the ready texts of its own pool. "Add rumour" picks from
- * the town's pool (the search, the die) or takes the maker's own words, and shows what it adds. Nothing is written until Save: ONE step
- * through the working copy's door (`edit-rumours`, the whole overlay under `dmNotes.rumours`), the record saved, then every removed
- * rumour the share lifts taken back in the same save (rumourTakeBack.js). A take-back refused is owed: the page stays, says so, and Save
- * runs what is owed alone, now or when a rumour's page is next opened. Cancel throws it all away; with a change waiting, leaving asks once.
+ * ONE SHEET OF LINES, as an NPC's page is (the twenty-fifth chair, 2026-12-22; the owner's words of about 13:56 and 14:20 UTC: "if you are typing you start a
+ * word off with #", "to replace all the long list ... in every edit mode"): the rumour's words, where it is heard, and the DM's truth, in the order its
+ * entry prints them. "#" and a letter find a name in the words and in the truth (editKit/useHashNames.jsx), and whom the words name is read from the words
+ * (rumorWords.js); where it is heard is found by typing (NameField.jsx), and an empty line is a rumour heard in passing.
+ *
+ * READY RUMOURS (about 13:58 and 15:35 UTC: "just five below drawn from all available pools", "preselected as qualifying for this (and not duplicated
+ * elsewhere in the dossier"): under the sheet up to five whole ones of this settlement, each with its truth under it (rumorWords.js :: readyRumoursOf); the
+ * die brings five others. A press lays both. One in the rumour's own pool stays the settlement's own rumour, told in other words; any other is the
+ * maker's from then on. THE TRUTH IS NEVER LOST: it stands in its line for every rumour, and a change of the words keeps it.
+ *
+ * LAST, "Delete" (DeleteChoice.jsx), for a rumour that stands. Nothing is written until Save: ONE step through the working copy's door (`edit-rumours`,
+ * the whole overlay under `dmNotes.rumours`), the record saved, then every removed rumour the share lifts taken back in the same save (rumourTakeBack.js).
+ * A take-back refused is owed: the page stays, says so, and Save runs what is owed alone, now or when a rumour's page is next opened. Cancel throws it
+ * all away; with a change waiting, leaving asks once.
  */
 
 /** The page of one rumour, by its id. */
 const ONE = 'rumour:';
-/** How many ready texts stand at once. */
-const SIX = 6;
 const get = () => useStore.getState();
 const set = (fn) => useStore.setState(fn);
 /** @param {unknown} v @returns {Record<string, any> | null} */
 const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Record<string, any>} */ (v) : null);
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/**
- * The maker's words taken off a rumour of a pool: its people again those its line has a place for, one person in one place. A place left
- * empty beside the maker's words goes back to whom the settlement's own rumour names there, else to one of its people not named yet.
- * @param {Record<string, any>} c @param {string} pool @param {Record<string, string>} told whom a made rumour names, none for an added one
- * @param {ReadonlyArray<{ id: string }>} everyone @returns {Record<string, any>}
- */
-const unwritten = (c, pool, told, everyone) => {
-  const slots = namedSlotsOf(pool);
-  /** @type {Record<string, string>} */ const people = Object.fromEntries(slots.map((k) => [k, c.people?.[k]]).filter(([, v]) => v));
-  const named = new Set(Object.values(people));
-  for (const k of slots) {
-    if (people[k]) continue;
-    const back = told[k] && !named.has(told[k]);
-    const id = back ? told[k] : everyone.find((p) => !named.has(p.id) && !Object.values(told).includes(p.id))?.id;
-    if (!id) continue;
-    named.add(id);
-    if (!back) people[k] = id;
-  }
-  return { ...c, words: undefined, people: Object.keys(people).length ? people : undefined };
-};
-/** A pool's line with its slots shown as a gap. @param {string} text */
-const gapped = (text) => text.replace(/\{[^}]*\}/g, '\u2026');
-/** A pool's line drawn as the person's page draws an option (TownPersonPage.jsx): its words wrap and stand at the left as a row's. */
-const AS_ROW = Object.freeze({ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', height: 'auto', lineHeight: 1.4 });
 /** A fresh id for an added rumour: never a made rumour's (another prefix), never one used before (64 random bits; no clock). */
 const mintId = () => `${OWN_RUMOUR_PREFIX}${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
-/** @param {number} n @param {number} not @returns {number} another place in a list of n */
-const another = (n, not) => (n < 2 ? 0 : (not + 1 + Math.floor(Math.random() * (n - 1))) % n);
 
 /**
- * The page, begun again from the saved record where a Save wrote it and its take-back was refused: nothing pressed before that Save is
- * left to undo; the maker's own words not yet added are kept.
+ * @typedef {import('../../domain/rumors/rumourEdits.js').RumourChoice & { pool?: string }} Choice what the maker chose for the rumour; a field that is not there is
+ *   the settlement's own
+ */
+/** A choice as it is stored: nothing of a field that is empty, but for a rumour heard nowhere. @param {Choice} c @returns {Choice} */
+const kept = (c) => Object.fromEntries(/** @type {const} */ (['pool', 'line', 'words', 'truth', 'people', 'place'])
+  .flatMap((key) => (c[key] === undefined || (key !== 'place' && typeof c[key] === 'string' && !str(c[key])) ? [] : [[key, c[key]]])));
+/** What is so, as the rumour's entry prints it: its kind, then the settlement's fact. @param {{ kind: string, so: string } | null | undefined} told */
+const truthOf = (told) => [told?.kind ? `${told.kind}.` : '', told?.so].filter(Boolean).join(' ');
+
+/**
+ * The page, begun again from the saved record where a Save wrote it and its take-back was refused: nothing pressed before that Save is left to undo.
  * @param {{ kind: string, saveId: string | number, onClose: () => void }} props
  */
 export default function TownRumoursPage(props) {
-  const [sitting, setSitting] = useState({ n: 0, own: '' });
-  const onAgain = useCallback((/** @type {string} */ own) => setSitting((s) => ({ n: s.n + 1, own })), []);
-  return <RumoursSitting key={sitting.n} {...props} typed={sitting.own} onAgain={onAgain} />;
+  const [sitting, setSitting] = useState(0);
+  const onAgain = useCallback(() => setSitting((n) => n + 1), []);
+  return <RumourSitting key={`${props.kind} ${sitting}`} {...props} onAgain={onAgain} />;
 }
 
-/** @param {{ kind: string, saveId: string | number, onClose: () => void, typed: string, onAgain: (own: string) => void }} props */
-function RumoursSitting({ kind, saveId, onClose, typed, onAgain }) {
+/** @param {{ kind: string, saveId: string | number, onClose: () => void, onAgain: () => void }} props */
+function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const row = useStore((s) => (Array.isArray(s.savedSettlements) ? s.savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || null);
   const [openFault, setOpenFault] = useState(/** @type {null | string} */ (null));
   const [refused, setRefused] = useState(/** @type {null | { code: string, detail?: unknown }} */ (null));
@@ -106,49 +87,77 @@ function RumoursSitting({ kind, saveId, onClose, typed, onAgain }) {
   const [saveFault, setSaveFault] = useState(/** @type {null | string} */ (owed));
   const [working, setWorking] = useState(false);
   const [asking, setAsking] = useState(/** @type {null | (() => void)} */ (null));
-  const [query, setQuery] = useState('');
-  const [own, setOwn] = useState(typed);
   const closedRef = useRef(false);
 
   const base = row && rec(row.settlement) ? row.settlement : null;
   const stored = useMemo(() => rumourEditsOf(base), [base]);
-  const [draft, setDraft] = useState(stored);
-  const preview = useMemo(() => (base ? { ...base, dmNotes: { ...(rec(base.dmNotes) || {}), rumours: draft } } : null), [base, draft]);
-  // THE RUMOURS THE PAGE SHOWS: the one its quill opened, or those added here and not saved yet
-  const one = kind.startsWith(ONE) ? kind.slice(ONE.length) : null;
-  const told = useMemo(() => {
-    const words = new Map((preview ? townRumorWordsOf(preview) : []).map((w) => [w.id, w]));
-    const ids = one ? [one] : draft.added.map((a) => a.id).filter((id) => !stored.added.some((a) => a.id === id));
-    return ids.map((id) => {
-      // the maker's own rumour stays on the page while its words are empty
-      const bare = draft.added.find((a) => a.id === id && !a.pool && !str(a.words));
-      return bare ? { id, telling: '', kind: '', so: bare.truth || '' } : words.get(id);
-    }).filter((w) => w !== undefined);
-  }, [preview, one, stored, draft]);
   const made = useMemo(() => new Map((base ? townRumorsOf(base) : []).map((r) => [r.id, r])), [base]);
-  // THE RUMOURS WHOSE "Delete" STANDS AT "Yes" (REMOVING 1, (m)): each keeps its place on the page until Save, which leaves out an added one and
-  // lists a made one. A choice or a listing about a rumour the town no longer makes goes with the save
-  const [gone, setGone] = useState(/** @type {ReadonlySet<string>} */ (new Set()));
-  const left = useCallback((/** @type {any} */ from, /** @type {ReadonlySet<string>} */ out) => {
-    const removed = [...(from.removed || []), ...out].filter((id) => made.has(id));
-    return { edits: Object.fromEntries(Object.entries(from.edits).filter(([id]) => made.has(id) && !out.has(id))), added: from.added.filter((/** @type {any} */ a) => !out.has(a.id)), ...(removed.length ? { removed } : {}) };
-  }, [made]);
-  const next = useMemo(() => left(draft, gone), [left, draft, gone]);
-  const moved = JSON.stringify(next) !== JSON.stringify(left(stored, new Set()));
-  const people = useMemo(() => {
-    const map = base ? rumorFactsOf(base).people : new Map();
-    return orderByName([...map.entries()].map(([id, n]) => ({ id, name: String(n?.name || id), spoken: String(spokenNameOf(n) || n?.name || id) })), (p) => p.name);
+  const fresh = !kind.startsWith(ONE);
+  const [id] = useState(() => (fresh ? mintId() : kind.slice(ONE.length)));
+  const own = id.startsWith(OWN_RUMOUR_PREFIX);
+  const saved = useMemo(() => /** @type {Choice} */ ((own ? stored.added.find((a) => a.id === id) : stored.edits[id]) ?? {}), [own, stored, id]);
+  const [choice, setChoice] = useState(saved);
+  // "DELETE" AT "YES" (REMOVING 1, (m)): the rumour keeps its place on the page until Save, which leaves out an added one and lists a made one
+  const [gone, setGone] = useState(false);
+  const off = working || gone;
+
+  /** The stored choices as this page leaves them. One about a rumour the town no longer makes goes with the save. @param {Choice} c @param {boolean} out */
+  const laid = useCallback((c, out) => {
+    const now = kept(c);
+    const removed = [...new Set([...(stored.removed || []), ...(out ? [id] : [])])].filter((x) => made.has(x));
+    const edits = Object.fromEntries(Object.entries(stored.edits).filter(([x]) => made.has(x) && x !== id));
+    if (!own && made.has(id) && !out && Object.keys(now).length) edits[id] = now;
+    const added = stored.added.flatMap((a) => (a.id !== id ? [a] : out ? [] : [/** @type {typeof a} */ ({ id, ...now })]));
+    if (own && !out && now.words && !added.some((a) => a.id === id)) added.push(/** @type {any} */ ({ id, ...now }));
+    return { edits, added, ...(removed.length ? { removed } : {}) };
+  }, [stored, made, own, id]);
+  /** The rumour as the settlement tells it with a choice laid over, null where it tells none. @param {Choice} c */
+  const toldBy = useCallback((c) => (base ? townRumorWordsOf({ ...base, dmNotes: { ...(rec(base.dmNotes) || {}), rumours: laid(c, false) } }).find((w) => w.id === id) ?? null : null), [base, laid, id]);
+  // THE SETTLEMENT'S OWN WORDS AND TRUTH of the rumour, with nothing the maker wrote over them: null for a rumour of the maker's own
+  const { pool, line, people } = choice;
+  const plain = useMemo(() => toldBy({ pool, line, people }), [toldBy, pool, line, people]);
+  const firstTold = useMemo(() => toldBy({ pool })?.telling, [toldBy, pool]);
+  const plainTruth = truthOf(plain);
+  const words = choice.words ?? curly(plain?.telling ?? '');
+  const truth = choice.truth ?? (choice.words === undefined ? curly(plainTruth) : '');
+  /** What the settlement says itself is no choice of the maker's. @param {Choice} c @returns {Choice} */
+  const settled = (c) => {
+    const same = c.words === undefined || (!!plain && curly(c.words) === curly(plain.telling));
+    return { ...c, words: same ? undefined : c.words, truth: same && c.truth !== undefined && curly(c.truth) === curly(plainTruth) ? undefined : c.truth };
+  };
+  // the truth that stands goes on standing beside the maker's words; whom they name is read from them
+  const layWords = (/** @type {string} */ to) => setChoice((c) => settled({ ...c, words: to, truth: c.truth ?? truth, people: undefined }));
+  const layTruth = (/** @type {string} */ to) => setChoice((c) => settled({ ...c, truth: to }));
+  /** A line left empty: the settlement's own words, and its truth, come back. */
+  const left = () => { if (plain) setChoice((c) => settled({ ...c, words: str(c.words) ? c.words : undefined, truth: str(c.truth) || str(c.words) ? c.truth : undefined })); };
+
+  const next = useMemo(() => laid(choice, gone), [laid, choice, gone]);
+  const moved = gone || JSON.stringify(kept(choice)) !== JSON.stringify(kept(saved));
+
+  // WHERE IT IS HEARD: a house the settlement holds, by the name its pages print
+  const houses = useMemo(() => {
+    const names = (base ? [...new Set(liveInstitutions(base).map((i) => str(rec(i)?.name)).filter(Boolean))] : []).map((name) => ({ key: name, name: String(houseNameShownIn(name, base)), group: 'Institutions' }));
+    return names.filter((n, i) => names.findIndex((m) => m.name === n.name) === i);
   }, [base]);
-  const houses = useMemo(() => (base ? orderByName([...new Set(liveInstitutions(base).map((i) => String(rec(i)?.name || '').trim()).filter(Boolean))]
-    .map((name) => ({ key: name, name: String(houseNameShownIn(name, base)) })), (h) => h.name) : []), [base]);
-  const names = useMemo(() => (base ? linkedNames(base) : []), [base]);
-  // THE WRITING MARK of the field last written in: none until somebody stands in it; `next` is where it goes once the words are laid
-  const writeAt = useRef(/** @type {null | { id: string, at: [number, number] }} */ (null));
-  const fieldsAt = useRef(/** @type {Record<string, HTMLTextAreaElement | null>} */ ({}));
-  const nextMark = useRef(/** @type {null | { id: string, at: [number, number] | null, said: string }} */ (null));
-  const poolLines = useMemo(() => ADDABLE_POOLS.filter((pool) => namedSlotsOf(pool).length <= people.length)
-    .flatMap((pool) => (RUMOR_LINES[pool] || []).map((l, line) => ({ pool, line, text: gapped(l.text) }))), [people]);
-  const found = rankAddingRows(poolLines, query, (r) => [r.text]);
+  const ownPlace = str(rec(made.get(id)?.place)?.name);
+  const place = choice.place ?? ownPlace;
+  const placed = (/** @type {string} */ to) => setChoice((c) => ({ ...c, place: to === ownPlace ? undefined : to }));
+
+  // THE READY RUMOURS, five at a time (readyHand.js)
+  const ready = useMemo(() => (base ? readyRumoursOf(base, id) : []), [base, id]);
+  const [dealt, setDealt] = useState(/** @type {import('./readyHand.js').Dealt | undefined} */ (undefined));
+  const all = useMemo(() => ready.map((r) => r.words), [ready]);
+  const inUse = all.find((w) => curly(w) === curly(words)) ?? null;
+  const five = handNow(all, inUse, dealt);
+  const others = otherHand(all, inUse, dealt);
+  const texts = five.map((w) => ({ words: curly(w), note: curly(ready.find((r) => r.words === w)?.truth ?? '') }));
+  const use = (/** @type {number} */ at) => {
+    const r = ready.find((x) => x.words === five[at]);
+    if (!r) return;
+    setDealt(keepHand(five, dealt)); // the five go on standing when one of them goes in
+    setChoice((c) => (r.line !== undefined ? { ...c, line: r.words === firstTold ? undefined : r.line, words: undefined, truth: undefined }
+      : { ...c, line: c.pool ? c.line : undefined, words: curly(r.words), truth: curly(r.truth), people: undefined }));
+  };
 
   // THE WORKING COPY: begun when the page opens, thrown away when it closes unless Save wrote it
   useEffect(() => {
@@ -166,89 +175,21 @@ function RumoursSitting({ kind, saveId, onClose, typed, onAgain }) {
     return clear;
   }, [moved, working]);
 
-  /** One rumour's choice changed: a made one's under `edits`, an added one's in `added`.
-   *  @param {string} id @param {(c: Record<string, any>) => Record<string, any>} fn */
-  const change = (id, fn) => setDraft((d) => {
-    if (id.startsWith(OWN_RUMOUR_PREFIX)) return { ...d, added: d.added.map((a) => (a.id === id ? /** @type {any} */ ({ ...fn(a), id: a.id }) : a)) };
-    const next = Object.fromEntries(Object.entries(fn(d.edits[id] || {})).filter(([, v]) => v !== undefined));
-    const edits = { ...d.edits };
-    if (Object.keys(next).length) edits[id] = next; else delete edits[id];
-    return { ...d, edits };
-  });
-  /** A rumour as a line of its pool tells it, the maker's words taken off. @param {Record<string, any>} c @param {string} id */
-  const asLine = useCallback((c, id) => {
-    const r = made.get(id);
-    return unwritten(c, r ? rumorFrameOf(base, r)?.pool || '' : String(c.pool || ''), r ? toldIdsOf(r) : {}, people);
-  }, [made, base, people]);
-  // THE READY TEXTS of the one rumour: the lines of its own pool, the one the settlement tells first; the die brings the next six
-  const [turn, setTurn] = useState(0);
-  const lines = useMemo(() => {
-    if (!one || !base || !preview) return [];
-    const opened = readyWordsOf(base, one).find((l) => l.text === townRumorWordsOf(base).find((w) => w.id === one)?.telling)?.line;
-    // told as they would stand in the field, a place left empty beside the maker's own words filled again
-    const plain = { edits: draft.edits[one] ? { ...draft.edits, [one]: asLine(draft.edits[one], one) } : draft.edits, added: draft.added.map((a) => (a.id === one && a.pool ? asLine(a, one) : a)) };
-    return readyWordsOf(/** @type {any} */ ({ ...preview, dmNotes: { ...preview.dmNotes, rumours: plain } }), one).map((l) => ({ line: l.line, words: l.text })).sort((a, b) => Number(b.line === opened) - Number(a.line === opened) || a.line - b.line);
-  }, [one, base, preview, draft, asLine]);
-  const turns = Math.ceil(lines.length / SIX);
-  const sixNow = lines.slice((turn % (turns || 1)) * SIX, (turn % (turns || 1)) * SIX + SIX);
-  /** The NPCs a line of a pool names, by the words it names them with. @param {string} pool @param {Record<string, unknown>} ids */
-  const toldByOf = (pool, ids) => namedSlotsOf(pool).map((slot) => ({ slot, id: String(ids[slot] ?? ''), said: people.find((p) => p.id === String(ids[slot] ?? ''))?.spoken || '' }));
-  /** A NAME PRESSED: into the rumour's words, or in place of the one it names. @param {any} w @param {import('./rumourNames.js').Told[]} toldBy @param {string} pressed */
-  const putName = (w, toldBy, pressed) => {
-    // a rumour's words are printed as they are written, so a house goes in by the name its pages print
-    const name = { name: pressed, id: people.find((p) => p.name === pressed)?.id };
-    const text = fieldsAt.current[w.id]?.value ?? w.telling;
-    const got = nameIn({ text, mark: writeAt.current?.id === w.id ? writeAt.current.at : null, name, told: toldBy, names: [...names.map((n) => n.name), ...people.map((p) => p.spoken)] });
-    if ('people' in got) {
-      nextMark.current = { id: w.id, at: null, said: people.find((p) => p.id === name.id)?.spoken || name.name };
-      change(w.id, (c) => ({ ...c, people: { ...(c.people || {}), ...got.people } }));
-    } else if (got.words.length <= RUMOUR_WORDS_MAX) {
-      nextMark.current = { id: w.id, at: got.mark, said: '' };
-      change(w.id, (c) => ({ ...c, words: got.words }));
-    }
-  };
-  useLayoutEffect(() => {
-    const to = nextMark.current;
-    const field = to && fieldsAt.current[to.id];
-    if (!to || !field) return;
-    nextMark.current = null;
-    const from = to.at ? to.at[0] : field.value.indexOf(to.said);
-    if (from < 0) return;
-    const at = /** @type {[number, number]} */ (to.at || [from, from + to.said.length]);
-    field.focus({ preventScroll: true });
-    field.setSelectionRange(at[0], at[1]);
-    writeAt.current = { id: to.id, at };
-  }, [told]);
-  /** @param {string} pool @param {number} line */
-  const addFromPool = (pool, line) => {
-    const picked = Object.fromEntries(namedSlotsOf(pool).map((slot, i) => [slot, people[i]?.id]).filter(([, v]) => v));
-    setDraft((d) => ({ ...d, added: [...d.added, { id: mintId(), pool, line, people: picked }] }));
-    setQuery('');
-  };
-  const addOwn = () => {
-    const text = own.trim();
-    if (!text) return;
-    setDraft((d) => ({ ...d, added: [...d.added, { id: mintId(), words: text }] }));
-    setOwn('');
-  };
-
+  const hash = useHashNames(base);
   const rowNow = () => (Array.isArray(get().savedSettlements) ? get().savedSettlements : []).find((r) => r && String(r.id) === String(saveId)) || row;
-  // the maker's own rumour with no words yet is no rumour: Save waits for them
-  const saveLive = (moved || recordOwed || !!owed) && !next.added.some((/** @type {any} */ a) => !a.pool && !str(a.words));
+  // a rumour with no words is no rumour: Save waits for them
+  const saveLive = (moved || recordOwed || !!owed) && (gone || !moved || !!str(words));
   const onSave = async () => {
-    if (working || !saveLive) return;
+    if (working || !saveLive || hash.unfinished()) return;
     setWorking(true); setSaveFault(null); setRefused(null);
     let due = !!owed;
     if (moved || recordOwed) {
       // what is written is always what the page shows now, whatever an earlier refused Save had taken
       const taken = await applyTownEditChange(get, set, { kind: EDIT_RUMOURS, rumours: next });
       if (!taken.ok) { setWorking(false); setRefused({ code: taken.code, detail: taken.detail }); return; }
-      // THE RUMOURS THIS SAVE TAKES OUT: added ones the record held, and ones the town makes
-      const out = [...stored.added.map((a) => a.id), ...made.keys()].filter((id) => gone.has(id));
       const result = await saveTownEdit(get, set);
-      // from the moment the library's row holds a rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
-      const held = rowNow()?.settlement;
-      if (out.some((id) => noLongerHeld(held, id))) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
+      // from the moment the library's row holds the rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
+      if (gone && noLongerHeld(rowNow()?.settlement, id)) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
       if (!result.ok) { setRecordOwed(result.code === 'save_failed'); setWorking(false); setSaveFault(result.code); return; }
       setRecordOwed(false);
     }
@@ -256,7 +197,7 @@ function RumoursSitting({ kind, saveId, onClose, typed, onAgain }) {
     if (due) {
       const back = await takeBackRemoved({ saveId, save: rowNow(), onRow: (overrides) => { get().updateSavedSettlement?.(saveId, { gallery_member_overrides: overrides }); } });
       // the record is saved: the page begins again from it, says what is owed (`owedOf`), and Save is live for it
-      if (!back.ok) { onAgain(own); return; }
+      if (!back.ok) { onAgain(); return; }
     }
     clearGuard.current();
     close();
@@ -265,7 +206,7 @@ function RumoursSitting({ kind, saveId, onClose, typed, onAgain }) {
 
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every town page
-  // "LEAVE THIS EDIT?" ASKED IN PLACE, as every page of the settlement asks it: in the Cancel line's place, or at the page's foot
+  // "LEAVE THIS PAGE?" ASKED IN PLACE, as every page of the settlement asks it: in the Cancel line's place, or at the page's foot
   const ask = asking ? {
     key: 'town-leave', tone: 'warning', title: W.leaveTitle, body: W.leaveBody, cancelLabel: W.keep, confirmLabel: W.discard,
     onCancel: () => setAsking(null),
@@ -275,129 +216,66 @@ function RumoursSitting({ kind, saveId, onClose, typed, onAgain }) {
     ...(blocked ? [] : [{ id: 'town-page-save', words: working ? W.saving : W.save, onAction: onSave, disabled: working || !saveLive }]),
     { id: 'town-page-cancel', words: W.cancel, onAction: onCancel, disabled: working, ask },
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the handlers read the state these name
-  ], [asking, working, moved, saveLive, owed, recordOwed, blocked, next, stored, own]);
+  ], [asking, working, moved, saveLive, owed, recordOwed, blocked, next, stored]);
   const inRail = useHandRailActions(acts);
 
   const townName = base?.name || '';
-  const heading = one ? W.rumourHeading : W.rumoursHeading;
+  const heading = fresh ? W.actRumour : W.rumourHeading;
+  /** One line of the sheet: its name at the left, what stands in it at the right. @param {string} part @param {string} head @param {React.ReactNode} body @param {Record<string, string>} [more] */
+  const lineOf = (part, head, body, more = {}) => (
+    <section key={part} id={`tp-rumour-${part}`} data-lk-mark={head} className="tp-class" {...more}>
+      <h3 className="tp-class__head" id={`tp-rumour-${part}-head`}>{head}</h3>
+      <div className="tp-sheet__line">{body}</div>
+    </section>
+  );
+  /** A line of words. @param {string} part @param {string} value @param {number} max @param {(to: string) => void} write */
+  const writing = (part, value, max, write) => (
+    <textarea id={`tp-rumour-${part}-line`} className="tp-line-edit" rows={1} value={value} maxLength={max} aria-labelledby={`tp-rumour-${part}-head`} disabled={off}
+      {...hash.line(`tp-rumour-${part}-line`, write)}
+      onChange={(e) => write(e.target.value.replace(/[\r\n]+/g, ' '))}
+      onKeyDown={(e) => { if (!hash.onKey(e) && e.key === 'Enter') e.preventDefault(); }}
+      onBlur={() => { hash.close(); left(); }} />
+  );
+  // a rumour the settlement neither makes nor holds any more has no page
+  const stands = fresh || made.has(id) || stored.added.some((a) => a.id === id);
   return (
-    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="rumours">
+    <Surface as="section" className="lk-page ek-page tp-page" aria-label={fresh ? heading : `${W.editing} ${heading.toLowerCase()}`} data-town-page="rumours">
       <div className="ek-page__top">
+        {!fresh && stands && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
         <h2 className="ek-page__heading">{heading}</h2>
-        {!one && !blocked && <p className="tp-lead" data-town-stays="">{W.changeStays}</p>}
+        {fresh && !blocked && <p className="tp-lead" data-town-stays="">{W.changeStays}</p>}
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (
         <div className="tp-body">
           <div className="tp-list">
-            {!one && (
-              <section id="tp-rumour-add" data-lk-mark={W.actRumour} className="tp-class" data-town-rumour-adding="">
-                <h3 className="tp-class__head">{W.actRumour}</h3>
-                <div className="tp-part">
-                  <div className="tp-find__field" id="tp-rumour-pool-head">{W.rumourFromPool}</div>
-                  <div className="tp-namerow">
-                    <input id="tp-rumour-find" className="lk-search tp-find__input" type="text" role="searchbox" autoComplete="off" spellCheck={false} value={query} placeholder={W.searchRumours}
-                      aria-label={W.findRumour} aria-describedby="tp-rumour-pool-head" disabled={working} onChange={(e) => setQuery(e.target.value)} />
-                    <DieMark label={W.rumourLine} disabled={working || !poolLines.length}
-                      onPress={() => { const r = poolLines[Math.floor(Math.random() * poolLines.length)]; addFromPool(r.pool, r.line); }} />
-                  </div>
-                  {found && (found.length ? (
-                    <ul className="tp-roll" data-blot-set="">
-                      {found.slice(0, 12).map((r) => (
-                        <li key={`${r.pool}:${r.line}`} className="tp-item">
-                          <Button variant="secondary" size="sm" style={AS_ROW} aria-pressed={draft.added.some((x) => x.pool === r.pool && x.line === r.line)}
-                            disabled={working} onClick={() => addFromPool(r.pool, r.line)}>{r.text}</Button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : <p className="tp-line">{W.nothingFound}</p>)}
-                </div>
-                <div className="tp-part">
-                  <div className="tp-find__field" id="tp-rumour-own-head">{W.rumourOwnWords}</div>
-                  <textarea aria-labelledby="tp-rumour-own-head" className="tp-line-edit" rows={1} maxLength={RUMOUR_WORDS_MAX} value={own} disabled={working}
-                    onChange={(e) => setOwn(e.target.value.replace(/\n/g, ''))} />
-                  <p className="tp-act"><Button variant="secondary" size="sm" disabled={working || !own.trim()} onClick={addOwn}>{W.add}</Button></p>
-                </div>
-              </section>
-            )}
-            {told.map((w) => {
-              const r = made.get(w.id);
-              const a = w.id.startsWith(OWN_RUMOUR_PREFIX) ? draft.added.find((x) => x.id === w.id) : null;
-              const e = a || draft.edits[w.id] || {};
-              const pool = r ? rumorFrameOf(base, r)?.pool || '' : a?.pool || '';
-              const lines = RUMOR_LINES[pool] || [];
-              const named = r ? toldIdsOf(r) : {};
-              const written = !!e.words || (!!a && !a.pool);
-              const off = working || gone.has(w.id);
-              // THE PEOPLE NAMED BESIDE THE MAKER'S OWN WORDS (the chair's order of 2026-12-21): they change no word, a place may be left empty,
-              // and a second stands where the rumour had one or once a first is chosen
-              const slots = namedSlotsOf(pool);
-              const places = (written ? namedSlotsOf(pool, true) : []).map((slot) => ({ slot, value: String(e.people?.[slot] ?? (slots.includes(slot) ? named[slot] : '') ?? '') }))
-                .filter((p, i, all) => !i || slots.includes(p.slot) || p.value || all[0].value);
-              const place = e.place !== undefined ? e.place : r ? String(r.place?.name || '') : '';
-              const toldBy = toldByOf(written ? '' : pool, { ...named, ...(e.people || {}) });
-              const keepMark = (/** @type {any} */ ev) => { writeAt.current = { id: w.id, at: [ev.target.selectionStart, ev.target.selectionEnd] }; };
-              const headOf = (/** @type {string} */ part) => `tp-rumour-${one ? '' : `${w.id}-`}${part}-head`;
-              /** One part, by name; on the page of one rumour the name is the bookmark's link. */
-              const section = (/** @type {string} */ part, /** @type {string} */ words_, /** @type {React.ReactNode} */ body) => (
-                <section id={one ? `tp-rumour-${part}` : undefined} data-lk-mark={one ? words_ : undefined} className="tp-class">
-                  <h3 className="tp-class__head" id={headOf(part)}>{words_}</h3>
-                  {body}
-                </section>
-              );
-              return (
-                <div key={w.id} data-town-rumour={w.id}>
-                  {section('words', W.rumourWords, (
+            {!stands && !saveFault && <p className="tp-line" role="status">{refusalLine('unknown_rumour', townName)}</p>}
+            {stands && (
+              <>
+                <div className="tp-sheet" data-town-rumour={id}>
+                  {lineOf('words', W.rumourSaid, <>{writing('words', words, RUMOUR_WORDS_MAX, layWords)}<HashHint /></>)}
+                  {lineOf('heard', W.rumourHeard, (
                     <>
-                      <div className="tp-part tp-namerow">
-                        <textarea ref={(el) => { fieldsAt.current[w.id] = el; }} className="tp-line-edit" rows={1} aria-label={W.rumourWords} maxLength={RUMOUR_WORDS_MAX} disabled={off}
-                          value={e.words ?? w.telling} onSelect={keepMark}
-                          onChange={(ev) => { const v = ev.target.value.replace(/\n/g, ''); if (e.words === undefined && v === w.telling) return; change(w.id, (c) => (v.trim() ? { ...c, words: v } : !a || a.pool ? asLine(c, w.id) : { ...c, words: '' })); }} />
-                        {!one && lines.length > 1 && <DieMark label={W.rumourLine} disabled={off}
-                          onPress={() => change(w.id, (c) => ({ ...asLine(c, w.id), line: another(lines.length, typeof c.line === 'number' ? c.line : -1) }))} />}
-                      </div>
+                      <NameField id="tp-rumour-heard-line" value={houses.find((h) => h.key === place)?.name ?? ''} names={houses} hash={hash} labelledBy="tp-rumour-heard-head" placeholder={W.nowhere} disabled={off}
+                        onChoose={placed} onNone={() => placed('')} />
+                      <p className="ek-page__note ek-hint">{W.typeInstitution}</p>
                     </>
                   ))}
-                  {one && <NamesToPress record={base} disabled={off} onName={(name) => putName(w, toldBy, name)} />}
-                  {places.length > 0 && section('people', W.rumourPeople, places.map(({ slot, value }, i) => {
-                    // one person stands in one place
-                    const free = people.filter((p) => !places.some((o) => o.slot !== slot && o.value === p.id)).map((p) => ({ key: p.id, name: p.name }));
-                    return (
-                      <div key={slot} className="tp-part">
-                        <h4 className="tp-changes__label" id={headOf(slot)}>{i ? W.rumourAlsoNamed : W.rumourNamed}</h4>
-                        <NameChoice first={{ key: '', name: W.none }} groups={[{ names: free }]} chosen={value} labelledBy={headOf(slot)}
-                          onChoose={(key) => change(w.id, (c) => ({ ...c, people: { ...(c.people || {}), [slot]: key } }))}
-                          find={W.findPerson} example={searchThisList(free[0]?.name || '')} disabled={off} />
-                      </div>
-                    );
-                  }))}
-                  {section('heard', W.rumourHeard, (
-                    <NameChoice first={{ key: '', name: W.none }} groups={[{ names: houses }]} chosen={place} onChoose={(key) => change(w.id, (c) => ({ ...c, place: key }))}
-                      labelledBy={headOf('heard')} find={W.findInstitution} example={searchThisList(houses[0]?.name || '')} disabled={off} />
-                  ))}
-                  {section('truth', W.rumourTruth, (
-                    <div className="tp-part" data-town-rumour-truth="">
-                      {written ? (
-                        <textarea className="tp-line-edit" rows={1} aria-label={W.rumourTruth} maxLength={RUMOUR_TRUTH_MAX} disabled={off}
-                          value={e.truth ?? ''} onChange={(ev) => change(w.id, (c) => ({ ...c, truth: ev.target.value.replace(/\n/g, '') || undefined }))} />
-                      ) : <p className="tp-current">{[w.kind ? `${w.kind}.` : '', w.so].filter(Boolean).join(' ')}</p>}
-                    </div>
-                  ))}
-                  {section('delete', W.deleteHead, <DeleteChoice question={W.deleteRumour} yes={gone.has(w.id)} disabled={working}
-                    onChoose={(yes) => { setGone((g) => { const now = new Set(g); if (yes) now.add(w.id); else now.delete(w.id); return now; }); }} />)}
+                  {lineOf('truth', W.rumourTruth, writing('truth', truth, RUMOUR_TRUTH_MAX, layTruth), { 'data-town-rumour-truth': '' })}
                 </div>
-              );
-            })}
-            {/* the adding page has one list of names, for the rumour last written in, else the last one added */}
-            {!one && told.length > 0 && <NamesToPress record={base} disabled={working} onName={(name) => {
-              const w = told.find((x) => x.id === writeAt.current?.id) || told[told.length - 1];
-              const a = draft.added.find((x) => x.id === w.id);
-              putName(w, toldByOf(a?.words ? '' : a?.pool || '', a?.people || {}), name);
-            }} />}
+                <ReadyTexts id="tp-rumour-ready" texts={texts} inUse={five.indexOf(inUse ?? '')} disabled={off} onUse={use} onOthers={others ? () => setDealt(others) : null} />
+                {!fresh && (
+                  <section id="tp-rumour-delete" data-lk-mark={W.deleteHead} className="tp-class ek-delete">
+                    <h3 className="tp-class__head" id="tp-rumour-delete-head">{W.deleteHead}</h3>
+                    <DeleteChoice question={W.deleteRumour} yes={gone} disabled={working} onChoose={setGone} />
+                    {gone && <p className="ek-page__note" role="status">{W.rumourGoes}</p>}
+                  </section>
+                )}
+              </>
+            )}
           </div>
           <aside className="tp-pick">
-            {one && told[0] && <ReadyTexts id="tp-rumour-ready" texts={sixNow} inUse={sixNow.findIndex((l) => l.words === told[0].telling)} disabled={working || gone.has(one)}
-              onUse={(at) => { writeAt.current = null; change(one, (c) => ({ ...asLine(c, one), line: sixNow[at].line })); }} onOthers={turns > 1 ? () => setTurn(turn + 1) : null} />}
+            {hash.list}
             {refused && <p className="tp-line" role="status" data-town-refusal={refused.code}>{refusalLine(refused.code, townName, refused.detail)}</p>}
           </aside>
         </div>

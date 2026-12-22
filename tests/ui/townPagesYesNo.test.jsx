@@ -270,7 +270,7 @@ describe('the mouse and the keyboard', () => {
 
 describe('G7: an add stays', () => {
   // RE-AIMED (UNDO 1): the chair's one sentence, on every page that adds or takes out
-  const LINE = '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.';
+  const LINE = '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first: open \u201cNotes\u201d, then \u201cVersions\u201d.';
   const page = (kind, phase) => {
     watch.store.setState((d) => { d.savedSettlements = [{ id: 's1', name: town.name, timestamp: '2026-12-22T00:00:00.000Z', settlement: town, ...(phase ? { phase } : null) }]; d.settlement = town; d.townEdit = null; });
     return render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={() => {}} /></DossierRail>).container;

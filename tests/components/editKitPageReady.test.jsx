@@ -65,7 +65,7 @@ describe('the ready texts', () => {
     const { saveEdits } = await open(FOUNDING);
     await waitFor(() => expect(column().textContent).toContain('A salt road 0.'));
     expect(asks.calls[0]).toMatchObject({ address: FOUNDING, field: ['reason'], turn: 0 });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Other texts' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Show other suggestions' })); });
     await waitFor(() => expect(column().textContent).toContain('A salt road 1.'));
     await act(async () => { fireEvent.click(within(column()).getByRole('button', { name: 'A salt road 1.' })); });
     expect([field('Origin').textContent, field('Founded by').textContent]).toEqual(['A salt road 1.', 'Two <salters> & Mira Vale.']);
@@ -79,16 +79,16 @@ describe('the ready texts', () => {
     await waitFor(() => expect(asks.calls).toHaveLength(1));
     await act(async () => {});
     expect(column()).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Other texts' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Show other suggestions' })).toBeNull();
   });
 });
 
 describe('the page\'s parts', () => {
-  it('the bookmark reads Words, Ready texts, Delete; a single field keeps its small heading and no place there', async () => {
+  it('the bookmark reads Words, Suggestions, Delete; a single field keeps its small heading and no place there', async () => {
     asks.answer = () => ({ more: false, texts: [{ words: 'A salt road.', lay: [{ field: ['reason'], words: 'A salt road.' }] }] });
     await open(FOUNDING);
     await waitFor(() => expect(column().textContent).toContain('A salt road.'));
-    expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Words', 'Ready texts', 'Delete']);
+    expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((s) => s.getAttribute('data-lk-mark'))).toEqual(['Words', 'Suggestions', 'Delete']);
     expect(within(document.getElementById('ek-words')).getByRole('heading', { name: 'Words' })).toBeTruthy();
     expect([...document.querySelectorAll('#ek-words .ek-page__lead')].map((l) => l.textContent)).toContain('Origin');
   });

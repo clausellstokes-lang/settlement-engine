@@ -205,7 +205,7 @@ export const GUIDE_CONTROLS = Object.freeze({
   'Backs': 'src/components/townPages/TownBacksPage.jsx',
   'Undo': 'src/copy/undo.js',
   'Redo': 'src/copy/undo.js',
-  'Ready texts': 'src/components/editKit/ReadyTexts.jsx',
+  'Suggestions': 'src/components/editKit/ReadyTexts.jsx',
   'Yes': 'src/copy/townPages.js',
   'Change powers': 'src/copy/townPages.js',
   'Rumours': 'src/components/OutputContainer.jsx',
@@ -408,7 +408,7 @@ function ChangeSettlement() {
         <SubHead>Change a text</SubHead>
         <ol className="guide-steps">
           <Step>Press the quill beside it.</Step>
-          <Step>Write your own words, or press one of the <Q>Ready texts</Q> for the field you are in. The die beside that heading brings others.</Step>
+          <Step>Write your own words, or press one of the <Q>Suggestions</Q> for the field you are in. The die beside that heading brings others.</Step>
           <Step>To name an NPC, an institution or a power, type # and its first letter, then press its name on the right. It becomes a link to its card.</Step>
           <Step>Press <Q>Save</Q> under <Q>Actions</Q>.</Step>
         </ol>
@@ -420,7 +420,7 @@ function ChangeSettlement() {
         <SubHead>Change an NPC or a name</SubHead>
         <ol className="guide-steps">
           <Step>On <Q>NPCs</Q>, press the quill beside the NPC.</Step>
-          <Step>Write over a line, choose from its list, or press its die for another.</Step>
+          <Step>Write over a line, or press one of the <Q>Suggestions</Q> under it. The die beside that heading brings others.</Step>
           <Step>Press <Q>Save</Q>.</Step>
         </ol>
         <p>To delete an NPC, go to <Q>Delete</Q> at the foot of their page, press <Q>Yes</Q>, then <Q>Save</Q>. When a ruler goes, <Q>What changes</Q> names who takes the seat.</p>
@@ -432,7 +432,7 @@ function ChangeSettlement() {
         <ol className="guide-steps">
           <Step>Open <Q>NPCs</Q> or <Q>Rumours</Q>.</Step>
           <Step>Under <Q>Actions</Q>, press <Q>Add NPC</Q> or <Q>Add rumour</Q>.</Step>
-          <Step>Give an NPC a name and a role, and press <Q>Add</Q>. Give a rumour its words.</Step>
+          <Step>For an NPC, choose a role, or write your own, and press <Q>Add</Q>. For a rumour, write what people say, or press one of the <Q>Suggestions</Q>.</Step>
           <Step>Press <Q>Save</Q>.</Step>
         </ol>
       </div>
@@ -445,7 +445,7 @@ function ChangeSettlement() {
           <Step>Read <Q>What changes</Q>, then press <Q>Save</Q>.</Step>
         </ol>
         <p>A name in red would not normally be here, and the page says why.</p>
-        <p>One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.</p>
+        <p>One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with the granary.</p>
         <p>What you remove and add again comes back new. To have the old one back, press <Q>Undo</Q> before you change anything else.</p>
         <p>With Cartographer, the quill on an institution’s <Q>Backs</Q> line sets how far it backs each power, and that can change who has the most influence.</p>
       </div>

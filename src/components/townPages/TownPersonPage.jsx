@@ -99,8 +99,8 @@ function emptied(card, key) {
   }
 }
 /** Each part's heading as "What changes" names it (a part's words are never printed there). */
-const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.goalShortPart,
-  'goal:long': W.goalLongPart, secret: W.secretHead, presentation: W.dealing, hook: W.hook, tie: W.tie, constraint: W.constraint });
+const PART_HEAD = Object.freeze({ name: W.name, 'temperament:temperament': W.temperament, 'temperament:flaw': W.flaw, 'goal:short': W.wantsNow,
+  'goal:long': W.wantsInLife, secret: W.secretHead, presentation: W.dealing, hook: W.hook, tie: W.tie, constraint: W.constraint });
 /** The secret line: drawn on the maker's own editing page alone; no reader's page and no preview draws a word of it; read by the
  * chair by message.
  * @param {any} c @returns {string} */
@@ -114,7 +114,7 @@ const GOAL_PART = Object.freeze({ 'goal-short': 'short', 'goal-long': 'long' });
 const LINE_OF = Object.freeze({ temperament: 'temperament', flaw: 'flaw', 'goal-short': 'goal-short', 'goal-long': 'goal-long', secret: 'secret', presentation: 'presentation', hook: 'hook', constraint: 'constraint' });
 /** The sheet's lines in order: the part, its section's id, and the bookmark's words where a link leads to it. */
 const LINES = Object.freeze([
-  ['name', 'name', W.name], ['temperament', 'temperament', W.temperament], ['flaw', 'flaw', null], ['goal-short', 'goal', W.goalHead], ['goal-long', 'goal-long', null],
+  ['name', 'name', W.name], ['temperament', 'temperament', W.temperament], ['flaw', 'flaw', null], ['goal-short', 'goal', W.wants], ['goal-long', 'goal-long', null],
   ['secret', 'secret', W.secretHead], ['presentation', 'presentation', W.dealing], ['hook', 'hook', W.hook], ['constraint', 'constraint', W.constraint], ['tie', 'tie', W.tie],
 ]);
 /** A part's name, as its line and "What changes" say it. @param {string} key */
@@ -238,7 +238,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     if (!listed || !card) return '';
     const goalPart = GOAL_PART[/** @type {keyof typeof GOAL_PART} */ (key)];
     if (goalPart) return String(npcGoalShownOf(shownTown, card).goal?.[goalPart] || '');
-    if (key === 'secret') return secretWordsOf(card);
+    if (key === 'secret') return withStop(secretWordsOf(card)); // stored without its full stop, printed with it, as on their entry
     if (key === 'constraint' && older !== null) return older;
     if (key === 'presentation') return String(card.presentation?.behaviour || '');
     return String(listed.current || '');
@@ -287,7 +287,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   });
   const partOf = (key) => PARTS.find(([k]) => k === key);
   /** A ready one by its words: how they deal is read by its line, and pressed by its row's own key (row 434). @param {string} key @param {string} option */
-  const wordsOf = (key, option) => (key === 'presentation' ? String(lists[key]?.rowOf.get(option)?.behaviour || '') : key === 'role' ? roleWords(option) : option);
+  const wordsOf = (key, option) => (key === 'presentation' ? String(lists[key]?.rowOf.get(option)?.behaviour || '') : key === 'role' ? roleWords(option) : key === 'secret' ? withStop(option) : option);
   /** The five that stand go on standing when one of them, or the maker's own words, goes in. @param {string} key */
   const stay = (key) => { const l = lists[key]; if (l) setDealt((d) => ({ ...d, [key]: keepHand(handNow(l.ready, l.inUse, d[key]), d[key]) })); };
   /** A ready one goes in. The record's own line, under older words that stand over it, is no choice of the lister's: it goes in as it is written. */
@@ -514,7 +514,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     );
     if (key === 'tie') return (
       <>
-        <NameField id="tp-person-tie-line" value={nameOf(lists.tie?.current)} names={withWhom} hash={hash} labelledBy={labelledBy} placeholder={W.none} disabled={off}
+        <NameField id="tp-person-tie-line" value={nameOf(lists.tie?.current)} names={withWhom} hash={hash} labelledBy={labelledBy} placeholder={W.nobody} disabled={off}
           onChoose={(to) => { if (to !== String(lists.tie?.current ?? '')) pick('tie', to); }} onNone={lists.tie?.none ? () => pick('tie', NO_TIE) : null} />
         <p className="ek-page__note ek-hint">{lists.tie?.none ? W.typePersonOrNone : W.typePerson}</p>
       </>
@@ -529,8 +529,9 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const reading = (/** @type {string} */ words) => <p className="tp-current">{words}</p>;
 
   return (
-    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading || W.addPerson} data-town-page={fresh ? 'new-person' : 'person'}>
+    <Surface as="section" className="lk-page ek-page tp-page" aria-label={fresh ? heading : `${W.editing} ${heading}`.trim()} data-town-page={fresh ? 'new-person' : 'person'}>
       <div className="ek-page__top">
+        {!fresh && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
         <h2 className="ek-page__heading">{heading}</h2>
         {fresh && !blocked && <p className="tp-lead" data-town-stays="">{W.changeStays}</p>}
         {!fresh && !blocked && engine && (engine.title || engine.standing) && <p className="tp-lead" data-town-standing="">{[engine.title, engine.standing].filter(Boolean).map(withStop).join(' ')}</p>}
@@ -565,7 +566,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
                 </>
               ))}
               {card && LINES.filter(([key]) => (key === 'constraint' ? constrained : key === 'tie' ? lists.tie?.current || lists.tie?.options?.length : true)).flatMap(([key, id, link]) => [
-                line(id, headOf(key), link, bodyOf(key, id), key),
+                line(id, key === 'tie' ? W.tieTo : headOf(key), link, bodyOf(key, id), key),
                 ...(key === 'name' && fresh ? [
                   line('affiliation', W.affiliation, W.affiliation, reading(institution ? instName(institution) : W.unaffiliated)),
                   line('role', W.role, W.role, reading([...(domain?.roles || []), ...(houseFace ? [houseFace] : [])].includes(String(card.role)) ? roleWords(String(card.role)) : String(card.role || ''))),

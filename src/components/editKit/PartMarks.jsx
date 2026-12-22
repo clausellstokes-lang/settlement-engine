@@ -148,8 +148,8 @@ export function useFieldStands() {
 
 /** The secret's eye's names (DRAFTED, HELD FOR THE OWNER) and its two inert reasons ("Hidden from readers" is the card's own). */
 export const SECRET_WORDS = Object.freeze({
-  hide: (name) => `Hide ${name}'s secret`,
-  show: (name) => `Show ${name}'s secret`,
+  hide: (name) => `Hide ${name}\u2019s secret`,
+  show: (name) => `Show ${name}\u2019s secret`,
   private: 'Secrets stay hidden on a private link',
   card: 'Hidden from readers',
 });

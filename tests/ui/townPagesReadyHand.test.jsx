@@ -92,7 +92,7 @@ describe('an NPC\'s page is short', () => {
     expect(pool.length, 'NOT VACUOUS: more than two hands of hooks').toBeGreaterThan(HAND * 2);
     const seen = new Set(said(await comeTo(container, 'hook')));
     for (let press = 1; press <= 2; press += 1) {
-      fireEvent.click(container.querySelector('button[aria-label="Other texts"]'));
+      fireEvent.click(container.querySelector('button[aria-label="Show other suggestions"]'));
       const drawn = said(readyOf(container, 'hook'));
       expect(drawn).toHaveLength(HAND);
       expect(drawn.filter((x) => seen.has(x)), 'none that was shown').toEqual([]);

@@ -37,13 +37,14 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   // THE PAGES THAT CHANGE A KIND (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22: "replace the action from add to change,
   // and the same pages can both add and remove"): the one line under the heading; what the pressing puts in and takes out
   // (UNDO 1; the chair's words of 09:16 UTC on 2026-12-22: one sentence for every page that adds or takes out)
-  changeStays: '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first, under \u201cNotes\u201d, \u201cVersions\u201d.',
+  changeStays: '\u201cUndo\u201d takes back the last change you saved. To go back further, take a snapshot first: open \u201cNotes\u201d, then \u201cVersions\u201d.',
   remove: 'Remove',
   alsoRemoved: 'Also removed',
   working: 'Working out what changes\u2026',
   // A PERSON OR A RUMOUR DELETED ON ITS OWN PAGE (REMOVING 1, (l), (m)): the question stands on the page, "No" chosen; Save does it
   deleteHead: 'Delete',
   deleteRumour: 'Are you sure you want to delete this rumour?',
+  rumourGoes: 'This rumour is deleted when you save.',
   yes: 'Yes',
   no: 'No',
   // THE NAMES IN RED, said once at the head of a page's names (LISTS 1); only the middle words are in red
@@ -70,22 +71,15 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   changes: 'What changes',
   governmentLabel: 'Government', powersLabel: 'Powers', rulerLabel: 'Ruler', whoRules: 'Who rules', namesHeading: 'Names', legitimacyLabel: 'Legitimacy', occupiersRule: 'The Occupiers rule while the occupation lasts.', // GOVERNMENT ONE 8: the two groups of that page, the labels the Library's Edit Names has
   powersHeading: 'The powers', // TOWN SECOND 7: the town's powers page, the Power tab's own head
-  // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21): DRAFTS, each in the lane's STATE for striking
-  rumoursHeading: 'Rumours',
+  // THE RUMOURS PAGE (RUMOURS EDIT 1; the owner's words of about 21:07 UTC on 2026-12-21), its words as the last wording pass left them
   rumourHeading: 'Rumour', // the page of one rumour, from the quill beside its eye (REMOVING 1, (m))
-  // THE PEOPLE BESIDE THE MAKER'S OWN WORDS (RUMOURS EDIT 2): the part, and its two places
   rumourPeople: 'NPCs',
-  rumourNamed: 'Named',
-  rumourAlsoNamed: 'Also named',
   actRumour: 'Add rumour',
-  rumourWords: 'Words',
-  rumourLine: 'Another line',
+  wordsHead: 'Words', // the words of a text's own page (editKit/EditingPage.jsx)
+  rumourSaid: 'What people say',
   rumourHeard: 'Heard at',
+  nowhere: 'Nowhere in particular', // where a rumour is heard, while no institution is chosen
   rumourTruth: 'DM truth',
-  rumourFromPool: 'From the pool',
-  rumourOwnWords: 'Your own words',
-  findRumour: 'Search the pool',
-  searchRumours: 'Search this list: debt',
   added: 'Added',
   changed: 'Changed',
   pagesChange: 'Pages that change', // over a list of the dossier's pages (WhatChanges.jsx)
@@ -94,6 +88,7 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   leaveTitle: 'Leave this page?',
   leaveBody: 'Your changes are not saved and will be lost.',
   keep: 'Keep editing',
+  editing: 'Editing', // the small line above the title of a page that edits what stands
   discard: 'Discard changes',
   // LEAVING WHILE A HIDE IS STILL OWED (the chair's words of 2026-12-21, for the owner to strike): the town is saved, the hide is not
   owedLeaveTitle: 'Leave before the power is hidden?',
@@ -106,22 +101,19 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   name: 'Name',
   temperament: 'Temperament',
   flaw: 'Flaw',
-  goalHead: 'Goal',
-  goalShort: 'This season',
-  goalLong: 'In life',
+  wants: 'Wants',
   secretHead: 'Secret',
   dealing: 'How they deal',
   hook: 'Hook',
   tie: 'Tie',
+  tieTo: 'Tie to',
   constraint: 'Constraint',
-  standing: 'Standing',
   title: 'Title',
   role: 'Role',
-  none: 'None',
+  nobody: 'Nobody',
   // THE ADDING PAGES' SEARCH FIELDS (TOWN SECOND 2, STEP 2; R5 of the twenty-fourth chair's word of 06:05 UTC on 2026-12-20): the
   // label printed above, the temporary text with ONE example that typed as it stands finds a row, and the line when none is found
   findInstitution: 'Search institutions',
-  findPerson: 'Search NPCs',
   findTrade: 'Search trade goods',
   searchInstitutions: 'Search this list: blacksmith',
   searchTrade: 'Search this list: salt',
@@ -131,9 +123,9 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   hashHint: 'Type # and a letter to add a name.',
   namesFound: 'Names',
   moreNames: 'Type another letter to see others.',
-  typeInstitution: 'Type a letter to find an institution, or leave it empty.',
+  typeInstitution: 'Type a letter to find an institution, or leave this empty.',
   typePerson: 'Type a letter to find an NPC.',
-  typePersonOrNone: 'Type a letter to find an NPC, or leave it empty.',
+  typePersonOrNone: 'Type a letter to find an NPC, or leave this empty.',
   typePower: 'Type a letter to find a power.',
   typeRole: 'Type a letter to find a role, or write your own.',
   chooseName: 'Choose a name from the list.', // under a line whose name was left half typed (the owner, about 19:49 UTC on 2026-12-22)
@@ -146,8 +138,8 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   unaffiliated: 'Unaffiliated',
   regenerateName: 'Regenerate name',
   // "What changes" on a person's page (TOWN PAGES 4, the twenty-third chair's (4) of 12:11 UTC): the person and the part, never its words
-  goalShortPart: 'Goal, this season',
-  goalLongPart: 'Goal, in life',
+  wantsNow: 'Wants now',
+  wantsInLife: 'Wants in life',
   regenerate: 'Regenerate', // the die's spoken name begins with the house word (TOWN SECOND 2, STEP 4)
 });
 
@@ -188,8 +180,6 @@ const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, 
 export const stillNamedLine = (name, pages) => `${name}, still named on ${runOf(pages)}`;
 /** The same in a maker's own words, which are never touched. @param {string} name @param {string[]} pages */
 export const ownNamesLine = (name, pages) => `Your own words on ${runOf(pages)} still name ${name}.`;
-/** What stands in a list's search field while it is empty: a name of that list. @param {string} name */
-export const searchThisList = (name) => `Search this list: ${name}`;
 /** A person's page asks it (REMOVING 1). @param {string} name */
 export const deleteQuestion = (name) => `Are you sure you want to delete ${name}?`;
 /** The page of a past event, a tension, a tie or a quarrel asks it (REMOVING 1, (q)); one with a name of its own by its name. */
@@ -332,6 +322,7 @@ export function refusalLine(code, town, detail) {
     case 'unknown_house': return `This institution is no longer in ${town}.`;
     case 'unknown_entry': return goneAlready(town);
     case 'unknown_person': return `This NPC is no longer in ${town}.`;
+    case 'unknown_rumour': return `This rumour is no longer in ${town}.`;
     case 'not_an_option': return 'This no longer fits. Choose another.';
     // A POWER'S NAME (TOWN SECOND 7): the codes of rename-powers beyond a person's
     case 'name_held_power': return `A power in ${town} already has this name. Choose another.`;
