@@ -11,7 +11,7 @@
  */
 import CardVoice from '../primitives/CardVoice.jsx'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { institutionCardId } from '../../domain/voices/cardIds.js';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, KeyValRow, Tag,
@@ -271,7 +271,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
           {orderByName(services, (svc) => institutionHouseLabel(svc.name)).map((svc, i) => (
             <Text key={`sv-${idx}-${i}`} style={{ ...type.caption, fontSize: pt['7.5'], color: palette.second }}>
               <Text style={{ color: palette.ink }}>{nameMarkPrinted(institutionHouseLabel(svc.name))}</Text>
-              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, svc.desc))}
+              {((d) => (d ? `: ${d}` : ''))(markedOnPage(town, 'service', svc, serviceLinePrinted(svc.desc)))}
             </Text>
           ))}
         </View>
@@ -377,7 +377,7 @@ function countStatuses(list) {
 }
 
 export default Institutions;
-import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves
+import { serviceLinePrinted } from '../../domain/display/serviceLinePrinted.js'; import { servicesShownOf } from '../../domain/display/townOffers.js'; // BH: the derived rows under each house's card; at the end of the file, so no cited line moves
 import { orderByGroup, orderByName } from '../../design/organic/lookOrder.js'; // LISTS 31: the print in the order of its page; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../data/categoryVocabulary.js'; // LISTS W4: the stored category as printed
 import { houseConnectionLines } from '../../domain/dossier/houseConnections.js'; // row 1532

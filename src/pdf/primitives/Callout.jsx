@@ -5,7 +5,7 @@
  * A heading written in capitals prints with one (row 1468). `tone` colours the heading
  * alone; the Surveyor's (`ai`) keeps its violet.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { oneCapital } from '../lib/format.js';
 

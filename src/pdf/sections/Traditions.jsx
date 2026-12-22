@@ -32,7 +32,7 @@
  */
 import CardVoice from '../primitives/CardVoice.jsx';
 import { traditionCardId } from '../../domain/voices/cardIds.js';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { type, palette, space, pt } from '../theme.js';

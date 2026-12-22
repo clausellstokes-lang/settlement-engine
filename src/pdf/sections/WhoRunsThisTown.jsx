@@ -6,7 +6,7 @@
  * SettlementPDF, the DM's own dossier — never the Foundry journal). Renders NOTHING when `dm` is absent,
  * so every other export is byte-identical. "Who hunts whom" is car 4's: no block yet.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { Callout } from '../primitives/Callout.jsx';
 import { type, palette, pt, space } from '../theme.js';
 import { boostWords, rulingHeadOf } from '../../data/people/dmPowerLines.js';

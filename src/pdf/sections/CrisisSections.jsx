@@ -6,7 +6,7 @@
  * composeCrisisPage): the event, the cast with each reason, the stakes, the levers, what the
  * players see first, if nothing is done. Nothing prints for a calm town.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { safe } from '../lib/format.js';

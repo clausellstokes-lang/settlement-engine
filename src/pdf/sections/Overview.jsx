@@ -5,7 +5,7 @@
  * in their own chapters alone (rows 1499 and 1500).
  */
 import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 // The Systems Health vintage, the byte-for-byte twin of the screen's ? pill (X-42; the G5 vintage law).
 import { SYSTEMS_HEALTH_VINTAGE } from '../../copy/sectionHelp.js';
 import { tensionNameOf } from '../../domain/display/historyKindNames.js';

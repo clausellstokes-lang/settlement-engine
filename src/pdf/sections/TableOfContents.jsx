@@ -10,7 +10,7 @@
  * once more with the final count, in document order. A chapter's head tells its page the
  * first time (`entry.page()` reads it), so this page, asked again last, can print it.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View } from '@react-pdf/renderer'; import { Text } from '../primitives/PrintText.jsx';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { Section } from '../primitives/Section.jsx';
 import { type, palette } from '../theme.js';

@@ -11,7 +11,7 @@
  * "Narrated" tag so a quick fan of the printed copy reads at-a-glance which
  * pages came from the AI lens vs raw data.
  */
-import { Page, View, Text } from '@react-pdf/renderer';
+import { Page, View } from '@react-pdf/renderer'; import { Text } from './PrintText.jsx';
 import { sheet, palette, type, page as pageGeo, pt } from '../theme.js';
 
 // ⛔ A FIXED TEXT CARRIES NO lineHeight (LANDING-7 lane C, 2026-11-06). @react-pdf/layout

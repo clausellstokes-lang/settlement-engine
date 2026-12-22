@@ -22,7 +22,7 @@ export const TOWN_VOICE_WORDS = Object.freeze({
   rumor: 'rumour', rumors: 'rumours', specialisation: 'specialization', specialisations: 'specializations', specialise: 'specialize',
   specialised: 'specialized', specialty: 'speciality', standardises: 'standardizes', sulfur: 'sulphur', theater: 'theatre',
   traveled: 'travelled', travelers: 'travellers', traveling: 'travelling', unraveling: 'unravelling', unrealised: 'unrealized',
-  authorised: 'authorized', channeled: 'channelled', legitimise: 'legitimize', scandalises: 'scandalizes',
+  authorised: 'authorized', centered: 'centred', channeled: 'channelled', legitimise: 'legitimize', scandalises: 'scandalizes',
 });
 
 /** @type {ReadonlyArray<string>} */
@@ -369,4 +369,6 @@ export const TOWN_VOICE_PHRASES = Object.freeze([
   'in a way that *scandalizes visitors',
   'without *legitimizing the insurgency',
   'Tense (*militarized)',
+  '*labour control',
+  'compact hall-*centred settlement',
 ]);
