@@ -293,7 +293,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
 
   // THE UNSAVED-DRAFT QUESTION, IN PLACE (Q1): drawn while an exit is pending, its words letter for letter as the dialog's
   const leaveQuestion = settlement && pendingExit ? (
-    <InPlaceQuestion key={pendingExit} title="Leave this draft?" body="This draft is not saved and will be lost."
+    <InPlaceQuestion key={pendingExit} title="Leave this draft?"
+      body={authTier === 'anon' ? 'This draft is not saved and will be lost. You can forge another tomorrow.' : 'This draft is not saved and will be lost.'}
       cancelLabel="Keep draft" confirmLabel={pendingExit === 'back' ? 'Discard and go back' : 'Discard draft'}
       onConfirm={() => doExit(pendingExit)} onCancel={() => setPendingExit(null)} />
   ) : null;

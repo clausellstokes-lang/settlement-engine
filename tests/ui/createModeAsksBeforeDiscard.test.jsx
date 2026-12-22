@@ -211,6 +211,10 @@ describe('M-ACT (3): the site bar\'s Forge on a made town is the way back to the
       const q = document.querySelector('[data-question]');
       expect(q, 'the question asked').toBeTruthy();
       expect(within(q).getByText('Leave this draft?')).toBeTruthy();
+      // Row 289 of the second pass: a visitor alone is told that another forge is tomorrow's.
+      expect(within(q).getByText(tier === 'anon'
+        ? 'This draft is not saved and will be lost. You can forge another tomorrow.'
+        : 'This draft is not saved and will be lost.')).toBeTruthy();
       expectNothingDiscarded();
       fireEvent.click(within(q).getByRole('button', { name: 'Keep draft' }));
       expect(document.querySelector('[data-question]')).toBeNull();
