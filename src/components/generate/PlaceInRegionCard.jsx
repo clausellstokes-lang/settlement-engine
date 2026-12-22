@@ -53,7 +53,7 @@ export default function PlaceInRegionCard() {
   // @enforced-by tests/components/createFormFrame.test.jsx
   const heading = (
     <h2 id="cr-place" className="cr-h2-hint">
-      Place in region
+      Place in a campaign
       <span className="cr-h2-note">Cartographer</span>
     </h2>
   );
@@ -113,17 +113,17 @@ export default function PlaceInRegionCard() {
         </label>
 
         {deityOffered && <label htmlFor="place-deity" className="sg-field">
-          <span className="sg-field-label">Patron deity at birth</span>
+          <span className="sg-field-label">Patron deity</span>
           <select
             id="place-deity"
             value={deityRef}
             onChange={e => updateConfig({ primaryDeityRef: e.target.value || null })}
           >
-            <option value="">No primary deity (dormant)</option>
+            <option value="">None</option>
             {deities.map(d => <option key={d.refId} value={d.refId}>{d.name}</option>)}
           </select>
           {deities.length === 0 && (
-            <span className="sg-help-line">Author a deity in the Compendium to assign one at birth.</span>
+            <span className="sg-help-line">No deities yet. Create one in the Compendium.</span>
           )}
         </label>}
       </div>

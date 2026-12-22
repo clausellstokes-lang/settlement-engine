@@ -101,12 +101,13 @@ export function humanizeMotif(id) {
   return String(id || '').split('-').map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
 }
 
-/** The motif chip: the element, and the act only where the name does not carry it. @param {AnyRec} rec @returns {string} */
+/** The motif chip: the element and the act, each only where the name does not carry it. @param {AnyRec} rec @returns {string} */
 export function motifChipOf(rec) {
+  const name = String(rec?.name || '').toLowerCase();
   const element = humanizeMotif(rec?.coreMotif?.element);
   const act = humanizeMotif(rec?.coreMotif?.act);
-  const actInName = !act || String(rec?.name || '').toLowerCase().includes(act.toLowerCase());
-  return [element, actInName ? '' : act].filter(Boolean).join(' · ');
+  const elementInName = new RegExp(`\\b${element.toLowerCase().replace(/[^a-z ]/g, '.')}\\b`).test(name);
+  return [elementInName ? '' : element, act && !name.includes(act.toLowerCase()) ? act : ''].filter(Boolean).join(' · ');
 }
 
 /**

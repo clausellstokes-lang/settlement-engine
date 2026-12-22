@@ -218,7 +218,7 @@ describe('DefenseTab — the raw safetyRatio display is retired', () => {
     expect(text).not.toContain('×');
     // The typed read that carries the same fact is still there: the Internal Security bar's
     // band word (the "<band> Public Order" headline that restated it was cut, T2-20).
-    expect(text).toMatch(/Internal Security(Strong|Adequate|Weak|Critical)/);
+    expect(text).toMatch(/Internal security(Strong|Adequate|Weak|Critical)/);
   }));
 
   test('the ratio is retired from DISPLAY only — safetyProfile.safetyRatio is still derived', () => {
@@ -337,7 +337,7 @@ describe('DefenseTab Supporting Capabilities — bands, not digits', () => {
       const settlement = withScores(base, { economic });
       const { container } = render(<DefenseTab settlement={settlement} />);
       openSupporting();
-      const row = screen.getByText('Economic Survival').closest('.lk-fold__summary');
+      const row = screen.getByText('Economic survival').closest('.lk-fold__summary');
       expect(row.textContent, `econScore ${economic}: the Economic Survival band`).toContain(statusCase(scoreBand(economic)));
       reached.add(scoreBand(economic));
       expect(container.textContent).not.toContain('Economic Backing'); // anchored: the Economic Survival row is asserted on this render above
@@ -639,7 +639,7 @@ describe('DefenseTab Threat Assessment — one score, one word, both tabs', () =
 
     const { container: defense } = render(<DefenseTab settlement={settlement} />);
     const threatLabel = [...defense.querySelectorAll('span')]
-      .find((el) => el.textContent === 'Economic Survival');
+      .find((el) => el.textContent === 'Economic survival');
     const badge = [...threatLabel.parentElement.querySelectorAll('span')]
       .find((el) => BAND_RE.test(el.textContent));
 

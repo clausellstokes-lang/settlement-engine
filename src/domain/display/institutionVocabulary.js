@@ -10,7 +10,7 @@
  * that GENERATION NEVER IMPORTS: adding to it is byte-inert to the manifest.
  *
  * WHY domain/display (not src/data). This is UI-consumed content read only by
- * the lazy dossier card (institutionProfile.js). vite.config routes every
+ * the lazy dossier card (houseDescriptionLine.js). vite.config routes every
  * src/data/* file into the EAGER first-paint 'data' chunk; homing 50 kB of
  * card copy there would blow the first-paint byte budget. Co-located beside its
  * only consumer it rides the lazy InstitutionLink chunk instead. It stays a pure
@@ -18,7 +18,7 @@
  *
  * WHAT IS READ, AND WHEN.
  *   - INSTITUTION_IDENTITY: UI-read this wave. The InstitutionCard one-liner
- *     (domain/display/institutionProfile.js -> oneLiner). Authored copy; the
+ *     (domain/display/houseDescriptionLine.js). Authored copy; the
  *     ONE generic identity every institution link leads to.
  *   - The four staged vocabularies (moral lean, martial role, war-supply,
  *     flavor) + the badge derivation: DATA only this wave, consumed by the

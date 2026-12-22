@@ -1,4 +1,5 @@
 import { compareCodepoint } from '../deterministicSort.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { hookPartyRosterOf, hookPartyViolations, hookTruthViolations, settlementHookFacts, speakHookTruthfully } from '../coherence/hookTruth.js';
 import { traditionHook } from '../traditions/prose.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -9,40 +10,7 @@ import { retainHooks, retentionKey, editedHookTextKeys } from './hookRetention.j
 import { crisisHooksOf, leverAndLoserOf } from '../crisis/crisisHooks.js';
 import { effectiveCastOf } from '../crisis/crisisCast.js';
 import { firstPowerOf as cardFirstPowerOf, powerOrderOf } from '../people/cardPowers.js';
-import { humanizeToken } from '../display/humanizeEngineTokens.js';
-
-const TENSION_LABELS = Object.freeze({
-  crime_wave: 'Crime Wave',
-  economic_disparity: 'Economic Disparity',
-  guild_conflict: 'Guild Conflict',
-  infiltration_fear: 'Infiltration Fear',
-  leadership_vacuum: 'Leadership Vacuum',
-  magical_controversy: 'Magical Controversy',
-  occupation_legacy: 'Occupation Legacy',
-  outside_debt: 'External Debt',
-  resource_scarcity: 'Resource Scarcity',
-  succession_crisis: 'Succession Crisis',
-});
-
-/**
- * A tension type the label map does not hold, titled in words: `corruption_scandal` →
- * `Corruption Scandal`. '' for a non-string or an empty key.
- * @param {unknown} token @returns {string}
- */
-function titleOfToken(token) {
-  return humanizeToken(token).replace(/(?<![\p{L}\p{N}_])\p{Ll}/gu, (c) => c.toUpperCase());
-}
-
-const EVENT_LABELS = Object.freeze({
-  disaster: 'Disaster',
-  political: 'Political',
-  economic: 'Economic',
-  religious: 'Religious',
-  magical: 'Magical',
-  demographic: 'Demographic',
-  exile_return: 'Occupation Legacy',
-  occupation_infiltration: 'Infiltration Fear',
-});
+import { EVENT_KIND_NAMES, tensionNameOf } from '../display/historyKindNames.js';
 
 export const PLOT_HOOK_CATEGORIES = Object.freeze({
   npc: { color: '#2a3a7a', label: 'NPCs' },
@@ -134,7 +102,7 @@ export function plotHookSourcePage(hook) {
 }
 
 /**
- * The hooks grouped by source page, in PLOT_HOOK_SOURCE_PAGES order, each group keeping the
+ * The hooks grouped by source page, the pages A to Z by their labels (LISTS 2, Part 18), each group keeping the
  * collector's own order. Empty pages are absent.
  * @template {{ category?: unknown, source?: unknown }} H
  * @param {ReadonlyArray<H>} hooks
@@ -148,8 +116,8 @@ export function groupPlotHooksBySourcePage(hooks) {
     if (!byPage.has(id)) byPage.set(id, []);
     /** @type {H[]} */ (byPage.get(id)).push(hook);
   }
-  return PLOT_HOOK_SOURCE_PAGES
-    .filter((page) => byPage.has(page.id))
+  // the groups are sorted, never the table: a hook of no known page falls to its third entry by place (plotHookSourcePage)
+  return orderByName(PLOT_HOOK_SOURCE_PAGES.filter((page) => byPage.has(page.id)), (page) => page.label)
     .map((page) => ({ page, hooks: /** @type {H[]} */ (byPage.get(page.id)) }));
 }
 
@@ -582,7 +550,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
     const drawn = fixed.some((h) => h.own) ? [] : draw.map((text) => ({ ...fixed[0], text: String(text) }));
     const texts = [...drawn, ...stored.filter((h) => h.own || !fixed.includes(h))];
     texts.forEach((hook) => pushAt({ kind: 'quarrel', index, line: hook.line }, hook.words, () => hook.text, {
-      source: (conflict.parties || []).join(' vs ') || 'Conflict',
+      source: (conflict.parties || []).join(' against ') || 'Conflict',
       role: conflict.issue || '',
       sub: `${intensity} tension`,
       category: 'faction',
@@ -595,8 +563,8 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   });
 
   (settlement.history?.currentTensions || []).forEach((tension, index) => {
-    // SW-6 CRISIS-SURFACES (B3): a type the map lacks is titled in words, never its raw key ("corruption_scandal").
-    const label = TENSION_LABELS[/** @type {keyof typeof TENSION_LABELS} */ (tension.type)] || titleOfToken(tension.type) || 'Tension';
+    // SW-6 CRISIS-SURFACES (B3): a type the table lacks is said in words, never its raw key ("corruption_scandal").
+    const label = tensionNameOf(tension.type) || 'Tension';
     (tension.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'tension', index, line }, plotHookText(hook), (words) => words, {
       source: label,
       // Full description — tension prose runs ~95 chars and the role renders
@@ -637,7 +605,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   }));
 
   (settlement.history?.historicalEvents || []).forEach((event, index) => {
-    const label = EVENT_LABELS[/** @type {keyof typeof EVENT_LABELS} */ (event.type)] || EVENT_LABELS.political;
+    const label = EVENT_KIND_NAMES[String(event.type)] || EVENT_KIND_NAMES.political;
     (event.plotHooks || []).forEach((hook, line) => pushAt({ kind: 'event', index, line }, plotHookText(hook), (words) => onFinal(words, { kind: 'event', type: event.type }), {
       source: `${label} Event`,
       role: event.yearsAgo ? `${event.yearsAgo}y ago` : '',

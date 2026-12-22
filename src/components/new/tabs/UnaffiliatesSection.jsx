@@ -42,44 +42,21 @@ import { useStore } from '../../../store/index.js';
 import { viewerCanAuthor } from '../../../lib/viewerAuthority.js';
 import { formerTitle, unaffiliateRows, wanderersDoorOpen } from '../../map/heraldWanderers.js'; import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // 127-41: the ledger's role as the page's own card prints it
 import WandererVerbControls, { WandererUndoControl } from '../../map/WandererVerbControls.jsx';
-import { FS, swatch, MUTED, BODY, BORDER, BORDER2, CARD_ALT, sans } from '../../theme.js';
-import { serif } from '../Primitives';
-import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
-import useIsMobile from '../../../hooks/useIsMobile.js';
+import { GroupLabel } from '../../organic/Devices.jsx';
 
-/** One person, as a card. Deliberately quieter than the Herald's register row: this is
- *  a sidebar in somebody else's dossier, not the page the register owns. */
-function UnaffiliateCard({ row, campaignId, seesSecrets, people }) {
-  const mobile = useIsMobile();
+/** One person, as a plain entry of the page (the kit's entry, a hairline between two, no box): deliberately quieter than
+ *  the Herald's register row, for this is a section of somebody else's dossier, not the page the register owns. */
+function UnaffiliateEntry({ row, campaignId, seesSecrets, people }) {
   return (
-    <div
-      data-testid="unaffiliate-row"
-      style={{
-        display: 'grid', gap: 3,
-        padding: '7px 9px',
-        border: `1px solid ${BORDER2}`,
-        borderLeft: `3px solid ${MUTED}`,
-        background: CARD_ALT,
-      }}
-    >
-      <div style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900, color: swatch.inkMag }}>
-        {row.name}
-        <span style={{ fontWeight: 600, color: MUTED, marginLeft: 6 }}>({formerTitle(copiedRoleAsHeld(people, { name: row.name }, row.role))})</span>
-      </div>
-      <div style={{ fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), color: BODY, lineHeight: 1.45 }}>
-        {row.whyLine} {row.notorietyLine}
-      </div>
-      <div style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>{row.whenLine}</div>
-      {row.whereaboutsLine && (
-        <div style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontWeight: 800 }}>
-          {row.whereaboutsLine}
-        </div>
-      )}
-      {row.dmLine && (
-        <div data-testid="unaffiliate-dm-line" style={{ fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic' }}>
-          {row.dmLine}
-        </div>
-      )}
+    <section data-testid="unaffiliate-row" className="lk-entry">
+      <p className="lk-entry__lead">
+        <span className="lk-entry__name">{row.name}</span>
+        <span className="lk-entry__parts">({formerTitle(copiedRoleAsHeld(people, { name: row.name }, row.role))})</span>
+      </p>
+      <p className="lk-entry__line">{row.whyLine} {row.notorietyLine}</p>
+      <p className="lk-entry__line">{row.whenLine}</p>
+      {row.whereaboutsLine && <p className="lk-entry__line">{row.whereaboutsLine}</p>}
+      {row.dmLine && <p data-testid="unaffiliate-dm-line" className="lk-entry__line lk-people-sentence">{row.dmLine}</p>}
       {seesSecrets && campaignId && (
         <WandererVerbControls
           campaignId={campaignId}
@@ -90,7 +67,7 @@ function UnaffiliateCard({ row, campaignId, seesSecrets, people }) {
           defaultPlaceId={row.restingId}
         />
       )}
-    </div>
+    </section>
   );
 }
 
@@ -98,7 +75,6 @@ function UnaffiliateCard({ row, campaignId, seesSecrets, people }) {
  * @param {{ saveId?: string|null, settlement?: any, playerView?: boolean, publicDossier?: boolean }} props
  */
 export default function UnaffiliatesSection({ saveId = null, settlement = null, playerView = false, publicDossier = false }) {
-  const mobile = useIsMobile();
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
   const campaigns = useStore(s => s.campaigns);
@@ -122,25 +98,21 @@ export default function UnaffiliatesSection({ saveId = null, settlement = null, 
   const { rows, campaignId } = view;
 
   return (
-    <div data-testid="dossier-unaffiliates" style={{ marginTop: 18 }}>
-      <div style={{ ...serif, fontSize: FS.lg, fontWeight: 600, color: swatch.inkMag, marginBottom: 6 }}>
-        Without a place here
-      </div>
+    <div data-testid="dossier-unaffiliates" className="lk-people-group">
+      <GroupLabel>Without a place here</GroupLabel>
       {/* The same recovery door the Herald's register carries: a ruling handed down from
           this dossier is walked back from this dossier, and a recorded death empties the
           card it was pressed in, so the control cannot live inside one. */}
       {seesSecrets && campaignId && <WandererUndoControl campaignId={campaignId} />}
       {rows.total === 0 ? (
-        <div style={{ border: `1px dashed ${BORDER}`, padding: 12, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: BODY, background: CARD_ALT }}>
-          Everyone here belongs to one institution or another.
-        </div>
+        <p className="lk-people-empty">Everyone here belongs to one institution or another.</p>
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+        <div>
           {rows.roaming.map(row => (
-            <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
+            <UnaffiliateEntry key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
           ))}
           {rows.settled.map(row => (
-            <UnaffiliateCard key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
+            <UnaffiliateEntry key={row.key} row={row} campaignId={campaignId} seesSecrets={seesSecrets} people={settlement?.npcs} />
           ))}
         </div>
       )}

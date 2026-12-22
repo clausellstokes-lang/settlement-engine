@@ -16,13 +16,6 @@
       "keeps": "a sentence only the custom content door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
     },
     {
-      "rule": "retired-word",
-      "file": "src/components/instant/InstantWorldEntry.jsx",
-      "text": "Surprise me rerolls every unpinned knob. Kept knobs hold.",
-      "count": 1,
-      "keeps": "a sentence only the Realm's door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
-    },
-    {
       "rule": "machinery",
       "file": "src/components/new/tabs/ViabilityTab.jsx",
       "text": "Generator checks (staff) ({…})",

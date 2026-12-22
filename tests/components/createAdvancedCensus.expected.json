@@ -32,14 +32,44 @@
    },
    {
     "kind": "button",
-    "name": "Merchants’ haven",
-    "text": "Merchants’ haven",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade crossroads",
-    "text": "Trade crossroads",
+    "name": "Mage city",
+    "text": "Mage city",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -50,14 +80,14 @@
    },
    {
     "kind": "button",
-    "name": "Military fortress",
-    "text": "Military fortress",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier outpost",
-    "text": "Frontier outpost",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
@@ -68,8 +98,20 @@
    },
    {
     "kind": "button",
-    "name": "Beset by creatures",
-    "text": "Beset by creatures",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Military fortress",
+    "text": "Military fortress",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
@@ -86,51 +128,18 @@
    },
    {
     "kind": "button",
-    "name": "Crusader chapter",
-    "text": "Crusader chapter",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Mage city",
-    "text": "Mage city",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Arcane academy",
-    "text": "Arcane academy",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Monster hunters’ lodge",
-    "text": "Monster hunters’ lodge",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Lawless frontier",
-    "text": "Lawless frontier",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Criminal haven",
-    "text": "Criminal haven",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Safe province capital",
-    "text": "Safe province capital",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
     "name": "Custom",
     "text": "Custom",
     "pressed": "false"
+   },
+   {
+    "kind": "input:range",
+    "name": "Criminal",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Criminal priority: Medium, setting 50"
    },
    {
     "kind": "input:range",
@@ -143,15 +152,6 @@
    },
    {
     "kind": "input:range",
-    "name": "Military",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Military priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
     "name": "Magic",
     "value": "50",
     "min": "5",
@@ -161,21 +161,21 @@
    },
    {
     "kind": "input:range",
+    "name": "Military",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Military priority: Medium, setting 50"
+   },
+   {
+    "kind": "input:range",
     "name": "Religion",
     "value": "50",
     "min": "5",
     "max": "95",
     "step": "",
     "valuetext": "Religion priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
-    "name": "Criminal",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Criminal priority: Medium, setting 50"
    },
    {
     "kind": "input:text",
@@ -216,12 +216,12 @@
     "name": "Trade route",
     "options": [
      "Random",
-     "Road",
-     "River",
-     "Port",
      "Crossroads",
-     "Isolated",
-     "Mountain pass"
+     "Mountain pass",
+     "Port",
+     "River",
+     "Road",
+     "Isolated"
     ],
     "value": "Random"
    },
@@ -236,13 +236,13 @@
     "name": "Terrain",
     "options": [
      "From the trade route",
+     "Coastal",
+     "Desert",
      "Farmland",
      "Forest",
-     "Rolling hills",
-     "River valley",
-     "Coastal",
      "Mountain",
-     "Desert"
+     "River valley",
+     "Rolling hills"
     ],
     "value": "From the trade route"
    },
@@ -258,17 +258,19 @@
     "options": [
      "Random",
      "Mixed",
-     "Germanic-inspired",
-     "Latin-inspired",
-     "Celtic-inspired",
      "Arabic-inspired",
+     "Celtic-inspired",
+     "East-African-inspired",
+     "East-Asian-inspired",
+     "Germanic-inspired",
+     "Greek-inspired",
+     "Latin-inspired",
+     "Mesoamerican-inspired",
      "Norse-inspired",
      "Slavic-inspired",
-     "East-Asian-inspired",
-     "Mesoamerican-inspired",
      "South-Asian-inspired",
      "Steppe-inspired",
-     "Greek-inspired"
+     "West-African-inspired"
     ],
     "value": "Random"
    },
@@ -399,14 +401,44 @@
    },
    {
     "kind": "button",
-    "name": "Merchants’ haven",
-    "text": "Merchants’ haven",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade crossroads",
-    "text": "Trade crossroads",
+    "name": "Mage city",
+    "text": "Mage city",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -417,14 +449,14 @@
    },
    {
     "kind": "button",
-    "name": "Military fortress",
-    "text": "Military fortress",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier outpost",
-    "text": "Frontier outpost",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
@@ -435,8 +467,20 @@
    },
    {
     "kind": "button",
-    "name": "Beset by creatures",
-    "text": "Beset by creatures",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Military fortress",
+    "text": "Military fortress",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
@@ -453,51 +497,18 @@
    },
    {
     "kind": "button",
-    "name": "Crusader chapter",
-    "text": "Crusader chapter",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Mage city",
-    "text": "Mage city",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Arcane academy",
-    "text": "Arcane academy",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Monster hunters’ lodge",
-    "text": "Monster hunters’ lodge",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Lawless frontier",
-    "text": "Lawless frontier",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Criminal haven",
-    "text": "Criminal haven",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Safe province capital",
-    "text": "Safe province capital",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
     "name": "Custom",
     "text": "Custom",
     "pressed": "false"
+   },
+   {
+    "kind": "input:range",
+    "name": "Crime",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Crime priority: Medium, setting 50"
    },
    {
     "kind": "input:range",
@@ -510,15 +521,6 @@
    },
    {
     "kind": "input:range",
-    "name": "Military",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Military priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
     "name": "Magic",
     "value": "50",
     "min": "5",
@@ -528,21 +530,21 @@
    },
    {
     "kind": "input:range",
+    "name": "Military",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Military priority: Medium, setting 50"
+   },
+   {
+    "kind": "input:range",
     "name": "Religion",
     "value": "50",
     "min": "5",
     "max": "95",
     "step": "",
     "valuetext": "Religion priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
-    "name": "Criminal",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Criminal priority: Medium, setting 50"
    },
    {
     "kind": "input:text",
@@ -558,7 +560,7 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Size",
     "options": [
      "Random",
@@ -579,16 +581,16 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Trade route",
     "options": [
      "Random",
-     "Road",
-     "River",
-     "Port",
      "Crossroads",
-     "Isolated",
-     "Mountain pass"
+     "Mountain pass",
+     "Port",
+     "River",
+     "Road",
+     "Isolated"
     ],
     "value": "Random"
    },
@@ -599,17 +601,17 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Terrain",
     "options": [
      "From the trade route",
+     "Coastal",
+     "Desert",
      "Farmland",
      "Forest",
-     "Rolling hills",
-     "River valley",
-     "Coastal",
      "Mountain",
-     "Desert"
+     "River valley",
+     "Rolling hills"
     ],
     "value": "From the trade route"
    },
@@ -620,38 +622,40 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Cultural tradition",
     "options": [
      "Random",
      "Mixed",
-     "Germanic-inspired",
-     "Latin-inspired",
-     "Celtic-inspired",
      "Arabic-inspired",
+     "Celtic-inspired",
+     "East-African-inspired",
+     "East-Asian-inspired",
+     "Germanic-inspired",
+     "Greek-inspired",
+     "Latin-inspired",
+     "Mesoamerican-inspired",
      "Norse-inspired",
      "Slavic-inspired",
-     "East-Asian-inspired",
-     "Mesoamerican-inspired",
      "South-Asian-inspired",
      "Steppe-inspired",
-     "Greek-inspired"
+     "West-African-inspired"
     ],
     "value": "Random"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Themes",
     "options": [
      "Heroic",
      "Grounded",
      "Grim",
-     "Custom boundaries"
+     "Custom…"
     ],
     "value": "Grounded"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Age",
     "options": [
      "Random",
@@ -667,7 +671,7 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Regional threat",
     "options": [
      "Random",
@@ -684,8 +688,8 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
-    "name": "Magic in the world",
+    "kind": "choices",
+    "name": "Magic in the world?",
     "options": [
      "Yes",
      "No"
@@ -694,8 +698,8 @@
    },
    {
     "kind": "button",
-    "name": "▾Resources and stress",
-    "text": "▾Resources and stress",
+    "name": "▾Resources and crises",
+    "text": "▾Resources and crises",
     "expanded": "true"
    },
    {
@@ -706,200 +710,200 @@
    },
    {
     "kind": "button",
-    "name": "alpine pasture",
-    "text": "alpine pasture",
+    "name": "Alpine pastures",
+    "text": "Alpine pastures",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "camel herds",
-    "text": "camel herds",
+    "name": "Camel herds",
+    "text": "Camel herds",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "river clay",
-    "text": "river clay",
+    "name": "Clay deposits",
+    "text": "Clay deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "shipbuilding timber",
-    "text": "shipbuilding timber",
+    "name": "Coastal timber",
+    "text": "Coastal timber",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "date palms",
-    "text": "date palms",
+    "name": "Date palms and orchards",
+    "text": "Date palms and orchards",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "grain fields",
-    "text": "grain fields",
+    "name": "Extensive grain fields",
+    "text": "Extensive grain fields",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "fertile floodplain",
-    "text": "fertile floodplain",
+    "name": "Fertile floodplain",
+    "text": "Fertile floodplain",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "hunting grounds",
-    "text": "hunting grounds",
+    "name": "Hunting grounds",
+    "text": "Hunting grounds",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "managed forest",
-    "text": "managed forest",
+    "name": "Managed woodland",
+    "text": "Managed woodland",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "marshlands",
-    "text": "marshlands",
+    "name": "Marshlands",
+    "text": "Marshlands",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "mountain timber",
-    "text": "mountain timber",
+    "name": "Mountain timber",
+    "text": "Mountain timber",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "grazing land",
-    "text": "grazing land",
+    "name": "Open grazing land",
+    "text": "Open grazing land",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "salt flats",
-    "text": "salt flats",
+    "name": "Salt flats",
+    "text": "Salt flats",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "foraging areas",
-    "text": "foraging areas",
+    "name": "Wild foraging areas",
+    "text": "Wild foraging areas",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "ancient grove",
-    "text": "ancient grove",
+    "name": "Coal or peat deposits",
+    "text": "Coal or peat deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "ancient ruins",
-    "text": "ancient ruins",
+    "name": "Fine glass sand",
+    "text": "Fine glass sand",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "hot springs",
-    "text": "hot springs",
+    "name": "Gemstone deposits",
+    "text": "Gemstone deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "magical node",
-    "text": "magical node",
+    "name": "Iron ore deposits",
+    "text": "Iron ore deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "hot springs mineral",
-    "text": "hot springs mineral",
+    "name": "Precious metal veins",
+    "text": "Precious metal veins",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "defended pass",
-    "text": "defended pass",
+    "name": "Salt pans",
+    "text": "Salt pans",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "oasis water",
-    "text": "oasis water",
+    "name": "Stone quarry",
+    "text": "Stone quarry",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "crossroads position",
-    "text": "crossroads position",
+    "name": "Deep natural harbour",
+    "text": "Deep natural harbour",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "coal deposits",
-    "text": "coal deposits",
+    "name": "Fishing grounds",
+    "text": "Fishing grounds",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "glass sand",
-    "text": "glass sand",
+    "name": "Mill sites",
+    "text": "Mill sites",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "gemstone deposits",
-    "text": "gemstone deposits",
+    "name": "River fisheries",
+    "text": "River fisheries",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "iron deposits",
-    "text": "iron deposits",
+    "name": "Ancient grove",
+    "text": "Ancient grove",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "precious metals",
-    "text": "precious metals",
+    "name": "Ancient ruins",
+    "text": "Ancient ruins",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "desert salt",
-    "text": "desert salt",
+    "name": "Hot springs / healing waters",
+    "text": "Hot springs / healing waters",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "stone quarry",
-    "text": "stone quarry",
+    "name": "Magical ley line node",
+    "text": "Magical ley line node",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "deep harbour",
-    "text": "deep harbour",
+    "name": "Mineral hot springs",
+    "text": "Mineral hot springs",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "fishing grounds",
-    "text": "fishing grounds",
+    "name": "Mountain pass",
+    "text": "Mountain pass",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "river mills",
-    "text": "river mills",
+    "name": "Oasis and water rights",
+    "text": "Oasis and water rights",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "river fish",
-    "text": "river fish",
+    "name": "Strategic crossroads",
+    "text": "Strategic crossroads",
     "disabled": true
    },
    {
@@ -1087,1597 +1091,1597 @@
    {
     "kind": "button",
     "name": "Academy of magic services",
-    "text": "Academy of magic2 allowed5▴",
+    "text": "Academy of magic2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Access to a house of worship services",
+    "text": "Access to a house of worship4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Access to external mill services",
-    "text": "Access to external mill1 allowed1▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Access to parish church services",
-    "text": "Access to parish church4 allowed5▴",
+    "text": "Access to external mill1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Advanced water infrastructure services",
-    "text": "Advanced water infrastructure2 allowed3▴",
+    "text": "Advanced water infrastructure2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Adventurers' charter hall services",
-    "text": "Adventurers' charter hall3 allowed4▴",
+    "name": "Adventurers’ charter hall services",
+    "text": "Adventurers’ charter hall3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Airship docking (high magic) services",
-    "text": "Airship docking (high magic)3 allowed4▴",
+    "name": "Airship docking services",
+    "text": "Airship docking3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Alchemist quarter services",
-    "text": "Alchemist quarter2 allowed4▴",
+    "text": "Alchemist quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Alchemist shop services",
-    "text": "Alchemist shop2 allowed4▴",
+    "text": "Alchemist shop2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Ale house services",
-    "text": "Ale house2 allowed4▴",
+    "text": "Ale house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Almshouse services",
-    "text": "Almshouse2 allowed3▴",
+    "text": "Almshouse2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Annual fair services",
-    "text": "Annual fair3 allowed5▴",
+    "text": "Annual fair3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Apothecary services",
-    "text": "Apothecary2 allowed3▴",
+    "text": "Apothecary2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Apothecary (established) services",
-    "text": "Apothecary (established)2 allowed4▴",
+    "text": "Apothecary (established)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Apothecary district services",
-    "text": "Apothecary district2 allowed3▴",
+    "text": "Apothecary district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Aqueduct or water system services",
-    "text": "Aqueduct or water system1 allowed2▴",
+    "text": "Aqueduct or water system1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Assassins' guild services",
-    "text": "Assassins' guild1 allowed4▴",
+    "name": "Assassins’ guild services",
+    "text": "Assassins’ guild1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Assay office services",
-    "text": "Assay office2 allowed3▴",
+    "text": "Assay office2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Auction house services",
-    "text": "Auction house2 allowed3▴",
+    "text": "Auction house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Bakers (5-15) services",
-    "text": "Bakers (5-15)2 allowed3▴",
+    "name": "Bakers services",
+    "text": "Bakers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bandit affiliate services",
-    "text": "Bandit affiliate1 allowed4▴",
+    "text": "Bandit affiliate1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Banking district services",
-    "text": "Banking district3 allowed5▴",
+    "text": "Banking district3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Banking houses services",
-    "text": "Banking houses3 allowed4▴",
+    "text": "Banking houses3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bardic college services",
-    "text": "Bardic college2 allowed5▴",
+    "text": "Bardic college2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Barge and river transport company services",
-    "text": "Barge and river transport company2 allowed4▴",
+    "text": "Barge and river transport company2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Barracks services",
-    "text": "Barracks2 allowed4▴",
+    "text": "Barracks2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Beast trainers services",
-    "text": "Beast trainers3 allowed4▴",
+    "text": "Beast trainers3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Beekeeper services",
-    "text": "Beekeeper2 allowed3▴",
+    "text": "Beekeeper2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Black market services",
-    "text": "Black market2 allowed3▴",
+    "text": "Black market2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Black market bazaar services",
-    "text": "Black market bazaar2 allowed4▴",
+    "text": "Black market bazaar2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Blacksmith services",
-    "text": "Blacksmith5 allowed5▴",
+    "text": "Blacksmith5 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Blacksmiths (3-10) services",
-    "text": "Blacksmiths (3-10)4 allowed5▴",
+    "name": "Blacksmiths services",
+    "text": "Blacksmiths4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bowyer & fletcher services",
-    "text": "Bowyer & fletcher3 allowed4▴",
+    "text": "Bowyer & fletcher3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bowyers & fletchers (guild) services",
-    "text": "Bowyers & fletchers (guild)3 allowed4▴",
+    "text": "Bowyers & fletchers (guild)3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brewer services",
-    "text": "Brewer2 allowed3▴",
+    "text": "Brewer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brewery services",
-    "text": "Brewery1 allowed2▴",
+    "text": "Brewery1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brickmaker services",
-    "text": "Brickmaker2 allowed3▴",
+    "text": "Brickmaker2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brothel services",
-    "text": "Brothel2 allowed4▴",
+    "text": "Brothel2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brothel (red light district) services",
-    "text": "Brothel (red light district)2 allowed3▴",
+    "text": "Brothel (red light district)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Burial ground services",
-    "text": "Burial ground1 allowed3▴",
+    "text": "Burial ground1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Burial grounds services",
+    "text": "Burial grounds2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Burial grounds and charnel house services",
-    "text": "Burial grounds and charnel house2 allowed4▴",
+    "text": "Burial grounds and charnel house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Butchers (3-8) services",
-    "text": "Butchers (3-8)2 allowed4▴",
+    "name": "Butchers services",
+    "text": "Butchers2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Caravaneer’s post services",
+    "text": "Caravaneer’s post3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Caravanserai services",
-    "text": "Caravanserai2 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Caravaneer's post services",
-    "text": "Caravaneer's post3 allowed4▴",
+    "text": "Caravanserai2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Carpenter services",
-    "text": "Carpenter2 allowed2▴",
+    "text": "Carpenter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Carpenter (part-time) services",
-    "text": "Carpenter (part-time)2 allowed2▴",
+    "text": "Carpenter (part-time)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Carpenters (5-15) services",
-    "text": "Carpenters (5-15)3 allowed4▴",
+    "name": "Carpenters services",
+    "text": "Carpenters3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Carriers' guild services",
-    "text": "Carriers' guild2 allowed4▴",
+    "name": "Carriers’ guild services",
+    "text": "Carriers’ guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Carriers' hiring hall services",
-    "text": "Carriers' hiring hall2 allowed3▴",
+    "name": "Carriers’ hiring hall services",
+    "text": "Carriers’ hiring hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Cartographer's guild services",
-    "text": "Cartographer's guild2 allowed4▴",
+    "name": "Cartographer’s guild services",
+    "text": "Cartographer’s guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Cartographer's workshop services",
-    "text": "Cartographer's workshop2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Cathedral (10,000+ only) services",
-    "text": "Cathedral (10,000+ only)2 allowed4▴",
+    "name": "Cartographer’s workshop services",
+    "text": "Cartographer’s workshop2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Cemetery network services",
-    "text": "Cemetery network2 allowed4▴",
+    "text": "Cemetery network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Chandler services",
-    "text": "Chandler4 allowed4▴",
+    "text": "Chandler4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Charcoal burner services",
-    "text": "Charcoal burner1 allowed2▴",
+    "text": "Charcoal burner1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Charlatan fortune tellers services",
-    "text": "Charlatan fortune tellers2 allowed3▴",
+    "text": "Charlatan fortune tellers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Chroniclers' exchange services",
-    "text": "Chroniclers' exchange3 allowed5▴",
+    "name": "Chroniclers’ exchange services",
+    "text": "Chroniclers’ exchange3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Citadel services",
-    "text": "Citadel1 allowed2▴",
+    "text": "Citadel1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Citizen militia services",
-    "text": "Citizen militia1 allowed2▴",
+    "text": "Citizen militia1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City administration services",
-    "text": "City administration6 allowed6▴",
+    "text": "City administration6 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City granaries services",
-    "text": "City granaries1 allowed3▴",
+    "text": "City granaries1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City hall services",
-    "text": "City hall2 allowed4▴",
+    "text": "City hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City walls and gates services",
-    "text": "City walls and gates1 allowed2▴",
+    "text": "City walls and gates1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City-state government services",
-    "text": "City-state government2 allowed4▴",
+    "text": "City-state government2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Coaching inn services",
-    "text": "Coaching inn2 allowed4▴",
+    "text": "Coaching inn2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Cobbler services",
-    "text": "Cobbler2 allowed3▴",
+    "text": "Cobbler2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Cobbler's guild services",
-    "text": "Cobbler's guild3 allowed4▴",
+    "name": "Cobbler’s guild services",
+    "text": "Cobbler’s guild3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Colosseum/arena services",
-    "text": "Colosseum/arena2 allowed4▴",
+    "text": "Colosseum/arena2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Common grazing land services",
-    "text": "Common grazing land1 allowed1▴",
+    "text": "Common grazing land1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Contract killer services",
-    "text": "Contract killer1 allowed3▴",
+    "text": "Contract killer1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Cooper services",
-    "text": "Cooper2 allowed3▴",
+    "text": "Cooper2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Courthouse services",
-    "text": "Courthouse3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Craft guilds (100-150+) services",
-    "text": "Craft guilds (100-150+)3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Craft guilds (30-80) services",
-    "text": "Craft guilds (30-80)2 allowed4▴",
+    "text": "Courthouse3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Craft guilds (5-15) services",
-    "text": "Craft guilds (5-15)2 allowed4▴",
+    "text": "Craft guilds (5-15)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Craft guilds (30-80) services",
+    "text": "Craft guilds (30-80)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Craft guilds (100-150+) services",
+    "text": "Craft guilds (100-150+)3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Customs house services",
-    "text": "Customs house2 allowed4▴",
+    "text": "Customs house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Daily markets services",
-    "text": "Daily markets3 allowed4▴",
+    "text": "Daily markets3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dairy farmer services",
-    "text": "Dairy farmer3 allowed4▴",
+    "text": "Dairy farmer3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Democratic assembly services",
-    "text": "Democratic assembly2 allowed4▴",
+    "text": "Democratic assembly2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Docks/port facilities services",
-    "text": "Docks/port facilities3 allowed4▴",
+    "text": "Docks/port facilities3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dragon resident services",
-    "text": "Dragon resident1 allowed3▴",
+    "text": "Dragon resident1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Dream parlors (high magic) services",
-    "text": "Dream parlors (high magic)1 allowed4▴",
+    "name": "Dream parlours services",
+    "text": "Dream parlours1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Druid Circle services",
-    "text": "Druid Circle3 allowed5▴",
+    "text": "Druid Circle3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dungeon delving supply district services",
-    "text": "Dungeon delving supply district2 allowed4▴",
+    "text": "Dungeon delving supply district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dwellings (1-8) services",
-    "text": "Dwellings (1-8)1 allowed1▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Dwellings (15-100) services",
-    "text": "Dwellings (15-100)1 allowed1▴",
+    "text": "Dwellings (1-8)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dwellings (5-25) services",
-    "text": "Dwellings (5-25)1 allowed1▴",
+    "text": "Dwellings (5-25)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Dwellings (15-100) services",
+    "text": "Dwellings (15-100)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dyer services",
-    "text": "Dyer1 allowed3▴",
+    "text": "Dyer1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Elder Grove Council services",
-    "text": "Elder Grove Council2 allowed4▴",
+    "text": "Elder Grove Council2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Enchanter's shop services",
-    "text": "Enchanter's shop2 allowed4▴",
+    "name": "Enchanter’s shop services",
+    "text": "Enchanter’s shop2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Farmland services",
-    "text": "Farmland1 allowed1▴",
+    "text": "Farmland1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Fence (word of mouth) services",
-    "text": "Fence (word of mouth)2 allowed3▴",
+    "name": "Fence services",
+    "text": "Fence2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fighting pits services",
-    "text": "Fighting pits2 allowed4▴",
+    "text": "Fighting pits2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Fisher’s landing services",
+    "text": "Fisher’s landing2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fishing community services",
-    "text": "Fishing community2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Fisher's landing services",
-    "text": "Fisher's landing2 allowed3▴",
+    "text": "Fishing community2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fishmonger services",
-    "text": "Fishmonger2 allowed3▴",
+    "text": "Fishmonger2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Foundling home services",
-    "text": "Foundling home1 allowed3▴",
+    "text": "Foundling home1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Free company hall services",
-    "text": "Free company hall2 allowed4▴",
+    "text": "Free company hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Front businesses services",
-    "text": "Front businesses1 allowed3▴",
+    "text": "Front businesses1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fuller services",
-    "text": "Fuller1 allowed2▴",
+    "text": "Fuller1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Furrier's district services",
-    "text": "Furrier's district2 allowed3▴",
+    "name": "Furrier’s district services",
+    "text": "Furrier’s district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gambling den services",
-    "text": "Gambling den1 allowed3▴",
+    "text": "Gambling den1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gambling district services",
-    "text": "Gambling district2 allowed3▴",
+    "text": "Gambling district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gambling halls services",
-    "text": "Gambling halls1 allowed3▴",
+    "text": "Gambling halls1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Garrison services",
-    "text": "Garrison3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Gates (if walled) services",
-    "text": "Gates (if walled)2 allowed3▴",
+    "text": "Garrison3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gladiatorial school services",
-    "text": "Gladiatorial school2 allowed3▴",
+    "text": "Gladiatorial school2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Glassblower services",
-    "text": "Glassblower2 allowed3▴",
+    "text": "Glassblower2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Glassmakers services",
-    "text": "Glassmakers2 allowed4▴",
+    "text": "Glassmakers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Golem workforce services",
-    "text": "Golem workforce2 allowed3▴",
+    "text": "Golem workforce2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Grand temple services",
+    "text": "Grand temple2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Graveyard services",
-    "text": "Graveyard1 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Great cathedral services",
-    "text": "Great cathedral2 allowed5▴",
+    "text": "Graveyard1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Great library services",
-    "text": "Great library2 allowed4▴",
+    "text": "Great library2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Great temple services",
+    "text": "Great temple2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Guild consortium services",
-    "text": "Guild consortium1 allowed3▴",
+    "text": "Guild consortium1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Guild governance services",
-    "text": "Guild governance2 allowed3▴",
+    "text": "Guild governance2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Merchant guilds (50-100+) services",
-    "text": "Merchant guilds (50-100+)4 allowed5▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Harbour master's office services",
-    "text": "Harbour master's office3 allowed4▴",
+    "name": "Harbour master’s office services",
+    "text": "Harbour master’s office3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Head-of-household consensus services",
-    "text": "Head-of-household consensus1 allowed1▴",
+    "text": "Head-of-household consensus1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Healer (divine, 1st level) services",
-    "text": "Healer (divine, 1st level)2 allowed4▴",
+    "name": "Healer services",
+    "text": "Healer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hedge wizard services",
-    "text": "Hedge wizard2 allowed4▴",
+    "text": "Hedge wizard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hired blades services",
-    "text": "Hired blades2 allowed4▴",
+    "text": "Hired blades2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hireling hall services",
-    "text": "Hireling hall2 allowed4▴",
+    "text": "Hireling hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hospital network services",
-    "text": "Hospital network2 allowed4▴",
+    "text": "Hospital network2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "House of worship services",
+    "text": "House of worship2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Household elder services",
-    "text": "Household elder4 allowed4▴",
+    "text": "Household elder4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Housing (3500+ households) services",
-    "text": "Housing (3500+ households)1 allowed1▴",
+    "name": "Houses of worship (2-5) services",
+    "text": "Houses of worship (2-5)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Housing (500-4000 households) services",
-    "text": "Housing (500-4000 households)1 allowed1▴",
+    "name": "Houses of worship (10-30) services",
+    "text": "Houses of worship (10-30)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Houses of worship (50-100+) services",
+    "text": "Houses of worship (50-100+)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Housing (75-650 households) services",
-    "text": "Housing (75-650 households)1 allowed1▴",
+    "text": "Housing (75-650 households)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Housing (500-4000 households) services",
+    "text": "Housing (500-4000 households)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Housing (3500+ households) services",
+    "text": "Housing (3500+ households)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Human trafficking network services",
-    "text": "Human trafficking network1 allowed3▴",
+    "text": "Human trafficking network1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Hunter's lodge services",
-    "text": "Hunter's lodge3 allowed5▴",
+    "name": "Hunter’s lodge services",
+    "text": "Hunter’s lodge3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Informal elder consensus services",
-    "text": "Informal elder consensus1 allowed1▴",
+    "text": "Informal elder consensus1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Inn (multiple) services",
-    "text": "Inn (multiple)3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Wayside inn services",
-    "text": "Wayside inn5 allowed6▴",
+    "name": "Inns services",
+    "text": "Inns3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Inns and taverns (district) services",
-    "text": "Inns and taverns (district)2 allowed3▴",
+    "text": "Inns and taverns (district)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Jeweller services",
-    "text": "Jeweller4 allowed5▴",
+    "text": "Jeweller4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Kidnapping ring services",
-    "text": "Kidnapping ring1 allowed3▴",
+    "text": "Kidnapping ring1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Large prison services",
-    "text": "Large prison1 allowed4▴",
+    "text": "Large prison1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Listening post services",
-    "text": "Listening post3 allowed4▴",
+    "text": "Listening post3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Local fence services",
-    "text": "Local fence2 allowed3▴",
+    "text": "Local fence2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Lord's reeve services",
-    "text": "Lord's reeve2 allowed3▴",
+    "name": "Lord’s overseer services",
+    "text": "Lord’s overseer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Lord's steward services",
-    "text": "Lord's steward2 allowed3▴",
+    "name": "Lord’s steward services",
+    "text": "Lord’s steward2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Luxury goods quarter services",
-    "text": "Luxury goods quarter2 allowed4▴",
+    "text": "Luxury goods quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Mages' district services",
-    "text": "Mages' district2 allowed4▴",
+    "name": "Mages’ district services",
+    "text": "Mages’ district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Mages' guild services",
-    "text": "Mages' guild2 allowed4▴",
+    "name": "Mages’ guild services",
+    "text": "Mages’ guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Major annual fairs services",
-    "text": "Major annual fairs3 allowed4▴",
+    "text": "Major annual fairs3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Major hospital services",
-    "text": "Major hospital3 allowed4▴",
+    "text": "Major hospital3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Major monasteries (5-10) services",
-    "text": "Major monasteries (5-10)1 allowed4▴",
+    "name": "Major monasteries services",
+    "text": "Major monasteries1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Maltster services",
-    "text": "Maltster1 allowed2▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Periodic market services",
-    "text": "Periodic market4 allowed4▴",
+    "text": "Maltster1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Market square services",
-    "text": "Market square2 allowed3▴",
+    "text": "Market square2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Massive prison services",
-    "text": "Massive prison1 allowed3▴",
+    "text": "Massive prison1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Massive walls and fortifications services",
-    "text": "Massive walls and fortifications1 allowed1▴",
+    "text": "Massive walls and fortifications1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mayor and council services",
-    "text": "Mayor and council2 allowed3▴",
+    "text": "Mayor and council2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mercenary quarter services",
-    "text": "Mercenary quarter2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Merchant guilds (15-40) services",
-    "text": "Merchant guilds (15-40)3 allowed5▴",
+    "text": "Mercenary quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Merchant guilds (3-8) services",
-    "text": "Merchant guilds (3-8)2 allowed4▴",
+    "text": "Merchant guilds (3-8)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchant guilds (15-40) services",
+    "text": "Merchant guilds (15-40)3 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchant guilds (50-100+) services",
+    "text": "Merchant guilds (50-100+)4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Merchant oligarchy services",
-    "text": "Merchant oligarchy1 allowed3▴",
+    "text": "Merchant oligarchy1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Merchant warehouses services",
-    "text": "Merchant warehouses1 allowed2▴",
+    "text": "Merchant warehouses1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Message network (high magic) services",
-    "text": "Message network (high magic)2 allowed3▴",
+    "name": "Message network services",
+    "text": "Message network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Midwife services",
-    "text": "Midwife3 allowed4▴",
+    "text": "Midwife3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mill services",
-    "text": "Mill1 allowed3▴",
+    "text": "Mill1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Mills (2-5) services",
-    "text": "Mills (2-5)1 allowed3▴",
+    "name": "Mills services",
+    "text": "Mills1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mine (open cast) services",
-    "text": "Mine (open cast)1 allowed2▴",
+    "text": "Mine (open cast)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mint services",
-    "text": "Mint2 allowed3▴",
+    "text": "Mint2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mint (official) services",
-    "text": "Mint (official)2 allowed3▴",
+    "text": "Mint (official)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Monastery or friary services",
-    "text": "Monastery or friary3 allowed5▴",
+    "name": "Monastic house services",
+    "text": "Monastic house3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Money changers services",
-    "text": "Money changers2 allowed4▴",
+    "text": "Money changers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Multiple adventurers' guilds services",
-    "text": "Multiple adventurers' guilds2 allowed3▴",
+    "name": "Multiple adventurers’ guilds services",
+    "text": "Multiple adventurers’ guilds2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple court buildings services",
-    "text": "Multiple court buildings2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Multiple criminal factions services",
-    "text": "Multiple criminal factions2 allowed3▴",
+    "text": "Multiple court buildings2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple garrisons services",
-    "text": "Multiple garrisons2 allowed3▴",
+    "text": "Multiple garrisons2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple market squares services",
-    "text": "Multiple market squares1 allowed2▴",
+    "text": "Multiple market squares1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple monasteries services",
-    "text": "Multiple monasteries2 allowed3▴",
+    "text": "Multiple monasteries2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Multiple theaters services",
-    "text": "Multiple theaters2 allowed3▴",
+    "name": "Multiple theatres services",
+    "text": "Multiple theatres2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Noble governor services",
-    "text": "Noble governor1 allowed3▴",
+    "text": "Noble governor1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Opera house services",
-    "text": "Opera house1 allowed4▴",
+    "text": "Opera house1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Outlaw shelter services",
-    "text": "Outlaw shelter1 allowed3▴",
+    "text": "Outlaw shelter1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Pack animal trader services",
-    "text": "Pack animal trader2 allowed3▴",
+    "text": "Pack animal trader2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Palace/government complex services",
-    "text": "Palace/government complex2 allowed3▴",
+    "text": "Palace/government complex2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Palisade services",
-    "text": "Palisade2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish burial grounds services",
-    "text": "Parish burial grounds2 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish church services",
-    "text": "Parish church2 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish churches (10-30) services",
-    "text": "Parish churches (10-30)1 allowed2▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish churches (2-5) services",
-    "text": "Parish churches (2-5)2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish churches (50-100+) services",
-    "text": "Parish churches (50-100+)1 allowed2▴",
+    "text": "Palisade2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Pawnbroker services",
-    "text": "Pawnbroker3 allowed3▴",
+    "text": "Pawnbroker3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Peat cutter services",
-    "text": "Peat cutter1 allowed1▴",
+    "text": "Peat cutter1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Periodic market services",
+    "text": "Periodic market4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Planar embassy services",
-    "text": "Planar embassy1 allowed3▴",
+    "text": "Planar embassy1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Planar traders services",
-    "text": "Planar traders2 allowed4▴",
+    "text": "Planar traders2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Post relay station services",
-    "text": "Post relay station2 allowed3▴",
+    "text": "Post relay station2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Potter services",
-    "text": "Potter2 allowed3▴",
+    "text": "Potter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Priest (resident) services",
-    "text": "Priest (resident)3 allowed4▴",
+    "text": "Priest (resident)3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Printing house services",
-    "text": "Printing house2 allowed4▴",
+    "text": "Printing house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Professional city watch services",
-    "text": "Professional city watch2 allowed4▴",
+    "text": "Professional city watch2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Public bathhouse services",
-    "text": "Public bathhouse2 allowed4▴",
+    "text": "Public bathhouse2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Red light district services",
-    "text": "Red light district2 allowed3▴",
+    "text": "Red light district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Resident smith (part-time) services",
-    "text": "Resident smith (part-time)2 allowed2▴",
+    "text": "Resident smith (part-time)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Rival gangs services",
+    "text": "Rival gangs2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "River boatyard services",
-    "text": "River boatyard2 allowed3▴",
+    "text": "River boatyard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "River ferry services",
-    "text": "River ferry1 allowed2▴",
+    "text": "River ferry1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Rookery services",
-    "text": "Rookery3 allowed4▴",
+    "text": "Rookery3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Ropemaker services",
-    "text": "Ropemaker2 allowed3▴",
+    "text": "Ropemaker2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Royal seat services",
-    "text": "Royal seat1 allowed3▴",
+    "text": "Royal seat1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Sage's quarter services",
-    "text": "Sage's quarter2 allowed4▴",
+    "name": "Sage’s quarter services",
+    "text": "Sage’s quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Salt works services",
-    "text": "Salt works1 allowed2▴",
+    "text": "Salt works1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Sawmill services",
-    "text": "Sawmill1 allowed2▴",
+    "text": "Sawmill1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Scroll scribe services",
-    "text": "Scroll scribe3 allowed4▴",
+    "text": "Scroll scribe3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Shepherd collective services",
-    "text": "Shepherd collective2 allowed3▴",
+    "text": "Shepherd collective2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Shipyard services",
-    "text": "Shipyard2 allowed3▴",
+    "text": "Shipyard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Slave market services",
-    "text": "Slave market2 allowed4▴",
+    "text": "Slave market2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Slave market district services",
-    "text": "Slave market district3 allowed5▴",
+    "text": "Slave market district3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Small hospital services",
-    "text": "Small hospital3 allowed3▴",
+    "text": "Small hospital3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Small prison/stocks services",
-    "text": "Small prison/stocks3 allowed3▴",
+    "text": "Small prison/stocks3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smelter services",
-    "text": "Smelter1 allowed3▴",
+    "text": "Smelter1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smuggling network services",
-    "text": "Smuggling network2 allowed3▴",
+    "text": "Smuggling network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smuggling operation services",
-    "text": "Smuggling operation1 allowed3▴",
+    "text": "Smuggling operation1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smuggling waypoint services",
-    "text": "Smuggling waypoint1 allowed2▴",
+    "text": "Smuggling waypoint1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Specialized metalworkers services",
-    "text": "Specialized metalworkers2 allowed4▴",
+    "text": "Specialized metalworkers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stable district services",
-    "text": "Stable district2 allowed4▴",
+    "text": "Stable district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stable master services",
-    "text": "Stable master2 allowed3▴",
+    "text": "Stable master2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stable yard services",
-    "text": "Stable yard2 allowed2▴",
+    "text": "Stable yard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "State granary complex services",
-    "text": "State granary complex1 allowed2▴",
+    "text": "State granary complex1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stone quarry services",
-    "text": "Stone quarry2 allowed3▴",
+    "text": "Stone quarry2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Street gang services",
-    "text": "Street gang1 allowed3▴",
+    "text": "Street gang1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Subsistence farming services",
-    "text": "Subsistence farming0 allowed1▴",
+    "text": "Subsistence farming0 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tailor services",
-    "text": "Tailor2 allowed3▴",
+    "text": "Tailor2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Tailor's guild services",
-    "text": "Tailor's guild3 allowed4▴",
+    "name": "Tailor’s guild services",
+    "text": "Tailor’s guild3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tanner (established) services",
-    "text": "Tanner (established)2 allowed3▴",
+    "text": "Tanner (established)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tanners services",
-    "text": "Tanners1 allowed2▴",
+    "text": "Tanners1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tannery services",
-    "text": "Tannery2 allowed3▴",
+    "text": "Tannery2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Taverns (5-20) services",
-    "text": "Taverns (5-20)3 allowed4▴",
+    "name": "Taverns services",
+    "text": "Taverns3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Teleportation circle services",
-    "text": "Teleportation circle1 allowed3▴",
+    "text": "Teleportation circle1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Thatcher services",
-    "text": "Thatcher1 allowed2▴",
+    "text": "Thatcher1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Theaters services",
-    "text": "Theaters1 allowed3▴",
+    "name": "Theatres services",
+    "text": "Theatres1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Thieves' guild (powerful) services",
-    "text": "Thieves' guild (powerful)2 allowed5▴",
+    "name": "Thieves’ guild services",
+    "text": "Thieves’ guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Thieves' guild chapter services",
-    "text": "Thieves' guild chapter2 allowed4▴",
+    "name": "Thieves’ guild chapter services",
+    "text": "Thieves’ guild chapter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Toll bridge services",
-    "text": "Toll bridge1 allowed2▴",
+    "text": "Toll bridge1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town council services",
-    "text": "Town council5 allowed5▴",
+    "text": "Town council5 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town crier services",
-    "text": "Town crier1 allowed2▴",
+    "text": "Town crier1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Town gates services",
+    "text": "Town gates2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town granary services",
-    "text": "Town granary1 allowed2▴",
+    "text": "Town granary1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town hall services",
-    "text": "Town hall3 allowed4▴",
+    "text": "Town hall3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town walls services",
-    "text": "Town walls1 allowed2▴",
+    "text": "Town walls1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town watch services",
-    "text": "Town watch2 allowed3▴",
+    "text": "Town watch2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Travelers' inn services",
-    "text": "Travelers' inn2 allowed3▴",
+    "name": "Travellers’ inn services",
+    "text": "Travellers’ inn2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Traveling hedge wizard services",
-    "text": "Traveling hedge wizard2 allowed3▴",
+    "name": "Travelling hedge wizard services",
+    "text": "Travelling hedge wizard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Traveling performers services",
-    "text": "Traveling performers2 allowed3▴",
+    "name": "Travelling performers services",
+    "text": "Travelling performers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Undead labor services",
-    "text": "Undead labor2 allowed3▴",
+    "name": "Undead labour services",
+    "text": "Undead labour2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Underground city services",
-    "text": "Underground city2 allowed3▴",
+    "text": "Underground city2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Underground network services",
-    "text": "Underground network2 allowed4▴",
+    "text": "Underground network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Veteran's lodge services",
-    "text": "Veteran's lodge2 allowed3▴",
+    "name": "Veteran’s lodge services",
+    "text": "Veteran’s lodge2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village elder services",
-    "text": "Village elder4 allowed4▴",
+    "text": "Village elder4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village headman services",
-    "text": "Village headman4 allowed4▴",
+    "text": "Village headman4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village musician services",
-    "text": "Village musician1 allowed2▴",
+    "text": "Village musician1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Village reeve services",
-    "text": "Village reeve2 allowed3▴",
+    "name": "Village overseer services",
+    "text": "Village overseer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village scribe services",
-    "text": "Village scribe2 allowed3▴",
+    "text": "Village scribe2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village watch services",
-    "text": "Village watch1 allowed2▴",
+    "text": "Village watch1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Vintner services",
-    "text": "Vintner2 allowed4▴",
+    "text": "Vintner2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Warden's Lodge services",
-    "text": "Warden's Lodge3 allowed4▴",
+    "name": "Warden’s Lodge services",
+    "text": "Warden’s Lodge3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Warehouse district services",
-    "text": "Warehouse district1 allowed3▴",
+    "text": "Warehouse district1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Wayside inn services",
+    "text": "Wayside inn5 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Wayside shrine services",
-    "text": "Wayside shrine1 allowed3▴",
+    "text": "Wayside shrine1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Waystation services",
-    "text": "Waystation2 allowed3▴",
+    "text": "Waystation2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Weavers/Textile workers services",
-    "text": "Weavers/Textile workers1 allowed3▴",
+    "text": "Weavers/Textile workers1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Weekly market services",
-    "text": "Weekly market2 allowed3▴",
+    "text": "Weekly market2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Whisper market services",
-    "text": "Whisper market3 allowed5▴",
+    "text": "Whisper market3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Wildfowler services",
-    "text": "Wildfowler2 allowed3▴",
+    "text": "Wildfowler2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Wizard's tower services",
-    "text": "Wizard's tower2 allowed4▴",
+    "name": "Wizard’s tower services",
+    "text": "Wizard’s tower2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Woodcarver services",
-    "text": "Woodcarver2 allowed3▴",
+    "text": "Woodcarver2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Workhouse services",
-    "text": "Workhouse2 allowed3▴",
+    "text": "Workhouse2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▾Exports and imports",
-    "text": "▾Exports and imports",
+    "name": "▾Exports",
+    "text": "▾Exports",
     "expanded": "true"
    },
    {
@@ -27343,14 +27347,44 @@
    },
    {
     "kind": "button",
-    "name": "Merchants’ haven",
-    "text": "Merchants’ haven",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade crossroads",
-    "text": "Trade crossroads",
+    "name": "Mage city",
+    "text": "Mage city",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -27361,14 +27395,14 @@
    },
    {
     "kind": "button",
-    "name": "Military fortress",
-    "text": "Military fortress",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier outpost",
-    "text": "Frontier outpost",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
@@ -27379,8 +27413,20 @@
    },
    {
     "kind": "button",
-    "name": "Beset by creatures",
-    "text": "Beset by creatures",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Military fortress",
+    "text": "Military fortress",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
@@ -27397,51 +27443,18 @@
    },
    {
     "kind": "button",
-    "name": "Crusader chapter",
-    "text": "Crusader chapter",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Mage city",
-    "text": "Mage city",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Arcane academy",
-    "text": "Arcane academy",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Monster hunters’ lodge",
-    "text": "Monster hunters’ lodge",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Lawless frontier",
-    "text": "Lawless frontier",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Criminal haven",
-    "text": "Criminal haven",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Safe province capital",
-    "text": "Safe province capital",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
     "name": "Custom",
     "text": "Custom",
     "pressed": "false"
+   },
+   {
+    "kind": "input:range",
+    "name": "Criminal",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Criminal priority: Medium, setting 50"
    },
    {
     "kind": "input:range",
@@ -27454,15 +27467,6 @@
    },
    {
     "kind": "input:range",
-    "name": "Military",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Military priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
     "name": "Magic",
     "value": "50",
     "min": "5",
@@ -27472,21 +27476,21 @@
    },
    {
     "kind": "input:range",
+    "name": "Military",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Military priority: Medium, setting 50"
+   },
+   {
+    "kind": "input:range",
     "name": "Religion",
     "value": "50",
     "min": "5",
     "max": "95",
     "step": "",
     "valuetext": "Religion priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
-    "name": "Criminal",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Criminal priority: Medium, setting 50"
    },
    {
     "kind": "input:text",
@@ -27527,12 +27531,12 @@
     "name": "Trade route",
     "options": [
      "Random",
-     "Road",
-     "River",
-     "Port",
      "Crossroads",
-     "Isolated",
-     "Mountain pass"
+     "Mountain pass",
+     "Port",
+     "River",
+     "Road",
+     "Isolated"
     ],
     "value": "Random"
    },
@@ -27547,13 +27551,13 @@
     "name": "Terrain",
     "options": [
      "From the trade route",
+     "Coastal",
+     "Desert",
      "Farmland",
      "Forest",
-     "Rolling hills",
-     "River valley",
-     "Coastal",
      "Mountain",
-     "Desert"
+     "River valley",
+     "Rolling hills"
     ],
     "value": "From the trade route"
    },
@@ -27569,17 +27573,19 @@
     "options": [
      "Random",
      "Mixed",
-     "Germanic-inspired",
-     "Latin-inspired",
-     "Celtic-inspired",
      "Arabic-inspired",
+     "Celtic-inspired",
+     "East-African-inspired",
+     "East-Asian-inspired",
+     "Germanic-inspired",
+     "Greek-inspired",
+     "Latin-inspired",
+     "Mesoamerican-inspired",
      "Norse-inspired",
      "Slavic-inspired",
-     "East-Asian-inspired",
-     "Mesoamerican-inspired",
      "South-Asian-inspired",
      "Steppe-inspired",
-     "Greek-inspired"
+     "West-African-inspired"
     ],
     "value": "Random"
    },
@@ -27718,14 +27724,44 @@
    },
    {
     "kind": "button",
-    "name": "Merchants’ haven",
-    "text": "Merchants’ haven",
+    "name": "Arcane academy",
+    "text": "Arcane academy",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Trade crossroads",
-    "text": "Trade crossroads",
+    "name": "Mage city",
+    "text": "Mage city",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Monster hunters’ lodge",
+    "text": "Monster hunters’ lodge",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Safe province capital",
+    "text": "Safe province capital",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Criminal haven",
+    "text": "Criminal haven",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Lawless frontier",
+    "text": "Lawless frontier",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchants’ haven",
+    "text": "Merchants’ haven",
     "pressed": "false"
    },
    {
@@ -27736,14 +27772,14 @@
    },
    {
     "kind": "button",
-    "name": "Military fortress",
-    "text": "Military fortress",
+    "name": "Trade crossroads",
+    "text": "Trade crossroads",
     "pressed": "false"
    },
    {
     "kind": "button",
-    "name": "Frontier outpost",
-    "text": "Frontier outpost",
+    "name": "Beset by creatures",
+    "text": "Beset by creatures",
     "pressed": "false"
    },
    {
@@ -27754,8 +27790,20 @@
    },
    {
     "kind": "button",
-    "name": "Beset by creatures",
-    "text": "Beset by creatures",
+    "name": "Frontier outpost",
+    "text": "Frontier outpost",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Military fortress",
+    "text": "Military fortress",
+    "pressed": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Crusader chapter",
+    "text": "Crusader chapter",
     "pressed": "false"
    },
    {
@@ -27772,51 +27820,18 @@
    },
    {
     "kind": "button",
-    "name": "Crusader chapter",
-    "text": "Crusader chapter",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Mage city",
-    "text": "Mage city",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Arcane academy",
-    "text": "Arcane academy",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Monster hunters’ lodge",
-    "text": "Monster hunters’ lodge",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Lawless frontier",
-    "text": "Lawless frontier",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Criminal haven",
-    "text": "Criminal haven",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Safe province capital",
-    "text": "Safe province capital",
-    "pressed": "false"
-   },
-   {
-    "kind": "button",
     "name": "Custom",
     "text": "Custom",
     "pressed": "false"
+   },
+   {
+    "kind": "input:range",
+    "name": "Crime",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Crime priority: Medium, setting 50"
    },
    {
     "kind": "input:range",
@@ -27829,15 +27844,6 @@
    },
    {
     "kind": "input:range",
-    "name": "Military",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Military priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
     "name": "Magic",
     "value": "50",
     "min": "5",
@@ -27847,21 +27853,21 @@
    },
    {
     "kind": "input:range",
+    "name": "Military",
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "step": "",
+    "valuetext": "Military priority: Medium, setting 50"
+   },
+   {
+    "kind": "input:range",
     "name": "Religion",
     "value": "50",
     "min": "5",
     "max": "95",
     "step": "",
     "valuetext": "Religion priority: Medium, setting 50"
-   },
-   {
-    "kind": "input:range",
-    "name": "Criminal",
-    "value": "50",
-    "min": "5",
-    "max": "95",
-    "step": "",
-    "valuetext": "Criminal priority: Medium, setting 50"
    },
    {
     "kind": "input:text",
@@ -27877,7 +27883,7 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Size",
     "options": [
      "Random",
@@ -27898,16 +27904,16 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Trade route",
     "options": [
      "Random",
-     "Road",
-     "River",
-     "Port",
      "Crossroads",
-     "Isolated",
-     "Mountain pass"
+     "Mountain pass",
+     "Port",
+     "River",
+     "Road",
+     "Isolated"
     ],
     "value": "Random"
    },
@@ -27918,17 +27924,17 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Terrain",
     "options": [
      "From the trade route",
+     "Coastal",
+     "Desert",
      "Farmland",
      "Forest",
-     "Rolling hills",
-     "River valley",
-     "Coastal",
      "Mountain",
-     "Desert"
+     "River valley",
+     "Rolling hills"
     ],
     "value": "From the trade route"
    },
@@ -27939,38 +27945,40 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Cultural tradition",
     "options": [
      "Random",
      "Mixed",
-     "Germanic-inspired",
-     "Latin-inspired",
-     "Celtic-inspired",
      "Arabic-inspired",
+     "Celtic-inspired",
+     "East-African-inspired",
+     "East-Asian-inspired",
+     "Germanic-inspired",
+     "Greek-inspired",
+     "Latin-inspired",
+     "Mesoamerican-inspired",
      "Norse-inspired",
      "Slavic-inspired",
-     "East-Asian-inspired",
-     "Mesoamerican-inspired",
      "South-Asian-inspired",
      "Steppe-inspired",
-     "Greek-inspired"
+     "West-African-inspired"
     ],
     "value": "Random"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Themes",
     "options": [
      "Heroic",
      "Grounded",
      "Grim",
-     "Custom boundaries"
+     "Custom…"
     ],
     "value": "Grounded"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Age",
     "options": [
      "Random",
@@ -27986,7 +27994,7 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
+    "kind": "choices",
     "name": "Regional threat",
     "options": [
      "Random",
@@ -28003,8 +28011,8 @@
     "expanded": "false"
    },
    {
-    "kind": "select",
-    "name": "Magic in the world",
+    "kind": "choices",
+    "name": "Magic in the world?",
     "options": [
      "Yes",
      "No"
@@ -28013,8 +28021,8 @@
    },
    {
     "kind": "button",
-    "name": "▾Resources and stress",
-    "text": "▾Resources and stress",
+    "name": "▾Resources and crises",
+    "text": "▾Resources and crises",
     "expanded": "true"
    },
    {
@@ -28025,200 +28033,200 @@
    },
    {
     "kind": "button",
-    "name": "alpine pasture",
-    "text": "alpine pasture",
+    "name": "Alpine pastures",
+    "text": "Alpine pastures",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "camel herds",
-    "text": "camel herds",
+    "name": "Camel herds",
+    "text": "Camel herds",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "river clay",
-    "text": "river clay",
+    "name": "Clay deposits",
+    "text": "Clay deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "shipbuilding timber",
-    "text": "shipbuilding timber",
+    "name": "Coastal timber",
+    "text": "Coastal timber",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "date palms",
-    "text": "date palms",
+    "name": "Date palms and orchards",
+    "text": "Date palms and orchards",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "grain fields",
-    "text": "grain fields",
+    "name": "Extensive grain fields",
+    "text": "Extensive grain fields",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "fertile floodplain",
-    "text": "fertile floodplain",
+    "name": "Fertile floodplain",
+    "text": "Fertile floodplain",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "hunting grounds",
-    "text": "hunting grounds",
+    "name": "Hunting grounds",
+    "text": "Hunting grounds",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "managed forest",
-    "text": "managed forest",
+    "name": "Managed woodland",
+    "text": "Managed woodland",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "marshlands",
-    "text": "marshlands",
+    "name": "Marshlands",
+    "text": "Marshlands",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "mountain timber",
-    "text": "mountain timber",
+    "name": "Mountain timber",
+    "text": "Mountain timber",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "grazing land",
-    "text": "grazing land",
+    "name": "Open grazing land",
+    "text": "Open grazing land",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "salt flats",
-    "text": "salt flats",
+    "name": "Salt flats",
+    "text": "Salt flats",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "foraging areas",
-    "text": "foraging areas",
+    "name": "Wild foraging areas",
+    "text": "Wild foraging areas",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "ancient grove",
-    "text": "ancient grove",
+    "name": "Coal or peat deposits",
+    "text": "Coal or peat deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "ancient ruins",
-    "text": "ancient ruins",
+    "name": "Fine glass sand",
+    "text": "Fine glass sand",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "hot springs",
-    "text": "hot springs",
+    "name": "Gemstone deposits",
+    "text": "Gemstone deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "magical node",
-    "text": "magical node",
+    "name": "Iron ore deposits",
+    "text": "Iron ore deposits",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "hot springs mineral",
-    "text": "hot springs mineral",
+    "name": "Precious metal veins",
+    "text": "Precious metal veins",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "defended pass",
-    "text": "defended pass",
+    "name": "Salt pans",
+    "text": "Salt pans",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "oasis water",
-    "text": "oasis water",
+    "name": "Stone quarry",
+    "text": "Stone quarry",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "crossroads position",
-    "text": "crossroads position",
+    "name": "Deep natural harbour",
+    "text": "Deep natural harbour",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "coal deposits",
-    "text": "coal deposits",
+    "name": "Fishing grounds",
+    "text": "Fishing grounds",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "glass sand",
-    "text": "glass sand",
+    "name": "Mill sites",
+    "text": "Mill sites",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "gemstone deposits",
-    "text": "gemstone deposits",
+    "name": "River fisheries",
+    "text": "River fisheries",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "iron deposits",
-    "text": "iron deposits",
+    "name": "Ancient grove",
+    "text": "Ancient grove",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "precious metals",
-    "text": "precious metals",
+    "name": "Ancient ruins",
+    "text": "Ancient ruins",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "desert salt",
-    "text": "desert salt",
+    "name": "Hot springs / healing waters",
+    "text": "Hot springs / healing waters",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "stone quarry",
-    "text": "stone quarry",
+    "name": "Magical ley line node",
+    "text": "Magical ley line node",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "deep harbour",
-    "text": "deep harbour",
+    "name": "Mineral hot springs",
+    "text": "Mineral hot springs",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "fishing grounds",
-    "text": "fishing grounds",
+    "name": "Mountain pass",
+    "text": "Mountain pass",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "river mills",
-    "text": "river mills",
+    "name": "Oasis and water rights",
+    "text": "Oasis and water rights",
     "disabled": true
    },
    {
     "kind": "button",
-    "name": "river fish",
-    "text": "river fish",
+    "name": "Strategic crossroads",
+    "text": "Strategic crossroads",
     "disabled": true
    },
    {
@@ -28406,1597 +28414,1597 @@
    {
     "kind": "button",
     "name": "Academy of magic services",
-    "text": "Academy of magic2 allowed5▴",
+    "text": "Academy of magic2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Access to a house of worship services",
+    "text": "Access to a house of worship4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Access to external mill services",
-    "text": "Access to external mill1 allowed1▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Access to parish church services",
-    "text": "Access to parish church4 allowed5▴",
+    "text": "Access to external mill1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Advanced water infrastructure services",
-    "text": "Advanced water infrastructure2 allowed3▴",
+    "text": "Advanced water infrastructure2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Adventurers' charter hall services",
-    "text": "Adventurers' charter hall3 allowed4▴",
+    "name": "Adventurers’ charter hall services",
+    "text": "Adventurers’ charter hall3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Airship docking (high magic) services",
-    "text": "Airship docking (high magic)3 allowed4▴",
+    "name": "Airship docking services",
+    "text": "Airship docking3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Alchemist quarter services",
-    "text": "Alchemist quarter2 allowed4▴",
+    "text": "Alchemist quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Alchemist shop services",
-    "text": "Alchemist shop2 allowed4▴",
+    "text": "Alchemist shop2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Ale house services",
-    "text": "Ale house2 allowed4▴",
+    "text": "Ale house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Almshouse services",
-    "text": "Almshouse2 allowed3▴",
+    "text": "Almshouse2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Annual fair services",
-    "text": "Annual fair3 allowed5▴",
+    "text": "Annual fair3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Apothecary services",
-    "text": "Apothecary2 allowed3▴",
+    "text": "Apothecary2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Apothecary (established) services",
-    "text": "Apothecary (established)2 allowed4▴",
+    "text": "Apothecary (established)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Apothecary district services",
-    "text": "Apothecary district2 allowed3▴",
+    "text": "Apothecary district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Aqueduct or water system services",
-    "text": "Aqueduct or water system1 allowed2▴",
+    "text": "Aqueduct or water system1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Assassins' guild services",
-    "text": "Assassins' guild1 allowed4▴",
+    "name": "Assassins’ guild services",
+    "text": "Assassins’ guild1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Assay office services",
-    "text": "Assay office2 allowed3▴",
+    "text": "Assay office2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Auction house services",
-    "text": "Auction house2 allowed3▴",
+    "text": "Auction house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Bakers (5-15) services",
-    "text": "Bakers (5-15)2 allowed3▴",
+    "name": "Bakers services",
+    "text": "Bakers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bandit affiliate services",
-    "text": "Bandit affiliate1 allowed4▴",
+    "text": "Bandit affiliate1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Banking district services",
-    "text": "Banking district3 allowed5▴",
+    "text": "Banking district3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Banking houses services",
-    "text": "Banking houses3 allowed4▴",
+    "text": "Banking houses3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bardic college services",
-    "text": "Bardic college2 allowed5▴",
+    "text": "Bardic college2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Barge and river transport company services",
-    "text": "Barge and river transport company2 allowed4▴",
+    "text": "Barge and river transport company2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Barracks services",
-    "text": "Barracks2 allowed4▴",
+    "text": "Barracks2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Beast trainers services",
-    "text": "Beast trainers3 allowed4▴",
+    "text": "Beast trainers3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Beekeeper services",
-    "text": "Beekeeper2 allowed3▴",
+    "text": "Beekeeper2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Black market services",
-    "text": "Black market2 allowed3▴",
+    "text": "Black market2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Black market bazaar services",
-    "text": "Black market bazaar2 allowed4▴",
+    "text": "Black market bazaar2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Blacksmith services",
-    "text": "Blacksmith5 allowed5▴",
+    "text": "Blacksmith5 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Blacksmiths (3-10) services",
-    "text": "Blacksmiths (3-10)4 allowed5▴",
+    "name": "Blacksmiths services",
+    "text": "Blacksmiths4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bowyer & fletcher services",
-    "text": "Bowyer & fletcher3 allowed4▴",
+    "text": "Bowyer & fletcher3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Bowyers & fletchers (guild) services",
-    "text": "Bowyers & fletchers (guild)3 allowed4▴",
+    "text": "Bowyers & fletchers (guild)3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brewer services",
-    "text": "Brewer2 allowed3▴",
+    "text": "Brewer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brewery services",
-    "text": "Brewery1 allowed2▴",
+    "text": "Brewery1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brickmaker services",
-    "text": "Brickmaker2 allowed3▴",
+    "text": "Brickmaker2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brothel services",
-    "text": "Brothel2 allowed4▴",
+    "text": "Brothel2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Brothel (red light district) services",
-    "text": "Brothel (red light district)2 allowed3▴",
+    "text": "Brothel (red light district)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Burial ground services",
-    "text": "Burial ground1 allowed3▴",
+    "text": "Burial ground1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Burial grounds services",
+    "text": "Burial grounds2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Burial grounds and charnel house services",
-    "text": "Burial grounds and charnel house2 allowed4▴",
+    "text": "Burial grounds and charnel house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Butchers (3-8) services",
-    "text": "Butchers (3-8)2 allowed4▴",
+    "name": "Butchers services",
+    "text": "Butchers2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Caravaneer’s post services",
+    "text": "Caravaneer’s post3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Caravanserai services",
-    "text": "Caravanserai2 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Caravaneer's post services",
-    "text": "Caravaneer's post3 allowed4▴",
+    "text": "Caravanserai2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Carpenter services",
-    "text": "Carpenter2 allowed2▴",
+    "text": "Carpenter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Carpenter (part-time) services",
-    "text": "Carpenter (part-time)2 allowed2▴",
+    "text": "Carpenter (part-time)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Carpenters (5-15) services",
-    "text": "Carpenters (5-15)3 allowed4▴",
+    "name": "Carpenters services",
+    "text": "Carpenters3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Carriers' guild services",
-    "text": "Carriers' guild2 allowed4▴",
+    "name": "Carriers’ guild services",
+    "text": "Carriers’ guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Carriers' hiring hall services",
-    "text": "Carriers' hiring hall2 allowed3▴",
+    "name": "Carriers’ hiring hall services",
+    "text": "Carriers’ hiring hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Cartographer's guild services",
-    "text": "Cartographer's guild2 allowed4▴",
+    "name": "Cartographer’s guild services",
+    "text": "Cartographer’s guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Cartographer's workshop services",
-    "text": "Cartographer's workshop2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Cathedral (10,000+ only) services",
-    "text": "Cathedral (10,000+ only)2 allowed4▴",
+    "name": "Cartographer’s workshop services",
+    "text": "Cartographer’s workshop2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Cemetery network services",
-    "text": "Cemetery network2 allowed4▴",
+    "text": "Cemetery network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Chandler services",
-    "text": "Chandler4 allowed4▴",
+    "text": "Chandler4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Charcoal burner services",
-    "text": "Charcoal burner1 allowed2▴",
+    "text": "Charcoal burner1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Charlatan fortune tellers services",
-    "text": "Charlatan fortune tellers2 allowed3▴",
+    "text": "Charlatan fortune tellers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Chroniclers' exchange services",
-    "text": "Chroniclers' exchange3 allowed5▴",
+    "name": "Chroniclers’ exchange services",
+    "text": "Chroniclers’ exchange3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Citadel services",
-    "text": "Citadel1 allowed2▴",
+    "text": "Citadel1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Citizen militia services",
-    "text": "Citizen militia1 allowed2▴",
+    "text": "Citizen militia1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City administration services",
-    "text": "City administration6 allowed6▴",
+    "text": "City administration6 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City granaries services",
-    "text": "City granaries1 allowed3▴",
+    "text": "City granaries1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City hall services",
-    "text": "City hall2 allowed4▴",
+    "text": "City hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City walls and gates services",
-    "text": "City walls and gates1 allowed2▴",
+    "text": "City walls and gates1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "City-state government services",
-    "text": "City-state government2 allowed4▴",
+    "text": "City-state government2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Coaching inn services",
-    "text": "Coaching inn2 allowed4▴",
+    "text": "Coaching inn2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Cobbler services",
-    "text": "Cobbler2 allowed3▴",
+    "text": "Cobbler2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Cobbler's guild services",
-    "text": "Cobbler's guild3 allowed4▴",
+    "name": "Cobbler’s guild services",
+    "text": "Cobbler’s guild3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Colosseum/arena services",
-    "text": "Colosseum/arena2 allowed4▴",
+    "text": "Colosseum/arena2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Common grazing land services",
-    "text": "Common grazing land1 allowed1▴",
+    "text": "Common grazing land1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Contract killer services",
-    "text": "Contract killer1 allowed3▴",
+    "text": "Contract killer1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Cooper services",
-    "text": "Cooper2 allowed3▴",
+    "text": "Cooper2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Courthouse services",
-    "text": "Courthouse3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Craft guilds (100-150+) services",
-    "text": "Craft guilds (100-150+)3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Craft guilds (30-80) services",
-    "text": "Craft guilds (30-80)2 allowed4▴",
+    "text": "Courthouse3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Craft guilds (5-15) services",
-    "text": "Craft guilds (5-15)2 allowed4▴",
+    "text": "Craft guilds (5-15)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Craft guilds (30-80) services",
+    "text": "Craft guilds (30-80)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Craft guilds (100-150+) services",
+    "text": "Craft guilds (100-150+)3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Customs house services",
-    "text": "Customs house2 allowed4▴",
+    "text": "Customs house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Daily markets services",
-    "text": "Daily markets3 allowed4▴",
+    "text": "Daily markets3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dairy farmer services",
-    "text": "Dairy farmer3 allowed4▴",
+    "text": "Dairy farmer3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Democratic assembly services",
-    "text": "Democratic assembly2 allowed4▴",
+    "text": "Democratic assembly2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Docks/port facilities services",
-    "text": "Docks/port facilities3 allowed4▴",
+    "text": "Docks/port facilities3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dragon resident services",
-    "text": "Dragon resident1 allowed3▴",
+    "text": "Dragon resident1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Dream parlors (high magic) services",
-    "text": "Dream parlors (high magic)1 allowed4▴",
+    "name": "Dream parlours services",
+    "text": "Dream parlours1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Druid Circle services",
-    "text": "Druid Circle3 allowed5▴",
+    "text": "Druid Circle3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dungeon delving supply district services",
-    "text": "Dungeon delving supply district2 allowed4▴",
+    "text": "Dungeon delving supply district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dwellings (1-8) services",
-    "text": "Dwellings (1-8)1 allowed1▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Dwellings (15-100) services",
-    "text": "Dwellings (15-100)1 allowed1▴",
+    "text": "Dwellings (1-8)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dwellings (5-25) services",
-    "text": "Dwellings (5-25)1 allowed1▴",
+    "text": "Dwellings (5-25)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Dwellings (15-100) services",
+    "text": "Dwellings (15-100)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Dyer services",
-    "text": "Dyer1 allowed3▴",
+    "text": "Dyer1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Elder Grove Council services",
-    "text": "Elder Grove Council2 allowed4▴",
+    "text": "Elder Grove Council2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Enchanter's shop services",
-    "text": "Enchanter's shop2 allowed4▴",
+    "name": "Enchanter’s shop services",
+    "text": "Enchanter’s shop2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Farmland services",
-    "text": "Farmland1 allowed1▴",
+    "text": "Farmland1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Fence (word of mouth) services",
-    "text": "Fence (word of mouth)2 allowed3▴",
+    "name": "Fence services",
+    "text": "Fence2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fighting pits services",
-    "text": "Fighting pits2 allowed4▴",
+    "text": "Fighting pits2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Fisher’s landing services",
+    "text": "Fisher’s landing2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fishing community services",
-    "text": "Fishing community2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Fisher's landing services",
-    "text": "Fisher's landing2 allowed3▴",
+    "text": "Fishing community2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fishmonger services",
-    "text": "Fishmonger2 allowed3▴",
+    "text": "Fishmonger2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Foundling home services",
-    "text": "Foundling home1 allowed3▴",
+    "text": "Foundling home1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Free company hall services",
-    "text": "Free company hall2 allowed4▴",
+    "text": "Free company hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Front businesses services",
-    "text": "Front businesses1 allowed3▴",
+    "text": "Front businesses1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Fuller services",
-    "text": "Fuller1 allowed2▴",
+    "text": "Fuller1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Furrier's district services",
-    "text": "Furrier's district2 allowed3▴",
+    "name": "Furrier’s district services",
+    "text": "Furrier’s district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gambling den services",
-    "text": "Gambling den1 allowed3▴",
+    "text": "Gambling den1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gambling district services",
-    "text": "Gambling district2 allowed3▴",
+    "text": "Gambling district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gambling halls services",
-    "text": "Gambling halls1 allowed3▴",
+    "text": "Gambling halls1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Garrison services",
-    "text": "Garrison3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Gates (if walled) services",
-    "text": "Gates (if walled)2 allowed3▴",
+    "text": "Garrison3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Gladiatorial school services",
-    "text": "Gladiatorial school2 allowed3▴",
+    "text": "Gladiatorial school2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Glassblower services",
-    "text": "Glassblower2 allowed3▴",
+    "text": "Glassblower2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Glassmakers services",
-    "text": "Glassmakers2 allowed4▴",
+    "text": "Glassmakers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Golem workforce services",
-    "text": "Golem workforce2 allowed3▴",
+    "text": "Golem workforce2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Grand temple services",
+    "text": "Grand temple2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Graveyard services",
-    "text": "Graveyard1 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Great cathedral services",
-    "text": "Great cathedral2 allowed5▴",
+    "text": "Graveyard1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Great library services",
-    "text": "Great library2 allowed4▴",
+    "text": "Great library2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Great temple services",
+    "text": "Great temple2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Guild consortium services",
-    "text": "Guild consortium1 allowed3▴",
+    "text": "Guild consortium1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Guild governance services",
-    "text": "Guild governance2 allowed3▴",
+    "text": "Guild governance2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Merchant guilds (50-100+) services",
-    "text": "Merchant guilds (50-100+)4 allowed5▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Harbour master's office services",
-    "text": "Harbour master's office3 allowed4▴",
+    "name": "Harbour master’s office services",
+    "text": "Harbour master’s office3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Head-of-household consensus services",
-    "text": "Head-of-household consensus1 allowed1▴",
+    "text": "Head-of-household consensus1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Healer (divine, 1st level) services",
-    "text": "Healer (divine, 1st level)2 allowed4▴",
+    "name": "Healer services",
+    "text": "Healer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hedge wizard services",
-    "text": "Hedge wizard2 allowed4▴",
+    "text": "Hedge wizard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hired blades services",
-    "text": "Hired blades2 allowed4▴",
+    "text": "Hired blades2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hireling hall services",
-    "text": "Hireling hall2 allowed4▴",
+    "text": "Hireling hall2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Hospital network services",
-    "text": "Hospital network2 allowed4▴",
+    "text": "Hospital network2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "House of worship services",
+    "text": "House of worship2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Household elder services",
-    "text": "Household elder4 allowed4▴",
+    "text": "Household elder4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Housing (3500+ households) services",
-    "text": "Housing (3500+ households)1 allowed1▴",
+    "name": "Houses of worship (2-5) services",
+    "text": "Houses of worship (2-5)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Housing (500-4000 households) services",
-    "text": "Housing (500-4000 households)1 allowed1▴",
+    "name": "Houses of worship (10-30) services",
+    "text": "Houses of worship (10-30)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Houses of worship (50-100+) services",
+    "text": "Houses of worship (50-100+)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Housing (75-650 households) services",
-    "text": "Housing (75-650 households)1 allowed1▴",
+    "text": "Housing (75-650 households)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Housing (500-4000 households) services",
+    "text": "Housing (500-4000 households)1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Housing (3500+ households) services",
+    "text": "Housing (3500+ households)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Human trafficking network services",
-    "text": "Human trafficking network1 allowed3▴",
+    "text": "Human trafficking network1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Hunter's lodge services",
-    "text": "Hunter's lodge3 allowed5▴",
+    "name": "Hunter’s lodge services",
+    "text": "Hunter’s lodge3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Informal elder consensus services",
-    "text": "Informal elder consensus1 allowed1▴",
+    "text": "Informal elder consensus1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Inn (multiple) services",
-    "text": "Inn (multiple)3 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Wayside inn services",
-    "text": "Wayside inn5 allowed6▴",
+    "name": "Inns services",
+    "text": "Inns3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Inns and taverns (district) services",
-    "text": "Inns and taverns (district)2 allowed3▴",
+    "text": "Inns and taverns (district)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Jeweller services",
-    "text": "Jeweller4 allowed5▴",
+    "text": "Jeweller4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Kidnapping ring services",
-    "text": "Kidnapping ring1 allowed3▴",
+    "text": "Kidnapping ring1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Large prison services",
-    "text": "Large prison1 allowed4▴",
+    "text": "Large prison1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Listening post services",
-    "text": "Listening post3 allowed4▴",
+    "text": "Listening post3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Local fence services",
-    "text": "Local fence2 allowed3▴",
+    "text": "Local fence2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Lord's reeve services",
-    "text": "Lord's reeve2 allowed3▴",
+    "name": "Lord’s overseer services",
+    "text": "Lord’s overseer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Lord's steward services",
-    "text": "Lord's steward2 allowed3▴",
+    "name": "Lord’s steward services",
+    "text": "Lord’s steward2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Luxury goods quarter services",
-    "text": "Luxury goods quarter2 allowed4▴",
+    "text": "Luxury goods quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Mages' district services",
-    "text": "Mages' district2 allowed4▴",
+    "name": "Mages’ district services",
+    "text": "Mages’ district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Mages' guild services",
-    "text": "Mages' guild2 allowed4▴",
+    "name": "Mages’ guild services",
+    "text": "Mages’ guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Major annual fairs services",
-    "text": "Major annual fairs3 allowed4▴",
+    "text": "Major annual fairs3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Major hospital services",
-    "text": "Major hospital3 allowed4▴",
+    "text": "Major hospital3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Major monasteries (5-10) services",
-    "text": "Major monasteries (5-10)1 allowed4▴",
+    "name": "Major monasteries services",
+    "text": "Major monasteries1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Maltster services",
-    "text": "Maltster1 allowed2▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Periodic market services",
-    "text": "Periodic market4 allowed4▴",
+    "text": "Maltster1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Market square services",
-    "text": "Market square2 allowed3▴",
+    "text": "Market square2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Massive prison services",
-    "text": "Massive prison1 allowed3▴",
+    "text": "Massive prison1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Massive walls and fortifications services",
-    "text": "Massive walls and fortifications1 allowed1▴",
+    "text": "Massive walls and fortifications1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mayor and council services",
-    "text": "Mayor and council2 allowed3▴",
+    "text": "Mayor and council2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mercenary quarter services",
-    "text": "Mercenary quarter2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Merchant guilds (15-40) services",
-    "text": "Merchant guilds (15-40)3 allowed5▴",
+    "text": "Mercenary quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Merchant guilds (3-8) services",
-    "text": "Merchant guilds (3-8)2 allowed4▴",
+    "text": "Merchant guilds (3-8)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchant guilds (15-40) services",
+    "text": "Merchant guilds (15-40)3 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Merchant guilds (50-100+) services",
+    "text": "Merchant guilds (50-100+)4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Merchant oligarchy services",
-    "text": "Merchant oligarchy1 allowed3▴",
+    "text": "Merchant oligarchy1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Merchant warehouses services",
-    "text": "Merchant warehouses1 allowed2▴",
+    "text": "Merchant warehouses1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Message network (high magic) services",
-    "text": "Message network (high magic)2 allowed3▴",
+    "name": "Message network services",
+    "text": "Message network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Midwife services",
-    "text": "Midwife3 allowed4▴",
+    "text": "Midwife3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mill services",
-    "text": "Mill1 allowed3▴",
+    "text": "Mill1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Mills (2-5) services",
-    "text": "Mills (2-5)1 allowed3▴",
+    "name": "Mills services",
+    "text": "Mills1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mine (open cast) services",
-    "text": "Mine (open cast)1 allowed2▴",
+    "text": "Mine (open cast)1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mint services",
-    "text": "Mint2 allowed3▴",
+    "text": "Mint2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Mint (official) services",
-    "text": "Mint (official)2 allowed3▴",
+    "text": "Mint (official)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Monastery or friary services",
-    "text": "Monastery or friary3 allowed5▴",
+    "name": "Monastic house services",
+    "text": "Monastic house3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Money changers services",
-    "text": "Money changers2 allowed4▴",
+    "text": "Money changers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Multiple adventurers' guilds services",
-    "text": "Multiple adventurers' guilds2 allowed3▴",
+    "name": "Multiple adventurers’ guilds services",
+    "text": "Multiple adventurers’ guilds2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple court buildings services",
-    "text": "Multiple court buildings2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Multiple criminal factions services",
-    "text": "Multiple criminal factions2 allowed3▴",
+    "text": "Multiple court buildings2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple garrisons services",
-    "text": "Multiple garrisons2 allowed3▴",
+    "text": "Multiple garrisons2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple market squares services",
-    "text": "Multiple market squares1 allowed2▴",
+    "text": "Multiple market squares1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Multiple monasteries services",
-    "text": "Multiple monasteries2 allowed3▴",
+    "text": "Multiple monasteries2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Multiple theaters services",
-    "text": "Multiple theaters2 allowed3▴",
+    "name": "Multiple theatres services",
+    "text": "Multiple theatres2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Noble governor services",
-    "text": "Noble governor1 allowed3▴",
+    "text": "Noble governor1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Opera house services",
-    "text": "Opera house1 allowed4▴",
+    "text": "Opera house1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Outlaw shelter services",
-    "text": "Outlaw shelter1 allowed3▴",
+    "text": "Outlaw shelter1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Pack animal trader services",
-    "text": "Pack animal trader2 allowed3▴",
+    "text": "Pack animal trader2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Palace/government complex services",
-    "text": "Palace/government complex2 allowed3▴",
+    "text": "Palace/government complex2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Palisade services",
-    "text": "Palisade2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish burial grounds services",
-    "text": "Parish burial grounds2 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish church services",
-    "text": "Parish church2 allowed4▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish churches (10-30) services",
-    "text": "Parish churches (10-30)1 allowed2▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish churches (2-5) services",
-    "text": "Parish churches (2-5)2 allowed3▴",
-    "expanded": "false"
-   },
-   {
-    "kind": "button",
-    "name": "Parish churches (50-100+) services",
-    "text": "Parish churches (50-100+)1 allowed2▴",
+    "text": "Palisade2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Pawnbroker services",
-    "text": "Pawnbroker3 allowed3▴",
+    "text": "Pawnbroker3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Peat cutter services",
-    "text": "Peat cutter1 allowed1▴",
+    "text": "Peat cutter1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Periodic market services",
+    "text": "Periodic market4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Planar embassy services",
-    "text": "Planar embassy1 allowed3▴",
+    "text": "Planar embassy1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Planar traders services",
-    "text": "Planar traders2 allowed4▴",
+    "text": "Planar traders2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Post relay station services",
-    "text": "Post relay station2 allowed3▴",
+    "text": "Post relay station2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Potter services",
-    "text": "Potter2 allowed3▴",
+    "text": "Potter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Priest (resident) services",
-    "text": "Priest (resident)3 allowed4▴",
+    "text": "Priest (resident)3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Printing house services",
-    "text": "Printing house2 allowed4▴",
+    "text": "Printing house2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Professional city watch services",
-    "text": "Professional city watch2 allowed4▴",
+    "text": "Professional city watch2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Public bathhouse services",
-    "text": "Public bathhouse2 allowed4▴",
+    "text": "Public bathhouse2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Red light district services",
-    "text": "Red light district2 allowed3▴",
+    "text": "Red light district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Resident smith (part-time) services",
-    "text": "Resident smith (part-time)2 allowed2▴",
+    "text": "Resident smith (part-time)2 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Rival gangs services",
+    "text": "Rival gangs2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "River boatyard services",
-    "text": "River boatyard2 allowed3▴",
+    "text": "River boatyard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "River ferry services",
-    "text": "River ferry1 allowed2▴",
+    "text": "River ferry1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Rookery services",
-    "text": "Rookery3 allowed4▴",
+    "text": "Rookery3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Ropemaker services",
-    "text": "Ropemaker2 allowed3▴",
+    "text": "Ropemaker2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Royal seat services",
-    "text": "Royal seat1 allowed3▴",
+    "text": "Royal seat1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Sage's quarter services",
-    "text": "Sage's quarter2 allowed4▴",
+    "name": "Sage’s quarter services",
+    "text": "Sage’s quarter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Salt works services",
-    "text": "Salt works1 allowed2▴",
+    "text": "Salt works1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Sawmill services",
-    "text": "Sawmill1 allowed2▴",
+    "text": "Sawmill1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Scroll scribe services",
-    "text": "Scroll scribe3 allowed4▴",
+    "text": "Scroll scribe3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Shepherd collective services",
-    "text": "Shepherd collective2 allowed3▴",
+    "text": "Shepherd collective2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Shipyard services",
-    "text": "Shipyard2 allowed3▴",
+    "text": "Shipyard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Slave market services",
-    "text": "Slave market2 allowed4▴",
+    "text": "Slave market2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Slave market district services",
-    "text": "Slave market district3 allowed5▴",
+    "text": "Slave market district3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Small hospital services",
-    "text": "Small hospital3 allowed3▴",
+    "text": "Small hospital3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Small prison/stocks services",
-    "text": "Small prison/stocks3 allowed3▴",
+    "text": "Small prison/stocks3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smelter services",
-    "text": "Smelter1 allowed3▴",
+    "text": "Smelter1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smuggling network services",
-    "text": "Smuggling network2 allowed3▴",
+    "text": "Smuggling network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smuggling operation services",
-    "text": "Smuggling operation1 allowed3▴",
+    "text": "Smuggling operation1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Smuggling waypoint services",
-    "text": "Smuggling waypoint1 allowed2▴",
+    "text": "Smuggling waypoint1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Specialized metalworkers services",
-    "text": "Specialized metalworkers2 allowed4▴",
+    "text": "Specialized metalworkers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stable district services",
-    "text": "Stable district2 allowed4▴",
+    "text": "Stable district2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stable master services",
-    "text": "Stable master2 allowed3▴",
+    "text": "Stable master2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stable yard services",
-    "text": "Stable yard2 allowed2▴",
+    "text": "Stable yard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "State granary complex services",
-    "text": "State granary complex1 allowed2▴",
+    "text": "State granary complex1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Stone quarry services",
-    "text": "Stone quarry2 allowed3▴",
+    "text": "Stone quarry2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Street gang services",
-    "text": "Street gang1 allowed3▴",
+    "text": "Street gang1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Subsistence farming services",
-    "text": "Subsistence farming0 allowed1▴",
+    "text": "Subsistence farming0 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tailor services",
-    "text": "Tailor2 allowed3▴",
+    "text": "Tailor2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Tailor's guild services",
-    "text": "Tailor's guild3 allowed4▴",
+    "name": "Tailor’s guild services",
+    "text": "Tailor’s guild3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tanner (established) services",
-    "text": "Tanner (established)2 allowed3▴",
+    "text": "Tanner (established)2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tanners services",
-    "text": "Tanners1 allowed2▴",
+    "text": "Tanners1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Tannery services",
-    "text": "Tannery2 allowed3▴",
+    "text": "Tannery2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Taverns (5-20) services",
-    "text": "Taverns (5-20)3 allowed4▴",
+    "name": "Taverns services",
+    "text": "Taverns3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Teleportation circle services",
-    "text": "Teleportation circle1 allowed3▴",
+    "text": "Teleportation circle1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Thatcher services",
-    "text": "Thatcher1 allowed2▴",
+    "text": "Thatcher1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Theaters services",
-    "text": "Theaters1 allowed3▴",
+    "name": "Theatres services",
+    "text": "Theatres1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Thieves' guild (powerful) services",
-    "text": "Thieves' guild (powerful)2 allowed5▴",
+    "name": "Thieves’ guild services",
+    "text": "Thieves’ guild2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Thieves' guild chapter services",
-    "text": "Thieves' guild chapter2 allowed4▴",
+    "name": "Thieves’ guild chapter services",
+    "text": "Thieves’ guild chapter2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Toll bridge services",
-    "text": "Toll bridge1 allowed2▴",
+    "text": "Toll bridge1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town council services",
-    "text": "Town council5 allowed5▴",
+    "text": "Town council5 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town crier services",
-    "text": "Town crier1 allowed2▴",
+    "text": "Town crier1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Town gates services",
+    "text": "Town gates2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town granary services",
-    "text": "Town granary1 allowed2▴",
+    "text": "Town granary1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town hall services",
-    "text": "Town hall3 allowed4▴",
+    "text": "Town hall3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town walls services",
-    "text": "Town walls1 allowed2▴",
+    "text": "Town walls1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Town watch services",
-    "text": "Town watch2 allowed3▴",
+    "text": "Town watch2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Travelers' inn services",
-    "text": "Travelers' inn2 allowed3▴",
+    "name": "Travellers’ inn services",
+    "text": "Travellers’ inn2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Traveling hedge wizard services",
-    "text": "Traveling hedge wizard2 allowed3▴",
+    "name": "Travelling hedge wizard services",
+    "text": "Travelling hedge wizard2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Traveling performers services",
-    "text": "Traveling performers2 allowed3▴",
+    "name": "Travelling performers services",
+    "text": "Travelling performers2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Undead labor services",
-    "text": "Undead labor2 allowed3▴",
+    "name": "Undead labour services",
+    "text": "Undead labour2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Underground city services",
-    "text": "Underground city2 allowed3▴",
+    "text": "Underground city2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Underground network services",
-    "text": "Underground network2 allowed4▴",
+    "text": "Underground network2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Veteran's lodge services",
-    "text": "Veteran's lodge2 allowed3▴",
+    "name": "Veteran’s lodge services",
+    "text": "Veteran’s lodge2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village elder services",
-    "text": "Village elder4 allowed4▴",
+    "text": "Village elder4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village headman services",
-    "text": "Village headman4 allowed4▴",
+    "text": "Village headman4 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village musician services",
-    "text": "Village musician1 allowed2▴",
+    "text": "Village musician1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Village reeve services",
-    "text": "Village reeve2 allowed3▴",
+    "name": "Village overseer services",
+    "text": "Village overseer2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village scribe services",
-    "text": "Village scribe2 allowed3▴",
+    "text": "Village scribe2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Village watch services",
-    "text": "Village watch1 allowed2▴",
+    "text": "Village watch1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Vintner services",
-    "text": "Vintner2 allowed4▴",
+    "text": "Vintner2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Warden's Lodge services",
-    "text": "Warden's Lodge3 allowed4▴",
+    "name": "Warden’s Lodge services",
+    "text": "Warden’s Lodge3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Warehouse district services",
-    "text": "Warehouse district1 allowed3▴",
+    "text": "Warehouse district1 allowed▴",
+    "expanded": "false"
+   },
+   {
+    "kind": "button",
+    "name": "Wayside inn services",
+    "text": "Wayside inn5 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Wayside shrine services",
-    "text": "Wayside shrine1 allowed3▴",
+    "text": "Wayside shrine1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Waystation services",
-    "text": "Waystation2 allowed3▴",
+    "text": "Waystation2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Weavers/Textile workers services",
-    "text": "Weavers/Textile workers1 allowed3▴",
+    "text": "Weavers/Textile workers1 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Weekly market services",
-    "text": "Weekly market2 allowed3▴",
+    "text": "Weekly market2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Whisper market services",
-    "text": "Whisper market3 allowed5▴",
+    "text": "Whisper market3 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Wildfowler services",
-    "text": "Wildfowler2 allowed3▴",
+    "text": "Wildfowler2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "Wizard's tower services",
-    "text": "Wizard's tower2 allowed4▴",
+    "name": "Wizard’s tower services",
+    "text": "Wizard’s tower2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Woodcarver services",
-    "text": "Woodcarver2 allowed3▴",
+    "text": "Woodcarver2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
     "name": "Workhouse services",
-    "text": "Workhouse2 allowed3▴",
+    "text": "Workhouse2 allowed▴",
     "expanded": "false"
    },
    {
     "kind": "button",
-    "name": "▾Exports and imports",
-    "text": "▾Exports and imports",
+    "name": "▾Exports",
+    "text": "▾Exports",
     "expanded": "true"
    },
    {

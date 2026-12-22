@@ -194,7 +194,7 @@ export default function EntityPicker({
                 )}
                 <IconButton
                   Icon={X}
-                  label="Remove"
+                  label={`Remove ${label}`}
                   onClick={() => removeRef(refId)}
                   tone="ghost"
                   size="sm"
@@ -246,7 +246,7 @@ export default function EntityPicker({
         <div
           id={listId}
           role="listbox"
-          aria-label={`${cats.join(' / ') || 'catalog'} suggestions`}
+          aria-label="Suggestions"
           style={{
             marginTop: 4,
             border: `1px solid ${BORDER}`,
@@ -299,7 +299,7 @@ export default function EntityPicker({
           fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic',
           border: `1px dashed ${BORDER}`,
         }}>
-          No matches in {cats.join(' / ') || 'catalog'}. Add a custom entry first if needed.
+          No matches. Create that item first, then link it here.
         </div>
       )}
 
@@ -313,8 +313,7 @@ export default function EntityPicker({
         }}>
           <AlertTriangle size={10} />
           <span>
-            {selectedEntries.filter(s => !s.entry).length} reference(s) point
-            to deleted or missing items. Remove or replace them.
+            Some linked items are deleted or missing. Remove or replace them.
           </span>
         </div>
       )}

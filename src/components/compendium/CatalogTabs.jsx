@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { tokenCase } from '../../domain/display/labelCase.js';
 import { EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
@@ -15,7 +16,7 @@ import { formatCount } from '../../domain/formatNumber.js';
 // The reader's word for a size (P38, 2026-12-06): the generated artifact keeps the token-cased
 // 'Thorp'; what a reader sees is SIZE_LABEL's 'Thorpe', as on Create, the Gallery and the Guide.
 import { SIZE_LABEL } from '../../config/tierFacts.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, nameMarkPrinted, foldNameMarks } from '../../domain/display/institutionDisplayName.js';
 import { institutionAnchor } from './institutionSearchEntries.js';
 import { institutionFacts } from '../../domain/compendium/institutionFacts.js';
 import { DOOR } from '../../lib/underDevelopment.js';
@@ -187,7 +188,7 @@ const SIZE_OPTION_SIDES = { paddingLeft: 2, paddingRight: 4 };
 const ARCANE_CARDS = [
   ['Magic as Economic Buffer', 'High Magic acts as a buffer against deficits. When the magic dial permits, four traditions can substitute for missing production, druidic strongest, then divine, arcane, and alchemical. Magical transport carries necessities through a blockade: a teleportation circle at full strength, an airship at half.'],
   ['Magic Suppression', 'Religion 65+ with Magic 38 or less triggers Heresy Suppression. Magic goods suppressed.'],
-  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Criminal 58+ creates an Arcane Black Market archetype.'],
+  ['Arcane-Criminal Ecosystem', 'Magic 52+ and Crime 58+ creates an Arcane Black Market archetype.'],
   ['Religion & Governance', 'Religion 72+ with low Military produces Theocracy. With strong Crime produces Religious Fraud.'],
   ['Magic & Faith Unified', 'Magic 70+ and Religion 65+ produces Mage Theocracy. Arcane clergy governs.'],
 ];
@@ -300,7 +301,7 @@ export function StressTab({ search='' }) {
         {shown.length > 0 && (
           <ul className="cx-roll">
             {shown.map(s => (
-              <RollRow key={s.label||s.id} name={s.label} open={open}>
+              <RollRow key={s.label||s.id} name={tokenCase(s.label)} open={open}>
                 {/* The mechanical body is the stress type's viabilityNote (what it does to the
                     settlement); the crisisHook is the ready-at-the-table scene. */}
                 <p>{s.viabilityNote||s.description||s.desc||EMPTY_VALUE}</p>
@@ -399,7 +400,7 @@ function printedCardText(inst) {
     ['Services', f.services && f.services.join(', ')],
     ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
   ].filter(([, v]) => v).map(([label, v]) => `${label}: ${v}`);
-  return [institutionDisplayName(inst), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
+  return [foldNameMarks(institutionDisplayName(inst)), inst.required ? 'Core' : '', inst.category || '', catalogText(inst), ...lines].join('');
 }
 // A service that bears another institution's printed name is a link to that institution's row (`addressOf`).
 function InstitutionFacts({ inst, addressOf }) {
@@ -448,7 +449,7 @@ export function InstitutionsTab({ _config, search }) {
     // H7 (the owner, 2026-11-10: "the institution page should show ALL institutions"):
     // no first-48 cut and no cap on a search.
     if (!search) return pool;
-    const q = searchLetters(search);
+    const q = foldNameMarks(searchLetters(search));
     // §934.13 — the DISPLAYED label is searchable too, or a reader who types the words
     // printed on the card in front of them gets no results. The raw key stays searchable
     // so a DM who knows the engine's spelling still finds the entry.
@@ -460,7 +461,7 @@ export function InstitutionsTab({ _config, search }) {
   // whole, so the same narrowing is done here: a row the match above keeps is shown only when the card's text
   // (`printedCardText`) holds the string the filter reads (trimmed, case folded).
   const shown = useMemo(() => {
-    const q = searchLetters(search).trim();
+    const q = foldNameMarks(searchLetters(search)).trim();
     if (!q) return filtered;
     return filtered.filter((i) => searchLetters(printedCardText(i)).includes(q));
   }, [filtered, search]);
@@ -515,7 +516,7 @@ export function InstitutionsTab({ _config, search }) {
           {/* id: the global search's landing anchor for this institution (H6). */}
           {k.rows.map((inst) => (
             <RollRow key={nameOf(inst)} id={institutionAnchor(nameOf(inst))}
-              name={institutionDisplayName(inst)}
+              name={nameMarkPrinted(institutionDisplayName(inst))}
               core={inst.required ? 'Core' : null}
               coreTitle="Always appears at this size."
               open={!!search}

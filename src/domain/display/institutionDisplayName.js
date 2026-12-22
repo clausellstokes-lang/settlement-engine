@@ -130,7 +130,72 @@ export const INSTITUTION_DISPLAY_NAMES = Object.freeze({
   'Dream Parlor':               'Dream Parlour',
   'Gray market goods':          'Grey market goods',
   'Apprenticeship programs':    'Apprenticeship programmes',
+  // Second pass, row 335: the other services' names, read by the one spelling's table.
+  'Cordage (specialty)':        'Cordage (speciality)',
+  'Labor placement':            'Labour placement',
+  'Labor hire':                 'Labour hire',
+  'Laborer hire':               'Labourer hire',
+  'Heavy labor':                'Heavy labour',
+  'Skilled labor matching':     'Skilled labour matching',
+  'Emergency defense':          'Emergency defence',
+  'Perimeter defense':          'Perimeter defence',
+  'Specialty markets':          'Speciality markets',
+  'Specialty repairs':          'Speciality repairs',
+  'Seasonal specialties':       'Seasonal specialities',
+  'Organised games':            'Organized games',
+  'Price stabilisation':        'Price stabilization',
 });
+
+/**
+ * THE NAME'S MARK, AS PRINTED (second pass, row 336). The catalogue's names carry the straight typewriter mark, and every
+ * written line of the site the curled one. A PRINT site hands the finished label here last. What is stored, compared,
+ * withheld from a reader or used as a key stays on the straight spelling, so the two seams above hand it back as before;
+ * whatever looks a printed name up reads either mark (`foldNameMarks`). A maker's own name is never changed: only a label
+ * of the catalogue is, and `tests/domain/display/nameMarkPrinted.test.js` reads the catalogue for one this list lacks.
+ */
+/** Looked up, never printed: a label's key, lower case. @type {Readonly<Record<string, true>>} */
+const LABELS_WITH_A_MARK = Object.freeze({
+  "woodcutter's camp": true,
+  "lord's overseer": true,
+  "fisher's landing": true,
+  "hunter's lodge": true,
+  "lord's steward": true,
+  "adventurers' charter hall": true,
+  "travellers' inn": true,
+  "carriers' hiring hall": true,
+  "cartographer's workshop": true,
+  "veteran's lodge": true,
+  "caravaneer's post": true,
+  "carriers' guild": true,
+  "harbour master's office": true,
+  "cobbler's guild": true,
+  "tailor's guild": true,
+  "lord's appointee": true,
+  "warden's lodge": true,
+  "wizard's tower": true,
+  "mages' guild": true,
+  "furrier's district": true,
+  "caravan masters' exchange": true,
+  "chroniclers' exchange": true,
+  "cartographer's guild": true,
+  "enchanter's shop": true,
+  "multiple adventurers' guilds": true,
+  "sage's quarter": true,
+  "thieves' guild chapter": true,
+  "mages' district": true,
+  "thieves' guild": true,
+  "assassins' guild": true,
+  "traveller's prayer": true,
+});
+
+/** @param {string} label a label the seam gave @returns {string} the label as printed */
+export function nameMarkPrinted(label) {
+  if (typeof label !== 'string' || !label.includes("'")) return label;
+  return Object.hasOwn(LABELS_WITH_A_MARK, label.replace(/\s*\([^)]*\)\s*$/, '').toLowerCase()) ? label.replace(/'/g, '\u2019') : label;
+}
+
+/** Either mark read as one, for a search. @param {string} text @returns {string} */
+export const foldNameMarks = (text) => text.replace(/\u2019/g, "'");
 
 /** Case-insensitive index, mirroring `identityForInstitution`'s tolerance. */
 const DISPLAY_BY_LOWER = new Map(

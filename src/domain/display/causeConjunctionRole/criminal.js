@@ -193,11 +193,11 @@ export const CRIMINAL_ROLE_CONTENT = {
       'With the occupation ended, the boss came clean to his own; the informing stopped with the occupation, and the amends did not.',
     ],
     historicized: [
-      'The occupier is gone, but the boss still keeps an informer\'s habits: careful lists of neighbors, careful silences.',
+      'The occupier is gone, but the boss still keeps an informer\'s habits: careful lists of neighbours, careful silences.',
     ],
     'exposed-public': [
       'It is out that the boss informed for the occupier, and the resistance\'s survivors have longer memories than the law ever did.',
-      "The rent is public: the boss's rackets ran on betrayed neighbors, and the neighbors' families are keeping count.",
+      "The rent is public: the boss's rackets ran on betrayed neighbours, and the neighbours' families are keeping count.",
       'Families of the neighbours the boss betrayed to the occupier know the name now, and they are keeping count.',
     ],
     're-adjudicated': [
@@ -221,7 +221,7 @@ export const CRIMINAL_ROLE_CONTENT = {
     ],
     'exposed-public': [
       "It is out that a dark patron steered the boss's violence, and the town knows now who picked the targets.",
-      "The sponsorship is public: the boss hurt people to order for a power that paid in favor, and even the boss's own crews want distance now.",
+      "The sponsorship is public: the boss hurt people to order for a power that paid in favour, and even the boss's own crews want distance now.",
       "People the boss's crews hurt know now that a dark patron chose them, and the boss's own crews are keeping their distance.",
     ],
     're-adjudicated': [

@@ -13,7 +13,7 @@
  * named twice is named once. `present` is the card's old first-word read, unchanged. Pure: no draw,
  * no write; the record does not move.
  */
-import { institutionHouseLabel, institutionHouseLabelShownIn } from './institutionDisplayNameShown.js';
+import { institutionHouseLabel } from './institutionDisplayNameShown.js'; import { houseNameShownIn } from './churchLinesElsewhere.js'; // row 336: the names here are compared, so the straight mark stays; the card prints the curled one
 import { resourceDisplayName } from './resourceDisplayName.js';
 import { idOfHouse, sourceStoryOf, ventureMarkText } from '../facts/supplyStory.js';
 import { ventureHouseOf } from '../facts/houseInputAtHand.js'; // PDF-CURE AR-14b: the failed venture, as the page reads it
@@ -60,7 +60,7 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function chainHousesOf(patterns, instNames, onCard = null) {
   const atWorkElsewhere = workersOfAnotherGround(onCard);
   const abandoned = abandonedVentureOf(onCard); // AR-14b: the town's abandoned venture leaves the card's houses
-  const shownIn = /** @type {Parameters<typeof institutionHouseLabelShownIn>[1]} */ (onCard && onCard.town && typeof onCard.town === 'object' ? onCard.town : null); // the door's record
+  const shownIn = /** @type {Parameters<typeof houseNameShownIn>[1]} */ (onCard && onCard.town && typeof onCard.town === 'object' ? onCard.town : null); // the door's record
   let abandonedHere = false;
   const rawNames = (Array.isArray(instNames) ? instNames : []).map((n) => String(n || '')).filter(Boolean);
   /** @type {Array<{ name: string, present: boolean }>} */
@@ -84,14 +84,14 @@ export function chainHousesOf(patterns, instNames, onCard = null) {
     for (const house of houses) {
       if (atWorkElsewhere(house)) continue;
       if (abandoned && house === abandoned.name) { abandonedHere = true; continue; }
-      const name = institutionHouseLabelShownIn(house, shownIn);
+      const name = houseNameShownIn(house, shownIn);
       if (seen.has(name)) continue;
       seen.add(name);
       out.push({ name, present: true });
     }
   }
   // AR-14b: a chain left with no house but the abandoned venture names that house with the venture's mark, the page's words
-  if (abandonedHere && out.length === 0 && abandoned) out.push({ name: `${institutionHouseLabelShownIn(abandoned.name, shownIn)} (${abandoned.mark})`, present: true });
+  if (abandonedHere && out.length === 0 && abandoned) out.push({ name: `${houseNameShownIn(abandoned.name, shownIn)} (${abandoned.mark})`, present: true });
   return out;
 }
 

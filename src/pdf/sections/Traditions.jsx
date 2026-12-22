@@ -38,18 +38,13 @@ import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { describeTraditionWindow } from '../../domain/traditions/genesis.js';
 import { describeTradition } from '../../domain/traditions/traditionDescription.js';
-import { descriptionSetOf } from '../../domain/traditions/shownTraditions.js';
+import { descriptionSetOf, motifChipOf } from '../../domain/traditions/shownTraditions.js';
 import { adaptCustomTradition } from '../../domain/traditions/customFounding.js';
 
 const OUTCOME_LABEL = {
   triumph: 'a triumph', good: 'well kept', modest: 'modestly kept',
   troubled: 'a troubled year', failure: 'a failure', cancelled: 'set aside',
 };
-
-/** Humanize a motif id ("the-dead" → "The Dead"). @param {unknown} id @returns {string} */
-function humanizeMotif(id) {
-  return String(id || '').split('-').map((w) => (w ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
-}
 
 /** The mutationLog rendered as a provenance line (design §10) — count + recent causes. */
 function provenanceLine(rec) {
@@ -86,22 +81,18 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
 
       {recs.map((rec, i) => {
         const suppressed = !!(rec && rec.suppressedBy);
-        const motif = (rec && rec.coreMotif) || {};
         // Owner and last outcome print only when the mirror carries them: a placeholder dash
         // is a label with no content (chair ruling 2026-10-30).
         const owner = rec && (rec.ownerLabel || rec.ownerKey) ? String(rec.ownerLabel || rec.ownerKey) : '';
         const outcome = rec && rec.lastOutcome
           ? (OUTCOME_LABEL[/** @type {string} */ (rec.lastOutcome)] || String(rec.lastOutcome))
           : '';
-        // The motif chip names the element; the act prints only when the name lacks it.
-        const act = humanizeMotif(motif.act);
-        const actInName = !act || String((rec && rec.name) || '').toLowerCase().includes(act.toLowerCase());
-        const motifChip = [humanizeMotif(motif.element), actInName ? '' : act].filter(Boolean).join(' · ');
+        const motifChip = motifChipOf(rec);
         const prov = provenanceLine(rec || {});
         const described = describeTradition(rec, settlement, { audience: 'owner', set: descriptionSet });
         // a DM's rite has no window (no "Kept in"), no owner and no outcome: then the line is not printed at all
         const keptIn = rec && rec.window ? `Kept in ${describeTraditionWindow(rec.window)}.` : '';
-        const calendar = `${keptIn}${owner ? `${keptIn ? ' · ' : ''}Owner: ${owner}` : ''}${outcome ? `${keptIn || owner ? ' · ' : ''}Last held: ${outcome}` : ''}`;
+        const calendar = `${keptIn}${owner ? `${keptIn ? ' · ' : ''}Kept by: ${owner}` : ''}${outcome ? `${keptIn || owner ? ' · ' : ''}Last held: ${outcome}` : ''}`;
         return (
           <View key={(rec && rec.id) || i} style={{ marginBottom: space.sm }} wrap={false}>
             <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', marginBottom: 1 }}>
@@ -122,7 +113,7 @@ export function Traditions({ settlement, narrativeMode, voices = null, customTra
             <CardVoice quotes={voices} kind="tradition" id={traditionCardId(rec, lit)} />
             {lit ? (
               <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>
-                Kept in {describeTraditionWindow(rec && rec.window)}.{owner ? ` · Owner: ${owner}` : ''}{outcome ? ` · Last held: ${outcome}` : ''}
+                Kept in {describeTraditionWindow(rec && rec.window)}.{owner ? ` · Kept by: ${owner}` : ''}{outcome ? ` · Last held: ${outcome}` : ''}
               </Text>
             ) : (calendar && (
               <Text style={{ ...type.body, fontSize: pt['9'], color: palette.second, lineHeight: 1.4 }}>{calendar}</Text>

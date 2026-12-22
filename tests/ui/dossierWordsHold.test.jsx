@@ -114,8 +114,7 @@ const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeho
 async function openEverything(container) {
   const opened = new Set();
   for (let round = 0; round < 12; round++) {
-    // a house's link opens its card by aria-haspopup and carries no aria-expanded (NO FOLDS): opened here as it was
-    const closed = [...container.querySelectorAll('[aria-expanded="false"], [aria-haspopup="dialog"][aria-label^="Go to "]')].filter((el) => !opened.has(el));
+    const closed = [...container.querySelectorAll('[aria-expanded="false"]')].filter((el) => !opened.has(el));
     if (closed.length === 0) break;
     for (const el of closed) {
       opened.add(el);

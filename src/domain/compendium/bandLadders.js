@@ -98,7 +98,7 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
   { name: 'Supply disrupted',    reading: 'The chain is producing below its normal output.' },
   { name: 'Broken',              reading: 'The chain is offline after a hard failure somewhere upstream.' },
   { name: 'Entrepot',            reading: 'A healthy re-export hub: goods pass through the settlement rather than being made here.' },
-  { name: 'Magically Sustained', reading: 'The chain runs on a magical supplement, not on its own health.' },
+  { name: 'Magically sustained', reading: 'The chain runs on a magical supplement, not on its own health.' },
 ]);
 
 /**
@@ -110,8 +110,8 @@ const CHAIN_STATUS_LEVELS = Object.freeze([
  */
 const COHERENCE_LEVELS = Object.freeze([
   { name: 'Coherent',           reading: 'The pieces fit. The settlement holds together with no survival-blocking problem.' },
-  { name: 'Marginal Coherence', reading: 'Survivable but strained. It works, yet real weaknesses show.' },
-  { name: 'Not Coherent',       reading: 'A critical issue prevents the settlement from surviving as described.' },
+  { name: 'Marginal coherence', reading: 'Survivable but strained. It works, yet real weaknesses show.' },
+  { name: 'Not coherent',       reading: 'A critical issue prevents the settlement from surviving as described.' },
 ]);
 
 /**
@@ -165,9 +165,9 @@ const FOOD_SECURITY_LEVELS = Object.freeze([
   { name: 'Surplus',          reading: 'A food surplus above 40 percent. Reserves cushion a bad season and can lift prosperity.' },
   { name: 'Secure',           reading: 'The settlement feeds itself with a small margin.' },
   { name: 'Pressured',        reading: 'A food deficit above 5 percent. The margin is thin and a shock would bite.' },
-  { name: 'Import-Dependent', reading: 'A food deficit above 15 percent, covered by imports. A cut trade route turns it into a crisis.' },
+  { name: 'Import-dependent', reading: 'A food deficit above 15 percent, covered by imports. A cut trade route turns it into a crisis.' },
   { name: 'Deficit',          reading: 'A food deficit above 40 percent. The settlement cannot feed itself.' },
-  { name: 'Active Famine',    reading: 'Famine. Food has failed outright, and it caps prosperity no matter how strong the trade.' },
+  { name: 'Active famine',    reading: 'Famine. Food has failed outright, and it caps prosperity no matter how strong the trade.' },
 ]);
 
 /**
@@ -192,7 +192,7 @@ const LEGITIMACY_LEVELS = Object.freeze([
  * @type {ReadonlyArray<BandLevel>}
  */
 const SAFETY_LEVELS = Object.freeze([
-  { name: 'Very Safe', reading: 'Enforcement is at least 3.5 times the criminal presence. Fortress towns and occupations sit here.' },
+  { name: 'Very safe', reading: 'Enforcement is at least 3.5 times the criminal presence. Fortress towns and occupations sit here.' },
   { name: 'Safe',      reading: 'Enforcement is clearly dominant and criminal elements are suppressed.' },
   { name: 'Moderate',  reading: 'A functional equilibrium; law is present but crime exists.' },
   { name: 'Unsafe',    reading: 'Criminal activity measurably outpaces enforcement.' },
@@ -224,7 +224,7 @@ const LADDER_META = Object.freeze([
   { id: 'prosperity', concept: 'Prosperity', tab: 'economy', anchor: 'economy',
     blurb: 'Derived from export volume, income sources, supply chains, trade route, and safety. Not a dial you set. An output you read.' },
   { id: 'priority', concept: 'Priorities', tab: 'power', anchor: 'class-priorities', levels: PRIORITY_LEVELS,
-    blurb: 'The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. Each slider\'s band sets how strongly that domain shapes the settlement. The magic slider also sets the world\'s magic level (see Magic and religion).' },
+    blurb: 'The five priority sliders (economy, military, magic, religion, and crime) run from 5 to 95 and default to 50. Each slider\'s band sets how strongly that domain shapes the settlement. The magic slider also sets the world\'s magic level (see Magic and religion).' },
   { id: 'chain-status', concept: 'Chain Status', tab: 'economy', anchor: 'economy', levels: CHAIN_STATUS_LEVELS,
     blurb: 'Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. A scarce or blocked chain under heavy regional pressure can also collapse: a collapse counts against the settlement but has no chip of its own.' },
   { id: 'coherence', concept: 'Coherence Check', tab: 'economy', anchor: 'economy', levels: COHERENCE_LEVELS,

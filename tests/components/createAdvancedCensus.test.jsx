@@ -33,10 +33,19 @@ vi.mock('../../src/lib/analytics.js', () => ({
 
 import { useStore } from '../../src/store/index.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
-import { census, openSections, notAChoice, requestOf, takeAdvanced } from '../helpers/createCensus.js';
+import { census, openSections, notAChoice, pressedRows, requestOf, takeAdvanced } from '../helpers/createCensus.js';
 import EXPECTED from './createAdvancedCensus.expected.json';
 
 const INITIAL = useStore.getState();
+
+/** RE-AIMED (2026-12-22, FORM 1; the owner's words on the form, 23:47 to 00:01 UTC): the dropdowns are groups of pressed
+ *  choices (`pressedRows`), and with nothing pressed Balanced is the one chosen, where Random was. */
+const held = (stored) => {
+  const rows = pressedRows(stored);
+  const at = rows.findIndex((r) => r.name === 'Random');
+  expect([rows[at].pressed, rows[at + 1].name, rows[at + 1].pressed]).toEqual(['true', 'Balanced', 'false']);
+  return rows.map((r, i) => (i === at ? { ...r, pressed: 'false' } : i === at + 1 ? { ...r, pressed: 'true' } : r));
+};
 
 function seatOf(tier, calls) {
   return {
@@ -59,9 +68,9 @@ describe('Create, Advanced at a desk: the census of the form (50/51 as drawn; 38
       const isHelpRow = (r) => r.kind === 'button' && r.text === '?' && /^Help: /.test(r.name);
       expect(EXPECTED[tier].folded.filter(isHelpRow).length).toBe(6);
       expect(EXPECTED[tier].opened.filter(isHelpRow).length).toBe(6);
-      expect(census(container, { advanced: true })).toEqual(EXPECTED[tier].folded.filter((r) => !isHelpRow(r)));
+      expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].folded.filter((r) => !isHelpRow(r))));
       openSections(container, (b) => !notAChoice(b));
-      expect(census(container, { advanced: true })).toEqual(EXPECTED[tier].opened.filter((r) => !isHelpRow(r)));
+      expect(census(container, { advanced: true })).toEqual(held(EXPECTED[tier].opened.filter((r) => !isHelpRow(r))));
     });
   }
 });

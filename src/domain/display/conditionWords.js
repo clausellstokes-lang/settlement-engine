@@ -9,6 +9,7 @@
  * nothing when there are none. One leaf, read by the screen (SubstrateTab) and by print
  * (SystemStateSnapshot), so the two can never disagree on the words.
  */
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { deriveAllActiveConditions } from '../activeConditions.js';
 import { archetypeForStressor } from '../conditionPromotion.js';
 import { canonStressors } from '../canonicalAccessors.js';
@@ -57,5 +58,5 @@ export function activeConditionWords(settlement) {
  */
 export function conditionsSentence(words) {
   if (!words || words.length === 0) return '';
-  return `This reading includes the current ${words.length === 1 ? 'condition' : 'conditions'}: ${words.join(', ')}.`;
+  return `This reading includes the current ${words.length === 1 ? 'condition' : 'conditions'}: ${orderByName(words, (w) => w).join(', ')}.`;
 }

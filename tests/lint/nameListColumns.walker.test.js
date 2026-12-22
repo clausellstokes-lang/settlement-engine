@@ -139,14 +139,11 @@ const RULED = Object.freeze({
     'prose — the words of one desk paragraph, each mention a link inside the sentence (BillMentions).',
 
   // ── CARDS AND DISCLOSURES: THE ROW HAS ITS OWN INSIDE ──────────────────────
-  'src/components/new/tabs/DefenseTab.jsx :: walls':
-    'card — a ForceCard: the fortification with its own figures and condition beneath the name.',
-  'src/components/new/tabs/DefenseTab.jsx :: mercForces':
-    'card — a ForceCard, the same shape as the walls above and the garrison beside it.',
-  'src/components/new/tabs/DefenseTab.jsx :: charterForces':
-    'card — a ForceCard; a chartered company carries its terms under its name.',
-  'src/components/new/tabs/DefenseTab.jsx :: magicDef':
-    'card — a ForceCard for an arcane defence, with the same inside as its siblings.',
+  // LISTS 2, Part 11: the five groups of arms are one list, A to Z by label; walls, mercForces, charterForces and magicDef are its members.
+  'src/components/new/tabs/DefenseTab.jsx :: forceGroups':
+    'card — the five groups of arms, each a label over its own ForceCards.',
+  'src/components/new/tabs/DefenseTab.jsx :: members':
+    'card — a ForceCard: a fortification, a force, a company or an arcane defence with its own figures, terms and condition beneath the name.',
   // TABS SWITCH A 1 (2026-12-14, T-19): the People tab rebuilt in the kit took this path; its list sites, each by what it is
   'src/components/new/tabs/NPCsTab.jsx :: groups':
     'card - a whole power\'s roster under its group label and count (its first-rank faces; PEOPLE-5A re-keyed the subject), not a row.',
@@ -199,8 +196,6 @@ const RULED = Object.freeze({
     'inline-run of a tension\'s parties, one comma line.',
   // THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14): the tensions are the kit's entries, and the woven
   // paragraphs' words run with their links in one line.
-  'src/components/new/tabs/OverviewTab.jsx :: hist.currentTensions?':
-    'prose (a tension entry): its sentence as the lead, then the parties in one comma line.',
   'src/components/new/tabs/OverviewTab.jsx :: segments':
     'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
   // THE CHRONICLE IN THE KIT'S DEVICES (LOOK NOTES B 1, 2026-12-15): two sites its look's forms add.
@@ -309,6 +304,35 @@ const CHIP_LOOKBACK = 300;
 const DELEGATE = /^\(?[^<]*<([A-Z][A-Za-z0-9]*)[\s/][^<]*\/>\s*\)?\s*\)$/s;
 
 /**
+ * A LIST DRAWN IN ORDER IS THE SAME LIST (LISTS 2; the owner, 02:25 UTC on 2026-12-22): `{orderByName(rows, ...).map(` is a site over
+ * `rows`, as `{rows.map(` was. Each call of an order helper is read as its first argument, the rest blanked in place, so every
+ * line and offset stands and no list leaves the census by being sorted where it is drawn.
+ * @param {string} src @returns {string}
+ */
+function inRecordOrder(src) {
+  const blank = (/** @type {string} */ t) => t.replace(/[^\n]/g, ' ');
+  let out = src;
+  for (const call of [...src.matchAll(/\{(?=\s*(?:orderByName|orderByGroup|byKindThenName|conflictsWorstFirst)\()/g)].map((m) => m.index)) {
+    for (;;) {
+      const m = /^\{\s*(orderByName|orderByGroup|byKindThenName|conflictsWorstFirst)\(/.exec(out.slice(call));
+      if (!m) break;
+      const open = call + m[0].length;
+      let depth = 1; let at = open; let comma = -1;
+      for (; at < out.length && depth > 0; at++) {
+        if ('([{'.includes(out[at])) depth++;
+        else if (')]}'.includes(out[at])) depth--;
+        else if (out[at] === ',' && depth === 1 && comma < 0) comma = at;
+      }
+      const end = comma < 0 ? at - 1 : comma;
+      const tail = /^\s*\.flatMap\(\(g\) ?=> ?g\.members\)/.exec(out.slice(at));
+      const stop = at + (tail ? tail[0].length : 0);
+      out = `${out.slice(0, call)}${blank(m[0].slice(0, -1)).replace(/^ /, '{')} ${out.slice(open, end)}${blank(out.slice(end, stop))}${out.slice(stop)}`;
+    }
+  }
+  return out;
+}
+
+/**
  * Every list site in one source, judged. A site is `{subject, line, delegate}`;
  * anything the rules above exclude never becomes one.
  * @param {string} src @param {string} rel
@@ -345,7 +369,7 @@ export function listSitesOf(src, rel) {
 
 const FILES = walkJsx(join(ROOT, CENSUS_TREE))
   .sort()
-  .map((abs) => ({ rel: relative(ROOT, abs).replace(/\\/g, '/'), src: readFileSync(abs, 'utf8') }));
+  .map((abs) => ({ rel: relative(ROOT, abs).replace(/\\/g, '/'), src: inRecordOrder(readFileSync(abs, 'utf8')) }));
 
 const SITES = FILES.flatMap((f) => listSitesOf(f.src, f.rel));
 const keyOf = (site) => `${site.rel} :: ${site.subject}`;
@@ -395,6 +419,13 @@ describe('THE NAME-LIST CENSUS — every dossier list of short rows is ruled on'
       .toBeGreaterThanOrEqual(24);
     expect(COLUMNED.length, 'no site is ruled `columns` — the registry half has emptied')
       .toBeGreaterThanOrEqual(4);
+  });
+
+  test('a list drawn in order keeps its name in the census', () => {
+    const one = '{orderByName(rows, (r) => name(r, 1)).map((r) =>';
+    expect(inRecordOrder(one)).toHaveLength(one.length);
+    expect(inRecordOrder(one).replace(/\s+/g, ' ')).toBe('{ rows .map((r) =>');
+    expect(inRecordOrder('{orderByGroup(orderByName(a.b, f), { nameOf, groupOf }).flatMap((g) => g.members).map((r) =>').replace(/\s+/g, ' ')).toBe('{ a.b .map((r) =>');
   });
 
   test('TOTALITY: every list site the scan finds carries a written verdict', () => {

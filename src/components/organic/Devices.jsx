@@ -1,5 +1,6 @@
 import '../../styles/a11yLazy.css';
-import { useLayoutEffect, useRef } from 'react';
+import { Children, useLayoutEffect, useRef } from 'react';
+import { DossierSelf, useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import Rule from './Rule.jsx';
 import Button from '../primitives/Button.jsx';
 import { slugify } from '../../kernel/slugify.js';
@@ -20,6 +21,21 @@ import { DEVICE_CHOICES, headIn, orderParticulars, accentOf, boxesFor, TOTAL_WOR
  */
 
 const cx = (...a) => a.filter(Boolean).join(' ');
+
+/**
+ * EVERY NAME IS A LINK (LINKS 1, point C; the owner's words of 2026-12-22): a string handed to a device that prints a name, a
+ * sentence or a value goes through the dossier's one linker, which the page hands down (`useDossierEntities().Mention`); off a
+ * settlement's page there is none and the string prints as it is. `structural` marks a row or a chip: a name standing alone.
+ * What is handed as drawn matter is the caller's own.
+ */
+function Named({ text, structural }) {
+  const { Mention } = useDossierEntities();
+  return Mention ? <Mention text={text} structural={structural} /> : text;
+}
+const named = (/** @type {any} */ node, structural = false) => {
+  if (typeof node === 'string') return node ? <Named text={node} structural={structural} /> : node;
+  return Array.isArray(node) ? Children.map(node, (c) => (typeof c === 'string' ? named(c, structural) : c)) : node;
+};
 
 /**
  * 1 · THE SHEET HEAD. The town's name, then its particulars as one formula line (each particular a run, set apart by the
@@ -110,23 +126,25 @@ export function Entry({ id, name, href, particulars: givenParts = null, word = n
   const stripe = placed ? placed.stripe : givenStripe;
   const style = stripe ? { '--lk-stripe': stripe } : undefined;
   return (
+    <DossierSelf anchor={id}>
     <section id={id} data-testid={testId} className={cx('lk-entry', margin != null && 'lk-entry--keyed', stripe && 'lk-entry--striped',
       crisis && 'lk-entry--crisis', className)} style={style}>
       {margin != null && <div className="lk-entry__key">{margin}</div>}
       <div className="lk-entry__body">
         <p className="lk-entry__lead">
-          {href ? <a className="lk-entry__name" href={href}>{name}</a> : <span className="lk-entry__name">{name}</span>}
+          {href ? <a className="lk-entry__name" href={href}>{name}</a> : <span className="lk-entry__name">{named(name, true)}</span>}
           {word && <> <ClerksWord>{word}</ClerksWord></>}
-          {particulars && <span className="lk-entry__parts">{particulars}</span>}
+          {particulars && <span className="lk-entry__parts">{named(particulars)}</span>}
         </p>
-        {children && <div className="lk-entry__desc">{children}</div>}
+        {children && <div className="lk-entry__desc">{named(children)}</div>}
         {lines.map((l, i) => (
           <p className="lk-entry__line" key={i}>
-            <span className="lk-entry__label">{labelWords(l.label)}</span> {l.value}
+            <span className="lk-entry__label">{labelWords(l.label)}</span> {named(l.value)}
           </p>
         ))}
       </div>
     </section>
+    </DossierSelf>
   );
 }
 
@@ -159,7 +177,7 @@ export function FieldList({ rows }) {
       {rows.map((r, i) => (
         <div className="lk-fields__row" key={i}>
           <dt className="lk-fields__label">{labelWords(r.label)}</dt>
-          <dd className="lk-fields__value">{r.value}{r.note && <span className="lk-fields__note">{r.note}</span>}</dd>
+          <dd className="lk-fields__value">{named(r.value, true)}{r.note && <span className="lk-fields__note">{named(r.note)}</span>}</dd>
         </div>
       ))}
     </dl>
@@ -189,9 +207,9 @@ export function Account({ unit = null, rows, total = null, totalForm = DEVICE_CH
           {rows.map((r, i) => (
             <tr key={i} className="lk-account__row">
               <th scope="row" className="lk-account__item">
-                <span className="lk-account__name">{r.name}</span>
+                <span className="lk-account__name">{named(r.name, true)}</span>
                 {r.mark && <span className="lk-mark">{r.mark}</span>}
-                {r.note && <span className="lk-account__note">{r.note}</span>}
+                {r.note && <span className="lk-account__note">{named(r.note)}</span>}
               </th>
               <td className="lk-account__fig">{r.figure}</td>
             </tr>
@@ -206,7 +224,7 @@ export function Account({ unit = null, rows, total = null, totalForm = DEVICE_CH
           </tfoot>
         )}
       </table>
-      {closing && <p className="lk-account__closing">{closing}</p>}
+      {closing && <p className="lk-account__closing">{named(closing)}</p>}
     </div>
   );
 }
@@ -233,7 +251,7 @@ export function Schedule({ columns, rows, caption }) {
                 return (
                   <Cell key={c.key} scope={j === 0 ? 'row' : undefined} data-label={c.label}
                     className={cx(j === 0 ? 'lk-schedule__lead' : 'lk-schedule__td', c.num && 'lk-num')}>
-                    {r[c.key]}
+                    {named(r[c.key], true)}
                   </Cell>
                 );
               })}
@@ -252,7 +270,7 @@ export function Roll({ items, label = null }) {
       {label && <p className="lk-roll__label">{label}</p>}
       <ul className="lk-roll__list">
         {items.map((it, i) => (
-          <li key={i} className="lk-roll__item">{it.name ?? it}{it.mark && <span className="lk-mark">{it.mark}</span>}</li>
+          <li key={i} className="lk-roll__item">{named(it.name ?? it, true)}{it.mark && <span className="lk-mark">{it.mark}</span>}</li>
         ))}
       </ul>
     </div>
@@ -264,7 +282,7 @@ export function CommaLine({ items, label = null }) {
   return (
     <p className="lk-comma">
       {label && <span className="lk-comma__label">{label}</span>}
-      {items.map((it, i) => <span key={i} className="lk-comma__item">{it}</span>)}
+      {items.map((it, i) => <span key={i} className="lk-comma__item">{named(it, true)}</span>)}
     </p>
   );
 }
@@ -331,8 +349,11 @@ export function IndexTabs({ groups, active, tabs, activeTab, launch = [], onGrou
       if (!on) continue;
       const r = row.getBoundingClientRect();
       const t = on.getBoundingClientRect();
-      if (t.left < r.left) row.scrollLeft -= r.left - t.left;
-      else if (t.right > r.right) row.scrollLeft += Math.min(t.right - r.right, t.left - r.left);
+      // CLEAR OF THE FADE: an edge with tabs beyond it fades over 2.5rem (organicDevices.css), so the chosen page is brought in past
+      // that; at the row's own end the scroll stops of itself and nothing fades.
+      const fade = row === subsRef.current ? 2.5 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) : 0;
+      if (t.left < r.left + fade) row.scrollLeft -= r.left + fade - t.left;
+      else if (t.right > r.right - fade) row.scrollLeft += Math.min(t.right - r.right + fade, Math.max(0, t.left - r.left - fade));
     }
   }, [live, activeTab, active]);
   // THE ROW SHOWS WHERE TABS LIE PAST ITS EDGE (CURES LOOK B 1, unit (20)): on the live row, the side with tabs beyond the
@@ -433,7 +454,7 @@ export function SituationRegister({ rows, measure = DEVICE_CHOICES.measure }) {
           <tr key={r.label}>
             <th scope="row">{labelWords(r.label)}</th>
             <td><Rating word={r.word} level={r.level ?? null} measure={measure} /></td>
-            <td className="lk-situation__note">{r.note}</td>
+            <td className="lk-situation__note">{named(r.note)}</td>
           </tr>
         ))}
       </tbody>
@@ -443,7 +464,7 @@ export function SituationRegister({ rows, measure = DEVICE_CHOICES.measure }) {
 
 /** THE QUOTATION: indented italic lines, no rule at its left. */
 export function Quotation({ lines }) {
-  return <blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{t}</p>)}</blockquote>;
+  return <blockquote className="lk-quote">{lines.map((t, k) => <p key={k}>{named(t)}</p>)}</blockquote>;
 }
 
 /**
@@ -467,17 +488,53 @@ export function FeintField({ className = '', labelledBy, placeholder, rows = 8, 
     placeholder={placeholder} rows={rows} value={value} onChange={onChange} maxLength={maxLength} />;
 }
 
+const LABEL = Object.freeze({ letter: 8.5, gap: 8 }); // a label's letters at 14 px, and the least air between two, in pixels
+/** The narrowest line each form is drawn on, in pixels (the page's own container rule at 40rem parts the two). */
+const LINE = Object.freeze({ phone: 256, desk: 560 });
+
+/**
+ * Each label's row: 1, 2, ... below the line, -1, -2, ... above it, so that no two in a row meet, nor the line's own first and
+ * last words, which stand in the first row above. @param {ReadonlyArray<{ at: number, chars?: number }>} points
+ * @param {number} width the line's own width @param {string} from @param {string} to @returns {number[]}
+ */
+export function rowsOf(points, width, from, to) {
+  const half = (chars) => (chars * LABEL.letter + LABEL.gap) / 2;
+  /** @type {Record<number, Array<[number, number]>>} */
+  const taken = { [-1]: [[-16, String(from).length * 11], [width + 16 - String(to).length * 12, width + 16]] };
+  const order = points.map((p, k) => k).sort((a, b) => points[a].at - points[b].at);
+  const rows = points.map(() => 1);
+  let before = null;
+  for (const k of order) {
+    const x = points[k].at * width; const h = half(points[k].chars ?? 4);
+    const free = (row) => (taken[row] || []).every(([a, b]) => x + h <= a || x - h >= b);
+    const close = before && x - before.x < h + before.h;
+    const first = close && before.row > 0 ? -1 : 1;
+    let row = first;
+    for (let n = 1; !free(row); n += 1) row = (Math.floor(n / 2) + 1) * (n % 2 ? -first : first);
+    (taken[row] ||= []).push([x - h, x + h]);
+    rows[k] = row; before = { x, h, row };
+  }
+  return rows;
+}
+
 /**
  * THE TIMELINE (the chair's L3): one plain ruled line from its first word to its last, a tick and its label at each point,
- * no colour; `points` = [{ at, label }] with `at` from 0 (the left end) to 1 (the right); `legend` = plain words beneath it.
+ * no colour; `points` = [{ at, label, chars }] with `at` from 0 (the left end) to 1 (the right) and `chars` the letters of its
+ * label; `legend` = plain words beneath it. NO LABEL STANDS ON ANOTHER: where two stand close they are set above and below the
+ * line by turns, as the printed dossier sets them, and a third that still meets one of them stands one row further out. The
+ * rows are worked out for a phone's line and for a desk's, and the sheet draws the one that fits (`rowsOf`).
  */
 export function Timeline({ from, to, points, legend = [] }) {
+  const phone = rowsOf(points, LINE.phone, from, to);
+  const desk = rowsOf(points, LINE.desk, from, to);
+  const room = { '--lk-up-phone': Math.max(1, ...phone.map((r) => -r)) - 1, '--lk-down-phone': Math.max(1, ...phone) - 1,
+    '--lk-up-desk': Math.max(1, ...desk.map((r) => -r)) - 1, '--lk-down-desk': Math.max(1, ...desk) - 1 };
   return (
-    <figure className="lk-timeline">
+    <figure className="lk-timeline" style={room}>
       <div className="lk-timeline__track">
         <span className="lk-timeline__end lk-timeline__end--from">{from}</span>
         {points.map((p, k) => (
-          <span key={k} className="lk-timeline__tick" style={{ '--lk-at': `${Math.round(p.at * 1000) / 10}%` }}>{p.label}</span>
+          <span key={k} className="lk-timeline__tick" style={{ '--lk-at': `${Math.round(p.at * 1000) / 10}%`, '--lk-row-phone': phone[k], '--lk-row-desk': desk[k] }}>{p.label}</span>
         ))}
         <span className="lk-timeline__end lk-timeline__end--to">{to}</span>
       </div>

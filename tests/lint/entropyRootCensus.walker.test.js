@@ -869,7 +869,10 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // 49 -> 50 on 2026-12-18 for the SAME single site as the domain figure above (TOWN HOUSE 1, houseRemove.js; joined by TOWN HOUSE 2).
     // 49 -> 50 on 2026-12-19 for the SAME single site as the domain figure above (TOWN PEOPLE 4).
     // 50 -> 51 on 2026-12-19 for the SAME two sites as the domain figure above (the join by TOWN HOUSE 5).
-    expect(count(() => true, /createPRNG\(/)).toBe(51);
+    // 51 -> 53 on 2026-12-22, src/domain UNMOVED (FORM 1; the owner's words of 00:01 UTC, "Name should automatically be filled in
+    // upon opening"): two sites and nothing else, both in src/lib/formName.js: the root the form's name is drawn on, a chance
+    // of its own, and the reading of what a seed rolls. Not one draw of the world's sequence is consumed.
+    expect(count(() => true, /createPRNG\(/)).toBe(53);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);
@@ -882,7 +885,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // src/domain, src/kernel except prng.js, src/workers and src/generators). The
     // certification row's INVERTED purity arm asserts the confinement from the other side:
     // exactly one entropy call site in this member's family, and it is in src/store.
-    expect({ hits, calls }).toEqual({ hits: 9, calls: 6 });
+    // 9/6 -> 11/8 on 2026-12-22 (FORM 1): the same file's two mints, the name's own seed and the seed the settlement of that
+    // name is born of (src/lib, where the entropy primitives are allowed).
+    expect({ hits, calls }).toEqual({ hits: 11, calls: 8 });
   });
 
   test('`hash01` CALLER modules = 16, and the figure is a caller count not a mention count', () => {

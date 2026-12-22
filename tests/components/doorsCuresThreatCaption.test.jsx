@@ -70,7 +70,7 @@ describe('the Realm opened by the one helper: today\'s caption', () => {
   test('both faces print today\'s sentence', () => {
     H.open = [DOOR.REALM];
     const { page, pdf } = captions(TOWN);
-    expect(page).toEqual([OPEN]);
+    expect(page).toEqual([OPEN.replace('Disasters & Famine', 'Disasters and famine')]); // LISTS 2, W3: the page's words; the print's follow with its own part
     expect(pdf).toEqual([OPEN]);
   });
 });

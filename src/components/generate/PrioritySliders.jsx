@@ -30,16 +30,18 @@
  */
 
 import { priorityBandLabel } from '../../domain/priorityBands.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 
 // The magnitude is carried by the number text, so colour is never the sole channel (P7); on the sheet the five
 // tracks share the one ink of the instruments (the sample's decision 7), so no accent is kept here.
-const PRIORITIES = [
+// The rows stand A to Z by their names (LISTS 2, Part 3).
+const PRIORITIES = orderByName([
   { key: 'priorityEconomy', label: 'Economy' },
   { key: 'priorityMilitary', label: 'Military' },
   { key: 'priorityMagic', label: 'Magic' },
   { key: 'priorityReligion', label: 'Religion' },
-  { key: 'priorityCriminal', label: 'Criminal' },
-];
+  { key: 'priorityCriminal', label: 'Crime' },
+], (p) => p.label);
 
 export default function PrioritySliders({ config, updateConfig, muted = false, magicExists = true }) {
   return (

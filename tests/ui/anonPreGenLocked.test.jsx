@@ -55,7 +55,7 @@ import { immer } from 'zustand/middleware/immer';
 
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { TIER_GATE, createAuthSlice } from '../../src/store/authSlice.js';
-import { accountHolderPhrase, ANON_SIZES, SIZE_LADDER } from '../../src/config/tierFacts.js';
+import { accountHolderPhrase, ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../../src/config/tierFacts.js';
 import { SAMPLE_SETTLEMENTS, forkConfigFor } from '../../src/data/sampleSettlements.js';
 import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
 import { refusalCopy } from '../../src/components/primitives/RefusalNotice.jsx';
@@ -188,24 +188,24 @@ describe('THE SURFACE — drawn and disabled, never hidden', () => {
     expect(fixed.getAttribute('data-anon-size')).toBe('town');
     expect(fixed.textContent).toMatch(/^Town\b/);
     // anchored: the fixed Town is proven on this render above, so these absences are real.
-    const sizeSelect = [...container.querySelectorAll('select')]
-      .find((el) => [...el.options].some((o) => o.value === 'hamlet'));
-    expect(sizeSelect, 'an anonymous visitor still meets a size picker').toBeUndefined();
-    expect(container.querySelector('input[aria-label="Custom Population"]'), 'the custom population field leaked').toBeNull();
+    // RE-AIMED (2026-12-22, FORM 1; the owner's "not dropdowns but selections"): the picker is a group of pressed choices.
+    const hamlet = [...container.querySelectorAll('button, option')].find((b) => /^Hamlet/.test(b.textContent));
+    expect(hamlet, 'an anonymous visitor still meets a size picker').toBeUndefined();
+    expect(container.querySelector('input[aria-label="Population"]'), 'the custom population field leaked').toBeNull();
   });
 
   test('a free account: the picker draws every rung, all of them open', async () => {
     const { container } = await renderPanel('free');
-    const sizeSelect = [...container.querySelectorAll('select')]
-      .find((el) => [...el.options].some((o) => o.value === 'hamlet'));
-    expect(sizeSelect, 'the size picker is gone for an account').toBeTruthy();
-    const byValue = Object.fromEntries([...sizeSelect.options].map((o) => [o.value, o]));
-    for (const size of SIZE_LADDER) {
-      expect(byValue[size], `the picker dropped ${size}`).toBeTruthy();
-      expect(byValue[size].disabled, `${size} is locked for an account`).toBe(false);
+    // RE-AIMED (2026-12-22, FORM 1): the picker is a group of pressed choices, each found by the words it prints.
+    const size = [...container.querySelectorAll('[role="group"]')].find((g) => g.firstElementChild.textContent === 'Size');
+    expect(size, 'the size picker is gone for an account').toBeTruthy();
+    const choice = (word) => [...size.querySelectorAll('button')].find((b) => b.textContent.startsWith(word));
+    for (const rung of SIZE_LADDER) {
+      expect(choice(SIZE_LABEL[rung]), `the picker dropped ${rung}`).toBeTruthy();
+      expect(choice(SIZE_LABEL[rung]).disabled, `${rung} is locked for an account`).toBe(false);
     }
-    expect(byValue.random.disabled).toBe(false);
-    expect(byValue.custom.disabled).toBe(false);
+    expect(choice('Random').disabled).toBe(false);
+    expect(choice('Custom').disabled).toBe(false);
     // anchored: the picker is proven present on this render above.
     expect(container.querySelector('[data-anon-size]'), 'an account was shown the fixed Town').toBeNull();
   });

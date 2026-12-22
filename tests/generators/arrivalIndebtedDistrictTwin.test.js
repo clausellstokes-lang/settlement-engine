@@ -66,7 +66,8 @@ const REST = {
   // BAR2-PLACES (PL1, 2026-11-15; re-keyed by identity): the slavic oven line's reword, same slot
   // RE-KEYED BY ITS TEXT 2026-11-20 (L2, the chair's word of 15:35): the arrival pools APPENDED moved the later beats' draws (the
   // sense and the people line); the claim (the twin keeps the slot and spends no redraw) is unchanged, its beats read at the cure
-  'rr3-village-indebted-port-0': 'Barrels of salt fish stand stacked by the water, and the gulls have opinions about every one. People gather at the well, and the news of the whole place passes through it.',
+  // RE-KEYED BY IDENTITY (PORTS 1, 2026-12-22): port-0 now holds fishing grounds and a fish market, so its district stands; port-41 has no market
+  'rr3-village-indebted-port-41': 'Barrels of salt fish stand stacked by the water, and the gulls have opinions about every one. A household feeds passing travellers at its door, and makes sure everyone sees it doing so.',
   // re-keyed by its text (BAR3-PLACES, 2026-11-15: the cloth line claims the yards, not every yard)
   // RE-KEYED BY ITS TEXT 2026-11-20 (L2): the people line's draw moved to an appended line; the cloth line stands
   'rr3x-village-indebted-mountain_pass-2': 'Bolts of cloth hang drying in long bright strips across the yards. The scrape of a grinding stone comes from a doorway, where someone is making the day\'s maize dough.',
@@ -80,7 +81,7 @@ describe('the indebted merchant district needs a market; its slot takes a twin (
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   it('D1: the collected towns print the twin, no district, and the rest of the scene unmoved', () => {
-    const failures = collectSeedFailures(['rr3-village-indebted-port-0', 'rr3x-village-indebted-river-2', 'rr3x-village-indebted-road-2', 'rr3x-village-indebted-mountain_pass-2', 'r2r-village-47'], (seed) => {
+    const failures = collectSeedFailures(['rr3-village-indebted-port-41', 'rr3x-village-indebted-river-2', 'rr3x-village-indebted-road-2', 'rr3x-village-indebted-mountain_pass-2', 'r2r-village-47'], (seed) => {
       const { town, pickedDistrict, after } = hookDrawsOf(seed);
       const scene = String(town.arrivalScene);
       expect(scene.includes(DISTRICT), seed).toBe(false);

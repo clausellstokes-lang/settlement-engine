@@ -17,6 +17,7 @@ import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/com
 import { PowerTab_ } from '../../src/components/compendium/CatalogTabs.jsx';
 import { GOVERNMENT_BOXES } from '../../src/data/governmentGrid.js';
 import { LEGITIMACY_BANDS } from '../../src/data/bandLadders.js';
+import { statusCase } from '../../src/domain/display/labelCase.js';
 
 afterEach(cleanup);
 
@@ -30,7 +31,7 @@ describe('compendium power — legitimacy, factions, governance', () => {
     // An ARRAY EQUALITY, in order, against the producer's own table — a strict upgrade on
     // the `src.includes` this replaced, which could not see a reordering or a duplicate.
     expect(ladder.levels.map((x) => x.name), 'the Compendium ladder IS the producer ladder, in order')
-      .toEqual(LEGITIMACY_BANDS.map((band) => `${band.label[0]}${band.label.slice(1).toLowerCase()}`)); // row 1382: a name of two words has one capital
+      .toEqual(LEGITIMACY_BANDS.map((band) => statusCase(band.label))); // RE-AIMED (row 706): in the case the page prints
   });
 
   test('CD.powers holds the nine powers of the grid, each with its line; CD.governments their governments, none under Organized Crime', () => {

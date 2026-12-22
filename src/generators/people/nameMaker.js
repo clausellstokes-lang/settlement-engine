@@ -20,6 +20,7 @@ import { africanName, offerAfrican } from './africanName.js';
 import { ownNamesOf } from './ownNames.js';
 import { isOwnParent, pickParent } from './ownParent.js';
 import { familyFirstName, offerFamilyFirst } from './familyFirstName.js';
+import { nameTakenInTown } from './townNames.js'; export { nameTakenInTown, townNameLedger, townNamesOf } from './townNames.js'; // a leaf of this module (the size rule, at the joining of the lanes)
 import { joinTownHalves } from '../../data/people/townNameJoin.js'; import { plainLetters } from '../../domain/display/plainLetters.js'; // a name's shape is read by its plain letters
 import {
   BISHOP_TITLES, HIGH_TITLES, LAND_AND_LOW_CRAFTS, NAME_FORM_ROWS, NOBLE_GOVERNING_POWERS, NOBLE_HOUSES, SERVANT_HOUSES, SOVEREIGN_HOUSES, VILLAGE_LAND,
@@ -730,70 +731,6 @@ function steppeName(row, input, standing, tier, rows) {
 }
 
 /**
- * THE TOWN'S RULE OF A TAKEN NAME, ITS ONE HOME (the twenty-fifth chair's ruling of 04:50 UTC on 2026-12-21): a name is taken
- * where a person of the town bears it whole; and also where one of the two names is a single word and equals the other
- * person's given name, both ways round ("Thordis" beside "Thordis Grettisdottir"). Every maker of a name here and the adding
- * of a person (`domain/townEdit/addPerson.js`) read it; where a maker's tries run out, what it did for a whole name taken stands.
- * @param {unknown} name the name drawn, as it would be stored
- * @param {ReadonlySet<string> | null | undefined} takenNames the town's whole names (`townNamesOf`: lower-case, a qualifier set aside)
- * @param {ReadonlySet<string> | null | undefined} takenGivens the town's given names (`townNamesOf`)
- * @returns {boolean}
- */
-export function nameTakenInTown(name, takenNames, takenGivens) {
-  const bare = String(name || '').trim().replace(/\s+\([^()]*\)$/, '');
-  if (!bare) return false;
-  const low = bare.toLowerCase();
-  if (takenNames?.has(low)) return true;
-  if (!/\s/.test(bare)) return !!takenGivens?.has(bare);
-  // a given name of one word is a word of the name: where no word of it is a whole name of the town, the name is not read apart
-  if (!takenNames || !low.split(/\s+/).some((w) => takenNames.has(w))) return false;
-  const given = readNameParts(bare).given;
-  return !!given && !/\s/.test(given) && !!takenNames?.has(given.toLowerCase());
-}
-
-/**
- * The town's names as the rule reads them: the whole names (lower-case, a qualifier set aside) and the given names.
- * @param {Iterable<{ name?: unknown } | null | undefined>} cards
- * @returns {{ takenNames: Set<string>, takenGivens: Set<string> }}
- */
-export function townNamesOf(cards) {
-  const takenNames = new Set(); const takenGivens = new Set();
-  for (const card of cards) {
-    const name = String(card?.name || '').trim();
-    if (!name) continue;
-    takenNames.add(name.replace(/\s+\([^()]*\)$/, '').toLowerCase());
-    const given = readNameParts(name).given;
-    if (given) takenGivens.add(given);
-  }
-  return { takenNames, takenGivens };
-}
-
-/**
- * THE TOWN'S NAMES AS THEY ARE DRAWN, one card at a time (the cast, the seam's mints, the stand-in): the whole names, the given
- * names and the seats borne, for the maker's rule; `add` takes each card's name as it is made.
- * @param {Iterable<{ name?: unknown } | null | undefined>} [cards] the cards drawn before
- * @param {Iterable<string>} [seats] the seats the town's noble powers hold
- */
-export function townNameLedger(cards = [], seats = []) {
-  const { takenNames, takenGivens } = townNamesOf(cards);
-  const heldSeats = new Set(seats);
-  const ledger = {
-    takenNames, takenGivens, heldSeats,
-    /** @param {unknown} name */
-    add(name) {
-      const text = String(name || '').trim();
-      if (!text) return;
-      takenNames.add(text.replace(/\s+\([^()]*\)$/, '').toLowerCase());
-      const parts = readNameParts(text);
-      if (parts.given) takenGivens.add(parts.given);
-      if (parts.reads === 'house' && parts.second) heldSeats.add(parts.second);
-    },
-  };
-  for (const card of cards) { const parts = readNameParts(String(card?.name || '')); if (parts.reads === 'house' && parts.second) heldSeats.add(parts.second); }
-  return ledger;
-}
-
-/**
  * THE GOVERNING POWER'S SEAT, the same at every seam of one birth: keyed by its name and the birth (the record's seed, N-43,
  * find 2), before any other card draws one.
  * @param {string} culture @param {string | null | undefined} governing
@@ -881,6 +818,40 @@ function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
 }
 
 /**
+ * THE BLOCK A TOWN'S PEOPLE WILL BE NAMED BY, read from the seed it is born of, by the rules its people's names read it by
+ * (`rowOfTown`, `mesoamericanBlockOf`); null for a culture of no blocks.
+ * @param {string} culture @param {unknown} birth @param {Readonly<Record<string, NameFormRow>>} [rows] @returns {string | null}
+ */
+export function townBlockOf(culture, birth, rows = NAME_FORM_ROWS) {
+  const row = rows[culture];
+  if (row?.blocks) { const own = rowOfTown(row, birth); return Object.entries(row.blocks).find(([, b]) => b.pools === own?.pools)?.[0] ?? null; }
+  return row?.pools.maya ? (mesoamericanBlockOf(birth, rows) === 'maya' ? 'maya' : 'nahua') : null;
+}
+
+/** That block's halves of the lists, as `townHalvesOf` reads them; null where the row tags no halves. */
+function halvesOfBlock(/** @type {ReadonlyArray<string>} */ prefixes, /** @type {ReadonlyArray<string>} */ suffixes, /** @type {string} */ culture, /** @type {string | null} */ block, /** @type {Readonly<Record<string, NameFormRow>>} */ rows) {
+  const row = rows[culture];
+  const tags = (row?.blocks ? Object.values(row.blocks)[0]?.pools : row?.pools)?.townHalves;
+  if (!tags || block === null) return null;
+  const ofBlock = (/** @type {string} */ h) => !tags[h] || tags[h] === block;
+  const own = { prefixes: prefixes.filter(ofBlock), suffixes: suffixes.filter(ofBlock) };
+  return own.prefixes.length && own.suffixes.length ? own : null;
+}
+
+/**
+ * A PERSON'S NAME BESIDE A TOWN'S NAME ALREADY HELD (FORM 1 (e8), the owner's words of 00:01 UTC on 2026-12-22). A town that
+ * draws its own name yields to an origin its people bear (`townNameYielding`); a name typed or drawn on the form cannot, so
+ * the person's origin gives way: the name is made again past the town's, by the maker's own rule for a town whose name is
+ * known, and only for a person who would be from the very town. No draw.
+ * @param {NameInput & { heldTown?: unknown }} input @returns {{ name: string, form: string }}
+ */
+export function makeNameBesideTown(input) {
+  const made = makeName(input);
+  const town = typeof input.heldTown === 'string' ? input.heldTown.trim() : '';
+  return town && originPlacesOf(input.culture, [made]).has(town.toLowerCase()) ? makeName({ ...input, townName: town }) : made;
+}
+
+/**
  * THE TOWN'S NAME YIELDS (N-27 point 5 (b), N-33 point 4): the name today's two draws picked, unless a person of the cast is
  * said to come from a place of that name; then the next pair in the culture's own order (the suffix's, then the prefix's) that
  * no person is said to come from. No draw more: the caller has spent today's two, and the people keep their names.
@@ -888,12 +859,13 @@ function townHalvesOf(prefixes, suffixes, culture, cast, rows) {
  * @param {number} i @param {number} j the indices today's two draws picked
  * @param {string} culture @param {Iterable<{ name?: unknown } | null | undefined> | null | undefined} cast
  * @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @param {unknown} [birth] the seed the town will be born of, where its name is drawn before its people (the Forge form, FORM 1): with no cast to read, the block is that seed's own
  * @returns {string}
  */
-export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows = NAME_FORM_ROWS) {
+export function townNameYielding(prefixes, suffixes, i, j, culture, cast, rows = NAME_FORM_ROWS, birth = null) {
   // A TOWN'S NAME FROM ITS OWN BLOCK (NAMES 5): where the cast is named by one block of the row, the halves of that block alone,
   // today's two draws read within them; no draw more
-  const own = townHalvesOf(prefixes, suffixes, culture, cast, rows);
+  const own = cast || birth === null ? townHalvesOf(prefixes, suffixes, culture, cast, rows) : halvesOfBlock(prefixes, suffixes, culture, townBlockOf(culture, birth, rows), rows);
   if (own) { i %= own.prefixes.length; j %= own.suffixes.length; prefixes = own.prefixes; suffixes = own.suffixes; }
   const drawn = joinTownHalves(prefixes[i], suffixes[j]);
   const borne = originPlacesOf(culture, cast, rows);

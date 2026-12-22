@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
+import { MentionText } from '../ProseParagraph.jsx';
+import { servicesShownOf } from '../../domain/display/townOffers.js';
 import { mentionScopeFor } from '../../domain/dossier/linkMentions.js';
 
 /**
@@ -24,14 +26,17 @@ import { mentionScopeFor } from '../../domain/dossier/linkMentions.js';
  *        tabs it builds the mention scope (X-20 (d)): a link renders only for an object the
  *        viewer may open (its tab is present and, in a player or public view, it survives the
  *        public projection); otherwise EntityLink and the mention linker print plain text.
- * @returns {{ index: object, navigateToEntity: (id: string) => void, scope: object, focusHeld: { target: object|null }|null }}
+ * @returns {{ index: object, navigateToEntity: (id: string) => void, scope: object, focusHeld: { target: object|null }|null, Mention: typeof MentionText }}
  *        `focusHeld`, on a reader's page alone: the focus target the app's own store held when the page opened, which the
  *        page does not open (useEntityFocus.js :: usePageFocusTarget); null on the maker's own page.
  */
 export function useDossierEntityNav(settlement, setActiveTab, tabs = [], viewer = {}) {
   const focusEntity = useStore(s => s.focusEntity);
   const [focusHeld] = useState(() => (viewer.playerView || viewer.publicDossier ? { target: useStore.getState().focusedEntity ?? null } : null)); // N-17 point 4
-  const index = useMemo(() => buildDossierEntityIndex(settlement || {}), [settlement]);
+  // THE INDEX IS BUILT FROM WHAT THE PAGE SHOWS (LINKS 1; row 519): the services the page prints, the derived rows among them.
+  const readersPage = !!(viewer.playerView || viewer.publicDossier);
+  const shown = useMemo(() => (settlement ? { ...settlement, availableServices: servicesShownOf(settlement, { audience: readersPage ? 'player' : 'owner' }) } : {}), [settlement, readersPage]);
+  const index = useMemo(() => buildDossierEntityIndex(shown), [shown]);
 
   // Both `setActiveTab` and `tabs` arrive fresh-every-render from
   // OutputContainer (an unmemoized closure + an array rebuilt each render). If
@@ -84,9 +89,9 @@ export function useDossierEntityNav(settlement, setActiveTab, tabs = [], viewer 
   const playerView = !!viewer.playerView;
   const publicDossier = !!viewer.publicDossier;
   const scope = useMemo(
-    () => mentionScopeFor(settlement || {}, { playerView, publicDossier, tabs: tabIdSignature ? tabIdSignature.split('|') : [] }),
-    [settlement, tabIdSignature, playerView, publicDossier],
+    () => mentionScopeFor(shown, { playerView, publicDossier, tabs: tabIdSignature ? tabIdSignature.split('|') : [] }),
+    [shown, tabIdSignature, playerView, publicDossier],
   );
 
-  return useMemo(() => ({ index, navigateToEntity, scope, focusHeld }), [index, navigateToEntity, scope, focusHeld]);
+  return useMemo(() => ({ index, navigateToEntity, scope, focusHeld, Mention: MentionText }), [index, navigateToEntity, scope, focusHeld]);
 }

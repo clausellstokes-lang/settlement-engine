@@ -35,6 +35,7 @@
  * tier + the upsell seam (setActivePricingMoment, then the pricing page).
  */
 
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicWarFaith.css';
@@ -134,7 +135,7 @@ function ActiveFaith({ model }) {
       {/* Cults */}
       {cults.length > 0 && (
         <PanelLine label="Cults">
-          {cults.map((c, i) => (
+          {orderByName(cults, (c) => c.name).map((c, i) => (
             <span key={`${c.name}-${i}`}>
               {i > 0 ? ', ' : ''}
               <span className="lk-faith-strong">{c.name}</span>
@@ -154,7 +155,7 @@ function ActiveFaith({ model }) {
             <span>{TREND_WORD[piety.trend]}</span>
           </PanelLine>
           {piety.bars.length > 0 && (
-            <SituationRegister rows={piety.bars.map((b) => ({ label: b.label, word: `${meterPct(b.value)}%`, level: meterPct(b.value) }))} />
+            <SituationRegister rows={orderByName(piety.bars, (b) => b.label).map((b) => ({ label: b.label, word: `${meterPct(b.value)}%`, level: meterPct(b.value) }))} />
           )}
           {piety.amplifier && (
             <p className="lk-faith-cause">

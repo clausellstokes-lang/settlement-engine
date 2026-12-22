@@ -26,10 +26,10 @@ describe('compendium safety + defense — bound to their producers', () => {
   test('the Safety ladder rung names are the real safetyProfile labels', () => {
     const ladder = CD.bandLadders.find((l) => l.id === 'safety');
     expect(ladder, 'safety ladder present').toBeTruthy();
-    expect(ladder.levels.map((x) => x.name)).toEqual(['Very Safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous']);
+    expect(ladder.levels.map((x) => x.name)).toEqual(['Very safe', 'Safe', 'Moderate', 'Unsafe', 'Dangerous']);
     const src = read('src/generators/safetyProfile.js');
     for (const { name } of ladder.levels) {
-      expect(src.includes(`'${name}'`), `safetyProfile no longer stamps "${name}"`).toBe(true);
+      expect(src.toLowerCase().includes(`'${name.toLowerCase()}'`), `safetyProfile no longer stamps "${name}"`).toBe(true);
     }
   });
 

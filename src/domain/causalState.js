@@ -1598,13 +1598,13 @@ export function variablePolarity(variable) {
  */
 export const VARIABLE_LABEL = Object.freeze({
   food_security:           'Food security',
-  labor_capacity:          'Labor capacity',
+  labor_capacity:          'Labour capacity',
   public_legitimacy:       'Public legitimacy',
   ruling_authority:        'Ruling authority',
   faction_power:           'Strength of the powers',
   trade_connectivity:      'Trade connectivity',
   healing_capacity:        'Healing capacity',
-  defense_readiness:       'Defense readiness',
+  defense_readiness:       'Defence readiness',
   criminal_opportunity:    'Criminal opportunity',
   religious_authority:     'Religious authority',
   housing_pressure:        'Housing pressure',

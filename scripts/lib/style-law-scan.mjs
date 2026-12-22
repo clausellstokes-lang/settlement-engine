@@ -95,7 +95,7 @@ export const EXCLUDED_PATHS = Object.freeze([
   'src/domain/institutions/institutionTable.js',
   'src/domain/prose/holderTable.js',
   'src/domain/prose/proseFingerprint.js',
-  'src/domain/display/institutionProfile.js',
+  'src/domain/display/houseWork.js',
   'src/generators/structuralValidator.js',
   'src/generators/generationContext.js',
   'src/domain/display/stateProse/dossierMounts.js',

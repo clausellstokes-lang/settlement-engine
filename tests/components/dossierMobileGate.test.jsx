@@ -133,7 +133,7 @@ describe('DefenseTab — mobile threat-row reflow', () => {
     // The label holds no fixed slot.
     const label = threatLabel(row);
     expect(label, 'the threat label must be present').toBeTruthy();
-    expect(label.textContent).toMatch(/&/); // anchored: a threat row's own label ("Beasts & Monsters"), not an empty node
+    expect(label.textContent).toMatch(/ and /); // anchored: a threat row's own label ("Beasts and monsters"), not an empty node
     expect(label.style.width).toBe('');
   });
 });

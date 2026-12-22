@@ -20,6 +20,7 @@
  * header is clicked. An arm that asserted against the closed tab would report a dark mount
  * for a wiring that works.
  */
+import { threatLabelPrinted } from '../../src/domain/display/threatAssessment.js'; // LISTS 2, W3: the page prints the label's own words
 import React from 'react';
 import { describe, test, expect, beforeAll, afterEach } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
@@ -248,7 +249,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
       judged += 1;
       // The card is the element that carries this row's LABEL; the sentence must be inside it.
       const labelSpan = [...container.querySelectorAll('span')]
-        .find((el) => el.textContent === label);
+        .find((el) => el.textContent === threatLabelPrinted(label));
       expect(labelSpan, `no bar rendered for ${label}`).toBeTruthy();
       const card = labelSpan.closest('div[style*="border-left"], div[style*="borderLeft"]')
         || labelSpan.parentElement.parentElement;
@@ -269,7 +270,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
     expect(next, 'nothing follows the Threat Assessment caption').toBeTruthy();
     for (const { label } of buildThreatAssessment(port)) {
       expect(next.textContent, `the caption's next sibling is not the bar list (${label} missing)`)
-        .toContain(label);
+        .toContain(threatLabelPrinted(label));
     }
     // AND BY TEXT ORDER, which is what a reader experiences: every drawn sentence appears
     // AFTER the label of the bar it belongs to, never before the first bar.
@@ -280,7 +281,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
       if (!sentence) continue;
       judged += 1;
       expect(text.indexOf(sentence), `${label}: its sentence does not follow its own bar`)
-        .toBeGreaterThan(text.indexOf(label));
+        .toBeGreaterThan(text.indexOf(threatLabelPrinted(label)));
     }
     expect(judged, 'no threat row drew a sentence, so the ordering arm judged nothing').toBeGreaterThan(0);
   });
@@ -302,7 +303,7 @@ describe('DS-DEF-2 at defense.threatAssessment — each sentence under ITS OWN b
     expect(judged, 'no threat row drew a sentence, so the gate arm judged nothing').toBeGreaterThan(0);
     // The DATUM survives: every bar, its band word and its label still render for the
     // anonymous viewer — this is a gate on the prose, not a blank.
-    for (const { label } of buildThreatAssessment(port)) expect(pubText).toContain(label);
+    for (const { label } of buildThreatAssessment(port)) expect(pubText).toContain(threatLabelPrinted(label));
   });
 });
 
@@ -324,7 +325,7 @@ describe('UX consolidation — Defense (T2-20..T2-23)', () => {
 
   test('T2-20: the Internal Security bar is the one order score; the order headline and badge are gone', () => {
     const text = dmText(port);
-    expect(text).toMatch(/Internal Security(Strong|Adequate|Weak|Critical)/);
+    expect(text).toMatch(/Internal security(Strong|Adequate|Weak|Critical)/);
     expect(text).not.toMatch(/(Strong|Adequate|Weak) Public Order|Order Failing/); // anchored: the Internal Security band is asserted on this render
     expect(text).toContain(port.economicState.safetyProfile.safetyDesc);
   });

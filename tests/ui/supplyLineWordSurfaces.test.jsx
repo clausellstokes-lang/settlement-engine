@@ -154,7 +154,7 @@ describe('(1) NO SURFACE PRINTS THE OLD WORD FOR A LINE\'S STATE, on any town of
   });
   test('the Compendium\'s reading of a chain\'s state: one entry a word, A to Z, in the Compendium\'s own voice', () => {
     const ladder = COMPENDIUM_DATA.bandLadders.find((l) => l.id === 'chain-status');
-    expect(ladder.levels.map((l) => l.name)).toEqual(['Running', 'Feeder disrupted', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent', 'Supply disrupted', 'Broken', 'Entrepot', 'Magically Sustained']);
+    expect(ladder.levels.map((l) => l.name)).toEqual(['Running', 'Feeder disrupted', 'Feeder missing', 'On a substitute', 'Strained', 'Trade dependent', 'Supply disrupted', 'Broken', 'Entrepot', 'Magically sustained']);
     expect(Object.fromEntries(ladder.levels.filter((l) => WORDS.includes(l.name)).map((l) => [l.name, l.reading]))).toEqual({
       'Trade dependent': 'The chain runs on a good that is brought in. A closed road, a siege or a blockade would disrupt its supply.',
       'On a substitute': 'The chain runs on a stand-in for the source it wants. It holds while the stand-in does.',

@@ -54,7 +54,8 @@ const ownBoxes = (container) => [...container.querySelectorAll('[style]')].filte
   return /(^|;)\s*(background|border|outline)[a-z-]*\s*:/i.test(s);
 });
 
-const HEADS = ['relationships-neighbours', 'relationships-contacts', 'relationships-engagements', 'relationships-ties', 'relationships-conflicts'];
+// RE-AIMED (row 661): what is alive today stands before the long lists
+const HEADS = ['relationships-conflicts', 'relationships-neighbours', 'relationships-contacts', 'relationships-engagements', 'relationships-ties'];
 
 describe("the Relationships tab in the kit's devices, on every face", () => {
   it('NOT VACUOUS: every face prints every block of the page', () => {

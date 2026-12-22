@@ -138,13 +138,13 @@ export function flowFiltersOf({ chains: chainsAsRead, institutionalServices = []
       : flowFilter === 'productive' ? chains.filter(c => c.activatedByResource || c.status === 'running')
         : flowFilter === 'magic' ? chains.filter(c => c.status === 'magically_sustained' || c.magicNote)
           : chains.filter(c => c.entrepot);
-  const filters = [
-    { key: 'all', label: `All (${chains.length + institutionalServices.length})` },
+  // All first, then the words A to Z
+  const filters = [{ key: 'all', label: `All (${chains.length + institutionalServices.length})` }, ...orderByName([
     impairedCount + vulnerableCount > 0 && { key: 'impaired', label: `Issues (${impairedCount + vulnerableCount})` },
     runningCount > 0 && { key: 'productive', label: `Productive (${runningCount})` },
     entrepotCount > 0 && { key: 'entrepot', label: `Entrepôt (${entrepotCount})` },
     institutionalServices.length > 0 && { key: 'services', label: `Services (${institutionalServices.length})` },
-  ].filter(Boolean);
+  ].filter(Boolean), (f) => f.label)];
   return { safeIncome, chains, crisisMarks, impairedCount, impairedHouses, flowCount, filtered, filters };
 }
 

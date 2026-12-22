@@ -208,7 +208,7 @@ describe('the houses sample pages print what their twin prints from the same fro
       await act(async () => { view = render(<VoicesAudience value={{ audience: voices, settlement: rec, customTraditions: [] }}><HousesAsTheApp settlement={rec} viewer={{ playerView: props.playerView, publicDossier: props.publicDossier }}>{twin}</HousesAsTheApp></VoicesAudience>); });
       if (joinedOf(page) !== joinedOf(view.container)) misses.push(s.id);
       expect(page.textContent.length, `${s.id}: the page prints its twin`).toBeGreaterThan(tab === 'services' && m[3] === 'thorp' ? 300 : 500);
-      expect(page.querySelectorAll('button[data-entity-type], button[data-institution-link]').length, `${s.id}: NON-VACUITY, the page draws the app's links`).toBeGreaterThan(0);
+      expect(page.querySelectorAll('[role="link"][data-entity-type]').length, `${s.id}: NON-VACUITY, the page draws the app's links`).toBeGreaterThan(0);
       cleanup();
     }
     expect(misses).toEqual([]);

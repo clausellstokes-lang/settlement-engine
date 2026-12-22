@@ -18,7 +18,7 @@ describe('activeConditionWords', () => {
       { archetype: 'siege' }, { archetype: 'outbreak' }, { archetype: 'siege', label: 'Siege' },
     ] });
     expect(words).toEqual(['siege', 'outbreak']);
-    expect(conditionsSentence(words)).toBe('This reading includes the current conditions: siege, outbreak.');
+    expect(conditionsSentence(words)).toBe('This reading includes the current conditions: outbreak, siege.');
     expect(conditionsSentence(['siege'])).toBe('This reading includes the current condition: siege.');
   });
 });

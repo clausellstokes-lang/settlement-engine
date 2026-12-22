@@ -33,6 +33,7 @@ import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { foodWordShown } from '../../src/domain/display/foodWordShown.js';
+import { statusCase } from '../../src/domain/display/labelCase.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -114,7 +115,7 @@ describe('the food figures are one fact on the tab and the PDF; the journal prin
   test('every seed: the journal\'s Economics Food row is the food word, or no row (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       try {
-        const town = TOWNS[seed]; const word = foodWordShown(town)?.label ?? null;
+        const town = TOWNS[seed]; const word = statusCase(foodWordShown(town)?.label) ?? null; // RE-AIMED (row 706): in the case the page prints
         const row = journalFoodRow(town);
         expect(row, seed).toBe(word ? `- **Food:** ${word}` : null);
       } finally { cleanup(); }

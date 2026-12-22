@@ -88,7 +88,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     fireEvent.click(screen.getByText('Services'));
     expect(stepViews().some(([, p]) => p.step_id === 'services')).toBe(true);
 
-    fireEvent.click(screen.getByText('Exports and imports'));
+    fireEvent.click(screen.getByText('Exports'));
     expect(stepViews().some(([, p]) => p.step_id === 'trade')).toBe(true);
   });
 
@@ -132,7 +132,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(screen.getByText(/Institutions, services and trade/)).toBeTruthy();
     expect(screen.getByText('Institutions')).toBeTruthy();
     expect(screen.getByText('Services')).toBeTruthy();
-    expect(screen.getByText('Exports and imports')).toBeTruthy();
+    expect(screen.getByText('Exports')).toBeTruthy();
     expect(screen.getByTestId('place-in-region-card')).toBeTruthy();
   });
 
@@ -147,7 +147,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
     expect(screen.queryByText('Deep constraints')).toBeNull();
     expect(screen.queryByText('Institutions')).toBeNull();
     expect(screen.queryByText('Services')).toBeNull();
-    expect(screen.queryByText('Exports and imports')).toBeNull();
+    expect(screen.queryByText('Exports')).toBeNull();
     expect(screen.queryByTestId('place-in-region-card')).toBeNull();
   });
 
@@ -195,11 +195,11 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
       render(<LayeredConfigurationPanel mode="advanced" />);
       // The "best on desktop" gate stands in for the constraint console.
       expect(screen.getByTestId('deep-constraints-mobile-gate')).toBeTruthy();
-      expect(screen.getByText('Open on a wider screen to force or exclude.')).toBeTruthy();
+      expect(screen.getByText('Open on a wider screen to force or exclude institutions, services and exports.')).toBeTruthy();
       // The raw constraint editors and their disclosure headers are gone.
       expect(screen.queryByText('Institutions')).toBeNull();
       expect(screen.queryByText('Services')).toBeNull();
-      expect(screen.queryByText('Exports and imports')).toBeNull();
+      expect(screen.queryByText('Exports')).toBeNull();
       expect(screen.queryByTestId('place-in-region-card')).toBeNull();
     });
 

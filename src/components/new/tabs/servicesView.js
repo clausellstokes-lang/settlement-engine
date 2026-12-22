@@ -26,7 +26,6 @@ import { compareNames, orderByName } from '../../../design/organic/lookOrder.js'
 import { serviceImpactReason } from '../serviceComponents';
 import { truncateAtWord } from '../../../lib/text.js';
 import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
-import { institutionDisplayName } from '../../../domain/display/institutionDisplayName.js';
 import { institutionDisplayNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { SERVICE_PROVENANCE_SENTINELS } from '../../../domain/institutionRename.js';
 import { servicesShownOf } from '../../../domain/display/townOffers.js';
@@ -41,10 +40,10 @@ export const servicesOf = (settlement, stored, audience) => servicesShownOf(sett
 // ── 2 · the owner's order, and the row's house (ServicesTab :: institutionOf, verbatim) ──
 /** A category's printed label (the bill's fold head). @param {string} cat */
 export const categoryLabelOf = (cat) => tokenCase((Ts[cat] || { label: cat }).label);
-/** A row's printed name (ServiceItem :: displayName). @param {any} svc */
-const printedNameOf = (svc) => institutionDisplayName(typeof svc === 'string' ? svc : svc?.name || '');
-/** Two rows A to Z by the printed name (the helper's comparison; equal names keep the order handed). @param {any} a @param {any} b */
-export const rowOrder = (a, b) => compareNames(printedNameOf(a), printedNameOf(b));
+/** A row's printed name (rowOf's own `displayName`, over the page's record). @param {any} svc @param {any} record */
+const printedNameOf = (svc, record) => institutionDisplayNameShownIn(typeof svc === 'string' ? svc : svc?.name || '', record);
+/** Two rows A to Z by the printed name (the helper's comparison; equal names keep the order handed). @param {any} record */
+export const rowOrderIn = (record) => (/** @type {any} */ a, /** @type {any} */ b) => compareNames(printedNameOf(a, record), printedNameOf(b, record));
 /** @param {any} svc */
 export const institutionOf = (svc) => (typeof svc === 'object' ? svc?.institution || '' : '');
 
@@ -54,11 +53,12 @@ export function billOf(settlement, services) {
   const tier = settlement?.tier || 'town';
   const sets = setsWithMarkedHousesWorse(settlement, computeChainSets(settlement));
   const { impaired, degraded, vulnerable } = sets;
+  const cmp = rowOrderIn(settlement);
   /** @type {Array<{ cat: string, svc: any, text: string }>} */
   const allServices = [];
   // the search's hits keep the list's order: every row, by category label, then A to Z
   orderByName(Object.keys(services || {}), categoryLabelOf).forEach((cat) => {
-    [...(services[cat] || [])].sort(rowOrder).forEach((svc) => {
+    [...(services[cat] || [])].sort(cmp).forEach((svc) => {
       const name = typeof svc === 'string' ? svc : svc.name || '';
       const desc = typeof svc === 'object' ? (svc.desc || '') : '';
       const inst = typeof svc === 'object' ? (svc.institution || '') : '';
@@ -90,7 +90,6 @@ export function billOf(settlement, services) {
   });
   const catOrder = orderByName(Object.keys(services || {}).filter((k) => services[k]?.length), categoryLabelOf);
   const impairedInstitution = impairedInstitutionOf(services, impaired);
-  const cmp = rowOrder;
   const impairedRow = (() => {
     if (!impairedInstitution) return null;
     for (const cat of catOrder) {

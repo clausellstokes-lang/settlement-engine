@@ -5,24 +5,27 @@
  * which are not changed: the tab reads what it read, through the same helpers, field by field, and draws it with the
  * kit. Pure: no store, no hook, no write.
  */
+import { compareNames, orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js';
 import { seatKeeperOf, keeperFormOf } from '../../../domain/people/seatKeeper.js';
 import { titleShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { plainConflictNature } from '../../../generators/crossSettlementConflicts.js'; // SW-9b-A: the word speaks the description's plain words
 
-/** The type filter's words, in the tab's order. */
+/** The type filter's words: All, then the kinds A to Z. */
 export const REL_TYPES = Object.freeze([
   { key: 'all', label: 'All' },
-  { key: 'ally', label: 'Allies' },
-  { key: 'rival', label: 'Rivals' },
-  { key: 'enemy', label: 'Enemies' },
-  { key: 'debtor_creditor', label: 'Leverage' },
-  { key: 'patron_client', label: 'Patronage' },
+  ...orderByName([
+    { key: 'ally', label: 'Allies' },
+    { key: 'rival', label: 'Rivals' },
+    { key: 'enemy', label: 'Enemies' },
+    { key: 'debtor_creditor', label: 'Debts' },
+    { key: 'patron_client', label: 'Patronage' },
+  ], (t) => t.label),
 ]);
 
 /**
  * The page's lists, as the tab read them: the ties, the contacts (the inter-settlement rows with no type), the conflicts,
- * the emergent ties, the settlements of the "From" filter and each person's settlement.
+ * the settlements of the "From" filter and each person's settlement.
  * @param {any} r the page's record @param {ReadonlyArray<any>} neighbours the desk's neighbour list
  */
 export function relationshipsPageOf(r, neighbours) {
@@ -30,7 +33,6 @@ export function relationshipsPageOf(r, neighbours) {
   const interSettlementRels = r.interSettlementRelationships || [];
   const npcContacts = interSettlementRels.filter((x) => !x.type);
   const conflicts = Array.isArray(r.conflicts) ? r.conflicts : [];
-  const flagDriven = rels.filter((rel) => rel.flagDriven);
 
   // Settlement names for "From" filter
   const settlementName = r.name || '';
@@ -49,12 +51,7 @@ export function relationshipsPageOf(r, neighbours) {
   });
 
   const hasAny = neighbours.length > 0 || rels.length > 0 || conflicts.length > 0;
-  // R2-CODE-B item 4 (the cold list REVIEW-W2A-3 #29 #60): the empty line denied "conflicts" beside a
-  // record that holds them in their own homes, printed on the Overview's Tensions & Conflicts:
-  // `history.currentTensions` and `powerStructure.recentConflict`. Where either holds one, the line
-  // says only what this tab lacks: neighbours and ties between people.
-  const conflictsElsewhere = (Array.isArray(r.history?.currentTensions) && r.history.currentTensions.length > 0) || !!r.powerStructure?.recentConflict;
-  return { rels, npcContacts, conflicts, flagDriven, allSettlements, npcSettlement, hasAny, conflictsElsewhere };
+  return { rels, npcContacts, conflicts, allSettlements, npcSettlement, hasAny };
 }
 
 /** The ties the two filters let through, as the tab filtered them. */
@@ -74,11 +71,6 @@ export function typeFilterCountOf(rels, key) {
   const n = key === 'all' ? rels.length : rels.filter((rel) => rel.type === key).length;
   if (key !== 'all' && n === 0) return null;
   return n;
-}
-
-/** The emergent ties' count line: the count, once (chair ruling R5). */
-export function emergentWordsOf(flagDriven) {
-  return `${flagDriven.length} emergent tie${flagDriven.length > 1 ? 's' : ''}`;
 }
 
 /** A contact's word (its kind, as its tag printed it). */
@@ -105,8 +97,13 @@ export function connectionLinesOf(conn, link, settlement) {
   };
 }
 
+/** An office stands on the line with its article, as every other role does ("the Elder" beside "the priestess"): a title
+ *  printed on a capital with no article of its own. @param {unknown} role */
+const officeWithArticle = (role) => (typeof role === 'string' && /^[A-Z]/.test(role) && !/^(The|A|An|One) /.test(role) ? `the ${role}` : role);
+
 /**
- * NPCRelCard2's role line (npcComponents.jsx), unchanged. R2-CODE-B round 3 (the increment's #pf-717 #pf-718, the chair's
+ * NPCRelCard2's role line (npcComponents.jsx) without the tie's strength word between the two roles, which cannot be read
+ * on its own. R2-CODE-B round 3 (the increment's #pf-717 #pf-718, the chair's
  * ruling): the keeper of an EMPTY seat is styled as the Power tab styles it ("Acting First Magnate"), from the powers
  * lane's one home (people/seatKeeper.js), never by the bare title of the office no one holds. The stored role is read
  * unchanged for everyone else. N-16: the card's town is the page's own record on the owner's page and none on a reader's
@@ -120,7 +117,7 @@ export function tieRoleLineOf(rel, settlement, reader) {
   const seatKeeperForm = seatKeeper ? keeperFormOf(keeperSettlement) : '';
   const people = peopleShownOf(settlement || keeperSettlement);
   const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : titleShownIn(copiedRoleAsHeld(people, { id, name }, stored), settlement || keeperSettlement, (people || []).find((/** @type {{ id?: unknown, gender?: unknown }} */ p) => p?.id === id)?.gender));
-  return [roleShown(rel.from, rel.npc1Role, rel.npc1Name), rel.strength, roleShown(rel.to, rel.npc2Role, rel.npc2Name)].filter((part) => (typeof part === 'string' ? part.trim() !== '' : part != null)).join(' · ');
+  return [roleShown(rel.from, rel.npc1Role, rel.npc1Name), roleShown(rel.to, rel.npc2Role, rel.npc2Name)].map(officeWithArticle).filter((part) => (typeof part === 'string' ? part.trim() !== '' : part != null)).join(' · ');
 }
 
 /** CL-5: a tie served without its sentences opens to nothing, so it offers nothing to open. */
@@ -132,3 +129,31 @@ export function conflictWordOf(c) {
   return (intStyle[c.intensity] || intStyle.moderate).label;
 }
 import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade
+
+/**
+ * THE ORDER THE TAB'S LISTS ARE DRAWN IN (LISTS 2, Part 7; the owner's word of 02:25 UTC on 2026-12-22): by the kind each
+ * row prints, A to Z, then by the name that stands first on the row, then by the second. The record's lists are not touched.
+ * @template T
+ * @param {readonly T[]} list
+ * @param {{ kindOf: (thing: T) => string, nameOf: (thing: T) => string, thenOf?: (thing: T) => string }} how
+ * @returns {T[]}
+ */
+export function byKindThenName(list, { kindOf, nameOf, thenOf }) {
+  return orderByGroup(thenOf ? orderByName(list, thenOf) : list, { nameOf, groupOf: kindOf }).flatMap((g) => g.members);
+}
+
+/** The step of a conflict by the word printed: High, Moderate (also what a conflict of no known word prints), Low. */
+const CONFLICT_STEP = Object.freeze({ high: 0, low: 2 });
+/** @param {any} c @returns {number} */
+export const conflictStepOf = (c) => CONFLICT_STEP[c.intensity] ?? 1;
+
+/**
+ * Conflicts worst first by the step of the word a page prints, then A to Z by the first party.
+ * @template T
+ * @param {readonly T[]} conflicts @param {(c: T) => number} [stepOf]
+ * @returns {T[]}
+ */
+export function conflictsWorstFirst(conflicts, stepOf = conflictStepOf) {
+  const first = (/** @type {any} */ c) => c.parties?.[0];
+  return [...conflicts].sort((a, b) => stepOf(a) - stepOf(b) || compareNames(first(a), first(b)));
+}

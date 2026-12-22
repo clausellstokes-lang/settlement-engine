@@ -15,6 +15,8 @@
  *      Crisis tab, and the Defense tab's military box leaves it there on the owner's view; a player view (no Crisis tab)
  *      keeps it in the box.
  */
+import { orderByGroup } from '../../src/design/organic/lookOrder.js';
+import { CRISIS_ROLE_LABEL } from '../../src/domain/crisis/crisisCast.js';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
@@ -94,8 +96,10 @@ describe('the Crisis page', () => {
       const q = within(section);
       expect(q.getByTestId('crisis-event').textContent.startsWith(entry.label)).toBe(true);
       const rows = q.queryAllByTestId('crisis-cast-row');
-      expect(rows.map((r) => r.getAttribute('data-role'))).toEqual(entry.cast.roles.map((r) => r.role));
-      entry.cast.roles.forEach((r, j) => { expect(rows[j].textContent).toContain(r.name); expect(rows[j].textContent).toContain(r.reason); });
+      // by the role printed, then by name (LISTS 2, Part 13)
+      const cast = orderByGroup(entry.cast.roles, { groupOf: (r) => CRISIS_ROLE_LABEL[r.role], nameOf: (r) => r.name }).flatMap((g) => g.members);
+      expect(rows.map((r) => r.getAttribute('data-role'))).toEqual(cast.map((r) => r.role));
+      cast.forEach((r, j) => { expect(rows[j].textContent).toContain(r.name); expect(rows[j].textContent).toContain(r.reason); });
       // re-keyed by identity (TAIL-CRISIS-6, K25 (c)): a row per stake the record holds, but none for a power the crisis has
       // not touched (the record's split "it could side with either camp" with no quarrel and no seat: silence is true)
       const stakeRows = q.queryAllByTestId('crisis-stake').length;
