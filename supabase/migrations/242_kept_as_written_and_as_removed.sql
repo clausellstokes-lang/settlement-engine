@@ -8,7 +8,7 @@
 --
 --   sync_profile_email(): 064's body. A closed account's name and address stay removed; a change of address is still followed.
 --   _gallery_text_limits(): 222's body. An empty Summary is kept as empty text.
---   _dossier_edits_check(): 225's body. An edit keeps its link.
+--   _dossier_edits_check(): 225's body. An edit keeps its link; an entry the row already holds is not judged again.
 --
 -- @rollback: restate sync_profile_email from 064, _gallery_text_limits from 222 and _dossier_edits_check from 225. The
 --   profiles cleared below stay cleared.
@@ -65,7 +65,7 @@ end;
 $$;
 revoke all on function public._gallery_text_limits() from public, anon, authenticated;
 
--- -- 3. an edit keeps its link ----------------------------------------------------------------------------
+-- -- 3. an edit keeps its link; an entry the row already holds is not judged again ------------------------
 create or replace function public._dossier_edits_check()
 returns trigger
 language plpgsql
@@ -106,7 +106,9 @@ begin
     if (e ->> 'part') like 'card:institution:%' then
       raise exception 'An edit names a part that cannot be edited' using errcode = '22023';
     end if;
-    if public._edit_part_at(new.data, e ->> 'part') is not null and public._edit_field_path(new.data, e ->> 'part', e -> 'field') is null then
+    -- 242: an entry the row already holds, word for word, was judged when it was written
+    if not (tg_op = 'UPDATE' and exists (select 1 from jsonb_array_elements(old.dossier_edits) o where o = e))
+       and public._edit_part_at(new.data, e ->> 'part') is not null and public._edit_field_path(new.data, e ->> 'part', e -> 'field') is null then
       raise exception 'An edit names a field that holds no words' using errcode = '22023';
     end if;
     if (select count(*) from jsonb_array_elements(new.dossier_edits) x

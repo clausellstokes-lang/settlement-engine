@@ -7,6 +7,7 @@
  *      service writes afterwards.
  *   2. An empty Summary is kept as empty text, and the town can be shared with it; the two limits stand.
  *   3. An edit keeps its link, as the page's own cleaner writes it; markup the Description does not allow is refused.
+ *   4. An entry the row already holds is not judged again; new words on a field that holds none are refused.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -138,5 +139,16 @@ describe('an edit on a part of the dossier', () => {
       '<a href="https://x.test" target="_self">x</a>', '<a href=\'https://x.test\'>x</a>', '<a style="x">x</a>', '<table>x</table>', '<a href="https://x.test"><img src=x></a>', '<p title="x">x</p>']) {
       expect(await said(savePart(id, 'part:history.founding', [entry(['reason'], html)])), html).toMatch(/markup the Description does not allow/);
     }
+  });
+  it('an entry the row already holds is not judged again when its field has lost its words; new words on such a field are refused', async () => {
+    const id = await town();
+    await savePart(id, 'part:history.founding', [entry(['stressNote'], 'My words.')]);
+    await savePart(id, 'part:overview.arrival', [entry(['arrivalScene'], 'My gate.')]);
+    await maker("update public.settlements set data = jsonb_set(data, '{history,founding,stressNote}', 'null') where id = $1", [id]);
+    expect(await said(savePart(id, 'part:overview.origin', [entry(['settlementReason', 0], 'My ford.')])), 'another part').toBe('taken');
+    expect(await said(savePart(id, 'part:overview.arrival', [])), 'another part put back').toBe('taken');
+    expect(await said(savePart(id, 'part:history.founding', [entry(['stressNote'], 'Other words.')])), 'new words there').toMatch(/holds no words/);
+    expect(await said(savePart(id, 'part:history.founding', [])), 'that part put back').toBe('taken');
+    expect(await said(savePart(id, 'part:history.founding', [entry(['stressNote'], 'My words.')])), 'the same words, no longer held').toMatch(/holds no words/);
   });
 });
