@@ -73,7 +73,7 @@ import { cultureTrueFaceOfRole } from '../../data/holderTitleForms.js'; // CULTU
 /** @typedef {'natural' | 'social' | 'engineered' | 'external'} CrisisNature */
 /**
  * @typedef {'brunt' | 'lever' | 'exploiter' | 'scapegoat' | 'instigator' | 'target' | 'waverer'
- *   | 'collaborator' | 'defender' | 'treater' | 'face' | 'profiteer'} CrisisRole
+ *   | 'collaborator' | 'defender' | 'treater' | 'face' | 'profiteer' | 'voice'} CrisisRole
  */
 
 /** The nature of each kind: a property of the kind, not a draw. */
@@ -109,6 +109,7 @@ export const CRISIS_ROLE_LABEL = Object.freeze(/** @type {Record<CrisisRole, str
   treater: 'would treat',
   face: "the occupier's local face",
   profiteer: 'profits',
+  voice: 'has a voice in it', // R81: a person the crisis itself brought, where it adds no power (generators/people/crisisPeople.js)
 }));
 
 /** Every role the vocabulary holds, in the page's order. */
