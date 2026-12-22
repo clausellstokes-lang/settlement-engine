@@ -59,5 +59,6 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 2. deno: `npm i deno@2` in a scratch folder; `deno test --allow-env --allow-net=0.0.0.0:8000 --no-check --frozen <folder>`.
 3. The nine units are built and HELD; READER 4 and READER 1 read them. What a reader finds is cured in a commit of its own.
 4. 246 is applied before stripe-webhook is deployed; the other three functions wait for no migration.
-5. lane/new-words-9-2026-12-21 changes create-checkout on other lines: the two meet without a clash, and create-checkout's cases pass on the
-   meeting.
+5. lane/new-words-9-2026-12-21 changes create-checkout on other lines: the two meet there without a clash. On that meeting three cases of
+   create-checkout/index.test.ts on a code taken again are red: they pin the sentences that lane replaces. The ground alone meets it with
+   the same three red, so the re-aim belongs to the join. Every other case of create-checkout is green there (59 of 62).
