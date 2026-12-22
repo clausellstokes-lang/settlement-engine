@@ -72,6 +72,10 @@ Lane `lane/government-2-2026-12-22`, base cb1d721e76. The making of a government
   rows of the last power pass are in the class they are declared in; every row's counts are owed anew, whoever's they are.
 - `tests/generators/bar4HistoryOneTelling.test.js`, (e), 1 of 8 seeds.
 - No answer within four minutes on a busy machine: `tests/domain/mergeLadderHeldKeys.test.js`, `tests/generators/bar8Powers.test.js`.
+- `tests/lint/presumedThings.walker.test.js`, four cases, 40 files over the whole estate. OWED BY THIS SEAT: 28 of its lines, the grid's own sentences
+  (26 in `data/governmentGrid.js`, one each in `power/seatedRoster.js` and `power/seatDecision.js`) that name a temple, the clergy, the watch,
+  a garrison, soldiers, streets, a siege, a war or an occupation and have no row in `presumedThings.register.json` yet.
+- `tests/lint/observedShapeReaders.walker.test.js`, six cases over the whole estate (its stored list is older than this base).
 - NOT RUN: the rest of the appendix's list for BUILDER TWO, by the chair's word that the one full run sorts them.
 
 ## NOT BUILT
