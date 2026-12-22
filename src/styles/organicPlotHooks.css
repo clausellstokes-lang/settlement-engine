@@ -11,4 +11,4 @@
 .lk-plothooks-page .lk-plothooks-card + .lk-plothooks-card > .lk-entry { border-top: 1px solid var(--_hairline); }
 
 /* The empty state: one sentence, as every rebuilt tab prints its own. */
-.lk-plothooks-page .lk-plothooks-none { font-size: var(--lk-t3); line-height: 1.6; color: var(--_ink-body); }
+.lk-plothooks-page .lk-plothooks-none { font-size: var(--lk-t3); line-height: 1.5; color: var(--_ink-body); }

@@ -122,7 +122,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   if (!traditions || traditions.length === 0) {
     return (
       <Surface as="article" data-testid="traditions-tab" className="lk-page lk-traditions-page">
-        <p className="lk-i lk-traditions-empty">{publicDossier ? <>No traditions shared.</> : <>No traditions recorded yet.</>}</p>
+        <p className="lk-traditions-empty">{publicDossier ? <>No traditions shared.</> : <>No traditions recorded yet.</>}</p>
       </Surface>
     );
   }

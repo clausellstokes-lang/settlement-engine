@@ -444,6 +444,14 @@
     {
       "rule": "try-again-forms",
       "file": "src/copy/en.js",
+      "text": "The comment was not posted: too many this hour. Try again later.",
+      "count": 1,
+      "unit": "G",
+      "keeps": "the second pass's sheet 3, row 241, letter for letter: trying again at once fails, so the act is later"
+    },
+    {
+      "rule": "try-again-forms",
+      "file": "src/copy/en.js",
       "text": "Account recovery is unavailable. Try again later.",
       "count": 1,
       "unit": "G",

@@ -8,7 +8,7 @@ import {
 } from '../../lib/galleryCommentReplies.js';
 import GalleryCommentLine from './GalleryCommentLine.jsx';
 import {
-  BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, RED, RED_BG, SP, sans, swatch } from '../theme.js';
+  BODY, BORDER, CARD_ALT, FS, INK, MUTED, RED, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { checkCivility } from '../../lib/civility.js';
 import { t } from '../../copy/index.js';
@@ -400,7 +400,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       // never reach the client. Distinct from an author delete (which is hidden).
       return (
         <article aria-label="Removed comment">
-          <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: FS.sm, fontStyle: 'italic' }}>
+          <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: mobile ? FS.sm : FS['14'], fontStyle: 'italic' }}>
             Removed by moderation.
           </p>
         </article>
@@ -422,14 +422,14 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
           </p>
         )}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-          <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950 }}>
+          <span style={{ color: INK, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 950 }}>
             {/* MAKERS 1 (d): the commenter's public name, one link ("A DM" and "Creator" stay words) */}
             {comment.moderated ? comment.authorLabel : <MakerLink name={comment.authorLabel} />}
           </span>
           {comment.isMaker && <span className="gv-comment__maker">Maker</span>}
           {/* Date is read-content (a reader parses it), so BODY (AA), not the
               chrome-only MUTED; de-emphasized by weight, not a sub-AA hue. */}
-          <span style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 600 }}>
+          <span style={{ color: BODY, fontFamily: sans, fontSize: mobile ? chromeFontSize(FS.xs, mobile) : FS['14'], fontWeight: 600 }}>
             {formatDate(comment.createdAt)}
           </span>
           {/* (40) "Report" and the author's "Delete" at the right end of the name-and-date line, in the date's ink (at the desk) */}
@@ -483,6 +483,7 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
       {auth?.user && (
         <div className="gv-comments__write">
           <GalleryCommentLine value={commentText} onChange={setCommentText} dossierId={dossierId} placeholder="Add a public comment" />
+          <span className="gv-comments__left">{`${commentText.length.toLocaleString('en-GB')} / 2,000`}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <Button
               variant="primary"
@@ -493,27 +494,11 @@ export default function GalleryComments({ dossier, auth, onCountChange, id = und
             >
               {busy ? 'Posting…' : 'Post comment'}
             </Button>
-            <span style={{ color: swatch['#6B5340'], fontFamily: sans, fontSize: FS['14'], fontWeight: 750 }}>
-              {`${commentText.length.toLocaleString('en-GB')} / 2,000`}
-            </span>
           </div>
         </div>
       )}
       {(error || loadError) && (
-        <div
-          role="alert"
-          style={{
-            border: `1px solid ${RED}`,
-            background: RED_BG,
-            color: RED,
-            padding: SP.sm,
-            fontFamily: sans,
-            fontSize: chromeFontSize(FS.xs, mobile),
-            fontWeight: 850,
-          }}
-        >
-          {[error, loadError].filter(Boolean).join(' ')}
-        </div>
+        <p role="alert" className="gv-said gv-said--bad">{[error, loadError].filter(Boolean).join(' ')}</p>
       )}
       {commentsLoading && (
         <div role="status" style={{ color: MUTED, fontFamily: sans, fontSize: FS.sm }}>
