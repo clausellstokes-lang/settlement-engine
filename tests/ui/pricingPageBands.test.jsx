@@ -60,7 +60,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import PricingPage from '../../src/components/PricingPage.jsx';
 import {
-  getActiveAiCosts, getActivePacks, SINGLE_DOSSIER, TIERS,
+  AI_MODEL_OPTIONS, getActivePacks, getAiCostForModel, SINGLE_DOSSIER, TIERS,
 } from '../../src/config/pricing.js';
 import {
   getCreditAnchor, approxDollarsForCredits, getFounderBreakEvenMonths,
@@ -80,7 +80,7 @@ describe('PricingPage — the five-band drift contract', () => {
   it('task-menu walker: every configured task renders with its exact cost + ≈$', () => {
     const { container } = renderPage();
     const text = container.textContent;
-    const allTasks = { ...SURVEYOR_SURFACE.taskCosts, ...getActiveAiCosts() };
+    const allTasks = { ...SURVEYOR_SURFACE.taskCosts };
     const names = tp('band3.taskMenu.tasks');
     // RE-CAST (SITE-PAGE PRICING 5): the task menu has its column heads (the sample's Task / Credits /
     // Estimate), so a task's cost line is two cells: its credits, then its dollar estimate. Read per row.
@@ -93,6 +93,18 @@ describe('PricingPage — the five-band drift contract', () => {
       const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
       expect(cells, `task ${key} cost line diverges from config`).toEqual([String(credits), approxDollarsForCredits(credits)]);
     }
+  });
+
+  it('under the packs, what the monthly credits buy, by the narration\'s two prices; none of it in the task table (rows 718, 751)', () => {
+    const { container } = renderPage();
+    const text = container.textContent;
+    const { monthlyCredits } = TIERS.cartographer;
+    const [standard, fast] = [getAiCostForModel('narrative'), getAiCostForModel('narrative', AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast').key)];
+    expect(text).toContain('Cartographer’s 30 credits a month pay for 6 narrations, or 15 on a fast model.');
+    expect([monthlyCredits, monthlyCredits / standard, monthlyCredits / fast]).toEqual([30, 6, 15]);
+    const tasks = [...container.querySelectorAll('table.pr-tasks tbody th')].map((th) => th.textContent);
+    expect(tasks.length).toBeGreaterThan(0);
+    expect(tasks.filter((name) => /Narrate a settlement|narrative/.test(name))).toEqual([]);
   });
 
   // The starter-rate sentence went (the strict pass, unit B, row 139): the packs' table states the price per credit.
@@ -128,8 +140,8 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(charter.textContent.match(/by invitation/g) || [], 'the invitation is stated more than once in the band').toHaveLength(1);
     // anchored: the line above asserts this same rendered text CONTAINS the charter's lead, so the page is proven rendered
     expect(text).not.toContain(`$${TIERS.founder.priceCents / 100}`);
-    // The failure policy renders verbatim (the verified-refund promise).
-    expect(text).toContain(tp('band3.taskMenu.failurePolicy'));
+    // The failure's promise stands in the questions, whole (sheet 7, row 720).
+    expect(text).toContain(tp('band5.items').find((i) => i.q === 'What if an AI task fails?').a);
   });
 
   // ⛔ SURVEYOR HAS NO COLUMN IN THE PLAN TABLE, so a reader comparing plans must not be left to

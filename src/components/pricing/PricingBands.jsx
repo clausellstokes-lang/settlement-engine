@@ -14,8 +14,7 @@
  * pricing.* keys where the old cards already own them. Numbers: config only.
  */
 
-import { getActiveAiCosts, getActivePacks, getTierDisplayName, TIERS } from '../../config/pricing.js';
-import { resolveLiveStandardCost } from '../../config/livePricing.js';
+import { getActivePacks, getTierDisplayName, TIERS } from '../../config/pricing.js';
 import {
   approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../config/entitlementLadder.js';
@@ -257,7 +256,7 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
 
 // The Surveyor's section (the AI lane: task-priced + BYOK, never a lookalike subscription), with the
 // task menu directly under it.
-export function SurveyorBand({ livePricing = null }) {
+export function SurveyorBand() {
   return (
     <section className="sg-block" aria-labelledby="tier-surveyor-name">
       <hr className="sg-rule" />
@@ -266,38 +265,19 @@ export function SurveyorBand({ livePricing = null }) {
         <p>{tp('band2.surveyor.lead')}</p>
         <p>{tp('band2.surveyor.byok')}</p>
       </div>
-      <TaskMenu livePricing={livePricing} />
+      <TaskMenu />
     </section>
   );
 }
 
 // The task menu: named tasks · flat credits · ≈-dollar anchor. Rows derive from
-// SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued) + the active narrative schedule; the ≈$
+// SURVEYOR_SURFACE.taskCosts (PROVISIONAL, owner-queued), the narration's price standing under the credit packs; the ≈$
 // derives from the starter-pack anchor. A ruled table.
-export function TaskMenu({ livePricing = null }) {
+export function TaskMenu() {
   // The pack whose price per credit the dollar figures use (`approxDollarsForCredits`): the starter pack.
   const starterPack = Object.values(getActivePacks()).find((p) => p.tier === 'starter') || Object.values(getActivePacks())[0];
-  const narrativeCosts = Object.fromEntries(
-    Object.keys(getActiveAiCosts()).map((feature) => [
-      feature,
-      resolveLiveStandardCost(feature, livePricing),
-    ]),
-  );
-  const rows = [
-    ...Object.entries(SURVEYOR_SURFACE.taskCosts),
-    ...Object.entries(narrativeCosts),
-  ];
+  const rows = Object.entries(SURVEYOR_SURFACE.taskCosts);
   const taskNames = tp('band3.taskMenu.tasks') || {};
-  const workedRows = (tp('band3.taskMenu.worked') || []).map((w) => {
-    const credits = w.tasks.reduce((sum, [key, n]) => {
-      const cost = SURVEYOR_SURFACE.taskCosts[key] ?? narrativeCosts[key] ?? 0;
-      return sum + cost * n;
-    }, 0);
-    const detail = w.tasks
-      .map(([key, n]) => `${taskNames[key] || key} ×${n}`)
-      .join(' + ');
-    return { persona: w.persona, detail, credits, approx: approxDollarsForCredits(credits) };
-  });
   return (
     <>
       <h3 id="task-menu" className="pr-h3-gap">{tp('band3.taskMenu.heading')}</h3>
@@ -327,15 +307,6 @@ export function TaskMenu({ livePricing = null }) {
       </div>
       <div className="sg-prose pr-after">
         {starterPack && <p>{tp('band3.taskMenu.estimate', { credits: starterPack.credits })}</p>}
-      </div>
-      <h3 className="pr-h3-gap">{tp('band3.taskMenu.workedHeading')}</h3>
-      <div className="sg-prose">
-        {workedRows.map((w) => (
-          <p key={w.persona}>
-            {tp('band3.taskMenu.workedLine', { persona: w.persona, detail: w.detail, credits: w.credits, approx: w.approx })}
-          </p>
-        ))}
-        <p>{tp('band3.taskMenu.failurePolicy')}</p>
       </div>
     </>
   );

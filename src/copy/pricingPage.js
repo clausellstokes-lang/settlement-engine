@@ -83,6 +83,8 @@ export const pricingPage = {
       heading: 'Credit packs',
       // The packs table's column heads (the sample's; `buy` for a screen reader only).
       heads: { pack: 'Pack', each: 'Per credit', buy: 'Buy' },
+      // What the plan's own monthly credits buy, its three figures from config (PricingPage.jsx).
+      monthly: 'Cartographer’s {credits} credits a month pay for {narrations} narrations, or {fast} on a fast model.',
       note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
@@ -103,22 +105,11 @@ export const pricingPage = {
         // capability with no surface left to invoke it.
         constructSettlement: 'Construct a settlement from intent',
         constructRealm:      'Construct a realm from intent',
-        narrative:           'Narrate a settlement',
         dailyLife:           'Narrate daily life',
         progression:         'Narrate a progression',
         autonomy:            'Compose an autonomous run',
       },
       estimate: 'Dollar figures use the {credits}-credit pack’s price per credit.',
-      // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
-      // refundPolicy.ts): a failed task refunds automatically. Partial-success
-      // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
-      workedHeading: 'What a month costs',
-      worked: [
-        { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
-        { persona: 'A worldbuilder between campaigns', formula: 'constructSettlement ×2 + analysis ×4', tasks: [['constructSettlement', 2], ['analysis', 4]] },
-      ],
-      workedLine: '{persona}: {detail} = {credits} credits {approx}.',
     },
   },
 

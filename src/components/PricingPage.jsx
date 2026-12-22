@@ -27,8 +27,9 @@ import { isConfigured } from '../lib/supabase.js';
 import { getPendingRedeemCode, setPendingRedeemCode, clearPendingRedeemCode } from '../lib/referralRedeem.js';
 import { useReferralIntent } from '../hooks/useReferralIntent.js';
 import useLivePricing from '../hooks/useLivePricing.js';
+import { resolveLiveAiCost, resolveLiveStandardCost } from '../config/livePricing.js';
 import {
-  getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
+  AI_MODEL_OPTIONS, getVisibleTiers, getActivePacks, isInvitationOnly, SINGLE_DOSSIER, TIERS,
 } from '../config/pricing.js';
 import { tp } from '../copy/pricingPage.js';
 import { t } from '../copy/index.js';
@@ -90,6 +91,15 @@ export default function PricingPage({ onNavigate }) {
     if (v.trim()) setPendingRedeemCode(v.trim());
     else clearPendingRedeemCode();
   };
+
+  // What the plan's monthly credits buy, by the narration's price at the standard and at the fast rate.
+  const monthly = TIERS.cartographer.monthlyCredits;
+  const fastModel = AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast')?.key;
+  const monthlyBuys = tp('band3.packs.monthly', {
+    credits: monthly,
+    narrations: Math.floor(monthly / resolveLiveStandardCost('narrative', livePricing)),
+    fast: Math.floor(monthly / resolveLiveAiCost('narrative', fastModel, livePricing)),
+  });
 
   const tiers = getVisibleTiers();
   const packs = Object.values(getActivePacks());
@@ -329,7 +339,7 @@ export default function PricingPage({ onNavigate }) {
             </Button>
           </p>
           <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>
-          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead')}</p></div>
+          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead')}</p><p>{monthlyBuys}</p></div>
           <div className="sg-table-wrap">
             <table className="sg-table pr-packs">
               <thead>
@@ -358,7 +368,7 @@ export default function PricingPage({ onNavigate }) {
         </section>
 
         {/* THE SURVEYOR, with the task menu directly under it. */}
-        <SurveyorBand livePricing={livePricing} />
+        <SurveyorBand />
 
         {/* The objection-first FAQ. */}
         <PricingFaq />
