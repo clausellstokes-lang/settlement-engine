@@ -7,6 +7,7 @@ import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.j
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const DAY = '2026-06-01';
+const ANNA = '25000000-0000-4000-8000-000000000001';
 
 let chain;
 let db;
@@ -24,6 +25,7 @@ const SHAPES = [undefined, null, '', 'unknown', 'none', 'false', 'many', '12 or 
 beforeAll(async () => {
   chain = await bootHostedChain();
   db = chain.db;
+  await db.exec(`insert into auth.users (id, email) values ('${ANNA}', 'member@example.test');`);
 }, PGLITE_BOOT_TIMEOUT_MS);
 afterAll(async () => { await db?.close(); });
 beforeEach(async () => { await db.exec("begin; set local timezone = 'UTC'"); });
@@ -98,5 +100,30 @@ describe('the trend reports', () => {
     for (const word of ['many', '', null, true, {}]) await event('regional_propagation_applied', { trigger_genesis: 'edit', ...Object.fromEntries(KEYS.map((k) => [k, word])) });
     const [row] = await q('select * from public.report_regional_propagation($1, $1)', [DAY]);
     expect(Object.values(row).map((v, i) => (i ? Number(v) : v))).toEqual(['edit', 7, 8, 8, 8, 5]);
+  });
+});
+
+describe('what a count names', () => {
+  it('the saves are the settlements put in the Library that day', async () => {
+    await db.exec('set local session_replication_role = replica');
+    await q(`insert into public.settlements (user_id, name, tier, data, created_at) select $1, 'town', 'village', '{}', d from unnest(array['${DAY} 01:00Z', '${DAY} 23:00Z', '2026-05-31 12:00Z', '2026-06-02 00:00Z']::timestamptz[]) d`, [ANNA]);
+    await db.exec('set local session_replication_role = origin');
+    expect(await trend('saves')).toBe(2);
+    expect((await q('select current_value::int as c, prior_value::int as p from public.report_summary($1, $1) where metric = $2', [DAY, 'saves']))[0]).toEqual({ c: 2, p: 1 });
+  });
+
+  it("a day's credit spends are the ledger's, on a day with events and on a day without", async () => {
+    await event('ai_generation_started', {});
+    await event('ai_generation_completed', {}, '2026-06-03');
+    await db.exec('set local session_replication_role = replica');
+    await q(`insert into public.credit_ledger (user_id, kind, amount, source, created_at) select $1, k, 1, 'test', d::timestamptz from (values ('spend', '${DAY} 01:00Z'), ('spend', '${DAY} 02:00Z'), ('grant', '${DAY} 03:00Z'), ('spend', '2026-06-02 01:00Z')) v(k, d)`, [ANNA]);
+    await db.exec('set local session_replication_role = origin');
+    expect((await q("select to_char(day, 'YYYY-MM-DD') as day, ai_started::int, ai_completed::int, ai_failed::int, credit_spends::int from public.report_ai_usage($1, '2026-06-04')", [DAY])).map((r) => Object.values(r)))
+      .toEqual([[DAY, 1, 0, 0, 2], ['2026-06-02', 0, 0, 0, 1], ['2026-06-03', 0, 1, 0, 0]]);
+    for (const role of ['anon', 'authenticated']) {
+      await db.exec(`savepoint one; set local role ${role}`);
+      await expect(q('select 1 from public.v_ai_usage'), role).rejects.toThrow(/permission denied/);
+      await db.exec('rollback to savepoint one');
+    }
   });
 });

@@ -11,6 +11,7 @@
 --   rollup_analytics_v2_daily(date): 133's body.
 --   report_trend(text, text, date, date) and report_summary(date, date): 117's bodies.
 --   report_regional_propagation(date, date): 043's body.
+--   the view v_ai_usage, from 038: the same columns, its spends counted in credit_ledger.
 --
 -- @rollback: restate each from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -153,7 +154,7 @@ begin
     when 'generations_started' then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'generation_started' $q$
     when 'anon_generations'   then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'anonymous_generation_completed' $q$
     when 'regenerations'      then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'regeneration_triggered' $q$
-    when 'saves'              then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'settlement_saved' $q$
+    when 'saves'              then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.settlements where true $q$
     when 'pdf_exports'        then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'pdf_export_completed' $q$
     when 'ai_generations'     then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'ai_generation_completed' $q$
     when 'ai_failures'        then $q$ select date_trunc(%1$L, created_at)::date b, count(*)::numeric v from public.analytics_events where event = 'ai_generation_failed' $q$
@@ -228,6 +229,11 @@ begin
       from public.edit_events
      where created_at >= prior_from and created_at < (p_to + 1)
   ),
+  sv as ( -- 250: a save is a settlement in the Library
+    select (created_at)::date as d
+      from public.settlements
+     where created_at >= prior_from and created_at < (p_to + 1)
+  ),
   gc as (
     select (case when props->>'institution_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'institution_count')::numeric end) as ic,
            (case when props->>'npc_count' ~ '^-?[0-9]+(\.[0-9]+)?$' then (props->>'npc_count')::numeric end)         as nc,
@@ -243,8 +249,8 @@ begin
                      (select count(distinct actor_id) from ev where actor_id is not null and d between prior_from and prior_to)::numeric),
     ('regenerations',(select count(*) from ev where event='regeneration_triggered' and d between p_from and p_to)::numeric,
                      (select count(*) from ev where event='regeneration_triggered' and d between prior_from and prior_to)::numeric),
-    ('saves',        (select count(*) from ev where event='settlement_saved' and d between p_from and p_to)::numeric,
-                     (select count(*) from ev where event='settlement_saved' and d between prior_from and prior_to)::numeric),
+    ('saves',        (select count(*) from sv where d between p_from and p_to)::numeric,
+                     (select count(*) from sv where d between prior_from and prior_to)::numeric),
     ('ai_generations',(select count(*) from ev where event='ai_generation_completed' and d between p_from and p_to)::numeric,
                      (select count(*) from ev where event='ai_generation_completed' and d between prior_from and prior_to)::numeric),
     ('pdf_exports',  (select count(*) from ev where event='pdf_export_completed' and d between p_from and p_to)::numeric,
@@ -303,3 +309,25 @@ $$;
 
 revoke all on function public.report_regional_propagation(date, date) from public;
 grant execute on function public.report_regional_propagation(date, date) to service_role;
+
+-- -- 4. the credit spends of a day ----------------------------------------------------------------------------------
+create or replace view public.v_ai_usage as
+  select coalesce(ev.day, sp.day) as day,
+    coalesce(ev.ai_started, 0)   as ai_started,
+    coalesce(ev.ai_completed, 0) as ai_completed,
+    coalesce(ev.ai_failed, 0)    as ai_failed,
+    coalesce(sp.spends, 0)       as credit_spends
+  from (
+    select created_at::date as day,
+      count(*) filter (where event = 'ai_generation_started')   as ai_started,
+      count(*) filter (where event = 'ai_generation_completed') as ai_completed,
+      count(*) filter (where event = 'ai_generation_failed')    as ai_failed
+    from public.analytics_events
+    group by 1
+  ) ev
+  full join (
+    select created_at::date as day, count(*) as spends
+    from public.credit_ledger
+    where kind = 'spend'
+    group by 1
+  ) sp on sp.day = ev.day;
