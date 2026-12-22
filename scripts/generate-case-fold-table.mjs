@@ -6,7 +6,7 @@
  * whose lower case is one code point that upper-cases back to it), as the engine running this script reads them, and the
  * named one-way entries (final sigma to sigma; the dotted capital I and the dotless i to i; the capital sharp s to sharp s;
  * each titlecase digraph to its lower case). It writes ONE literal, the same on both sides: the region between the
- * `case-fold-table` markers in src/domain/display/publicSafe.js (the client) and in
+ * `case-fold-table` markers in src/domain/display/caseFold.js (the client) and in
  * supabase/migrations/217_hidden_power_any_case.sql (the server's `_gallery_fold_case`), and says which engine and which
  * Unicode version it read (`process.versions.unicode`).
  *
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CLIENT = 'src/domain/display/publicSafe.js';
+const CLIENT = 'src/domain/display/caseFold.js';
 const SERVER = 'supabase/migrations/217_hidden_power_any_case.sql';
 
 /** The named one-way entries, source to target (the chair's ruling). */
