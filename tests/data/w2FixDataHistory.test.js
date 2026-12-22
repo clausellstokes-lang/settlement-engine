@@ -48,9 +48,9 @@ describe('W2-FIX-DATA: history lines reworded to presume nothing false', () => {
     expect(texts).not.toMatch(/separate quarters/);
   });
   it('a succession crisis names no throne an elder council lacks (c03)', () => {
-    expect(texts).toMatch(/rivals maneuvered quietly to take that place/);
+    expect(texts).toMatch(/rivals manoeuvred quietly to take that place/);
     // anchored: the reworded line is asserted present on the line above, so the table cannot have drifted away
-    expect(texts).not.toMatch(/maneuvered quietly for the throne/);
+    expect(texts).not.toMatch(/manoeuvred quietly for the throne/);
   });
   it('the economic divide names no merchants a hamlet lacks (c08)', () => {
     expect(texts).toMatch(/between the well-off and the working poor/);

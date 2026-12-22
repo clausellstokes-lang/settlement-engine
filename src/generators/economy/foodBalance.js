@@ -767,6 +767,12 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
         hook: 'The settlement is starving. Its hungriest are turning to banditry, and a merchant has offered to supply food at a price the settlement cannot pay in coin.',
         severity: 'critical',
       });
+      if (route === 'road' && !siegeCutsImports(config, foodBalance) && importHeld(facts, GRAIN_IMPORT)) // the road's own hook: food comes in by it, and no siege has shut it
+        hooks.push({
+          category: 'Bandit Raids',
+          hook: 'Bandits are taking the food caravans, and the town has posted a bounty for clearing the trade road; the carters who got away say the "bandits" looked like families who had fled somewhere worse.',
+          severity: 'medium',
+        });
     } else if (route !== 'isolated') {
       if (siegeCutsImports(config, foodBalance) || importHeld(facts, GRAIN_IMPORT)) hooks.push({ // R2-CODE-A-8 item 7 (ROUND-3-CUT #208): the importer names grain only where the record imports it
         category: siegeCutsImports(config, foodBalance) ? 'Hoarded Food' : 'Trade Monopoly',
@@ -786,12 +792,6 @@ export const deriveSupplyRiskAnalysis = (population, terrain, institutions, conf
           category: 'Naval Blockade',
           hook: `Ships sit across the harbour mouth, an enemy's or pirates', and nothing enters or leaves. The town has ${Math.round((foodBalance.dailyProduction / foodBalance.dailyNeed) * 30)} days of reserves.`,
           severity: 'high',
-        });
-      if (route === 'road' && hasDeficit)
-        hooks.push({
-          category: 'Bandit Raids',
-          hook: 'Bandits are taking the food caravans, and the town has posted a bounty for clearing the trade road; the carters who got away say the "bandits" looked like families who had fled somewhere worse.',
-          severity: 'medium',
         });
     }
   }
@@ -871,7 +871,7 @@ function moderateGapGrade(facts) {
   const f = /** @type {any} */ (typeof facts === 'function' ? facts() : facts);
   const band = f?.famine?.band;
   const severity = typeof band === 'string' ? MODERATE_GAP_SEVERITY[band] : undefined;
-  if (severity === undefined) return {};
+  if (severity === undefined) return { category: FOOD_SECURITY_BANDS.importDependent.label, severity: 'low' }; // a fed place that grows less than it eats: no crisis
   return { category: FOOD_SECURITY_BANDS[/** @type {keyof typeof FOOD_SECURITY_BANDS} */ (band)].label, severity };
 }
 /** R2-CODE-A-8 item 7 (the chair's ruling: a line names an import or a source only where the record holds it): does the record's import list (`factsOf(…).imports`, the economic state's `primaryImports`) hold a good this pattern names? No facts (a direct caller): held, as resolveSibling keeps a line it cannot read. @param {object | (() => object) | null} facts @param {RegExp} pattern @returns {boolean} */ function importHeld(facts, pattern) { const f = /** @type {any} */ (typeof facts === 'function' ? facts() : facts); if (!f) return true; const list = Array.isArray(f.imports) ? f.imports : []; return list.some((/** @type {unknown} */ x) => typeof x === 'string' && pattern.test(x)); } const GRAIN_IMPORT = /grain/i; /** R2-CODE-A-8 item 7b: does the roster's resource list (`availableNativeResourceKeys`: present and not depleted) hold a stand of timber, the forest the timber line names? A config with no resource list (a direct caller): held. @param {any} config @returns {boolean} */ function timberStandHeld(config) { return !Array.isArray(config?.nearbyResources) || availableNativeResourceKeys(config).some((k) => TIMBER_STAND.test(k)); } const TIMBER_STAND = /^(managed_forest|shipbuilding_timber|mountain_timber)$/; import { MODERATE_GAP_TWIN, OUTLOOK_HOOK_SIBLINGS, TIMBER_IMPORT, TIMBER_SHORT_HOOK } from './outlookHookSiblings.js'; import { liveMaterialFor } from './localMaterials.js'; import { ironHookStands, warIronState } from '../../domain/facts/warIronHook.js'; export { OUTLOOK_HOOK_SIBLINGS }; // LANDING-R2 (ODQ §934.105): the outlook hooks' declared siblings moved verbatim to economy/outlookHookSiblings.js, re-exported; below every cited line, so none moves

@@ -1155,7 +1155,7 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'The merchants are getting richer and the labourers are not, and the labourers have noticed',
     factions: ['Wealthy merchants', 'Poor workers', 'Moderate reformers'],
     lastingEffects: [
-      'Wage disputes settled by a standing arbitration council since founded',
+      'Wage disputes are settled by a standing council of arbitration, founded that year',
       "The merchant quarter and the labourers' quarter remain walled apart",
     ],
     plotHooks: [
@@ -1998,9 +1998,13 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Two rival congregations still divide the settlement's faithful", needs: Object.freeze(['tier: ≥ hamlet']) }),
     Object.freeze({ text: "The faithful are still divided over how they ought to worship", twinOf: "Two rival congregations still divide the settlement's faithful", needs: Object.freeze(['tier: ≤ thorp']) }),
   ]),
-  "Wage disputes settled by a standing arbitration council since founded": Object.freeze([
-    Object.freeze({ text: "Wage disputes settled by a standing arbitration council since founded", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Wage disputes are still settled by the heads of the families, as they have been since the founding", twinOf: "Wage disputes settled by a standing arbitration council since founded", needs: Object.freeze(['tier: ≤ village']) }),
+  "Wage disputes are settled by a standing council of arbitration, founded that year": Object.freeze([
+    Object.freeze({ text: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "Wage disputes are still settled by the heads of the families, as they have been since the founding", twinOf: "Wage disputes are settled by a standing council of arbitration, founded that year", needs: Object.freeze(['tier: ≤ village']) }),
+  ]),
+  "Municipal borrowing now capped by a charter clause": Object.freeze([
+    Object.freeze({ text: "Municipal borrowing now capped by a charter clause", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "Nothing is borrowed in the settlement's name now unless the heads of the families agree", twinOf: "Municipal borrowing now capped by a charter clause", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   "Emergency grain reserves mandated by ordinance since the shortage": Object.freeze([
     Object.freeze({ text: "Emergency grain reserves mandated by ordinance since the shortage", needs: Object.freeze(['tier: ≥ village']), excludes: Object.freeze(['crisis: famine']) }),

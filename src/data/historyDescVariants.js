@@ -15,14 +15,17 @@
  * .replace substitutes only the first occurrence). The 58 variants (2 per type) are the
  * banked authored corpus, in the approved dry-literary register (a fact + its complication).
  */
+/** The crime wave as a small place tells it, where no watch or court stands to be overwhelmed (`historyGenerator.js`, the hidden house's wave). */
+export const SMALL_PLACE_CRIME_WAVE = 'A surge in criminal activity went on openly, and there was no one with the standing to stop it';
+
 export const HISTORY_DESC_VARIANTS = Object.freeze({
   "succession_crisis": [
-    "The one who led was failing in health, and rivals maneuvered quietly to take that place",
+    "The one who led was failing in health, and rivals manoeuvred quietly to take that place",
     "As the ailing ruler declined, several would-be heirs positioned themselves to inherit",
   ],
   "economic_disparity": [
     "A widening gulf between the well-off and the working poor breeds lasting resentment",
-    "The merchant class prospers while common laborers fall behind, and the bitterness spreads",
+    "The merchant class prospers while common labourers fall behind, and the bitterness spreads",
   ],
   "religious_tension": [
     "Rival faiths and doctrines contended for followers and standing in the community",

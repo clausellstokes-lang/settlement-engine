@@ -111,6 +111,21 @@ MERGE 3's closing tip.
   that grew shorter).
 - The rest is read from the list of the one full run.
 
+## STEP (0), THE FORGE'S OWN FAULTY LINES (the chair's order "THE WHOLE COPY IS READY"), one commit, "The forge's own faulty lines" in the log
+- Ties: the merchants "want" what they pay for; the rebels under an occupation have two lines of their own ("takes no orders from ...", "both keep out of
+  the occupiers' sight, and neither hunts the other"), their kind tense and no note on a commander; "Religion's", never "the Religion's".
+- Food: "Bandit Raids" stands where the road is, with grain bought in and no siege; the mild hook in a fed place is Import-Dependent, low.
+- Income: the coal, wool, iron, quarry and masons' lines in plain words; a saved settlement's old metal lines are still known to the page.
+- History: a small place's crime wave has its own words, known to the live quarrel's reader; the arbitration council, the old deed, the borrowing's
+  twin for a village and smaller; the founding's lines and two of the past's in the site's spelling (saved ones are still turned at print).
+- Safety: "The military command has taken charge of the streets, and its rule grows harsher as the food runs down."; the frame knows both.
+- Pins moved to the same line's new words: `data/tailHistoryBatch5`, `data/w2FixDataHistory`, `domain/coherence/vocabularyPageFindings`,
+  `generators/conflictTouched`, `generators/foundingRowsRead`, `generators/tailNarrativeRows`, `generators/structuralValidatorDeterminism`.
+- NOT ONE LINE, STAYS: nothing was left out. The registers of words (one spelling, presumed things) take the moved lines in (C).
+- `generators/relationLinesSayTheRecord` hands law 2 (its rows were read under the law before): 16 of 16 green.
+- RED, NOT SORTED, met on the way: `data/tailHistoryBatch3` (3 rows), `generators/tailNarrativeRows` (names; the merchants "are"), `domain/bar5SafetyLawBand`
+  (b), `domain/bar7OrderUnderTheLaw` (b, d, e, f, g), `generators/bar2RecordLines` LB3, `generators/seat/seatHolderLines` (one quarrel's words).
+
 ## NOT YET
 - (B) waits for MERGE 3's tip; (C) and (D) after it.
 

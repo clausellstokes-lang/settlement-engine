@@ -148,7 +148,7 @@ export const FOUNDING_REASON_ADMITS = Object.freeze({
   // R2-CODE-A-12 (ruling (2): every row a walk can land on carries its own test): a logging camp reads the timber
   'grew from a logging camp': (st) => near(st, TIMBER),
   // plains: a market centre is no hamlet's, and its market is the roster's; the soil's crop is its own
-  'grew as an agricultural market center': (st) => holds(st, 'market', 'tier: ≥ village'),
+  'grew as an agricultural market centre': (st) => holds(st, 'market', 'tier: ≥ village'),
   // R2-CODE-A-12 (ruling (2), the reader's MEDIUM (c): 95 landings, 81 with no crop): farmland is the crop's
   'was founded on rich farmland granted to a favoured noble': (st) => near(st, CROP),
   // R2-CODE-A-12 (ruling (2)): where the farmland row is refused the walk lands on the herders: grazing is theirs
@@ -343,7 +343,7 @@ export const ORIGIN_PURPOSE_ADMITS = Object.freeze({
   'was founded the week someone hit iron three feet below the surface and word reached the nearest city': [],
   'was established as a market town where merchants could meet': [],
   'was established as a market metropolis where merchants could meet': [],
-  'was established as a waystation for travelers': ['religious', 'military'],
+  'was established as a waystation for travellers': ['religious', 'military'],
   'began as a riverside mill settlement': ['refuge', 'religious', 'accretion'],
   // TAIL-NARRATIVE-5 (N18 (5)): the rows founded or established at a stroke that no purpose above refuses: they refuse
   // the accretion alone (the rows keyed above with no 'accretion' refuse it already)

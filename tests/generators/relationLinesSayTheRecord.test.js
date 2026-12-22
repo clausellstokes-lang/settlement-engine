@@ -51,7 +51,7 @@ function born(seed) {
   const forced = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/);
   const cfg = calm ? { ...DEFAULT_CONFIG, ...DIALS, settType: calm[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, settType: forced?.[2], selectedStresses: [forced?.[1]], selectedStressesRandom: false };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(cfg), _seatLawVersion: 2 }, null, { seed, customContent: {} }); // the rows below were read under the seat law before the grid's
 }
 /** [census town, must NOT print, prints instead] (the town the reader read, or a town of the 720 that printed it at the base) */
 const BIRTHS = /** @type {Array<[string, string, string]>} */ ([

@@ -15,7 +15,7 @@
  * @enforced-by tests/domain/display/historyShown.test.js
  */
 import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
-import { HISTORY_DESC_VARIANTS } from '../../data/historyDescVariants.js';
+import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
 import { isEdited } from '../userEdits.js';
 
@@ -99,7 +99,7 @@ function kindOf(type) {
     HISTORICAL_EVENTS_DATA.find((e) => e.type === type));
   const live = type === 'population_friction' ? FRICTION_TODAY : template?.byMemory?.unanchored?.description;
   const variants = /** @type {Readonly<Record<string, readonly string[]>>} */ (HISTORY_DESC_VARIANTS)[type] || [];
-  const kind = template && live ? { live, past: [template.description, ...variants].map((line) => {
+  const kind = template && live ? { live, past: [template.description, ...variants, ...(type === 'crime_wave' ? [SMALL_PLACE_CRIME_WAVE] : [])].map((line) => {
     /** @type {string[]} */
     const slots = [];
     const source = line.split(/(\{\w+\})/).map((part) => {
@@ -117,7 +117,7 @@ function toldToday(tension) {
   const line = String(tension.description);
   const kind = kindOf(String(tension.type || ''));
   for (const { re, slots } of kind?.past || []) {
-    const m = re.exec(line);
+    const m = re.exec(line) || re.exec(spelled(line)); // a settlement born before 2026-12-22 holds two lines in the other spelling
     if (!m) continue;
     const said = slots.reduce((out, slot, i) => out.replace(slot, m[i + 1]), kind?.live || '');
     return /\{\w+\}/.test(said) ? line : said; // a name the old sentence does not hold: the line stays as it stands

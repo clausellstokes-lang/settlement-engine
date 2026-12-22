@@ -148,7 +148,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     // BAR2-LABELS LB5 (C14738 C15234): no garrison, militia, watch or hired force stands: no one holds the place (the twin)
     safetyStrains.push({ strain: strainLabel, condition: 'Active Siege' });
     safetyDescs.push(
-      `${inst.hasGarrison || inst.hasMilitia || inst.hasWatch || inst.hasMercenary || inst.hasCharterHall ? `${milRef}, and more harshly as the food runs down` : SIEGE_NO_FORCE_ORDER}. People quarrel over rations, food is sold ` +
+      `${inst.hasGarrison || inst.hasMilitia || inst.hasWatch || inst.hasMercenary || inst.hasCharterHall ? (inst.hasGarrison || small ? `${milRef}, and more harshly as the food runs down` : `${milRef}, and its rule grows harsher as the food runs down`) : SIEGE_NO_FORCE_ORDER}. People quarrel over rations, food is sold ` +
       `under the counter, and the hungry have started to steal.`
     );
   }

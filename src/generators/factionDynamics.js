@@ -16,7 +16,7 @@
  */
 
 import { bornNameOf } from '../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
-import { LEGITIMACY_CUTS, READINESS_BANDS, legitimacyBandOf } from '../data/bandLadders.js'; import { STRESS_POWER_FACES } from '../data/stressPowerFaces.js'; import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../domain/display/powerSentenceName.js'; import { pluralPowerName } from '../domain/display/governanceAccount.js'; /** TAIL-POWERS-B (P3 + the agreement law): a power in a relation line takes its prose form (`say`) and the verb its number (`verb`). NAMES-1 (CN1): the form with its article, "the Elder Council" (`opening` raises a sentence's first "the"), and its possessive "the Guard's" (`sayOf`). @param {{faction?: string} | null | undefined} f */ const say = (f) => powerNameWithArticle(f?.faction); /** @param {{faction?: string}} f @param {string} one @param {string} many */ const verb = (f, one, many) => (pluralPowerName(say(f)) ? many : one); /** @param {{faction?: string}} f */ const sayOf = (f) => `the ${powerPossessive(powerNameAfterArticle(f?.faction))}`; /** @param {unknown} t @returns {any} */ const opening = (t) => (typeof t === 'string' ? t.replace(/(^|[.!?]\s+)the /g, '$1The ') : t); import { DEFAULT_FORTUNE_LAW_VERSION, FORTUNE_LAW_TUNING, SIZE_RELATIVE_FORTUNE_LAW_VERSION, readFortuneLawVersion } from '../domain/fortune/fortuneLaw.js'; // one line: the holder census keys this file by line (FORTUNE-1 U3: the fortune law's import rides it, and its helpers sit below computePublicLegitimacy)
+import { LEGITIMACY_CUTS, READINESS_BANDS, legitimacyBandOf } from '../data/bandLadders.js'; import { STRESS_POWER_FACES } from '../data/stressPowerFaces.js'; import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../domain/display/powerSentenceName.js'; import { pluralPowerName } from '../domain/display/governanceAccount.js'; /** TAIL-POWERS-B (P3 + the agreement law): a power in a relation line takes its prose form (`say`) and the verb its number (`verb`). NAMES-1 (CN1): the form with its article, "the Elder Council" (`opening` raises a sentence's first "the"), and its possessive "the Guard's" (`sayOf`). @param {{faction?: string} | null | undefined} f */ const say = (f) => powerNameWithArticle(f?.faction); /** @param {{faction?: string}} f @param {string} one @param {string} many */ const verb = (f, one, many) => (pluralPowerName(say(f)) ? many : one); /** @param {{faction?: string}} f */ const sayOf = (f) => (say(f).startsWith('the ') ? `the ${powerPossessive(powerNameAfterArticle(f?.faction))}` : powerPossessive(say(f))); /** The power that works in secret against an occupation (data/stressPowerFaces.js, its veiled row): it carries out no one's orders and hunts no thief. @param {{faction?: string} | null | undefined} f */ const isRebels = (f) => STRESS_POWER_FACES.some((row) => row.stress === 'occupied' && row.veiled && row.power === f?.faction); /** @param {unknown} t @returns {any} */ const opening = (t) => (typeof t === 'string' ? t.replace(/(^|[.!?]\s+)the /g, '$1The ') : t); import { DEFAULT_FORTUNE_LAW_VERSION, FORTUNE_LAW_TUNING, SIZE_RELATIVE_FORTUNE_LAW_VERSION, readFortuneLawVersion } from '../domain/fortune/fortuneLaw.js'; // one line: the holder census keys this file by line (FORTUNE-1 U3: the fortune law's import rides it, and its helpers sit below computePublicLegitimacy)
 // ── Public legitimacy contributions ──────────────────────────────────────────
 // Prosperity → ±20
 const PROSPERITY_CONTRIB = {
@@ -358,7 +358,7 @@ export function govCriminalRelation(gov, crim, crimCapture, publicLeg) {
  */
 export function criminalMilitaryRelation(crim, mil, crimCapture, publicLeg) {
   let type, direction, narrative;
-
+  if (isRebels(mil)) return { pair: [crim.faction, mil.faction], type: 'tense', direction: 'stable', captureState: crimCapture, narrative: opening(`${say(mil)} and ${say(crim)} both keep out of the occupiers' sight, and neither hunts the other.`) };
   if (crimCapture === 'corrupted' || crimCapture === 'capture') {
     type = 'corrupted';
     narrative = `${say(mil)} and ${say(crim)} have a working arrangement. Patrol routes avoid certain streets. Certain arrests never happen. The rank and file may not know; the command does.`;
@@ -651,14 +651,14 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       type = type === 'competitive' ? 'competitive' : 'tense';
       narrative = `${say(gov)} ${verb(gov, 'carries', 'carry')} out what ${say(mil)} decides.`;
     }
-
+    if (isRebels(mil)) { type = type === 'competitive' ? 'competitive' : 'tense'; narrative = `${say(mil)} takes no orders from ${say(gov)}. It works in secret against the occupation.`; }
     direction = stressed('under_siege') ? 'escalating'  // military power rising in crisis
               : stressed('indebted')    ? 'declining'    // underfunded military weakening
               : ratio > 1.0             ? 'escalating'   // military gaining on governance
               : 'stable';
 
     addRel({ pair: [gov.faction, mil.faction], type, direction, ratio: Math.round(ratio*100)/100, narrative,
-      dmNote: type === 'competitive' ? 'The military commander is a political actor. Their cooperation must be maintained, purchased, or circumvented.' : null });
+      dmNote: type === 'competitive' && !isRebels(mil) ? 'The military commander is a political actor. Their cooperation must be maintained, purchased, or circumvented.' : null });
   }
 
   // ── Governing ↔ Merchant ────────────────────────────────────────────────────
@@ -676,7 +676,7 @@ export function computeFactionRelationships(factions, tier, instFlags, publicLeg
       narrative = `${say(gov)} ${verb(gov, 'needs', 'need')} the taxes and loans of ${say(merc)}, and ${say(merc)} ${verb(merc, 'needs', 'need')} ${say(gov)} to enforce ${verb(merc, 'its', 'their')} contracts and keep the law. Neither can afford to ruin the other.`;
     } else {
       type = 'subordinate';
-      narrative = `${say(merc)} ${verb(merc, 'works', 'work')} under the rules ${say(gov)} ${verb(gov, 'sets', 'set')}, and ${verb(merc, 'pays', 'pay')} for a hearing in the hall when it wants something.`;
+      narrative = `${say(merc)} ${verb(merc, 'works', 'work')} under the rules ${say(gov)} ${verb(gov, 'sets', 'set')}, and ${verb(merc, 'pays', 'pay')} for a hearing in the hall when ${verb(merc, 'it wants', 'they want')} something.`;
     }
 
     direction = (instFlags?.economyOutput > 65) ? 'escalating'    // merchant wealth growing

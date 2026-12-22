@@ -17,9 +17,12 @@ export const CLOTH_WORKED_LINE = 'Cloth is woven or finished here.';
 
 /** The metal lines read by `METAL_WORK_LINES` (each says metal is smelted or worked here, or that the forges burn). */
 /** The metalwork line where coal stands and no iron does (COHERENCE-AGREE cure 7); it says the iron is bought in. */
-export const LOCAL_COAL_LINE = 'Local coal fires the forges, but the iron is bought in; this income stream leans on the trade route.';
+export const LOCAL_COAL_LINE = 'Local coal fires the forges, but the iron is bought in, so the work depends on the trade route.';
+/** The two metal lines as settlements born before 2026-12-22 hold them (`METAL_WORK_LINES` answers those too). */
+const METAL_LINES_BEFORE = Object.freeze(['Local coal fires the forges, but the iron is bought in; this income stream leans on the trade route.',
+  'Iron imported from mining regions and worked locally; this income stream is vulnerable to supply disruption.']);
 export const LOCAL_ORE_LINE = 'Local ore feeds the smithy directly. Metalwork income is not trade-route dependent.';
-export const IRON_IMPORTED_LINE = 'Iron imported from mining regions and worked locally; this income stream is vulnerable to supply disruption.';
+export const IRON_IMPORTED_LINE = 'Iron is brought in from mining country and worked here; if the iron stops coming, so does the income.';
 export const METAL_WORKED_LINE = 'Metal is smelted or worked here.';
 /** BAR7-ECON item 1 (8f; vetoable by the owner): the metal line's twin where the metal chain is impaired, as the cloth line's is. */
 export const METAL_SHORT_LINE = 'Little metal is worked here while the metal trade is short of what it needs.';
@@ -69,4 +72,4 @@ export function ordinaryIncomeLineOf(desc, town, reading = null) {
 }
 
 /** The metal lines that say metal is smelted or worked here, or that the forges burn (LEFT-CHAIN L7's twin answers each). */
-const METAL_WORK_LINES = new Set([METAL_WORKED_LINE, METAL_SHORT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, LOCAL_COAL_LINE]);
+const METAL_WORK_LINES = new Set([METAL_WORKED_LINE, METAL_SHORT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, LOCAL_COAL_LINE, ...METAL_LINES_BEFORE]);

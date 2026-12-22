@@ -3,7 +3,7 @@
  * 00590, 29930, 08729): A TIMELINE EVENT'S LASTING EFFECT NAMES ONLY WHAT THE PLACE CAN HOLD. Measured on the census's
  * 720 (false / printing): watch towers and muster drills with no force of any kind (28 / 157); a levy roster kept in
  * the archive (34 / 142), a standing security office (57 / 184), denunciation records sealed in the archive (65 / 202)
- * and a standing arbitration council (7 / 112) below a town; two rival congregations in a thorp (12 / 136); grain
+ * and a standing council of arbitration (7 / 112) below a town; two rival congregations in a thorp (12 / 136); grain
  * reserves mandated by ordinance below a village or under a famine (17 / 46). The file's form: a declared sibling set in
  * `historyData.js :: HISTORY_DESC_SIBLINGS`, the twin true where the original is refused, draw-free
  * (`generators/history/sizedLastingEffects.js`). The tabs' event card and the exports' history section print the one field.
@@ -43,8 +43,8 @@ const MUST_NOT = [
   ['r2s-wartime-village-3', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
   ['r2r-thorp-5', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
   ['r2s-plague_onset-thorp-2', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
-  ['r2r-hamlet-51', /standing arbitration council/, /Wage disputes are still settled by the heads of the families/],
-  ['r2r-village-0', /standing arbitration council/, /Wage disputes are still settled by the heads of the families/],
+  ['r2r-hamlet-51', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
+  ['r2r-village-0', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
   ['r2r-thorp-21', /Emergency grain reserves mandated by ordinance/, /Every household has put grain by against lean years since the shortage/],
   ['r2s-famine-town-0', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
   ['r2s-famine-metropolis-1', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
@@ -56,7 +56,7 @@ const KEEP = [
   ['r2r-town-1', /A standing security office and informant network persist/],
   ['r2r-town-16', /Denunciation records from the panic remain sealed in the archive/],
   ['r2r-hamlet-4', /Two rival congregations still divide the settlement's faithful/],
-  ['r2r-town-0', /Wage disputes settled by a standing arbitration council since founded/],
+  ['r2r-town-0', /Wage disputes are settled by a standing council of arbitration, founded that year/],
   ['r2r-village-3', /Emergency grain reserves mandated by ordinance since the shortage/],
 ];
 

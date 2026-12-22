@@ -8,6 +8,10 @@ import { COURT_AND_PRISON, COURT_NO_PRISON } from '../../src/generators/safetyPr
 import { GUARD_LAW_FRAMES } from '../../src/domain/display/guardLineUnderTheLaw.js';
 import { PRESSURE_SENTENCES } from '../../src/generators/narrativeText.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { computeFactionRelationships } from '../../src/generators/factionDynamics.js';
+import { deriveSupplyRiskAnalysis } from '../../src/generators/economy/foodBalance.js';
+import { sizedLastingEffects } from '../../src/generators/history/sizedLastingEffects.js';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
 
 describe('the forge says who', () => {
   it('two bodies catch, one catches, and each line is found by its frame', () => {
@@ -32,4 +36,41 @@ describe('the forge says who', () => {
     expect(lines.some((line) => line.startsWith('The established merchants fund civic works'))).toBe(true);
     expect(lines.filter((line) => line.includes('Established merchant community'))).toEqual([]);
   }, 60000);
+});
+
+/** The faulty lines of the chair's order of 2026-12-22, each cured where it is written. */
+describe('the forge says what is so', () => {
+  const PUBLIC = /** @type {any} */ ({});
+  const power = (/** @type {string} */ faction, /** @type {number} */ strength, /** @type {string} */ category, isGoverning = false) => ({ faction, power: strength, category, isGoverning });
+  const tie = (/** @type {any[]} */ powers, /** @type {string[]} */ stresses, /** @type {string} */ other) => computeFactionRelationships(powers, 'town', {}, PUBLIC, stresses)
+    .find((/** @type {any} */ row) => row.pair.includes(other));
+
+  it('the merchants pay when they want something', () => {
+    const row = tie([power('Town Council', 60, 'government', true), power('Merchant Guilds', 20, 'economy')], [], 'Merchant Guilds');
+    expect(row.narrative).toMatch(/pay for a hearing in the hall when they want something\.$/);
+  });
+
+  it('the rebels under an occupation carry out nobody\'s orders and hunt no thieves', () => {
+    const powers = [power('The Occupiers', 60, 'military', true), power('Resistance Network', 8, 'military'), power('Criminal Network', 20, 'criminal')];
+    const rows = computeFactionRelationships(powers, 'town', { safetyRatio: 3 }, PUBLIC, ['occupied'])
+      .filter((/** @type {any} */ row) => row.pair.includes('Resistance Network'));
+    expect(rows.map((/** @type {any} */ row) => row.narrative)).toEqual([
+      'The Resistance Network takes no orders from the Occupiers. It works in secret against the occupation.',
+      "The Resistance Network and the Criminal Network both keep out of the occupiers' sight, and neither hunts the other.",
+    ]);
+  });
+
+  it('bandits on the food road are told where the road is, and not under a siege', () => {
+    const hooks = (/** @type {any} */ config) => deriveSupplyRiskAnalysis(900, {}, [], { tier: 'town', ...config }, { deficit: 50, dailyProduction: 50, dailyNeed: 100 }, null)
+      .plotHooks.map((/** @type {any} */ h) => h.category);
+    expect(hooks({ tradeRouteAccess: 'road' })).toContain('Bandit Raids');
+    expect(hooks({ tradeRouteAccess: 'river' })).not.toContain('Bandit Raids');
+    expect(hooks({ tradeRouteAccess: 'isolated' })).not.toContain('Bandit Raids');
+  });
+
+  it('a small place takes its own words for borrowing', () => {
+    const [town, village] = ['town', 'village'].map((tier) => sizedLastingEffects(['Municipal borrowing now capped by a charter clause'], () => factsOf(/** @type {any} */ ({ tier, institutions: [] }))));
+    expect(town).toEqual(['Municipal borrowing now capped by a charter clause']);
+    expect(village).toEqual(["Nothing is borrowed in the settlement's name now unless the heads of the families agree"]);
+  });
 });

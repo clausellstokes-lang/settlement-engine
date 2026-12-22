@@ -536,7 +536,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
             source: goodName + ' Trade',
             percentage: Math.max(5, Math.round(ecoInstFlags.economyOutput / 12)),
             desc:
-              'Revenue from locally produced ' + goodName.toLowerCase() + ' sold to merchants and neighboring settlements.',
+              'Revenue from locally produced ' + goodName.toLowerCase() + ' sold to merchants and neighbouring settlements.',
           });
         }
       });

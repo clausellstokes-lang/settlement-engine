@@ -387,7 +387,7 @@ describe('B6 the founder agrees with the Origin row in place and purpose (TAIL-N
     ['r2r-city-20', /^a military command/, /^a military command/, /strategic mountain pass/], // no city founder agrees with the mine: FA moves the row
     ['r2s-plague_onset-city-3', /^a military command/, /^a military command/, /strategic mountain pass/],
     ['r2s-monster_pressure-city-3', /^a military command/, /^royal decree/, /riverside mill settlement/],
-    ['r2s-mass_migration-village-2', /^escaped serfs/, /^a community of tradespeople/, /waystation for travelers/],
+    ['r2s-mass_migration-village-2', /^escaped serfs/, /^a community of tradespeople/, /waystation for travellers/],
   ]);
   it('the founder and the Origin row agree; the founder that could not be is gone or its row moved (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([seed, refused, founder, row]) => {
@@ -456,7 +456,7 @@ describe('B7 the notes, the wartime arrival and the accretion read the founding 
   const STROKE = /** @type {Array<[string, RegExp]>} */ ([
     ['r2r-metropolis-10', /^grew from a fishing village into a maritime hub/], // drew the coastal trading port; no metropolis founder agrees here, so FA moves the row
     ['r2s-occupied-metropolis-3', /market metropolis where merchants could meet/],
-    ['r2r-metropolis-12', /waystation for travelers/], ['r2r-metropolis-46', /local stone cuts cleanly/],
+    ['r2r-metropolis-12', /waystation for travellers/], ['r2r-metropolis-46', /local stone cuts cleanly/],
     ['r2r-metropolis-52', /exploit the natural harbour/], ['r2s-famine-metropolis-2', /river became navigable/],
   ]);
   it('the accretion never stands beside a row founded at a stroke; the founder or the row resolves and the pair agrees (every row)', () => {

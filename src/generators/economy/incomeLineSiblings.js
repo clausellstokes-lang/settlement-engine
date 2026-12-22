@@ -22,7 +22,7 @@ export const GRAIN_OWN_FIELDS_LINE = 'Grain from local fields sold within the se
 /** Its twin where the roster holds no forge house (COHERENCE-AGREE-8, REVIEW-AGREE-3 T3). UPKEEP-10 (the row banked at
  * point 49, `after-base: defence`): it names no forge, here or elsewhere; it says what its gate makes true (coal among
  * the exports, no siege: `trueIncomeDesc`). */
-export const LOCAL_COAL_SOLD_LINE = 'Coal is dug here and sold on to other towns, so this income stream leans on the trade route.';
+export const LOCAL_COAL_SOLD_LINE = 'Coal is dug here and sold on to other towns, so what it earns depends on the trade route.';
 
 export const INCOME_LINE_SIBLINGS = Object.freeze({
   // F7 (REVIEW-AGREE): "surplus" only where the food record holds one — the site's gate is
@@ -58,7 +58,7 @@ export const REMEDIES_SHORT_LINE = 'Remedies and preparations are made here, but
 export const GRAIN_BOUGHT_LINE = 'Grain purchased from farming regions and resold or processed locally; margin depends on stable supply routes.';
 export const WOOL_LOCAL_LINE = 'Local flocks provide raw wool; weavers and fullers convert it to cloth sold across the region.';
 export const WOOL_LOCAL_WORKED_LINE = 'Local flocks provide raw wool, and cloth is woven or finished here.';
-export const WOOL_BOUGHT_LINE = 'Wool bought from pastoral regions and processed locally: value-add trade dependent on consistent supply.';
+export const WOOL_BOUGHT_LINE = 'Wool is bought from sheep country and made into cloth here; the trade lasts only while the wool keeps coming.';
 export const FISH_EXPORT_LINE = 'Catch landed and sold fresh or preserved; salt fish are a major regional export commodity.';
 export const FISH_LANDED_LINE = 'Catch landed here and sold fresh or preserved.';
 export const FISH_SOLD_LINE = 'Fish is sold here, fresh or preserved.';
@@ -71,10 +71,10 @@ export const FISH_RITES_LINE = 'The waters here are worked thin; rites keep the 
  * stands (TAIL-DEFECON-3, #07231, X9 29522): goods still pass through the crossroads; no house collects a duty on them. */
 export const ENTREPOT_LINE = 'Transit duties, warehouse fees, and re-export premiums from goods passing through the crossroads.';
 export const ENTREPOT_PLAIN_LINE = 'Goods passing through the crossroads, and what their traders spend while they stop.';
-export const QUARRY_LINE = 'Local quarry provides dressed stone to regional builders: reliable income with low transport overhead.';
+export const QUARRY_LINE = 'Local quarry provides dressed stone to regional builders: a steady income, as the stone has not far to go.';
 /** The quarry line's twin where the place sells no stone (TAIL-DEFECON-3, #18655): the quarry stands, its stone stays. */
 export const QUARRY_OWN_LINE = 'Stone is quarried here for the place\'s own building.';
-export const MASONS_LINE = 'Stone masons work imported material; the quarrying income notation reflects processing margin only.';
+export const MASONS_LINE = 'Stone masons work stone brought in from elsewhere, and what they earn is for the work, not for the stone.';
 /** The tithes line declared on its own text (it names the faith's house), then its constant. */
 const TITHES_RENTS_SET = Object.freeze([
   Object.freeze({ text: 'Mandatory tithes plus rent income from church-owned land dominating the local economy.', needs: Object.freeze(['sacredHouse']) }),
