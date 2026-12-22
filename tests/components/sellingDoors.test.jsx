@@ -183,12 +183,14 @@ describe("the FAQ's answer on cancelling (PricingBands.jsx; T-4 (d), then RULED-
 });
 
 describe("row 34 — the visitor's teaser (AnonTierTeaser.jsx)", () => {
-  test('door closed: each of its bullets that sells a closed thing wears the mark', () => {
+  // RE-AIMED (sheet 7, row 766): the strip sells what opens at launch, so no line of it waits for a door.
+  test('door closed: its three Cartographer lines, none of them behind a door', () => {
     render(<AnonTierTeaser onSignIn={() => {}} />);
-    expect(markedLines().map((l) => l.replace(/^·\s*/, ''))).toEqual([
-      'Advance time and run the region for years',
-      'Wars that resolve themselves, and a living pantheon',
+    const plan = [...document.querySelectorAll('article')].at(-1);
+    expect([...plan.querySelectorAll('li')].map((li) => li.textContent)).toEqual([
+      '· Unlimited saved settlements', '· Campaigns: link settlements into one Realm', '· 30 credits every month',
     ]);
+    expect(marks()).toEqual([]);
   });
   test('doors opened by the double: no mark', () => {
     ALL_OPEN();

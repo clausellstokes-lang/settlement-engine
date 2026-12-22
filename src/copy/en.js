@@ -575,15 +575,14 @@ export const en = Object.freeze({
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"
         // is no longer a premium bullet. The premium product is the living
         // SIMULATION; storage/saves stays as a secondary bullet.
+        // The first three are the lines a visitor reads on Forge (AnonTierTeaser.jsx).
         features: [
-          'Advance time and run the region for years',
+          'Unlimited saved settlements',
           'Campaigns: link settlements into one Realm',
-          'Wars that resolve themselves, and a living pantheon',
+          '30 credits every month',
           'Custom content',
           'Import settlements from the Gallery',
-          'Unlimited saves',
           'Unlimited PDF and JSON export of every settlement',
-          '30 narrative credits every month, then pay-per-use packs',
         ],
       },
       // ⛔ A CHAIR IS GIVEN, NEVER SOLD (DESIGN_FOUNDERS_HALL §1/§5, ODQ §118).

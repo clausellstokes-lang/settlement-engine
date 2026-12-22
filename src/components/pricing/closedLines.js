@@ -20,8 +20,6 @@ const D2 = Object.freeze([DOOR.CUSTOM_CONTENT]);
 /** @type {Readonly<Record<string, readonly string[]>>} */
 export const CLOSED_LINES = Object.freeze({
   // The tier bullets (pricing.tiers.cartographer.features).
-  'Advance time and run the region for years': D1,
-  'Wars that resolve themselves, and a living pantheon': D1,
   'Custom content': D2,
   // The simulation-led variant's bullets (pricing.variant.tiers.cartographer.features).
   'Advance time and the region runs for years': D1,
