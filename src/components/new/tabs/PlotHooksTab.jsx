@@ -8,6 +8,7 @@
  * rendered inline inside SummaryTabV2; promoted to its own sub-tab so DM
  * Summary and Plot Hooks read as the distinct surfaces the spec calls for.
  */
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { useMemo } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPlotHooks.css';
@@ -112,7 +113,7 @@ export function foldSharedHookText(hooks) {
     const seen = text ? byText.get(text) : undefined;
     if (!seen) { const copy = { ...hook }; out.push(copy); if (text) byText.set(text, { hook: copy, sources: [String(hook?.source ?? '')] }); continue; }
     const source = String(hook?.source ?? '');
-    if (!seen.sources.includes(source)) { seen.sources.push(source); seen.hook.source = seen.sources.join(' · '); }
+    if (!seen.sources.includes(source)) { seen.sources.push(source); seen.hook.source = orderByName(seen.sources, nameOrTokenCase).join(' · '); }
   }
   return out;
 }
@@ -163,7 +164,8 @@ export default function PlotHooksTab({ settlement, publicDossier = false }) {
   return (
     <Surface as="article" className="lk-page lk-plothooks-page">
       {groups.map(({ page, hooks }) => {
-        const sourceGroups = groupHooksBySource(foldSharedHookText(hooks));
+        // sorted last of all: which card a shared line folds into goes by the collector's order
+        const sourceGroups = orderByName(groupHooksBySource(foldSharedHookText(hooks)), (g) => nameOrTokenCase(g.source));
         return (
         <section key={page.id} className="lk-block" data-testid={`plot-hooks-from-${page.id}`}>
           <SectionHead id={`plot-hooks-${page.id}`}>{page.label}</SectionHead>
