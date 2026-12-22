@@ -14,8 +14,8 @@
  * Draw-free. Mutates the roster it is handed, as the power step's other writers do.
  */
 import { houselessPowersOf } from './rulerKin.js';
-import { BASE_POWER_WORDS } from '../../data/basePowerNames.js';
-import { CRISIS_GOVERNMENTS } from '../../data/governmentGrid.js';
+import { BASE_POWER_WORDS, bornNameOf } from '../../data/basePowerNames.js';
+import { CRISIS_GOVERNMENTS, CRISIS_ROWS } from '../../data/governmentGrid.js';
 import { FOLK_WEIGHT, OCCUPIER_ABOVE_FOLK, OFFICE_WEIGHT, seatOf, strongMagicWeight } from '../../domain/seat/seatContest.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
 
@@ -79,14 +79,29 @@ export const officeRowOf = (tier) => ({ faction: rowNameOf('folk', tier), modifi
  */
 
 /**
+ * The rows a crisis brought, settled into the powers that stand (`CRISIS_ROWS`): what neither stays nor joins goes. In place.
+ * @param {Row[]} factions @param {ReadonlyArray<Row>} brought the rows the crisis step pushed
+ */
+export function settleCrisisRows(factions, brought) {
+  for (const row of brought) {
+    const name = String(bornNameOf(row.faction));
+    if (CRISIS_ROWS.stays.includes(name)) continue;
+    const joined = CRISIS_ROWS.joins[name] ? factions.find((f) => f !== row && bornNameOf(f.faction) === bornNameOf(CRISIS_ROWS.joins[name])) : undefined;
+    if (joined) joined.power += row.power;
+    factions.splice(factions.indexOf(row), 1);
+  }
+}
+
+/**
  * @param {Row[]} factions the roster, the office's row marked, the crisis reckoned
- * @param {{ tier: string, seat: SeatHeld | null, settled: boolean, institutions: Array<any>, governmentHouse: boolean, legitimacy: number, crisis: string[], magic: number }} at
- *   settled: the density law settles the list at the birth's end; institutions: the native roster; governmentHouse: one stands; legitimacy: the band's factor; crisis: the types that stand;
+ * @param {{ tier: string, seat: SeatHeld | null, settled: boolean, brought: ReadonlyArray<Row>, institutions: Array<any>, governmentHouse: boolean, legitimacy: number, crisis: string[], magic: number }} at
+ *   brought: the rows the crisis pushed; settled: the density law settles the list at the birth's end; institutions: the native roster; governmentHouse: one stands; legitimacy: the band's factor; crisis: the types that stand;
  *   magic: 0 to 100
  * @returns {SeatedRoster}
  */
-export function seatTheRoster(factions, { tier, seat, settled, institutions, governmentHouse, legitimacy, crisis, magic }) {
+export function seatTheRoster(factions, { tier, seat, settled, brought, institutions, governmentHouse, legitimacy, crisis, magic }) {
   const councils = CRISIS_GOVERNMENTS.map((c) => c.name);
+  settleCrisisRows(factions, brought);
   const office = /** @type {Row} */ (factions.find((f) => f.isGoverning));
   const said = { modifiers: /** @type {string[]} */ (office.modifiers || []), tail: String(office.desc || '').trim() };
   const eased = office.power / OFFICE_SCALE;

@@ -292,6 +292,24 @@ export const CRISIS_GOVERNMENTS = Object.freeze([
   Object.freeze({ kind: 'succession_void', name: 'Regency', way: null, ruler: 'Regent', over: Object.freeze(/** @type {Way[]} */ (['crown'])), line: 'The ruler is gone and no heir is agreed, so a regent governs until one is.' }),
 ]);
 
+/**
+ * THE ROWS A CRISIS BRINGS (R81, the owner's word of 2026-12-22: a crisis boosts the power that already stands). A crisis makes a
+ * standing power stronger or weaker; it adds a row of its own only for the Occupiers and for rebels. By the names the crisis step
+ * pushes (`power/stressFactions.js`), read by `power/seatedRoster.js` before the contest:
+ *   `stays`  the Occupiers and the rebels, whole;
+ *   `joins`  the row goes and its figure joins the power named here (nothing is added where that power is not on the list);
+ *   any other row a crisis brings goes and joins nobody: its factor on the standing power is the boost (the councils, the
+ *   hunters, the claimants, the creditors), or it leans on no power (an inquiry, a split realm's blocs, newcomers, emigrants, peace).
+ */
+export const CRISIS_ROWS = Object.freeze({
+  stays: Object.freeze(['Occupation Authority', 'Resistance Network', "People's Council", 'Reform Movement', "Commons' Reform Assembly",
+    "Journeymen's League", 'Loyalist Noble Opposition', "Reform Stewards' Coalition", 'Revolt Leadership']),
+  joins: Object.freeze(/** @type {Readonly<Record<string, string>>} */ ({
+    'Abolitionist Network': 'Revolt Leadership', 'Grain Holders': 'Merchants', 'New Faith Community': 'Religion',
+    'Reform Congregation': 'Religion', 'Conversion Enforcement Office': 'Religion', 'Underground Old Faith': 'Religion',
+  })),
+});
+
 /** @typedef {Readonly<{ power: GridPower, way: Way, tiers: ReadonlyArray<string>, binds: boolean }>} GovernmentHouse */
 /** @param {GridPower} power @param {Way} way @param {string[]} tiers @param {boolean} [binds] @returns {GovernmentHouse} */
 const house = (power, way, tiers, binds = false) => Object.freeze({ power, way, tiers: Object.freeze(tiers), binds });

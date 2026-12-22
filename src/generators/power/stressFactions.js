@@ -306,7 +306,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           }) || {}
         ).faction;
         const N = typeof getInstFlags == 'function' ? getInstFlags(config || {}, institutions || []) : {},
-          ye = (N.militaryEffective || 50) >= 55 && (N.economyOutput || 50) >= 45,
+          ye = warGoesWell(N),
           // COHERENCE-POWERS-7 (cold list REVIEW-W2A-3 #709 #712): a town that governs itself as an independent polity
           // ("No higher lord, no external charter": the roster's City-state government) has no crown to appoint or command
           sovereign = (institutions || []).some((i) => /^city-state government$/i.test(String(i?.name || '')));
@@ -464,5 +464,8 @@ const WARTIME_SOVEREIGN_MILITARY = Object.freeze({
   text: ' Wartime has turned this power from a civic institution into an arm of the war. Authority over the war flows through military channels now.', // BAR3-POWERS (C9941): no rank
   needs: Object.freeze(['crisis: wartime']),
 });
+
+/** Whether a war goes well for the place: where it does not, someone argues for peace. @param {any} flags `getInstFlags`'s answer */
+export const warGoesWell = (flags) => (flags?.militaryEffective || 50) >= 55 && (flags?.economyOutput || 50) >= 45;
 
 import { governmentMatchName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
