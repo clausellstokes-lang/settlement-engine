@@ -113,6 +113,7 @@ describe('the First Hundred page, from the server\'s roll', () => {
     expect(container.textContent).toContain('Members appear by their public name, never by their account.');
     // RE-AIMED (NEW WORDS 2, rows 32, 33): the places are counted over the roll, by the server's count, and nowhere again
     expect(container.querySelector('.sg .sg-roll-group')?.textContent).toBe('4 of 100 places held');
+    // anchored: the closing line and the count are asserted on the same page just above
     expect(container.textContent).not.toContain('remaining');
   });
 

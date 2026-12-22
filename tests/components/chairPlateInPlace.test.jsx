@@ -48,7 +48,7 @@ describe('MONEY $2: the founder\'s plate unfolds in the page\'s flow', () => {
     for (const words of ['Chair IX', 'Elodie', 'Keeps small towns and long winters.']) {
       expect(part.textContent).toContain(words);
     }
-    // NEW WORDS 2, row 30: the consent line went; the words above are asserted on the same part
+    // anchored: the plate's words are asserted on the same part just above (NEW WORDS 2, row 30: the consent line went)
     expect(part.textContent).not.toMatch(/consent/i);
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
   });

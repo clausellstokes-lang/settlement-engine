@@ -819,17 +819,19 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
 describe('HomeLanding: a heading\'s sentences each start their own line (site-page landing step 7, 2026-12-08)', () => {
   // RE-CAST (SITE-PAGE LANDING 7, 2026-12-09): the closing heading is no longer here. The owner's
   // veto put the closing stop back to today's drawing, its heading with it (the arm below).
-  test('desk: the Forge and Realm headings break once, after the first sentence, and read as their keys', async () => {
+  test('desk: the Forge heading breaks once, after the first sentence; the Realm\'s one sentence stands whole; each reads as its key', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    for (const [id, key] of [['sf-forge-title', landing.forge.h2], ['sf-realm-title', landing.realm.h2]]) {
-      const h2 = container.querySelector(`#${id}`);
-      expect(h2.textContent, id).toBe(key);
-      expect(h2.querySelectorAll(':scope > span'), id).toHaveLength(2);
-      const first = h2.firstChild.textContent;
-      expect(first, id).toMatch(/[.!?] $/);
-      expect(key.startsWith(first), id).toBe(true);
-    }
+    const h2 = container.querySelector('#sf-forge-title');
+    expect(h2.textContent).toBe(landing.forge.h2);
+    expect(h2.querySelectorAll(':scope > span')).toHaveLength(2);
+    const first = h2.firstChild.textContent;
+    expect(first).toMatch(/[.!?] $/);
+    expect(landing.forge.h2.startsWith(first)).toBe(true);
+    // RE-AIMED (NEW WORDS 2, row 7): the Realm's heading is one sentence now, so nothing in it breaks
+    const realm = container.querySelector('#sf-realm-title');
+    expect(realm.textContent).toBe('Then let the world happen to it.');
+    expect(realm.children).toHaveLength(0);
     expect(container.querySelector('#sf-voice-title br')).toBeNull();
     expect(container.querySelector('#sf-commons-title br')).toBeNull();
   });
