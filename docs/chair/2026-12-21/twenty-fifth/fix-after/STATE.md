@@ -8,32 +8,49 @@
   rows, the pins that move with it and tests/security/registerClassesMadeTrue.pglite.test.js (28 cases). Red first without 232; 14 plants,
   each red on its own case, taken out. Applied by no seat: the owner applies it, after 226 to 231.
 - 319aeb0f3c (8) the re-aim by the chair's words of 23:10 and 23:22 UTC: two exact lists gain the two rows whose class changed.
-### AT WORK
-- (10) supabase/migrations/233_shared_copy_follows_the_page.sql (the file the chair named) and src/domain/display/galleryVeil.js: the shared
-  copy keeps a crisis's parts back with the plot hooks. To be HELD for READER 1. Its words are in the chair's message of 23:14 UTC alone.
+- 4260c41a32 (10) HELD for READER 1: supabase/migrations/233_shared_copy_follows_the_page.sql (the file the chair named) and its twins in
+  src/domain/display/galleryVeil.js and publicSafe.js: the shared copy keeps a crisis's parts back with the plot hooks.
+  tests/security/sharedCopyFollowsThePage.pglite.test.jsx (21 cases), red without either half. Applied by no seat.
+- e854fe78b1 (10) the re-aim of eleven cases in six files (RE-AIMED below).
+- 45f3556403 (10) RULE 2: the Crisis page's Levers head and line stand only where the crisis holds a cast; one case each way.
+- 0cc1f51504 (10) the same in the print and the journal; a crisis that holds a cast prints as before, to the byte.
 ### RED AND WHY (run by name on this lane)
 - Red on the base too: netCurrentExtractorAnchor.walker (six files, none of this seat); testRatchet's owner-gated row (the deploy guide's
   head line); ops/migrationRehearsal (the wave manifest ends at 217).
 - Red by 232 until the join: docCounts and architectureFreshness (the migrations' count, 225 stated, 226 on this lane; the head, 225 stated);
   migrationRehearsal also names the gap 225 to 232, which 226 to 231 fill from other lanes.
 - Green by name: the 97 other database files of tests/security and tests/ui that name these functions or read the chain, and 40 static files.
+- By 233, until the join: the stated count is 227 here (225 stated).
+- pdfCureIncomeMixServed (2) and launchLock.upsells (1): red on the base alike, not of this seat.
 ### FOR THE JOIN
+- 233 states the sanitizer from 217, its last body on every lane; closeHead214 pins that. A later file that states it moves that pin again.
 - hostedDefaultGrants: the count of ANYONE rows is 58 here and 60 on the merged copy (the makers' and the first-hundred lanes add one each).
 - The stated migrations' count, head and wave manifest are made once, on the merged copy.
 ### RE-AIMED (each kind)
 - hostedDefaultGrants: USER's visitor set 58 to 55 with its digest, ANYONE 59 to 58 (the chair's named change of 23:02 UTC, in (8)).
 - hostedDefaultGrants and migration213AccessClosures: two exact lists, two rows each (23:10 and 23:22 UTC), 319aeb0f3c.
 - migrationSearchPathPin: two names leave the baseline, one the ledger, both shrink-only (in (8)).
+- (10), under the owner's signing of 19:28:49 UTC on 2026-12-20, the chair's words of 00:00 and 00:22 UTC on 2026-12-22, e854fe78b1:
+  closeCarryLikeWithLike 1, ledgerLeakSql 1, gallerySanitizer 1, hiddenPowerAnyCase 1, ledgerLeak 6, closeHead214 1. The parts served ->
+  the parts absent, a hidden name nowhere in the served copy, the old values kept where the hooks are out; the last definer 217 -> 233.
 ### FOR STRIKING
 - A town's name with no title, and a realm's name, have no length in the site's own fields: served to 480, as a title is stored.
 ### CHOICES NOT BUILT
 - The page's own text mask (src/domain/display/publicSafe.js) still writes the phrase as 217 did; it differs from 232's only where a hidden
   name lies inside the phrase itself.
 - get_gallery_map reads a member list as before: one map's own page, not a list.
-### RESUME PLAN (FIX 4)
+### NOT BUILT, WAITING
+- (10) A: the listed read's chronicle takes the map road's own condition (the chair's message of 23:50 UTC). It must be stated from the
+  function's LAST body, which is 231's (lane/makers), not 225's: 233 runs after 231, so 225's body would undo 231. PROPOSED: the
+  chair names lane/makers' tip, it is taken by a plain merge, and 233 states 231's body with the one condition, read from the stored row.
+- (11) supabase/migrations/234 (the file the chair named): the Gallery's lists read a small tile (faster lists). The chair's message of
+  00:06 UTC holds its whole words; READER 1 has a tried prototype; READER 4 reads it. For the next builder.
+### RESUME PLAN (FIX 4, closing at its context line)
 1. Read SEAT-FIX-4.txt, COMMON-TWENTY-FIFTH.md and this section; `npm ci`; work at this lane's tip.
-2. (9), (8) and the re-aim are pushed and wait for READER 1.
-3. (10): ask the chair for its words (23:14 UTC); red first, a new file under tests/security and a parity case of page beside server.
+2. (9), (8), (10) and their re-aims wait for READER 1. Cure what it finds, each in a commit of its own.
+3. (10) A once the chair has ruled it; its case red first: the condition both ways, on the listed read and the preview.
+4. (11) as the chair's message of 00:06 UTC orders it.
+5. Memory: at most three heavy test processes at once on this machine; editModeSharedCopy alone, by itself.
 
 ---
 
