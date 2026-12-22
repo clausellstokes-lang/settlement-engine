@@ -163,7 +163,7 @@ export function relationshipsDeskLists(settlement) {
  * and the two would drift the first time an engagement grew a field. The section's markup
  * is untouched — it already reads `{title, description}` with both optional.
  *
- * `title` is the pair exactly as the screen's card heads it ("A vs B"); `parties` is
+ * `title` is the pair exactly as the screen's card heads it ("A against B"); `parties` is
  * deliberately NOT emitted, because the caption would restate the title verbatim under it.
  * The row's own `description` carries the roles, the partner settlement and the nature,
  * which is what the screen's sub-line and badge carry.
@@ -178,7 +178,7 @@ export function relationshipEngagementCards(settlement) {
       ? [text(row.factionName), text(row.partnerFactionName)]
       : [text(row.npcName), text(row.partnerName)];
     return {
-      title: own && partner ? `${own} vs ${partner}` : (own || partner),
+      title: own && partner ? `${own} against ${partner}` : (own || partner),
       description: text(row.description),
     };
   }).filter((card) => card.title || card.description);

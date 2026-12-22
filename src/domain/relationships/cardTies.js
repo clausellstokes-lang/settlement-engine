@@ -7,6 +7,7 @@
  * TODO(PEOPLE-5): a v1 save's undirected `npc1Id`/`npc2Id` pair is read as `from`/`to` by the save
  * migration (M-7), not by a shim here.
  */
+import { statusCase } from '../display/labelCase.js';
 
 /**
  * @typedef {{ from?: unknown, to?: unknown, type?: string, typeName?: string, description?: string,
@@ -26,6 +27,12 @@ export function tiesOfCard(relationships, npcId) {
     calledBy: list.filter((r) => r && String(r.to ?? '') === id && String(r.from ?? '') !== id),
   };
 }
+
+/**
+ * A tie's kind as a line prints it, in sentence case ("Genuine respect"): the stored word keeps its capitals ("Genuine
+ * Respect"), for keys and matches read it. @param {unknown} kind @returns {string}
+ */
+export const tieKindShown = (kind) => String(statusCase(typeof kind === 'string' ? kind : '') || '');
 
 /**
  * The card's ties as one ordered list of lines: its own first ("→ the other end"), then each

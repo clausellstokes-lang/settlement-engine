@@ -6,6 +6,7 @@
 
 import { plotHookText } from '../../lib/proseSeams.js';
 import { formatCount } from '../../domain/formatNumber.js';
+import { tieKindShown } from '../../domain/relationships/cardTies.js';
 
 export function cap(s) {
   if (!s || typeof s !== 'string') return s || '';
@@ -291,7 +292,7 @@ export function prominentPair(pr) {
 
 export function prominentType(pr) {
   const t = typeof pr?.type === 'string' ? pr.type.trim() : '';
-  return t ? cap(t) : '';
+  return t ? cap(tieKindShown(t)) : '';
 }
 
 export function prominentProse(pr) {

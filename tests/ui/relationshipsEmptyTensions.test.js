@@ -17,16 +17,23 @@ const empty = (s) => render(React.createElement(RelationshipsTab, { settlement: 
 const BASE = { name: 'Hobb', tier: 'thorp', population: 40, npcs: [], relationships: [], neighbourNetwork: [], conflicts: [] };
 
 describe('the empty Relationships line and the record\'s tensions', () => {
-  test('a recorded tension: the line names only what this tab lacks', () => {
+  test('a recorded tension: the line names the page alone (RE-AIMED, row 659)', () => {
     expect(empty({ ...BASE, history: { currentTensions: [{ description: 'A dispute over grazing rights.' }] } }))
-      .toBe('No neighbours or ties between people recorded.');
+      .toBe('No relationships recorded.');
   });
   test('a recorded conflict of the powers: the same', () => {
     expect(empty({ ...BASE, powerStructure: { recentConflict: 'The church wants approval rights over trade.' } }))
-      .toBe('No neighbours or ties between people recorded.');
+      .toBe('No relationships recorded.');
   });
-  test('nothing recorded anywhere: the full line, as before', () => {
-    expect(empty(BASE)).toBe('No neighbours, ties between people or conflicts recorded.');
+  test('nothing recorded anywhere: the same line', () => {
+    expect(empty(BASE)).toBe('No relationships recorded.');
+  });
+  test('a reader\'s page says what was shared, for the maker may have hidden every tie', () => {
+    for (const face of [{ publicDossier: true }, { playerView: true }]) {
+      const { getByTestId } = render(React.createElement(RelationshipsTab, { settlement: BASE, ...face }));
+      expect(getByTestId('relationships-empty').textContent).toBe('No relationships shared.');
+      cleanup();
+    }
   });
   test('generated thorps and hamlets: a line that denies conflicts never stands beside a recorded one', () => {
     const wrong = [];

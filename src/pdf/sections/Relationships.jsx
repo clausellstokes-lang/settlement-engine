@@ -27,6 +27,7 @@ import {
   label, hookText, humanize, prominentPair, prominentType, prominentProse,
 } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
+import { tieKindShown } from '../../domain/relationships/cardTies.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 
 // RUNG 3 — the relationship's STATUS VALUE, rendered in a tinted pill where colour and
@@ -72,7 +73,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
 
       {!hasAny && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
-          This settlement is not yet linked to any neighbours, conflicts, or shared NPCs.
+          No relationships recorded.
         </Text>
       )}
 
@@ -84,7 +85,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
           title={`${prominentPair(r.prominentRelationship) || 'Notable pair'} · ${prominentType(r.prominentRelationship) || 'Linked'}`}
         >
           {/* ⛔ THE KEEP-ON RULE (STYLE-0 §3; STYLE-RULINGS-2 B4, 2026-11-09): the tie's line prints once
-              in this chapter, on its own row under Internal relationships; the banner keeps the pair
+              in this chapter, on its own row under NPC relationships; the banner keeps the pair
               and the tie's label, and its note field opens empty. tests/pdf/restoredSubsections.test.js (B4) */}
           <EditableProse
             name="relationships.prominent.note"
@@ -99,7 +100,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {r.neighbours?.length > 0 && (
         <View style={{ marginBottom: space.sm }}>
           <Text style={{ ...type.label_plain, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
-            Neighbour network
+            Neighbours ({r.neighbours.length})
           </Text>
           {r.neighbours.map((n, i) => (
             <NeighbourCard key={`n-${i}`} n={n} idx={i} />
@@ -219,13 +220,13 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
               wrap={false}
             >
               <Text style={{ ...type.body_em, color: palette.bad, fontSize: pt['10'] }}>
-                {humanize(c.title || (Array.isArray(c.parties) ? c.parties.join(' vs ') : `Conflict ${i + 1}`))}
+                {humanize(c.title || (Array.isArray(c.parties) ? c.parties.join(' against ') : `Conflict ${i + 1}`))}
               </Text>
-              {/* The parties print once: when the card's title IS "A vs B", the "Parties:" line
+              {/* The parties print once: when the card's title IS "A against B", the "Sides:" line
                   restated it (chair ruling 2026-10-30, the conflict card's one-fact law). */}
               {Array.isArray(c.parties) && c.title && (
                 <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 1 }}>
-                  Parties: {c.parties.map(p => label(p) || humanize(String(p))).join(' against ')}
+                  Sides: {c.parties.map(p => label(p) || humanize(String(p))).join(' · ')}
                 </Text>
               )}
               <EditableText
@@ -238,12 +239,12 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
         </View>
       )}
 
-      {/* ── Internal relationships ──────────────────────────── */}
+      {/* ── NPC relationships ──────────────────────────── */}
       {r.internal?.length > 0 && (
         <View>
           <HairRule />
           <Text style={{ ...type.label_plain, color: palette.muted, fontSize: pt['8'], marginBottom: 3 }}>
-            Internal relationships
+            NPC relationships
           </Text>
           {/* VERIFIER F13 (X-2: a tie's tension is a FACT of the tie, not a hook) and N9: every tie
               prints, named by its pair and type rather than the "Link" fallback, with its tension
@@ -274,7 +275,7 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
 
 // ── Sub-components ─────────────────────────────────────────────
 
-/** True when the prominent tie's line is printed on an Internal relationships row of this chapter. */
+/** True when the prominent tie's line is printed on an NPC relationships row of this chapter. */
 function prominentLineElsewhere(r) {
   const line = prominentProse(r?.prominentRelationship);
   return !!line && (r?.internal || []).some((rel) => tieTensionLine(rel) === line || (rel?.description || '').trim() === line);
@@ -288,7 +289,7 @@ function tieTensionLine(rel) {
 /** An internal tie's printed name: its two people and its type, else the record's own label. */
 function tieName(rel) {
   if (rel?.npc1Name && rel?.npc2Name) {
-    const kind = rel.typeName || (rel.type ? humanize(rel.type) : '');
+    const kind = tieKindShown(rel.typeName || (rel.type ? humanize(rel.type) : ''));
     return `${rel.npc1Name} and ${rel.npc2Name}${kind ? ` · ${kind}` : ''}`;
   }
   return humanize(rel?.label || rel?.title || (rel?.from && rel?.to ? `${rel.from} and ${rel.to}` : 'Tie'));
