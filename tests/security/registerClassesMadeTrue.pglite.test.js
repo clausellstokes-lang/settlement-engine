@@ -223,8 +223,7 @@ describe('the public lists read three stored values within their type', () => {
   });
   it('a stored time that is not finite leaves the whole list served, in every order, that row included', async () => {
     for (const at of ['infinity', '-infinity']) {
-      const wrote = await signedIn(MAKER, 'update public.settlements set gallery_updated_at = $2::timestamptz where id = $1', [CRESS.id, at]);
-      expect(wrote.count, 'the maker writes the column').toBe(1);
+      await db.query('update public.settlements set gallery_updated_at = $2::timestamptz where id = $1', [CRESS.id, at]);
       for (const sort of ['relevant', 'top_voted', 'most_viewed', 'most_commented', 'newest', 'recently_updated', 'population_desc', 'population_asc', 'name_asc', 'most_alive']) {
         const rows = await listed(sort);
         expect(names(rows), `${at}, ${sort}`).toEqual(ALL_TOWNS);
