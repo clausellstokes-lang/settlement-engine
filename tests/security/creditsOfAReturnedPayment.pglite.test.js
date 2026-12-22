@@ -81,9 +81,11 @@ describe('the credits of a returned or disputed payment', () => {
     await grant(30, 'monthly_allowance', { stripe_invoice_id: 'in_1' });
     await grant(30, 'founder_grant', { stripe_session_id: 'cs_seat' });
     await grant(10, 'referral_reward', { referral_party_key: 'r:referee' });
+    await grant(25, 'auto_reload', { stripe_payment_intent_id: 'pi_mine' });
+    expect(await reverse('pi_other'), "another payment's key").toEqual({ ok: false, reason: 'no_pack_grant' });
     for (const key of ['in_1', 'cs_seat', 'r:referee', 'cs_nobody']) expect(await reverse(key), key).toEqual({ ok: false, reason: 'no_pack_grant' });
-    expect(await reverse('cs_mine')).toMatchObject({ amount: 60, next: 70 });
-    expect([await standing(), await standing(OTHER)]).toEqual([{ shown: 70, truth: 70 }, { shown: 60, truth: 60 }]);
+    expect(await reverse('cs_mine')).toMatchObject({ amount: 60, next: 95 });
+    expect([await standing(), await standing(OTHER)]).toEqual([{ shown: 95, truth: 95 }, { shown: 60, truth: 60 }]);
   });
 
   it('is the server\'s alone: a visitor and a signed-in account are refused', async () => {
