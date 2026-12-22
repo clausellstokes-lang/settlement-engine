@@ -59,6 +59,7 @@
 import { liveInstitutions } from './institutionRoster.js';
 import { institutionFoundingOf } from '../institutionFounding.js';
 import { governingFactionOf } from '../rulingPower.js';
+import { ruleNameOf } from '../seat/seatRead.js';
 
 /**
  * The ELEVEN columns. `closed` is not among them: it is a PROPERTY of each column, per
@@ -389,7 +390,7 @@ export function firedDutyIncome(settlement) {
  * @returns {string[]}
  */
 export function officesOf(settlement) {
-  const npcs = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
+  const npcs = peopleShownOf(settlement);
   /** @type {Set<string>} */
   const offices = new Set();
   for (const npc of npcs) {
@@ -405,7 +406,8 @@ export function officesOf(settlement) {
     /** @type {import('../rulingPower.js').RulingPowerSettlement} */ (
       /** @type {unknown} */ (settlement)),
   );
-  const seat = text(governing?.faction) || text(settlement?.powerStructure?.governingName);
+  // the office is the government's name, never the power's ("Military" is no office)
+  const seat = ruleNameOf(settlement, () => text(governing?.faction) || text(settlement?.powerStructure?.governingName));
   if (seat) offices.add(seat);
   return [...offices].sort();
 }
@@ -605,3 +607,4 @@ export function columnCensus(table) {
   });
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { peopleShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

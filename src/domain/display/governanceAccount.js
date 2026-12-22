@@ -25,7 +25,7 @@
  * owner's to veto (docs/chair/2026-11-09/OWNER-WORDS-DOSSIER-2026-11-09.md).
  */
 import { rulingChainOf } from '../dossier/powerStrata.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { powerNameWithArticle, powerSentenceName } from './powerSentenceName.js';
+import { powerNameWithArticle, powerSentenceName, withPossessiveTurned } from './powerSentenceName.js';
 import { seatKeeperOf } from '../people/seatKeeper.js';
 import { drawDeclared, resolveDeclared } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -37,13 +37,14 @@ import { FORTUNE_MERIT_LINES, FORTUNE_MERIT_RECENT_YEARS, FORTUNE_MERIT_TIME_WOR
 import { FORTUNE_LASTING_CENTURIES_YEARS, FORTUNE_LASTING_LINES, FORTUNE_LASTING_TIME_WORDS } from '../../data/fortuneLastingLines.js';
 
 /** THE SEAT UNDER AN OCCUPATION (TAIL-POWERS-2, P4): the twins of the seat sentences, by draw (0-2), and of the headless
- *  (3) and unnamed (4) seat; each declared on the vocabulary's crisis atom, so it prints only where the record is occupied. */
+ *  (3) and unnamed (4) seat, and of a ruler the government is named for (5); each declared on the vocabulary's crisis atom, so it prints only where the record is occupied. */
 const OCCUPIED_SEAT = Object.freeze([
   { text: '{Ruler} answers to the occupiers of {place}. {who} holds its seat.', crisis: ['occupied'] },
   { text: '{who} holds the seat of {ruler}. {Ruler} answers to the occupiers of {place}.', crisis: ['occupied'] },
   { text: '{Ruler} answers to the occupiers of {place}. Its seat is held by {whoEnd}.', crisis: ['occupied'] },
   { text: '{Ruler} answers to the occupiers of {place}. It has no head.', crisis: ['occupied'] },
   { text: '{Ruler} answers to the occupiers of {place}. No one is named to its seat.', crisis: ['occupied'] },
+  { text: '{who} answers to the occupiers of {place}.', crisis: ['occupied'] }, // 5: a government named for the person who rules
 ]);
 
 /** @param {unknown} v @returns {string} */
@@ -126,6 +127,8 @@ export function legitimacyCausesOf(breakdown, adverse, safetyLabel = null) {
 // TAIL-TIES-7 (ruling T25 (b)): `pluralPowerName` moved verbatim to the pure leaf `./pluralPowerName.js` (so
 // `dossier/faithReading.js` reaches no `factsOf` through this file); re-exported here for every caller of this path.
 import { pluralPowerName } from './pluralPowerName.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { ruleSaidOf, seatOfRecord } from '../seat/seatRead.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b R1: a renamed power's stored occupier verdict
 
 /**
@@ -164,9 +167,10 @@ export function arrangementOf(seed, slot, n) {
  * @param {string} label the producer's band word @param {string[]} causes @param {string} place
  * @param {string} ruler the ruling power as prose carries it, lower-case article
  * @param {(slot: string, n: number) => number} pick
+ * @param {{ them: string, its: string }} said "it" and "its", or a person's words where the government is named for one
  * @returns {string}
  */
-function standingSentence(label, causes, place, ruler, pick) {
+function standingSentence(label, causes, place, ruler, pick, said) {
   // the verb agrees with what it names: one cause whose word is singular ("Hunger has …"), never "Weak defences is …"
   const one = causes.length === 1 && !PLURAL_CAUSE_WORDS.has(causes[0]);
   const by = capFirst(listOf(causes));
@@ -175,8 +179,8 @@ function standingSentence(label, causes, place, ruler, pick) {
     case 'Legitimacy Crisis':
       if (!causes.length) return `Few in ${place} still accept ${possessive(ruler)} right to rule.`;
       return a === 0
-        ? `${by} ${one ? 'has' : 'have'} cost ${ruler} its standing. Few in ${place} still accept its right to rule.`
-        : `Few in ${place} still accept ${possessive(ruler)} right to rule. ${by} ${one ? 'has' : 'have'} cost it its standing.`;
+        ? `${by} ${one ? 'has' : 'have'} cost ${ruler} ${said.its} standing. Few in ${place} still accept ${said.its} right to rule.`
+        : `Few in ${place} still accept ${possessive(ruler)} right to rule. ${by} ${said.them === 'it' ? `${one ? 'has' : 'have'} cost it its standing` : `${one ? 'is' : 'are'} the reason`}.`;
     case 'Contested':
       if (!causes.length) return `${capFirst(possessive(ruler))} right to rule is contested in ${place}.`;
       return a === 0
@@ -196,7 +200,7 @@ function standingSentence(label, causes, place, ruler, pick) {
       if (!causes.length) return `${place} stands behind ${ruler}.`;
       return a === 0
         ? `${by} ${one ? 'has' : 'have'} won ${ruler} the backing of ${place}.`
-        : `${place} stands behind ${ruler}. ${by} won it over.`;
+        : `${place} stands behind ${ruler}. ${by} won ${said.them} over.`;
     default:
       return '';
   }
@@ -227,7 +231,7 @@ export function estrangedPowersOf(settlement, governing) {
     // rung (factionDynamics.js :: govCriminalRelation, "... is hunting {criminals} in earnest") is the hall pursuing a
     // rival it is beating (the same tab: "{criminals} works against {ruler}, and {ruler} is winning",
     // dmPowerLines.js); it has not broken with the hall, so the account names it neither as refusing the hall's orders
-    // nor as a cost to them ("It can no longer make its orders hold alone"). 30 of the reader's 1,722 accounts.
+    // nor as a cost to them ("The hall gives them still, but can no longer make them hold alone"). 30 of the reader's 1,722 accounts.
     if (rel.type === 'competitive' && rel.captureState === 'adversarial') continue;
     // TAIL-DISPLAY-CIVIC (READ-ALL 19954, 18 of the census's 720 towns at f663a2699): the criminal row at the truce rung
     // (`captureState: 'equilibrium'`) is the hall leaving the underworld alone, and its own narrative says so ("Guild Council
@@ -312,16 +316,21 @@ export function governanceStressTypesOf(settlement) {
  * the record's first stress stands in.
  * @param {unknown} settlement
  * @param {{ primaryStress?: string | null }} [opts]
- * @returns {{ text: string, estranged: Array<{ name: string, tie: string }>, fallback: boolean } | null}
+ * @returns {{ text: string, account: string, conflict: string, estranged: Array<{ name: string, tie: string }>, fallback: boolean } | null}
+ *   `text`: the whole. `account` and `conflict` (QUILLS 1): the same words in two, the account and the recent conflict that closes it
+ *   where it is printed, for a page that sets the conflict in a paragraph of its own.
  */
 export function governanceAccountOf(settlement, opts = {}) {
   const s = settlement && typeof settlement === 'object' ? /** @type {GovernedRecord} */ (settlement) : null;
   if (!s) return null;
   const chain = rulingChainOf(/** @type {import('../dossier/powerStrata.js').RulingChainSettlement} */ (/** @type {unknown} */ (s)));
-  const governing = text(chain.power?.name);
+  // the government governs; the power in the seat is who the others' ties are with (one name on a record never folded)
+  const { name: governing, person, ofPerson } = ruleSaidOf(s, () => text(chain.power?.name));
   if (!governing) return null;
+  const inSeat = seatOfRecord(s) ? seatPowerOf(/** @type {import('../seat/governmentRecord.js').SeatedSettlement} */ (/** @type {unknown} */ (s))) : governing;
   const place = text(s.name) || 'this place';
   const ruler = powerNameInProse(governing);
+  // "the Warrior Queen" is the one who rules, not a body with a seat (`ofPerson`): the seat is one sentence with the ruler's own name
   const sentences = [];
   const seed = String(pickKeyOf(s, s._seed ?? s.id ?? s.name ?? ''));
   /** @param {string} slot @param {number} n */
@@ -346,8 +355,9 @@ export function governanceAccountOf(settlement, opts = {}) {
     const role = text(chain.npc.role);
     const who = role ? `${text(chain.npc.name)}, ${role},` : text(chain.npc.name);
     const whoEnd = role ? `${text(chain.npc.name)}, ${role}` : text(chain.npc.name);
-    const i = pick('seat', 3);
-    sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? [
+    const i = ofPerson ? 0 : pick('seat', 3);
+    if (ofPerson) sentences.push(underOccupation(5, { ...slots, who }) ?? [`${who} rules ${place}.`, `${place} is ruled by ${whoEnd}.`][pick('seat', 2)]);
+    else sentences.push(underOccupation(i, { ...slots, who, whoEnd }) ?? [
       `${place} is governed by ${ruler}. ${who} holds its seat.`,
       `${who} holds the seat of ${ruler}. ${capFirst(ruler)} governs ${place}.`,
       `${capFirst(ruler)} governs ${place}. Its seat is held by ${whoEnd}.`,
@@ -365,7 +375,9 @@ export function governanceAccountOf(settlement, opts = {}) {
     // (people/seatKeeper.js :: seatKeeperOf); where one keeps the seat the power is not headless, and the tab's seat row
     // already names the keeper, so the sentence is left out rather than said twice.
     if (claimants.length) sentences.push(`${listOf(claimants)} ${claimants.length === 1 ? 'contends' : 'contend'} for it.`);
-    else if (!seatKeeperOf(s)) sentences.push(underOccupation(3, slots) ?? `${capFirst(ruler)} governs without a head.`);
+    else if (!ofPerson && !seatKeeperOf(s)) sentences.push(underOccupation(3, slots) ?? `${capFirst(ruler)} governs without a head.`);
+  } else if (ofPerson) {
+    sentences.push(`No one is named to the seat at ${place}.`);
   } else {
     sentences.push(underOccupation(4, slots) ?? `${place} is governed by ${ruler}. No one is named to its seat.`);
   }
@@ -376,7 +388,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   if (label) {
     const safetyLabel = s.economicState?.safetyProfile?.safetyLabel;
     const causes = legitimacyCausesOf(/** @type {{ breakdown?: unknown }} */ (leg).breakdown, ADVERSE_BANDS.has(label), safetyLabel);
-    const standing = standingSentence(label, causes, place, ruler, pick);
+    const standing = withPossessiveTurned(standingSentence(label, causes, place, ruler, pick, person ?? { them: 'it', its: 'its' }), governing);
     if (standing) sentences.push(standing);
     // THE MERIT'S REASON (FORTUNE U5b; the seventh chair's ruling of 22:26 UTC 2026-11-20, vetoable by the owner): where
     // the fortune law's merit credits the record (`fortuneMerits.js :: meritsOf`, the predicate the birth used), the
@@ -441,10 +453,10 @@ export function governanceAccountOf(settlement, opts = {}) {
   }
 
   // 3 + 4. THE POWERS THAT HAVE BROKEN WITH IT, AND WHAT THAT COSTS THE HALL.
-  const estranged = estrangedPowersOf(s, governing);
+  const estranged = estrangedPowersOf(s, inSeat);
   // TAIL-DISPLAY-CIVIC-3 V1: each name's number is read off the form the sentence prints ("Third Bloc (Neutrals)" -> "The
   // Neutrals": "their"), here and in the fracture's blocs
-  // TAIL-POWERS-2 (P4): the occupier never took the hall's orders, so it is not among those who "take its orders no
+  // TAIL-POWERS-2 (P4): the occupier never took the hall's orders, so it is not among those who "take the hall's orders no
   // longer"; a rival occupier is at odds with the hall (the tense line), its tie and the consequence below unchanged.
   /** @param {{ name: string, tie: string }} e */
   const lineOf = (e) => (e.tie === 'competitive' && isOccupierNamed(s, e.name) ? 'tense' : e.tie);
@@ -467,11 +479,11 @@ export function governanceAccountOf(settlement, opts = {}) {
     `People inside the hall have been bought by ${lowerFirst(corrupted.names)}.`,
   ][pick('corrupted', 2)]);
   if (competitive) sentences.push([
-    `${competitive.names} no longer ${competitive.plural ? 'take' : 'takes'} its orders.`,
-    `${competitive.names} ${competitive.plural ? 'take' : 'takes'} its orders no longer.`,
+    `${competitive.names} no longer ${competitive.plural ? 'take' : 'takes'} the hall's orders.`,
+    `${competitive.names} ${competitive.plural ? 'take' : 'takes'} the hall's orders no longer.`,
   ][pick('competitive', 2)]);
   if (tense) sentences.push([
-    `${tense.names} ${tense.plural ? 'are' : 'is'} at odds with it.`,
+    `${tense.names} ${tense.plural ? 'are' : 'is'} at odds with ${person ? person.them : 'it'}.`,
     `The hall is at odds with ${lowerFirst(tense.names)}.`,
   ][pick('tense', 2)]);
   const gravest = estranged[0]?.tie;
@@ -487,7 +499,7 @@ export function governanceAccountOf(settlement, opts = {}) {
     ],
     competitive: [
       'The hall still gives its orders, but it can no longer make them hold alone.',
-      'It can no longer make its orders hold alone, though the hall still gives them.',
+      'The hall gives them still, but can no longer make them hold alone.',
       'Alone, the hall can no longer make its orders hold, though it still gives them.',
     ],
     tense: [
@@ -529,7 +541,8 @@ export function governanceAccountOf(settlement, opts = {}) {
   const primary = typeof opts?.primaryStress === 'string' ? opts.primaryStress : (stressTypes[0] ?? null);
   const eventVignette = !!primary && primary !== 'politically_fractured';
   const fallback = estranged.length === 0 && blocs.names.length === 0 && !!vignette;
-  if (vignette && (eventVignette || fallback)) sentences.push(vignette);
+  const account = sentences.join(' ');
+  const conflict = vignette && (eventVignette || fallback) ? vignette : '';
 
-  return { text: sentences.join(' '), estranged, fallback };
+  return { text: conflict ? `${account} ${conflict}` : account, account, conflict, estranged, fallback };
 }

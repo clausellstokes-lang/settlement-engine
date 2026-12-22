@@ -500,8 +500,8 @@ describe('207 (second seat) — the hidden power is not public, and a veiled fac
     expect(out.powerStructure.conflicts.map((c) => c.issue)).toEqual(['tolls']);
     expect(out.conflicts).toEqual([]);
     expect(out.stress.type).toBe('infiltrated');
-    expect(out.stress.cast.stakes).toEqual([{ factionId: 'Elder Council', stake: 'loses' }]);
-    expect(out.stressors[0].cast.stakes).toEqual([]);
+    expect('cast' in out.stress).toBe(false); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
+    expect(out.stressors).toEqual([{ type: 'infiltrated' }]); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
     expect(out.powerStructure.factions[1].contestsNiche).toBe('an unseen interest'); // another row naming it: masked
     expect(out.powerStructure.factions[0].desc).toBe('The old families. They play an unseen interest and the Guilds against each other.');
   });

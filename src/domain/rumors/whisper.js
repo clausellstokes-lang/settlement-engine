@@ -18,6 +18,7 @@
 import { RUMORS_TUNING } from './rumorsTuning.js';
 import { townRumorsOf, rumorFactsOf, rumorDrawOf } from './townRumors.js';
 import { townRumorWordsOf } from './rumorWords.js';
+import { rumourEditsOf } from './rumourEdits.js';
 import { FAVOUR_OF, TIE_GROUP, spokenNameOf } from '../voices/personGrounds.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 import { cardHouseOf } from '../people/cardPowers.js';
@@ -58,7 +59,8 @@ export function whisperGroundOf(s, npc) {
     const theirs = powerOf(other);
     return !!mine && !!theirs && mine !== theirs && rels.some((r) => Array.isArray(r.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.includes(mine) && r.pair.includes(theirs));
   };
-  const options = townRumorsOf(s).filter((r) => (r.kind === 'false' && Object.hasOwn(WHISPER_POOL, r.matter)) || r.matter === 'bond').filter((r) => {
+  const removed = rumourEditsOf(s).removed ?? []; // REMOVING 1: nobody whispers a rumour the maker deleted
+  const options = townRumorsOf(s).filter((r) => !removed.includes(r.id)).filter((r) => (r.kind === 'false' && Object.hasOwn(WHISPER_POOL, r.matter)) || r.matter === 'bond').filter((r) => {
     if ([r.target, r.person, r.other].map(str).includes(id)) return false;
     const named = (r.kind === 'false' ? [r.target] : [r.person, r.other]).map(str);
     return named.some((o) => coldTie(o) || coldPower(o)) || (!!house && str(r.place?.name) === house);

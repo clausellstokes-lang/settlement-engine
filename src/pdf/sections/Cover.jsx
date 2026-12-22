@@ -166,10 +166,12 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
 
   const defenseLabel = situation.defense?.readiness || null;
 
-  const govLabel = situation.power?.governanceType
+  // the governments, ONE 9: the government by its name, then the power in the seat
+  const head = situation.power?.head || null;
+  const govLabel = head ? head.seat : situation.power?.governanceType
     ? humanize(situation.power.governanceType)
     : null;
-  const govName = situation.power?.governingName || null;
+  const govName = head?.government || situation.power?.governingName || null;
 
   // TAIL-EXPORTS-PDF-2 (the chair's ruling E15 (1)): the cover names the first export the tab's Exports print
   // (tradeListDisplay.js :: tradeListsAsPrinted, the economics slice's `exportsShown`), with the mark that list keeps,
@@ -355,16 +357,18 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
               charter close, now in the export too (V-27c structured-path refactor).
               The counterseal seeds on the settlement name, the SAME seed the web
               colophon uses, so a settlement's mark is identical across surfaces. */}
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          {/* The foot's five parts stood wider than the page and were squeezed over one another (MEND 2 (N)): each word keeps
+              its own width, and the campaign's line to write on takes what is left between them. */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', flexShrink: 0, marginRight: 12 }}>
             <View style={{ marginRight: 5 }}><HouseDeviceSeal size={14} /></View>
             {settlement?.name && (
               <View style={{ marginRight: 5 }}><HouseCountersealSeal seed={settlement.name} size={14} /></View>
             )}
             <Text style={{ ...type.cover_meta, color: palette.faint }}>SETTLEMENTFORGE</Text>
           </View>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-            <Text style={{ ...type.cover_meta, color: palette.faint, marginRight: 6 }}>CAMPAIGN</Text>
-            <View style={{ width: 130 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', flexGrow: 1, flexShrink: 1, flexBasis: 0 }}>
+            <Text style={{ ...type.cover_meta, color: palette.faint, marginRight: 6, flexShrink: 0 }}>CAMPAIGN</Text>
+            <View style={{ flexGrow: 1, flexShrink: 1, flexBasis: 0 }}>
               <EditableText
                 name="cover.campaign"
                 defaultValue=""
@@ -374,8 +378,8 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
                 style={{ ...type.cover_meta, color: palette.muted }}
               />
             </View>
-            <Text style={{ ...type.cover_meta, color: palette.faint, marginLeft: 12, marginRight: 6 }}>PRINTED</Text>
-            <Text style={{ ...type.cover_meta, color: palette.faint }}>{date}</Text>
+            <Text style={{ ...type.cover_meta, color: palette.faint, marginLeft: 12, marginRight: 6, flexShrink: 0 }}>PRINTED</Text>
+            <Text style={{ ...type.cover_meta, color: palette.faint, flexShrink: 0 }}>{date}</Text>
           </View>
         </View>
         {/* The ceremonial motto caption — adjacent type, never inside the mark. */}

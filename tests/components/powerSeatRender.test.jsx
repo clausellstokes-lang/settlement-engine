@@ -42,15 +42,15 @@ describe('"Holds power" is the ruler\'s word alone', () => {
   // Re-seated by identity thorp 28 -> thorp 57 (COHERENCE-POWERS-3, 2026-11-12): the lane's not-built rule (902378261: a
   // power of the roster's own that no house stands behind is not built) leaves thorp 28's roster with no contender (green at
   // the line f72262c68, red at 1a32c200a). Re-scanned rulers-thorp-0..59 at the tip: 1 thorp holds a contender (57).
-  it('a thorp with a ruler and contenders marks the ruler once and each contender "Contests the seat"', () => {
+  it('a thorp with a ruler and contenders marks the ruler once and each contender "Contender"', () => {
     const s = born('thorp', 57);
     const { powers } = derivePowerStrata(s);
     const contenders = powers.filter((p) => p.role === 'contender');
     expect(contenders.length, 'fixture premise: contenders press the seat').toBeGreaterThan(0);
     const text = tab(s).textContent;
-    expect(text.split('Holds power').length - 1).toBe(1); // the rebuilt tab's marker draws no glyph (E-66 point 4)
-    expect(text.split('Contests the seat').length - 1).toBe(contenders.length);
-    for (const c of contenders) expect(screen.getByRole('button', { description: new RegExp(`^${c.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} contests the seat`) })).toBeTruthy(); // the old label, the rebuilt jump's description
+    expect(text.split('The powers')[1].split('Holds the seat').length - 1).toBe(1); // the rebuilt tab's marker draws no glyph (E-66 point 4)
+    expect(text.split('The powers')[1].split('Contender').length - 1).toBe(contenders.length);
+    for (const c of contenders) expect(screen.getByRole('button', { description: `Go to ${c.name} in The seat and its contenders` }).textContent).toBe('Contender'); // the old label, the rebuilt jump's description
   });
 });
 
@@ -100,7 +100,7 @@ describe('the governs note names the rival or goes', () => {
     tab(s);
     openGoverning(s);
     const text = document.body.textContent;
-    expect(text).toContain('Governance fractured.');
+    expect(text).toContain('Public legitimacy:');
     expect(text).not.toContain('decisions that matter are made'); // anchored: the banner is asserted on this render
   });
 });

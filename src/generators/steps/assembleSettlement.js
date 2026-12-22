@@ -394,7 +394,7 @@ registerStep('assembleSettlement', {
       settlement.relationships = [
         ...(settlement.relationships || []),
         ...inAssemblySubstream(rng, 'people-ties-late', (lateRng) => drawTies(
-          settlement.npcs, { config: settlement.config || effectiveConfig, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null }, lateRng, { sources: late },
+          settlement.npcs, { config: settlement.config || effectiveConfig, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure }, lateRng, { sources: late },
         )),
       ];
     }
@@ -417,7 +417,7 @@ registerStep('assembleSettlement', {
   settlement.conflicts = inAssemblySubstream(
     rng,
     'faction-conflicts',
-    () => generateConflicts(settlement.powerStructure?.factions || [], settlement.relationships || [], effectiveConfig, settlement.institutions || [], settlement.npcs || [], settlement.defenseProfile),
+    () => generateConflicts(settlement.powerStructure?.factions || [], settlement.relationships || [], effectiveConfig, settlement.institutions || [], settlement.npcs || [], settlement.defenseProfile, settlement.powerStructure?.seat ?? null),
   );
   if (settlement.powerStructure) {
     settlement.powerStructure = { ...settlement.powerStructure, conflicts: settlement.conflicts };
@@ -508,22 +508,9 @@ registerStep('assembleSettlement', {
   return { settlement: settleMeritsTail(pins, reapplyEventConditions(promoteStressorsToConditions(Object.assign(normalizeSettlement(settlement), { generatorVersion: GENERATOR_VERSION })))) }; // GUARD (R24j 2): a BIRTH stamps the engine over the load's legacy stamp, in that key's own place (a load never stamps the current). FORTUNE U5a (the chair's ruling (A), 18:38 UTC): the merits of rule, the step's TAIL (`settleMeritsTail`, at the END)
 });
 import { keepOfRecord } from '../../domain/facts/keep.js'; // at the END on purpose: this file's writes are cited by LINE (COHERENCE-UPKEEP)
-import { settleFundingReasons } from '../structuralValidator.js'; import { keptGuardLine, purseWordOfBand } from '../safetyProfile.js'; import { economicSurvivalBandOf } from '../../domain/display/defenseScoreBands.js'; import { standingLabelOf } from '../../domain/facts/keep.js'; // at the END for the same reason (COHERENCE-UPKEEP-6)
+import { settleFundingReasons } from '../structuralValidator.js'; // at the END for the same reason (COHERENCE-UPKEEP-6)
 
-/**
- * THE GUARD ASSESSMENT SAYS WHAT THE TOWN CAN PAY FROM ONE HOME (COHERENCE-UPKEEP-6, the chair's ruling A on the
- * third read): the Economic Survival band of the defence profile just written (`economicSurvivalBandOf`), so it is
- * resolved here, after the profile. It reads defence; nothing defence reads is written by it (the power
- * fingerprint reads the safety label, not this text). At the END of the file so no cited line moves.
- * @param {any} settlement @returns {any} the economic state, its guard assessment resolved
- */
-function withGuardPaidFromDefence(settlement) {
-  const es = settlement.economicState;
-  const safety = es?.safetyProfile;
-  if (!safety || typeof safety.guardEffectivenessDesc !== 'string') return es;
-  const pay = purseWordOfBand(economicSurvivalBandOf(settlement), standingLabelOf(es));
-  return { ...es, safetyProfile: { ...safety, guardEffectivenessDesc: keptGuardLine(safety.guardEffectivenessDesc, settlement.institutions || [], pay, { survivalBand: economicSurvivalBandOf(settlement), forceScore: settlement.defenseProfile?.scores?.military, tradeDependencies: es.tradeDependencies, militaryGate: settlement.defenseProfile?.economicGates?.military }) } }; // UPKEEP-8: the guard line's two readings of the record
-}
+import { withGuardPaidFromDefence } from '../economy/guardPaidFromDefence.js'; // the guard's assessment, resolved after the profile
 
 // ── THE LATE RE-READ OF A HOUSE'S DESCRIPTION (TAIL-HOUSES-5, the chair's ruling H20; the pass K21 built, reached to the
 // houses). A description whose claim reads the powers is declared in `institutionDescVariants.js :: DESC_LATE_SIBLINGS`
@@ -596,3 +583,4 @@ function settleCrisisBodyLines(pins, settlement) {
   return settlement;
 }
 import { CRISIS_BODY_SIBLINGS } from '../../data/powerSiblings.js'; // BIRTH-1 D7: at the END, as above (this file's writes are cited by LINE)
+import { seatedRulerOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves

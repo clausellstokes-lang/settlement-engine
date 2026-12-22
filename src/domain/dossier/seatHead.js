@@ -1,0 +1,76 @@
+/**
+ * domain/dossier/seatHead.js: THE HEAD OF THE POWER PAGE, READ ONCE (GOVERNMENT ONE 6; the owner's words of 2026-12-22: "in the
+ * 'ruling power' at the top, replace it with government. The power remains the name of the power").
+ *
+ *   Government   how the power in the seat rules, by name; a crisis's while a crisis rules; its line, where the record holds one
+ *   The seat     the power that holds it, with its strength
+ *   Ruler        the person: under a crown, an office, a steward or a regent the title is the seat's own (`seat.title`), and never
+ *                read out of the person's card; under a council or an assembly the person's own work stands beside its first member's title
+ *
+ * A record that names its seat (`powerStructure.seat`) is read by `seat/governmentRecord.js`. A record that does not (it came in by
+ * no door that folds) is read as before: the governing row's name is its government, and the power is named only where it is known apart.
+ *
+ * ON A READER'S PAGE a seat held by a veiled power is told by its plain face (`seat.folk`), with no power, no line and no reason.
+ * Pure: no roll, no clock, no write.
+ * @enforced-by tests/domain/dossier/seatHead.test.js
+ */
+import { governingFactionOf } from '../rulingPower.js';
+import { isVeiledPower } from '../people/cardVeil.js';
+import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
+import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
+import { printedGovernmentName } from '../../data/governmentGrid.js';
+import { whyLineOf } from '../seat/whyThisGovernment.js';
+import { governingModifierWordsOf } from '../display/governingModifierWords.js';
+import { powerDescShownOf, rulingChainOf } from './powerStrata.js';
+
+/**
+ * @typedef {Object} SeatHead
+ * @property {string} government                                      '' where the record names none
+ * @property {string} modifier                                        in plain words, '' where nothing bears one out
+ * @property {string} line                                            the government's own line, '' where the record holds none
+ * @property {{ name: string, strength: string } | null} seat         null where the power is not known apart
+ * @property {{ name: string, title: string } | null} ruler
+ * @property {string} absence                                         what stands in the ruler's place where nobody is named
+ * @property {string} why                                             '' until the line stands, and once the seat has changed
+ */
+
+/** @param {unknown} v @returns {string} */
+const text = (v) => (typeof v === 'string' ? v.trim() : '');
+
+/**
+ * @param {any} settlement @param {{ reader?: boolean }} [at] `reader`: a shared page, or the maker's preview of one
+ * @returns {SeatHead | null} null where the record holds no power at all in the seat
+ */
+export function seatHeadOf(settlement, { reader = false } = {}) {
+  const chain = rulingChainOf(settlement);
+  if (!chain.power && !chain.faction) return null;
+  const seat = settlement?.powerStructure?.seat && typeof settlement.powerStructure.seat === 'object' ? settlement.powerStructure.seat : null;
+  const row = /** @type {any} */ (governingFactionOf(settlement));
+  const veiled = reader && !!row && isVeiledPower(row);
+  const person = chain.npc ? { name: chain.npc.name, title: chain.npc.role || '', shown: rulerNameBeside(settlement, chain.npc.name) } : null;
+  const absence = person ? '' : text(chain.absence?.line);
+  const raw = governmentNameOf(settlement);
+  if (!seat) {
+    // the power apart from the form: the holder read beside it, or the row itself where the government goes by another name
+    const apart = chain.faction && chain.faction.name !== raw ? chain.faction : null;
+    return {
+      government: text(printedGovernmentName(raw)), modifier: veiled ? '' : governingModifierWordsOf(settlement), line: '',
+      seat: apart ? { name: apart.name, strength: apart.powerLabel || '' } : null, ruler: person ? { name: person.name, title: person.title } : null, absence, why: '',
+    };
+  }
+  if (veiled) {
+    return {
+      government: text(printedGovernmentName(seat.folk?.name)), modifier: '', line: '', seat: null,
+      ruler: person ? { name: person.shown, title: text(seat.folk?.title) } : null, absence, why: '',
+    };
+  }
+  return {
+    government: text(printedGovernmentName(raw)),
+    modifier: governingModifierWordsOf(settlement),
+    line: text(powerDescShownOf(settlement, row, seat.crisis?.government?.desc || seat.desc)),
+    seat: { name: seatPowerOf(settlement), strength: text(row?.powerLabel) },
+    ruler: person ? { name: person.shown, title: rulerWordsOf(settlement, person.name) || person.title } : null,
+    absence,
+    why: text(whyLineOf(settlement, { audience: reader ? 'reader' : 'owner' })),
+  };
+}

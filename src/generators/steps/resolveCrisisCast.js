@@ -31,6 +31,10 @@
  * house and no office-holder for the lever, so its `role` is what it DOES in the crisis it was minted for, in lay words
  * (`STAND_IN_ROLE`, domain/crisis/crisisCast.js: "Tends the sick", never "Healer" beside "No healer is kept here").
  *
+ * THE PEOPLE A CRISIS BRINGS (R81, under the grid's law alone): the crisis adds no power, so the people its row would have
+ * faced are made here (`people/crisisPeople.js`), each on a stream of its own forked from the record's seed, a member of the
+ * power it leans on where that power is listed, and named in the crisis's cast (`voice`).
+ *
  * `crisisResolve` (src/domain/crisisLifecycle.js) removes a resolved crisis's temporary person.
  *
  * THE CRISIS HOOKS ARE NOT WRITTEN HERE (the HOOKS-UNDER-STRESS lane; the chair's ruling 4): the
@@ -44,6 +48,8 @@ import { drawName } from '../npcGenerator.js'; import { makeName, townNameLedger
 import { deriveCrisisCast, castHash, STAND_IN_ROLE, STAND_IN_ROLE_FALLBACK } from '../../domain/crisis/crisisCast.js';
 import { structuralStandingOf } from '../../domain/people/membership.js';
 import { buildGenerationCoherenceReceipt } from '../generationCoherence.js';
+import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
+import { peopleOfTheCrises } from '../people/crisisPeople.js';
 
 const UNPINNED = Symbol('unpinned');
 
@@ -101,6 +107,13 @@ registerStep('resolveCrisisCast', {
     },
   });
 
+  /** @type {ReturnType<typeof peopleOfTheCrises>} */
+  const brought = !held && ruledByTheGrid(config) ? peopleOfTheCrises(settlement, ranked.map((e) => String(e.type)), [...npcs, ...minted], seed) : [];
+  for (const { crisis, row } of brought) {
+    const cast = casts.get(crisis);
+    if (cast && row) cast.roles.push(row);
+  }
+
   /** @type {Record<string, unknown>} */
   const crisisCast = {};
   for (const entry of entries) {
@@ -134,9 +147,11 @@ registerStep('resolveCrisisCast', {
     person.crisisIds = serves;
     npcs.push(person);
   }
-  if (minted.length && !Array.isArray(settlement.npcs)) settlement.npcs = npcs;
+  for (const { card } of brought) npcs.push(card);
+  const added = minted.length + brought.length;
+  if (added && !Array.isArray(settlement.npcs)) settlement.npcs = npcs;
   // The receipt counts after the mint (see the header): its own writer, the same context.
-  if (minted.length) {
+  if (added) {
     settlement.generationCoherenceReceipt = buildGenerationCoherenceReceipt(settlement, {
       seed: ctx._seed,
       generationContext: ctx.generationContext,

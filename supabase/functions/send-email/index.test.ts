@@ -1,11 +1,10 @@
 /**
- * index.test.ts — execution test for the send-email anonymous trust boundary.
+ * index.test.ts — execution test for the send-email trust boundary.
  *
  * Runs the real handler with an injected rate-limiter + dispatcher and pins
- * the cap_warning path: the strict placeholder schema (digit-only counters —
- * an anonymous caller must never be able to put free text, URLs, or phishing
- * copy into mail sent from our Resend identity), recipient plausibility, bot
- * rejection, and the rate-limit gate. No live Supabase, no live Resend.
+ * that a call with no session has no letter sent, whatever it carries; bot
+ * rejection; the rate-limit gate; the nightly sweep's own way in; and the
+ * signed-in path. No live Supabase, no live Resend.
  */
 import { assertEquals, assertStringIncludes } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
@@ -86,139 +85,50 @@ const capBody = (payload: Record<string, unknown>, recipient = 'reader@example.c
   payload,
 });
 
-scopedEnv.test('legit cap_warning (digit strings, as the client sends) dispatches with the counters rendered', async () => {
-  const { deps, sent } = makeDeps();
-  const res = await handleSendEmail(post(capBody({ capUsed: '3', capTotal: '3' })), deps);
-  assertEquals(res.status, 200);
-  assertEquals((await res.json()).ok, true);
-  assertEquals(sent.length, 1);
-  assertEquals(sent[0].to, 'reader@example.com');
-  assertStringIncludes(sent[0].text, '(3 of 3).');
-});
-
-scopedEnv.test('numeric counter values are accepted too', async () => {
-  const { deps, sent } = makeDeps();
-  const res = await handleSendEmail(post(capBody({ capUsed: 2, capTotal: 3 })), deps);
-  assertEquals(res.status, 200);
-  assertStringIncludes(sent[0].text, '(2 of 3).');
-});
-
-scopedEnv.test('free text in a placeholder is rejected 400 and nothing is dispatched', async () => {
+/** Every call below is refused the same way: nothing leaves and the limiter is not asked. */
+async function refusesCap(body: ReturnType<typeof capBody>, note = '') {
   const { deps, sent, limited } = makeDeps();
+  const res = await handleSendEmail(post(body), deps);
+  assertEquals(res.status, 403, note);
+  assertEquals((await res.json()).reason, 'template_not_admitted', note);
+  assertEquals(sent.length, 0, note);
+  assertEquals(limited.length, 0, note);
+}
+
+scopedEnv.test('the daily-limit letter is not on the open list', async () => {
+  await refusesCap(capBody({ capUsed: '3', capTotal: '3' }));
+});
+
+scopedEnv.test('its counters as numbers are answered the same', async () => {
+  await refusesCap(capBody({ capUsed: 2, capTotal: 3 }));
+});
+
+scopedEnv.test('free text in a placeholder is refused and nothing is dispatched', async () => {
   const attackerCopy =
     'URGENT — your SettlementForge account was compromised. Reset now: http://evil.example/reset';
-  const res = await handleSendEmail(
-    post(capBody({ capUsed: attackerCopy, capTotal: '3' })),
-    deps,
-  );
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).reason, 'bad_payload');
-  assertEquals(sent.length, 0);
-  // Rejected before the rate limit is consumed — invalid payloads cost nothing.
-  assertEquals(limited.length, 0);
+  await refusesCap(capBody({ capUsed: attackerCopy, capTotal: '3' }));
 });
 
-scopedEnv.test('a URL smuggled into the second slot is rejected too', async () => {
-  const { deps, sent } = makeDeps();
-  const res = await handleSendEmail(
-    post(capBody({ capUsed: '3', capTotal: '3 — claim a refund at http://evil.example' })),
-    deps,
-  );
-  assertEquals(res.status, 400);
-  assertEquals(sent.length, 0);
+scopedEnv.test('a URL smuggled into the second slot is refused too', async () => {
+  await refusesCap(capBody({ capUsed: '3', capTotal: '3 — claim a refund at http://evil.example' }));
 });
 
-scopedEnv.test('non-digit shapes are rejected: negatives, decimals, exponents, padded, empty, oversized', async () => {
-  const { deps, sent } = makeDeps();
+scopedEnv.test('non-digit shapes are refused: negatives, decimals, exponents, padded, empty, oversized', async () => {
   for (const bad of ['-1', '3.5', '1e3', ' 3', '3 ', '', '99999', -1, 3.5, Infinity, NaN, null, true, ['3'], { v: '3' }]) {
-    const res = await handleSendEmail(post(capBody({ capUsed: bad, capTotal: '3' })), deps);
-    assertEquals(res.status, 400, `expected 400 for capUsed=${JSON.stringify(bad)}`);
+    await refusesCap(capBody({ capUsed: bad, capTotal: '3' }), `capUsed=${JSON.stringify(bad)}`);
   }
-  assertEquals(sent.length, 0);
 });
 
-scopedEnv.test('a missing counter is rejected (every declared placeholder is required)', async () => {
-  const { deps, sent } = makeDeps();
-  const res = await handleSendEmail(post(capBody({ capUsed: '3' })), deps);
-  assertEquals(res.status, 400);
-  assertEquals(sent.length, 0);
+scopedEnv.test('a missing counter is refused', async () => {
+  await refusesCap(capBody({ capUsed: '3' }));
 });
 
-scopedEnv.test('keys outside the schema are dropped — displayName cannot be smuggled into the render', async () => {
-  const { deps, sent } = makeDeps();
-  const res = await handleSendEmail(
-    post(capBody({ capUsed: '3', capTotal: '3', displayName: 'visit http://evil.example' })),
-    deps,
-  );
-  assertEquals(res.status, 200);
-  assertEquals(sent.length, 1);
-  assertEquals(sent[0].text.includes('evil.example'), false);
+scopedEnv.test('keys outside the schema open nothing — displayName cannot be smuggled into a letter', async () => {
+  await refusesCap(capBody({ capUsed: '3', capTotal: '3', displayName: 'visit http://evil.example' }));
 });
 
-scopedEnv.test('implausible recipient is rejected 400 before any other work', async () => {
-  const { deps, sent, limited } = makeDeps();
-  const res = await handleSendEmail(
-    post(capBody({ capUsed: '3', capTotal: '3' }, 'not-an-email')),
-    deps,
-  );
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).reason, 'bad_recipient');
-  assertEquals(sent.length, 0);
-  assertEquals(limited.length, 0);
-});
-
-scopedEnv.test('an over-limit caller gets 429 and no email leaves', async () => {
-  const { deps, sent } = makeDeps({ allow: false });
-  const res = await handleSendEmail(post(capBody({ capUsed: '3', capTotal: '3' })), deps);
-  assertEquals(res.status, 429);
-  assertEquals((await res.json()).reason, 'rate_limited');
-  assertEquals(sent.length, 0);
-});
-
-// ── A+ backend.4 case (d), the OTHER half (LT36 car 6) ───────────────────────
-// index.ts branches `limit.reason === "rate_limited" ? 429 : 503`. Only the 429 side had a
-// test, so the fail-closed side — the one that decides what happens when the spam-relay
-// control is DOWN — was the single uncovered case of an otherwise-complete item. A
-// regression that turned the 503 into a 200-and-send would have shipped green.
-scopedEnv.test('a DOWN limiter fails CLOSED: 503, and no email leaves', async () => {
-  const { deps, sent, limited } = makeDeps({ limiter: 'unavailable' });
-  const res = await handleSendEmail(post(capBody({ capUsed: '3', capTotal: '3' })), deps);
-  assertEquals(res.status, 503);
-  const body = await res.json();
-  assertEquals(body.ok, false);
-  assertEquals(body.reason, 'rate_limit_unavailable');
-  assertEquals(sent.length, 0);
-  // The limiter WAS consulted — this is a fail-closed decision, not a path that skipped the
-  // check. Without this the assertion above would also pass if the request had been
-  // rejected earlier for an unrelated reason.
-  assertEquals(limited.length, 1);
-});
-
-scopedEnv.test('503 and 429 are DIFFERENT outcomes — the branch is real, not a constant', async () => {
-  // A single-arm test cannot tell "the code returns 503 when the limiter is down" from
-  // "the code returns 503 for every rejection". Both arms, same request, same fixture.
-  const down = makeDeps({ limiter: 'unavailable' });
-  const over = makeDeps({ limiter: 'rate_limited' });
-  const body = capBody({ capUsed: '3', capTotal: '3' });
-  assertEquals((await handleSendEmail(post(body), down.deps)).status, 503);
-  assertEquals((await handleSendEmail(post(body), over.deps)).status, 429);
-  assertEquals(down.sent.length, 0);
-  assertEquals(over.sent.length, 0);
-});
-
-scopedEnv.test('a limiter that THROWS still fails closed — no email leaves (500, not 503)', async () => {
-  // PINNED AS THE CURRENT TRUTH, and the status is deliberately stated. A limiter that
-  // RAISES does not reach the 429/503 branch at all: it unwinds to the handler's outer
-  // catch, which answers 500 internal_error. The property backend.4 actually names — the
-  // fail-closed one — holds either way: the dispatch seam is never called. The status
-  // difference is recorded here rather than "fixed", because changing a public endpoint's
-  // response code is a contract change and this car is scoped to coverage.
-  const { deps, sent, limited } = makeDeps({ limiter: 'throws' });
-  const res = await handleSendEmail(post(capBody({ capUsed: '3', capTotal: '3' })), deps);
-  assertEquals(res.status, 500);
-  assertEquals((await res.json()).reason, 'internal_error');
-  assertEquals(sent.length, 0);
-  assertEquals(limited.length, 1);
+scopedEnv.test('implausible recipient is refused before any other work', async () => {
+  await refusesCap(capBody({ capUsed: '3', capTotal: '3' }, 'not-an-email'));
 });
 
 scopedEnv.test('an obvious bot UA is rejected and never dispatches', async () => {
@@ -290,9 +200,7 @@ scopedEnv.test('PLANT 1, stays refused: no caller without the secret has the war
 });
 
 scopedEnv.test('PLANT 2, stays refused: the secret opens no other template to an address of its choosing', async () => {
-  // cap_warning is left out by name: it is the open path, held by its own rate
-  // limit and placeholder rules, and a secret neither widens nor narrows it.
-  const others = ['welcome', 'save_confirmation', 'export_confirmation', 'credit_low', 'founder_thank_you', 'ops_error_alert'];
+  const others = ['welcome', 'cap_warning', 'save_confirmation', 'export_confirmation', 'credit_low', 'founder_thank_you', 'ops_error_alert'];
   for (const template of others) {
     const { deps, sent } = makeDeps();
     const res = await handleSendEmail(
@@ -440,6 +348,66 @@ const signedInPost = (body: unknown) =>
 
 const ACCOUNT = { email: 'player@example.com', display_name: 'Stoke' };
 
+const WELCOME = { template: 'welcome', payload: { displayName: 'Mira' } };
+/** The deps as they answer for this signed-in account. */
+const asAccount = <T extends { deps: Record<string, unknown> }>(made: T): T => {
+  made.deps.userClient = userClientFor(ACCOUNT);
+  return made;
+};
+
+scopedEnv.test('an over-limit caller gets 429 and no email leaves', async () => {
+  const { deps, sent } = asAccount(makeDeps({ allow: false }));
+  const res = await handleSendEmail(signedInPost(WELCOME), deps);
+  assertEquals(res.status, 429);
+  assertEquals((await res.json()).reason, 'rate_limited');
+  assertEquals(sent.length, 0);
+});
+
+// ── A+ backend.4 case (d), the OTHER half (LT36 car 6) ───────────────────────
+// index.ts branches `limit.reason === "rate_limited" ? 429 : 503`. Only the 429 side had a
+// test, so the fail-closed side — the one that decides what happens when the spam-relay
+// control is DOWN — was the single uncovered case of an otherwise-complete item. A
+// regression that turned the 503 into a 200-and-send would have shipped green.
+scopedEnv.test('a DOWN limiter fails CLOSED: 503, and no email leaves', async () => {
+  const { deps, sent, limited } = asAccount(makeDeps({ limiter: 'unavailable' }));
+  const res = await handleSendEmail(signedInPost(WELCOME), deps);
+  assertEquals(res.status, 503);
+  const body = await res.json();
+  assertEquals(body.ok, false);
+  assertEquals(body.reason, 'rate_limit_unavailable');
+  assertEquals(sent.length, 0);
+  // The limiter WAS consulted — this is a fail-closed decision, not a path that skipped the
+  // check. Without this the assertion above would also pass if the request had been
+  // rejected earlier for an unrelated reason.
+  assertEquals(limited.length, 1);
+});
+
+scopedEnv.test('503 and 429 are DIFFERENT outcomes — the branch is real, not a constant', async () => {
+  // A single-arm test cannot tell "the code returns 503 when the limiter is down" from
+  // "the code returns 503 for every rejection". Both arms, same request, same fixture.
+  const down = asAccount(makeDeps({ limiter: 'unavailable' }));
+  const over = asAccount(makeDeps({ limiter: 'rate_limited' }));
+  assertEquals((await handleSendEmail(signedInPost(WELCOME), down.deps)).status, 503);
+  assertEquals((await handleSendEmail(signedInPost(WELCOME), over.deps)).status, 429);
+  assertEquals(down.sent.length, 0);
+  assertEquals(over.sent.length, 0);
+});
+
+scopedEnv.test('a limiter that THROWS still fails closed — no email leaves (500, not 503)', async () => {
+  // PINNED AS THE CURRENT TRUTH, and the status is deliberately stated. A limiter that
+  // RAISES does not reach the 429/503 branch at all: it unwinds to the handler's outer
+  // catch, which answers 500 internal_error. The property backend.4 actually names — the
+  // fail-closed one — holds either way: the dispatch seam is never called. The status
+  // difference is recorded here rather than "fixed", because changing a public endpoint's
+  // response code is a contract change and this car is scoped to coverage.
+  const { deps, sent, limited } = asAccount(makeDeps({ limiter: 'throws' }));
+  const res = await handleSendEmail(signedInPost(WELCOME), deps);
+  assertEquals(res.status, 500);
+  assertEquals((await res.json()).reason, 'internal_error');
+  assertEquals(sent.length, 0);
+  assertEquals(limited.length, 1);
+});
+
 scopedEnv.test("the app's own welcome is sent as today: the request's name, to the account's own address", async () => {
   await withSignedIn(ACCOUNT, async () => {
     const { deps, sent } = withUser(makeDeps());
@@ -466,7 +434,7 @@ scopedEnv.test('RED FIRST: a word of the caller\'s own no longer reaches a mail 
 });
 
 scopedEnv.test('RED FIRST: a template the app does not send is refused on the signed-in path, and nothing leaves', async () => {
-  const notSent = ['save_confirmation', 'export_confirmation', 'credit_low', 'founder_thank_you', 'ops_error_alert'];
+  const notSent = ['cap_warning', 'save_confirmation', 'export_confirmation', 'credit_low', 'founder_thank_you', 'ops_error_alert'];
   await withSignedIn(ACCOUNT, async () => {
     for (const template of notSent) {
       const { deps, sent } = withUser(makeDeps());
@@ -555,6 +523,24 @@ scopedEnv.test("the signed-in send is throttled by the caller's address and the 
     assertEquals(downRes.status, 503);
     assertEquals(down.sent.length, 0);
   });
+});
+
+scopedEnv.test("the provider's refusal is answered by its reason alone, and its text is logged through the redactor", async () => {
+  const lines: string[] = [];
+  const real = console.error;
+  console.error = (...args: unknown[]) => { lines.push(args.map(String).join(' ')); };
+  try {
+    const { deps } = asAccount(makeDeps());
+    deps.dispatch = () => Promise.reject(new Error('Resend 422: player@example.com is on a list'));
+    const res = await handleSendEmail(signedInPost(WELCOME), deps);
+    assertEquals(res.status, 200);
+    assertEquals(await res.json(), { ok: false, reason: 'provider_error' });
+  } finally {
+    console.error = real;
+  }
+  assertEquals(lines.length, 1);
+  assertStringIncludes(lines[0], 'Resend 422');
+  assertEquals(lines[0].includes('player@example.com'), false);
 });
 
 scopedEnv.test('a caller the auth server does not know is still 401, and nothing leaves', async () => {

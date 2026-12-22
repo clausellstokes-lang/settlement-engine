@@ -1,0 +1,169 @@
+/**
+ * AN ENTRY OF THE STORY DELETED WHOLE (REMOVING 1, (q) to (s); the owner's word of 08:21 UTC on 2026-12-22): a past event, a tension, a tie
+ * and a quarrel, each by its card's address through the one door, on settlements of every size. The entry goes with all that repeats it, every
+ * difference is told, nothing else moves; a deletion asked twice is refused; what the saved row keeps on the card is read beside the record.
+ */
+import { beforeAll, describe, expect, test } from 'vitest';
+import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { applyTownChange } from '../../../src/domain/townEdit/door.js';
+import { addressesGone, removalStepOf, rowHalfOf } from '../../../src/domain/townEdit/removalStep.js';
+import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
+import { eventOfReason } from '../../../src/domain/seat/pastReasons.js';
+import { writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
+import { withConflictRelations } from '../../../src/generators/factionDynamics.js';
+import { unlistedDifferences } from '../../helpers/townEditProof.js';
+
+const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+const copy = (x) => JSON.parse(JSON.stringify(x));
+const forge = (settType, seed, crisis) => copy(generateSettlementPipeline({ ...birthConfig({ settType, selectedStressesRandom: false, selectedStresses: crisis ? [crisis] : [] }), _seatLawVersion: 3 }, null, { seed, customContent: {} }));
+/** @type {any[]} */ let settlements;
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  settlements = SIZES.flatMap((size) => ['under_siege', 'famine', null].map((crisis, k) => forge(size, `ev-${size}-${k}`, crisis)));
+}, 120_000);
+
+/** The change of one card, held to the door's proof, and refused a second time. */
+function removed(s, kind, card) {
+  const step = removalStepOf(cardPartAddress(kind, card));
+  const save = { id: 's', name: s.name, settlement: s };
+  const before = JSON.stringify(s);
+  const done = applyTownChange(save, step);
+  expect(done.ok, `${s.name}, ${JSON.stringify(step)}: ${done.code} ${JSON.stringify(done.detail)}`).toBe(true);
+  expect(unlistedDifferences(s, done.town.settlement, done.delta)).toEqual([]);
+  expect(JSON.stringify(s), 'the record handed in stands').toBe(before);
+  expect(applyTownChange(done.town, step)).toEqual({ ok: false, code: 'unknown_entry' });
+  return { after: done.town.settlement, done };
+}
+/** The record less some of its parts. */
+const without = (s, ...parts) => JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k]) => !parts.includes(k))));
+
+test('a card\'s address gives its step; every other address gives none', () => {
+  expect(removalStepOf('card:npc:npc_mint')).toEqual({ kind: 'remove-person', id: 'npc_mint' });
+  expect(removalStepOf('card:event:event.the-siege')).toEqual({ kind: 'remove-event', id: 'event.the-siege' });
+  expect(removalStepOf('card:tension:tension.crime-wave')).toEqual({ kind: 'remove-tension', id: 'tension.crime-wave' });
+  expect(removalStepOf('card:relationship:tie_npc_mint')).toEqual({ kind: 'remove-tie', id: 'tie_npc_mint' });
+  expect(removalStepOf('card:conflict:conflict.a:b')).toEqual({ kind: 'remove-quarrel', id: 'conflict.a:b' });
+  for (const other of ['card:institution:mill', 'card:faction:x', 'card:government:x', 'card:constructor:x', 'part:history.founding', 'part:overview.arrival', 'field:npc:x:secret', 'tab:history', 'card:event:', '', null, undefined]) expect(removalStepOf(other), String(other)).toBeNull();
+});
+
+describe('each kind, on every size', () => {
+  test('a past event goes from the page, the timeline and every line that names it; the figures, the people and the powers stand', () => {
+    const met = { character: 0, note: 0, siege: 0, reason: 0, tension: 0 };
+    for (const s of settlements) {
+      for (const event of s.history.historicalEvents) {
+        const { after, done } = removed(s, 'event', event);
+        const h = after.history;
+        expect(JSON.stringify([h.eventsTimeline.map((e) => e.name), h.historicalEvents.map((e) => e.name), h.legacyAnnotations ?? [], h.historicalCharacter, h.siegeNarrative])).not.toContain(event.name.replace(/^The /, ''));
+        expect(h.historicalEvents).toEqual(s.history.historicalEvents.filter((e) => e !== event));
+        for (const reason of after.powerStructure.seat?.why?.way ?? []) expect(eventOfReason(s.history.historicalEvents, reason) !== null && eventOfReason(h.historicalEvents, reason) === null).toBe(false);
+        expect(without(after, 'history', 'powerStructure')).toBe(without(s, 'history', 'powerStructure'));
+        const bare = (ps) => JSON.stringify({ ...ps, seat: { ...ps.seat, why: null } });
+        expect(bare(after.powerStructure)).toBe(bare(s.powerStructure));
+        if (h.historicalCharacter !== s.history.historicalCharacter) met.character += 1;
+        if ((h.legacyAnnotations ?? []).length !== (s.history.legacyAnnotations ?? []).length) met.note += 1;
+        if (h.siegeNarrative !== s.history.siegeNarrative) met.siege += 1;
+        if (JSON.stringify(after.powerStructure) !== JSON.stringify(s.powerStructure)) met.reason += 1;
+        met.tension += done.delta.filter((l) => l.cause === 'rested_on_event').length;
+      }
+    }
+    expect([met.character > 0, met.note > 0], `NOT VACUOUS: ${JSON.stringify(met)}`).toEqual([true, true]);
+  }, 120_000);
+
+  test('the last past event deleted: no line in quotes is left; a tension that may stand only beside its own event goes with it, and a reason of the seat', () => {
+    const s = copy(settlements[9]);
+    const [one] = s.history.historicalEvents;
+    s.history.historicalEvents = [{ ...one, name: 'The Old Yoke', templateType: 'occupation_legacy', yearsAgo: 20 }];
+    s.history.eventsTimeline = [{ name: 'The Old Yoke', yearsAgo: 20, type: one.type }];
+    s.history.currentTensions = [{ type: 'occupation_legacy', description: 'Old scores.', factions: [] }, { type: 'crime_wave', description: 'Thieves.', factions: [] }];
+    s.history.historicalCharacter = 'The Old Yoke is remembered.';
+    const { after, done } = removed(s, 'event', s.history.historicalEvents[0]);
+    expect([after.history.historicalCharacter, after.history.currentTensions.map((t) => t.type), after.history.eventsTimeline]).toEqual([null, ['crime_wave'], []]);
+    expect(addressesGone(done.delta)).toEqual([cardPartAddress('event', s.history.historicalEvents[0]), cardPartAddress('tension', s.history.currentTensions[0])]);
+    const held = copy(settlements[9]);
+    held.history.historicalEvents = [{ ...one, name: 'The Siege', templateType: 'external_threat', severity: 'major', yearsAgo: 40 }, { ...one, name: 'The Fair', templateType: 'x', severity: 'minor', yearsAgo: 9 }];
+    held.powerStructure.seat.why = { seat: null, way: [{ key: 'siege_held', years: 40, type: 'external_threat' }, { key: 'walls' }] };
+    expect(removed(held, 'event', held.history.historicalEvents[0]).after.powerStructure.seat.why.way).toEqual([{ key: 'walls' }]);
+    expect(removed(held, 'event', held.history.historicalEvents[1]).after.powerStructure.seat.why.way).toHaveLength(2);
+  });
+
+  test('a tension goes, with the line that quotes it, and nothing else', () => {
+    let quoted = 0;
+    for (const s of settlements) for (const tension of s.history.currentTensions) {
+      const { after } = removed(s, 'tension', tension);
+      expect(after.history.currentTensions).toEqual(s.history.currentTensions.filter((t) => t !== tension));
+      if (tension.description) expect(String(after.history.siegeNarrative)).not.toContain(tension.description);
+      if (after.history.siegeNarrative !== s.history.siegeNarrative) quoted += 1;
+      const rest = (x) => without({ ...x, history: { ...x.history, currentTensions: 0, siegeNarrative: 0 } });
+      expect(rest(after)).toBe(rest(s));
+    }
+    expect(quoted, 'NOT VACUOUS').toBeGreaterThan(0);
+  }, 60_000);
+
+  test('a tie goes; neither line of the Overview repeats it, also where the other person\'s own tie back stands; no figure and no other tie moves', () => {
+    let retold = 0; let asNone = 0;
+    for (const s of settlements) {
+      const said = JSON.stringify([s.prominentRelationship, s.pressureSentence]);
+      const ties = s.relationships.filter((t, k) => k % 7 === 0 || said.includes(JSON.stringify(t.tension).slice(1, -1)));
+      for (const tie of ties) {
+        const { after } = removed(s, 'relationship', tie);
+        expect(after.relationships).toEqual(s.relationships.filter((t) => t !== tie));
+        expect(JSON.stringify([after.prominentRelationship, after.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1));
+        if (JSON.stringify([after.prominentRelationship, after.pressureSentence]) !== said) retold += 1;
+        // "None" on the person's own page is the same: a sentence of the tie may name one of the two alone
+        if (tie.id === `tie_${tie.from}` && said.includes(JSON.stringify(tie.tension).slice(1, -1))) {
+          const none = applyTownChange({ id: 's', name: s.name, settlement: s }, { kind: 'set-person-attribute', id: tie.from, attribute: 'tie', value: 'none' });
+          expect(JSON.stringify([none.town.settlement.prominentRelationship, none.town.settlement.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1));
+          asNone += 1;
+        }
+        expect(without(after, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence')).toBe(without(s, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence'));
+        // a goal that rested on the tie, of the two it held, and no other person
+        const moved = after.npcs.filter((p, k) => JSON.stringify(p) !== JSON.stringify(s.npcs[k])).map((p) => p.id);
+        expect(moved.every((id) => [tie.from, tie.to].includes(id))).toBe(true);
+      }
+    }
+    expect(retold, 'NOT VACUOUS').toBeGreaterThan(0);
+    expect(asNone, 'NOT VACUOUS: "None" too').toBeGreaterThan(0);
+  }, 120_000);
+
+  test('a quarrel goes from both its homes and from the note of its two powers alone, which reads as it did before the quarrel', () => {
+    const met = { quarrels: 0, notes: 0, told: 0 };
+    for (const s of settlements) for (const quarrel of s.conflicts ?? []) {
+      met.quarrels += 1;
+      const { after, done } = removed(s, 'conflict', quarrel);
+      expect([after.conflicts, after.powerStructure.conflicts]).toEqual([s.conflicts, s.powerStructure.conflicts].map((l) => l.filter((c) => JSON.stringify(c) !== JSON.stringify(quarrel))));
+      const notes = (x) => x.powerStructure.factionRelationships;
+      expect(JSON.stringify(notes(after)).toLowerCase()).not.toContain(JSON.stringify(quarrel.issue.toLowerCase()).slice(1, -1));
+      notes(after).forEach((row, k) => {
+        if (JSON.stringify(row) === JSON.stringify(notes(s)[k])) return;
+        met.notes += 1;
+        expect([...row.pair].sort()).toEqual([...quarrel.parties].sort());
+        // the birth's own writer, asked again with the quarrel, writes the note that stood
+        expect(withConflictRelations({ seat: s.powerStructure.seat, factionRelationships: [row] }, s.conflicts).factionRelationships[0]).toEqual(notes(s)[k]);
+      });
+      met.told += done.left.filter((l) => l.cause === 'words_name_gone').length;
+      expect(without(after, 'conflicts', 'powerStructure')).toBe(without(s, 'conflicts', 'powerStructure'));
+    }
+    expect([met.quarrels > 3, met.notes > 0], `NOT VACUOUS: ${JSON.stringify(met)}`).toEqual([true, true]);
+  }, 60_000);
+
+  test('an id that no entry has, or that two share, is refused by every kind', () => {
+    const s = settlements[9];
+    for (const kind of ['remove-event', 'remove-tension', 'remove-tie', 'remove-quarrel']) for (const id of ['none', '', undefined]) expect(applyTownChange({ id: 's', settlement: s }, { kind, id })).toEqual({ ok: false, code: 'unknown_entry' });
+    const twice = copy(s);
+    twice.history.historicalEvents.push(copy(twice.history.historicalEvents[0]));
+    expect(applyTownChange({ id: 's', settlement: twice }, removalStepOf(cardPartAddress('event', twice.history.historicalEvents[0]))).code).toBe('unknown_entry');
+  });
+});
+
+test('the row\'s half: the maker\'s words on the card and the eye that hides it, of what went and of nothing else; told before Save', () => {
+  const s = settlements[9];
+  const [event, other] = s.history.historicalEvents.map((e) => cardPartAddress('event', e));
+  const words = (part) => ({ part, field: ['description'], html: 'Mine.', font: 'lora', size: 'body', ink: 'ink' });
+  const row = { id: 's', settlement: s, dossier_edits: [words(event), words(other)], gallery_member_overrides: writeShareVeil({}, [{ address: event, hidden: true }, { address: other, hidden: true }]) };
+  const done = applyTownChange(row, removalStepOf(event));
+  const { part: _part, ...entry } = words(event);
+  expect(rowHalfOf(row, addressesGone(done.delta))).toEqual({ words: [{ part: event, entries: [entry] }], hides: [event] });
+  expect(done.left).toContainEqual({ thing: { kind: 'event', id: event.slice('card:event:'.length) }, cause: 'makers_words_on_removed', where: 'dossier_edits' });
+  expect(rowHalfOf({ settlement: s }, [event])).toEqual({ words: [], hides: [] });
+});

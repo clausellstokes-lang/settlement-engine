@@ -199,15 +199,16 @@ export function overviewTone(o) {
 // ── Power Structure ─────────────────────────────────────────────────────────
 export function powerHeadline(power, _identity) {
   if (!power) return null;
-  const govType = power.governmentType ? humanize(power.governmentType) : null;
-  const factions = power.factions || [];
-  const top = factions.find(f => f?.isGoverning) || factions[0];
+  const govType = power.head?.government || (power.governmentType ? humanize(power.governmentType).toLowerCase() : null); // the governments, ONE 9: a government's name keeps its capitals
+  const factions = (power.factions || []).filter(f => !(power.head && f?.of)); // ONE 13: a bloc leans on a power and is not counted beside it
+  const top = factions.find(f => f?.isGoverning); // GOVERNMENT ONE 11: never the first row for the seat
   const challenger = factions.filter(f => !f?.isGoverning).sort((a, b) => (b?.power || 0) - (a?.power || 0))[0];
 
   if (!govType && !top) return null;
   const bits = [];
   // powerSlice factions expose `.name` (mapped from f.faction); the old `.faction`
-  // reads were always undefined so the headline never named the governing body.
+  // reads were always undefined so the headline never named the governing body. Sheet 12, rows 1502 and 1503: the line
+  // names the power that holds the seat and no government beside it, and a small number is a word.
   // TAIL-EXPORTS-PDF batch 1 (ruling E2): a power named in the sentence takes its prose form (powerSentenceName.js), and
   // A POWER'S STANDING IN A SENTENCE READS THE POWER'S OWN STRENGTH: where the strongest rival outweighs the governing
   // power, the line says so ("holds the seat, but more weight lies with …"), never "pressing close behind".
@@ -217,9 +218,9 @@ export function powerHeadline(power, _identity) {
   const chName = challenger?.name ? powerNameInSentence(challenger.name) : null;
   const topMany = !!basePowerWordsOf(top?.name)?.plural;
   const outweighed = !!(topName && chName && challenger?.power && top?.power && challenger.power > top.power);
-  if (topName && outweighed) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} ${topMany ? 'hold' : 'holds'} the seat, but more weight lies with ${chName}`);
-  else if (topName) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} ${topMany ? 'govern' : 'governs'}`);
-  else if (govType) bits.push(`${govType} rule`);
+  if (topName && outweighed) bits.push(`${topName} ${topMany ? 'hold' : 'holds'} the seat, but more weight lies with ${chName}`);
+  else if (topName) bits.push(`${topName} ${topMany ? 'rule' : 'rules'}`);
+  else if (govType) bits.push(`${capFirst(govType)} rule`);
   // The ', with …' continuation weaves onto a LEAD clause — only add it when a lead
   // exists, or a nameless governing faction with no governmentType (no lead pushed)
   // would make the comma clause the first and only element, opening the headline on a comma.
@@ -228,7 +229,7 @@ export function powerHeadline(power, _identity) {
   } else if (bits.length && challenger?.name && challenger?.power && top?.power && challenger.power >= top.power * 0.7) {
     bits.push(`, with ${chName} pressing close behind`);
   } else if (bits.length && factions.length > 2) {
-    bits.push(`, with ${factions.length - 1} other power${factions.length - 1 === 1 ? '' : 's'} competing for influence`);
+    bits.push(`, with ${countWord(factions.length - 1)} other power${factions.length - 1 === 1 ? '' : 's'} competing for influence`);
   }
   if (!bits.length) return null;
   return bits.join('') + '.';

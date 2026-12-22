@@ -66,3 +66,20 @@ export function governmentMatchName(name) {
 export function isOldGovernmentName(name) {
   return typeof name === 'string' && CURRENT.has(name.trim().replace(/ Ascendant$/, ''));
 }
+
+/** The names born before the grid with a small letter in them -> the same names in capitals (R-15), for print alone. */
+const CAPITALS = new Map([['Merchant oligarchy', 'Merchant Oligarchy'], ['Democratic assembly', 'Democratic Assembly']]);
+
+/**
+ * A government's name with its capitals, FOR PRINT ALONE: "Merchant oligarchy" prints as "Merchant Oligarchy", and the
+ * occupiers' authority under its town's name as "<town> Occupation Authority" (a transfer's " Ascendant" kept). Every
+ * other value is returned UNCHANGED: a maker's own name is printed as the maker wrote it, and no record is rewritten.
+ * @template T @param {T} name @returns {T | string}
+ */
+export function capitalGovernmentName(name) {
+  if (typeof name !== 'string') return name;
+  const m = /^\s*(.*?)( Ascendant)?\s*$/s.exec(name);
+  const bare = m ? m[1] : name;
+  const said = CAPITALS.get(bare) ?? bare.replace(/ occupation authority$/, ' Occupation Authority');
+  return said === bare ? name : `${said}${m?.[2] ?? ''}`;
+}

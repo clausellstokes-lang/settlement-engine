@@ -34,6 +34,7 @@ import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/displ
 import { lowerGaps, unseenCaptureIds, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
 import { orderByName } from '../../src/design/organic/lookOrder.js';
+import { sharesOfPrinted } from '../../src/domain/display/wholeShares.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -341,6 +342,11 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
     const asBuilt = (dm, ov, forImport) => sql(`select public._gallery_apply_member_overrides(
         case when $3 then public._gallery_dm_full_json($1::jsonb) else public._gallery_sanitize_public_json($1::jsonb) end,
         public._gallery_dm_full_json($1::jsonb), $2::jsonb, $3, true, $4) as r`, [JSON.stringify(rec), JSON.stringify(ov), dm, forImport]);
+    // RE-AIMED (250, the second chair's word of 2026-12-22): shares are dealt over the rows a served record carries, by the page's own rule
+    const dealt = (v) => {
+      for (const [rows, figure] of [[v?.powerStructure?.factions, 'power'], [v?.economicState?.incomeSources, 'percentage']]) sharesOfPrinted(rows, figure)?.forEach((share, i) => { rows[i][figure] = share; });
+      return v;
+    };
     // (c) the whole-share switch, a person revealed beside it and the control (no person revealed)
     for (const ov of [REVEAL(), writeShareVeil({}, [])]) {
       const s = await serve(rec, ov);
@@ -349,19 +355,19 @@ describe('R13: a name the town hides is hidden in a revealed person\'s fields as
       await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [s.slug]);
       await served.press(s.slug); // 225 (Y-4 point 4): Reveal DM reaches readers at the press
       const g = await served.anon(async () => (await served.q('select data from public.get_gallery_dossier($1)', [s.slug]))[0].data);
-      expect(g, 'Reveal DM: the gallery read').toEqual(await veiled(await asBuilt(true, ov, false)));
+      expect(g, 'Reveal DM: the gallery read').toEqual(dealt(await veiled(await asBuilt(true, ov, false))));
       await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${READER}'`);
       let imp;
       try { imp = (await served.q('select data from public.import_gallery_dossier($1)', [s.slug]))[0].data; } finally { await chain.exec('reset role'); await chain.exec("set test.uid = ''"); }
-      expect(imp, 'Reveal DM: the import').toEqual(await veiled(await asBuilt(true, ov, true)));
+      expect(imp, 'Reveal DM: the import').toEqual(dealt(await veiled(await asBuilt(true, ov, true))));
     }
     // (e) no person revealed: an entry that reveals nobody, and none
     // RE-AIMED by the chair's ruling by message (E1 card by card): read as before, less what a closed card no longer sends
     for (const [ov, closed] of [[writeShareVeil({ npc_1: { revealDm: false } }, []), ['npc_1']], [writeShareVeil({}, []), []], [{}, []]]) {
       const s = await serve(rec, ov);
       const veiled = async (v) => sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(v), JSON.stringify(rec), JSON.stringify(ov)]);
-      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(lessClosed(await veiled(await asBuilt(false, ov, false)), closed));
-      expect(s.imported.data, 'no person revealed: the import').toEqual(lessClosed(await veiled(await asBuilt(false, ov, true)), closed));
+      expect(s.gallery.data, 'no person revealed: the gallery read').toEqual(dealt(lessClosed(await veiled(await asBuilt(false, ov, false)), closed)));
+      expect(s.imported.data, 'no person revealed: the import').toEqual(dealt(lessClosed(await veiled(await asBuilt(false, ov, true)), closed)));
     }
   }, 600_000);
 
@@ -1215,6 +1221,12 @@ const h5bProductTown = async () => {
   await loadGenerationLawPayloads();
   return clone(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet', priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed: 'rc16-1', customContent: {} }));
 };
+/** The product's town with a second power, which does not rule (254, by the chair's word of 2026-12-22: the hidden power these two cases meant was that
+ * town's ruler, whose reader's face bears the same name; a ruler is held by readersFace.pglite and readersFaceWhole1 to 3). */
+const h5bProductPair = async () => {
+  const t = await h5bProductTown();
+  return { ...t, powerStructure: { ...t.powerStructure, factions: [...t.powerStructure.factions, { faction: 'Ashen Lattice', category: 'criminal', power: 20 }] } };
+};
 /** The town after the maker's lines (the product's event door), with the named powers hidden or not. */
 const h5bMade = async (base, lines, hide) => {
   const { applyEvent } = await import('../../src/domain/events/applyEvent.js');
@@ -1235,7 +1247,7 @@ describe('H5b: no field of a served record carries a form of a name the page wit
     const law = { ...H5BTOWN(), config: { [DENSITY_LAW_CONFIG_KEY]: REGISTER_VII_DENSITY_LAW_VERSION } };
     const cases = [
       ['a made town', H5BTOWN(), 'Ashen Lattice', [['ADD_NPC', 'npc.Ashen Lattice Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
-      ['the product\'s town', await h5bProductTown(), 'Elder Council', [['ADD_NPC', 'npc.Elder Council Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
+      ['the product\'s town', await h5bProductPair(), 'Ashen Lattice', [['ADD_NPC', 'npc.Ashen Lattice Envoy', { role: 'envoy' }], ['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]]],
       ['a made town, the role\'s writer', H5BTOWN(), 'Ashen Lattice', [['ASSIGN_NPC_TO_ROLE', 'npc.Ashen Lattice Agent', { role: 'agent' }]]],
       ['a made town under the law, the founder', law, 'Cinder Vow', [['ADD_FACTION', 'faction.Cinder Vow', {}]]],
     ];
@@ -1263,7 +1275,7 @@ describe('H5b, the house and the power: no field of a served record carries a fo
   it('H5b, the house and the power, the class: each writer of the maker\'s screen, a power hidden after: no road and neither page serves a form of its name; a hide at the true id resolves; the controls as they stand', async () => {
     const found = [];
     const controls = [];
-    for (const [label, base, power] of [['a made town', H5BTOWN(), 'Ashen Lattice'], ['the product\'s town', await h5bProductTown(), 'Elder Council']]) {
+    for (const [label, base, power] of [['a made town', H5BTOWN(), 'Ashen Lattice'], ['the product\'s town', await h5bProductPair(), 'Ashen Lattice']]) {
       const lines = H5BHP(power);
       const rec = await h5bMade(base, lines, [power]);
       const house = rec.institutions.find((i) => i.name === `${power} Hall`);

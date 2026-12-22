@@ -10,12 +10,11 @@
  * balance unless elevated; service_role / pg_cron / the definer money functions
  * reach it with a NULL auth.uid() and may read any target.
  *
- * Following the creditLedger.pglite harness: the REAL, net-current 110 body runs in
+ * Following the creditLedger.pglite harness: the REAL, net-current 245 body runs in
  * in-process Postgres. auth.uid() and current_user_is_privileged() are settable GUC
  * stubs (test.uid / test.privileged); a NULL auth.uid() models the service_role /
- * cron / internal-definer context. This test loads the guarded body from 110
- * specifically (the shared harness deliberately still loads 018 to exercise the
- * balance MATH, which 110 leaves byte-identical).
+ * cron / internal-definer context. This test loads the guarded body from 245,
+ * which carries 110's guard; the API lockdown below is read from 110, whose grants stand.
  */
 
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
@@ -28,6 +27,7 @@ const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget —
 const dir = resolve(process.cwd(), 'supabase', 'migrations');
 const MIG = {
   '110': resolve(dir, '110_restrict_get_credit_balance_to_owner.sql'),
+  '245': resolve(dir, '245_balance_read_faster.sql'),
 };
 const allExist = Object.values(MIG).every(existsSync);
 
@@ -90,7 +90,7 @@ describe.runIf(allExist)('110 get_credit_balance IDOR guard — execution (pglit
       );
     `);
     // The REAL, net-current guarded body.
-    await db.exec(extractFn('110', 'get_credit_balance'));
+    await db.exec(extractFn('245', 'get_credit_balance'));
   }, PGLITE_BOOT_TIMEOUT_MS);
 
   beforeEach(async () => {

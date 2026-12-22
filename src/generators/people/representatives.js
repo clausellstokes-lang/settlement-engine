@@ -112,14 +112,21 @@ export function mintPowerFace(row, ctx, options = {}) {
 /** @typedef {{ name?: string, isCustom?: boolean, source?: string }} RosterRow */
 /** @typedef {{ kind: 'house' | 'power', key: string, family: string | null, title: string, veiled: boolean }} CardInstitution */
 
+/** The house of a crown. */
+const ROYAL_SEAT = 'Royal seat';
+
 /**
  * The house that carries the SEAT on this roster, or null where none does (the mint's case):
  * the highest-weight Government-shelf house with a titled face (the steward beside the headman),
  * else the first hall or palace (a `'seat'` face) in roster order.
+ * A CROWN'S OWN HOUSE IS THE ROYAL SEAT ALONE (R90): one born to rule comes from no office of the town, so where none stands the ruler's
+ * face is minted from the power, and the town's own offices keep their people.
  * @param {RosterRow[]} institutions
+ * @param {import('../../domain/seat/seatOffice.js').SeatOffice | null} [office] what the record's seat gives, where it names one
  * @returns {{ index: number, house: RosterRow, kind: 'government' | 'hall' } | null}
  */
-export function seatHouseOf(institutions) {
+export function seatHouseOf(institutions, office = null) {
+  const royal = !!office?.crown && !office.vacant;
   const rows = Array.isArray(institutions) ? institutions : [];
   /** @type {{ index: number, house: RosterRow, weight: number } | null} */
   let government = null;
@@ -128,6 +135,7 @@ export function seatHouseOf(institutions) {
     if (!house || isFabricInstitution(house)) return;
     const face = faceOfInstitution(house);
     const family = familyOfInstitution(house);
+    if (royal && family?.key !== ROYAL_SEAT) return;
     if (face === FACE_SEAT) { if (!hall) hall = { index, house, kind: /** @type {const} */ ('hall') }; return; }
     if (!face || !family || family.shelf !== 'Government' || NOT_A_SEAT_HOUSE.includes(family.key)) return;
     const weight = backingRowFor(house.name)?.weight ?? 1;
@@ -203,16 +211,19 @@ export function faceBearingHouseNames(institutions) {
  * hideable house never leads. Reads the roster and the governing power only, so the birth step and the
  * coherence seam answer alike.
  * @param {RosterRow[]} institutions @param {unknown} governing the governing power's row
+ * @param {import('../../domain/seat/seatOffice.js').SeatOffice | null} [office] what the record's seat gives, where it names one (GOVERNMENT ONE 7): its way and
+ *   its kind answer, and no name is read
  * @returns {{ index: number, house: RosterRow } | null}
  */
-export function dualHatHouseOf(institutions, governing) {
+export function dualHatHouseOf(institutions, governing, office = null) {
   const name = nameOf(/** @type {any} */ (governing));
   // R2 (the chair's ruling (4) of 20:17 UTC on 2026-11-29): a renamed seat answers by its stored form's family (the appointed
   // family is APPOINTED_GOVERNMENTS exactly), never by its new name
   const stored = storedFormOf(governing);
-  const appointed = stored ? stored.family === 'appointed' : APPOINTED_GOVERNMENTS.includes(name);
-  if (!name || appointed || isVeiledPower(governing)) return null;
-  const arch = backingArchetypeOf(/** @type {any} */ (governing));
+  const appointed = office ? office.sendsItsOwn : stored ? stored.family === 'appointed' : APPOINTED_GOVERNMENTS.includes(name);
+  // R90: one who wears a crown is born to it, and comes from no house of the town; an empty crown's regent is chosen, as an office is
+  if (!name || appointed || isVeiledPower(governing) || (office?.crown && !office.vacant)) return null;
+  const arch = office ? office.kind : backingArchetypeOf(/** @type {any} */ (governing));
   if (arch === 'criminal') return null;
   const kinds = RULER_KINDS.includes(arch) ? [arch] : CIVIC_HOUSE_KINDS;
   const rows = Array.isArray(institutions) ? institutions : [];
@@ -248,8 +259,8 @@ export function dualHatHouseOf(institutions, governing) {
 export function seatFacesFoldedByDualHat(settlement) {
   const institutions = /** @type {RosterRow[]} */ (Array.isArray(settlement?.institutions) ? settlement.institutions : []);
   const governing = governingFactionOf(/** @type {any} */ (settlement));
-  if (!governing || !dualHatHouseOf(institutions, governing)) return 0;
-  const seat = seatHouseOf(institutions);
+  if (!governing || !dualHatHouseOf(institutions, governing, seatOfficeOf(settlement.powerStructure))) return 0;
+  const seat = seatHouseOf(institutions, seatOfficeOf(settlement.powerStructure));
   const seatKey = seat ? String(seat.house?.name || '') : '';
   const cards = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
   const facesSeat = cards.some((card) => card?.id === SEAT_CARD_ID
@@ -468,8 +479,9 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   const faces = root.fork(FACES_FORK_LABEL);
   const governing = governingFactionOf(/** @type {any} */ ({ powerStructure }));
   const governingName = nameOf(governing) || null;
-  const seat = seatHouseOf(institutions);
-  const hat = governingName ? dualHatHouseOf(institutions, governing) : null;
+  const office = seatOfficeOf(powerStructure);
+  const seat = seatHouseOf(institutions, office);
+  const hat = governingName ? dualHatHouseOf(institutions, governing, office) : null;
   // The same config context generateNPCs handed every figure: the goal and secret pools read the
   // trade commodity, the dominant power and the prosperity through it.
   const npcConfig = {
@@ -504,14 +516,14 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   /** @type {Map<string, string>} card id → the person hook's pool (poolMap.js :: hookPoolFor) */
   const hookPools = new Map();
   // NAME FORMS BUILD 2 (unit 4): the town's names as drawn, and the governing power's seat, for the maker's rule (nameMaker.js)
-  const govSeat = governingSeatOf(String(culture), governingName, undefined, veil.seed); /* N-43, find 2: the seat keyed by the birth as well */ const townNames = townNameLedger([], govSeat ? [govSeat] : []);
+  const govSeat = governingSeatOf(String(culture), office ? office.government : governingName, undefined, veil.seed); /* N-43, find 2: the seat keyed by the birth as well */ const townNames = townNameLedger([], govSeat ? [govSeat] : []);
   const birth = (id, pool, title, institution, hookPool, seatCard = false) => {
     const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
-    const noble = !!governingName && (seatCard || NOBLE_HOUSES.includes(institution.key)) && NOBLE_GOVERNING_POWERS.includes(governingName);
-    const naming = { id, houseKey: institution.kind === 'house' ? institution.key : null, veiled: !!institution.veiled, noblePower: noble ? governingName : null, seat: noble ? govSeat : null, lordSeat: lordSeatOf(governingName, govSeat), /* NAME FORMS B 1: the town's lord's kindred */
+    const noble = !!governingName && (seatCard || NOBLE_HOUSES.includes(institution.key)) && (office ? office.kind === 'noble' : NOBLE_GOVERNING_POWERS.includes(governingName));
+    const naming = { id, houseKey: institution.kind === 'house' ? institution.key : null, veiled: !!institution.veiled, noblePower: noble ? governingName : null, seat: noble ? govSeat : null, lordSeat: lordSeatOf(governingName, govSeat, office), /* NAME FORMS B 1: the town's lord's kindred */
       takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: veil.seed };
     const card = onStream(faces.fork(id), () => generateSingleNPC(
-      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows, naming }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
+      pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows, naming, ...(office?.sex && (seatCard || (hat && institution.key === String(hat.house.name || ''))) ? { sex: office.sex } : {}) }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)
     ));
     townNames.add(card.name);
     // MERGE-234 (the chair's ruling of 10:4x UTC): a magic-swapped face draws its hook from the pool its
@@ -545,7 +557,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
       // where none does, the hall IS the seat's house and its face is the seat, titled from the
       // governing power.
       if (!isSeat) return;
-      const { title } = seatMintTitleFor(governingName || '');
+      const { title } = seatMintTitleFor(governingName || '', office);
       birth(cardIdFor(key, taken, isHideableHouse(house) ? veil : null), seatPoolFor(tier), title, { kind: 'house', key, family: family?.key ?? null, title, veiled: isHideableHouse(house) },
         hookPoolFor(title, null, { seat: true }).pool, true);
       return;
@@ -560,7 +572,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   // R-P2: no seat house and no hall — the seat's face is minted from the governing power; but where the
   // leader wears the dual hat (a house of the town leads, COHERENCE-POWERS), no seat is minted.
   if (!seat && governingName && !hat) {
-    const { title } = seatMintTitleFor(governingName);
+    const { title } = seatMintTitleFor(governingName, office);
     taken.add(SEAT_CARD_ID);
     birth(SEAT_CARD_ID, seatPoolFor(tier), title, { kind: 'power', key: governingName, family: null, title, veiled: isVeiledPower(governing) },
       hookPoolFor(title, null, { seat: true }).pool, true);
@@ -584,3 +596,4 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
 }
 
 import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table
+import { seatOfficeOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7; at the end of the file, so no cited line moves

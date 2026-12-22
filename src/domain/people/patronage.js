@@ -30,7 +30,9 @@ import { factsOf } from '../facts/factsOf.js';
 import { membershipsOf } from './membership.js';
 import { allegianceOf, criminalPowersOf, handlerNameableOf, hiddenMembershipOf, isCriminalPower } from './allegiance.js';
 import { CAPTURE_LINES, CAPTURE_RUNG_LABELS, PATRONAGE_LINES } from '../../data/people/dmPowerLines.js';
-import { keeperFormOf } from './seatKeeper.js';
+import { keeperFormOf, isSeatVacant } from './seatKeeper.js';
+import { seatOfficeOf } from '../seat/seatOffice.js';
+import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
 import { honorificSexOf } from '../../data/holderTitleForms.js'; import { titleShownIn } from '../display/churchLinesElsewhere.js'; // CULTURE-TRUE 127 (127-18): the sex from the stored title; SOUTH ASIAN BUILD 2, U1b (3): the patron line's role word
 
@@ -108,7 +110,7 @@ export function patronageOf(settlement) {
   const ruler = nameOf(governing);
   if (!governing || !ruler) return { ruler: null, rulerBase: 0, powers: [] };
   const rulerBase = finite(rec(governing).power);
-  const vacant = Array.isArray(rec(governing).modifiers) && /** @type {unknown[]} */ (rec(governing).modifiers).includes('vacant');
+  const vacant = isSeatVacant(s);
   const cards = (Array.isArray(s.npcs) ? /** @type {unknown[]} */ (s.npcs) : []).map(rec);
   const three = rulingThreeOf(cards, ruler, vacant);
 
@@ -194,9 +196,19 @@ export const VIA_WORDS = Object.freeze({
 const faceOf = (card, settlement) => ({
   id: String(card.id ?? ''),
   name: String(card.name ?? ''),
-  title: String(titleShownIn(String(styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))), /** @type {never} */ (settlement), card.gender)), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too; CULTURE-TRUE 127 (127-18): the sex from the STORED title, as cardHonorificOf reads it
+  title: rulerTitleOn(settlement, card) || String(titleShownIn(String(styledTitleOf(card.title ?? card.role ?? '', honorificSexOf(card))), /** @type {never} */ (settlement), card.gender)), // COHERENCE-POWERS-8 (R2's one home): a woman lord is "the lady" here too; CULTURE-TRUE 127 (127-18): the sex from the STORED title, as cardHonorificOf reads it
   house: String(rec(card.institution).key ?? ''),
 });
+
+/**
+ * What the hall's line calls the hall: where the record names its seat, a council or an assembly by its own name; under one person the
+ * power whose hall it is ("the second of the Wizard King" would be no hall). Else the governing row's name, which was the
+ * government's (GOVERNMENT ONE 7). @param {Rec} s @param {string} ruler @returns {string}
+ */
+function hallNameOf(s, ruler) {
+  const office = seatOfficeOf(s.powerStructure);
+  return office && !office.title && office.government ? String(printedGovernmentName(office.government)) : ruler;
+}
 
 /**
  * The hall's rung and its one plain line, read from the stored `criminalCaptureState` and the ruling
@@ -214,7 +226,7 @@ function hallOf(s, ruler, three) {
     .map(({ card, rank }) => ({ card, rank: rank === 'steward' ? 1 : rank, a: allegianceOf(card) }))
     .filter((x) => x.a)
     .map((x) => ({ name: String(x.card.name ?? ''), rank: /** @type {1 | 2 | 3} */ (x.rank), guild: String(x.a?.power || x.a?.house || '') }));
-  const facts = { ruler, agents, rulerCriminal: isCriminalPower(governing), underworld };
+  const facts = { ruler: hallNameOf(s, ruler), agents, rulerCriminal: isCriminalPower(governing), underworld };
   // variant 0 is the receipt in rank words (§9's example); every 'capture' variant but the last names an
   // agent, so a capture the stored classifier reads with no agent in the three takes the last. POWERS-14 (ww#375,
   // read on the page): the none rung's first line also denies that any criminal power here is strong enough to push
@@ -239,8 +251,7 @@ export function dmPowerViewOf(settlement) {
   const patronage = patronageOf(s);
   const ruler = patronage.ruler;
   if (!ruler) return null;
-  const governing = rec(governingFactionOf(/** @type {import('../rulingPower.js').RulingPowerSettlement} */ (/** @type {unknown} */ (s))));
-  const vacant = Array.isArray(governing.modifiers) && /** @type {unknown[]} */ (governing.modifiers).includes('vacant');
+  const vacant = isSeatVacant(s);
   const cards = (Array.isArray(s.npcs) ? /** @type {unknown[]} */ (s.npcs) : []).map(rec);
   const byId = new Map(cards.map((c) => [String(c.id ?? ''), c]));
   const three = rulingThreeOf(cards, ruler, vacant);
@@ -312,3 +323,4 @@ export function dmPowerViewOf(settlement) {
   const tierNoun = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].includes(String(s.tier)) ? String(s.tier) : 'place';
   return { ruler, tierNoun, rulingThree, answers, fronts, hall: hallOf(s, ruler, three), boosts, hunts: null };
 }
+import { rulerTitleOn } from '../seat/rulerTitleShown.js'; // R90: the ruler by the official title

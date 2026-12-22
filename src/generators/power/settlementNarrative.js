@@ -104,6 +104,9 @@ const sentenceStart = value => {
 // genSuccessionNarr — build a list of narrative sentences from a settlement
 // context object `ctx`, each gated on a tension/state condition.
 export const genSuccessionNarr = (ctx) => {
+  // THE GRID'S LAW: `seatPower` is the name of the power in the seat; where it is also the strongest, the government and the
+  // power are ONE party, whatever their two names, and no line sets the one against the other
+  const pairOf = ctx.seatPower && ctx.seatPower === ctx.topFaction ? (/** @type {any} */ a, /** @type {any} */ fallback) => [a || fallback, null] : resolvePartyPair;
   var issueMessage, stabilityUnstable, stabilityFractured, stabilityVolatile; ctx = { ...ctx, topFaction: ctx.topFaction ? powerNameWithArticle(ctx.topFaction) : ctx.topFaction, govFaction: ctx.govFaction ? powerNameWithArticle(ctx.govFaction) : ctx.govFaction }; // NAMES-1 (CN1): the two powers with their article ("the Corrupt Council"), lower-case, `sentenceStart` capitalising one that opens a sentence; the tier's own wording ("the town council") reads as before; read once, so the pair's dedup below compares them alike
   const narratives = [];
   if (ctx.topTension === 'succession_crisis')
@@ -135,7 +138,7 @@ export const genSuccessionNarr = (ctx) => {
       `${ctx.name} is prosperous enough that the real conflicts are about who controls the surplus. ${sentenceStart(ctx.topFaction || 'The dominant power')} has the most and wants more.`
     );
   if (ctx.prosperity === 'Poor') {
-    const [costGov, costTop] = resolvePartyPair(
+    const [costGov, costTop] = pairOf(
       ctx.govFaction, 'the council', ctx.topFaction, 'the merchant class'
     );
     narratives.push(
@@ -158,7 +161,7 @@ export const genSuccessionNarr = (ctx) => {
     ((stabilityVolatile = ctx.stability) != null && stabilityVolatile.includes('Volatile'))
   )
   {
-    const [contestTop, contestGov] = resolvePartyPair(
+    const [contestTop, contestGov] = pairOf(
       ctx.topFaction, 'the dominant power', ctx.govFaction, 'the council'
     );
     narratives.push(
@@ -168,7 +171,7 @@ export const genSuccessionNarr = (ctx) => {
     );
   }
   if (ctx.topTension === 'economic_disparity') {
-    const [surplusTop, surplusGov] = resolvePartyPair(
+    const [surplusTop, surplusGov] = pairOf(
       ctx.topFaction, 'the merchant class', ctx.govFaction, 'the council'
     );
     narratives.push(
@@ -194,7 +197,7 @@ export const genSuccessionNarr = (ctx) => {
       `Trouble is coming to ${ctx.name}, and most people do not know it yet. ${sentenceStart(ctx.topNPCName || 'The most senior figure')} knows, and has told nobody.`
     );
   if (ctx.topTension === 'resource_scarcity' && ctx.commodity) {
-    const [numbersTop, numbersGov] = resolvePartyPair(
+    const [numbersTop, numbersGov] = pairOf(
       ctx.topFaction, 'The merchant class', ctx.govFaction, 'The council'
     );
     narratives.push(

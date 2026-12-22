@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 
 import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
-import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
+import { useStore } from '../store/index.js'; import { CREDITS_UNREAD } from '../store/creditsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
@@ -312,7 +312,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     ? null
     : (readOnly && !saveId ? (propSettlement?.aiSettlement ?? null) : storeAi);
   const setAiSettlement = readOnly ? null : storeSetAi;
-  const onRegenerate = readOnly ? null : storeRegenerate;
+  const savedOnForge = useStore(s => s.activeSaveId != null); // MEND 2 (G): once saved, a section's dice would change the saved settlement at once, so they are drawn on an unsaved draft alone
+  const onRegenerate = readOnly || savedOnForge ? null : storeRegenerate;
   // P142 / D-6 — Table View overlay state. The trigger lives on the Overview since the DM
   // Summary tab was removed (X-5; routed through renderTab's onOpenTableView); this reads
   // the pref reactively so the overlay mounts/unmounts on toggle.
@@ -808,7 +809,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
   // are closed DossierSessionNotices keeps the CTA disabled with its launch pill.
   // DossierSessionNotices owns the empty-band gating. (B1.)
-  const aiErrorIsCredits = !!aiError && /credit/i.test(String(aiError));
+  // A shortage alone: a narration that broke off speaks of its credits too, and they are not bought again (MEND 2 (Q)).
+  const aiErrorIsCredits = !!aiError && aiError !== CREDITS_UNREAD && /^You need \d+ credits? for this\.|(?:not enough|insufficient) credits/i.test(String(aiError));
   const openCreditsMoment = () => {
     navigate('pricing');
   };
@@ -871,7 +873,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
             aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} narrated={narrated} editedCount={editedCount} chip={chip} visit={barVisitLive} word={barWord} updated={barUpdated} />
-        )}<NoticeHead />{/* the site's notices, at the head of this paper (POP-UPS 6, unit (7); components/SiteNotices.jsx) */} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
+        )}<NoticeHead />{/* the site's notices, at the head of this paper (POP-UPS 6, unit (7); components/SiteNotices.jsx) */} {editingAddress ? <Suspense fallback={null}>{/* THE EDITING PAGE INSIDE THE BOOKMARK (EDIT TABS 6, unit (a)): its Save and Cancel are the bookmark's actions */}<DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft}><EditingPage address={editingAddress} saveId={saveId} /></DossierRail></Suspense> : (<>{/* THE WASH (EDIT KIT 2, K5): while a part is open on the editing page, the name bar above stays and the page stands in place of all below; inert but on the maker's own page (G-P1) */}
         {/* "HOW IT WAS MADE" LEAVES THE SHARED PAGES (M-ACT (2), the owner's words of 19:48 UTC on 2026-12-20, "And remove how it
             was made"; POP-UPS 3): the read-only public dossier mounts no band of it. dossier/PublicSimulationBand.jsx stays, undrawn. */}
         {/* P121 — Single chrome band below the header — collapses the old violet
@@ -952,7 +954,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             violations={storeAiViolations}
             onDismissViolations={clearAiViolations}
             regenDelta={storeLastRegenerationDelta}
-            onDismissRegenDelta={clearLastRegenerationDelta}
+            onDismissRegenDelta={clearLastRegenerationDelta} settlement={rawSettlement} narrated={aiLoading ? null : aiSettlement}
           />}
           {/* Regenerate overlay — floats progress above the dimmed existing content */}
           {(aiRegenerating || (aiLoading && !playerView && !publicDossier)) && ( /* the overlay also takes a first narration (LOOK FRAME 8) */

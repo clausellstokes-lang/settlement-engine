@@ -46,8 +46,8 @@ import { GOODS_MODIFIERS_BY_TIER } from '../../src/data/tradeGoodsData.js';
 const TIER = 'town';
 const SLOW = 120000;
 
-/** The goods-toggle keys the grid's own cards read at this tier (getKey's rule). */
-const expectedGoodKeys = Object.keys(GOODS_MODIFIERS_BY_TIER[TIER] || {})
+/** The goods-toggle keys the grid's own cards read at this tier (getKey's rule), less the one the page's first theme does not allow (MEND 1 (F6)). */
+const expectedGoodKeys = Object.keys(GOODS_MODIFIERS_BY_TIER[TIER] || {}).filter(name => name !== 'Enslaved persons')
   .map(name => `${TIER}_good_${name}`).sort();
 
 const FORCED = { allow: true, force: true, forceExclude: false };

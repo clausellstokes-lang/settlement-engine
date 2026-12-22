@@ -67,7 +67,7 @@ const POW6A = (/** @type {string} */ c, /** @type {string} */ seat) => {
 };
 // [seed, the sentence that must not print, what prints instead]
 const CURED = [
-  ['r2r-city-44', 'The Military/Guard takes its orders no longer.', 'The Military takes its orders no longer.'],
+  ['r2r-city-44', "The Military/Guard takes the hall's orders no longer.", "The Military takes the hall's orders no longer."],
   // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): lit, r2r-hamlet-18 holds its Military/Guard on the roster
   // and no sentence names it; r2r-hamlet-10 is the lowest r2r-hamlet of the census's 60 whose text names the Guard in a
   // sentence (10, 27), and it prints the row's own pair (was r2r-hamlet-18)

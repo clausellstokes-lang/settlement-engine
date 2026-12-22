@@ -37,9 +37,10 @@ function setViewer(tier) {
   });
 }
 
-async function openTab(tier, tabName) {
+async function openTab(tier, tabName, extra = {}) {
   window.matchMedia = vi.fn((query) => ({ media: query, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }));
   setViewer(tier);
+  Object.assign(mocks.state, extra);
   vi.resetModules();
   const OutputContainer = (await import('../../src/components/OutputContainer.jsx')).default;
   render(React.createElement(OutputContainer, { settlement: town() }));
@@ -68,6 +69,18 @@ describe('the per-section rerolls are the premium owner\'s (law (1))', () => {
       cleanup();
       await openTab('free', tabName);
       // LIVENESS FIRST: the tab's own header beside where the button stands has rendered.
+      await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
+      expect(screen.queryByRole('button', { name: REROLL[tabName] })).toBeNull(); // anchored: the header text beside the button rendered just above
+    }, 60000);
+
+    // MEND 2 (G): saved while it stands open on Forge, the settlement on the page IS the saved one, and the die changed it at
+    // once with no question. It is drawn on an unsaved draft alone, as on a saved settlement's own page it is not drawn.
+    test(`${tabName}: once the draft is saved to the Library the die is drawn no more`, async () => {
+      await openTab('premium', tabName);
+      await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
+      expect(screen.queryAllByRole('button', { name: REROLL[tabName] }).length, 'positive control: drawn on the unsaved draft').toBeGreaterThan(0);
+      cleanup();
+      await openTab('premium', tabName, { activeSaveId: 'save-1' });
       await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
       expect(screen.queryByRole('button', { name: REROLL[tabName] })).toBeNull(); // anchored: the header text beside the button rendered just above
     }, 60000);

@@ -29,12 +29,14 @@
  * that flags `isPower` on the roster is name-identity, matching the domain.
  */
 
+import { isMakersWords } from '../display/makersWords.js';
 import { coupContenders } from '../rulingPowerCoup.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { factionArchetype } from '../factionArchetypes.js';
 import { powerNameInSentence } from '../display/powerSentenceName.js';
 import { seatsByHolder } from '../seat/seatLaw.js';
 import { holderOf } from '../seat/holderOfSeat.js';
+import { seatVacantOf } from '../seat/governmentRecord.js';
 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** @typedef {import('../rulingPower.js').RulingFaction} RulingFaction */
@@ -66,7 +68,7 @@ import { holderOf } from '../seat/holderOfSeat.js';
  * @returns {{ holder: StrataFaction, person: import('./seatHolder.js').SeatNpc | null } | null}
  */
 function rulingHouseApartOf(settlement, options) {
-  if (!settlement || !seatsByHolder(settlement)) return null;
+  if (!settlement || seatOf(settlement) || !seatsByHolder(settlement)) return null; // a record that names its seat has the power itself for its marked row (GOVERNMENT ONE 6)
   const governing = governingFactionOf(settlement);
   if (!governing || (Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant'))) return null;
   const audience = options?.audience === 'owner' ? 'owner' : 'reader';
@@ -93,6 +95,14 @@ function rulingHouseApartOf(settlement, options) {
  * the typecheck ratchet's own instruction (fix them; do not widen the baseline).
  * @typedef {RulingPowerSettlement & { npcLadder?: unknown, npcs?: unknown }} RulingChainSettlement
  */
+
+/** The seat as the record names it (`seat/governmentRecord.js`), or null. @param {unknown} settlement @returns {{ kind?: string, vacant?: boolean } | null} */
+function seatOf(settlement) {
+  const seat = /** @type {{ powerStructure?: { seat?: unknown } | null } | null | undefined} */ (settlement)?.powerStructure?.seat;
+  return seat && typeof seat === 'object' ? /** @type {{ kind?: string, vacant?: boolean }} */ (seat) : null;
+}
+/** A power's kind: the seat's own for the power in it (never worked out from its row), else the row's. @param {unknown} settlement @param {StrataFaction} f */
+const kindOf = (settlement, f) => (f?.isGoverning === true && seatOf(settlement)?.kind) || factionArchetype(f);
 
 /** @typedef {'ruler'|'contender'} PowerRole */
 
@@ -168,7 +178,7 @@ export function derivePowerStrata(settlement, options) {
   const ps = settlement?.powerStructure || {};
   const factions = /** @type {StrataFaction[]} */ (Array.isArray(ps.factions) ? ps.factions : []);
   const governing = /** @type {StrataFaction | null} */ (governingFactionOf(settlement));
-  const { challengers, incumbent } = coupContenders(settlement);
+  const { challengers: weighed, incumbent } = coupContenders(settlement);
 
   // Display-name -> raw faction, for enriching contenders (which carry no
   // powerLabel) back to their roster object. First spelling wins (deterministic).
@@ -178,6 +188,8 @@ export function derivePowerStrata(settlement, options) {
     const n = nameOf(f);
     if (n && !byName.has(n)) byName.set(n, f);
   }
+  // GOVERNMENT ONE 14: a saved place is weighed with the rows it was born with, a crisis's council among them; the page lists powers
+  const challengers = weighed.filter((c) => byName.has(c.name));
 
   /** @type {PowerEntry[]} */
   const powers = [];
@@ -200,7 +212,7 @@ export function derivePowerStrata(settlement, options) {
     pushPower({
       ...(apart && governing ? { seatOf: nameOf(governing) } : {}),
       name,
-      archetype: factionArchetype(ruler),
+      archetype: kindOf(settlement, ruler),
       power: num(ruler.power),
       powerLabel: ruler.powerLabel || '',
       role: 'ruler',
@@ -227,7 +239,7 @@ export function derivePowerStrata(settlement, options) {
     return {
       faction: f,
       name,
-      archetype: factionArchetype(f),
+      archetype: kindOf(settlement, f),
       power: num(f.power),
       powerLabel: f.powerLabel || '',
       isPower: !!name && powerNames.has(name),
@@ -332,6 +344,7 @@ export function groupRelationships(relationships) {
 import { seatCandidatesOf, isOfficeStandIn } from './seatHolder.js';
 import { cardHatsOf } from '../people/cardPowers.js';
 import { seatKeeperLineOf } from '../people/seatKeeper.js';
+import { rulerTitleOn } from '../seat/rulerTitleShown.js';
 import { membersByRank, rankIn } from '../people/membership.js';
 import { hasLadder, ladderRungsOf, ladderFactionKeyOf } from '../townMap/ladderRead.js';
 import { CLAIMANT_NAMED, powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
@@ -411,7 +424,7 @@ export function rulingChainOf(settlement, options) {
   // (the royal branch's 'Noble Claimant …'); a pool-named claimant carries no
   // claimant marker, so the line then says only that the succession is unsettled.
   // When R13's typed missing-seat stressor family lands, the view keys on THAT.
-  const vacant = !!governing && Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant');
+  const vacant = !!governing && (seatVacantOf(settlement) || (Array.isArray(governing.modifiers) && governing.modifiers.includes('vacant')));
   // R6 (READER 124b; the chair's ruling of 20:40 UTC on 2026-11-29): a renamed power answers by its stored `kind.claimant`
   const claimants = vacant ? factions.filter((f) => powerKindOf(f)?.claimant ?? CLAIMANT_NAMED.test(nameOf(f))).map((f) => nameOf(f)) : [];
   // U7: under the seat law the ruling house is the holder where it stands apart from the form; else the governing row
@@ -424,7 +437,7 @@ export function rulingChainOf(settlement, options) {
   // (0) U7 (the chair's E77): where the holder stands apart, the record's hat-wearer, and nothing else.
   const wearer = apart ? apart.person : null;
   /** @type {{ name: string, role: string, via: 'ladder' | 'roster' } | null} */
-  let npc = wearer ? { name: String(wearer.name || ''), role: cardHatsOf(wearer), via: 'roster' } : null;
+  let npc = wearer ? { name: String(wearer.name || ''), role: rulerTitleOn(settlement, wearer) || cardHatsOf(wearer), via: 'roster' } : null;
   // (1) The ladder-backed ruler — the governing faction's top rung.
   if (!apart && governing && hasLadder(settlement)) {
     const rungs = ladderRungsOf(settlement, ladderFactionKeyOf(governing));
@@ -440,8 +453,8 @@ export function rulingChainOf(settlement, options) {
   if (!apart && !npc && governing && !vacant) {
     const chosen = liveSeatCandidatesOf(settlement)[0] || null;
     if (chosen) {
-      // COHERENCE-POWERS: the dual-hat leader is named by both hats ("the miller and Mayor"); any other holder by its role
-      npc = { name: String(chosen.name || ''), role: cardHatsOf(chosen), via: /** @type {'roster'} */ ('roster') };
+      // R90: the one who rules by the official title, never by the trade; a place that names no seat by the office on the card
+      npc = { name: String(chosen.name || ''), role: rulerTitleOn(settlement, chosen) || cardHatsOf(chosen), via: /** @type {'roster'} */ ('roster') };
     }
   }
 
@@ -471,7 +484,7 @@ export function rulingChainOf(settlement, options) {
       absence = {
         kind: /** @type {'unrecorded'} */ ('unrecorded'),
         claimants: [],
-        line: 'No named seat-holder stands in the record. The chain ends, honestly, at the power.',
+        line: 'No holder recorded.',
       };
     }
   }
@@ -644,7 +657,7 @@ export function powerDescShownOf(settlement, faction, text) {
  * @param {{ isGoverning?: unknown } | null | undefined} faction @param {unknown} text @returns {string} */
 function powerDescClaimShown(settlement, faction, text) {
   const desc = typeof text === 'string' ? text : '';
-  if (!desc || faction?.isGoverning !== true) return desc;
+  if (!desc || faction?.isGoverning !== true || isMakersWords(settlement, desc)) return desc;
   const line = kindClaimLineOf(desc);
   if (!line) return desc;
   const kinds = KIND_CLAIM_LINES[line];

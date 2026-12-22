@@ -28,11 +28,15 @@ import { houseStateFactor } from '../institutions/houseState.js';
 import { isLiveInstitution } from '../institutions/institutionRoster.js';
 import { keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
 import { nameOf } from '../rulingPower.js';
+import { withOwnMoved } from '../seat/governmentRecord.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
 import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut, withoutPlaceRow } from '../factions/legitimacyPlace.js';
 
 /** THE COUPLING: a house's part of the town's support moves the shares point for point. The owner may say softer or stronger. */
 export const BACKS_COUPLING = 1;
+
+/** The legitimacy a town with no fare for or against has (generators/factionDynamics.js, whose producer keeps it inline). */
+const neutralLegitimacyScore = 50;
 
 /** The field a listed power's row carries its shift in. */
 export const BACKS_SHIFT = 'backsShift';
@@ -149,7 +153,12 @@ export function feedBacks(settlement, coupling = BACKS_COUPLING) {
     return JSON.stringify(f) === JSON.stringify(before) ? before : f;
   });
   if (settled.every((f, i) => f === factions[i])) return settlement;
-  return /** @type {T} */ ({ ...settlement, powerStructure: { ...ps, factions: settled } });
+  // a push moves the power's OWN strength: where an older record's seat holds a part of its row, the part is set anew and the points it
+  // stands for stay (`seat/governmentRecord.js :: withOwnMoved`; GOVERNMENT ONE 8)
+  const marked = factions.findIndex((f) => f && f.isGoverning === true);
+  const by = marked < 0 ? 0 : Number(settled[marked].power) - Number(factions[marked].power);
+  const seat = by ? withOwnMoved(/** @type {any} */ (ps), by).seat : null;
+  return /** @type {T} */ ({ ...settlement, powerStructure: { ...ps, factions: settled, ...(seat ? { seat } : {}) } });
 }
 
 /**
@@ -189,7 +198,7 @@ function freshShares(before, after) {
  * THE PASS'S PRECONDITION (the chair's word of 15:35 UTC on 2026-12-20, point 3): a step that derives the score afresh writes the
  * breakdown afresh, with no `place` row carried over. The town editor's steps that lay legitimacy lay it from the simulator's own
  * working (the crisis and institution steps), which knows no `place` row; where such a step changed the score and left the row the
- * record held, the row is taken out here, before the pass lays it again.
+ * record held, the row is taken out here, before the pass lays it again. A row the new score itself counts stays (REMOVING 1).
  * @template {Rec} T
  * @param {Rec} before @param {T} after @returns {T}
  */
@@ -199,6 +208,10 @@ function freshScore(before, after) {
   if (!now || !was || now === was || now.score === was.score) return after;
   const breakdown = now.breakdown && typeof now.breakdown === 'object' ? now.breakdown : null;
   if (!breakdown || !Object.hasOwn(breakdown, PLACE_BREAKDOWN_KEY)) return after;
+  // the simulator's working lays the cut itself since POWER LAW 1: a row its own score counts is that score's, and goes with it
+  const fares = Object.entries(breakdown).reduce((n, [key, v]) => (key === PLACE_BREAKDOWN_KEY ? n : n + (Number(v) || 0)), neutralLegitimacyScore);
+  const cut = Number(breakdown[PLACE_BREAKDOWN_KEY]) || 0;
+  if (now.score === Math.max(0, Math.max(0, Math.min(2 * neutralLegitimacyScore, fares)) + cut)) return after;
   return /** @type {T} */ ({ ...after, powerStructure: { ...after.powerStructure, publicLegitimacy: { ...now, breakdown: withoutPlaceRow(breakdown) } } });
 }
 

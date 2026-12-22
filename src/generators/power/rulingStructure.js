@@ -15,6 +15,10 @@ import {
 } from '../factionDynamics.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { drawCouncilOfAKind } from './rulerKin.js'; // COHERENCE-POWERS 2B
+import { officeRowOf, seatTheRoster } from './seatedRoster.js'; // the grid's law (seat law 3): one power in the seat
+import { provisionalDefenseLabelOf } from './provisionalDefense.js';
+import { rollsRegisterVii } from '../../domain/density/densityLaw.js';
+import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { applyStressEventFactions } from './stressFactions.js';
 import { annotateFactionStanding } from './factionStanding.js';
 import { buildGovernanceLabels } from './governanceNarrative.js';
@@ -64,6 +68,9 @@ export const generatePowerStructure = (
   // militia lines print their guard-free wording (R-U, the chair's ruling of 2026-11-05 05:25).
   const said = (/** @type {string} */ line) => resolveSibling(line, FACTION_DESC_SIBLINGS_SETTLED, { facts: () => factsOf({ institutions: nativeInstitutions }), poolId: 'rulingStructure:FACTION_DESC_SIBLINGS', surface: 'power', drawKind: 'T' });
   const generationWorldLaw = resolveGenerationWorldLaw(null, config);
+  // THE GRID'S LAW (seat law 3): the seat is decided by the powers' own weights, so no form bends one below; `seat` is the
+  // decided one, handed by a replay, or null where the contest answers (power/seatedRoster.js)
+  const grid = ruledByTheGrid(config), seat = (grid && projection.seat) || null;
   const nativeInstitutions = (institutions || []).filter(
       institution => !isMaterializedCustomContent(institution),
     ),
@@ -89,7 +96,7 @@ export const generatePowerStructure = (
       instFlags.magicInfluence > 28 && (tier === 'city' || tier === 'metropolis')
         ? Math.round(14 * priorityToMultiplier(instFlags.magicInfluence))
         : instFlags.magicInfluence > 55 &&
-            tier === 'town' &&
+            (tier === 'town' || (grid && tier === 'village')) && // the grid's law: a village's Mages weigh where an arcane house stands (R-16)
             nativeInstitutions.some(function (inst) {
               var nameLower = nativeSemanticName(inst).toLowerCase();
               return nameLower.includes('mage') || nameLower.includes('wizard') || nameLower.includes('alchemist') || nameLower.includes('arcane');
@@ -297,7 +304,7 @@ export const generatePowerStructure = (
                         'Town Council');
   return /** @type {[any, any]} */ ([/** @type {Record<string, string>} */ ({ 'Corrupt Council': 'Council of Notables', 'Corrupt City Council': 'Council of Syndics', 'Shadow Senate': 'Senate' })[governingFaction] ?? governingFaction, govModifier]); // R24-C1 (CLOSE-7 BATCH; RULING-R24 R24-C1, R24g (2), R24m): the bought hall is born under the plain name the chair ruled; every reader that takes MEANING from the name knows it by exact name (the old forms kept for saved places); a reader that uses the name as an arbitrary key may re-deal (R24m)
   };
-  const [governingFaction, govModifier] = drawCouncilOfAKind(chooseGoverning, topCategory, topPriority, priorityByCategory, govBody, nativeInstitutions);
+  const [governingFaction, govModifier] = grid ? ['', null] : drawCouncilOfAKind(chooseGoverning, topCategory, topPriority, priorityByCategory, govBody, nativeInstitutions);
   let informalModifier = null;
   govBody ||
     (['thorp', 'hamlet', 'village'].includes(tier) && topPriority > 65
@@ -417,7 +424,7 @@ export const generatePowerStructure = (
         ? baseGovPower - 4
         : baseGovPower + 2;
   if (
-    (factions.push({
+    (factions.push(grid ? officeRowOf(tier) : {
       faction: governingFaction,
       modifier: resolvedModifier || null,
       power: govPower + priorityBonus,
@@ -465,7 +472,7 @@ export const generatePowerStructure = (
       merchantLabel = 'Merchants',
       merchantFinalPower = merchantAdjPower,
       govFullPower = (govPower || baseGovPower) + (priorityBonus || 0),
-      merchantCap = merchantDominant ? Math.round(govFullPower * 0.88) : 9999;
+      merchantCap = merchantDominant && !grid ? Math.round(govFullPower * 0.88) : 9999;
     factions.push({
       faction: merchantLabel,
       power: Math.min(merchantFinalPower, merchantCap),
@@ -636,7 +643,8 @@ export const generatePowerStructure = (
               ? 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.'
               : 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
     factions.push({
-      faction: "Thieves' Guild",
+      faction: grid ? 'Organized Crime' : "Thieves' Guild",
+      ...(grid ? { category: 'criminal' } : {}),
       power: criminalPower,
       desc: criminalDesc,
     });
@@ -647,7 +655,7 @@ export const generatePowerStructure = (
       : arcanePower;
   arcaneAdjPower > 5 &&
     factions.push({
-      faction: 'Mages',
+      faction: 'Arcane',
       power: arcaneAdjPower,
       desc:
         arcaneAdjPower > 22
@@ -668,7 +676,21 @@ export const generatePowerStructure = (
       ? stressEntries.map((e) => e.type)
       : (config == null ? void 0 : config.stressTypes) || (stressType ? [stressType] : []),
     hasStress = (s) => stressTypes.includes(s);
-  applyStressEventFactions(factions, hasStress, governingFaction, hasNobleInst, config, institutions, stressEntries || []); for (const f of factions) if (f.isGoverning) f.desc = occupiedSeatLine(f.faction, () => birthFactsOf({ institutions: nativeInstitutions, config: { ...config, stressTypes }, tier })) || f.desc; // TAIL-POWERS-2 P4: under an occupation the seat's line is its twin
+  // ── Public legitimacy & faction dynamics ────────────────────────────────
+  // At this point defenseProfile isn't computed yet — we use a provisional
+  // defense label derived from institution presence for the legitimacy score,
+  // and the actual defenseProfile will be added by generateSettlement after.
+  const legitimacyDefenseLabel = projection.defenseLabel || provisionalDefenseLabelOf(nativeInstitutions, tier);
+  const publicLegitimacy = computePublicLegitimacy(
+    economicState,
+    legitimacyDefenseLabel,
+    tier, resolveFortuneLawVersion(config), // FORTUNE-1 U3 (FS2): standing read against the size under the law the world was born under (one line: F31's ceiling)
+  );
+  const standingRows = new Set(factions);
+  applyStressEventFactions(factions, hasStress, governingFaction, hasNobleInst, config, institutions, stressEntries || []);
+  const seated = grid ? seatTheRoster(factions, { tier, seat, settled: rollsRegisterVii(config), brought: factions.filter((f) => !standingRows.has(f)), institutions: nativeInstitutions, governmentHouse: govBody !== null, legitimacy: publicLegitimacy.govMultiplier, crisis: stressTypes, magic: generationWorldLaw.magicFunctions() ? priorities.magic : 0 }) : null;
+  if (seated) projection.told?.(seated);
+  if (!grid) for (const f of factions) if (f.isGoverning) f.desc = occupiedSeatLine(f.faction, () => birthFactsOf({ institutions: nativeInstitutions, config: { ...config, stressTypes }, tier })) || f.desc; // TAIL-POWERS-2 P4: under an occupation the seat's line is its twin
   const standingForce = forceWordsOf(defenseFactsOf({ institutions: nativeInstitutions })); normalizeAndAnnotateFactions(factions, standingForce, { annotate: false }); // F1: the standing lines name the force that stands; SW-B1 (P51): annotated below, after the last power write
   // Tag each faction with a category for power-economy correlation
   factions.forEach((f) => {
@@ -684,6 +706,7 @@ export const generatePowerStructure = (
     priorities,
     tier,
     governingFaction,
+    seat: grid ? { name: seat?.name ?? null, way: seat?.way ?? null, schism: stressEntries?.find((e) => e.type === 'religious_conversion')?.schism } : null,
     hasNobleInstitution: hasNobleInst,
     stressTypes,
     stressEntries: stressEntries || [],
@@ -694,44 +717,9 @@ export const generatePowerStructure = (
   // BIRTH-1 D3 (intake 2): the late replay hands the SETTLED roster (after the coherence repair) for the sentence alone; the
   // writer draws nothing, so the stability, the powers and every draw stand as the roster above gives them
   const recentConflict = projection.sentenceInstitutions ? buildGovernanceLabels({ ...labelInputs, ...governanceLabelRosterOf(config, projection.sentenceInstitutions, economicState) }).recentConflict : sentenceOverOwnRoster;
-  // ── Public legitimacy & faction dynamics ────────────────────────────────
-  // At this point defenseProfile isn't computed yet — we use a provisional
-  // defense label derived from institution presence for the legitimacy score,
-  // and the actual defenseProfile will be added by generateSettlement after.
-  const _hasWalls = nativeInstitutions.some(
-    (i) =>
-      nativeSemanticName(i).toLowerCase().includes('wall') ||
-      nativeSemanticName(i).toLowerCase().includes('palisade') ||
-      nativeSemanticName(i).toLowerCase().includes('citadel')
-  );
-  const _hasGarrison = nativeInstitutions.some(
-    i => nativeSemanticName(i).toLowerCase().includes('garrison'),
-  );
-  const _hasMilitia = nativeInstitutions.some(
-    (i) => nativeSemanticName(i).toLowerCase().includes('militia')
-      || nativeSemanticName(i).toLowerCase().includes('watch')
-  );
-  const _provDefLabel =
-    _hasWalls && _hasGarrison
-      ? 'Well-Defended'
-      : _hasWalls || _hasGarrison
-        ? 'Defensible'
-        : _hasMilitia
-          ? 'Lightly Defended'
-          : ['thorp', 'hamlet'].includes(tier)
-            ? 'Vulnerable'
-            : 'Undefended';
-
-  const legitimacyDefenseLabel = projection.defenseLabel || _provDefLabel;
-  const publicLegitimacy = computePublicLegitimacy(
-    economicState,
-    legitimacyDefenseLabel,
-    tier, resolveFortuneLawVersion(config), // FORTUNE-1 U3 (FS2): standing read against the size under the law the world was born under (one line: F31's ceiling)
-  );
-
   // Apply multipliers before relationship computation (relationships use final powers)
-  applyLegitimacyMultipliers(factions, publicLegitimacy, tier);
-  settleClaimsToLabel(factions, tier, lowerInstNames, publicLegitimacy, seatHolderApartOf(factions, config)?.holder.faction ?? null); // SEAT-10 U6 (CS12, condition 4): the holder's own row; COHERENCE-POWERS-8 (POWERS-11: the roster read): no claim the label denies
+  applyLegitimacyMultipliers(factions, publicLegitimacy, tier, { seatWeighed: grid }); // the grid's law: legitimacy is in the contest already
+  settleClaimsToLabel(factions, tier, lowerInstNames, publicLegitimacy, seatHolderApartOf(factions, config)?.holder.faction ?? null, grid ? { council: seat?.way === 'council' || seat?.way === 'assembly' } : null); // SEAT-10 U6 (CS12, condition 4): the holder's own row; COHERENCE-POWERS-8 (POWERS-11: the roster read): no claim the label denies
   annotateFactionStanding(factions, standingForce, { publicLegitimacy, config }); // SEAT-10 U6 (fault c): the born config, so the coup reading reads the world's seat law; SW-B1 (P51): on the power order the cards print, after the multipliers' re-sort; BAR4-HISTORY C14176 (FS2): the seat's legitimacy, for its coup reading
 
   const safetyRatio = safetyRatioOf(instFlags);
@@ -765,9 +753,9 @@ export const generatePowerStructure = (
     // governingName (the governing entry's name doubles as the government
     // type); a transfer of power (domain/rulingPower.js) keeps both in step
     // while previousGovernments records what the seat used to be.
-    government: (factions.find((f) => f.isGoverning) || {}).faction || null,
+    government: grid ? null : (factions.find((f) => f.isGoverning) || {}).faction || null, // the grid's law: laid beside the row (power/seatDecision.js)
     stability: stabilityUnderLegitimacy(stability, publicLegitimacy), // TAIL-POWERS-3 P16 (G2): no bare "Stable" beside a Legitimacy Crisis (the stability is written before the legitimacy)
-    recentConflict: boycottReadsRelation(recentConflict, factionRelationships, governingFaction), // BAR3-POWERS (C27440): the boycott reads the pair's relation row
+    recentConflict: boycottReadsRelation(recentConflict, factionRelationships, grid ? factions.find((f) => f.isGoverning)?.faction : governingFaction), // BAR3-POWERS (C27440): the boycott reads the pair's relation row
     publicLegitimacy,
     factionRelationships,
   };

@@ -84,11 +84,24 @@ describe('R2: the notices in Messages', () => {
     expect(screen.getByText('BenOfTheHill replied to your comment on Harrowmere')).toBeTruthy();
   });
 
+  it('over a reply the page never says that there are no messages (row 927), and a "Clear" that fails says so (row 930)', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const failing = { ...noticeService(1), clearGalleryCommentNotice: vi.fn().mockRejectedValue(new Error('x')) };
+    render(<OperatorMessagesProvider service={service()} noticeService={failing}><AccountMessagesSection /></OperatorMessagesProvider>);
+    const clear = (await screen.findAllByRole('button', { name: 'Clear' }))[0];
+    expect(screen.queryByText(/No messages/)).toBeNull(); // anchored: the replies are drawn
+    expect(screen.getAllByText(/^16 Dec 2026, \d\d:00$/).length).toBeTruthy();
+    fireEvent.click(clear);
+    expect((await screen.findByRole('alert')).textContent).toBe('This was not cleared. Try again.');
+    expect(screen.getByRole('alert').nextElementSibling).toBe(clear);
+    log.mockRestore();
+  });
+
   it('with no notices, no list and no heading', async () => {
     const none = { ...noticeService(0), listMyGalleryCommentNotices: vi.fn().mockResolvedValue([]) };
     render(<OperatorMessagesProvider service={service()} noticeService={none}><AccountMessagesSection /></OperatorMessagesProvider>);
-    // RE-AIMED (CURES AFTER 7): STRICT G TABLE.md row 137, RULED and built (G 2): the empty state reads "No messages."
-    await screen.findByText('No messages.');
+    // RE-AIMED (CURES AFTER 7; NEW WORDS 13, row 927): the empty state says what belongs on the page.
+    await screen.findByText(/^No messages\. What SettlementForge writes to you/);
     expect(screen.queryByRole('heading', { name: 'Replies and mentions' })).toBeNull();
   });
 

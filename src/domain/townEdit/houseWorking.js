@@ -24,6 +24,9 @@
  */
 import { generateSettlementPipeline } from '../../generators/generateSettlementPipeline.js';
 import { isMaterializedCustomContent } from '../content/customContentSemanticAuthority.js';
+import { foldSeat } from '../seat/foldSeat.js';
+import { ruledByTheGrid } from '../seat/seatLaw.js';
+import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -95,6 +98,8 @@ const LAND = Object.freeze([
   ['nearbyResourcesCustom', 'nearbyResourcesCustom'], ['nearbyResourceDefinitions', 'nearbyResourceDefinitions'],
   ['nearbyResourceDefinitionsDepleted', 'nearbyResourceDefinitionsDepleted'],
 ]);
+/** The last step before the one that decides who holds the seat (steps/powerEconomyReconcilePass.js). */
+const SEAT_STEP = 'economyReconcilePass';
 /** The steps that would draw the crises again. */
 const CRISIS_STEPS = Object.freeze(['resolveStress', 'isolationPass', 'stressConfirmPass']);
 
@@ -128,7 +133,9 @@ function streamRoot(settlement) {
  * THE WEIGHT LEFT TO THE SEAM (TOWN SECOND 1; the chair's ruling of 05:25 UTC on 2026-12-20): with `unweighed`, the
  * simulator's pass of weight is not run on the working, so the seam (weightSeam.js) asks the rule of the simulator's own
  * figures and lays it once. Passed only by the institution kinds' paired working and by the seam itself.
- * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string, unweighed?: boolean }} [opts]
+ * THE SEAT HELD (REMOVING 1): with `holdSeat`, the seat is not asked for anew: the decision handed (heldSeat.js) is laid on the
+ * working's powers before the pass that would decide.
+ * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string, unweighed?: boolean, holdSeat?: import('../seat/governmentRecord.js').SeatDecision | null }} [opts]
  * @returns {Rec} the working: a whole record, of which only WORKED_PARTS are ever read
  */
 export function workTown(settlement, roster, opts = {}) {
@@ -177,9 +184,13 @@ export function workTown(settlement, roster, opts = {}) {
       ctx.generationRepairs = copy(Array.isArray(receipt.repairs) ? receipt.repairs : []);
     }
     if (ROSTER_STEPS.includes(name)) ctx.institutions = copy(roster);
+    if (name === SEAT_STEP && opts.holdSeat && ruledByTheGrid(config)) holdTheSeat(ctx, opts.holdSeat, !!opts.crisisDrop);
   };
   const options = { seed: streamRoot(settlement) ?? 'town-edit', customContent: {}, pins, onStep: hold, ...(opts.unweighed === true ? { unweighed: true } : {}) };
-  return rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+  // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
+  const again = rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
+  const worked = rec(settlement.powerStructure).seat ? foldSeat(again, { twin: settlement }) : again;
+  return opts.holdSeat ? keepTheSeat(worked, opts.holdSeat) : worked;
 }
 
 /**
@@ -225,6 +236,10 @@ export const UNIT_RULES = Object.freeze({
   'powerStructure.factionRelationships': 'whole',
   'economicState.incomeSources': 'whole',
   'economicState.activeChains': 'whole',
+  // three whose figures add up among themselves (REMOVING 1): a figure of the record beside one of the working is no sum
+  'powerStructure.publicLegitimacy': 'whole',
+  'economicState.foodSecurity': 'whole',
+  'economicViability.metrics.foodBalance': 'whole',
   'availableServices.*': (item) => `${String(item.institution ?? '')}|${String(item.name ?? '')}`,
   'defenseProfile.institutions.*': (item) => String(item.name ?? ''),
   'economicState.tradeDependencies': (item) => `${String(item.institution ?? '')}|${String(item.good ?? item.resource ?? item.name ?? '')}`,
@@ -377,8 +392,13 @@ export function lateInstitutions(settlement) {
  *   institution last), the stored roster, over which a third working is made for the `late` mark alone
  */
 export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster) {
-  const first = weightSeam(workTown(settlement, firstRoster, { unweighed: true }));
-  const second = weightSeam(workTown(settlement, secondRoster, { unweighed: true }));
-  const lateRef = lateRoster ? weightSeam(workTown(settlement, lateRoster, { unweighed: true })) : first;
+  // a removal (it hands its late roster) holds the seat in every working; an add holds it only where the record's seat is not the
+  // simulator's own (a maker chose it, or a removal kept it), else the powers of one ruler would stand beside another's government
+  const seat = heldSeatOf(settlement);
+  const unheld = lateRoster ? null : weightSeam(workTown(settlement, firstRoster, { unweighed: true }));
+  const holdSeat = seat && (!unheld || seatDiffers(unheld, settlement)) ? seat : null;
+  const first = unheld && !holdSeat ? unheld : weightSeam(workTown(settlement, firstRoster, { unweighed: true, holdSeat }));
+  const second = weightSeam(workTown(settlement, secondRoster, { unweighed: true, holdSeat }));
+  const lateRef = lateRoster ? weightSeam(workTown(settlement, lateRoster, { unweighed: true, holdSeat })) : first;
   return takeUnits(settlement, first, second, lateRef);
 }

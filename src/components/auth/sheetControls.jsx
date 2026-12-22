@@ -30,7 +30,7 @@ const QUIET_REVEAL = Object.freeze({ color: 'var(--oc-ink-secondary)', fontWeigh
  * unit (l)): the reveal's word in the secondary ink at the body's weight, for the three pages a mail leads to; the pop-up
  * never passes it and draws as before.
  */
-export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label, quiet = false }) {
+export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyDown, label, help, quiet = false }) {
   const [reveal, setReveal] = useState(false);
   const isPassword = type === 'password';
   const effectiveType = isPassword && reveal ? 'text' : type;
@@ -42,6 +42,7 @@ export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyD
       placeholder={placeholder}
       aria-label={placeholder}
       {...(label ? { 'aria-labelledby': labelId } : {})}
+      {...(help ? { 'aria-describedby': `${labelId}-help` } : {})}
       value={value}
       onChange={e => onChange(e.target.value)}
       onKeyDown={onKeyDown}
@@ -75,6 +76,7 @@ export function SheetInput({ type = 'text', placeholder, value, onChange, onKeyD
     <div className="sg-field sg-signin-field">
       <span id={labelId} className="sg-field-label">{label}</span>
       {control}
+      {help && <p id={`${labelId}-help`} className="sg-help-line">{help}</p>}
     </div>
   );
 }
@@ -176,18 +178,15 @@ export function SheetAlert({ type, children }) {
 }
 
 /**
- * The refusal line (a guarded page sent the visitor here), as a notice: RefusalNotice's words, role and nesting
- * (rubric, then body), drawn by the grammar.
+ * The refusal line (a guarded page sent the visitor here), as a notice: RefusalNotice's sentence and role, drawn by the
+ * grammar. Its rubric is not printed: the dialog's heading right above, "Sign in", says it.
  */
 export function SheetRefusal({ refusal }) {
   const copy = refusal ? refusalCopy(refusal.reason, refusal.vars ?? null) : null;
   if (!copy) return null;
   return (
     <div role="alert" className="sg-notice sg-signin-note sg-signin-refusal">
-      <div>
-        <div className="sg-label sg-signin-rubric">{copy.rubric}</div>
-        <div>{copy.body}</div>
-      </div>
+      <div>{copy.body}</div>
     </div>
   );
 }

@@ -14,10 +14,11 @@
  * unlike @react-pdf's multi-second layout, JSON + a store-only zip is
  * milliseconds of main-thread work.
  */
-import { normalizeSettlement } from '../domain/normalizeSettlement.js';
+import { foldSeat, openSettlement } from '../domain/openSettlement.js';
 import { buildViewModel } from '../pdf/lib/viewModel.js';
 import { buildFoundryModuleFiles } from './moduleBuilder.js';
 import { buildZip } from './zip.js';
+import { withOwnWords } from '../domain/editKit/ownWords.js';
 import { track, EVENTS } from '../lib/analytics.js';
 
 export async function generateFoundryModule(settlement, options = {}) {
@@ -36,14 +37,17 @@ export async function generateFoundryModule(settlement, options = {}) {
     // free / lapsed / anon exports never carry deity names.
     faithUnlocked = false,
     variant = 'canon_dossier',
+    // row 1223: the maker's own words, laid last, as the PDF lays them
+    dossierEdits = null,
   } = options;
 
   // Canonical-shape adapter at the export boundary — same doctrine as the PDF
   // (saves from before the version stamps normalize here once).
-  const normalized = normalizeSettlement(settlement);
+  const opened = openSettlement(settlement);
+  const normalized = withOwnWords(opened, dossierEdits);
 
   const vm = buildViewModel({
-    settlement: normalized, aiSettlement, aiDailyLife, narrativeMode,
+    settlement: normalized, aiSettlement: withOwnWords(foldSeat(aiSettlement, { twin: opened }), dossierEdits), aiDailyLife, narrativeMode,
     systemState, eventLog, phase, campaign,
   });
 

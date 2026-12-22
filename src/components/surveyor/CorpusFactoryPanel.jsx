@@ -94,7 +94,7 @@ export default function CorpusFactoryPanel({ initialPrompt = '' }) {
       if (items.length === 0) { setError(t('errors.corpusEmpty')); return; }
       stageCorpusCandidates(items, { model: 'claude-opus-4-8', promptFamily: 'custom-content' });
     } catch {
-      setError(t('errors.corpusUnavailable'));
+      setError(t('errors.aiUnavailable'));
     } finally { setLoading(false); }
   }, [intent, loading, kind, settlement, savedSettlements, activeCampaign, stageCorpusCandidates]);
 

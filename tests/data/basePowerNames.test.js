@@ -10,15 +10,21 @@ describe('the base powers\' names', () => {
   test('the closed list, letter for letter', () => {
     expect(BASE_POWER_RENAMES).toEqual({
       'Religious Authorities': 'Religion', 'Merchant Guilds': 'Merchants', 'Craft Guilds': 'Artisans',
-      'Military/Guard': 'Military', 'Military Party': 'Military', 'Arcane Orders': 'Mages', 'Noble Houses': 'Nobility',
+      'Military/Guard': 'Military', 'Military Party': 'Military', 'Arcane Orders': 'Arcane', 'Noble Houses': 'Nobility',
       'Noble Families': 'Nobility', 'Landed Gentry': 'Gentry', 'Manor Household': 'Manor',
+      "Thieves' Guild": 'Organized Crime',
     });
-    expect([...BASE_POWER_NEW_NAMES].sort()).toEqual(['Artisans', 'Gentry', 'Mages', 'Manor', 'Merchants', 'Military', 'Nobility', 'Religion']);
+    expect([...BASE_POWER_NEW_NAMES].sort()).toEqual(['Arcane', 'Artisans', 'Gentry', 'Manor', 'Merchants', 'Military', 'Nobility', 'Organized Crime', 'Religion']);
   });
 
-  test('"Thieves\' Guild" keeps its name', () => {
-    expect(basePowerNameAtBirth("Thieves' Guild")).toBe("Thieves' Guild");
+  test('the power "Thieves\' Guild" is "Organized Crime" (the owner, 2026-12-22), by its exact capitals; a house keeps its name', () => {
+    expect(basePowerNameAtBirth("Thieves' Guild")).toBe('Organized Crime');
+    expect(bornNameOf('Organized Crime')).toBe("Thieves' Guild");
     expect(bornNameOf("Thieves' Guild")).toBe("Thieves' Guild");
+    for (const other of ['Organized crime', 'organized crime', 'Organised Crime', "Thieves' guild chapter", "Thieves' guild (powerful)"]) {
+      expect(bornNameOf(other)).toBe(other);
+      expect(basePowerNameAtBirth(other)).toBe(other);
+    }
   });
 
   test('the readers\' door: a new name reads as one old name of its own; an old name and any other value read as they are', () => {

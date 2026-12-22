@@ -32,6 +32,32 @@ describe('promptEfficiency — canonical compact encoding (PIN A)', () => {
   });
 });
 
+describe('promptEfficiency: a list reaches the writer whole', () => {
+  it('every row of a list stands, its keys in order and its nulls dropped, at any depth', () => {
+    expect(canonicalJson([{ b: 1, a: 2 }, { a: 3, z: null }])).toBe('[{"a":2,"b":1},{"a":3}]');
+    expect(canonicalJson({ list: [{ id: 'x', kin: [{ id: 'y' }] }, 's', [1, { q: 2 }]] }))
+      .toBe('{"list":[{"id":"x","kin":[{"id":"y"}]},"s",[1,{"q":2}]]}');
+  });
+
+  it('a row with nothing in its place keeps its place', () => {
+    expect(canonicalJson([1, null, { a: 1 }, undefined])).toBe('[1,null,{"a":1},null]');
+  });
+
+  it('a row met twice stands twice, and one that holds itself ends', () => {
+    const row = { id: 'x' };
+    expect(canonicalJson([row, row])).toBe('[{"id":"x"},{"id":"x"}]');
+    const loop = { id: 'l' };
+    loop.self = loop;
+    expect(canonicalJson([loop])).toBe('[{"id":"l"}]');
+  });
+
+  it('the slices that are sent hold their rows', () => {
+    const rows = [{ id: 'n1', name: 'Mira' }, { id: 'n2', name: 'Oswin' }];
+    expect(compactSlices({ slices: [{ id: 's1', source: 'read:a', data: rows }] }).text)
+      .toBe('SLICE id="s1" source="read:a"\n[{"id":"n1","name":"Mira"},{"id":"n2","name":"Oswin"}]');
+  });
+});
+
 describe('promptEfficiency — slice budget (PIN B)', () => {
   const bundle = { slices: [
     { id: 's1', source: 'read:a', data: [{ id: 'x', v: 1 }] },

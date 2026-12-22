@@ -77,10 +77,10 @@ function shownSecrets(/** @type {unknown} */ overrides) {
   return out;
 }
 
-/** A part's own name: a single part by its heading, a card by its name. */
+/** A part's own name: a single part and an item of a list by their heading, a card by its name. */
 function partNameOf(/** @type {{ kind: string, part: Record<string, any> }} */ found) {
   const k = PART_KINDS[found.kind];
-  return k.address ? k.heading : cardNameOf(String(k.card), found.part);
+  return k.address || k.item ? k.heading : cardNameOf(String(k.card), found.part);
 }
 
 /**

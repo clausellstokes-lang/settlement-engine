@@ -182,9 +182,10 @@ test('at 1440 by 900 an adding page\'s warning draws no border on any side and n
   expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
   await (await actions(page)).locator('[data-town-add="institution"]').click();
   await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
-  const row = page.locator('[data-town-choice]').filter({ has: page.locator('.tp-warn') }).first();
-  await row.locator('summary').click();
-  const warn = row.locator('.tp-warn');
+  // RE-AIMED (LISTS 1): no warning stands in the list; it stands in the column under "What changes", while a name in red is chosen
+  await expect(page.locator('.tp-list .tp-warning')).toHaveCount(0);
+  await page.locator('[data-town-choice][data-town-red]').first().click();
+  const warn = page.locator('.tp-pick [data-town-may-stop]');
   await expect(warn, 'positive control: a warning is drawn').toBeVisible();
   const look = await warn.evaluate((e) => {
     const s = getComputedStyle(e);
@@ -283,9 +284,9 @@ test('at 1440 by 900 the die\'s outline stands at the edge where the old word st
 });
 
 // STEP 5, THREE FAULTS OF THE ADDING PAGES' LOOK (AA-7 point 5 (i)), at 1440 by 900 on "Add an institution": (T1) the title stands on
-// the page's own paper (no ground of its own); (T2) a row carries no small triangle; (T3) with nothing picked the list takes the
-// sheet's width, as the dossier's own lists do (the head's own width).
-test('STEP 5 at 1440 by 900: the adding page\'s title on the paper, no triangle on a row, the list across the sheet', async ({ page }) => {
+// the page's own paper (no ground of its own); (T2) a row carries no small triangle; (T3) the list and the column
+// beside it, there from the start (LISTS 1), take the sheet's width together (the head's own width).
+test('STEP 5 at 1440 by 900: the adding page\'s title on the paper, no triangle on a row, the list and its column across the sheet', async ({ page }) => {
   test.setTimeout(240_000);
   await forge(page, DESK);
   const id = await save(page);
@@ -295,14 +296,17 @@ test('STEP 5 at 1440 by 900: the adding page\'s title on the paper, no triangle 
   await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
   const look = await page.evaluate(() => {
     const top = getComputedStyle(document.querySelector('.tp-page .ek-page__top'));
-    const summary = document.querySelector('.tp-page .tp-fold > summary');
-    const after = getComputedStyle(summary, '::after').content;
+    const line = document.querySelector('.tp-page .tp-class__head');
+    const after = getComputedStyle(line, '::after').content;
     const sheet = document.querySelector('.tp-page').getBoundingClientRect();
     const list = document.querySelector('.tp-page .tp-list').getBoundingClientRect();
+    const column = document.querySelector('.tp-page .tp-pick').getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(document.querySelector('.tp-page .tp-body')).columnGap);
     const pad = parseFloat(getComputedStyle(document.querySelector('.tp-page')).paddingRight) || 0;
-    return { ground: top.backgroundColor, triangle: after, listEnd: Math.round(list.right), sheetEnd: Math.round(sheet.right - pad) };
+    return { ground: top.backgroundColor, triangle: after, apart: Math.round(column.left - list.right - gap), listEnd: Math.round(column.right), sheetEnd: Math.round(sheet.right - pad) };
   });
   expect(look.ground, 'T1: the title strip has no ground of its own').toBe('rgba(0, 0, 0, 0)');
   expect(['none', 'normal', '""'], 'T2: no triangle on a row').toContain(look.triangle);
-  expect(look.sheetEnd - look.listEnd, `T3: the list ends at the sheet's end (${look.listEnd} of ${look.sheetEnd})`).toBeLessThanOrEqual(1);
+  expect(look.sheetEnd - look.listEnd, `T3: the list and its column end at the sheet's end (${look.listEnd} of ${look.sheetEnd})`).toBeLessThanOrEqual(1);
+  expect(look.apart, 'T3: nothing but the page\'s own gap between the two').toBe(0);
 });

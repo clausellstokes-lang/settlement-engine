@@ -173,6 +173,43 @@ describe('PurchaseModal — redeem-code rider', () => {
     );
   });
 
+  // Sheet 7, row 726: the code is answered where it is typed, before any checkout.
+  test.each([
+    [{ valid: true, kind: 'free_month' }, 'Code accepted. It pays for a month of Cartographer.'],
+    [{ valid: true, kind: 'credits' }, 'Code accepted. Its credits are added once you pay.'],
+    [{ valid: false, reason: 'already_used' }, 'This account has used that code.'],
+    [{ valid: false, reason: 'invalid_code' }, 'That code is not valid. Check it and try again.'],
+  ])('a code entered is answered under its field: %o', async (answer, line) => {
+    mocks.rpc.mockImplementation(async () => ({ data: answer, error: null }));
+    renderSurface();
+    await settled();
+    fireEvent.click(screen.getByRole('button', { name: t('purchase.haveCode') }));
+    fireEvent.change(screen.getByLabelText(t('purchase.codeLabel')), { target: { value: ' SFC-ONE ' } });
+    expect((await screen.findByText(line, {}, { timeout: 3000 })).getAttribute('role')).toBe('status');
+    expect(mocks.rpc.mock.calls).toEqual([['validate_redeem_code', { p_code: 'SFC-ONE' }]]);
+    expect(mocks.startCheckout).not.toHaveBeenCalled(); // anchored: the answer is read two lines above
+    // the line is that code's alone: another code typed over it stands without it
+    fireEvent.change(screen.getByLabelText(t('purchase.codeLabel')), { target: { value: 'SFC-TWO' } });
+    expect(screen.queryByText(line)).toBeNull();
+  });
+
+  // Row 726: a code belongs to an account, so a signed-out reader's is not asked about, and nothing is said of it.
+  test('a signed-out reader\'s code is not checked and gets no line', async () => {
+    const was = mocks.storeState.auth;
+    mocks.storeState.auth = { user: null, tier: 'anon', isFounder: false };
+    mocks.rpc.mockImplementation(async () => ({ data: { valid: false, reason: 'invalid_code' }, error: null }));
+    try {
+      renderSurface();
+      fireEvent.click(await screen.findByRole('button', { name: t('purchase.haveCode') }));
+      const field = screen.getByLabelText(t('purchase.codeLabel'));
+      fireEvent.change(field, { target: { value: 'SFC-ONE' } });
+      await new Promise((r) => { setTimeout(r, 900); }); // past the rest the field waits for (RedeemCodeField.jsx CHECK_AFTER_MS)
+      expect(field.value).toBe('SFC-ONE');
+      expect(mocks.rpc.mock.calls).toEqual([]);
+      expect(screen.queryByRole('status')).toBeNull(); // anchored: the field holds the code, read above
+    } finally { mocks.storeState.auth = was; }
+  });
+
   test('a code stashed by the Account page pre-fills the open disclosure', async () => {
     sessionStorage.setItem('sf_pending_redeem_code', 'SFC-FROMACCOUNTX');
     renderSurface();

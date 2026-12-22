@@ -34,7 +34,7 @@ import { faithDeskReadings, warFaithDeskRungs } from './tabs/WarFaithDesk.jsx';
 import { magicDeskRead } from './magicDeskRead.js';
 import { isolationDeskRead, viabilityVerdictRead } from './viabilityDeskRead.js';
 import { flag } from '../../lib/flags.js';
-import { POWER_BLOC_RUNGS, governanceAccountRead, powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf } from './powerDeskRead.js';
+import { POWER_BLOC_RUNGS, governanceAccountShipped, powerDeskRead, powerDeskReadings, powerLadderRead, powerLadderRowsOf } from './powerDeskRead.js';
 import { populationTrendBand } from '../../domain/display/trendLens.js';
 import { computeChainSets } from './tabHelpers.js';
 import { isPhantomRecord } from '../../domain/edit/phantoms.js';
@@ -104,7 +104,7 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   }), POWER_BLOC_RUNGS)],
   // The governance account paragraph (OWNER-WORDS-DOSSIER item 3), as text: the player view,
   // drawn from the record after the public strip (VEIL-FIX R2).
-  ['power:governance', (s, publicDossier, ctx) => governanceAccountRead(s, { publicDossier, playerView: true, veiledRecord: ctx?.veiledRecord })],
+  ['power:governance', (s, publicDossier, ctx) => governanceAccountShipped(s, { publicDossier, playerView: true, veiledRecord: ctx?.veiledRecord })],
   // DS-POW-3, one line per faction with a ladder, as a list (a faction's NAME never becomes a
   // key, so the projection's key denylist cannot strip one).
   ['power:ladder', (s, publicDossier) => {
@@ -161,6 +161,9 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // A phantom counterparty is EM-F1's frozen five-key stub, not a dossier: nothing is shared
   // from it, so the save stamps nothing and its persisted shape stays the mint's.
   if (isPhantomRecord(settlement)) return null;
+  // ONE 4: what is composed here is served, so every block is drawn from the reader's face of the town, the maker's hides with it
+  const faced = readerFaceOf(settlement);
+  const facedOverrides = readerFaceOverridesOf(memberOverrides, settlement);
   /** @type {Record<string, unknown>} */
   const blocks = {};
   // R12 (VEIL-FIX, 2026-11-10): the record after the public strip, built ONCE per compose and handed
@@ -173,13 +176,13 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // whose veil the owner moves after the save prints by its own veil until the next save composes the stamp again.
   /** @type {{veiledRecord: any, servedRecord: any, memberOverrides: any}} */
   const ctx = {
-    veiledRecord: publicDossier ? null : publicVeiledRecordOf(settlement),
-    servedRecord: publicDossier ? null : projectShareVeil(toPublicSafe(settlement), writeShareVeil({}, [])),
-    memberOverrides,
+    veiledRecord: publicDossier ? null : publicVeiledRecordOf(faced),
+    servedRecord: publicDossier ? null : projectShareVeil(toPublicSafe(faced), writeShareVeil({}, [])),
+    memberOverrides: facedOverrides,
   };
   for (const [site, draw] of PUBLIC_PROSE_SITES) {
     try {
-      const shipped = shippedProseOf(draw(settlement, publicDossier, ctx));
+      const shipped = shippedProseOf(draw(faced, publicDossier, ctx));
       if (shipped !== null && shipped !== undefined) blocks[site] = shipped;
     } catch {
       // The site prints SILENT on the public page; the owner's own view is untouched.
@@ -193,6 +196,7 @@ import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e:
 
 import { townRumorWordsOf, rumorLiftable, rumourNamesOf } from '../../domain/rumors/rumorWords.js'; // THE LIFT: at the END, so no cited line moves
 import { liftedRumorIdsOf } from '../../domain/display/rumorLift.js';
+import { readerFaceOf, readerFaceOverridesOf } from '../../domain/seat/readerFace.js'; // ONE 4: at the END, so no cited line moves
 
 /**
  * THE LIFT (N-145): the rumours a share lifts, as a list of `{ telling, heard }`, in the town's own order; null when none.

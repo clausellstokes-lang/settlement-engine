@@ -18,6 +18,7 @@
  */
 
 import { FACTION_DESCRIPTORS } from '../../data/powerData.js';
+import { blocNameUnderLaw } from '../seat/blocRows.js';
 import { byNameCodepoint } from '../deterministicSort.js';
 
 /** Display labels for the descriptor category keys.
@@ -60,6 +61,9 @@ export function presentFactionNames(settlement) {
     const n = norm(f?.faction || f?.name);
     if (n) set.add(n);
   }
+  // the government is no power, and no power may take its name
+  const government = norm(/** @type {{ government?: string } | undefined} */ (settlement?.powerStructure)?.government);
+  if (government) set.add(government);
   return set;
 }
 
@@ -85,9 +89,10 @@ export function factionCompendium(settlement, customFactions = []) {
   for (const [category, names] of Object.entries(FACTION_DESCRIPTORS || {})) {
     const options = [];
     const seen = new Set();
-    for (const name of (names || [])) {
+    for (const plain of (names || [])) {
+      const name = blocNameUnderLaw(plain, settlement); // the governments, ONE 13: the name this place would be born with
       const key = norm(name);
-      if (!key || present.has(key) || seen.has(key)) continue;
+      if (!key || present.has(key) || present.has(norm(plain)) || seen.has(key)) continue;
       seen.add(key);
       offered.add(key);
       options.push({ name, category });

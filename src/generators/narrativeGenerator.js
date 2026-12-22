@@ -66,9 +66,10 @@ export { STRESS_DESCS };
 // PRESSURE_SENTENCES + POLITICAL_FLAVOR hold render-time rng/pickRandom2 closures,
 // so they live in the generators layer (A+ Track H data-schema.3), not src/data.
 // POLITICAL_FLAVOR is read by the history-coherence leaf now, not here.
-import { PRESSURE_SENTENCES } from './narrativeText.js';
+import { PRESSURE_SENTENCES } from './narrativeText.js'; import { SMALL_PLACE_PRESSURES } from '../data/smallPlacePressures.js';
 import { composeArrivalScene, ROUTE_TO_SCENE } from './narrative/arrivalScene.js';
 import { genRelNarrative, genSuccessionNarr } from './powerGenerator.js';
+import { printedRuleNameOf, seatOfRecord } from '../domain/seat/seatRead.js';
 import { mergeNPCLists } from './npcGenerator.js';
 import { enrichNPCsWithStructure } from './npcStructure.js';
 import { generateCrimeLevel, getStressHistory } from './npcGenerator.js'; import { heldByOthers } from './hookVariety.js'; import { settleMisfitSecrets, withoutMarketWords } from './npc/factionLeaderSecret.js'; import { hasMarketInstitution } from '../domain/facts/market.js'; /* S9 (PAGE-6) */ // REVIEW-INTAKE-4, one line so no cited line moves
@@ -111,6 +112,12 @@ export { generateSiegeCapability };
 // consumer import path keeps working.
 
 // ─── genSettSummary ───────────────────────────────────────────────────────────
+/** The government a line about the town's own council names: under an occupation the one the town goes back to, else the one that governs. @param {any} settlement @param {any[]} factions */
+const townsRulersOf = (settlement, factions) => {
+  const beneath = seatOfRecord(settlement)?.standing?.government?.name;
+  return beneath || printedRuleNameOf(settlement, () => factions.find(f => f.isGoverning)?.faction || '');
+};
+
 /**
  * Extract key settlement facts into a structured summary object used by
  * genArrivalDetail, genPressureDetail, and buildPoliticalNarrative.
@@ -132,8 +139,8 @@ export const genSettSummary = settlement => { // TOWN PEOPLE 2 (T9): exported so
   const primaryStress = resolvePrimaryStress(stresses);
 
   const factions = powerStructure.factions || [];
-  const govFaction =
-    factions.find(f => f.isGoverning)?.faction ||
+  const govFaction = // the government's name where it stands apart from the power in the seat; else the marked row's
+    townsRulersOf(settlement, factions) ||
     (tier === 'thorp'
       ? 'the household heads'
       : tier === 'hamlet' || tier === 'village'
@@ -195,7 +202,7 @@ export const genSettSummary = settlement => { // TOWN PEOPLE 2 (T9): exported so
     relFaction,
     age: history.age || 100,
     access: config.tradeRouteAccess || 'road',
-    npcNames: npcs.slice(0, 6).map(n => ({ name: n.name, role: officeAsHeld(n) })), // 127-35: as printed
+    npcNames: npcs.slice(0, 6).map(n => ({ name: n.name, role: officeAsHeld(personShownOf({ powerStructure, npcs }, n)) })), // 127-35: as printed
     pickNPC: (exclude = -1) => {
       const pool = npcs.slice(0, 6).filter((_, i) => i !== exclude);
       return pool.length > 0 ? pickRandom2(pool) : null;
@@ -474,8 +481,8 @@ const genPressureDetail = settlement => {
   const commodity = deriveTradeCommodity(economicState);
 
   const factions = powerStructure?.factions || [];
-  const govFaction =
-    factions.find(f => f.isGoverning)?.faction ||
+  const govFaction = // the government's name where it stands apart from the power in the seat; else the marked row's
+    townsRulersOf(settlement, factions) ||
     (tier === 'thorp'
       ? 'the household heads'
       : ['hamlet', 'village'].includes(tier)
@@ -541,6 +548,7 @@ const genPressureDetail = settlement => {
     prosperity: economicState?.prosperity || 'Moderate',
     govFaction,
     topFaction: topFaction || govFaction,
+    seatPower: powerStructure?.seat ? powerStructure.governingName : undefined, // the power behind that government: the two are one party
     stability: powerStructure?.stability || 'Stable',
     recentConflict: powerStructure?.recentConflict || null,
     topNPC: npcs?.[0] || null,
@@ -549,7 +557,7 @@ const genPressureDetail = settlement => {
     // FIX-PUBLIC-VEIL (the second seat): a VEILED top card's title would name its hidden house in the public
     // pressure sentence ("Qian Deng, the smuggler, knows more…"), so neither is handed over and each template
     // takes its own anonymous fallback ("the most senior official"); an open card's lines are unchanged.
-    topNPCRole: topCardVeiled ? null : (String(officeAsHeld(npcs?.[0]) || '').replace(/^the\s+/i, '') || null), // 127-35 (6): the composer prints through the door
+    topNPCRole: topCardVeiled ? null : (String(officeAsHeld(personShownOf({ powerStructure, npcs }, npcs?.[0])) || '').replace(/^the\s+/i, '') || null), // 127-35 (6): the composer prints through the door
     topNPCName: topCardVeiled ? null : (npcs?.[0]?.name || null),
     viabilityIssues: economicViability?.issues || [],
     isViable: economicViability?.viable !== false,
@@ -582,9 +590,9 @@ const genCoherence = settlement => {
 
   const crimeFaction = factions.find(
     f =>
-      f.faction?.toLowerCase().includes('thieve') ||
-      f.faction?.toLowerCase().includes('criminal') ||
-      f.faction?.toLowerCase().includes('underworld'),
+      bornNameOf(f.faction)?.toLowerCase().includes('thieve') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('criminal') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('underworld'),
   );
   const govFaction = factions.find(f => f.isGoverning);
 
@@ -631,7 +639,7 @@ const genCoherence = settlement => {
   // situation sentence it once wrote — that sentence is suppressed for an isolated place, the flag is not.
   const churchControlsEcon = economicState.safetyProfile?.flags?.theocraticEconomy === true;
   const govIsSecular =
-    govFaction &&
+    govFaction && seatOfRecord(settlement)?.kind !== 'religious' &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('church') &&
     !governmentMatchName(govFaction.faction).toLowerCase().includes('temple') &&
     !bornNameOf(govFaction.faction).toLowerCase().includes('clergy') &&
@@ -641,7 +649,7 @@ const genCoherence = settlement => {
       type: 'power_economic',
       severity: 'notable',
       tab: 'power',
-      note: `Economic activity flows through religious institutions, but formal governance rests with ${powerNameWithArticle(govFaction.faction)}. Whoever controls trade and tithes has a say the official seat must reckon with.`, // BAR3-PLACES (C18651, 2026-11-15): no power over the seat claimed (a Strong governorship beside a Minor clergy printed it)
+      note: `Economic activity flows through religious institutions, but formal governance rests with ${powerNameWithArticle(printedRuleNameOf(settlement, () => govFaction.faction))}. Whoever controls trade and tithes has a say the official seat must reckon with.`, // BAR3-PLACES (C18651, 2026-11-15): no power over the seat claimed (a Strong governorship beside a Minor clergy printed it)
     });
   }
 
@@ -881,17 +889,8 @@ export const generatePressureSentence = settlement => {
 
   // Thorp/hamlet fallback — even stable small settlements have subsistence-level tensions
   if (['thorp', 'hamlet'].includes(detail.tier || '')) {
-    const thorpPressures = [
-      { text: 'A dispute over grazing rights and water access has been running for two seasons without resolution.', needs: ['livestock'], excludes: ['grain'] }, // WORDS-2 E3 (RULING G16): only where herding leads (foodSources [grain, livestock, …]: the herds first iff herds and no grain), the fact noGrazingQuarrelOf reads
-      { text: 'The harvest was thin this year. Everyone knows it. Nobody is saying it directly.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (RULING G13 (3)): never beside a printed Secure
-      'A family moved away last spring. The reason is not discussed, but it affected the dynamics here.',
-      { text: "The question of who tends the shared fields when the miller's household falls ill has never been properly settled.", needs: ['institution: mill'] },
-      'Two families have been in a quiet feud over a boundary marker for longer than anyone can clearly remember.',
-      { text: 'The last frost came late and damaged the seedstock. Recovery is possible but the margin is narrow.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (G13 (3))
-      'A stranger passed through a month ago and asked questions nobody found comfortable.',
-    ];
-    const at = Math.floor(_rng() * thorpPressures.length), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted; // WORDS-2 E3 (RULING G13 (3)): the stress pool's form: a row's declaration honoured after the one pick, a refused row resolving draw-free to the next admitted
-    return textOf([...thorpPressures.slice(at), ...thorpPressures.slice(0, at)].find(admitted) ?? thorpPressures[at]); // R-C (CENSUS-2d): a declared row gives back its text
+    const at = Math.floor(_rng() * SMALL_PLACE_PRESSURES.length), facts = factsOf(settlement), admitted = (/** @type {unknown} */ t) => declarationAdmits(declarationOf(t), /** @type {any} */ (facts)).admitted; // WORDS-2 E3 (RULING G13 (3)): the stress pool's form: a row's declaration honoured after the one pick, a refused row resolving draw-free to the next admitted
+    return textOf([...SMALL_PLACE_PRESSURES.slice(at), ...SMALL_PLACE_PRESSURES.slice(0, at)].find(admitted) ?? SMALL_PLACE_PRESSURES[at]); // R-C (CENSUS-2d): a declared row gives back its text
   }
 
   return null;
@@ -1055,7 +1054,7 @@ export const generateCoherence = (settlement, coherenceRng = null, pins = null, 
   // `relationships` key is the DM's and is not redrawn.
   const relationships = chooseOrPin(pins, 'relationships', () => drawTies(
     mergedNpcs,
-    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null },
+    { config: settlement.config || {}, institutions: settlement.institutions || [], tier: settlement.tier, government: settlement.powerStructure?.government ?? null, ruler: seatedRulerOf(settlement.powerStructure), seated: settlement.powerStructure },
     coherenceRng?.fork ? coherenceRng : getActiveRng(),
   ));
   // ── A9, THE GOALS (the allegiance train, car 4; the design §2 and §6): every card's SHORT and LONG goal, drawn at the
@@ -1125,3 +1124,5 @@ import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'
 
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
 import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
+import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title

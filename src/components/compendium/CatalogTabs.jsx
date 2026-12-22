@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react';
 import { EMPTY_VALUE } from '../theme.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
 import { getInstitutionalCatalog, getFullCatalogWithTierMeta } from '../../generators/lookups.js';
 // THE REGISTRY-RENDER LAW: tiers, archetypes and relationships all render from the
 // generated drift-contract artifact (tiers from the engine's POPULATION_RANGES;
@@ -115,103 +117,65 @@ export function EconomyTab({ search = '' }) {
   </>;
 }
 
-// The Powers page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): an index of its
-// classes; each archetype category a head and a roll of its archetypes (each folding its condition and its text); the
-// two ladders (CD.bandLadders) a head and a roll of their levels; the four lists a head, their note and a roll. The
-// category buttons and their "Clear filter" kept; the anchors `archetypes`, `power` and `factions` kept. The words as
-// the page printed them. UNDER A SEARCH the rows shown are the rows the page showed before its rebuild: an archetype by
-// its own match (its name or text); the two ladders whole, both or neither, as the panel's in-place filter kept the
-// block that held them; a list's row when its label and reading, as the browser joined them, hold the typed string.
+// The Powers page (`CompendiumRoll.jsx`; sheet 11, rows 1376 to 1389): an index of its parts, then each part a head, its line and a
+// ruled roll, every row folding its text. The priorities stand first (row 1295), then the parts A to Z by heading; every roll A to Z but the ladders,
+// which keep their steps; how power changes hands waits on the Realm and stands last (LISTS 102). The anchors `archetypes`, `power` and `factions` kept.
+// UNDER A SEARCH: a row shows by its own name or text, a ladder whole, by its own words; a part whose line holds the word keeps its head.
+// THE GOVERNMENTS (ONE 15): a power's ways of ruling A to Z, each with its names, the smaller size first. A way a power
+// never takes prints no line.
+const waysOf = (row) => orderByName(row.ways, (w) => w.way).map((w) => [w.way, w.names.map((n) => `${n.name} (${sizeSpan(n)})`).join(', ')]);
+const waysText = (row) => waysOf(row).map(([way, names]) => `${way}${names}`).join('');
+const named = (entries) => entries.map((a) => ({ label: a.name, reading: a.desc }));
 const POWER_LISTS = () => [
-  { head: 'Kinds of power', id: 'factions', rows: CD.factionArchetypes,
-    note: "A power's category, not its name, decides its kind. Its kind shapes how it seizes or loses power, its people's roles, and how it answers events." },
-  { head: 'Governance stability', rows: CD.governance.labels, after: CD.governance.note },
-  { head: 'How power changes hands', rows: CD.powerStructure.transferCauses, note: CD.powerStructure.note },
+  { head: 'Archetypes', id: 'archetypes', rows: named(CD.archetypes.entries), note: CD.archetypes.note },
+  { head: 'When priorities combine', rows: named(CD.priorityTurns.entries), note: CD.priorityTurns.note },
+  { head: 'The powers', id: 'factions', rows: CD.powers.rows, note: CD.powers.note },
+  { head: 'Their governments', rows: CD.governments.rows.map((r) => ({ ...r, reading: waysText(r), facts: waysOf(r) })), note: CD.governments.note },
+  { head: 'Stability', rows: CD.governance.labels, note: CD.governance.note },
   { head: 'How corruption moves', rows: CD.corruption.vectors, note: CD.corruption.note },
-];
+  { head: 'How power changes hands', last: true, rows: CD.powerStructure.transferCauses, note: CD.powerStructure.note, doors: [DOOR.REALM] },
+].map((g) => ({ ...g, rows: orderByName(g.rows, (r) => r.label) }));
 const ladderText = (l) => [l.concept, l.blurb, ...l.levels.map((v) => `${v.name}${v.reading}`)].join('');
-// THE ROWS OF OPTIONS ON ONE LINE (CURES AFTER 15, unit (5b); the chair's word of 10:47 UTC on 2026-12-19): at 1440 each row
-// stands on one line with 30 px between its options (`compendiumPage.css`), the shared Button's side padding (8 px) cut, found by
-// measure on the built site: the Powers row to 0 px a side, the Institutions page's sizes to 1 px a side (the chair's ruling of
-// 11:49 UTC). The Button sets its padding inline, so the row passes it (a sheet cannot override it without `!important`, which the
-// grammar's law forbids). THE LETTERS WIN (CURES AFTER 16, unit (5c); the chair's words of 12:15, 12:32 and 13:02 UTC): each side's
-// padding the smallest that puts every letter of a pressed option, and of an option under the pointer, on ink darker than mid
-// grey, at 1440 and at 390, measured on the built site: the Powers row 4 px a side (a pressed option turns grey while the pointer is
-// on another of the set: at 4 and 3 "Magic" 2), the Institutions page's sizes 2 px on the left and 4 px on the right (the phone's
-// floor; 1440's alone is 1 and 2); both rows then wrap evenly at 1440 (`compendiumPage.css`).
-const POWER_OPTION_SIDES = { paddingLeft: 4, paddingRight: 4 };
-const SIZE_OPTION_SIDES = { paddingLeft: 2, paddingRight: 4 };
+
 export function PowerTab_({ search='' }) {
-  const cats = ['All', ...CD.archetypes.categories];
-  const [cat, setCat] = useState('All');
-  // Dead-first-click guard: a routed global-search jump (search prop present)
-  // must reveal its target regardless of a stale local category filter, or the
-  // AND below could land the reader on an empty grid — a dead first click (P8).
-  // We derive the effective category instead of mutating state in an effect: an
-  // active search forces 'All', and the picker still reflects the user's pick
-  // once search clears.
-  const effectiveCat = search ? 'All' : cat;
-  const filtered = CD.archetypes.entries.filter(a => (effectiveCat==='All'||a.cat===effectiveCat) && (!search||searchLetters(a.name).includes(search)||searchLetters(a.desc).includes(search)));
   const q = searchLetters(search).trim();
   const holds = (text) => !q || searchLetters(text).includes(q);
-  const groups = CD.archetypes.categories.map((word) => ({ word, id: classAnchor(word), rows: filtered.filter((a) => a.cat === word) })).filter((g) => g.rows.length);
-  const allLadders = laddersFor('power');
-  const ladders = holds(allLadders.map(ladderText).join('')) ? allLadders : [];
+  const ladders = laddersFor('power').filter((l) => holds(ladderText(l)));
   const lists = POWER_LISTS().map((g) => ({ ...g, id: g.id || classAnchor(g.head), rows: g.rows.filter((r) => holds(`${r.label}${r.reading}`)) }))
-    .filter((g) => g.rows.length || holds(`${g.head}${g.note || ''}${g.after || ''}`));
+    .filter((g) => g.rows.length || holds(`${g.head}${g.note}`));
+  const isFirst = (g) => g.ladder === 'priority'; // row 1295: what every archetype is told in stands first
+  const sorted = orderByName([
+    ...ladders.map((l) => ({ id: classAnchor(l.concept), head: l.concept, note: l.blurb, ladder: l.id, rows: l.levels.map((v) => ({ label: v.name, reading: v.reading })) })),
+    ...lists.filter((g) => !g.last),
+  ], (g) => g.head);
+  const parts = [...sorted.filter(isFirst), ...sorted.filter((g) => !isFirst(g)), ...lists.filter((g) => g.last)];
   return <>
-    <div className="sg-prose cx-note"><p>No single slider picks an archetype: one appears only when several settings lean far enough its way. A power's strength starts from the institutions it holds, then rises or falls with how the public sees whoever rules.</p></div>
-    <SectionIndex label="Powers by class" items={[
-      ...groups.map((g) => ({ id: g.id, word: g.word, count: g.rows.length })),
-      ...ladders.map((l) => ({ id: classAnchor(l.concept), word: l.concept, count: l.levels.length })),
-      ...lists.map((g) => ({ id: g.id, word: g.head, count: g.rows.length })),
-    ]} />
-    <div data-blot-set className="cx-filters">
-      {cats.map(c => <Button key={c} onClick={() => setCat(c)} variant={effectiveCat===c?'primary':'ghost'} size="sm" aria-pressed={effectiveCat===c} style={POWER_OPTION_SIDES}>{c}</Button>)}
-    </div>
-    {filtered.length === 0 ? (
-      <div className="sg-notice">
-        <p>No archetype matches this filter.</p>
-        <Button onClick={() => setCat('All')} variant="secondary" size="sm">Clear filter</Button>
-      </div>
-    ) : (
-    <div id="archetypes" className="cx-anchor">
-      {groups.map((g) => (
-        <section key={g.id}>
-          <h2 id={g.id}>{g.word}</h2>
-          <ul className="cx-roll">
-            {g.rows.map((a) => (
-              <RollRow key={a.name} name={a.name} open={!!q}><p>{a.cond}</p><p>{a.desc}</p></RollRow>))}
-          </ul>
-        </section>))}
-    </div>
-    )}
-    {/* How far a criminal interest has taken a seat of power: the capture ladder.
-        id="power" so the glossary capture-rung lifeline lands on the ladder itself. */}
-    <div id="power" className="cx-anchor">
-      {ladders.map((l) => (
-        <section key={l.id}>
-          <h2 id={classAnchor(l.concept)}>{l.concept}</h2>
-          <p>{l.blurb}</p>
-          <ul className="cx-roll">
-            {l.levels.map((v) => (
-              <RollRow key={v.name} name={v.name} open={!!q}>{v.reading}</RollRow>))}
-          </ul>
-        </section>))}
-    </div>
-    {lists.map((g) => (
+    <div className="sg-prose cx-note"><p>A power’s strength comes from the institutions it holds, and rises or falls with how the people see whoever rules.</p></div>
+    <SectionIndex label="Powers by class" items={parts.map((g) => ({ id: g.id, word: g.head, count: g.rows.length }))} />
+    {/* id="power" stands on the ladder of crime and the hall, so the glossary's capture-rung lifeline lands on the ladder itself. */}
+    {parts.map((g) => (
       <section key={g.id}>
+        {g.ladder === 'capture' && <div id="power" className="cx-anchor" />}
         <h2 id={g.id}>{g.head}</h2>
-        {g.note && <p>{g.note}</p>}
+        {g.note && <p>{g.note}{g.doors && <UnderDevelopmentMark doors={g.doors} block />}</p>}
         {g.rows.length > 0 && (
           <ul className="cx-roll">
             {g.rows.map((r) => (
-              <RollRow key={r.label} name={r.label} open={!!q}>{r.reading}</RollRow>))}
+              <RollRow key={r.label} name={r.label} open={!!q}>{r.facts ? <RollFacts rows={r.facts} /> : r.reading}</RollRow>))}
           </ul>)}
-        {g.after && <p>{g.after}</p>}
       </section>))}
   </>;
 }
+
+// THE ROWS OF OPTIONS ON ONE LINE (CURES AFTER 15, unit (5b); the chair's word of 10:47 UTC on 2026-12-19): at 1440 each row
+// stands on one line with 30 px between its options (`compendiumPage.css`), the shared Button's side padding (8 px) cut, found by
+// measure on the built site: the Institutions page's sizes to 1 px a side (the chair's ruling of
+// 11:49 UTC). The Button sets its padding inline, so the row passes it (a sheet cannot override it without `!important`, which the
+// grammar's law forbids). THE LETTERS WIN (CURES AFTER 16, unit (5c); the chair's words of 12:15, 12:32 and 13:02 UTC): each side's
+// padding the smallest that puts every letter of a pressed option, and of an option under the pointer, on ink darker than mid
+// grey, at 1440 and at 390, measured on the built site: the Institutions page's sizes 2 px on the left and 4 px on the right (the phone's
+// floor; 1440's alone is 1 and 2); the row then wraps evenly at 1440 (`compendiumPage.css`).
+const SIZE_OPTION_SIDES = { paddingLeft: 2, paddingRight: 4 };
 
 // The Magic and Religion page on the Institutions page's pattern (SITE-PAGE COMPENDIUM 12; `CompendiumRoll.jsx`): an
 // index of its classes; the deity axes a head (anchor `faith`) with the authorship line and its door's mark, a roll of
@@ -444,11 +408,11 @@ function InstitutionFacts({ inst, addressOf }) {
     [PEOPLE_LABEL, peopleOf(inst)],
     // "Priority": the apple pass, row 104, ruled by the chair at 12:18 UTC on 2026-12-19 (the search's text above keeps its words)
     ['Priority', f.priority && cap(f.priority)],
-    // The powers named, largest share first — no figures (the owner, X-45: "just simply
-    // saying which ones they back in that row is plenty enough").
-    ['Backing', f.backing && f.backing.map((b) => cap(b.archetype)).join(', ')],
-    ['Services', f.services && f.services.length > 0 && <NamedList names={f.services} addressOf={(n) => addressOf(n, inst)} />],
-    ['Flows into', f.flowsInto && f.flowsInto.join(', ')],
+    // The powers named, no figures (the owner, X-45: "just simply saying which ones they back in that row is plenty enough"); no
+    // share is printed, so each run stands A to Z by the word printed (LISTS 1, rows 9 to 11)
+    ['Backing', f.backing && orderByName(f.backing.map((b) => cap(b.archetype)), (w) => w).join(', ')],
+    ['Services', f.services && f.services.length > 0 && <NamedList names={orderByName(f.services, (w) => w)} addressOf={(n) => addressOf(n, inst)} />],
+    ['Flows into', f.flowsInto && orderByName(f.flowsInto.map((good) => String(goodNamePrinted(good))), (w) => w).join(', ')],
   ]} />;
 }
 

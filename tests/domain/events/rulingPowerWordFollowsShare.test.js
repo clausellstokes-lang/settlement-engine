@@ -76,6 +76,18 @@ const largestRemainder = (w) => {
   for (const i of order) { if (left <= 0) break; out[i] += 1; left -= 1; }
   return out;
 };
+/**
+ * The figures the transfer writes, before any taking to a hundred, in roster order (re-aimed, GOVERNMENT ONE 12: the seat is a mark on
+ * a power, and the store's town is folded): the winner gains 6 and takes the office's part of the seat's row, the deposed power keeps
+ * its own, every other row keeps its figure; no house is added.
+ * @param {{ before: any, target: string }} w @returns {number[]}
+ */
+const figuresOf = (w) => {
+  const { factions: was, seat } = w.before.powerStructure;
+  const held = was.find((/** @type {any} */ f) => f.isGoverning);
+  const office = held.power * (seat.officePart + (seat.crisis?.part || 0));
+  return was.map((/** @type {any} */ f) => (f.faction === w.target ? Math.min(100, f.power + 6) + office : f === held ? f.power - office : f.power));
+};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const size of SIZES) {
@@ -102,8 +114,8 @@ beforeAll(async () => {
 }, 900000);
 
 describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band of the share', () => {
-  it('the reader\'s thirteen targets, under both causes, are all walked', () => {
-    expect(walks.length).toBe(26);
+  it('the reader\'s ten targets, under both causes, are all walked', () => {
+    expect(walks.length).toBe(20); // 26 before the seat's own power stopped being offered as its own successor
   });
   it('every power\'s stored word is the band of its stored share, the one-Dominant rule after', () => {
     const off = walks.flatMap((w) => {
@@ -116,16 +128,13 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
     expect(off).toEqual([]);
   });
   it('the event\'s own figures stand, taken to a hundred: the winner gains 6, every other row keeps its figure, each row\'s share of that roster by the largest remainder', () => {
-    // ENGINE-CURE 21 (N-110 point 7; N-112 point 4): re-aimed by its own predicate. The roster the transfer writes (the seat
-    // reshaped in place, the winner +6, the deposed house appended with the seat's figure where it lives) is taken to a hundred
+    // ENGINE-CURE 21 (N-110 point 7; N-112 point 4): re-aimed by its own predicate. The roster the transfer writes (the seat's
+    // mark moved, the winner +6 and the office's part with it, the deposed power left with its own) is taken to a hundred
     // by the players' relabel's rule (`display/printedFigures.js :: sharesOfPrinted`), written here as the arithmetic itself.
     const moved = walks.flatMap((w) => {
       const was = w.before.powerStructure.factions;
       const now = w.after.powerStructure.factions;
-      const seat = was.find((/** @type {any} */ f) => f.isGoverning);
-      const figures = now.map((/** @type {any} */ _g, /** @type {number} */ i) => (i < was.length
-        ? (was[i].faction === w.target ? Math.min(100, was[i].power + 6) : was[i].power)
-        : seat.power));
+      const figures = figuresOf(w);
       const want = largestRemainder(figures);
       return now.flatMap((/** @type {any} */ g, /** @type {number} */ i) => (g.power === want[i] ? [] : [`${w.size} ${w.cause} ${w.target}: ${g.faction} ${figures[i]} -> ${g.power} (want ${want[i]})`]));
     });
@@ -140,17 +149,13 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
       const was = w.before.powerStructure.factions;
       const now = w.after.powerStructure.factions;
       const tag = `${w.size} ${w.cause} ${w.target}`;
-      const seat = was.find((/** @type {any} */ f) => f.isGoverning);
       const out = [];
       const total = now.reduce((/** @type {number} */ a, /** @type {any} */ f) => a + f.power, 0);
       if (total !== 100) out.push(`${tag}: total ${total}`);
-      // the rows: the transfer keeps every row in its place and appends at most the deposed house, under the seat's old name
-      if (now.length < was.length || now.length > was.length + 1) out.push(`${tag}: rows ${was.length} -> ${now.length}`);
-      if (now.length === was.length + 1 && now[was.length].faction !== seat.faction) out.push(`${tag}: added ${now[was.length].faction}`);
+      // the rows: the transfer keeps every row in its place and adds none
+      if (now.length !== was.length) out.push(`${tag}: rows ${was.length} -> ${now.length}`);
       // the figures the transfer writes, before any taking to a hundred, in roster order
-      const figures = now.map((/** @type {any} */ _g, /** @type {number} */ i) => (i < was.length
-        ? (was[i].faction === w.target ? Math.min(100, was[i].power + 6) : was[i].power)
-        : seat.power));
+      const figures = figuresOf(w);
       for (let i = 0; i < now.length; i += 1) for (let j = 0; j < now.length; j += 1) {
         // i stood above j (or level with it and earlier in the roster): i may not stand below j
         const above = figures[i] > figures[j] || (figures[i] === figures[j] && i < j);
@@ -199,7 +204,7 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
     expect(wayBack).toBeGreaterThan(0);
   });
   it('undo, in canon, restores the roster whole (every target)', () => {
-    expect(undone.length).toBe(13);
+    expect(undone.length).toBe(10);
     const off = undone.filter((u) => JSON.stringify(u.back?.powerStructure?.factions) !== JSON.stringify(u.before.powerStructure.factions)).map((u) => `${u.size} ${u.target}`);
     expect(off).toEqual([]);
   });

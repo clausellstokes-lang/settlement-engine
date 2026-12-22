@@ -6,21 +6,23 @@
  * (external_name), the same name every gallery surface already shows.
  *
  * DORMANT-SAFE: if the column/RPC is absent (migration undeployed), the toggle
- * hides itself rather than spewing errors — feature-detected on the profile read
- * and the RPC call. Self-contained (reads the store's isFounder selector + calls
+ * hides itself rather than spewing errors — feature-detected on the profile read.
+ * A CHANGE THAT IS NOT SAVED IS SAID (NEW WORDS 13, row 921): the box keeps the choice that stands, and a line says that the
+ * new one was not kept. Self-contained (reads the store's isFounder selector + calls
  * supabase directly), so it drops into AccountProfileSection without prop glue and
  * rides the lazy AccountPage chunk.
  */
 import { useCallback, useEffect, useId, useState } from 'react';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
-import { MUTED, SECOND, SP, FS, sans } from '../theme.js';
+import { MUTED, SECOND, SP, FS, swatch } from '../theme.js';
 
 export default function FounderCreditToggle() {
   const isFounder = useStore((s) => s.isFounder?.() ?? false);
   const [listed, setListed] = useState(null); // null = unknown, bool = known
   const [available, setAvailable] = useState(true); // false ⇒ column/RPC undeployed
   const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
   const cbId = useId();
 
   useEffect(() => {
@@ -44,12 +46,14 @@ export default function FounderCreditToggle() {
 
   const onChange = useCallback(async (next) => {
     setSaving(true);
+    setFailed(false);
     try {
       const { error } = await supabase.rpc('set_founder_credit_listed', { p_listed: next });
-      if (error) { setAvailable(false); return; } // RPC undeployed → hide gracefully
+      if (error) throw error;
       setListed(next);
-    } catch {
-      setAvailable(false);
+    } catch (e) {
+      console.error('The Founders\u2019 credits choice was not saved:', e);
+      setFailed(true);
     } finally {
       setSaving(false);
     }
@@ -59,15 +63,20 @@ export default function FounderCreditToggle() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS['14'], color: SECOND, fontWeight: 700, fontFamily: sans }}>
+      <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS['14'], color: SECOND, fontWeight: 700 }}>
         <input id={cbId} type="checkbox" checked={listed} disabled={saving}
-          aria-label="List my name in the Founders’ credits"
+          aria-label="List your public name in the Founders’ credits"
           onChange={(e) => onChange(e.target.checked)} />
-        List my name in the Founders’ credits
+        List your public name in the Founders’ credits
       </label>
-      <span style={{ fontSize: FS['14'], color: MUTED, fontFamily: sans, paddingLeft: 24 }}>
-        Your public name appears in the credits on the About page.
+      <span style={{ fontSize: FS['14'], color: MUTED, paddingLeft: 24 }}>
+        The credits stand on the About page.
       </span>
+      {failed && (
+        <span role="alert" style={{ fontSize: FS['14'], color: swatch.danger, paddingLeft: 24 }}>
+          Your choice was not saved. Try again.
+        </span>
+      )}
     </div>
   );
 }

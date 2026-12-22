@@ -60,7 +60,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import PricingPage from '../../src/components/PricingPage.jsx';
 import {
-  getActiveAiCosts, getActivePacks, SINGLE_DOSSIER, TIERS,
+  AI_MODEL_OPTIONS, getActivePacks, getAiCostForModel, SINGLE_DOSSIER, TIERS,
 } from '../../src/config/pricing.js';
 import {
   getCreditAnchor, approxDollarsForCredits, getFounderBreakEvenMonths,
@@ -68,7 +68,7 @@ import {
 } from '../../src/config/pricingDisplay.js';
 import { ENTITLEMENT_LADDER, RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
 import { pricingPage, tp } from '../../src/copy/pricingPage.js';
-import { LADDER_ROWS_NOT_PRINTED } from '../../src/components/pricing/PricingBands.jsx';
+import { LADDER_ROWS_NOT_PRINTED, TASKS_NOT_PRINTED } from '../../src/components/pricing/PricingBands.jsx';
 
 const REPO = path.resolve(path.dirname(url.fileURLToPath(import.meta.url)), '..', '..');
 
@@ -80,7 +80,10 @@ describe('PricingPage — the five-band drift contract', () => {
   it('task-menu walker: every configured task renders with its exact cost + ≈$', () => {
     const { container } = renderPage();
     const text = container.textContent;
-    const allTasks = { ...SURVEYOR_SURFACE.taskCosts, ...getActiveAiCosts() };
+    // RE-AIMED (sheet 7, rows 719 and 751): the tasks no page runs are not printed; the product's own list, pinned here.
+    expect(TASKS_NOT_PRINTED).toEqual(['brief', 'parley']);
+    const allTasks = Object.fromEntries(Object.entries(SURVEYOR_SURFACE.taskCosts).filter(([key]) => !TASKS_NOT_PRINTED.includes(key)));
+    expect(Object.keys(allTasks).length).toBe(Object.keys(SURVEYOR_SURFACE.taskCosts).length - 2);
     const names = tp('band3.taskMenu.tasks');
     // RE-CAST (SITE-PAGE PRICING 5): the task menu has its column heads (the sample's Task / Credits /
     // Estimate), so a task's cost line is two cells: its credits, then its dollar estimate. Read per row.
@@ -93,6 +96,18 @@ describe('PricingPage — the five-band drift contract', () => {
       const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
       expect(cells, `task ${key} cost line diverges from config`).toEqual([String(credits), approxDollarsForCredits(credits)]);
     }
+  });
+
+  it('under the packs, what the monthly credits buy, by the narration\'s two prices; none of it in the task table (rows 718, 751)', () => {
+    const { container } = renderPage();
+    const text = container.textContent;
+    const { monthlyCredits } = TIERS.cartographer;
+    const [standard, fast] = [getAiCostForModel('narrative'), getAiCostForModel('narrative', AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast').key)];
+    expect(text).toContain('or 2 on a fast model. Cartographer’s 30 credits a month pay for 6 narrations, or 15 on a fast model. Larger packs');
+    expect([monthlyCredits, monthlyCredits / standard, monthlyCredits / fast]).toEqual([30, 6, 15]);
+    const tasks = [...container.querySelectorAll('table.pr-tasks tbody th')].map((th) => th.textContent);
+    expect(tasks.length).toBeGreaterThan(0);
+    expect(tasks.filter((name) => /Narrate a settlement|narrative/.test(name))).toEqual([]);
   });
 
   // The starter-rate sentence went (the strict pass, unit B, row 139): the packs' table states the price per credit.
@@ -128,8 +143,8 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(charter.textContent.match(/by invitation/g) || [], 'the invitation is stated more than once in the band').toHaveLength(1);
     // anchored: the line above asserts this same rendered text CONTAINS the charter's lead, so the page is proven rendered
     expect(text).not.toContain(`$${TIERS.founder.priceCents / 100}`);
-    // The failure policy renders verbatim (the verified-refund promise).
-    expect(text).toContain(tp('band3.taskMenu.failurePolicy'));
+    // The failure's promise stands in the questions, whole (sheet 7, row 720).
+    expect(text).toContain(tp('band5.items').find((i) => i.q === 'What if an AI task fails?').a);
   });
 
   // ⛔ SURVEYOR HAS NO COLUMN IN THE PLAN TABLE, so a reader comparing plans must not be left to
@@ -149,7 +164,7 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(table, 'the comparison band did not render').toBeTruthy();
     expect(table.textContent).toContain(tp('band4.heading'));
     const row = [...table.querySelectorAll('tbody tr')]
-      .find((tr) => tr.querySelector('th')?.textContent === tp('band4.rows')['surveyor-stages']);
+      .find((tr) => tr.querySelector('th')?.textContent === `${tp('band4.rows')['surveyor-stages']}Under development`); // row 715
     expect(row, 'Surveyor is unexplained in the plan table: its row is gone').toBeTruthy();
     const surveyor = ENTITLEMENT_LADDER.flatMap((g) => g.rows).find((r) => r.id === 'surveyor-stages');
     expect(row.textContent, 'the Surveyor row does not say how it is priced').toContain(surveyor.cartographer);
@@ -169,6 +184,21 @@ describe('PricingPage — the five-band drift contract', () => {
     expect(container.textContent).toContain(
       tp('band3.bundle.lead', { price: SINGLE_DOSSIER.priceLabel }),
     );
+  });
+
+  it('signed in, the button under the PDF goes to the Library; a visitor keeps the forge (row 750)', () => {
+    const onNavigate = vi.fn();
+    const was = storeState.auth;
+    try {
+      for (const [tier, words, view] of [['free', 'Go to Library', 'settlements'], ['anon', 'Forge a settlement', 'generate']]) {
+        storeState.auth = { ...was, tier };
+        const { container } = render(<PricingPage onNavigate={onNavigate} />);
+        const lane = container.querySelector('#one-time-heading').closest('section');
+        [...lane.querySelectorAll('button')].find((b) => b.textContent === words).click();
+        expect(onNavigate).toHaveBeenLastCalledWith(view);
+        cleanup();
+      }
+    } finally { storeState.auth = was; }
   });
 
   it('ladder walker: every ruled entitlement row renders in the table', () => {

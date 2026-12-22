@@ -211,7 +211,7 @@ const resolveTimelineHook = (drawnRow, eventTemplate, remaining, taken, printed,
  * variables and selecting effects/hooks appropriate to the event severity.
  */
 
-const generateEventNarrative = (eventTemplate, yearsAgo, extraTokens = {}, descSeed = null, hookFacts = null) => {
+export const generateEventNarrative = (eventTemplate, yearsAgo, extraTokens = {}, descSeed = null, hookFacts = null) => {
   // Template variable substitutions (can be overridden by extraTokens)
   const defaultTokens = {
     '{quarter}': drawDeclared(HISTORY_QUARTER_WORDS, { draw: (p) => pick(p), facts: hookFacts, poolId: 'historyData:HISTORY_QUARTER_WORDS', surface: 'history', drawKind: 'R', key: `${getActiveRng()?.seed ?? ''}::historyData:HISTORY_QUARTER_WORDS` }).text, // W2-FIX-DATA-2 item 1: the one pick kept; a refused word resolves through the declared door
@@ -611,7 +611,7 @@ const buildHistoricalEvent = (
 // tyranny/wild_magic types deepen the pools so city/metropolis can reach 12/20.
 // Stress → tension-template mapping (hoisted from buildHistoricalEvent so the
 // registration walker can verify every target is a real HISTORICAL_EVENTS_DATA type).
-const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFacts = null) => {
+const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFacts = null, pastFacts = hookFacts) => { // TWO 4: `pastFacts`, the facts that ADMIT an event (the houses the past was read on); `hookFacts` choose its words
   // Number of history events (scaled by age)
   const _ageFraction = age / 100;
   // Scale event count by age — each tier gets appropriate depth
@@ -631,7 +631,7 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
               : Math.max(3, Math.min(rawEventCount, 20)); // metropolis
 
   // Get the category weight map for this settlement
-  const categoryWeights = generateSafetyNarrative2(config, context?._institutions || []);
+  const categoryWeights = generateSafetyNarrative2(config, context?._pastHouses || context?._institutions || []);
   if (!worldLaw.magicFunctions()) {
     delete categoryWeights['magical'];
   }
@@ -678,7 +678,7 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
     // W2-FIX-DATA-2 item 3: the roll is unchanged; the drawn template, where the record makes it false (a guild war
     // with no guild), gives way DRAW-FREE to the next admitted template of this same pool. None → the slot is skipped,
     // as an exhausted category is.
-    const tmpl = admittedTimelineTemplate(pool, Math.floor(_rng() * pool.length), hookFacts);
+    const tmpl = admittedTimelineTemplate(pool, Math.floor(_rng() * pool.length), pastFacts);
     if (!tmpl) continue;
     // Track the exact template so it is not emitted twice this timeline.
     const tmplName = tmpl.name || tmpl.type || '';
@@ -744,7 +744,7 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
         ? HISTORICAL_EVENTS_DATA.find(event => (
             event.type === anchorType
             && worldLaw.allowsHistoryEvent(event)
-            && trueToRecordAt(event, hookFacts, false) // W2-FIX-DATA-2 item 3: an anchor the record makes false is no anchor (the event keeps its own words)
+            && trueToRecordAt(event, pastFacts, false) // W2-FIX-DATA-2 item 3: an anchor the record makes false is no anchor (the event keeps its own words)
           ))
         : null;
       if (!tmpl) return; // no settlement-appropriate anchor — keep the original event
@@ -858,14 +858,14 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
   }
 
   if (resourceEvents.length > 0 && events.length < 7) {
-    const chosen = admittedResourceEvent(resourceEvents, Math.floor(_rng() * resourceEvents.length), hookFacts); // W2-FIX-DATA-5 (ww-25): a refused pick resolves draw-free to the next admitted event
+    const chosen = admittedResourceEvent(resourceEvents, Math.floor(_rng() * resourceEvents.length), pastFacts); // W2-FIX-DATA-5 (ww-25): a refused pick resolves draw-free to the next admitted event
     // Resource events are authored with an array severity (like a template); collapse
     // it to a single rendered string so downstream consumers (e.g. historyBeats
     // severityScore) see the same shape as generateEventNarrative output.
     if (Array.isArray(chosen.severity)) chosen.severity = pick(chosen.severity);
     // Strip plot hooks from ancient resource events (same ≤80y rule)
     if ((chosen.yearsAgo || 0) > 80) chosen.plotHooks = [];
-    if (resourceEventAdmitted(chosen, hookFacts)) events.push(sizedResourceEvent(chosen, hookFacts)); // W2-FIX-DATA-5 (ww-25): none admitted, none written (the draws above are kept); W2-FIX-DATA-HISTORY item E: its texts resolved
+    if (resourceEventAdmitted(chosen, pastFacts)) events.push(sizedResourceEvent(chosen, hookFacts)); // W2-FIX-DATA-5 (ww-25): none admitted, none written (the draws above are kept); W2-FIX-DATA-HISTORY item E: its texts resolved
     events.sort((a, b) => (b.yearsAgo || 0) - (a.yearsAgo || 0));
   }
 
@@ -903,26 +903,14 @@ const ANCIENT_RUIN_PREFIXES = ['Vael', 'Korrath', 'Ymber', 'Sarn', 'Thal', 'Ondr
 const ANCIENT_RUIN_SUFFIXES = ['akar', 'unde', 'eth', 'ovar', 'ys', 'antle', 'orim', 'ath'];
 
 /**
- * Main export. Assembles the complete history object for a settlement.
- *
- * @param {string} tier            - Settlement tier
- * @param {Object} config          - Settlement config
- * @param {Array}  institutions    - Institution objects
- * @param {Object} economicViability - Result of generateEconomicViability
- * @param {Object} economicState   - Result of generateEconomicState
- * @param {Object} powerStructure  - Result of generatePowerStructure
- * @param {unknown} generationContext - Run-scoped generation law/context
- * @returns {Object} History object with age, founding, events, tensions, character
+ * THE OPENING OF A HISTORY: its age, its founding and its great events, everything that is drawn before the current
+ * tensions. ONE function with two callers (the governments, TWO 4): `generateHistory` below, and
+ * `history/pastBeforeTheGovernment.js`, which asks for the same events on the same stream before the government is
+ * decided.
+ * @param {any} past null, or `houses` (the houses the past was read on: they weigh and admit the events, never word
+ *   them) and `kept` (events of the history being rerolled that must stand)
  */
-export const generateHistory = (
-  tier,
-  config,
-  institutions,
-  economicViability = null,
-  economicState = null,
-  powerStructure = null,
-  generationContext = null,
-) => {
+export const openingOfHistory = (tier, config, institutions, economicState, powerStructure, generationContext, past) => {
   const worldLaw = resolveGenerationWorldLaw(generationContext, config);
   // ⛔⛔ THE SETTLEMENT'S AGE IS DRAWN ONCE, HERE, AND NEVER AGAIN. It is a
   // GENERATION-TIME CONSTANT, not a clock: `founding.age = age` below is the ONLY
@@ -941,7 +929,7 @@ export const generateHistory = (
   // tests/domain/worldPulseTickClock.test.js, "the second clock". The disposition and
   // the price of both cures are docs/ENGINE_DEFECT_DISPOSITIONS.md §5; curing it is
   // owner-gated under §764.3.
-  const age = resolveSettlementAge(tier, config);
+  const age = Math.max(resolveSettlementAge(tier, config), ...(past?.kept || []).map((/** @type {any} */ e) => e.yearsAgo));
   const context = buildHistoryContext(
     config,
     institutions,
@@ -949,7 +937,7 @@ export const generateHistory = (
     powerStructure,
     worldLaw,
   );
-  if (context) context._institutions = institutions;
+  if (context) Object.assign(context, { _institutions: institutions, _pastHouses: past?.houses ?? null });
 
   // Founding narrative. The per-settlement seed for draw-free prose-variant selection
   // rides on config._seed (stamped by the caller) — read at the generateEventNarrative
@@ -961,15 +949,47 @@ export const generateHistory = (
   // (roster, config, tier, the power structure), read lazily and once. The birth self-check
   // (`cert:false-presumption`) re-asserts every declared hook against the FINAL record.
   let heldHookFacts = null;
-  const hookFacts = () => (heldHookFacts ??= factsOf(
-    { institutions, config, tier, powerStructure, stress: Array.isArray(config?.stressTypes) ? config.stressTypes.map((type) => ({ type })) : [] },
+  const factsWith = (houses) => factsOf(
+    { institutions: houses, config, tier, powerStructure, stress: Array.isArray(config?.stressTypes) ? config.stressTypes.map((type) => ({ type })) : [] },
     worldLaw?.portKind ? { waterKind: worldLaw.portKind } : {},
-  ));
+  );
+  const hookFacts = () => (heldHookFacts ??= factsWith(institutions));
+  let heldPastFacts = null;
+  const pastFacts = past?.houses ? () => (heldPastFacts ??= factsWith(past.houses)) : hookFacts;
   if (context) Object.assign(context, smallPlaceWordsOf(context, hookFacts)); // W2-FIX-DATA-2 item 1: a place of village size or smaller takes its small-place word (draw-free)
   // Historical timeline
-  const timeline = age > 0
-    ? generateRelationshipEvent(age, tier, config, context, worldLaw, hookFacts) // CENSUS-1f: the timeline hooks resolve against the birth so far
+  const drawn = age > 0
+    ? generateRelationshipEvent(age, tier, config, context, worldLaw, hookFacts, pastFacts) // CENSUS-1f: the timeline hooks resolve against the birth so far
     : [];
+  return { worldLaw, age, context, founding, hookFacts, timeline: withKeptEvents(drawn, past?.kept) };
+};
+
+
+/**
+ * Main export. Assembles the complete history object for a settlement.
+ *
+ * @param {string} tier            - Settlement tier
+ * @param {Object} config          - Settlement config
+ * @param {Array}  institutions    - Institution objects
+ * @param {Object} economicViability - Result of generateEconomicViability
+ * @param {Object} economicState   - Result of generateEconomicState
+ * @param {Object} powerStructure  - Result of generatePowerStructure
+ * @param {unknown} generationContext - Run-scoped generation law/context
+ * @param {any} [past] - What was read before the government (`openingOfHistory`); absent: today's history, draw for draw
+ * @returns {Object} History object with age, founding, events, tensions, character
+ */
+export const generateHistory = (
+  tier,
+  config,
+  institutions,
+  economicViability = null,
+  economicState = null,
+  powerStructure = null,
+  generationContext = null, past = null,
+) => {
+  const { worldLaw, age, context, founding, hookFacts, timeline } = openingOfHistory(
+    tier, config, institutions, economicState, powerStructure, generationContext, past,
+  );
 
   // Current tensions
   const tensions = buildHistoricalEvent(
@@ -1020,7 +1040,7 @@ export const generateHistory = (
     });
   }
 
-  const noun = tierNounFor(tier), spokenTimeline = timeline.map((e) => /** @type {any} */ (speakRecord(e, noun)));
+  const noun = tierNounFor(tier), spokenTimeline = withSiegeEndings(timeline, config, institutions).map((e) => /** @type {any} */ (speakRecord(e, noun)));
   return {
     age,
     founding: speakFounding(founding, noun),
@@ -1224,7 +1244,7 @@ function admittedTimelineTemplate(pool, i, facts) {
  * @param {object | (() => object) | null} facts the history's facts (`hookFacts`)
  * @returns {string}
  */
-function sizedHistoryText(text, facts) {
+export function sizedHistoryText(text, facts) {
   return resolveSibling(text, HISTORY_DESC_SIBLINGS, { facts, poolId: 'historyData:HISTORY_DESC_SIBLINGS', surface: 'history', drawKind: 'T' });
 }
 
@@ -1244,7 +1264,18 @@ import { crimeWaveBar, guildSwapBar, isWeightedTrouble, smallPlaceCrimeChance } 
 // trade "the settlement was built upon": it takes the founding twin, draw-free (event, year and every draw unmoved).
 export const TRADE_COLLAPSE_AT_FOUNDING = 'The trade the settlement was founded to serve failed within its first few years, and the wealth it was meant to carry never came';
 /** @param {any} event @param {unknown} templateType @param {number} age */
-const collapseAtFounding = (event, templateType, age) => { if (event && templateType === 'trade_collapse' && typeof event.yearsAgo === 'number' && event.yearsAgo >= age - 5) event.description = TRADE_COLLAPSE_AT_FOUNDING; return event; };
+export const collapseAtFounding = (event, templateType, age) => { if (event && templateType === 'trade_collapse' && typeof event.yearsAgo === 'number' && event.yearsAgo >= age - 5) event.description = TRADE_COLLAPSE_AT_FOUNDING; return event; };
 import { powersStrongestFirst } from '../domain/display/powersStrongestFirst.js'; // D4 (RULING G4): at the file's end, so no cited line moves
 
 import { governmentMatchName } from '../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b, 127-11 (4)): a renamed government matches as its old name
+import { withSiegeEndings } from './history/siegeEnding.js'; // R-11: a siege says whether it held, for a place born under the law of the governments
+
+/**
+ * The drawn timeline with the kept events in it: one event a template, the kept one before the drawn one.
+ * @param {any[]} drawn @param {any[]|null|undefined} kept @returns {any[]}
+ */
+function withKeptEvents(drawn, kept) {
+  if (!kept?.length) return drawn;
+  const held = (/** @type {any} */ e) => kept.some((k) => k.templateType === e.templateType || k.name === e.name);
+  return [...drawn.filter((e) => !held(e)), ...structuredClone(kept)].sort((a, b) => b.yearsAgo - a.yearsAgo);
+}

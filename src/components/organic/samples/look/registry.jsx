@@ -278,7 +278,7 @@ import { displayLabel } from '../../../../domain/display/humanizeEngineTokens.js
 import { threatDisplay, isCalmThreat } from '../../../map/settlementThreat.js';
 // LOOK FRAME 7, unit M3: the rail pages mount the live part (the frame's own helper, imported here alone).
 import { mountRail, HERO_HANDLERS } from './LookRailMount.jsx';
-import { ROTATING_AI_PROGRESS } from '../../../../store/aiRequestLifecycle.js';
+import { FIRST_AI_PROGRESS } from '../../../../store/aiRequestLifecycle.js';
 import { getAiCost } from '../../../../config/pricing.js';
 
 /** M3 · the part's props and the store's state for an owner's rail page, as the hero would hand them on the owner's saved dossier. */
@@ -289,7 +289,7 @@ function ownerRail(townId, face, shut, column) {
   return mountRail({
     props: { name: TOWNS[townId].frame.labels.institutions, names: null, settlement: record, save: { id: 'look-sample', aiData: {} },
       handlers: HERO_HANDLERS, simulated: false, canEdit: true, galleryPublished: false, editMode: edit, aiLoading: running,
-      aiRegenerating: false, displayProgress: running ? ROTATING_AI_PROGRESS[0] : null, narrativeEnabled: edit, isConfigured: edit,
+      aiRegenerating: false, displayProgress: running ? FIRST_AI_PROGRESS : null, narrativeEnabled: edit, isConfigured: edit,
       getCost: edit ? (kind) => getAiCost(kind) : null },
     columnHtml: column,
     // a Cartographer owner's saved draft, never narrated but on the narrated page, before launch (the samples' page state)

@@ -32,13 +32,11 @@ import UnlistedShareBar from './gallery/UnlistedShareBar.jsx';
 import usePartyLiveSwitch from '../hooks/usePartyLiveSwitch.js';
 import { t } from '../copy/index.js';
 import { SHARE_SETTINGS as W, SUMMARY_LIMIT, shareErrorWords } from '../copy/shareSettings.js';
-import { CULTURE_LABELS } from './gallery/galleryUtils.js';
-import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
 import { validateDossier } from '../domain/validation/consistency.js';
-import { resolveTerrain } from '../domain/resolveTerrain.js';
 import { buildRealmArcSummary } from '../domain/display/realmArcSummary.js';
 import { settlementWarStatus } from '../domain/display/warStatus.js';
 import { computeAliveness } from '../lib/galleryAliveness.js';
+import { suggestedTagsFor } from '../lib/galleryListingFacts.js';
 import GalleryDescriptionEditor from './GalleryDescriptionEditor.jsx';
 import CoverImageField from './gallery/CoverImageField.jsx';
 import GalleryMemberVisibility from './GalleryMemberVisibility.jsx';
@@ -48,6 +46,7 @@ import { readShareVeil, writeShareVeil, clampHeldSnapshot } from '../domain/disp
 import { keepRowHides } from '../domain/display/rumorLift.js';
 import { readRowOverrides } from '../lib/saves.js';
 import useGalleryShareControls from '../hooks/useGalleryShareControls.js';
+import { shareAddressesOf } from '../domain/display/shareTrueAddresses.js';
 import { BORDER, CARD, sans, SP, FS, GREEN, RED, INK, swatch } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 // THE NEW LOOK (LOOK PANELS 7, unit (c)): the panel stands on the paper. Its notes, its details body, its three options and
@@ -72,21 +71,7 @@ function isCampaignCanonized(campaignState) {
   );
 }
 
-export function suggestedTagsFor(settlement = {}) {
-  // Read the attributes the engine actually persists (config.terrainType via
-  // resolveTerrain, the governing faction name, config.culture) — the old paths
-  // (config.terrain, powerStructure.governmentType, viability.stability) were
-  // never written, so every suggested-tag list silently dropped them.
-  return [
-    settlement.tier,
-    resolveTerrain(settlement.config),
-    settlement.config?.magicLevel ? `${settlement.config.magicLevel} magic` : null,
-    // The words the dossier prints, never the code names (the word table's row 32).
-    settlement.config?.culture ? (CULTURE_LABELS[settlement.config.culture] || settlement.config.culture) : null,
-    settlement.powerStructure?.government || settlement.powerStructure?.governingName,
-    settlement.config?.nearbyResources?.[0] ? resourceDisplayName(settlement.config.nearbyResources[0]) : null,
-  ].filter(Boolean).slice(0, 6);
-}
+export { suggestedTagsFor }; // the one list of a listing's suggested tags (lib/galleryListingFacts.js)
 
 function Field({ label, hint = null, htmlFor, children }) {
   const mobile = useIsMobile();
@@ -182,9 +167,10 @@ export default function ShareToGallery({
   // inherits the settlement shareDm flag unless explicitly overridden here; we
   // store ONLY the deltas so the column stays minimal and un-overridden members
   // keep following the settlement flag as it changes.
+  // TRUE ADDRESSES (ONE 4): each entry and each hide at the address of the record's own card.
   const [memberOverrides, setMemberOverrides] = useState(() => (
     galleryMemberOverrides && typeof galleryMemberOverrides === 'object' && !Array.isArray(galleryMemberOverrides)
-      ? galleryMemberOverrides
+      ? shareAddressesOf(settlement).overrides(galleryMemberOverrides)
       : {}
   ));
   // SHARE MODEL: the way it is shared now, read from the saved state.
@@ -193,7 +179,7 @@ export default function ShareToGallery({
   // way it is shared, once shared.
   const watching = way !== 'none' && choice === way;
   const {
-    mode, curating, setCurating, veil, share, visitorCopy, veilModel, rumorRows,
+    mode, curating, setCurating, at, veil, share, visitorCopy, veilModel, rumorRows,
     modeRecord, handleMode, handleRefreshSnapshot, handleCurateDone,
   } = useGalleryShareControls({
     saveId, settlement, shareDm, savedShareDm: Boolean(galleryShareDm), memberOverrides, setMemberOverrides, importable, setImportable,
@@ -320,7 +306,7 @@ export default function ShareToGallery({
       const pageOverrides = writeShareVeil(memberOverrides, readShareVeil(memberOverrides).deltas, modeRecord(mode, shareDm));
       // L1f (READER 3): the row read as it stands; the hides it holds that this export did not open are kept; refused, nothing
       const rowNow = await readRowOverrides(saveId);
-      const exportOverrides = rowNow === undefined ? pageOverrides : keepRowHides(rowNow, memberOverrides, pageOverrides);
+      const exportOverrides = rowNow === undefined ? pageOverrides : keepRowHides(at.overrides(rowNow), memberOverrides, pageOverrides);
       const exportImportable = mode === 'live' ? false : importable;
       const newSlug = await publishSettlement(saveId, { ...metadata, memberOverrides: exportOverrides, importable: exportImportable });
       setMemberOverrides(exportOverrides);
@@ -698,7 +684,7 @@ export default function ShareToGallery({
       {aiOverlayNote}
       {watching && (
         <HiddenFromReaders veil={veil} veilModel={veilModel} visitorCopy={visitorCopy}
-          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} rumors={rumorRows} />
+          curating={curating} setCurating={setCurating} onCurateDone={handleCurateDone} rumors={rumorRows} at={at} />
       )}
     </div>
   );

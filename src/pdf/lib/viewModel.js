@@ -42,6 +42,11 @@ import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { relationshipEngagementCards } from '../../domain/display/stateProse/relationshipsDeskRead.js';
 import { buildDossierEntityIndex, entityIdFor, slugifyEntity } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
+import { printedGovernmentName } from '../../data/governmentGrid.js';
+import { governmentHeadOf } from '../../domain/display/governmentHead.js';
+import { blocLeansOn, blocsUnderTheirPowers } from '../../domain/seat/blocRows.js';
+import { powerNameListed } from '../../domain/display/powerOwnName.js';
+import { rulerNameShown } from '../../domain/seat/rulerTitleShown.js';
 import { cardHouseOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js';
 import { seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { cardStandingLine, cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
@@ -248,6 +253,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
       power: {
         governanceType: s?.powerStructure?.governmentType || s?.governmentType || null,
         governingName: governing?.faction || governing?.name || null,
+        head: governmentHeadOf(s, { audience: 'owner' }), // the governments, ONE 9: null where the record holds no seat
       },
       economy: {
         complexity: complexityLabelShown(ec) || null,
@@ -265,7 +271,7 @@ function summarySlice(active, ai, useAi, aiDailyLife) {
     })),
     tensionsCount: (s?.history?.currentTensions || []).length,
     keyFigures: top4.map(npc => ({
-      name: npc.name,
+      name: rulerNameShown(s, npc),
       title: npc.title,
       race: npc.race,
       faction: labelOfFactionRef(firstPowerOf(npc, powerOrderOf(s))),
@@ -297,6 +303,7 @@ function identitySlice(s, canonical = s) {
     age:            s?.history?.age || null,
     tradeAccess:    s?.config?.tradeRouteAccess || null,
     governmentType: s?.powerStructure?.governmentType || s?.governmentType || null,
+    government: governmentHeadOf(s, { audience: 'owner' })?.government || null,
     founding:       s?.history?.founding || null,
     ...ownerGenerationContracts(canonical, s),
     quarters:       (s?.spatialLayout?.quarters || []).map(q => ({
@@ -476,12 +483,16 @@ function dailySlice(active, aiDailyLife) {
 function powerSlice(active) {
   const s = active || {};
   const factionList = s?.powerStructure?.factions || [];
-  const factions = factionList.map(f => ({
+  const head = governmentHeadOf(s, { audience: 'owner' }); // the governments, ONE 9: Government, The seat, Ruler, and the line why
+  const strongest = factionList.slice().sort((a, b) => (b?.power || 0) - (a?.power || 0));
+  const factions = (head ? blocsUnderTheirPowers(strongest, s?.powerStructure?.seat?.kind) : strongest).map(f => ({
+    of:          blocLeansOn(f), // ONE 13: a bloc stands under the power it leans on
     // Phase-D anchor identity — the canonical faction id (snake) the index keys
     // factions by and an NPC's `factionLink` resolves to. The faction card uses
     // it to set its own anchor target; mentions elsewhere link to it.
     id:          factionIdFromName(f?.faction || f?.name || f?.label) || null,
     name:        f?.faction || f?.name || '',
+    listed:      powerNameListed(s, f?.faction || f?.name || ''), // a renamed power, its own name behind it
     power:       f?.power || 0,
     rawPower:    f?.rawPower ?? null,
     powerLabel:  f?.powerLabel || null,
@@ -497,12 +508,12 @@ function powerSlice(active) {
       delta: typeof m === 'object' ? (m?.delta ?? m?.value ?? null) : null,
     })),
     subFactions: f?.subFactions || f?.matchedGroups || [],
-  })).sort((a, b) => (b.power || 0) - (a.power || 0));
+  }));
 
   // Stacked bar segments — total for normalisation
   const totalPower = factions.reduce((a, f) => a + (f.power || 0), 0);
   const distribution = factions.map(f => ({
-    name: f.name,
+    name: f.listed,
     power: f.power,
     pct: totalPower ? (f.power / totalPower) * 100 : 0,
     isGoverning: f.isGoverning,
@@ -547,6 +558,7 @@ function powerSlice(active) {
     governanceFractured: !!s?.powerStructure?.publicLegitimacy?.governanceFractured,
     criminalCapture: s?.powerStructure?.criminalCaptureState || null,
     governmentType:  s?.powerStructure?.governmentType || s?.governmentType || null,
+    head,
     // Rule & Succession lineage — the conquest/coup provenance the engine records
     // on `previousGovernments` (warDeployment mints a `conquest`-cause transfer
     // when a siege falls). Self-gating: an empty array renders nothing, so a
@@ -554,7 +566,7 @@ function powerSlice(active) {
     lineage: (Array.isArray(s?.powerStructure?.previousGovernments)
       ? s.powerStructure.previousGovernments
       : []).map(g => ({
-        government: g?.government || g?.governingName || g?.name || null,
+        government: printedGovernmentName(g?.government || g?.governingName || g?.name || null),
         cause: g?.cause || null,
         tick: Number.isFinite(g?.tick) ? g.tick : null,
         by: g?.by || g?.successor || null,
@@ -774,8 +786,8 @@ function npcsSlice(active) {
     return {
       id: n?.id || entityIdFor('npc', n),
       factionLink: factionRefName ? factionIdFromName(factionRefName) : null,
-      name: n?.name || 'Unnamed',
-      title: n?.title || n?.role || n?.presentation || null,
+      name: rulerNameShown(s, n) || 'Unnamed',
+      title: personShownOf(s, n)?.title || n?.role || n?.presentation || null,
       race: npcRace,
       gender: n?.gender || null,
       age: n?.age || (n?.physical?.age) || null,
@@ -786,7 +798,8 @@ function npcsSlice(active) {
       // view row so the dossier's NPC section can print "first of X · second of Y" and the house
       // (PEOPLE-5A wires the print: `house` is the house's name, `powerLine` the ranked line).
       // A pre-car record carries neither.
-      house: cardHouseOf(n),
+      house: bornToTheTitle(s, n) ? null : cardHouseOf(n),
+      born: bornToTheTitle(s, n) ? BORN_TO_IT : null, // R90: in the place of the house they come from
       // BAR7-CARDS item 2 (the chair's ruling CM1, 2026-11-17; vetoable by the owner): THE HOUSE'S MARK, ONE LINE OF ITS
       // OWN under the card's house line, as the NPC tab's card prints it: the house's `rowMarkText`
       // (`crisisStoppedRow.js`, the leaf the Institutions and Services tabs read), said once; null for a house it marks
@@ -795,7 +808,7 @@ function npcsSlice(active) {
       powers: Array.isArray(n?.memberships)
         ? n.memberships.map((m) => ({ power: m?.power || null, rank: m?.rank ?? null }))
         : [],
-      powerLine: cardPowerLine(n, powerOrder, governingName, !!keeper && keeper.id === n.id) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
+      powerLine: cardPowerLine(personShownOf(s, n), powerOrder, governingName, personShownOf(s, n) === n && !!keeper && keeper.id === n.id) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
       power: n?.power || 0,
       standingLine,
       firstOfLine,
@@ -1023,3 +1036,4 @@ import { scoresAsShown } from '../../domain/facts/beastsReadiness.js'; // P9 (RU
 import { tensionDescriptionShown } from '../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { exportsAsPrinted } from '../../domain/display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../../domain/display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { bornToTheTitle, BORN_TO_IT, personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

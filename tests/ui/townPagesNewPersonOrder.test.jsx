@@ -31,6 +31,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import TownAddingPage from '../../src/components/townPages/TownAddingPage.jsx';
 import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { faceOfInstitution } from '../../src/data/institutionalCatalog.js';
 import { addDrawnPerson } from '../../src/domain/townEdit/addPerson.js';
 
@@ -95,17 +96,33 @@ describe('a new person in the owner\'s order', () => {
     const { container } = draw(s);
     await ready(container);
     const part = container.querySelector('#tp-person-affiliation');
-    expect(part.querySelector('textarea, input'), 'never typed').toBeNull();
-    const select = part.querySelector('select');
-    expect(select.options[0].value).toBe('');
-    expect(select.options[0].textContent).toBe('Unaffiliated');
-    const groups = [...select.querySelectorAll('optgroup')];
+    // RE-AIMED (REMOVING 1, (v); the owner's words of 2026-12-22, "I prefer not dropdowns but selections"): was a drop-down list; now names to
+    // press under their groups' words, "Unaffiliated" chosen, and the search field of the Change pages over them, which types no house
+    expect(part.querySelector('textarea, select'), 'never typed, no drop-down list').toBeNull();
+    const names = () => [...part.querySelectorAll('[data-town-choice]')];
+    expect([names()[0].textContent, names()[0].getAttribute('aria-pressed'), names().filter((b) => b.getAttribute('aria-pressed') === 'true').length]).toEqual(['Unaffiliated', 'true', 1]);
+    const groups = [...part.querySelectorAll('.tp-choice__group')];
     expect(groups.length).toBeGreaterThan(1);
-    for (const g of groups) expect(g.getAttribute('label')).toMatch(/^[A-Z]/);
-    const offered = [...select.querySelectorAll('optgroup option')].map((o) => o.value);
+    const headOf = (g) => g.querySelector('h4').textContent;
+    for (const g of groups) expect(headOf(g)).toMatch(/^[A-Z]/);
+    // each group once, though the fabric of the place holds it too; the groups and the houses A to Z as printed (LISTS 1, row 14)
+    const heads = groups.map(headOf);
+    expect(heads).toEqual([...new Set(heads)].sort(compareNames));
+    expect(heads).not.toContain('Defense'); // anchored: the heads are read whole just above
+    for (const g of groups) { const words = [...g.querySelectorAll('[data-town-choice]')].map((o) => o.textContent); expect(words).toEqual([...words].sort(compareNames)); }
+    const offered = groups.flatMap((g) => [...g.querySelectorAll('[data-town-choice]')]).map((o) => o.getAttribute('data-town-choice'));
     expect(offered).not.toContain(ruined.name);
     const standing = s.institutions.filter((i) => i && i.name && i !== ruined && !['ruined', 'removed', 'destroyed', 'remnant'].includes(String(i.status || '').toLowerCase()));
     expect(new Set(offered)).toEqual(new Set(standing.map((i) => i.name)));
+    // the search narrows the names to one run and chooses nothing; a press chooses one and lets the other go
+    const field = part.querySelector('input[role="searchbox"]');
+    const wanted = groups[1].querySelector('[data-town-choice]');
+    const [key, words] = [wanted.getAttribute('data-town-choice'), wanted.textContent];
+    fireEvent.change(field, { target: { value: words } });
+    expect([names()[0].getAttribute('data-town-choice'), part.querySelectorAll('h4').length]).toEqual([key, 0]);
+    fireEvent.click(names()[0]);
+    fireEvent.change(field, { target: { value: '' } });
+    expect(names().filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-town-choice'))).toEqual([key]);
   }, 120_000);
 
   test('the role is filtered to the house picked; a change of house clears it; no line explains it; a held role is offered as any other', async () => {
@@ -114,17 +131,20 @@ describe('a new person in the owner\'s order', () => {
     await ready(container);
     const all = roleChoices(container);
     expect(all.length).toBeGreaterThan(5);
+    const said = [...container.querySelectorAll('[data-town-part="role"] [data-town-choice]')].map((li) => li.textContent);
+    expect(said, 'the roles A to Z as printed (row 15)').toEqual([...said].sort(compareNames));
     const house = s.institutions.find((i) => i && i !== ruined && faceOfInstitution(i));
-    const select = container.querySelector('#tp-person-affiliation select');
+    const choose = (name) => fireEvent.click([...container.querySelectorAll('#tp-person-affiliation [data-town-choice]')].find((b) => b.getAttribute('data-town-choice') === name));
     const role = container.querySelector('[data-town-part="role"] textarea');
     fireEvent.change(role, { target: { value: 'Mill' } });
-    fireEvent.change(select, { target: { value: house.name } });
+    expect(roleChoices(container), 'the maker\'s own words hide none of the roles').toEqual(all);
+    choose(house.name);
     expect(role.value, 'a change of house clears the role').toBe('');
     expect(roleChoices(container)).toEqual([faceOfInstitution(house)]);
     expect(container.textContent).not.toMatch(/takes its rank/);
-    for (const b of container.querySelectorAll('[data-town-part="role"] [data-town-choice] button')) expect(b.disabled).toBe(false);
+    for (const b of container.querySelectorAll('[data-town-part="role"] [data-town-choice]')) expect(b.disabled).toBe(false);
     expect(container.textContent).not.toMatch(/Held by/);
-    fireEvent.change(select, { target: { value: '' } });
+    choose('');
     expect(roleChoices(container)).toEqual(all);
   }, 120_000);
 
@@ -133,7 +153,7 @@ describe('a new person in the owner\'s order', () => {
     const { container } = draw(s);
     await ready(container);
     fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
-    fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"] button'));
+    fireEvent.click(container.querySelector('[data-town-choice="the innkeeper"]'));
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
     await waitFor(() => expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'Presentation', 'Hook', 'Tie', 'Standing', 'Title']), { timeout: 60_000 });
     expect(container.querySelector('#tp-person-affiliation').textContent).toContain('Unaffiliated');

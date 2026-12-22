@@ -227,6 +227,17 @@ export function normalizeModelPreference(value) {
   return AI_MODEL_OPTIONS.some(option => option.key === key) ? key : DEFAULT_MODEL_PREFERENCE;
 }
 
+/**
+ * A model by the name a reader knows it by, from the code a provider's call carries (a code may end in its date). A model that is
+ * not in the list is named by its code.
+ * @param {string|null|undefined} code
+ * @returns {string}
+ */
+export function modelNameOf(code) {
+  const undated = (value) => String(value || '').replace(/-\d{8}$/, '');
+  return AI_MODEL_OPTIONS.find((option) => undated(option.model) === undated(code))?.label || String(code || '');
+}
+
 export function isFastModelPreference(value) {
   const key = normalizeModelPreference(value);
   const option = AI_MODEL_OPTIONS.find(item => item.key === key);
@@ -413,7 +424,7 @@ const TIER_LABELS_REDESIGN = Object.freeze({
   wanderer:     'Wanderer',
   premium:      'Cartographer',
   cartographer: 'Cartographer',
-  founder:      'Founder Lifetime',
+  founder:      'Founder',
 });
 
 /**

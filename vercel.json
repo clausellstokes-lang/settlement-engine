@@ -5,6 +5,20 @@
   "git": { "deploymentEnabled": { "lane/*": false, "lane/**": false } },
   "redirects": [
     {
+      "source": "/map",
+      "has": [{ "type": "host", "value": "map.settlementforge.com" }],
+      "destination": "https://settlementforge.com/realm",
+      "permanent": false
+    },
+    { "source": "/map", "destination": "/realm", "permanent": false },
+    {
+      "source": "/map/",
+      "has": [{ "type": "host", "value": "map.settlementforge.com" }],
+      "destination": "https://settlementforge.com/realm",
+      "permanent": false
+    },
+    { "source": "/map/", "destination": "/realm", "permanent": false },
+    {
       "source": "/map/:path*",
       "has": [{ "type": "host", "value": "settlementforge.com" }],
       "destination": "https://map.settlementforge.com/map/:path*",

@@ -78,11 +78,19 @@ const STRAIN_DEFS = Object.freeze({
 
 /** corruption CAPTURE_LADDER — how far a criminal interest has taken a seat. */
 const CAPTURE_DEFS = Object.freeze({
-  none:        'No criminal capture. The seat answers to its lawful holder.',
-  adversarial: 'A criminal interest is pushing at the seat, and the seat is pushing back.',
-  equilibrium: 'The lawful holder and the criminal interest have reached an uneasy standoff.',
-  corrupted:   'The criminal interest now bends the seat to its ends more often than not.',
-  capture:     'The seat is captured. The criminal interest owns its decisions outright.',
+  none: 'Nobody who rules works for the criminals.',
+  adversarial: 'The criminals work against the rulers, and the rulers are ahead.',
+  equilibrium: 'The rulers let most of the crime go, and one of the lesser among them may serve the criminals.',
+  corrupted: 'The head of those who rule, or the two next in rank, work for the criminals, or the rulers are criminals themselves.',
+  capture: 'The head of those who rule and the second in rank work for the criminals, who give the orders.',
+});
+/** The five standings' names, as a settlement's Power page says them. */
+const CAPTURE_TERMS = Object.freeze({
+  none: 'Not in criminal hands',
+  adversarial: 'Fighting the criminals',
+  equilibrium: 'Living with the criminals',
+  corrupted: 'Partly in criminal hands',
+  capture: 'Run by the criminals',
 });
 
 /** affordanceManifest STRESSOR_SEVERITY_VALUES — the severity dial. */
@@ -209,7 +217,7 @@ export function buildGlossaryEntries() {
   for (const rung of CAPTURE_LADDER) {
     out.push({
       id: `capture-${slug(rung)}`,
-      term: titleize(rung),
+      term: /** @type {Record<string, string>} */ (CAPTURE_TERMS)[rung],
       category: 'capture-rung',
       definition: /** @type {Record<string, string>} */ (CAPTURE_DEFS)[rung],
       ...LINK['capture-rung'],

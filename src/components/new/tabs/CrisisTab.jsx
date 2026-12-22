@@ -167,14 +167,14 @@ export function CrisisSection({ section, canAuthor = false, roster = [], settlem
         </p>
       ))}
 
-      <GroupLabel>{CRISIS_PAGE_COPY.levers}</GroupLabel>
+      {section.castHeld && <GroupLabel>{CRISIS_PAGE_COPY.levers}</GroupLabel>}
       {section.levers.map((l) => (
         <p key={l.institution} data-testid="crisis-lever" className="lk-entry__line">
           <EntityLink id={l.doorId} type="institution" fallback={l.institution} style={LOOK_LINK_STYLE} record={settlement} />
           {l.holderName && <><span className="lk-secondary"> · held by </span><EntityLink id={l.holderDoorId || ''} type="npc" fallback={l.holderName} style={LOOK_LINK_STYLE} /></>}
         </p>
       ))}
-      {section.levers.length === 0 && <p className="lk-entry__line lk-secondary">{CRISIS_PAGE_COPY.noLevers}</p>}
+      {section.castHeld && section.levers.length === 0 && <p className="lk-entry__line lk-secondary">{CRISIS_PAGE_COPY.noLevers}</p>}
 
       {section.seeFirst.length > 0 && <GroupLabel>{CRISIS_PAGE_COPY.seeFirst}</GroupLabel>}
       {section.seeFirst.map((f) => (

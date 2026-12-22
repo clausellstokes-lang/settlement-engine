@@ -4,9 +4,9 @@
  * One account section that lets a Surveyor member: pick a provider and paste their key
  * (prefix hint-warnings only); VERIFY it by a real test-call (never shown healthy until
  * a real ping succeeds); choose a model per task class from the key's own list-models ∩
- * the adapter set (each labelled with its §3e retention class); see a persistent
+ * the adapter set (each by the name a reader knows); see a persistent
  * key-health status with a last-verified stamp; set daily/weekly usage caps (tokens or
- * estimated-$), a warn threshold, and a PAUSE switch; and open a lazy usage dashboard.
+ * estimated-$) and a PAUSE switch; and open a lazy usage dashboard.
  *
  * The key plaintext exists in the browser only for the paste→save instant, travels to
  * the encrypted vault, and is never read back or logged. This whole tree rides the lazy
@@ -14,27 +14,41 @@
  */
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useAccountSurveyorGate } from './useAccountSurveyorGate.js';
-import { INK, BODY, MUTED, BORDER, GOLD, GREEN, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
+import { INK, BODY, MUTED, GOLD, RED, AMBER, CARD_ALT, SP, R, FS, sans, swatch } from '../theme.js';
+import { BLOT_CLEAR, GHOST_LINE, LINE_FIELD } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
 import {
   keyPrefixHint, getByokStatus, setByokKey, clearByokKey, verifyByokKey, probeByokKey,
   probeTierLabel, probeTierSentence, getSurveyorSettings, setSurveyorSettings,
 } from '../../lib/surveyorByok.js';
+import { accountDate } from '../../lib/accountDates.js';
+import { modelNameOf } from '../../config/pricing.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 
 const AiUsageDashboard = lazy(() => import('./AiUsageDashboard.jsx'));
 
 const PROVIDER = 'anthropic';
 const TASK_CLASSES = [
-  { id: 'analysis', label: 'Analyst answers' },
-  { id: 'brief', label: 'Briefs' },
+  { id: 'analysis', label: 'Ask the Surveyor' },
 ];
+
+// What each press says when it fails, whatever the program said (NEW WORDS 13, row 942): they all print at the head of the section,
+// far from the press, so each names what failed.
+const NOT_DONE = Object.freeze({
+  save: 'Your key was not saved. Try again.',
+  remove: 'Your key was not removed. Try again.',
+  verify: 'Your key was not verified. Try again.',
+  probe: 'The check did not run. Try again.',
+  caps: 'Your caps were not saved. Try again.',
+  model: 'Your model was not saved. Try again.',
+  pause: 'The Surveyor’s pause was not changed. Try again.',
+});
 
 /** Perceivable status chip for each health state. */
 function healthMeta(health) {
   switch (health) {
-    case 'healthy':       return { label: 'Healthy', color: GREEN, bg: 'transparent' };
-    case 'out_of_credit': return { label: 'Out of credit', color: AMBER, bg: 'transparent' };
+    case 'healthy':       return { label: 'Verified', color: BODY, bg: 'transparent' };
+    case 'out_of_credit': return { label: 'No balance left', color: AMBER, bg: 'transparent' };
     case 'invalid':       return { label: 'Invalid or expired', color: RED, bg: 'transparent' };
     case 'rate_limited':  return { label: 'Too many requests', color: AMBER, bg: 'transparent' };
     case 'down':          return { label: 'Provider unavailable', color: MUTED, bg: CARD_ALT };
@@ -42,12 +56,10 @@ function healthMeta(health) {
   }
 }
 
-const inputStyle = { padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS['14'], fontFamily: sans, color: INK, background: '#fff', width: '100%', boxSizing: 'border-box' };
+const inputStyle = { ...LINE_FIELD, width: '100%' };
 // THE FLOORS (FIXES 1, row i-6; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only.
 const labelStyle = (_mobile) => ({ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginBottom: 2 });
-// §69.4: the bare form reads the HOST locale, so the same key showed a different
-// date to a de-DE reader than to an en-US one. Explicit, per the Wave-4h pin.
-const fmtDate = (iso) => (iso ? new Date(iso).toLocaleString('en-US') : '–');
+const fmtDate = (iso) => accountDate(iso) || '–';
 
 export default function AccountAiKeysSection() {
   // Defense-in-depth: the BYOK surface is Surveyor-gated (owner ruling
@@ -64,14 +76,18 @@ export default function AccountAiKeysSection() {
   const [probe, setProbe] = useState(null);         // last probe result { ok, tier, message? }
   const [error, setError] = useState(null);
   const [showUsage, setShowUsage] = useState(false);
-  const [caps, setCaps] = useState({ daily_token_cap: '', weekly_token_cap: '', daily_usd_cap: '', weekly_usd_cap: '', warn_pct: '80' });
+  const [caps, setCaps] = useState({ daily_token_cap: '', weekly_token_cap: '', daily_usd_cap: '', weekly_usd_cap: '' });
+  const [capsSaved, setCapsSaved] = useState(false);
+  // THE KEY AND THE CAPS, READ OR NOT (NEW WORDS 13, row 943): a page that did not load them looked as if nothing had ever been
+  // set, and "Save caps" then wiped every limit. null = on their way: the presses wait.
+  const [read, setRead] = useState(/** @type {'read'|'failed'|null} */ (null));
 
   const refreshStatus = async () => {
-    const rows = await getByokStatus(PROVIDER).catch(() => []);
+    const rows = await getByokStatus(PROVIDER);
     setStatusRow(rows.find((r) => r.provider === PROVIDER) || null);
   };
   const loadSettings = async () => {
-    const s = await getSurveyorSettings().catch(() => null);
+    const s = await getSurveyorSettings();
     setSettings(s);
     if (s) {
       setCaps({
@@ -79,12 +95,23 @@ export default function AccountAiKeysSection() {
         weekly_token_cap: s.weekly_token_cap ?? '',
         daily_usd_cap: s.daily_usd_cap ?? '',
         weekly_usd_cap: s.weekly_usd_cap ?? '',
-        warn_pct: String(s.warn_pct ?? 80),
       });
     }
   };
 
-  useEffect(() => { (async () => { await refreshStatus(); await loadSettings(); })(); }, []);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        await Promise.all([refreshStatus(), loadSettings()]);
+        if (alive) setRead('read');
+      } catch (e) {
+        console.error('The provider key and the caps did not load:', e);
+        if (alive) setRead('failed');
+      }
+    })();
+    return () => { alive = false; };
+  }, []);
 
   // Surveyor-gate the whole surface (after the hooks, so hook order is stable).
   if (!surveyorEntitled) return null;
@@ -92,7 +119,6 @@ export default function AccountAiKeysSection() {
   const hint = keyPrefixHint(PROVIDER, keyInput);
   const health = verify?.health || statusRow?.health || 'unverified';
   const hm = healthMeta(health);
-  const hasKey = !!statusRow?.has_key || !!keyInput;
   const models = verify?.models || [];
   const modelPrefs = settings?.model_prefs || {};
   // The measured tier reads from the PERSISTED row, so it survives a reload; the live
@@ -102,28 +128,31 @@ export default function AccountAiKeysSection() {
     ? probeTierSentence(statusRow)
     : 'Verify this key first.';
   const probeMeta = statusRow?.probe_checked_at
-    ? `Last checked ${fmtDate(statusRow.probe_checked_at)}${statusRow.probe_model ? ` using ${statusRow.probe_model}` : ''}.`
+    ? `Last checked ${fmtDate(statusRow.probe_checked_at)}${statusRow.probe_model ? `, with ${modelNameOf(statusRow.probe_model)}` : ''}.`
     : null;
 
   const run = async (name, fn) => {
-    setBusy(name); setError(null);
+    setBusy(name); setError(null); setCapsSaved(false);
     try { await fn(); }
-    catch (e) { setError(e.message || 'That did not finish. Try again.'); }
+    catch (e) { console.error(`AI provider and keys, ${name}:`, e); setError(NOT_DONE[name]); }
     finally { setBusy(null); }
   };
+
+  // An act that was done stays done where only the reading after it fails.
+  const rereadStatus = () => refreshStatus().catch((e) => { console.error('The key\u2019s status did not load again:', e); });
 
   const handleSaveAndVerify = () => run('save', async () => {
     await setByokKey(PROVIDER, keyInput.trim());
     setKeyInput('');
     const res = await verifyByokKey(PROVIDER);
     setVerify(res);
-    await refreshStatus();
+    await rereadStatus();
   });
 
   const handleVerify = () => run('verify', async () => {
     const res = await verifyByokKey(PROVIDER);
     setVerify(res);
-    await refreshStatus();
+    await rereadStatus();
   });
 
   // THE COMPETENCY PROBE (docs/DESIGN_AI_CAPABILITY_LADDER.md): the step after verify.
@@ -133,14 +162,14 @@ export default function AccountAiKeysSection() {
   const handleProbe = () => run('probe', async () => {
     const res = await probeByokKey(PROVIDER);
     setProbe(res);
-    await refreshStatus();
+    await rereadStatus();
   });
 
   const handleRemove = () => run('remove', async () => {
     await clearByokKey(PROVIDER);
     setVerify(null);
     setProbe(null);
-    await refreshStatus();
+    await rereadStatus();
   });
 
   const handlePickModel = (task, modelId) => run('model', async () => {
@@ -155,10 +184,11 @@ export default function AccountAiKeysSection() {
       weekly_token_cap: num(caps.weekly_token_cap),
       daily_usd_cap: num(caps.daily_usd_cap),
       weekly_usd_cap: num(caps.weekly_usd_cap),
-      warn_pct: Math.min(100, Math.max(1, Number(caps.warn_pct) || 80)),
     });
     setSettings(next);
-    await loadSettings();
+    setCapsSaved(true);
+    // What was saved stands; a reading after it that fails is not a save that failed.
+    await loadSettings().catch((e) => { console.error('The caps did not load again:', e); });
   });
 
   const handleTogglePause = (paused) => run('pause', async () => {
@@ -178,34 +208,36 @@ export default function AccountAiKeysSection() {
       <div className="acct-section__body">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Add your own provider key, and the Surveyor’s tasks run on your provider account. Your key is stored
-          encrypted, read only on the server, and not shown again.
+          Add your own provider key, and what you ask the Surveyor runs on your provider account. A narration does
+          not use it. Your key is stored encrypted, read only on the server, and not shown again.
         </p>
 
+        {read === 'failed' ? (
+          <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>Your key and caps did not load. Reload the page.</div>
+        ) : (<>
         {error && (
-          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px ${SP.sm}px ${SP.md + 3}px`, fontSize: FS['14'], color: swatch.danger }}>{error}</div>
+          <div role="alert" style={{ fontSize: FS['14'], color: swatch.danger }}>{error}</div>
         )}
 
         {/* ── Provider + key + verify ─────────────────────────────────────────── */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           <div>
             <div style={labelStyle(mobile)}>Provider</div>
-            <select aria-label="AI provider" value={PROVIDER} disabled style={{ ...inputStyle, maxWidth: 240 }}>
-              <option value="anthropic">Anthropic (Claude)</option>
-            </select>
+            {/* One provider, and it cannot be changed: plain words, not a list that is switched off (row 983). */}
+            <div style={{ fontSize: FS['14'], color: INK }}>Anthropic (Claude)</div>
           </div>
 
           <div>
-            <div style={labelStyle(mobile)}>{statusRow?.has_key ? 'Replace key' : 'Paste your key'}</div>
-            <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
+            <div id="ai-provider-key" style={labelStyle(mobile)}>{statusRow?.has_key ? 'New provider key' : 'Provider key'}</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
               <input
                 type="password" autoComplete="off" spellCheck={false}
-                aria-label="Provider key"
+                aria-labelledby="ai-provider-key"
                 placeholder="sk-ant-…" value={keyInput}
                 onChange={(e) => setKeyInput(e.target.value)}
                 style={{ ...inputStyle, flex: '1 1 260px' }}
               />
-              <Button variant="primary" size="md" disabled={!keyInput.trim() || busy === 'save'} onClick={handleSaveAndVerify}>
+              <Button variant="primary" size="md" disabled={read !== 'read' || !keyInput.trim() || busy === 'save'} onClick={handleSaveAndVerify}>
                 {busy === 'save' ? 'Saving…' : 'Save and verify'}
               </Button>
             </div>
@@ -215,7 +247,7 @@ export default function AccountAiKeysSection() {
 
         {/* ── Key-health status ───────────────────────────────────────────────── */}
         {statusRow?.has_key && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px ${SP.md + 1}px` }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap', padding: `${SP.sm + 1}px 0` }}>
             <span style={{ padding: `2px ${SP.sm}px`, borderRadius: R.pill || R.md, fontSize: FS['14'], fontWeight: 700, color: hm.color, background: hm.bg, border: `1px solid ${hm.color}` }}>{hm.label}</span>
             <span style={{ fontSize: FS['14'], color: MUTED }}>Last verified: {fmtDate(statusRow?.last_verified_at)}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', gap: SP.sm }}>
@@ -269,18 +301,18 @@ export default function AccountAiKeysSection() {
                 >
                   <option value="">Default</option>
                   {models.map((m) => (
-                    <option key={m.id} value={m.id}>{m.id}, retention: {m.retentionClass}</option>
+                    <option key={m.id} value={m.id}>{modelNameOf(m.id)}</option>
                   ))}
                 </select>
               </div>
             ))}
-            <div style={{ fontSize: FS['14'], color: MUTED }}>Retention is your provider’s data-retention class for that model.</div>
+            <div style={{ fontSize: FS['14'], color: MUTED }}>Your provider’s own terms say how long it keeps what it is sent.</div>
           </div>
-        ) : hasKey && (
-          <div style={{ fontSize: FS['14'], color: MUTED }}>Verify your key to choose a model per task.</div>
+        ) : statusRow?.has_key && (
+          <div style={{ fontSize: FS['14'], color: MUTED }}>Press “Verify” to see the models you can choose.</div>
         )}
 
-        {/* ── Usage governors: caps + warn + pause ────────────────────────────── */}
+        {/* ── Usage governors: caps + pause ────────────────────────────── */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Usage caps</div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: SP.sm }}>
@@ -289,26 +321,26 @@ export default function AccountAiKeysSection() {
               ['weekly_token_cap', 'Weekly tokens'],
               ['daily_usd_cap', 'Daily cost estimate ($)'],
               ['weekly_usd_cap', 'Weekly cost estimate ($)'],
-              ['warn_pct', 'Warn at %'],
             ].map(([field, label]) => (
               <div key={field}>
                 <div style={labelStyle(mobile)}>{label}</div>
                 <input
                   type="number" min="0" inputMode="numeric"
                   aria-label={label}
-                  placeholder={field === 'warn_pct' ? '80' : 'No cap'}
+                  placeholder="No cap"
                   value={caps[field]} onChange={(e) => setCaps((c) => ({ ...c, [field]: e.target.value }))}
                   style={inputStyle}
                 />
               </div>
             ))}
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: SP.md, flexWrap: 'wrap' }}>
-            <Button variant="secondary" size="md" disabled={busy === 'caps'} onClick={handleSaveCaps}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap' }}>
+            <Button variant="secondary" size="md" disabled={read !== 'read' || busy === 'caps'} onClick={handleSaveCaps}>
               {busy === 'caps' ? 'Saving…' : 'Save caps'}
             </Button>
+            {capsSaved && <span role="status" style={{ fontSize: FS['14'], color: BODY }}>Saved.</span>}
             <label htmlFor="ai-pause-toggle" style={{ display: 'inline-flex', alignItems: 'center', gap: SP.sm, cursor: 'pointer' }}>
-              <input id="ai-pause-toggle" aria-label="Pause the Surveyor" type="checkbox" checked={paused} disabled={busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
+              <input id="ai-pause-toggle" aria-label="Pause the Surveyor" type="checkbox" checked={paused} disabled={read !== 'read' || busy === 'pause'} onChange={(e) => handleTogglePause(e.target.checked)} style={{ accentColor: GOLD, width: 18, height: 18 }} />
               <span style={{ fontSize: FS['14'], color: paused ? RED : BODY, fontWeight: paused ? 700 : 400 }}>
                 {paused ? 'The Surveyor is paused' : 'Pause the Surveyor'}
               </span>
@@ -316,14 +348,14 @@ export default function AccountAiKeysSection() {
           </div>
           {/* THE FLOORS (FIXES 1, row i-6): the quiet ink to the house's #6B5340, ink only. */}
           <div style={{ fontSize: FS['14'], color: swatch['#6B5340'], lineHeight: 1.5 }}>
-            Over a cap or paused, a Surveyor task is refused before it runs, and nothing is charged. A
-            blank field means no cap.
+            Over a cap or paused, what you ask the Surveyor is refused before it runs, and nothing is charged. A
+            narration is not stopped by either.
           </div>
         </div>
 
         {/* ── Usage meter (lazy) ──────────────────────────────────────────────── */}
         <div>
-          <Button variant="ghost" size="sm" onClick={() => setShowUsage((v) => !v)}>
+          <Button variant="ghost" size="sm" style={GHOST_LINE.sm} onClick={() => setShowUsage((v) => !v)}>
             {showUsage ? 'Hide usage' : 'Show usage'}
           </Button>
           {showUsage && (
@@ -334,6 +366,7 @@ export default function AccountAiKeysSection() {
             </div>
           )}
         </div>
+        </>)}
       </div>
       </div>
     </div>

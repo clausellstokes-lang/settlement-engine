@@ -71,7 +71,7 @@ export const FAMILIES_NAMED = /\b(?:famil(?:y|ies)|nobles?|nobility|clans?|elder
  *   - craft: powerSupport.js :: backingArchetypeOf's and seatTable.js :: ownKindOf's;
  *   - creditor: seatCircumstances.js :: outside_debt's.
  */
-export const OCCUPIER_NAMED = /occupation|occupying|garrison\s+rule|imperial\s+presence|annex/i;
+export const OCCUPIER_NAMED = /occupation|occupying|garrison\s+rule|imperial\s+presence|annex|^the occupiers$/i;
 export const CRAFT_NAMED = /craft|artisan/i;
 export const CREDITOR_NAMED = /creditor/i;
 /** worldPulse/thievesGuild.js :: isGuildRow's words (the world pulse's guild; K3-2 (5)). */
@@ -117,7 +117,7 @@ export const NOBLE_NAMES = Object.freeze(new Set([...FACTION_DESCRIPTORS.noble, 
  * @param {unknown} name @returns {boolean}
  */
 export function familiesNamedBy(name) {
-  return typeof name === 'string' && (NOBLE_NAMES.has(name) || FAMILIES_NAMED.test(bornNameOf(name)));
+  return typeof name === 'string' && (NOBLE_NAMES.has(String(bornNameOf(name))) || FAMILIES_NAMED.test(bornNameOf(name)));
 }
 
 /**

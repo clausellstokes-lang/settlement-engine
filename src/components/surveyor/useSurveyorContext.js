@@ -12,7 +12,7 @@ import { deriveAnchor } from '../../domain/ai/contextAnchor.js';
 
 /**
  * @returns {{
- *   creditBalance: number, ownerId: string|null,
+ *   creditBalance: number|null, ownerId: string|null,
  *   activeCampaignId: string|null, activeCampaign: object|null,
  *   activeSaveId: string|null, selectedSettlementId: string|null, settlement: object|null,
  *   savedSettlements: Array<object>, worldState: object|null, anchorLabel: string,
@@ -52,7 +52,7 @@ export function useSurveyorContext() {
   );
 
   return {
-    creditBalance: Number.isFinite(creditBalance) ? creditBalance : 0,
+    creditBalance: Number.isFinite(creditBalance) ? creditBalance : null, // unread is never nought (row 1015)
     ownerId: ownerId != null ? String(ownerId) : null,
     activeCampaignId: activeCampaignId != null ? String(activeCampaignId) : null,
     activeCampaign, activeSaveId: activeSaveId != null ? String(activeSaveId) : null,

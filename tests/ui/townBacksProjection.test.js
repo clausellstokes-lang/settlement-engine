@@ -9,6 +9,7 @@ import { backingRowFor } from '../../src/data/institutionBacking.js';
 import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { backsProjection } from '../../src/components/townPages/backsProjection.js';
+import { orderByName } from '../../src/design/organic/lookOrder.js';
 import { derivePowerStrata, powersAboveRulerOf } from '../../src/domain/dossier/powerStrata.js';
 import { listedPowersOf } from '../../src/domain/dossier/powerSupport.js';
 import { rulerRiskOf } from '../../src/components/new/tabs/power/PowerStrata.jsx';
@@ -68,8 +69,8 @@ describe('the projection', () => {
   test('the town and the city: only what changes is printed', () => {
     const [, town, city] = TOWNS;
     expect(backsProjection(town, pushRulerHouse(town).after)).toEqual([
-      'Town Mayor: influence 31 to 24, now significant',
       'Merchants: influence 18 to 25, now strong',
+      'Town Mayor: influence 31 to 24, now significant',
       'Most influence: Merchants',
       'Merchants now outranks the ruler',
     ]);
@@ -86,7 +87,7 @@ describe('the projection', () => {
       const lines = backsProjection(town, after);
       const a = pageRows(town); const b = pageRows(after);
       const moved = [...b].filter(([n, r]) => a.get(n) && a.get(n).power !== r.power);
-      expect(lines.filter((l) => / influence \d+ to \d+/.test(l))).toEqual(moved.map(([n, r]) => {
+      expect(lines.filter((l) => / influence \d+ to \d+/.test(l))).toEqual(orderByName(moved, ([n]) => n).map(([n, r]) => { // the powers A to Z (LISTS 1, row 19)
         const was = a.get(n);
         return `${n}: influence ${was.power} to ${r.power}${was.powerLabel !== r.powerLabel && r.powerLabel ? `, now ${r.powerLabel.toLowerCase()}` : ''}`;
       }));
@@ -94,7 +95,7 @@ describe('the projection', () => {
       expect(lines.includes(`Risk to the seat: ${String(rb).toLowerCase()}`)).toBe(!!ra && !!rb && ra !== rb);
       const va = powersAboveRulerOf(town); const vb = powersAboveRulerOf(after);
       expect(lines.filter((l) => l.endsWith(' now outranks the ruler'))).toEqual(
-        [...b.keys()].filter((n) => vb.includes(n) && !va.includes(n)).map((n) => `${n} now outranks the ruler`),
+        orderByName([...b.keys()].filter((n) => vb.includes(n) && !va.includes(n)), (n) => n).map((n) => `${n} now outranks the ruler`),
       );
       const la = town.powerStructure.publicLegitimacy; const lb = after.powerStructure.publicLegitimacy;
       expect(lines.some((l) => l.startsWith('Legitimacy falls'))).toBe(lb.score < la.score);

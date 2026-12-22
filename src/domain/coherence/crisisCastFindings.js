@@ -31,7 +31,7 @@ import { powerOrderOf, powersByRankOf } from '../people/membership.js';
  * @property {string} crisis   the crisis id (its type), or '' for a town-wide finding
  * @property {string} detail
  *
- * @typedef {{ id?: unknown, name?: unknown, memberships?: unknown, temporary?: unknown }} FindingNpc
+ * @typedef {{ id?: unknown, name?: unknown, memberships?: unknown, temporary?: unknown, temporaryKind?: unknown }} FindingNpc
  * @typedef {{ type?: unknown, cast?: CrisisCast | null }} FindingEntry
  * @typedef {{ stress?: FindingEntry | FindingEntry[] | null, npcs?: FindingNpc[], powerStructure?: unknown }} FindingSettlement
  */
@@ -102,7 +102,7 @@ export function crisisCastFindings(settlement) {
 
   const caps = /** @type {Record<string, number>} */ (CRISIS_CAST_TUNING.townCaps);
   for (const role of Object.keys(caps)) {
-    const n = role === 'temporary' ? npcs.filter((x) => !!x && x.temporary === true).length : (counts[role] || 0);
+    const n = role === 'temporary' ? npcs.filter((x) => !!x && x.temporary === true && x.temporaryKind !== 'voice').length : (counts[role] || 0);
     if (n > caps[role]) findings.push({ code: 'cap_exceeded', crisis: '', detail: `${n} ${role} in one town (cap ${caps[role]})` });
   }
   return findings;

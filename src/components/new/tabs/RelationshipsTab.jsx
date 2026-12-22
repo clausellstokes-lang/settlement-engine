@@ -173,15 +173,15 @@ export function TieEntry({ rel, settlement, reader }) {
  * Hooks page (X-2).
  */
 export function ConflictEntry({ conflict: c }) {
-  // THE CONFLICT'S PART (EDIT TABS 1): an eye by the veil's own address (`card:conflict:<veil id>`), no quill: its stakes are a word
-  // the engine picks, its sentence is printed elsewhere and not here, its parties and issue are its identity.
+  // THE CONFLICT'S PART: its eye by the veil's own address (`card:conflict:<veil id>`), and its quill (QUILLS 1): its issue, its stakes, its hooks.
+  const stands = useFieldStands();
   const address = cardPartAddress('conflict', c);
   return (
     <Entry className="lk-relationships-conflict"
-      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue ? ` · ${c.issue}` : ''}
-        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} vs ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye />}</>}>
+      name={<><ClerksWord>{conflictWordOf(c)}</ClerksWord>{' '}<MentionText text={c.parties?.[0]} structural/> vs <MentionText text={c.parties?.[1]} structural/>{c.issue && stands(address, ['issue']) ? <>{' · '}<FieldWords part={address} field={['issue']}>{c.issue}</FieldWords></> : ''}
+        {address && <PartMarks address={address} label={`${conflictWordOf(c)} ${c.parties?.[0]} vs ${c.parties?.[1]}${c.issue ? ` · ${c.issue}` : ''}`} eye quill={!!c.issue || !!c.stakes} />}</>}>
       {!c.issue && (c.desc || c.description) && <p><MentionText text={c.desc || c.description}/></p>}
-      {c.stakes && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <MentionText text={c.stakes}/></p>}
+      {c.stakes && stands(address, ['stakes']) && <p className="lk-entry__line"><span className="lk-entry__label">At stake:</span> <FieldWords part={address} field={['stakes']}><MentionText text={c.stakes}/></FieldWords></p>}
     </Entry>
   );
 }
@@ -256,13 +256,13 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
           <Entry key={i} className="lk-relationships-contact" todayStripe={relColor(isr.relType)}
             name={<>
               {isr.npcName}
-              {isr.npcRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole)})</span>}
+              {isr.npcRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(peopleShownOf(r),{id:isr.npcId,name:isr.npcName},isr.npcRole)})</span>}
               {' ↔ '}
               {isr.partnerName}
               {isr.partnerRole&&<span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole)})</span>}
               {' '}<span className="lk-entry__parts lk-i">{isr.partnerSettlement}</span>
             </>}>
-            {isr.description&&<p className="lk-i">{contactDescriptionAsHeld(isr,copiedRoleAsHeld(r?.npcs,{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))}</p>}
+            {isr.description&&<p className="lk-i">{contactDescriptionAsHeld(isr,copiedRoleAsHeld(peopleShownOf(r),{id:isr.npcId,name:isr.npcName},isr.npcRole),copiedRoleAsHeld(partnerPeople(isr.partnerSettlement),{name:isr.partnerName},isr.partnerRole))}</p>}
             <p><ClerksWord>{contactWordOf(isr)}</ClerksWord></p>
           </Entry>
         ))}
@@ -276,7 +276,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
             <Entry key={i} className="lk-relationships-engagement" todayStripe={relColor(c.relType)} word={engagementWordOf(c)}
               name={isFaction
                 ? <>{c.factionName} <span className="lk-entry__parts">vs</span> {c.partnerFactionName} <span className="lk-entry__parts lk-i">({c.partnerSettlement})</span></>
-                : <>{c.npcName} <span className="lk-entry__parts">({copiedRoleAsHeld(r?.npcs,{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">vs</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, {c.partnerSettlement})</span></>}>
+                : <>{c.npcName} <span className="lk-entry__parts">({copiedRoleAsHeld(peopleShownOf(r),{id:c.npcId,name:c.npcName},c.npcRole)})</span> <span className="lk-entry__parts">vs</span> {c.partnerName} <span className="lk-entry__parts">({copiedRoleAsHeld(partnerPeople(c.partnerSettlement),{name:c.partnerName},c.partnerRole)}, {c.partnerSettlement})</span></>}>
               {c.description&&<p>{c.description}</p>}
             </Entry>
           );
@@ -338,3 +338,4 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 export default React.memo(RelationshipsTab);
 import { copiedRoleAsHeld } from '../../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { contactDescriptionAsHeld } from '../../../domain/relationships/neighbourBackLink.js'; // 127-40 N4: the stored contact sentence, as the card prints its two people
+import { peopleShownOf } from '../../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

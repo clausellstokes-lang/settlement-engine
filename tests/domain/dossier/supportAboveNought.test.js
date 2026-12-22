@@ -38,8 +38,8 @@ describe('the list behind a power reads only backs above nought', () => {
       .toEqual(['Merchant Guilds', 'Town Council']);
     const listed = behind(town);
     expect(listed).toEqual({
-      'Town Council': [], 'Merchant Guilds': [], 'Military/Guard': ['Docks/port facilities', 'Parish church'],
-      'Noble Families': ['Docks/port facilities', 'Parish church'], 'Religious Authorities': [],
+      // the chair, 2026-12-22: nor does a crisis's lean alone list it behind the powers the crises raise
+      'Town Council': [], 'Merchant Guilds': [], 'Military/Guard': [], 'Noble Families': [], 'Religious Authorities': [],
     });
     expect(listed['Merchant Guilds'].length).toBe(0);
   });

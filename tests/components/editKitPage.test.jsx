@@ -54,7 +54,8 @@ describe('a quill opens the editing page on its part alone', () => {
     expect(screen.getAllByRole('textbox').map((t) => t.getAttribute('aria-label'))).toEqual(['Name', 'Description', 'Lasting effect 1']);
     expect(field('Description').textContent).toBe('The river stood in the streets for a month.');
     expect(container.querySelector('[data-testid="history-timeline"]')).toBeNull();
-    expect(container.textContent).not.toContain('The Toll Quarrel');
+    // QUILLS 1: the settlement's names stand under the words, to press in; the words themselves are this part's alone
+    expect([...container.querySelectorAll('.ek-page__line')].map((l) => l.textContent).join(' ')).not.toContain('The Toll Quarrel');
     expect(document.activeElement).toBe(field('Name'));
     // no eye stands on the editing page
     expect(container.querySelector('[data-mark="open-eye"], [data-mark="closed-lid"]')).toBeNull();

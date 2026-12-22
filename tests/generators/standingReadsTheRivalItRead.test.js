@@ -28,7 +28,7 @@ function born(seed) {
 const ARC_OLD = 'The arcane orders have more say right now, and the clergy cannot accept it.';
 const ARC_NEW = 'Arcane Council has more say right now, and the clergy cannot accept it.';
 /** TAIL-CLOSE-SRC-4 (the chair's SR4, a declared move): the Arcane Orders are named as their card names them, by the one grammar reader. */
-const ARC_ORDERS = 'Mages have more say right now, and the clergy cannot accept it.';
+const ARC_ORDERS = 'The Arcane has more say right now, and the clergy cannot accept it.';
 const CRIM_OLD = 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';
 const CRIM_NEW = "Criminal network operating in shadows; it keeps out of the law's sight and takes what it can from illicit trade.";
 const UND_OLD = 'the nominal government tolerates this because it cannot currently change it.';

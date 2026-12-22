@@ -18,6 +18,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { toPublicSafe, HIDDEN_POWER_MASK } from '../../src/domain/display/publicSafe.js';
+import { dealtShares } from '../helpers/dealtShares.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget — never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -104,7 +105,8 @@ beforeAll(async () => {
   };
 }, PGLITE_BOOT_TIMEOUT_MS);
 
-const client = (town) => JSON.parse(JSON.stringify(toPublicSafe(town)));
+// RE-AIMED (250, the second chair's word of 2026-12-22): its shares dealt as a served record holds them
+const client = (town) => dealtShares(JSON.parse(JSON.stringify(toPublicSafe(town))));
 /** Each marker is in the stored record (the liveness anchor) and absent from what is served. */
 const servedWithout = (stored, served, markers, context) => {
   for (const m of markers) expectPresentThenAbsent(JSON.stringify(stored), JSON.stringify(served), m, `${context}: ${m}`);
@@ -146,7 +148,7 @@ describe('every other carry of 204 holds with a hidden name in the leaf it compa
     for (const served of [out, client(OTHER_CARRIES)]) {
       expect(served.defenseProfile.institutions.watch[0].desc).toBe(`The DM desc of the ${HIDDEN_POWER_MASK} house.`);
       expect(served.relationships[0].npc1Role).toBe(`Agent of the ${HIDDEN_POWER_MASK}`);
-      expect(served.stressors[0].castRoles).toBe(`The DM cast of the ${HIDDEN_POWER_MASK}.`);
+      expect('castRoles' in served.stressors[0]).toBe(false); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
       servedWithout(OTHER_CARRIES, served, ['ORIGWORDS', 'Velvet Hand', EDITED_AT], 'the other carries');
     }
     expect(sorted(out)).toBe(sorted(client(OTHER_CARRIES)));

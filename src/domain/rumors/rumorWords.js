@@ -288,13 +288,13 @@ function truthWordsOf(s, matter, ids) {
  * @param {Record<string, unknown>} s @param {RumorWords[]} made @returns {RumorWords[]}
  */
 function layRumourEdits(s, made) {
-  const { edits, added } = rumourEditsOf(s);
-  if (!Object.keys(edits).length && !added.length) return made;
+  const { edits, added, removed } = rumourEditsOf(s);
+  if (!Object.keys(edits).length && !added.length && !removed) return made;
   const facts = rumorFactsOf(s);
   const byId = new Map(townRumorsOf(s).map((r) => [r.id, r]));
   const here = (/** @type {Record<string, string> | undefined} */ people) => Object.values(people || {}).every((id) => facts.people.has(id));
   const names = (/** @type {Record<string, string> | undefined} */ people) => Object.fromEntries(Object.entries(people || {}).map(([k, id]) => [k, spokenNameOf(facts.people.get(id))]));
-  const out = made.map((w) => {
+  const out = made.filter((w) => !removed?.includes(w.id)).map((w) => { // REMOVING 1: a deleted one is told nowhere
     const e = edits[w.id];
     const r = byId.get(w.id);
     if (!e || !r || !here(e.people)) return w;
@@ -359,4 +359,22 @@ export function rumourNamesOf(s, id) {
   const people = e?.words ? [] : e?.people ? Object.values({ ...toldIdsOf(r), ...e.people }) : [r.person, r.other, r.target, r.wrong].map(str).filter(Boolean);
   const place = e && e.place !== undefined ? e.place : str(r.place?.name);
   return { people, powers: [r.power, r.otherPower, r.rightPower].map(str).filter(Boolean), place };
+}
+
+/**
+ * REMOVING 1, (m): A RUMOUR'S READY WORDS, for its own page: every line of its pool, by its place, told with the people it names now (the
+ * maker's choice, else the town's). None for an id the town does not hold, and for a rumour of the maker's own words alone.
+ * @param {Record<string, unknown>} s @param {string} id @returns {Array<{ line: number, text: string }>}
+ */
+export function readyWordsOf(s, id) {
+  const { edits, added } = rumourEditsOf(s);
+  const facts = rumorFactsOf(s);
+  const names = (/** @type {Record<string, string> | undefined} */ people) => Object.fromEntries(Object.entries(people || {}).map(([k, who]) => [k, spokenNameOf(facts.people.get(who))]));
+  const own = added.find((a) => a.id === id);
+  if (own) return (RUMOR_LINES[own.pool || ''] || []).map((l, line) => ({ line, text: put(l.text, names(own.people)) }));
+  const r = townRumorsOf(s).find((x) => x.id === id);
+  const frame = r ? rumorFrameOf(s, r) : null;
+  if (!r || !frame) return [];
+  const told = { ...fillOf(s, r).told, ...names(edits[id]?.people) };
+  return (RUMOR_LINES[frame.pool] || []).map((l, line) => ({ line, text: put(l.text, told) }));
 }

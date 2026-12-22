@@ -117,7 +117,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
     kv('Terrain', id.terrain),
-    kv('Government', id.governmentType),
+    kv('Government', id.government || id.governmentType),
     kv('Prosperity', o.prosperity),
     inCrisisRow(o.prosperityInCrisis),
     kv('Safety', o.safety),
@@ -191,8 +191,7 @@ function crisisJournalPage(settlement) {
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
       s.stakeLines.rows.map(k => `- **${esc(powerNameInSentence(k.factionId, true))}** ${CRISIS_PAGE_COPY.stake[stakeWordOf(k.factionId, k.stake)]}: ${esc(k.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
-    '', `### ${CRISIS_PAGE_COPY.levers}`,
-    s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`,
+    s.castHeld || s.levers.length ? md('', `### ${CRISIS_PAGE_COPY.levers}`, s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`) : null,
     s.seeFirst.length ? md('', `### ${CRISIS_PAGE_COPY.seeFirst}`, s.seeFirst.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     s.ifNothingIsDone ? md('', `### ${CRISIS_PAGE_COPY.ifNothing}`, esc(s.ifNothingIsDone)) : null,
   ))) || null;
@@ -217,7 +216,7 @@ function notableNpcPage(n, record) {
     kv('Role', typeof n.title === 'string' && n.title ? n.title.charAt(0).toUpperCase() + n.title.slice(1) : n.title), // Sort 3 (N-105 point 5): the trade opens with a capital
     kv('Race', n.race),
     kv('Member of', n.factionLabel),
-    kv('House', n.house ? institutionHouseLabelShownIn(n.house, record) : n.house),
+    n.born ? `  - ${esc(n.born)}` : kv('House', n.house ? institutionHouseLabelShownIn(n.house, record) : n.house),
     // LEFT-PDF L3 (the chair's ruling CM1; BRIEF-LEFT, 2026-11-17; vetoable by the owner): the house's mark, one line of its
     // own straight under the house line, as the NPC tab's card and the PDF's person card print it (the view row's
     // `houseMark`, `pdf/lib/viewModel.js`); the person's own sentences print as written.
@@ -267,13 +266,17 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
   return md(
     lede(powerHeadline(p, vm.identity)),
     '',
-    kv('Government', p.governmentType),
-    kv('Stability', typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability),
+    // The head of the Power page (the governments, ONE 9).
+    kv('Government', p.head?.governmentListed || p.governmentType),
+    p.head ? kv('The seat', p.head.seatListed) : null,
+    p.head ? kv('Ruler', p.head.ruler) : null,
+    kv('Stability', stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability)),
     // The band in words, not the score (the machinery off the reader's page; B4).
     p.legitimacy?.label ? kv('Public legitimacy', cap(p.legitimacy.label)) : null,
+    p.head?.how || p.head?.why ? md('', esc([p.head.how, p.head.why].filter(Boolean).join(' '))) : null,
     p.factions.length ? md('', '## Powers', p.factions.map(f =>
       // No "power N": the score is the engine's, not the reader's (the owner's style law of 2026-11-07).
-      `- **${esc(f.name)}**${f.isGoverning ? ' *(governing)*' : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,
+      `- **${esc(f.listed)}**${f.isGoverning ? (p.head ? ' *(the seat)*' : ' *(governing)*') : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,
     p.tensions.length ? md('', '## Tensions', p.tensions.map(tn =>
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
       `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
@@ -288,7 +291,7 @@ function identityPage(vm, settlement = vm.raw) {
     kv('Layout', id.layout),
     kv('Age', id.age),
     kv('Trade access', id.tradeAccess ? humanize(id.tradeAccess) : null),
-    kv('Governing power', id.anchor.governingName),
+    kv(id.government ? 'The seat' : 'Governing power', id.anchor.governingName),
     // EXPORTS-B24 · B2: the PDF's notes box: the generated notes in a town or larger, held to their rows' declarations; the user's own always.
     kv('Cultural notes', cultureOnPage(settlement, id.anchor.culturalNotes).notes),
     // FOOD-4: the food record's foodways line, through the one reader — the PDF chapter's row.
@@ -640,3 +643,4 @@ import { RESOURCE_DISPLAY_LABELS } from '../domain/display/resourceDisplayName.j
 import { resourceKeysInLine } from '../domain/display/resourceKeysInLine.js'; // PDF-CURE AR-25a
 import { incomeDisplayName } from '../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
 import { formatCount } from '../domain/formatNumber.js'; // Sort 20 (N-105 point 5): the population through the app's own number format, as the header and the PDF print it; at the end of the file, so no cited line moves
+import { stabilityPrinted } from '../domain/display/stabilityWords.js'; // row 1100: the words after "Stability" as the page prints them; at the end of the file, so no cited line moves

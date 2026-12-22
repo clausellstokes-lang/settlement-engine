@@ -35,7 +35,7 @@ export const UNPAID_GUARD_HOOK_PAID_TWIN = String(lineText({ text: 'The guard is
 //   instFlags          — institution flags (gov power name, criminal score)
 //   stressFlags        — active stress flags
 //   facts              — the town's facts, for a hook that declares a thing
-const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, stressFlags, facts = null, pay = null) => {
+export const buildConflictPlotHooks = (factionA, factionB, conflict, instFlags, stressFlags, facts = null, pay = null) => {
   // ONE HASH PER QUARREL: it picks the hook and the offer's wording, so no other draw moves.
   const seedKey = `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::${conflict?.id ?? conflict?.issue}`; // COHERENCE-POWERS-8 (#337): the issue's stable id (its text, for every issue but a reworded one)
   const seedHash = fnv1a32(seedKey);
@@ -181,10 +181,59 @@ export function carryBornQuarrels(born, regen) {
   return { conflicts: [...kept, ...drawn], drawn };
 }
 
-export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null) => { // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
-  const named = (Array.isArray(powers) ? powers : [])
-    .map((row) => ({ name: nameOf(row), category: row?.category, isGoverning: row?.isGoverning === true }))
-    .filter((row) => row.name !== '');
+/**
+ * The powers as a quarrel reads them. @param {any} powers `powerStructure.factions` @param {any} seat the grid's law, `powerStructure.seat`
+ */
+export const quarrelPowersOf = (powers, seat = null) => (Array.isArray(powers) ? powers : [])
+  .map((row) => ({ name: nameOf(row), category: row?.category, isGoverning: row?.isGoverning === true, ...(seat && row?.isGoverning === true ? { council: seat.way === 'council' || seat.way === 'assembly' } : {}) }))
+  .filter((row) => row.name !== '');
+
+/** The issues a town of these crises may draw, in the table's own order. @param {ReadonlyArray<string>} stressTypes */
+export const issueTemplatesOf = (stressTypes) => [
+  ...BASE_ISSUES,
+  ...Object.keys(STRESS_ISSUES).filter((type) => stressTypes.includes(type)).flatMap((type) => STRESS_ISSUES[type]),
+];
+
+/** The flags a quarrel reads: where it is heard, a lord's court, a chapter, a council. @param {any} config @param {any} institutions @param {any} seat */
+export const quarrelFlagsOf = (config, institutions, seat) => (seat
+  ? { ...getInstFlags(config, institutions), _govFacName: { noble: 'Noble', religious: 'Clergy' }[seat.kind] ?? '' } : getInstFlags(config, institutions));
+
+/**
+ * THE ISSUES OPEN TO A PAIR (lifted out of `generateConflicts` by QUILLS 2, so that the forge and the ready texts ask one filter):
+ * those the town's flags and its world's law allow, and of them the ones the pair's two powers can fill.
+ * @param {any} factionA @param {any} factionB @param {{ issueTemplates: ReadonlyArray<any>, stressFlags: any, worldLaw: any }} town
+ * @returns {{ applicableTemplates: any[], offered: ReadonlyArray<any> }}
+ */
+export const issuesOpenTo = (factionA, factionB, { issueTemplates, stressFlags, worldLaw }) => {
+  const applicableTemplates = issueTemplates.filter((template) => {
+    if (template.flag && !stressFlags[template.flag]) return false;
+    if (template.requires === 'magic' && !worldLaw.magicFunctions()) {
+      return false;
+    }
+    if (
+      template.requires === 'water_trade'
+      && !worldLaw.supportsMaritime()
+      && !worldLaw.supportsRiverTrade()
+    ) {
+      return false;
+    }
+    return worldLaw.allowsGeneratedContent(
+      `${template.issue} ${template.stakes}`,
+    );
+  }),
+    // EVERY ISSUE DECLARES ITS CAST (COHERENCE-QUARREL cure 1): a pair is offered only the
+    // issues its two powers can fill; with none, the issues that need no cast.
+    kindsA = kindsOfPower(factionA),
+    kindsB = kindsOfPower(factionB),
+    castOpen = applicableTemplates.filter((template) => castFilled(template, kindsA, kindsB)),
+    castFree = applicableTemplates.filter((template) => !template.cast.length),
+    offered = castOpen.length ? castOpen : castFree.length ? castFree : applicableTemplates.length ? applicableTemplates : issueTemplates;
+  return { applicableTemplates, offered };
+};
+
+export const generateConflicts = (powers, relationships, config = {}, institutions = [], npcs = [], defenseProfile = null, seat = null) => { // seat: the grid's law, `powerStructure.seat`: whose seat it is and whether a body rules, which a power's own name does not say
+  // BAR4-SAFETY (SF1 b): the defence profile, for the guard's pay
+  const named = quarrelPowersOf(powers, seat);
   if (named.length < 2) return [];
   const rivalPairs = crossFactionRivalPairs(named, relationships, npcs);
   if (!rivalPairs.length) return [];
@@ -192,7 +241,7 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
     tradeRoute: config.tradeRouteAccess,
     terrainType: config.terrainType,
   });
-  const instFlags = getInstFlags(config, institutions),
+  const instFlags = quarrelFlagsOf(config, institutions, seat),
     stressFlags = getStressFlags(config, institutions),
     conflicts = [],
     takenCauses = new Set(), // TIES 1 (unit (c)): the causes this town's quarrels hold, by the issue's stable id
@@ -200,39 +249,14 @@ export const generateConflicts = (powers, relationships, config = {}, institutio
     stressTypes = config.stressTypes || (config.stressType ? [config.stressType] : []),
     // THE ISSUES (COHERENCE-QUARREL): the table lives beside this file, each issue with its cast.
     // The stress issues join in the table's own order, as the old chain of pushes added them.
-    issueTemplates = [
-      ...BASE_ISSUES,
-      ...Object.keys(STRESS_ISSUES).filter((type) => stressTypes.includes(type)).flatMap((type) => STRESS_ISSUES[type]),
-    ],
+    issueTemplates = issueTemplatesOf(stressTypes),
     // BAR2-PEOPLE (PP10): the birth's crisis is handed in the stress shape (factsOf.js :: birthFactsOf's rule), so a hook
     // that excludes the siege reads it; no other line of these pools declares a crisis
     facts = () => factsOf({ institutions, config, stress: stressTypes.map((type) => ({ type })), powerStructure: { factions: powers }, defenseProfile }),
     pay = guardPayOf({ institutions, defenseProfile }); // BAR4-SAFETY (F1, SF1 b): how the guard is paid, read off the same record
   for (let i = 0; i < conflictCount; i++) {
     const { factionA, factionB, ties } = rivalPairs[i];
-    const applicableTemplates = issueTemplates.filter((template) => {
-      if (template.flag && !stressFlags[template.flag]) return false;
-      if (template.requires === 'magic' && !worldLaw.magicFunctions()) {
-        return false;
-      }
-      if (
-        template.requires === 'water_trade'
-        && !worldLaw.supportsMaritime()
-        && !worldLaw.supportsRiverTrade()
-      ) {
-        return false;
-      }
-      return worldLaw.allowsGeneratedContent(
-        `${template.issue} ${template.stakes}`,
-      );
-    }),
-      // EVERY ISSUE DECLARES ITS CAST (COHERENCE-QUARREL cure 1): a pair is offered only the
-      // issues its two powers can fill; with none, the issues that need no cast.
-      kindsA = kindsOfPower(factionA),
-      kindsB = kindsOfPower(factionB),
-      castOpen = applicableTemplates.filter((template) => castFilled(template, kindsA, kindsB)),
-      castFree = applicableTemplates.filter((template) => !template.cast.length),
-      offered = castOpen.length ? castOpen : castFree.length ? castFree : applicableTemplates.length ? applicableTemplates : issueTemplates,
+    const { applicableTemplates, offered } = issuesOpenTo(factionA, factionB, { issueTemplates, stressFlags, worldLaw }),
       issueDraw = { facts, key: `${getActiveRng()?.seed ?? ''}::${factionA.name}>${factionB.name}::conflict-issue`, poolId: 'conflicts:ISSUES', surface: 'power', keepRefused: true },
       picked = drawDeclared(offered, { ...issueDraw, draw: (pool) => pick(pool), drawKind: 'R' }).line || offered[0],
       // TIES 1 (the owner's order of 2026-12-21, unit (c)): NO CAUSE STANDS TWICE IN A TOWN. The pick above is the draw,

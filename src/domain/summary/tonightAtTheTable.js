@@ -127,7 +127,7 @@ export function tonightAtTheTable(settlement) {
     return (INFLUENCE_RANK[/** @type {keyof typeof INFLUENCE_RANK} */ (a.influence)] ?? 3) - (INFLUENCE_RANK[/** @type {keyof typeof INFLUENCE_RANK} */ (b.influence)] ?? 3);
   });
   for (const npc of ranked.slice(0, 2)) {
-    const role = (officeAsHeld(npc) || npc.title || '').toLowerCase(); // 127-34: the one print door
+    const role = (officeAsHeld(personShownOf(settlement, npc)) || npc.title || '').toLowerCase(); // 127-34: the one print door
     const secret = npcSecretText(npc);
     const want = npc.goal?.short || npc.want || '';
     const trait = secret
@@ -192,3 +192,4 @@ export function tonightAtTheTable(settlement) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

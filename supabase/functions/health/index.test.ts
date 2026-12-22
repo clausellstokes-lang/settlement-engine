@@ -61,3 +61,25 @@ scopedEnv.test('deep probe: a throwing ping degrades to down, never throws', asy
   const body = await res.json();
   assertEquals(body.db, 'down');
 });
+
+scopedEnv.test('deep probe: the ping reads one row', async () => {
+  const asked: Array<{ url: URL; method: string; prefer: string }> = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = (input: string | URL | Request, init?: RequestInit) => {
+    const req = new Request(input, init);
+    asked.push({ url: new URL(req.url), method: req.method, prefer: req.headers.get('prefer') ?? '' });
+    return Promise.resolve(new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+  };
+  try {
+    const res = await handleHealth(get('health?deep=1'));
+    assertEquals(res.status, 200);
+    assertEquals((await res.json()).db, 'up');
+  } finally {
+    globalThis.fetch = real;
+  }
+  assertEquals(asked.length, 1);
+  assertEquals(asked[0].method, 'GET');
+  assertEquals(asked[0].url.pathname, '/rest/v1/client_error_events');
+  assertEquals(asked[0].url.searchParams.get('limit'), '1');
+  assertEquals(asked[0].prefer.includes('count'), false);
+});

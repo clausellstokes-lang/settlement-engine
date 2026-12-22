@@ -73,8 +73,8 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
     // 088: the server-side snapshot scanner + the publish_map that calls it.
     expect(SAFE_FN, 'no _gallery_world_snapshot_is_safe found').toBeTruthy();
     expect(PUBLISH_FN, 'no publish_map found').toBeTruthy();
-    // get_gallery_map must keep the 046 member-ownership IDOR guard.
-    expect(GET_FN).toMatch(/s\.user_id\s*=\s*row\.user_id/i);
+    // get_gallery_map must keep the 046 member-ownership IDOR guard, asked of the stored row (254: s0; a member is told through s).
+    expect(GET_FN).toMatch(/\bs0\.user_id\s*=\s*row\.user_id/i);
     // get_gallery_map must gate the world panel on the gallery_share_world opt-in.
     expect(GET_FN).toMatch(/case\s+when\s+row\.gallery_share_world/i);
   });
@@ -98,7 +98,10 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         is_public boolean default false,
         public_slug text,
         -- 217 (17): get_gallery_map reads each member through the share's hides
-        gallery_member_overrides jsonb
+        gallery_member_overrides jsonb,
+        -- 253: a member staff barred or took down is served by neither read
+        moderation_banned_at timestamptz,
+        admin_deleted_at timestamptz
       );
       create table public.saved_maps (
         id uuid primary key default gen_random_uuid(),
@@ -131,7 +134,9 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
         -- Migration 147 columns (GALLERY-2 phase 2): the net-current publish_map
         -- (149) stamps these and list_gallery_maps (149) projects them.
         gallery_facet_aliveness integer,
-        gallery_facet_world_age text
+        gallery_facet_world_age text,
+        -- 253: publish_map asks whether the map's plan still covers it (024)
+        access_state text not null default 'active'
       );
       -- Migration 076 added a LEFT JOIN onto profiles.external_name to resolve
       -- the map AUTHOR by owner id. This test exercises member_count, not the
@@ -171,6 +176,17 @@ describe('gallery maps member_count — net-current execution (pglite)', () => {
       -- 225 ((5), EDIT MODE 16): the houses a removal keeps, laid for the cut alone (its own test: editModeSharedCopy.pglite.test.js)
       create or replace function public._gone_houses(s public.settlements)
         returns jsonb language sql stable as $$ select '[]'::jsonb $$;
+      -- 254: a member told by the reader's face (its own test: readersFace.pglite.test.js)
+      create or replace function public._reader_faced_row(s public.settlements, always boolean)
+        returns public.settlements language sql stable as $$ select s $$;
+      create or replace function public._reader_seat_cut(j jsonb, s public.settlements)
+        returns jsonb language sql stable as $$ select j $$;
+      -- 259: the maker's words in a member's record (its own test: newWordsEveryRoad.pglite.test.js)
+      create or replace function public._own_words_placed(p jsonb, s public.settlements, c text[], r text)
+        returns jsonb language sql stable as $$ select p $$;
+      -- 261: a search's words by their plain letters (its own test: gallerySearchPlainLetters.pglite.test.js)
+      create or replace function public._gallery_fold_case(t text)
+        returns text language sql immutable as $$ select lower(t) $$;
     `);
     // publish_map (088) is SECURITY DEFINER and calls account_is_active + a slug
     // minter; stub both. account_is_active returns true (the account-gate path is

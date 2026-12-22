@@ -30,7 +30,7 @@
  * The record's slices this home reads, as stored (each read defensively; CLOSE-SWEEP S1, the any-casts typed):
  * @typedef {{
  *   stressors?: unknown, stress?: unknown, stresses?: unknown, institutions?: unknown, npcs?: unknown,
- *   powerStructure?: { government?: unknown, governingName?: unknown, factions?: unknown } | null,
+ *   powerStructure?: { government?: unknown, governingName?: unknown, factions?: unknown, seat?: unknown } | null,
  *   history?: { founding?: unknown } | null,
  * }} SovereignRecord
  * @typedef {{ type?: unknown } | string | number | boolean | null | undefined} StressEntry an entry of the stress container (a stored value; an object is read for its type)
@@ -86,8 +86,12 @@ export function sovereignOf(record) {
   /** @param {string} t @returns {string} */
   const unnamed = (t) => { let out = t; for (const n of newNames) out = out.split(n).join(' '); return out; };
   const bornRows = factions.filter((f) => !renamed.includes(f));
+  // where the record has a seat the government's own stored word answers for its name ("Merchant Lady" as "Merchant Lord")
+  const seat = /** @type {{ name?: unknown, verdicts?: { form?: { sovereign?: unknown } | null } | null } | null} */ (ps.seat && typeof ps.seat === 'object' ? ps.seat : null);
+  const said = seat?.verdicts?.form?.sovereign;
+  if (said === true) return true;
   const sources = [
-    text(ps.government), text(ps.governingName),
+    ...(typeof said === 'boolean' ? [] : [text(ps.government), text(seat?.name)]), text(ps.governingName),
     ...bornRows.map((f) => text(f?.faction)),
     ...liveNamesOf(record),
     // CULTURE-TRUE 127 (U3 (i), the thirteenth chair's 127-3): a face's printed words are its holder's FORM ("the reeve" prints

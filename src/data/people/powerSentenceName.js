@@ -13,7 +13,9 @@
  */
 
 import { boughtHallOldName } from '../boughtHallNames.js';
+import { blocPlural } from '../blocNames.js'; // the governments, ONE 13: the number of a bloc's new name
 import { basePowerWordsOf } from '../basePowerNames.js'; // the simpler names' article and number (a data leaf, no import)
+import { personWord } from './governmentPerson.js'; // "the Warrior Queen": her, never its
 
 /**
  * Every power name the estate writes with a slash or a bracket, and its prose form (the record's label is untouched).
@@ -117,6 +119,30 @@ export function withBornPowerLine(line, names, seams = []) {
   return said === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text: said }));
 }
 
+/** A name that already ends in a possessive with its noun: "Headwoman's Authority", "Merchants' Assembly"; and an office said of nobody, "the office of Town Mayor". */
+const HOLDS_A_POSSESSIVE = /(?:['\u2019]s|s['\u2019]) \S|^office of /i;
+
+/**
+ * NO POSSESSIVE ON A POSSESSIVE (the chair's ruling, 06:44 UTC on 2026-12-22): "the Headwoman's Authority's right to rule" turns to
+ * "the right of the Headwoman's Authority to rule", and so does whatever one thing the text puts after such a name's own
+ * possessive ("the clerks of the Merchants' Assembly"). Any other name's text is returned as it is.
+ * @param {string} text the finished sentence @param {unknown} name @returns {string}
+ */
+export function withPossessiveTurned(text, name) {
+  const body = powerNameAfterArticle(name);
+  if (!HOLDS_A_POSSESSIVE.test(body)) return text;
+  const said = body.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const seam = new RegExp(`([.!?]["\u201d\u2019')]?\\s+)?(?:\\b([Tt]he) )?${said}['\u2019]s? (?:own )?(armed officials|[a-z]+)`, 'g');
+  return text.replace(seam, (_whole, stop, article, thing, at) => `${stop ?? ''}${article === 'The' || (!article && (stop || at === 0)) ? 'The' : 'the'} ${thing} of the ${body}`);
+}
+
+/** The same turn on a composed line; the same object where nothing turns. @template {{text?: unknown}|null} L @param {L} line @param {unknown} name @returns {L} */
+export function withPossessiveTurnedLine(line, name) {
+  if (!line || typeof line.text !== 'string') return line;
+  const text = withPossessiveTurned(line.text, name);
+  return text === line.text ? line : /** @type {L} */ (Object.freeze({ ...line, text }));
+}
+
 /**
  * A chip or a rank line that names a power by its roster label ("first of Military/Guard"), set inside a sentence: each
  * catalogue label in PROSE_FORMS takes its prose form ("first of The Guard"). For a sentence that quotes a chip whole
@@ -139,10 +165,12 @@ export function withPowerSentenceNames(text) {
  */
 export function pluralPowerName(name) {
   const raw = typeof name === 'string' ? name.trim() : '';
-  // the chair's ruling of 2026-12-21: a simpler base name takes the number its table gives ("the Merchants", "the Mages"
-  // plural; "Religion", "the Military" singular)
+  // the chair's ruling of 2026-12-21: a simpler base name takes the number its table gives ("the Merchants", "the Artisans"
+  // plural; "Religion", "the Military", "the Arcane" singular)
   const base = basePowerWordsOf(raw);
   if (base) return base.plural;
+  const bloc = blocPlural(raw);
+  if (bloc !== null) return bloc;
   // C1B (point 117; RULING C1B-2 (3)): a bought hall's birth name takes its OLD name's number ("The Council of Syndics is",
   // as "The Corrupt City Council is"), through the one home; an article before it is read past. No other name moves.
   const hall = boughtHallOldName(raw.replace(/^the\s+/i, ''));
@@ -165,10 +193,11 @@ export function powerVerb(name, one, many) {
  * and filled by that power's own (`powerVerb`): "the people who lead {power|it|them}", "{faction} {faction|is|are} about".
  * `names` maps a slot to the power's name (bare or in its article form: the head word is the same); a slot it does not hold
  * takes `one`. Every plain `{slot}` is left as written, for the template's own filler. Draw-free.
- * @param {unknown} template @param {Readonly<Record<string, unknown>>} names @returns {string}
+ * `persons`: the words of a slot whose name is a person's (`domain/seat/seatRead.js :: ruleSaidOf`): "her", never "its".
+ * @param {unknown} template @param {Readonly<Record<string, unknown>>} names @param {Readonly<Record<string, import('./governmentPerson.js').PersonWords | null>>} [persons] @returns {string}
  */
-export function fillAgreement(template, names) {
-  return String(template ?? '').replace(/\{(\w+)\|([^|{}]*)\|([^|{}]*)\}/g, (_m, slot, one, many) => powerVerb(Object.hasOwn(names, slot) ? names[slot] : '', one, many));
+export function fillAgreement(template, names, persons = {}) {
+  return String(template ?? '').replace(/\{(\w+)\|([^|{}]*)\|([^|{}]*)\}/g, (_m, slot, one, many) => (persons[slot] ? personWord(one, many, /** @type {import('./governmentPerson.js').PersonWords} */ (persons[slot])) : powerVerb(Object.hasOwn(names, slot) ? names[slot] : '', one, many)));
 }
 
 /**

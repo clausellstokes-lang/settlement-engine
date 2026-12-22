@@ -34,13 +34,13 @@ function json(payload: unknown, status: number, headers: Record<string, string>)
   });
 }
 
-/** Cheap DB connectivity probe: a head-count on the bounded ops table (081). */
+/** Cheap DB connectivity probe: one row of the bounded ops table (081). */
 async function defaultDbPing(): Promise<boolean> {
   if (!SUPABASE_URL || !SERVICE_KEY) return false;
   const admin = createClient(SUPABASE_URL, SERVICE_KEY);
   const { error } = await admin
     .from('client_error_events')
-    .select('id', { head: true, count: 'exact' })
+    .select('id')
     .limit(1);
   return !error;
 }

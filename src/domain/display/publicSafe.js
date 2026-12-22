@@ -228,6 +228,7 @@ export function sanitizePublicValue(value, path = []) {
   for (const [key, child] of Object.entries(value)) {
     const childPath = [...path, key];
     if (PRIVATE_KEY_RE.test(key)) continue;
+    if (isCrisisPart(path, key)) continue;
     if (childPath.includes('npcs') && ['goal', 'secret', 'plotHooks', 'relationships'].includes(key)) continue;
     if (isFactionMember && !isNpcKeyPublic(/** @type {Record<string, unknown>} */ (value), key)) continue;
     if (childPath.includes('history') && key === 'currentTensions') {
@@ -353,8 +354,8 @@ export const CASE_FOLD = Object.freeze({
 // </case-fold-table>
 const FOLD_LOWER = [...CASE_FOLD.lower];
 const FOLD = new Map([...CASE_FOLD.upper].map((c, i) => [c, FOLD_LOWER[i]]));
-/** A text folded, one code point to one (no entry of the table folds across a plane, so a text keeps its UTF-16 length). @param {string} text */
-export const foldCase = (text) => { let out = ''; for (const c of text) out += FOLD.get(c) ?? c; return out; };
+/** A text folded for comparing, one code point to one (no entry folds across a plane, so a text keeps its UTF-16 length): its plain letters (258), then the table. @param {string} text */
+export const foldCase = (text) => { let out = ''; for (const c of plainLetters(text)) out += FOLD.get(c) ?? c; return out; };
 
 /** @param {unknown} v @returns {unknown[]} */
 const arrayOf = (v) => (Array.isArray(v) ? v : []);
@@ -419,14 +420,14 @@ function veiledCardIdsOf(settlement) {
     .map(String);
 }
 
-/**
- * A text with each name masked IN ANY LETTER CASE (SERVER-VEIL, 217 twin: `_gallery_mask_text`): the names longest first,
- * then by code point, each replaced by the phrase wherever the folded text holds the folded name (left to right, never
- * overlapping), the text's other characters as they were. An empty name masks nothing.
- * @param {string} text @param {string[]} names @returns {string}
- */
-export const maskText = (text, names) => names.filter((n) => typeof n === 'string' && n !== '').sort(longestFirst)
-  .reduce((t, name) => maskAnyCase(t, name), text);
+/** A text with each name masked IN ANY LETTER CASE, WITH OR WITHOUT ITS ACCENTS (217 and 258 twin: `_gallery_mask_text`): the names longest first, then by code point, each replaced by
+ * the phrase wherever the folded text holds the folded name (left to right, never overlapping), a letter and its mark one sign in both. An empty name masks nothing; a text that holds
+ * none of the names is handed back as it came. @param {string} text @param {string[]} names @returns {string} */
+export function maskText(text, names) {
+  const read = oneLetter(text);
+  const out = names.filter((n) => typeof n === 'string' && n !== '').map(oneLetter).sort(longestFirst).reduce((t, name) => maskAnyCase(t, name), read);
+  return out === read ? text : out;
+}
 
 /** @param {string} text @param {string} name @returns {string} */
 function maskAnyCase(text, name) {
@@ -513,6 +514,11 @@ const isPlainRow = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
  */
 export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
+  const face = faceOf(record);
+  if (face) [chronicle, rawEntries, record] = [facedBeside(chronicle, face), facedBeside(rawEntries, face), face.record]; // ONE 4: the log wears the record's face
+  if (!isPlainRow(record) || !Array.isArray(chronicle)) return chronicle;
+  const left = face ? maskForms(leftOfNames(face.holder)) : [];
+  const lines = left.length ? chronicle.map((entry) => maskHiddenNames(entry, left)) : chronicle;
   const hidden = hiddenPowerNamesOf(record);
   const ps = record.powerStructure;
   // SERVER-VEIL 2 (unit 4): a row's name by the estate's one reader (217 :: _gallery_power_name); a row with no name is no public power
@@ -522,7 +528,7 @@ export function maskChronicleHiddenNames(chronicle, record, rawEntries = null) {
   for (const name of hidden) publicNames.delete(name); // a name a hidden row also carries is not a public power's
   const global = maskForms(hidden);
   const raws = Array.isArray(rawEntries) ? rawEntries.slice(-50).filter(isPlainRow) : [];
-  return unseenCaptureIds(chronicle.map((entry, i) => {
+  return unseenCaptureIds(lines.map((entry, i) => {
     const ev = isPlainRow(raws[i]) && isPlainRow(raws[i].event) ? /** @type {Record<string, unknown>} */ (raws[i].event) : null;
     const ref = ev && typeof ev.type === 'string' && POWER_EVENT_TYPES.includes(ev.type) ? powerRefName(ev.targetId) : ''; // B0: the target read as a name is
     const target = ref && !publicNames.has(ref) ? ref : null;
@@ -552,6 +558,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
   // a front …") or is typed `corrupted` is DROPPED whole — never re-typed. The DM layer keeps them. Character for character
   // the SQL's root branch in _gallery_sanitize_public_json (208).
   if (isRow(ps)) {
+    if (isRow(ps.seat)) ps.seat = readerSeat(ps.seat, ps.factions, ps.governingName); // ONE 4: the seat is built from the closed list of keys a reader may have (READER_SEAT_KEYS)
     delete ps.criminalCaptureState;
     if (Array.isArray(ps.factions)) ps.factions = ps.factions.map((/** @type {Record<string, unknown>} */ f) => { if (!isRow(f)) return f; const veiled = isVeiledPower(f); const drop = (/** @type {string} */ k) => k === 'captureState' || k === 'formerNames' || (veiled && k === 'modifier'); const niche = (/** @type {string} */ k, /** @type {unknown} */ v) => veiled && k === 'contestsNiche' && typeof v === 'string' && v !== ''; return Object.entries(f).some(([k, v]) => drop(k) || niche(k, v)) ? Object.fromEntries(Object.entries(f).filter(([k]) => !drop(k)).map(([k, v]) => [k, niche(k, v) ? true : v])) : f; }); // D-10b(i): a power the veil classes as veiled is served without its character word, and with the presence of its contested niche alone (not the name); 214's twin
     if (Array.isArray(ps.factionRelationships)) ps.factionRelationships = ps.factionRelationships.filter((/** @type {Record<string, unknown>} */ r) => !(isRow(r) && (Object.hasOwn(r, 'captureState') || r.type === 'corrupted')));
@@ -596,7 +603,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
  */
 export function publicVeiledRecordOf(settlement) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return null;
-  const src = /** @type {Record<string, unknown>} */ (settlement);
+  const src = /** @type {Record<string, unknown>} */ (readerFaceOf(settlement)); // ONE 4: the reader's face, before every other rule
   const veiledIds = veiledCardIdsOf(src);
   const out = publicVeilPass(/** @type {Record<string, unknown>} */ (deepClone(src)), hiddenPowerNamesOf(src), veiledIds);
   if (veiledIds.length && Array.isArray(out.npcs)) {
@@ -657,6 +664,8 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
   // The settlement-level projection follows `full` ONLY — a per-member reveal restores
   // DM fields on THAT member alone and never widens settlement-level content. Mirrors
   // the server's _gallery_apply_member_overrides (migration 093).
+  // ONE 4: the reader's face, before every other rule, and the maker's entries at the face's own keys; the whole share is the maker's own opening
+  if (!full) [memberOverrides, settlement] = [readerFaceOverridesOf(memberOverrides, settlement), readerFaceOf(settlement)];
   const overrides = (memberOverrides && typeof memberOverrides === 'object' && !Array.isArray(memberOverrides))
     ? memberOverrides : {};
   /** @type {Record<string, unknown>} */
@@ -1206,4 +1215,25 @@ function withoutCarriedShift(clone) {
   if (!isPlainRecord(ps) || !Array.isArray(ps.factions)) return;
   for (const row of ps.factions) if (isPlainRecord(row)) delete row.backsShift;
 }
+/**
+ * A crisis's parts are kept back with the plot hooks, at both of its homes (one entry or a list): its `cast`, the maker's own
+ * line of it and that line's mark. The twin of 233 :: `_gallery_sanitize_public_json`. At the END, so no cited line moves far.
+ * @param {string[]} path the path of the record that holds `key` @param {string} key @returns {boolean}
+ */
+function isCrisisPart(path, key) {
+  if (path[0] !== 'stress' && path[0] !== 'stressors') return false;
+  return (path.length === 1 && (key === 'cast' || key === 'castRoles')) || (path.length === 2 && path[1] === '_userEdits' && key === 'castRoles');
+}
+/** The same cut on a record already projected (galleryVeil.js 'tab:plot_hooks'): in place, on the caller's own copy. @param {Record<string, unknown>} record */
+export function dropCrisisParts(record) {
+  for (const home of ['stress', 'stressors']) {
+    for (const crisis of [record[home]].flat().filter(isPlainRecord)) {
+      delete crisis.cast; delete crisis.castRoles;
+      if (isPlainRecord(crisis._userEdits)) delete crisis._userEdits.castRoles;
+    }
+  }
+}
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
+import { faceOf, facedBeside, leftOfNames, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
+export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
+import { oneLetter, plainLetters } from './plainLetters.js'; // 258: a name with accents and its plain letters compare as one (at the end, so no cited line moves)

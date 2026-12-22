@@ -68,7 +68,7 @@ const CATEGORY_MAP = Object.freeze({
 // government ('lord' vs 'council'). Term sets are the UNION of all four legacy
 // matchers, so the canonical detector recognizes at least what any one of them did.
 const NAME_RULES = Object.freeze([
-  { archetype: A.OCCUPATION, re: /occupation|garrison\s+rule|imperial\s+presence|annex/i },
+  { archetype: A.OCCUPATION, re: /occupation|garrison\s+rule|imperial\s+presence|annex|\bthe occupiers\b/i },
   { archetype: A.CRIMINAL,   re: /thieves|criminal|smuggl|gang|bandit|syndicate|assassin|shadow|underworld|black\s*market|racket|fence|crime/i },
   { archetype: A.RELIGIOUS,  re: /temple|church|cathedral|chapel|shrine|monaster|cleric|clerg|priest|cult|holy|faith|abbey|monk|order\s+of\s+the|religious/i },
   // MG-3h / R-BLD-5: the arcane rule is no longer a flat regex. Its UNAMBIGUOUS half
@@ -89,6 +89,10 @@ const NAME_RULES = Object.freeze([
   { archetype: A.OUTSIDER,   re: /foreign|outsider|envoy|embassy|patron/i },
   { archetype: A.GOVERNMENT, re: /council|government|reeve|steward|appointee|democratic|elder/i },
 ]);
+
+/** The plain names of who holds a place that no other power holds, by exact name ("Officials" answers to no word above).
+ * @type {Readonly<Record<string, string | undefined>>} */
+const PLAIN_HOLDER = Object.freeze({ Elders: A.GOVERNMENT, Officials: A.GOVERNMENT, 'The Occupiers': A.OCCUPATION });
 
 /** @param {*} value @returns {string} */
 function normCategory(value) {
@@ -111,6 +115,7 @@ function normCategory(value) {
 export function factionArchetype(/** @type {Object|string|null|undefined} */ faction) {
   if (!faction) return A.OTHER;
   if (typeof faction === 'string') {
+    if (PLAIN_HOLDER[faction]) return PLAIN_HOLDER[faction];
     const read = boughtHallOldName(faction) ?? bornNameOf(faction);
     return inferFromText(read, factionCatalogArcaneTag(read));
   }
@@ -126,6 +131,7 @@ export function factionArchetype(/** @type {Object|string|null|undefined} */ fac
 
   const oldName = boughtHallOldNameOfRow(faction);
   const born = String(f.faction || f.name || '').trim();
+  if (PLAIN_HOLDER[born]) return PLAIN_HOLDER[born];
   const asRead = (/** @type {unknown} */ x) => (oldName && String(x || '').trim() === born ? oldName : bornNameOf(String(x || '').trim()) !== String(x || '').trim() ? String(bornNameOf(String(x || '').trim())) : String(x || ''));
   const text = [f.name, f.faction, f.label, f.type, f.description]
     .map(asRead).join(' ');

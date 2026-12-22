@@ -2,7 +2,7 @@
    accepted sample's extra.css (sample 2, samples/pricing/extra.css) under the recipe's step 6. Every selector
    is under .sg and none reads the sheet's edge (tests/design/siteGrammarSheet.test.js, the `pricing` arm).
    Not carried: .pr-ghost (the page draws the product's own ghost Button) and .pr-key-top (no key is printed
-   until its word is ruled). Added for the product's states: the plan's kept lines (.pr-standing, .pr-also),
+   until its word is ruled). Added for the product's states: the plan's kept line (.pr-standing),
    the empty label cell (.pr-label), the buttons' row's spoken label (.pr-act-label), the checkout riders. */
 
 /* A. The plan table: the ruled table (device 5), two plan columns (ruling 1). Plan columns are set left so that a
@@ -65,10 +65,10 @@
   .sg .pr-plans td { font-size: 14px; line-height: 1.4; }
   .sg .pr-plans .sg-group th, .sg .pr-note td { grid-column: 1 / -1; }
   .sg .pr-price { font-size: 20px; }
-  .sg .pr-plans .pr-standing [data-under-development-mark], .sg .pr-plans .pr-also [data-under-development-mark],
-  .sg .pr-plans tbody th [data-under-development-mark] { display: inline-block; } /* a door's mark takes the next line of a narrow column whole, never runs past it (a tagline, a kept line, a row's label) */
+  .sg .pr-plans .pr-standing [data-under-development-mark],
+  .sg .pr-plans tbody th [data-under-development-mark] { white-space: nowrap; } /* a door's mark takes the next line of a narrow column whole, never runs past it (a tagline, a row's label) */
   .sg .pr-price-row td .pr-per { display: block; }
-  .sg .pr-plans tr.pr-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-2, 8px); }
+  .sg .pr-plans tr.pr-stack { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .sg .pr-plans tr.pr-stack > th { grid-column: 1 / -1; padding-bottom: 0; }
   .sg .pr-plans tr.pr-stack > td { padding-top: var(--space-2, 8px); padding-right: 0; }
   .sg .pr-plans tr > .pr-label { display: none; }   /* an empty label cell: the row is its values */
@@ -79,10 +79,7 @@
 .sg .pr-packs tbody th { white-space: nowrap; }
 
 /* F. The product's own states and lines (not drawn by the fragment). */
-.sg .pr-lines td { vertical-align: top; padding-bottom: var(--space-5, 20px); }
 .sg .pr-price-row .pr-standing { display: block; margin: 0 0 var(--space-2, 8px); }
-.sg .pr-also { margin: 0; padding-left: 1.1em; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
-.sg .pr-also li { margin: 0 0 var(--space-1, 4px); }
 .sg .pr-riders { max-width: 28.75rem; }
 
 /* G. TWO COLUMNS AT EVERY WIDTH (the owner's word of 2026-12-15, ruled by the chair at 22:49 UTC: "move capabilities
@@ -102,6 +99,11 @@
 .sg .pr-plans tbody tr > td { padding-top: var(--space-2, 8px); }
 .sg .pr-plans tr > .pr-act-label { padding: 0; }
 .sg .pr-plans .sg-group th, .sg .pr-plans .pr-note td { grid-column: 1 / -1; }
+/* ONE RULE UNDER EACH ROW (sheet 7 of the second pass, row 753): the row draws it, at one height across both plans; the grammar's
+   own rule under every cell stood between a name and its ticks, and at a height of its own under each plan. */
+.sg .sg-table.pr-plans tr > th, .sg .sg-table.pr-plans tr > td { border-bottom: 0; }
+/* ONE LEFT EDGE FOR EACH PLAN (row 754): every row of the phone's table parts its two plans by the same room. */
+@media (max-width: 600px) { .sg .pr-plans tr { column-gap: var(--space-2, 8px); } }
 
 /* ------------------------------------------------------------------ CURES LOOK 1 --- */
 /* ONE TICK IN BOTH COLUMNS (unit (17); the chair's order of 01:07 UTC on 2026-12-16): the drawn tick leans past its own left edge

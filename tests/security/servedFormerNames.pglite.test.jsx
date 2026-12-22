@@ -122,6 +122,12 @@ function leaves(v, out = []) {
   return out;
 }
 const hitsOf = (v, forms) => leaves(v).filter((s) => forms.some((f) => s.toLowerCase().includes(f)));
+/** Every name the field holds, wherever it stands in a value. */
+const keptOn = (v, out = []) => {
+  if (Array.isArray(v)) v.forEach((x) => keptOn(x, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (k === FIELD) out.push(...[x].flat()); else keptOn(x, out); }
+  return out;
+};
 const keysOf = (v, out = []) => {
   if (Array.isArray(v)) v.forEach((x) => keysOf(x, out));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { out.push(k); keysOf(x, out); }
@@ -223,7 +229,12 @@ describe('(ii) the field is the maker\'s', () => {
       for (const rec of [c.after, hide(clone(c.after), [c.now])]) {
         for (const opts of [{}, { overrides: frozen(rec) }, { narrated: clone(c.narrated) }, { dm: true }, { dm: true, overrides: frozen(rec, true) }]) {
           const s = await serve(rec, { news: c.news, ...opts });
-          expect(keysOf([s.gallery, s.link, s.member, s.pages]).filter((k) => k === FIELD), `${c.label} ${JSON.stringify(opts.dm || false)}`).toEqual([]);
+          expect(keysOf([s.gallery, s.link, s.member]).filter((k) => k === FIELD), `${c.label} ${JSON.stringify(opts.dm || false)}`).toEqual([]);
+          // RE-AIMED (254, the second chair's named change of 2026-12-22): the page folds an old place's council into the power that holds the seat and keeps the
+          // council's name on that row, a name the record it was served says itself; no earlier name of any power (was: the field on no page)
+          const council = (s.gallery.data || {}).powerStructure.factions.find((f) => f.isGoverning).faction;
+          expect(c.earlier, c.label).not.toContain(council);
+          expect(keptOn(s.pages).filter((n) => n !== council), `${c.label} ${JSON.stringify(opts.dm || false)}: the page`).toEqual([]);
         }
       }
     }

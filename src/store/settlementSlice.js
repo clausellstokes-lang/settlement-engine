@@ -1382,7 +1382,7 @@ export const createSettlementSlice = (set, get) => ({
       state.settlement.npcs = (state.settlement.npcs || []).map(stripImpairmentsForEvent(eventId));
       // Conditions + authored config/_config records + provenance-stamped
       // annotations, finishing with the eventConditions re-sync.
-      state.settlement = scrubUndoneEvent(state.settlement, popped);
+      state.settlement = foldNow(scrubUndoneEvent(state.settlement, popped));
       state.editedAt = new Date().toISOString();
     });
     // Persist the undo to the active save. applyEvent persisted the event,
@@ -1596,7 +1596,7 @@ export const createSettlementSlice = (set, get) => ({
   // was dead was this second, registered door onto it — a live Impl with a dead
   // store surface, the same shape the atlas found at setRegionalChannelVisibility
   // (which turned out dead in BOTH halves and was itself retired, twin included).
-  renameSettlement: (id, newName) => renameSettlementImpl(get, set, id, newName),
+  renameSettlement: (id, newName, told) => renameSettlementImpl(get, set, id, newName, told),
   canonizeSavedSettlement: (id) => canonizeSavedSettlementImpl(get, set, id),
 
   /*
@@ -1668,3 +1668,4 @@ function backsLineNamesHidden(settlement, kind, path, value) {
 }
 import { BACKS_PATH, backsNamesOf } from '../domain/userEditLines.js'; // a leaf (at the end of the file, so no cited line moves)
 import { readsAsHiddenPowerName } from '../domain/powerNameHidden.js'; // the one reading of a hidden power's name (a leaf)
+import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a stored settlement comes in folded

@@ -99,8 +99,8 @@ describe('the adding page: Save and Cancel stand in the bookmark alone', () => {
     expect(save(), 'Save is a line of the bookmark').toBeTruthy();
     expect(container.querySelector('.lk-dr__actions .sf-blot'), 'no blot in the bookmark\'s actions').toBeNull();
     expect(save().disabled, 'Save rests until a pick stands').toBe(true);
-    const choice = [...page.querySelectorAll('[data-town-choice]')].find((li) => li.querySelector('.tp-act button')?.textContent === 'Add');
-    fireEvent.click(choice.querySelector('.tp-act button'));
+    const choice = [...page.querySelectorAll('[data-town-choice]')].find((b) => !b.hasAttribute('data-town-red'));
+    fireEvent.click(choice);
     await waitFor(() => expect(page.querySelector('.tp-changes')).toBeTruthy(), { timeout: 60_000 });
     await waitFor(() => expect(save().disabled, 'a pick stands: Save can be pressed').toBe(false));
   }, 120_000);

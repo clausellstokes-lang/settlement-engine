@@ -969,12 +969,13 @@ describe('THE CONSOLIDATION IN PRINT (chair rulings T1-2/T1-3/T1-6..T1-10, 2026-
 });
 
 describe('THE OWNER\'S VETOES OF 2026-11-09 03:5x in print (SW-9)', () => {
-  test('the governance Callout carries GOVERNANCE, never the vetoed "WHO RUNS IT" nor "RECENT EVENT"', async () => {
+  test('the governance paragraph stands with no box and no heading of its own (sheet 12, row 1507), never the vetoed "WHO RUNS IT" nor "RECENT EVENT"', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(new URL('../../src/pdf/sections/PowerStructure.jsx', import.meta.url), 'utf8');
-    expect(src).toContain('<Callout tone="warn" kicker="GOVERNANCE">');
-    expect(src).not.toContain('kicker="WHO RUNS IT"'); // anchored: src is asserted to carry the GOVERNANCE Callout on the line above
-    expect(src).not.toContain('kicker="RECENT EVENT"'); // anchored: src is asserted to carry the GOVERNANCE Callout two lines above
+    expect(src).toContain('name="power.governance"');
+    expect(src).not.toContain('<Callout'); // anchored: src is asserted to print the paragraph on the line above
+    expect(src).not.toContain('kicker="WHO RUNS IT"'); // anchored: src is asserted to print the paragraph above
+    expect(src).not.toContain('kicker="RECENT EVENT"'); // anchored: src is asserted to print the paragraph above
   });
 });
 

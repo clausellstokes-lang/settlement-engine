@@ -31,8 +31,8 @@ const COMMAND_SECRET = [
 
 // SEX-PAIRED TITLES (the product's own pairs in `data/faceHonorifics.js`, and the ordinary English pairs); an office's title
 // held by either sex ("Lord Mayor", "-master") is NOT here (the readers' NOT A FLAG)
-const MALE_FORM = new Set(['Emir', 'Sheikh', 'Khan', 'Raja', 'Maharaja', 'Boyar', 'Godi', 'King', 'Prince', 'Duke', 'Count', 'Baron', 'Sultan', 'Shah', 'Tsar', 'Headman', 'Foreman', 'Goodman', 'Abbot', 'Monk', 'Friar', 'Patriarch', 'Earl', 'Marquis', 'Viscount']);
-const FEMALE_FORM = new Set(['Lady', 'Queen', 'Princess', 'Duchess', 'Countess', 'Baroness', 'Khatun', 'Rani', 'Maharani', 'Boyarina', 'Gydja', 'Goodwife', 'Abbess', 'Prioress', 'Nun', 'Headwoman', 'Sultana', 'Tsarina', 'Emira', 'Sheikha', 'Priestess', 'Matriarch', 'Marchioness', 'Viscountess']);
+const MALE_FORM = new Set(['Emir', 'Sheikh', 'Khan', 'Raja', 'Rājā', 'Maharaja', 'Mahārāja', 'Boyar', 'Godi', 'King', 'Prince', 'Duke', 'Count', 'Baron', 'Sultan', 'Shah', 'Tsar', 'Headman', 'Foreman', 'Goodman', 'Abbot', 'Monk', 'Friar', 'Patriarch', 'Earl', 'Marquis', 'Viscount']);
+const FEMALE_FORM = new Set(['Lady', 'Queen', 'Princess', 'Duchess', 'Countess', 'Baroness', 'Khatun', 'Rani', 'Rānī', 'Maharani', 'Mahārānī', 'Boyarina', 'Gydja', 'Goodwife', 'Abbess', 'Prioress', 'Nun', 'Headwoman', 'Sultana', 'Tsarina', 'Emira', 'Sheikha', 'Priestess', 'Matriarch', 'Marchioness', 'Viscountess']);
 const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
 
 export function law14K(T, town) {

@@ -84,7 +84,7 @@ export function chainFacts(s, ctx) {
   const hooks = safe(() => collectPlotHooks(s), []) || [];
   const stress = activeCrisisTypes(s);
   const factions = s.powerStructure?.factions || [];
-  const governing = factions.find((f) => f?.isGoverning) ?? factions[0];
+  const governing = factions.find((f) => f?.isGoverning) ?? (s.powerStructure?.seat ? undefined : factions[0]);
   const findings = ctx.findings || [];
   const has = (prefix) => findings.some((f) => f.check.startsWith(prefix));
   return {
@@ -127,7 +127,7 @@ export function chainFacts(s, ctx) {
     'chain.faithHasChurch': faith?.hasChurch ?? null,
     'chain.religiousFaction': faith?.religiousFaction ?? null,
     'chain.priorityReligion': s.config?.priorityReligion,
-    'chain.governingArchetype': governing?.category ?? governing?.archetype ?? governing?.type ?? null,
+    'chain.governingArchetype': s.powerStructure?.seat?.kind ?? governing?.category ?? governing?.archetype ?? governing?.type ?? null,
     'chain.government': s.powerStructure?.government,
     'chain.stability': s.powerStructure?.stability,
     'chain.magicReliance': magic.reading,

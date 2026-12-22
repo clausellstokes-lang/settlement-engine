@@ -27,9 +27,10 @@ import { addingActOf } from '../../src/components/townPages/AddMark.jsx';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
 import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
 import { useStore } from '../../src/store/index.js';
-import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
+import { townRumorWordsOf, rumorFrameOf } from '../../src/domain/rumors/rumorWords.js';
 import { townRumorsOf } from '../../src/domain/rumors/townRumors.js';
-import { OWN_RUMOUR_PREFIX } from '../../src/domain/rumors/rumourEdits.js';
+import { OWN_RUMOUR_PREFIX, toldIdsOf } from '../../src/domain/rumors/rumourEdits.js';
+import { RUMOR_LINES } from '../../src/data/rumors/rumorLines.js';
 import { writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 
 /** @type {any} */ let TOWN;
@@ -83,67 +84,108 @@ const seat = (over = {}) => act(() => {
 beforeEach(() => { net.saved.length = 0; net.meta.length = 0; net.pressed.length = 0; seat(); });
 afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, savedSettlements: [], activeSaveId: null, townEdit: null }); }); });
 
-const quillOf = (/** @type {HTMLElement} */ c) => within(c).queryByRole('button', { name: 'Edit the rumours' });
+// RE-AIMED (REMOVING 1, (m), the owner's words of 2026-12-22): was the one quill at the tab's head, "Edit the rumours", opening every rumour;
+// now a quill on each rumour, beside its eye, opening that one
+const quillsOf = (/** @type {HTMLElement} */ c) => within(c).queryAllByRole('button', { name: /^Edit / });
+const first_ = () => townRumorsOf(TOWN)[0].id;
 const act_ = (/** @type {HTMLElement} */ c, /** @type {string} */ words) => /** @type {HTMLElement} */ ([...c.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === words));
 const pageOf = (/** @type {HTMLElement} */ c) => /** @type {HTMLElement} */ (c.querySelector('[data-town-page="rumours"]'));
 const stored = () => useStore.getState().savedSettlements[0].settlement;
 
-describe('the Rumours tab\'s quill', () => {
-  test('drawn on the maker\'s own saved page in Edit at a desk\'s and a tablet\'s width; not at a phone\'s, not out of Edit, not without the door', () => {
+describe('the Rumours tab\'s quills', () => {
+  test('one on every rumour, after its eye, drawn on the maker\'s own saved page in Edit at a desk\'s and a tablet\'s width; not at a phone\'s, not out of Edit, not without the door', () => {
     for (const [width, drawn] of /** @type {const} */ ([[1440, true], [820, true], [600, false], [390, false]])) {
       atWidth(width);
       const { container, unmount } = render(<Live />);
-      expect(!!quillOf(container), `at ${width} px`).toBe(drawn);
+      expect(quillsOf(container).map((q) => q.getAttribute('aria-label')), `at ${width} px`).toEqual(drawn ? townRumorWordsOf(TOWN).map((w) => `Edit ${w.telling}`) : []);
       unmount();
     }
     atWidth(1440);
     const out = render(<Live editing={false} />);
     expect(out.container.querySelector('[data-testid="town-rumors"]')).not.toBeNull();
-    expect(quillOf(out.container)).toBeNull();
+    expect(quillsOf(out.container)).toEqual([]);
     out.unmount();
     const reader = render(<Live door={false} />);
-    expect(quillOf(reader.container)).toBeNull();
+    expect(quillsOf(reader.container)).toEqual([]);
   });
 });
 
 describe('the Rumours page', () => {
-  test('every rumour as written, its words a field; the words written only at Save, under dmNotes.rumours, and the tab tells them', async () => {
+  test('a rumour\'s quill opens that one, as written, its parts in the bookmark and "Delete" last; its words a field, written only at Save, under dmNotes.rumours, and the tab tells them', async () => {
     atWidth(1440);
     const { container } = render(<Live />);
-    fireEvent.click(/** @type {HTMLElement} */ (quillOf(container)));
+    fireEvent.click(quillsOf(container)[0]);
     const page = pageOf(container);
     const fields = within(page).getAllByRole('textbox', { name: 'Words' });
-    expect(fields.map((f) => /** @type {HTMLTextAreaElement} */ (f).value)).toEqual(townRumorWordsOf(TOWN).map((w) => w.telling));
+    expect(fields.map((f) => /** @type {HTMLTextAreaElement} */ (f).value)).toEqual([townRumorWordsOf(TOWN)[0].telling]);
+    const parts = [...page.querySelectorAll('[data-lk-mark]')].map((e) => e.getAttribute('data-lk-mark'));
+    expect(parts).toEqual(['Words', 'Names', 'Heard at', 'DM truth', 'Delete', 'Ready texts']);
+    expect([...page.querySelectorAll('.tp-list [data-lk-mark]')].at(-1)?.getAttribute('data-lk-mark')).toBe('Delete');
     fireEvent.change(fields[0], { target: { value: 'The well runs sweet again.' } });
     expect(stored().dmNotes).toBeUndefined();
     fireEvent.click(act_(container, 'Save'));
     await waitFor(() => expect(pageOf(container)).toBeNull());
-    const id = townRumorsOf(TOWN)[0].id;
-    expect(stored().dmNotes.rumours.edits[id].words).toBe('The well runs sweet again.');
+    expect(stored().dmNotes.rumours.edits[first_()].words).toBe('The well runs sweet again.');
     expect(container.querySelector('[data-testid="town-rumors"]')?.textContent).toContain('The well runs sweet again.');
   });
 
-  test('the die draws another line of the rumour\'s own pool; the people named and where it is heard are picks', () => {
+  // RE-AIMED (QUILLS 2, the chair's word of 2026-12-22): was the die at the field, the ready lines under it and drop-down lists of people and
+  // houses; now the form of the page of a text: "Ready texts" at the right, "Names" to press, "Heard at" as names, no drop-down list
+  test('ready texts stand at the right, one in use, and a press lays another; no drop-down list and no die at the field', () => {
     atWidth(1440);
-    const { container } = render(<Live start="rumours" />);
+    const { container } = render(<Live start={`rumour:${first_()}`} />);
     const page = pageOf(container);
-    const first = /** @type {HTMLElement} */ (page.querySelector('[data-town-rumour]'));
-    const words = /** @type {HTMLTextAreaElement} */ (within(first).getByRole('textbox', { name: 'Words' }));
-    const before = words.value;
-    let moved = false;
-    for (let i = 0; i < 12 && !moved; i += 1) { fireEvent.click(within(first).getByRole('button', { name: 'Another line' })); moved = words.value !== before; }
-    expect(moved).toBe(true);
-    const tied = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-town-rumour]')].find((s) => within(/** @type {HTMLElement} */ (s)).queryAllByRole('combobox').length >= 3));
-    expect(tied).toBeTruthy();
-    const [named] = within(tied).getAllByRole('combobox');
-    const truth = () => String(tied.querySelector('[data-town-rumour-truth]')?.textContent);
-    const told = /** @type {HTMLTextAreaElement} */ (within(tied).getByRole('textbox', { name: 'Words' })).value;
-    const other = [...named.querySelectorAll('option')].map((o) => o.value).find((v) => v && v !== /** @type {HTMLSelectElement} */ (named).value);
-    const truthBefore = truth();
-    fireEvent.change(named, { target: { value: other } });
-    expect(/** @type {HTMLTextAreaElement} */ (within(tied).getByRole('textbox', { name: 'Words' })).value).not.toBe(told);
-    expect(truth()).not.toBe(truthBefore);
+    const words = /** @type {HTMLTextAreaElement} */ (within(page).getByRole('textbox', { name: 'Words' }));
+    const column = /** @type {HTMLElement} */ (page.querySelector('.tp-pick #tp-rumour-ready'));
+    const lines = () => /** @type {HTMLElement[]} */ ([...column.querySelectorAll('li')]);
+    const inUse = () => lines().filter((l) => l.querySelector('button')?.textContent === 'In use').map((l) => l.querySelector('p')?.textContent);
+    expect([lines().length > 1, lines().length <= 6]).toEqual([true, true]);
+    expect(inUse()).toEqual([words.value]);
+    const next = /** @type {HTMLElement} */ (lines().find((l) => l.querySelector('button')?.textContent === 'Use this'));
+    fireEvent.click(/** @type {HTMLElement} */ (next.querySelector('button')));
+    expect(words.value).toBe(next.querySelector('p')?.textContent);
+    expect(inUse()).toEqual([words.value]);
+    expect([page.querySelectorAll('select').length, page.querySelectorAll('.tp-list .ek-mark--die').length]).toEqual([0, 0]);
     expect(stored().dmNotes).toBeUndefined();
+  });
+
+  test('a name pressed takes the place of the NPC the rumour names, and its truth follows; at the mark in the maker\'s own words it goes in; a house is where it is heard', async () => {
+    atWidth(1440);
+    const two = townRumorsOf(TOWN).find((r) => ['person', 'other'].every((k) => toldIdsOf(r)[k]) && (RUMOR_LINES[rumorFrameOf(TOWN, r)?.pool || ''] || []).some((l) => l.text.includes('{other}')));
+    const { container } = render(<Live start={`rumour:${two?.id}`} />);
+    const page = pageOf(container);
+    const words = /** @type {HTMLTextAreaElement} */ (within(page).getByRole('textbox', { name: 'Words' }));
+    const truth = () => String(page.querySelector('[data-town-rumour-truth]')?.textContent);
+    const [told, so] = [words.value, truth()];
+    const ids = Object.values(toldIdsOf(/** @type {any} */ (two)));
+    const other = TOWN.npcs.find((/** @type {any} */ p) => !ids.includes(p.id) && !told.includes(p.name));
+    const press = (/** @type {string} */ name) => fireEvent.click(/** @type {HTMLElement} */ (within(page).getAllByRole('button', { name }).find((b) => b.hasAttribute('data-ek-name') || b.hasAttribute('data-town-choice'))));
+    press(other.name);
+    expect([words.value !== told, truth() !== so]).toEqual([true, true]);
+    fireEvent.change(words, { target: { value: 'They say  is a thief.' } });
+    words.setSelectionRange(9, 9);
+    fireEvent.select(words);
+    press(other.name);
+    expect(words.value).toContain(`They say ${other.name} is a thief.`);
+    const printed = [...page.querySelectorAll('[data-town-choice], [data-ek-name]')].map((b) => String(b.textContent));
+    expect(printed.filter((n) => /\(\d/.test(n)), 'no name carries the catalogue\'s count').toEqual([]);
+    const counted = TOWN.institutions.map((/** @type {any} */ h) => String(h.name)).filter((/** @type {string} */ n) => /\(\d/.test(n));
+    const house_ = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-ek-name]')].find((b) => counted.some((/** @type {string} */ n) => n.startsWith(`${b.textContent} (`))));
+    fireEvent.click(house_);
+    expect(words.value, 'a house goes in as it is printed').toContain(String(house_.textContent));
+    expect(words.value).not.toMatch(/\(\d/);
+    fireEvent.change(words, { target: { value: `They say ${other.name} is a thief.` } });
+    // "Heard at": one name on the black blot, the house the rumour holds, else "None"; a press on another takes the blot
+    const heard = () => [...page.querySelectorAll('[data-town-choice][aria-pressed="true"]')].map((b) => b.getAttribute('data-town-choice'));
+    expect(heard()).toEqual([String(two?.place?.name || '')]);
+    const house = /** @type {HTMLElement} */ ([...page.querySelectorAll('[data-town-choice]')].find((b) => ![...heard(), ''].includes(b.getAttribute('data-town-choice'))));
+    fireEvent.click(house);
+    expect(heard()).toEqual([house.getAttribute('data-town-choice')]);
+    press('None');
+    expect(heard()).toEqual(['']);
+    fireEvent.click(act_(container, 'Save'));
+    await waitFor(() => expect(pageOf(container)).toBeNull());
+    expect(stored().dmNotes.rumours.edits[String(two?.id)]).toMatchObject({ words: `They say ${other.name} is a thief.`, place: '' });
   });
 
   test('"Add rumour" stands in the bookmark; the maker\'s own words, with the maker\'s truth, saved as an added rumour', async () => {
@@ -164,19 +206,20 @@ describe('the Rumours page', () => {
     expect(townRumorsOf(TOWN).some((r) => r.id === a.id)).toBe(false);
   });
 
-  test('an added rumour the share lifts, removed: its showing taken out in the same save (the save first, then the row, then the press)', async () => {
-    const id = `${OWN_RUMOUR_PREFIX}zq1`;
-    const settlement = { ...JSON.parse(JSON.stringify(TOWN)), dmNotes: { rumours: { edits: {}, added: [{ id, words: 'A wolf at the ford.' }] } } };
+  // RE-AIMED (REMOVING 1, (m)): was "Remove" on an added rumour alone; now "Delete", "Yes" on every rumour, one the town made too
+  test.each([['an added', true], ['a made']])('%s rumour the share lifts, deleted: its showing taken out in the same save (the save first, then the row, then the press)', async (_which, added = false) => {
+    const id = added ? `${OWN_RUMOUR_PREFIX}zq1` : townRumorsOf(TOWN)[0].id;
+    const settlement = { ...JSON.parse(JSON.stringify(TOWN)), dmNotes: { rumours: { edits: {}, added: added ? [{ id, words: 'A wolf at the ford.' }] : [] } } };
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${id}`, hidden: false }]);
     act(() => { useStore.setState((st) => ({ savedSettlements: [{ ...st.savedSettlements[0], settlement, gallery_member_overrides: lifted }] })); });
     atWidth(1440);
-    const { container } = render(<Live start="rumours" />);
+    const { container } = render(<Live start={`rumour:${id}`} />);
     const page = pageOf(container);
     const row = /** @type {HTMLElement} */ (page.querySelector(`[data-town-rumour="${id}"]`));
-    fireEvent.click(within(row).getByRole('button', { name: 'Remove' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Yes' }));
     fireEvent.click(act_(container, 'Save'));
     await waitFor(() => expect(pageOf(container)).toBeNull());
-    expect(stored().dmNotes.rumours.added).toEqual([]);
+    expect(stored().dmNotes.rumours).toEqual({ edits: {}, added: [], ...(added ? {} : { removed: [id] }) });
     expect(net.saved).toHaveLength(1);
     expect(JSON.stringify(net.saved[0].memberOverrides)).not.toContain(id);
     expect(net.meta).toHaveLength(1);
@@ -187,15 +230,16 @@ describe('the Rumours page', () => {
 
   test('Cancel with a change waiting asks once; Cancel with none closes', () => {
     atWidth(1440);
-    const { container } = render(<Live start="rumours" />);
+    const { container } = render(<Live start={`rumour:${first_()}`} />);
     fireEvent.click(act_(container, 'Cancel'));
     expect(pageOf(container)).toBeNull();
     cleanup();
-    const again = render(<Live start="rumours" />);
+    const again = render(<Live start={`rumour:${first_()}`} />);
     const fields = within(pageOf(again.container)).getAllByRole('textbox', { name: 'Words' });
     fireEvent.change(fields[0], { target: { value: 'Other words.' } });
     fireEvent.click(act_(again.container, 'Cancel'));
-    expect(within(document.body).getByText('Leave this edit?')).toBeTruthy();
+    expect(within(/** @type {HTMLElement} */ (again.container.querySelector('.lk-dr__actions'))).getByText('Leave this edit?')).toBeTruthy();
+    expect(document.querySelector('[role="dialog"], [role="alertdialog"]')).toBeNull();
     expect(pageOf(again.container)).not.toBeNull();
   });
 });

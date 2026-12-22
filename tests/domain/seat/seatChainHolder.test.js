@@ -177,12 +177,12 @@ describe('1. RED FIRST: the six kept-form transfers, through U5-STALE: every sur
   it('the six: each form kept, the seat passed to Merchant Guilds, the hat on the holder\'s first, named by every surface', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { settType: 'town', seed: 'u7p-town-8', form: 'Town Mayor', oldHouse: 'Artisans', oldPerson: 'Judith Weber', oldTitle: 'the smelt master', person: 'Felix Naumann', hats: 'the senior guild master and Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-15', form: 'Democratic assembly', oldHouse: 'The Merchant Bloc', oldPerson: 'Dietrich Engel', oldTitle: 'the exchange master', person: 'Josefine Wolf', hats: 'the senior guild master and Speaker of the Assembly' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-21', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Dietmar Uhl', oldTitle: 'the exchange master', person: 'Christine Jäger', hats: 'the senior guild master and Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-26', form: 'Grand Council', oldHouse: 'The Commercial Circle', oldPerson: 'Brunhild Steiner', oldTitle: 'the exchange master', person: 'Gertrude Moser', hats: 'the senior guild master and Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-27', form: 'Grand Council', oldHouse: 'The Guild Alliance', oldPerson: 'Conrad Brandt', oldTitle: 'the exchange master', person: 'Katharina Rosenfeld', hats: 'the senior guild master and Lord Mayor' },
-      { settType: 'metropolis', seed: 'u7p-metropolis-28', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Josef Frank', oldTitle: 'the exchange master', person: 'Notburga Weber', hats: 'the senior guild master and Lord Mayor' },
+      { settType: 'town', seed: 'u7p-town-8', form: 'Town Mayor', oldHouse: 'Artisans', oldPerson: 'Judith Weber', oldTitle: 'the smelt master', person: 'Felix Naumann', hats: 'Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-15', form: 'Democratic assembly', oldHouse: 'The Merchant Bloc', oldPerson: 'Dietrich Engel', oldTitle: 'the exchange master', person: 'Josefine Wolf', hats: 'Speaker of the Assembly' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-21', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Dietmar Uhl', oldTitle: 'the exchange master', person: 'Christine Jäger', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-26', form: 'Grand Council', oldHouse: 'The Commercial Circle', oldPerson: 'Brunhild Steiner', oldTitle: 'the exchange master', person: 'Gertrude Moser', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-27', form: 'Grand Council', oldHouse: 'The Guild Alliance', oldPerson: 'Conrad Brandt', oldTitle: 'the exchange master', person: 'Katharina Rosenfeld', hats: 'Lord Mayor' },
+      { settType: 'metropolis', seed: 'u7p-metropolis-28', form: 'Grand Council', oldHouse: 'The Trade Compact', oldPerson: 'Josef Frank', oldTitle: 'the exchange master', person: 'Notburga Weber', hats: 'Lord Mayor' },
     ], ({ settType, seed, form, oldHouse, oldPerson, oldTitle, person, hats }) => {
       const born = bear(settType, seed);
       expect(seatLaw.resolveSeatLawVersion(born), `${seed}: born under the seat law`).toBe(2);
@@ -369,7 +369,7 @@ describe('7. U5-STALE\'s controls: a law-1 place is untouched; a holder with no 
     expect(seatCandidatesOf(after).map((n) => n.name), 'nobody wears the hat').toEqual([]);
     const chain = rulingChainOf(after);
     expect(chain.npc, 'the chain names nobody').toBeNull();
-    expect(chain.absence?.line, 'the seat reads unfilled').toBe('No named seat-holder stands in the record. The chain ends, honestly, at the power.');
+    expect(chain.absence?.line, 'the seat reads unfilled').toBe('No holder recorded.');
   }, 60_000);
 });
 
@@ -463,7 +463,7 @@ describe('9. U5-STALE, both sides by name: the hat moves off the old house\'s pe
     expect(rankIn(card(after, 'Judith Weber'), 'Town Mayor'), 'after: she does not').toBeUndefined();
     expect(cardHatsOf(card(after, 'Judith Weber')), 'after: her own title alone').toBe('the smelt master');
     expect(rankIn(card(after, 'Felix Naumann'), 'Town Mayor'), 'after: the winner\'s first wears it').toBe(1);
-    expect(cardHatsOf(card(after, 'Felix Naumann')), 'after: both his hats').toBe('the senior guild master and Mayor');
+    expect(cardHatsOf(card(after, 'Felix Naumann')), 'after: the office alone (R90)').toBe('Mayor');
   }, 60_000);
   it('KEEPS, THE CROWN: Royal Authority kept by the Merchant Guilds; Aldric Vane, the sovereign (no other house\'s first), keeps it; Corin Marsh does not take it', () => {
     const r = transferRulingPower(crownCity(), 'Merchant Guilds', { cause: 'coup', seatCircumstances: ['trade_wealth'] });

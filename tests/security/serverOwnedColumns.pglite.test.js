@@ -33,8 +33,8 @@ const COLUMN_CLASSES = Object.freeze({
     updated_at: 'OWNER',
     ai_data: 'OWNER',
     is_public: 'OWNER',
-    public_slug: 'OWNER',
-    published_at: 'OWNER',
+    public_slug: 'SERVER', // 236: written by the server's functions alone
+    published_at: 'SERVER', // 236: written by the server's functions alone
     view_count: 'SERVER',
     is_curated: 'SERVER',
     curated_order: 'SERVER',
@@ -66,8 +66,8 @@ const COLUMN_CLASSES = Object.freeze({
     is_featured: 'SERVER',
     featured_order: 'SERVER',
     visibility: 'OWNER',
-    unlisted_slug: 'OWNER',
-    parked_unlisted_slug: 'OWNER', // 222 (SHARE MODEL 1): a Public settlement's players' link, parked; the owner's, as unlisted_slug is
+    unlisted_slug: 'SERVER', // 236: written by the server's functions alone
+    parked_unlisted_slug: 'SERVER', // 222 (SHARE MODEL 1): a Public settlement's players' link, parked; 236: the server's, as unlisted_slug is
     gallery_summary: 'OWNER', // 222 (SHARE MODEL 1): the Gallery card's Summary
     moderation_banned_at: 'SERVER',
     moderation_banned_by: 'SERVER',
@@ -75,6 +75,7 @@ const COLUMN_CLASSES = Object.freeze({
     dossier_edits: 'SERVER', // 225 (EDIT MODE): the maker's edits, written by save_dossier_part alone
     shared_copy: 'SERVER', // 225 (EDIT MODE): the shared copy, written by update_shared_page alone
     shared_at: 'SERVER', // 225 (EDIT MODE): the time of the last press, written by update_shared_page alone
+    gallery_tile: 'SERVER', // 234: the tile the Gallery's lists read, written by the trigger alone
   }),
   saved_maps: Object.freeze({
     id: 'OWNER',
@@ -91,8 +92,8 @@ const COLUMN_CLASSES = Object.freeze({
     inactive_since: 'SERVER',
     retention_expires_at: 'SERVER',
     is_public: 'OWNER',
-    public_slug: 'OWNER',
-    published_at: 'OWNER',
+    public_slug: 'SERVER', // 236: written by the server's functions alone
+    published_at: 'SERVER', // 236: written by the server's functions alone
     view_count: 'SERVER',
     share_kind: 'OWNER',
     gallery_share_campaign: 'OWNER',
@@ -115,7 +116,7 @@ const COLUMN_CLASSES = Object.freeze({
     is_featured: 'SERVER',
     featured_order: 'SERVER',
     visibility: 'OWNER',
-    unlisted_slug: 'OWNER',
+    unlisted_slug: 'SERVER', // 236: written by the server's functions alone
     moderation_banned_at: 'SERVER',
     moderation_banned_by: 'SERVER',
     moderation_ban_reason: 'SERVER',
@@ -229,9 +230,9 @@ describe("the server's own definer writers still write (one call each)", () => {
     const [row] = (await db.query(`select view_count from public.settlements where id = '${id}'`)).rows;
     expect(row.view_count).toBe(1);
   });
-  it('bump_map_import (a signed-in non-owner) counts an import of a public, importable map', async () => {
+  it('bump_map_import (service_role, for a non-owner) counts an import of a public, importable map', async () => {
     const id = (await db.query(`insert into public.saved_maps (user_id, name, is_public, public_slug, gallery_importable) values ('${OWNER_ID}', 'm', true, 'probe-map', true) returning id`)).rows[0].id;
-    const r = await asRole('authenticated', OTHER_ID, `select public.bump_map_import('probe-map')`);
+    const r = await asRole('service_role', OTHER_ID, `select public.bump_map_import('probe-map')`);
     expect(r.ok ? 'ok' : r.err).toBe('ok');
     const [row] = (await db.query(`select import_count from public.saved_maps where id = '${id}'`)).rows;
     expect(row.import_count).toBe(1);

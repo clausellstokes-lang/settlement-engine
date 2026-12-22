@@ -1,17 +1,15 @@
 /**
  * creditLedgerHarness.js — shared pglite harness for the credit/money RPCs.
  *
- * Loads the ACTUAL, NET-CURRENT PL/pgSQL function bodies (get_credit_balance +
- * allocations from 018, spend_credits from 192, system_grant_credits from 024,
+ * Loads the ACTUAL, NET-CURRENT PL/pgSQL function bodies (get_credit_balance and
+ * spend_credits from 245, system_grant_credits from 240,
  * refund_credits from 087 (net-current), admin_grant_credits from 009) into an in-process Postgres
  * (pglite) over a minimal schema mirror. auth.uid()/auth.role()/privileged are
  * GUC stubs; _audit_action is a no-op.
  *
- * NOTE: get_credit_balance is loaded from 018 to exercise the BALANCE MATH, which
- * migration 110 leaves byte-identical. 110 also adds an ownership/IDOR guard to the
- * same function; that guard is exercised separately by creditBalanceIdorGuard.
- * pglite.test.js (loading 110's body). The harness's callers read self or run with a
- * NULL auth.uid(), so the guard would be a no-op here regardless.
+ * NOTE: get_credit_balance carries 110's ownership/IDOR guard; that guard is
+ * exercised separately by creditBalanceIdorGuard.pglite.test.js. The harness's
+ * callers read self or run with a NULL auth.uid(), so it is a no-op here.
  *
  * This is the extracted setup that creditLedger.pglite.test.js pioneered, so the
  * unit suite AND the composed money-path JOURNEY test (moneyPathJourney.pglite.
@@ -28,7 +26,8 @@ export const MIG = {
   '018': resolve(dir, '018_account_billing_models_credits.sql'),
   '024': resolve(dir, '024_billing_retention_and_atomic_mutations.sql'),
   '087': resolve(dir, '087_review_money_hardening.sql'),
-  '192': resolve(dir, '192_tier_credit_multiplier.sql'),
+  '240': resolve(dir, '240_grant_names_its_own_source.sql'),
+  '245': resolve(dir, '245_balance_read_faster.sql'),
   // 097/098: the allocation-within-grant backstop trigger (097 shipped the
   // constraint trigger; 098 is the net-current function body — 097's AFTER-
   // trigger double-count fix). Registered here so creditAllocationTrigger.
@@ -111,15 +110,13 @@ export async function makeCreditLedgerDb() {
       primary key (source, idempotency_key)
     );
   `);
-  await db.exec(extractFn('018', 'get_credit_balance'));
+  await db.exec(extractFn('245', 'get_credit_balance'));
   // 024 is immutable historical evidence (the original 3/4/5 schedule). The
-  // current charge body is 192: 174's 5/4/6 forward reprice plus an inert tier
-  // multiplier. Testing 192 keeps paid-path assertions current without editing
+  // current charge body is 245's: 174's 5/4/6 forward reprice plus 192's inert tier
+  // multiplier. Testing 245 keeps paid-path assertions current without editing
   // an already-applied migration.
-  await db.exec(extractFn('192', 'spend_credits'));
-  // pglite can't resolve the <<grant_fn>> block label as a qualifier for a
-  // function PARAMETER; re-qualify by the function name (behaviorally identical).
-  await db.exec(extractFn('024', 'system_grant_credits').replace(/\bgrant_fn\.source\b/g, 'system_grant_credits.source'));
+  await db.exec(extractFn('245', 'spend_credits'));
+  await db.exec(extractFn('240', 'system_grant_credits'));
   // refund_credits net-current = 087 (085 added service-role awareness; 087 added
   // the FOR UPDATE serialization + the unique-index backstop). Loading it here is
   // what makes the journey + unit suites exercise the ACTUAL production function,

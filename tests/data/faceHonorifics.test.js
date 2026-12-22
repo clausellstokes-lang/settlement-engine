@@ -190,8 +190,8 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
     // re-keyed 2026-11-17 (BAR8 K-PEOPLE 14g, ruling BR14, C36170): the arabic lord is the pair Emir / Emira
     arabic: {
       'the eldest': ['Sheikh', 'Sheikh'], 'the village elder': ['Sheikh', 'Sheikh'], 'the headman': ['Sheikh', 'Sheikh'],
-      'the lord': ['Emir', 'Emira'], 'the governor': ['Wali', 'Wali'], 'the royal governor': ['Wali', 'Wali'],
-      'the priest': ['Imam', 'Imam'], 'the elder priest': ['Imam', 'Imam'], 'the garrison commander': ['Qaid', 'Qaid'],
+      'the lord': ['Emir', 'Emira'], 'the governor': ['Wālī', 'Wālī'], 'the royal governor': ['Wālī', 'Wālī'],
+      'the priest': ['Imam', 'Imam'], 'the elder priest': ['Imam', 'Imam'], 'the garrison commander': ['Qāid', 'Qāid'],
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], // SOUTH ASIAN BUILD 1, U1 (E-150), in each of the five
     },
     norse: {
@@ -206,7 +206,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
     mesoamerican: { 'the lord': ['Tlatoani', 'Tlatoani'], 'the monarch': ['Huey Tlatoani', 'Huey Tlatoani'], 'the priest': ['Tlamacazqui', 'Tlamacazqui'],
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
     south_asian: {
-      'the headman': ['Mukhiya', 'Mukhiya'], 'the lord': ['Raja', 'Rani'], 'the monarch': ['Maharaja', 'Maharani'], 'the priest': ['Purohit', 'Purohit'],
+      'the headman': ['Mukhiya', 'Mukhiya'], 'the lord': ['Rājā', 'Rānī'], 'the monarch': ['Mahārāja', 'Mahārānī'], 'the priest': ['Purohit', 'Purohit'],
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
     steppe: {
@@ -214,7 +214,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       'the priest': ['Shaman', 'Shaman'],
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
-    east_asian: { 'the lord': ['Daimyo', 'Daimyo'], 'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
+    east_asian: { 'the lord': ['Daimyō', 'Daimyō'], 'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
     greek: { 'the mayor': ['Archon', 'Archon'], 'the commander': ['Strategos', 'Strategos'], 'the high priest': ['Hierophant', 'Hierophant'] },
   };
   const seeds = Array.from({ length: 24 }, (_, i) => `seed-${i}`);

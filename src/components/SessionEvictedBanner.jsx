@@ -18,39 +18,20 @@
  * body never touches the first-paint closure.
  */
 import { useState } from 'react';
-import { X } from 'lucide-react';
 import { useStore } from '../store/index.js';
-import IconButton from './primitives/IconButton.jsx';
-import { sans, FS, SP } from './theme.js';
-import { useNoticeLight } from './SiteNotices.jsx';
+import { Notice } from './SiteNotices.jsx';
 
 export default function SessionEvictedBanner() {
   const evicted = useStore((s) => s.sessionEvicted);
   const [dismissed, setDismissed] = useState(false);
-  const light = useNoticeLight();
 
   if (!evicted || dismissed) return null;
 
   return (
-    <div
-      role="alert"
-      className="sf-notice"
-      style={{
-        // A LINE IN THE PAGE'S FLOW (POP-UPS 6, unit (7), S4): no layer, ground or rule of its own (components/SiteNotices.jsx).
-        display: 'flex', alignItems: 'center', gap: SP.md, padding: `${SP.sm}px 0`, textAlign: 'left',
-        color: 'var(--sf-notice-ink, var(--oc-ink-body, #4A3B22))',
-        fontFamily: sans, fontSize: FS.sm, lineHeight: 1.4,
-      }}
-    >
-      <span>
-        Signed out: your account signed in on another device.
-        Unsaved work stays only while this page is open.
-        To keep it, sign in here with your password, or open an emailed sign-in link in another tab;
-        any other way reloads the page and loses it.
-      </span>
-      <span style={{ flexShrink: 0 }}>
-        <IconButton Icon={X} label="Dismiss" onClick={() => setDismissed(true)} size="md" tone={light ? 'inverse' : undefined} />
-      </span>
-    </div>
+    <Notice role="alert" onDismiss={() => setDismissed(true)}>
+      Signed out: your account signed in on another device.
+      To keep unsaved work, leave this page open and sign in here with your password,
+      or open an emailed sign-in link in another tab. Any other way loses it.
+    </Notice>
   );
 }

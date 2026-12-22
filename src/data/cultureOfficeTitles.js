@@ -27,6 +27,7 @@
  */
 
 import { CIVIC_OFFICE_BY_SIZE, OFFICE_TITLES } from './officeTitles.js';
+import { GOVERNMENT_BOXES } from './governmentGrid.js';
 
 /** @typedef {string | Readonly<{ male: string, female: string }>} OfficeCell */
 /** @typedef {Readonly<Partial<Record<string, OfficeCell>>>} OfficeLadder tier → cell; an absent tier falls back */
@@ -96,7 +97,7 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
   germanic: Object.freeze({
     sovereign: ladder(null, null, null, pair('Graf', 'Gräfin'), pair('König', 'Königin'), pair('Kaiser', 'Kaiserin')),
     appointed: ladder('Vogt', 'Vogt', 'Vogt', 'Vogt', 'Landvogt', 'Statthalter'),
-    headman: ladder('Bauermeister', 'Bauermeister', 'Schultheiss', 'Burgomaster', 'Burgomaster', 'Burgomaster'), // TITLES-3 at thorp and hamlet: the village's head
+    headman: ladder('Bauermeister', 'Bauermeister', 'Schultheiß', 'Burgomaster', 'Burgomaster', 'Burgomaster'), // TITLES-3 at thorp and hamlet: the village's head
     council: ladder(null, null, null, 'Burgomaster', 'Burgomaster', 'Burgomaster'),
     guild: ladder(null, null, null, 'Zunftmeister', 'Zunftmeister', 'Zunftmeister'), // TITLES-2: the guild's master
     military: ladder(null, null, null, null, 'Marschall', 'Marschall'), // TITLES-2: the army's marshal
@@ -119,12 +120,12 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
   }),
   arabic: Object.freeze({
     sovereign: ladder(null, null, pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Emir', 'Emira'), pair('Sultan', 'Sultana')),
-    appointed: ladder(null, null, null, null, 'Wali', 'Wali'),
-    headman: ladder('Mukhtar', 'Mukhtar', 'Mukhtar', "Ra'is", "Ra'is", "Ra'is"),
-    council: ladder(null, null, null, "Ra'is", "Ra'is", "Ra'is"), // TITLES-2: head of the notables
+    appointed: ladder(null, null, null, null, 'Wālī', 'Wālī'),
+    headman: ladder('Mukhtār', 'Mukhtār', 'Mukhtār', "Ra'īs", "Ra'īs", "Ra'īs"),
+    council: ladder(null, null, null, "Ra'īs", "Ra'īs", "Ra'īs"), // TITLES-2: head of the notables
     elders: ladder(pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha'), pair('Sheikh', 'Sheikha')),
-    merchant: ladder(null, null, null, 'Shahbandar', 'Shahbandar', 'Shahbandar'),
-    military: ladder(null, null, 'Qaid', 'Qaid', 'Amir al-Juyush', 'Amir al-Juyush'), // TITLES-2 at city and up: commander of the armies
+    merchant: ladder(null, null, null, 'Shāhbandar', 'Shāhbandar', 'Shāhbandar'),
+    military: ladder(null, null, 'Qāid', 'Qāid', 'Amīr al-Juyūsh', 'Amīr al-Juyūsh'), // TITLES-2 at city and up: commander of the armies
   }),
   norse: Object.freeze({
     sovereign: ladder(null, null, 'Jarl', 'Jarl', pair('King', 'Queen'), pair('High King', 'High Queen')),
@@ -144,10 +145,10 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
     military: ladder(null, null, 'Voivode', 'Voivode', 'Voivode', 'Voivode'),
   }),
   east_asian: Object.freeze({
-    sovereign: ladder(null, null, null, 'Daimyo', 'Daimyo', null),
-    appointed: ladder(null, null, 'Daikan', 'Bugyo', 'Bugyo', 'Bugyo'),
+    sovereign: ladder(null, null, null, 'Daimyō', 'Daimyō', null),
+    appointed: ladder(null, null, 'Daikan', 'Bugyō', 'Bugyō', 'Bugyō'),
     headman: ladder('Nanushi', 'Nanushi', 'Nanushi', 'Toshiyori', 'Toshiyori', 'Toshiyori'), // TITLES-2 at town and up: the town elder
-    council: ladder(null, null, null, 'Toshiyori', 'Toshiyori', 'Tairo'), // TITLES-2: the town elder; the great elder
+    council: ladder(null, null, null, 'Toshiyori', 'Toshiyori', 'Tairō'), // TITLES-2: the town elder; the great elder
     elders: ladder(null, null, null, 'Toshiyori', 'Toshiyori', 'Toshiyori'), // TITLES-2: the town elder (Otona below town struck by the chair: shrine-parish origin)
     military: ladder(null, null, 'Kumigashira', 'Obangashira', 'Obangashira', 'Obangashira'), // TITLES-2: the squad's leader; captain of the guard
   }),
@@ -159,15 +160,15 @@ export const CULTURE_OFFICE_TITLES = Object.freeze({
     military: ladder(null, null, null, 'Tlacateccatl', 'Tlacateccatl', 'Tlacateccatl'), // TITLES-2: the army's general
   }),
   south_asian: Object.freeze({
-    sovereign: ladder(null, null, null, pair('Raja', 'Rani'), pair('Maharaja', 'Maharani'), pair('Samrat', 'Samrajni')),
+    sovereign: ladder(null, null, null, pair('Rājā', 'Rānī'), pair('Mahārāja', 'Mahārānī'), pair('Samrāt', 'Samrājnī')),
     appointed: ladder(null, null, null, 'Faujdar', 'Subahdar', 'Subahdar'),
     headman: ladder('Mukhiya', 'Mukhiya', 'Mukhiya', null, null, null),
     council: ladder(null, null, 'Sarpanch', 'Sarpanch', null, null),
     elders: ladder('Sarpanch', 'Sarpanch', 'Sarpanch', 'Sarpanch', null, null), // TITLES-2: head of the panchayat
-    assembly: ladder(null, null, 'Sabhapati', 'Sabhapati', 'Sabhapati', 'Sabhapati'),
+    assembly: ladder(null, null, 'Sabhāpati', 'Sabhāpati', 'Sabhāpati', 'Sabhāpati'),
     merchant: ladder(null, null, null, 'Nagarsheth', 'Nagarsheth', 'Nagarsheth'),
     guild: ladder(null, null, null, 'Jetthaka', 'Jetthaka', 'Jetthaka'), // TITLES-2: the craft guild's chief
-    military: ladder(null, null, null, 'Senapati', 'Senapati', 'Senapati'),
+    military: ladder(null, null, null, 'Senāpati', 'Senāpati', 'Senāpati'),
   }),
   steppe: Object.freeze({
     sovereign: ladder(null, null, null, pair('Khan', 'Khatun'), pair('Khan', 'Khatun'), pair('Khagan', 'Khatun')),
@@ -234,13 +235,31 @@ export const todayOfficeTitle = (government, tier) =>
   own(OFFICE_TITLES, currentGovernmentName(government)) || own(CIVIC_OFFICE_BY_SIZE, tier) || 'Mayor'; // CULTURE-TRUE 127 (U6b): an old name reads as the new
 
 /**
- * THE TITLE, NEVER BLANK (the chair's CT1): the culture's word, else the base ladder's, else today's title for the
- * government at that size.
- * @param {{ family: string, tier: string, culture?: string | null, government?: string | null, sovereign?: boolean,
- *   sex?: string | null }} args @returns {string}
+ * THE TITLE OF A SEAT THE GRID NAMES (the governments, TWO 10): the grid's own title for its box, in the ruler's form; under
+ * a council or an assembly the title of its first member. A king or a queen stands in a city and in a metropolis alike:
+ * no box makes an emperor. Null where the seat holds no box (a name the grid does not know): the culture's word then stands.
+ * A title says nothing of what its holder can do, and is worked out from the seat alone.
+ * @param {{ box?: string|null, name?: string|null, title?: string|null, first?: string|null, sex?: string|null }|null|undefined} seat
+ *   `powerStructure.seat`, or any government on it (the crisis's, the standing one, the reader's)
+ * @param {string|null} [sex] the ruler's, where the seat states none @returns {string|null}
  */
-export function officeTitleIn({ family, tier, culture = null, government = null, sovereign = false, sex = null }) {
-  return officeTitleOf({ family, tier, culture, sovereign, sex }) ?? todayOfficeTitle(government, tier);
+export function officeTitleOfSeat(seat, sex = null) {
+  if (typeof seat?.title === 'string' && seat.title) return seat.title;
+  if (typeof seat?.first === 'string' && seat.first) return seat.first; // a body's first, stored in the culture's word
+  if (!seat?.box) return null;
+  const boxes = GOVERNMENT_BOXES.filter((b) => b.key === seat.box);
+  const box = boxes.find((b) => b.name === seat.name || b.femaleName === seat.name) ?? boxes[0];
+  return box ? ((seat.sex ?? sex) === 'female' && box.femaleRuler) || box.ruler : null;
+}
+
+/**
+ * THE TITLE, NEVER BLANK (the chair's CT1): where the record holds a seat, the grid's; else the culture's word, else the
+ * base ladder's, else today's title for the government at that size.
+ * @param {{ family: string, tier: string, culture?: string | null, government?: string | null, sovereign?: boolean,
+ *   sex?: string | null, seat?: Parameters<typeof officeTitleOfSeat>[0] }} args @returns {string}
+ */
+export function officeTitleIn({ family, tier, culture = null, government = null, sovereign = false, sex = null, seat = null }) {
+  return officeTitleOfSeat(seat, sex) ?? officeTitleOf({ family, tier, culture, sovereign, sex }) ?? todayOfficeTitle(government, tier);
 }
 
 /** The criminals' group card's heading (the owner's word; the same in every culture until the owner rules). */
@@ -271,6 +290,9 @@ export const CULTURE_OFFICE_WORDS = Object.freeze((() => {
   return [...out.values()];
 })());
 
+/** A word with its accents taken off, in small letters. @param {string} w @returns {string} */
+const plainLetters = (w) => w.normalize('NFD').replace(new RegExp('[\\u0300-\\u036f]', 'g'), '').replace(/ß/g, 'ss').toLowerCase();
+
 /** Today's crown words (domain/people/cardPowers.js :: CROWN_OFFICES): an empty crown is kept by a regent. */
 const TODAY_CROWN_WORDS = Object.freeze(['King', 'Queen', 'Monarch']);
 
@@ -286,7 +308,7 @@ const TODAY_CROWN_WORDS = Object.freeze(['King', 'Queen', 'Monarch']);
 export function officeWordInfo(word) {
   const w = typeof word === 'string' ? word.trim().toLowerCase() : '';
   if (!w) return null;
-  const rows = CULTURE_OFFICE_WORDS.filter((r) => r.word.toLowerCase() === w);
+  const rows = CULTURE_OFFICE_WORDS.filter((r) => plainLetters(r.word) === plainLetters(w)); // a place saved before the accents holds the plain word
   /** @type {Set<string>} */
   const families = new Set(rows.map((r) => r.family));
   for (const [name, title] of Object.entries(OFFICE_TITLES)) if (title.toLowerCase() === w) families.add(own(GOVERNMENT_FAMILY, name) || 'headman');

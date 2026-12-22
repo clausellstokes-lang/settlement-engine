@@ -73,12 +73,14 @@ export function cardPowerParts(card, powerOrder = []) {
  * keeper of an empty seat its caretaker's form (COHERENCE-POWERS-3, F7: "Acting Reeve, first of Elected Reeve").
  * @param {unknown} card @param {string[]} [powerOrder] @param {string | null} [governing] the governing power's name
  * @param {boolean} [keeper] the card keeps the governing power's seat while it stands empty (seatKeeper.js :: seatKeeperOf)
+ * @param {{ title?: string | null, keeperForm?: string } | null} [seated] what the record's seat gives this card (GOVERNMENT ONE 7: seat/seatOffice.js
+ *   :: seatTitleOnCard, seatKeeper.js :: seatedKeeperForm); a title that the card does not hold is printed from here and is never on it
  * @returns {string}
  */
-export function cardPowerLine(card, powerOrder = [], governing = null, keeper = false) {
+export function cardPowerLine(card, powerOrder = [], governing = null, keeper = false, seated = null) {
   const held = officeAsHeld(card, cardOfficeOf(card)); // CULTURE-TRUE 127 (127-33): the office as its holder holds it (print)
   // COHERENCE-POWERS-3 (F7): the keeper of an empty seat holds its office in the caretaker's form
-  const office = held && keeper ? caretakerFormOf(held, governing) : held;
+  const office = (keeper ? seated?.keeperForm : seated?.title) || (held && keeper ? caretakerFormOf(held, governing) : held);
   const parts = cardPowerParts(card, powerOrder);
   const seat = office && governing ? parts.find((p) => p.power === governing && p.rank === 1) : null;
   // the office leads the line: the seat, then the card's other standings in their order
@@ -125,32 +127,22 @@ export function cardOfficeOf(card) {
 }
 
 /**
- * THE TWO HATS, as one phrase: "the miller and Reeve" for the dual-hat leader, else the card's role
- * (the office's own face, a minted seat, a DM's person). The seat's lines read it (the Power tab's seat
- * row, the governance account).
+ * WHAT THE ONE IN A SEAT IS CALLED: their office alone, where the card holds one (R90, the owner's word of 2026-12-22: the official title
+ * replaces the trade, "Headman" and never "the miller and Headman"), else the card's role (the office's own face, a minted seat, a DM's
+ * person). The seat's lines read it (the Power tab's seat row, the governance account).
+ * K10 (point 124c): a name that already holds the word in brackets ("Senggum Chagatai (the senior guild master)") is not followed by it.
  * @param {unknown} card @returns {string}
  */
 export function cardHatsOf(card) {
   const c = recordOf(card);
   const office = cardOfficeOf(card);
   const title = String(c.title || '').trim();
-  // COHERENCE-POWERS-5 (N7; REVIEW-POWERS-2 at e86d069be): where the house title already carries the office's word ("the
-  // boat-headman" beside Headman, "the priest" beside Elder Priest), the office is dropped from the phrase, never doubled
-  // K10 (point 124c): a born name that already holds its title in brackets ("Senggum Chagatai (the senior guild master)") is not
-  // followed by it again: the hats keep the office alone, or nothing (`nameHoldsRole.js`, the one helper)
-  const held = nameHoldsRole(c.name, title);
-  // CULTURE-TRUE 127 (127-20): "the same office" is decided by the title's FACE KEY (the house's own `institution.title`, which a
-  // holder's form leaves unmoved), never by its printed word: a woman priest born "the priestess" beside Elder Priest prints her
-  // one form once ("…, the priestess, holds its seat"), and so does a woman boat-headman "the boat-master" beside Headman
-  if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(office)) return held ? '' : title;
-  if (office) return held ? officeAsHeld(card, office) : `${title} and ${officeAsHeld(card, office)}`; // 127-33: printed through the door
+  if (office) return officeAsHeld(card, office); // 127-33: printed through the door
   const role = String(c.role || '').trim();
   const shown = officeAsHeld(card, role); // 127-33, 127-35: the role as printed (a 127 face's role prints as her title)
-  return nameHoldsRole(c.name, shown) || (held && shown === title) ? '' : shown;
+  return nameHoldsRole(c.name, shown) || (nameHoldsRole(c.name, title) && shown === title) ? '' : shown;
 }
 
-/** A title's last word, lower case, a hyphened word's last part ("the boat-headman" → "headman"). @param {string} words */
-const lastWordOf = (words) => String(words).toLowerCase().split(/[\s-]+/).filter(Boolean).pop() || '';
 
 /**
  * The card's FIRST-RANK power's name (its best standing), or null for a card in no power.

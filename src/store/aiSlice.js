@@ -32,6 +32,8 @@
 import { persistSaveUpdate } from './campaignSliceShared.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
+import { freeNarrationModel, readFreeNarrationUnused } from '../lib/freeNarration.js';
+import { CREDITS_UNREAD } from './creditsSlice.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // researchCapture.js is reached through import() only (captureAiPolished below), the house
 // idiom saveMoments.js / settlementRenameHelpers.js / canonLifecycleTelemetry.js already use.
@@ -55,9 +57,11 @@ import {
 import { appendChronicleEntryAction } from './aiChronicleAppend.js';
 import {
   aiRequestDisposition,
+  creditsShortWords,
+  FIRST_AI_PROGRESS,
   NARRATIVE_FIELD_LABELS,
+  rereadCreditBalance,
   resyncCreditBalanceAfterFailure,
-  ROTATING_AI_PROGRESS,
 } from './aiRequestLifecycle.js';
 // FP-2a first-paint reclaim (−2,448 B closure): lib/ai.js (the AI transport) and
 // narrativeMutations.js are SOLE-imported by this slice and only reached from
@@ -283,7 +287,7 @@ export const createAiSlice = (set, get) => ({
 
     // AI narrative is gated behind saved settlements so ai_data has a durable home.
     if (!saveId) {
-      set(state => { state.aiError = 'Save this settlement first to generate an AI narrative.'; });
+      set(state => { state.aiError = 'Save this settlement, then narrate it.'; });
       return;
     }
 
@@ -298,10 +302,17 @@ export const createAiSlice = (set, get) => ({
     const runDailyLife = get().aiDailyLife;
     const cost = getAiCostForModel('narrative', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
-      track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
-      return;
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
+      // THE FREE FIRST NARRATION (MEND 2 (D)): the refusal gives way while the server's own mark says the account's free
+      // one is unused and its model is a standard one. The server stays the judge: it claims it, or refuses by its price.
+      const free = freeNarrationModel(modelPreference) && await readFreeNarrationUnused(get().auth?.user?.id);
+      // The settlement changed, or another run began, while the mark was read: this press is over.
+      if (get().aiLoading || get().settlement !== settlement) return;
+      if (!free) {
+        set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
+        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
+        return;
+      }
     }
 
     track(EVENTS.AI_GENERATION_STARTED, {
@@ -334,26 +345,125 @@ export const createAiSlice = (set, get) => ({
       state.aiLoading = true;
       state.aiRegenerating = isRegenerate;
       state.aiError = null;
-      state.aiProgress = ROTATING_AI_PROGRESS[0];
+      state.aiProgress = FIRST_AI_PROGRESS;
       state.aiPartialFailure = null;
       // First-time: clear old (so UI shows progressive fill-in)
       // Regenerate:   keep old aiSettlement in place (UI will dim it)
       if (!isRegenerate) state.aiSettlement = null;
     });
 
-    // Fallback rotation in case the stream stalls (e.g. long first TTFB)
-    let rotIdx = 0;
-    let lastFieldMsg = false;
-    const rotation = setInterval(() => {
-      const st = get();
-      if (!st.aiLoading) return;
-      if (lastFieldMsg) return; // don't clobber real field progress
-      rotIdx = (rotIdx + 1) % ROTATING_AI_PROGRESS.length;
-      set(state => { state.aiProgress = ROTATING_AI_PROGRESS[rotIdx]; });
-    }, 2500);
-
-    const totalFields = Object.keys(NARRATIVE_FIELD_LABELS).length;
+    // The server says how many parts this settlement asks for; until it does, every part there is.
+    let totalFields = Object.keys(NARRATIVE_FIELD_LABELS).length;
     let fieldsDone = 0;
+
+    /** @type {any} the server's word that this run's credits could not be given back */
+    let refundNotice = null;
+    /** @type {any} */
+    let said = null;
+    const savedBlob = (result, fingerprint, aiDailyLife = undefined) => buildAiDataBlob(get().savedSettlements.find(s => s.id === saveId)?.aiData, {
+      aiSettlement:         result,
+      aiDailyLife,
+      narrativeMode:        'narrated',
+      narrativeGeneratedAt: new Date().toISOString(),
+      narrativeSourceFingerprint: fingerprint,
+    });
+
+    // The narration this save held when the run began, by its time: a later one is never written over.
+    const earlierMade = saveEntry?.aiData?.narrativeGeneratedAt ?? null;
+
+    /**
+     * THE READER HAS LEFT THIS SETTLEMENT'S PAGE (MEND 2 (Q)): the text is kept with its own save, and no view is touched. A
+     * save that holds no narration takes it; one that holds the earlier one gives way only to a second that was `written`
+     * (half of its parts or more).
+     */
+    const keepInRow = async (text, { written = false } = {}) => {
+      rereadCreditBalance(get);
+      const row = get().savedSettlements.find(s => s.id === saveId);
+      if (!row) return;
+      const stands = !!row.aiData?.aiSettlement;
+      if (stands && !(isRegenerate && written && (row.aiData.narrativeGeneratedAt ?? null) === earlierMade)) return;
+      const aiData = savedBlob(text, settlementFingerprint(settlement));
+      get().updateSavedSettlement(saveId, { aiData });
+      await persistSaveUpdate(saveId, { aiData });
+    };
+
+    /**
+     * THE ONE ROAD A NARRATION'S TEXT IS KEPT AND SAVED ON, whole, partial, or broken off (MEND 2 (Q)).
+     * `words`: what the page says of a run that stopped early; `brokeOff`: it did not reach its end, so nothing counts it
+     * as a finished one.
+     */
+    const land = async (result, { creditsRemaining = null, partialFailure = false, failedFields = [], words = null, brokeOff = false }) => {
+      const sourceFingerprint = settlementFingerprint(settlement);
+
+      // Tier 6.5: verify the final atomic result against the source
+      // settlement so UI surfaces (and the upcoming PDF appendix) can
+      // show violation warnings.
+      const verificationN = runOverlayVerifier(settlement, result);
+      logHardViolations(verificationN, 'requestNarrative');
+
+      set(state => {
+        state.aiSettlement = result;
+        state.aiDataVersion = Date.now();
+        state.aiSourceFingerprint = sourceFingerprint;
+        state.aiLoading = false; state.aiRegenerating = false;
+        state.aiProgress = '';
+        state.showNarrative = true;
+        if (words) state.aiError = words;
+        state.aiPartialFailure = partialFailure ? { failedFields: failedFields || [] } : null;
+        state.aiViolations = verificationN;
+        state.aiAbortController = null; // this run is done; release the controller
+        if (typeof creditsRemaining === 'number') state.creditBalance = creditsRemaining;
+      });
+      if (!brokeOff) {
+        // P104 / F34 — this paid generation actually completed and committed.
+        // Keep the reader-audience signal behind the same disposition gate so an
+        // abandoned or switched-away run never counts as engagement.
+        get().bumpLifetimeNarrate?.();
+
+        track(EVENTS.AI_GENERATION_COMPLETED, {
+          type: 'narrative',
+          duration_band: durationBand(Date.now() - startedAt),
+          partial_failure: !!partialFailure,
+          failed_field_count: Array.isArray(failedFields) ? failedFields.length : 0,
+        });
+      }
+      reportVerifier('narrative', verificationN);
+      if (!brokeOff) {
+        // Structural snapshot at the ai-polish lifecycle moment (consent-gated,
+        // best-effort). saveId is a saved-settlement uuid here (gated above).
+        captureAiPolished(result, saveId, get().savedSettlements.find(s => s.id === saveId) || null);
+        // Wave E1 — 'narrate' milestone on the generation-id spine (fire-and-forget).
+        import('../lib/generationTelemetry.js').then(({ recordGenerationMilestone }) => {
+          recordGenerationMilestone('narrate', settlement, {
+            generationId: get().generationId, seed: get().lastSeed, stampIso: get().generatedAt,
+          });
+        }).catch(() => {});
+      }
+
+      // Persist the refined narrative + mode flip to the saved settlement. The
+      // local mirror commits FIRST and the outbox catches up, so what the user
+      // just paid for is on screen in one frame and durable underneath.
+      const aiData = savedBlob(result, sourceFingerprint, get().aiDailyLife);
+      get().updateSavedSettlement(saveId, { aiData });
+      if (!(await persistSaveUpdate(saveId, { aiData }))) {
+        set(state => { state.aiError = `${words ? `${words} ` : ''}The narrative is written, but it is not in your account yet. This browser keeps it and tries again.`; });
+      }
+
+      // Chronicle: after a successful generation, append an entry logging this
+      // run. Tier-based rotation handled inside _appendChronicleEntry.
+      // Non-fatal on failure — the narrative itself is already persisted above.
+      try {
+        await get()._appendChronicleEntry(saveId, {
+          reason: isRegenerate ? 'regenerate' : 'initial',
+          // Thread THIS run's prose so a mid-generation settlement switch can't
+          // snapshot the now-active settlement's narrative under this save.
+          aiSettlement: result,
+          aiDailyLife:  runDailyLife ?? null,
+        });
+      } catch (chronErr) {
+        console.error('Chronicle append failed:', chronErr);
+      }
+    };
 
     // Write dotted paths ("powerStructure.factions") into nested objects.
     const setNestedPath = (root, path, value) => {
@@ -376,11 +486,14 @@ export const createAiSlice = (set, get) => ({
       const [
         { generateNarrative },
         { buildChronicleContextFromSave },
+        narrationWords,
       ] = await Promise.all([
         loadAiLib(),
         loadAiChronicleContext(),
+        import('../lib/narrationWords.js'),
       ]);
-      const { result, creditsRemaining, partialFailure, failedFields } =
+      said = narrationWords;
+      const { result, creditsRemaining, partialFailure, failedFields, refunded, mostMissing } =
         await generateNarrative('narrative', settlement, saveId, {
           aiGuidance,
           modelPreference,
@@ -393,7 +506,11 @@ export const createAiSlice = (set, get) => ({
             // failed paid run whose auto-refund also failed), not about which
             // settlement is on screen; the support reference must survive even
             // if the user has navigated away.
+            refundNotice = notice;
             set(state => { state.aiRefundNotice = notice; });
+          },
+          onStatus(msg) {
+            if (msg.status === 'started' && Number.isInteger(msg.totalFields) && msg.totalFields > 0) totalFields = msg.totalFields;
           },
           onField(fieldName, value, error) {
             // F19 \u2014 a superseded/aborted request must stop writing progress or
@@ -403,15 +520,13 @@ export const createAiSlice = (set, get) => ({
             // the percentage reflects passes *attempted*, not successful.
             if (error) {
               fieldsDone += 1;
-              lastFieldMsg = true;
               set(state => {
-                state.aiProgress = `\u26a0 ${fieldName} fell back to raw (${fieldsDone}/${totalFields})`;
+                state.aiProgress = `One part keeps its simulated text (${fieldsDone}/${totalFields})`;
               });
               return;
             }
 
             fieldsDone += 1;
-            lastFieldMsg = true;
             const label = NARRATIVE_FIELD_LABELS[fieldName] || `Writing ${fieldName}`;
             set(state => {
               // During regenerate, don't overwrite the old aiSettlement — the
@@ -425,121 +540,76 @@ export const createAiSlice = (set, get) => ({
           },
         });
 
-      // F19 — gate the commit. A superseded run ('abandon') is discarded
-      // wholesale: no prose/violations onto the now-active view, no persist,
-      // no chronicle (chronicle snapshots the LIVE store, which now belongs to
-      // a different settlement). A view-moved run ('release') just frees the
-      // loading lock. `finally` still clears this run's rotation interval.
+      // F19 — gate the commit. A superseded run ('abandon') touches no view:
+      // no prose/violations onto the now-active one, no chronicle. A view-moved
+      // run ('release') frees the loading lock. Either way its text, already
+      // written and paid for, is kept with its own save (keepInRow).
       const disposition = aiRequestDisposition(get, myRequestId, capturedSaveId);
-      if (disposition === 'abandon') return;
+      if (disposition === 'abandon') {
+        await keepInRow(result, { written: !mostMissing });
+        return;
+      }
       if (disposition === 'release') {
         set(state => {
           state.aiLoading = false; state.aiRegenerating = false;
           state.aiProgress = '';
           state.aiAbortController = null;
         });
+        await keepInRow(result, { written: !mostMissing });
         return;
       }
 
-      const sourceFingerprint = settlementFingerprint(settlement);
-
-      // Tier 6.5: verify the final atomic result against the source
-      // settlement so UI surfaces (and the upcoming PDF appendix) can
-      // show violation warnings.
-      const verificationN = runOverlayVerifier(settlement, result);
-      logHardViolations(verificationN, 'requestNarrative');
-
-      set(state => {
-        state.aiSettlement = result;
-        state.aiDataVersion = Date.now();
-        state.aiSourceFingerprint = sourceFingerprint;
-        state.aiLoading = false; state.aiRegenerating = false;
-        state.aiProgress = '';
-        state.showNarrative = true;
-        state.aiPartialFailure = partialFailure ? { failedFields: failedFields || [] } : null;
-        state.aiViolations = verificationN;
-        state.aiAbortController = null; // this run is done; release the controller
-        if (typeof creditsRemaining === 'number') state.creditBalance = creditsRemaining;
-      });
-      // P104 / F34 — this paid generation actually completed and committed.
-      // Keep the reader-audience signal behind the same disposition gate so an
-      // abandoned or switched-away run never counts as engagement.
-      get().bumpLifetimeNarrate?.();
-
-      track(EVENTS.AI_GENERATION_COMPLETED, {
-        type: 'narrative',
-        duration_band: durationBand(Date.now() - startedAt),
-        partial_failure: !!partialFailure,
-        failed_field_count: Array.isArray(failedFields) ? failedFields.length : 0,
-      });
-      reportVerifier('narrative', verificationN);
-      // Structural snapshot at the ai-polish lifecycle moment (consent-gated,
-      // best-effort). saveId is a saved-settlement uuid here (gated above).
-      captureAiPolished(result, saveId, get().savedSettlements.find(s => s.id === saveId) || null);
-      // Wave E1 — 'narrate' milestone on the generation-id spine (fire-and-forget).
-      import('../lib/generationTelemetry.js').then(({ recordGenerationMilestone }) => {
-        recordGenerationMilestone('narrate', settlement, {
-          generationId: get().generationId, seed: get().lastSeed, stampIso: get().generatedAt,
+      // An ending with most of its parts missing: the server says so, and whether the credits went back.
+      const words = mostMissing
+        ? said.narrationEndingWords({ broke: false, earlier: isRegenerate, refunded, code: refundNotice?.spendId }) : null;
+      // Nobody loses a whole narration to a broken one: a second one ending so leaves the earlier, on the page and in the row.
+      if (mostMissing && isRegenerate) {
+        set(state => {
+          state.aiLoading = false; state.aiRegenerating = false;
+          state.aiProgress = '';
+          state.aiAbortController = null;
+          state.aiError = words;
+          if (!refunded && typeof creditsRemaining === 'number') state.creditBalance = creditsRemaining;
         });
-      }).catch(() => {});
-
-      // Persist the refined narrative + mode flip to the saved settlement. The
-      // local mirror commits FIRST and the outbox catches up, so what the user
-      // just paid for is on screen in one frame and durable underneath.
-      const existingEntry = get().savedSettlements.find(s => s.id === saveId);
-      const aiData = buildAiDataBlob(existingEntry?.aiData, {
-        aiSettlement:         result,
-        aiDailyLife:          get().aiDailyLife,
-        narrativeMode:        'narrated',
-        narrativeGeneratedAt: new Date().toISOString(),
-        narrativeSourceFingerprint: sourceFingerprint,
-      });
-      get().updateSavedSettlement(saveId, { aiData });
-      if (!(await persistSaveUpdate(saveId, { aiData }))) {
-        set(state => { state.aiError = 'Narrative generated but save failed. It may not persist across sessions.'; });
+        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'server' });
+      } else {
+        await land(result, { creditsRemaining: refunded ? null : creditsRemaining, partialFailure, failedFields, words });
       }
-
-      // Chronicle: after a successful generation, append an entry logging this
-      // run. Tier-based rotation handled inside _appendChronicleEntry.
-      // Non-fatal on failure — the narrative itself is already persisted above.
-      try {
-        await get()._appendChronicleEntry(saveId, {
-          reason: isRegenerate ? 'regenerate' : 'initial',
-          // Thread THIS run's prose so a mid-generation settlement switch can't
-          // snapshot the now-active settlement's narrative under this save.
-          aiSettlement: result,
-          aiDailyLife:  runDailyLife ?? null,
-        });
-      } catch (chronErr) {
-        console.error('Chronicle append failed:', chronErr);
-      }
+      if (refunded) resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
     } catch (e) {
       // F19 — 'abandon' (superseded) leaves cleanup to the owner. Otherwise
       // this request owns loading cleanup and releases the lock (so a stalled
       // stream that aborted here can't wedge future AI actions — F18).
       const disposition = aiRequestDisposition(get, myRequestId, capturedSaveId);
+      const text = e?.result && typeof e.result === 'object' ? e.result : null;
       if (disposition !== 'abandon') {
+        const code = refundNotice?.spendId;
+        // THE TEXT THAT ARRIVED IS KEPT (MEND 2 (Q)); where nothing arrived, the failure's own words stand.
+        const words = text
+          ? said.narrationEndingWords({ broke: true, earlier: isRegenerate, refunded: e.refunded === true, code })
+          : `${said ? said.failureWords(e) : 'The settlement was not narrated. Try again.'}${code && said ? ` ${said.creditsNotReturnedWords(code)}` : ''}`;
         set(state => {
           state.aiLoading = false;
           state.aiRegenerating = false;
           state.aiProgress = '';
           state.aiAbortController = null;
           if (disposition === 'commit') {
-            state.aiError = e.message || 'Narrative generation failed';
+            state.aiError = words;
             // F20 — a FIRST-TIME failure progressively wrote partial fields
-            // into aiSettlement; clear them so the dossier doesn't offer a
-            // "View Narrative" toggle over a half-written, credit-charged
-            // fragment. A regenerate never touched the live object.
+            // into aiSettlement: a fragment is never left there as it stands. The
+            // text that arrived, laid over the whole settlement, lands below. A
+            // regenerate never touched the live object, and its earlier one stays.
             if (!isRegenerate) state.aiSettlement = null;
           }
         });
         if (disposition === 'commit') {
-          track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: errorKindFromError(e) });
+          track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: errorKindFromError(e?.cause ?? e) });
           resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
+          if (text && !isRegenerate) await land(text, { words, brokeOff: true });
         }
       }
-    } finally {
-      clearInterval(rotation);
+      // The reader has left this settlement's page: a first narration's text is kept with its save; an earlier one stays.
+      if (text && disposition !== 'commit') await keepInRow(text);
     }
   },
 
@@ -586,8 +656,8 @@ export const createAiSlice = (set, get) => ({
     const modelPreference = get().auth?.modelPreference;
     const cost = getAiCostForModel('progression', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
+      set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
       track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' });
       return;
     }
@@ -618,19 +688,11 @@ export const createAiSlice = (set, get) => ({
       state.aiLoading = true;
       state.aiRegenerating = true;
       state.aiError = null;
-      state.aiProgress = ROTATING_AI_PROGRESS[0];
+      state.aiProgress = FIRST_AI_PROGRESS;
       state.aiPartialFailure = null;
     });
 
-    let rotIdx = 0;
-    let lastFieldMsg = false;
-    const rotation = setInterval(() => {
-      const st = get();
-      if (!st.aiLoading) return;
-      if (lastFieldMsg) return;
-      rotIdx = (rotIdx + 1) % ROTATING_AI_PROGRESS.length;
-      set(state => { state.aiProgress = ROTATING_AI_PROGRESS[rotIdx]; });
-    }, 2500);
+    // One line until the first part arrives (FIRST_AI_PROGRESS): nothing takes turns with it.
 
     // No pins travel with the request (the owner's words of 22:31 UTC on 2026-12-21).
 
@@ -654,14 +716,12 @@ export const createAiSlice = (set, get) => ({
             if (!isCurrentRequest()) return;
             if (error) {
               fieldsDone += 1;
-              lastFieldMsg = true;
               set(state => {
                 state.aiProgress = `\u26a0 ${fieldName} fell back to prior (${fieldsDone})`;
               });
               return;
             }
             fieldsDone += 1;
-            lastFieldMsg = true;
             const label = NARRATIVE_FIELD_LABELS[fieldName] || `Evolving ${fieldName}`;
             set(state => { state.aiProgress = `${label}\u2026 (${fieldsDone})`; });
           },
@@ -760,8 +820,6 @@ export const createAiSlice = (set, get) => ({
           resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
         }
       }
-    } finally {
-      clearInterval(rotation);
     }
   },
 
@@ -947,7 +1005,7 @@ export const createAiSlice = (set, get) => ({
     // prose while the durable write was queued to remove it — the two disagreed).
     get().updateSavedSettlement(saveId, { aiData });
     if (!(await persistSaveUpdate(saveId, { aiData }))) {
-      set(state => { state.aiError = 'Reverted in view but save failed. It may persist on reload.'; });
+      set(state => { state.aiError = 'The narrative is removed here, but not from your account yet. This browser tries again.'; });
     }
   },
 });

@@ -69,7 +69,7 @@ export const COMPENDIUM_DATA = Object.freeze({
   },
   "bandLadders": [
     {"id":"prosperity","concept":"Prosperity","blurb":"Derived from export volume, income sources, supply chains, trade route, and safety. Not a dial you set. An output you read.","tab":"economy","anchor":"economy","levels":[{"name":"Subsistence","reading":"Bare survival. The settlement feeds itself and little more, with no cushion for a bad season."},{"name":"Struggling","reading":"Chronically short. Basic needs are met unevenly and any shock is felt at once."},{"name":"Poor","reading":"Getting by. Essentials are covered but there is no surplus to build with or trade on."},{"name":"Moderate","reading":"Steady and ordinary. The settlement supports itself with a thin margin to spare."},{"name":"Comfortable","reading":"Reliable surplus. Trade and craft carry it well past subsistence, and reserves exist."},{"name":"Prosperous","reading":"Visibly well off. Surplus funds its institutions and defenses across a broad web of trade."},{"name":"Wealthy","reading":"Abundant. The settlement commands wide trade and reserves deep enough to outlast most crises."}]},
-    {"id":"priority","concept":"Priority Bands","blurb":"The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. Each slider's band sets how strongly that domain shapes the settlement. The magic slider also sets the world's magic level (see Magic and religion).","tab":"economy","anchor":"economy","levels":[{"name":"Very Low","reading":"At or below 15. Almost nothing is expected of this domain; its institutions are unlikely and its mark on the settlement is faint."},{"name":"Low","reading":"Up to 35. A minor emphasis. A few of this domain's institutions may appear, but it does not steer the settlement."},{"name":"Medium","reading":"Up to 65. The default weight. This domain carries ordinary influence, neither driving the settlement nor absent from it."},{"name":"High","reading":"Up to 85. A strong emphasis. This domain's institutions are expected to be present and to leave a mark."},{"name":"Very High","reading":"Above 85. A dominant priority. This domain's institutions are expected in force and can define the settlement's character."}]},
+    {"id":"priority","concept":"Priorities","blurb":"The five priority sliders (economy, military, magic, religion, and criminal) run from 5 to 95 and default to 50. Each slider's band sets how strongly that domain shapes the settlement. The magic slider also sets the world's magic level (see Magic and religion).","tab":"power","anchor":"class-priorities","levels":[{"name":"Very Low","reading":"At or below 15. Almost nothing is expected of this domain; its institutions are unlikely and its mark on the settlement is faint."},{"name":"Low","reading":"Up to 35. A minor emphasis. A few of this domain's institutions may appear, but it does not steer the settlement."},{"name":"Medium","reading":"Up to 65. The default weight. This domain carries ordinary influence, neither driving the settlement nor absent from it."},{"name":"High","reading":"Up to 85. A strong emphasis. This domain's institutions are expected to be present and to leave a mark."},{"name":"Very High","reading":"Above 85. A dominant priority. This domain's institutions are expected in force and can define the settlement's character."}]},
     {"id":"chain-status","concept":"Chain Status","blurb":"Every supply chain the settlement runs carries a status shown as a chip on the dossier. These are the states you will see. A scarce or blocked chain under heavy regional pressure can also collapse: a collapse counts against the settlement but has no chip of its own.","tab":"economy","anchor":"economy","levels":[{"name":"Running","reading":"The chain runs normally with all of its inputs available."},{"name":"Feeder disrupted","reading":"The chain still runs, but the chain that feeds it is disrupted."},{"name":"Feeder missing","reading":"The chain wants a good that nothing here makes and nothing brings in."},{"name":"On a substitute","reading":"The chain runs on a stand-in for the source it wants. It holds while the stand-in does."},{"name":"Strained","reading":"The chain still runs, under strain."},{"name":"Trade dependent","reading":"The chain runs on a good that is brought in. A closed road, a siege or a blockade would disrupt its supply."},{"name":"Supply disrupted","reading":"The chain is producing below its normal output."},{"name":"Broken","reading":"The chain is offline after a hard failure somewhere upstream."},{"name":"Entrepot","reading":"A healthy re-export hub: goods pass through the settlement rather than being made here."},{"name":"Magically Sustained","reading":"The chain runs on a magical supplement, not on its own health."}]},
     {"id":"coherence","concept":"Coherence Check","blurb":"Not a score. One of three verdicts on whether the settlement makes sense. The findings behind a verdict are graded critical (survival-blocking), implausible (breaks historical believability), dependency (relies on open trade), or inefficiency (waste the settlement can survive).","tab":"economy","anchor":"economy","levels":[{"name":"Coherent","reading":"The pieces fit. The settlement holds together with no survival-blocking problem."},{"name":"Marginal Coherence","reading":"Survivable but strained. It works, yet real weaknesses show."},{"name":"Not Coherent","reading":"A critical issue prevents the settlement from surviving as described."}]},
     {"id":"food-security","concept":"Food Security","blurb":"How well the settlement feeds itself, read from local production, imports, and any magical supplement against demand. A famine or a severe deficit caps prosperity no matter how strong the trade.","tab":"economy","anchor":"economy","levels":[{"name":"Surplus","reading":"A food surplus above 40 percent. Reserves cushion a bad season and can lift prosperity."},{"name":"Secure","reading":"The settlement feeds itself with a small margin."},{"name":"Pressured","reading":"A food deficit above 5 percent. The margin is thin and a shock would bite."},{"name":"Import-Dependent","reading":"A food deficit above 15 percent, covered by imports. A cut trade route turns it into a crisis."},{"name":"Deficit","reading":"A food deficit above 40 percent. The settlement cannot feed itself."},{"name":"Active Famine","reading":"Famine. Food has failed outright, and it caps prosperity no matter how strong the trade."}]},
@@ -79,8 +79,8 @@ export const COMPENDIUM_DATA = Object.freeze({
     {"id":"magnitude","concept":"Relief Magnitude","blurb":"How much an ally gives when it sends relief.","tab":"stress","anchor":"stress","levels":[{"name":"Token","reading":"A gesture: a small share of the giver’s surplus above its own floor."},{"name":"Measured","reading":"A considered gift: a meaningful share of the surplus, kept sustainable."},{"name":"Generous","reading":"An open hand: most of the giver’s surplus above its floor goes out."}]},
     {"id":"safety","concept":"Safety","blurb":"How safe daily life is, read from enforcement against criminal presence. A crisis stress can override the label with a compound form, such as Tense under an active siege.","tab":"stress","anchor":"stress","levels":[{"name":"Very Safe","reading":"Enforcement is at least 3.5 times the criminal presence. Fortress towns and occupations sit here."},{"name":"Safe","reading":"Enforcement is clearly dominant and criminal elements are suppressed."},{"name":"Moderate","reading":"A functional equilibrium; law is present but crime exists."},{"name":"Unsafe","reading":"Criminal activity measurably outpaces enforcement."},{"name":"Dangerous","reading":"Organized crime or a crisis has overwhelmed the watch."}]},
     {"id":"defense-readiness","concept":"Defence Readiness","blurb":"Each of the five defence arms (beasts and monsters, invasion and war, internal security, economic survival, disasters and famine) carries a readiness badge on this scale. The settlement's overall defence reads from well defended down to undefended.","tab":"stress","anchor":"stress","levels":[{"name":"Strong","reading":"Readiness at or above 65. This pressure is well covered."},{"name":"Adequate","reading":"At or above 40. Covered, but with little margin."},{"name":"Weak","reading":"At or above 20. Thinly covered; a real threat would strain it."},{"name":"Critical","reading":"Below 20. Effectively uncovered against this pressure."}]},
-    {"id":"legitimacy","concept":"Public legitimacy","blurb":"How far the populace accepts the ruling power, on a 0 to 100 scale built from prosperity, safety, defence, and food. It scales how well the ruling power performs and, inversely, how much room crime finds.","tab":"power","anchor":"power","levels":[{"name":"Endorsed","reading":"At or above 75. The ruling power is broadly accepted; it governs at full strength and crime finds little room."},{"name":"Approved","reading":"At or above 60. Accepted, with a modest edge in the ruling power's favor."},{"name":"Tolerated","reading":"At or above 45. The ruling power holds on sufferance, with no edge either way."},{"name":"Contested","reading":"At or above 30. Acceptance is fraying; the ruling power weakens and crime gains ground."},{"name":"Legitimacy Crisis","reading":"Below 30. The ruling power has lost the populace; governance can fracture and crime fills the vacuum."}]},
-    {"id":"capture","concept":"Criminal capture","blurb":"How far a criminal interest has taken a seat of power.","tab":"power","anchor":"power","levels":[{"name":"None","reading":"No criminal capture. The seat answers to its lawful holder."},{"name":"Adversarial","reading":"A criminal interest is pushing at the seat, and the seat is pushing back."},{"name":"Equilibrium","reading":"The lawful holder and the criminal interest have reached an uneasy standoff."},{"name":"Corrupted","reading":"The criminal interest now bends the seat to its ends more often than not."},{"name":"Capture","reading":"The seat is captured. The criminal interest owns its decisions outright."}]},
+    {"id":"legitimacy","concept":"Public legitimacy","blurb":"How far the people accept whoever rules, out of 100. It is built from prosperity, safety, defence and food, and it falls when other powers outrank the one that rules.","tab":"power","anchor":"power","levels":[{"name":"Endorsed","reading":"75 or more. The people stand behind whoever rules, and crime finds little room."},{"name":"Approved","reading":"60 to 74. The rulers are accepted, and a little stronger for it."},{"name":"Tolerated","reading":"45 to 59. People put up with the rulers, and no more."},{"name":"Contested","reading":"30 to 44. Acceptance is fraying: the rulers weaken, and crime gains ground."},{"name":"Legitimacy crisis","reading":"Below 30. The people no longer follow the rulers. The government can break apart, and crime moves in."}]},
+    {"id":"capture","concept":"Crime and the hall","blurb":"How far criminals have a hold on whoever rules.","tab":"power","anchor":"power","levels":[{"name":"Not in criminal hands","reading":"Nobody who rules works for the criminals."},{"name":"Fighting the criminals","reading":"The criminals work against the rulers, and the rulers are ahead."},{"name":"Living with the criminals","reading":"The rulers let most of the crime go, and one of the lesser among them may serve the criminals."},{"name":"Partly in criminal hands","reading":"The head of those who rule, or the two next in rank, work for the criminals, or the rulers are criminals themselves."},{"name":"Run by the criminals","reading":"The head of those who rule and the second in rank work for the criminals, who give the orders."}]},
     {"id":"pantheon-rank","concept":"Pantheon Rank","blurb":"A seat is a settlement whose patron is this god. Rank rises with seats (cult to minor at two, minor to major at four) and falls back below them, but a change must hold for two ticks, and at most two ranks change across the whole realm each tick. Rank is earned through spread, so a single custom deity can rise on its own.","tab":"arcane","anchor":"faith","levels":[{"name":"Cult","reading":"A fringe following, with fewer than two settlement seats."},{"name":"Minor","reading":"Two or three settlement seats."},{"name":"Major","reading":"Four or more settlement seats, and only a major god can shift a realm's magic legality."}]},
     {"id":"magic-level","concept":"Magic level","blurb":"The Magic priority slider resolves to one of these levels. None means magic is disabled in the world, not a slider position. The level sets how available magic is and feeds its legality, risk, and role.","tab":"arcane","anchor":"magic","levels":[{"name":"None","reading":"Magic is disabled in this world. There is no magical economy."},{"name":"Low","reading":"A magic priority at or below 25. Magic is rare and limited."},{"name":"Medium","reading":"A magic priority up to 65. A moderate, everyday presence."},{"name":"High","reading":"A magic priority above 65. Magic is broad and pervasive."}]},
     {"id":"magic-legality","concept":"Magic legality","blurb":"Where magic exists, its standing in law runs from forbidden to celebrated. Only a major god can shift a realm's legality (see the deity axes above). A world with no magic reads as absent.","tab":"arcane","anchor":"magic","levels":[{"name":"Forbidden","reading":"Magic is outlawed; practising it is a crime."},{"name":"Restricted","reading":"Magic is tightly controlled, permitted only in narrow licensed forms."},{"name":"Regulated","reading":"Magic is legal but overseen, with rules on who may practice and how."},{"name":"Tolerated","reading":"Magic is accepted as an ordinary part of life."},{"name":"Celebrated","reading":"Magic is embraced and openly honoured."}]}
@@ -292,33 +292,40 @@ export const COMPENDIUM_DATA = Object.freeze({
     ],
     "note": "Culture shapes flavor more than math: the names of settlements and NPCs, the adjectives on traditions, the demand profile, and which gods a world tends to start with. Mixed is the default, with no single culture. This is distinct from the living world's measure of how alike two settlements behave."
   },
-  "factionArchetypes": [
-    {"id":"government","label":"Government","reading":"The ruling administration and its offices."},
-    {"id":"noble","label":"Noble","reading":"Landed or hereditary elites."},
-    {"id":"military","label":"Military","reading":"The garrison, guard, or standing force."},
-    {"id":"merchant","label":"Merchant","reading":"Trade houses, guilds, and commercial interests."},
-    {"id":"religious","label":"Religious","reading":"Temples, clergy, and faith institutions."},
-    {"id":"criminal","label":"Criminal","reading":"Organized crime and the black market."},
-    {"id":"arcane","label":"Arcane","reading":"Mages, academies, and arcane orders."},
-    {"id":"craft","label":"Craft","reading":"Artisans and production guilds."},
-    {"id":"labor","label":"Labor","reading":"Workers, laborers, and their organizations."},
-    {"id":"outsider","label":"Outsider","reading":"A foreign or external power with a foothold."},
-    {"id":"occupation","label":"Occupation","reading":"An occupying force holding the settlement."},
-    {"id":"civic","label":"Civic","reading":"Civic bodies and community institutions."},
-    {"id":"other","label":"Other","reading":"A power that fits none of the above."}
-  ],
+  "powers": {
+    "rows": [
+      {"label":"Artisans","reading":"The workshops and their guilds."},
+      {"label":"Elders, or Officials from a town up","reading":"The heads of the old households; in a town or a city, those who keep its books, laws and streets. They hold the seat where no other power does."},
+      {"label":"Mages","reading":"The settlement’s wizards and their towers."},
+      {"label":"Merchants","reading":"Those who own the trade."},
+      {"label":"Military","reading":"The garrison, the guard, or another armed force."},
+      {"label":"Nobility","reading":"The families who own the land: the Manor in a village, the Gentry in a town."},
+      {"label":"Occupiers","reading":"A force from outside that holds the settlement, for as long as it does."},
+      {"label":"Organized Crime","reading":"The gangs and the criminal houses."},
+      {"label":"Religion","reading":"The temples and their clergy."}
+    ],
+    "note": "Nine powers can hold the seat. Strength and legitimacy decide which one does, and each has its own ways to govern."
+  },
   "governance": {
     "labels": [
-      {"label":"Stable","reading":"Settled governance with no dominant strain."},
-      {"label":"Ordered","reading":"Stable under a strong military presence."},
-      {"label":"Tense","reading":"Stable but under external threat or monster pressure."},
+      {"label":"Anxious","reading":"People fear the sickness more than they heed orders."},
+      {"label":"Critical","reading":"Under siege."},
+      {"label":"Desperate","reading":"Famine wears order away."},
+      {"label":"Enforced order","reading":"The garrison keeps it by force."},
+      {"label":"Fractured","reading":"No power holds a settled authority."},
       {"label":"Fragile","reading":"Held by private security more than by the public law."},
-      {"label":"Vulnerable","reading":"Prosperous but underdefended."},
-      {"label":"Unstable","reading":"Pervasive organized crime, up to outright criminal governance."},
-      {"label":"Enforced Order","reading":"Authoritarian control."},
-      {"label":"Rigid","reading":"A militant theocracy."}
+      {"label":"Ordered","reading":"Stable under a strong military presence."},
+      {"label":"Rigid","reading":"A militant theocracy."},
+      {"label":"Shaken","reading":"After a betrayal, nobody trusts those in charge."},
+      {"label":"Stable","reading":"Settled, with nothing pressing on it."},
+      {"label":"Strained","reading":"In debt, or with many people arriving or leaving."},
+      {"label":"Suppressed","reading":"Under occupation."},
+      {"label":"Tense","reading":"It holds, but something presses on it, such as a hostile neighbour, monsters, a war, or a quarrel over the creed."},
+      {"label":"Unstable","reading":"Crime is everywhere or in power, or an uprising is under way."},
+      {"label":"Volatile","reading":"The succession is open, and power goes to whoever moves first."},
+      {"label":"Vulnerable","reading":"Rich and poorly defended, or with its decisions shaped from outside."}
     ],
-    "note": "An active stress overrides the base label with a compound form (for example Critical under an active siege, Suppressed under occupation, or Fractured, Shaken, and Desperate under others)."
+    "note": "How firmly a settlement is governed. A crisis sets its own word."
   },
   "lifecycle": {
     "remnants": [
@@ -350,16 +357,29 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"id":"conquest","label":"Conquest","reading":"Imposed by an outside conqueror."},
       {"id":"appointment","label":"Appointment","reading":"Installed by a higher authority."}
     ],
-    "note": "A settlement's government type is the name of the power that governs it. Rule changes hands by one of these causes, which the chronicle stamps on each regime change."
+    "note": "The seat can pass from one power to another in one of these ways."
+  },
+  "governments": {
+    "rows": [
+      {"id":"nobility","label":"Nobility","ways":[{"way":"Crown","names":[{"name":"Lord of the Manor or Lady of the Manor","smallest":"hamlet","largest":"village"},{"name":"Ruling Lord or Ruling Lady","smallest":"town","largest":"town"},{"name":"Royal Authority","smallest":"city","largest":"metropolis"}]},{"way":"Office","names":[{"name":"Noble Governorship","smallest":"town","largest":"metropolis"}]},{"way":"Council","names":[{"name":"Noble Council","smallest":"town","largest":"metropolis"}]},{"way":"Assembly","names":[{"name":"Nobles' Assembly","smallest":"city","largest":"metropolis"}]},{"way":"Steward","names":[{"name":"Feudal Stewardship","smallest":"hamlet","largest":"town"},{"name":"Royal Stewardship","smallest":"city","largest":"metropolis"}]}]},
+      {"id":"merchants","label":"Merchants","ways":[{"way":"Crown","names":[{"name":"Merchant Lord or Merchant Lady","smallest":"village","largest":"town"},{"name":"Merchant King or Merchant Queen","smallest":"city","largest":"metropolis"}]},{"way":"Office","names":[{"name":"Merchant Warden","smallest":"hamlet","largest":"village"},{"name":"Merchant Governor","smallest":"town","largest":"metropolis"}]},{"way":"Council","names":[{"name":"Merchant Council","smallest":"hamlet","largest":"city"},{"name":"Grand Merchant Senate","smallest":"metropolis","largest":"metropolis"}]},{"way":"Assembly","names":[{"name":"Merchants' Assembly","smallest":"town","largest":"metropolis"}]},{"way":"Steward","names":[{"name":"Company Stewardship","smallest":"hamlet","largest":"metropolis"}]}]},
+      {"id":"religion","label":"Religion","ways":[{"way":"Crown","names":[{"name":"Priest Lord or Priest Lady","smallest":"village","largest":"town"},{"name":"Priest King or Priest Queen","smallest":"city","largest":"metropolis"}]},{"way":"Office","names":[{"name":"Priestly Guidance","smallest":"hamlet","largest":"village"},{"name":"High Priest or High Priestess","smallest":"town","largest":"metropolis"}]},{"way":"Council","names":[{"name":"Temple Council","smallest":"hamlet","largest":"town"},{"name":"High Temple Council","smallest":"city","largest":"metropolis"}]},{"way":"Assembly","names":[{"name":"Assembly of the Faithful","smallest":"hamlet","largest":"metropolis"}]},{"way":"Steward","names":[{"name":"Temple Stewardship","smallest":"hamlet","largest":"metropolis"}]}]},
+      {"id":"military","label":"Military","ways":[{"way":"Crown","names":[{"name":"Warrior Lord or Warrior Lady","smallest":"village","largest":"town"},{"name":"Warrior King or Warrior Queen","smallest":"city","largest":"metropolis"}]},{"way":"Office","names":[{"name":"Militia Command","smallest":"hamlet","largest":"village"},{"name":"Watch Command","smallest":"hamlet","largest":"town"},{"name":"Garrison Command","smallest":"town","largest":"town"},{"name":"High Commander","smallest":"city","largest":"metropolis"}]},{"way":"Council","names":[{"name":"Military Council","smallest":"hamlet","largest":"city"},{"name":"Grand Military Council","smallest":"metropolis","largest":"metropolis"}]},{"way":"Assembly","names":[{"name":"Soldiers' Assembly","smallest":"town","largest":"metropolis"}]},{"way":"Steward","names":[{"name":"Army Stewardship","smallest":"hamlet","largest":"metropolis"}]}]},
+      {"id":"mages","label":"Arcane","ways":[{"way":"Crown","names":[{"name":"Wizard Lord or Wizard Lady","smallest":"village","largest":"town"},{"name":"Wizard King or Wizard Queen","smallest":"city","largest":"metropolis"}]},{"way":"Office","names":[{"name":"Mage Warden","smallest":"village","largest":"village"},{"name":"Archmage","smallest":"town","largest":"metropolis"}]},{"way":"Council","names":[{"name":"Arcane Council","smallest":"village","largest":"city"},{"name":"Arcane Senate","smallest":"metropolis","largest":"metropolis"}]},{"way":"Assembly","names":[{"name":"Conclave of Mages","smallest":"town","largest":"metropolis"}]},{"way":"Steward","names":[{"name":"Tower Stewardship","smallest":"village","largest":"metropolis"}]}]},
+      {"id":"artisans","label":"Artisans","ways":[{"way":"Crown","names":[{"name":"Artisan Lord or Artisan Lady","smallest":"town","largest":"town"},{"name":"Artisan King or Artisan Queen","smallest":"city","largest":"metropolis"}]},{"way":"Office","names":[{"name":"Guild Warden","smallest":"village","largest":"village"},{"name":"High Guildmaster","smallest":"town","largest":"metropolis"}]},{"way":"Council","names":[{"name":"Guild Council","smallest":"village","largest":"city"},{"name":"Grand Guild Council","smallest":"metropolis","largest":"metropolis"}]},{"way":"Assembly","names":[{"name":"Guild Assembly","smallest":"town","largest":"metropolis"}]},{"way":"Steward","names":[{"name":"Guild Stewardship","smallest":"village","largest":"metropolis"}]}]},
+      {"id":"folk","label":"Elders and Officials","ways":[{"way":"Crown","names":[{"name":"Chieftain","smallest":"thorp","largest":"village"}]},{"way":"Office","names":[{"name":"Headman's Authority or Headwoman's Authority","smallest":"thorp","largest":"village"},{"name":"Elected Overseer","smallest":"village","largest":"village"},{"name":"Town Mayor","smallest":"town","largest":"town"},{"name":"City Mayor","smallest":"city","largest":"metropolis"}]},{"way":"Council","names":[{"name":"Elder Council","smallest":"thorp","largest":"village"},{"name":"Town Council","smallest":"town","largest":"town"},{"name":"Council of Notables","smallest":"town","largest":"town"},{"name":"City Council","smallest":"city","largest":"city"},{"name":"Grand Council","smallest":"metropolis","largest":"metropolis"},{"name":"Senate","smallest":"metropolis","largest":"metropolis"},{"name":"City-State Council","smallest":"city","largest":"metropolis"}]},{"way":"Assembly","names":[{"name":"Household Council","smallest":"thorp","largest":"village"},{"name":"Commons Assembly","smallest":"village","largest":"village"},{"name":"Town Assembly","smallest":"town","largest":"town"},{"name":"City Assembly","smallest":"city","largest":"metropolis"}]},{"way":"Steward","names":[{"name":"Elder Stewardship","smallest":"thorp","largest":"village"},{"name":"Civic Stewardship","smallest":"town","largest":"metropolis"}]}]},
+      {"id":"occupiers","label":"The Occupiers","ways":[{"way":"Office","names":[{"name":"Occupation Authority","smallest":"thorp","largest":"metropolis"}]}]}
+    ],
+    "note": "The strongest power often holds the seat, but not always. Whoever held it before keeps it while the people trust them, even when another power has grown stronger; that costs the ruler legitimacy."
   },
   "corruption": {
     "vectors": [
       {"label":"Greed","reading":"Bought with wealth."},
-      {"label":"Hunger for status","reading":"Lured with rank and honor."},
+      {"label":"Hunger for status","reading":"Lured with rank and honour."},
       {"label":"Fear","reading":"Coerced by threat."},
-      {"label":"Forbidden patron","reading":"Bound to a forbidden backer."}
+      {"label":"Forbidden patron","reading":"Owes their rise to a patron who is never named."}
     ],
-    "note": "An institution reads compromised in two ways: covertly, as a hidden stooge homed inside it, or revealed, as a scandal-bearing impairment. It needs a corruptible flaw and a criminal institution present; organic exposure is the counter-force that can clean it up over time."
+    "note": "It takes a criminal institution and a person with a flaw it can use. The flaw decides how that person is won."
   },
   "calamity": {
     "flavors": [
@@ -416,40 +436,45 @@ export const COMPENDIUM_DATA = Object.freeze({
     {"id":"full_simulation","label":"Full Simulation","isDefault":false,"summary":"Everything on. The most demanding preset.","intensity":"normal","autonomy":"full","autonomyLabel":"fully autonomous","lights":["supplyWebWarfareEnabled","momentumEnabled","upswingArcsEnabled","resourceDynamicsEnabled","constructiveFlowsEnabled","peaceEngineEnabled","navalEnabled","interventionEnabled","settlementLifecycleEnabled","distancePricedNewsEnabled","reframeEnabled","spatialConsequenceEnabled","provenanceLedgerEnabled","urbanFabricEnabled","npcGrowthEnabled","npcLadderEnabled","traditionsEnabled","roadsEnabled","disastersEnabled"]}
   ],
   "archetypes": {
-    "count": 30,
+    "count": 17,
     "authored": true,
-    "categories": ["Economic","Military","Religious","Magic","Criminal","Balanced"],
+    "note": "Each sets the five priorities and the regional threat. The Forge offers them all.",
     "entries": [
-      {"cat":"Economic","name":"Merchant Republic","cond":"Economy ≥65, Military ≤45, Religion ≤45","desc":"Merchant guilds control governance. Trade law is the law."},
-      {"cat":"Economic","name":"Trade Crossroads","cond":"Economy ≥60, Crossroads or Port","desc":"Entreport economy. Profits from flow, not production. High service density."},
-      {"cat":"Economic","name":"Merchant Army","cond":"Economy ≥68, Military ≤38","desc":"Wealthy settlement replaces public guard with private security."},
-      {"cat":"Economic","name":"Theocratic Economy","cond":"Religion ≥70, Economy ≤42","desc":"Church dominates economic life. Sacred goods trade x1.55."},
-      {"cat":"Military","name":"Military Fortress","cond":"Military ≥72, Embattled region","desc":"Defense first. Civilian economy secondary to garrison supply."},
-      {"cat":"Military","name":"Frontier Outpost","cond":"Military ≥60, Thorpe or Hamlet, Active frontier","desc":"Exists to hold a line. Austere, disciplined, expendable."},
-      {"cat":"Military","name":"Besieged Holdout","cond":"Stress: Under Siege active","desc":"Under siege. Supply constrained. Morale is a resource."},
-      {"cat":"Military","name":"Secular Brutalism","cond":"Military ≥70, Religion ≤25","desc":"No religious institutions. Military fills moral and legal vacuum."},
-      {"cat":"Military","name":"State Crime","cond":"Military ≥70, Economy ≤32","desc":"Military predates on the population. Extractions, disappearances, selective enforcement."},
-      {"cat":"Religious","name":"Theocracy","cond":"Religion ≥72, Military ≤45","desc":"Church is the government. Civil and religious law unified."},
-      {"cat":"Religious","name":"Holy Sanctuary","cond":"Religion ≥65, Criminal ≤30, Safe heartland","desc":"Pilgrimage destination. Protected status. Trade in relics and indulgences."},
-      {"cat":"Religious","name":"Crusader Synthesis","cond":"Military ≥68, Religion ≥68","desc":"Church and military fused. Sacred war is civic duty."},
-      {"cat":"Religious","name":"Heresy Suppression","cond":"Religion ≥65, Magic ≤38","desc":"Church persecutes arcane practitioners. Magic goods suppressed x0.25."},
-      {"cat":"Religious","name":"Religious Fraud","cond":"Religion ≥60, Criminal ≥55","desc":"Church hierarchy is corrupt. Indulgences, false relics, protection rackets."},
-      {"cat":"Religious","name":"Crusader Chapter","cond":"Military ≥68, Religion ≥60, Embattled region","desc":"Martial religious order holds the settlement against monster threat."},
-      {"cat":"Magic","name":"Mage City","cond":"Magic ≥70, Economy ≥55","desc":"Arcane institutions dominate. Magic is commerce. High reagent import demand."},
-      {"cat":"Magic","name":"Arcane Academy","cond":"Magic ≥72, Religion ≤40","desc":"Learning institution at center. Magic is scholarship, not faith."},
-      {"cat":"Magic","name":"Magic Fills Void","cond":"Magic ≥68, Economy ≤35","desc":"Arcane supply substitutes for missing material infrastructure."},
-      {"cat":"Magic","name":"Arcane Black Market","cond":"Magic ≥52, Criminal ≥58","desc":"Sophisticated magical criminal ecosystem. Import demand x1.45."},
-      {"cat":"Magic","name":"Mage Theocracy","cond":"Magic ≥70, Religion ≥65","desc":"Magic and faith unified. Arcane clergy governs."},
-      {"cat":"Magic","name":"Magic Militarized","cond":"Magic ≥60, Military ≥65","desc":"Arcane power weaponized. Military holds mages on retainer."},
-      {"cat":"Criminal","name":"Crime Fills Vacuum","cond":"Criminal ≥62, Military ≤32","desc":"Weak enforcement lets criminal organizations become de facto governance."},
-      {"cat":"Criminal","name":"Criminal Haven","cond":"Criminal ≥72, Military ≤42","desc":"Settlement actively shelters criminal networks. Law is performative."},
-      {"cat":"Criminal","name":"Merchant-Criminal Blur","cond":"Economy ≥65, Criminal ≥58","desc":"Legitimate and criminal commerce are indistinguishable. Guilds run protection."},
-      {"cat":"Criminal","name":"Lawless Frontier","cond":"Criminal ≥60, Military ≤30","desc":"Beyond the reach of law. Survival is personal."},
-      {"cat":"Balanced","name":"Safe Province Capital","cond":"All sliders 40-65, Safe heartland","desc":"Stable, diverse, prosperous. The baseline of successful governance."},
-      {"cat":"Balanced","name":"Balanced","cond":"No slider exceeds 60","desc":"No one power dominates. Strength is spread; politics is negotiated."},
-      {"cat":"Balanced","name":"Merchant Hunters Lodge","cond":"Military ≥60, Embattled region","desc":"Organized monster hunters are a significant institution."},
-      {"cat":"Balanced","name":"Mining Colony","cond":"Resource: ore or stone nearby, isolated","desc":"Exists to extract a resource. Company-town dynamics."},
-      {"cat":"Balanced","name":"Plague of Beasts","cond":"Stress: Beast & Raider Threat active","desc":"Under active monster pressure. Civilian life constrained to fortified areas."}
+      {"name":"Arcane academy","desc":"Magic first by a wide margin."},
+      {"name":"Balanced","desc":"All five priorities even."},
+      {"name":"Beset by creatures","desc":"Faith first, arms close behind, in an embattled region."},
+      {"name":"Besieged holdout","desc":"Arms first, faith second, in an embattled region."},
+      {"name":"Criminal haven","desc":"Crime first, trade close behind."},
+      {"name":"Crusader chapter","desc":"Arms and faith first together, on the frontier."},
+      {"name":"Devout community","desc":"Faith first, above trade and arms."},
+      {"name":"Frontier outpost","desc":"Arms first, on the frontier."},
+      {"name":"Holy sanctuary","desc":"Faith first; little crime and few arms."},
+      {"name":"Lawless frontier","desc":"Crime first, arms second, on the frontier."},
+      {"name":"Mage city","desc":"Magic first, trade second."},
+      {"name":"Merchants’ haven","desc":"Trade first, above arms and faith."},
+      {"name":"Military fortress","desc":"Arms first by a wide margin."},
+      {"name":"Mining colony","desc":"Arms first, trade close behind, on the frontier."},
+      {"name":"Monster hunters’ lodge","desc":"Arms first, magic close behind, in an embattled region."},
+      {"name":"Safe province capital","desc":"Trade first, in the settled heartland."},
+      {"name":"Trade crossroads","desc":"Trade first by a wide margin."}
+    ]
+  },
+  "priorityTurns": {
+    "note": "Where two priorities are strong, or one is strong and another weak, a settlement can take one or more of these turns. The right institutions must stand there, and none is certain.",
+    "entries": [
+      {"name":"Arcane black market","desc":"Strong magic and strong crime. Charms and stolen scrolls are sold under the counter."},
+      {"name":"Crime fills the vacuum","desc":"Strong crime and weak arms, with no garrison and no walls. The gang bosses’ word is the only law."},
+      {"name":"Crusader synthesis","desc":"Arms and faith both strong. The temple has the garrison at its side."},
+      {"name":"Heresy suppression","desc":"Strong faith and weak magic. The temple preaches that magic is heresy, and can hunt those who work it."},
+      {"name":"Mage theocracy","desc":"Magic and faith both strong. Priests and mages share the authority."},
+      {"name":"Magic fills the void","desc":"Strong magic, little faith and little trade. With no temple, people take their troubles to the mages."},
+      {"name":"Magic militarized","desc":"Strong arms and strong magic. Soldiers command the mages."},
+      {"name":"Merchant army","desc":"Strong trade and weak arms. The trading houses’ private army keeps order."},
+      {"name":"Merchant-criminal blur","desc":"Strong trade and strong crime. The richest merchants and the criminal bosses are often the same people."},
+      {"name":"Religious fraud","desc":"Strong faith and strong crime. Some of the clergy work with thieves, and relics are sold twice."},
+      {"name":"Secular brutalism","desc":"Strong arms and hardly any faith. Soldiers rule by force, and no priest stands between the people and punishment."},
+      {"name":"State crime","desc":"Strong arms and weak trade. The garrison keeps the place quiet, and takes its own cut for doing it."},
+      {"name":"Theocratic economy","desc":"Strong faith and weak trade. The clergy have the last word on trade."}
     ]
   },
   "relationships": {

@@ -46,6 +46,7 @@ import { getSpatialLedger } from './spatial/distanceRead.js';
 import { cultureAffinity } from './spatial/cultureDistance.js';
 import { FACTION_ARCHETYPES, factionArchetype } from './factionArchetypes.js';
 import { governingFactionOf, nameOf, num } from './rulingPower.js';
+import { seatOfRecord } from './seat/seatRead.js';
 import { SUBORDINATING_TERM_TYPES } from './worldPulse/hegemony.js';
 import { treatyOrientationOf } from './worldPulse/treatyOrientation.js';
 import { buildCultureVector } from './worldPulse/migrationKernel.js';
@@ -321,6 +322,9 @@ export function legitimateRemnantOf(settlement) {
     ? /** @type {import('./rulingPower.js').RulingFaction[]} */ (ps.factions)
     : [];
   const governing = governingFactionOf(settlement);
+  // where the record keeps the seat the occupiers took, whom the town goes back to is written, and nobody is guessed
+  const standing = seatOfRecord(settlement)?.standing?.power;
+  if (standing) return factions.find((f) => nameOf(f) === standing) || { faction: standing, power: 0 };
   /** @type {import('./rulingPower.js').RulingFaction | null} */
   let best = null;
   for (const faction of factions) {

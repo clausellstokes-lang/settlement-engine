@@ -88,6 +88,7 @@ import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { isHideableHouse, isVeiledPower } from '../people/cardVeil.js';
 import { CARD_KINDS } from '../display/galleryVeil.js';
+import { faceOf, facedBeside } from '../seat/readerFace.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { drawDeclared, lineText } from '../facts/drawDeclared.js';
@@ -388,6 +389,8 @@ function presiderOf(houseName, settlement, reader) {
   for (const card of listOf(settlement.npcs).map(recordOf)) {
     const house = recordOf(card.institution);
     if (str(house.key) !== houseName || !str(house.title) || !str(card.name)) continue;
+    const shown = personShownOf(settlement, card);
+    if (shown !== card) return { name: str(card.name), title: str(shown.title), gender: card.gender };
     return { name: str(card.name), title: str(card.role) && str(card.role) === str(card.title) ? str(card.title) : str(officeAsHeld(card, str(house.title))), gender: card.gender }; // 127-40 N5: the FACE's place (the line printed `house.title`): her stored role where it is her title (M-1b's older forms), else the face through the door (127's pairs only; a DM's free title, another face's form: the face)
   }
   return null;
@@ -464,7 +467,7 @@ export function describeTradition(recIn, settlementIn, options = {}) {
   const idOf = (r) => str(recordOf(r).id) || str(recordOf(r).name);
   const own = set && recIn ? set.indexOf(recIn) : -1;
   const at = own >= 0 || !set || !idOf(recIn) ? own : set.findIndex((r) => idOf(r) === idOf(recIn));
-  if (!set || at < 0) return compose(recIn, settlementIn, options.audience, null);
+  if (!set || at < 0) return compose(recIn, settlementIn, options.audience, null, faceFor(settlementIn, options.audience));
   return describeTraditions(set.slice(0, at + 1), settlementIn, options)[at];
 }
 
@@ -478,22 +481,28 @@ export function describeTradition(recIn, settlementIn, options = {}) {
 export function describeTraditions(set, settlementIn, options = {}) {
   /** @type {Set<string>} */
   const taken = new Set();
-  return listOf(set).map((rec) => compose(/** @type {Rec|null|undefined} */ (rec), settlementIn, options.audience, taken));
+  const face = faceFor(settlementIn, options.audience);
+  return listOf(set).map((rec) => compose(/** @type {Rec|null|undefined} */ (rec), settlementIn, options.audience, taken, face));
 }
+
+/** ONE 4: the reader's face of the town (null for the owner, and where its seat may be read as it stands), told once for a whole set. @param {unknown} settlementIn @param {unknown} audience */
+const faceFor = (settlementIn, audience) => (audience === 'owner' ? null : faceOf(settlementIn));
 
 /**
  * One rite composed for one audience; `taken` (the set's rotation, or null alone) gathers the sentences it printed.
  * @param {TraditionRec|Rec|null|undefined} recIn @param {Rec|null|undefined} settlementIn @param {unknown} audience
- * @param {Set<string>|null} taken @returns {TraditionDescription|null}
+ * @param {Set<string>|null} taken @param {ReturnType<typeof faceOf>} face the reader's face, as the caller read it (faceFor)
+ * @returns {TraditionDescription|null}
  */
-function compose(recIn, settlementIn, audience, taken) {
+function compose(recIn, settlementIn, audience, taken, face) {
   if (!recIn || typeof recIn !== 'object' || !settlementIn || typeof settlementIn !== 'object') return null;
-  const rec = recordOf(recIn);
   const reader = audience !== 'owner';
+  // ONE 4: the reader's text is composed over the reader's face of the town, and the rite's own words with it
+  const rec = recordOf(face ? facedBeside(recIn, face) : recIn);
   // CTR11: the reader's text is composed over the reader's view; the key (`seed`) is the whole record's identity, the
   // same on both pages.
   const whole = recordOf(settlementIn);
-  const settlement = reader ? readerView(whole) : whole;
+  const settlement = reader ? readerView(face ? face.record : whole) : whole;
   const id = str(rec.id) || str(rec.name);
   if (id.startsWith('custom:')) return null;
   const motif = recordOf(rec.coreMotif);
@@ -638,3 +647,4 @@ function compose(recIn, settlementIn, audience, taken) {
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the presider's title in a town of the five
 import { oneLetter, plainLetters } from '../display/plainLetters.js'; import { NAME_PART_DECLARATIONS } from '../../data/people/nameForms.js'; /** NAME FORMS BUILD 2 (N-20 point 9 (b)): the particles of the table of forms ("von", "mac", "son of"), word by word; at the end, so no cited line moves */ const NAME_PARTICLE_WORDS = new Set(Object.values(NAME_PART_DECLARATIONS).flatMap((row) => [...(row.particles || []).flatMap((p) => p.words.toLowerCase().split(' ')), ...(row.kunya?.words || []).map((w) => plainLetters(w.toLowerCase()))])); /* NAME FORMS C 2: a name of honour's "Abu", "Umm" (N-141 point 4 (d)) */
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

@@ -12,7 +12,8 @@
  * Styling uses this tree's theme vocabulary — no new raw colors.
  */
 import { useEffect, useRef, useState } from 'react';
-import { GOLD, INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
+import { GOLD, INK, BODY, MUTED, SP, FS, swatch } from '../theme.js';
+import { BLOT_CLEAR } from './accountTheme.js';
 import { EMAIL_CATEGORIES, getMyEmailPreferences, setMyEmailPreference } from '../../lib/emailPreferences.js';
 import { authSessionIdentity, captureAuthSessionFence, isAuthSessionFenceCurrent } from '../../lib/authSessionFence.js';
 import { useStore } from '../../store/index.js';
@@ -144,17 +145,18 @@ export default function AccountEmailPreferencesSection() {
   };
 
   return (
-    <Section title="Email preferences">
+    <Section title="Preferences">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
+        <div style={{ fontSize: FS['14'], fontWeight: 700, color: INK }}>Email</div>
         <p style={{ fontSize: FS['14'], color: BODY, margin: 0, lineHeight: 1.5 }}>
           Changes save as you make them.
         </p>
 
         {visibleError && (
-          <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch.dangerBg, fontSize: FS['14'], color: swatch.danger }}>
-            {visibleError}
+          <div role="alert" style={{ display: 'flex', alignItems: 'center', gap: BLOT_CLEAR, flexWrap: 'wrap', fontSize: FS['14'], color: swatch.danger }}>
+            <span>{visibleError}</span>
             {visiblePrefs === null && (
-              <Button variant="secondary" size="sm" onClick={retryLoad} style={{ marginLeft: SP.sm }}>
+              <Button variant="secondary" size="sm" onClick={retryLoad}>
                 Try again
               </Button>
             )}
@@ -164,12 +166,10 @@ export default function AccountEmailPreferencesSection() {
         {visiblePrefs === null && !visibleError ? (
           <div style={{ fontSize: FS['14'], color: BODY }}>Loading email preferences…</div>
         ) : visiblePrefs ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
+          <div className="acct-list">
             {EMAIL_CATEGORIES.map(cat => (
-              <div key={cat.id} style={{
-                display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
-                gap: SP.md, padding: `${SP.sm}px ${SP.md}px`,
-                border: `1px solid ${BORDER}`,
+              <div key={cat.id} className="acct-list__row" style={{
+                display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: SP.md,
               }}>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: FS['14'], fontWeight: 600, color: INK }}>{cat.label}</div>
@@ -187,7 +187,7 @@ export default function AccountEmailPreferencesSection() {
 
         {/* THE FLOORS (FIXES 1, row i-22; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the quiet ink to the house's #6B5340, ink only. */}
         <p style={{ fontSize: FS['14'], color: swatch['#6B5340'], margin: 0, lineHeight: 1.5 }}>
-          Mail about your account is sent whatever these settings say.
+          Email about your account is sent whatever these settings say.
         </p>
       </div>
     </Section>

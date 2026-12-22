@@ -5,7 +5,7 @@
 // kernel the multi-tick interval orchestrator (advanceInterval.js) runs N times.
 // Imports the shared compactors / clone / interval helpers from pulseHelpers.js
 // and never imports advanceInterval.js (keeps the chain acyclic).
-import { createPRNG, epochSuffix } from '../../kernel/prng.js';
+import { withSeatKeysFolded } from './seatKeysFold.js'; import { createPRNG, epochSuffix } from '../../kernel/prng.js';
 import { advanceTime } from '../timeProgression.js';
 import { withActiveCondition } from '../activeConditions.js';
 import { buildWorldSnapshot } from './worldSnapshot.js';
@@ -421,7 +421,7 @@ export function simulateCampaignWorldPulse({ campaign, saves = [], interval = 'o
   // @pulse-stage: actor_memory
   worldState = ensureAllRelationshipStates(worldState, snapshot);
   worldState = ensureNpcStates(worldState, snapshot, rng.fork('npc-state'));
-  worldState = ensureFactionStates(worldState, snapshot, rng.fork('faction-state'));
+  worldState = ensureFactionStates(withSeatKeysFolded(worldState, snapshot), snapshot, rng.fork('faction-state')); // a saved Realm's keys of an old council are the power's in the seat
   // Ghost hygiene: faction ids are name-keyed, so a coup-renamed governing
   // faction strands its old state forever (the capture rollup keeps scanning
   // it; rivals[] keeps pointing at it). Prune states absent from the roster
@@ -761,7 +761,7 @@ export function simulateCampaignWorldPulse({ campaign, saves = [], interval = 'o
         s = withActiveCondition(s, {
           archetype: 'council_schism',
           label: 'Council schism',
-          description: 'The ruling council is split: one of its powers sees the dangers abroad differently from the seat.',
+          description: 'The rulers are split: one of the powers behind them sees the dangers abroad differently from the seat.',
           affectedSystems: ['public_legitimacy', 'faction_power', 'social_trust'],
           severity: schism.severity,
           triggeredAt: { tick: worldState.tick, sourceEventType: 'BELIEF_DISSENT', sourceEventTargetId: String(sid) },
@@ -770,7 +770,7 @@ export function simulateCampaignWorldPulse({ campaign, saves = [], interval = 'o
             effect: 'council_schism',
             reason: schism.relFlip
               ? `The ${schism.factionKey} power reads ${schism.subjectId} on a different footing than the seat. A stance the ruling coalition has not accepted.`
-              : `The ${schism.factionKey} power reads ${schism.subjectId}'s strength ${schism.bandGap} bands from the seat's; the council is split over which threat is real.`,
+              : `The ${schism.factionKey} power reads ${schism.subjectId}'s strength ${schism.bandGap} bands from the seat's; the rulers are split over which threat is real.`,
           }],
         });
       }

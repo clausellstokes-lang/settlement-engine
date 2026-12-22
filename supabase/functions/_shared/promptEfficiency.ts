@@ -41,7 +41,7 @@ export function canonicalJson(value: unknown): string {
   const seen = new WeakSet<object>();
   const norm = (v: unknown): unknown => {
     if (v === null || v === undefined) return undefined;
-    if (Array.isArray(v)) return v.map((x) => (norm(x) === undefined ? null : norm(x)));
+    if (Array.isArray(v)) return v.map((x) => norm(x) ?? null);
     if (typeof v === 'object') {
       const o = v as Record<string, unknown>;
       if (seen.has(o)) return undefined;
@@ -51,6 +51,7 @@ export function canonicalJson(value: unknown): string {
         const nv = norm(o[k]);
         if (nv !== undefined) out[k] = nv;   // drop nulls/undefined — compaction
       }
+      seen.delete(o);   // only a row that holds ITSELF is a cycle; one met twice stands twice
       return out;
     }
     return v;
@@ -87,6 +88,56 @@ export function compactSlices(
   }
   if (droppedSlices > 0) parts.push(`(+${droppedSlices} more slice(s) omitted to fit the task's retrieval budget)`);
   return { text: parts.join('\n\n'), sliceCount: kept.length, truncated };
+}
+
+/**
+ * What went into a call, whole: the words sent fresh, those written to the provider's cache and
+ * those read from it, each reported apart and each paid for. Null when the provider gave no count.
+ */
+export function countedInputTokens(usage: unknown): number | null {
+  const u = (usage && typeof usage === 'object' ? usage : {}) as Record<string, unknown>;
+  const count = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  const fresh = count(u.input_tokens);
+  if (fresh === null) return null;
+  return fresh + (count(u.cache_creation_input_tokens) ?? 0) + (count(u.cache_read_input_tokens) ?? 0);
+}
+
+/** What a maker is told when their account's own day has no room for the task (migration 247). */
+export const OWN_DAY_FULL = 'You have reached today’s limit for this task. Try again tomorrow.';
+
+/** What a maker is told when a paid task failed and its credits could not be given back: Support finds the spend by its code. */
+export function creditsNotReturned(spendId: string | null): string {
+  return `The request was not completed, and its credits were not returned. Write to Support and give this code: ${spendId}.`;
+}
+
+/** Of what went into a call, the words read from the provider's cache: the same at every call, and no sign of a large one. */
+export function cachedInputTokens(usage: unknown): number {
+  const n = (usage as { cache_read_input_tokens?: unknown } | null)?.cache_read_input_tokens;
+  return typeof n === 'number' && Number.isFinite(n) ? n : 0;
+}
+
+// The longest id a slice may carry, in characters, and the most a posted vocabulary may weigh, in bytes.
+export const MAX_SLICE_ID_CHARS = 200;
+export const MAX_VOCABULARY_BYTES = 8 * 1024;
+
+/**
+ * True when a posted body's slices name themselves at too great a length, or its vocabulary is too heavy. The maker's
+ * own list of settlements grows with their Library and is no vocabulary: only the length of its ids is held here.
+ */
+export function groundingTooLong(body: unknown): boolean {
+  const b = (body && typeof body === 'object' ? body : {}) as { slices?: unknown; vocabulary?: unknown };
+  const long = (v: unknown) => typeof v === 'string' && v.length > MAX_SLICE_ID_CHARS;
+  if (Array.isArray(b.slices) && b.slices.some((s) => long(s?.id) || long(s?.source))) return true;
+  if (b.vocabulary == null) return false;
+  const { settlementIds, ...words } = b.vocabulary as { settlementIds?: unknown };
+  if (Array.isArray(settlementIds) && settlementIds.some((s) => long(s?.id))) return true;
+  return new TextEncoder().encode(JSON.stringify(typeof b.vocabulary === 'object' ? words : b.vocabulary)).length > MAX_VOCABULARY_BYTES;
+}
+
+/** The ids a log keeps of a call: those of the slices that were sent, each at the length an id may have. */
+export function sentSliceIds(bundle: EffBundle | null | undefined, maxSlices: number): string[] {
+  const all = Array.isArray(bundle?.slices) ? bundle!.slices : [];
+  return all.slice(0, maxSlices).map((s) => String(s.id).slice(0, MAX_SLICE_ID_CHARS));
 }
 
 /** The operator anomaly flag (directive 7): a call past its class budget. Pure; 0/absent

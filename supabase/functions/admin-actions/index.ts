@@ -34,6 +34,7 @@ import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
 // Structured server-side error logging — the real (possibly internal) detail is
 // logged here; clients only ever see a generic message.
 import { logError } from "../_shared/logError.ts";
+import { deviceLabelFromRequest, isSessionSuperseded } from "../_shared/sessionGate.ts";
 // AI pricing resync — the deterministic core (parsers, merge guards, calibration)
 // lives in a shared PURE module (_shared/pricingResync.ts) so BOTH the manual
 // admin action here AND the nightly pricing-resync-cron function import the same
@@ -52,7 +53,9 @@ import {
   checkTwoKey,
   decodeJwtAmr,
   isBroadcastAction,
+  isMintAction,
   isProtectedAction,
+  MINT_CONFIRMATION_PHRASE,
 } from "../_shared/twoKey.ts";
 import {
   selectMailAdapter,
@@ -73,7 +76,7 @@ function corsHeadersFor(req: Request): Record<string, string> {
   return sharedCorsHeaders(req);
 }
 
-const ALLOWED_ROLES = ["user", "developer", "admin"];
+const ALLOWED_ROLES = ["user", "support", "developer", "admin"];
 const ALLOWED_TIERS = ["free", "premium"];
 const ALLOWED_METADATA_KEYS = ["role", "tier", "display_name", "is_founder"];
 // Owner-override email — configurable via the OWNER_EMAIL env var ONLY. No
@@ -337,7 +340,7 @@ export async function handleAdminActions(
     const adminClient = makeAdminClient();
     const { data: callerProfile } = await adminClient
       .from("profiles")
-      .select("role, email")
+      .select("role, email, banned_at, disabled_at, deleted_at")
       .eq("id", callingUser.id)
       .single();
 
@@ -357,6 +360,18 @@ export async function handleAdminActions(
     const hasElevatedRole = isHighestRole || callerRole === "support";
     if (!ownerOverride && !hasElevatedRole) {
       return json({ error: "Insufficient privileges" }, 403);
+    }
+    // A STANDING SESSION AND A STANDING ACCOUNT, both asked above the reading of the
+    // body: the shared single-session gate (161), then the caller's own profile, which
+    // must have been read and carry none of the three flags (057's account_is_active).
+    if (await isSessionSuperseded(adminClient, callingUser.id, authHeader, deviceLabelFromRequest(req))) {
+      return json({ error: "session_superseded" }, 401);
+    }
+    if (
+      !callerProfile || callerProfile.banned_at != null ||
+      callerProfile.disabled_at != null || callerProfile.deleted_at != null
+    ) {
+      return json({ error: "Account is not active" }, 403);
     }
     // Highest-role gate (full-PII + user-management writes). Owner override
     // counts as highest. Used by the write/full-PII switch arms below.
@@ -571,9 +586,20 @@ export async function handleAdminActions(
     // soft-fail (the DB flag + RLS/trigger gate already closed the write boundary).
     const setGoTrueBan = async (target: string, banned: boolean): Promise<boolean> => {
       try {
+        // An account can carry several locks and the sign-in has one, so a lift opens the
+        // sign-in only when the database answers that no lock on the account is left (057).
+        let closed = banned;
+        if (!closed) {
+          const { data: active, error: activeErr } = await adminClient.rpc("account_is_active", { p_uid: target });
+          if (activeErr) {
+            console.warn("[admin-actions] lock read failed; the sign-in is left as it is:", activeErr.message);
+            return false;
+          }
+          closed = active !== true;
+        }
         const { error: banErr } = await adminClient.auth.admin.updateUserById(
           target,
-          { ban_duration: banned ? "876000h" : "none" },
+          { ban_duration: closed ? "876000h" : "none" },
         );
         if (banErr) {
           console.warn("[admin-actions] GoTrue ban toggle failed:", banErr.message);
@@ -645,6 +671,22 @@ export async function handleAdminActions(
         );
       }
       broadcastAmrAgeS = broadcastTwoKey.amrAgeS;
+    }
+
+    // A mint names no account either: its target is the server-owned phrase MINT A CODE,
+    // retyped exactly, with the same fresh password proof.
+    if (isMintAction(action)) {
+      const mintTwoKey = checkTwoKey({
+        action,
+        targetUserId: MINT_CONFIRMATION_PHRASE,
+        typedTargetId: isRecord(twoKeyConfirm) ? twoKeyConfirm.typedMintPhrase : undefined,
+        amr: decodeJwtAmr(String(authHeader || "").replace(/^Bearer\s+/i, "")),
+        nowS: Math.floor(Date.now() / 1000),
+      });
+      if (!mintTwoKey.ok) {
+        return adminFail(`mint two-key gate rejected ${String(action)}: ${mintTwoKey.reason}`, 403);
+      }
+      twoKeyAmrAgeS = mintTwoKey.amrAgeS;
     }
 
     switch (action) {
@@ -892,6 +934,9 @@ export async function handleAdminActions(
         if (profileError) {
           return adminFail(profileError, 500);
         }
+        // The answer holds the changed fields alone, as the database left them.
+        const after = firstRecord(firstRecord(profileResult).after);
+        const profile = Object.fromEntries(Object.keys(profilePatch).map((key) => [key, after[key] ?? null]));
 
         // profiles is the source of truth; auth metadata is a compatibility
         // mirror for legacy JWT/display-name surfaces.
@@ -917,12 +962,12 @@ export async function handleAdminActions(
           console.warn("[admin-actions] user_metadata mirror failed:", mirrorError.message);
           return json({
             success: true,
-            profile: profileResult,
+            profile,
             warning: "Profile updated, but auth metadata mirror failed",
           });
         }
 
-        return json({ success: true, profile: profileResult });
+        return json({ success: true, profile });
       }
 
       case "list_users": {
@@ -986,7 +1031,7 @@ export async function handleAdminActions(
       // no raw PII. The default "open a user" read.
       case "get_user_summary": {
         if (!userId) return json({ error: "Missing userId" }, 400);
-        const { data, error } = await adminClient.rpc("admin_user_summary", {
+        const { data, error } = await userClient.rpc("admin_user_summary", {
           target_user: userId,
         });
         if (error) return adminFail(error, 500);
@@ -1000,7 +1045,7 @@ export async function handleAdminActions(
         if (!isHighest) return json({ error: "Insufficient privileges for full PII" }, 403);
         if (!userId) return json({ error: "Missing userId" }, 400);
         if (!auditReason) return json({ error: "A reason is required to read full PII" }, 400);
-        const { data, error } = await adminClient.rpc("admin_user_full", {
+        const { data, error } = await userClient.rpc("admin_user_full", {
           target_user: userId,
           p_reason: auditReason,
         });
@@ -1011,7 +1056,7 @@ export async function handleAdminActions(
       // A3: REDACTED support-ticket list (support+). Masked sender email.
       case "list_support_messages": {
         const status = typeof metadata?.status === "string" ? metadata.status : null;
-        const { data, error } = await adminClient.rpc("admin_support_messages", {
+        const { data, error } = await userClient.rpc("admin_support_messages", {
           p_status: status,
           p_limit: 100,
         });
@@ -1170,13 +1215,13 @@ export async function handleAdminActions(
       // RPC; the requesting user can never reach their own notes.
       case "list_warnings": {
         if (!userId) return json({ error: "Missing userId" }, 400);
-        const { data, error } = await adminClient.rpc("admin_list_warnings", { p_target: userId });
+        const { data, error } = await userClient.rpc("admin_list_warnings", { p_target: userId });
         if (error) return adminFail(error, 500);
         return json({ success: true, warnings: data || [] });
       }
       case "list_internal_notes": {
         if (!userId) return json({ error: "Missing userId" }, 400);
-        const { data, error } = await adminClient.rpc("admin_list_internal_notes", { p_target: userId });
+        const { data, error } = await userClient.rpc("admin_list_internal_notes", { p_target: userId });
         if (error) return adminFail(error, 500);
         return json({ success: true, notes: data || [] });
       }
@@ -1291,6 +1336,8 @@ export async function handleAdminActions(
             max_uses: maxUses,
             credit_amount: creditAmount,
             expires_at: expiresAt,
+            twoKey: true,
+            amrAgeS: twoKeyAmrAgeS,
           },
           destructive: false,
           reversible: true, // active=false deactivates a leaked code via SQL
@@ -1348,6 +1395,7 @@ export async function handleAdminActions(
             reversible: true,
           });
         }
+        if (report.saveError) return adminFail(report.saveError, 500);
 
         // The audit summaries are for the log, not the client — strip them.
         const { auditBefore: _b, auditAfter: _a, ...clientReport } = report;
@@ -1464,6 +1512,19 @@ export async function handleAdminActions(
         if (!isHighest) return json({ error: "Insufficient privileges" }, 403);
         if (!userId) return json({ error: "Missing userId" }, 400);
         const wantBanned = !(enabled === true);
+        // A ban that stands is not laid again and its owner is not written to again;
+        // the sign-in is closed again all the same.
+        if (wantBanned) {
+          const { data: standing } = await adminClient
+            .from("profiles").select("banned_at").eq("id", userId).single();
+          if (standing?.banned_at) {
+            const sessionRevoked = await setGoTrueBan(userId, true);
+            return json({
+              success: true, banned: true, notified: false, emailReason: "already_banned",
+              sessionRevoked, messageId: null,
+            });
+          }
+        }
         const banSubject = "Your SettlementForge account has been suspended";
         const banBody = `Your account has been suspended.${auditReason ? `\n\nReason: ${auditReason}` : ""}\n\nUse Feedback & support to appeal.`;
         const { data, error } = await adminClient.rpc(OPERATOR_MESSAGE_RPCS.setBanned, {
@@ -1734,7 +1795,7 @@ export async function handleAdminActions(
       // List the ticket pool (support+), filter by status. Masked sender email.
       case "list_ticket_pool": {
         const filter = typeof status === "string" && status ? status : null;
-        const { data, error } = await adminClient.rpc("list_ticket_pool", {
+        const { data, error } = await userClient.rpc("list_ticket_pool", {
           p_status: filter, p_limit: 100,
         });
         if (error) return adminFail(error, 500);
@@ -1787,7 +1848,8 @@ export async function handleAdminActions(
           closed: "Your ticket has been closed.",
           reopened: "Your ticket has been reopened.",
         };
-        if (NOTIFY_STATES[status]) {
+        // A state that stands already is not mailed again (`previous` is the one before).
+        if (NOTIFY_STATES[status] && firstRecord(data).previous !== status) {
           const { data: ticketRow } = await adminClient
             .from("support_messages").select("user_id, ticket_number").eq("id", ticketId).single();
           const ownerId = ticketRow?.user_id;

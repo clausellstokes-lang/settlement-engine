@@ -146,7 +146,7 @@ const PRESSURE_ROWS = {
   ],
   indebted: (r) => [
     { text: `${r.name} owes more than it can repay; the creditor's representative arrived last month, and every civic decision since has been made with one eye on what they might accept as partial satisfaction.`, needs: ['crisis body: indebted'] }, // BIRTH-1 D7 (the tenth chair's rulings G17 (2), G18): the representative is named only where the creditor's own power stands on the roster (`crisisBody.js`); a refused row resolves to the next admitted one, and the twin below where none is (never drawn)
-    r.topFaction && r.govFaction && String(r.topFaction).toLowerCase() === String(r.govFaction).toLowerCase()
+    r.topFaction && r.govFaction && (r.topFaction === r.seatPower || String(r.topFaction).toLowerCase() === String(r.govFaction).toLowerCase())
       ? `${capFirst(r.topFaction)} took the loans and ${agree(r.topFaction, "is", "are")} now repaying them, and nobody here has forgotten whose decision the borrowing was.`
       : `${capFirst(r.topFaction) || "The dominant power"} took the loans and ${r.govFaction || "the current council"} ${agree(r.govFaction || "the current council", "is", "are")} repaying them: a distinction that has not gone unnoticed and is not forgotten.`, // TAIL-NARRATIVE (03831): one power in both slots is not contrasted with itself; a branch inside the drawn row
     `The debt has a clause that ${r.topNPCName ? r.topNPCName + " has read" : "almost nobody has read"} and that would change the entire conversation if it became public.`,
@@ -306,7 +306,7 @@ const PRESSURE_ROWS = {
 };
 /** BAR6-SCENES (LAW 10 rule 10h): every stressor's rows read the powers by their prose form (`say`), the record's labels untouched. */
 export const PRESSURE_SENTENCES = /** @type {typeof PRESSURE_ROWS} */ (/** @type {unknown} */ (Object.freeze(Object.fromEntries(Object.entries(PRESSURE_ROWS).map(([stress, rows]) => [stress,
-  (/** @type {any} */ r) => rows(r && typeof r === 'object' ? { ...r, topFaction: say(r.topFaction), govFaction: say(r.govFaction) } : r)])))));
+  (/** @type {any} */ r) => rows(r && typeof r === 'object' ? { ...r, topFaction: say(r.topFaction), govFaction: say(r.govFaction), seatPower: say(r.seatPower) } : r)])))));
 
 // ─── Historical character flavor text (consumed by narrativeGenerator/history) ──
 // POLITICAL_FLAVOR maps history-event-type patterns to arrays of description

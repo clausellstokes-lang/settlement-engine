@@ -25,6 +25,7 @@ import { cullPlanarWithoutCircle } from '../isolationGenerator.js';
 import { applySubsumption } from './subsumptionPass.js';
 import { collapseUpgradeChains } from './assembleInstitutions.js';
 import { recordTrace } from '../../domain/trace.js';
+import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 // Shared phrases hoisted once (train EM-T16's worker buy-back, judgment 214c): each is spelled here and referenced below; every emitted value is byte-identical.
 const FACTIONCORRELATIONPASS = 'factionCorrelationPass';
 
@@ -58,7 +59,7 @@ registerStep('factionCorrelationPass', {
   const beforeRoster = institutions.map(i => i.name);
 
   // Faction-institution correlation loop
-  const factionBoosts = deriveFactionBoosts(powerStructure?.factions || [], tier);
+  const factionBoosts = deriveFactionBoosts(powerStructure?.factions || [], tier, { seatIsAPower: ruledByTheGrid(effectiveConfig) });
   if (factionBoosts.length > 0) {
     const boostCandidates = applyFactionInstitutionBoosts(
       factionBoosts, institutions, tier, effectiveConfig,

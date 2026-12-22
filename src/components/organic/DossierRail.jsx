@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
+import useFreeNarration from '../../hooks/useFreeNarration.js';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
 import { t } from '../../copy/index.js';
@@ -14,6 +15,7 @@ import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
 import { FULL_EDITOR_LINE_SHOWN } from '../../config/bookmarkLines.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import { useUndoLine } from '../lastChange/useUndoLine.js';
 import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
@@ -74,11 +76,19 @@ import './dossierRail.css';
  * own ((B3) as changed by the owner through the town chair, 2026-12-19). A made draft's page hands its controls its own way (`draft`).
  * @typedef {{ id: string, words: any, onAction?: () => void, disabled?: boolean, busy?: boolean }} HandedAct
  */
-const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null) => void)} */ (null));
-/** @param {HandedAct[]} acts the page's actions, the one that commits first, the one that leaves last */
-export function useHandRailActions(acts) {
+const HandRailActs = createContext(/** @type {null | ((acts: HandedAct[] | null, undo?: PageUndo | null) => void)} */ (null));
+/**
+ * THE PAGE'S OWN LAST PRESS (UNDO 1): a page that changes things hands, beside its actions, the last press on it that is not yet
+ * saved; the bookmark's last line takes that back, never a saved change, while the page stands. Null while no such press stands.
+ * @typedef {{ undone: boolean, working?: boolean, press: () => void }} PageUndo
+ */
+/**
+ * @param {HandedAct[] | null} acts the page's actions, the one that commits first, the one that leaves last; null keeps the tab's own
+ * @param {PageUndo | null} [undo] the page's last press not yet saved
+ */
+export function useHandRailActions(acts, undo = null) {
   const hand = useContext(HandRailActs);
-  useLayoutEffect(() => { hand?.(acts); }, [hand, acts]);
+  useLayoutEffect(() => { hand?.(acts, undo); }, [hand, acts, undo]);
   useLayoutEffect(() => () => hand?.(null), [hand]);
   return !!hand;
 }
@@ -276,6 +286,10 @@ const lockedForLaunch = (a) => !!a.disabled && !!a.hint && typeof a.hint === 'ob
 
 /** The narration's first verb, on the read page's list (`polish`) and in edit mode (`edit-generate`). */
 const NARRATE_IDS = new Set(['polish', 'edit-generate']);
+/** Every line that asks for a narration: the first, and the narration again. */
+const NARRATION_IDS = new Set([...NARRATE_IDS, 'regenerate', 'edit-regenerate']);
+/** What leaving costs, under the running narration's own line in the quiet ink (MEND 2 (Q); refundPolicy.ts, rule 2). */
+const NARRATION_RUNS = 'If you leave this page before it is done, its credits are spent.';
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
@@ -310,7 +324,9 @@ function Verbs({ acts, place, asks = true }) {
           id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: a.onAction, words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
+          reason: a.busy && NARRATION_IDS.has(a.id) ? NARRATION_RUNS : null,
           'data-town-add': a.townAdd, // an adding action's hook (TOWN SECOND 2, R1 (c)); absent on every other line
+          ...(a.title ? { title: a.title } : null), ...(a.reason ? { reason: a.reason } : null), ...(a.onMouseDown ? { onMouseDown: a.onMouseDown } : null), // "Undo" (UNDO 1)
         };
         return (
           <li key={a.id} className={['lk-dr__act', a.busy && 'lk-dr__act--busy', a.apart && 'lk-dr__act--apart', a.pressed && 'lk-dr__act--on'].filter(Boolean).join(' ')}>
@@ -363,6 +379,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
     ? { ...handlers, onRegenerateAi: () => setConfirmRegen(true) }
     : handlers;
 
+  // THE FREE FIRST NARRATION (MEND 2 (D)): asked only where the press is drawn; its line then stands in the price's place.
+  const modelPreference = useStore(s => s.auth?.modelPreference); // the price shown is the price charged (MEND 2 (E))
+  const narrationFree = useFreeNarration({ asked: owner && !editMode && !phone && purchasesAreOpen, running: aiLoading });
+
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
@@ -383,7 +403,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (owner) {
     const items = computeItems({
       phase, eventCount, narrated, simulated, settlement, save, handlers: railHandlers, canEdit, galleryPublished,
-      purchasesAreOpen, exportIsPurchase,
+      purchasesAreOpen, exportIsPurchase, narrationFree, modelPreference,
     });
     const first = items.findIndex((it) => it.primary);
     const running = aiLoading ? (aiRegenerating ? 'regenerate' : 'polish') : null;
@@ -391,7 +411,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
       const busy = it.id === running;
       // "Full editor" WITHOUT THE RIGHT TO EDIT (the chair's ruling of 2026-12-21): its one word, the plan's name, is the line's
       // quiet word, letter for letter; a line locked for launch (its hint a node) keeps its at-launch word alone.
-      const plan = it.id === 'edit' && !canEdit && typeof it.hint === 'string' ? it.hint : null;
+      // The free narration's sentence is such a quiet word too, in the price's place (MEND 2 (D)).
+      const plan = ((it.id === 'edit' && !canEdit) || (narrationFree && !busy && (it.id === 'polish' || it.id === 'regenerate'))) && typeof it.hint === 'string' ? it.hint : null;
       return { id: it.id, words: it.label, onAction: it.onClick, main: i === first, disabled: !!it.disabled, busy,
         hint: plan ? null : busy && displayProgress ? displayProgress : (it.hint ?? null), ...(plan ? { state: plan } : null), gate: !!it.exportGate };
     });
@@ -403,6 +424,8 @@ export default function DossierRail({ name, names = null, children, settlement, 
   } else if (visit?.acts) {
     acts = visit.acts;
   }
+  // AT A PHONE'S WIDTH NO NARRATION IS ASKED FOR (MEND 2 (F)): a phone reads and does not change; what is drawn alone.
+  if (phone) acts = acts.filter((a) => !NARRATION_IDS.has(a.id));
   // The maker's own lines alone (a visitor's page is not touched): what cannot be used yet is hidden (unit (k), above).
   if (owner) acts = hideNotYetUsable(acts, { purchasesAreOpen, exportsOpen });
   // AT A PHONE'S WIDTH NO "Export dossier" (the owner's order of 2026-12-21; PHONE VIEW 1's own check): what is drawn alone
@@ -413,8 +436,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
   if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(() => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // A PAGE'S OWN ACTIONS (above): while a page has handed its actions, they are the actions, alone.
-  const [handed, setHanded] = useState(/** @type {HandedAct[] | null} */ (null));
+  const [handed, setHandedActs] = useState(/** @type {HandedAct[] | null} */ (null));
+  const [handedUndo, setHandedUndo] = useState(/** @type {PageUndo | null} */ (null));
+  const setHanded = useCallback((/** @type {HandedAct[] | null} */ given, /** @type {PageUndo | null} */ undo = null) => { setHandedActs(given); setHandedUndo(undo); }, []);
   if (handed) acts = handed;
+  // "UNDO", LAST OF ALL LINES (UNDO 1; the owner's words of 2026-12-22): on the maker's own saved settlement, wider than a phone. An open
+  // page's own last press where the page hands one; on a tab the last saved change; on a page that has handed its actions no other.
+  const undoLine = useUndoLine({ saveId: owner && !phone ? saveId : null, page: name, open: !!handed, handed: handedUndo });
+  if (undoLine) acts = [...acts, undoLine];
   // THE MONEY'S QUESTION IS PUT AWAY (the chair's cures 9 and 10 of 21:17 UTC on 2026-12-20): when a page's handed actions replace
   // the rail's own (it must not come back unasked when that page closes), and when the narration turns busy (its progress words show)
   if (confirmRegen && (handed || aiLoading || aiRegenerating)) setConfirmRegen(false);

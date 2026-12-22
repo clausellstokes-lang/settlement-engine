@@ -40,31 +40,42 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     const region = screen.getByRole('status');
     expect(region.getAttribute('aria-live')).toBe('polite');
     // 2 queued + 1 inflight = 3 syncing.
-    expect(region.textContent).toMatch(/3 saving/);
+    expect(region.textContent).toBe('Saving 3 changes…'); // RE-AIMED (the second pass, row 1018)
     expect(screen.queryByText('Try again')).toBeNull();
   });
 
   test('on failure it is an ASSERTIVE alert with the failed count + Retry + Dismiss', () => {
     useStore.setState({
-      campaignSyncError: 'Some changes could not be saved to your account. ',
+      campaignSyncError: 'Some changes were not saved to your account. Check your connection, then try again.',
       outboxStatus: { queued: 0, failed: 2, inflight: 0 },
     });
     render(<CampaignSyncBanner />);
     const region = screen.getByRole('alert');
     expect(region.getAttribute('aria-live')).toBe('assertive');
-    expect(region.textContent).toMatch(/2 not saved/);
-    expect(region.textContent).toMatch(/could not be saved/);
+    expect(region.textContent).toContain('2 changes were not saved to your account. Check your connection, then try again.');
     expect(screen.getByText('Try again')).toBeTruthy();
-    expect(screen.getByLabelText('Dismiss')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Dismiss' })).toBeTruthy();
   });
 
   test('failed count alone (no message) still raises the alert with Retry', () => {
     useStore.setState({ campaignSyncError: null, outboxStatus: { queued: 1, failed: 1, inflight: 0 } });
     render(<CampaignSyncBanner />);
     const region = screen.getByRole('alert');
-    // RULED-9 CS3: one verb, "save", and plain commas.
-    expect(region.textContent).toContain('(1 saving, 1 not saved)');
+    // RE-AIMED (the second pass, row 1018): the failure alone, without what is still being saved.
+    expect(region.textContent).toContain('1 change was not saved to your account. Check your connection, then try again.');
+    expect(region.textContent).not.toMatch(/saving|\(/i); // anchored: the sentence above
     expect(screen.getByText('Try again')).toBeTruthy();
+  });
+
+  test('one change is said as one, and a failure with no count says "Some changes"', () => {
+    useStore.setState({ campaignSyncError: null, outboxStatus: { queued: 1, failed: 0, inflight: 0 } });
+    render(<CampaignSyncBanner />);
+    expect(screen.getByRole('status').textContent).toBe('Saving 1 change…');
+    cleanup();
+    const SOME = 'Some changes were not saved to your account. Check your connection, then try again.';
+    useStore.setState({ campaignSyncError: SOME, outboxStatus: { queued: 0, failed: 0, inflight: 0 } });
+    render(<CampaignSyncBanner />);
+    expect(screen.getByRole('alert').textContent).toContain(SOME);
   });
 
   test('Retry and Dismiss invoke the store actions', () => {
@@ -78,7 +89,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     });
     render(<CampaignSyncBanner />);
     fireEvent.click(screen.getByText('Try again'));
-    fireEvent.click(screen.getByLabelText('Dismiss'));
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
     expect(retryOutbox).toHaveBeenCalledTimes(1);
     expect(clearCampaignSyncError).toHaveBeenCalledTimes(1);
   });
@@ -90,7 +101,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
       campaignSyncError: null,
       campaignLoadError: {
         code: 'campaign_admission_unavailable',
-        message: 'Your campaigns could not be loaded. Check your connection, then try again.',
+        message: 'Your campaigns did not load. Check your connection, then try again.',
       },
       outboxStatus: { queued: 0, failed: 0, inflight: 0 },
       loadCampaigns,
@@ -98,7 +109,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     });
 
     render(<CampaignSyncBanner />);
-    expect(screen.getByRole('alert').textContent).toMatch(/Your campaigns could not be loaded\. Check your connection, then try again\./);
+    expect(screen.getByRole('alert').textContent).toMatch(/Your campaigns did not load\. Check your connection, then try again\./);
     fireEvent.click(screen.getByText('Try again'));
     expect(loadCampaigns).toHaveBeenCalledTimes(1);
     expect(retryOutbox).toHaveBeenCalledTimes(1);

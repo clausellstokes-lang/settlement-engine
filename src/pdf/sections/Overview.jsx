@@ -32,6 +32,7 @@ import {
   prominentPair, prominentType,
 } from '../lib/format.js';
 import { statusCase } from '../../domain/display/labelCase.js';
+import { stabilityPrinted } from '../../domain/display/stabilityWords.js';
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): a good's printed name, at the print site
 import { proseToPlainText } from '../primitives/ProseText.jsx';
@@ -99,7 +100,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           // producer declares it while the screen's own tiles were cased. One rung, one case.
           { label: 'Prosperity', value: statusCase(o.prosperity), tone: o.prosperityTone },
           { label: 'Safety',     value: statusCase(o.safety), tone: o.safetyTone },
-          { label: 'Stability',  value: statusCase(o.stability) },
+          { label: 'Stability',  value: statusCase(stabilityPrinted(o.stability)) },
         ]}
       />
       {/* The Prosperity tile's label, where a crisis in force lowered it, says what the place is in

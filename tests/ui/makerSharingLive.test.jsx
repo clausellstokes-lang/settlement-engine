@@ -112,7 +112,9 @@ describe('posting is free', () => {
       const share = pressOf(SHARING.share);
       expect(share.disabled, tier).toBe(false);
       expect(share.getAttribute('data-skin'), tier).not.toBe('launch');
-      expect(document.body.textContent, tier).not.toMatch(/at launch|available at launch|cartographer/i);
+      // RE-AIMED (MEND 2 (I)): the import's one line names the plan a copy needs, by the chair's words; taken out once, no other word of a plan stands.
+      expect(document.body.textContent, tier).toContain(SHARING.allowImportLine);
+      expect((document.body.textContent || '').replace(SHARING.allowImportLine, ''), tier).not.toMatch(/at launch|available at launch|cartographer/i);
       await press(SHARING.share);
       expect(sent.filter((c) => c.rpc).map((c) => c.rpc), tier).toEqual(['publish_settlement', 'update_shared_page']);
       cleanup(); sent.length = 0;

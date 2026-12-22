@@ -119,6 +119,7 @@ export const CRISIS_PAGE_COPY = Object.freeze({
  * @property {boolean} edited     the DM spoke
  * @property {CrisisPageStake[]} stakes
  * @property {CrisisPageLever[]} levers
+ * @property {boolean} castHeld  the entry holds a cast at all (a shared copy may come without one)
  * @property {Array<{ id: string, label: string, text: string }>} seeFirst
  * @property {string} ifNothingIsDone
  *
@@ -189,7 +190,7 @@ function eventLine(label, entry, noun) {
 
 /**
  * A shown stake as its row's verb, where a surface prints the row (the chair's ruling of 2026-12-21): a plural simpler base
- * name ("Merchants", "Artisans", "Mages", by the one table `data/basePowerNames.js :: BASE_POWER_WORDS`) takes the plural
+ * name ("Merchants", "Artisans", by the one table `data/basePowerNames.js :: BASE_POWER_WORDS`) takes the plural
  * verb ("the Merchants gain"); every other name, an old base name among them, the page's own word as before. The page's
  * `stake` itself is untouched (its readers key on the record's word).
  * @template {string} S @param {unknown} name @param {S} stake @returns {S | 'gainsMany' | 'losesMany'}
@@ -304,6 +305,7 @@ export function composeCrisisPage(settlement) {
         holderName: l.holderName,
         holderDoorId: l.holderId ? castDoorId(s, 'npc', l.holderId) : null,
       })),
+      castHeld: 'cast' in entry,
       seeFirst: (entry.cast?.playersSeeFirst || []).flatMap((id) => facts.filter((f) => f.id === id).map((f) => ({ id: f.id, label: f.label, text: f.text }))),
       ifNothingIsDone: churchLineShown(str(entry.viabilityNote), /** @type {never} */ (s)), // SOUTH ASIAN BUILD 1, U1
     };

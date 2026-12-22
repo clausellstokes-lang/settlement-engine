@@ -17,6 +17,7 @@ import { resolveTerrain } from '../domain/resolveTerrain.js';
 import { buildRealmArcSummary } from '../domain/display/realmArcSummary.js';
 import { settlementWarStatus } from '../domain/display/warStatus.js';
 import { computeAliveness } from './galleryAliveness.js';
+import { readerGovernmentOf } from '../domain/seat/readerFace.js';
 
 /**
  * The suggested tags, read from the attributes the engine persists (the old panel's own rule, ShareToGallery.jsx ::
@@ -30,7 +31,7 @@ export function suggestedTagsFor(settlement = {}) {
     resolveTerrain(settlement?.config),
     settlement?.config?.magicLevel ? `${settlement.config.magicLevel} magic` : null,
     settlement?.config?.culture ? (CULTURE_LABELS[settlement.config.culture] || settlement.config.culture) : null,
-    settlement?.powerStructure?.government || settlement?.powerStructure?.governingName,
+    readerGovernmentOf(settlement), // ONE 4: a tag is for others, so it wears the reader's face
     settlement?.config?.nearbyResources?.[0] ? resourceDisplayName(settlement.config.nearbyResources[0]) : null,
   ].filter(Boolean).slice(0, 6);
 }

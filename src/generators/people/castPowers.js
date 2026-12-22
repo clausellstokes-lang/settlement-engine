@@ -235,7 +235,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
   const hookStream = stream ? stream.fork(HOOKS_FORK_LABEL) : null;
   const byHouse = dealDoubledNiches(settlement, houseOwnBacksOf(settlement)); // who is a member: the houses' own rows, before the base and any push
   const houseByName = new Map(institutions.map((inst) => [String(inst?.name || ''), inst]));
-  const seat = seatHouseOf(institutions);
+  const seat = seatHouseOf(institutions, seatOfficeOf(settlement?.powerStructure));
   const seatKey = seat ? String(seat.house.name || '') : null;
 
   /** @type {Map<string, Member[]>} power -> its members, in cast order */
@@ -332,14 +332,14 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
       _prosperity: economicState?.prosperity || null,
     };
     /** @type {Map<string, string>} minted card id → the person hook's pool */
-    const mintHookPools = new Map(); /* NAME FORMS BUILD 2 (unit 4), one line so no cited line moves: the town's names so far, and each noble mint's own seat past the governing power's and any the town bears, in the mints' order (N-20 point 6 (b)) */ const govSeat = governingSeatOf(culture, governing, undefined, seed); /* N-43, find 2: every seam of one birth keys its seats by the record's seed */ const townNames = townNameLedger([...cards, ...lateMints], govSeat ? [govSeat] : []); const nobleMint = (/** @type {any} */ f) => stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f); const mintSeats = seatsFor(culture, unfaced.filter(nobleMint).map((f) => nameOf(f)), undefined, townNames.heldSeats, seed);
+    const mintHookPools = new Map(); const office = seatOfficeOf(settlement?.powerStructure); /* NAME FORMS BUILD 2 (unit 4), one line so no cited line moves: the town's names so far, and each noble mint's own seat past the governing power's and any the town bears, in the mints' order (N-20 point 6 (b)) */ const govSeat = governingSeatOf(culture, office ? office.government : governing, undefined, seed); /* N-43, find 2: every seam of one birth keys its seats by the record's seed */ const townNames = townNameLedger([...cards, ...lateMints], govSeat ? [govSeat] : []); const nobleMint = (/** @type {any} */ f) => stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f); const mintSeats = seatsFor(culture, unfaced.filter(nobleMint).map((f) => nameOf(f)), undefined, townNames.heldSeats, seed);
     unfaced.forEach((f) => {
       const name = nameOf(f);
       const id = mintIdOf(f);
       existingIds.add(id);
       const row = stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f) ? CLAIMANT_FACE
         : isCriminalPower(f) && otherMintRowFor(name).fallback ? HOUSELESS_CRIMINAL_FACE : otherMintRowFor(name);
-      const naming = { id, houseKey: null, veiled: isVeiledPower(f), noblePower: nobleMint(f) ? name : null, seat: nobleMint(f) ? mintSeats.get(name) ?? null : null, lordSeat: lordSeatOf(governing, govSeat), townName: settlement?.name ?? null, takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: seed }; const draw = () => mintPowerFace(row, mintCtx, { hook: false, naming }); // NAME FORMS BUILD 2: the maker's reading
+      const naming = { id, houseKey: null, veiled: isVeiledPower(f), noblePower: nobleMint(f) ? name : null, seat: nobleMint(f) ? mintSeats.get(name) ?? null : null, lordSeat: lordSeatOf(governing, govSeat, office), townName: settlement?.name ?? null, takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: seed }; const draw = () => mintPowerFace(row, mintCtx, { hook: false, naming }); // NAME FORMS BUILD 2: the maker's reading
       const card = mintStream ? onStream(mintStream.fork(powerSlug(name)), draw) : draw();
       // COHERENCE-POWERS-7 (leftover 1): a late face's secret names no thieves' guild the town lacks (the rule
       // mergeNPCLists runs on the roster's cards; crimeSignal.js :: withTownsOwnUnderworld), after the draw
@@ -411,14 +411,15 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
   const institutions = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
   const tier = String(settlement?.tier || 'town');
   const rulerRow = governing ? factions.find((f) => nameOf(f) === governing) || null : null;
-  const rulerKind = rulerRow ? backingArchetypeOf(rulerRow) : null;
+  const office = seatOfficeOf(settlement?.powerStructure);
+  const rulerKind = rulerRow ? office?.kind || backingArchetypeOf(rulerRow) : null;
   // ── The three (R-P5), per power ──────────────────────────────────────────────────────────
   for (const power of powers) {
     const pool = members.get(power);
     const isGoverning = power === governing;
     // the dual-hat leader holds the office whatever its house backs, so a governing power with no member
     // of its own still seats its leader (a hamlet's elders, whose houses back no power)
-    const hat = isGoverning && rulerRow ? dualHatHouseOf(institutions, rulerRow) : null;
+    const hat = isGoverning && rulerRow ? dualHatHouseOf(institutions, rulerRow, office) : null;
     if (!pool.length && !hat) continue;
     /** @type {Member[]} */
     const chosen = [];
@@ -434,7 +435,9 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
       const leader = hat ? memberOrJoin(String(hat.house.name || ''), power, pool, remaining, all) : null;
       if (leader) {
         take(leader);
-        leader.card.role = officeTitleFor(power, tier);
+        // a record that names its seat gives the title itself: an office's is written, a crown's never, and a body gives none (GOVERNMENT ONE 7)
+        if (!office) leader.card.role = officeTitleFor(power, tier);
+        else if (office.title && !office.crown) leader.card.role = office.title;
         raiseToOfficeBand(leader.card, seatPoolFor(tier).role); // COHERENCE-POWERS-5 (N2): the higher of the two hats, no draw
       } else {
         take(remaining.find((m) => (seatKey ? m.card.institution?.key === seatKey && m.card.institution?.kind === 'house' : m.card.id === SEAT_CARD_ID)));
@@ -476,7 +479,7 @@ export function rankPowers(settlement, landed, pushTuning = GUILD_PUSH_TUNING) {
     // (never a seat a floor gave: castPowers I-5, a law; the chair's floor ruling). The pass is councilOfTheKind.js ::
     // seatTheClaimedKind (its own module, so a reader counts what it did: the chair's U-ARM ruling). Here, before a rank is
     // written and before the importance band below reads it, so every later draw is made from these seats.
-    seatTheClaimedKind(chosen, remaining, isGoverning && rulerRow ? claimedKindsOf(rulerRow.desc) : null, floored);
+    seatTheClaimedKind(chosen, remaining, isGoverning && rulerRow ? (office ? KINDS_OF_SEAT[office.kind] || null : claimedKindsOf(rulerRow.desc)) : null, floored);
     chosen.forEach((m, i) => {
       const membership = m.card.memberships.find((x) => x.power === power);
       if (membership) membership.rank = /** @type {1 | 2 | 3} */ (i + 1);
@@ -696,7 +699,7 @@ function keeperHouseKeyOf(settlement, institutions, governing, seatKey) {
   if (!governing || !isSeatVacant(settlement)) return null;
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const rulerRow = factions.find((f) => nameOf(f) === governing) || null;
-  const hat = rulerRow ? dualHatHouseOf(institutions, rulerRow) : null;
+  const hat = rulerRow ? dualHatHouseOf(institutions, rulerRow, seatOfficeOf(settlement?.powerStructure)) : null;
   return hat ? String(hat.house.name || '') || null : seatKey;
 }
 
@@ -710,6 +713,8 @@ function keeperHouseKeyOf(settlement, institutions, governing, seatKey) {
  * @param {Record<string, any>} settlement @param {Array<Record<string, any>>} all
  */
 function keeperLeavesTheContest(settlement, all) {
+  // under the grid's law the one in the seat, or its keeper, heads no other power at all (domain/seat/rulerOfOnePower.js)
+  if (settlement?.powerStructure?.seat?.from === 'born') { rulerLeavesOtherFirsts(settlement, all); return; }
   if (!isSeatVacant(settlement)) return;
   const governing = nameOf(governingFactionOf(settlement));
   const keeper = all.find((c) => Array.isArray(c?.memberships) && c.memberships.some((m) => m.power === governing && m.rank === 1));
@@ -756,3 +761,6 @@ function memberOrJoin(houseKey, power, pool, remaining, all) {
 import { claimedKindsOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE D-4: D-1's one reading of the claim; at the end, so no cited line moves
 import { seatTheClaimedKind } from './councilOfTheKind.js'; // FAITH-CURE D-4: the pass, counted by its reader (U-ARM)
 import { governingSeatOf, lordSeatOf, seatsFor, townNameLedger } from './nameMaker.js'; // NAME FORMS BUILD 2 (unit 4): the town's names and the noble mints' seats; at the end, so no cited line moves
+import { rulerLeavesOtherFirsts } from '../../domain/seat/rulerOfOnePower.js'; import { seatOfficeOf } from '../../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7; at the end, so no cited line moves
+/** The categories of the people of the power in the seat, by the seat's own kind (the claim a council's line made for it: powerStrata.js :: KIND_CLAIM_LINES). */
+const KINDS_OF_SEAT = Object.freeze(/** @type {Record<string, readonly string[]>} */ ({ arcane: ['magic'], merchant: ['economy'], military: ['military'], religious: ['religious'], craft: ['economy', 'crafts'] }));

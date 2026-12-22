@@ -1,7 +1,7 @@
 /**
  * tests/data/basePowerNamesWords.test.js: THE SIMPLER NAMES IN A SENTENCE (the chair's ruling of 2026-12-21). A town born
  * now reads its base powers as: the name with "the" ("the Merchants", "the Military", "the Nobility", "the Manor"), but
- * "Religion" with no article; a plural name with a plural verb ("the Merchants gain", "the Mages have"), a singular name
+ * "Religion" with no article; a plural name with a plural verb ("the Merchants gain", "the Artisans are"), a singular name
  * with a singular one ("Religion tells people", "the Military loses most"). ONE table beside the names
  * (`data/basePowerNames.js :: BASE_POWER_WORDS`) gives each its article and number; every door that names a base power in a
  * sentence reads it. A town stored before keeps its old names, and each old name's forms print exactly as before.
@@ -21,10 +21,18 @@ const NEW = {
   Merchants: ['the Merchants', 'The Merchants', true],
   Artisans: ['the Artisans', 'The Artisans', true],
   Military: ['the Military', 'The Military', false],
-  Mages: ['the Mages', 'The Mages', true],
+  Arcane: ['the Arcane', 'The Arcane', false],
   Nobility: ['the Nobility', 'The Nobility', false],
   Gentry: ['the Gentry', 'The Gentry', false],
   Manor: ['the Manor', 'The Manor', false],
+  'Organized Crime': ['Organized Crime', 'Organized Crime', false],
+};
+
+/** The plain names of who holds a place that no other power holds, or that an occupier holds: they replace no old name. */
+const PLAIN = {
+  Elders: ['the Elders', 'The Elders', true],
+  Officials: ['the Officials', 'The Officials', true],
+  Occupiers: ['the Occupiers', 'The Occupiers', true],
 };
 
 /** old name -> [powerSentenceName, powerNameWithArticle, opening, plural, possessive] as they printed before the ruling */
@@ -39,19 +47,20 @@ const OLD = {
   'Noble Families': ['Noble Families', 'the Noble Families', 'The Noble Families', true, "Noble Families'"],
   'Landed Gentry': ['Landed Gentry', 'the Landed Gentry', 'The Landed Gentry', false, "Landed Gentry's"],
   'Manor Household': ['Manor Household', 'the Manor Household', 'The Manor Household', false, "Manor Household's"],
+  "Thieves' Guild": ["Thieves' Guild", "the Thieves' Guild", "The Thieves' Guild", false, "Thieves' Guild's"],
 };
 
 describe('the one table: each simpler name\'s article and number', () => {
-  test('the table holds the eight names, and only them', () => {
-    expect(Object.keys(BASE_POWER_WORDS).sort()).toEqual([...BASE_POWER_NEW_NAMES].sort());
-    for (const [name, [, , plural]] of Object.entries(NEW)) {
-      expect(BASE_POWER_WORDS[name], name).toEqual({ article: name !== 'Religion', plural });
+  test('the table holds the nine names and the three plain ones, and only them', () => {
+    expect(Object.keys(BASE_POWER_WORDS).sort()).toEqual([...BASE_POWER_NEW_NAMES, ...Object.keys(PLAIN)].sort());
+    for (const [name, [, , plural]] of Object.entries({ ...NEW, ...PLAIN })) {
+      expect(BASE_POWER_WORDS[name], name).toEqual({ article: !['Religion', 'Organized Crime'].includes(name), plural });
     }
   });
 });
 
 describe('a town born now: each simpler name through the doors', () => {
-  test.each(Object.entries(NEW))('%s: its sentence form, opening and inside, and its number', (name, [inside, opening, plural]) => {
+  test.each([...Object.entries(NEW), ...Object.entries(PLAIN)])('%s: its sentence form, opening and inside, and its number', (name, [inside, opening, plural]) => {
     expect(powerNameWithArticle(name)).toBe(inside);
     expect(powerNameWithArticle(name, true)).toBe(opening);
     expect(powerNameInSentence(name)).toBe(inside);
@@ -61,6 +70,14 @@ describe('a town born now: each simpler name through the doors', () => {
     expect(pluralPowerName(inside)).toBe(plural);
     expect(powerVerb(name, 'gains', 'gain')).toBe(plural ? 'gain' : 'gains');
     expect(powerPossessive(name)).toBe(plural ? `${name}'` : `${name}'s`);
+  });
+
+  test('"The Occupiers" as the record holds it: its article once, and plural', () => {
+    expect(powerNameWithArticle('The Occupiers')).toBe('the Occupiers');
+    expect(powerNameWithArticle('The Occupiers', true)).toBe('The Occupiers');
+    expect(powerNameInSentence('The Occupiers')).toBe('the Occupiers');
+    expect(pluralPowerName('The Occupiers')).toBe(true);
+    expect(withPowerArticle('the Organized Crime of Ashford', 'Organized Crime')).toBe('Organized Crime of Ashford');
   });
 
   test('a held template\'s "the {name}" reads the name\'s article, and its verb the name\'s number', () => {
@@ -78,13 +95,13 @@ describe('a town born now: each simpler name through the doors', () => {
     expect(powerHeadline(power('Elder Council', 'Military'))).toMatch(/^Elder Council holds the seat, but more weight lies with the Military\b/);
     expect(powerHeadline(power('Elder Council', 'Religion'))).toMatch(/^Elder Council holds the seat, but more weight lies with Religion\b/);
     expect(powerHeadline(power('Merchants', 'Nobility'))).toMatch(/^The Merchants hold the seat, but more weight lies with the Nobility\b/);
-    expect(powerHeadline({ factions: [{ name: 'Mages', isGoverning: true, power: 10 }] })).toMatch(/^The Mages govern\b/);
+    expect(powerHeadline({ factions: [{ name: 'Arcane', isGoverning: true, power: 10 }] })).toMatch(/^The Arcane rules\b/);
   });
 
   test('a crisis stake row: "the Merchants gain", "the Military loses", "the Artisans are already at odds"', () => {
     const word = (/** @type {string} */ name, /** @type {any} */ stake) => CRISIS_PAGE_COPY.stake[stakeWordOf(name, stake)];
     expect(`${powerNameInSentence('Merchants', true)} ${word('Merchants', 'gains')}`).toBe('The Merchants gain');
-    expect(`${powerNameInSentence('Mages', true)} ${word('Mages', 'loses')}`).toBe('The Mages lose');
+    expect(`${powerNameInSentence('Arcane', true)} ${word('Arcane', 'loses')}`).toBe('The Arcane loses');
     expect(`${powerNameInSentence('Military', true)} ${word('Military', 'loses')}`).toBe('The Military loses');
     expect(`${powerNameInSentence('Religion', true)} ${word('Religion', 'gains')}`).toBe('Religion gains');
     expect(word('Artisans', 'split')).toBe('split');
@@ -92,7 +109,7 @@ describe('a town born now: each simpler name through the doors', () => {
 });
 
 describe('a town stored before: every old name prints exactly as it did', () => {
-  test('the ten old names are the closed list', () => {
+  test('the eleven old names are the closed list', () => {
     expect(Object.keys(OLD).sort()).toEqual(Object.keys(BASE_POWER_RENAMES).sort());
   });
   test.each(Object.entries(OLD))('%s: its forms are unchanged', (name, [said, inside, opening, plural, possessive]) => {

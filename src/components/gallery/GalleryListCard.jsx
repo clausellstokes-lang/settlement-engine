@@ -15,7 +15,7 @@ import GalleryImage from './GalleryImage.jsx';
  *
  * Top to bottom: the picture in the kit's plate and ring (`.sg-plate`, `.sg-plate-ring`; it opens the dossier, as
  * today), the name (opens it), the quiet line (size, terrain, population, parted by the Founding Worlds' ' · '), the
- * description in the body's serif, cut after three lines, then the lines a listing prints only when it has them (its
+ * maker's Summary whole, or with none the description's first three lines, in the body's serif, then the lines a listing prints only when it has them (its
  * marks and living-world figure, its tags, its readers' reactions, each parted by ' · '), and the foot under the kit's
  * hairline: the vote as its mark and its figure, the views, the comments, and Copy link in the links' form at the right
  * end. The date is cut from the card (it stays on the town's own page).
@@ -173,7 +173,9 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
         <p className="sg-card-meta">
           {meta.flatMap((m, i) => [i > 0 ? SEP : null, m.cased ? <span key={m.key} className="gx-cap">{m.label}</span> : m.label])}
         </p>
-        {item.description && (
+        {/* the Summary, whole and as plain text; with none, the Description's first lines (MEND 1, unit (B)) */}
+        {item.summary && <p className="gx-summary">{item.summary}</p>}
+        {!item.summary && item.description && (
           <div className="sf-rich gx-desc" dangerouslySetInnerHTML={{ __html: descriptionHtml }} />
         )}
         {/* the marks: "Curated" and "Private link"; the living world's figure is not printed (the owner's word of 2026-12-16, "Also remove the living world # from each gallery view and settlement view"; GALLERY VISITOR 1, (51)) */}

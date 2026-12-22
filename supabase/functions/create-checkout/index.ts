@@ -50,6 +50,8 @@ import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionG
 import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
 // Structured error logging for the money path (review B16 observability).
 import { logError } from '../_shared/logError.ts';
+// The account's own count of payment pages (ingest_check_rate, migration 036).
+import { checkUserIpRate } from '../_shared/rateLimit.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 // Wave-D human verification (INERT until TURNSTILE_SECRET_KEY is set): gates the
@@ -119,7 +121,7 @@ const ABOLISHED_PRODUCTS = new Set(['founder_lifetime']);
 // payload so a malformed/oversized settlement is rejected pre-payment rather than
 // bloating the row. Coexists with the durable-rights entitlement (108) — they key
 // on different anchors (checkout_token here; account+save/token-hash there).
-const MAX_DOSSIER_BYTES = 512 * 1024;
+const MAX_DOSSIER_BYTES = 1024 * 1024;
 
 /**
  * Build CORS headers from the shared allowlist (_shared/cors.ts). Fail-closed,
@@ -151,7 +153,7 @@ function defaultAdminClient() {
 // The anon single_dossier path was the ONE anonymous edge function with no
 // throttle: with the public anon key an attacker could mint unbounded real Stripe
 // checkout sessions (exhausting the account's Stripe budget, blocking real buyers)
-// and write up-to-512KB dossier_purchases rows per call. Every sibling anon fn
+// and write up-to-1MB dossier_purchases rows per call. Every sibling anon fn
 // (verify-single-dossier, send-email, ingest-events, auth-recovery) already carries
 // a fail-closed limiter; this mirrors verify-single-dossier's exactly.
 //
@@ -251,8 +253,8 @@ async function withinDossierRateLimit(req: Request): Promise<boolean> {
  * taken). There is deliberately no "unreserve" RPC, so this walks the same
  * lifecycle an abandoned checkout does: bind a phantom session id (write-once)
  * then revert it (claim-once flip + guarded uses_count decrement). The
- * (code, user) row persists as 'reverted' — once-per-user-EVER, identical to
- * an expired session. Best-effort: failures log and leave the reserved row as
+ * (code, user) row persists as 'reverted', identical to an expired session, and
+ * the next checkout takes it again (239). Best-effort: failures log and leave the reserved row as
  * the operator's remediation surface; they never fail the checkout path.
  */
 async function releaseUnusedReservation(
@@ -285,6 +287,93 @@ async function releaseUnusedReservation(
       stage: 'release_unused_redemption', redemption_id: redemptionId,
     });
   }
+}
+
+/**
+ * An older checkout of the same person still holds the code's seat (239): end that
+ * session at the payment service FIRST, so that it can never be paid with the code
+ * once the code rides another one, and only then hand its seat back.
+ *   'ended' : it can no longer be paid; its seat is back (by this call, or by the
+ *             webhook's own expiry, whichever came first: the revert is claim-once).
+ *   'paid'  : it was paid. The code is used.
+ *   'stands': it could not be ended or read. Nothing is taken.
+ */
+async function endOlderCheckout(
+  stripeApi: typeof stripe,
+  admin: ReturnType<typeof defaultAdminClient>,
+  userId: string,
+  sessionId: unknown,
+): Promise<'ended' | 'paid' | 'stands'> {
+  // No session: a checkout between its two steps, in another tab or cut off there.
+  if (typeof sessionId !== 'string' || sessionId === '') return 'stands';
+  try {
+    // A `released:` mark (releaseUnusedReservation) never was a session: there is none to end.
+    if (!sessionId.startsWith('released:')) {
+      try {
+        await stripeApi.checkout.sessions.expire(sessionId);
+      } catch (expireErr) {
+        // Only an open session can be ended; ask what this one is.
+        const older = await stripeApi.checkout.sessions.retrieve(sessionId);
+        if (older.status === 'complete' && older.payment_status !== 'unpaid') return 'paid';
+        if (older.status !== 'expired') throw expireErr;
+      }
+    }
+    const { error: revertErr } = await admin.rpc('revert_redemption', { p_session_id: sessionId });
+    if (revertErr) throw new Error(revertErr.message);
+    return 'ended';
+  } catch (err) {
+    logError('create-checkout', userId, err, { stage: 'end_older_checkout', session_id: sessionId });
+    return 'stands';
+  }
+}
+
+// ── One plan, bought once ────────────────────────────────────────────────────
+
+/** A subscription in one of these states is over, or was never paid: the plan it was for does not stand. */
+const ENDED_SUBSCRIPTION = new Set(['canceled', 'incomplete', 'incomplete_expired']);
+
+/** The plan a subscription is for: the product written on it here, or the Surveyor by its price; else Cartographer. */
+function planOfSubscription(subscription: Stripe.Subscription): string {
+  if (subscription.metadata?.product) return subscription.metadata.product;
+  const surveyor = PRICE_MAP.surveyor !== ''
+    && (subscription.items?.data ?? []).some((item: Stripe.SubscriptionItem) => item.price?.id === PRICE_MAP.surveyor);
+  return surveyor ? 'surveyor' : 'premium';
+}
+
+/** Whether this customer already holds the plan at the payment service, its notice heard or not. */
+async function planStands(stripeApi: typeof stripe, customerId: string, product: string): Promise<boolean> {
+  const held = await stripeApi.subscriptions.list({ customer: customerId, status: 'all', limit: 100 });
+  return held.data.some((s: Stripe.Subscription) => !ENDED_SUBSCRIPTION.has(s.status) && planOfSubscription(s) === product);
+}
+
+type PaymentPage = { id: string; url: string | null; created?: number };
+
+/** This customer's open pages for the same thing: a plan, or one saved settlement's PDF. */
+async function openPagesFor(
+  stripeApi: typeof stripe,
+  customerId: string,
+  same: (metadata: Record<string, string> | null) => boolean,
+): Promise<PaymentPage[]> {
+  const listed = await stripeApi.checkout.sessions.list({ customer: customerId, status: 'open', limit: 100 });
+  return listed.data.filter((s: Stripe.Checkout.Session) => same(s.metadata));
+}
+
+/**
+ * Ends the pages. Answers whether one of them was paid by then: a plan just paid is a plan that stands, listed at the
+ * payment service or not. Throws where a page stays open.
+ */
+async function endPages(stripeApi: typeof stripe, pages: PaymentPage[]): Promise<boolean> {
+  let paid = false;
+  for (const page of pages) {
+    try {
+      await stripeApi.checkout.sessions.expire(page.id);
+    } catch (expireErr) {
+      const now = await stripeApi.checkout.sessions.retrieve(page.id);
+      if (now.status === 'complete') paid = true;
+      else if (now.status !== 'expired') throw expireErr;
+    }
+  }
+  return paid;
 }
 
 // Exported (not just inlined into serve) so the money gate can be EXECUTION-
@@ -327,7 +416,7 @@ export async function handleCreateCheckout(
     // saved settlement at checkout, the durable-rights entitlement (108) binds
     // to it. It is verified for ownership below and stashed in the session
     // metadata; the webhook grants the right on the paid session.
-    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken } = await req.json();
+    const { product, checkoutToken, redeemCode, saveId, settlement, savePaymentMethod, captchaToken, startedFrom } = await req.json();
     // The abolished set is consulted BEFORE the catalog, so the refusal is
     // explicit rather than incidental: it survives someone re-adding a price row.
     if (ABOLISHED_PRODUCTS.has(product)) {
@@ -380,6 +469,18 @@ export async function handleCreateCheckout(
       );
     }
 
+    // A TOKEN THAT WAS PAID WITH takes no settlement any more: its row carries the paid session, and stays as a mark once
+    // the settlement in it is swept (246). A row that cannot be read sells nothing.
+    if (isAnonymousProduct) {
+      const { data: rows, error: tokenErr } = await adminClient()
+        .from('dossier_purchases')
+        .select('stripe_session_id')
+        .eq('checkout_token', checkoutToken)
+        .limit(1);
+      if (tokenErr) throw new Error(`Checkout token lookup failed: ${tokenErr.message}`);
+      if (rows?.[0]?.stripe_session_id) throw new Error('This checkout token was already paid with');
+    }
+
     // ── Delivery stash (migration 122): persist the settlement server-side, keyed
     // on the checkout_token, BEFORE the Stripe session is created. These guards are
     // explicit early returns (NOT thrown) so the buyer sees the size/serialize error
@@ -408,7 +509,8 @@ export async function handleCreateCheckout(
           .from('dossier_purchases')
           .upsert(
             { checkout_token: checkoutToken, settlement, byte_size: byteSize },
-            { onConflict: 'checkout_token' },
+            // One payment's token carries one settlement: the first one sent with it stands.
+            { onConflict: 'checkout_token', ignoreDuplicates: true },
           );
         if (upsertErr) {
           console.warn('[create-checkout] dossier persist failed; client stash fallback:', upsertErr.message);
@@ -433,10 +535,11 @@ export async function handleCreateCheckout(
         if (await isSessionSuperseded(adminClient(), authedUser.id, authHeader, deviceLabelFromRequest(req))) {
           return new Response(JSON.stringify({ error: 'session_superseded' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
         }
-      } else if (!isAnonymousProduct) {
+      } else if (!isAnonymousProduct || saveId) {
+        // A saved settlement is an account's own: its purchase is never a buyer's without one.
         throw new Error('Not authenticated');
       }
-    } else if (!isAnonymousProduct) {
+    } else if (!isAnonymousProduct || saveId) {
       throw new Error('Missing authorization header');
     }
 
@@ -479,6 +582,17 @@ export async function handleCreateCheckout(
         });
         throw new Error('Invalid save reference');
       }
+      // ONE SETTLEMENT'S PDF IS SOLD ONCE (MEND 1 (L1)): the same right the PDF is opened with (108's
+      // has_dossier_entitlement, read as this very buyer). Held already: refused by its own code. Unreadable: nothing is sold.
+      const { data: held, error: heldErr } = await userClient(authHeader as string)
+        .rpc('has_dossier_entitlement', { p_save_id: save.id });
+      if (heldErr) {
+        logError('create-checkout', user.id, heldErr.message, { stage: 'read_dossier_right', save_id: saveId });
+        throw new Error('Export right lookup failed');
+      }
+      if (held === true) {
+        return new Response(JSON.stringify({ error: 'already_entitled' }), { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      }
       verifiedSaveId = save.id as string;
     }
 
@@ -487,12 +601,31 @@ export async function handleCreateCheckout(
 
     const clientUrl = Deno.env.get('CLIENT_URL') || 'http://localhost:5173';
     let stripeCustomerId: string | null = null;
+    const alreadySubscribed = () => new Response(
+      JSON.stringify({ error: 'already_subscribed' }),
+      { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+    );
+
+    // WHAT IS SOLD ONCE has one open page at a time: a plan, and the PDF of one saved settlement.
+    const once = SUBSCRIPTION_PRODUCTS.has(product)
+      ? {
+        same: (m: Record<string, string> | null) => m?.product === product,
+        stands: (customerId: string) => planStands(stripeApi, customerId, product),
+        refuse: alreadySubscribed,
+      }
+      : verifiedSaveId
+      ? {
+        same: (m: Record<string, string> | null) => m?.product === product && m?.save_id === verifiedSaveId,
+        stands: () => Promise.resolve(false), // the right itself was asked for above
+        refuse: () => new Response(JSON.stringify({ error: 'already_entitled' }), { status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }),
+      }
+      : null;
 
     if (user) {
       const admin = adminClient();
       const { data: profile, error: profileError } = await admin
         .from('profiles')
-        .select('stripe_customer_id, banned_at, disabled_at, deleted_at')
+        .select('stripe_customer_id, is_founder, banned_at, disabled_at, deleted_at')
         .eq('id', user.id)
         .single();
       if (profileError || !profile) {
@@ -512,6 +645,25 @@ export async function handleCreateCheckout(
         );
       }
 
+      // A PLAN IS SOLD WHERE NONE STANDS. A Founder holds it for life; for every other account the payment service is
+      // the judge, below, and not the account's record.
+      if (product === 'premium' && profile.is_founder === true) return alreadySubscribed();
+
+      // THIRTY PAYMENT PAGES AN HOUR, AN ACCOUNT, before anything is made at the payment service. Fail-closed, as
+      // the billing portal's own count is.
+      const underRate = await checkUserIpRate(admin, {
+        prefix: 'cco',
+        userId: user.id,
+        userMax: 30,
+        userWindowSeconds: 3600,
+      });
+      if (!underRate) {
+        return new Response(
+          JSON.stringify({ error: 'Too many checkout attempts. Try again later.' }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+        );
+      }
+
       stripeCustomerId = typeof profile?.stripe_customer_id === 'string'
         ? profile.stripe_customer_id
         : null;
@@ -521,24 +673,48 @@ export async function handleCreateCheckout(
           email: user.email || undefined,
           metadata: { supabase_user_id: user.id },
         });
-        stripeCustomerId = customer.id;
-        const { error: bindError } = await admin
+        // ONE ACCOUNT, ONE CUSTOMER: written only where the account names none.
+        const { data: bound, error: bindError } = await admin
           .from('profiles')
-          .update({ stripe_customer_id: stripeCustomerId })
-          .eq('id', user.id);
-        if (bindError) {
-          // Do not strand an external customer that the deletion worker cannot
-          // discover because the profile binding lost the race.
-          try {
-            await stripeApi.customers.del(stripeCustomerId);
-          } catch (cleanupError) {
-            logError('create-checkout', user.id, cleanupError, {
-              stage: 'cleanup_unbound_stripe_customer',
-              stripe_customer_id: stripeCustomerId,
-            });
+          .update({ stripe_customer_id: customer.id })
+          .eq('id', user.id)
+          .is('stripe_customer_id', null)
+          .select('stripe_customer_id')
+          .maybeSingle();
+        if (bindError || !bound) {
+          // Which one the account names now is asked BEFORE anything is taken away: a write whose answer was lost may
+          // stand, and another request may have written its own.
+          const { data: standing, error: standingError } = await admin
+            .from('profiles')
+            .select('stripe_customer_id')
+            .eq('id', user.id)
+            .maybeSingle();
+          if (standingError) {
+            throw new Error(`Stripe customer binding failed, and ${customer.id} was left standing: ${standingError.message}`);
           }
-          throw new Error(`Stripe customer binding failed: ${bindError.message}`);
+          const named = typeof standing?.stripe_customer_id === 'string' ? standing.stripe_customer_id : null;
+          if (named !== customer.id) {
+            // Do not strand an external customer that the deletion worker cannot
+            // discover because the profile binding lost the race.
+            try {
+              await stripeApi.customers.del(customer.id);
+            } catch (cleanupError) {
+              logError('create-checkout', user.id, cleanupError, {
+                stage: 'cleanup_unbound_stripe_customer',
+                stripe_customer_id: customer.id,
+              });
+            }
+          }
+          if (!named) throw new Error(`Stripe customer binding failed: ${bindError?.message ?? 'no customer stands'}`);
+          stripeCustomerId = named;
+        } else {
+          stripeCustomerId = customer.id;
         }
+      }
+      // The payment service's answer; then this customer's open pages for the same are ended. Only then is one made.
+      if (once && stripeCustomerId) {
+        if (await once.stands(stripeCustomerId)) return once.refuse();
+        if (await endPages(stripeApi, await openPagesFor(stripeApi, stripeCustomerId, once.same))) return once.refuse();
       }
     }
 
@@ -562,24 +738,35 @@ export async function handleCreateCheckout(
         // p_mode lets reserve_redemption reject an applies_to/mode mismatch BEFORE it
         // creates the once-per-user row (112) — so a code typed into the wrong modal is
         // never burned. The mismatch comes back as reason 'mode_mismatch' with no seat held.
-        const { data: reservation, error: reserveErr } = await admin.rpc('reserve_redemption', {
-          p_code: redeemCode.trim(),
-          p_user: user.id,
-          p_mode: mode,
-        });
+        const reserve = { p_code: redeemCode.trim(), p_user: user.id, p_mode: mode };
+        let { data: reservation, error: reserveErr } = await admin.rpc('reserve_redemption', reserve);
+        // The seat is held by an older checkout of this same person (239): end it, then ask ONCE more.
+        if (!reserveErr && reservation?.reason === 'checkout_open') {
+          const older = await endOlderCheckout(stripeApi, admin, user.id, reservation.stripe_session_id);
+          if (older === 'paid') reservation = { ok: false, reason: 'already_used' };
+          else if (older === 'ended') {
+            ({ data: reservation, error: reserveErr } = await admin.rpc('reserve_redemption', reserve));
+          }
+        }
         if (reserveErr || !reservation?.ok) {
           if (reserveErr) {
             logError('create-checkout', user.id, reserveErr.message, { stage: 'reserve_redemption' });
           }
-          // The RPC's reasons are already enumeration-collapsed; only the
-          // caller's OWN prior redemption reads differently (truthful to the
+          // The RPC's reasons are already enumeration-collapsed; only a code the
+          // caller has already BOUGHT with reads differently (truthful to the
           // one user it cannot leak to). mode_mismatch consumed NO redemption —
           // the code stays usable on the correct purchase type.
-          redeemNotice = reservation?.reason === 'already_used'
-            ? 'That code has already been redeemed on this account, so this purchase continues at the regular price.'
+          // A reservation that could not be read says nothing about the code.
+          redeemNotice = reserveErr
+            ? 'The code was not checked. Try again.'
+            : reservation?.reason === 'already_used'
+            ? 'This account has used that code.'
             : reservation?.reason === 'mode_mismatch'
               ? 'That code does not apply to this type of purchase, so this purchase continues at the regular price.'
-              : 'That code could not be applied, so this purchase continues at the regular price.';
+              // Held by an older checkout that could not be ended: the code is good, and stays held for it.
+              : reservation?.reason === 'checkout_open'
+              ? 'That code could not be applied, so this purchase continues at the regular price.'
+              : 'That code is not valid. Check it and try again.';
         } else {
           redemptionId = reservation.redemption_id as string;
           if (reservation.kind === 'free_month' && typeof reservation.stripe_coupon_id === 'string' && reservation.stripe_coupon_id) {
@@ -601,8 +788,11 @@ export async function handleCreateCheckout(
       // For an anonymous single_dossier, echo the delivery token (dt = the
       // checkout_token) on the success URL so the returning browser can recover
       // the exact token and re-fetch its server-stashed settlement (122) even if
-      // localStorage was wiped between checkout and return.
-      success_url: isAnonymousProduct
+      // localStorage was wiped between checkout and return. A buyer whose SAVED
+      // settlement was verified above holds a durable right (108) and has no
+      // one-shot delivery: no dt, so the return is not taken for a buyer without
+      // an account (MEND 1 (G)).
+      success_url: isAnonymousProduct && !verifiedSaveId
         ? `${clientUrl}?checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}&dt=${encodeURIComponent(checkoutToken)}`
         : `${clientUrl}?checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url:  `${clientUrl}?checkout=cancelled`,
@@ -618,6 +808,20 @@ export async function handleCreateCheckout(
         save_id: verifiedSaveId ?? '',
       },
     };
+    // A SIGNED-IN BUYER COMES BACK TO THE PAGE THE CHECKOUT WAS OPENED FROM (sheet 7, rows 760, 762): the settlement's own
+    // page for its PDF, paid or turned back; Pricing, or Account's own list, for a plan or a pack turned back. The page is
+    // one of these three, chosen here: nothing of the caller's text rides the address. A buyer without an account keeps the
+    // addresses above.
+    if (user && (!isAnonymousProduct || verifiedSaveId)) {
+      const site = clientUrl.replace(/\/+$/, '');
+      const page = verifiedSaveId
+        ? `${site}/settlements/${encodeURIComponent(verifiedSaveId)}?`
+        : startedFrom === 'account' ? `${site}/account?section=subscription&` : `${site}/pricing?`;
+      if (verifiedSaveId) {
+        sessionParams.success_url = `${page}checkout=success&product=${product}&session_id={CHECKOUT_SESSION_ID}`;
+      }
+      sessionParams.cancel_url = `${page}checkout=cancelled&product=${product}`;
+    }
     if (stripeCustomerId) {
       sessionParams.customer = stripeCustomerId;
     } else if (user?.email) {
@@ -655,7 +859,7 @@ export async function handleCreateCheckout(
       sessionParams.payment_intent_data = { setup_future_usage: 'off_session' };
     }
 
-    let session: { id: string; url: string | null };
+    let session: PaymentPage;
     try {
       session = await stripeApi.checkout.sessions.create(sessionParams as Parameters<typeof stripe.checkout.sessions.create>[0]);
     } catch (createErr) {
@@ -670,19 +874,51 @@ export async function handleCreateCheckout(
     if (redemptionId) {
       // Stamp the session id onto the reserved seat so the webhook can flip
       // it: apply_redemption on paid completion, revert_redemption on expiry.
-      // Write-once in the RPC (a retry with the same id succeeds idempotently).
-      // NON-FATAL: the session already exists and (for free_month) carries the
-      // discount, so a bind failure must not kill the checkout — the
-      // structured log + the unbound reserved row are the operator's
-      // remediation surface.
-      const { data: bound, error: bindErr } = await adminClient().rpc('bind_redemption_session', {
+      // Write-once in the RPC (a retry with the same id succeeds idempotently), so
+      // it is asked once more where it fails. A page whose seat does not name it
+      // would never use the code up: it is ended, its seat given back, and the
+      // checkout refused.
+      const bindSeat = () => adminClient().rpc('bind_redemption_session', {
         p_redemption_id: redemptionId,
         p_session_id: session.id,
       });
+      let { data: bound, error: bindErr } = await bindSeat();
+      if (bindErr || !bound?.ok) ({ data: bound, error: bindErr } = await bindSeat());
       if (bindErr || !bound?.ok) {
-        logError('create-checkout', user?.id ?? null, bindErr?.message ?? `bind refused: ${bound?.reason ?? 'unknown'}`, {
+        const why = bindErr?.message ?? `bind refused: ${bound?.reason ?? 'unknown'}`;
+        logError('create-checkout', user?.id ?? null, why, {
           stage: 'bind_redemption_session', redemption_id: redemptionId, session_id: session.id,
         });
+        await stripeApi.checkout.sessions.expire(session.id);
+        if (user) await releaseUnusedReservation(adminClient(), user.id, redemptionId);
+        throw new Error(`Redeem code could not be bound to its checkout: ${why}`);
+      }
+    }
+
+    // TWO PRESSES AT THE SAME INSTANT: of the pages open for the same by now the newest stays, whichever request made
+    // it, and it is the one handed out. A page ended here hands its code's seat back by its own expiry's notice.
+    if (once && stripeCustomerId) {
+      const mine = session;
+      try {
+        const beside = await openPagesFor(stripeApi, stripeCustomerId, once.same);
+        const [newest, ...older] = [mine, ...beside.filter((page) => page.id !== mine.id)]
+          .sort((a, b) => ((b.created ?? 0) - (a.created ?? 0)) || (a.id < b.id ? 1 : -1));
+        if (await endPages(stripeApi, older) || await once.stands(stripeCustomerId)) {
+          await endPages(stripeApi, [newest]);
+          return once.refuse();
+        }
+        // The code rode the page that was ended here, not the one that is handed out.
+        if (newest.id !== mine.id && redemptionId) {
+          redeemNotice = 'That code could not be applied, so this purchase continues at the regular price.';
+        }
+        session = newest;
+      } catch (planErr) {
+        try {
+          await stripeApi.checkout.sessions.expire(mine.id);
+        } catch (endErr) {
+          logError('create-checkout', user?.id ?? null, endErr, { stage: 'end_own_checkout', session_id: mine.id });
+        }
+        throw planErr;
       }
     }
 

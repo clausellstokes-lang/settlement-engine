@@ -95,7 +95,8 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     const [seed, options] = store.generateSettlement.mock.calls[0];
     expect(typeof seed, 'the seed is still the generation ARGUMENT').toBe('string');
     expect(options, 'the fork did not declare its intent — it would be capped like any generation')
-      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS });
+      // RE-AIMED (MEND 2 (A)): the sample's own config is an argument of the forge, no patch of the stored form.
+      .toEqual({ intent: GENERATION_INTENT_SAMPLE_FORK, config: expect.objectContaining({ _forkedFromSample: samples[mossgate].id }), at: REFUSAL_SURFACES.FOUNDING_WORLDS });
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
     expect(screen.queryByRole('alert'), 'a successful fork raised a notice').toBeNull();
   });
@@ -103,8 +104,9 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
   test('the intent never rides the PERSISTED config (the sticky-exemption trap)', async () => {
     const { samples } = await mount();
     fireEvent.click(forkButtons()[0]);
-    await waitFor(() => expect(store.updateConfig).toHaveBeenCalled());
-    const patch = store.updateConfig.mock.calls.at(-1)[0];
+    await waitFor(() => expect(store.generateSettlement).toHaveBeenCalled());
+    expect(store.updateConfig, 'the fork wrote the persisted config').not.toHaveBeenCalled();
+    const patch = store.generateSettlement.mock.calls.at(-1)[1].config;
     expect(Object.hasOwn(patch, 'seed'), 'the seed is back in the persisted config').toBe(false);
     expect(Object.hasOwn(patch, 'intent'), 'the INTENT is in the persisted config — it would outlive the fork').toBe(false);
     // The card's own provenance marker stays; it is not what grants the exemption.
@@ -115,7 +117,7 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     // The lane refused (here: the tier gate, the one a fork is still bound by) and
     // recorded why. The surface renders it and stays put.
     store.generateSettlement = vi.fn(async () => {
-      store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
+      store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'city', max: 'Town' });
       return null;
     });
     const { onNavigate, samples } = await mount();
@@ -126,8 +128,8 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     await waitFor(() => expect(store.generateSettlement).toHaveBeenCalled());
     const alert = await screen.findByRole('alert');
     const said = alert.textContent || '';
-    expect(said, `the notice does not name the size: "${said}"`).toContain('City');
-    expect(said, `the notice does not name the ceiling: "${said}"`).toContain('Town');
+    expect(said, `the notice does not name the size: "${said}"`).toContain('A city needs an account.');
+    expect(said, `the notice does not name what is reached without one: "${said}"`).toContain('Without one you can forge a town.');
     expect(said, `the notice offers no door: "${said}"`).toMatch(/sign in/i);
     expect(onNavigate, 'a refusal navigated away from its own notice').not.toHaveBeenCalled();
   });
@@ -142,14 +144,14 @@ describe("'Visit <name>' (was 'Fork this sample') — the reviewed click, under 
     fireEvent.click(forkButtons()[0]);
 
     const alert = await screen.findByRole('alert');
-    expect((alert.textContent || '').length, 'the notice is empty').toBeGreaterThan(20);
+    expect(alert.textContent, 'the notice is empty').toBe('Not forgedTry again.'); // the second pass, row 1031: letter for letter
     expect(onNavigate).not.toHaveBeenCalled();
     // …and no unhandled rejection: the handler catches, which it did not used to.
     await waitFor(() => expect(store.generateSettlement).toHaveBeenCalled());
   });
 
   test('a fresh click clears the previous refusal before it starts', async () => {
-    store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'City', max: 'Town' });
+    store.lastRefusal = refusalOf(REFUSAL_REASONS.TIER, { size: 'city', max: 'Town' });
     await mount();
     expect(screen.getByRole('alert')).toBeTruthy();
     fireEvent.click(forkButtons()[0]);

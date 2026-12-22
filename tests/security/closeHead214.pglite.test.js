@@ -23,6 +23,7 @@ import { applyUserEdit } from '../../src/domain/userEdits.js';
 import { replaceOustedNpcs } from '../../src/domain/worldPulse/successorNpc.js';
 import { projectShareVeil, writeShareVeil, applyVeil, resolveVeil, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
 import { veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+import { sharesOfPrinted } from '../../src/domain/display/wholeShares.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { expectPresentThenAbsent } from '../helpers/anchoredNegatives.js';
 
@@ -65,7 +66,7 @@ const VEILED_ROW_TOWN = {
   powerStructure: { factions: [
     { faction: 'Council of Notables', power: 46, category: 'criminal', isGoverning: true, modifier: 'corruption-riddled', modifiers: ['vacant'] },
     { faction: 'Temple Council', power: 30, category: 'religious', modifier: 'theocratic-aligned' },
-    { faction: 'The Hidden Hand', power: 12, category: 'criminal', contestsNiche: "Thieves' Guild" },
+    { faction: 'The Hidden Hand', power: 12, category: 'criminal', modifier: 'corruption-riddled', contestsNiche: "Thieves' Guild" },
     { faction: 'Lantern Guild', power: 10, category: 'economic', contestsNiche: 'Temple Council' },
     // a category with a non-ASCII capital (U+0130): the twins fold case alike (ASCII only), so they agree on this row too
     { faction: 'The Quiet Circle', power: 5, category: 'CR\u0130M\u0130NAL', modifier: 'shadow-run' },
@@ -150,7 +151,40 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   // kept ids and the token rewrite before the mask, its walk the mask's own lines); every other line is 214's
   const sanitizerOf = (f) => (/^create or replace function public\._gallery_sanitize_public_json\([\s\S]*?^\$\$;/m.exec(readFileSync(join(MIGRATIONS_DIR, f), 'utf8')) || [''])[0].split('\n');
   const RESTATER = files.find((f) => f.startsWith('217_'));
-  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(RESTATER);
+  // RE-AIMED (10), by the chair's word of 00:22 UTC on 2026-12-22: the last definer is 233, which re-states 217's body with exactly
+  // these lines added and none of 217's lost; 217 beside 214, below, as it stood
+  const LAST = files.find((f) => f.startsWith('233_'));
+  // RE-AIMED, by the second chair's word of 2026-12-22: the last definer is 243, which re-states 233's body with exactly these lines
+  // in the place of 233's; 233 beside 217, below, as it stood
+  const NEWEST = files.find((f) => f.startsWith('243_'));
+  expect(lastDefiner('_gallery_sanitize_public_json')).toBe(NEWEST);
+  const [of233, of243] = [sanitizerOf(LAST), sanitizerOf(NEWEST)];
+  expect(of243.filter((l) => !of233.includes(l)).map((l) => l.trim())).toEqual([
+    "gathered jsonb[]; -- 243: a list's kept parts, laid down once",
+    '-- 243: a value that holds nothing is itself (the last line of this function), and is not asked for',
+    "sanitized := case when jsonb_typeof(child) in ('object', 'array') then public._gallery_sanitize_public_json(child, path || key) else child end;",
+    "gathered := '{}';",
+    "sanitized := case when jsonb_typeof(child) in ('object', 'array') then public._gallery_sanitize_public_json(child, path) else child end; -- 243",
+    'gathered := gathered || sanitized;',
+    'return to_jsonb(gathered);',
+  ]);
+  const taken = ['      sanitized := public._gallery_sanitize_public_json(child, path || key);', "    out := '[]'::jsonb;", '      sanitized := public._gallery_sanitize_public_json(child, path);', '        out := out || jsonb_build_array(sanitized);'];
+  expect(of233.filter((l) => !of243.includes(l)), "233's four lines").toEqual(taken);
+  expect(of243.filter((l) => of233.includes(l)), "every other line of 233's, in its place (its list's last `return out;` with the four)")
+    .toEqual(of233.filter((l, i) => !taken.includes(l) && i !== of233.lastIndexOf('    return out;')));
+  const [was, is] = [sanitizerOf(RESTATER), sanitizerOf(LAST)];
+  const at = is.findIndex((l, i) => l !== was[i]);
+  const cut = is.length - was.length;
+  expect(is.slice(at, at + cut).map((l) => l.trim())).toEqual([
+    "-- 233: a crisis's parts are kept back with the plot hooks, at both of its homes (one entry or a list), the maker's line",
+    "-- of them and its mark included. The client twin: galleryVeil.js GROUPING_REMOVERS 'tab:plot_hooks'.",
+    "if path[1] in ('stress', 'stressors')",
+    "and ((array_length(path, 1) = 1 and key in ('cast', 'castRoles'))",
+    "or (array_length(path, 1) = 2 and path[2] = '_userEdits' and key = 'castRoles')) then",
+    'continue;',
+    'end if;',
+  ]);
+  expect([...is.slice(0, at), ...is.slice(at + cut)], "no line of 217's is lost or moved").toEqual(was);
   const [at214, at217] = [sanitizerOf(HEAD), sanitizerOf(RESTATER)];
   expect(at214.length, 'anchored: 214 defines the body').toBeGreaterThan(300);
   const kept = at217.filter((l) => at214.includes(l));
@@ -228,6 +262,11 @@ function pageHolds(rec, served) {
   // the server no longer serves (the page prints neither: printedFigures.js): a power's `rawPower`, an income row's `weight`
   for (const f of Array.isArray(exp?.powerStructure?.factions) ? exp.powerStructure.factions : []) if (f && typeof f === 'object') delete f.rawPower;
   for (const r of Array.isArray(exp?.economicState?.incomeSources) ? exp.economicState.incomeSources : []) if (r && typeof r === 'object') delete r.weight;
+  // RE-AIMED (250, the second chair's word of 2026-12-22): both families of shares are dealt over the rows the record carries, by the
+  // page's own rule (wholeShares.js), as the page prints them
+  for (const [rows, figure] of [[exp?.powerStructure?.factions, 'power'], [exp?.economicState?.incomeSources, 'percentage']]) {
+    sharesOfPrinted(rows, figure)?.forEach((share, i) => { rows[i][figure] = share; });
+  }
   return exp;
 }
 
@@ -298,9 +337,13 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     const after = await whole.dossier('close-mere');
     const client = JSON.parse(JSON.stringify(toPublicSafe(VEILED_ROW_TOWN)));
     expect(before.powerStructure.factions[0].modifier, 'anchored: served at 213').toBe('corruption-riddled');
+    expect(before.powerStructure.factions[2].modifier, 'anchored: served at 213').toBe('corruption-riddled');
     expect(before.powerStructure.factions[2].contestsNiche, 'anchored: served at 213').toBe("Thieves' Guild");
     for (const [served, side] of [[after, 'server'], [client, 'client']]) {
-      expect(served.powerStructure.factions[0].faction, side).toBe('Council of Notables');
+      // RE-AIMED (254), by the chair's word of 2026-12-22: the seat's row is the reader's face (was: 'Council of Notables'); that a
+      // disguised power is served without its character word is said of the row beside it as well
+      expect(served.powerStructure.factions[0].faction, side).toBe('Town Council');
+      expect(Object.keys(served.powerStructure.factions[2]).filter((k) => k === 'modifier'), side).toEqual([]);
       expect(Object.keys(served.powerStructure.factions[0]).filter((k) => k === 'modifier'), side).toEqual([]);
       expect(served.powerStructure.factions[0].modifiers, side).toEqual(['vacant']); // the seat's vacancy is still read from it
       expect(served.powerStructure.factions[1].modifier, side).toBe('theocratic-aligned');

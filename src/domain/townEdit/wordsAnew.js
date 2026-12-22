@@ -1,0 +1,87 @@
+/**
+ * domain/townEdit/wordsAnew.js: A PERSON'S GOAL OR SECRET WRITTEN AGAIN BY ITS OWN WRITER, every other card kept (moved out of
+ * removePerson.js's R-1 by REMOVING 1, so that a crisis's removal and an institution's use the same two). Each writes on the record it is
+ * handed, on the stream it is handed; nothing else of the record moves.
+ *   goals     people/goals.js :: dealGoals with every other card kept, then the post-passes the forge runs after it, for those cards
+ *   secrets   a rare secret by people/rareSecrets.js :: dealRareSecrets (every card kept: it names the row again); any other by
+ *             npcGenerator.js :: generateCrimeLevel, asked a few times, then the rows the person's birth draws from (personAttribute.js ::
+ *             secretRows); a secret none of them has is emptied
+ */
+import { onStream } from '../../generators/people/representatives.js';
+import { dealGoals, refuseWantsBesideSecrets } from '../../generators/people/goals.js';
+import { dealRareSecrets, rareRowOf } from '../../generators/people/rareSecrets.js';
+import { boundReflexives } from '../../data/people/personMention.js';
+import { generateCrimeLevel } from '../../generators/npcGenerator.js';
+import { genSettSummary } from '../../generators/narrativeGenerator.js';
+import { factsOf } from '../facts/factsOf.js';
+import { secretRows } from './personAttribute.js';
+
+/** @typedef {Record<string, unknown>} Rec */
+/** @typedef {{ fork: (label: string) => any }} Stream */
+
+/** How many times a secret's writer is asked before the secret is emptied. */
+const SECRET_TRIES = 8;
+
+/** @param {unknown} v @returns {Rec} */
+const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type {Rec} */ (v) : {});
+/** @param {unknown} v @returns {Rec[]} */
+const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
+/** @param {unknown} v @returns {string} */
+const text = (v) => (typeof v === 'string' ? v : '');
+
+/**
+ * The goals of these people dealt again.
+ * @param {Rec} settlement @param {ReadonlySet<string>} ids @param {any} stream
+ */
+export function goalsAnew(settlement, ids, stream) {
+  if (!ids.size) return;
+  const people = list(settlement.npcs);
+  const relationships = list(settlement.relationships);
+  const keep = new Set(people.map((p) => String(p.id)).filter((pid) => !ids.has(pid)));
+  const dealt = list(dealGoals(settlement, people, relationships, stream, { keep }));
+  const refused = list(refuseWantsBesideSecrets(settlement, dealt, relationships, { keep, receiptsOf: dealt }));
+  settlement.npcs = refused.map((p) => (ids.has(String(p.id)) ? rec(boundReflexives(p)) : p));
+}
+
+/**
+ * The secrets that say what is no longer so, written again.
+ * @param {Rec} settlement @param {(secret: Rec) => boolean} stale does the secret say it? @param {Stream} root the stream's root, one label a person
+ * @returns {{ touched: string[], emptied: string[] }} the people whose secret was asked for again, and those left with none
+ */
+export function secretsAnew(settlement, stale, root) {
+  let people = list(settlement.npcs);
+  const seed = String(settlement._seed ?? settlement.id);
+  const asked = people.filter((p) => p.secret && stale(rec(p.secret)));
+  /** @type {string[]} */
+  const touched = [];
+  /** @type {string[]} */
+  const emptied = [];
+  if (!asked.length) return { touched, emptied };
+  const rare = asked.filter((p) => rareRowOf(p.secret));
+  if (rare.length) {
+    people = list(dealRareSecrets(settlement, people, list(settlement.relationships), { seed, keep: new Set(people.map((p) => String(p.id))) }));
+    settlement.npcs = people;
+    touched.push(...rare.map((p) => String(p.id)));
+  }
+  const summary = { ...genSettSummary(settlement), facts: () => factsOf(settlement) };
+  for (const was of asked.filter((p) => !rareRowOf(p.secret))) {
+    const at = people.findIndex((p) => p.id === was.id);
+    const card = people[at];
+    if (!stale(rec(card.secret))) continue;
+    const held = new Set(people.filter((p) => p !== card).map((p) => text(rec(p.secret).what)).filter(Boolean));
+    let secret = null;
+    for (let n = 0; n < SECRET_TRIES && !secret; n += 1) {
+      secret = onStream(root.fork(String(card.id)).fork(String(n)), () => generateCrimeLevel(card, at, summary, people, /** @type {never} */ (held)));
+    }
+    // the overlay's writer often has none where no crisis stands: then one of the rows the person's birth draws from
+    if (!secret) {
+      const rows = secretRows(settlement, card).rows.filter((r) => !stale(r) && !held.has(r.what));
+      if (rows.length) secret = { ...root.fork(String(card.id)).fork('birth').pick(rows) };
+    }
+    people[at] = { ...card, secret: secret || null };
+    touched.push(String(card.id));
+    if (!secret) emptied.push(String(card.id));
+  }
+  settlement.npcs = people;
+  return { touched, emptied };
+}

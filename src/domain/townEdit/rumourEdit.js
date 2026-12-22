@@ -3,8 +3,9 @@
  * owner's words of about 21:07 UTC on 2026-12-21; the chair's design and its ruling on where the choices are stored).
  *
  * ONE STEP, `edit-rumours`, carries the Rumours page's choices together: `rumours` is the whole overlay the page leaves
- * (`rumourEdits.js`: `{ edits, added }`), written under the record's `dmNotes.rumours` in place of the one stored. The made set
- * is not written: it is read at view time, and the overlay laid over it there (`rumorWords.js :: townRumorWordsOf`).
+ * (`rumourEdits.js`: `{ edits, added, removed }`), written under the record's `dmNotes.rumours` in place of the one stored. The made
+ * set is not written: it is read at view time, and the overlay laid over it there (`rumorWords.js :: townRumorWordsOf`); a made
+ * rumour the maker deleted is told by its id in `removed` (REMOVING 1).
  *
  * REFUSALS, the record untouched: `bad_change` (no overlay, or more added rumours than ADDED_MAX, or an added id twice);
  * `unknown_rumour` (an edit of no rumour the town makes); `unknown_person` (a person the set may not name); `unknown_house`;
@@ -62,7 +63,7 @@ function checked(raw, pool, town) {
 }
 
 /**
- * @param {Rec} settlement the door's copy @param {Rec} change `{ kind, rumours: { edits, added } }`
+ * @param {Rec} settlement the door's copy @param {Rec} change `{ kind, rumours: { edits, added, removed? } }`
  * @returns {{ ok: true, settlement: Rec, delta: import('./delta.js').DeltaLine[] } | { ok: false, code: string, detail?: number }}
  */
 function apply(settlement, change) {
@@ -72,6 +73,10 @@ function apply(settlement, change) {
   const added = next.added === undefined ? [] : next.added;
   if (!edits || !Array.isArray(added) || added.length > ADDED_MAX) return { ok: false, code: 'bad_change' };
   const made = new Map(townRumorsOf(settlement).map((r) => [r.id, r]));
+  // THE MADE RUMOURS THE MAKER DELETED (REMOVING 1): each one the town makes, once; an edit of one leaves with it
+  const removed = next.removed === undefined ? [] : next.removed;
+  if (!Array.isArray(removed) || new Set(removed).size !== removed.length) return { ok: false, code: 'bad_change' };
+  if (removed.some((id) => typeof id !== 'string' || !made.has(id))) return { ok: false, code: 'unknown_rumour' };
   const town = {
     people: rumorFactsOf(settlement).people,
     houses: new Set(liveInstitutions(settlement).map((i) => (typeof rec(i)?.name === 'string' ? String(rec(i)?.name).trim() : '')).filter(Boolean)),
@@ -84,7 +89,7 @@ function apply(settlement, change) {
     const frame = rumorFrameOf(settlement, r);
     const got = checked(/** @type {Rec} */ (raw), frame?.pool || '', town);
     if ('code' in got) return { ok: false, ...got };
-    if (Object.keys(got.choice).length) storedEdits[id] = got.choice;
+    if (Object.keys(got.choice).length && !removed.includes(id)) storedEdits[id] = got.choice;
   }
   /** @type {Rec[]} */ const storedAdded = [];
   const ids = new Set();
@@ -101,7 +106,7 @@ function apply(settlement, change) {
     storedAdded.push({ id: a.id, ...(pool ? { pool } : {}), ...got.choice });
   }
   const notes = rec(settlement.dmNotes) || {};
-  settlement.dmNotes = { ...notes, rumours: { edits: storedEdits, added: storedAdded } };
+  settlement.dmNotes = { ...notes, rumours: { edits: storedEdits, added: storedAdded, ...(removed.length ? { removed: [...removed] } : {}) } };
   return { ok: true, settlement, delta: [{ op: 'change', thing: { kind: 'part', name: 'dmNotes' }, field: 'rumours', cause: 'rumours_edited' }] };
 }
 

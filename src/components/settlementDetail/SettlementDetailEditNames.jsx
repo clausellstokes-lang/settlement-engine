@@ -3,6 +3,8 @@ import '../../styles/organicDevices.css';
 import '../../styles/organicEditStack.css';
 import { powerNameHeldBy, powerNameHeldSentence } from '../../domain/powerNameHeld.js';
 import { nameOf } from '../../domain/rulingPower.js';
+import { governmentNameOf } from '../../domain/seat/governmentRecord.js';
+import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { Surface } from '../organic/Manuscript.jsx';
 import { GroupLabel, Verb } from '../organic/Devices.jsx';
 
@@ -28,6 +30,9 @@ export default function SettlementDetailEditNames({
   // POINT 124e (ruling 124e-10 (3)): a power's new name another power or a person already goes by is refused HERE, said under
   // the row, and nothing is applied
   const [refusal, setRefusal] = useState(/** @type {{ row: string, text: string } | null} */ (null));
+  // THE GOVERNMENT IS NO POWER (GOVERNMENT ONE 8): a row of its own; the one cascade knows the name for the government's
+  const ruleStored = settlement?.powerStructure?.seat ? governmentNameOf(settlement) : '';
+  const rule = String(printedGovernmentName(ruleStored) || '');
   const applyPower = (/** @type {string} */ name) => {
     const held = powerNameHeldBy(settlement, name, editDraft, aiData); // 124e-19 (1): the save's copy is the town's text too
     if (held) { setRefusal({ row: name, text: powerNameHeldSentence(held) }); return; }
@@ -89,7 +94,7 @@ export default function SettlementDetailEditNames({
                   {/* The role is load-bearing DATA — it tells the GM WHICH NPC they're renaming — so it reads in the
                       page's body ink, not a quiet one (P7). */}
                   <span className="lk-edit-row__part">
-                    {officeAsHeld(npc)}
+                    {officeAsHeld(personShownOf(settlement, npc))}
                   </span>
                   {isEditing
                     ? field(`Rename NPC ${npc.name}`, ()=>handleApplyRename('npc',npc.id,npc.name,editDraft))
@@ -100,6 +105,23 @@ export default function SettlementDetailEditNames({
                 </div>{refusal}</li>;
               })}
             </ul>
+          </>}
+
+          {/* The government */}
+          {rule&&<>
+            <GroupLabel>Government</GroupLabel>
+            <ul className="lk-edit-rows">
+              <li className="lk-edit-namerow"><div className="lk-edit-row">
+                {editingName?.type==='faction' && editingName?.id===ruleStored
+                  ? field(`Rename ${rule}`, ()=>applyPower(ruleStored))
+                  : <><span className="lk-edit-row__name">{rule}</span>
+                    <Verb onAction={()=>{setEditingName({type:'faction',id:ruleStored,oldName:ruleStored});setEditDraft(rule);}}>
+                      Rename
+                    </Verb></>}
+              </div></li>
+            </ul>
+            {refusal&&editingName?.type==='faction'&&editingName?.id===ruleStored&&refusal.row===ruleStored&&
+              <p role="alert" className="lk-edit-alert">{refusal.text}</p>}
           </>}
 
           {/* Factions */}
@@ -123,7 +145,7 @@ export default function SettlementDetailEditNames({
                 </div></li>;
               })}
             </ul>
-            {refusal&&editingName?.type==='faction'&&editingName?.id===refusal.row&&
+            {refusal&&refusal.row!==ruleStored&&editingName?.type==='faction'&&editingName?.id===refusal.row&&
               <p role="alert" className="lk-edit-alert">{refusal.text}</p>}
           </>}
 
@@ -143,3 +165,4 @@ export default function SettlementDetailEditNames({
   );
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

@@ -20,6 +20,7 @@ import {
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { getActivePacks, SINGLE_DOSSIER, TIERS } from '../../src/config/pricing.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../..');
@@ -60,6 +61,7 @@ const MAINTAINED_STRIPE_WEBHOOK_EVENTS = [
   'invoice.payment_failed',
   'charge.refunded',
   'charge.dispute.created',
+  'charge.dispute.funds_withdrawn',
   'customer.subscription.updated',
   'customer.subscription.deleted',
 ].sort();
@@ -126,6 +128,41 @@ describe('DEPLOY.md freshness — the runbook derives from the filesystem', () =
       `docs/DEPLOY.md must name the current migration head (\`${head}\`). ` +
         `When a migration is added, update the "Current migration head" line.`,
     ).toBe(true);
+  });
+});
+
+describe('canonical deploy safety: a project that already runs the site', () => {
+  it('choice 3 ends before a price, an endpoint or a payment secret is made', () => {
+    const end = deploySh.indexOf('\n  exit 0\nfi\n');
+    expect(deploySh.slice(deploySh.lastIndexOf('\nif [[', end), end)).toContain('"$PROJ_CHOICE" == "3"');
+    expect(end).toBeGreaterThan(deploySh.indexOf('\nfor fn_dir in "$PROJECT_DIR"/supabase/functions/*/; do\n'));
+    for (const made of [
+      'https://api.stripe.com/v1/prices',
+      'https://api.stripe.com/v1/webhook_endpoints',
+      'STRIPE_WEBHOOK_SECRET="$WEBHOOK_SECRET"',
+      'ANTHROPIC_API_KEY="$ANTHROPIC_KEY"',
+    ]) expect(deploySh.indexOf(made), made).toBeGreaterThan(end);
+    expect(deployMd).toMatch(/answer 3 at its second question/);
+  });
+
+  it('an unread list of secrets, a refused key and a running plan stop answer 2 before anything is set', () => {
+    const firstSet = deploySh.indexOf('supabase_cli secrets set --project-ref "$PROJECT_REF" "${WORKER_SECRETS[@]}"');
+    for (const stop of [
+      'secrets list --project-ref "$PROJECT_REF" 2>/dev/null)" \\\n    || fail ',
+      `[[ "$RUNNING_PLANS" == *'"data"'* ]] || fail `,
+      `[[ "$RUNNING_PLANS" == *'"id"'* ]] && fail `,
+    ]) {
+      expect(deploySh.split(stop), stop).toHaveLength(2);
+      expect(deploySh.indexOf(stop), stop).toBeLessThan(firstSet);
+    }
+  });
+
+  it('the prices it makes are the ones the site shows, each set under its own name', () => {
+    const made = Object.fromEntries([...deploySh.matchAll(/=\$\(create_price (\w+) "[^"]+" (\d+)/g)].map((m) => [m[1], Number(m[2])]));
+    const shown = { premium: TIERS.cartographer.priceCents, single_dossier: SINGLE_DOSSIER.priceCents };
+    for (const pack of Object.values(getActivePacks())) shown[pack.key] = Math.round(Number(pack.price.replace('$', '')) * 100);
+    expect(made).toEqual(shown);
+    for (const key of Object.keys(shown)) expect(deploySh).toContain(`STRIPE_PRICE_${key.toUpperCase()}="$`);
   });
 });
 

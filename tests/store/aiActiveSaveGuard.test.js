@@ -9,9 +9,9 @@
  * prose — one town's AI prose bleeding onto another.
  *
  * The fix guards the global-view writes on `get().activeSaveId === saveId`
- * (the saveId the request was started for). Credit balance, loading flags, and
- * the engagement counter still commit unconditionally; persisted ai_data uses
- * the run-local bundle rather than the (now-foreign) global state.
+ * (the saveId the request was started for). What was written is kept with its
+ * own save (2026-12-22), from the run's own text, never from the (now-foreign)
+ * global state.
  *
  * These tests start a request for save A, flip activeSaveId to B before the
  * mocked generate resolves, and assert A's prose does NOT overwrite B's view.
@@ -97,19 +97,11 @@ describe('aiSlice — active-save guard on AI generation success', () => {
     armGate();
   });
 
-  // LINEAGE NOTE (master merge W6 — OWNER FORK RECORDED). Master's switched-away
-  // semantics COMMIT the run (creditBalance updates to the server's
-  // creditsRemaining, and A's prose persists to A's ai_data even after the user
-  // switches to B). This lineage's 'release' disposition DISCARDS the
-  // switched-away run instead: the lock frees, the view stays B's, but the
-  // balance is not committed and A's bundle is not persisted — the paid run's
-  // output is dropped. Which model the product keeps is a PAID-SURFACE owner
-  // decision (master-merge owner queue: "switched-away AI run: commit-vs-discard").
-  // Until ruled, these tests pin THIS lineage's discard-on-switch behavior so a
-  // silent drift in either direction is caught. Master's daily-life FOLDING
-  // (narrative runs producing aiDailyLife under one spend) is the same queue's
-  // second fork; this lineage keeps two separate paid actions, so no aiDailyLife
-  // assertions appear on the narrative path here.
+  // THE SWITCHED-AWAY NARRATION, RULED (the twenty-fifth chair, 2026-12-22): "what arrived is kept"; the owner was told. This
+  // note left the question to the owner (master merge W6): keep the run's text, or throw it away. OLD it was thrown away; NEW
+  // save A holds it, save B does not, and B's page is untouched. The balance is not taken from the run: it is read again
+  // from the server. A progression keeps the earlier way (no page calls it). Master's folding of daily life into a
+  // narration is not taken: no aiDailyLife assertion appears on the narrative path here.
 
   test('requestNarrative does not overwrite the now-open settlement view', async () => {
     const store = makeStore();
@@ -128,11 +120,12 @@ describe('aiSlice — active-save guard on AI generation success', () => {
     expect(st.showNarrative).toBe(false);
     // The lock frees either way.
     expect(st.aiLoading).toBe(false);
-    // DISCARD-ON-SWITCH (this lineage): the balance is NOT committed from the
-    // switched-away run, and A's bundle is NOT persisted. See the owner-fork
-    // note above — master commits both.
+    // The run's own figure is NOT committed: the balance is the server's to say, and is read again.
     expect(st.creditBalance).toBe(100);
-    expect(savesUpdate.mock.calls.some((c) => c[0] === 'save.a')).toBe(false);
+    // RE-AIMED (2026-12-22): save A holds what was written for it, once, and save B nothing.
+    const kept = savesUpdate.mock.calls.filter((c) => c[0] === 'save.a');
+    expect(kept).toHaveLength(1);
+    expect(kept[0][1].aiData).toMatchObject({ aiSettlement: { thesis: 'A-thesis' }, narrativeMode: 'narrated' });
     expect(savesUpdate.mock.calls.some((c) => c[0] === 'save.b')).toBe(false);
   });
 
@@ -146,8 +139,7 @@ describe('aiSlice — active-save guard on AI generation success', () => {
     const st = store.getState();
     expect(st.aiSettlement).toMatchObject({ thesis: 'A-thesis' });
     expect(st.showNarrative).toBe(true);
-    // Two-spend model: a narrative run does not produce daily life (see the
-    // owner-fork note above).
+    // A narrative run does not produce daily life (see the note above).
     expect(st.aiDailyLife).toBeNull();
   });
 
@@ -169,7 +161,7 @@ describe('aiSlice — active-save guard on AI generation success', () => {
     expect(st.aiSettlement).toBeNull();
     expect(st.showNarrative).toBe(false);
     expect(st.aiLoading).toBe(false);
-    // DISCARD-ON-SWITCH (this lineage) — see the owner-fork note above.
+    // A progression left behind is still thrown away (see the note above).
     expect(st.creditBalance).toBe(100);
   });
 });

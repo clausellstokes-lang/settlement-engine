@@ -35,6 +35,7 @@
  */
 import { isArcaneInstitution } from './arcaneInstitutionIdentity.js';
 import { textAssertsFunctionalMagic } from './magicAssertionText.js';
+import { withoutCrownTitles } from './seat/seatOffice.js';
 import { liveInstitutions } from './institutions/institutionRoster.js';
 import { nativeSemanticName } from './content/customContentSemanticAuthority.js';
 import { magicLedger } from './magicLedger.js';
@@ -145,7 +146,7 @@ export function isPractisingNpc(npc) {
   // statuses, so the test is total over the NpcStatus union by construction.
   const status = str(person.status).toLowerCase();
   if (status && status !== 'active') return false;
-  return textAssertsFunctionalMagic(`${str(person.role)} ${str(person.title)}`);
+  return textAssertsFunctionalMagic(withoutCrownTitles(`${str(person.role)} ${str(person.title)}`)); // a crown's title is no trade (GOVERNMENT ONE 7)
 }
 
 /**

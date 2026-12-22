@@ -60,7 +60,7 @@ export default function AccountFAQ({ sheet = false } = {}) {
           <Disclosure key={key} title={question} compact sheet={sheet}>
             <div style={{
               fontSize: sheet ? FS['14'] : FS.sm, color: BODY,
-              lineHeight: 1.55, fontFamily: sans,
+              lineHeight: 1.55, fontFamily: sheet ? undefined : sans,
             }}>
               {answer}
             </div>

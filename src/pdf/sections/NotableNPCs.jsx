@@ -20,7 +20,7 @@ import { personCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline, KeyValRow, HairRule, Tag } from '../primitives/Dense.jsx';
-import { npcsHeadline } from '../lib/headlines.js';
+import { npcsHeadline } from '../lib/headlines.js'; import { BORN_OPENS_LINE } from '../../domain/seat/rulerTitleShown.js';
 import { Pill } from '../primitives/Pill.jsx';
 import { type, palette, space, pt } from '../theme.js';
 import { label, humanize, safe } from '../lib/format.js';
@@ -206,10 +206,10 @@ function FullCard({ npc, index, voices = null, lines = null, town = null }) { //
       />
 
       {/* PEOPLE-5A (M-1b): the card's house and its standing in each power by rank. */}
-      {(npc.house || npc.powerLine) && (
+      {(npc.house || npc.born || npc.powerLine) && (
         <Text style={{ ...type.caption, color: palette.muted, fontSize: pt['8'], marginTop: 2 }}>
           {/* ROUND THREE, ruling (a): the house by its label, as the page's NPC card door prints it. */}
-          {safe([npc.house ? institutionHouseLabel(npc.house) : '', npc.powerLine].filter(Boolean).join(' · '))}
+          {safe(npc.born && !npc.powerLine ? npc.born : [npc.born ? BORN_OPENS_LINE : npc.house ? institutionHouseLabel(npc.house) : '', npc.powerLine].filter(Boolean).join(' · '))}
         </Text>
       )}
 

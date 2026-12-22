@@ -81,10 +81,12 @@ import { governanceLedger } from '../../governanceLedger.js';
 import { composeStateProse } from './composeStateProse.js';
 import { powerStateProseCandidates } from './powerStateProseCandidates.js';
 import { legibilityRung } from './legibilityRung.js';
-import { powerNameAfterArticle, powerNameWithArticle, powerSentenceName } from '../powerSentenceName.js';
+import { powerNameAfterArticle, powerNameWithArticle, powerSentenceName, withBornPowerLine, withPossessiveTurnedLine } from '../powerSentenceName.js';
 import { wallsAnswered } from '../../defense/defenseFacts.js';
 import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js';
+import { weighedRows } from '../../seat/governmentRecord.js';
+import { printedRuleNameOf, ruleSaidOf, seatOfRecord } from '../../seat/seatRead.js'; import { withRulerPronouns } from './rulerPronouns.js';
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 
 /**
@@ -962,6 +964,20 @@ export function politicsEndPoolKey(projection) {
   return END_POOL_OF[text(truth?.end)] || null;
 }
 
+/** The held seams of the power desk's lines whose verb or pronoun follows a power's name alone, one power's and many's. */
+const POWER_NUMBER_SEAMS = Object.freeze(/** @type {ReadonlyArray<readonly [string, string]>} */ ([
+  [' outweighs everyone', ' outweigh everyone'], [' who wants its place', ' who wants their place'], [' holds on, but has to', ' hold on, but have to'],
+  [' keeps it only because the office is still its own', ' keep it only because the office is still their own'],
+  [' governs as though it is not sure', ' govern as though they are not sure'], [' has not yet moved', ' have not yet moved'], [' can muster for itself', ' can muster for themselves'],
+  [' holds it,', ' hold it,'], [' holds the hall', ' hold the hall'], [' because it is first and not because it is large', ' because they are first and not because they are large'],
+  [' still holds the hall and holds very', ' still hold the hall and hold very'], [' and holds very little', ' and hold very little'], [' and that under the occupation it carries', ' and that under the occupation they carry'],
+  [' though under the occupation it carries', ' though under the occupation they carry'], [' anything it decides', ' anything they decide'], [' still writes its orders', ' still write their orders'],
+  [' outweighs every other', ' outweigh every other'], [' every decision it takes', ' every decision they take'], [' governs', ' govern'], [' answers to the', ' answer to the'], [' needs its consent', ' needs their consent'],
+  [' refuses it', ' refuse it'], [' has grown stronger', ' have grown stronger'], [' decides what is enforced', ' decide what is enforced'], [' has stopped opposing', ' have stopped opposing'],
+  [' and has never explained', ' and have never explained'], [' and each owes it something', ' and each owes them something'], [' in case it slips', ' in case they slip'],
+  [' has a first among', ' have a first among'], [' keeps replacing whoever leads it', ' keep replacing whoever leads them'], [' is small:', ' are small:'], [' beneath it.', ' beneath them.'], [' holds ', ' hold '],
+]));
+
 /**
  * THE DESK. Returns the two rungs the legitimacy banner draws, or null for each where the
  * state does not support one.
@@ -998,7 +1014,8 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // The canonical "who governs" name, never a hand-rolled second spelling of it.
   const governing = powerFill(power.governingName);
   // {seat} follows its pool's own article: the same name with its own "The" struck (powerSeatFill)
-  const governingSeat = powerSeatFill(power.governingName);
+  // and the seat is the GOVERNMENT, where the record holds it apart from the power in it: "The {seat} is {faction}'s"
+  const governingSeat = powerSeatFill(printedRuleNameOf(settlement, () => text(power.governingName))), ruleSaid = ruleSaidOf(settlement, () => ''); // a person's words only where the record names its seat
 
   // ⚠ TWO BAGS, BECAUSE {seat} CARRIES TWO INCOMPATIBLE ROLES ACROSS THESE BLOCKS, AND ONE
   // FILL CANNOT SATISFY BOTH. In DS-POW-1 every {seat} seam is the governing BODY — "The
@@ -1015,13 +1032,17 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // {band}, and it is raised for the chair rather than papered over with a second fill.
   const slots = { settlement: town, seat: governingSeat };
   const stabilitySlots = { settlement: town, faction: governing };
+  // the verb and the pronoun after a power's name take its number ("the Elders keep it only because the office is still their own"):
+  // the lines were written when the slot held one government's name
+  /** @template {{text?: unknown}|null} L @param {L} line @returns {L} */
+  const numbered = (line) => headed(withRulerPronouns(withPossessiveTurnedLine(withBornPowerLine(line, [power.governingName, readings.contenders?.challengers?.[0]?.name], POWER_NUMBER_SEAMS), governingSeat), ruleSaid));
 
   // ⭐ ROUTED THROUGH THE COMPOSER (SEAM car 3e), all six block helpers below. The spine key
   // is this desk's own key function and every bag is unchanged; the candidates leaf offers
   // the modifier pools the state earned, and is EMPTY until car 9 authors them. An empty
   // list composes to the kernel's own draw, which is why the manifest cannot move here.
   /** @param {string|null} poolKey */
-  const line = (poolKey) => headed(poolKey
+  const line = (poolKey) => numbered(poolKey
     ? composeStateProse(CORPUS, 'DS-POW-1', {
       ...options,
       slots,
@@ -1030,7 +1051,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
     })
     : null);
   /** @param {string|null} poolKey */
-  const line2 = (poolKey) => headed(poolKey
+  const line2 = (poolKey) => numbered(poolKey
     ? composeStateProse(CORPUS, 'DS-POW-2', {
       ...options,
       slots: stabilitySlots,
@@ -1044,7 +1065,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // for the two variants each that name them. The counterpart is the challenger the
   // succession reading already resolved, so no second derivation is made for it.
   /** @param {string|null} poolKey */
-  const line7 = (poolKey) => headed(poolKey
+  const line7 = (poolKey) => numbered(poolKey
     ? composeStateProse(CORPUS, 'DS-POW-7', {
       ...options,
       slots: { settlement: town, seat: governingSeat, faction: governing, counterpart: challenger },
@@ -1056,7 +1077,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // and {good} are deliberately absent — one variant each of forty, no producer, and
   // anchored liveness drops them without costing a pool.
   /** @param {string|null} poolKey */
-  const line5 = (poolKey) => headed(poolKey
+  const line5 = (poolKey) => numbered(poolKey
     ? composeStateProse(CORPUS, 'DS-POW-5', {
       ...options,
       slots: { settlement: town, seat: governingSeat },
@@ -1088,7 +1109,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   //      coining exactly the mapping §0d exists to forbid.
   // MEASURED, not assumed — DESK-TIMEBAND 2026-09-05.
   /** @param {string|null} poolKey */
-  const line4 = (poolKey) => headed(poolKey
+  const line4 = (poolKey) => numbered(poolKey
     ? composeStateProse(CORPUS, 'DS-POW-4', {
       ...options,
       slots: { settlement: town, seat: governingSeat, faction: governing, counterpart: challenger },
@@ -1100,7 +1121,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // for this town (an official in a criminal's pay, or none; the hall's stored rung).
   const corpus6 = corpusAdmittingCrimeLines(CORPUS, 'DS-POW-6', crimeLineFactsOf(settlement, options.audience));
   /** @param {string|null} poolKey */
-  const line6 = (poolKey) => headed(poolKey
+  const line6 = (poolKey) => numbered(poolKey
     ? composeStateProse(corpus6, 'DS-POW-6', {
       ...options,
       slots: { settlement: town, seat: governingSeat, faction: governing },
@@ -1114,7 +1135,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   const glance = text(legitimacy.label);
 
   const stabilityKey = stabilityPoolKey(power.stability);
-  const stabilityLens = stabilityLensPoolKey(power.recentConflict, power.factions);
+  const stabilityLens = stabilityLensPoolKey(power.recentConflict, weighedRows(/** @type {import('../../seat/governmentRecord.js').SeatedSettlement} */ (settlement))); // a saved place's band as it was born
 
   // DS-POW-6. The ledger is the canonical reader for "is there a reading at all"; the
   // breakdown is the generator's own signed contributions; the operations are the safety
@@ -1137,7 +1158,8 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
   // own mark) is said FIRST by the ruling chain above ("The seat · Stands empty; the succession is unsettled",
   // powerStrata :: rulingChainOf). Every risk pool speaks of a HOLDER ("keeps the hall", "the {seat} is exposed"), and
   // an empty seat has none, so the block is silent there rather than contradict the chain an inch above it.
-  const riskKey = seatVacantOf(power.factions) ? null : riskPoolKey(readings.riskLabel);
+  const seat = seatOfRecord(settlement);
+  const riskKey = (seat ? seat.vacant === true : seatVacantOf(power.factions)) ? null : riskPoolKey(readings.riskLabel);
   const holdKey = legitimacyHoldPoolKey(legitimacy.govMultiplier);
   const challenger = powerFill(readings.contenders?.challengers?.[0]?.name);
 
@@ -1179,7 +1201,7 @@ export function powerStateProse(settlement, readings = {}, options = {}) {
     governingTitle: namedKey ? legibilityRung('', line5(namedKey), []) : null,
     structureFlag: flagKey ? legibilityRung('', line5(flagKey), []) : null,
     gmAdvisory: advisoryKey
-      ? legibilityRung('', headed(composeStateProse(CORPUS, 'DS-POW-6', {
+      ? legibilityRung('', numbered(composeStateProse(CORPUS, 'DS-POW-6', {
         ...options,
         slots: { settlement: town, seat: governingSeat, faction: advisedParty },
         spineKey: advisoryKey,

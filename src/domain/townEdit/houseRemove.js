@@ -35,6 +35,7 @@ import removePersonKind, { wholeNameTest } from './removePerson.js';
 import { CARD_KINDS, parseVeilAddress, readShareVeil } from '../display/galleryVeil.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { powerNamesOf, powerWordsLeave } from './goneWords.js';
 import { recordBatteryFindings } from '../../generators/recordBatteryFindings.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
@@ -216,6 +217,7 @@ function apply(settlement, change) {
   const findingsBefore = findingsOf(settlement);
 
   const leftBefore = powersLeft(settlement);
+  const powersThen = powerNamesOf(settlement);
   const rest = roster.filter((i) => i !== gone);
   const { parts, units } = pairedWorking(settlement, [...rest, gone], rest, roster);
   const late = lateInstitutions(settlement).filter((n) => n !== name);
@@ -296,6 +298,10 @@ function apply(settlement, change) {
     }
   }
   settlement.npcs = next;
+  // a power that left the list with it is named by no goal and no secret (goneWords.js)
+  const words = powerWordsLeave(settlement, powersThen, removalRoot(settlement, name).fork('powers'));
+  delta.push(...words.lines);
+  left.push(...words.left);
 
   // 4. what the town now lacks, by the catalogue's tags and the services' lists
   for (const [tag, code] of LACKS) {

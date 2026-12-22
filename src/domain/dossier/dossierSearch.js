@@ -49,6 +49,8 @@ import { describeTradition } from '../traditions/traditionDescription.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { cardPowerNames, cardHouseOf } from '../people/cardPowers.js';
 import { searchLetters } from '../../lib/searchLetters.js';
+import { seatPowerOf } from '../seat/governmentRecord.js';
+import { governmentNamesOf } from './governmentNames.js';
 
 /**
  * @typedef {{ publicDossier?: boolean, playerView?: boolean }} SearchViewer
@@ -265,20 +267,22 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   // element `i`: the id, tab, live name and traits come off the entry, and every field the card
   // shows is read off the settlement's own record (the same object the entry wraps).
   // PEOPLE — the NPC card's `npc`.
+  // the government's name finds the people of the power that rules by it (GOVERNMENT ONE 7)
+  const seatPower = seatPowerOf(view); const governmentNames = governmentNamesOf(view);
   const people = asList(view.npcs);
   index.npcs.forEach((/** @type {IndexEntry} */ entry, /** @type {number} */ i) => {
-    const npc = asRecord(people[i]) || {};
+    const card = asRecord(people[i]) || {}; const npc = personShownOf(view, card); // R90: the ruler is found by the official title
     const traits = asList(entry.traits).map(asRecord).filter((t) => t && (dmFieldsSearchable || t.visibility !== 'gm') && !(t.key === 'goal' && goalWithheld(view, npc).includes(String(t.value)))); // FAITH-CURE D-3b: the index's Goal trait as the door shows it
     push({
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
+        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), ...(cardPowerNames(npc).includes(seatPower) ? governmentNames : []), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
       ],
       prominence: rankOf(INFLUENCE_RANK, npc.influence) * 1000 + asNumber(npc.power),
-      raw: npc, meta: {},
+      raw: card, meta: npc === card ? {} : { shown: npc },
     });
   });
 
@@ -330,7 +334,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
     const faction = asRecord(factionList[i]) || {};
     push({
       type: 'faction', key: `faction:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
-      names: [entry.currentName],
+      names: [entry.currentName, ...asList(/** @type {{ printedNames?: unknown }} */ (entry).printedNames).map(asText)], // the power in the seat answers to its government's name too (GOVERNMENT ONE 6)
       text: [faction.desc, faction.crisisNote, tokenWords(dmFieldsSearchable || !isVeiledPower(faction) ? faction.category : null), baseNameTwinOf(entry.currentName)], // AR-4 (A''): a reader's index carries no category word for a power the veil classes as veiled; BIRTHS 1 (e): a base power's other name (baseNameTwinOf, at the end)
       prominence: asNumber(faction.power),
       raw: faction, meta: {},
@@ -350,14 +354,15 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
   }
   // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role is indexed as it prints, through the one print door, by the tie's
   // person (this town's card, by id, else by name)
-  const personOf = (/** @type {unknown} */ id, /** @type {unknown} */ name) => people.find((p) => id != null && asRecord(p)?.id === id) || people.find((p) => asRecord(p)?.name === name) || null;
+  const titled = peopleShownOf(view);
+  const titledAs = (/** @type {any[]} */ list, /** @type {unknown} */ id, /** @type {unknown} */ name) => (list.find((p) => id != null && p?.id === id) || list.find((p) => p?.name === name))?.titled === true;
   asList(view.relationships).forEach((tie, i) => {
     const rel = asRecord(tie);
     if (!rel) return;
     push({
       type: 'tie', key: `tie:${i}`, tab: 'relationships', id: null,
       names: [rel.npc1Name, rel.npc2Name],
-      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, officeAsHeld(personOf(rel.from, rel.npc1Name), rel.npc1Role), officeAsHeld(personOf(rel.to, rel.npc2Name), rel.npc2Role), rel.npc1Role, rel.npc2Role], // 127-35 (5): printed, and stored
+      text: [rel.typeName || tokenWords(rel.type), rel.description, rel.tension, ...[[rel.from, rel.npc1Name, rel.npc1Role], [rel.to, rel.npc2Name, rel.npc2Role]].flatMap(([id, name, role]) => { const shown = copiedRoleAsHeld(titled, { id, name }, role); return titledAs(titled, id, name) ? [shown] : [shown, role]; })], // 127-35 (5): printed, and stored
       prominence: 0,
       raw: rel, meta: { tieType: asText(rel.type) },
     });
@@ -677,7 +682,7 @@ export function wholeWordsTier(s, w) {
  */
 function personRolesOf(object) {
   if (object.type !== 'npc') return [];
-  const npc = asRecord(object.raw) || {};
+  const npc = asRecord(asRecord(object.meta)?.shown) || asRecord(object.raw) || {};
   return [npc.title, officeAsHeld(npc), npc.role].map(asText).filter((v) => v && object.text.includes(v));
 }
 
@@ -716,3 +721,5 @@ function baseNameTwinOf(name) {
   const born = String(bornNameOf(n));
   return born !== n ? born : '';
 }
+import { peopleShownOf, personShownOf } from '../seat/rulerTitleShown.js';
+import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // R90: the ruler by the official title, never by the trade

@@ -13,7 +13,7 @@
  */
 
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
-import { FAILED_SOURCE_WORDS } from '../economy/foodBalance.js'; import { defenceOf } from '../../domain/facts/defence.js'; import { resolveGenerationWorldLaw } from '../generationContext.js'; import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { factsOf } from '../../domain/facts/factsOf.js'; import { BASELINE_CONFLICT_SIBLINGS } from '../../data/powerSiblings.js'; export { BASELINE_CONFLICT_SIBLINGS }; import { buildInsurgencyNarrative, buildMigrationNarrative, buildReligiousConversionNarrative, buildWartimeNarrative } from './governingStressVignettes.js'; import { migrationDirectionOf } from '../../domain/crisis/migrationDirection.js'; import { powerNameAfterArticle, powerNameWithArticle, powerPossessive } from '../../domain/display/powerSentenceName.js'; import { governmentMatchName } from '../../data/governmentNameAliases.js'; // NAMES-1 (CN1, the seventh chair's ruling of 2026-11-20, vetoable by the owner): a power in a sentence takes its article // F10, CENSUS-1c, CENSUS-5c (R-AB: the table moved to data/powerSiblings.js, re-exported): one line, so no cited line moves — LANDING-R2 (ODQ §934.105): the four governing-faction stress vignettes moved verbatim to power/governingStressVignettes.js, imported on this line, so no cited line moves — W3 POW (WAVE-RULINGS item 8): the label reads the entry's direction through F13's reader, imported on this line // BAR3-POWERS (C36418): the failed source's words, first on this line (127-18: governmentMatchName, CULTURE-TRUE 127)
+import { FAILED_SOURCE_WORDS } from '../economy/foodBalance.js'; import { defenceOf } from '../../domain/facts/defence.js'; import { resolveGenerationWorldLaw } from '../generationContext.js'; import { migrationDirectionOfConfig } from '../../domain/migrationDirection.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { factsOf } from '../../domain/facts/factsOf.js'; import { BASELINE_CONFLICT_SIBLINGS } from '../../data/powerSiblings.js'; export { BASELINE_CONFLICT_SIBLINGS }; import { buildInsurgencyNarrative, buildMigrationNarrative, buildReligiousConversionNarrative, buildWartimeNarrative } from './governingStressVignettes.js'; import { migrationDirectionOf } from '../../domain/crisis/migrationDirection.js'; import { powerNameAfterArticle, powerNameWithArticle, powerPossessive, withPossessiveTurned } from '../../domain/display/powerSentenceName.js'; import { governmentMatchName } from '../../data/governmentNameAliases.js'; // NAMES-1 (CN1, the seventh chair's ruling of 2026-11-20, vetoable by the owner): a power in a sentence takes its article // F10, CENSUS-1c, CENSUS-5c (R-AB: the table moved to data/powerSiblings.js, re-exported): one line, so no cited line moves — LANDING-R2 (ODQ §934.105): the four governing-faction stress vignettes moved verbatim to power/governingStressVignettes.js, imported on this line, so no cited line moves — W3 POW (WAVE-RULINGS item 8): the label reads the entry's direction through F13's reader, imported on this line // BAR3-POWERS (C36418): the failed source's words, first on this line (127-18: governmentMatchName, CULTURE-TRUE 127)
 
 const SMALL_SETTLEMENT_TIERS = new Set(['thorp', 'hamlet', 'village']);
 
@@ -197,7 +197,7 @@ const rewriteFactionPhrasing = (
       /\bcouncil meetings\b/gi,
       match => preserveSentenceCase(
         match,
-        governingBodyOverride ? `the ${powerPossessive(powerNameAfterArticle(governingBodyOverride))} meetings` : `${councilLabel.replace(/^the /, '')} meetings`, // NAMES-1 (CN1): "the Elder Council's meetings", never "Elder Council meetings"
+        governingBodyOverride ? withPossessiveTurned(`the ${powerPossessive(powerNameAfterArticle(governingBodyOverride))} meetings`, governingBodyOverride) : `${councilLabel.replace(/^the /, '')} meetings`, // NAMES-1 (CN1): "the Elder Council's meetings", never "Elder Council meetings"
       ),
     )
     .replace(/\binside the council\b/gi, (match, at, whole) => (whole.startsWith(`inside ${councilLabel}`, at) ? match : `inside ${councilLabel}`)) // R24-C1 (CLOSE-7 BATCH): a label that itself begins "Council" ("the Council of Aldermen") is not said twice
@@ -543,7 +543,7 @@ const buildBetrayalNarrative = ({
   hasRoyalAuthority,
   hasNoblePower,
   hasCivicInstitution,
-  governingFactionName,
+  governingFactionName, seat = null,
 }) => {
   if (hasRoyalAuthority && hasNoblePower) {
     return 'A noble house passed intelligence to a rival power. The crown knows. The house denies it. The crown cannot yet afford to act. It needs their levies.';
@@ -554,7 +554,7 @@ const buildBetrayalNarrative = ({
 
   // The null rendering is legacy output, not an attractive fallback. Preserve
   // it until the upstream governing-faction contract can guarantee a name.
-  const isFormalAuthority = FORMAL_AUTHORITY_LABELS.has(governingFactionName);
+  const isFormalAuthority = ['crown', 'office', 'steward'].includes(String(seat?.way)) || FORMAL_AUTHORITY_LABELS.has(governingFactionName);
   const location = isFormalAuthority ? 'within the office of the ' : 'inside ';
   const authority = isFormalAuthority
     ? governingFactionName.toLowerCase()
@@ -586,7 +586,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
   governingFactionName,
   defenseGroupLabel,
   hasRoyalAuthority,
-  hasNoblePower,
+  hasNoblePower, seat = null,
 }) => {
   const {
     hasMilitaryInstitution,
@@ -620,7 +620,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
       hasRoyalAuthority,
       hasNoblePower,
       hasCivicInstitution,
-      governingFactionName,
+      governingFactionName, seat,
     }),
     infiltrated: baselineConflict,
     plague_onset:
@@ -646,7 +646,7 @@ const buildStressNarratives = ({ failedFoodSource = null, // BAR3-POWERS (C36418
       institutionNames, // COHERENCE-POWERS-7: the roster's names, for the independent polity's crown
     ),
     religious_conversion:
-      buildReligiousConversionNarrative(governingFactionName),
+      buildReligiousConversionNarrative(governingFactionName, seat?.schism),
     mass_migration: buildMigrationNarrative(
       institutionFlags,
       governingFactionName,
@@ -673,7 +673,7 @@ export const buildGovernanceLabels = ({
   instNames: institutionNames,
   priorities,
   tier,
-  governingFaction: configuredGoverningFaction,
+  governingFaction: configuredGoverningFaction, seat = null, // seat: the grid's law, the standing government's name and way, and the schism's stored pick
   hasNobleInstitution,
   stressTypes,
   stressEntries = [],
@@ -710,20 +710,20 @@ export const buildGovernanceLabels = ({
   const stability = annotateMonsterThreat(stressStability, monsterThreat);
 
   const institutionSignals = deriveInstitutionSignals(institutionNames, magicWorks);
-  const hasRoyalAuthority =
+  const hasRoyalAuthority = seat ? seat.way === 'crown' && !SMALL_SETTLEMENT_TIERS.has(tier) && tier !== 'town' :
     configuredGoverningFaction &&
     configuredGoverningFaction.includes('Royal Authority');
   const hasNoblePower =
-    hasNobleInstitution ||
+    (hasNobleInstitution && !seat) ||
     factions.some(faction =>
-      [
+      !(seat && faction.isGoverning) && [
         'Noble Families',
         'Noble Houses',
         'Landed Gentry',
         'Manor Household',
       ].includes(bornNameOf(faction.faction))
     );
-  const governingFactionName =
+  const governingFactionName = seat ? seat.name :
     factions.find(faction => faction.isGoverning)?.faction || null;
 
   const baselineConflict = deriveBaselineConflict({
@@ -736,7 +736,7 @@ export const buildGovernanceLabels = ({
     hasRoyalAuthority,
     hasNoblePower,
     theocraticSeat,
-    seatIsReligious: RELIGIOUS.test(String(governingFactionName || '')),
+    seatIsReligious: seat ? factions.find((f) => f.isGoverning)?.category === 'religious' : RELIGIOUS.test(String(governingFactionName || '')),
     // TAIL-CLOSE-SRC-2 (the defence walker's first member): the seat is the commanders' own by the governing power's KIND
     // (its record's `category`, factionCategories.js), not its name sniffed for "garrison"; measured equal over the 720
     seatIsMilitary: factions.find((faction) => faction.isGoverning)?.category === 'military',
@@ -760,8 +760,7 @@ export const buildGovernanceLabels = ({
     institutionSignals,
     governingFactionName,
     defenseGroupLabel,
-    hasRoyalAuthority,
-    hasNoblePower,
+    hasRoyalAuthority, hasNoblePower, seat,
   });
 
   // F10, CENSUS-1c: a soldiers line its declared sibling where no garrison or hired company stands

@@ -77,15 +77,15 @@ describe('GalleryHubPage', () => {
     );
     // The crawl mesh: sibling hubs as REAL anchors (crawlable hrefs).
     const mesh = screen.getByRole('navigation', { name: /^more collections$/i });
-    expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(13); // 14 − self (RE-AIMED (51), the owner's word of 2026-12-16: was 14, 15 − self)
+    expect(mesh.querySelectorAll('a[href^="/gallery/"]').length).toBe(12); // 13 − self (RE-AIMED: the second pass, row 1045, was 13; (51), the owner's word of 2026-12-16: was 14, 15 − self)
     // The mesh's links print the value alone (the chair's ruling of P2, SITE-PAGE GALLERY 9): "Town", not
     // "Town Settlements"; the two named collections keep their names; the hub's own title is not changed (above).
     const words = [...mesh.querySelectorAll('a')].map(a => a.textContent.trim());
     expect(words).toContain('Town');
-    expect(words).toContain('Settlements at war'); // RE-AIMED (STRICT D, D105): was 'Settlements at War'
-    // anchored: the same words are asserted above to hold 'Town' and 'Settlements at war'
+    expect(words).not.toContain('Settlements at war'); // RE-AIMED (the second pass, row 1045): it stands with the Realm's door; anchored: 'Town' below
+    // anchored: the same words are asserted above to hold 'Town'
     expect(words).not.toContain('The Most Alive Worlds'); // RE-AIMED (51), the owner's word of 2026-12-16: the collection is gone
-    expect(words.filter(w => / [Ss]ettlements$/.test(w) && w !== 'Settlements at war')).toEqual([]); // RE-AIMED (STRICT D, D105)
+    expect(words.filter(w => / [Ss]ettlements$/.test(w))).toEqual([]); // RE-AIMED (STRICT D, D105)
     // The head upgrade fired with this hub.
     expect(mocks.seo.setGalleryHubMeta).toHaveBeenCalledWith(
       expect.objectContaining({ path: '/gallery/terrain/forest' }),
@@ -102,12 +102,14 @@ describe('GalleryHubPage', () => {
     expect(mocks.galleryApi.fetchPublicGallery).not.toHaveBeenCalledWith(expect.objectContaining({ sort: 'most_alive' }));
   });
 
-  test('anon caps bind ACTIONS: a vote press yields the sign-in notice, never a hidden page', async () => {
+  test('anon caps bind ACTIONS: a vote press opens the sign-in, never a hidden page', async () => {
+    mocks.storeState.setAuthModalOpen = vi.fn();
     mocks.galleryApi.fetchPublicGallery.mockResolvedValue({ items: [TILE], total: 1, hasMore: false });
     render(<GalleryHubPage routeHub={{ facet: 'tier', value: 'town' }} />);
     await screen.findByText('Thornwick');
     fireEvent.click(screen.getByRole('button', { name: /^like/i }));
-    expect(await screen.findByText('Sign in to like.')).toBeTruthy(); // RE-AIMED (STRICT D, the chair's ruling of 08:59 UTC), D100
+    expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledWith(true); // RE-AIMED (the second pass, row 1047): was the sentence 'Sign in to like.'
+    expect(screen.queryByText('Sign in to like.')).toBeNull(); // anchored: the sign-in above, over the tile pressed
     expect(mocks.galleryApi.toggleGalleryVote).not.toHaveBeenCalled();
   });
 

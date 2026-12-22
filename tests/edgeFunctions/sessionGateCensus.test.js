@@ -35,6 +35,8 @@ const REQUIRED = [
   'construct-realm', 'construct-settlement',
   'surveyor-byok', 'create-checkout', 'create-customer-portal', 'account-actions',
   'founder-transfer',
+  // the staff's function: it sets balances, plans and standing, so the same gate stands before it.
+  'admin-actions',
 ];
 
 // DELIBERATELY DEFERRED (documented, not a gap to re-find): verify-checkout-session

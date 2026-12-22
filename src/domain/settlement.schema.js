@@ -743,6 +743,7 @@ export const FIELD_ALIASES = Object.freeze({
  * @typedef {{
  *   factions?: SimFaction[],
  *   government?: (string | Object),
+ *   seat?: import('./seat/governmentRecord.js').SeatRecord,
  *   governingName?: string,
  *   publicLegitimacy?: any,
  *   stability?: (string | number),
@@ -754,7 +755,8 @@ export const FIELD_ALIASES = Object.freeze({
  *
  * CURRENT flat shape of settlement.powerStructure as the sim + generator layers read
  * it. Loose by design (& Record<string, any>) pending full enumeration. `factions`
- * reuses SimFaction. `government` is unioned (string|Object) — the generator writes a
+ * reuses SimFaction. `seat` is the seat's own record (domain/seat/governmentRecord.js, its one writer): which power
+ * governs, its way of ruling, the crisis's or the standing government. `government` is unioned (string|Object) — the generator writes a
  * government-type STRING in places and a richer object elsewhere. `stability` appears
  * as both a band string and a number. (NB: the `powerStructure.includes(...)` /
  * `.toLowerCase()` grep hits are a LOCAL government-type string variable in

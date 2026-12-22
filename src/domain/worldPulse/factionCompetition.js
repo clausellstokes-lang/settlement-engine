@@ -1,3 +1,4 @@
+import { seatOfRecord } from '../seat/seatRead.js';
 import { clamp01 } from '../../kernel/math.js';
 import {
   decayFactionPairStates,
@@ -311,7 +312,7 @@ export function ensureFactionStates(worldState, snapshot, rng) {
         riskTolerance: 0.22 + local.random() * 0.5,
         momentum: 0,
         exhaustion: 0,
-        captureState: faction.captureState || 'none', // the criminalCaptureState ladder rung
+        captureState: faction.captureState || (faction.isGoverning === true && seatOfRecord(item.settlement)?.captureState) || 'none', // the criminalCaptureState ladder rung
         lastActedTick: null,
         recentAction: null,
       };
@@ -832,6 +833,8 @@ function warDecisionOpposition(item, worldState, challengerId) {
 /** @param {any} item @param {any} entry @param {any} state @param {any} tick
  *  @param {any} legitimacyPressure 0..1, HIGH IS BAD @param {any} conflict @param {any} warOpposition */
 function governmentChallenge(item, entry, state, tick, legitimacyPressure, conflict, warOpposition = null) {
+  // no ruler rises against itself: the power in the seat has no government to change
+  if (entry.faction?.isGoverning === true && seatOfRecord(item?.settlement)) return null;
   const band = legitimacyPressureBand(legitimacyPressure);
   const warPressure = clamp01(Number(warOpposition?.pressure01) || 0);
   // A secure seat can weather ordinary opposition; only an exceptional, live

@@ -18,6 +18,7 @@
  */
 
 import { deriveMilitaryCapacity } from '../worldPulse/militaryStrength.js';
+import { printedRuleNameOf } from '../seat/seatRead.js';
 import {
   composeDefenderWillScore,
   WILL_CAPITULATE_FLOOR,
@@ -213,7 +214,7 @@ function npcInfluenceRank(n) {
 /** @param {Settlement} [settlement] @returns {LeadershipRead} */
 function readLeadership(settlement) {
   const ps = settlement?.powerStructure;
-  const government = settlement?.config?.government || ps?.government || null;
+  const government = settlement?.config?.government || printedRuleNameOf(settlement, () => String(ps?.government || '')) || null;
   const factions = Array.isArray(ps?.factions) ? ps.factions : [];
   const gov = factions.find((f) => f?.isGoverning) || null;
   const npcs = Array.isArray(settlement?.npcs) ? settlement.npcs : [];
@@ -231,7 +232,7 @@ function readLeadership(settlement) {
       || (num(b?.power, 0) - num(a?.power, 0))
       || (npcInfluenceRank(b) - npcInfluenceRank(a)))
     .slice(0, 3)
-    .map((n) => ({ name: n?.name || null, role: officeAsHeld(n) || n?.title || null, temperament: n?.temperament || null })); // 127-34: the one print door
+    .map((n) => ({ name: n?.name || null, role: officeAsHeld(personShownOf(settlement, n)) || n?.title || null, temperament: n?.temperament || null })); // 127-34: the one print door
   return {
     government: government || null,
     governingFaction: gov ? { name: gov.faction || gov.name || null, power: num(gov.power, 0) } : null,
@@ -382,3 +383,4 @@ export function realmResolveSignals({ saves, worldState, regionalGraph } = {}) {
   );
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

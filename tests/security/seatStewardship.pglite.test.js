@@ -12,6 +12,7 @@ import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';
+import { PGCRYPTO_SQL, WITH_PGCRYPTO, pathLinesOf } from './pgcryptoHosted.js';
 
 const dir = resolve(process.cwd(), 'supabase', 'migrations');
 const M = (n, f) => resolve(dir, `${n}_${f}.sql`);
@@ -30,7 +31,8 @@ async function svc1(sql) { return (await svc(sql))[0]; }
 async function svcAll(sql) { return svc(sql); }
 
 beforeAll(async () => {
-  db = new PGlite();
+  db = new PGlite(WITH_PGCRYPTO);
+  await db.exec(PGCRYPTO_SQL);
   await db.exec(`
     create schema if not exists auth;
     do $do$ begin
@@ -52,18 +54,7 @@ beforeAll(async () => {
   await db.exec(readFileSync(M(160, 'founder_transfer_cases'), 'utf-8'));
   await db.exec(readFileSync(M(161, 'single_session'), 'utf-8'));
   await db.exec(readFileSync(M(164, 'seat_stewardship'), 'utf-8'));
-  await db.exec(`
-    create or replace function public.gen_salt(p_type text) returns text
-      language sql volatile as $fn$ select 'shim$' || md5(random()::text || clock_timestamp()::text) $fn$;
-    create or replace function public.crypt(p_answer text, p_salt_or_stored text) returns text
-      language sql immutable as $fn$
-        select case
-          when p_salt_or_stored like 'shim$%' and length(p_salt_or_stored) > 5
-            then 'crypt$' || substr(p_salt_or_stored, 6, 32) || '$' || md5(substr(p_salt_or_stored, 6, 32) || p_answer)
-          when p_salt_or_stored like 'crypt$%'
-            then 'crypt$' || split_part(p_salt_or_stored, '$', 2) || '$' || md5(split_part(p_salt_or_stored, '$', 2) || p_answer)
-          else 'crypt$0$' || md5(p_answer) end $fn$;
-  `);
+  await db.exec(pathLinesOf('issue_transfer_challenge', 'verify_transfer_challenge', 'issue_buyback_challenge', 'verify_buyback_challenge'));
 }, 60000);
 
 beforeEach(async () => {

@@ -7,7 +7,7 @@
  * duchess governs the metropolis by royal appointment" (READ-ALL 02559), "A formal consortium ... holds civic
  * authority" (02606), "The elders of the hamlet decide things together, and no lord stands over them"; and the
  * governance account said "The Ducal Governorship governs Nokhoihan." Measured at the base (census-3, the 720): the
- * seat line and "governs <town>" in all 28 occupied towns; "The Occupation Authority takes its orders no longer" (READ-ALL
+ * seat line and "governs <town>" in all 28 occupied towns; "The Occupation Authority takes the hall's orders no longer" (READ-ALL
  * 00382: the occupier never took the hall's orders) in 9.
  * The cures: the seat's line is its twin (power/governingStressVignettes.js :: occupiedSeatLine, read by
  * rulingStructure.js); the account's three seat draws keep their slot and say the seat "answers to the occupiers of
@@ -54,11 +54,11 @@ describe("TAIL-POWERS-2 · P4: under an occupation the seat does not govern; it 
       expect(account, seed).toContain(`answers to the occupiers of ${s.name}.`);
     }, 120_000);
   }
-  // the occupier is no power that "takes its orders no longer": it is named on the "at odds with it" line instead
+  // the occupier is no power that "takes the hall's orders no longer": it is named on the "at odds with it" line instead
   for (const seed of ['r2s-occupied-thorp-1', 'r2s-occupied-city-0']) {
-    it(`${seed}: the Occupation Authority is at odds with the hall, not one that no longer takes its orders`, () => {
+    it(`${seed}: the Occupation Authority is at odds with the hall, not one that no longer takes the hall's orders`, () => {
       const account = governanceAccountOf(born(seed))?.text || '';
-      for (const refused of ['Occupation Authority no longer takes its orders', 'Occupation Authority takes its orders no longer']) expectAbsentWithAnchor(account, refused, 'Occupation Authority', seed);
+      for (const refused of ["Occupation Authority no longer takes the hall's orders", "Occupation Authority takes the hall's orders no longer"]) expectAbsentWithAnchor(account, refused, 'Occupation Authority', seed);
       expect(account, seed).toMatch(/Occupation Authority[^.]* (?:is|are) at odds with it\.|The hall is at odds with [^.]*the Occupation Authority/);
     }, 120_000);
   }
@@ -70,7 +70,7 @@ describe("TAIL-POWERS-2 · P4: under an occupation the seat does not govern; it 
     // point 124 (the arrangement keys on the town's id): the same fact in the arrangement the id draws (it read "The Ducal Governorship governs Nandamala.")
     expect(governanceAccountOf(s)?.text || '').toContain('Nandamala is governed by the Ducal Governorship.');
   }, 120_000);
-  it('r2r-city-44 (no occupation): a power that broke with the hall still "takes its orders no longer"', () => {
-    expect(governanceAccountOf(born('r2r-city-44'))?.text || '').toMatch(/takes its orders no longer\.|no longer takes its orders\./);
+  it('r2r-city-44 (no occupation): a power that broke with the hall still "takes the hall\'s orders no longer"', () => {
+    expect(governanceAccountOf(born('r2r-city-44'))?.text || '').toMatch(/takes the hall's orders no longer\.|no longer takes the hall's orders\./);
   }, 120_000);
 });

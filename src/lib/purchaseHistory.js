@@ -3,11 +3,8 @@
  * §3 / #14). Reads OUR money_events table through its owner-SELECT RLS policy —
  * no client Stripe calls, instant, offline-proof.
  *
- * FAIL-CLOSED, by design and by deploy-state. money_events (157) is
- * written-not-applied until the owner's db push, so the table is absent in prod
- * today; any error — not-configured, missing table, transient hiccup — returns an
- * EMPTY page. The panel then renders a quiet "no purchases / couldn't load" line.
- * Never throws (the founderLineage idiom).
+ * A FAILED READING THROWS (NEW WORDS 13, row 912): answered with an empty page, it told a person who has paid that they
+ * never did. The panel says that the purchases did not load. Only a build with no server set up answers with none.
  *
  * Kind→label + money/date formatting live HERE (not pricing.js) so they add ZERO
  * eager bytes: this module is imported LAZILY from the (already-lazy) account
@@ -15,6 +12,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
+import { accountDate } from './accountDates.js';
 
 /** Rows per page; the panel shows this many then offers "Show earlier". */
 export const PURCHASE_PAGE_SIZE = 25;
@@ -25,16 +23,16 @@ export const PURCHASE_PAGE_SIZE = 25;
  * a generic label (never blank).
  */
 export const PURCHASE_KIND_LABELS = Object.freeze({
-  credit_pack: 'AI credits',
-  founder_seat: 'Founder Lifetime seat',
-  single_dossier: 'Dossier export',
+  credit_pack: 'Credit pack',
+  founder_seat: 'Founder chair',
+  single_dossier: 'Dossier PDF',
   subscription_start: 'Cartographer subscription',
   subscription_renewal: 'Cartographer renewal',
   surveyor_start: 'Surveyor subscription',
   surveyor_renewal: 'Surveyor renewal',
-  auto_reload: 'AI credit auto-reload',
-  seat_transfer_payment: 'Founder seat transfer',
-  seat_transfer_payout: 'Seat transfer payout',
+  auto_reload: 'Credit pack, auto-reload',
+  seat_transfer_payment: 'Founder chair transfer',
+  seat_transfer_payout: 'Founder chair transfer, payout',
   refund_note: 'Refund',
 });
 
@@ -57,16 +55,9 @@ export function formatMoney(cents, currency = 'usd') {
   }
 }
 
-/** Format an ISO timestamp as a short date. Empty string on bad input. */
+/** Format an ISO timestamp as the Account's short date ("1 Dec 2026"). Empty string on bad input. */
 export function formatPurchaseDate(iso) {
-  if (typeof iso !== 'string' || !iso) return '';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '';
-  try {
-    return new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' }).format(d);
-  } catch {
-    return iso.slice(0, 10);
-  }
+  return typeof iso === 'string' ? accountDate(iso, { time: false }) : '';
 }
 
 /**
@@ -111,7 +102,7 @@ export function normalizePurchaseRow(row) {
 
 /**
  * Fetch one page of the caller's purchase history, newest first. The owner-SELECT
- * RLS policy scopes it to the caller's own rows. NEVER throws.
+ * RLS policy scopes it to the caller's own rows. Throws when the reading fails.
  *
  * @param {{ before?: string|null, limit?: number }} [opts]
  *   before — occurred_at cursor: return only rows strictly older than this.
@@ -121,27 +112,19 @@ export async function fetchPurchaseHistory({ before = null, limit = PURCHASE_PAG
   const empty = { rows: [], hasMore: false, nextBefore: null };
   if (!isConfigured) return empty;
   const pageLimit = Number.isInteger(limit) && limit > 0 ? limit : PURCHASE_PAGE_SIZE;
-  try {
-    let q = supabase
-      .from('money_events')
-      .select('id, occurred_at, kind, amount_cents, currency, description, receipt_url, status')
-      .order('occurred_at', { ascending: false })
-      .limit(pageLimit + 1); // one extra row detects "has earlier"
-    if (before) q = q.lt('occurred_at', before);
-    const { data, error } = await q;
-    if (error) {
-      // Pre-deploy the table is absent; that is the expected pre-launch path, not
-      // an incident. Log at debug volume and fall back to empty.
-      console.debug('[purchaseHistory] unavailable', error?.message ?? error);
-      return empty;
-    }
-    if (!Array.isArray(data)) return empty;
-    const hasMore = data.length > pageLimit;
-    const rows = data.slice(0, pageLimit).map(normalizePurchaseRow).filter(Boolean);
-    const nextBefore = hasMore && rows.length ? rows[rows.length - 1].occurredAt : null;
-    return { rows, hasMore, nextBefore };
-  } catch (e) {
-    console.debug('[purchaseHistory] unexpected error', e);
-    return empty;
+  let q = supabase
+    .from('money_events')
+    .select('id, occurred_at, kind, amount_cents, currency, description, receipt_url, status')
+    .order('occurred_at', { ascending: false })
+    .limit(pageLimit + 1); // one extra row detects "has earlier"
+  if (before) q = q.lt('occurred_at', before);
+  const { data, error } = await q;
+  if (error || !Array.isArray(data)) {
+    console.debug('[purchaseHistory] unavailable', error?.message ?? error);
+    throw new Error('The purchases did not load.');
   }
+  const hasMore = data.length > pageLimit;
+  const rows = data.slice(0, pageLimit).map(normalizePurchaseRow).filter(Boolean);
+  const nextBefore = hasMore && rows.length ? rows[rows.length - 1].occurredAt : null;
+  return { rows, hasMore, nextBefore };
 }

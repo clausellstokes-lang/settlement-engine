@@ -98,11 +98,11 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   const setCustomSlidersExplicit = useStore(s => s.setCustomSlidersExplicit);
 
   const magicExists = config.magicExists !== false;
-  // In Basic there is no Random state surfaced, so the active chip is purely the
-  // matched archetype (or none). In Advanced, Random/Custom join the derivation.
+  // Basic draws no Random chip: the active chip is the matched archetype, and none while the
+  // priorities are drawn by chance. In Advanced, Random/Custom join the derivation.
   const active = advanced
     ? activeChipKey(config, randomSliderMode, customSlidersExplicit)
-    : activeArchetypeKey(config);
+    : (randomSliderMode === true ? null : activeArchetypeKey(config));
 
   const apply = (key) => {
     const patch = archetypePatch(key);

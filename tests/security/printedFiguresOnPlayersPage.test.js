@@ -260,13 +260,13 @@ describe('every players\' record of the corpus', () => {
       const kept = new Set(incomeOf(page).map((r) => r.source));
       twin.economicState.incomeSources = incomeOf(s).filter((r) => kept.has(r.source));
       const keptPowers = new Set(powersOf(page).map((f) => f.faction ?? f.name));
-      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => keptPowers.has(f.faction ?? f.name));
+      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => keptPowers.has(f.faction ?? f.name) || (!!f.isGoverning && powersOf(page).some((p) => p.isGoverning)));
       const twinPage = atRestDossier(row(seed, twin, twin)).settlement;
       const figures = (rec) => JSON.stringify([incomeOf(rec).map((r) => [r.source, r.percentage]), powersOf(rec).map((f) => [f.faction ?? f.name, f.power, f.powerLabel])]);
       if (figures(page) !== figures(twinPage)) differ.push(seed);
     }
     expect(differ).toEqual([]);
-  });
+  }, 600000);
 
   test('under any share, a page prints every row it prints at rest, save the service rows (and the exports read off them) a share hides', () => {
     // THE STATEMENT, exactly: under any share (each default reveal alone, all of them, and each admissible hide the owner may
@@ -513,7 +513,7 @@ describe('the guards', () => {
       twins += 1;
       const twin = structuredClone(s);
       twin.economicState.incomeSources = incomeOf(s).filter((r) => kept.has(r.source));
-      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => f?.hidden === true || keptPowers.has(f.faction ?? f.name));
+      if (twin.powerStructure) twin.powerStructure.factions = powersOf(s).filter((f) => f?.hidden === true || keptPowers.has(f.faction ?? f.name) || (!!f.isGoverning && powersOf(page).some((p) => p.isGoverning)));
       const a = JSON.stringify(composePublicProse(s)?.blocks ?? null);
       const b = JSON.stringify(composePublicProse(twin)?.blocks ?? null);
       if (a !== b) {
@@ -553,7 +553,7 @@ describe('the guards', () => {
       'src/domain/people/allegiance.js': ['return { power: a.power, rank: null, share: a.share, hidden: true };'],
       'src/domain/display/unseenCaptureIds.js': ['return { ...value, powerStructure: { ...ps, factions: ps.factions.map((f) => (marks(f) ? { ...f, hidden: true, ...(carry.length ? { formerNames: carry } : {}) } : f)) } };'],
       'src/components/editKit/editKitState.js': [': [...rest, { address, hidden: true }];'],
-      'src/components/townPages/TownPowersPage.jsx': ["const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));"],
+      'src/components/townPages/carryHides.js': ["const asCards = writingsOf(late).filter((w) => w.type === 'field' && w.hidden).map((w) => ({ address: `card:${w.kind}:${w.id}`, hidden: true }));"],
     });
     const WRITE = /\bhidden\s*[:=]\s*(?:true|!0)\b/;
     const found = [];

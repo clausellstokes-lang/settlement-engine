@@ -35,8 +35,8 @@
  *             cumulative per-account counter (067) and return { ok: false }. The
  *             answer and the hash are NEVER echoed.
  *
- *   The per-IP cap is NOT relied on as a second factor: the IP comes from
- *   client-controllable x-forwarded-for / x-real-ip headers and is rotatable. The
+ *   The per-IP cap is NOT relied on as a second factor: it counts the address the
+ *   edge sets, and one caller may hold several addresses. The
  *   real over-time bound on answer-guessing is the cumulative per-account lockout
  *   (067), keyed to the account, which survives rate-limit window rollover.
  *
@@ -65,7 +65,8 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.108.2";
-import { botGuard } from "../_shared/requestMeta.ts";
+import { botGuard, edgeClientIp } from "../_shared/requestMeta.ts";
+import { countedAddress } from "../_shared/rateLimit.ts";
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 // Fail CLOSED: this is an unauthenticated endpoint, so a missing env var must
 // not silently allow any origin to drive the recovery flow, and we NEVER emit
@@ -165,8 +166,7 @@ const VERIFY_FLOOR_MS = 800;
 // lookup path is slightly more permissive (a person may retry the email box) over
 // the shared 15-minute window. The verify path is GENUINELY tighter — a 3-guess
 // cap over a LONGER 1-hour window — because the per-IP cap is not a real second
-// factor (the IP is derived from spoofable x-forwarded-for / x-real-ip headers,
-// migration 067 header). The per-IP cap stays only as a coarse flood guard.
+// factor (one caller may hold several addresses). The per-IP cap stays only as a coarse flood guard.
 //
 // The fixed window still resets, so this cap alone bounds guesses-per-window, not
 // guesses-over-time. The CUMULATIVE per-account lockout (migration 067:
@@ -178,8 +178,11 @@ const LOOKUP_LIMITS = { windowSeconds: 900, ipLimit: 10, emailLimit: 5 } as cons
 const VERIFY_LIMITS = { windowSeconds: 3600, ipLimit: 10, emailLimit: 3 } as const;
 
 /**
- * Consume one unit of the recovery rate limit for (ip, email). Returns
- * { ok: true } when under both limits, else { ok: false, reason }. FAILS CLOSED:
+ * Consume one unit of the recovery rate limit for the address, then for the account.
+ * Each name is counted by a call of its own, under a key that carries the window's
+ * length, so each window keeps a count of its own; the account is counted only for an
+ * address under its own limit. Returns { ok: true } when both are under, else
+ * { ok: false, reason }. FAILS CLOSED:
  * a limiter error / missing service key DENIES (the enumeration- and guess-
  * sensitive recovery path must never run unthrottled).
  */
@@ -188,13 +191,28 @@ async function consumeRecoveryLimit(
   ip: string,
   email: string,
   limits: { windowSeconds: number; ipLimit: number; emailLimit: number },
-): Promise<{ ok: true } | { ok: false; reason: "rate_limited" | "rate_limit_unavailable" }> {
+): Promise<RecoveryLimitResult> {
+  const address = await consumeOneRecoveryCount(admin, ip, limits.windowSeconds, limits.ipLimit);
+  if (!address.ok) return address;
+  return await consumeOneRecoveryCount(admin, email, limits.windowSeconds, limits.emailLimit);
+}
+
+type RecoveryLimitResult = { ok: true } | { ok: false; reason: "rate_limited" | "rate_limit_unavailable" };
+
+/** One name's count: the limiter counts the same key in both of its scopes, to the one limit. */
+async function consumeOneRecoveryCount(
+  admin: ReturnType<typeof defaultAdminClient>,
+  name: string,
+  windowSeconds: number,
+  limit: number,
+): Promise<RecoveryLimitResult> {
+  const key = `${windowSeconds}:${name}`;
   const { data, error } = await admin.rpc("consume_recovery_rate_limit", {
-    p_ip: ip,
-    p_email: email,
-    p_window_seconds: limits.windowSeconds,
-    p_ip_limit: limits.ipLimit,
-    p_email_limit: limits.emailLimit,
+    p_ip: key,
+    p_email: key,
+    p_window_seconds: windowSeconds,
+    p_ip_limit: limit,
+    p_email_limit: limit,
   });
   if (error || !data) {
     console.error("[auth-recovery] rate limiter error:", error?.message ?? "no data returned");
@@ -273,7 +291,8 @@ export async function handleAuthRecovery(
   // Tier 0.10 — obvious-bot guard at the door. Also gives us the client IP.
   const guard = botGuard(req, "auth-recovery");
   if (guard.reject) return guard.reject;
-  const { ip } = guard.meta;
+  // The edge-set address, counted as the other doors count it.
+  const ip = countedAddress(edgeClientIp(req));
 
   let payload: Record<string, unknown>;
   try {

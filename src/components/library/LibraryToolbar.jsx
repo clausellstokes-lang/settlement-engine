@@ -25,6 +25,7 @@ import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
 import { isDestroyedRow } from '../map/heraldRegister.js';
+import { TIER_LABELS } from '../new/design.js';
 import Button from '../primitives/Button.jsx';
 import Segmented from '../primitives/Segmented.jsx';
 import Badge from '../primitives/Badge.jsx';
@@ -114,6 +115,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
       const fields = [
         s.name,
         s.tier,
+        TIER_LABELS[s.tier], // the size as the shelf prints it ("Thorpe"; MEND 1 (F3))
         s.settlement?.name,
         s.settlement?.config?.tradeRouteAccess,
         // NPC names — search spans saves + NPCs + factions, so include them here

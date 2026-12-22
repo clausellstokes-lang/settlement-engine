@@ -9,6 +9,7 @@
 
 import { registerStep } from '../pipeline.js';
 import { TIER_ORDER, POPULATION_RANGES, getMagicLevel, TOWN_PLUS_TIERS, popToTier, rollMetropolisPopulation } from '../../data/constants.js';
+import { GOODS_MODIFIERS_BY_TIER } from '../../data/tradeGoodsData.js';
 import { MONSTER_THREAT_RANDOM_POOL, normalizeMonsterThreat } from '../../data/monsterThreat.js';
 import { getTerrainType } from '../terrainHelpers.js';
 import { recordTrace } from '../../domain/trace.js';
@@ -17,6 +18,7 @@ import {
   resolveCultureProfileKey,
 } from '../../domain/cultureProfiles.js';
 import {
+  allowsGeneratedContent,
   resolveGenerationContentProfile,
 } from '../../domain/generationContentProfile.js';
 // The world-fact option VALUES have one home (EM-P3). ⛔ THE src/data ADDRESS,
@@ -369,9 +371,25 @@ registerStep('resolveConfig', {
     culture, culturalIdentity, generationContentProfile,
     magicLevel, threat, priorityMagicEffective,
     noMagic, townPlus, effectiveConfig,
-    institutionToggles, categoryToggles, goodsToggles, servicesToggles,
+    institutionToggles, categoryToggles, goodsToggles: forcesOfTheme(goodsToggles, generationContentProfile), servicesToggles,
   };
 });
+
+/**
+ * THE THEME OUTRANKS A FORCED GOOD (MEND 1 (F6); the twenty-fifth chair's order of 2026-12-21): the Forge page offers only the
+ * exports the chosen theme allows, and a force set under another theme, or by a stored config, is not carried past the theme.
+ * The catalogue's goods alone: a good the maker wrote themselves is theirs. The bag itself is returned where nothing is refused.
+ * @param {Record<string, any>} goodsToggles keyed `<tier>_good_<good>`
+ * @param {ReturnType<typeof resolveGenerationContentProfile>} theme
+ */
+function forcesOfTheme(goodsToggles, theme) {
+  const refused = Object.keys(goodsToggles).filter((key) => {
+    const [tier, good] = key.split('_good_');
+    return good && GOODS_MODIFIERS_BY_TIER[tier]?.[good] !== undefined && goodsToggles[key]?.force === true && !allowsGeneratedContent(theme, good);
+  });
+  if (!refused.length) return goodsToggles;
+  return Object.fromEntries(Object.entries(goodsToggles).filter(([key]) => !refused.includes(key)));
+}
 
 /**
  * W2-FIX-DATA-2 item 4 (2026-11-13; the REVIEW-W2B cold list, rows 2, 17, 253, 268, 298): WHAT THE CONFIGURATION

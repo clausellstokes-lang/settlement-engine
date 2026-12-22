@@ -10,7 +10,7 @@ export const CAMPAIGN_REPORTING_LEASE = Symbol.for(
   'settlementforge.campaignReportingLease',
 );
 
-const SYNC_FAILURE_MESSAGE = 'Some changes could not be saved to your account. '
+const SYNC_FAILURE_MESSAGE = 'Some changes were not saved to your account. '
   + 'Check your connection, then try again.';
 
 /** Clear owner-scoped warning/status together at an account boundary. */

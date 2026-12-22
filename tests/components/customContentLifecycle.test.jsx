@@ -179,7 +179,7 @@ describe('ContentDefinitionHistory', () => {
     }));
 
     expect((await screen.findByRole('alert')).textContent).toMatch(
-      /forward revision was not confirmed/i,
+      /^The version was not restored\. Try again\.$/,
     );
     expect(screen.queryByText(/copied into a new, confirmed/i)).toBeNull();
   });
@@ -194,7 +194,7 @@ describe('ContentDefinitionHistory', () => {
       name: /version history for the lantern guild/i,
     }));
     expect((await screen.findByRole('alert')).textContent).toMatch(
-      /history service unavailable/i,
+      /^The versions did not load\.$/,
     );
     expect(screen.queryByText(/no revision history is available/i)).toBeNull();
   });
@@ -263,7 +263,7 @@ describe('ArchivedContentLibrary', () => {
       name: /^archived definitions$/i,
     }));
     expect((await screen.findByRole('alert')).textContent).toMatch(
-      /archive service unavailable/i,
+      /^The archived items did not load\.$/,
     );
     fireEvent.click(screen.getByRole('button', { name: /retry archive load/i }));
     await waitFor(() => {

@@ -25,6 +25,8 @@
  *      `resolved`, else adds `{ type }` to `added`; a removal first takes it out of `added`, else adds it to
  *      `resolved`; an emptied object is taken out), and the worked settings' `stressTypes` (and `stressType`, the
  *      first of them). A working's settings are never taken (K-1).
+ *   5. a removal takes along what the crisis brought: its part of the seat (heldSeat.js; the seat never moves to another power but from
+ *      the Occupiers back) and its words (goneWords.js).
  * HELD AND LISTED BY CODE (thing first): part `history` `history_held` (the working's history differs); part `npcs`
  * `not_redealt` (the people are held); a power the change raises `power_faces_not_made`; a power no person is a
  * member of `power_without_member`; a person whose membership's power is gone `membership_power_gone` (where: the
@@ -46,6 +48,8 @@
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import { workTown, takeUnits, WORKED_PARTS, holdsCustomContent, sameJson } from './houseWorking.js';
 import { unitLines, powersLeft } from './houseAdd.js';
+import { heldSeatOf } from './heldSeat.js';
+import { crisisWordsLeave } from './goneWords.js';
 import { seatCandidatesOf } from '../dossier/seatHolder.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { backingArchetypeOf, dealDoubledNiches, houseOwnBacksOf } from '../dossier/powerSupport.js';
@@ -56,6 +60,7 @@ import { isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import removePersonKind from './removePerson.js';
+import { seatHeldThrough } from '../seat/changeOfRuler.js';
 
 /** @typedef {import('./delta.js').DeltaLine} DeltaLine */
 /** @typedef {import('./delta.js').LeftLine} LeftLine */
@@ -107,6 +112,8 @@ export function writeCrisisSettings(settlement, type, add) {
       const nextTypes = add ? [...types, type] : types.filter((t) => t !== type);
       s.stressTypes = nextTypes;
       s.stressType = nextTypes[0] ?? null;
+      // a crisis the birth was asked for by name is asked for no more: the economy reads both lists (REMOVING 1, (e))
+      if (!add) for (const asked of ['intendedStressTypes', 'selectedStresses']) if (Array.isArray(s[asked])) s[asked] = s[asked].filter((/** @type {unknown} */ t) => t !== type);
     }
     settlement[home] = s;
   }
@@ -296,8 +303,9 @@ function applyCrisis(add, settlement, change) {
   const changed = { ...settlement };
   writeCrisisSettings(changed, type, add);
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
-  const first = workTown(settlement, roster);
-  const second = workTown(changed, roster, add ? { crisisAdd: type } : { crisisDrop: type });
+  // a removal holds the seat, less what the crisis brought to it (heldSeat.js); an add asks who rules under the crisis
+  const first = workTown(settlement, roster, add ? {} : { holdSeat: heldSeatOf(settlement) });
+  const second = workTown(changed, roster, add ? { crisisAdd: type } : { crisisDrop: type, holdSeat: heldSeatOf(settlement, type) });
   const { parts, units } = takeUnits(settlement, first, second, first, CRISIS_PARTS);
 
   const before = structuredClone(settlement);
@@ -324,6 +332,16 @@ function applyCrisis(add, settlement, change) {
   const box = container(next);
   settlement.stress = box;
   if (Object.hasOwn(settlement, 'stressors')) settlement.stressors = structuredClone(box);
+  // R89: the same power stays in the seat, and the government of a crisis stands over it only where it is that power's own
+  /** @param {Rec} s @returns {string} */
+  const crisisCouncil = (s) => String(rec(rec(rec(rec(s.powerStructure).seat).crisis).government).name ?? '');
+  if (rec(before.powerStructure).seat) settlement.powerStructure = seatHeldThrough(/** @type {any} */ (before.powerStructure), /** @type {any} */ (settlement.powerStructure), next.map((e) => String(e.type ?? '')));
+  /** @type {DeltaLine[]} */
+  const councilLines = [];
+  if (crisisCouncil(before) !== crisisCouncil(settlement)) {
+    if (crisisCouncil(before)) councilLines.push({ op: 'remove', thing: { kind: 'government', name: crisisCouncil(before) }, cause: 'crisis_government' });
+    if (crisisCouncil(settlement)) councilLines.push({ op: 'add', thing: { kind: 'government', name: crisisCouncil(settlement) }, cause: 'crisis_government' });
+  }
   // an institution's desc where its writer gives another under the crisis
   /** @type {DeltaLine[]} */
   const descLines = [];
@@ -370,12 +388,19 @@ function applyCrisis(add, settlement, change) {
     for (const line of r.delta) peopleLines.push(line.op === 'remove' && line.thing.kind === 'person' && line.thing.id === id ? { ...line, cause: why } : line);
     for (const line of r.left) if (!(line.thing.kind === 'power' && !powersNow.has(String(line.thing.name)))) peopleLeft.push(line);
   }
+  // THE WORDS THE CRISIS LEFT (REMOVING 1, (e) and (g)): its goals, its secrets, its line of the founding, its notes, its descriptions
+  if (!add) {
+    const words = crisisWordsLeave(settlement, before, type, { first, second });
+    peopleLines.push(...words.lines);
+    peopleLeft.push(...words.left);
+  }
   /** @type {Set<string>} */
   const seen = new Set();
   /** @type {DeltaLine[]} */
   const delta = [
     ...containerLines(before.stress, settlement.stress, cause),
     ...unitLines(storedParts, parts, units, 'crisis_worked', []),
+    ...councilLines,
     ...descLines,
     ...settingsLines(before, settlement),
     ...landingLines,

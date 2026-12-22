@@ -26,6 +26,7 @@
  */
 
 import { resolveSettlementTerrain } from '../domain/resolveTerrain.js';
+import { readerGovernmentOf } from '../domain/seat/readerFace.js';
 
 const CARD_W = 1200;
 const CARD_H = 630;
@@ -67,14 +68,7 @@ function fitName(name) {
  */
 export function settlementToShareSummary(s) {
   const d = s || {};
-  const ps = d.powerStructure || {};
-  const governmentType =
-    ps.governmentType ||
-    (typeof ps.government === 'string' ? ps.government : ps.government?.type) ||
-    ps.governingName ||
-    d.government?.type ||
-    d.governmentType ||
-    '';
+  const governmentType = readerGovernmentOf(d); // ONE 4: the picture is for others, so it wears the reader's face
   const population = Number(d.population ?? d.demographics?.population);
   return {
     name: d.name || '',
@@ -93,7 +87,7 @@ function statChips(p) {
   if (typeof p.population === 'number' && p.population > 0) {
     chips.push({ label: 'Population', value: p.population.toLocaleString('en-US') });
   }
-  if (p.governmentType) chips.push({ label: 'Rule', value: titleCase(p.governmentType) });
+  if (p.governmentType) chips.push({ label: 'Government', value: titleCase(p.governmentType) });
   if (p.magicLevel) chips.push({ label: 'Magic', value: titleCase(p.magicLevel) });
   if (chips.length < 3 && p.stability) chips.push({ label: 'Stability', value: titleCase(p.stability) });
   return chips.slice(0, 3);

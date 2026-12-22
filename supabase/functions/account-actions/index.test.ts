@@ -221,6 +221,7 @@ function makeDeletionAdmin(
     },
     rpc: (fn: string, args: unknown) => {
       rpc.push({ fn, args });
+      if (fn === 'account_is_active') return Promise.resolve({ data: true, error: null });
       if (fn === 'process_account_deletions') {
         return Promise.resolve(opts.processedLookupError
           ? { data: null, error: { message: 'processor failed' } }
@@ -368,8 +369,14 @@ function linkageCleared(updates: Array<{ values: Record<string, unknown>; id: st
   );
 }
 
-const processReq = () =>
-  req({ action: 'process_deletions' }, { Authorization: 'Bearer jwt' });
+/** A closing by hand, with its second key: the typed phrase and a fresh password. */
+const processReq = () => {
+  const claims = { amr: [{ method: 'password', timestamp: Math.floor(Date.now() / 1000) }] };
+  return req(
+    { action: 'process_deletions', confirm: { typedDeletionPhrase: 'CLOSE ACCOUNTS' } },
+    { Authorization: `Bearer h.${btoa(JSON.stringify(claims))}.s` },
+  );
+};
 
 scopedEnv.test('process_deletions CANCELS a processed user\'s live subscription and clears the stored Stripe ids', async () => {
   const user = makeUserClient({ id: 'admin1', email: 'a@x.com' });

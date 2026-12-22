@@ -15,8 +15,8 @@ export const PLAIN_LETTERS = Object.freeze({
 
 const PLAIN = new Map([...PLAIN_LETTERS.marked].map((c, i) => [c, PLAIN_LETTERS.plain[i]]));
 
-/** Words whose letters carry their marks as signs of their own, each letter and its marks as one sign; other words as they stand. @param {string} text */
-export const oneLetter = (text) => (/[\u0300-\u036f]/.test(text) ? text.normalize('NFC') : text);
+/** Words whose letters carry their marks as signs of their own, each letter and its marks as one sign, in every script; other words as they stand. @param {string} text */
+export const oneLetter = (text) => text.normalize('NFC');
 
 /** Words with each marked letter plain, sign for sign: the length does not change (words with marks of their own: `oneLetter` first). @param {string} text */
 export const plainLetters = (text) => {

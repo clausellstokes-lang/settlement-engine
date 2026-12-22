@@ -18,13 +18,19 @@ const CORPUS = [
 const made = CORPUS.map(([settType, seed, crises]) => generateSettlementPipeline(
   crises.length ? { settType, selectedStressesRandom: false, selectedStresses: crises } : { settType }, null, { seed, customContent: {} }));
 
-const WANT = { Religion: 'religious', Merchants: 'economy', Artisans: 'economy', Military: 'military', Mages: 'magic', Nobility: 'noble', Gentry: 'noble', Manor: 'noble' };
+const WANT = { Religion: 'religious', Merchants: 'economy', Artisans: 'economy', Military: 'military', Arcane: 'magic', Nobility: 'noble', Gentry: 'noble', Manor: 'noble' };
+
+/** The one old base name a birth under the laws before the grid of governments still writes: the criminals' power is born "Organized
+ *  Crime" under law 3 alone (`generators/power/rulingStructure.js`, GOVERNMENT TWO 3), which these births are not made under. */
+const BORN_OLD = "Thieves' Guild";
+const BORN_LATER = BASE_POWER_RENAMES[BORN_OLD];
 
 describe('the base powers at a town\'s birth', () => {
-  test('no old base name is written on a born record', () => {
+  test('no old base name is written on a born record, but the criminals\' power until law 3', () => {
+    expect(BORN_LATER).toBe('Organized Crime');
     for (const s of made) {
       const text = JSON.stringify(s);
-      for (const old of Object.keys(BASE_POWER_RENAMES)) expect(text.includes(old), `${s.name}: ${old}`).toBe(false);
+      for (const old of Object.keys(BASE_POWER_RENAMES).filter((name) => name !== BORN_OLD)) expect(text.includes(old), `${s.name}: ${old}`).toBe(false);
     }
   });
 
@@ -32,12 +38,14 @@ describe('the base powers at a town\'s birth', () => {
     const met = new Set();
     for (const s of made) {
       for (const f of s.powerStructure.factions) {
+        if (f.faction === BORN_OLD) expect(f.category, `${s.name}: ${f.faction}`).toBe('criminal');
         if (!BASE_POWER_NEW_NAMES.includes(f.faction)) continue;
         met.add(f.faction);
         expect(f.category, `${s.name}: ${f.faction}`).toBe(WANT[f.faction]);
       }
     }
-    expect([...met].sort()).toEqual([...BASE_POWER_NEW_NAMES].sort());
+    expect([...met].sort()).toEqual(BASE_POWER_NEW_NAMES.filter((name) => name !== BORN_LATER).sort());
+    expect(made.some((s) => s.powerStructure.factions.some((f) => f.faction === BORN_OLD))).toBe(true);
   });
 
   test('no birth holds one new name twice', () => {

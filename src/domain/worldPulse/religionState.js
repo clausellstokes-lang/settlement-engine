@@ -42,7 +42,7 @@ import { pietyMultOf } from './piety.js';
 // authors no boon or bane, which is every settlement in the estate today.
 import { faithFieldProjection } from './faithField.js';
 import { governingFactionOf } from '../rulingPower.js';
-import { storedFormOf } from '../facts/powerKind.js';
+import { seatFormOf } from '../seat/seatRead.js';
 import { faithOf } from '../seat/formPatterns.js';
 
 export const RELIGION_TUNING = Object.freeze({
@@ -683,7 +683,7 @@ export function projectReligionStateOntoSettlement(settlement, religionStates, s
 const MANDATE_GOV_WEIGHT = Object.freeze({ theocracy: 1, royal: 0.45 });
 /** POINT 124b: the governing row's stored faith verdict where the DM renamed it, else the label as handed (religionLegitimacy.js ::
  *  governmentFaithOf's reading; that module imports this one, so it is spelled here). @param {unknown} settlement @param {unknown} label */
-const governmentFaith = (settlement, label) => storedFormOf(governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)))?.faith ?? label;
+const governmentFaith = (settlement, label) => seatFormOf(settlement, governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (settlement)))?.faith ?? label;
 const MANDATE_RANGE = 30;   // target swing from neutral (50) at the security extremes
 const MANDATE_PULL = 0.15;  // fraction of the gap to target closed per tick (gentle)
 const MANDATE_STEP = 2;     // hard per-tick clamp

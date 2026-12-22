@@ -34,6 +34,7 @@
  */
 
 import { fabricDriftOf, fabricStocksFor } from '../townMap/fabricRead.js';
+import { weighedRecord } from '../seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 import {
   CARTOGRAPHY_TIERS,
   TOWN_CARTOGRAPHY_TUNING,
@@ -161,7 +162,7 @@ export function readTownMorphology(settlement) {
   const tierIndex = cartographyTierIndex(value.tier);
   const power = record(value.powerStructure);
   const legitimacy = finiteOrNull(power.legitimacy) ?? finiteOrNull(value.legitimacy);
-  const concentration = powerConcentration(value.powerStructure);
+  const concentration = powerConcentration(weighedRecord(value).powerStructure);
   const drift = fabricDriftOf(/** @type {{ urbanFabric?: unknown }} */ (value));
   const accumulation = fabricAccumulation(value);
   const age = finiteOrNull(value.age);

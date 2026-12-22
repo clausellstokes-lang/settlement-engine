@@ -19,7 +19,7 @@ const BORN = {
   Merchants: ['the Merchants', 'The Merchants', true],
   Military: ['the Military', 'The Military', false],
   Religion: ['Religion', 'Religion', false],
-  Mages: ['the Mages', 'The Mages', true],
+  Arcane: ['the Arcane', 'The Arcane', false],
   Nobility: ['the Nobility', 'The Nobility', false],
 };
 /** old name -> its sentence form as it printed before (no article added, the roster's verb) */
@@ -50,7 +50,7 @@ describe('DS-GEN-2: every quarrel line names a born power as the table gives', (
     conflicts: [{ parties: [a, b], issue: 'Military conscription of guild apprentices', stakes: 'Labor control', intensity: intensity.replace('intensity: ', '') }],
   }, { seed, audience: 'dm' }).overview.conflicts[0]?.sentence ?? null;
 
-  for (const [a, b] of [['Merchants', 'Military'], ['Religion', 'Mages'], ['Nobility', 'Merchants']]) {
+  for (const [a, b] of [['Merchants', 'Military'], ['Religion', 'Arcane'], ['Nobility', 'Merchants']]) {
     test(`${a} and ${b}: each line, each slot, the article and the head`, () => {
       const forms = { faction: /** @type {[string, string]} */ (BORN[a].slice(0, 2)), faction2: /** @type {[string, string]} */ (BORN[b].slice(0, 2)) };
       for (const pool of POOLS) {
@@ -94,7 +94,7 @@ describe('DS-REL-1: the cross-settlement engagement line', () => {
 
   test.each([
     ['Merchants', LINE('The Merchants', 'are feuding with their rivals')],
-    ['Mages', LINE('The Mages', 'are feuding with their rivals')],
+    ['Arcane', LINE('The Arcane', 'is feuding with its rivals')],
     ['Military', LINE('The Military', 'is feuding with its rivals')],
     ['Religion', LINE('Religion', 'is feuding with its rivals')],
     ['Merchant Guilds', LINE('Merchant Guilds', 'is feuding with its rivals')],
@@ -169,7 +169,7 @@ describe('factionCompetition: a power\'s moves name it as the table gives', () =
     ['Religion', 'Religion, who wants'],
     ['Military', 'the Military, who wants'],
     ['Merchants', 'the Merchants, who want'],
-    ['Mages', 'the Mages, who want'],
+    ['Arcane', 'the Arcane, who wants'],
     ['Merchant Guilds', 'Merchant Guilds, who want'],
     ['Military/Guard', 'The Guard, who want'],
   ])('the challenge line: %s', (name, words) => {

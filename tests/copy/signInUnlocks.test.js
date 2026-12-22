@@ -116,7 +116,7 @@ describe('THE SENTENCES THAT NAME THEM', () => {
     // ANTI-VACUITY: if the detector stopped matching, "all of them agree" would pass
     // over an empty set — which is exactly how these sentences drifted apart.
     expect(naming.length, 'no sentence names the unlock sizes — has the detector rotted?')
-      .toBeGreaterThanOrEqual(4);
+      .toBe(3); // RE-AIMED (the second pass, rows 1033 and 1034: those refusals say "any size"); was at least 4
 
     const wrong = naming.filter(({ text }) => !(text.includes('{sizes}') || text.includes(signInUnlocksSizes())));
     expect(

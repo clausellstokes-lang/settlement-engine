@@ -81,13 +81,6 @@ function commandWasConfirmed(receipt) {
     && receipt.persistence?.state === 'confirmed';
 }
 
-function commandFailureMessage(receipt, fallback) {
-  const reason = typeof receipt?.reason === 'string'
-    ? receipt.reason.replaceAll('_', ' ')
-    : '';
-  return reason ? `${fallback}: ${reason}.` : `${fallback}.`;
-}
-
 export function CustomContentManager({ search, initialCat }) {
   const mobile = useIsMobile();
   const customContent = useStore(s => s.customContent);
@@ -281,11 +274,8 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleReviewKey(reviewKey);
     } catch (error) {
       if (error?.name !== 'AbortError') {
-        setManualSampleError(
-          error instanceof Error
-            ? error.message
-            : t('errors.customContentSampleFail'),
-        );
+        console.error('[custom content]', error); // the program's own message is the log's, never the page's
+        setManualSampleError(t('errors.customContentSampleFail'));
         setManualSampleErrorReviewKey(reviewKey);
       }
     } finally {
@@ -300,7 +290,7 @@ export function CustomContentManager({ search, initialCat }) {
     if (!manualAdmission.ok || saveBusy || !manualSampleCurrent) return;
     if (typeof applyCustomContentCommand !== 'function') {
       setCommandError(
-        t('errors.customContentWriterSaveUnavailable'),
+        t('errors.customContentSaveFail'),
       );
       return;
     }
@@ -328,10 +318,7 @@ export function CustomContentManager({ search, initialCat }) {
           : {},
       });
       if (!commandWasConfirmed(receipt)) {
-        setCommandError(commandFailureMessage(
-          receipt,
-          t('errors.customContentRevisionUnconfirmed'),
-        ));
+        setCommandError(t('errors.customContentChangeUnconfirmed'));
         return;
       }
       setEditingId(null);
@@ -342,14 +329,9 @@ export function CustomContentManager({ search, initialCat }) {
       setManualSampleReviewKey(null);
       setManualSampleErrorReviewKey(null);
       setJustSaved(draft.name.trim());
-    } catch (error) {
-      setCommandError(
-        error instanceof Error
-          ? t('errors.customContentRevisionSaveDetail', {
-              detail: error.message,
-            })
-          : t('errors.customContentRevisionSaveFail'),
-      );
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+      setCommandError(t('errors.customContentSaveFail'));
     } finally {
       setSaveBusy(false);
     }
@@ -359,7 +341,7 @@ export function CustomContentManager({ search, initialCat }) {
     const definitionId = item?.definitionId || item?.id;
     if (typeof applyCustomContentCommand !== 'function' || !definitionId) {
       setCommandError(
-        t('errors.customContentWriterArchiveUnavailable'),
+        t('errors.customContentArchiveFail'),
       );
       return;
     }
@@ -372,21 +354,13 @@ export function CustomContentManager({ search, initialCat }) {
         expected: item?.revisionId ? { headRevisionId: item.revisionId } : {},
       });
       if (!commandWasConfirmed(receipt)) {
-        setCommandError(commandFailureMessage(
-          receipt,
-          t('errors.customContentArchiveUnconfirmed'),
-        ));
+        setCommandError(t('errors.customContentChangeUnconfirmed'));
         return;
       }
       setDeleteId(null);
-    } catch (error) {
-      setCommandError(
-        error instanceof Error
-          ? t('errors.customContentArchiveDetail', {
-              detail: error.message,
-            })
-          : t('errors.customContentArchiveFail'),
-      );
+    } catch (dropped) {
+      console.error('[custom content]', dropped); // the program's own message is the log's, never the page's
+      setCommandError(t('errors.customContentArchiveFail'));
     }
   };
 

@@ -12,6 +12,7 @@
 
 import { supabase, isConfigured } from './supabase.js';
 import { ACTIVE_SAVE_STATE, activeSaveCount, isSaveActive } from './saveAccess.js';
+import { loadSettlementDoor } from './settlementDoor.js';
 
 const LOCAL_KEY = 'dnd_settlement_saves';
 
@@ -78,10 +79,10 @@ let _normalize = null;
 async function loadNormalize() {
   if (!_normalize) {
     const [normalizer, schema] = await Promise.all([
-      import('../domain/normalizeSettlement.js'),
+      loadSettlementDoor(),
       import('../domain/settlement.schema.js'),
     ]);
-    _normalize = normalizer.normalizeSettlement;
+    _normalize = normalizer.openSave; // GOVERNMENT ONE 3: opened whole, its narrated copy and its events' undo with it
     _settlementSchemaVersion = schema.SCHEMA_VERSION;
   }
   return _normalize;
@@ -517,7 +518,7 @@ function withNeighbourNetworkFromRelationship(settlement) {
  */
 function migrateSettlementShape(entry) {
   if (!entry || !entry.settlement) return entry;
-  return { ...entry, settlement: _normalize(entry.settlement) };
+  return _normalize(entry);
 }
 
 // ── Supabase methods ────────────────────────────────────────────────────────
@@ -637,6 +638,21 @@ async function supabaseRead(id) {
   if (error) throw error;
   const admitted = await admitSupabaseSavedSettlementRows(Array.isArray(data) ? data : []);
   return admitted.entries.find((entry) => String(entry?.id) === String(id)) || null;
+}
+
+/**
+ * THE ONE FROZEN SETTLEMENT'S OWN RECORD, FOR ITS EXPORT ALONE (MEND 2 (C)). The list and `supabaseRead` hand a frozen row
+ * over without its record, so it can be neither opened nor changed; Pricing and the Terms promise its export. This read
+ * returns that record to the export and to nothing else: no entry, no store, no diagnostics. The server's own row rule
+ * ("Users read own settlements") decides whose row it is. No row answers null; a failure throws.
+ * @param {string|number} id @returns {Promise<Record<string, any>|null>}
+ */
+async function supabaseReadForExport(id) {
+  const { data, error } = await supabase.from('settlements').select('id, name, tier, data, access_state').eq('id', id).limit(1);
+  if (error) throw error;
+  const admitted = await admitSupabaseSavedSettlementRows((Array.isArray(data) ? data : [])
+    .map((row) => ({ ...row, access_state: ACTIVE_SAVE_STATE, version_history: null, gallery_tags: null })));
+  return admitted.entries.find((entry) => String(entry?.id) === String(id))?.settlement || null;
 }
 
 /**
@@ -1279,6 +1295,8 @@ export const saves = {
   list:     isConfigured ? supabaseList     : localList,
   /** The one saved row of an id, read fresh (the list's own table, columns and entry); null where there is none. */
   read:     isConfigured ? supabaseRead     : localRead,
+  /** A frozen settlement's own record for its export alone (MEND 2 (C)); the device's own library freezes nothing. */
+  readForExport: isConfigured ? supabaseReadForExport : async (id) => (await localRead(id))?.settlement || null,
   /** F42: metadata-only library projection (no blob columns) for grid paint. */
   listMeta: isConfigured ? supabaseListMeta : localListMeta,
   save:     isConfigured ? supabaseSave     : localSaveEntry,

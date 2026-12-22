@@ -18,6 +18,7 @@ import DeleteConfirmation from '../DeleteConfirmation';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+import { CANONIZE_LINE_SHOWN } from '../../config/bookmarkLines.js';
 
 /**
  * Layout wrapper that is a no-op on desktop and a wrapping flex row on mobile.
@@ -142,7 +143,8 @@ export default function BulkActionBar({ bulk, campaigns = [], canManageCampaigns
             </div>
           )}
 
-          {canManageCampaigns && !phone && (
+          {/* Behind the same closed switch as its two sisters (config/bookmarkLines.js; MEND 2 (H)): what is drawn alone. */}
+          {CANONIZE_LINE_SHOWN && canManageCampaigns && !phone && (
             <Button variant="secondary" size="sm" disabled={disabled} icon={<BookMarked size={12} />} onClick={bulk.canonizeBulk}>
               Canonize
             </Button>

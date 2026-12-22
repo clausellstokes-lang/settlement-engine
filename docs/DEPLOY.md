@@ -274,7 +274,7 @@ remembered number.** Migration numbers grow every release, so this guide
 deliberately does NOT pin a "latest" number that would rot and cause an operator
 to under-apply.
 
-**Current migration head: `224_gallery_from_the_maker.sql`** (this
+**Current migration head: `261_gallery_search_plain_letters.sql`** (this
 filename is kept current by a freshness pin — `tests/docs/deployRunbookFreshness.test.js`
 derives the head from `supabase/migrations/` and fails the gate if this line drifts).
 <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
@@ -489,9 +489,21 @@ drift from config. It bootstraps the deletion/refund workers and their shared
 secrets before `db push`, waits for both routes to answer their non-mutating
 method probe, activates and verifies both migration-seeded dispatcher rows
 immediately afterward, then readiness-probes the migration-181 lease RPC before
-creating or deploying the Stripe webhook. To deploy by hand, preserve that ordering
-and mirror what the script derives — the sixteen self-authenticating functions get
-`--no-verify-jwt`, the seventeen authenticated ones get no flag:
+creating or deploying the Stripe webhook.
+
+**On the project that already runs the site, answer 3 at its second question.** That
+applies every migration still pending, deploys the functions, switches on the two timed
+workers (closing accounts, returning payments) and leaves the prices, the payment
+endpoint and the secrets as they are. Answer 2 makes new prices (the amounts of
+`src/config/pricing.js`), a new payment endpoint and the payment secrets: for a project
+set up from nothing, and once on the day purchases open, with the live payment key and
+before the first plan is sold. A plan bought on an older price would renew without its
+monthly credits, so the script stops where one is running. A secret left blank there
+stays as it is set; the older endpoint is then taken away by hand.
+
+To deploy by hand, preserve that ordering
+and mirror what the script derives — the eighteen self-authenticating functions get
+`--no-verify-jwt`, the sixteen authenticated ones get no flag:
 
 ```bash
 # verify_jwt = false (self-authenticating — signature, shared secret, or anon path):
@@ -606,8 +618,10 @@ override is safe; an unset **key** is not.
 ```
 ANTHROPIC_API_KEY            # generate-narrative, generate-chronicle, ai-analyst and
                              #   every Surveyor compiler
-# BYOK (ai-analyst): also set the DB secret `app.settings.byok_secret` (pgcrypto passphrase
-# for surveyor_byok_keys); BYOK is fail-closed/unavailable until it is configured.
+# BYOK (ai-analyst): also set the pgcrypto passphrase for surveyor_byok_keys. The vault's
+# entry `surveyor_byok_secret` is read first (migration 251), the DB setting
+# `app.settings.byok_secret` second; where keys were already saved under the setting, give the
+# entry that same word. BYOK is fail-closed/unavailable until one of them is configured.
 OPENAI_API_KEY               # ⛔ generate-narrative's OpenAI arm. Unset => '' => that
                              #   provider path cannot authenticate.
 ANTHROPIC_CLAUDE_OPUS_4_8_MODEL     # optional per-deploy model overrides
@@ -847,9 +861,15 @@ Events: checkout.session.completed,
         invoice.payment_failed,
         charge.refunded,
         charge.dispute.created,
+        charge.dispute.funds_withdrawn,
         customer.subscription.updated,
         customer.subscription.deleted
 ```
+
+Make the endpoint with API version `2023-10-16`, the version every function's calls are
+pinned to (`scripts/deploy.sh` sends it as `api_version`). An endpoint that already stands
+keeps the version it was made with: make it anew, and take the older one away.
+`stripe-webhook` logs one `api_version` line for each notice in another version.
 
 Copy the signing secret into `STRIPE_WEBHOOK_SECRET` (above).
 

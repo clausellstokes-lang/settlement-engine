@@ -87,18 +87,19 @@ describe('FoundingWorlds', () => {
     const { forkIdentity } = await import('../../src/lib/anonForkSalt.js');
     const seed = forkSeedFor(first, forkIdentity(undefined));
     expect(seed).not.toBe(`${first.config.seed}-anon`);
-    expect(actions.updateConfig).toHaveBeenCalledWith(
-      expect.objectContaining({ ...migrateConfig(forkConfigFor(first)), _forkedFromSample: first.id }),
-    );
-    // The seed is the generation ARGUMENT and never rides the config patch.
-    const patch = actions.updateConfig.mock.calls.at(-1)[0];
+    // RE-AIMED (MEND 2 (A)): OLD the sample's config was a patch of the stored form; NEW it is the forge's own argument.
+    const config = { ...migrateConfig(forkConfigFor(first)), _forkedFromSample: first.id };
+    await waitFor(() => expect(actions.generateSettlement).toHaveBeenCalled());
+    expect(actions.updateConfig).not.toHaveBeenCalled();
+    // The seed is the generation ARGUMENT and never rides the config.
+    const patch = actions.generateSettlement.mock.calls.at(-1)[1].config;
     expect(Object.hasOwn(patch, 'seed')).toBe(false);
     expect(Object.hasOwn(patch, 'intent'), 'the intent rode the PERSISTED config').toBe(false);
     // The options bag carries TWO facts about the click now: WHO is asking (the
     // curated-seed intent, ODQ §934.24(b)) and WHERE they clicked (REVIEW-P F12, so
     // this strip and the hero beside it stop painting one refusal twice).
     await waitFor(() => expect(actions.generateSettlement)
-      .toHaveBeenCalledWith(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, at: REFUSAL_SURFACES.FOUNDING_WORLDS }));
+      .toHaveBeenCalledWith(seed, { intent: GENERATION_INTENT_SAMPLE_FORK, config, at: REFUSAL_SURFACES.FOUNDING_WORLDS }));
     await waitFor(() => expect(onNavigate).toHaveBeenCalledWith('generate'));
   });
 });
@@ -143,7 +144,7 @@ describe('FoundingWorlds: "Forge your own <name>" names the act (the strict pass
       const seed = forkSeedFor(sample, forkIdentity(undefined));
       expect(seed).not.toBe(sample.config.seed);
       await waitFor(() => expect(actions.generateSettlement).toHaveBeenCalledWith(seed, expect.anything()));
-      expect(actions.updateConfig.mock.calls.at(-1)[0].customName).toBe(sample.name);
+      expect(actions.generateSettlement.mock.calls.at(-1)[1].config.customName).toBe(sample.name);
     });
   }
 });

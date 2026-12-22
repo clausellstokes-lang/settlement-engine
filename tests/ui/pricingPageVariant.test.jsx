@@ -57,8 +57,11 @@ describe('PricingPage — A/B copy variant', () => {
     // the default card's "Unlimited saves" is now the ladder's "Library saves" cell, which prints
     // under both flags and so tells them apart no more; the default framing is read from a default
     // feature line the Cartographer's column still prints, and the variant's line is absent.
-    expect(text).toContain('campaigns: link settlements into one realm');
-    // anchored: the same text contains the default feature line on the line above
+    // RE-AIMED (sheet 7, rows 746, 747): the loose list is gone in both states; the plan's own line and the table's
+    // rows stand in its place.
+    expect(text).toContain('for a dm running a campaign.');
+    expect(text).toContain('importing from the gallery');
+    // anchored: the same text contains the plan's line and its rows on the lines above
     expect(text).not.toContain('a chronicle that writes itself');
     // SITE-PAGE PRICING 5: the default card's monthly-credits line left with the page's own row (ruling (a)); the
     // row reads "Credits every month" since the strict pass (unit B, row 70; STRICT-B ruled (e)).
@@ -75,8 +78,10 @@ describe('PricingPage — A/B copy variant', () => {
     const { container } = render(<PricingPage onNavigate={() => {}} />);
     const text = container.textContent;
     // The simulation-led line, Cartographer's (the subtitle is gone: STRICT L 1, part two).
-    expect(text.toLowerCase()).toContain('for a dm running a region for years');
+    expect(text.toLowerCase()).toContain('for a dm running a campaign.');
     // The Cartographer feature list names the simulation.
-    expect(text.toLowerCase()).toMatch(/advance time|war layer|pantheon|self-ending/);
+    expect(text.toLowerCase()).toMatch(/living realm \(advance time/);
+    // anchored: the plan's line stands in the same text two lines above
+    expect(text.toLowerCase()).not.toContain('a chronicle that writes itself');
   });
 });

@@ -51,10 +51,10 @@ describe('a town born before: its old base names', () => {
 });
 
 describe('a town born now: its simpler names', () => {
-  test('the births hold every new base name met at least once, and no old one', () => {
+  test('the births hold every new base name met at least once, and no old one but the criminals\' power, renamed at a birth under law 3', () => {
     const all = new Set(now.flatMap(([, s]) => namesOf(s)));
-    for (const old of Object.keys(BASE_POWER_RENAMES)) expect(all.has(old), old).toBe(false);
-    expect(['Religion', 'Merchants', 'Artisans', 'Military', 'Mages', 'Nobility', 'Gentry', 'Manor'].filter((n) => all.has(n))).toEqual(['Religion', 'Merchants', 'Artisans', 'Military', 'Mages', 'Nobility', 'Gentry', 'Manor']);
+    for (const old of Object.keys(BASE_POWER_RENAMES)) expect(all.has(old), old).toBe(old === "Thieves' Guild");
+    expect(['Religion', 'Merchants', 'Artisans', 'Military', 'Arcane', 'Nobility', 'Gentry', 'Manor'].filter((n) => all.has(n))).toEqual(['Religion', 'Merchants', 'Artisans', 'Military', 'Arcane', 'Nobility', 'Gentry', 'Manor']);
   });
 
   test.each(now)('%s: each base power is found by its simpler name', (_label, s) => {

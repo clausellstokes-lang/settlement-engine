@@ -159,7 +159,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   const stresses = overviewStressesOf(r); // deskHostArgs.js: shared with the public prose composer (SW-B7b)
   // EDIT TABS 1, unit (4): the kit's two reads, above the early return (rules-of-hooks); inert on every page but the maker's own
   const stands = useFieldStands();
-  const { editing } = useEditKit();
+  const { editing, laid } = useEditKit(); const own = useOwnEdit();
   // ⛔ `stresses` IS DELIBERATELY NOT A DEPENDENCY, AND DELIBERATELY NOT ITSELF A `useMemo`: it is a
   // pure function of `r`, and the writer-reach register attributes a read differently inside a hook.
   const overviewDesk = useMemo(() => generalDeskLines(r, {
@@ -226,9 +226,21 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   // phrasing word for word (O-10) or tells the same pair's story (X-50; BIRTH-1 D2b's one home,
   // domain/display/sharedSentence.js; this drop stays for places born before the draw's cure).
   const pressureShared = sharesSentence(r?.pressureSentence, r?.prominentRelationship?.phrasing);
-  const pressureLine = r?.pressureSentence && !pressureShared
-    && r.pressureSentence !== r?.prominentRelationship?.phrasing
+  // THE MAKER'S OWN PRESSURE LINE (QUILLS 1) is printed whatever it says; the forged one leaves with a tie the maker reworded
+  const pressureOwn = own(PRESSURE, ['pressureSentence']);
+  const pressureLine = r?.pressureSentence && (pressureOwn || (!pressureShared
+    && r.pressureSentence !== r?.prominentRelationship?.phrasing))
     ? r.pressureSentence : null;
+  const pressureMarks = { address: PRESSURE, eyeAddress: 'block:overview.pressure', label: 'the pressure line', quill: true };
+  /** The pressure line as either of its two places prints it. @param {Record<string, unknown>} props */
+  const pressure = (props) => (stands(PRESSURE, ['pressureSentence'])
+    ? <p {...props} className={`${props.className || ''} ek-part`.trim()}><FieldWords part={PRESSURE} field={['pressureSentence']}>{pressureLine}</FieldWords><PartMarks {...pressureMarks} /></p>
+    : <TakenOut heading="Pressure" {...pressureMarks} />);
+  // THE NOTABLE CONNECTION IS A TIE SAID AGAIN: it takes that tie's own marks, and leaves with words the maker reworded
+  const phrasing = r?.prominentRelationship?.phrasing;
+  const saidTie = (Array.isArray(r?.relationships) ? r.relationships : []).find((t) => saysAgain(phrasing, t?.tension) || saysAgain(phrasing, t?.description));
+  const saidTieAt = saidTie ? cardPartAddress('relationship', saidTie) : null;
+  const connection = phrasing && (!laid || laid.prominentRelationship?.phrasing);
 
   // THE GENERAL DESK, read ONCE per render THROUGH ITS ONE CALLER. `healthLines`, `conflictLines`,
   // `warningLines`, `connectionLines`, `originLines` and `situationLine` are deliberately NOT taken
@@ -264,7 +276,9 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       </p>}
       {/* THE SPATIAL LAYOUT IS CUT FROM THIS PAGE (the owner, 2026-11-01, X-37); `spatialLayout` stays in the record. */}
       {/* the town's character in the kit's curly marks (FIXES 6, (T7) (b)), as the History tab's quotation prints them */}
-      {hist.historicalCharacter&&<p className="lk-head__line lk-i">{`\u201C${hist.historicalCharacter}\u201D`}</p>}
+      {hist.historicalCharacter&&(stands(CHARACTER, ['historicalCharacter'])
+        ? <p className="lk-head__line lk-i ek-part">{'\u201C'}<FieldWords part={CHARACTER} field={['historicalCharacter']}>{hist.historicalCharacter}</FieldWords>{'\u201D'}<PartMarks {...CHARACTER_MARKS} /></p>
+        : <TakenOut heading="Character" {...CHARACTER_MARKS} />)}
       {!terrainInHead&&ra.terrain&&<CommaLine items={[ra.terrain]} />}
     </>
   );
@@ -292,7 +306,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   ];
 
   // EDIT TABS 1, unit (4): a tension's head (its eye and quill by its veil address, History's kind; its sentence through the kit,
-  // so it reads one way on both tabs, G-T7) and a conflict's head (its eye alone, named by its head as this tab prints it); each
+  // so it reads one way on both tabs, G-T7) and a conflict's head (its eye and its quill, named by its head as this tab prints it); each
   // card's marks first in its line in Edit mode, last out of it. A bare-sentence tension has no address and no mark.
   const tensionHead = (t) => {
     const address = cardPartAddress('tension', t);
@@ -302,7 +316,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
   };
   const conflictHead = (c) => {
     const address = cardPartAddress('conflict', c);
-    const marks = address ? <PartMarks address={address} label={`${c.parties?.[0]} against ${c.parties?.[1]}`} eye /> : null;
+    const marks = address ? <PartMarks address={address} label={`${c.parties?.[0]} against ${c.parties?.[1]}`} eye quill={!!c.issue || !!c.stakes} /> : null;
     return <>{editing&&marks}{`${c.parties?.[0]} against ${c.parties?.[1]}`}{!editing&&marks}</>;
   };
 
@@ -319,7 +333,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
             after the raised initial (SW-9). ── */}
       {r.arrivalScene&&(
         <section className="lk-block" data-testid="overview-place">
-          <SectionHead id="overview-place">{<>{headIn('The settlement', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="The settlement" spoken="the settlement" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
+          <SectionHead id="overview-place">{<>{headIn('The settlement', DEVICE_CHOICES.headCase)}<PartMarks address={ARRIVAL} label="The settlement" spoken="the settlement" eyeAddress="block:overview.arrival" eyeSpoken="the arrival scene" quill={typeof r.arrivalScene === 'string'} /></>}</SectionHead>
           {stands(ARRIVAL, ['arrivalScene'])&&<div className="lk-prose">
             <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'lk-dropcap lk-overview-lone lk-i':'lk-dropcap lk-i'} data-testid="overview-place-arrival"><FieldWords part={ARRIVAL} field={['arrivalScene']}>{churchLineShown(r.arrivalScene, r)}</FieldWords></p>
           </div>}
@@ -342,7 +356,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           );})}
           {(conditionCardLine||pressureLine)&&<div className="lk-prose lk-detail">
             {conditionCardLine&&<p className="lk-i">{conditionCardLine}</p>}
-            {pressureLine&&<p data-testid="overview-crisis-pressure">{pressureLine}</p>}
+            {pressureLine&&pressure({ 'data-testid': 'overview-crisis-pressure' })}
           </div>}
           {crisisSectionLines.length>0&&<OverviewProse lines={crisisSectionLines} settlementName={r.name} tier={r.tier}/>}
         </section>
@@ -373,7 +387,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           ))}
           {(r.conflicts||[]).map((c,i)=>(
             <Entry key={`c${i}`} name={conflictHead(c)} word={c.intensity==='high'?'High':'Moderate'}>
-              {c.issue?<p>{c.issue}</p>:null}
+              {c.issue&&stands(cardPartAddress('conflict', c), ['issue'])?<p><FieldWords part={cardPartAddress('conflict', c)} field={['issue']}>{c.issue}</FieldWords></p>:null}
             </Entry>
           ))}
         </SectionFold>
@@ -382,13 +396,13 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       {/* ── PRESSURE (no crisis; T1-7). DS-GEN-5's situation line is CUT (T1-8, R2). ── */}
       {stresses.length===0&&pressureLine&&(
         <section className="lk-block">
-          <p className="lk-overview-prose lk-i">{pressureLine}</p>
+          {pressure({ className: 'lk-overview-prose lk-i' })}
         </section>
       )}
 
       {/* ── SETTLEMENT ORIGIN: WHY IT IS HERE (T1-8): settlementReason is the one home, shown OPEN. ── */}
       {r.settlementReason&&(
-        <SectionFold head={<>{headIn('Settlement Origin', DEVICE_CHOICES.headCase)}<PartMarks address={ORIGIN} label="Settlement Origin" spoken="settlement origin" quill={Array.isArray(r.settlementReason) || typeof r.settlementReason === 'string'} /></>} id="overview-origin">
+        <SectionFold head={<>{headIn('Settlement Origin', DEVICE_CHOICES.headCase)}<PartMarks address={ORIGIN} label="Settlement Origin" spoken="settlement origin" eyeAddress="block:overview.origin" eyeSpoken="settlement origin" quill={Array.isArray(r.settlementReason) || typeof r.settlementReason === 'string'} /></>} id="overview-origin">
           <Quotation lines={Array.isArray(r.settlementReason)
             ? r.settlementReason.map((line, j) => ({ line, j })).filter(({ j }) => stands(ORIGIN, ['settlementReason', j])).map(({ line, j }) => <FieldWords key={j} part={ORIGIN} field={['settlementReason', j]}>{line}</FieldWords>)
             : typeof r.settlementReason === 'string'
@@ -399,10 +413,10 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
 
       {/* ── NOTABLE CONNECTION: the phrasing is the one home (T1-9); the cross-tab jump (THE BASE RECONCILIATION MAP
             SURFACE 1) falls back to nothing when no navigator is wired. ── */}
-      {r.prominentRelationship?.phrasing&&(
+      {connection&&(
         <section className="lk-block">
-          <SectionHead id="overview-connection">Notable connection</SectionHead>
-          <p className="lk-overview-prose lk-i">{r.prominentRelationship.phrasing}</p>
+          <SectionHead id="overview-connection"><>{headIn('Notable connection', DEVICE_CHOICES.headCase)}{saidTieAt && <PartMarks address={saidTieAt} label={`${saidTie.npc1Name} and ${saidTie.npc2Name}`} eye quill />}</></SectionHead>
+          <p className="lk-overview-prose lk-i">{phrasing}</p>
           {onNavigateTab&&<p className="lk-overview-verbs"><Verb onAction={()=>onNavigateTab('relationships')}>Full relationship web →</Verb></p>}
         </section>
       )}
@@ -451,6 +465,6 @@ export default React.memo(OverviewTab);
 import { scoresAsShown } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves
-import PartMarks, { FieldWords, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
+import PartMarks, { FieldWords, TakenOut, useFieldStands } from '../../editKit/PartMarks.jsx'; import { useOwnEdit } from '../../editKit/ownEdit.js'; import { saysAgain } from '../../../domain/editKit/ownWords.js'; import { useEditKit } from '../../editKit/EditKitContext.jsx'; import { cardPartAddress } from '../../../domain/editKit/partFields.js'; import { OVERVIEW_ARRIVAL as ARRIVAL, OVERVIEW_ORIGIN as ORIGIN, OVERVIEW_PRESSURE as PRESSURE, HISTORY_CHARACTER as CHARACTER, CHARACTER_MARKS } from '../../../domain/editKit/kinds/overview.js'; import { headIn } from '../../../design/organic/deviceChoices.js'; import { tensionOf } from './historyView.js'; // EDIT TABS 1, unit (4): the kit on the Overview; at the end of the file, so no cited line moves
 import { NameOnlyCard, isNameOnlyCard } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js'; // SPELLING 2, unit (ii): the one print step of "Defense"; at the end, so no line-keyed row moves

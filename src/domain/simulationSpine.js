@@ -71,6 +71,7 @@
 import { STRESSOR_SPINE_PHRASES } from '../data/stressorSpinePhrases.js';
 import { migrationDirectionOfEntry } from './migrationDirection.js';
 import { governingFactionOf, nameOf } from './rulingPower.js';
+import { printedRuleNameOf, seatOfRecord } from './seat/seatRead.js';
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
@@ -486,6 +487,7 @@ function deriveRuledBy(s) {
   const governing = nameOf(governingFactionOf({ powerStructure: power }))
     || firstText(power.governingName);
 
+  if (seatOfRecord({ powerStructure: power })) return `the ${printedRuleNameOf({ powerStructure: power }, () => formal || '')}`; // a government's own name, and the power in the seat apart from it
   if (formal && governing && formal.toLowerCase() !== governing.toLowerCase()) {
     return `${withArticle(lowerLabel(formal))}, currently ${governing}`;
   }

@@ -474,7 +474,7 @@ function powersNamed(source, re, key) {
   const factions = /** @type {{ powerStructure?: { factions?: unknown } | null }} */ (source)?.powerStructure?.factions;
   return (Array.isArray(factions) ? factions : [])
     .map((/** @type {{ faction?: unknown, powerLabel?: unknown } | null} */ f) => ({ name: cleanText(f?.faction), standing: cleanText(f?.powerLabel), stored: powerKindOf(f)?.[key] }))
-    .filter((f) => !!f.name && (f.stored ?? (re.test(bornNameOf(f.name)) && !CRIMINAL_POWER.test(f.name)))); // POWER LAW 5: a base power's new name reads as its old name
+    .filter((f) => !!f.name && (f.stored ?? (re.test(bornNameOf(f.name)) && !CRIMINAL_POWER.test(bornNameOf(f.name))))); // POWER LAW 5: a base power's new name reads as its old name
 }
 
 /**
@@ -578,12 +578,7 @@ function seatIntoPhrase(phrase, source) {
  */
 export function governsLine(settlement) {
   const source = settlement && typeof settlement === 'object' ? settlement : {};
-  const factions = Array.isArray(source.powerStructure?.factions) ? source.powerStructure.factions : [];
-  const governing = cleanText(
-    source.powerStructure?.governingName
-      || source.powerStructure?.government
-      || factions.find((faction) => faction?.isGoverning)?.faction,
-  );
+  const governing = cleanText(capitalGovernmentName(governmentNameOf(/** @type {Parameters<typeof governmentNameOf>[0]} */ (source)))); // ONE 4: the government, never the power in the seat
   const stability = cleanText(source.powerStructure?.stability);
   return [governing, stability].filter(Boolean).join(' · ');
 }
@@ -963,14 +958,7 @@ function composeFoundationTruth(settlement) {
  * @returns {QuickGuideFact}
  */
 function composeAuthorityTruth(settlement) {
-  const factions = Array.isArray(settlement.powerStructure?.factions)
-    ? settlement.powerStructure.factions
-    : [];
-  const governing = cleanText(
-    settlement.powerStructure?.governingName
-      || settlement.powerStructure?.government
-      || factions.find((faction) => faction?.isGoverning)?.faction,
-  );
+  const governing = cleanText(capitalGovernmentName(governmentNameOf(/** @type {Parameters<typeof governmentNameOf>[0]} */ (settlement)))); // ONE 4: the government, never the power in the seat
   const stability = cleanText(settlement.powerStructure?.stability);
 
   let text = 'No governing authority is recorded.';
@@ -1185,7 +1173,7 @@ function selectImportantPeople(settlement) {
     .map(({ npc, index }) => ({
       id: cleanText(npc.id) || `npc-${index + 1}`,
       name: cleanText(npc.name) || 'Unnamed person',
-      role: cleanText(officeAsHeld(npc) || npc.title) || 'Notable local', // 127-33: the one print door
+      role: cleanText(officeAsHeld(personShownOf(settlement, npc)) || npc.title) || 'Notable local', // 127-33: the one print door
       detail: personDetail(npc),
       sourcePath: `npcs[${index}]`,
     }));
@@ -1303,4 +1291,6 @@ function sentence(value) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 import { exportsAsPrinted, tradeListsAsPrinted } from '../display/tradeListDisplay.js'; // MS-1 ROUTES 2: the printed exports' one home; at the end of the file, so no cited line moves
+import { capitalGovernmentName } from '../../data/governmentNameAliases.js'; import { governmentNameOf } from '../seat/governmentRecord.js'; // ONE 4: at the end, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title, never by the trade

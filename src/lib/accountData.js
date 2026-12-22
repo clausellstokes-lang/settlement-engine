@@ -579,7 +579,7 @@ export function planAccountExportDownloads(state = {}) {
   if (accountTransferByteLength(accountJson) > MAX_IMPORT_BYTES) {
     // This should already have been rejected by preflight; retain a local
     // assertion so future envelope edits cannot make the planner lie.
-    throw new Error('The restorable account export exceeds its import safety limit.');
+    throw Object.assign(new Error('The restorable account export exceeds its import safety limit.'), { code: 'account_export_too_large' });
   }
   const serviceJson = JSON.stringify({
     format: 'settlementforge.operator-service-records',
@@ -630,6 +630,29 @@ export function downloadAccountExport(state = {}) {
 }
 
 /**
+ * The days between a deletion request and the closing of the account, as the page says them. The server's own window is
+ * `DELETION_GRACE_DAYS` in supabase/functions/account-actions/index.ts; tests/lib/accountData.test.js reads that file beside this
+ * figure (NEW WORDS 13, row 990).
+ */
+export const DELETION_GRACE_DAYS = 7;
+
+/**
+ * WHY NOTHING WAS EXPORTED, IN ONE OF SIX LINES (NEW WORDS 13, row 937): eleven sentences told one thing that did not happen. The
+ * program's own words stay on the error, for the log.
+ * @param {any} error
+ * @returns {string}
+ */
+export function exportFailureLine(error) {
+  const code = String(error?.code || '');
+  if (code === 'account_changed') return 'The signed-in account changed, so nothing was exported. Try again.';
+  if (code === 'custom_content' || /^account_export_content_/.test(code)) return 'Your custom content did not load, so nothing was exported. Try again.';
+  if (code === 'account_export_messages') return 'Your messages did not load, so nothing was exported. Try again.';
+  if (code === 'account_export_consents') return 'Your consent records did not load, so nothing was exported. Try again.';
+  if (error instanceof AccountExportPreflightError || code === 'account_export_too_large') return 'Your account could not be made into one file, so nothing was exported. Write to Support.';
+  return 'Your saved settlements did not load, so nothing was exported. Try again.';
+}
+
+/**
  * File a SOFT-DELETE account-deletion request. Never hard-deletes client-side.
  *
  * Path 1 (preferred): an `account-actions` edge function with { action:
@@ -667,7 +690,7 @@ export async function requestAccountDeletion(user) {
     .from('deletion_requests')
     .insert({ user_id: user?.id || null, email: user?.email || null, requested_at: requestedAt });
   if (tableErr) {
-    throw new Error('Could not submit your deletion request. Please contact support.');
+    throw new Error('The deletion request was not sent.', { cause: tableErr });
   }
   return { status: 'queued', requestedAt };
 }

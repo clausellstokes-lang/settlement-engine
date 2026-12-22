@@ -8,7 +8,7 @@
  * plain hook-free functions — executed directly; no PDF bytes, which are
  * non-deterministic under renderToBuffer).
  *
- *   #18 PowerStructure — RULE & SUCCESSION (regime lineage + OCCUPIED banner)
+ *   #18 PowerStructure — Rule and succession (regime lineage + OCCUPIED banner)
  *   #19 ViabilityAssessment — MAGIC LEGALITY (live-world + magic-profile gated)
  *   #20 SettlementPDF — campaign_state promotes Current State to causal-substrate
  *   #21 viewModel — the entity-anchor ids + lineage + magicProfile + collectPlotHooks
@@ -130,7 +130,7 @@ describe('#21 viewModel — entity-anchor ids + lineage + magicProfile + collect
     expect(withHistory.power.lineage).toEqual([
       { government: 'The Old Council', cause: 'conquest', tick: 12, by: 'Iron Legion' },
     ]);
-    // Absent / empty previousGovernments ⇒ [] ⇒ the RULE & SUCCESSION subsection
+    // Absent / empty previousGovernments ⇒ [] ⇒ the Rule and succession subsection
     // renders nothing (byte-identical for a settlement with no regime history).
     expect(buildViewModel({ settlement: { powerStructure: {} } }).power.lineage).toEqual([]);
   });
@@ -175,7 +175,7 @@ describe('#21 viewModel — entity-anchor ids + lineage + magicProfile + collect
   });
 });
 
-describe('#18 PowerStructure — RULE & SUCCESSION subsection (regime lineage / occupation)', () => {
+describe('#18 PowerStructure — Rule and succession subsection (regime lineage / occupation)', () => {
   it('renders the lineage subsection with cause tags when power.lineage is present', () => {
     const lineageVm = {
       ...vm,
@@ -184,7 +184,7 @@ describe('#18 PowerStructure — RULE & SUCCESSION subsection (regime lineage / 
       ] },
     };
     const on = joined(PowerStructure({ settlement, vm: lineageVm }));
-    expect(on, 'a settlement with regime history prints RULE & SUCCESSION').toContain('RULE & SUCCESSION');
+    expect(on, 'a settlement with regime history prints Rule and succession').toContain('Rule and succession');
     expect(on, 'the prior government is named').toContain('The Old Council');
     expect(on, 'the conquest cause is humanized into a tag').toContain('Conquest');
   });
@@ -196,16 +196,16 @@ describe('#18 PowerStructure — RULE & SUCCESSION subsection (regime lineage / 
       liveWorld: { occupied: { occupier: 'The Iron Legion', sinceTick: 7 } },
     };
     const on = joined(PowerStructure({ settlement, vm: occVm }));
-    expect(on, 'a live occupation lights the OCCUPIED banner').toContain('OCCUPIED');
+    expect(on, 'a live occupation lights the OCCUPIED banner').toContain('Occupied. ');
     expect(on, 'naming the occupier').toContain('The Iron Legion');
   });
 
-  it('STOP-1 (R7): the GOVERNING box prints the governing faction modifier, the screen power line twin', () => {
+  it('STOP-1 (R7): the government line prints the governing faction modifier, the screen power line twin', () => {
     const modded = structuredClone(settlement);
     const g = modded.powerStructure.factions.find((f) => f.isGoverning);
     g.modifier = 'military-dominated';
     const on = joined(PowerStructure({ settlement: modded, vm: buildViewModel({ settlement: modded }) }));
-    expect(on).toContain('GOVERNING');
+    expect(on).toContain('Government');
     // RE-KEYED BY IDENTITY (POWERS-15, REVIEW-POWERS-5 A7; one reader for one fact on every surface): the modifier prints
     // beside the governing name in the Power tab's own words (display/governingModifierWords.js), never the stored key
     expect(governingModifierWordsOf(modded), 'anchored: the fixture bears the force family out').toBe('armed sway');
@@ -213,14 +213,14 @@ describe('#18 PowerStructure — RULE & SUCCESSION subsection (regime lineage / 
     expectAbsentWithAnchor(on, 'military-dominated', 'armed sway', 'the stored key is never printed');
     delete g.modifier;
     const off = joined(PowerStructure({ settlement: modded, vm: buildViewModel({ settlement: modded }) }));
-    expect(off).toContain('GOVERNING');
-    expect(off).not.toContain('armed sway'); // anchored: the GOVERNING box is on this render
+    expect(off).toContain('Government');
+    expect(off).not.toContain('armed sway'); // anchored: the government line is on this render
   });
 
   it('self-gates to nothing with no lineage and no occupation (byte-identical off-state)', () => {
     const offVm = { ...vm, power: { ...vm.power, lineage: [] }, liveWorld: null };
     expect(joined(PowerStructure({ settlement, vm: offVm })), 'no regime history ⇒ no subsection')
-      .not.toContain('RULE & SUCCESSION');
+      .not.toContain('Rule and succession');
   });
 });
 

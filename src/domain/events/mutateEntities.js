@@ -388,6 +388,8 @@ function addFaction(s, event) {
     (/** @type {MutEntity} */ f) => String(f.faction || f.name || '').toLowerCase() === name.toLowerCase(),
   );
   if (existing) return vetoMutation('faction_already_present', name);
+  // the government is no power, and no power takes its name
+  if (s.powerStructure?.seat && String(s.powerStructure.government || '').toLowerCase() === name.toLowerCase()) return vetoMutation('faction_already_present', name);
   // ── ODQ §817-Q2 — THE ATOMIC MINT BINDS THE EVENT LAYER TOO ────────────────
   // §810.4 R17: "a faction and its first named NPC are ONE generation act — a
   // faction mints WITH ≥1 NPC or does not mint at all; NPC-less factions are

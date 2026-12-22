@@ -119,10 +119,63 @@ describe('AuthPanel: a failed sign-in prints the site\'s own line (S34)', () => 
     expect(screen.queryByText(/provider exploded/)).toBeNull();
     cleanup();
 
-    const own = 'That sign-in option isn’t available right now. Use your email instead.';
+    const own = 'That sign-in option is not available. Use your email instead.';
     storeState.authOAuth.mockRejectedValueOnce(serviceError('Unsupported provider', { userMessage: own }));
     await renderPanel();
     fireEvent.click(screen.getByRole('button', { name: /continue with google/i }));
     await waitFor(() => expect(screen.getByText(own)).toBeTruthy());
+  });
+});
+
+// NEW WORDS 13, rows 887, 888, 889, 893, 900: create account speaks as sign in does.
+describe('AuthPanel: create account', () => {
+  const CREATE = { name: 'Create account' };
+  async function renderCreate(given = {}) {
+    const AuthPanel = (await import('../../src/components/auth/AuthPanel.jsx')).default;
+    render(<AuthPanel initialMode="signup" showTabs={false} onAuthed={vi.fn()} />);
+    for (const [name, value] of Object.entries(given)) {
+      fireEvent.change(screen.getByLabelText(name, { selector: 'input' }), { target: { value } });
+    }
+    fireEvent.click(screen.getByRole('button', CREATE));
+  }
+  const WHOLE = { Email: 'gm@example.com', Password: 'hunter22', 'Confirm password': 'hunter22' };
+
+  it('a failure prints the site\'s line; the service\'s own words go to the log alone', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    storeState.authSignUp.mockRejectedValueOnce(serviceError('Password is known to be weak'));
+    await renderCreate(WHOLE);
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('The account was not created. Try again.'));
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
+  });
+
+  it('a press with a field empty says which one, here and in sign in', async () => {
+    await renderCreate();
+    expect(screen.getByRole('alert').textContent).toBe('Enter your email.');
+    cleanup();
+    await renderCreate({ Email: 'gm@example.com' });
+    expect(screen.getByRole('alert').textContent).toBe('Enter your password.');
+    cleanup();
+    await renderPanel();
+    fireEvent.click(screen.getByRole('button', { name: /^sign in$/i }));
+    expect(screen.getByRole('alert').textContent).toBe('Enter your email.');
+    expect(storeState.authSignUp).not.toHaveBeenCalled(); // anchored: each press above was answered
+    expect(storeState.authSignIn).not.toHaveBeenCalled(); // anchored: each press above was answered
+  });
+
+  it('the length is said under the password, and the consent under the press, with its two links', async () => {
+    const AuthPanel = (await import('../../src/components/auth/AuthPanel.jsx')).default;
+    render(<AuthPanel initialMode="signup" showTabs={false} onAuthed={vi.fn()} />);
+    expect(screen.getByLabelText('Password', { selector: 'input' }).getAttribute('aria-describedby')).toBe(screen.getByText('At least eight characters.').id);
+    const terms = screen.getByRole('link', { name: 'Terms' });
+    expect(terms.parentElement.textContent).toBe('By creating an account you agree to the Terms and the Privacy policy.');
+    expect([terms, screen.getByRole('link', { name: 'Privacy policy' })].map((a) => a.getAttribute('href'))).toEqual(['/terms', '/privacy']);
+    expect(screen.getByRole('button', CREATE).compareDocumentPosition(terms) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('once it is made, the closing line names the address and the hour', async () => {
+    storeState.authSignUp.mockResolvedValueOnce({ needsVerification: true });
+    await renderCreate(WHOLE);
+    await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Check gm@example.com for a confirmation link. It works for one hour.'));
   });
 });

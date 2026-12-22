@@ -51,7 +51,7 @@ import { filterDeclared, lineText, resolveSibling } from '../../domain/facts/dra
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { notePresumption, withPresumptionLedger } from '../../domain/facts/presumptionLedger.js';
 import { magicOf } from '../../domain/facts/magic.js';
-import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
+import { goodNeededNotBroughtIn, goodsNeededNotBroughtIn, needListOf } from '../../domain/facts/needNotBroughtIn.js'; // FAULTS-NEED item 2 (11e.wantBuy): the page's need list
 import { allegianceOf, criminalHousesOf, criminalPowersOf, organizedCrimeOf } from '../../domain/people/allegiance.js';
 import { sharesPower } from '../../domain/facts/sharedPower.js'; // GR1: a wording held twice is never held by two of one power where another is free
 import { NPC_GOAL_SIBLINGS, SIEGE_GOALS, STRESS_GOAL_OVERRIDES, stressBucketOf } from '../npcGenerator.js';
@@ -321,8 +321,11 @@ export function goalContextOf(settlement, cards, relationships) {
   const stresses = stressTypes.length ? stressTypes : (stressType ? [stressType] : []);
   /** @type {ReturnType<typeof factsOf> | null} */
   let facts = null;
+  /** The record's need list, worked out once. @type {string[] | null} */
+  let needs = null;
+  const needList = () => (needs ??= needListOf(settlement));
   return {
-    view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties,
+    view, houses, houseByName, famKey, rosterByFamily, chains, chainsByHouse, depsByHouse, crimHouseNames, crimPowers, powers, strengthOf, byId, ties, workOf: (/** @type {Rec} */ card) => officeAsHeld(personShownOf({ powerStructure: settlement.powerStructure, npcs: cards }, card)), // R90: the ruler's work is the title
     isolation: iso.applicable === true && ISOLATION_STATUSES.includes(str(iso.status)),
     imports: arr(econ.necessityImports).map(importFill).filter(Boolean),
     stressType, stresses,
@@ -332,9 +335,9 @@ export function goalContextOf(settlement, cards, relationships) {
     organized: organizedCrimeOf(settlement),
     facts: () => (facts ??= factsOf(view)),
     /** FAULTS-NEED item 2: whether a dependency's good is one the page's need list says is needed and not brought in */
-    needUnmet: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource),
+    needUnmet: (/** @type {unknown} */ resource) => goodNeededNotBroughtIn(settlement, resource, needList()),
     // LAST-VARIETY (LR6 (5)): the unmet goods themselves, as the need list prints them (the `want` cell's {resource})
-    needUnmetGoods: (/** @type {unknown} */ resource) => goodsNeededNotBroughtIn(settlement, resource),
+    needUnmetGoods: (/** @type {unknown} */ resource) => goodsNeededNotBroughtIn(settlement, resource, needList()),
     /** the held texts refused so far (the receipt's `refused`, per card) */
     refusals: { n: 0 },
     // GOALS-I13 (CLOSE-8 cure 3a; the chair's ruling: the receipt records every card EITHER pass read): the ids the card in
@@ -459,7 +462,7 @@ function personCardsOf(slots, ctx) {
     if (typeof name !== 'string' || !name || out.some((c) => c.name === name)) continue;
     const cards = [...ctx.byId.values()].filter((c) => personName(c) === name);
     readCards(ctx, cards.map((c) => rec(c).id)); // GOALS-I13: every card that prints the name decides the second mentions
-    if (cards.length === 1) out.push({ name, gender: rec(cards[0]).gender, role: officeAsHeld(cards[0]) }); // 127-35: the role word as printed
+    if (cards.length === 1) out.push({ name, gender: rec(cards[0]).gender, role: ctx.workOf(cards[0]) }); // 127-35: the role word as printed
     else out.push({ name }, { name });
   }
   return out;
@@ -1186,3 +1189,4 @@ function personalityFloor(card, vantage, refuse = false, printed = null) {
   return { family: 'PERSONALITY', kind: floorClusterOf(card, refuse), text, target: null, slots: {}, refs: [], wording: text, floor: true, ...(free == null ? { exhausted: true } : {}) };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35 (6)): the one print door at the composer; at the end of the file, so no cited line moves
+import { personShownOf } from '../../domain/seat/rulerTitleShown.js'; // R90: the ruler by the official title

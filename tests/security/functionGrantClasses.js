@@ -74,16 +74,59 @@
  * from public, anon and authenticated by name; they run only inside its definer functions and triggers); _dossier_edits_guard(),
  * _dossier_edits_check() and _dossier_people_kept() TRIGGER. The eleven functions 225 re-states keep their rows. USER +5, NOBODY +34,
  * TRIGGER +3.
+ * FIX 4 (2026-12-21), by hand, by the grants migration 232 states (the chair's named change): has_role(uuid,text[]) USER -> NOBODY and
+ * profile_has_premium_access(uuid) ANYONE -> NOBODY (each revoked from public, anon and authenticated; no rule, view, default or
+ * page calls either). list_ticket_thread(uuid) and account_is_active(uuid) stay USER, revoked from public and anon. USER -1,
+ * ANYONE -1, NOBODY +2.
  * MAKERS (2026-12-21), by hand, by the grants migration 231 states (the chair's named order): list_gallery_by_maker_name(text,
  * bigint, timestamptz, uuid) ANYONE (revoked from public, granted to anon and authenticated by name, as 224's read). ANYONE +1.
- * FIRST HUNDRED (2026-12-21), by hand, by the grants migration 230 states (the chair's named order): first_hundred_roll()
- * ANYONE (granted to anon and authenticated by name: the open /first-hundred page reads it). ANYONE +1. (MAKERS 1, the chair's
- * named change of 2026-12-21: set_first_hundred_shown(boolean) left 230 with the switch; its USER row left with it.)
+ * FIX 5 (2026-12-22), by hand, by the grants migration 234 states: _gallery_served_record(settlements) and _gallery_tile_of(settlements)
+ * NOBODY (each revoked from public, anon and authenticated; they run only inside the trigger, as its owner); _gallery_tile_kept() TRIGGER
+ * (revoked likewise). The functions 234 re-states keep their rows. NOBODY +2, TRIGGER +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 237 states: _gallery_comments_standing(uuid[]) NOBODY (revoked from public, anon
+ * and authenticated; it runs only inside the comments' definer readers, as their owner). The seven functions 237 re-states keep their
+ * rows. NOBODY +1.
+ * FIX 5 (2026-12-22), by hand, by the grants migration 238 states: _deletion_request_guard() TRIGGER (revoked from public, anon and
+ * authenticated). The two functions 238 re-states keep their rows. TRIGGER +1. And by the grants 233 states: _hooks_cut(jsonb,boolean)
+ * NOBODY (revoked likewise; it runs only inside the shared readers' cut). NOBODY +1.
  * CHAIN 3 (2026-12-21), by hand, by the chair's ruling, by the grants migration 228 states: press_dossier_eyes(uuid,text[],boolean)
  * USER (granted to authenticated by name, revoked from public and anon; the maker alone, checked inside), also in SIGNED_IN_ONLY.
  * The function 228 re-states keeps its row. USER +1. S1: _card_ids_held(jsonb), _hides_carried(jsonb,jsonb,text[]) and
  * _eye_press(uuid,text[],boolean) NOBODY (revoked from public, anon and authenticated by name; they run only inside 228's
  * definer functions and trigger); _dossier_carry_cards() TRIGGER. The eye door 228 re-states keeps its row. NOBODY +3, TRIGGER +1.
+ * FIRST HUNDRED (2026-12-21), by hand, by the grants migration 230 states (the chair's named order): first_hundred_roll()
+ * ANYONE (granted to anon and authenticated by name: the open /first-hundred page reads it). ANYONE +1. (MAKERS 1, the chair's
+ * named change of 2026-12-21: set_first_hundred_shown(boolean) left 230 with the switch; its USER row left with it.)
+ * FIX 6 (2026-12-22), by hand, by the grants migration 243 states: _gallery_fold_near(text) and _houses_run_names(jsonb,boolean) NOBODY
+ * (each revoked from public, anon and authenticated; they run only inside the shared readers' helpers). The functions 243 re-states
+ * keep their rows. NOBODY +2.
+ * FIX 6 (2026-12-22), by hand, by the grants migration 253 states: list_curated_dossiers(), list_founder_seats_public() and
+ * get_private_link_target(text) ANYONE -> SERVER (each revoked from public, anon and authenticated; no page calls one).
+ * _saved_map_takedown_guard() TRIGGER (revoked likewise). The functions 253 re-states keep their rows. ANYONE -3, SERVER +3, TRIGGER +1.
+ * FIX 6 (2026-12-22), by hand, by the grants migration 255 states: list_founder_chairs_public() ANYONE (granted to anon and authenticated
+ * by name: the open Hall reads it); set_founder_chair_bio(text) USER (granted to authenticated by name, revoked from public and anon; a
+ * chair's holder alone, checked inside), also in SIGNED_IN_ONLY. ANYONE +1, USER +1.
+ * OWN WORDS 1 (2026-12-22), by hand, by the grants migration 248 states: _own_words_cards(jsonb), _own_words_link(text),
+ * _own_words_names_house(text,text[],text[]), _own_words_placed(jsonb,settlements,text[],text), _own_words_served(text,text[],text[],text[],boolean),
+ * _own_words_signs(text) and _own_words_text(text) NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their
+ * owner). The six functions 248 re-states keep their rows. NOBODY +7.
+ * GOVERNMENT 3 (2026-12-22), by hand, by the grants migration 254 states (the chair's word): each function 254 creates, and each it keeps
+ * under a second name (`..._as_laid`), NOBODY (revoked from public, anon and authenticated; they run only inside the definer reads and
+ * triggers). The functions it lays round them keep their rows. NOBODY +37. And six more that place the maker's hides on the face, revoked
+ * alike; _reader_face takes a third argument. NOBODY +6.
+ * And one more, by the second chair's word, that tells the maker's own words (248) by the face: _reader_face_edits(jsonb,jsonb), revoked likewise. NOBODY +1.
+ * And two more for a title in a sentence: _reader_face_titled(text,jsonb,text) and _reader_face_titles(jsonb,jsonb,integer), revoked likewise;
+ * _reader_seat_crisis takes the folk's government as its last argument. NOBODY +2.
+ * NAMES WITH THEIR MARKS (2026-12-22), by hand, by the grants migration 258 states (the second chair's word): _one_letter(text), _odd_letters(text),
+ * _plain_letters(text) and _closed_strings_plain_cut(jsonb,text[],text[]), and the two tables 258 keeps under a second name, _gallery_case_pairs(text)
+ * and _page_fold_pairs(text), NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their owner). The
+ * functions 258 re-states keep their rows. NOBODY +6.
+ * FIX 9 (2026-12-22), by hand, by the grants migration 259 states: the one table and what reads it, the cut of a single text and of a line that
+ * repeats one, the words that follow a power's new name, and the three functions 259 keeps under a second name (`..._as_laid`), NOBODY (each
+ * revoked from public, anon and authenticated); _dossier_edits_moved() TRIGGER (revoked likewise); _own_words_cards(jsonb) is dropped. The
+ * functions 259 re-states keep their rows. NOBODY +14, TRIGGER +1.
+ * FIX 9 (2026-12-22), by hand, by the grants migration 260 states: the two tables of a hidden power's lines and houses, the seven functions
+ * that read them and the face under its second name, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +10.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -98,6 +141,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "set_founder_chair_bio(text)": "a holder's own line: a chair's holder alone, signed in; 255 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
 });
@@ -123,6 +167,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_cards(settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_cards_cut(jsonb,text[],boolean)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_closed_addresses_cut_as_laid(jsonb,text[],jsonb)": 'NOBODY', // 259
+  "_closed_cards_cut_as_laid(jsonb,text[],boolean)": 'NOBODY', // 259
   "_closed_chronicle_cut(jsonb,jsonb,text[])": 'NOBODY', // 225 (the chronicle, EDIT MODE 13)
   "_closed_house_forms(jsonb,text[])": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
   "_closed_houses_cut(jsonb,text[],text[],boolean,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -131,6 +177,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_closed_kinds_cut(jsonb,text[],boolean,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_names_cut(jsonb,text[])": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_closed_strings_cut(jsonb,text[],text[])": 'NOBODY', // 225 ((B), EDIT MODE 15)
+  "_closed_strings_plain_cut(jsonb,text[],text[])": 'NOBODY', // 258
+  "_closed_texts_cut(jsonb,jsonb,text[])": 'NOBODY', // 259
   "_consume_action_rate_limit(uuid,text,integer)": 'NOBODY',
   "_content_canonical_json(jsonb)": 'NOBODY',
   "_content_environment_valid(jsonb)": 'NOBODY',
@@ -157,14 +205,22 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_custom_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_default_veil(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_deity_chart_axes_valid(jsonb)": 'ANYONE',
+  "_deletion_request_guard()": 'TRIGGER', // 238
   "_dossier_edits_check()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_dossier_edits_guard()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_dossier_edits_moved()": 'TRIGGER', // 259
   "_dossier_carry_cards()": 'TRIGGER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_dossier_people_kept()": 'TRIGGER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_field_path(jsonb,text,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_item_mark(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_item_words(jsonb,text)": 'NOBODY', // 259
+  "_edit_marks(jsonb,text[],boolean)": 'NOBODY', // 259
+  "_edit_marks_moved(jsonb,jsonb)": 'NOBODY', // 259
   "_edit_part_at(jsonb,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_edit_part_fields(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_edit_part_key(text)": 'NOBODY', // 259
+  "_edit_part_places(jsonb,text[])": 'NOBODY', // 259
+  "_edit_parts()": 'NOBODY', // 259
   "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_eye_press(uuid,text[],boolean)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
@@ -175,11 +231,13 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_carry_key(jsonb,jsonb,text)": 'NOBODY',
   "_gallery_carry_roster(jsonb,jsonb)": 'NOBODY',
   "_gallery_carry_tie_role(jsonb,jsonb,text)": 'NOBODY',
+  "_gallery_case_pairs(text)": 'NOBODY', // 258 (217's table of case pairs)
   "_gallery_chronicle_entry(jsonb)": 'NOBODY',
   "_gallery_chronicle_json(jsonb)": 'NOBODY',
   "_gallery_comment_nameable(uuid)": 'NOBODY',
   "_gallery_comment_notify(uuid)": 'NOBODY',
   "_gallery_comment_shown(uuid)": 'NOBODY',
+  "_gallery_comments_standing(uuid[])": 'NOBODY', // 237
   "_gallery_hidden_power_names(jsonb)": 'NOBODY',
   "_gallery_mask_forms(text[])": 'NOBODY',
   "_gallery_mask_strings(jsonb,text[])": 'NOBODY',
@@ -187,13 +245,18 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_power_label(text)": 'NOBODY',
   "_gallery_public_chronicle_json(jsonb,jsonb)": 'NOBODY',
   "_gallery_fold_case(text)": 'NOBODY',
+  "_gallery_fold_near(text)": 'NOBODY', // 243
   "_gallery_mask_text(text,text[])": 'NOBODY',
   "_gallery_power_name(jsonb)": 'NOBODY',
   "_gallery_js_number_text(numeric)": 'NOBODY',
   "_gallery_entity_slug(text)": 'NOBODY',
   "_gallery_entity_text(jsonb,text[])": 'NOBODY',
   "_gallery_kept_entity_ids(jsonb)": 'NOBODY',
+  "_gallery_served_record(settlements)": 'NOBODY', // 234
+  "_gallery_tile_kept()": 'TRIGGER', // 234
+  "_gallery_tile_of(settlements)": 'NOBODY', // 234
   "_gallery_text_limits()": 'TRIGGER',
+  "_gallery_tile_of_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_gallery_unwrap_unkept_refs(text,text[])": 'NOBODY',
   "_gallery_stable_part(text)": 'NOBODY',
   "_gallery_unseen_capture_id(text,text[])": 'NOBODY',
@@ -204,11 +267,13 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_js_text(jsonb,text)": 'NOBODY',
   "_gallery_js_or(jsonb,text[])": 'NOBODY',
   "_gallery_veil_card_id(text,jsonb)": 'NOBODY',
+  "_gallery_veil_card_id_as_laid(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_gallery_veil_cards(jsonb)": 'NOBODY',
   "_gallery_unseen_veil_addresses(jsonb,jsonb,jsonb)": 'NOBODY',
   "_gallery_unseen_powers(jsonb,jsonb)": 'NOBODY',
   "_gallery_dm_full_unseen(jsonb)": 'NOBODY',
   "_gallery_event_legacy_id(jsonb,boolean)": 'NOBODY',
+  "_gallery_veil_cards_as_laid(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_gallery_veil_kinds()": 'NOBODY',
   "_gallery_veil_fields(jsonb,jsonb,jsonb,boolean)": 'NOBODY',
   "_gallery_veil_drawn(jsonb,jsonb,jsonb,jsonb)": 'NOBODY',
@@ -228,6 +293,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_guard_server_owned_columns()": 'TRIGGER',
   "_hides_carried(jsonb,jsonb,text[])": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_hideable_house(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_hides_carried_as_laid(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_hooks_cut(jsonb,boolean)": 'NOBODY', // 233
+  "_houses_run_names(jsonb,boolean)": 'NOBODY', // 243
   "_house_runs(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_import_campaign_members(jsonb)": 'NOBODY',
   "_import_campaign_shape(jsonb)": 'NOBODY',
@@ -236,10 +304,84 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
+  "_odd_letters(text)": 'NOBODY', // 258
+  "_one_letter(text)": 'NOBODY', // 258
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
+  "_page_fold_pairs(text)": 'NOBODY', // 258 (225's table)
+  "_picture_has_room(text,text)": 'USER', // 249: the two restrictive rules on storage.objects ask it as the account that writes
+  "_own_words_link(text)": 'NOBODY', // 248
+  "_own_words_moved(jsonb,jsonb,jsonb)": 'NOBODY', // 259
+  "_own_words_names_house(text,text[],text[])": 'NOBODY', // 248
+  "_own_words_placed(jsonb,settlements,text[],text)": 'NOBODY', // 248 (the maker's words in place of the forged words)
+  "_own_words_renamed(jsonb,jsonb)": 'NOBODY', // 259
+  "_own_words_signs(text)": 'NOBODY', // 248
+  "_own_words_served(text,text[],text[],text[],boolean)": 'NOBODY', // 248
+  "_own_words_text(text)": 'NOBODY', // 248
   "_page_door_cut(jsonb,settlements)": 'NOBODY', // 226 (the page's door, held on the hosted side)
   "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
+  "_party_link_served_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face(jsonb,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_anothers(jsonb,text,text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_backs(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_counted(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_edits(jsonb,jsonb)": 'NOBODY', // 254 (the second chair's word of 2026-12-22: the maker's words)
+  "_reader_face_given(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
+  "_reader_face_halls(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_holder(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_housed(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_id_told(text,text[],text,boolean)": 'NOBODY', // 254 (the second chair's session, 2026-12-22: an id told by its parts)
+  "_reader_face_ids(jsonb,jsonb,text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_left(jsonb)": 'NOBODY', // 254 (the second chair's session, 2026-12-22: what may be left of a name kept back by hand)
+  "_reader_face_links(text,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_many(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_maps(jsonb[],jsonb[],boolean[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_named(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_numbered(jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_overrides(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_parted(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_parts(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_quarrels(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_read_at(text,jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_record(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_role(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
+  "_reader_face_ruler(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_says(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_seat_word(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
+  "_reader_face_stakes(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_stands(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_str(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_strings(jsonb,jsonb,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_text(text,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_titled(text,jsonb,text)": 'NOBODY', // 254 (GOVERNMENT 3: a title in a sentence; revoked from every role)
+  "_reader_face_titles(jsonb,jsonb,integer)": 'NOBODY', // 254 (GOVERNMENT 3: a title in a sentence; revoked from every role)
+  "_reader_face_told(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_word(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_faced_row(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_faced_row_as_laid(settlements,boolean)": 'NOBODY', // 259
+  "_reader_base_kind(jsonb)": 'NOBODY', // 260
+  "_reader_face_as_laid(jsonb,jsonb,boolean)": 'NOBODY', // 260
+  "_reader_holder_house_names(jsonb)": 'NOBODY', // 260
+  "_reader_holder_houses()": 'NOBODY', // 260
+  "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
+  "_reader_lives_by(jsonb,text[])": 'NOBODY', // 260
+  "_reader_people_kept(jsonb)": 'NOBODY', // 260
+  "_reader_rival_notes()": 'NOBODY', // 260
+  "_reader_rivals_unsaid(jsonb,jsonb)": 'NOBODY', // 260
+  "_reader_row_kinds(jsonb)": 'NOBODY', // 260
   "_reader_power_keys()": 'NOBODY', // 227 (F1; the chair's named order of 2026-12-21: revoked from public, anon and authenticated)
+  "_served_shares(jsonb)": 'NOBODY', // 250
+  "_reader_seat(jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_closed(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_crisis(jsonb,boolean,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_cut(jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_picked(jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_seat_why(jsonb,jsonb,text,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_shared_row_as_laid(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_shared_veil_frozen_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_stamped_texts_cut(jsonb,jsonb,boolean)": 'NOBODY', // 259
+  "_text_repeats(jsonb,text[],text[])": 'NOBODY', // 259
+  "_text_repeats_cut(jsonb,text[],jsonb,jsonb,jsonb)": 'NOBODY', // 259
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
   "_page_house_forms(jsonb)": 'NOBODY', // 225 ((B), EDIT MODE 15)
   "_party_link_served(settlements)": 'NOBODY',
@@ -249,6 +391,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_payment_refund_recovery_cron_should_dispatch(jsonb)": 'SERVER',
   "_people_by_key(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_people_kept(jsonb,jsonb,jsonb,jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_plain_letters(text)": 'NOBODY', // 258
   "_pricing_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
   "_require_operational_service_role()": 'SERVER',
   "_retention_warning_cron_should_dispatch(jsonb,timestamp with time zone)": 'SERVER',
@@ -263,12 +406,14 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reviewed_supply_chain_text_array_valid(jsonb,integer)": 'NOBODY',
   "_reviewed_supply_chain_text_valid(jsonb,integer,boolean)": 'NOBODY',
   "_runs_pattern(text,text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_saved_map_takedown_guard()": 'TRIGGER', // 253
   "_saved_maps_world_snapshot_guard()": 'TRIGGER',
   "_seat_buyback_cents()": 'SERVER',
   "_seat_holder_last_active(uuid)": 'SERVER',
   "_seat_stewardship_dial(text,integer)": 'SERVER',
   "_secret_shown_keys(jsonb,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_secrets_by_eye(jsonb,jsonb,settlements,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "_settle_credit_debt(uuid)": 'NOBODY', // 246 (what an account owes is paid once; runs inside the reversal and the grant)
   "_settlement_is_public(uuid)": 'ANYONE',
   "_settlement_link_namespace()": 'TRIGGER',
   "_settlement_takedown_guard()": 'TRIGGER',
@@ -277,6 +422,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_veil_frozen(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_now(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_shared_veil_whole(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 226 (225's _shared_veil_now, for the import read)
+  "_shares_of_printed(jsonb,text)": 'NOBODY', // 250
   "_surveyor_byok_secret()": 'NOBODY',
   "_trunc_unit(text)": 'NOBODY',
   "_veil_address_ok(text)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
@@ -290,14 +436,14 @@ export const FUNCTION_CLASSES = Object.freeze({
   "add_internal_note(uuid,uuid,text)": 'SERVER',
   "admin_billing_summary(uuid,uuid)": 'SERVER',
   "admin_diagnostic_bundle(uuid,uuid,boolean,text)": 'SERVER',
-  "admin_grant_credits(uuid,integer,text)": 'ANYONE',
+  "admin_grant_credits(uuid,integer,text)": 'NOBODY',
   "admin_list_internal_notes(uuid)": 'USER',
   "admin_list_warnings(uuid)": 'USER',
   "admin_remove_gallery_item(uuid,uuid,text)": 'SERVER',
   "admin_remove_gallery_map(uuid,uuid,text)": 'SERVER',
   "admin_revoke_share_link(uuid,uuid,text)": 'SERVER',
   "admin_set_content_banned(uuid,text,uuid,boolean,text)": 'SERVER',
-  "admin_set_role(uuid,text)": 'ANYONE',
+  "admin_set_role(uuid,text)": 'NOBODY',
   "admin_soft_delete_map(uuid,uuid,boolean,text)": 'SERVER',
   "admin_soft_delete_settlement(uuid,uuid,boolean,text)": 'SERVER',
   "admin_support_messages(text,integer)": 'USER',
@@ -318,7 +464,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "assert_current_session()": 'USER',
   "attach_ai_spend_to_claim(uuid,text,uuid)": 'SERVER',
   "bind_redemption_session(uuid,text)": 'SERVER',
-  "bump_map_import(text)": 'USER',
+  "bump_map_import(text)": 'SERVER',
   "bump_public_view(text,text)": 'ANYONE',
   "can_email_user(uuid,text)": 'SERVER',
   "cancel_operator_broadcast(uuid,uuid)": 'SERVER',
@@ -410,7 +556,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_my_operator_unread_count()": 'USER',
   "get_my_security_question_ids()": 'USER',
   "get_or_mint_unsubscribe_token(uuid)": 'SERVER',
-  "get_private_link_target(text)": 'ANYONE',
+  "get_private_link_target(text)": 'SERVER', // 253
   "get_unlisted_dossier(text)": 'ANYONE',
   "get_unlisted_dossier_version(text)": 'ANYONE',
   "get_unlisted_map(text)": 'ANYONE',
@@ -424,7 +570,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "handle_premium_downgrade(uuid)": 'SERVER',
   "has_active_transfer_lock(uuid)": 'SERVER',
   "has_dossier_entitlement(uuid)": 'USER',
-  "has_role(uuid,text[])": 'USER',
+  "has_role(uuid,text[])": 'NOBODY', // 232 (the chair's named change of 2026-12-21)
   "has_surveyor_entitlement()": 'USER',
   "import_custom_content_archive(uuid,text,text,jsonb)": 'USER',
   "import_gallery_dossier(text)": 'USER',
@@ -439,10 +585,11 @@ export const FUNCTION_CLASSES = Object.freeze({
   "issue_warning(uuid,uuid,text,text,boolean)": 'NOBODY',
   "issue_warning_with_message(uuid,uuid,text,text,text,text)": 'SERVER',
   "link_ticket_faq(uuid,uuid,text)": 'SERVER',
-  "list_curated_dossiers()": 'ANYONE',
+  "list_curated_dossiers()": 'SERVER', // 253
   "list_featured_dossiers()": 'ANYONE',
   "list_featured_maps()": 'ANYONE',
-  "list_founder_seats_public()": 'ANYONE',
+  "list_founder_chairs_public()": 'ANYONE', // 255
+  "list_founder_seats_public()": 'SERVER', // 253
   "list_gallery_comment_mention_names(uuid)": 'USER',
   "list_gallery_comment_replies(uuid,timestamp with time zone,uuid)": 'ANYONE',
   "list_gallery_comments(uuid)": 'ANYONE',
@@ -488,14 +635,13 @@ export const FUNCTION_CLASSES = Object.freeze({
   "press_dossier_eyes(uuid,text[],boolean)": 'USER', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "preview_shared_page(uuid,text)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
-  "profile_has_premium_access(uuid)": 'ANYONE',
+  "profile_has_premium_access(uuid)": 'NOBODY', // 232 (the chair's named change of 2026-12-21)
   "prune_client_error_events()": 'NOBODY',
   "publish_map(uuid,text,text,text[],boolean,text,text,boolean,jsonb,jsonb,text,jsonb)": 'USER',
   "publish_settlement(uuid)": 'ANYONE',
   "purge_analytics_for_user(uuid)": 'SERVER',
   "purge_dossier_purchases(integer)": 'SERVER',
   "purge_expired_plan_inactive_assets()": 'SERVER',
-  "purge_expired_plan_inactive_settlements()": 'SERVER',
   "purge_operator_records_on_profile_deletion()": 'TRIGGER',
   "queue_operator_broadcast(uuid,text,text,text,text,text,integer)": 'SERVER',
   "reactivate_free_settlement(uuid)": 'USER',
@@ -581,6 +727,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_dossier_eye(uuid,text,boolean)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "set_featured(uuid,boolean,integer)": 'USER',
   "set_featured_map(uuid,boolean,integer)": 'USER',
+  "set_founder_chair_bio(text)": 'USER', // 255
   "set_founder_credit_listed(boolean)": 'USER',
   "set_founder_display_optin(text,text)": 'USER',
   "set_gallery_comment_hidden(uuid,boolean,text,uuid)": 'SERVER',

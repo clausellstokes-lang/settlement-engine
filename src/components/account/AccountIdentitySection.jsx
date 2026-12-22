@@ -40,17 +40,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import ImageCropper from '../gallery/ImageCropper.jsx';
 import Button from '../primitives/Button.jsx';
+import AccountPublicName from './AccountPublicName.jsx';
 import { supabase } from '../../lib/supabase.js';
 import { useStore } from '../../store/index.js';
 // Every user-facing failure below speaks through the copy register, not through a
 // literal, so the app keeps one voice and the i18n door stays open.
 import { t } from '../../copy/index.js';
 import {
-  buildAvatarLadder, decodeImageSource, sweepAvatarLadder, uploadAvatarLadder,
+  MAX_AVATAR_MB, buildAvatarLadder, decodeImageSource, sweepAvatarLadder, uploadAvatarLadder,
   validateAvatarDimensions, validateAvatarFile,
 } from '../../lib/avatarUpload.js';
 import { AVATAR_RUNGS } from '../../lib/publicIdentity.js';
-import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans, swatch } from '../theme.js';
+import { MUTED, RED, SP, FS, swatch } from '../theme.js';
+import { GHOST_LINE, PART_NAME } from './accountTheme.js';
 
 /**
  * The crop hands back a LOSSLESS PNG square; the rungs are then encoded to WebP
@@ -58,6 +60,9 @@ import { BORDER, CARD_ALT, MUTED, RED, SECOND, SP, FS, sans, swatch } from '../t
  * lossy compression into the master for no benefit. The PNG never leaves memory.
  */
 const CROP_INTERMEDIATE_TYPE = 'image/png';
+
+/** A failure in the page's own words; what the program said is its cause, for the log. */
+const told = (line, cause) => Object.assign(new Error(line, { cause }), { userMessage: line });
 
 export default function AccountIdentitySection() {
   const avatarUrl = useStore((s) => s.auth?.avatarUrl || '');
@@ -126,7 +131,7 @@ export default function AccountIdentitySection() {
     const previous = avatarUrl;
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error(t('errors.avatarUploadSignIn'));
+      if (!user) throw told(t('errors.avatarUploadSignIn'));
 
       // No dimension check here: this blob is our own 512 square crop, so
       // measuring it would measure our canvas rather than the user's photo. The
@@ -137,7 +142,7 @@ export default function AccountIdentitySection() {
 
       const { error: writeError } = await supabase
         .from('profiles').update({ avatar_url: url }).eq('id', user.id);
-      if (writeError) throw new Error(writeError.message || t('errors.avatarSaveFail'));
+      if (writeError) throw told(t('errors.avatarSaveFail'), writeError);
 
       setAvatarUrl(url);
       closeCropper();
@@ -145,7 +150,8 @@ export default function AccountIdentitySection() {
       // Persisted — now, and only now, the old ladder is genuinely superseded.
       if (previous && previous !== url) await sweepAvatarLadder(previous);
     } catch (e) {
-      setError(e?.message || t('errors.avatarUploadFail'));
+      console.error('Profile image:', e?.cause || e);
+      setError(e?.userMessage || t('errors.avatarUploadFail'));
     } finally {
       setBusy(false);
     }
@@ -161,14 +167,15 @@ export default function AccountIdentitySection() {
     const previous = avatarUrl;
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error(t('errors.avatarRemoveSignIn'));
+      if (!user) throw told(t('errors.avatarRemoveSignIn'));
       const { error: writeError } = await supabase
         .from('profiles').update({ avatar_url: null }).eq('id', user.id);
-      if (writeError) throw new Error(writeError.message || t('errors.avatarRemoveFail'));
+      if (writeError) throw told(t('errors.avatarRemoveFail'), writeError);
       setAvatarUrl(null);
       if (previous) await sweepAvatarLadder(previous);
     } catch (e) {
-      setError(e?.message || t('errors.avatarRemoveFail'));
+      console.error('Profile image:', e?.cause || e);
+      setError(e?.userMessage || t('errors.avatarRemoveFail'));
     } finally {
       setBusy(false);
     }
@@ -209,7 +216,7 @@ export default function AccountIdentitySection() {
 
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.lg, flexWrap: 'wrap' }}>
         {/* one initial circle on the Account, the profile's own (AccountProfileSection.jsx). */}
-        <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', ...GHOST_LINE.sm }}>
           <Button
             variant="ghost" size="sm"
             disabled={busy} onClick={() => inputRef.current?.click()}
@@ -228,14 +235,13 @@ export default function AccountIdentitySection() {
       </div>
 
       {/* THE FLOORS (FIXES 1, row i-15; the census's table, ruled by the chair at 12:59 UTC on 2026-12-19): the three quiet lines below to the house's #6B5340, ink only. */}
-      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans }}>
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'] }}>
         {/* "512 pixels square" rather than "512×512": the × form reads as a MULTIPLIER
             in prose, which is the exact shape the prose-numerics ratchet refuses, and
             the humanized sentence carries the same requirement in plainer words. The
             number still comes off AVATAR_RUNGS so it cannot drift from the ladder. */}
-        PNG, JPEG, or WebP, at least {AVATAR_RUNGS.standard} pixels square.
-        Cropping happens on your device. The original
-        file, and anything your camera recorded in it, stays in this browser.
+        PNG, JPEG, or WebP, up to {MAX_AVATAR_MB} MB and at least {AVATAR_RUNGS.standard} pixels square. It is cropped on
+        your device: the original file, and anything your camera recorded in it, is not sent.
       </span>
 
       {error && <ErrorLine text={error} />}
@@ -246,9 +252,12 @@ export default function AccountIdentitySection() {
         style={{ display: 'none' }}
       />
 
+      {/* The public name, with its own press (MEND 2 (M)); the sentence about it stands under it. */}
+      <AccountPublicName />
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
-      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], fontFamily: sans, marginTop: SP.xs }}>
-        Your public name appears on what you publish to the Gallery, and your image beside it on the settlements you publish.
+      <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], marginTop: SP.xs }}>
+        Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your
+        image stands beside it on the settlements you share.
       </span>
     </div>
   );
@@ -256,7 +265,7 @@ export default function AccountIdentitySection() {
 
 function FieldLabel({ children }) {
   return (
-    <span style={{ fontSize: FS['14'], fontWeight: 700, color: SECOND, fontFamily: sans }}>
+    <span style={PART_NAME}>
       {children}
     </span>
   );
@@ -264,11 +273,7 @@ function FieldLabel({ children }) {
 
 function ErrorLine({ text }) {
   return (
-    <span role="alert" style={{
-      display: 'inline-flex', alignItems: 'center', gap: 4,
-      color: RED, fontFamily: sans, fontSize: FS['14'],
-      border: `1px solid ${BORDER}`, background: CARD_ALT, padding: `4px ${SP.sm}px`,
-    }}>
+    <span role="alert" style={{ color: RED, fontSize: FS['14'] }}>
       {text}
     </span>
   );

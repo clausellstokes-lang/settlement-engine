@@ -1,10 +1,10 @@
 {
  "count": 557,
- "base": "ea155aa2ad (lane/fourth-join-2026-12-06), counted by execution 2026-12-08",
+ "base": "ea155aa2ad (lane/fourth-join-2026-12-06), counted by execution 2026-12-08; the powers section re-counted 2026-12-22 (sheet 11, rows 1376 to 1378 and 1383), and the priorities with it (row 1295)",
  "bySection": {
   "tiers": 15,
-  "economy": 10,
-  "powers": 32,
+  "economy": 8,
+  "powers": 34,
   "magic-and-religion": 8,
   "living-world": 25,
   "stress": 10,
@@ -97,7 +97,7 @@
   {
    "id": "econ-priority-sliders",
    "term": "Priority Sliders",
-   "section": "economy"
+   "section": "powers"
   },
   {
    "id": "econ-exports-imports",
@@ -115,133 +115,8 @@
    "section": "economy"
   },
   {
-   "id": "arch-merchant-republic",
-   "term": "Merchant Republic",
-   "section": "powers"
-  },
-  {
-   "id": "arch-trade-crossroads",
-   "term": "Trade Crossroads",
-   "section": "powers"
-  },
-  {
-   "id": "arch-merchant-army",
-   "term": "Merchant Army",
-   "section": "powers"
-  },
-  {
-   "id": "arch-theocratic-economy",
-   "term": "Theocratic Economy",
-   "section": "powers"
-  },
-  {
-   "id": "arch-military-fortress",
-   "term": "Military Fortress",
-   "section": "powers"
-  },
-  {
-   "id": "arch-frontier-outpost",
-   "term": "Frontier Outpost",
-   "section": "powers"
-  },
-  {
-   "id": "arch-besieged-holdout",
-   "term": "Besieged Holdout",
-   "section": "powers"
-  },
-  {
-   "id": "arch-secular-brutalism",
-   "term": "Secular Brutalism",
-   "section": "powers"
-  },
-  {
-   "id": "arch-state-crime",
-   "term": "State Crime",
-   "section": "powers"
-  },
-  {
-   "id": "arch-theocracy",
-   "term": "Theocracy",
-   "section": "powers"
-  },
-  {
-   "id": "arch-holy-sanctuary",
-   "term": "Holy Sanctuary",
-   "section": "powers"
-  },
-  {
-   "id": "arch-crusader-synthesis",
-   "term": "Crusader Synthesis",
-   "section": "powers"
-  },
-  {
-   "id": "arch-heresy-suppression",
-   "term": "Heresy Suppression",
-   "section": "powers"
-  },
-  {
-   "id": "arch-religious-fraud",
-   "term": "Religious Fraud",
-   "section": "powers"
-  },
-  {
-   "id": "arch-crusader-chapter",
-   "term": "Crusader Chapter",
-   "section": "powers"
-  },
-  {
-   "id": "arch-mage-city",
-   "term": "Mage City",
-   "section": "powers"
-  },
-  {
    "id": "arch-arcane-academy",
-   "term": "Arcane Academy",
-   "section": "powers"
-  },
-  {
-   "id": "arch-magic-fills-void",
-   "term": "Magic Fills Void",
-   "section": "powers"
-  },
-  {
-   "id": "arch-arcane-black-market",
-   "term": "Arcane Black Market",
-   "section": "powers"
-  },
-  {
-   "id": "arch-mage-theocracy",
-   "term": "Mage Theocracy",
-   "section": "powers"
-  },
-  {
-   "id": "arch-magic-militarized",
-   "term": "Magic Militarized",
-   "section": "powers"
-  },
-  {
-   "id": "arch-crime-fills-vacuum",
-   "term": "Crime Fills Vacuum",
-   "section": "powers"
-  },
-  {
-   "id": "arch-criminal-haven",
-   "term": "Criminal Haven",
-   "section": "powers"
-  },
-  {
-   "id": "arch-merchant-criminal-blur",
-   "term": "Merchant-Criminal Blur",
-   "section": "powers"
-  },
-  {
-   "id": "arch-lawless-frontier",
-   "term": "Lawless Frontier",
-   "section": "powers"
-  },
-  {
-   "id": "arch-safe-province-capital",
-   "term": "Safe Province Capital",
+   "term": "Arcane academy",
    "section": "powers"
   },
   {
@@ -250,18 +125,143 @@
    "section": "powers"
   },
   {
-   "id": "arch-merchant-hunters-lodge",
-   "term": "Merchant Hunters Lodge",
+   "id": "arch-beset-by-creatures",
+   "term": "Beset by creatures",
+   "section": "powers"
+  },
+  {
+   "id": "arch-besieged-holdout",
+   "term": "Besieged holdout",
+   "section": "powers"
+  },
+  {
+   "id": "arch-criminal-haven",
+   "term": "Criminal haven",
+   "section": "powers"
+  },
+  {
+   "id": "arch-crusader-chapter",
+   "term": "Crusader chapter",
+   "section": "powers"
+  },
+  {
+   "id": "arch-devout-community",
+   "term": "Devout community",
+   "section": "powers"
+  },
+  {
+   "id": "arch-frontier-outpost",
+   "term": "Frontier outpost",
+   "section": "powers"
+  },
+  {
+   "id": "arch-holy-sanctuary",
+   "term": "Holy sanctuary",
+   "section": "powers"
+  },
+  {
+   "id": "arch-lawless-frontier",
+   "term": "Lawless frontier",
+   "section": "powers"
+  },
+  {
+   "id": "arch-mage-city",
+   "term": "Mage city",
+   "section": "powers"
+  },
+  {
+   "id": "arch-merchants-haven",
+   "term": "Merchants’ haven",
+   "section": "powers"
+  },
+  {
+   "id": "arch-military-fortress",
+   "term": "Military fortress",
    "section": "powers"
   },
   {
    "id": "arch-mining-colony",
-   "term": "Mining Colony",
+   "term": "Mining colony",
    "section": "powers"
   },
   {
-   "id": "arch-plague-of-beasts",
-   "term": "Plague of Beasts",
+   "id": "arch-monster-hunters-lodge",
+   "term": "Monster hunters’ lodge",
+   "section": "powers"
+  },
+  {
+   "id": "arch-safe-province-capital",
+   "term": "Safe province capital",
+   "section": "powers"
+  },
+  {
+   "id": "arch-trade-crossroads",
+   "term": "Trade crossroads",
+   "section": "powers"
+  },
+  {
+   "id": "turn-arcane-black-market",
+   "term": "Arcane black market",
+   "section": "powers"
+  },
+  {
+   "id": "turn-crime-fills-the-vacuum",
+   "term": "Crime fills the vacuum",
+   "section": "powers"
+  },
+  {
+   "id": "turn-crusader-synthesis",
+   "term": "Crusader synthesis",
+   "section": "powers"
+  },
+  {
+   "id": "turn-heresy-suppression",
+   "term": "Heresy suppression",
+   "section": "powers"
+  },
+  {
+   "id": "turn-mage-theocracy",
+   "term": "Mage theocracy",
+   "section": "powers"
+  },
+  {
+   "id": "turn-magic-fills-the-void",
+   "term": "Magic fills the void",
+   "section": "powers"
+  },
+  {
+   "id": "turn-magic-militarized",
+   "term": "Magic militarized",
+   "section": "powers"
+  },
+  {
+   "id": "turn-merchant-army",
+   "term": "Merchant army",
+   "section": "powers"
+  },
+  {
+   "id": "turn-merchant-criminal-blur",
+   "term": "Merchant-criminal blur",
+   "section": "powers"
+  },
+  {
+   "id": "turn-religious-fraud",
+   "term": "Religious fraud",
+   "section": "powers"
+  },
+  {
+   "id": "turn-secular-brutalism",
+   "term": "Secular brutalism",
+   "section": "powers"
+  },
+  {
+   "id": "turn-state-crime",
+   "term": "State crime",
+   "section": "powers"
+  },
+  {
+   "id": "turn-theocratic-economy",
+   "term": "Theocratic economy",
    "section": "powers"
   },
   {
@@ -501,8 +501,8 @@
   },
   {
    "id": "ladder-priority",
-   "term": "Priority Bands",
-   "section": "economy"
+   "term": "Priorities",
+   "section": "powers"
   },
   {
    "id": "ladder-chain-status",
@@ -556,7 +556,7 @@
   },
   {
    "id": "ladder-capture",
-   "term": "Criminal capture",
+   "term": "Crime and the hall",
    "section": "powers"
   },
   {

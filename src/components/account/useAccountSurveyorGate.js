@@ -12,6 +12,8 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { supabase } from '../../lib/supabase.js';
+import { surveyorButtonShown } from '../../lib/launchGate.js';
+import { getByokStatus } from '../../lib/surveyorByok.js';
 
 // The isSurveyorTier predicate is INLINED here (not imported from surveyorGate.js)
 // on purpose: a module shared across the door + account lazy chunks forms a shared
@@ -59,4 +61,29 @@ export function useAccountSurveyorGate() {
 
   const hasSurveyorEntitlement = fetched.userId === userId && fetched.entitled;
   return surveyorEntitled({ tier, hasSurveyorEntitlement, isFounder, role });
+}
+
+/**
+ * WHETHER "AI PROVIDER AND KEYS" STANDS IN THE ACCOUNT (NEW WORDS 13, row 944). No task that is open today uses a saved key: what
+ * does stands behind "Ask the Surveyor", so while that is hidden (lib/launchGate.js :: surveyorButtonShown, the one switch; it comes
+ * back by it, with no second) the section is not drawn and is not in Account's list. An account that has a key saved sees it whole,
+ * so that the key can be removed; and where that did not load the section stands with its own line, which says so.
+ * @returns {boolean}
+ */
+export function useAccountKeysShown() {
+  const entitled = useAccountSurveyorGate();
+  const userId = useStore((s) => s.auth.user?.id || null);
+  const open = surveyorButtonShown();
+  const [keyHeldBy, setKeyHeldBy] = useState(/** @type {string|null} */ (null));
+
+  useEffect(() => {
+    if (!entitled || open || !userId) return undefined;
+    let alive = true;
+    getByokStatus()
+      .then((rows) => { if (alive && rows.some((row) => row?.has_key)) setKeyHeldBy(userId); })
+      .catch((e) => { console.error('Whether a provider key is saved did not load:', e); if (alive) setKeyHeldBy(userId); });
+    return () => { alive = false; };
+  }, [entitled, open, userId]);
+
+  return entitled && (open || (keyHeldBy !== null && keyHeldBy === userId));
 }

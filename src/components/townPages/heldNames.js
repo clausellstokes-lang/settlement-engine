@@ -1,0 +1,102 @@
+import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js';
+import { goodNamePrinted } from '../../domain/display/goodNamesPrinted.js';
+import { tradeListsAsPrinted } from '../../domain/display/tradeListDisplay.js';
+import { tradePillWord } from '../../domain/display/tradePillWord.js';
+import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
+import { composeCrisisPage } from '../../domain/crisis/crisisPage.js';
+import { seatCandidatesOf } from '../../domain/dossier/seatHolder.js';
+import { rulerWordsOf } from '../../domain/seat/rulerTitleShown.js';
+import { governmentNameOf, seatPowerOf } from '../../domain/seat/governmentRecord.js';
+import { printedGovernmentName } from '../../data/governmentGrid.js';
+import { namesStanding } from '../../domain/townEdit/namesStanding.js';
+import { houseLabel } from './changeSummary.js';
+import { upperFirst } from '../new/tabs/economicsView.js';
+import { orderByName } from '../../design/organic/lookOrder.js';
+import { TOWN_PAGE_WORDS as W, namedPage, nowReads, ownNamesLine, stillNamedLine } from '../../copy/townPages.js';
+
+/**
+ * townPages/heldNames.js: WHAT THE SETTLEMENT HAS, AND WHAT TAKING IT OUT LEAVES (REMOVING 1; the owner's words of 2026-12-18 and
+ * 2026-12-22). For the pages that change a kind (TownAddingPage.jsx) it hands the settlement's OWN names, as its pages print them, each
+ * with the door's removal of it, and what its own page says first of it. For them and for a person's page it tells what the door's
+ * delta does not: who rules now, and where a removed name still stands. It writes nothing and removes nothing.
+ *
+ * @typedef {{ key: string, name: string, fits: boolean, held: true, side?: 'export' | 'import', label?: string, category?: string, row: any, change: Record<string, unknown> }} HeldEntry
+ */
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const entriesOfStress = (s) => [s?.stress].flat().filter((e) => e && typeof e === 'object' && e.type);
+/** A good's words, marks and case aside, by which a stored label meets the one the page prints. */
+const plain = (label) => String(label ?? '').replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+\s*$/i, '').trim().toLowerCase();
+const houseName = (name, town) => institutionDisplayNameShownIn(String(name || ''), town) || String(name || '');
+
+/** The goods of one side that Economics prints, each by the word it prints there. @param {any} base @param {'export' | 'import'} side @returns {HeldEntry[]} */
+function goodsHeld(base, side) {
+  const eco = base?.economicState;
+  if (!eco) return [];
+  const [stored, word] = /** @type {const} */ (side === 'export' ? [eco.primaryExports, 'exports'] : [eco.primaryImports, 'imports']);
+  const printed = tradeListsAsPrinted(base, { audience: 'owner' });
+  const shown = new Set((side === 'export' ? printed.exports : [...printed.arriving, ...printed.needed]).map(plain));
+  // under a crisis that stops all trade the page prints a side empty: the goods are still the settlement's own
+  return list(stored).map(String).filter((label) => !shown.size || shown.has(plain(label)))
+    .map((label) => ({ key: `${side}:${label}`, name: upperFirst(String(goodNamePrinted(tradePillWord(label, word)))), fits: true, held: true, side, label, row: label, change: { kind: `remove-${side}`, label } }));
+}
+
+/** Every name of a kind the settlement has. @param {string} of @param {any} base @returns {HeldEntry[]} */
+export function heldEntries(of, base) {
+  if (of === 'institution') return list(base.institutions).filter((i) => i?.name).map((i) => ({ key: String(i.name), name: houseName(i.name, base), fits: true, held: true, category: String(i.category || ''), row: i, change: { kind: 'remove-institution', name: String(i.name) } }));
+  if (of === 'crisis') return entriesOfStress(base).map((e) => ({ key: String(e.type), name: crisisNamePrinted(String(e.label || e.type)), fits: true, held: true, row: e, change: { kind: 'remove-crisis', type: String(e.type) } }));
+  return [...goodsHeld(base, 'export'), ...goodsHeld(base, 'import')];
+}
+
+/** What the settlement's own page says first of a name. @param {string} of @param {HeldEntry} entry @param {any} base @param {(house: any) => string | null | undefined} descOf the page's one reader of a house's description */
+export function heldTold(of, entry, base, descOf) {
+  const desc = of === 'institution' ? descOf(entry.row) : of === 'crisis' ? composeCrisisPage(base).find((c) => c.type === entry.row.type)?.line : null;
+  return { name: entry.name, desc: desc || null, needs: [], notes: [], facts: [] };
+}
+
+/** The ruler as Power names them: the name, and the words of the seat. @param {any} s */
+function rulerOf(s) {
+  const name = seatCandidatesOf(s)[0]?.name;
+  return name ? [String(name), rulerWordsOf(s, String(name))].filter(Boolean).join(', ') : '';
+}
+
+/**
+ * Who rules, by what government, and in whose person, old and new, where a removal moves one.
+ * @param {any} before @param {any} after @returns {Array<[string, string]>}
+ */
+export function rulersTold(before, after) {
+  if (!before?.powerStructure || !after?.powerStructure) return [];
+  const pairs = /** @type {Array<[string, string, string]>} */ ([
+    [W.whoRules, seatPowerOf(before), seatPowerOf(after)],
+    [W.governmentLabel, String(printedGovernmentName(governmentNameOf(before)) || ''), String(printedGovernmentName(governmentNameOf(after)) || '')],
+    [W.rulerLabel, rulerOf(before), rulerOf(after)],
+  ]);
+  return pairs.filter(([, was, now]) => now && was !== now).map(([label, was, now]) => [label, nowReads(was, now)]);
+}
+
+/** Everything that stood before and does not after, by the name a sentence would say. @param {any} before @param {any} after @returns {Array<{ name: string, words: string[], anyCase: boolean }>} */
+function goneNames(before, after) {
+  const gone = (was, now, keyOf) => { const held = new Set(list(now).map(keyOf)); return list(was).filter((x) => !held.has(keyOf(x))); };
+  const standing = new Set(list(after?.npcs).map((p) => String(p?.name)));
+  const goods = (side) => gone(before?.economicState?.[side], after?.economicState?.[side], plain)
+    .map((label) => ({ name: upperFirst(String(goodNamePrinted(tradePillWord(label, side === 'primaryExports' ? 'exports' : 'imports')))), words: [String(label).replace(/\s*\([^)]*\)\s*$/, '')], anyCase: true }));
+  return [
+    ...gone(before?.npcs, after?.npcs, (p) => String(p?.id)).filter((p) => !standing.has(String(p.name))).map((p) => ({ name: String(p.name), words: [String(p.name).replace(/\s*\(.*\)$/, '')], anyCase: false })),
+    ...gone(before?.institutions, after?.institutions, (i) => String(i?.name)).map((i) => ({ name: houseLabel(i.name, before), words: [...new Set([String(i.name), houseName(i.name, before)])], anyCase: false })),
+    ...gone(entriesOfStress(before), entriesOfStress(after), (e) => String(e.type)).map((e) => ({ name: crisisNamePrinted(String(e.label || e.type)), words: [String(e.label || e.type)], anyCase: true })),
+    ...goods('primaryExports'), ...goods('primaryImports'),
+  ];
+}
+
+/** A line for each removed name that some words still say, with the pages they stand on. @param {any} before @param {any} after @returns {string[]} */
+export function namesTold(before, after) {
+  if (!before || !after) return [];
+  const pages = (/** @type {string[]} */ parts) => orderByName([...new Set(parts.map(namedPage).filter(Boolean))], (p) => String(p)).map(String);
+  const lines = goneNames(before, after).flatMap(({ name, words, anyCase }) => {
+    const found = words.map((w) => namesStanding(after, w, { anyCase }));
+    const said = pages(found.flatMap((f) => f.parts));
+    const own = pages(found.flatMap((f) => f.own));
+    return [said.length ? stillNamedLine(name, said) : '', own.length ? ownNamesLine(name, own) : ''].filter(Boolean);
+  });
+  return [...new Set(lines)];
+}

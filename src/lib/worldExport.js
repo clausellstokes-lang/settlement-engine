@@ -44,6 +44,7 @@
  */
 
 import { toPublicSafe, veilPublicPayload } from '../domain/display/publicSafe.js';
+import { governmentHeadOf } from '../domain/display/governmentHead.js';
 import { serializeWorldSnapshotPublic } from '../domain/display/worldSnapshotPublic.js';
 import { playersRecordAtRest } from '../domain/display/playersRecordAtRest.js';
 import { playersChronicleAtRest } from '../domain/display/playersChronicleAtRest.js';
@@ -108,7 +109,7 @@ function memberKey(member, dossier) {
  *   variant: 'dm'|'player',
  *   generatedAt: string|null,
  *   realm: Record<string, any>,
- *   settlements: Array<{ id: string, name: string, tier: (string|null), dossier: Record<string, any> }>,
+ *   settlements: Array<{ id: string, name: string, tier: (string|null), government?: import('../domain/display/governmentHead.js').GovernmentHead, dossier: Record<string, any> }>,
  * }}
  */
 export function buildWorldExport(world, options = {}) {
@@ -128,14 +129,18 @@ export function buildWorldExport(world, options = {}) {
     const dossier = member && member.settlement && typeof member.settlement === 'object'
       ? member.settlement
       : (member && typeof member === 'object' && !Array.isArray(member) ? member : {});
+    // The ONE covert seam: full=true keeps the DM's own secrets/hooks/goals
+    // (the server-mirrored toPublicSafe). A file made for players is made from
+    // the same record as the players' page at rest.
+    const served = full ? toPublicSafe(dossier, { full }) : playersRecordAtRest(dossier);
+    // The head of the Power page (the governments, ONE 9), read off the record this file serves and no other.
+    const government = governmentHeadOf(served, { audience: full ? 'owner' : 'reader' });
     return {
       id: memberKey(member, dossier),
       name: String((member && member.name) || dossier.name || 'Settlement'),
       tier: dossier.tier != null ? String(dossier.tier) : null,
-      // The ONE covert seam: full=true keeps the DM's own secrets/hooks/goals
-      // (the server-mirrored toPublicSafe). A file made for players is made from
-      // the same record as the players' page at rest.
-      dossier: full ? toPublicSafe(dossier, { full }) : playersRecordAtRest(dossier),
+      ...(government ? { government } : {}),
+      dossier: served,
     };
   });
 
