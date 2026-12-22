@@ -7,10 +7,12 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { pairOf } from './readersFacePair.js';
+import { hiddenHolders, pairOf } from './readersFacePair.js';
 import { forged, laid, holderFor, wayAt, seatRow } from './readersFaceTowns.js';
 import { closedSeat, readerFaceOf, readerFaceOverridesOf, readerSeat, seatBesideClosed } from '../../src/domain/seat/readerFace.js';
 import { READER_SEAT_KEYS, toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
+import { buildWorldExport } from '../../src/lib/worldExport.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { BASE_POWER_WORDS } from '../../src/data/basePowerNames.js';
 import { pluralPowerName } from '../../src/data/people/powerSentenceName.js';
@@ -180,6 +182,28 @@ describe('254: every road a reader has', () => {
     const [tile] = await q('select gallery_tile as t from public.settlements where id = $1', [id(5)]);
     expect(tile.t.government_type).toBe('City Council');
   });
+
+  it('the reader\'s face in every copy made for readers, all laid together: the seat\'s kind, its box, its title and its sentence', async () => {
+    const places = hiddenHolders(14);
+    const kinds = new Set(places.map((s) => s.powerStructure.seat.kind));
+    expect([places.length, kinds.size > 3], [...kinds].join(', ')).toEqual([14, true]);
+    const found = [];
+    for (const [n, s] of places.entries()) {
+      const { folk, ...own } = s.powerStructure.seat;
+      await shared(id(100 + n), s);
+      const file = buildWorldExport({ name: 'Realm', settlements: [{ id: 's', name: s.name, settlement: s }] }, { variant: 'player' }).settlements[0];
+      const copies = { 'the copy for readers': toPublicSafe(s), 'the players\' page': playersRecordAtRest(s), 'the file for players': file.dossier, 'the served row': (await page(100 + n)).data };
+      const words = [own.box, own.desc, own.name !== folk.name && own.name, own.crisis && own.title].filter(Boolean);
+      for (const [road, r] of Object.entries(copies)) {
+        const { kind, box, title, desc } = r.powerStructure.seat;
+        if (JSON.stringify([kind, box, title, desc]) !== JSON.stringify(['government', folk.box, folk.title, folk.desc])) found.push(`${n} ${road}: ${JSON.stringify([kind, box, title])}`);
+        for (const w of words) if (JSON.stringify(r).includes(JSON.stringify(w).slice(1, -1))) found.push(`${n} ${road}: ${own.kind}, ${w}`);
+      }
+      for (const w of words) if (JSON.stringify(file.government).includes(JSON.stringify(w).slice(1, -1))) found.push(`${n} the file's head: ${w}`);
+      if (file.government.how !== (s.powerStructure.seat.crisis?.government?.desc ?? folk.desc)) found.push(`${n} the file's head: ${file.government.how}`);
+    }
+    expect(found).toEqual([]);
+  }, 120_000);
 
   it('the reasons rest on the rows of the reader\'s own page', async () => {
     const seat = { ...TOWN.powerStructure.seat, kind: 'religious', name: 'Temple Council', desc: 'Temple words', title: null, modifier: null, captureState: null, box: 'religion.town.council', why: { seat: 'good_name', way: [{ key: 'near_equal' }, { key: 'walls' }] } };

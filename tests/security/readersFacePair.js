@@ -26,10 +26,10 @@ const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
 const { boxFor, governmentOfBox } = await import('../../src/data/governmentGrid.js');
 const clone = (/** @type {any} */ v) => JSON.parse(JSON.stringify(v));
 
-/** One place as it is forged. @param {string} seed @param {string} settType @param {string} [holder] */
-function forged(seed, settType, holder = '') {
+/** One place as it is forged. @param {string} seed @param {string} settType @param {string} [holder] @param {Record<string, number>} [dials] */
+function forged(seed, settType, holder = '', dials = {}) {
   H.holder = holder;
-  try { return clone(generateSettlementPipeline({ ...DEFAULT_CONFIG, _seatLawVersion: 3, settType, selectedStressesRandom: false }, null, { seed, customContent: {} })); } finally { H.holder = ''; }
+  try { return clone(generateSettlementPipeline({ ...DEFAULT_CONFIG, _seatLawVersion: 3, settType, selectedStressesRandom: false, ...dials }, null, { seed, customContent: {} })); } finally { H.holder = ''; }
 }
 
 /** The honest place, and its twin with the other holder in the seat; null where the folk do not hold it. @param {string} seed @param {string} settType @param {{ holder: string, kind: string, category: string }} by */
@@ -54,4 +54,18 @@ export function pairOf(seed, settType, by) {
     for (const c of s.npcs) if (Array.isArray(c.memberships)) c.memberships = c.memberships.filter((/** @type {any} */ m) => m.power !== power || m.rank === 1);
   }
   return { honest, held };
+}
+
+/** Places born with another power than the folk in the seat, which the maker then hides. @param {number} many */
+export function hiddenHolders(many) {
+  /** @type {any[]} */ const found = [];
+  const dials = [{}, { priorityMilitary: 95 }, { priorityReligion: 95 }, { priorityMagic: 95 }];
+  const sizes = ['village', 'town', 'city', 'metropolis', 'hamlet'];
+  for (let i = 0; found.length < many && i < many * 8; i += 1) {
+    const s = forged(`hidden-holder-${i}`, sizes[i % sizes.length], '', dials[i % dials.length]);
+    if (!s.powerStructure.seat || s.powerStructure.seat.kind === 'government' || found.filter((x) => x.powerStructure.seat.kind === s.powerStructure.seat.kind).length > 3) continue;
+    s.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).hidden = true;
+    found.push(s);
+  }
+  return found;
 }
