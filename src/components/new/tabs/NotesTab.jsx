@@ -38,7 +38,7 @@ export const AI_GUIDANCE_MAX = 4000;
 export const DM_NOTES_MAX = 100000;
 export const DM_NOTES_COUNT_FROM = 90000;
 function Count({ used, limit }) {
-  return <p className="lk-notes-count" aria-live="polite">{`${used.toLocaleString('en-GB')} / ${limit.toLocaleString('en-GB')}`}</p>;
+  return <p className="lk-notes-count" aria-live="polite"><span>{`${used.toLocaleString('en-GB')} / ${limit.toLocaleString('en-GB')}`}</span></p>;
 }
 
 export default function NotesTab({ saveId, notes, section }) {
@@ -115,7 +115,7 @@ export default function NotesTab({ saveId, notes, section }) {
             labelledBy="notes-ai"
             value={aiGuidance}
             onChange={e => setAiGuidance(e.target.value)}
-            placeholder="How does this settlement fit your campaign? An orc warband hold with a militarized culture; the baron here owes the party a debt…"
+            placeholder="How does this settlement fit your campaign? For example: an orc warband camps to the north, and the baron owes the party a debt."
             grow
             maxLength={AI_GUIDANCE_MAX}
           />

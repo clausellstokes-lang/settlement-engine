@@ -118,7 +118,8 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}) {
       fn({
         saveId: targetSaveId,
         kind: 'pre-revert',
-        label: `Before revert to ${target.label || 'snapshot'}`,
+        // a snapshot nobody named carries the default name, and reads "a snapshot" here (rows 1156, 1172)
+        label: `Before restoring ${target.label && !['Snapshot', 'Manual snapshot', 'snapshot'].includes(target.label) ? target.label : 'a snapshot'}`,
       });
     }
   } catch (_e) { /* silent */ }

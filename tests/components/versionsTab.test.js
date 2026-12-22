@@ -25,12 +25,8 @@ describe('buildVersionTimeline', () => {
       },
     };
     const entries = buildVersionTimeline(save);
-    // Recent-first sort
-    expect(entries[0].kind).toBe('edit');
-    expect(entries[0].label).toMatch(/edited/i);
-    expect(entries.find(e => e.kind === 'canonize')).toBeTruthy();
-    expect(entries.find(e => e.kind === 'export')).toBeTruthy();
-    expect(entries.find(e => e.kind === 'save')).toBeTruthy();
+    // Sheet 10 row 1162: the canon line alone is printed; "Saved", "Last edited" and "Exported" are not.
+    expect(entries.map(e => e.kind)).toEqual(['canonize']);
   });
 
   it('explicit snapshots come through with revertable=true', () => {
@@ -59,7 +55,7 @@ describe('buildVersionTimeline', () => {
   });
 
   it('lifecycle entries are non-revertable', () => {
-    const save = { campaignState: { editedAt: '2024-03-05T12:00:00Z' } };
+    const save = { campaignState: { canonizedAt: '2024-03-05T12:00:00Z' } };
     const entries = buildVersionTimeline(save);
     expect(entries[0].revertable).toBe(false);
   });
@@ -67,15 +63,13 @@ describe('buildVersionTimeline', () => {
   it('combines snapshots + lifecycle in sort order', () => {
     const save = {
       savedAt: '2024-03-01T00:00:00Z',
-      campaignState: { editedAt: '2024-03-08T00:00:00Z' },
+      campaignState: { canonizedAt: '2024-03-08T00:00:00Z', editedAt: '2024-03-09T00:00:00Z' },
       versionHistory: [
         { id: 'snap', ts: '2024-03-10T00:00:00Z', label: 'Manual snapshot' },
       ],
     };
     const entries = buildVersionTimeline(save);
-    // Most-recent first: snapshot → edit → save
-    expect(entries[0].kind).toBe('snapshot');
-    expect(entries[1].kind).toBe('edit');
-    expect(entries[2].kind).toBe('save');
+    // Most-recent first: snapshot, then the canon line (no edit or save line, sheet 10 row 1162)
+    expect(entries.map(e => e.kind)).toEqual(['snapshot', 'canonize']);
   });
 });

@@ -380,7 +380,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
   ]},
   { group: 'notes', label: 'Notes', tabs: [
     ['dm_notes', 'DM notes', 'Your notes on the settlement.'],
-    ['ai_notes', 'AI notes', 'What narration should know about your campaign.'],
+    ['ai_notes', 'Campaign context', 'What narration should know about your campaign.'],
     ['chronicle', 'Chronicle', 'Every event that has touched the settlement, newest first.'],
     ['versions', 'Versions', 'Earlier versions of a saved settlement, and a way back to one.'],
   ]},

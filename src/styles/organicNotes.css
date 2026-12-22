@@ -27,7 +27,11 @@
 /* The counter, the description editor's form ("used/limit"): one small line at the field's right foot, in the page's quiet ink
    (slate within the AI's block). */
 .lk-page .lk-notes-count {
-  margin-top: 0.2rem; max-width: var(--lk-measure); text-align: right; font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); /* FIXES 7, i-28: 14 px on a phone; at 640 and wider the token is 14 already */
+  /* the line is measured in the field's own letters, so that the count ends where the field ends (row 1160) */
+  margin-top: 0.2rem; max-width: var(--lk-measure); text-align: right; font-size: var(--lk-t3);
+}
+.lk-page .lk-notes-count > span {
+  font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); /* FIXES 7, i-28: 14 px on a phone; at 640 and wider the token is 14 already */
   color: var(--_ink-secondary); font-variant-numeric: tabular-nums;
 }
-.lk-slate .lk-notes-count { color: var(--lk-slate); }
+.lk-slate .lk-notes-count > span { color: var(--lk-slate); }

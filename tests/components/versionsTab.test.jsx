@@ -63,7 +63,7 @@ describe('VersionsTab — X-7 locked-destination fold-in', () => {
 
   it('renders the timeline (never a locked pitch) for a free owner — version history is at parity', () => {
     render(<VersionsTab save={{ name: 'Hollowmere', savedAt: Date.now() }} />);
-    expect(screen.getByText('Timeline')).toBeTruthy();
+    expect(screen.getByText('Versions')).toBeTruthy();
     expect(screen.queryByText('Cartographer · Version history')).toBeNull(); // anchored: the timeline heading above
     expect(screen.queryByRole('button', { name: 'See Cartographer' })).toBeNull();
   });
@@ -71,7 +71,7 @@ describe('VersionsTab — X-7 locked-destination fold-in', () => {
   it('renders the timeline (not the pitch) for paid users', () => {
     useStore.__set({ auth: { tier: 'premium' }, setPurchaseModalOpen: vi.fn() });
     render(<VersionsTab save={{ name: 'Hollowmere', savedAt: Date.now() }} />);
-    expect(screen.getByText('Timeline')).toBeTruthy();
+    expect(screen.getByText('Versions')).toBeTruthy();
     expect(screen.queryByText('Cartographer · Version history')).toBeNull();
   });
 
@@ -102,8 +102,8 @@ describe('VersionsTab — X-7 locked-destination fold-in', () => {
       ],
     }} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Revert to this snapshot/i }));
-    fireEvent.click(screen.getByRole('button', { name: 'Revert' }));
+    fireEvent.click(screen.getByRole('button', { name: /Restore this snapshot/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Restore' }));
 
     expect(revertToSnapshot).toHaveBeenCalledWith({ saveId: 'save-1', snapshotId: 'snap-1' });
   });
@@ -164,7 +164,7 @@ describe('VersionsTab — manual snapshot on demand (queue #18)', () => {
     expect(recordSnapshot).toHaveBeenCalledWith({
       saveId: 'save-1',
       kind: 'manual',
-      label: 'Manual snapshot',
+      label: 'Snapshot',
     });
   });
 
@@ -173,7 +173,7 @@ describe('VersionsTab — manual snapshot on demand (queue #18)', () => {
     useStore.__set(paidStore({ recordSnapshot }));
 
     render(<VersionsTab save={savedWith([])} />);
-    const input = screen.getByLabelText(/Name this moment/i);
+    const input = screen.getByLabelText(/Name this snapshot/i);
     fireEvent.change(input, { target: { value: '  Before session 4  ' } });
     fireEvent.click(screen.getByRole('button', { name: 'Take a snapshot' }));
 
@@ -193,8 +193,11 @@ describe('VersionsTab — manual snapshot on demand (queue #18)', () => {
     // What the store hands back after the write.
     rerender(<VersionsTab save={savedWith([SNAP_EARLY])} />);
     expect(screen.getByText('Before the siege')).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Revert to this snapshot/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Compare' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Restore this snapshot/i })).toBeTruthy();
+    // "Compare" is drawn only once there are two (sheet 10 row 1166).
+    expect(screen.queryByRole('button', { name: 'Compare' })).toBeNull(); // anchored: the row above
+    rerender(<VersionsTab save={savedWith([SNAP_EARLY, SNAP_LATE])} />);
+    expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(2);
   });
 
   it('surfaces the failure copy and takes no snapshot when the action refuses', () => {
@@ -220,7 +223,7 @@ describe('VersionsTab — manual snapshot on demand (queue #18)', () => {
     expect(screen.queryByText('Cartographer · Version history')).toBeNull();
     expect(screen.getByRole('button', { name: 'Take a snapshot' })).toBeTruthy();
     expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(2);
-    expect(screen.getAllByRole('button', { name: /Revert to this snapshot/i })).toHaveLength(2);
+    expect(screen.getAllByRole('button', { name: /Restore this snapshot/i })).toHaveLength(2);
   });
 });
 
@@ -243,8 +246,8 @@ describe('VersionsTab — side-by-side comparison (queue #18)', () => {
     expect(await screen.findByText('Comparing two snapshots')).toBeTruthy();
     // Known-different fixtures: population moved 2000 to 1500.
     expect(await screen.findByText('Population')).toBeTruthy();
-    expect(screen.getByText('2000')).toBeTruthy();
-    expect(screen.getByText('1500')).toBeTruthy();
+    expect(screen.getByText('2,000')).toBeTruthy();
+    expect(screen.getByText('1,500')).toBeTruthy();
   });
 
   it('orders the pair oldest-first no matter which was picked first', async () => {
@@ -273,10 +276,11 @@ describe('VersionsTab — side-by-side comparison (queue #18)', () => {
     useStore.__set(paidStore());
     render(<VersionsTab save={savedWith([
       { id: 'snap-bare', ts: '2024-03-02T00:00:00Z', label: 'Payload-free' },
+      SNAP_EARLY,
       SNAP_LATE,
     ])} />);
-    // Both rows revert (revert addresses by id); only the one with content compares.
-    expect(screen.getAllByRole('button', { name: /Revert to this snapshot/i })).toHaveLength(2);
-    expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(1);
+    // Every row restores (a restore addresses by id); only those with content compare.
+    expect(screen.getAllByRole('button', { name: /Restore this snapshot/i })).toHaveLength(3);
+    expect(screen.getAllByRole('button', { name: 'Compare' })).toHaveLength(2);
   });
 });

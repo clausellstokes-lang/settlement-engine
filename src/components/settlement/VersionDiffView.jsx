@@ -33,7 +33,7 @@
  * never rides first paint. Pinned by tests/build/versionDiffLazy.test.js.
  */
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { deriveRegenerationDelta } from '../../domain/regenerationDelta.js';
 import { PROSE_FIELD_LABELS } from '../dossier/proseFieldLabels.js';
 import RegenerationDeltaCard from '../primitives/RegenerationDeltaCard.jsx';
@@ -50,7 +50,7 @@ import { SectionHead, GroupLabel, Schedule, Verb } from '../organic/Devices.jsx'
  */
 const IDENTITY_FIELDS = Object.freeze([
   { path: 'name', label: 'Settlement name' },
-  { path: 'tier', label: 'Size tier' },
+  { path: 'tier', label: 'Size' },
   { path: 'population', label: 'Population' },
 ]);
 
@@ -111,6 +111,14 @@ function stamp(ts) {
 
 const BLANK_VALUE = '(blank)';
 
+/** The two values printed in the form of the rest of the page, "Town" and "1,586" (row 1177). */
+function shownValue(path, text) {
+  if (!text) return BLANK_VALUE;
+  if (path === 'tier') return text.charAt(0).toUpperCase() + text.slice(1);
+  if (path === 'population' && Number.isFinite(Number(text))) return Number(text).toLocaleString('en-GB');
+  return text;
+}
+
 /**
  * @param {Object} props
  * @param {{ id: string, ts?: string|number, label?: string, snapshot?: any }} props.earlier
@@ -152,6 +160,10 @@ export default function VersionDiffView({ earlier, later, onClose }) {
       + (delta.removedEntities?.length || 0)
     : 0;
 
+  // THE PAGE MOVES TO ITS HEADING as the comparison opens (row 1180): the second "Compare" may stand far below it.
+  const pageRef = useRef(/** @type {HTMLDivElement | null} */ (null));
+  useEffect(() => { pageRef.current?.scrollIntoView?.({ block: 'start' }); }, [earlier?.id, later?.id]);
+
   // THE NEW LOOK (LOOK PANELS B 2, part 3; the owner's order of 2026-12-14): a page of the kit, no card. Its head at the
   // kit's section size (an h4 as before) with the two points beside it and "Close comparison" a verb of the kit; the
   // two plain sentences in the kit's italic; the card of a regeneration's changes mounted as before (a shared part,
@@ -159,7 +171,7 @@ export default function VersionDiffView({ earlier, later, onClose }) {
   // row, row heads, hairlines). Every word, figure and order of rows kept. Pinned in
   // tests/components/lookPanelsEditStack.test.jsx.
   return (
-    <Surface as="section" className="lk-page lk-edit-panel lk-diff" aria-label="Snapshot comparison">
+    <Surface ref={pageRef} as="section" className="lk-page lk-edit-panel lk-diff" aria-label="Snapshot comparison">
       <div className="lk-edit-headline">
         <SectionHead as="h4" headCase="today">Comparing two snapshots</SectionHead>
         <span className="lk-edit-count lk-diff__points">
@@ -180,20 +192,20 @@ export default function VersionDiffView({ earlier, later, onClose }) {
         <>
           {derivedCount === 0 && rows.length === 0 && (
             <p className="lk-edit-line lk-i">
-              These two snapshots read the same. Nothing changed between them.
+              No difference was found between these two snapshots.
             </p>
           )}
 
           {derivedCount > 0 && (
-            <RegenerationDeltaCard delta={delta} heading="What the world did between these points" />
+            <RegenerationDeltaCard delta={delta} heading="What changed" />
           )}
 
           {rows.length > 0 && (
             <div className="lk-diff__written">
-              <GroupLabel>What was written ({rows.length})</GroupLabel>
+              <GroupLabel>Words and figures ({rows.length})</GroupLabel>
               <Schedule
-                columns={[{ key: 'label', label: 'Field' }, { key: 'before', label: 'Earlier' }, { key: 'after', label: 'Later' }]}
-                rows={rows.map(row => ({ label: row.label, before: row.before || BLANK_VALUE, after: row.after || BLANK_VALUE }))}
+                columns={[{ key: 'label', label: 'Part' }, { key: 'before', label: 'Earlier' }, { key: 'after', label: 'Later' }]}
+                rows={rows.map(row => ({ label: row.label, before: shownValue(row.path, row.before), after: shownValue(row.path, row.after) }))}
               />
             </div>
           )}

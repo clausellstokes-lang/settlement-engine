@@ -28,6 +28,7 @@ import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; import useIsMobile from '../hooks/useIsMobile.js'; // D-10a: the preview's title homes
 import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
 // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the card's paper begins where the dark bar inside it ends, so the card is handed
@@ -175,7 +176,7 @@ const TABS = [
   { id: 'traditions', label: 'Traditions' },
   { id: 'npcs',       label: 'NPCs' },
   { id: 'dm_notes',   label: 'DM notes' },
-  { id: 'ai_notes',   label: 'AI notes' },
+  { id: 'ai_notes',   label: 'Campaign context' },
   { id: 'chronicle',  label: 'Chronicle' },
 ];
 
@@ -516,7 +517,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   }
   if (communityTabs.length) tabGroups.community = COMMUNITY_GROUP;
   const baseTabs = TABS.filter(t => {
-    if (publicDossier && t.id === 'chronicle' && !sharedChronicle) return false; // a shared page's empty chronicle: no tab (09:35)
+    if (t.id === 'chronicle' && (publicDossier ? !sharedChronicle : !chronicle.length && doorClosed(DOOR.REALM))) return false; // an empty chronicle has no tab: a shared page's (09:35), and every page's while the Realm is closed (row 1157)
     // Notes (DM/AI) are owner-private prep: hidden from the public player
     // view, but shown on saved settlements even though the dossier prose is
     // readOnly (editability is keyed on saveId inside NotesTab, not readOnly).

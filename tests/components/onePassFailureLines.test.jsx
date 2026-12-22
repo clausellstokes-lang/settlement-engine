@@ -25,7 +25,7 @@ describe('a settlement page\'s failure lines, in the approved form', () => {
     expect(t('errors.notesSaveFail')).toBe('Those notes were not saved. Your text is still here. Try again.');
   });
   it('F6, F7: the snapshots', () => {
-    expect(t('errors.snapshotRestoreFail')).toBe('The snapshot was not restored. Try again.');
+    expect(t('errors.snapshotRestoreFail')).toBe('The settlement was not restored. Try again.');
     expect(t('errors.snapshotRecordFail')).toBe('That snapshot was not recorded. Nothing changed. Try again.');
   });
   it('F8: a section\'s reroll', () => {
