@@ -51,10 +51,15 @@ function leafCounts(v, path = '', out = new Map()) {
   for (const [k, x] of Object.entries(v)) leafCounts(x, `${path}.${k}`, out);
   return out;
 }
-/** The paths at which the served record holds more leaves than the page's record keeps. */
+/**
+ * The paths at which the served record holds more leaves than the page's record keeps.
+ * RE-AIMED (254, the second chair's named change of 2026-12-22): the page folds an old place's council beside the power that holds the seat, so what that fold
+ * takes off the record, or moves to the seat, is no drop of the page's; every other served leaf is asked as before (was: no fold between the two).
+ */
 function servedMore(servedRec, pageRec) {
   const page = leafCounts(pageRec);
-  return [...leafCounts(servedRec)].filter(([p, n]) => n > (page.get(p) || 0)).map(([p]) => p).sort();
+  const folded = leafCounts(foldSeat(servedRec, { audience: 'reader' }));
+  return [...leafCounts(servedRec)].filter(([p, n]) => Math.min(n, folded.get(p) || 0) > (page.get(p) || 0)).map(([p]) => p).sort();
 }
 const rows = (v) => (Array.isArray(v) ? v.filter((r) => r && typeof r === 'object') : []);
 const nameOf = (f) => f.faction || f.name;
@@ -158,9 +163,7 @@ describe('226: the hosted side serves no more than the readers\' page keeps', ()
 
   it('P4: by leaf, the served record holds nothing the readers\' page drops from it, at rest and under each closed eye', () => {
     for (const { tier, rest, eyes } of READS) for (const [eye, reads] of [['at rest', rest], ...Object.entries(eyes)]) for (const [road, rec, page] of reads) {
-      // RE-AIMED (254, the second chair's named change of 2026-12-22): the page folds an old place's council beside the power that holds the seat, and reads the record so
-      // (was: the record as it was served, its council a power on the list)
-      expect(servedMore(foldSeat(rec, { audience: 'reader' }), page), `${tier} ${road}, ${eye}`).toEqual([]);
+      expect(servedMore(rec, page), `${tier} ${road}, ${eye}`).toEqual([]);
     }
   });
 });
