@@ -151,9 +151,9 @@ describe('THE PROMISE under the living-content law, by bytes', () => {
   });
 
   // ── THE GOLDEN 525 ─────────────────────────────────────────────────────────
-  it('⭐⭐ the golden 525 configurations are byte-identical under law 1 and law 2', () => {
+  it('⭐⭐ the golden 609 configurations are byte-identical under law 1 and law 2', () => {
     const rows = goldenCorpus();
-    expect(rows.length, 'the golden corpus is not the 525-row corpus this arm is stated at').toBe(525);
+    expect(rows.length, 'the golden corpus is not the 609-row corpus this arm is stated at').toBe(609);
     const moved = [];
     let v2RosterCount = 0;
     let v1RosterCount = 0;

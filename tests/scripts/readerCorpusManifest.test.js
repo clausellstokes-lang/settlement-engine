@@ -3,7 +3,7 @@
  *
  * SCOPE AT THIS TIP. This file now covers BOTH halves of the corpus law. The KEY DERIVATION
  * half (arms 1-10) proves `scripts/lib/golden-corpus-key.mjs` is the same derivation the golden
- * corpus performs and round-trips every row of the real 525-row manifest. The COMPOSITION half
+ * corpus performs and round-trips every row of the real 609-row manifest. The COMPOSITION half
  * (arms 11-16, added by the documents car) proves the roster is well formed against that
  * manifest, that a composed region is the soak's region, that the whole document set renders
  * REPRODUCIBLY, and that a broken advance is refused rather than rendered around.
@@ -13,7 +13,7 @@
  *
  * WHERE THE DERIVATION LIVES, AND WHY THIS FILE FOLLOWED IT (MEASURE car 4). The golden key's
  * arrow was a private const inside `tests/property/generatorGoldenMaster.test.js` until MEASURE
- * car 1 moved it, with the 525 rows, into `tests/helpers/goldenMasterCorpus.js` — the corpus had
+ * car 1 moved it, with its rows, into `tests/helpers/goldenMasterCorpus.js` — the corpus had
  * gained a second reader, and a second SPELLING of a corpus is how two instruments come to
  * disagree about which world they measured while both report green. The derivation arm went on
  * reading the OLD file, matched nothing, and reported `false`. A guard that reads a law from a
@@ -160,7 +160,7 @@ describe('the reader corpus is composed from the golden key', () => {
 
   it('every key in the real manifest carries exactly six fields and round-trips unchanged', () => {
     const keys = Object.keys(manifest);
-    expect(keys.length).toBe(525);
+    expect(keys.length).toBe(609);
     const broken = [];
     for (const key of keys) {
       const config = configFromGoldenKey(key);
@@ -183,7 +183,7 @@ describe('the reader corpus is composed from the golden key', () => {
     expect([...seen._seed].sort()).toEqual(['gm-seed-a', 'gm-seed-b', 'gm-seed-c', 'golden-master-v3']);
     expect([...seen.terrainOverride].sort()).toEqual(['auto', 'coastal', 'desert', 'forest', 'hills', 'mountain', 'plains', 'riverside']);
     expect([...seen.tradeRouteAccess].sort()).toEqual(['crossroads', 'isolated', 'mountain_pass', 'none', 'port', 'random_trade', 'river', 'road']);
-    expect([...seen.culture].length).toBe(12);
+    expect([...seen.culture].length).toBe(14);
   });
 
   it('manifestRows returns one config per manifest key, in the manifest own key order', () => {

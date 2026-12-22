@@ -18,6 +18,12 @@
  * A hash manifest cannot show WHY it moved, so every re-record is written down
  * here. Re-recording without adding a row is a deleted alarm.
  *
+ * 2026-12-22 — THE WHOLE COPY, THROUGH THE SIGNED DOOR (ODQ §934.105 and the owner's own word in the chair's chat, 2026-12-20 19:28:49 UTC, "I pre-sign
+ *   everything and sign everything now"; record docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master.json; seat DIAL 1, vetoable).
+ *   525 of 525 rows against the last close's tip e74a9cce6d (which reproduces all 525), and 84 more for the two new cultures: 609 in all. THE CAUSE: the
+ *   rounds landed from 2026-11-20 to 2026-12-20 as one, and the ten named causes of the record, in the order they were built. READ FIRST: twenty rows old
+ *   beside new over all sizes, and every moved field of the 525 by family. Written at d08b51c7fb. 079bfce6.. -> 56e3f695..
+ *
  * 2026-11-19 — THE LAST CLOSE BEFORE THE DEPLOY (points 54 to 70), THROUGH THE SIGNED DOOR (ODQ §934.105 and the owner's own word in the chair's chat,
  *   2026-11-18 about 19:07 UTC, "Yes to both" (the refresh of the stored reference files again, and the golden door's signing); the chair's line "SIGN"
  *   2026-11-19 01:04 UTC; record docs/shift-records/2026-11-18-the-last-close-points-54-to-70.json; seat LASTCLOSE-SIGN, vetoable).

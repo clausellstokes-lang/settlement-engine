@@ -9,7 +9,7 @@
  * THE SAMPLE (re-born here, `birthConfig(row.config)`, options `{ seed, customContent: {} }`, as the corpora are born): the C and
  * V seeds below, chosen from a births measure over C's 900 (the S-B tree's render, its sides read on each final record) so that EVERY side of every specific row holds on at least one
  * record (asserted: a side never seen true would make the property vacuous), and every 25th config of the golden corpus
- * (`tests/fixtures/generator-golden-master.json`, read by its keys: 21 of 525). A row whose both sides CAN hold is a FINDING:
+ * (`tests/fixtures/generator-golden-master.json`, read by its keys: 25 of 609). A row whose both sides CAN hold is a FINDING:
  * this test reds with the record that holds both.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
@@ -78,7 +78,7 @@ beforeAll(async () => {
 
 describe('the readers\' property: no record answers both sides of a row true', () => {
   test('the sample is the one named (the C and V seeds above and every 25th golden config)', () => {
-    expect(records.length).toBe(SAMPLE.length + Math.ceil(525 / GOLDEN_STRIDE));
+    expect(records.length).toBe(SAMPLE.length + Math.ceil(609 / GOLDEN_STRIDE));
   });
   // ONE named test walks every row (the registry-walker idiom: the loop runs INSIDE a named test, never generates tests), and
   // collects instead of asserting inside, so a finding names its row, its pair and its record.

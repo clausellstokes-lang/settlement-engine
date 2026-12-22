@@ -313,7 +313,7 @@ describe('EM-R0d — the band ladders have one home, and the producers read it',
     expect(moved, 'a golden that moved is a STOP, never a re-record').toEqual([]);
     const counts = rows.map((row) => `${row.path}=${row.rows}rows/${row.sha256.slice(0, 12)}`).join(' ');
     process.stdout.write(`A6 identity: ${counts}; the PROOF is ${rows.map((r) => r.suite).join(' + ')}, run and never edited\n`);
-    expect(rows.map((row) => row.rows), 'the corpus is the 2-row prose manifest and the 525-row golden master').toEqual([2, 525]);
+    expect(rows.map((row) => row.rows), 'the corpus is the 2-row prose manifest and the 609-row golden master').toEqual([2, 609]);
   });
 
   it('A7 — the three producers spell no ladder cut of their own, and prosperityMod cuts at the leaf', () => {

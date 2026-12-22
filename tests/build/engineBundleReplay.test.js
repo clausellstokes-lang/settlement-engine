@@ -6,7 +6,7 @@
  * The service is only worth having if a settlement it returns is the settlement the app
  * would have generated in-process for the same seed and config. This suite loads the
  * COMMITTED bundle in Node and proves that, byte for byte, over every configuration of
- * the generator golden master's corpus (tests/helpers/goldenMasterCorpus.js, 525 rows),
+ * the generator golden master's corpus (tests/helpers/goldenMasterCorpus.js, 609 rows),
  * called exactly as tests/property/generatorGoldenMaster.test.js calls the pipeline.
  *
  * It is therefore also the engine bundle's freshness pin: any edit to a module the
@@ -130,17 +130,17 @@ function runReplay() {
 }
 
 describe('engine bundle replay — the bundle generates what the app generates', () => {
-  it('the corpus is the golden master\'s full 525-row matrix (this replay is not vacuous)', () => {
-    expect(ROWS.length).toBe(525);
-    expect(new Set(ROWS.map(keyOf)).size).toBe(525);
+  it('the corpus is the golden master\'s full 609-row matrix (this replay is not vacuous)', () => {
+    expect(ROWS.length).toBe(609);
+    expect(new Set(ROWS.map(keyOf)).size).toBe(609);
   });
 
   it('every golden-corpus config: the committed bundle\'s settlement JSON equals the in-process pipeline\'s, byte for byte', async () => {
     const { mismatched, bundleHash } = await runReplay();
-    expect(Object.keys(bundleHash).length).toBe(525);
+    expect(Object.keys(bundleHash).length).toBe(609);
     expect(
       mismatched,
-      `${mismatched.length} of 525 rows differ between supabase/functions/_shared/engineBundle.js and `
+      `${mismatched.length} of 609 rows differ between supabase/functions/_shared/engineBundle.js and `
         + 'the in-process pipeline. If src/ changed, the bundle is stale: run `npm run build:edge-shared` '
         + 'and commit the bundle with its inputs.',
     ).toEqual([]);
@@ -163,7 +163,7 @@ describe('engine bundle replay — the bundle generates what the app generates',
     expect(bundleDrift.filter((k) => bundleHash[k] !== inProcHash[k])).toEqual([]);
 
     const reason = `ENGINE BUNDLE vs GOLDEN FIXTURE SKIPPED: tests/fixtures/generator-golden-master.json is stale on `
-      + `${bundleDrift.length} of 525 rows for the in-process pipeline too (pending its signed re-record); the `
+      + `${bundleDrift.length} of 609 rows for the in-process pipeline too (pending its signed re-record); the `
       + 'bundle matches the pipeline on every one of them. This title arms itself the moment the fixture is re-recorded.';
     // Straight to stderr: the runner drops console output of a title that ends skipped.
     process.stderr.write(`\n⚠ ${reason}\n`);
