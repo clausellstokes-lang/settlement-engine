@@ -128,7 +128,7 @@ export function foundationRowsShown(settlement, reader = false) {
 /** The page's title and the line under it. */
 export const FOUNDATIONS_COPY = Object.freeze({ title: 'Foundations', sub: 'What is holding, what is strained' });
 
-/** The lines the page prints under the rows: the reliance on magic, and the conditions counted in. @param {FoundationsRecord} settlement @returns {string[]} */
+/** The lines the page prints under the rows: the reliance on magic, and the conditions counted in. @param {any} settlement @returns {string[]} */
 export function foundationNotesOf(settlement) {
   const reliance = deriveMagicRelianceView(settlement);
   const conditions = activeConditionWords(settlement);

@@ -77,5 +77,5 @@ export function foodAccountOf(s, eco) {
     { name: 'Need', figure: formatCount(fb.dailyNeed), need: true },
     ...(fb.deficit > 0 ? [{ name: 'Short', figure: formatCount(fb.deficit) }] : []),
   ];
-  return { fb, food: { rows, sentence: foodSentenceOf(s, eco, fb, fbal, foodBar, fb.deficit > 0, fb.surplus > 0) } };
+  return { fb, food: { rows, sentence: foodSentenceOf(s, eco, fb, /** @type {any} */ (fbal), foodBar, fb.deficit > 0, fb.surplus > 0) } };
 }

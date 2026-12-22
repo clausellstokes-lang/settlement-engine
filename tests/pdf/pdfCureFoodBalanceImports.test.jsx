@@ -43,7 +43,7 @@ const leaves = (node, acc = []) => {
 function foodLine(town) {
   const vm = buildViewModel({ settlement: town, dmView: true });
   const lines = leaves(IdentityDailyLife({ settlement: town, narrativeMode: false, vm, stateProse: null }));
-  const at = lines.indexOf('FOOD BALANCE');
+  const at = lines.indexOf('Food balance');
   return { line: at >= 0 ? lines[at + 1] : null, fb: vm.daily.foodBalance };
 }
 

@@ -66,7 +66,7 @@ const NOT = [
   ['05842', 'r2s-succession_void-thorp-1', 'economics', /Black market capture/, null], // capture under 3: the tab prints no Shadow Economy block
   ['05842/c', 'r2r-city-4', 'economics', /Black market capture/, /Criminal supply chains/],
   ['32399', 'r2r-thorp-58', 'economics', /luxury goods/, null], // a thorp trades in no luxury goods; the tab prints no such need
-  ['32248', 'r2s-under_siege-town-2', 'overview', /imports cover/, /Deficit: /], // the siege brings nothing in: the tab's row
+  ['32248', 'r2s-under_siege-town-2', 'overview', /imports cover/, /Food security: Deficit/], // the siege brings nothing in: the tab's row
   ['07849', 'r2s-succession_void-thorp-1', 'defense', /Defense relies on armed citizens\./, /No organized force\. Defense relies on individual armed citizens\./],
   ['07849/h', 'r2s-succession_void-thorp-1', 'defenseHeadline', /no one under arms/, /no walls and no organized force\./],
   // no criminal house, no crime pattern, no shadow share the tab prints: the Defense desk's own denial
@@ -74,17 +74,17 @@ const NOT = [
   // the crime key beside `criminalsStandHere`) now sets its covert fence and hired muscle (`covertCrimeHeld`, key `diffuse`) against
   // the watch, as the Defense tab prints the Diffuse block. Measured on the 720 at f19c3b28b: 7 towns stand guarded, with no criminal
   // the key or the tab names and the order-keeping ratio under 1 (where the old line printed "The criminals outmatch"); this is one.
-  ['26502', 'r2r-hamlet-27', 'overview', /The criminals outmatch those who keep order\./, /No criminal infrastructure has been identified\./],
-  ['29174', 'r2r-town-4', 'overview', /Those who keep order clearly outmatch the criminals\./, /No criminal infrastructure has been identified\./],
-  ['29175', 'r2r-thorp-4', 'overview', /Those who keep order roughly match the criminals\./, /No criminal infrastructure has been identified\./],
-  ['01243', 'r2r-village-9', 'powerHeadline', /pressing close behind/, /^Elder Council holds the seat, but more weight lies with Religion\.$/],
+  ['26502', 'r2r-hamlet-27', 'overview', /The criminals outmatch those who keep order\./, /Defence: /],
+  ['29174', 'r2r-town-4', 'overview', /Those who keep order clearly outmatch the criminals\./, /Defence: /],
+  ['29175', 'r2r-thorp-4', 'overview', /Those who keep order roughly match the criminals\./, /Defence: /],
+  ['01243', 'r2r-village-9', 'powerHeadline', /pressing close behind/, /^The Elder Council holds the seat, but more weight lies with Religion\.$/],
   ['12107', 'r2s-famine-village-1', 'powerHeadline', /Military\/Guard|pressing close behind/, /holds the seat, but more weight lies with the Military\./], // RE-AIMED 2026-12-21 (the chair's ruling: a simpler name takes its article)
   ['14754', 'r2r-village-21', 'economicsHeadline', /salted fish/, /grows less food than it eats/], // a siege stops trade: nothing named as going out
 ];
 // [surface, a phrase that surface really prints for every NOT row on it: the liveness anchor of the NOT row's negative]
 const SURFACE_PRINTS = /** @type {Record<string, string>} */ ({
   economics: 'Income sources',
-  overview: 'Food balance',
+  overview: 'Systems health',
   defense: 'Guard assessment',
   powerHeadline: 'holds the seat',
   defenseHeadline: 'no walls and no organized force.',
@@ -95,8 +95,8 @@ const KEEP = [
   ['r2r-city-0', 'economics', /Black market capture: \d+% of economy/],
   ['r2r-city-0', 'economics', /Needed, and not brought in: /], // row 1514: the tab's own line in the place of the marks
   ['r2r-city-4', 'economics', /Criminal supply chains/], // capture under 3: no capture line, the record's criminal chains still print
-  ['r2r-city-0', 'overview', /The criminals outmatch those who keep order\.|keep order (clearly|roughly)/],
-  ['r2r-city-16', 'overview', /imports cover \d+% of gap/],
+  ['r2r-city-0', 'overview', /Defence: [A-Z]/], // row 1489: the page's words for the block; the line on enforcement left with it
+  ['r2r-city-16', 'overview', /Food security: [A-Z]/], // row 1489: the food word; its figures stand in Economics alone
   ['r2r-city-13', 'powerHeadline', /governs, with .+ pressing close behind\./],
   ['r2s-succession_void-thorp-1', 'defenseHeadline', /^[A-Z]/],
 ];

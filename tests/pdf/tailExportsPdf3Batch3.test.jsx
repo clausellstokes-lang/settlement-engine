@@ -86,7 +86,7 @@ const NOT = [
   // Row 1513: the mark over the lists, which named no good, is gone everywhere
   ['1513', 'r2r-city-0', 'economics', /^(ENTREPÔT|NECESSITY IMPORTS)$/m, /^Trade profile$/m],
   // E23: the origin line says where, not why: the Overview tab's heading over it
-  ['E23/pdf', 'r2r-city-0', 'overview', /Reason settled:/, /^Settlement Origin: $/m],
+  ['E23/pdf', 'r2r-city-0', 'overview', /Reason settled:/, /^Settlement origin: $/m],
   ['E23/journal', 'r2r-city-0', 'journal', /Why this place exists/, /^## Settlement Origin$/m],
 ];
 // [seed, surface, now prints (printed nowhere at the base)]
