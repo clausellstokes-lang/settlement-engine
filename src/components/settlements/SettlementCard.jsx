@@ -188,6 +188,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
       if (!record) throw new Error('the frozen settlement could not be read');
       await generateSettlementPDF(record, {
         phase: canonPhaseOf(s),
+        ...(s.dossier_edits?.length ? { dossierEdits: s.dossier_edits } : {}), // row 1223: the maker's words, where there are any
         customTraditions: Array.isArray(authoredRites) ? authoredRites : null,
       });
     } catch (err) {

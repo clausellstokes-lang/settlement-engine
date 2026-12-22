@@ -14,7 +14,7 @@
  */
 
 import { supabase, isConfigured } from './supabase.js';
-import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames, closedEventNewsIds, withoutClosedEventNews } from '../domain/display/publicSafe.js';
+import { openOwnWords } from '../domain/editKit/ownWords.js'; import { toPublicSafe, veilPublicPayload, maskChronicleHiddenNames, closedEventNewsIds, withoutClosedEventNews } from '../domain/display/publicSafe.js';
 import { projectShareVeil, veilChronicle, clampVeilDeltas, clampShareMode, readShareMode, readShareVeil, writeShareVeil, VEIL_OVERRIDE_KEY, VEIL_VERSION } from '../domain/display/galleryVeil.js';
 import { sanitizeGalleryHtml } from './sanitizeGalleryHtml.js';
 import { getDeviceToken } from './deviceToken.js';
@@ -105,7 +105,7 @@ export async function fetchDossierForImport(slug) {
   // exactly as the dossier read did, so it leaves through the same seam. The storage
   // law is not violated: the AUTHOR's stored text is untouched; what the importer
   // saves is the projection, which is what left privacy.
-  return veilPublicPayload({ id: row.id, name: row.name, tier: row.tier, settlement: stripImportConfidential(row.data) });
+  return veilPublicPayload({ id: row.id, name: row.name, tier: row.tier, settlement: openOwnWords(stripImportConfidential(row.data)).settlement });
 }
 
 /**
@@ -915,11 +915,13 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // G1 (EDIT PAGE 5): the read's own signal that its copy was pressed under the new rules (225, B1); anything but true is a copy
   // from before, drawn as it stands. On such a copy the twins follow the server's rule (B2); the players' link reveals nothing either way.
   const pressed = row.pressed === true;
-  const settlement = projectShareVeil(toPublicSafe(source, {
+  // row 1223: the served record opened last: the record in plain words, and the maker's words beside it by part and field, which
+  // leave through the same seam below as every other word
+  const { settlement, ownWords } = openOwnWords(projectShareVeil(toPublicSafe(source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
     pressed,
-  }), veilOverrides, { pressed, full: dmFull });
+  }), veilOverrides, { pressed, full: dmFull }));
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,
@@ -930,7 +932,7 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
     // the client defense-in-depth from re-stripping what the owner chose to show).
     // Per-member overrides (092/093) reveal/hide individual NPCs regardless of the
     // settlement-level flag; the client projection mirrors the server splice. The veil: above.
-    settlement,
+    settlement, ownWords,
     // Which mode the page is in, and when its frozen copy was taken (null for live).
     galleryMode:  partyLink ? 'live' : (share.mode || 'live'), // the link always serves the saved row
     snapshotAt,

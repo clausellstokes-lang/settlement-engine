@@ -19,6 +19,7 @@
 
 import { ArrowRight } from 'lucide-react';
 import OutputContainer from './OutputContainer.jsx';
+import { OwnWordsContext } from './editKit/OwnWordsContext.jsx';
 import Button from './primitives/Button.jsx';
 import { TIER_LABELS } from './new/design.js';
 import { INK, BORDER, sans, serif_, SP, FS, swatch, PARCH, PARCH_100 } from './theme.js';
@@ -30,6 +31,7 @@ import { chromeFontSize } from '../design/proseScale.js';
 // A public dossier is the dossier — there is no [Dossier | Map] lens toggle and no
 // map body to lazy-load, so this surface holds no map edge at all.
 
+const NO_WORDS = Object.freeze([]);
 const MUTED = swatch['#6B5340'];
 const BODY  = swatch['#4A3B22'];
 
@@ -58,6 +60,8 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true,
   }
 
   const { settlement, name, tier, publishedAt, viewCount, shareDm, chronicle } = dossier;
+  // row 1223: the maker's words, by part and field, drawn where each part stands
+  const ownWords = Array.isArray(dossier.ownWords) ? dossier.ownWords : NO_WORDS;
   const tierLabel = TIER_LABELS[tier] || tier;
 
   return (
@@ -118,7 +122,9 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true,
           (gallery/GalleryDetail.jsx) hands the box's visitor lines and the bar's
           visitor facts through `rail` and `barVisit`; every other host hands
           neither, and its page is as it was. */}
-      <OutputContainer settlement={settlement} readOnly playerView={!shareDm} publicChronicle={chronicle} rail={rail} barVisit={barVisit} barWord={barWord} />
+      <OwnWordsContext.Provider value={ownWords}>
+        <OutputContainer settlement={settlement} readOnly playerView={!shareDm} publicChronicle={chronicle} rail={rail} barVisit={barVisit} barWord={barWord} />
+      </OwnWordsContext.Provider>
     </article>
   );
 }

@@ -7,14 +7,14 @@ import {ChevronDown, ChevronUp, Edit3, Check, X, Map as MapIcon, FileText, Folde
 // users only need this code when they click "Export Campaign PDF".
 const generateCampaignPDF = (campaign, saves, ...rest) =>
   // SURVEY S-A-2: each save's record gated on this thread (domain/display/printRecord.js); the book prints what it is handed
-  Promise.all([import('../../utils/generateCampaignPDF.js'), import('../../domain/display/printRecord.js')])
-    .then(([m, g]) => m.generateCampaignPDF(campaign, (saves || []).map((v) => (v && v.settlement ? { ...v, settlement: g.printRecordOf(v.settlement, { audience: 'owner' }) } : v)), ...rest));
+  Promise.all([import('../../utils/generateCampaignPDF.js'), import('../../domain/display/printRecord.js'), import('../../domain/editKit/ownWords.js')])
+    .then(([m, g, o]) => m.generateCampaignPDF(campaign, (saves || []).map((v) => (v && v.settlement ? { ...v, settlement: o.withOwnWords(g.printRecordOf(v.settlement, { audience: 'owner' }), v.dossier_edits) } : v)), ...rest));
 // R-4 THE WORLD BOOK — the bound-book export (chronicle + dossiers + map + realm +
 // receipts). Same lazy jsPDF path, its own module; loaded only on user action.
 const generateWorldBook = (campaign, saves, ...rest) =>
   // SURVEY S-A-2: each save's record gated on this thread, as the campaign book's
-  Promise.all([import('../../utils/generateWorldBook.js'), import('../../domain/display/printRecord.js')])
-    .then(([m, g]) => m.generateWorldBook(campaign, (saves || []).map((v) => (v && v.settlement ? { ...v, settlement: g.printRecordOf(v.settlement, { audience: 'owner' }) } : v)), ...rest));
+  Promise.all([import('../../utils/generateWorldBook.js'), import('../../domain/display/printRecord.js'), import('../../domain/editKit/ownWords.js')])
+    .then(([m, g, o]) => m.generateWorldBook(campaign, (saves || []).map((v) => (v && v.settlement ? { ...v, settlement: o.withOwnWords(g.printRecordOf(v.settlement, { audience: 'owner' }), v.dossier_edits) } : v)), ...rest));
 // V-17 THE CAMPAIGN IMPORT — the paste/upload → review → commit surface. Lazy so
 // its schema wall + review UI stay off the Settlements first paint.
 const CampaignImportPanel = lazy(() => import('./CampaignImportPanel.jsx'));
