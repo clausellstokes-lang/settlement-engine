@@ -62,7 +62,7 @@ export function faceRowsOfName(name) {
   /** @type {Set<number>} */
   const rows = new Set();
   STRESS_POWER_FACES.forEach((row, i) => {
-    if (row.power ? row.power === name : (row.archetype && !LANDED_ROSTER.includes(bornNameOf(name)))) rows.add(i);
+    if (row.power ? row.power === bornNameOf(name) : (row.archetype && !LANDED_ROSTER.includes(bornNameOf(name)))) rows.add(i);
   });
   return rows;
 }

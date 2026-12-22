@@ -587,9 +587,9 @@ const genCoherence = settlement => {
 
   const crimeFaction = factions.find(
     f =>
-      f.faction?.toLowerCase().includes('thieve') ||
-      f.faction?.toLowerCase().includes('criminal') ||
-      f.faction?.toLowerCase().includes('underworld'),
+      bornNameOf(f.faction)?.toLowerCase().includes('thieve') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('criminal') ||
+      bornNameOf(f.faction)?.toLowerCase().includes('underworld'),
   );
   const govFaction = factions.find(f => f.isGoverning);
 

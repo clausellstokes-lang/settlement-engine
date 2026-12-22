@@ -199,8 +199,8 @@ export function overviewTone(o) {
 // ── Power Structure ─────────────────────────────────────────────────────────
 export function powerHeadline(power, _identity) {
   if (!power) return null;
-  const govType = power.governmentType ? humanize(power.governmentType) : null;
-  const factions = power.factions || [];
+  const govType = power.head?.government || (power.governmentType ? humanize(power.governmentType).toLowerCase() : null); // the governments, ONE 9: a government's name keeps its capitals
+  const factions = (power.factions || []).filter(f => !(power.head && f?.of)); // ONE 13: a bloc leans on a power and is not counted beside it
   const top = factions.find(f => f?.isGoverning); // GOVERNMENT ONE 11: never the first row for the seat
   const challenger = factions.filter(f => !f?.isGoverning).sort((a, b) => (b?.power || 0) - (a?.power || 0))[0];
 
@@ -217,9 +217,9 @@ export function powerHeadline(power, _identity) {
   const chName = challenger?.name ? powerNameInSentence(challenger.name) : null;
   const topMany = !!basePowerWordsOf(top?.name)?.plural;
   const outweighed = !!(topName && chName && challenger?.power && top?.power && challenger.power > top.power);
-  if (topName && outweighed) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} ${topMany ? 'hold' : 'holds'} the seat, but more weight lies with ${chName}`);
-  else if (topName) bits.push(`${topName}${govType ? ` (${govType.toLowerCase()})` : ''} ${topMany ? 'govern' : 'governs'}`);
-  else if (govType) bits.push(`${govType} rule`);
+  if (topName && outweighed) bits.push(`${topName}${govType ? ` (${govType})` : ''} ${topMany ? 'hold' : 'holds'} the seat, but more weight lies with ${chName}`);
+  else if (topName) bits.push(`${topName}${govType ? ` (${govType})` : ''} ${topMany ? 'govern' : 'governs'}`);
+  else if (govType) bits.push(`${capFirst(govType)} rule`);
   // The ', with …' continuation weaves onto a LEAD clause — only add it when a lead
   // exists, or a nameless governing faction with no governmentType (no lead pushed)
   // would make the comma clause the first and only element, opening the headline on a comma.

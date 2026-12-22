@@ -20,6 +20,7 @@
  */
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
 import { powerKindOf } from './powerKind.js';
+import { bornNameOf } from '../../data/basePowerNames.js'; // the governments, ONE 13: a bloc's new name reads as its old name
 
 /** The crisis powers with no face row, by name (`power/stressFactions.js`, at the base). */
 export const NO_FACE = Object.freeze({
@@ -46,5 +47,5 @@ export function crisisBodyOf(record, kind) {
   // the old name's answer, `facts/powerKind.js`), its name only where no kind is stored (a born power, a record before the kind)
   const creditor = (/** @type {unknown} */ f) => { const k = kind === 'indebted' ? powerKindOf(f) : null; return k && typeof k.dmCreditor === 'boolean' ? k.dmCreditor : null; };
   return factions.some((/** @type {{ isGoverning?: unknown, faction?: unknown } | null | undefined} */ f) =>
-    !!f && f.isGoverning !== true && (!!stressPowerRowOf(alone, f) || (creditor(f) ?? named.includes(String(f.faction ?? '')))));
+    !!f && f.isGoverning !== true && (!!stressPowerRowOf(alone, f) || (creditor(f) ?? named.includes(String(bornNameOf(f.faction ?? ''))))));
 }

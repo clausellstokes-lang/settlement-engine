@@ -1,0 +1,133 @@
+/** THE LINE THAT SAYS WHY (the governments, TWO 9, R-13): two short sentences from stored keys, three with a crisis. */
+import { describe, expect, test } from 'vitest';
+import * as LINES from '../../../src/data/governmentWhyLines.js';
+import { reasonsWorthNaming, whyLineOf, whyTheRecordBears } from '../../../src/domain/seat/whyThisGovernment.js';
+
+const house = (name) => ({ name });
+/** A town with one power in the seat; `over` lays anything over it. */
+function place({ tier = 'town', name = 'Merchants', kind = 'merchant', power = 40, others = [['Religion', 20], ['Military', 16]], way = 'council', why = {}, crisis = null, institutions = [], events = [], ...rest } = {}) {
+  return {
+    tier, institutions, history: { historicalEvents: events }, config: {}, ...rest,
+    powerStructure: {
+      factions: [{ faction: name, power, isGoverning: true }, ...others.map(([faction, share, of]) => ({ faction, power: share, ...(of ? { of } : {}) }))],
+      seat: { v: 1, from: 'born', way, kind, crisis, why: { seat: 'strongest', way: [], ...why } },
+    },
+  };
+}
+
+describe('who holds the seat', () => {
+  test('by the key the contest stored', () => { for (const [seat, over, said] of [
+    ['strongest', {}, 'The Merchants rule because no other power here is as strong.'],
+    ['none_stronger', {}, 'The Merchants rule because no other power here is stronger.'],
+    ['old_order', {}, 'The Merchants rule because the town is used to it, and no other power here is stronger.'],
+    ['bad_name', {}, 'The Merchants rule because the town lost its trust in those who held the seat before.'],
+    ['good_name', { others: [['Military', 45]] }, 'The Merchants rule because the town still trusts them, though the Military is stronger.'],
+    ['old_order_over', { others: [['Religion', 45]] }, 'The Merchants rule because the town is used to it, though Religion is stronger.'],
+    ['old_order_over', {}, 'The Merchants rule because the town is used to it.'],
+    ['strongest', { others: [['Religion', 40]] }, 'The Merchants rule because no other power here is stronger.'],
+    ['good_name', {}, 'The Merchants rule because the town still trusts them.'],
+    ['alone', { others: [], name: 'Elders', kind: 'government', tier: 'thorp' }, 'The Elders rule because no other power stands here.'],
+  ]) {
+    expect(whyLineOf(place({ ...over, way: 'steward', why: { seat } }))).toMatch(new RegExp(`^${said.replace(/[.]/g, '\\.')} A steward rules here for `));
+  } });
+  test('a power of one takes its own verb, and Religion no article', () => {
+    expect(whyLineOf(place({ name: 'Military', kind: 'military', others: [] }))).toContain('The Military rules because');
+    expect(whyLineOf(place({ name: 'Religion', kind: 'religious', others: [] }))).toContain('Religion rules because');
+  });
+  test('an occupation is one sentence with nothing after it', () => {
+    expect(whyLineOf(place({ name: 'The Occupiers', kind: 'occupation', way: 'office', why: { seat: 'occupied', way: [{ key: 'walls' }] } })))
+      .toBe('The Occupiers rule because they took the town by force.');
+  });
+});
+
+describe('how they rule', () => {
+  test('the ways, each in its words', () => {
+    const said = (over) => whyLineOf(place(over)).split('. ')[1];
+    expect(said({ way: 'crown' })).toBe('One family keeps the seat.');
+    expect(said({ way: 'office' })).toBe('One of the merchants holds the seat.');
+    expect(said({ way: 'council' })).toBe('They rule as a council, as merchants like it.');
+    expect(said({ way: 'assembly' })).toBe('They decide by open vote.');
+    expect(said({ way: 'steward' })).toBe('A steward rules here for a company elsewhere.');
+    expect(said({ way: 'office', kind: 'government', name: 'Elders', tier: 'village' })).toBe('One of them is trusted to decide.');
+  });
+  test('two reasons at most, joined; a tyrant and an academy', () => {
+    const mages = place({
+      name: 'Mages', kind: 'arcane', institutions: [house('Academy of magic')], events: [{ templateType: 'tyranny', severity: 'major', yearsAgo: 26 }],
+      why: { way: [{ key: 'academy' }, { key: 'tyranny', years: 26 }] },
+    });
+    expect(whyLineOf(mages)).toBe('The Mages rule because no other power here is as strong. They rule as a council because the academy has many masters, and a tyrant ruled here 26 years ago.');
+  });
+  test('walls and garrison are one reason; the palisade is not called walls', () => {
+    const both = { way: [{ key: 'walls' }, { key: 'garrison' }] };
+    expect(whyLineOf(place({ way: 'office', institutions: [house('Town walls'), house('Garrison')], why: both }))).toContain('because the walls and the garrison need one commander.');
+    expect(whyLineOf(place({ way: 'office', tier: 'village', institutions: [house('Palisade or earthworks')], why: both }))).toContain('because the palisade needs one commander.');
+  });
+  test('while a crisis governs, one sentence stands before them', () => {
+    expect(whyLineOf(place({ way: 'steward', crisis: { kind: 'under_siege', part: 0.2 } }))).toMatch(/^A war council governs until the siege is lifted\. The Merchants rule /);
+  });
+});
+
+describe('a reason the record denies is not said', () => {
+  test('the strength of the ruler, where another power has grown past it', () => {
+    expect(whyLineOf(place({ others: [['Religion', 45]] }))).toBe('They rule as a council, as merchants like it.');
+    expect(whyLineOf(place({ others: [['Religion', 45]], why: { seat: 'good_name', way: [{ key: 'near_equal' }] } })))
+      .toBe('The Merchants rule because the town still trusts them, though Religion is stronger. They rule as a council because a power that strong cannot be left out.');
+  });
+  const far = { way: [{ key: 'far_ahead' }] };
+  test('the printed shares', () => {
+    expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20]], why: far }))).toContain('because there is no one they must share it with');
+    expect(whyLineOf(place({ way: 'crown', power: 40, others: [['Religion', 30]], why: far }))).toMatch(/One family keeps the seat\.$/);
+  });
+  test('no other power stands here, only where none does', () => {
+    expect(whyLineOf(place({ why: { seat: 'alone' } }))).toMatch(/^The Merchants rule because no other power here is as strong\./);
+    expect(whyLineOf(place({ others: [['Religion', 46]], why: { seat: 'alone' } }))).toBe('They rule as a council, as merchants like it.');
+  });
+  test('a bloc is not counted among the powers', () => {
+    expect(whyLineOf(place({ way: 'crown', power: 60, others: [['Religion', 20], ['The Trade Compact', 50, 'merchant']], why: far }))).toContain('no one they must share it with');
+  });
+  test('a house that is gone and an event the town does not print', () => {
+    const why = { seat: 'strongest', way: [{ key: 'academy' }, { key: 'tyranny', years: 26 }] };
+    const s = place({ name: 'Mages', kind: 'arcane', why });
+    expect(whyLineOf(s)).toMatch(/They rule as a council, as mages like it\.$/);
+    expect(whyTheRecordBears(s, why)).toEqual({ seat: 'strongest', way: [] });
+    const held = { seat: null, way: [] };
+    expect(whyTheRecordBears(s, held)).toBe(held);
+  });
+});
+
+describe('where no line is owed', () => {
+  test('a folded place, a changed seat, no seat', () => {
+    const s = place();
+    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, from: 'folded' } } })).toBeNull();
+    expect(whyLineOf({ ...s, powerStructure: { ...s.powerStructure, seat: { ...s.powerStructure.seat, why: null } } })).toBeNull();
+    expect(whyLineOf({})).toBeNull();
+    expect(whyLineOf(null)).toBeNull();
+  });
+  test('a reader is told nothing from a record that was not faced', () => {
+    const s = place({ name: 'Organized Crime', kind: 'criminal' });
+    expect(whyLineOf(s, { audience: 'reader' })).toBeNull();
+    expect(whyLineOf(s)).not.toBeNull();
+  });
+});
+
+describe('which reasons are worth naming', () => {
+  const odds = (worth) => (holding) => holding.reduce((sum, r) => sum + worth[r.key], 0.2);
+  test('two points or more, the best two, the stronger first, only those that speak for the way', () => {
+    const holding = [{ key: 'port' }, { key: 'wealth' }, { key: 'academy' }, { key: 'tyranny', years: 26 }, { key: 'walls' }];
+    expect(reasonsWorthNaming({ way: 'council', holding, oddsOfTheWay: odds({ port: 0.05, wealth: 0.019, academy: 0.02, tyranny: 0.09, walls: 0.3 }) }))
+      .toEqual([{ key: 'tyranny', years: 26 }, { key: 'port' }]);
+    expect(reasonsWorthNaming({ way: 'steward', holding, oddsOfTheWay: odds({ port: 1, wealth: 1, academy: 1, tyranny: 1, walls: 1 }) })).toEqual([]);
+  });
+});
+
+describe('a title is not a class', () => {
+  /** @param {unknown} v @returns {string[]} */
+  const strings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+  test('no line says, implies or denies that whoever rules casts, prays, fights or trades', () => {
+    const all = strings({ ...LINES });
+    expect(all.length).toBeGreaterThan(60);
+    expect(all.filter((l) => /\b(?:cast\w*|spell\w*|magic\w*|sorcer\w*|pray\w*|preach\w*|fight\w*|fought|sword\w*|trades|trading|trader\w*|haggl\w*)\b/i.test(l))).toEqual([]);
+    expect(all.filter((l) => /\bone (?:mage|priest|commander|merchant|soldier) holds\b/i.test(l))).toEqual([]);
+  });
+  test('plain characters, no long dash', () => { for (const l of strings({ ...LINES })) expect(l).toMatch(/^[\x20-\x7e]*$/); });
+});
