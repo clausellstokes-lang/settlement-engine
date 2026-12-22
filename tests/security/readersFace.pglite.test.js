@@ -152,6 +152,28 @@ describe('254: the server\'s face is the browser\'s', () => {
     expect(firsts).toEqual(['First Councillor', undefined]);
   });
 
+  it('the ruler\'s title in a sentence is the folk\'s, as the browser tells it and as a reader reads it', async () => {
+    const said = {
+      relationships: [{ id: 't1', from: 'npc_den_1', to: 'npc_well_1', type: 'rivals', description: 'Ada and Bea have fallen out, and the holder title lies awake over it.', tension: "The holder title knows what Ada owes, and the HOLDER TITLE's word stands." }],
+      prominentRelationship: { npc1: 'Ada', npc2: 'Bea', phrasing: 'Ada wants more. The HOLDER TITLE says so.', full: 'Ada, the HOLDER TITLE, waits.', tension: 'The acting holder title is Ada.' },
+      pressureSentence: "Face Ford's HOLDER TITLE says nothing, and the HOLDER TITLE who first saw it has gone quiet." };
+    const s = hidden('Nobility', 'noble', { way: 'crown' }, said);
+    s.npcs[0].goal = { short: 'See the holder title of the next town.', long: 'Let Ada be the HOLDER TITLE and no more.' };
+    s.npcs.push({ id: 'npc_well_1', name: 'Bea', role: 'Well keeper', category: 'economy', goal: { short: "Get the holder title's seal from Ada, the Regent.", long: 'Drink with Ada at the Regent Arms.' } });
+    // a council's first of the holder's, a title with signs of its own, and a small place whose folk's government gives no title
+    const signs = hidden('Nobility', 'noble', { way: 'council', title: null, first: "Ra'is (of $1 & more)", folk: { ...FOLK, way: 'council', name: 'Town Council', title: null } }, { pressureSentence: "Ada, the Ra'is (of $1 & more), waits for the ra'is (of $1 & more)'s word." });
+    const named = [['Wizard Queen', 'Queen'], ['Archmage', 'Archmage']].map(([name, title]) => hidden('Mages', 'arcane', { name, title }, { pressureSentence: `Ada, the ${title}, waits, and nobody has asked the ${name} for bread.` }));
+    for (const each of [s, signs, { ...signs, tier: 'village' }, ...named]) { const [server, browser] = await facedBoth(each); expect(server).toEqual(browser); }
+    expect((await facedBoth(signs))[0].pressureSentence).toBe("Ada, the First Councillor, waits for the first councillor's word.");
+    const [face] = await facedBoth(s);
+    expect([face.relationships[0].tension, face.prominentRelationship.full, face.prominentRelationship.tension]).toEqual(["The mayor knows what Ada owes, and the Mayor's word stands.", 'Ada, the Mayor, waits.', 'The acting mayor is Ada.']);
+    expect(face.npcs.map((c) => c.goal)).toEqual([{ short: 'See the holder title of the next town.', long: 'Let Ada be the Mayor and no more.' }, { short: "Get the mayor's seal from Ada, the Acting Mayor.", long: 'Drink with Ada at the Regent Arms.' }]);
+    await shared(id(12), s);
+    const { data } = await page(12);
+    expect(JSON.stringify(data)).not.toMatch(/holder|regent/i); // anchored: the same sentences are read on the next line
+    expect([data.pressureSentence, data.relationships[0].description, data.prominentRelationship.phrasing]).toEqual(["Face Ford's Mayor says nothing, and the Mayor who first saw it has gone quiet.", 'Ada and Bea have fallen out, and the mayor lies awake over it.', 'Ada wants more. The Mayor says so.']);
+  });
+
   it('the words, the lists of keys and the closed seats are the browser\'s', async () => {
     const names = [...Object.keys(BASE_POWER_WORDS), 'Council of Notables', 'Council of Syndics', 'Senate', "Thieves' Guild", 'Merchant Guilds', 'Religious Authorities', 'Military/Guard', 'Third Bloc (Neutrals)', 'Noble Claimant (Senior Line)', 'The Peerage', 'Town Council', 'Monster Hunters / Adventurers'];
     for (const n of names) expect((await q('select public._reader_face_many($1) as m', [n]))[0].m, n).toBe(pluralPowerName(n));

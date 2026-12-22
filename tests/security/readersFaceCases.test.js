@@ -163,6 +163,31 @@ describe('the reader\'s face: what the maker closed, and the words beside the re
     expect(say("Thieves' Guild", 'criminal', false, "The Thieves' Guild wants more. A thieves' guild is a house.")).toBe("The Officials want more. A thieves' guild is a house.");
   });
 
+  it('the ruler\'s title in a sentence is the folk\'s, in its capitals, its small letters and its possessive', () => {
+    const lines = (/** @type {string} */ title) => ({
+      npcs: town('Religion', [], seatOf('religious')).npcs.map((c, i) => ({ ...c, goal: i ? { short: `Get the ${title.toLowerCase()}'s seal from Ada.`, long: "Drink at the Priest Lady's Arms with Ada." } : { short: 'See the priest lady of the next town.', long: `Let Ada be the ${title} and no more.` } })),
+      relationships: [{ id: 't1', from: 'npc_tower_1', to: 'npc_tower_2', type: 'rivals', description: `Ada and Bo have fallen out, and the ${title.toLowerCase()} lies awake over it.`, tension: `The ${title.toLowerCase()} knows what Ada owes, and the ${title}'s word stands.` }],
+      prominentRelationship: { npc1: 'Ada', npc2: 'Bo', phrasing: `Ada wants more. The ${title} says so.`, full: `Ada, the ${title}, waits.`, tension: `The acting ${title.toLowerCase()} is Ada.` },
+      pressureSentence: `Something is spreading in Face Ford's streets; Face Ford's ${title} says nothing, and the ${title} who first saw it has gone quiet.` });
+    const held = (/** @type {any} */ seat, /** @type {string} */ title) => town('Religion', [['Religion', 60, 'religious', { hidden: true }], ['Merchants', 40, 'economy']], seat, lines(title));
+    const page = (/** @type {any} */ seat, /** @type {string} */ title) => toPublicSafe(held(seat, title));
+    const words = (/** @type {any} */ r) => [r.relationships.map((/** @type {any} */ t) => [t.description, t.tension]), r.prominentRelationship, r.pressureSentence];
+    const lady = seatOf('religious', { name: 'Holy Seat', title: 'Priest Lady' });
+    expect(words(page(lady, 'Priest Lady'))).toEqual(words(page({ ...lady, title: 'Mayor' }, 'Mayor')));
+    expect(page(lady, 'Priest Lady').relationships[0]).toMatchObject({ description: 'Ada and Bo have fallen out, and the mayor lies awake over it.', tension: "The mayor knows what Ada owes, and the Mayor's word stands." });
+    // a council's first, by the title the seat stores for them
+    const council = { ...FOLK, way: 'council', name: 'Town Council', title: null, first: 'First Councillor' };
+    expect(page(seatOf('religious', { way: 'council', name: 'Temple Council', title: null, first: 'First Priest', folk: council }), 'First Priest').prominentRelationship)
+      .toMatchObject({ phrasing: 'Ada wants more. The First Councillor says so.', full: 'Ada, the First Councillor, waits.', tension: 'The acting first councillor is Ada.' });
+    // a title that stands in the government's name, and one that is its name
+    for (const [name, title] of [['Wizard Queen', 'Queen'], ['Archmage', 'Archmage']]) {
+      const s = town('Mages', [['Mages', 60, 'magic', { hidden: true }], ['Merchants', 40, 'economy']], seatOf('arcane', { name, title }), { pressureSentence: `Ada, the ${title}, waits, and nobody has asked the ${name} for bread.` });
+      expect(toPublicSafe(s).pressureSentence, name).toBe('Ada, the Mayor, waits, and nobody has asked the Town Mayor for bread.');
+    }
+    // a house's own name stands, and so does a sentence that does not name the ruler
+    expect(readerFaceOf(held(lady, 'Priest Lady')).npcs.map((c) => c.goal)).toEqual([{ short: 'See the priest lady of the next town.', long: 'Let Ada be the Mayor and no more.' }, { short: "Get the mayor's seal from Ada.", long: "Drink at the Priest Lady's Arms with Ada." }]);
+  });
+
   it('the log wears the same face', () => {
     const s = second();
     const log = [{ id: 'e1', summary: 'The Red Hand took the seat.' }];
