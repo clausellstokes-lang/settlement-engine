@@ -24,6 +24,7 @@
 --   11. three reads no page calls answer no client.
 --   14. a hide names a comment that is there (169's body).
 --   15. a settlement staff removed is picked no longer (053's body).
+--   16. support is a role (017's body).
 --
 -- @rollback: restate each function from the file named at its part; point 1: drop trigger trg_saved_map_takedown_guard on
 --   public.saved_maps, drop function public._saved_map_takedown_guard(); point 8: grant select on both tables to authenticated;
@@ -1378,5 +1379,106 @@ begin
   );
 
   return jsonb_build_object('is_public', false);
+end;
+$$;
+
+-- -- 16. support is a role (017's body) ------------------------------------------------------------------------------
+create or replace function public.service_update_profile_metadata(
+  actor_user uuid,
+  target_user uuid,
+  profile_patch jsonb,
+  reason text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  before_row jsonb;
+  after_row jsonb;
+  patch_keys text[];
+  bad_keys text[];
+  new_role text;
+  new_tier text;
+begin
+  perform public._assert_service_admin_actor(actor_user);
+
+  if target_user is null then
+    raise exception 'target_user is required';
+  end if;
+  if profile_patch is null or jsonb_typeof(profile_patch) <> 'object' then
+    raise exception 'profile_patch must be a JSON object';
+  end if;
+
+  select array_agg(key order by key) into patch_keys
+  from jsonb_object_keys(profile_patch) as keys(key);
+
+  select array_agg(key order by key) into bad_keys
+  from jsonb_object_keys(profile_patch) as keys(key)
+  where key not in ('role', 'tier', 'display_name', 'is_founder');
+
+  if bad_keys is not null then
+    raise exception 'unsupported profile metadata keys: %', array_to_string(bad_keys, ', ');
+  end if;
+
+  if profile_patch ? 'role' then
+    new_role := profile_patch->>'role';
+    if new_role not in ('user', 'support', 'developer', 'admin') then -- 253: 050's own list
+      raise exception 'invalid role: %', new_role;
+    end if;
+  end if;
+
+  if profile_patch ? 'tier' then
+    new_tier := profile_patch->>'tier';
+    if new_tier not in ('free', 'premium') then
+      raise exception 'invalid tier: %', new_tier;
+    end if;
+  end if;
+
+  if profile_patch ? 'is_founder'
+     and jsonb_typeof(profile_patch->'is_founder') <> 'boolean' then
+    raise exception 'is_founder must be boolean';
+  end if;
+
+  select to_jsonb(p.*) into before_row
+  from public.profiles p
+  where p.id = target_user;
+
+  if before_row is null then
+    raise exception 'target profile not found';
+  end if;
+
+  update public.profiles
+    set role = case when profile_patch ? 'role' then new_role else role end,
+        tier = case when profile_patch ? 'tier' then new_tier else tier end,
+        display_name = case
+          when profile_patch ? 'display_name' then nullif(btrim(profile_patch->>'display_name'), '')
+          else display_name
+        end,
+        is_founder = case
+          when profile_patch ? 'is_founder' then (profile_patch->>'is_founder')::boolean
+          else is_founder
+        end,
+        updated_at = now()
+    where id = target_user;
+
+  select to_jsonb(p.*) into after_row
+  from public.profiles p
+  where p.id = target_user;
+
+  insert into public.admin_actions
+    (actor_id, target_id, action, before_value, after_value, reason)
+  values
+    (
+      actor_user,
+      target_user,
+      'update_user_metadata',
+      before_row,
+      jsonb_build_object('patch', profile_patch, 'profile', after_row, 'keys', coalesce(patch_keys, array[]::text[])),
+      reason
+    );
+
+  return jsonb_build_object('before', before_row, 'after', after_row);
 end;
 $$;

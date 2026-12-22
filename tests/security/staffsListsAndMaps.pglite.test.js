@@ -379,3 +379,12 @@ describe('15. a settlement staff removed is picked no longer', () => {
     expect((await visitor('select id from public.list_featured_dossiers()')).map((r) => r.id)).not.toContain(id);
   });
 });
+
+describe('16. support is a role', () => {
+  it('it is written; a word that is no role is refused', async () => {
+    await server(`select public.service_update_profile_metadata($1, $2, '{"role": "support"}'::jsonb, 'a reason')`, [ADMIN, SECOND]);
+    expect((await one('select role from public.profiles where id = $1', [SECOND])).role).toBe('support');
+    await expect(server(`select public.service_update_profile_metadata($1, $2, '{"role": "owner"}'::jsonb, 'a reason')`, [ADMIN, SECOND])).rejects.toThrow(/invalid role/);
+    await server(`select public.service_update_profile_metadata($1, $2, '{"role": "user"}'::jsonb, 'a reason')`, [ADMIN, SECOND]);
+  });
+});
