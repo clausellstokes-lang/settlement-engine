@@ -40,6 +40,18 @@ describe('the words of a running narration', () => {
     expect(said[0].closest('.lk-act').textContent).toMatch(/Narrate with AI/);
   });
 
+  it('no other line of a narration sells any, whatever it says of credits (row 1184)', () => {
+    for (const aiError of ['Narration is unavailable for now. No credits were charged. Try again later.',
+      'You have reached today\u2019s limit for narrations. No credits were charged. Try again tomorrow.',
+      'The narration broke off. What had arrived is kept. The credits for this narration were not returned. Write to Support and give this code: row-7.']) {
+      useStore.setState({ aiError });
+      render(<OutputContainer settlement={TOWN} />);
+      expect(screen.queryAllByText(aiError).length).toBeGreaterThan(0);
+      expect(screen.queryByRole('button', { name: /View plans/ })).toBeNull();
+      cleanup();
+    }
+  });
+
   it('a narration that broke off sells no credits; a shortage still opens the plans', () => {
     const words = 'The narration broke off. What had arrived is kept, and its credits are back.';
     useStore.setState({ aiError: words });
@@ -47,7 +59,7 @@ describe('the words of a running narration', () => {
     expect(screen.queryAllByText(words).length).toBeGreaterThan(0);
     expect(screen.queryByRole('button', { name: /View plans/ })).toBeNull();
     cleanup();
-    useStore.setState({ aiError: 'Insufficient credits (need 5, have 1)' });
+    useStore.setState({ aiError: 'You need 5 credits for this. You have 1.' });
     render(<OutputContainer settlement={TOWN} />);
     expect(screen.queryByRole('button', { name: /View plans/ })).not.toBeNull();
   });

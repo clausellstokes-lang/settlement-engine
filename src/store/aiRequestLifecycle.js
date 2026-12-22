@@ -25,6 +25,9 @@ export const NARRATIVE_FIELD_LABELS = Object.freeze({
   narrativeNotes: 'Writing a note for each page',
 });
 
+/** The credits do not reach: the page's own refusal, and the service's (generate-narrative/index.ts) in the same words. */
+export const creditsShortWords = (cost, balance) => `You need ${cost} ${cost === 1 ? 'credit' : 'credits'} for this. You have ${balance}.`;
+
 /** The wait before the first part arrives. */
 export const FIRST_AI_PROGRESS = 'Reading the settlement\u2026';
 

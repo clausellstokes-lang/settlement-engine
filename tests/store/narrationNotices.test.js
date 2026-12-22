@@ -105,3 +105,11 @@ it('nobody is signed in (row 1189): the page asks for the one act, and nothing i
   expect(await told()).toBe('Sign in to narrate this settlement.');
   expect(global.fetch).not.toHaveBeenCalled();
 });
+
+it('the credits do not reach (row 1191): one sentence, the page\'s own and the service\'s', async () => {
+  const short = storeOf({ isElevated: () => false, creditBalance: 1, auth: { modelPreference: 'anthropic_claude_opus_4_8' } });
+  expect(await told(short)).toMatch(/^You need \d+ credits for this\. You have 1\.$/);
+  answer(400, JSON.stringify({ error: 'You need 5 credits for this. You have 0.' }));
+  expect(await told()).toBe('You need 5 credits for this. You have 0.');
+  expect(H.kinds).toEqual(['credits', 'credits']);
+});

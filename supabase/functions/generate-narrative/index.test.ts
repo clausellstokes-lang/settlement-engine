@@ -306,7 +306,7 @@ scopedEnv.test('a PRE-STREAM throw (insufficient credits) RELEASES the 086 reser
     { userClient: user.userClient, adminClient: admin.adminClient },
   );
   assertEquals(res.status, 400);                                  // pre-stream throw → outer catch
-  assertEquals((await res.json()).error.startsWith('Insufficient credits'), true);
+  assertEquals((await res.json()).error, 'You need 5 credits for this. You have 0.');
 
   // The reservation was taken exactly once and RELEASED on the throw path.
   assertEquals(admin.rpc.filter((c) => c.fn === 'reserve_ai_spend').length, 1);

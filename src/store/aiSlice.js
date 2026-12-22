@@ -59,6 +59,7 @@ import {
 import { appendChronicleEntryAction } from './aiChronicleAppend.js';
 import {
   aiRequestDisposition,
+  creditsShortWords,
   FIRST_AI_PROGRESS,
   NARRATIVE_FIELD_LABELS,
   rereadCreditBalance,
@@ -310,7 +311,7 @@ export const createAiSlice = (set, get) => ({
       // The settlement changed, or another run began, while the mark was read: this press is over.
       if (get().aiLoading || get().settlement !== settlement) return;
       if (!free) {
-        set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
+        set(state => { state.aiError = creditsShortWords(cost, state.creditBalance); });
         track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
         return;
       }
@@ -665,7 +666,7 @@ export const createAiSlice = (set, get) => ({
     const cost = getAiCostForModel('progression', modelPreference);
     const elevated = get().isElevated();
     if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
+      set(state => { state.aiError = creditsShortWords(cost, state.creditBalance); });
       track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' });
       return;
     }

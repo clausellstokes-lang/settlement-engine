@@ -534,6 +534,8 @@ const TOTAL_BUDGET_MS = 55_000;        // whole call across retries (< edge wall
 const RUN_DEADLINE_MS = 130_000;
 /** What a reader is told of a run that did not narrate (src/lib/narrationWords.js holds the page's copy). */
 const NOT_NARRATED = 'The settlement was not narrated. Try again.';
+/** The credits do not reach (the page says the same of its own, src/store/aiRequestLifecycle.js :: creditsShortWords). */
+const creditsShortWords = (cost: number, balance: unknown) => `You need ${cost} ${cost === 1 ? 'credit' : 'credits'} for this. You have ${balance}.`;
 // A small line while the run works, so that a long model call is not taken for a dead one.
 const STILL_WORKING_MS = 10_000;
 
@@ -1258,7 +1260,7 @@ export async function handleGenerateNarrative(
           } else if (typeof precheckBalance === 'number' && precheckBalance < cost) {
             // Same message shape as the spend_credits insufficient-funds throw below,
             // so the client UI is unchanged — only the rate-limit unit is spared.
-            throw new Error(`Insufficient credits. Need ${cost}, have ${precheckBalance}.`);
+            throw new Error(creditsShortWords(cost, precheckBalance));
           }
         }
       }
@@ -1393,7 +1395,7 @@ export async function handleGenerateNarrative(
       if (!result.ok) {
         // Most common reason: insufficient_funds. Surface the balance so
         // the client UI can show "need N more credits" cleanly.
-        throw new Error(`Insufficient credits. Need ${cost}, have ${result.balance}.`);
+        throw new Error(creditsShortWords(cost, result.balance));
       }
       isElevated = Boolean(result.elevated);
       spendId = result.spend_id || null;
