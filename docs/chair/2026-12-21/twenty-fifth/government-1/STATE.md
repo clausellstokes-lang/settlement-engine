@@ -24,6 +24,13 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 - Beside the plan's names it exports `decisionOf(ps)`, `withCrisis(ps, crisis)`, `withoutCrisis(ps)`, `withStandingBack(ps)`: a crisis or an occupation that begins or ends (GOVERNMENT 5, GOVERNMENT 6). `withStandingBack` leaves the Occupiers' row on the roster; its caller takes it off afterwards.
 - `standingGovernmentOf` under an occupation is the government the town goes back to; `rulerTitleOf` keeps the title under a crisis unless the crisis's government has one (a regent).
 
+- E, the one lane: `lane/governments-2026-12-22` holds the tips of 1 to 6. Clashes settled by the owner of the file as the plan names it; `tests/helpers/seatedTown.js` keeps this seat's side, since the leaf takes an old council's row off at a fold alone.
+- F, the four pictures, `government-1/pictures/`, old above new, at 1280, device scale 2, the whole Power page: `merchants-under-mages` (city, Mages 26, Merchants 21 in the seat), `strongest-rules` (town, the Gentry), `village` (the Elders under a Headwoman, Religion a little stronger), `wizard-queen` (city). Old: cb1d721e76 under law 2; new: the one lane under law 3; the same seed and settings. The site's foot and the developer's button are left out of the picture.
+- Cured on the one lane while drawing: the tenth of its backing that every house owes whoever governs put 82 houses, the Mages' guild among them, behind the Merchants on the page (42 now, no share moves); three lines of "Rule and succession" said that the rulers weigh most where another power does; a plural power takes a plural verb in the power desk's lines ("the Elders keep it").
+
+## STALE IN THE PICTURES
+- None known. The old pages are the ground's, so they carry none of the later lanes' words.
+
 ## RED, NOT SORTED
 - NOT READ: the 401 test files that name what ONE 3 and ONE 11 touched were started once and the run was stopped at its time limit with no result. Read by name and green: governmentRecord, foldSeat, savedTownKeepsItsFigures (both), laterStepsOneSeat, governmentNeverAPower.walker (its arms in three runs, never in one).
 
@@ -36,8 +43,11 @@ Lane `lane/government-1-2026-12-22`, base cb1d721e76 (THE GROUND). Order: `seats
 
 ## SIGNED BY THE SEAT (tests re-aimed)
 - none
+- The guard's list of readers of the marked row's name was taken again at the merge: 72 files to 73, 130 readings to 136. The ten that rose were written by the other seats before the guard reached them; they are read, not cured.
+
+## LEFT
+- The dial stays at 2. The bands of the seat's share (powerStateProse, coupRiskLabel) are not read under law 3. The guard's arm (c) is not laid here: the reader's face has GOVERNMENT 3's own tests. The cases of plan 5 and the test files of the plan's appendix are for the one full run.
+- `vite.config.js`: whether `foldSeat.js` and `openSettlement.js` stand in FIRSTPAINT2_LAZY_DOMAIN is to be seen in a build; no build was run on this lane.
 
 ## RESUME PLAN
-1. E, the one lane: `lane/governments-2026-12-22`, made by GOVERNMENT 6, kept by this seat: merge the tips of 2, 3, 4 and 5 as they come (only a tip in which `git ls-files node_modules` prints nothing), forge a few dozen places under law 3, types and lint, push.
-2. F, the pictures, before anything else on that lane: the whole Power page at 1280, device scale 2, old above new: Merchants under stronger Mages, one where the strongest rules, a village, a city under a Wizard King or Queen.
-3. The guard's arm (c) on the one lane; the bands of ONE 11 read under law 3; the cases of plan 5; the test files of the plan's appendix, a part at a time.
+1. Merge a new tip of 2 to 6 into `lane/governments-2026-12-22` (only where `git ls-files node_modules` prints nothing), forge a few dozen places under law 3, types and lint, push. 2. The chair's one full run; its reds sorted by the chair.
