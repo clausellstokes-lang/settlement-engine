@@ -760,6 +760,9 @@ async function applyReferralReward(
   party: ReferralParty,
   userId: string,
 ): Promise<ReferralRewardKind> {
+  if (!await billingAccountIsActive(supabase, userId, 'referral_reward')) {
+    throw new Error('Referral party account is not active');
+  }
   const { data: profile, error: profileErr } = await supabase.from('profiles')
     .select('id, is_founder, stripe_customer_id')
     .eq('id', userId)

@@ -674,3 +674,19 @@ scopedEnv.test('a bill of no plan, to somebody who has no account here, is heard
   assertEquals([w.standing().credits, w.tables.money_events, w.payment.asked], [0, [], []]);
   await assertRejects(() => deliver(w, { ...bill, object: { ...bill.object, subscription: 'sub_x' } }), Error, 'no matching profile');
 });
+
+scopedEnv.test('a referral\'s reward to an account that is closed makes nothing at the payment service; the other\'s stands', async () => {
+  const w = makeWorld([{ ...CARTOGRAPHER, is_founder: true }, { id: THEM, banned_at: '2026-07-24T00:00:00Z' }]);
+  const client = w.deps.adminClient();
+  const { rpc } = client;
+  client.rpc = (fn: string, args: Row) => fn === 'grant_referral' ? Promise.resolve({ data: { ok: true, referral_id: 'r1', referrer_user_id: THEM }, error: null })
+    : fn === 'record_referral_grant_detail' ? Promise.resolve({ data: { ok: true }, error: null }) : rpc(fn, args);
+  client.auth.admin.getUserById = () => Promise.resolve({ data: { user: { email: 'them@example.test' } }, error: null });
+  const made: unknown[] = [];
+  Object.assign(w.deps.stripeClient, { coupons: { create: () => Promise.resolve({}) } });
+  Object.assign(w.deps.stripeClient.customers, { create: (c: unknown) => { made.push(c); return Promise.resolve({ id: 'cus_made' }); }, update: () => Promise.resolve({}) });
+  w.deps.referralEmailDispatch = () => Promise.resolve({ ok: true });
+  await deliver(w, p.billed);
+  assertEquals([made, w.standing(THEM).customer], [[], null]);
+  assertEquals(w.tables.credit_ledger.filter((r) => r.source === 'referral_reward').map((r) => r.user_id), [ME]);
+});

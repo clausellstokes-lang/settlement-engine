@@ -62,6 +62,7 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - a refund that is settled later has a row that names the account it is owed to. HELD. One case, red before it.
 - a row in the purchase list tells the day of the payment: a checkout, a plan's later bill, an automatic reload. HELD. One case, red before it.
 - a bill of no plan, to somebody who has no account here, is heard and moves nothing. HELD. One case, red before it.
+- a referral's reward to an account that is closed makes nothing at the payment service. HELD. One case, red before it.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
