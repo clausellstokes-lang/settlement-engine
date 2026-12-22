@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * servicesBandFold.test.js: THE BAND'S ONE EXCEPTION (LOOK HOUSES 9; ruled by the eighteenth chair at 09:07 UTC on
+ * servicesBandFold.test.js: THE BAND'S ONE EXCEPTION (since row 558 (2026-12-22) THE CRIMINAL GROUP IS EVERY OTHER GROUP: the band is gone, its exception with it; what follows is its record; LOOK HOUSES 9; ruled by the eighteenth chair at 09:07 UTC on
  * 2026-12-12). With the section fold's form the kit's (unit K5: its rule above and its room, unscoped), a fold inside the
  * Services page's band would draw a rule of its own under the band's top edge, and the band's top would be doubled. The band
  * is the houses' own class, so the exception is the houses' own: A FOLD'S HEAD INSIDE THE BAND DRAWS NO RULE AND TAKES NO
@@ -74,28 +74,23 @@ function won(el, prop) {
 const nil = (v) => v === '' || /^0(px|rem|em)?$/.test(v);
 const drawsRule = (el) => !nil(won(el, 'border-top-width')) && !['', 'none', 'hidden'].includes(won(el, 'border-top-style'));
 
-describe('a section fold\'s head inside the band draws no rule and takes no room of its own', () => {
+describe('a section fold\'s head in the criminal group is every other group\'s (row 558)', () => {
   test('ANCHOR: outside the band the fold is the kit\'s, its rule above and its room (so the reading reads)', () => {
     const at = laid();
     expect(drawsRule(at('plain', '.lk-secfold'))).toBe(true);
     expect(nil(won(at('plain', '.lk-secfold'), 'padding-top'))).toBe(false);
   });
-  test('inside the band: no rule above the fold\'s head, on the fold, its head or the head\'s words', () => {
+  // RE-AIMED 2026-12-22 (RUN 2, row 558): the criminal services stand on the same paper, ink and rule as every other group, so the band and its
+  // one exception are gone. Every value the kit's fold takes is the same for both groups; was: no rule and no room inside the band.
+  test('the criminal group draws what every other group draws, on the group, its fold, its head and the head\'s words', () => {
     const at = laid();
-    for (const sel of ['.lk-secfold', '.lk-secfold__summary', '.lk-sechead__text']) expect(drawsRule(at('criminal', sel)), sel).toBe(false);
-  });
-  test('inside the band: no room above the fold\'s head of its own, on the fold, its head or the head\'s words', () => {
-    const at = laid();
-    for (const sel of ['.lk-secfold', '.lk-secfold__summary', '.lk-sechead__text']) {
-      expect(nil(won(at('criminal', sel), 'padding-top')), `${sel} padding-top`).toBe(true);
-      expect(nil(won(at('criminal', sel), 'margin-top')), `${sel} margin-top`).toBe(true);
+    const group = (cat) => document.querySelector(`[data-cat="${cat}"]`);
+    expect(drawsRule(at('criminal', '.lk-secfold')), 'its fold draws the kit\'s rule').toBe(true);
+    expect(drawsRule(group('criminal')), 'the group draws no edge of its own').toBe(false);
+    for (const prop of Object.keys(SETTERS)) {
+      expect(won(group('criminal'), prop), prop).toBe(won(group('plain'), prop));
+      for (const sel of ['.lk-secfold', '.lk-secfold__summary', '.lk-sechead__text']) expect(won(at('criminal', sel), prop), `${sel} ${prop}`).toBe(won(at('plain', sel), prop));
     }
-  });
-  test('the band keeps its own top edge, the one edge', () => {
-    const at = laid();
-    const band = document.querySelector('[data-cat="criminal"]');
-    expect(drawsRule(band)).toBe(true);
-    expect(at('criminal', '.lk-secfold').closest('.lk-services-cat--criminal')).toBe(band);
   });
   test('said without !important, in the bill\'s sheet', () => {
     expect(BILL).toMatch(/\.lk-services-/);
@@ -136,10 +131,10 @@ describe('UNIT T: the first fold under the search field draws no rule of its own
     expect(won(at('first', '.lk-secfold'), 'padding-top')).toBe(won(at('second', '.lk-secfold'), 'padding-top'));
     expect(nil(won(at('first', '.lk-secfold'), 'padding-top'))).toBe(false);
   });
-  test('where the band is first, the band\'s exception stands: no rule and no room of its own, the band\'s edge the one', () => {
+  test('where the criminal group is first, it is the first fold under the field like any other (row 558)', () => {
     const at = laidTop('band');
     expect(drawsRule(at('criminal', '.lk-secfold'))).toBe(false);
-    expect(nil(won(at('criminal', '.lk-secfold'), 'padding-top'))).toBe(true);
-    expect(drawsRule(document.querySelector('[data-cat="criminal"]'))).toBe(true);
+    expect(won(at('criminal', '.lk-secfold'), 'padding-top')).toBe(won(at('second', '.lk-secfold'), 'padding-top'));
+    expect(drawsRule(document.querySelector('[data-cat="criminal"]')), 'and it draws no edge of its own').toBe(false);
   });
 });
