@@ -89,7 +89,7 @@ const ANY_TOWNS_WORDS = Object.freeze(['availableServices', 'legacyAnnotations',
 const NOT_THE_NAME = /^(?:-|['\u2019]s? (?:guild|district|quarter|hall)\b| (?:who|command|commanders?|decisions?|garrison|campaigns?)\b)/i;
 /** After a power's name: the word of a house that bears it. Such a house keeps its name, and its id, where the power is none of the trade ("Mages' guild"). */
 const A_HOUSES_WORD = /^['\u2019]s? (?:guild|district|quarter|hall)\b/i;
-const A_HOUSES_PART = '(?!_(?:guild|district|quarter|hall)(?:$|[._:]))';
+const A_HOUSES_PART = /(?!_(?:guild|district|quarter|hall)(?:$|[._:]))/.source;
 /** The line an old event leaves of a strong merchant power, and the one it leaves where none is strong (generators/legacyGenerator.js). */
 const LEGACY_LINE = Object.freeze(['the merchants have mattered here ever since, and their power today was built up slowly over the years.', 'the merchants lost the place they held then, and have never won it back.']);
 /** Two of the birth's stored lines. */
@@ -110,6 +110,9 @@ const ARRIVAL_LINES = Object.freeze([
   ['A posted notice of new duties carries a seal nobody here seems willing to name.', 'People keep their purses close and watch anyone they do not know.'],
 ]);
 
+/** Two pieces of the patterns below, as patterns and not as words: the words of one sentence, and what ends it. */
+const ANY_WORDS = /[^.!?]*/.source;
+const SENTENCE_END = /[.!?]/.source;
 /** Each a pattern both sides read alike: one power's row speaks of another in it, by the kind of the power it speaks of (generators/power/factionStanding.js); the server's twin is `_reader_rival_notes`. */
 export const RIVAL_NOTES = Object.freeze({
   merchant: Object.freeze([
@@ -119,31 +122,31 @@ export const RIVAL_NOTES = Object.freeze({
     '[^.:]+ ha(?:s|ve) more say(?: now)?: the noble families keep their titles, their land and their precedence, but the money has moved\\.',
     'The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down\\.',
     'Still ahead of merchant interests in real influence, for now\\. They know the gap is narrowing and are arranging marriages accordingly\\.',
-    '[^.!?]*[Mm]erchant [Gg]uilds[^.!?]*[.!?]',
+    `${ANY_WORDS}[Mm]erchant [Gg]uilds${ANY_WORDS}${SENTENCE_END}`,
   ]),
   craft: Object.freeze([
     'The craft guilds currently carry more weight than they do, and the merchants are working to change that\\.',
     'The craft guilds are close behind, contesting every pricing and quality-standard decision they try to push through council\\.',
     'The craft guilds are present but outpaced; merchants set prices, craft masters object, and merchants win more often than not\\.',
-    '[^.!?]*[Cc]raft [Gg]uilds[^.!?]*[.!?]',
+    `${ANY_WORDS}[Cc]raft [Gg]uilds${ANY_WORDS}${SENTENCE_END}`,
   ]),
   religion: Object.freeze([
     'The clergy have more say in public affairs, so the arcane orders work around them and never challenge them openly\\.',
     'Ahead of the religious authorities in current influence, which they hold carefully: too much visible power invites accusations that they prefer to avoid\\.',
     'They and the religious authorities both keep people in line\\. The [^.]+ deals with bodies and the clergy with minds, and each wishes the other would keep quieter\\.',
-    '[^.!?]*[Rr]eligious [Aa]uthorities[^.!?]*[.!?]',
+    `${ANY_WORDS}[Rr]eligious [Aa]uthorities${ANY_WORDS}${SENTENCE_END}`,
   ]),
   arcane: Object.freeze([
     '[^.]+ ha(?:s|ve) more say right now, and the clergy cannot accept it\\.',
     "The arcane orders are present but operate in the clergy's shadow\\. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved\\.",
-    '[^.!?]*[Aa]rcane [Oo]rders[^.!?]*[.!?]',
+    `${ANY_WORDS}[Aa]rcane [Oo]rders${ANY_WORDS}${SENTENCE_END}`,
   ]),
   military: Object.freeze([
     'The [^.]+ is far stronger\\. They survive by bribing the lower ranks and making it costly to arrest the wrong people\\.',
     'They have more real pull than the military right now: officers on their payroll, and commanders who know better than to ask questions\\.',
     'They are roughly even with the military: the [^.]+ can arrest their people, and the guild can make every investigation costly\\.',
-    '[^.!?]*[Mm]ilitary/[Gg]uard[^.!?]*[.!?]',
-    '[^.!?]*[Mm]ilitary [Pp]arty[^.!?]*[.!?]',
+    `${ANY_WORDS}[Mm]ilitary/[Gg]uard${ANY_WORDS}${SENTENCE_END}`,
+    `${ANY_WORDS}[Mm]ilitary [Pp]arty${ANY_WORDS}${SENTENCE_END}`,
   ]),
   steward: Object.freeze([
     "The steward rules in the lord's name, and the household is where that right comes from, but who signs what has become a tangle\\.",
@@ -164,10 +167,10 @@ export const RIVAL_NOTES = Object.freeze({
     'They denounce the guild from the pulpit; the guild gives openly to the poor and makes the denunciations look selective\\.',
   ]),
   nobility: Object.freeze([
-    '[^.!?]*[Nn]oble [Hh]ouses[^.!?]*[.!?]',
-    '[^.!?]*[Nn]oble [Ff]amilies[^.!?]*[.!?]',
-    '[^.!?]*[Ll]anded [Gg]entry[^.!?]*[.!?]',
-    '[^.!?]*[Mm]anor [Hh]ousehold[^.!?]*[.!?]',
+    `${ANY_WORDS}[Nn]oble [Hh]ouses${ANY_WORDS}${SENTENCE_END}`,
+    `${ANY_WORDS}[Nn]oble [Ff]amilies${ANY_WORDS}${SENTENCE_END}`,
+    `${ANY_WORDS}[Ll]anded [Gg]entry${ANY_WORDS}${SENTENCE_END}`,
+    `${ANY_WORDS}[Mm]anor [Hh]ousehold${ANY_WORDS}${SENTENCE_END}`,
   ]),
 });
 /** The houses a power's own kind of government sits in (data/governmentGrid.js :: GOVERNMENT_HOUSES), which would tell the holder; the server's twin is `_reader_holder_houses`. @type {Readonly<Record<string, ReadonlyArray<string>>>} */
@@ -377,7 +380,7 @@ const literal = (text) => text.replace(/[\\.*+?^${}()|[\]]/g, '\\$&');
  * @param {string} text @param {Holder} h @param {string} who the person's name @returns {string}
  */
 const titleTold = (text, h, who) => h.titles.reduce((t, [was, now]) => {
-  const before = h.names.includes(was) ? `${literal(who)}, the ` : "(?:(?<![A-Za-z])[Tt]he|['\u2019]s) ";
+  const before = h.names.includes(was) ? `${literal(who)}, the ` : /(?:(?<![A-Za-z])[Tt]he|['\u2019]s) /.source;
   return t.replace(new RegExp(`(${before}(?:Acting )?)${literal(was)}(?![A-Za-z0-9]|(?:['\u2019]s?)? [A-Z])`, 'g'), (_whole, head) => head + now)
     .replace(new RegExp(`((?<![A-Za-z])[Tt]he (?:acting )?)${literal(foldCase(was))}(?![A-Za-z0-9])`, 'g'), (_whole, head) => head + foldCase(now));
 }, text);

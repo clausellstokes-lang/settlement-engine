@@ -396,6 +396,29 @@ const AUTHORED_VOCABULARY_ALLOWLIST = Object.freeze({
     'Deficit — Active Famine': { count: 1, why: 'the FOOD_POOL_OF key :266 — transcribes src/data/bandLadders.js :: FOOD_SECURITY_BANDS.famine byte for byte (the label\'s one home since EM-R0d; foodGenerator.js reads it through foodSecurityBandOf), and the map\'s own docblock (:40, :255) names that source.' },
     '—': { count: 2, why: 'the two `.split(\'—\')` DELIMITERS at :323 (safetyPoolKey) and :1728 (the Systems Health rung) — the separator they split on is composed by src/generators/safetyProfile.js:235 (`${strain} — ${condition}`). A parser argument, not copy: it burns WITH the producer, the same way Tier 3\'s six banked JSX dashes do.' },
   }),
+
+  // RUN 2 (2026-12-22): EIGHT MORE TRANSCRIPTIONS, each a stored line a reader's page finds a record by and never prints as it stands.
+  // The producers write these dashes and saved settlements hold them, so the key is spelled as stored; the printed form carries none.
+  'src/data/readyLines/publicOrder.js': Object.freeze({
+    'Controlled — Authoritarian': { count: 1, why: 'the KEY of the ready lines of one stored safety band: transcribes src/generators/safetyProfile.js byte for byte; the lines under it carry no dash.' },
+    'Dangerous — Criminal Governance': { count: 1, why: 'the KEY of the ready lines of one stored safety band: transcribes src/generators/safetyProfile.js byte for byte; the lines under it carry no dash.' },
+  }),
+  'src/domain/editKit/ready/safety.js': Object.freeze({
+    'Controlled — Authoritarian': { count: 1, why: 'a comparison with the stored safety band src/generators/safetyProfile.js writes; never printed.' },
+  }),
+  'src/domain/display/printedNames.js': Object.freeze({
+    'Military services — standing army leasing, siege engineering, garrison contracts': { count: 1, why: 'the KEY of OTHER_WORDS (row 560s, the names as printed): transcribes src/generators/economy/economicState.js byte for byte; the value it prints has no dash.' },
+  }),
+  'src/domain/display/townText.js': Object.freeze({
+    'Deficit — Active Famine': { count: 1, why: 'FAMINE_STORED (row 496): transcribes src/data/bandLadders.js :: FOOD_SECURITY_BANDS.famine; compared and never printed, the page says "Active famine".' },
+  }),
+  'src/domain/display/veilHeldHouseFormerLines.js': Object.freeze({
+    'The smuggling network is moving something unusual this week — not the normal contraband. Someone wants to know what it is before it arrives.': { count: 1, why: 'HELD_KIND_CUT_FORMER_LINES.smuggling (EDIT TABS 10): a former text, kept so that a line stored before the change is still held back; matched exactly, never printed.' },
+  }),
+  'src/domain/seat/readerFace.js': Object.freeze({
+    'Unstable — criminal governance': { count: 1, why: 'STABILITY: transcribes src/generators/power/governanceNarrative.js; the stored band the reader\'s face takes away.' },
+    'Dangerous — Criminal Governance': { count: 1, why: 'SAFETY_LABEL: transcribes src/generators/safetyProfile.js; the stored band the reader\'s face takes away.' },
+  }),
 });
 
 /**
