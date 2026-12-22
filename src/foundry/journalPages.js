@@ -271,7 +271,7 @@ function powerPage(vm, houses = [], settlement = vm.raw) {
     kv('Government', p.head?.government || p.governmentType),
     p.head ? kv('The seat', p.head.seat) : null,
     p.head ? kv('Ruler', p.head.ruler) : null,
-    kv('Stability', typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability),
+    kv('Stability', stabilityPrinted(typeof p.stability === 'object' ? (p.stability?.label ?? p.stability?.value) : p.stability)),
     // The band in words, not the score (the machinery off the reader's page; B4).
     p.legitimacy?.label ? kv('Public legitimacy', cap(p.legitimacy.label)) : null,
     p.head?.how || p.head?.why ? md('', esc([p.head.how, p.head.why].filter(Boolean).join(' '))) : null,
@@ -644,3 +644,4 @@ import { RESOURCE_DISPLAY_LABELS } from '../domain/display/resourceDisplayName.j
 import { resourceKeysInLine } from '../domain/display/resourceKeysInLine.js'; // PDF-CURE AR-25a
 import { incomeDisplayName } from '../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
 import { formatCount } from '../domain/formatNumber.js'; // Sort 20 (N-105 point 5): the population through the app's own number format, as the header and the PDF print it; at the end of the file, so no cited line moves
+import { stabilityPrinted } from '../domain/display/stabilityWords.js'; // row 1100: the words after "Stability" as the page prints them; at the end of the file, so no cited line moves

@@ -56,6 +56,9 @@ export const SEAT_MINT_TITLES = Object.freeze({
   'Arcane Council': "the council's archmage",
 });
 
+/** The words of a crown's own person where the table above holds no row of that power (GOVERNMENT ONE 7): words the tables already print. */
+const OWN_WORK_TITLES = Object.freeze({ Military: 'the commander', Elders: 'the eldest' });
+
 /** R-P2's fallback, and R-P4's: "the head of <power name>". @param {string} power */
 export const headOf = (power) => `the head of ${power}`;
 
@@ -98,10 +101,17 @@ const OTHER_FALLBACK = Object.freeze({ role: 'Leader', category: 'other', titleK
 /**
  * The seat mint's title for a governing power, and whether the fallback fired.
  * @param {string} power the governing power's display name
+ * @param {import('../../domain/seat/seatOffice.js').SeatOffice | null} [office] what the record's seat gives, where it names one (GOVERNMENT ONE 7)
  * @returns {{ title: string, fallback: boolean }}
  */
-export function seatMintTitleFor(power) {
+export function seatMintTitleFor(power, office = null) {
   const name = String(power || '').trim();
+  if (office) {
+    // a crown's title is never the person's: the card says what the person is in their own power
+    const given = office.crown ? SEAT_MINT_TITLES[bornNameOf(name)] || OWN_WORK_TITLES[name] : (office.title || office.first) && `the ${String(office.title || office.first).toLowerCase()}`;
+    if (given && !(office.crown && office.kind === 'noble')) return { title: given, fallback: false };
+    return { title: headOf(powerNameWithArticle(name) || 'the seat'), fallback: true };
+  }
   const title = SEAT_MINT_TITLES[bornNameOf(currentGovernmentName(name))]; // CULTURE-TRUE 127 (U6b): an old name reads as the new (the head's line prints the name it holds)
   return title ? { title, fallback: false } : { title: headOf(name || 'the seat'), fallback: true };
 }
@@ -122,4 +132,5 @@ export function otherMintRowFor(power) {
 }
 
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
+import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
 import { currentGovernmentName } from '../../data/governmentNameAliases.js'; // CULTURE-TRUE 127 (U6b): the one alias table

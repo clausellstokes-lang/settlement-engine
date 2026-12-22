@@ -89,7 +89,7 @@ export const generateSingleNPC = ( // exported for people/representatives.js (th
   hookRegistry,
   generationContext = null, options = {}, // options.hook === false: the birth seam draws the card's one hook itself; options.title: the face's title (item 15)
 ) => {
-  const gender = _rng() > 0.5 ? 'male' : 'female';
+  const drawnSex = _rng() > 0.5 ? 'male' : 'female'; const gender = options.sex || drawnSex; // the one who sits in a seat whose title has two forms takes the seat's; the draw is made all the same, so no later draw moves (GOVERNMENT ONE 7)
   const nameDraw = drawName(culture, gender, tier); // NAME FORMS BUILD 2 (unit 4): today's two draws, spent exactly; the name is made below, once the age is drawn
   const worldLaw = resolveGenerationWorldLaw(generationContext, config);
   const culturalTitle = pickCulturalTitle(culture, namingTier || culture);
