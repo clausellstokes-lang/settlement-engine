@@ -59,6 +59,7 @@ import {
 } from './campaignPulseHelpers.js';
 import { track, EVENTS } from '../lib/analytics.js';
 import { extractRegionalGraphSnapshot } from '../lib/regionalFingerprint.js';
+import { foldNow } from '../lib/settlementDoor.js'; // GOVERNMENT ONE 3: a stored settlement comes in folded
 
 const AUTH_SESSION_CHANGED_RESULT = Object.freeze({
   ok: false,
@@ -643,7 +644,7 @@ function restorePulseSnapshotOnDraft(
     const savedIndex = state.savedSettlements
       .findIndex(item => String(item.id) === String(saved.id));
     if (savedIndex === -1) continue;
-    const restoredSettlement = cloneJson(saved.settlement);
+    const restoredSettlement = cloneJson(foldNow(saved.settlement));
     // Read the PRE-UNDO registry BEFORE the row below is replaced, and lift it out of the
     // draft: the proxy is revoked when this producer returns, and the merged rows ride
     // into persistUpdates.
@@ -704,7 +705,7 @@ function restorePulseSnapshotOnDraft(
     // Rehydrate only a live view that belongs to this campaign, including a
     // different member opened after the snapshot was taken.
     if (snapshot.active && String(state.activeSaveId) === snapshot.active.saveId) {
-      state.settlement = cloneJson(snapshot.active.settlement);
+      state.settlement = cloneJson(foldNow(snapshot.active.settlement));
       // EM-E1: the active view is a SECOND clone of the same save, so it takes the same
       // merged registry its library row just took.
       if (state.settlement && rewoundBySave.has(String(state.activeSaveId))) state.settlement.decrees = cloneJson(rewoundBySave.get(String(state.activeSaveId)));
@@ -717,7 +718,7 @@ function restorePulseSnapshotOnDraft(
         .find(saved => String(saved.id) === String(state.activeSaveId));
       if (activeSnapshot && memberIds.has(String(activeSnapshot.id))) {
         const campaignState = activeSnapshot.campaignState || {};
-        state.settlement = cloneJson(activeSnapshot.settlement);
+        state.settlement = cloneJson(foldNow(activeSnapshot.settlement));
         // EM-E1: the same merge, on the other branch of the same rehydration.
         if (state.settlement && rewoundBySave.has(String(state.activeSaveId))) state.settlement.decrees = cloneJson(rewoundBySave.get(String(state.activeSaveId)));
         state.systemState = campaignState.systemState != null
