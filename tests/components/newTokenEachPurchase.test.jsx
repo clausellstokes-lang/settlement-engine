@@ -8,7 +8,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 
 const store = vi.hoisted(() => ({
   phase: 'draft', eventLog: [], aiSettlement: null, aiDailyLife: null, isElevated: () => false, canExport: () => false, canSave: () => true,
-  dossierEntitlements: {}, refreshDossierEntitlement: () => {}, setActiveSaveId: () => {}, setAuthModalOpen: () => {},
+  dossierEntitlements: { s1: false }, refreshDossierEntitlement: () => {}, setActiveSaveId: () => {}, setAuthModalOpen: () => {},
 }));
 vi.mock('../../src/config/buyThisDossier.js', () => ({ BUY_THIS_DOSSIER_ON: true }));
 vi.mock('../../src/store/index.js', () => {
