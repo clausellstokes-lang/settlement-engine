@@ -191,7 +191,7 @@ function crisisJournalPage(settlement) {
     s.stakes.length ? md('', `### ${CRISIS_PAGE_COPY.stakes}`,
       s.stakeLines.rows.map(k => `- **${esc(powerSentenceName(k.factionId))}** ${CRISIS_PAGE_COPY.stake[k.stake]}: ${esc(k.reason)}.`),
       s.stakeLines.untouched ? `- ${esc(s.stakeLines.untouched)}` : null) : null,
-    s.castHeld ? md('', `### ${CRISIS_PAGE_COPY.levers}`, s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`) : null,
+    s.castHeld || s.levers.length ? md('', `### ${CRISIS_PAGE_COPY.levers}`, s.levers.length ? s.levers.map(l => `- ${esc(institutionHouseLabelShownIn(l.institution, settlement))}${l.holderName ? `, held by ${esc(l.holderName)}` : ''}`) : `- ${CRISIS_PAGE_COPY.noLevers}`) : null,
     s.seeFirst.length ? md('', `### ${CRISIS_PAGE_COPY.seeFirst}`, s.seeFirst.map(f => `- **${esc(f.label)}**: ${esc(f.text)}`)) : null,
     s.ifNothingIsDone ? md('', `### ${CRISIS_PAGE_COPY.ifNothing}`, esc(s.ifNothingIsDone)) : null,
   ))) || null;

@@ -140,7 +140,8 @@ describe('the player export\'s realm snapshot reads the feed as a file made for 
     expect(lines).toBeGreaterThan(20);
     expect(powers).toBeGreaterThanOrEqual(4);
     expect(missing).toEqual([]);
-    expect({ listed, listedStrings, found }).toEqual({ listed: LISTED, listedStrings: 14, found: [] });
+    // RE-AIMED (10), by the chair's word of 02:25 UTC on 2026-12-22: 14 -> 10, four of these strings stood in the crisis's parts, which are kept back now (233)
+    expect({ listed, listedStrings, found }).toEqual({ listed: LISTED, listedStrings: 10, found: [] });
   }, 600000);
 
   test('real campaigns from births: the player export\'s realm snapshot names no hidden house and no hidden power; the owner\'s names each', async () => {

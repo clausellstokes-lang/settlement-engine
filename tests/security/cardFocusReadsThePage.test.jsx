@@ -16,6 +16,7 @@ import TOWNS from '../fixtures/surveyFinalTowns.json';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { atRestDossier } from '../../src/lib/gallery.js';
+import { powerSentenceName } from '../../src/domain/display/powerSentenceName.js';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
 import { useStore } from '../../src/store/index.js';
 import { preloadCampaignRuntimeForStore } from '../../src/store/campaignRuntimeBridge.js';
@@ -116,8 +117,13 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
       const index = buildDossierEntityIndex(dossierOf(true).settlement);
       /** @type {Array<[string, any, (c: Element, name: string) => Element|null|undefined]>} */
       const KINDS = [
-        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor}"] > details[open]`)],
-        ['faction', person, (c, name) => c.querySelector(`details[open] > summary[aria-label="${name} details"]`)],
+        // RE-AIMED (10), by the chair's word of 01:59 UTC on 2026-12-22: the person whose label is the printed name, or ends it after the title
+        ['npc', power, (c, name) => c.querySelector(`[id="${index.npcs.find((/** @type {any} */ n) => [n.label, n.currentName].some((l) => l && (l === name || name.endsWith(` ${l}`))))?.anchor}"] > details[open]`)],
+        // RE-AIMED (10), by the chair's word of 02:25 UTC: likewise the power: the one whose label is the printed name, or is printed so in a sentence (powerSentenceName)
+        ['faction', person, (c, name) => [...c.querySelectorAll('details[open] > summary[aria-label$=" details"]')].find((x) => {
+          const label = String(x.getAttribute('aria-label')).slice(0, -' details'.length);
+          return label === name || powerSentenceName(label) === name;
+        })],
       ];
       for (const [kind, other, open] of KINDS) {
         act(() => { useStore.setState({ ...EMPTY, ...held(other) }); });
