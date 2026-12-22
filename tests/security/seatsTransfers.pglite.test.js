@@ -111,3 +111,18 @@ describe('B: an ended pay page', () => {
     expect((await call('transfer_case_bind_nominee', id, BUYER)).ok).toBe(true);
   });
 });
+
+describe('B2: a pay page that never opened', () => {
+  it('puts the transfer back after ten minutes, and says so in its record', async () => {
+    await founder(SELLER);
+    const { case_id: id } = await open(SELLER, mail(BUYER));
+    expect((await call('transfer_case_bind_nominee', id, BUYER)).ok).toBe(true);
+    const aged = async (ago) => { await q('update public.founder_transfer_cases set updated_at = now() - $2::interval where id = $1', [id, ago]); expect(await call('expire_stale_transfer_cases')).toBe(0); return (await caseOf(id)).state; };
+    expect(await aged('5 minutes')).toBe('nominee_verified');
+    expect(await aged('1 hour')).toBe('initiated');
+    expect(await q("select actor from public.founder_transfer_events where case_id = $1 and event = 'no_session_regress'", [id])).toEqual([{ actor: 'system' }]);
+    expect((await call('transfer_case_bind_nominee', id, BUYER)).ok).toBe(true);
+    expect((await call('transfer_case_mark_awaiting_payment', id, 'cs_x')).ok).toBe(true);
+    expect(await aged('1 hour')).toBe('awaiting_payment');
+  });
+});

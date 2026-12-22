@@ -10,6 +10,7 @@
 -- Each function stands from its last body, with the lines marked 252:
 --   my_transfer_case_status(): 160.
 --   transfer_case_regress_awaiting_payment(text): 160.
+--   expire_stale_transfer_cases(): 160.
 --
 -- @rollback: restate each function from the file named beside it. No data moves.
 -- ----------------------------------------------------------------------------
@@ -86,3 +87,43 @@ $$;
 
 revoke all on function public.transfer_case_regress_awaiting_payment(text) from public;
 grant execute on function public.transfer_case_regress_awaiting_payment(text) to service_role;
+
+-- -- 3. so does a pay page that never opened ------------------------------------------------------------------------
+create or replace function public.expire_stale_transfer_cases()
+returns int
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare caller_role text; v_days int; v_count int := 0; r record;
+begin
+  caller_role := coalesce(current_setting('request.jwt.claim.role', true), auth.role());
+  if caller_role <> 'service_role' then
+    raise exception 'expire_stale_transfer_cases is service-role only (got: %)', caller_role;
+  end if;
+  v_days := public._founder_transfer_dial('expiry_days', 14);
+  for r in
+    update public.founder_transfer_cases
+      set state = 'expired', updated_at = now()
+      where state in ('initiated','nominee_verified','awaiting_payment')
+        and initiated_at < now() - make_interval(days => v_days)
+      returning id
+  loop
+    perform public._log_founder_transfer_event(r.id, 'system', 'expired', '{}'::jsonb);
+    v_count := v_count + 1;
+  end loop;
+  -- 252: a transfer whose pay page never opened
+  for r in
+    update public.founder_transfer_cases
+      set state = 'initiated', to_user = null, nominee_verified_at = null, updated_at = now()
+      where state = 'nominee_verified' and stripe_session_id is null and updated_at < now() - interval '10 minutes'
+      returning id
+  loop
+    perform public._log_founder_transfer_event(r.id, 'system', 'no_session_regress', '{}'::jsonb);
+  end loop;
+  return v_count;
+end;
+$$;
+
+revoke all on function public.expire_stale_transfer_cases() from public;
+grant execute on function public.expire_stale_transfer_cases() to service_role;
