@@ -144,7 +144,7 @@ describe('Compendium — dashboard + registry hubs', () => {
         // The landing (the owner, 2026-11-10: it replaced the Overview tab): its grid
         // is on screen and no section page is.
         expect(container.querySelector('nav[aria-label="Compendium sections"]'), `${id} renders the landing grid`).not.toBeNull();
-        expect(document.title, `${id} panel head`).toBe('SettlementForge Compendium');
+        expect(document.title, `${id} panel head`).toBe('Compendium · SettlementForge');
         // The dead address is REPLACED, and what it resolves to now carries no entry.
         expect(here(), `${id} address`).toBe('/compendium');
         const replaced = resolveLocation(here());

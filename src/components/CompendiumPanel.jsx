@@ -152,8 +152,8 @@ export function legacyCompendiumTarget(search, hash, customShown = customContent
 // The landing's own head (the old Overview tab's). Each section page's head lives in
 // lib/seoCompendium.js (COMPENDIUM_SECTION_META), shared with the prerender.
 const LANDING_META = Object.freeze({
-  title: 'SettlementForge Compendium',
-  desc: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, stresses, and calamities.',
+  title: 'Compendium · SettlementForge',
+  desc: 'Every list a settlement is forged from: its sizes, institutions, trade, powers, faiths, crises, and calamities.',
 });
 
 export default function CompendiumPanel({ config, standalone=false, routeEntry, routeSection }) {

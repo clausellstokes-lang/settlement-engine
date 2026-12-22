@@ -14,9 +14,9 @@ describe('compendiumEntryHead', () => {
 
   it('builds the entry title, description, canonical, and a DefinedTerm graph', () => {
     const h = compendiumEntryHead(entry);
-    expect(h.title).toBe('Thorp: SettlementForge Compendium');
-    expect(h.description).toContain('Thorp');
-    expect(h.description).toContain('(Tier)'); // the category, in brackets
+    expect(h.title).toBe('Thorp · Compendium · SettlementForge');
+    // RE-AIMED (NEW WORDS 2, row 16): the whole line, its category in brackets
+    expect(h.description).toBe('Thorp (Tier) in the SettlementForge Compendium, read from the same lists every settlement is forged from.');
     expect(h.canonical).toBe('https://settlementforge.com/compendium/tier-thorp');
     expect(h.ogType).toBe('article');
     expect(h.jsonLd['@type']).toBe('DefinedTerm');

@@ -79,7 +79,7 @@ describe('applyDocumentHead — per-route OG + Twitter', () => {
     expect(d).toBeTruthy();
     expect(d).not.toBe(DEFAULT_DESCRIPTION);
     // X-3 4 (a) (iv), 2026-12-15: the description as the chair worded it; the tab is the site's name alone (iii).
-    expect(d).toBe('Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.');
+    expect(d).toBe('Forge a settlement for your tabletop RPG: its economy, powers, people and history. Free, no account needed.');
     expect(document.title).toBe('SettlementForge');
     expect(d.length, 'a SERP snippet is truncated past ~155 characters').toBeLessThanOrEqual(155);
     expect(DEFAULT_DESCRIPTION.length, 'the site fallback is itself over the SERP limit').toBeLessThanOrEqual(155);
@@ -170,7 +170,7 @@ describe('the bare address carries the landing\'s description', () => {
       const m = html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`));
       return m ? m[1] : null;
     };
-    const ruled = 'Forge a settlement for your tabletop RPG: its economy, factions, people and history. Free, no account needed.';
+    const ruled = 'Forge a settlement for your tabletop RPG: its economy, powers, people and history. Free, no account needed.';
     expect(VIEW_DESCRIPTIONS.home).toBe(ruled);
     expect(read('name', 'description')).toBe(VIEW_DESCRIPTIONS.home);
     expect(read('property', 'og:description')).toBe(VIEW_DESCRIPTIONS.home);
