@@ -1,4 +1,4 @@
-# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0; the governments' tip fafc0881b8 taken in by 4b964a9226)
+# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0; the governments' tip fafc0881b8 taken in by 4b964a9226; the ground f5dac4e926 by e42d806539)
 
 BUILT, the order (k) to (p) with the owner's later words of 2026-12-22:
 - (k) 7bab10f2fc: "Change institutions", "Change trade goods", "Change crises" in the Actions, one page a kind that adds and takes out
@@ -12,7 +12,7 @@ BUILT, the order (k) to (p) with the owner's later words of 2026-12-22:
   words along), and the commit that lays the ruler's cut of legitimacy once and never mixes shares and sums.
 CASES: `removalKeepsTheSeat` 8, `removalLeavesNoWords` 2, `townChangingPage` 5, `townPagesDelete` 3, one each in `rumourEdits` and
 `personAttributeTie`, and the re-aimed ones below.
-PICTURES at 1280, looked at: `pictures/change-institutions-1280.jpg`, `npc-delete-1280.jpg`, `rumour-1280.jpg`.
+PICTURES at 1280, looked at: `pictures/change-institutions-1280.jpg`, `rumour-1280.jpg`, and the three named under (v).
 
 THE LAST PIECE, (q) to (t), by the chair's order of 09:13 and 09:16 UTC on 2026-12-22:
 - (q) `src/domain/townEdit/removeEntry.js`: `remove-event`, `remove-tension`, `remove-tie`, `remove-quarrel`, each `{ kind, id }`, the id the
@@ -32,6 +32,39 @@ NOT AS THE LETTER of (q), each told on the page before Save:
 - A HIGH quarrel had turned the direction of the powers' note; what it was before is not on the record, so it goes back to the one its writer
   gives in a quiet year ("declining" beside a landholding power, else "stable").
 - The economy's own sentence of a shortage is the economy's, and stays where a tension that said the same goes.
+
+(u) AND (v), by the chair's order of 09:39 UTC on 2026-12-22, one commit each:
+- (u) `leftPlace` says the thing and what it lacks, with no verb ("Merchant guilds, now without an NPC"); a house by its label, without the
+  catalogue's figures (`institutionHouseLabelShownIn`; the function of the order keeps them). Four lines the order does not name take the same
+  form: `face_not_made`, `handler_house_gone`, `lever_empty`, and "{name}, still named on {pages}". The names pressed under "Add" and
+  "Remove" stay as the list prints them, since two sizes of one house share a label.
+- (v) `src/components/townPages/NameChoice.jsx`, over `AddingNames.jsx`: "Tie", "Affiliation" and "Role" are names to press in columns, one
+  chosen; the search field over more than twelve. Whom a tie stands with now is in the list, on the black blot. The line over the roles is
+  the maker's own words and no longer narrows the list; the search field does. No drop-down list is left on the two pages.
+CASES: `leftWithoutAVerb` 1; re-aimed: `townPagesNewPersonOrder`, `townPagesPersonDice`, `townPagesDelete`, `noFoldOnASettlementsPage` (its
+excuse for the drop-down list is gone). HELD FOR READER 5: `townPagesPersonOneDoor.test.jsx:182`, by the chair's word of 09:55 UTC.
+PICTURE: `add-npc-1280.jpg`.
+NOT FINISHED: `personAttributePresentation`, `generationForkCensus`, `rulerPlaceLaw` and `editCorpusRatchet` were stopped at 15 minutes, together,
+with no result. They are not said to pass.
+
+(w), (x) AND (y), by the chair's order of 10:07 UTC on 2026-12-22:
+- (w) Temperament and flaw are names to press through `NameChoice.jsx`, A to Z, the one in use among them on the black blot. A list handed
+  no `find` has no search field.
+- (x) Goal (both parts), secret, presentation and hook show at most six ready sentences, A to Z. The dealing is
+  `src/components/townPages/readyHand.js`: pure, no chance, held by the page for the visit. The die puts in one not shown yet and deals five
+  others; nothing comes back until all have been shown. A row pressed, or the maker's own words written, leaves the six standing.
+- (y) The people search over a tie says "Search this list: " and the first name of the list. The rumour's page still says "Search people"
+  (QUILLS 2 has that page).
+DECIDED, open to a word: for these five parts the die now writes the sentence it dealt, where it wrote "ask again" before: the lister's own
+draw could have fallen on one already shown. Name, temperament, flaw and tie ask as before. Save is as it was.
+TOLD: a sentence the birth wrote for this person alone is not among the ready ones; it stands on the line, and no row is black until one is
+pressed. So it was before.
+CASES: `townPagesReadyHand` 3 (one for (w), one for (x) on the page, one for the dealing over nine sizes of list).
+PICTURE: `npc-page-1280.jpg`, the whole page of a city's ruler: 4,940 px to its end, where it was about 18,000.
+
+AFTER THE GROUND WAS TAKEN IN, a hole of (n) and (q) closed: a tie's sentence may name one of its two people alone, and the Overview went on
+printing it after that tie was deleted, changed or set to "None" (one city of the 18 settlements of `removeEntry`). Both of the Overview's
+lines are now said again wherever they repeat the old tie's own words. `removeEntry` holds the deletion and "None".
 
 MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences.mjs`, about 960 removals in runs of seven):
 - No error, no refusal. The seat moved by a removal: before, 27 of 56 crises and 2 of 59 institutions; now only where Occupiers leave.
@@ -67,10 +100,17 @@ RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20:
 - `townRumoursPage`: "Remove" on an added rumour, now "Delete", "Yes" on every one (e66ef05bfe); the one quill, now one a rumour.
 - `townPagesAddingActions`, `CrisisMark`, `TradeMark`, `OpenList`, `YesNo`, `WeightWarn`: the "Add ..." words and an empty choice, now the
   "Change ..." words and the settlement's own names chosen (2ebcfcef84); `noFoldOnASettlementsPage`: none pressed, now the own names.
+- `townPagesPersonDice`, second case: each part's list was the lister's whole list; now temperament and flaw hold the one in use too, and of
+  the sentences six at the most stand, ready ones alone; the order, the stakes and the tie as before ((w), (x)).
+- `townPagesDelete`, the ruler's case: a temperament is the press itself, no longer a button in a list row ((w)).
 - HELD FOR READER 5: `tests/security/townPagesPersonOneDoor.test.jsx:104`, 'Delete' at the end of the list, by the chair's word (387fc5dfdb).
+- HELD FOR READER 5: the same file, line 87 alone, by the chair's word of 10:22 UTC on 2026-12-22: the helper also takes a choice that is the
+  press itself, as a flaw's now is ((w)). Nothing the six cases claim changes.
 - `removalKeepsTheSeat` (my own case): the town with a council is now one whose holder raises it.
 
 RED, NOT SORTED:
+- `townPowersPage` (10 of 12): the ground's own. e47c50436a put "Change powers" in the page's Actions and took the quill "Rename the powers"
+  away; the cases still press that quill. This lane changes neither the page nor the test.
 - `tests/security/townPagesConnectionsReaders.pglite.test.jsx`, (PC): red at 76fdb4ebf0 too (1 failed, 2 passed there).
 - `personAttributeSecret`: "some want is refused beside a new secret", got 0. Looked at once: it counts goals refused on fresh births beside a
   new secret; neither "None" nor a new sentence is on that road. Left here.

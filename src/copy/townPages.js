@@ -162,6 +162,8 @@ const runOf = (names) => (names.length < 2 ? names.join('') : `${names.slice(0, 
 export const stillNamedLine = (name, pages) => `${name}, still named on ${runOf(pages)}`;
 /** The same in a maker's own words, which are never touched. @param {string} name @param {string[]} pages */
 export const ownNamesLine = (name, pages) => `Your own words on ${runOf(pages)} still name ${name}.`;
+/** What stands in a list's search field while it is empty: a name of that list. @param {string} name */
+export const searchThisList = (name) => `Search this list: ${name}`;
 /** A person's page asks it (REMOVING 1). @param {string} name */
 export const deleteQuestion = (name) => `Are you sure you want to delete ${name}?`;
 /** The page of a past event, a tension, a tie or a quarrel asks it (REMOVING 1, (q)); one with a name of its own by its name. */
