@@ -17,6 +17,7 @@
  * (curate mode: the eye; edit mode: the pencil; reading mode: empty).
  */
 
+import { orderByGroup } from '../../design/organic/lookOrder.js'; // inside each kind A to Z by the name printed; the kinds in the section's order
 import { useMemo, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { curateModelWithRumors, toggleShareEye } from '../../domain/display/rumorLift.js';
@@ -110,7 +111,7 @@ function SectionBlock({ section, preview, onToggle, mobile }) {
           {open ? `Fold the ${section.cards.length} boxes` : `Open the ${section.cards.length} boxes`}
         </Button>
       )}
-      {open && section.cards.map(c => (
+      {open && orderByGroup(section.cards, { nameOf: (c) => c.name, groupOf: (c) => c.kind, sequence: section.cards.map((c) => c.kind) }).flatMap((g) => g.members).map(c => (
         <Box key={`${c.kind}:${c.id}`} card={c} preview={preview} onToggle={onToggle} mobile={mobile} />
       ))}
     </section>
