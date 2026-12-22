@@ -43,6 +43,7 @@ import {
   classifyProviderError, classifyProviderThrow, healthFromClass, refusalForClass,
 } from '../ai-analyst/providerErrors.ts';
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
+import { ownKeyAnswered } from '../_shared/ownKeyHealth.ts';
 import { isStageEnabled, killSwitchRefusal } from '../_shared/surveyorStage.ts';
 import { splitForAnthropic } from '../_shared/anthropicCache.ts';
 import { countedInputTokens, creditsNotReturned, groundingTooLong, OWN_DAY_FULL, sentSliceIds } from '../_shared/promptEfficiency.ts';
@@ -348,6 +349,7 @@ export async function handleInterpretSession(
             throw new Error(`Anthropic ${resp.status}`);
           }
           const data = await resp.json();
+          await ownKeyAnswered(supabaseAdmin, supabaseUser, { userId: user.id, provider: INTERPRET_PROVIDER, byok: providerKey.byok }, (note) => logError('interpret-session', user.id, note, { stage: 'health' }));
           const usage = {
             input: countedInputTokens(data?.usage),
             output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,

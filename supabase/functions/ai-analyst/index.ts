@@ -42,6 +42,7 @@ import {
   classifyProviderError, classifyProviderThrow, healthFromClass, refusalForClass,
 } from './providerErrors.ts';
 import type { RefusalClass, ProviderErrorClass } from './providerErrors.ts';
+import { ownKeyAnswered } from '../_shared/ownKeyHealth.ts';
 // §3f: the ONE frozen event contract, shared with the client (single source of truth —
 // the freshness test pins bundle ≡ src/lib/analyticsEvents.js).
 import { EVENTS as ANALYTICS_EVENTS, EVENTS_REV as ANALYTICS_EVENTS_REV } from '../_shared/analyticsEventsBundle.js';
@@ -368,6 +369,7 @@ export async function handleAiAnalyst(
           throw new Error(`Anthropic ${resp.status}`);
         }
         const data = await resp.json();
+        await ownKeyAnswered(supabaseAdmin, supabaseUser, { userId: user.id, provider: ANALYST_PROVIDER, byok: providerKey.byok }, (note) => logError('ai-analyst', user.id, note, { stage: 'health' }));
         capturedUsage = {
           input: typeof data?.usage?.input_tokens === 'number' ? data.usage.input_tokens : null,
           output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,

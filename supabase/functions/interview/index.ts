@@ -44,6 +44,7 @@ import {
   classifyProviderError, classifyProviderThrow, healthFromClass, refusalForClass,
 } from '../ai-analyst/providerErrors.ts';
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
+import { ownKeyAnswered } from '../_shared/ownKeyHealth.ts';
 import {
   buildRetrievalBundle, bundleIsPlayerSafe, buildInterviewPrompt,
   parseInterviewAnswer, resolveInterview, interviewLogRecord,
@@ -295,6 +296,7 @@ export async function handleInterview(
           throw new Error(`Anthropic ${resp.status}`);
         }
         const data = await resp.json();
+        await ownKeyAnswered(supabaseAdmin, supabaseUser, { userId: user.id, provider: INTERVIEW_PROVIDER, byok: providerKey.byok }, (note) => logError('interview', user.id, note, { stage: 'health' }));
         capturedUsage = {
           input: typeof data?.usage?.input_tokens === 'number' ? data.usage.input_tokens : null,
           output: typeof data?.usage?.output_tokens === 'number' ? data.usage.output_tokens : null,

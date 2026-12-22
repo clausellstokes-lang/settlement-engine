@@ -25,6 +25,9 @@ const { handleConstructSettlement } = await import('../construct-settlement/inde
 const { handleConstructRealm } = await import('../construct-realm/index.ts');
 const { handleInterpretSession } = await import('../interpret-session/index.ts');
 const { handleSurveyorAutonomy } = await import('../surveyor-autonomy/index.ts');
+const { handleAiAnalyst } = await import('../ai-analyst/index.ts');
+const { handleInterview } = await import('../interview/index.ts');
+const { handleParley } = await import('../parley/index.ts');
 net.listen = realListen;
 scopedEnv.release();
 
@@ -86,7 +89,8 @@ async function run(handler: Handler, body: Row, o: Opts) {
     }),
   };
   const real = { error: console.error, warn: console.warn };
-  console.error = console.warn = () => {};
+  const logged: unknown[] = [];
+  console.error = console.warn = (...a: unknown[]) => { logged.push(a); };
   try {
     const res = await handler(
       new Request('https://edge/task', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: JSON.stringify(body) }),
@@ -96,7 +100,7 @@ async function run(handler: Handler, body: Row, o: Opts) {
         anthropicFetch: (_url: unknown, init?: RequestInit) => { sent.push(String(init?.body)); return Promise.resolve(o.provider()); },
       },
     );
-    return { status: res.status, body: await res.json(), events, rows, rpc, sent };
+    return { status: res.status, body: await res.json(), logged, events, rows, rpc, sent };
   } finally {
     console.error = real.error;
     console.warn = real.warn;
@@ -272,3 +276,30 @@ scopedEnv.test('two tasks asked of one model count one call at one rate', async 
   }
   assertEquals(cost.size >= 2, true);
 });
+
+// ── A maker's own key comes back into use after a good answer, in every task that may use one ──
+const ALL_EIGHT: typeof TASKS = [...TASKS,
+  ['ai-analyst', handleAiAnalyst as Handler, { question: 'Who holds the mill?', audience: 'dm' }],
+  ['interview', handleInterview as Handler, { question: 'Who holds the mill?', audience: 'dm' }],
+  ['parley', handleParley as Handler, { question: 'Who holds the mill?', personaLabel: 'Ada', personaSlice: { entries: [] } }],
+];
+const OWN = 'key-of-the-maker';
+
+for (const [name, handler, body] of ALL_EIGHT) {
+  scopedEnv.test(`${name}: an own key marked by a bad answer is healthy again after a good one, and nothing holds the key`, async () => {
+    const good = () => answered({ input_tokens: 1, output_tokens: 1 });
+    const health = (r: Awaited<ReturnType<typeof run>>) => r.rpc.filter((c) => c.fn === 'surveyor_byok_set_health').map((c) => c.args.p_health);
+    const own = (last: string) => ({ surveyor_byok_get: OWN, surveyor_byok_status: [{ provider: 'anthropic', has_key: true, health: last }] });
+    for (const last of ['down', 'rate_limited', 'invalid', 'out_of_credit']) {
+      const r = await run(handler, body, { provider: good, answers: own(last) });
+      assertEquals([...new Set(health(r))], ['healthy'], last);
+      assertEquals(JSON.stringify([r.body, r.rows, r.events, r.rpc, r.logged]).includes(OWN), false);
+    }
+    // A healthy one is not written again; the site's own key has no health; a bad answer still marks it, and a health that cannot be read holds nothing up.
+    assertEquals(health(await run(handler, body, { provider: good, answers: own('healthy') })), []);
+    assertEquals(health(await run(handler, body, { provider: good, answers: { surveyor_byok_status: [{ health: 'down' }] } })), []);
+    assertEquals([...new Set(health(await run(handler, body, { provider: () => new Response('', { status: 529 }), answers: own('healthy') })))], ['down']);
+    const unread = await run(handler, body, { provider: good, answers: { surveyor_byok_get: OWN, surveyor_byok_status: new Error('gone') } });
+    assertEquals([health(unread), unread.status], [[], (await run(handler, body, { provider: good, answers: own('healthy') })).status]);
+  });
+}

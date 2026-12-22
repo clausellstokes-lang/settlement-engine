@@ -34,6 +34,7 @@ import {
   classifyProviderError, classifyProviderThrow, healthFromClass, refusalForClass,
 } from '../ai-analyst/providerErrors.ts';
 import type { RefusalClass, ProviderErrorClass } from '../ai-analyst/providerErrors.ts';
+import { ownKeyAnswered } from '../_shared/ownKeyHealth.ts';
 import { isStageEnabled, killSwitchRefusal } from '../_shared/surveyorStage.ts';
 import { splitForAnthropic } from '../_shared/anthropicCache.ts';
 // THE CONSTRAINED-OUTPUT SEAM (wave L-WIRE): the surface's output schema rides the request
@@ -330,6 +331,7 @@ export async function handleConstructRealm(
             throw new Error(`Anthropic ${resp.status}`);
           }
           const data = await resp.json();
+          await ownKeyAnswered(supabaseAdmin, supabaseUser, { userId: user.id, provider: CONSTRUCT_PROVIDER, byok: providerKey.byok }, (note) => logError('construct-realm', user.id, note, { stage: 'health' }));
           fromCache += cachedInputTokens(data?.usage);
           const usage = {
             input: countedInputTokens(data?.usage),
