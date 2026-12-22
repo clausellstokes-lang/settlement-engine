@@ -16,7 +16,9 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - MERGE 2's second half ec8de34fd7 (new-words-6, new-words-5): 486fa71d14
 - MERGE 2's second half, closed, ddb05e937c (raw-commodities, new-words-15, rumours-edit): 742ff84a73
 - MERGE 2's 199da6fe4f (new-words-3, 4): 155898e836
-- MERGE 2's e756481de1 (new-words-16, ink): the merge after 71802ae5ac
+- MERGE 2's e756481de1 (new-words-16, ink; its first half closed): 359e781c22
+- MERGE 1's 75103932d0 (print-3, 2, 1; closed): 2fa6f63d83, joined with the rest at 3b910853a9
+- EVERY LANE OF THE THREE GROUPS IS IN.
 
 ## CHOICES
 - `TownPersonPage.jsx`: the names lane's die (one name at a time) in the ground's page; the ground's mark for Undo stands before the name is written.
@@ -61,19 +63,34 @@ chair's message: accents, ground, then the pushed tips of MERGE 1 and MERGE 2 as
 - The account pages: the ground's form, no green word in it. `noGreenWords`: two rows of LEAVE left with their words (SettlementCard, SupplyChainsManager).
 - `InstitutionCard.jsx` stays away (LINKS 2). `versionsTab`, `lookPanelsExportSheet`, `lookPanelsEditStack`: four pins re-aimed to the merged print.
 
+- The prints: PRINT 1 to 3's rebuilt chapters stand, with the words lanes' printers in them; the ground's PowerStructure; no green in the print (row 1473 over
+  INK 1's inks); "Active crisis" with the crisis's one name; "Kinds of crime" as on the page; the cover's three thirds (row 1483) over MEND 2's (N).
+- "Criminal power" only where that power has a name of its own (row 1117), on the page, in the print and in the journal.
+- "thorpe" (row 1463) with our link form; `crimeKindsShown.js`, `foundationRowsShown.js`, `systemsHealthShown.js`, `foodAccountShown.js`: one leaf for page and print,
+  with the later rows' words. `crisisPage.js`: row 641's four reasons, row 1453's plurals.
+- `journalMarksCrisisRows`: the shares of four incomes as this copy prints them (gate tolls 5, grain sales 6, toll revenue 15, property rents 14); red on its figures before.
+- Row 307 ("Magic in the world", no question mark) stood on no lane: laid here, for the Guide names it so. The Guide's "the line that begins Change" is no control.
+- The power is "Arcane" in the Compendium's list of powers (the owner's later word).
+- Counted guards, measured on the whole: raw colours 749, borderRadius 32, boxShadow 44, rgba 85, tints 92, pills 31, prose numerics 151. Above the lowest side:
+  percent signs 33 (31), `TownBacksPage.jsx` (what a house backs) and `PowerStructure.jsx` (row 1505).
+- `domainGeneratorsBoundary`: QUILLS 2's fifteen files joined the list; it stays red on the town editor's files, as on the ground.
+
 ## SEEN
 - `src/domain/seat/readerFace.js` and its twin in SQL read the next word of a longer name by a plain capital (A to Z); a marked capital is not read as one.
 
 ## RED, NOT SORTED
 - `bar3PeopleTies` r2r-hamlet-10 and -3 (on the words base's list). `handlerNotCrossed`, two cases of the print ("the Black Circle", "the Thieves' Guild"):
   the ground's own wording, the pins say "The" and none.
+- presumptionClasses: 225 lines the lanes wrote, not banked. ruinFilterRoster (six files not enrolled), substrateFoodOneHome 2, goodNamesPrinted (e).
+- `seamPdfReadsTheTabs`, `bar7CardsMarkOnce` 3 (no sample town has a house a siege stops since SIEGE 1), `leftPdfReadsTheTabs` L29, `printedCardLinesAndRumors` 2,
+  `labelLadderParity` (Outlook's empty line), `tailExportsPdf3Batch3` E22, `npcCardStanding` 2 (the print says "Influence", PRINT 1's own).
 - phoneChromeFloor (4 cases), terrainReaderRouting (2), terrainReadSingleSource (GalleryDetail), partyLinkView (the control), launchLock.upsells (Import):
   files on the words base's list.
 
-## AT THE END, NOT YET DONE
-- The counted guards (deepCraftKillList, rawColorLiteral, launchPillHostWrap, proseNumerics) carry one side's figure and are measured once.
-- The made files: wiring census (its own tool), glossary, sitemap, edge shared bundle. `compendiumData.generated.js` is made again at each merge.
-- The owner's later words: "Mages" for the power still stands in `catalogData.js` (CD.powers).
+## THE END
+- Done: the counted guards; wiring census, sitemap, glossary (unchanged), presumption classes (shrunk), each by its own tool; the later words; the print's fifth argument
+  (`cardPowerLine`), `galleryByMaker` through `withSummaries`, the two rows of `noGreenWords`, the Guide's controls.
+- Not yet: the clashing test files and `tests/security` in parts; `npm run build:edge-shared`, once, LAST (after the last cure of a source file).
 
 ## WHERE TO GO ON
-- The next pushed tips of merge-a, merge-b, merge-b2, chair-small; then the page's end.
+- The two lines above, then one line to the chair.
