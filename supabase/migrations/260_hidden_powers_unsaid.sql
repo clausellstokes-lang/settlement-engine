@@ -228,10 +228,6 @@ begin
   if not always and coalesce(s.gallery_share_dm, false) then
     return public._reader_faced_row_as_laid(s, always);
   end if;
-  s.dossier_edits := public._seat_edits_cut(s.dossier_edits, s.data);
-  if jsonb_typeof(s.shared_copy -> 'dossier_edits') = 'array' then
-    s.shared_copy := jsonb_set(s.shared_copy, '{dossier_edits}', public._seat_edits_cut(s.shared_copy -> 'dossier_edits', copy_was));
-  end if;
   -- 260: before the face is laid, no power's line speaks of one its maker hides
   held := s.data;
   s.data := public._reader_rivals_unsaid(s.data, null);

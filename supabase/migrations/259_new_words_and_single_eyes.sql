@@ -30,7 +30,7 @@
 --   _closed_cards_cut; alter function public._reader_faced_row_as_laid(public.settlements, boolean) rename to _reader_faced_row; re-run 225's
 --   _edit_part_at, _edit_part_fields and _edit_field_path, 248's _own_words_cards, _own_words_placed and _dossier_edits_check, and 254's
 --   _eye_press and get_gallery_map; then drop function public._closed_texts_cut(jsonb, jsonb, text[]), public._edit_marks(jsonb, text[], boolean),
---   public._edit_marks_moved(jsonb, jsonb), public._seat_edits_cut(jsonb, jsonb),
+--   public._edit_marks_moved(jsonb, jsonb),
 --   public._text_repeats_cut(jsonb, text[], jsonb, jsonb, jsonb), public._text_repeats(jsonb, text[], text[]),
 --   public._stamped_texts_cut(jsonb, jsonb, boolean), public._edit_part_places(jsonb, text[]), public._edit_item_words(jsonb, text), public._edit_part_key(text), public._edit_parts().
 -- -----------------------------------------------------------------------------
@@ -626,24 +626,6 @@ as $$
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[], boolean) from public, anon, authenticated;
 
--- The maker's words without those written for the power in the seat where the face tells another in its place: its row is the folk's own there.
-create or replace function public._seat_edits_cut(edits jsonb, rec jsonb)
-returns jsonb
-language plpgsql
-immutable
-set search_path = public, pg_temp
-as $$
-declare
-  part text;
-begin
-  if jsonb_typeof(edits) is distinct from 'array' or strpos(edits::text, '"card:faction:') = 0 then return edits; end if;
-  part := 'card:faction:' || public._gallery_veil_card_id('faction', public._reader_face_holder(rec) -> 'row');
-  if part is null then return edits; end if;
-  return (select coalesce(jsonb_agg(x.v order by x.n), '[]'::jsonb) from jsonb_array_elements(edits) with ordinality as x(v, n) where (x.v ->> 'part') is distinct from part);
-end;
-$$;
-revoke all on function public._seat_edits_cut(jsonb, jsonb) from public, anon, authenticated;
-
 -- the row on the reader's face, and the maker's words for an item at the mark the face gives it
 create or replace function public._reader_faced_row(s public.settlements, always boolean)
 returns public.settlements
@@ -665,10 +647,6 @@ begin
                  where x.k like 'item:%' and public._edit_parts() ? x.k);
   if not always and coalesce(s.gallery_share_dm, false) then
     return public._reader_faced_row_as_laid(s, always);
-  end if;
-  s.dossier_edits := public._seat_edits_cut(s.dossier_edits, s.data);
-  if jsonb_typeof(s.shared_copy -> 'dossier_edits') = 'array' then
-    s.shared_copy := jsonb_set(s.shared_copy, '{dossier_edits}', public._seat_edits_cut(s.shared_copy -> 'dossier_edits', copy_was));
   end if;
   if cardinality(keys) = 0 then
     return public._reader_faced_row_as_laid(s, always);
