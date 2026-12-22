@@ -9,7 +9,7 @@
  * counts and wiring are pinned by the census and the frame's own tests.
  *
  * CREATE FOLDS 1 (the chair's ruling X-7 point 2 (k)): Create's two remaining kinds of fold head take the same pair,
- * Available Services' house heads (`src/components/ServicesTogglePanel.jsx`) and Trade's two list heads
+ * Available Services' house heads (`src/components/ServicesTogglePanel.jsx`) and Trade's list head
  * (`src/components/TradeDynamicsPanel.jsx`): folded the up-pointing mark, open the down-pointing one, at the head's
  * right end.
  */
@@ -81,10 +81,10 @@ describe('Create\'s category heads: the site\'s pair, folded up and open down', 
     expect(heads().slice(1).every((h) => markOf(h) === FOLDED)).toBe(true);
   });
 
-  test('Trade\'s two list heads: folded shows the up-pointing mark, open the down-pointing one', () => {
+  test('Trade\'s list head: folded shows the up-pointing mark, open the down-pointing one', () => {
     const body = foldBody(draw(), 'trade');
     const heads = () => [...body.querySelectorAll('button.cr-goods-head[aria-expanded]')];
-    expect(heads().length, 'Trade\'s two lists').toBe(2);
+    expect(heads().length, 'Trade\'s one list (MEND 1 (F5))').toBe(1);
     for (const h of heads()) {
       expect(h.getAttribute('aria-expanded'), h.textContent).toBe('false');
       expect(markOf(h), `folded: ${h.textContent}`).toBe(FOLDED);
@@ -92,6 +92,5 @@ describe('Create\'s category heads: the site\'s pair, folded up and open down', 
     fireEvent.click(heads()[0]);
     expect(heads()[0].getAttribute('aria-expanded')).toBe('true');
     expect(markOf(heads()[0]), `open: ${heads()[0].textContent}`).toBe(OPENED);
-    expect(markOf(heads()[1]), 'the other stays folded').toBe(FOLDED);
   });
 });

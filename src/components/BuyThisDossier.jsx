@@ -43,6 +43,7 @@ import Button from './primitives/Button.jsx';
 import AvailableAtLaunchPill from './primitives/AvailableAtLaunchPill.jsx';
 import DossierLadderModal from './dossier/DossierLadderModal.jsx';
 import ExportUnlockDialog from './dossier/ExportUnlockDialog.jsx';
+import { paidReturnLine, usePaidReturn } from '../lib/paidReturn.js';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
 
@@ -96,6 +97,7 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
   const effectiveSaveId = saveId ?? localSaveId;
   // `undefined` = never fetched. Guard the map so a partial store reads undefined.
   const cached = useStore(s => (effectiveSaveId ? s.dossierEntitlements?.[effectiveSaveId] : undefined));
+  const paid = usePaidReturn(effectiveSaveId); // paid already, the right on its way (MEND 1 (O))
   const canSave = useStore(s => (typeof s.canSave === 'function' ? s.canSave() : false));
   const refreshDossierEntitlement = useStore(s => s.refreshDossierEntitlement);
   const setActiveSaveId = useStore(s => s.setActiveSaveId);
@@ -342,7 +344,7 @@ function BuyThisDossierControl({ settlement, saveId = null, onSignIn, onSaveFirs
         onClick={() => { setError(null); setUnlockOpen(true); }}
         style={{ minHeight: 44, ...lockedButtonStyle }}
       >
-        {t('dossierExport.buySaved.cta')}
+        {paid ? paidReturnLine(paid) : t('dossierExport.buySaved.cta')}
         {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
       </Control>
       {error && <span style={errStyle(mobile)}>{error}</span>}

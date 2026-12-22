@@ -1401,11 +1401,11 @@ export async function handleStripeWebhook(
 // This webhook is the ONLY writer on both value-moving paths:
 //   * SIGNED-IN paid single_dossier session carrying supabase_user_id + save_id
 //     → grant_dossier_entitlement mints the durable right (claim-once on
-//       stripe_session_id). A grant failure must NOT break fulfilment — the
-//       one-shot download (client verify-single-dossier flow) is unchanged, so a
-//       failed durable grant is logged and the operator remediates off the
-//       (missing) entitlement row; throwing here would only strand the whole
-//       session in Stripe's retry loop for a right the buyer can still retro-claim.
+//       stripe_session_id). The right IS what this buyer paid for: they are led to
+//       no one-shot page and hold no voucher to claim by (MEND 1 (G), (P)). So a
+//       failure of the road (an error, a throw, no answer) is thrown on, and Stripe
+//       sends the event again: every step before it bears a second run. A refusal
+//       by the rule itself is logged for the operator and answered: no retry mends it.
 //   * ANONYMOUS paid single_dossier session (metadata.anonymous === 'true')
 //     → record single_dossier_purchases: the sha256 of the checkout token so the
 //       same-device token-claim path can prove the original buyer WITHOUT ever
@@ -1432,8 +1432,8 @@ async function sha256hex(s: string): Promise<string> {
  * SIGNED-IN single_dossier grant: mint the durable export right on the paid
  * session. Validates nothing itself — grant_dossier_entitlement re-checks that
  * the save exists AND belongs to the user ("save it first"), and is claim-once on
- * the session id. NEVER throws into the fulfilment path: a grant failure is logged
- * and swallowed (see the failure posture above).
+ * the session id. THROWS where the write itself failed, so that the event is sent
+ * again; a refusal by the rule is logged and answered (see the failure posture above).
  */
 async function grantDossierEntitlementForSession(
   supabase: ReturnType<typeof adminClient>,
@@ -1441,36 +1441,29 @@ async function grantDossierEntitlementForSession(
   saveId: string,
   sessionId: string,
 ): Promise<void> {
-  try {
-    const { data: grant, error: grantErr } = await supabase.rpc('grant_dossier_entitlement', {
-      p_user: userId,
-      p_save_id: saveId,
-      p_session_id: sessionId,
-      p_source: 'purchase',
-    });
-    if (grantErr) {
-      logError('stripe-webhook', userId, grantErr.message, {
-        stage: 'grant_dossier_entitlement', session_id: sessionId, save_id: saveId,
-      });
-      return;
-    }
-    if (!grant?.ok) {
-      // save_not_found / already_entitled / invalid_source — a business reason,
-      // not a transport failure. The one-shot download still worked; log so the
-      // operator can see a durable right that could not attach.
-      logError('stripe-webhook', userId, `grant_dossier_entitlement declined: ${grant?.reason ?? 'unknown'}`, {
-        stage: 'grant_dossier_entitlement', session_id: sessionId, save_id: saveId,
-      });
-      return;
-    }
-    console.log(`[stripe-webhook] dossier entitlement ${grant.entitlement_id} granted on session ${sessionId} (user ${userId}, save ${saveId}, already_existed=${grant.already_existed})`);
-  } catch (err) {
-    // Post-fulfilment convenience path: never let it reach the throw that would
-    // stall the whole session's retry loop.
-    logError('stripe-webhook', userId, err, {
+  const { data: grant, error: grantErr } = await supabase.rpc('grant_dossier_entitlement', {
+    p_user: userId,
+    p_save_id: saveId,
+    p_session_id: sessionId,
+    p_source: 'purchase',
+  });
+  if (grantErr || !grant) {
+    const why = grantErr?.message ?? 'no answer';
+    logError('stripe-webhook', userId, why, {
       stage: 'grant_dossier_entitlement', session_id: sessionId, save_id: saveId,
     });
+    throw new Error(`grant_dossier_entitlement failed: ${why}`);
   }
+  if (!grant.ok) {
+    // save_not_found / already_entitled / refunded / invalid_source: a refusal by the
+    // rule, not a failure of the road. The buyer paid and holds nothing new by it, so
+    // it is logged as an error for the operator, who makes it good by hand.
+    logError('stripe-webhook', userId, `grant_dossier_entitlement declined: ${grant.reason ?? 'unknown'}`, {
+      stage: 'grant_dossier_entitlement', session_id: sessionId, save_id: saveId,
+    });
+    return;
+  }
+  console.log(`[stripe-webhook] dossier entitlement ${grant.entitlement_id} granted on session ${sessionId} (user ${userId}, save ${saveId}, already_existed=${grant.already_existed})`);
 }
 
 /**
@@ -2964,11 +2957,12 @@ async function dispatchStripeEvent(
         // inside Stripe's own access controls. (A+ P0.2)
         //
         // DURABLE RIGHTS (108): the purchase ALSO feeds the export-rights ladder.
-        // Both branches are additive to the one-shot download and NEVER throw:
         //   * a SIGNED-IN buyer who bound a saved settlement at checkout gets a
-        //     durable re-download right on it (grant_dossier_entitlement);
+        //     durable re-download right on it (grant_dossier_entitlement); a write
+        //     that fails is thrown on, and the event is sent again (MEND 1 (P));
         //   * an ANONYMOUS buyer's purchase is recorded as a same-device
-        //     token-claim voucher (single_dossier_purchases).
+        //     token-claim voucher (single_dossier_purchases), additive to the
+        //     one-shot download, and never thrown.
         const dossierSaveId = session.metadata?.save_id || '';
         if (userId && dossierSaveId) {
           await grantDossierEntitlementForSession(supabase, userId, dossierSaveId, session.id);

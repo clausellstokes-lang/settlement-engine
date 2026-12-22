@@ -89,7 +89,8 @@ beforeEach(() => {
   mocks.mobile = false;
   mocks.nav.navigate = vi.fn();
   mocks.supa.rpc = vi.fn(async (name, args) => {
-    calls.push([name, args ?? null]);
+    // the listing's own question is the record; the summaries of what it answered are asked beside it (MEND 1 (B); tests/ui/gallerySummaryOnCard.test.jsx)
+    if (name !== 'get_gallery_summaries') calls.push([name, args ?? null]);
     return { data: name === 'list_gallery_dossiers' ? ROWS : [], error: null };
   });
   window.localStorage.clear();

@@ -408,7 +408,8 @@ describe('gallery.js - metadata, votes, comments', () => {
   it('updateGalleryMetadata patches public metadata columns', async () => {
     const update = vi.fn().mockReturnThis();
     const eq = vi.fn().mockResolvedValue({ error: null });
-    supabase.from.mockReturnValueOnce({ update, eq });
+    // a write that carries a cover reads first where the old one stands (lib/galleryCovers.js); here that read answers nothing
+    supabase.from.mockReturnValueOnce({}).mockReturnValueOnce({ update, eq });
     await updateGalleryMetadata('s1', { description: 'Hello', imageUrl: 'https://x.test/a.jpg', tags: 'a, b' });
     expect(update).toHaveBeenCalledWith(expect.objectContaining({
       gallery_description: 'Hello',
@@ -421,7 +422,8 @@ describe('gallery.js - metadata, votes, comments', () => {
   it('drops non-http public image URLs before patching metadata', async () => {
     const update = vi.fn().mockReturnThis();
     const eq = vi.fn().mockResolvedValue({ error: null });
-    supabase.from.mockReturnValueOnce({ update, eq });
+    // a write that carries a cover reads first where the old one stands (lib/galleryCovers.js); here that read answers nothing
+    supabase.from.mockReturnValueOnce({}).mockReturnValueOnce({ update, eq });
     await updateGalleryMetadata('s1', { imageUrl: 'javascript:alert(1)' });
     expect(update).toHaveBeenCalledWith(expect.objectContaining({
       gallery_image_url: null,
