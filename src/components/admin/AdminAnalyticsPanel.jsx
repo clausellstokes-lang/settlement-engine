@@ -120,7 +120,7 @@ export default function AdminAnalyticsPanel() {
 
       <div style={{ margin: `${SP.sm}px 0` }}>
         <Segmented
-          options={DASHBOARDS.map(d => ({ id: d.id, label: d.label }))}
+          options={[DASHBOARDS[0], ...orderByName(DASHBOARDS.slice(1), d => d.label)].map(d => ({ id: d.id, label: d.label }))}
           value={dashboard}
           onChange={setDashboard}
           size="sm"
@@ -164,3 +164,4 @@ export default function AdminAnalyticsPanel() {
     </section>
   );
 }
+import { orderByName } from '../../design/organic/lookOrder.js'; // LISTS 176; at the end of the file, so no cited line moves
