@@ -226,6 +226,8 @@ function alignCampaignAuthBoundary(get, user, session, { forceSession = false } 
   const previousOwnerId = state.auth?.user?.id ?? null;
   const nextOwnerId = user?.id ?? null;
   if (String(previousOwnerId || '') !== String(nextOwnerId || '')) {
+    // One account's count of credits is never another's (row 1015): it is unread until this one's is read.
+    state.setCreditBalance?.(previousOwnerId ? null : state.creditBalance ?? null);
     state.clearCampaigns?.({ ownerBoundary: true, nextOwnerId });
   } else if (forceSession || state.auth?.session !== session) {
     state.invalidateCampaignSession?.();
@@ -359,6 +361,7 @@ export const createAuthSlice = (set, get) => ({
       // Durable-rights cache is per-user — drop it on sign-out so a later user on
       // the same device never reads the previous account's entitlements.
       state.dossierEntitlements = {};
+      state.creditBalance = null; state.creditReadFailed = false; // nor their credits (row 1015)
     });
     endPaidReturn(); // a payment still on its way is its buyer's alone (lib/paidReturn.js)
     activateOutboxOwner(null);

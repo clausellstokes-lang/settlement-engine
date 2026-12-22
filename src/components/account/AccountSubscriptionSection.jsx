@@ -10,6 +10,7 @@
 import { lazy as _lazy, Suspense as _Suspense, useEffect, useState } from 'react';
 import { getTierDisplayName, getActivePacks } from '../../config/pricing.js';
 import { isConfigured, supabase } from '../../lib/supabase.js';
+import { CREDITS_UNREAD } from '../../store/creditsSlice.js';
 import { t } from '../../copy/index.js';
 import { GOLD, INK, MUTED, SECOND, CARD, sans, serif_, SP, FS, swatch, AMBER, launchSkin } from '../theme.js';
 import Section from './AccountSection.jsx';
@@ -25,6 +26,7 @@ export default function AccountSubscriptionSection({
   auth,
   isElevated,
   creditBalance,
+  creditReadFailed = false,
   activeSaves,
   inactiveSaves,
   maxSaves,
@@ -102,6 +104,9 @@ export default function AccountSubscriptionSection({
               {isElevated ? '\u221E' : creditBalance}
             </div>
           </div>
+          {!isElevated && creditBalance == null && creditReadFailed && (
+            <div role="alert" className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>{CREDITS_UNREAD}</div>
+          )}
           {!isElevated && creditBalance === 0 && freeNarrationUnused && (
             <div className="acct-list__note" style={{ color: swatch['#3A2F18'] }}>
               <span style={{ color: swatch['#2A7A2A'], fontWeight: 700 }}>Your first narration is free.</span>

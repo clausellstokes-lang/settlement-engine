@@ -177,7 +177,7 @@ function MenuRow({ icon = null, label, onClick, badge = null, trailing = null, a
  *   displayName?: string | null,
  *   isElevated?: boolean,
  *   unreadCount?: number,
- *   creditBalance?: number,
+ *   creditBalance?: number|null,
  *   showUpgrade?: boolean,
  *   upgradeLocked?: boolean,
  *   onSignIn?: () => void,
@@ -196,7 +196,7 @@ export default function AccountMenu({
   avatarUrl = null,
   isElevated = false,
   unreadCount,
-  creditBalance = 0,
+  creditBalance = null, // null: never read, so no count is printed (row 1015)
   showUpgrade = false,
   upgradeLocked = true,
   onSignIn,
@@ -490,8 +490,8 @@ export default function AccountMenu({
           <MenuRow
             icon={<CreditCard size={15} />}
             label="Plan & credits"
-            ariaLabel={`Plan & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
-            trailing={<span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
+            ariaLabel={creditBalance == null ? undefined : `Plan & credits, ${creditBalance} ${creditBalance === 1 ? 'credit' : 'credits'} left`}
+            trailing={creditBalance == null ? undefined : <span data-sf-credit-balance="" style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{creditBalance} {creditBalance === 1 ? 'credit' : 'credits'}</span>}
             onClick={choose(onManageSubscription)}
           />
           {showUpgrade && (

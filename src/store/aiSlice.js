@@ -32,6 +32,7 @@
 import { persistSaveUpdate } from './campaignSliceShared.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
+import { CREDITS_UNREAD } from './creditsSlice.js';
 import { track, EVENTS } from '../lib/analytics.js';
 // researchCapture.js is reached through import() only (captureAiPolished below), the house
 // idiom saveMoments.js / settlementRenameHelpers.js / canonLifecycleTelemetry.js already use.
@@ -298,8 +299,8 @@ export const createAiSlice = (set, get) => ({
     const runDailyLife = get().aiDailyLife;
     const cost = getAiCostForModel('narrative', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
+      set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
       track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
       return;
     }
@@ -586,8 +587,8 @@ export const createAiSlice = (set, get) => ({
     const modelPreference = get().auth?.modelPreference;
     const cost = getAiCostForModel('progression', modelPreference);
     const elevated = get().isElevated();
-    if (!elevated && creditBalance < cost) {
-      set(state => { state.aiError = `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
+    if (!elevated && (creditBalance == null || creditBalance < cost)) {
+      set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : `Insufficient credits (need ${cost}, have ${state.creditBalance})`; });
       track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' });
       return;
     }

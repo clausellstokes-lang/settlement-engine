@@ -123,6 +123,19 @@ const WAITING = 'Confirming your purchase…';
 const NOT_YET_CONFIRMED = 'Your purchase is not confirmed yet. Reload the page later. If nothing has changed, send your Stripe receipt through Support.';
 const UNCONFIRMED = 'This purchase could not be confirmed. If you were charged, send your Stripe receipt through Support.';
 
+/** One reading of the credits (row 1015): a count is kept, a failure is said to the store and never printed as nought. */
+const readCredits = async (fetchCreditBalance, setCreditBalance, live = () => true) => {
+  try {
+    const count = await fetchCreditBalance();
+    if (typeof count !== 'number') return null; // nobody is signed in
+    if (live()) setCreditBalance(count);
+    return count;
+  } catch {
+    if (live()) setCreditBalance(null, { failed: true });
+    return null;
+  }
+};
+
 export default function App() {
   const isMobile = useIsMobile();
   // THE PAINTED ARROW'S SWITCH (owner orders 2026-09-16): from 1024 px the header is the
@@ -232,8 +245,7 @@ export default function App() {
       const result = checkCheckoutResult();
 
       // Prime the balance on every mount (and capture it as the reconcile baseline).
-      const primed = await fetchCreditBalance().catch(() => 0);
-      if (!cancelled) setCreditBalance(primed);
+      const primed = await readCredits(fetchCreditBalance, setCreditBalance, () => !cancelled);
 
       // A saved settlement's PDF waits for its right in lib/awaitPaidPdf.js, with this page's words (MEND 1 (L2), (O)).
       const awaitPdf = () => import('./lib/awaitPaidPdf.js').then(({ awaitPaidPdf }) => awaitPaidPdf({
@@ -295,7 +307,7 @@ export default function App() {
           verifySession: (sid) => stripeLib.verifyCheckoutSession(sid),
           fetchCreditBalance: stripeLib.fetchCreditBalance,
           fetchTier: stripeLib.fetchProfileTier,
-          baselineBalance: primed,
+          baselineBalance: primed ?? Infinity, // unread, it proves no gain: the verified session alone answers
           onCreditBalance: (bal) => { if (!cancelled) setCreditBalance(bal); },
           onEntitlement: () => initAuth(),   // land the fresh tier/credits in the store
         });
@@ -357,9 +369,10 @@ export default function App() {
   // mount-only fetch above left a user who signed in after load with a stale
   // balance — blocking AI actions and pushing the purchase modal despite credits.
   useEffect(() => {
-    if (authLoading) return;
-    import('./lib/stripe.js').then(({ fetchCreditBalance }) =>
-      fetchCreditBalance().then(bal => setCreditBalance(bal)));
+    if (authLoading) return undefined;
+    let live = true;
+    import('./lib/stripe.js').then(({ fetchCreditBalance }) => readCredits(fetchCreditBalance, setCreditBalance, () => live)).catch(() => {});
+    return () => { live = false; };
   }, [authLoading, authUserId, setCreditBalance]);
 
   // F23: refetch credits + tier on tab focus / visibility (throttled to once per
@@ -375,7 +388,7 @@ export default function App() {
       if (now - last < 15000) return;
       last = now;
       import('./lib/stripe.js').then(async ({ fetchCreditBalance, fetchProfileTier }) => {
-        try { setCreditBalance(await fetchCreditBalance()); } catch { /* ignore */ }
+        await readCredits(fetchCreditBalance, setCreditBalance);
         // Only chase a tier flip for non-premium accounts (elevated/premium have
         // nothing to gain, anon has no profile).
         if (authTier !== 'anon' && authTier !== 'premium') {

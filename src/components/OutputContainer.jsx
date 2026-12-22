@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 
 import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
-import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
+import { useStore } from '../store/index.js'; import { CREDITS_UNREAD } from '../store/creditsSlice.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
@@ -808,7 +808,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
   // are closed DossierSessionNotices keeps the CTA disabled with its launch pill.
   // DossierSessionNotices owns the empty-band gating. (B1.)
-  const aiErrorIsCredits = !!aiError && /credit/i.test(String(aiError));
+  const aiErrorIsCredits = !!aiError && aiError !== CREDITS_UNREAD && /credit/i.test(String(aiError));
   const openCreditsMoment = () => {
     navigate('pricing');
   };
