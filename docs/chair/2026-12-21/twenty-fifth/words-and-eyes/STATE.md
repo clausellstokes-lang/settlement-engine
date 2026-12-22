@@ -1,9 +1,9 @@
 # FIX 9: the new words and the single eyes (259), the hidden powers (260), the Gallery's searches (261). STATE
 
-LANE `lane/words-and-eyes-2026-12-22`, cut from the server lane at dd2bef52bb; its tip at 056bf9d0f3 is merged in.
+LANE `lane/words-and-eyes-2026-12-22`, cut from the server lane at dd2bef52bb; its tip at 0862afbfd2 is merged in.
 
 BUILT, HELD for READER 4 and READER 1
-- 1d0f8e7c34, 3224a8585a, d161561ab2, 59fc9e61c5, f407334687: `supabase/migrations/259_new_words_and_single_eyes.sql`: (a) to (e) of the order, one table read by the write, the reads, the eye's door and the cut.
+- 1d0f8e7c34, 3224a8585a, d161561ab2, 59fc9e61c5, db31469175: `supabase/migrations/259_new_words_and_single_eyes.sql`: (a) to (e) of the order, one table read by the write, the reads, the eye's door and the cut.
 - The cases: `newWordsEveryRoad`, `singleTextEyes`, `wordsFollowARename` (`.pglite.test.js`, 25 cases) with `newWordsBench.js`. `functionGrantClasses.js`: the new functions' rows, by the grants 259 states.
 - db219c33fe: `supabase/migrations/260_hidden_powers_unsaid.sql` and its twin in `src/domain/seat/readerFace.js` (RIVAL_NOTES, HOLDERS_HOUSES): a hidden power is spoken of by no other power's line, and its house of government leaves with it. Cases: `tests/security/hiddenPowersUnsaid.pglite.test.js`, `tests/domain/seat/hiddenPowersUnsaid.test.js`.
 - 160365fde7: `supabase/migrations/261_gallery_search_plain_letters.sql`: the Gallery's two searches read a name, a Summary and a tag by their plain letters. Case: `gallerySearchPlainLetters.pglite.test.js`.
@@ -49,6 +49,6 @@ SEEN
 WHERE THE PAGE'S TWIN DOES LESS (`withOwnWords`, QUILLS 1): it takes out a repeated line for a tie and for hooks alone; the server does for the rows under FOR STRIKING too.
 
 RESUME PLAN
-1. READER 4 read 259 whole at d161561ab2: one fault, cured at f407334687 (`_seat_edits_cut`). The second chair lays the same cure in 254 at about 11:00 UTC: merge that tip, take `_seat_edits_cut` out of 259 and of 260's copy of `_reader_faced_row` and out of the register, and run `newWordsEveryRoad` (its case of the power in the seat proves theirs).
+1. READER 4 read 259 whole at d161561ab2: one fault, cured in 254 by the second chair (95ccd8f494); my double of it left 259 and 260 at db31469175, and the case in `newWordsEveryRoad` is green on theirs.
 2. READER 4 reads 260 and 261; cure what it finds.
 3. At the end: merge the server lane's tip once more, run the three new files and `editTabsServerKinds` beside the page's half.
