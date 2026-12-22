@@ -44,6 +44,14 @@ Cut from `lane/words-base-2026-12-21` at 7d322e6ac9.
 - Rows 369, 370: the shared lines carry by themselves when joined.
 - `TownRumoursPage.jsx` also prints "Nothing found." (row 384 names institutions and trade goods only).
 
+## STORED
+- words typed earlier under Presentation stay in the record (`presentation.impression`), and no page shows them now, the
+  edit page included (row 434)
+
+## NOT ADDED (asked at 03:38 UTC, then overtaken by the close order)
+- a case: an offered line typed letter for letter is taken as the choice (the code does so, no case pins it)
+- a case: the heading Tie leaves when there is none (built, no case pins it)
+
 ## Tests re-aimed (the owner's signing of 19:28:49 UTC on 2026-12-20)
 - tests/security/renameOntoHiddenName.test.js:44: "Another power in Orderby already has this name." / "A power in Orderby
   already has this name. Choose another." (row 432; named by the chair)
