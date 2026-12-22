@@ -160,7 +160,7 @@ describe('the configuration before generation: no bare text on the painting', ()
       'Archetype',
       'Foundations',
       'Institutions, services and trade', 'Nothing forced or excluded',
-      'Place in region', 'Your choices',
+      'Place in a campaign', 'Your choices',
     ]) {
       expect(visited, `the render never drew "${must}"`).toContain(must);
     }

@@ -4,7 +4,7 @@
  *
  * Per the confirmed MIX decision, it ships two variants:
  *
- *   • variant="gate"   — a clean calm panel: a short "best authored on
+ *   • variant="gate"   — plain words on the page, in no box: a short "best authored on
  *     desktop" message plus an optional explanation and CTA. No teaser. Use
  *     this for raw editors that have nothing readable to show on mobile.
  *
@@ -27,7 +27,7 @@
  */
 import { Monitor } from 'lucide-react';
 import {
-  BODY, BORDER, CARD, CARD_ALT, FS, INK, MUTED, SP, sans,
+  BODY, BORDER, CARD, FS, INK, MUTED, SP, sans,
 } from '../theme.js';
 import { useIconsOn } from './IconsContext.js';
 
@@ -50,17 +50,12 @@ export default function DesktopOnlyGate({
         display: 'flex',
         alignItems: 'flex-start',
         gap: SP.md,
-        padding: SP.lg,
-        border: `1px solid ${BORDER}`,
-        background: CARD_ALT,
       }}
     >
       {iconsOn && (
         <div style={{
           width: 32,
           height: 32,
-          border: `1px solid ${BORDER}`,
-          background: CARD,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

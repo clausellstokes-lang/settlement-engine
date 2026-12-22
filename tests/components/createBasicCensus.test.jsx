@@ -44,9 +44,9 @@ function seat({ tier }) {
   }, true);
 }
 
-/** Unfold the three custom choices: Size Custom, Generated themes Custom boundaries, Age Custom years. */
+/** Unfold the three custom choices: Size Custom, Themes Custom…, Age Custom years. */
 function unfold(root) {
-  for (const text of ['Custom…', 'Custom boundaries', 'Custom years']) choose(root, text);
+  choose(root, 'Custom…', 'Size'); choose(root, 'Custom…', 'Themes'); choose(root, 'Custom years');
 }
 
 /** A row of the stored census that was a "?" mark beside a label: a button printing "?" and spoken "Help: ...". */

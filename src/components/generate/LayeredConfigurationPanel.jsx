@@ -62,7 +62,7 @@ import { SP } from '../theme.js';
 const DEEP_SECTIONS = [
   { id: 'institutions', label: 'Institutions', Panel: InstitutionalGrid },
   { id: 'services', label: 'Services', hint: 'A forced service brings its institution.', Panel: ServicesTogglePanel },
-  { id: 'trade', label: 'Exports and imports', Panel: TradeDynamicsPanel },
+  { id: 'trade', label: 'Exports', Panel: TradeDynamicsPanel },
 ];
 
 /**
@@ -313,7 +313,7 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
       {advanced && mobile && (
         <div style={{ marginTop: SP.md }} data-testid="deep-constraints-mobile-gate">
           <DesktopOnlyGate
-            title="Open on a wider screen to force or exclude."
+            title="Open on a wider screen to force or exclude institutions, services and exports."
             message={null}
           />
         </div>

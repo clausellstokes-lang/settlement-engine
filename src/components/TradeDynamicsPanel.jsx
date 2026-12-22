@@ -6,6 +6,7 @@ import {GOODS_MODIFIERS_BY_TIER} from '../data/tradeGoodsData';
 import {TIER_ORDER} from '../generators/helpers';
 import { useFoldState } from './generate/foldState.js';
 import { wordsOf, everyWord } from './generate/searchWords.js';
+import { houseNamePrinted, linePrinted } from './generate/formNames.js';
 import { goodNamePrinted } from '../domain/display/goodNamesPrinted.js'; // SPELLING 5 (E): the card prints the British word; the toggle's key and the filter keep the stored name (the filter finds both)
 
 // ON THE SHEET (SITE-PAGE CREATE I, 2026-12-09, section (e)): the panel's one caller is Create Advanced's "Trade
@@ -42,12 +43,12 @@ function goodKey(tier, goodName) { return `${tier}_good_${goodName}`; }
 
 // Card-click cycle: allow → force → exclude → allow
 function GoodCard({ good, state, onCycle }) {
-  const { _allow, force, forceExclude } = state;
+  const { allow, force, forceExclude } = state;
   const cat         = catLabel(good.category);
   const isForced    = force && !forceExclude;
-  const isExcluded  = forceExclude;
+  const isExcluded  = forceExclude || (!force && allow === false); // left out unless pressed: excluded, as in Institutions (row 314)
 
-  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allow';
+  const labelText  = isForced ? '◆ Forced' : isExcluded ? '✕ Excluded' : '○ Allowed';
   const cls = isForced ? 'cr-good cr-good--forced' : isExcluded ? 'cr-good cr-good--excluded' : 'cr-good';
 
   return (
@@ -56,9 +57,9 @@ function GoodCard({ good, state, onCycle }) {
         <div className="cr-good-line">
           <span className="cr-good-name">{goodNamePrinted(good.name)}</span>
           {cat && <span className="cr-good-cat">{cat}</span>}
-          {good.requiredInstitution && <span className="cr-good-needs">needs {good.requiredInstitution}</span>}
+          {good.requiredInstitution && <span className="cr-good-needs">needs {houseNamePrinted(good.requiredInstitution)}</span>}
         </div>
-        {good.desc && <p className="cr-good-desc">{good.desc}</p>}
+        {good.desc && <p className="cr-good-desc">{linePrinted(good.desc)}</p>}
       </div>
       <span className="cr-good-state">{labelText}</span>
     </div>
@@ -70,7 +71,6 @@ function SectionHeader({ label, forced, allowed, _total, isOpen, onToggle }) {
     <button type="button" onClick={onToggle} className="cr-goods-head" aria-expanded={isOpen}>
       <span className="cr-goods-title">
         <span className="cr-goods-label">{label}</span>
-        {forced>0 && <span className="cr-goods-strong">{forced} forced</span>}
       </span>
       {forced===0 && <span>{allowed} allowed</span>}
       {forced>0 && <>
@@ -100,7 +100,7 @@ export function goodsOfTier(tier) {
 export function goodsMatching(goods, search) {
   const words = wordsOf(search);
   return search
-    ? goods.filter(g => everyWord(words, [g.name, goodNamePrinted(g.name), g.desc, g.category]))
+    ? goods.filter(g => everyWord(words, [g.name, goodNamePrinted(g.name), g.desc, linePrinted(g.desc), g.category]))
     : goods;
 }
 
@@ -159,7 +159,7 @@ function GoodsPanel({ query = '' } = {}) {
   const cycleGood = good => {
     const cur = getState(good);
     let next;
-    if (cur.forceExclude)   next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
+    if (cur.forceExclude || (!cur.force && !cur.allow)) next = { allow:true,  force:false, forceExclude:false }; // exclude → allow
     else if (cur.force)     next = { allow:false, force:false, forceExclude:true  }; // force   → exclude
     else                    next = { allow:true,  force:true,  forceExclude:false }; // allow   → force
     onGoodsToggle(getKey(good.name), next);
@@ -220,7 +220,7 @@ function GoodsPanel({ query = '' } = {}) {
   };
   const excludedCount = goods.filter(g => getState(g).forceExclude).length;
   const forcedCount   = goods.filter(g => { const s=getState(g); return s.force&&!s.forceExclude; }).length;
-  const allowedCount  = goods.filter(g => { const s=getState(g); return !s.force&&!s.forceExclude; }).length;
+  const allowedCount  = goods.filter(g => { const s=getState(g); return s.allow&&!s.force&&!s.forceExclude; }).length;
 
   return (
     <div className="cr-goods">
@@ -238,21 +238,21 @@ function GoodsPanel({ query = '' } = {}) {
         tier={tier}
       />
 
-      <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount+forcedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
+      <SectionHeader label="Exports" forced={forcedCount} allowed={allowedCount} total={goods.length} isOpen={exportOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,export:!exportOpen})) : setShowExport(v=>!v))}/>
       {exportOpen && (
         <div className="cr-goods-list">
-          {sorted.length===0 && search
-            ? <div className="cr-goods-none">No goods match “{search}”</div>
+          {sorted.length===0
+            ? <div className="cr-goods-none">No goods match.</div>
             : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
           }
         </div>
       )}
 
-      <SectionHeader label="Imports" forced={0} allowed={allowedCount+forcedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
+      <SectionHeader label="Imports" forced={0} allowed={allowedCount} total={goods.length} isOpen={importOpen} onToggle={()=>(search ? setHandOpen(h=>({...h,import:!importOpen})) : setShowImport(v=>!v))}/>
       {importOpen && (
         <div className="cr-goods-list">
-          {sorted.length===0 && search
-            ? <div className="cr-goods-none">No goods match “{search}”</div>
+          {sorted.length===0
+            ? <div className="cr-goods-none">No goods match.</div>
             : sorted.map(g => <GoodCard key={g.name} good={g} state={getState(g)} onCycle={()=>cycleGood(g)}/>)
           }
         </div>

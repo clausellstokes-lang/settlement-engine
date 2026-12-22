@@ -94,7 +94,7 @@ describe('What a choice opens stands right under its own group', () => {
     const root = draw();
     expect(root.querySelectorAll('.cr-found input').length, 'the name alone').toBe(1);
     const press = (name, words) => fireEvent.click(choices(group(root, name)).find((b) => b.textContent === words));
-    press('Size', 'Custom…'); press('Age', 'Custom years'); press('Themes', 'Custom boundaries');
+    press('Size', 'Custom…'); press('Age', 'Custom years'); press('Themes', 'Custom…');
     const inside = (name, label) => group(root, name).querySelector(`input[type="number"][aria-label="${label}"]`);
     fireEvent.change(inside('Size', 'Population'), { target: { value: '320' } });
     fireEvent.change(inside('Age', 'Custom years'), { target: { value: '90' } });
@@ -105,7 +105,7 @@ describe('What a choice opens stands right under its own group', () => {
   test('of the themes several may be allowed, each pressed again to leave it, by today\'s spoken names', () => {
     seat('basic');
     const root = draw();
-    fireEvent.click(choices(group(root, 'Themes')).find((b) => b.textContent === 'Custom boundaries'));
+    fireEvent.click(choices(group(root, 'Themes')).find((b) => b.textContent === 'Custom…'));
     const themes = () => choices(group(root, 'Themes allowed'));
     expect(themes().map(nameOf)).toEqual(['Allow human trafficking', 'Allow slavery and forced labour', 'Allow torture', 'Allow hard-drug trade and use']);
     expect(themes().map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'false', 'true']);

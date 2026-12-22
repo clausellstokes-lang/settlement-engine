@@ -109,8 +109,13 @@ export function census(root, opts = {}) {
  */
 export function pressedRows(stored) {
   const words = { 'Allow human trafficking': 'Human trafficking', 'Allow slavery and forced labour': 'Slavery and forced labour', 'Allow torture': 'Torture', 'Allow hard-drug trade and use': 'Hard-drug trade and use' };
+  // The second pass's words, rows 312, 344, 345 and 351: each a new word for the same control.
+  const renamed = (o) => (o === 'Custom boundaries' ? 'Custom…' : o);
+  const FOLDS = { '▴Resources and stress': '▴Resources and crises', '▴Exports and imports': '▴Exports' };
   const rows = stored.map((r) => {
-    if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices', name: r.name === 'Magic in the world' ? 'Magic in the world?' : r.name };
+    if (r.kind === 'select' && !r.name.startsWith('Campaign')) return { ...r, kind: 'choices', name: r.name === 'Magic in the world' ? 'Magic in the world?' : r.name, options: r.options.map(renamed), value: renamed(r.value) };
+    if (r.name === 'Criminal' && r.valuetext) return { ...r, name: 'Crime', valuetext: r.valuetext.replace('Criminal', 'Crime') };
+    if (FOLDS[r.name]) return { ...r, name: FOLDS[r.name], text: FOLDS[r.text] };
     if (words[r.name]) return { kind: 'button', name: r.name, text: words[r.name], pressed: String(r.checked) };
     return r;
   });
@@ -119,10 +124,10 @@ export function pressedRows(stored) {
   return rows;
 }
 
-/** Choose, in the one group that offers it, the choice that prints `text` (a field's name may move; its choices may not). */
-export function choose(root, text) {
+/** Choose, in the one group that offers it (the one named `name`, where two offer the same words), the choice that prints `text`. */
+export function choose(root, text, name) {
   const bare = (o) => o.textContent.replace(/^[○●✓]\s*/, '').trim();
-  const offers = [...root.querySelectorAll('button[aria-pressed]')].filter((b) => groupOf(b) && bare(b) === text);
+  const offers = [...root.querySelectorAll('button[aria-pressed]')].filter((b) => groupOf(b) && bare(b) === text && (!name || nameOf(groupOf(b)) === name));
   expect(offers.length, `exactly one group offers "${text}"`).toBe(1);
   expect(offers[0].disabled, `"${text}" may be pressed`).toBe(false);
   fireEvent.click(offers[0]);

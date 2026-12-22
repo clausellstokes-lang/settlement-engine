@@ -77,7 +77,7 @@ describe('WizardCloseout — W-2 close-out card', () => {
 
   it('promotes forced/excluded counts into the focal delta line', () => {
     useStore.__set({
-      config: {},
+      config: { settType: 'town' },
       institutionToggles: {
         'town::market::Bank': { allow: true, require: true, forceExclude: false },
         'town::faith::Temple': { allow: false, require: false, forceExclude: true },

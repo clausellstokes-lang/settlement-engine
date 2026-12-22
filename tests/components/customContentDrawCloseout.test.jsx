@@ -76,7 +76,7 @@ describe('the wizard close-out while the custom content page is closed', () => {
     cleanup();
     seed({ primaryDeityRef: REF });
     const { container } = render(<WizardCloseout />);
-    expect(screen.getByText('Placed in patron Oru of the Ford')).toBeTruthy();
+    expect(screen.getByText('Patron deity: Oru of the Ford')).toBeTruthy();
     expect(container.querySelector('.cr-closeout-focal'), 'not procedural: the focal line is drawn').not.toBeNull();
   });
 });

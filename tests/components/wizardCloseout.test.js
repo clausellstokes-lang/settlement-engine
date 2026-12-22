@@ -25,7 +25,7 @@ describe('buildCloseoutSummary', () => {
     expect(factValue(s, 'Themes')).toBe('Grounded');
     expect(factValue(s, 'Trade route')).toBe('Random');
     expect(factValue(s, 'Regional threat')).toBe('Random');
-    expect(factValue(s, 'Magic in the world')).toBe('Yes');
+    expect(factValue(s, 'Magic in the world?')).toBe('Yes');
   });
 
   it('title-cases multi-word underscore values', () => {
@@ -34,8 +34,8 @@ describe('buildCloseoutSummary', () => {
   });
 
   it('reports Magic Off only when magicExists is explicitly false', () => {
-    expect(factValue(buildCloseoutSummary({ magicExists: false }, {}), 'Magic in the world')).toBe('No');
-    expect(factValue(buildCloseoutSummary({}, {}), 'Magic in the world')).toBe('Yes'); // default
+    expect(factValue(buildCloseoutSummary({ magicExists: false }, {}), 'Magic in the world?')).toBe('No');
+    expect(factValue(buildCloseoutSummary({}, {}), 'Magic in the world?')).toBe('Yes'); // default
   });
 
   it('emphasis lists sliders >= 65, sorted high-to-low; else null', () => {
@@ -48,7 +48,7 @@ describe('buildCloseoutSummary', () => {
   });
 
   it('counts forced/excluded across institutions, services, and goods', () => {
-    const s = buildCloseoutSummary({}, {
+    const s = buildCloseoutSummary({ settType: 'town' }, {
       institutionToggles: {
         'town::market::Bank':  { allow: true, require: true, forceExclude: false },  // forced
         'town::faith::Temple': { allow: false, require: false, forceExclude: true }, // excluded
@@ -70,7 +70,7 @@ describe('buildCloseoutSummary', () => {
     const s = buildCloseoutSummary();
     expect(s.forced).toBe(0);
     expect(s.excluded).toBe(0);
-    expect(s.facts).toHaveLength(6);
+    expect(s.facts).toHaveLength(8);
     expect(s.emphasis).toBeNull();
   });
 });

@@ -6,9 +6,10 @@ import {
   CULTURE_PROFILE_KEYS,
 } from '../domain/cultureProfiles.js';
 import {getCompatibleResources} from '../generators/terrainHelpers';
-import { MUTED, SECOND, BORDER2, CARD, sans, FS, swatch } from './theme.js';
 import { useStore } from '../store/index.js';
 import { ANON_SIZES, SIZE_LABEL, SIZE_LADDER } from '../config/tierFacts.js';
+import { resourceDisplayName } from '../domain/display/resourceDisplayName.js';
+import { tokenCase } from '../domain/display/labelCase.js';
 import Button from './primitives/Button.jsx';
 import Disclosure from './primitives/Disclosure.jsx';
 import { useRealmMagicDefault } from './generate/useRealmMagicDefault.js';
@@ -66,7 +67,7 @@ const list=(rows)=>Object.freeze(rows.map(([value,label])=>Object.freeze({value,
 const ROUTE_CHOICES=list([['random_trade','Random'],['road','Road'],['river','River'],['port','Port'],['crossroads','Crossroads'],['isolated','Isolated'],['mountain_pass','Mountain pass']]);
 const TERRAIN_CHOICES=list([['auto','From the trade route'],['plains','Farmland'],['forest','Forest'],['hills','Rolling hills'],['riverside','River valley'],['coastal','Coastal'],['mountain','Mountain'],['desert','Desert']]);
 const TRADITION_CHOICES=list([['random_culture','Random'],['mixed','Mixed'],...CULTURAL_TRADITION_OPTIONS.map(o=>[o.key,o.label])]);
-const THEME_CHOICES=list([['heroic','Heroic'],['grounded','Grounded'],['grim','Grim'],['custom','Custom boundaries']]);
+const THEME_CHOICES=list([['heroic','Heroic'],['grounded','Grounded'],['grim','Grim'],['custom','Custom…']]);
 const AGE_CHOICES=list([['auto','Random'],['new','Newly founded'],['custom','Custom years']]);
 const THREAT_CHOICES=list([['random_threat','Random'],['heartland','Safe heartland'],['frontier','Active frontier'],['plagued','Embattled region']]);
 const MAGIC_CHOICES=list([['yes','Yes'],['no','No']]); // the two answers are plain (STRICT C, row B35)
@@ -98,12 +99,12 @@ export function StressPanel({config,updateConfig}){
   const isRandom=config.selectedStressesRandom!==false;
   const selected=config.selectedStresses||[];
   const allKeys=Object.keys(STRESS_TYPE_MAP);
-  const toggleRandom=()=>updateConfig(isRandom?{selectedStressesRandom:false,selectedStresses:allKeys}:{selectedStressesRandom:true,selectedStresses:[]});
+  const toggleRandom=()=>updateConfig(isRandom?{selectedStressesRandom:false,selectedStresses:[]}:{selectedStressesRandom:true,selectedStresses:[]});
   const toggleStress=key=>{if(isRandom)return;updateConfig({selectedStresses:selected.includes(key)?selected.filter(k=>k!==key):[...selected,key]});};
   return<div className="cr-fine">
     <div className="cr-fine-head">
       <div>
-        <p className="sg-label">Stress</p>
+        <p className="sg-label">Crises</p>
         {!isRandom && <p className="sg-help-line">{`${selected.length} of ${allKeys.length} selected`}</p>}
       </div>
       <div data-blot-set className="cr-fine-tools">
@@ -112,7 +113,7 @@ export function StressPanel({config,updateConfig}){
       </div>
     </div>
     {!isRandom&&<div data-blot-set className="cr-chips">
-      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,...IN_COLUMN}}>{d.icon&&<span aria-hidden="true">{d.icon}</span>}<span>{d.label}</span></Button>;})}
+      {allKeys.map(key=>{const d=STRESS_TYPE_MAP[key];const on=selected.includes(key);return<Button key={key} aria-pressed={on} onClick={()=>toggleStress(key)} {...crInkChip(on)} style={{...crInkChip(on).style,...IN_COLUMN}}>{d.icon&&<span aria-hidden="true">{d.icon}</span>}<span>{tokenCase(d.label)}</span></Button>;})}
     </div>}
   </div>;
 }
@@ -184,8 +185,8 @@ export function NearbyResourcesPanel({config,updateConfig}){
   return<div className="cr-fine">
     <div className="cr-fine-head">
       <div>
-        <p className="sg-label">Nearby resources<span className="cr-aside">limited by the trade route</span></p>
-        {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} compatible resources selected`}</p>}
+        <p className="sg-label">Nearby resources<span className="cr-aside">limited by trade route and terrain</span></p>
+        {!isRandom && <p className="sg-help-line">{`${selected.filter(k=>compatible.some(r=>r.key===k)).length} of ${compatible.length} selected`}</p>}
       </div>
       <div data-blot-set className="cr-fine-tools">
         <Button aria-pressed={isRandom} onClick={toggleRandom} {...crInkChip(isRandom)}>Random</Button>
@@ -208,7 +209,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
                   onClick={()=>cycleResourceState(r.key)}
                   title={incompatTip}
                   {...resChip('incompatible')}>
-                  {r.name||r.key.replace(/_/g,' ')}
+                  {resourceDisplayName(r.key)}
                 </Button>);
             }
 
@@ -218,7 +219,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
                 <Button key={r.key} disabled
                   title="May be chosen at random"
                   {...resChip('random')}>
-                  {r.name||r.key.replace(/_/g,' ')}
+                  {resourceDisplayName(r.key)}
                 </Button>);
             }
 
@@ -234,7 +235,7 @@ export function NearbyResourcesPanel({config,updateConfig}){
               : 'Depleted';
             return(
               <Button key={r.key} onClick={()=>cycleResourceState(r.key)} title={tip} {...resChip(st)}>
-                <span>{!isOff&&st!=='allow'&&<><span className="cr-state">{STATE_LABELS[st].split(' ')[0]}</span>{' '}</>}{r.name||r.key.replace(/_/g,' ')}</span>
+                <span>{!isOff&&st!=='allow'&&<><span className="cr-state">{STATE_LABELS[st].split(' ')[0]}</span>{' '}</>}{resourceDisplayName(r.key)}</span>
               </Button>);
           })}
         </div>
@@ -298,11 +299,12 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
       {!doorClosed(DOOR.CUSTOM_CONTENT) && canUseCustom && customCount > 0 && (() => {
         const on = config.useCustomContent !== false;
         return (
-          <label htmlFor="useCustomContent" style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'8px 10px',marginBottom:12,border:`1px solid ${on?swatch.magic:BORDER2}`,background:on?'rgba(124,58,237,0.06)':CARD}}>
-            <input id="useCustomContent" aria-label="Use my custom content" type="checkbox" checked={on} onChange={e=>updateConfig({useCustomContent:e.target.checked})} style={{accentColor:swatch.magic,width:15,height:15,flexShrink:0}}/>
-            <span style={{fontSize:FS.sm,fontWeight:700,color:on?swatch.magic:SECOND,fontFamily:sans}}>Use my custom content</span>
-            <span style={{fontSize:FS.xxs,color:MUTED,marginLeft:'auto',textAlign:'right',lineHeight:1.3}}>{customCount} item{customCount===1?'':'s'}: institutions, services, resources, trade, powers, stresses and chains</span>
-          </label>);
+          <div className="cr-groupbox">
+            <div data-blot-set className="cr-chips">
+              <Button aria-pressed={on} onClick={()=>updateConfig({useCustomContent:!on})} {...crInkChip(on)}>Use my custom content</Button>
+            </div>
+            <p className="sg-help-line">{customCount} item{customCount===1?'':'s'}: institutions, services, resources, trade, powers, crises and chains</p>
+          </div>);
       })()}
       {/* ⛔ EVERY SIZE IS SHOWN; THE ONES THIS ACCOUNT CANNOT FORGE ARE LOCKED.
           Nothing is hidden (the owner's law), so a reader learns what an account is
@@ -369,7 +371,7 @@ export default function ConfigurationPanel({ showFineTune = true } = {}){
             showFineTune=false. */}
       {showFineTune && (
         <div style={{marginTop:10}}>
-          <Disclosure title="Resources and stress" sheet>
+          <Disclosure title="Resources and crises" sheet>
             <NearbyResourcesPanel config={config} updateConfig={updateConfig}/>
             <div style={{marginTop:6}}><StressPanel config={config} updateConfig={updateConfig}/></div>
           </Disclosure>

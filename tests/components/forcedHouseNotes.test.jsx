@@ -32,7 +32,7 @@ afterEach(() => cleanup());
 describe('FORCED-A (2) in the configuration: what a required house\'s settings decide', () => {
   it('(i) REQUIRED AND EXCLUDED, by the toggle reader\'s own precedence: said; the conflict removed, not said', () => {
     expect(forcedHouseNotesOf({ toggles: { ...REQUIRE, ...EXCLUDE_ALL }, tier: 'city', config: MAGIC_ON }))
-      .toEqual([{ name: WIZ, kind: 'requiredAndExcluded', line: "Wizard's tower: required and excluded, it will be placed." }]);
+      .toEqual([{ name: WIZ, kind: 'requiredAndExcluded', line: "Wizard's tower: forced and excluded. Force wins, so it will be placed." }]);
     expect(forcedHouseNotesOf({ toggles: REQUIRE, tier: 'city', config: MAGIC_ON })).toEqual([]);
     // the reader resolves the EXCLUSION first (the tier key excludes, `all::` requires): no promise is made
     expect(forcedHouseNotesOf({ toggles: { [`city::Magic::${WIZ}`]: { allow: false, require: false, forceExclude: true }, [`all::Magic::${WIZ}`]: { require: true } }, tier: 'city', config: MAGIC_ON })).toEqual([]);
@@ -54,7 +54,7 @@ describe('FORCED-A (2) in the configuration: what a required house\'s settings d
     cleanup();
     useStore.setState({ config: { ...useStore.getState().config, ...MAGIC_ON }, institutionToggles: { ...REQUIRE, ...EXCLUDE_ALL } });
     const b = render(<InstitutionalGrid />);
-    expect(b.getByTestId('institutions-force-notes').textContent).toBe("Wizard's tower: required and excluded, it will be placed.");
+    expect(b.getByTestId('institutions-force-notes').textContent).toBe("Wizard's tower: forced and excluded. Force wins, so it will be placed.");
     cleanup();
     useStore.setState({ institutionToggles: { ...REQUIRE } });
     const c = render(<InstitutionalGrid />);

@@ -59,11 +59,11 @@ describe('commit 2a: each fold\'s count comes from its panel\'s own filter', () 
 // ---- commit 2b, THE SWITCH (SITE-PAGE CREATE M): one field on the section's line in place of the three boxes ----
 const FIELD = 'Search this section';
 const FOLDS = ['institutions', 'services', 'trade'];
-const LABEL = { institutions: 'Institutions', services: 'Services', trade: 'Exports and imports' };
+const LABEL = { institutions: 'Institutions', services: 'Services', trade: 'Exports' };
 const BAG = { institutions: 'institutionToggles', services: 'servicesToggles', trade: 'goodsToggles' };
 const EXPAND = { institutions: ['Collapse all', 'Expand all'], services: ['Expand all'], trade: ['Expand all'] };
 // Today's fold lines with no text, word for word (the mark, the title, the shut hint), read on today's tree.
-const TODAY_LINE = { institutions: '▴Institutions', services: '▴Services', trade: '▴Exports and imports' };
+const TODAY_LINE = { institutions: '▴Institutions', services: '▴Services', trade: '▴Exports' };
 
 function drawSection() {
   useStore.setState({ ...INITIAL, settlement: null, wizardMode: 'advanced', config: { ...INITIAL.config, settType: PIN.tier },
@@ -114,7 +114,7 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
   test('on a phone (ruling (a)): the notice as today, no field', () => {
     view.mobile = true;
     drawSection();
-    expect(screen.getByText('Open on a wider screen to force or exclude.')).toBeTruthy();
+    expect(screen.getByText('Open on a wider screen to force or exclude institutions, services and exports.')).toBeTruthy();
     expect(screen.queryByRole('textbox', { name: FIELD })).toBeNull();
     expect(document.querySelector('.cr-search')).toBeNull();
   });
@@ -830,7 +830,7 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       rest(499);
       expect(region.textContent).toBe('');
       rest(1);
-      expect(region.textContent).toBe('Institutions: 8 matches. Services: 9 matches. Exports and imports: No matches.');
+      expect(region.textContent).toBe('Institutions: 8 matches. Services: 9 matches. Exports: No matches.');
       expect(FOLDS.map((id) => actionsOf(c, id))).toEqual(['8 matches', '9 matches', 'No matches']);   // the lines' own words
       typeText('grai'); typeText('grain');                        // back to the text that rested, at once: not on the key
       expect(region.textContent).toBe('');
@@ -839,10 +839,10 @@ describe('SITE-PAGE CREATE S, cure (m): a screen reader is told what the eye is 
       typeText('zzqx');
       expect(region.textContent).toBe('');                        // the text changed: emptied, not written
       rest(500);
-      expect(region.textContent).toBe('Institutions: No matches. Services: No matches. Exports and imports: No matches.');
+      expect(region.textContent).toBe('Institutions: No matches. Services: No matches. Exports: No matches.');
       const one = PIN.texts[''].trade.rows.find((g) => PIN.texts[''].trade.rows.filter((x) => x.toLowerCase().includes(g.toLowerCase())).length === 1);
       typeText(one); rest(500);
-      expect(region.textContent).toMatch(/Exports and imports: 1 match\.$/);
+      expect(region.textContent).toMatch(/Exports: 1 match\.$/);
       clearText();
       expect(regionOf(c)).toBeNull();                             // gone with the text
       rest(1000);
