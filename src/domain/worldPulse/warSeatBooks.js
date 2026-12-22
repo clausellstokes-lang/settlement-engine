@@ -19,7 +19,7 @@
  * label-free transfer lineage records another legitimate power transfer.
  */
 
-import { weighedRecordOf } from '../seat/seatRead.js';
+import { weighedRecord } from '../seat/governmentRecord.js';
 import { clamp01 } from '../../kernel/math.js';
 import { acquiredTraitDescriptors, TRAIT_AGGRESSION, TRAIT_ALIGNMENT } from '../../data/npcTraitWeights.js';
 import { governanceLedger } from '../governanceLedger.js';
@@ -691,7 +691,7 @@ export function readWarSeatBooks({
   const legitimacy = governanceLedger(
     /** @type {Parameters<typeof governanceLedger>[0]} */ (settlement),
   );
-  const weighed = weighedRecordOf(settlement); // a saved seat's share is the one it had
+  const weighed = weighedRecord(settlement); // a saved seat's share is the one it had
   const factionShare = governingPowerShare(weighed, weighed === settlement ? governing : governingFactionOf(/** @type {Parameters<typeof governingFactionOf>[0]} */ (weighed)));
   const standing01 = rulerStanding01(state, actor, rulerId);
   const politicsLit = settlementPoliticsActive(

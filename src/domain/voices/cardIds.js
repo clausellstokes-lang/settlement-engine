@@ -40,7 +40,8 @@ export const powerCardId = (name, settlement) => {
   // power is found there); the fallback is 127's key (127-13: a renamed government keys on its alias key, so its old and new
   // name draw alike). A name alone therefore gets exactly 127's id; a power found in the given roster, exactly 124e's.
   const born = record?.powerStructure?.seat?.born;
-  if (at < 0 && born && n === seatPowerOf(record)) return `power.${born.at}`; // Elders or Officials, whose row was the council's
+  const office = born?.rows.find((row) => row.by === 'office');
+  if (at < 0 && office && n === seatPowerOf(record)) return `power.${office.at}`; // Elders or Officials, whose row was the council's
   return at >= 0 ? `power.${at}` : factionIdFromName(governmentMatchName(n)) || n;
 };
 /** @param {{ type?: unknown } | null | undefined} tension @returns {string} */

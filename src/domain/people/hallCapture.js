@@ -166,12 +166,9 @@ export function writeHallCapture(powerStructure, hall, opts = {}) {
   const prior = opts.rederive === true ? str(ps.criminalCaptureState) : '';
   // where the record has a seat the hall's state is the seat's, never the power's: "the Military is captured" is not what it says
   const seat = /** @type {Rec | null} */ (ps.seat && typeof ps.seat === 'object' ? ps.seat : null);
-  if (seat) {
-    const own = prior && seat.captureState === prior ? null : seat.captureState ?? null;
-    const captureState = own ?? (seed ? state : null);
-    return insertAfter(captureState === seat.captureState ? { ...ps } : { ...ps, seat: { ...seat, captureState } }, 'factionRelationships', { criminalCaptureState: state });
-  }
-  const factions = Array.isArray(ps.factions)
+  const held = seat && !(prior && seat.captureState === prior) ? seat.captureState ?? null : null;
+  const captureState = held ?? (seed ? state : null);
+  const factions = !seat && Array.isArray(ps.factions)
     ? ps.factions.map((f) => {
       const born = rec(f);
       // the writer's own birth seed, on a re-derivation: lifted, so the rule below stamps it afresh (or leaves none)
@@ -181,7 +178,7 @@ export function writeHallCapture(powerStructure, hall, opts = {}) {
       return insertAfter(row, 'powerLabel', { captureState: state });
     })
     : ps.factions;
-  return insertAfter({ ...ps, factions }, 'factionRelationships', { criminalCaptureState: state });
+  return insertAfter(seat ? { ...ps, ...(captureState === seat.captureState ? {} : { seat: { ...seat, captureState } }) } : { ...ps, factions }, 'factionRelationships', { criminalCaptureState: state });
 }
 
 /**

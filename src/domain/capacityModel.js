@@ -62,11 +62,12 @@ import { magicLedger, ARCANE_INSTITUTION_PATTERN } from './magicLedger.js';
 import { healingLedger } from './healingLedger.js';
 import { nativeSemanticName } from './content/customContentSemanticAuthority.js';
 import { governingFactionOf } from './rulingPower.js';
-import { seatOfRecord, weighedRecordOf } from './seat/seatRead.js';
+import { seatOfRecord } from './seat/seatRead.js';
 // X-46 car 2 (3b): the population contributors read the tier stamp's cuts, never a bare figure
 // (was 5,000 / 1,000 / 200, written for the old bands): dense/broad >= city, adequate/moderate/
 // baseline >= town, thin < village. tests/lint/barePopulationComparison.walker.test.js pins it.
 import { TIER_STAMP_CUTS } from '../data/constants.js';
+import { weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 // ── Types ────────────────────────────────────────────────────────────────
 
@@ -950,7 +951,7 @@ function buildContext(settlement) {
   const threats = deriveAllThreatProfiles(settlement);
   return {
     conditions: deriveAllActiveConditions(settlement),
-    profiles:   deriveAllFactionProfiles(weighedRecordOf(settlement)), // a saved place is weighed as it was born
+    profiles:   deriveAllFactionProfiles(settlement),
     seatShare:  seatOfRecord(settlement)?.from === 'born' ? Number(governingFactionOf(/** @type {import('./rulingPower.js').RulingPowerSettlement} */ (settlement))?.power) || 0 : 0,
     chains:     deriveAllSupplyChainStates(settlement),
     threats,
@@ -970,7 +971,8 @@ function buildContext(settlement) {
 export function deriveCapacityProfile(name, settlement) {
   if (!name || !DERIVERS[name]) return null;
   if (!settlement) return finalizeCapacity(name, 50, 50, [], []);
-  const ctx = buildContext(settlement);
+  settlement = weighedRecord(settlement);
+  const ctx = buildContext(/** @type {SettlementLike} */ (settlement));
   const { supply, demand, supplyContributors, demandContributors } = DERIVERS[name](settlement, ctx);
   return finalizeCapacity(name, supply, demand, supplyContributors, demandContributors, ctx.conditions);
 }
@@ -1007,7 +1009,8 @@ export function deriveAllCapacities(settlement) {
     };
   }
 
-  const ctx = buildContext(settlement);
+  settlement = weighedRecord(settlement);
+  const ctx = buildContext(/** @type {SettlementLike} */ (settlement));
   /** @type {Record<string, import('./settlement.schema.js').CapacityProfile>} */
   const capacities = {};
   /** @type {Record<string, CapacityBand>} */

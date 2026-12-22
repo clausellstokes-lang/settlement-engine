@@ -18,7 +18,8 @@
 
 import { governingFactionOf, nameOf, num } from '../rulingPower.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
-import { seatOfRecord, weighedRecordOf } from '../seat/seatRead.js';
+import { seatOfRecord } from '../seat/seatRead.js';
+import { weighedRecord } from '../seat/governmentRecord.js'; // a saved place is weighed as it was born
 
 /** A power counts above the ruler only where its share exceeds the ruler's by MORE than this (points of 100). */
 export const RULER_PLACE_NEAR_TIE = 3;
@@ -56,7 +57,7 @@ export function isBlocOrMovement(row) {
  * @returns {number | null}
  */
 export function rulerPlaceOf(record) {
-  const settlement = weighedRecordOf(record); // a saved place is read as it was born, so its cut of legitimacy holds
+  const settlement = weighedRecord(record); // a saved place is read as it was born, so its cut of legitimacy holds
   const ruler = governingFactionOf(settlement);
   if (!ruler) return null;
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];

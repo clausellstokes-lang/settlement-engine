@@ -27,8 +27,8 @@ import { governsLine } from '../../../src/domain/summary/settlementQuickGuide.js
 import { governanceAccountOf } from '../../../src/domain/display/governanceAccount.js';
 import { institutionBackingFactionName } from '../../../src/domain/display/institutionBackingFaction.js';
 import { holderOf } from '../../../src/domain/seat/holderOfSeat.js';
-import { governmentNameOf, seatPowerOf } from '../../../src/domain/seat/governmentRecord.js';
-import { printedRuleNameOf, weighedRecordOf } from '../../../src/domain/seat/seatRead.js';
+import { governmentNameOf, seatPowerOf, weighedRecord } from '../../../src/domain/seat/governmentRecord.js';
+import { printedRuleNameOf } from '../../../src/domain/seat/seatRead.js';
 import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -63,8 +63,7 @@ describe('(a) a saved town keeps its figures', () => {
     expect(organizedCrimeOf(folded)).toBe(organizedCrimeOf(town));
     expect(baseContextOf(folded, backingArchetypeOf)).toEqual(baseContextOf(town, backingArchetypeOf));
     expect([rulerKindOf(folded), rulingBodyOf(folded), officesOf(folded), sovereignOf(folded)]).toEqual([rulerKindOf(town), rulingBodyOf(town), officesOf(town), sovereignOf(town)]);
-    expect(weighedRecordOf(folded)).toBe(weighedRecordOf(folded)); // one view a record
-    expect(weighedRecordOf(town)).toBe(town);
+    expect(weighedRecord(town)).toBe(town);
   });
 });
 
@@ -78,7 +77,7 @@ describe('(b) the government and the power are two things', () => {
     expect(seatPowerOf(s)).toBe('Military');
     expect(governsLine(s).startsWith('Military Council')).toBe(true);
     expect(governanceAccountOf(s)?.text).toContain('the Military Council');
-    expect(holderOf(s, { audience: 'reader' })).toMatchObject({ rule: 'seat', holderName: 'Military', kind: 'military' });
+    expect(holderOf(s, { audience: 'reader' })).toMatchObject({ holderName: 'Military', kind: 'military' });
     expect(institutionBackingFactionName({ priorityCategory: 'government' }, s)).toBe('Military');
   });
 

@@ -487,11 +487,10 @@ export async function setPartyLiveUpdates(settlementId, on) {
  */
 export async function fetchPublicDossier(slug, { answer = null } = {}) {
   // "Preview as reader" (EDIT PAGE 1, U2g): the preview's row, mapped here as this page maps its own; no votes, no view
-  if (answer) return sanitizeDossier(answer);
-  if (!isConfigured) return null;
-  if (!slug || typeof slug !== 'string') return null;
+  if (answer) return loadSettlementDoor().then(() => sanitizeDossier(answer));
+  if (!isConfigured || !slug || typeof slug !== 'string') return null;
 
-  const { data, error } = await supabase.rpc('get_gallery_dossier', { dossier_slug: slug });
+  const { data, error } = (await Promise.all([supabase.rpc('get_gallery_dossier', { dossier_slug: slug }), loadSettlementDoor()]))[0];
 
   if (error) {
     console.error('[gallery] dossier fetch failed:', error);
@@ -534,7 +533,7 @@ export async function fetchPublicDossier(slug, { answer = null } = {}) {
 export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer = null } = {}) {
   // "Preview as reader" (EDIT PAGE 1, U2g): the preview's payload, mapped here as this page maps its own
   const unlisted = answer || await fetchUnlistedDossier(slug, { throwOnError });
-  if (!unlisted) return null;
+  if (!unlisted || !(await loadSettlementDoor())) return null;
   return {
     ...sanitizeDossier({
       id: unlisted.id,
@@ -914,11 +913,11 @@ function sanitizeDossier(row, { partyLink = false } = {}) {
   // G1 (EDIT PAGE 5): the read's own signal that its copy was pressed under the new rules (225, B1); anything but true is a copy
   // from before, drawn as it stands. On such a copy the twins follow the server's rule (B2); the players' link reveals nothing either way.
   const pressed = row.pressed === true;
-  const settlement = projectShareVeil(toPublicSafe(source, {
+  const settlement = foldNow(projectShareVeil(toPublicSafe(source, {
     full: dmFull,
     memberOverrides: partyLink ? null : overrides,
     pressed,
-  }), veilOverrides, { pressed, full: dmFull });
+  }), veilOverrides, { pressed, full: dmFull }), { audience: 'reader' });
   return veilPublicPayload({
     id:           row.id,
     slug:         row.public_slug,
@@ -1426,3 +1425,4 @@ export async function updateMapGalleryMetadata(campaignId, metadata = {}) {
 // DOORS 28 (U3, the chair's ruling E-51 point 5 (d)): a withheld filter is not sent with the listing's query; the one
 // question is the sidebar's (components/gallery/galleryUtils.js). At the END, so no cited line moves.
 import { galleryFilterWithheld } from '../components/gallery/galleryUtils.js';
+import { foldNow, loadSettlementDoor } from './settlementDoor.js';

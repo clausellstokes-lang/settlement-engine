@@ -14,8 +14,6 @@
  *                             ranking; of a saved place only where the power had a row of its own beside the old council
  *   powersCounted(record)     how many powers stand, as the cuts of a size count them
  *   withPowerMoved(ps, row, points)      a power's own weight moved, its office left with the points it had
- *   weighedRecordOf(record)   the record a FIGURE is reckoned from: a saved place as it was born, the office parted from the power
- *                             again (`governmentRecord.js :: weighedRows`); every other record itself, by reference
  *
  * Pure: no roll, no clock, no write.
  * @enforced-by tests/domain/seat/seatRead.test.js
@@ -63,7 +61,7 @@ export function printedRuleNameOf(record, rowName) {
 /** @param {unknown} record @returns {boolean} */
 export function seatPowerStandsApart(record) {
   const seat = seatOfRecord(record);
-  return !!seat && (seat.from !== 'folded' || !!seat.born?.own);
+  return !!seat && (seat.from !== 'folded' || !!(seat.born ? seat.born.own : seat.holder)); // a weighed record names it in `holder`
 }
 
 /**
@@ -85,24 +83,4 @@ export function withPowerMoved(ps, row, points) {
   const f = /** @type {import('./governmentRecord.js').PowerRow} */ (row);
   if (held.seat && f.isGoverning === true) return /** @type {P} */ (withOwnMoved(held, points));
   return /** @type {P} */ ({ ...held, factions: (held.factions || []).map((each) => (each === f ? { ...each, power: Math.round((Number(each.power) || 0) + points) } : each)) });
-}
-
-/** A folded record's view, by the power structure it was made from: a figure asked twice is reckoned once. @type {WeakMap<object, { of: object, view: object }>} */
-const VIEWS = new WeakMap();
-
-/**
- * @template {object | null | undefined} T
- * @param {T} record @returns {T} the same reference for every record but a folded one
- */
-export function weighedRecordOf(record) {
-  const seat = seatOfRecord(record);
-  const s = /** @type {SeatedSettlement | null | undefined} */ (record);
-  const ps = s?.powerStructure;
-  if (!s || !ps || !seat || seat.from !== 'folded' || !seat.born) return record;
-  const hit = VIEWS.get(s);
-  if (hit && hit.of === ps) return /** @type {T} */ (hit.view);
-  const { born: _born, ...rest } = seat; // its rows stand parted already, so the view is never parted twice
-  const view = { ...s, powerStructure: { ...ps, factions: weighedRows(s), governingName: governmentNameOf(s), seat: rest } };
-  VIEWS.set(s, { of: ps, view });
-  return /** @type {T} */ (/** @type {unknown} */ (view));
 }

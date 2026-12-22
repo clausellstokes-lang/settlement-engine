@@ -23,7 +23,8 @@ import {
 } from '../../data/backingBase.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { isCriminalInstitution } from '../corruption.js';
-import { ruleNameOf, seatOfRecord, weighedRecordOf } from '../seat/seatRead.js';
+import { ruleNameOf, seatOfRecord } from '../seat/seatRead.js';
+import { weighedRecord } from '../seat/governmentRecord.js';
 
 /** The seat's kind in a catalogue row. */
 const SEAT_KIND = 'government';
@@ -79,7 +80,7 @@ export function ruleFormOfSeat(seat) {
  * @returns {BaseContext}
  */
 export function baseContextOf(record, archetypeOf) {
-  const settlement = weighedRecordOf(record); // a saved place is read as it was born
+  const settlement = weighedRecord(record); // a saved place is read as it was born
   const ruler = governingFactionOf(settlement);
   const rulerName = ruler ? nameOf(ruler) : null;
   const seat = seatOfRecord(settlement);

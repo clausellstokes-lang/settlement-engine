@@ -99,9 +99,10 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
 
   // the office and a standing crisis keep the points they had: their parts are taken anew of the winner's row
   const office = figure(marked?.power) * partOf(was.officePart);
-  const pressed = figure(marked?.power) * partOf(was.crisis?.part);
-  const whole = risen.power + office + pressed;
   const kind = winner === OCCUPIERS ? 'occupation' : ownKindOf(risen);
+  const crisis = kind === 'occupation' ? null : was.crisis; // the council of a siege or a war falls with the town it kept
+  const pressed = figure(marked?.power) * partOf(crisis?.part);
+  const whole = risen.power + office + pressed;
   const seed = String(town._seed ?? town.id ?? town.name ?? '');
   const at = [cause, tick ?? 'now', winner, (/** @type {{ previousGovernments?: unknown[] }} */ (ps).previousGovernments || []).length].join('.');
   const { box, sex } = rolledBoxOf({ kind, tier, seed, at });
@@ -114,7 +115,7 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
     ...kept, ...government, modifiers: [cause === 'coup' ? 'seized_power' : cause],
     power: winner, kind, sex: sex ? (ruler ? wears : sex) : null,
     officePart: whole > 0 ? office / whole : was.officePart,
-    crisis: was.crisis ? { ...was.crisis, part: whole > 0 ? pressed / whole : 0 } : null,
+    crisis: crisis ? { ...crisis, part: whole > 0 ? pressed / whole : 0 } : null,
     // under an occupation the town keeps whom it goes back to; a second occupier does not make the first one the town's own
     standing: kind !== 'occupation' ? null : was.standing ?? {
       power: was.power, kind: was.kind, sex: was.sex, officePart: standingPartOf(was),

@@ -24,12 +24,12 @@
  */
 
 import { deriveAllFactionProfiles } from './factionProfile.js';
-import { governmentNameOf, seatPowerOf } from './seat/governmentRecord.js';
-import { seatOfRecord, weighedRecordOf } from './seat/seatRead.js';
+import { seatOfRecord } from './seat/seatRead.js';
 import { deriveCausalState } from './causalState.js';
 import { deriveAllActiveConditions } from './activeConditions.js';
 import { deriveAllThreatProfiles } from './threatProfile.js';
 import { factionArchetype } from './factionArchetypes.js';
+import { governmentNameOf, seatPowerOf, weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
 
 // ── Catalog ──────────────────────────────────────────────────────────────
 
@@ -305,10 +305,11 @@ function seatedLeaderOf(settlement, category, led, canonicalById) {
   const seat = seatOfRecord(settlement);
   if (!seat) return led;
   const civic = seat.from === 'born' && category === 'civic';
-  if (!civic && (!led || led.name !== governmentNameOf(/** @type {import('./seat/governmentRecord.js').SeatedSettlement} */ (settlement)))) return led;
-  const power = seatPowerOf(/** @type {import('./seat/governmentRecord.js').SeatedSettlement} */ (settlement));
+  if (!civic && (!led || led.name !== governmentNameOf(/** @type {any} */ (weighedRecord(settlement))))) return led;
+  const beneath = seat.from === 'folded' ? seat.standing : null; // a saved town under an occupation is led as it was before it
+  const power = beneath?.power || seatPowerOf(/** @type {import('./seat/governmentRecord.js').SeatedSettlement} */ (settlement));
   const own = deriveAllFactionProfiles(/** @type {any} */ (settlement)).find((p) => p.name === power) || null;
-  if (own) canonicalById.set(own.id, seat.kind);
+  if (own) canonicalById.set(own.id, beneath?.kind || seat.kind);
   return own;
 }
 
@@ -559,7 +560,7 @@ function inferConnectedDistricts(quarter, settlement) {
  */
 export function deriveDistrictProfile(quarter, settlement) {
   if (!quarter || !quarter.name || !settlement) return null;
-  const weighed = weighedRecordOf(settlement); // a saved place's quarters are led as they were born
+  const weighed = weighedRecord(settlement); // a saved place's quarters are led as they were born
   const profiles = deriveAllFactionProfiles(/** @type {any} */ (weighed));
   const causal = deriveCausalState(/** @type {any} */ (settlement));
   const conditions = deriveAllActiveConditions(/** @type {any} */ (settlement));
@@ -570,8 +571,7 @@ export function deriveDistrictProfile(quarter, settlement) {
   contributors.push({ source: 'category_inference', effect: 'matched', reason: `Quarter "${quarter.name}" classified as ${category}.` });
 
   const canonicalById = canonicalArchetypesById(weighed);
-  const led = inferDominantFaction(category, profiles, canonicalById);
-  const dominantFaction = seatedLeaderOf(settlement, category, led, canonicalById);
+  const dominantFaction = seatedLeaderOf(settlement, category, inferDominantFaction(category, profiles, canonicalById), canonicalById);
   const wealth = inferWealth(category, settlement, contributors);
   const safety = inferSafety(category, settlement, causal, threats, contributors);
   const institutions = inferInstitutions(quarter, settlement);

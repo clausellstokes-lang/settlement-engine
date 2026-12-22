@@ -13,7 +13,7 @@ import { transferRulingPower } from '../../../src/domain/rulingPower.js';
 import { legitimateRemnantOf } from '../../../src/domain/rulingPowerSeat.js';
 import { crisisResolve } from '../../../src/domain/crisisLifecycle.js';
 import { installOccupationAuthority, liftOccupationAuthority, OCCUPATION_LIFT_KIND } from '../../../src/domain/worldPulse/applyWorldPulseOccupationAuthority.js';
-import { governmentNameOf, seatPowerOf, withCrisis } from '../../../src/domain/seat/governmentRecord.js';
+import { governmentNameOf, seatPowerOf, standingGovernmentOf, withCrisis } from '../../../src/domain/seat/governmentRecord.js';
 import { OCCUPIERS } from '../../../src/domain/seat/changeOfRuler.js';
 import { GOVERNMENT_BOXES, OLD_GOVERNMENT_NAMES } from '../../../src/data/governmentGrid.js';
 import { foldedOf, seatedAs } from '../../helpers/seatedTown.js';
@@ -46,6 +46,8 @@ function lawOf(s) {
   }
 }
 
+/** The office's part of the row once a crisis that ruled has ended: the crisis's points leave with it. @param {any} seat */
+const officeWithoutCrisis = (seat) => seat.officePart / (1 - (seat.crisis?.part || 0));
 const COUPS = TOWNS.filter(([, s]) => challengerOf(s));
 
 describe('(a) and (b) the seat passes to another power', () => {
@@ -112,8 +114,8 @@ describe('(c) an occupation', () => {
     lawOf(back);
     const seat = back.powerStructure.seat;
     const was = s.powerStructure.seat;
-    expect([seatPowerOf(back), governmentNameOf(back), seat.way, seat.title, seat.kind, seat.standing]).toEqual([seatPowerOf(s), governmentNameOf(s), was.way, was.title, was.kind, null]);
-    expect(seat.officePart).toBeCloseTo(was.officePart, 6);
+    expect([seatPowerOf(back), governmentNameOf(back), seat.way, seat.title, seat.kind, seat.standing]).toEqual([seatPowerOf(s), standingGovernmentOf(s)?.name, was.way, was.title, was.kind, null]);
+    expect(seat.officePart).toBeCloseTo(officeWithoutCrisis(was), 6);
     expect(rowsOf(back).some((/** @type {any} */ f) => f.faction === OCCUPIERS)).toBe(false);
   });
 });
@@ -126,8 +128,8 @@ describe('(d) a crisis that ends', () => {
     expect(governmentNameOf(besieged)).toBe('War Council');
     const over = /** @type {any} */ (crisisResolve({ settlement: besieged, event: /** @type {any} */ ({ id: 'e1', type: 'RESOLVE_STRESSOR', targetId: 'under_siege', payload: { stressorType: 'under_siege' } }) })).settlement;
     lawOf(over);
-    expect([governmentNameOf(over), over.powerStructure.seat.crisis, over.powerStructure.seat.way]).toEqual([governmentNameOf(s), null, s.powerStructure.seat.way]);
-    expect(over.powerStructure.seat.officePart).toBeCloseTo(s.powerStructure.seat.officePart, 6);
+    expect([governmentNameOf(over), over.powerStructure.seat.crisis, over.powerStructure.seat.way]).toEqual([standingGovernmentOf(s)?.name, null, s.powerStructure.seat.way]);
+    expect(over.powerStructure.seat.officePart).toBeCloseTo(officeWithoutCrisis(s.powerStructure.seat), 6);
     // while another siege of the same kind stands the council sits on
     const two = { ...besieged, stress: [...besieged.stress, { type: 'wartime' }] };
     const war = /** @type {any} */ (crisisResolve({ settlement: two, event: /** @type {any} */ ({ id: 'e2', type: 'RESOLVE_STRESSOR', targetId: 'wartime', payload: { stressorType: 'wartime' } }) })).settlement;

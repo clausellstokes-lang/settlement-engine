@@ -897,7 +897,7 @@ function sickTendedByOne(settlement) {
 function headedPowerAmongRivals(row, settlement) {
   if (row.key !== 'semi-organized') return row;
   const rings = criminalSeatsNotGoverning(/** @type {ReadonlyArray<{ category?: unknown, isGoverning?: unknown, faction?: unknown } | null | undefined>} */ (
-    weighedRecordOf(settlement)?.powerStructure?.factions || [])); // the crime home's reader (TAIL-CLOSE-SRC-4)
+    weighedRecord(settlement)?.powerStructure?.factions || [])); // the crime home's reader (TAIL-CLOSE-SRC-4)
   if (rings.length !== 1) return row;
   const name = String(rings[0]?.faction ?? '');
   const people = /** @type {{ npcs?: unknown }} */ (/** @type {unknown} */ (settlement))?.npcs;
@@ -908,7 +908,7 @@ function headedPowerAmongRivals(row, settlement) {
   return Object.freeze({ ...row, note: `The ${powerNameAfterArticle(name)} answers to one head and ${held}, but rival gangs contest its ground: no single authority rules all crime here. Less predictable than an unchallenged guild, more structured than street crime.` });
 }
 import { powerNameAfterArticle } from './powerSentenceName.js';
-import { weighedRecordOf } from '../seat/seatRead.js';
+import { weighedRecord } from '../seat/governmentRecord.js';
 
 // ─── TAIL-CLOSE-SRC-5 (SR5 (b)): A RUINED HOUSE IS NO FORCE THE TOWN FIELDS (at the end of the file, so no line above moves) ───
 /**

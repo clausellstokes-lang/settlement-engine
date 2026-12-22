@@ -4,13 +4,13 @@
  *   foldedOf(town)            a saved town as its door hands it on: the old council's row folded into the power that held it
  *   seatedAs(town, at)        the same town with a seat the ranking decided: the power, the kind and the way the test names
  *
- * Both lay it by the one writer (`src/domain/seat/governmentRecord.js :: layGovernment`), and every key by name follows, as the
- * door's own fold does (`src/domain/seat/foldSeat.js`).
+ * The first is the door's own fold (`src/domain/seat/foldSeat.js`); the second lays the seat by the one writer
+ * (`src/domain/seat/governmentRecord.js :: layGovernment`), and every key by name follows, as the fold's do.
  */
 import { layGovernment } from '../../src/domain/seat/governmentRecord.js';
-import { holderOf } from '../../src/domain/seat/holderOfSeat.js';
+import { foldSeat } from '../../src/domain/seat/foldSeat.js';
 import { governingFactionOf, nameOf } from '../../src/domain/rulingPower.js';
-import { boxFor, boxOfOldName, folkBoxFor, governmentOfBox } from '../../src/data/governmentGrid.js';
+import { boxFor, folkBoxFor, governmentOfBox } from '../../src/data/governmentGrid.js';
 import { factionArchetype } from '../../src/domain/factionArchetypes.js';
 
 export const plainHolderOf = (/** @type {string} */ tier) => (['thorp', 'hamlet', 'village'].includes(tier) ? 'Elders' : 'Officials');
@@ -33,23 +33,8 @@ function withKeysOf(town, from, to) {
   return { ...town, npcs };
 }
 
-/** @param {any} town */
-export function foldedOf(town) {
-  const ps = town.powerStructure;
-  const council = /** @type {any} */ (governingFactionOf(town));
-  const held = holderOf(town, { audience: 'owner' });
-  const power = held.holderName || plainHolderOf(town.tier);
-  const own = held.holder ? Number(held.holder.power) || 0 : 0;
-  const told = boxOfOldName(nameOf(council), { tier: town.tier });
-  const way = told?.way ?? null;
-  const laid = layGovernment(ps, /** @type {any} */ ({
-    way, box: null, name: ps.government, title: null, desc: council.desc ?? null, modifier: council.modifier ?? null, modifiers: council.modifiers || [],
-    verdicts: null, from: 'folded', power, kind: held.holder ? held.kind : 'government', sex: null,
-    officePart: council.power / ((own + council.power) || 1), crisis: null, standing: null, folk: governmentIn(folkBoxFor({ tier: town.tier, way })),
-    why: null, vacant: (council.modifiers || []).includes('vacant'), captureState: council.captureState ?? null,
-  }));
-  return withKeysOf({ ...town, powerStructure: laid }, nameOf(council), power);
-}
+/** @param {any} town the owner's record, unfolded */
+export const foldedOf = (town) => foldSeat(town);
 
 /** @param {any} town @param {{ power?: string, kind?: string, way?: string, verdicts?: any, share?: number, sex?: any }} at */
 export function seatedAs(town, { power = plainHolderOf(town.tier), kind, way = 'council', verdicts = null, share = 0, sex = null } = {}) {

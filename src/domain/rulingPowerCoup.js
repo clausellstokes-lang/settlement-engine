@@ -25,9 +25,10 @@ import { seatsByHolder } from './seat/seatLaw.js';
 import { holderOf } from './seat/holderOfSeat.js';
 import { contestKindOf } from './seat/seatTable.js';
 import { SEAT_CONTEST_LIT, SEAT_CIRCUMSTANCE_TUNING, circumstanceFactorOf, seatCircumstancesOf } from './seat/seatCircumstances.js';
-import { seatPowerOf } from './seat/governmentRecord.js';
+import { seatPowerOf, weighedRecord } from './seat/governmentRecord.js'; // a saved place is weighed as it was born
+import { capitalGovernmentName } from '../data/governmentNameAliases.js';
 import { officeInTheContestOf } from './seat/officeInTheContest.js';
-import { printedRuleNameOf, seatOfRecord, weighedRecordOf } from './seat/seatRead.js';
+import { printedRuleNameOf, seatOfRecord } from './seat/seatRead.js';
 
 /** @typedef {import('./rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 
@@ -88,25 +89,24 @@ function byWeightDescThenName(a, b) { // the identifier is pinned by statBandsOv
  * and the circumstance factors together; dark, the kind is read as before and every factor is 1. Under the old law
  * (no marker, 1, or any foreign value) this function is byte-identical to the one before the seat law.
  *
- * @param {RulingPowerSettlement | null | undefined} settlement
+ * @param {RulingPowerSettlement | null | undefined} record
  * @returns {{ governing: Object|null,
  *            challengers: Array<{ name:string, archetype:string, power:number, weight:number }>,
  *            incumbent: { name:string|null, power:number, govMultiplier:number,
  *                         amplifiedWeight:number, gated:boolean } }}
  */
-export function coupContenders(settlement) {
-  const ps = settlement?.powerStructure || {};
-  // THE ROWS THE ODDS ARE WEIGHED FROM (`seat/governmentRecord.js :: weighedRows`): a saved place's as it was born, the office apart
+export function coupContenders(record) {
+  // THE ROWS THE ODDS ARE WEIGHED FROM (`seat/governmentRecord.js :: weighedRecord`): a saved place's as it was born, the office apart
   // from the power that holds it, so its odds are those it had; a place whose seat the ranking decided, its rows as they stand.
+  const settlement = weighedRecord(record);
   const seat = seatOfRecord(settlement);
-  const weighed = weighedRecordOf(settlement);
-  const weighedPs = weighed?.powerStructure || {};
-  const factions = Array.isArray(weighedPs.factions) ? weighedPs.factions : [];
-  const governing = governingFactionOf(weighed);
+  const ps = settlement?.powerStructure || {};
+  const factions = Array.isArray(ps.factions) ? ps.factions : [];
+  const governing = governingFactionOf(settlement);
   const govMultiplier = num(ps.publicLegitimacy?.govMultiplier, 1);
   // The seat law (U4). Old law: no holder leaves, today's kind read, no factor (byte-identical).
   const law = seatsByHolder(settlement);
-  const holder = seat ? (law ? factions.find((f) => f !== governing && nameOf(f) === seatPowerOf(settlement)) ?? null : null) : law ? holderOf(/** @type {import('./dossier/seatHolder.js').SeatSettlement} */ (/** @type {unknown} */ (settlement)), { audience: 'owner' }).holder : null;
+  const holder = law ? holderOf(/** @type {import('./dossier/seatHolder.js').SeatSettlement} */ (/** @type {unknown} */ (settlement)), { audience: 'owner' }).holder : null;
   const lit = law && SEAT_CONTEST_LIT;
   const held = lit ? seatCircumstancesOf(/** @type {import('./seat/seatCircumstances.js').CircumstanceRecord} */ (/** @type {unknown} */ (settlement))) : null;
   const kindOf = lit ? contestKindOf : factionArchetype;
@@ -142,10 +142,11 @@ export function coupContenders(settlement) {
     || amplifiedWeight >= challengers[challengers.length - 1].weight;
 
   return {
-    governing: seat ? governingFactionOf(settlement) : governing,
+    governing: seat ? governingFactionOf(record) : governing,
     challengers,
     incumbent: {
-      name: governing ? printedRuleNameOf(settlement, () => nameOf(governing)) : null, // the government is what the page says holds
+      // the government is what the page says holds; a saved place's is the one that stands beneath its crisis or its occupiers
+      name: !governing ? null : seat?.from === 'folded' ? nameOf(governing) : printedRuleNameOf(record, () => nameOf(governing)),
       power: incumbentPower,
       govMultiplier,
       amplifiedWeight,
@@ -177,7 +178,8 @@ export function coupContenders(settlement) {
  *            incumbent:Object, reason:string }}
  */
 export function resolveCoupVerdict({ settlement, rng, severity = 0.6, rulingAuthorityScore = null, warSentimentAdj = 0, interventionAdj = 0, economicAdj = 0, foreignSeatAdj = 0, forceRatioFactor = 1 }) {
-  const { challengers, incumbent } = coupContenders(settlement);
+  const { challengers, incumbent: stands } = coupContenders(settlement);
+  const incumbent = seatOfRecord(settlement) && stands.name ? { ...stands, name: String(capitalGovernmentName(stands.name)) } : stands; // R-15, as it is printed
   if (!challengers.length) {
     return {
       holds: true, pHold: 1, roll: 0, winner: null, challengers, incumbent,
@@ -256,8 +258,9 @@ export function resolveCoupVerdict({ settlement, rng, severity = 0.6, rulingAuth
     if (pick <= 0) { winner = c; break; }
   }
   // A saved place is weighed as it was born, and under the law it was born under its own holder may stand in the field: no ruler rises
-  // against itself, so where the draw falls to the power in the seat the seat has held. Both numbers are drawn as before.
-  if (seatOfRecord(settlement) && winner.name === seatPowerOf(settlement)) {
+  // against itself, so where the draw falls to the power in the seat, or to a crisis council that is that power's own, the seat has
+  // held. Both numbers are drawn as before.
+  if (seatOfRecord(settlement) && (winner.name === seatPowerOf(settlement) || !(settlement.powerStructure?.factions || []).some((f) => nameOf(f) === winner.name))) {
     return {
       holds: true, pHold: round2(pHold), roll: round2(roll), winner: null, challengers, incumbent,
       reason: `${incumbent.name || 'The ruling power'} rallied enough of the court to hold the seat.`,
