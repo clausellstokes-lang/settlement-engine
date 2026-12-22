@@ -569,7 +569,7 @@ export const en = Object.freeze({
       cartographer: {
         name:        'Cartographer',
         priceLabel:  '$5.99',
-        priceSub:    'per month',
+        priceSub:    'a month',
         tagline:     'For a DM running a campaign.',
         cta:         'Subscribe',
         // NOTE: size is FREE (free accounts reach metropolis), so "capital size"

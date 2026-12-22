@@ -103,7 +103,7 @@ describe('no rendered surface prints a copy key', () => {
     // …and against text the product really renders, which must NOT match.
     for (const real of [
       'A founding place, held until launch', 'Opens with the launch',
-      'By invitation', 'Free', 'forever', '$5.99', 'per month',
+      'By invitation', 'Free', 'forever', '$5.99', 'a month',
       'You’ve explored hamlet, village, town.', 'Wanderer', '20–100',
       'Forge a settlement', 'Most popular',
     ]) {
