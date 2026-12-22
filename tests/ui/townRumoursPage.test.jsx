@@ -164,19 +164,20 @@ describe('the Rumours page', () => {
     expect(townRumorsOf(TOWN).some((r) => r.id === a.id)).toBe(false);
   });
 
-  test('an added rumour the share lifts, removed: its showing taken out in the same save (the save first, then the row, then the press)', async () => {
-    const id = `${OWN_RUMOUR_PREFIX}zq1`;
-    const settlement = { ...JSON.parse(JSON.stringify(TOWN)), dmNotes: { rumours: { edits: {}, added: [{ id, words: 'A wolf at the ford.' }] } } };
+  // RE-AIMED (REMOVING 1, (m)): was "Remove" on an added rumour alone; now "Delete", "Yes" on every rumour, one the town made too
+  test.each([['an added', true], ['a made']])('%s rumour the share lifts, deleted: its showing taken out in the same save (the save first, then the row, then the press)', async (_which, added = false) => {
+    const id = added ? `${OWN_RUMOUR_PREFIX}zq1` : townRumorsOf(TOWN)[0].id;
+    const settlement = { ...JSON.parse(JSON.stringify(TOWN)), dmNotes: { rumours: { edits: {}, added: added ? [{ id, words: 'A wolf at the ford.' }] : [] } } };
     const lifted = writeShareVeil({}, [{ address: `card:rumor:${id}`, hidden: false }]);
     act(() => { useStore.setState((st) => ({ savedSettlements: [{ ...st.savedSettlements[0], settlement, gallery_member_overrides: lifted }] })); });
     atWidth(1440);
     const { container } = render(<Live start="rumours" />);
     const page = pageOf(container);
     const row = /** @type {HTMLElement} */ (page.querySelector(`[data-town-rumour="${id}"]`));
-    fireEvent.click(within(row).getByRole('button', { name: 'Remove' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Yes' }));
     fireEvent.click(act_(container, 'Save'));
     await waitFor(() => expect(pageOf(container)).toBeNull());
-    expect(stored().dmNotes.rumours.added).toEqual([]);
+    expect(stored().dmNotes.rumours).toEqual({ edits: {}, added: [], ...(added ? {} : { removed: [id] }) });
     expect(net.saved).toHaveLength(1);
     expect(JSON.stringify(net.saved[0].memberOverrides)).not.toContain(id);
     expect(net.meta).toHaveLength(1);
