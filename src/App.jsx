@@ -342,7 +342,7 @@ export default function App() {
         if (!cancelled && restorable?.settlement && !useStore.getState().settlement) {
           useStore.getState().setSettlement(restorable.settlement);
           navigate('generate', { replace: true });
-          setCheckoutToast({ text: 'The settlement you were about to buy is back.', persistent: false });
+          setCheckoutToast({ text: 'The purchase was cancelled. Your settlement is back.', persistent: false });
           setTimeout(() => { if (!cancelled) setCheckoutToast(null); }, 5000);
         }
       }
