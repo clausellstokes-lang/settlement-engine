@@ -211,6 +211,7 @@ setCrashForensics(() => buildCrashForensics(useStore.getState()));
 export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
   registerHandler(INTENTS.SAVE_SETTLEMENT, async (payload, ctx) => {
     if (!payload || !payload.settlement) return null;
+    useStore.setState({ signupSaveError: null });
     let raiseLine = () => {};
     const lineRaised = new Promise((resolve) => { raiseLine = () => resolve(undefined); });
     try {
@@ -269,6 +270,10 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       return result;
     } catch (e) {
       console.warn('[authIntent.save-settlement] failed:', e);
+      // Said under the Save line (row 1026): the reader signed in for this one thing.
+      useStore.setState({ signupSaveError: {
+        name: payload.settlement.name, says: /save limit reached/i.test(String(e?.message || '')) ? 'libraryFull' : 'saveFailed',
+      } });
       return null;
     } finally { raiseLine(); }
   });

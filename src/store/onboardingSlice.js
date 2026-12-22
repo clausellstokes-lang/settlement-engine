@@ -47,6 +47,9 @@ export const createOnboardingSlice = (set) => ({
   // ── State ──────────────────────────────────────────────────────────────────
   /** Transient nudge toast text, or null. Session-only; never persisted. */
   onboardingNudge: null,
+  /** The save promised at sign-in that did not go through (the second pass, row 1026): which settlement, by name, and which of
+   *  the Save line's own two sentences says it (a key of the copy's `errors`). Session-only; written by store/index.js. */
+  signupSaveError: null,
 
   // ── Actions ────────────────────────────────────────────────────────────────
 
