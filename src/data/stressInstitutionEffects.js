@@ -132,11 +132,11 @@ export const STRESS_INSTITUTION_EFFECTS = {
       secret:
         "Is receiving {food} shipments through a covert route and selling them at triple the official price after dark",
       stakes: "Three people know. One of them is already dead. The other two don't know about each other",
-      excludes: ["crisis: under_siege"], text: "Is receiving {food} shipments through a covert route and selling them at triple the official price after dark", // BAR3-PLACES (H1, 2026-11-15): under a siege nothing comes in by any route; the slot takes the twin below
+      excludes: ["crisis: under_siege"], text: "Is receiving {food} shipments through a covert route and selling them at triple the official price after dark", // BAR3-PLACES (H1, 2026-11-15): under a siege the slot takes the twin below
     },
     {
-      // BAR3-PLACES (H1): the siege twin of the covert route, reached only by resolution (`twinOf`): no draw moves.
-      secret: "Laid in a cellar of {food} before the siege closed the roads, and is selling it at triple the official price after dark",
+      // BAR3-PLACES (H1): the siege twin of the covert route, reached only by resolution (`twinOf`): no draw moves. SIEGE 1: it comes in by night.
+      secret: "Is having {food} brought in past the besiegers by night, and is selling it at triple the official price after dark",
       stakes: "Three people know. One of them is already dead. The other two don't know about each other",
       twinOf: "Is receiving {food} shipments through a covert route and selling them at triple the official price after dark",
       needs: ["crisis: under_siege"],

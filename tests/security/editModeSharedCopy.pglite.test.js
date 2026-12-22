@@ -26,7 +26,8 @@ import { catalogIdForName } from '../../src/data/institutionalCatalog.js';
 import { criminalIncomeFlags, criminalIncomeLabel, criminalIncomeDesc } from '../../src/domain/criminalIncome.js';
 import { readFileSync } from 'node:fs';
 import { criminalGovernanceLead } from '../../src/domain/facts/beneathTheWalls.js';
-import { smugglingHookUnderSiege, THEFT_NETWORK_DESC } from '../../src/generators/safetyLineTruth.js';
+import { THEFT_NETWORK_DESC } from '../../src/generators/safetyLineTruth.js';
+import { SAVED_SIEGE_HOOKS } from './heldLineForms.js';
 import { isCriminalInstitution } from '../../src/domain/corruption.js';
 import { crimeSignalOf } from '../../src/domain/crimeSignal.js';
 import { fnv1a32 } from '../../src/kernel/proseHash.js';
@@ -1348,10 +1349,10 @@ describe("the chair's message of 17:12 UTC (a): SENTENCE PARITY, every sentence 
       criminalGovernanceLead(true), criminalGovernanceLead(false),
       `${guildRef[1]} ${vacuum[1]}`, guildRef[2], guildRef[1],
       `${hookLine[1]}${hookRef[1]}.`, hookLine[1], turf[1], turf[2],
-      ...hooks, ...hooks.map((h) => smugglingHookUnderSiege(h, true)).filter((h, i) => h !== hooks[i]),
+      ...hooks, ...SAVED_SIEGE_HOOKS,
       constOf('DESPERATION_THEFT_DESC'), constOf('SURVIVAL_NO_NETWORK_DESC'),
       'Organized guild crime', 'Survival crime'];
-    expect(hooks.map((h) => smugglingHookUnderSiege(h, true)).filter((h, i) => h !== hooks[i]).length, 'positive control: the siege twins').toBe(2);
+    expect(SAVED_SIEGE_HOOKS.length, 'positive control: the siege sentences of saved towns').toBe(2);
     type('Organized guild crime'); type('Survival crime');
     for (const t of want) expect(cut.includes(lit(t)), t).toBe(true);
   });

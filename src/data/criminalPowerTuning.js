@@ -29,6 +29,18 @@ export const CRIMINAL_POWER_TUNING = Object.freeze({
 });
 
 /**
+ * A CORNERED MARKET (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22: "the underground market in a cornered market
+ * has more opportunity to grow"). EVERY NUMBER IS THE OWNER'S TO STRIKE. Read by `economy/incomeShares.js ::
+ * criminalHouseWorking`.
+ */
+export const SMUGGLING_TUNING = Object.freeze({
+  /** under a siege a smuggling house counts this many times what it counts in peace: goods over the wall sell dear */
+  siegeWork: 1.25,
+  /** on a road cut off a smuggling house works this much of what it works on a good road: less, and more than nothing */
+  cutRoadWork: 0.5,
+});
+
+/**
  * R5'S ONE SWITCH (the chair's ruling, a held matter; the owner's to strike): every figure the making lays on the record
  * that a reader's page is served (the criminal power's share, the order score, the safety word) is reckoned from the
  * criminal houses' own part of the capture alone, so none moves with a lawful house's share to the criminal power; the

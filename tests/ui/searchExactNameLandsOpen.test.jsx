@@ -1,9 +1,9 @@
 /** @vitest-environment jsdom */
 /**
- * AN EXACTLY TYPED NAME LANDS OPEN (RULINGS-CROSS X-20 (c), kept in the fold's form by the twenty-fourth chair's ruling S0b,
- * after the owner's word of about 02:08 UTC on 2026-12-20 that a result is drawn as its page draws it): a found power whose
- * name the reader typed exactly lands with its page entry's fold open; a power found by a part of its name lands shut, as on
- * its page. The Power page itself draws every row shut, as before.
+ * A FOUND POWER LANDS OPEN (RULINGS-CROSS X-20 (c), kept in the fold's form by the twenty-fourth chair's ruling S0b, after the
+ * owner's word of about 02:08 UTC on 2026-12-20 that a result is drawn as its page draws it). RE-AIMED (NO FOLDS F10; the
+ * owner's words of 2026-12-21, "Remember there are no collapsible in the dossier."): the Power page draws every row open, so a
+ * found power lands open with the page's own words, whether its name was typed whole or in part.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
@@ -27,45 +27,54 @@ beforeAll(async () => {
 }, 240000);
 afterEach(() => { cleanup(); act(() => { useStore.setState(STORE_EMPTY); }); });
 
-/** The powers whose page row is a fold (a description or a crisis line to open), by the Power page's own roster. */
-function foldedPowers() {
+/** The powers whose page row holds more than its line (a description or a crisis note), by the Power page's own roster. */
+function rowsIn(root) {
+  return [...root.querySelectorAll('.lk-power-at > .lk-fold--open')]
+    .map((d) => ({ name: d.querySelector('.lk-entry__name').textContent, words: d.querySelector(':scope > .lk-fold__body').textContent }));
+}
+function pageRows() {
   const { container, unmount } = render(<PowerTab powerStructure={town.powerStructure} settlement={town} narrativeNote={null} />);
   const roster = container.querySelector('#power-roster')?.closest('.lk-secfold') || container;
-  const names = [...roster.querySelectorAll('.lk-power-at > details.lk-fold > summary')].map((s) => s.getAttribute('aria-label').replace(/ details$/, ''));
-  const open = roster.querySelectorAll('.lk-power-at > details.lk-fold[open]').length;
+  const rows = rowsIn(roster);
+  const folds = roster.querySelectorAll('details, summary').length;
   unmount();
-  return { names, open };
+  return { rows, folds };
 }
-/** The fold of each found power, for a query. */
-function foundFolds(query) {
+/** Each found power's row, for a query. */
+function foundRows(query) {
   const { container, unmount } = render(<DossierSearchResults settlement={town} query={query} tabs={TABS} onOpenTab={() => {}} />);
-  const folds = [...container.querySelectorAll('[data-search-object="faction"] .lk-power-at > details.lk-fold')]
-    .map((d) => ({ name: d.querySelector('summary').getAttribute('aria-label').replace(/ details$/, ''), open: d.open }));
+  const found = [...container.querySelectorAll('[data-search-object="faction"]')];
+  const rows = found.flatMap(rowsIn);
+  const folds = found.reduce((n, el) => n + el.querySelectorAll('details, summary').length, 0);
   unmount();
-  return folds;
+  return { rows, folds };
 }
 
-describe('a power whose name the reader typed exactly lands open; a part of a name lands shut', () => {
-  test('the Power page draws every row shut, as before', () => {
-    const { names, open } = foldedPowers();
-    expect(names.length, 'NOT VACUOUS: the town holds powers whose row is a fold').toBeGreaterThan(0);
-    expect(open).toBe(0);
+describe('a power found by its whole name or by a part of it lands open, as on its page', () => {
+  test('the Power page draws every row open, with no fold', () => {
+    const { rows, folds } = pageRows();
+    expect(rows.length, 'NOT VACUOUS: the town holds powers whose row says more than its line').toBeGreaterThan(0);
+    for (const r of rows) expect(r.words, `"${r.name}": its words stand`).not.toBe('');
+    expect(folds).toBe(0);
   });
-  test('the exact name: the found power\'s fold open', () => {
-    const { names } = foldedPowers();
-    for (const name of names) {
-      const folds = foundFolds(name).filter((f) => f.name === name);
-      expect(folds.length, `"${name}" is found and drawn`).toBeGreaterThan(0);
-      for (const f of folds) expect(f.open, `"${name}": its fold open`).toBe(true);
+  test('the exact name: the found power open, with the page\'s words', () => {
+    for (const { name, words } of pageRows().rows) {
+      const { rows, folds } = foundRows(name);
+      const own = rows.filter((f) => f.name === name);
+      expect(own.length, `"${name}" is found and drawn`).toBeGreaterThan(0);
+      for (const f of own) expect(f.words, `"${name}": the page's words`).toBe(words);
+      expect(folds).toBe(0);
     }
   });
-  test('a part of the name: the found power\'s fold shut', () => {
-    const { names } = foldedPowers();
+  test('a part of the name: the found power open too', () => {
+    const page = new Map(pageRows().rows.map((r) => [r.name, r.words]));
     let seen = 0;
-    for (const name of names) {
+    for (const name of page.keys()) {
       const part = name.split(/\s+/).find((w) => w.length >= 4 && w !== name);
       if (!part) continue;
-      for (const f of foundFolds(part)) { expect(f.open, `"${part}" finds "${f.name}": its fold shut`).toBe(false); seen += 1; }
+      const { rows, folds } = foundRows(part);
+      for (const f of rows) { expect(f.words, `"${part}" finds "${f.name}": the page's words`).toBe(page.get(f.name)); seen += 1; }
+      expect(folds).toBe(0);
     }
     expect(seen, 'NOT VACUOUS: some power found by a part of its name').toBeGreaterThan(0);
   });

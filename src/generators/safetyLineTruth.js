@@ -245,22 +245,6 @@ export { gatesSmugglersLine } from '../domain/facts/beneathTheWalls.js';
 
 export { footholdWord } from '../domain/facts/beneathTheWalls.js'; // GUARD-LINE: its home
 
-/**
- * TAIL-DISPLAY-CIVIC-4 (V10): under a siege nothing comes in by road, gate or water, so the two smuggling hooks that have a
- * load arriving take their twins (the draw stands: the same slot, the same index; 3 of the first's 49 towns at 6cf555801).
- * @param {string} hook the drawn hook @param {boolean} siege @returns {string}
- */
-export function smugglingHookUnderSiege(hook, siege) {
-  return siege && Object.hasOwn(SMUGGLING_HOOK_SIEGE_TWINS, hook) ? SMUGGLING_HOOK_SIEGE_TWINS[hook] : hook;
-}
-/** @type {Readonly<Record<string, string>>} */
-const SMUGGLING_HOOK_SIEGE_TWINS = Object.freeze({
-  'The smuggling network is moving something unusual this week, not the normal contraband. Someone wants to know what it is before it arrives.':
-    lineText({ text: 'The smugglers have gone quiet since the siege closed the roads, and someone wants to know what their last load was.', needs: ['crisis: siege'] }),
-  'A smuggled load went missing on the way in, and the people who paid for it are asking questions.':
-    lineText({ text: 'The last smuggled load before the siege went missing, and the people who paid for it are asking questions.', needs: ['crisis: siege'] }),
-});
-
 // ─── BAR3-DEFECON (2026-11-15; REVIEW-BAR-3 and REVIEW-WIDE, the DEFECON rows): the safety lines against the page's state ───
 export { beneathTheWalls, criminalGovernanceLead, GATES_KEPT_SMUGGLERS_BENEATH, GATES_SEEN_BY_THE_GUARD, verySafeGatesClause } from '../domain/facts/beneathTheWalls.js'; // GUARD-LINE: their home
 /** C55188: "keeps the guard exceptionally well-drilled" where no garrison or watch stands, only volunteers or no one (8 of its

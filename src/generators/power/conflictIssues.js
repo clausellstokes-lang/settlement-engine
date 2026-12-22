@@ -48,7 +48,7 @@ const RULE = Object.freeze(['governing', 'government', 'council']);
  * resolution, so no draw moves (drawDeclared.js).
  * @typedef {{ text: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string>, twinOf?: string }} ConflictHook
  */
-/** UNDER A SIEGE nothing comes in or goes out by road, gate or water (the chair's law). */
+/** UNDER A SIEGE nothing comes in or goes out by road, gate or water (the chair's law), but what is smuggled by night (SIEGE 1). */
 const NOT_UNDER_SIEGE = Object.freeze(['crisis: under_siege']);
 /** @param {string} text @param {string} twin @returns {ConflictHook[]} the line refused under a siege, and its siege twin */
 const bySiege = (text, twin) => [Object.freeze({ text, excludes: NOT_UNDER_SIEGE }), Object.freeze({ text: twin, twinOf: text, crisis: Object.freeze(['under_siege']) })];

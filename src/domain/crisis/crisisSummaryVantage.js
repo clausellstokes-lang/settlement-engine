@@ -70,14 +70,14 @@ const pools = (t) => /** @type {SurfacePools} */ (Object.freeze(Object.fromEntri
 export const CRISIS_SUMMARY_POOLS = Object.freeze({
   under_siege: pools({
     cover: {
-      traveller: 'The roads into {name} end at the besiegers\' lines, and nothing goes in or out without their leave.',
+      traveller: 'The roads into {name} end at the besiegers\' lines, and nothing goes in or out openly without their leave.',
       newcomer: 'Whoever was visiting {name} when the besiegers closed the roads is stuck there now, one more mouth on food that cannot be replaced.',
       trade: 'No cart has come into {name} since the besiegers cut the roads, and nothing has gone out.',
       watch: 'From {name} you can see the besiegers\' fires on every road, and the lookouts count them each night.',
     },
     overview: {
       local: '{name} is cut off. Food comes from what is already inside, and people ration it a little tighter every day.',
-      trade: 'Nothing comes into {name} and nothing leaves; the fields go untended, and people make do with what they have left.',
+      trade: 'Nothing comes into {name} or leaves it openly; the fields go untended, and people make do with what they have left.',
       official: '{name}\'s leaders are counting what is left in the stores and deciding who gets how much.',
       newcomer: 'Visitors trapped in {name} by the siege eat the same short rations as everyone else, and are not always welcome to them.',
     },
