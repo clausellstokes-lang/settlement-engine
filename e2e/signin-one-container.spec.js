@@ -915,10 +915,10 @@ const SHORT_STATES = [
   ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set a new password'); await fillNewPassword(p); await shows(p, 'Password set.'); }],
   ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This reset link is missing or expired.'); }],
   ['Verify email', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/verify-email'); await shows(p, 'Confirming your email'); }],
-  ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'Email confirmed.'); }],
+  ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'You are signed in.'); }],
   ['Verify email', 'expired', async (p) => { await wireShort(p); await p.goto('/verify-email'); await shows(p, 'It may have expired or already been used'); }],
   ['Email confirmed', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/confirm-email'); await shows(p, 'Confirming'); }],
-  ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'Email confirmed.'); }],
+  ['Email confirmed', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/confirm-email'); await shows(p, 'You are signed in.'); }],
   ['Email confirmed', 'failed', async (p) => { await wireShort(p); await p.goto('/confirm-email'); await shows(p, 'did not confirm your email'); }],
 ];
 

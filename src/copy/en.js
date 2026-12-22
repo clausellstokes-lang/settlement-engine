@@ -273,8 +273,9 @@ export const en = Object.freeze({
     verify: {
       title:      'Confirm your email',
       confirming: 'Confirming your email…',
-      confirmed:  'Email confirmed.',
-      expired:    'This link did not confirm your email. It may have expired or already been used.',
+      confirmedTitle: 'Email confirmed',
+      confirmed:  'You are signed in.',
+      expired:    'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.',
       continue:   'Go to Forge',
       goSignIn:   'Sign in',
     },
@@ -316,15 +317,14 @@ export const en = Object.freeze({
         saveError:   'Your recovery questions were not saved. Try again.',
       },
     },
-    // Minimal email-confirmation landing page. The confirmation link lands here,
-    // NOT in the original signup window — that window polls and signs itself in.
-    // This page just confirms the click and invites the user to close the tab.
+    // Minimal email-confirmation landing page. The confirmation link lands here, and
+    // the tab that opened it is the one that is signed in; the page leads on to Forge.
     confirm: {
       title:       'Email confirmed',
       confirming:  'Confirming your email…',
-      confirmed:   'Email confirmed. Your original window is signing you in.',
-      closeTab:    'Close this tab',
-      failed:      'This link did not confirm your email. It may have expired or already been used.',
+      confirmed:   'You are signed in.',
+      continue:    'Go to Forge',
+      failed:      'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.',
       goSignIn:    'Sign in',
     },
     placeholder: {

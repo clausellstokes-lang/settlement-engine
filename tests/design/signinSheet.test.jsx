@@ -131,8 +131,8 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
   const PHASES = [
     // [the phase, the auth state that draws it, the words that anchor it]
     ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirming your email…'],
-    ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed.'],
-    ['expired', { loading: false, tier: 'anon', user: null }, 'This link did not confirm your email. It may have expired or already been used.'],
+    ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'You are signed in.'],
+    ['expired', { loading: false, tier: 'anon', user: null }, 'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 
@@ -174,8 +174,8 @@ describe('/confirm-email stands on the grammar, each phase (red before its rebui
     // [the phase, the auth state that draws it, its h1, the words that anchor it]
     ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirm your email', 'Confirming your email…'],
     ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed',
-      'Email confirmed. Your original window is signing you in.'],
-    ['failed', { loading: false, tier: 'anon', user: null }, 'Confirm your email', 'This link did not confirm your email. It may have expired or already been used.'],
+      'You are signed in.'],
+    ['failed', { loading: false, tier: 'anon', user: null }, 'Confirm your email', 'This link did not confirm your email. It may have expired or already been used. Press “Sign in”, then “Email me a sign-in link”.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
 
@@ -448,7 +448,7 @@ describe("the family's actions at the grammar's floor of 14 px (red before SIGNI
     const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
     try {
       for (const [phase, auth, verifyAnchor, confirmAnchor] of [
-        ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Go to Forge', 'Close this tab'],
+        ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Go to Forge', 'Go to Forge'],
         ['not confirmed', { loading: false, tier: 'anon', user: null }, 'Sign in', 'Sign in'],
       ]) {
         at(auth);
