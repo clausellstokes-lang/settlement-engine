@@ -79,6 +79,8 @@
 .sg .gx-card .gx-foot > button { flex: none; }
 .sg .gx-card .gx-figures { display: flex; align-items: center; white-space: pre; }
 .sg .gx-card .gx-foot > .gx-copy { margin-left: auto; }
+.sg .gx-card .gx-foot .lk-act { flex: none; }
+.sg .gx-card .gx-foot .lk-act__words { color: var(--oc-ink-body); text-decoration: underline 1px; text-underline-offset: 0.15em; } /* a shared map's View and Import, in the form of a settlement's Share */
 /* the placeholder while the list loads: the same form, the plate's ring standing empty at the picture's height */
 .sg .gx-ph .gx-ph-pic { height: 120px; }
 .sg .gx-nocase { text-transform: none; }

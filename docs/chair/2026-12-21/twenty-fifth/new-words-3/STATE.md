@@ -47,6 +47,8 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 130 | b3de4967dd |
 | 131 | b3de4967dd |
 | 132 | a1eef15166 |
+| 133 | 40af5c2eef |
+| 134 | 40af5c2eef |
 | 135 | b3de4967dd |
 | 136 | b3de4967dd |
 | 137 | b3de4967dd |
@@ -64,13 +66,57 @@ Cut from 7d322e6ac9b0323df414b41bdc564c7ddb589a20 (lane/words-base-2026-12-21). 
 | 150 | b3de4967dd |
 | 151 | b3de4967dd |
 | 152 | b3de4967dd |
+| 153 | ed79ebc2de |
+| 154 | ed79ebc2de |
+| 155 | ed79ebc2de |
+| 156 | ed79ebc2de |
+| 157 | ed79ebc2de |
+| 158 | ed79ebc2de |
+| 159 | afaef8eb92 |
+| 160 | afaef8eb92 |
+| 161 | ed79ebc2de |
+| 162 | ed79ebc2de |
+| 163 | ed79ebc2de |
+| 164 | ed79ebc2de |
+| 165 | ed79ebc2de |
+| 166 | ed79ebc2de |
+| 167 | ed79ebc2de |
+| 168 | ed79ebc2de |
+| 169 | 40af5c2eef |
+| 170 | ed79ebc2de |
+| 171 | ed79ebc2de |
+| 172 | ed79ebc2de |
+| 173 | ed79ebc2de |
+| 174 | ed79ebc2de |
+| 175 | ed79ebc2de |
+| 176 | ed79ebc2de |
+| 177 | ed79ebc2de |
+| 178 | ed79ebc2de |
+| 179 | ed79ebc2de |
+| 180 | ed79ebc2de |
+| 181 | ed79ebc2de |
+| 182 | afaef8eb92 |
+| 183 | ed79ebc2de |
+| 184 | ed79ebc2de |
+| 185 | afaef8eb92 |
+| 186 | afaef8eb92 |
+| 187 | ed79ebc2de |
+| 188 | ed79ebc2de |
+| 189 | ed79ebc2de |
+| 190 | ed79ebc2de |
+| 191 | ed79ebc2de |
+| 192 | ed79ebc2de |
+| 193 | ed79ebc2de |
+| 194 | ed79ebc2de |
 
-Rows with no commit: 94, 133, 134, 147, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194.
+Rows with no commit: 94, 147.
 
 ## HELD (a second reader reads them)
 
 - 8a14e4f2c5 HELD rows 108, 143 (sign-in): the thumb on a card and Report at a private link open the sign-in
 - a1eef15166 HELD row 132 (share): the line under a shared settlement's title, one maker for the page's head and the crawler's
+- 40af5c2eef HELD rows 133, 134, 169 (plans): importing names the plan that holds it, and the empty tabs name none
+- afaef8eb92 HELD rows 159, 160, 182, 185, 186 (share): what a map's share says it shows is what it shows
 
 ## NOT BUILT
 
@@ -81,16 +127,28 @@ Rows with no commit: 94, 133, 134, 147, 153, 154, 155, 156, 157, 158, 159, 160, 
 - 147: left as it stands. AB-15 point 1 leaves the row on another company's name until the owner says; it names it 144, but 144 is the
   line under "This settlement is unavailable" (built) and 147 is the name. Smallest answer: the chair says which was meant.
 
+STOPPED BY A CASE UNDER tests/security (it finds the control by its old name; the rest of the row is built). Asked of the chair: name the
+re-aim, old name to new, in one commit of its own.
+- 163: the new line is printed; the hover note still says "seized" (mapShareStoredRowNames).
+- 180: View on a campaign's card is still spoken "Preview the campaign ..." (mapShareStoredRowNames); on a map's it is "View ...".
+- 182: the first press still reads "Share to gallery" (mapShareStoredSections, mapShareStoredRowNames, mapShareSnapshotWithholds,
+  campaignPanelPrintsNoSaveId); the rest of the row is built.
+- 183: the button still reads "Save gallery details" (mapShareStoredSections); the two labels are built.
+
 ## ELSEWHERE (the same words on a page that is not mine)
 
 - 104: "pop." is printed on the Compendium's sizes, src/components/compendium/CatalogTabs.jsx:60.
 - 151: "Link URL" is the spoken name of the link field on the settlement's editing page, src/components/editKit/EditingPage.jsx:263.
+- 193: the Realm's own list keeps "Major Powers", "Minor Faiths", "Cults & Remnants", src/components/map/PantheonPanel.jsx:29.
+- 165: the Realm's own settings still read "First order" and "Roll outcome", src/components/map/SimulationRulesDialog.jsx:39 and 51.
 - 99: src/components/ShareToGallery.jsx:75 keeps an older maker of tags; nothing in src mounts that file.
 
 ## STORED
 
 - 99, 100, 109: the tags of listings already shared stay as they were stored until their maker presses "Update shared page"; the card and
   the Description print the old ones by today's words (src/components/gallery/listingWords.js), the search reads them as stored.
+- 166: the tags of campaigns already shared stay hyphenated in the store; they are printed without the hyphens.
+- 160: a campaign shared before this keeps its stored summary until its maker saves its details again.
 - 131: the phrase is printed from src/data/galleryReactionVocab.js by its key; nothing stored holds the words.
 
 ## CHOICES MADE WHERE THE ROW LEFT ROOM (FOR STRIKING)
@@ -105,6 +163,19 @@ Rows with no commit: 94, 133, 134, 147, 153, 154, 155, 156, 157, 158, 159, 160, 
 - 132: a size that is not known is "a settlement of 141 people"; one maker of the line for the page and the crawler
   (src/lib/sharedDossierLine.js).
 - 139: the line stands upright, no longer in italics.
+- 160: the summary of the realm is the State of the realm's (its box says so), so it goes with that box; "At war" and the world's age on a
+  campaign's card follow "War and network" and "World clock". On a second first-share with the clock unticked the server keeps the age it
+  held (publish_map keeps what is not sent); a save of the details clears it.
+- 165: the settings the row does not word are printed by the Realm's own words in small letters.
+- 167: "More maps did not load. Try again." and "More campaigns did not load. Try again.", on the pattern of row 97.
+- 168: where the shared map or campaign itself cannot be read for an import, the same "was not imported. Try again." line.
+- 177: "Map + settlements imported into a new campaign." reads "Map and settlements imported into a new campaign."
+- 178: its heading is gone with the box (194): "Clear filters" stands on the applied line, as on the Settlements list.
+- 184: a share's failure prints the row's line and never the server's words; "Save the campaign before you share its map." keeps its own.
+
+## CHOICES NOT BUILT
+
+- The pages of one map and of one campaign keep their bordered boxes: no row names them (194 names the cards, the marks and the filters).
 
 ## TESTS RE-AIMED (the file, the row that moved it)
 
@@ -117,6 +188,10 @@ Rows with no commit: 94, 133, 134, 147, 153, 154, 155, 156, 157, 158, 159, 160, 
   galleryHubPage links 13 to 12 (145); BARE_LOADING_PIN 29 to 28 (114); guidance registry floor 11 to 10 (101); tintedCallouts 125 to 119
   (140).
 - guidancePageOrigin and guidanceRegistry walk other whispers, since the Gallery's left (101).
+- 153 to 194: galleryCampaignsTab, galleryMapsFilters, galleryFilterParity, lookSiteGallery, galleryFocusOrder, galleryReportQueue,
+  shareHiddenHousesNotice, mapShareEditorPreserveOnOmit, campaignSlice.importSettlement, campaignSlice.galleryImport, galleryImportHidden,
+  launchLock.upsells, doorsCuresShareLink and underDevelopmentDoors (144); BARE_LOADING_PIN 28 to 26, tintedCallouts 119 to 115, borderRadius
+  37 to 36 (194).
 - terrainReadSingleSource: the two heads print no terrain now, held at none (132).
 
 ## RED ON THE BASE BEFORE ANYTHING WAS TOUCHED (51 cases, unchanged by this lane unless named)
@@ -126,8 +201,12 @@ editorHalo, voiceMechanics, deepCraftKillList (boxShadow, rgba), docCounts, comp
 economyReadModelCoverage, loadingNarrationRatchet, lucideTotality, negativeAssertionAnchor, sourceCitationIntegrity, styleLaw,
 terrainReadSingleSource (GalleryDetail), dossierProseManifest, playerFilesAtRest, veilMarksPerProducer, partyLinkView, powerTabSwitch.
 
+## PICTURES
+
+pictures/: the old beside the new at 1440 and 390 for 109 to 113, 138 to 141 and 194 (the closed doors opened on the picture's server alone).
+
 ## RESUME PLAN
 
-1. Rows with no commit, in order: 153 to 194 (the closed doors), HELD ones in commits of their own.
-2. Pictures of the looks (109 to 114, 138 to 141, 194), old beside new, under pictures/.
-3. The words of each row are in second-pass/sheet-2.json on the record branch.
+1. On the chair's answer: the four words stopped by tests/security (163, 180, 182, 183), one commit; 147 if it is not held.
+2. Row 94 waits for the server.
+3. Nothing else is left of the list.
