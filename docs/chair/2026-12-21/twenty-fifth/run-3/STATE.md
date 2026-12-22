@@ -23,7 +23,7 @@
 - The place row: three towns to eight, the ruler second to fourth (fortuneLawSafety).
 
 ## RED AND WHY
-- people/ties.test.js (2 cases): a crisis's person of a standing power (R81) holds no tie, R-P7 gives each card one. Ruling asked; no answer yet.
+- people/ties.test.js (2 cases): a crisis's person of a standing power (R81) holds no tie, R-P7 gives each card one. The chair said yes at 19:57 UTC on 2026-12-22 (read at 22:24): NOT BEGUN; it is built after gov-7 is merged. The cases: "out-degree exactly 1 for every card with a peer" (first red soak1k-3, npc_crisis_famine_1) and "every agent ties to its handler" (soak1k-17).
 - DIAL 1's: pipelinePinnedMode, pipelinePinnedChoosers, rosterFinalUnderHeldRoster, nameHeldThroughAssembly, weightPass, x46NpcBand, generationForkCensus, powerEconomyFreshness; and two recorded sets of hashes: institutionBudgetPromise, people/goalSentencesOnceInTown.
 - RUN 1's: officeTwinRules127. RUN 4's: heldKeyWriterCensus.
 
@@ -35,9 +35,39 @@
 - A tie for each person a crisis brings (see RED).
 - Seen: since the crime road no criminal power out of the seat reaches the line "the nominal government tolerates this" in about 900 towns.
 
+## WAITS FOR GOV-7 (lane/gov-7-2026-12-22: a famine, a debt, a conversion and an influx get a power of their own again; the rebels stand)
+- No case stands red for it on this lane. These were re-seeded here BEFORE the chair's word of 20:16 UTC was read, on towns of such a crisis: judge them once more after the merge.
+- generators/bar2Places2Rows.test.js: r2s-famine-town-7
+- generators/bar2RecordLines.test.js: bar0-city-under_siege+famine-rand-1
+- generators/bar3PlacesRows.test.js: bar0-city-under_siege+famine-rand-1
+- generators/bar4HistoryOneTelling.test.js: r2s-religious_conversion-town-241
+- generators/conflictRelationsTwin.test.js: r2s-religious_conversion-metropolis-4
+- generators/faultsNeed.test.js: r2s-religious_conversion-town-0
+- generators/faultsWatch.test.js: bar0-city-under_siege+famine-rand-2, bar0-city-under_siege+famine-rand-36, bar0-city-under_siege+famine-rand-4, bar0-city-under_siege+famine-rand-46
+- generators/people/seatHolderCard.test.js: r2s-insurgency-town-0
+- generators/power/bar2PeoplePowers.test.js: bar0-city-under_siege+famine-rand-9
+- generators/power/claimRungsCommanding.test.js: r2s-famine-town-15, r2s-indebted-town-31
+- generators/standingReadsTheRivalItRead.test.js: r2s-religious_conversion-metropolis-66
+- generators/stressLateReRead.test.js: r2s-insurgency-hamlet-0, r2s-insurgency-hamlet-1, r2s-insurgency-hamlet-2, r2s-insurgency-hamlet-3, r2s-insurgency-metropolis-5, r2s-insurgency-thorp-0, r2s-insurgency-thorp-1, r2s-insurgency-thorp-2
+- generators/tailNarrativeRows.test.js: r2s-indebted-metropolis-0
+- generators/tailTies4Batch2.test.js: r2s-insurgency-city-6
+- generators/tailTiesBatch1.test.js: r2s-famine-town-1
+- generators/truceRowAndOneDominant.test.js: r2s-famine-town-34
+- Whatever deals crises at random (soak1k-*, r2r-*) may move too: hookThemeDraws (2123, 2125), rosterDuplicateDraws (950), fortuneLawSafety's place row, people/goals ("An unseen interest"), people/seatKeeperContender.
+- This lane changed two files gov-7 changes: src/generators/people/crisisPeople.js (2e1fc17b1b) and src/generators/density/applyDensityLaw.js (51275a65a2). Keep both sides' intent.
+
+## NEVER RAN
+- None: the 45 files the run did not reach were run here by name.
+
+## WAITS FOR DIAL 1
+- The ten files named under RED, recorded once after this lane, gov-7 and the tie are in the copy.
+
 ## RESUME PLAN
-1. The chair's word on people/ties: yes is about 6 lines in src/generators/people/crisisPeople.js; no is a sentence in the case.
-2. After RUN 1's ties commit (87d234448c) and DIAL 1's records are in one copy, run tests/generators again by name: samples of ties may move once more.
+1. Merge gov-7; settle crisisPeople.js and applyDensityLaw.js.
+2. Build the one tie: drawTies on a stream of its own, law 3 alone, no other draw moves, the temporary voices stay without; first look whether src/domain/townEdit/houseCrisis.js gives a maker's crisis people a tie by the same road, else the same writer there; one commit with its case; its hash to DIAL 1 and the chair.
+3. Run the list under WAITS FOR GOV-7 by name, then tests/generators' ties cases (RUN 1's 87d234448c changes how ties are dealt), re-seed once.
+4. Take RUN 4's side of powerEconomyReconcilePass.js beside 26b5b874e1.
+5. officeTwinRules127 is RUN 1's, heldKeyWriterCensus RUN 4's.
 
 ## THE LAST RUN (by name, 2026-12-22, on this lane's code)
 - 138 files, 1,148 cases: 1,146 green, 2 red (people/ties). The other 10 red files of the part are DIAL 1's, above; the 45 files the run never reached ran green after six cures.
