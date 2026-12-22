@@ -4,13 +4,22 @@ Seat: EDGE 1, seated by the second chair under the twenty-fifth chair (SEAT-EDGE
 Every commit of a cure is HELD for its second reader (READER 4 and READER 1, both).
 
 ## BUILT
-- unit 1 (A) HELD: the notices of one subscription in any order leave the account the same. stripe-webhook/index.ts; the table of cases is
+- 32cecd2b66, unit 1 (A) HELD: the notices of one subscription in any order leave the account the same. stripe-webhook/index.ts; the table of cases is
   stripe-webhook/noticesInAnyOrder.test.ts (19 cases, every order, each notice once and twice, the service at its end and with the notices):
   10 red on the base, 19 green; ten plants red, taken out.
+- unit 2 (A and B) HELD: a returned or disputed payment takes back every credit it gave, each grant once: a pack and a redeem code by the
+  checkout's session, an automatic reload by its payment, whose row in the purchase list says so. 246_notices_in_any_order.sql restates
+  system_clawback_credits from 190, its last body, its grants as 212 left them; no register row moves.
+  creditsOfAReturnedPayment.pglite.test.js (7 cases): 5 red without 246; six plants red. noticesInAnyOrder: six cases more, 3 red on the
+  base; two plants red. All taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
 - A hole in the migrations' count: 243 to 245 are other seats'; it closes at the join.
+
+- Read beside the base with the same command, the same 20 lines red on both: architectureFreshness (2), the edge bundles' freshness (10),
+  contractTestAntiVacuity, moduleScopeCwdRatchet, netCurrentExtractorAnchor, testRatchet, migrationRehearsal, hostedDefaultGrants (the pinned
+  set of USER rows), migrationSequenceAll (the hole).
 
 ## SIGNED BY THE SEAT
 - stripe-webhook/index.test.ts, makePauseStub and two of its cases (a pause, a resumption): the stub now answers how the subscription stands

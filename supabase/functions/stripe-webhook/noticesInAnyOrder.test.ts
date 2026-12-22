@@ -38,13 +38,17 @@ const pattern = (p: string) =>
   new RegExp(`^${p.replace(/\\([\\%_])|([.*+?^${}()|[\]\\])|(%)|(_)/g, (_m, esc, meta, any, one) =>
     esc ? esc.replace(/[\\]/g, '\\\\') : meta ? `\\${meta}` : any ? '.*' : one ? '.' : '')}$`, 'i');
 
-function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; sub?: string } = {}) {
+function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; attempts?: Row[]; code?: Row } = {}) {
   const tables: Record<string, Row[]> = {
     profiles: profiles.map((p) => ({ is_founder: false, tier: 'free', banned_at: null, deleted_at: null, disabled_at: null,
       stripe_customer_id: null, stripe_subscription_id: null, email: null, ...p })),
     surveyor_entitlements: (opts.surveyor ?? []).map((r) => ({ ...r })),
     credit_ledger: [], money_events: [],
+    credit_auto_reload_attempts: (opts.attempts ?? []).map((r) => ({ ...r })),
   };
+  const code = opts.code ? { ...opts.code } : null;
+  /** The charge of the one payment, as the payment service has it at the minute it is asked. */
+  const charge = { id: 'ch_1', amount: 499, amount_refunded: 0, disputed: false, receipt_url: 'https://receipt.test/1' };
   const auth: Record<string, unknown> = {};
   const heard = new Set<string>();
   const payment = { live: opts.live ?? { status: 'active', pause_collection: null } as Live, asked: [] as string[], sent: [] as string[] };
@@ -101,7 +105,32 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; sub?:
       for (const r of hit) r.status = 'revoked';
       return hit.length > 0;
     },
-    system_grant_credits: (a) => { tables.credit_ledger.push({ id: `l${tables.credit_ledger.length}`, user_id: a.target_user, amount: a.amount, source: a.source, kind: 'grant', metadata: a.metadata }); return 0; },
+    apply_redemption: (a) => {
+      if (!code || code.session !== a.p_session_id || code.status !== 'reserved') return { ok: false, reason: 'no_reserved_redemption' };
+      code.status = 'applied';
+      return { ok: true, redemption_id: 'red_1', kind: 'credits', user_id: ME, credit_amount: code.amount };
+    },
+    claim_auto_reload_payment_intent: (a) => {
+      const hit = tables.credit_auto_reload_attempts.find((r) => r.id === a.p_attempt && (r.stripe_payment_intent_id ?? a.p_payment_intent) === a.p_payment_intent);
+      if (!hit) return { ok: false, reason: 'not_claimed' };
+      hit.stripe_payment_intent_id = a.p_payment_intent;
+      return { ok: true, state: hit.state };
+    },
+    // As 246 has it (tests/security/creditsOfAReturnedPayment.pglite.test.js runs the function itself).
+    system_clawback_credits: (a) => {
+      const key = a.p_session_id;
+      const given = tables.credit_ledger.filter((r) => r.kind === 'grant' && ((r.source === 'purchase' || r.source === 'redeem_code')
+        ? at(r, 'metadata->>stripe_session_id') === key : r.source === 'auto_reload' && at(r, 'metadata->>stripe_payment_intent_id') === key));
+      const left = given.filter((g) => !tables.credit_ledger.some((r) => r.kind === 'spend' && r.reversed === g.id));
+      for (const g of left) tables.credit_ledger.push({ id: `l${tables.credit_ledger.length}`, user_id: g.user_id, amount: -(g.amount as number), source: 'purchase_clawback', kind: 'spend', reversed: g.id, metadata: {} });
+      return left.length ? { ok: true } : { ok: false, reason: given.length ? 'already_clawed_back' : 'no_pack_grant' };
+    },
+    system_grant_credits: (a) => {
+      const by = a.metadata.stripe_payment_intent_id ?? a.metadata.stripe_session_id ?? a.metadata.stripe_invoice_id;
+      if (a.source !== 'redeem_code' && tables.credit_ledger.some((r) => r.source === a.source && Object.values(r.metadata as Row).includes(by))) return 0;
+      tables.credit_ledger.push({ id: `l${tables.credit_ledger.length}`, user_id: a.target_user, amount: a.amount, source: a.source, kind: 'grant', metadata: a.metadata });
+      return 0;
+    },
   };
   const client = {
     auth: { admin: { updateUserById: (id: string, a: { user_metadata: Row }) => { auth[id] = a.user_metadata.tier; return Promise.resolve({ error: null }); } } },
@@ -112,6 +141,9 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; sub?:
     subscriptions: { retrieve: (id: string) => { payment.asked.push(id); return Promise.resolve({ id, ...payment.live }); } },
     invoices: { retrieve: (id: string) => Promise.resolve({ id, hosted_invoice_url: null, charge: null }) },
     customers: { retrieve: (id: string) => Promise.resolve({ id, email: null }) },
+    charges: { retrieve: () => Promise.resolve({ ...charge, invoice: null, payment_intent: 'pi_1' }) },
+    checkout: { sessions: { list: () => Promise.resolve({ data: opts.attempts ? [] : [{ id: 'cs_1' }] }) } },
+    paymentIntents: { retrieve: (id: string) => Promise.resolve({ id, latest_charge: { ...charge } }) },
   };
   const standing = (id = ME) => ({
     tier: person(id)?.tier,
@@ -122,7 +154,7 @@ function makeWorld(profiles: Row[], opts: { surveyor?: Row[]; live?: Live; sub?:
     credits: tables.credit_ledger.filter((r) => r.user_id === id).reduce((n, r) => n + (r.amount as number), 0),
   });
   // deno-lint-ignore no-explicit-any
-  return { tables, payment, standing, deps: { adminClient: () => client, stripeClient } as any };
+  return { tables, payment, charge, code, standing, deps: { adminClient: () => client, stripeClient } as any };
 }
 
 // ── The delivery ─────────────────────────────────────────────────────────────
@@ -238,3 +270,33 @@ scopedEnv.test('a subscription that the account does not name raises nothing, wh
     }
   }
 });
+
+// ── A payment returned or disputed ───────────────────────────────────────────
+const ATTEMPT = '22222222-2222-4222-8222-222222222222';
+const reloaded = { type: 'payment_intent.succeeded', object: { id: 'pi_1', currency: 'usd', amount: 499, amount_received: 499,
+  metadata: { purpose: 'credit_auto_reload', supabase_user_id: ME, attempt_id: ATTEMPT, credits: '25' } } };
+const packed = { type: 'checkout.session.completed', object: { id: 'cs_1', payment_status: 'paid', amount_total: 499, currency: 'usd', customer: CUSTOMER,
+  payment_intent: 'pi_1', metadata: { supabase_user_id: ME, product: 'credits_25', credits: '25' } } };
+const RETURNS = {
+  returned: { type: 'charge.refunded', object: { id: 'ch_1', invoice: null, payment_intent: 'pi_1', amount: 499, amount_refunded: 499 }, stands: { amount_refunded: 499 }, row: 'refunded' },
+  'returned in part': { type: 'charge.refunded', object: { id: 'ch_1', invoice: null, payment_intent: 'pi_1', amount: 499, amount_refunded: 100 }, stands: { amount_refunded: 100 }, row: 'refunded' },
+  disputed: { type: 'charge.dispute.created', object: { id: 'dp_1', charge: 'ch_1' }, stands: { disputed: true }, row: 'disputed' },
+};
+const reload = () => makeWorld([FREE], { attempts: [{ id: ATTEMPT, user_id: ME, state: 'pending', credits_delta: 25, amount_cents: 499, stripe_payment_intent_id: null }] });
+const pack = () => makeWorld([FREE], { code: { session: 'cs_1', status: 'reserved', amount: 10 } });
+const PAYMENTS = [['an automatic reload', reload, reloaded, 25], ['a pack with a redeem code', pack, packed, 35]] as const;
+
+for (const [what, world, paid, credits] of PAYMENTS) {
+  for (const [name, back] of Object.entries(RETURNS)) {
+    scopedEnv.test(`${what}, ${name}: every credit it gave goes back, once, and its row says so`, async () => {
+      const w = world();
+      await deliver(w, paid);
+      assertEquals([w.standing().credits, w.tables.money_events.map((e) => e.status)], [credits, ['paid']]);
+      Object.assign(w.charge, back.stands);
+      for (let i = 0; i < 2; i++) {
+        await deliver(w, back);
+        assertEquals([w.standing().credits, w.tables.money_events.map((e) => e.status)], [0, [back.row]]);
+      }
+    });
+  }
+}

@@ -1126,9 +1126,10 @@ async function clawbackReferralByKey(
  * Resolve the invoice/session ids a charge-level event (refund / dispute)
  * could have rewarded under. A subscription charge carries its invoice id; a
  * founder checkout charge carries none, so its checkout session is looked up
- * by payment_intent (the session id was the grant's claim key). Most refunds
- * touch payments that never rewarded a referral — those keys simply read
- * no_granted_referral downstream.
+ * by payment_intent (the session id was the grant's claim key). A payment with
+ * no checkout session is an automatic reload's, and its key is the payment
+ * itself. Most refunds touch payments that never rewarded a referral — those
+ * keys simply read no_granted_referral downstream.
  */
 async function resolveChargeClawbackKeys(
   event: Stripe.Event,
@@ -1154,7 +1155,7 @@ async function resolveChargeClawbackKeys(
   if (!paymentIntent) return [];
   const sessions = await stripeApi.checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
   const sessionId = sessions?.data?.[0]?.id;
-  return sessionId ? [sessionId] : [];
+  return [sessionId ?? paymentIntent];
 }
 
 /** The named reversal classes a charge-level event can carry (Wave 8 H20/M22). */
@@ -1563,14 +1564,14 @@ async function clawbackDossierEntitlementForSession(
 }
 
 /**
- * CREDIT-PACK clawback (Wave 8 M2): a refunded/disputed credit-pack charge
- * reverses the FULL granted amount through the narrow system_clawback_credits
- * RPC (migration 190) — one atomic transaction that claims once per session key
- * (mirroring the grant's own delivery claim), writes the reversal ledger row,
- * and refreshes the cache. The balance MAY go negative: the debt nets against
+ * CREDIT clawback (Wave 8 M2; 246): a refunded/disputed charge reverses the FULL
+ * amount of every grant its payment made — a pack and a redeem code by the
+ * checkout session, an automatic reload by its payment — through the narrow
+ * system_clawback_credits RPC, one atomic transaction that reverses each grant
+ * once, writes a reversal ledger row for it, and refreshes the cache. The balance MAY go negative: the debt nets against
  * future grants (ruling 2026-07-26; goodwill flows are credit GRANTS, never
  * partial refunds). Run for EVERY candidate key like the dossier clawback —
- * a key that never granted a pack reads no_pack_grant and no-ops; a redelivery
+ * a key that never granted credits reads no_pack_grant and no-ops; a redelivery
  * reads already_clawed_back and no-ops. A transport failure THROWS so Stripe
  * redelivers: the RPC is one transaction, so an error means nothing committed
  * and the retry loses no claim (the dossier/referral posture, NOT the
@@ -1578,7 +1579,7 @@ async function clawbackDossierEntitlementForSession(
  */
 async function clawbackCreditPackForSession(
   supabase: ReturnType<typeof adminClient>,
-  sessionId: string,
+  sessionId: string, // or the payment of an automatic reload
   reversalClass: ChargeReversalClass,
 ): Promise<void> {
   const { data: claw, error: clawErr } = await supabase.rpc('system_clawback_credits', {
@@ -1590,7 +1591,7 @@ async function clawbackCreditPackForSession(
     throw new Error(`system_clawback_credits failed: ${clawErr.message}`);
   }
   if (claw?.ok) {
-    console.log(`[stripe-webhook] credit pack clawed back on session ${sessionId}: ${claw.amount} credits reversed for user ${claw.user_id} (balance ${claw.prev} -> ${claw.next})`);
+    console.log(`[stripe-webhook] credits clawed back on ${sessionId}: ${claw.amount} credits reversed for user ${claw.user_id} (balance ${claw.prev} -> ${claw.next})`);
   }
 }
 
@@ -1767,7 +1768,7 @@ async function mirrorInvoiceMoneyEvent(
 }
 
 /** Flip the mirrored row's status on a refund/dispute. Keyed on the SAME candidate
- *  keys resolveChargeClawbackKeys already computes (sess:/inv: forms) — the one
+ *  keys resolveChargeClawbackKeys already computes (sess:/inv:/pi: forms) — the one
  *  sanctioned mutation on money_events. NEVER throws (a status-mirror failure must
  *  not stall the referral/dossier/founder clawbacks running alongside it). */
 async function flipMoneyEventStatus(
@@ -1777,7 +1778,7 @@ async function flipMoneyEventStatus(
 ): Promise<void> {
   if (keys.length === 0) return;
   try {
-    const eventKeys = keys.flatMap((k) => [`sess:${k}`, `inv:${k}`]);
+    const eventKeys = keys.flatMap((k) => [`sess:${k}`, `inv:${k}`, `pi:${k}`]);
     const { error } = await supabase
       .from('money_events')
       .update({ status })
@@ -3251,10 +3252,10 @@ async function dispatchStripeEvent(
         // TRANSFER clawback (§6.7): a refunded/disputed transfer charge's key is the
         // case's checkout SESSION id — reverse the transfer by its case state.
         await clawbackTransferForSession(supabase, key);
-        // CREDIT-PACK clawback (Wave 8 M2): a refunded/disputed pack charge's key
-        // is the checkout SESSION id — the same id its 'purchase' grant keyed on.
-        // Reverses the FULL granted amount (balance may go negative; the debt nets
-        // against future grants). No-ops for every key that never granted a pack.
+        // CREDIT clawback (Wave 8 M2; 246): the key is the checkout SESSION id its
+        // pack and its redeem code were granted under, or an automatic reload's
+        // payment. Reverses the FULL granted amount (balance may go negative; the
+        // debt nets against future grants). No-ops for every key that gave none.
         await clawbackCreditPackForSession(supabase, key, reversalClass);
       }
       // MONEY LEDGER (156): flip the mirrored row's status (refund → 'refunded',
