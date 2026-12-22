@@ -200,7 +200,7 @@ export async function compileConstruction(ctx = {}) {
 
 /**
  * A DELTA-ONLY construction revise pass (directive 5): sends ONLY the deviations + the
- * current config — never the original grounding. The panel builds the payload with
+ * current config (and the vocabulary they are written in) — never the original grounding. The panel builds the payload with
  * buildRevisePayload; this posts it and returns the corrected raw config.
  * @param {{ scope?: 'settlement'|'realm', payload?: { deviations: Array<object>, config: object, _noSlices: true } }} [ctx]
  */
@@ -211,8 +211,11 @@ export async function reviseConstruction(ctx = {}) {
     return { ok: false, error: 'A revise pass must carry a delta-only payload.', refusalKind: 'input' };
   }
   const slug = scope === 'realm' ? 'construct-realm' : 'construct-settlement';
-  // NO vocabulary, NO slices — a revise corrects, it does not re-ground.
-  const res = await postWrite(slug, { revise: true, scope, ...payload });
+  // NO slices: a revise corrects, it does not re-ground. The vocabulary goes with it, for the edge checks a config by it.
+  const { buildConstructVocabulary } = await import('../domain/construct/configVocabulary.js');
+  const misses = payload.deviations.map((d) => `${d.dimension} came out ${d.actual} and should be ${d.target}`).join('; ');
+  const intent = `Correct this ${scope}'s config, changing only what its misses ask for. The config as it stands: ${JSON.stringify(payload.config)}. Its misses: ${misses}.`;
+  const res = await postWrite(slug, { revise: true, scope, intent, vocabulary: buildConstructVocabulary(), ...payload });
   if (!res.ok) return res;
   const d = res.data;
   return {

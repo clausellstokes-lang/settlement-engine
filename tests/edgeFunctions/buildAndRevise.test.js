@@ -1,5 +1,5 @@
 /**
- * buildAndRevise.test.js: what the page's Build sends is what the two construct functions read.
+ * buildAndRevise.test.js: what the page's Build and Revise send is what the two construct functions read.
  *
  * Both sides run their own code: the page's transport (src/lib/surveyorWrite.js) makes the request, the function's own
  * handler reads it, and the answer goes back to the page. Only the wire between them, the database and the writer are
@@ -23,7 +23,8 @@ vi.mock('../../src/lib/supabase.js', () => ({
   },
 }));
 import { build } from 'esbuild';
-import { compileConstruction } from '../../src/lib/surveyorWrite.js';
+import { compileConstruction, reviseConstruction } from '../../src/lib/surveyorWrite.js';
+import { buildRevisePayload } from '../../src/domain/construct/intentComparator.js';
 import { validateRealmConfig, validateSettlementConfig } from '../../src/domain/construct/configVocabulary.js';
 
 const ANSWERS = {
@@ -93,5 +94,23 @@ describe.each(SCOPES)('a %s', (scope, wish, wall) => {
     expect(res).toMatchObject({ ok: true, rawConfig: wish });
     expect(wall(res.rawConfig)).toEqual({ config: wish, unsupported: [] });
     expect(wire.spends).toHaveLength(1);
+  });
+
+  it('Revise: the writer is told the config as it stands and each miss in plain words, with no slice, and what it sets reaches the page', async () => {
+    const misses = [
+      { dimension: 'resourcePressure', target: 'high', actual: 'low', gap: 2, direction: 'raise' },
+      { dimension: 'volatility', target: 'low', actual: 'moderate', gap: 1, direction: 'lower' },
+    ];
+    const res = await reviseConstruction({ scope, payload: buildRevisePayload(misses, wish) });
+    expect(res).toMatchObject({ ok: true, rawConfig: wish });
+    expect(wall(res.rawConfig)).toEqual({ config: wish, unsupported: [] });
+    expect(wire.spends).toHaveLength(1);
+    const told = wire.prompts[0].slice(wire.prompts[0].indexOf('REQUEST:'));
+    expect(told).toContain('resourcePressure came out low and should be high');
+    expect(told).toContain('volatility came out moderate and should be low');
+    for (const [k, v] of Object.entries(wish)) expect(told).toContain(`${JSON.stringify(k)}:${JSON.stringify(v)}`);
+    expect(told).toContain('(no grounding slices)');
+    expect(wire.sent[0]._noSlices).toBe(true);
+    expect('slices' in wire.sent[0]).toBe(false);
   });
 });
