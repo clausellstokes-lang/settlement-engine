@@ -29,6 +29,7 @@ const INCOME_SENTENCE_CASE = Object.freeze(Object.fromEntries([
   'Pilgrim Trade', 'Port Duties', 'Precious Metal Sales', 'Property Rents', 'River Tolls', 'Salt Sales',
   'Security Contracts', 'Spellcasting Services', 'Stone Quarrying', 'Subsistence Production', 'Timber Trade',
   'Toll Revenue', 'Wool & Textile Trade',
+  'Fish & Maritime Produce', 'Fish & Preserved Produce', 'Local Trades', // three the table lacked (row 575)
 ].map((name) => [name, name.charAt(0) + name.slice(1).toLowerCase()])));
 
 /** THE CRIMINAL LINE'S ONE NAME, whatever criminal house fills it (CRIME 7; the owner's words of 2026-12-21: "should just be

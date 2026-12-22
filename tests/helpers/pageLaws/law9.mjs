@@ -263,7 +263,7 @@ export const RULES = [
     (h, ag) => `the page prints "${ag.sentence || ag.text}"; this line says a poor year does not leave the tables empty`),
   // (held by BAR5-FOOD (b)) the table's fish where the page marks the fishing stopped (C90582; bar read C17290)
   pair('9c.fish-stopped', /\b(food is fish from the local waters|is the day's catch|salted fish beside it)\b/,
-    (T) => { const c = T.cards.find((c) => /fish/i.test(c.name) && c.marked); if (c) return { tab: 'Systems/Institutions', i: c.headIdx, text: c.head, sentence: c.head + ' (marked)' }; return find(T, /^Fish & Maritime Produce Stopped by the\b/, ['Systems/Economics']); },
+    (T) => { const c = T.cards.find((c) => /fish/i.test(c.name) && c.marked); if (c) return { tab: 'Systems/Institutions', i: c.headIdx, text: c.head, sentence: c.head + ' (marked)' }; return find(T, /^Fish & maritime produce Stopped by the\b/, ['Systems/Economics']); },
     (h, ag) => `the page marks the fishing stopped ("${ag.sentence || ag.text}"); this food line puts the catch on the table unmarked`, { held: 'BAR5-FOOD' }),
   // carts bring in what the record (and the page) says comes by magic (C177322)
   pair('9c.carts', /\bcarts bring in\b/,

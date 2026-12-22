@@ -87,18 +87,19 @@ const NOT = /** @type {const} */ ([
   ['r2s-under_siege-hamlet-2', 'economics', 'Many households go short, and a bad season would bring real hunger.', 'Many households go short, and hunger is already here.', 'Many households go short, and hunger is already here.'],
   ['r2s-famine-town-2', 'economics', 'Law enforcement, patrol and gate control here depend on iron', 'Law enforcement and patrol here depend on iron (no gate, no wall)', 'Law enforcement and patrol here depend on iron'],
   ['r2s-under_siege-town-1', 'economics', 'Law enforcement, patrol and gate control here depend on iron from outside', 'Law enforcement and patrol here depend on iron from outside', 'Law enforcement and patrol here depend on iron from outside'],
-  ['r2s-under_siege-town-0', 'economics', 'Contributes to Entrepôt Trade, 11% of income', 'silent: the siege stopped the card', 'Curtailed by the siege.'], // anchor re-keyed by identity 2026-11-16 (BAR6-ECON, 8d.income): the sibling card's share (Iron & Metalwork) is the siege's now, so its card's line is silent and the share's own mark is the sibling
+  ['r2s-under_siege-town-0', 'economics', 'Contributes to Entrepôt trade, 5% of income', 'silent: the siege stopped the card', 'Curtailed by the siege.'], // 11% -> 5%, today's birth, and row 575's sentence case (RUN 2, 2026-12-22); anchor re-keyed by identity 2026-11-16 (BAR6-ECON, 8d.income): the sibling card's share (Iron & Metalwork) is the siege's now, so its card's line is silent and the share's own mark is the sibling
   // settled at the merge of the joined line at 17e38c547 (TAIL-CLOSE-DISPLAY-1): the record's shares moved 4 -> 5 and 13 -> 14
   // at 837cad90 (TAIL-DEFECON-2 5f67f382d, TAIL-DEFECON-3 2ac50c55d) and back to 4 and 13 on JOIN-9's points (measured by the
   // record at the merged tree; the point not traced here); the same card, the famine still silences it
   // RE-AIMED 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares): Grain Sales 4% -> 6%,
   // Entrepôt Trade 13% -> 12%; the same card, the famine still silences it
-  ['r2s-famine-town-1', 'economics', 'Contributes to Grain Sales, 6% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt Trade, 12% of income'],
+  ['r2s-famine-town-1', 'economics', 'Contributes to Grain sales, 6% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt trade, 14% of income'], // RE-AIMED 2026-12-22 (RUN 2, row 575): the income source's name in sentence case; the transit share is 14% of today's birth
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11): the
   // besieged forge's card claims no share now, and its share prints the siege's mark (the share is still 2% on the record).
+  // RE-AIMED 2026-12-22 (RUN 2, row 575): the income source's name in sentence case; the share is 3% of today's birth.
   // No besieged town of the 720 (31) or the 150 (30) prints "Contributes to Iron & Metalwork".
-  ['r2s-under_siege-metropolis-3', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 2% of income' }, 'silent: the siege curtails the card', 'Iron & Metalwork Curtailed by the siege. Short of iron ore.'], // THE SWITCH: card-scoped (the line inside the Iron & Metalwork entry)
+  ['r2s-under_siege-metropolis-3', 'economics', { card: 'Iron & metalwork', line: 'Contributes 3% of income' }, 'silent: the siege curtails the card', 'Iron & metalwork Curtailed by the siege. Short of iron ore.'], // THE SWITCH: card-scoped (the line inside the Iron & Metalwork entry)
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
@@ -114,7 +115,7 @@ const KEEP = /** @type {const} */ ([
   ['r2r-village-25', 'magic', 'Reliance on magicNone'], // BAR2-LABELS LB1 (2026-11-15): its one dependent a food note the card does not print (no provision): re-keyed
   ['r2s-famine-town-2', 'economics', 'Many households go short, and hunger is already here.'],
   ['r2r-town-6', 'economics', 'Law enforcement, patrol and gate control here depend on iron brought in'],
-  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt Trade, 12% of income'], // the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge); 13 -> 12 (INCOME SHARES 3, the ordered rule)
+  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt trade, 14% of income'], // 12 -> 14, today's birth, and row 575's sentence case (RUN 2, 2026-12-22); the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge); 13 -> 12 (INCOME SHARES 3, the ordered rule)
   // RE-KEYED BY IDENTITY (TAIL-DISPLAY-ECON-4, the chair's ruling X25.1): batch 2's silence gave way to the crisis leaf
   // (`crisisStoppedRow.js`), whose table holds the forge and the mine at work under a siege ("Iron & Metalwork": NONE);
   // the Income Sources row prints the same share unmarked. The same town, the same line: it prints again.
@@ -126,7 +127,7 @@ const KEEP = /** @type {const} */ ([
   // 'Contributes to Iron & Metalwork - 2% of income'] claimed a besieged forge at work, which no besieged town can bear under
   // BR11. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a state
   // that cuts no supply and stops no forge: r2r-city-6, no crisis, its iron its own (none bought in).
-  ['r2r-city-6', 'economics', { card: 'Iron & Metalwork', line: 'Contributes 4% of income' }], // THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule); 3% -> 4% at the powers' join (2026-12-21: the same ordered rules, the lanes together)
+  ['r2r-city-6', 'economics', { card: 'Iron & metalwork', line: 'Contributes 3% of income' }], // 4% -> 3%, today's birth, and row 575 (RUN 2, 2026-12-22); THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule); 3% -> 4% at the powers' join (2026-12-21: the same ordered rules, the lanes together)
 ]);
 
 afterEach(cleanup);

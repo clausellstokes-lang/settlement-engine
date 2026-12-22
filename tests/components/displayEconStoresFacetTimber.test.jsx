@@ -53,10 +53,12 @@ const textOf = (t, tab) => {
 
 /** [seed, tab, the line that must NOT print, what prints instead (or the slot's silence by design), the liveness anchor:
  *  the twin the test claims for the same town, else the row's own instead] */
+// RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): the hall of r2s-famine-town-3 will not
+// open its granary; the first famine town whose stores stand at about three months and are being eaten is r2s-famine-town-4.
 const NOT = /** @type {const} */ ([
   ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 15 months of grain.', 'Stores: a granary, about 15 months of grain, and the siege is eating into them.', 'Stores: a granary, about 15 months of grain, and the siege is eating into them.'],
   ['r2s-under_siege-town-0', 'economics', 'Stores: a granary, about seven months of grain.', 'Stores: a granary, about seven months of grain, and the siege is eating into them.', 'Stores: a granary, about seven months of grain, and the siege is eating into them.'],
-  ['r2s-famine-town-3', 'economics', 'Stores: a granary, about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
+  ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'guild_controlled', 'Control:Guild', 'Control:Guild'],
   ['r2r-city-57', 'magic', 'Timber & lumber: druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic forest management speeds the regrowth of the cleared woodland', 'druidic forest management speeds the regrowth of the cleared woodland.'],
   ['r2s-under_siege-metropolis-2', 'magic', 'Reed & marsh harvest: druidic forest management accelerates regrowth and sustainable yield', 'Reed & Marsh Harvest: The grove keepers\' tending speeds the regrowth of the depleted ground', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
@@ -64,7 +66,7 @@ const NOT = /** @type {const} */ ([
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
   ['r2r-metropolis-14', 'economics', 'Stores: a granary, about 15 months of grain, and the siege is eating into them.'],
-  ['r2s-famine-town-3', 'economics', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
+  ['r2s-famine-town-4', 'economics', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'Control:Guild'],
   ['r2r-city-57', 'magic', 'druidic forest management speeds the regrowth of the cleared woodland.'],
   ['r2s-under_siege-metropolis-2', 'magic', 'the grove keepers\' tending speeds the regrowth of the depleted ground.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
@@ -82,7 +84,7 @@ describe('TAIL-DISPLAY-ECON-3 batch 3: the stores sentence takes the crisis; a f
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('one home: the tab prints the Tonight sheet\'s own stores sentence, crisis and all', () => {
-    const failures = collectSeedFailures(['r2r-metropolis-14', 'r2s-famine-town-3', 'r2r-town-6'], (seed) => {
+    const failures = collectSeedFailures(['r2r-metropolis-14', 'r2s-famine-town-4', 'r2r-town-6'], (seed) => {
       const t = town(seed);
       const tonight = foodStoresWords(t.economicState.foodSecurity.foodRecord, factsOf(t).crisis);
       expect(tonight, seed).toMatch(/^Stores: /);
