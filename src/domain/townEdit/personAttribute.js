@@ -741,7 +741,7 @@ function apply(settlement, change) {
     const oldTo = old ? people.find((p) => String(p.id) === String(old.to)) : null;
     if (target) asked.push(String(target.id));
     if (oldTo) asked.push(String(oldTo.id));
-    const told = belowTheTie(settlement, card, oldTo ?? null, value, key);
+    const told = belowTheTie(settlement, card, oldTo ?? null, value, key, old);
     delta.push(...told.delta);
     left.push(...told.left);
   }
@@ -760,8 +760,8 @@ function apply(settlement, change) {
 /**
  * WHAT STANDS ON A TIE, once it is another or gone. A goal aimed as a tie's goal at a person with whom its holder no longer stands in such a
  * tie (the person's, the old target's) is dealt again from that part's own options, the short first, then a long sharing its family; the
- * rumour of the prominent tie, then the pressure line that reads it, are each written again by their writer only where they name the old
- * pair and no tie between them stands.
+ * rumour of the prominent tie, then the pressure line that reads it, are each written again by their writer only where they repeat the old
+ * tie's own words (which may name one of the two alone), or name the old pair and no tie between them stands.
  * @param {Rec} settlement the ties laid already @param {Rec} card @param {Rec | null} oldTo whom the old tie was to @param {string} value whom the new one is to @param {any} key the change's stream
  * @param {Rec | null} [gone] the tie that went, whose own words neither line may go on repeating though another tie stands between the two
  * @returns {{ delta: DeltaLine[], left: LeftLine[] }}
@@ -787,7 +787,7 @@ function belowTheTie(settlement, card, oldTo, value, key, gone = null) {
     const tied = next.some((t) => (t.from === oldTo.id && t.to === card.id) || (t.from === card.id && t.to === oldTo.id));
     const words = [gone?.description, gone?.tension].map(text).filter(Boolean);
     const tests = [card, oldTo].map((p) => wholeNameTest(text(p.name).replace(/\s*\(.*\)$/, '').trim()));
-    const repeats = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return tied ? words.some((w) => t.includes(JSON.stringify(w).slice(1, -1))) : tests.every((re) => !!re && re.test(t)); };
+    const repeats = (/** @type {unknown} */ v) => { const t = JSON.stringify(v ?? null); return words.some((w) => t.includes(JSON.stringify(w).slice(1, -1))) || (!tied && tests.every((re) => !!re && re.test(t))); };
     if (settlement.prominentRelationship && repeats(settlement.prominentRelationship)) {
       settlement.prominentRelationship = onStream(key.fork('prominent'), () => genRelNarrative(settlement)) ?? null;
       delta.push({ op: 'change', thing: { kind: 'part', name: 'prominentRelationship' }, cause: 'line_named_old_tie' });

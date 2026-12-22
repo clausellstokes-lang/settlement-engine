@@ -1,4 +1,4 @@
-# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0; the governments' tip fafc0881b8 taken in by 4b964a9226)
+# REMOVING 1, STATE (lane/removing-2026-12-22, cut from 76fdb4ebf0; the governments' tip fafc0881b8 taken in by 4b964a9226; the ground f5dac4e926 by e42d806539)
 
 BUILT, the order (k) to (p) with the owner's later words of 2026-12-22:
 - (k) 7bab10f2fc: "Change institutions", "Change trade goods", "Change crises" in the Actions, one page a kind that adds and takes out
@@ -62,6 +62,10 @@ pressed. So it was before.
 CASES: `townPagesReadyHand` 3 (one for (w), one for (x) on the page, one for the dealing over nine sizes of list).
 PICTURE: `npc-page-1280.jpg`, the whole page of a city's ruler: 4,940 px to its end, where it was about 18,000.
 
+AFTER THE GROUND WAS TAKEN IN, a hole of (n) and (q) closed: a tie's sentence may name one of its two people alone, and the Overview went on
+printing it after that tie was deleted, changed or set to "None" (one city of the 18 settlements of `removeEntry`). Both of the Overview's
+lines are now said again wherever they repeat the old tie's own words. `removeEntry` holds the deletion and "None".
+
 MEASURE (`measure/measure.mjs`, 60 settlements, 293 removals; `measure/sequences.mjs`, about 960 removals in runs of seven):
 - No error, no refusal. The seat moved by a removal: before, 27 of 56 crises and 2 of 59 institutions; now only where Occupiers leave.
 - New findings of the record's battery on single removals: one, "the town can pay" in a city, a line the birth wrote. In the runs: words
@@ -105,6 +109,8 @@ RE-AIMED, under the owner's signing of 19:28:49 UTC on 2026-12-20:
 - `removalKeepsTheSeat` (my own case): the town with a council is now one whose holder raises it.
 
 RED, NOT SORTED:
+- `townPowersPage` (10 of 12): the ground's own. e47c50436a put "Change powers" in the page's Actions and took the quill "Rename the powers"
+  away; the cases still press that quill. This lane changes neither the page nor the test.
 - `tests/security/townPagesConnectionsReaders.pglite.test.jsx`, (PC): red at 76fdb4ebf0 too (1 failed, 2 passed there).
 - `personAttributeSecret`: "some want is refused beside a new secret", got 0. Looked at once: it counts goals refused on fresh births beside a
   new secret; neither "None" nor a new sentence is on that road. Left here.
