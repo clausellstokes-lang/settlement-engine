@@ -62,7 +62,7 @@ function StatCell({ label, value, sub }) {
             fontFamily: 'Nunito',
             fontSize: pt['8'],
             color: palette.muted,
-            marginTop: 1,
+            marginTop: 5,
           }}
         >
           {sub}
