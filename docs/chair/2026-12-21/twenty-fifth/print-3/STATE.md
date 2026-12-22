@@ -19,13 +19,10 @@ Of 1593, "Government: Arcane Council" with "The seat: Mages" is GOVERNMENT 6's o
   and Outlook as the book prints them. The guarantee: the journal and every page of the module are closed to every player's account
   until the DM opens that page by their own hand. Cases: tests/foundry/moduleDmPagesClosed.test.js; a plant (a page left to take its
   journal's ownership) turned three of the four red, and is out.
+- a06891a81c, row 1590, on the chair's named ruling of 06:06 UTC on 2026-12-22: dmEditDefenseCopies.test.jsx line 53 and
+  dmEditDefenseCopyByName.test.jsx line 57 look the module's page up as "Defence"; nothing else in either file. Both files pass.
 - To read beside it, though its row is not held: row 1604 in a4c751ac39. The player book's last chapter now names each neighbour of the
   campaign and the tie, read from the players' record at rest.
-
-## STOP, WAITING FOR THE CHAIR
-
-- tests/security/dmEditDefenseCopies.test.jsx line 53 and tests/security/dmEditDefenseCopyByName.test.jsx line 57 find the module's page
-  by its old name, "Defense & Security" (row 1590). Proposed: the name looked up becomes "Defence", nothing else. Sent; not touched.
 
 ## ELSEWHERE (not mine to write)
 
@@ -92,5 +89,4 @@ campaign-pages-6-7.png (two spreads of the campaign's PDF).
 
 ## RESUME PLAN
 
-1. The chair's word on the two cases under tests/security; then one commit, HELD, two names.
-2. Nothing else is open.
+Nothing is open: the list is whole. READER 5 reads the HELD commits.
