@@ -445,7 +445,7 @@ export default function CustomContentPanel({ initialPrompt = '' }) {
               <span style={{ color: appliedConfirmed ? GREEN : MUTED }}>◆</span>{' '}
               {!appliedConfirmed
                 ? applied.status === 'reconcile-required'
-                  ? 'Commit confirmation was interrupted: reconcile before retrying'
+                  ? 'The change was not confirmed. Reload the page to see what was saved.'
                   : 'Nothing was added. Try again.'
                 : `Added ${landed} immutable revision${landed === 1 ? '' : 's'} to your content`}
             </div>

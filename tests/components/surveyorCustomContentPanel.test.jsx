@@ -167,7 +167,7 @@ describe('CustomContentPanel', () => {
     }));
 
     const receipt = await screen.findByRole('alert');
-    expect(receipt.textContent).toBe('◆ Commit confirmation was interrupted: reconcile before retrying');
+    expect(receipt.textContent).toBe('◆ The change was not confirmed. Reload the page to see what was saved.');
     expect(screen.getByText('Step 4 of 4: add to your content')).toBeTruthy();
   });
 

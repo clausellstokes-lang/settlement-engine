@@ -282,7 +282,7 @@ export default function ContentEnvironmentLifecycle() {
         setError(
           receipt?.status === 'stale'
             ? 'The environment changed after review. Review it again before activating.'
-            : 'The revision was not confirmed. No active defaults were changed.',
+            : 'The change was not confirmed. Reload the page to see which version is in use.',
         );
         return;
       }

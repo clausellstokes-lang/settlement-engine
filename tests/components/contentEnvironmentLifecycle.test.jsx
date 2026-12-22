@@ -192,7 +192,7 @@ describe('ContentEnvironmentLifecycle', () => {
     }));
 
     expect((await screen.findByRole('alert')).textContent)
-      .toMatch(/revision was not confirmed/i);
+      .toMatch(/The change was not confirmed\. Reload the page to see which version is in use\./);
     expect(screen.queryByText(/vanilla generation defaults are active/i))
       .toBeNull();
   });
