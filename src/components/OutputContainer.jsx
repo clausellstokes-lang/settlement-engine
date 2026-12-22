@@ -299,6 +299,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const phase = useStore(s => s.phase);
 
   const rawSettlement = propSettlement || storeSettlement;
+  React.useMemo(() => keepAsTyped(rawSettlement), [rawSettlement]); // what the maker typed is printed as typed (domain/display/townPrinted.js)
   // AI narrative is now gated behind a saveId (AI-1): the ai_data has a
   // durable home on the saved settlement row. readOnly still controls
   // editing affordances (regen, setAi from local-dev mock) independently.
@@ -1041,3 +1042,4 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     </DossierEntityContext.Provider>
   );
 }
+import { keepAsTyped } from '../domain/display/townPrinted.js'; // at the end of the file, so no cited line moves

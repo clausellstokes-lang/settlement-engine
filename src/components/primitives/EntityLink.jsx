@@ -1,3 +1,4 @@
+import { townPrinted } from '../../domain/display/townPrinted.js'; // the mark turns as it is printed, after every match
 import { FS } from '../theme.js'; import { LOOK_LINK_STYLE } from '../../design/organic/lookLink.js';
 import { useDossierEntities } from '../dossier/DossierEntityContext.jsx';
 import { isMentionAllowed } from '../../domain/dossier/linkMentions.js';
@@ -64,7 +65,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
         data-entity-type={type}
         data-entity-identity={entry?.identity?.state || undefined}
       >
-        {text}
+        {townPrinted(text)}
       </span>
     ) : null;
   }
@@ -88,7 +89,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
     <button
       type="button"
       data-entity-type={entry.type || type}
-      aria-label={`Go to ${label}`}
+      aria-label={townPrinted(`Go to ${label}`)}
       onClick={activate}
       onKeyDown={onKeyDown}
       style={{
@@ -106,7 +107,7 @@ export default function EntityLink({ id, type, fallback = '', verbatim = false, 
         ...style,
       }}
     >
-      {label}
+      {townPrinted(label)}
     </button>
   );
 }

@@ -55,8 +55,8 @@ function HistoryMentions({ text, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /** ProseBlock's one paragraph, in the look: the same weave, the same mentions, one italic paragraph. */
@@ -256,3 +256,4 @@ import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4
 import { NameOnlyCard, NameOnlyCards, isNameOnlyCard, openCardsOf } from '../../dossier/NameOnlyCard.jsx'; // EDIT PAGE 3, G-P2: a card served by its name alone; at the end of the file, so no cited line moves
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (iii): the die in the sheet head; at the end of the file, so no cited line moves
 import { withStop } from '../../../domain/display/townText.js'; // row 495: the saying ends in its stop; at the end of the file, so no cited line moves
+import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves

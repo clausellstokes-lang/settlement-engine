@@ -15,6 +15,7 @@ import '../../../styles/organicPlotHooks.css';
 import { collectPlotHooks, groupPlotHooksBySourcePage, PLOT_HOOK_CATEGORIES } from '../../../domain/dossier/plotHooks.js';
 import { collectPlotHooksShown } from '../../../domain/dossier/storedHookShown.js';
 import { nameOrTokenCase } from '../labelLadder.js';
+import { townPrinted } from '../../../domain/display/townPrinted.js';
 import { linkMentions } from '../../../domain/dossier/linkMentions.js';
 import { useDossierEntities } from '../../dossier/DossierEntityContext.jsx';
 import { useHookNames } from '../../dossier/HookNamesContext.jsx';
@@ -52,8 +53,8 @@ function HookMentions({ text, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId: null, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
-  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : seg.value))}</>;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
+  return <>{segments.map((seg, i) => (seg.type === 'link' ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} /> : townPrinted(seg.value)))}</>;
 }
 
 /**

@@ -16,6 +16,7 @@
  * OutputContainer; without it, this still resolves the literal-token leak via the
  * tokenizer's degrade path exactly as before.
  */
+import { townPrinted } from '../domain/display/townPrinted.js'; // the mark turns as it is printed, after every match
 import { tokenizeProse } from '../lib/entityRefTokenizer.js';
 import EntityLink from './primitives/EntityLink.jsx';
 import { useDossierEntities } from './dossier/DossierEntityContext.jsx';
@@ -40,12 +41,12 @@ export function MentionText({ text, selfId = null, structural = false }) {
   const { index, scope } = useDossierEntities();
   if (typeof text !== 'string' || !text) return text ?? null;
   const segments = linkMentions(text, index, scope, { selfId, structural });
-  if (segments.length === 1 && segments[0].type === 'text') return text;
+  if (segments.length === 1 && segments[0].type === 'text') return townPrinted(text);
   return (
     <>
       {segments.map((seg, i) => (seg.type === 'link'
         ? <EntityLink key={i} id={seg.id} type={seg.entityType} fallback={seg.value} verbatim style={LOOK_LINK_STYLE} />
-        : seg.value))}
+        : townPrinted(seg.value)))}
     </>
   );
 }

@@ -49,6 +49,7 @@
  * @enforced-by tests/components/institutionLinkBlockContainer.test.jsx
  */
 
+import { townPrinted } from '../../domain/display/townPrinted.js'; // the mark turns as it is printed, after every match
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Button from './Button.jsx';
 import InstitutionCard from './InstitutionCard.jsx';
@@ -97,7 +98,7 @@ export default function InstitutionLink({ name, institution, settlement, childre
 
   // No real institution, or nothing to say about it → plain text.
   if (!inst || !profile || profile.contributions.length === 0) {
-    return <span style={style}>{label}</span>;
+    return <span style={style}>{townPrinted(label)}</span>;
   }
 
   // Stop propagation so embedding the trigger inside a clickable row (PowerTab's
@@ -131,8 +132,8 @@ export default function InstitutionLink({ name, institution, settlement, childre
         size="sm"
         onClick={openCard}
         onKeyDown={onKeyDown}
-        aria-label={`Go to ${label}`}
-        title={`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`.replace(/'/g, "’")}
+        aria-label={townPrinted(`Go to ${label}`)}
+        title={townPrinted(`Go to ${institutionHouseLabelShownIn(inst, settlement) || label}`)}
         style={{
           display: 'inline',
           minHeight: 0,
@@ -149,7 +150,7 @@ export default function InstitutionLink({ name, institution, settlement, childre
           ...style,
         }}
       >
-        {label}
+        {townPrinted(label)}
       </Button>
   );
 }
