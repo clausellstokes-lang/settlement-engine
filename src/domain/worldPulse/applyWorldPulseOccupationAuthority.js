@@ -52,6 +52,8 @@ const OCCUPATION_GOVERNING_CUT = 0.6;
 const OCCUPATION_CIVIC_CUT = 0.82;
 
 import { clamp01 } from '../../kernel/math.js';
+import { OCCUPIERS } from '../seat/changeOfRuler.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 
 /**
  * The roster shapes SEAT-5 handles, spelled as REAL TYPES. ⚠ The escape-hatch cast idiom
@@ -136,6 +138,7 @@ export function installOccupationAuthority(/** @type {any} */ settlement, /** @t
   if (!name) return settlement;
   const ps = settlement?.powerStructure;
   if (!ps) return settlement;
+  if (seatOfRecord(settlement)) return installOccupiers(settlement);
   const factions = Array.isArray(ps.factions) ? ps.factions : [];
   const exists = factions.some((/** @type {any} */ f) => factionNameOf(f).toLowerCase() === name.toLowerCase());
   if (exists) return settlement;
@@ -176,6 +179,31 @@ export function installOccupationAuthority(/** @type {any} */ settlement, /** @t
     ...settlement,
     powerStructure: { ...ps, factions: [...disarmedFactions, occupier] },
   };
+}
+
+/**
+ * The same conquest on a record whose government is no power (GOVERNMENT ONE 12): the Occupiers come in as a POWER and their authority
+ * is the government the change of ruler lays (`seat/changeOfRuler.js`). The power in the seat is cut by its own kind, as every other
+ * power is (a soldier's power that rules is disarmed like one that does not), its office with it; the Elders and the Officials, who are
+ * the office itself, by the seat's cut. Its parts stand, so the seat it goes back to is the seat it had.
+ * @param {any} settlement
+ */
+function installOccupiers(settlement) {
+  const ps = settlement.powerStructure;
+  const seat = /** @type {NonNullable<ReturnType<typeof seatOfRecord>>} */ (seatOfRecord(settlement));
+  if (seat.kind === 'occupation') return settlement; // a second conqueror finds the Occupiers in the seat already
+  const cut = (/** @type {any} */ f) => {
+    const mods = modifiersOf(f);
+    if (mods.includes('occupied') || mods.includes('disarmed')) return f;
+    const military = isMilitaryFaction(f);
+    const factor = military ? OCCUPATION_DISARM : f?.isGoverning && seat.kind === 'government' ? OCCUPATION_GOVERNING_CUT : OCCUPATION_CIVIC_CUT;
+    return { ...f, power: Math.max(0, Math.round((Number(f?.power) || 0) * factor)), modifiers: [...mods, military ? 'disarmed' : 'occupied'] };
+  };
+  const occupiers = {
+    faction: OCCUPIERS, name: OCCUPIERS, category: 'occupation', power: 90, isGoverning: false,
+    desc: 'A foreign power that took this place by conquest.', modifiers: ['occupier'],
+  };
+  return { ...settlement, powerStructure: { ...ps, factions: [...(Array.isArray(ps.factions) ? ps.factions : []).map(cut), occupiers] } };
 }
 
 /**
@@ -293,9 +321,11 @@ export function liftOccupationAuthority(settlement, powerTransfer) {
   let moved = false;
   /** @type {unknown[]} */
   const restored = [];
+  // the Occupiers in the seat of a record whose government is no power leave by the change of ruler, which knows whom the town goes back to
+  const seated = seatOfRecord(settlement) !== null;
   for (const f of factions) {
     const mods = modifiersOf(f);
-    if (mods.includes('occupier')) { moved = true; continue; }
+    if (mods.includes('occupier')) { moved = true; if (seated && /** @type {{ isGoverning?: unknown }} */ (f).isGoverning) restored.push(f); continue; }
     const disarmed = mods.includes('disarmed');
     if (!disarmed && !mods.includes('occupied')) { restored.push(f); continue; }
     moved = true;

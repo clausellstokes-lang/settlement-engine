@@ -39,6 +39,7 @@
  *    "veto" to fold onto a different substrate.]
  */
 
+import { seatOfRecord } from '../seat/seatRead.js';
 import { clamp, clamp01 } from '../../kernel/math.js';
 import { compareCodepoint } from '../deterministicSort.js';
 import { stablePart } from './stablePart.js';
@@ -767,7 +768,10 @@ export function advanceSettlementPolitics({ snapshot, worldState, rng = null, ti
     // the texture. An AUTARCHY suppresses overt opposition — an opposition bloc there is
     // driven COVERT (a conspiracy, discovered via the exposure machinery).
     const govView = views.find((v) => v.isGoverning) || [...views].sort((a, b) => (b.power - a.power) || compareCodepoint(a.key, b.key))[0] || null;
-    const isAutarchy = govView ? rulingPowerFromArchetype(govView.archetype) === 'autocrat' : false;
+    // where the ranking decided the seat its way says it plainly: a crown and a steward rule alone; else the ruler's kind, as before
+    const seat = seatOfRecord(item ? item.settlement : null);
+    const isAutarchy = seat?.from === 'born' ? seat.way === 'crown' || seat.way === 'steward'
+      : govView ? rulingPowerFromArchetype(govView.archetype) === 'autocrat' : false;
 
     const prevEntry = asObject(prevLedgers[cid]);
     const prevBlocs = Array.isArray(prevEntry.blocs) ? /** @type {Bloc[]} */ (prevEntry.blocs) : [];

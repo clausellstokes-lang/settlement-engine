@@ -117,6 +117,7 @@ import { crisisAnswered } from '../../crisis/crisisFacts.js';
 import { factsAnswered } from '../../facts/factsAnswered.js'; import { courtHoldersOf, defenceOf } from '../../facts/defence.js'; // BAR8-DESKS-2 (BR32 (4)): the Legal row's own court keys the internal row; FAULTS-WATCH item 5: and its live prison
 import { corpusAdmittingCrimeLines, crimeLineFactsOf } from './crimeLineDisqualifiers.js';
 import { corpusAdmittingPostureLines } from './postureLineDisqualifiers.js';
+import { printedRuleNameOf } from '../../seat/seatRead.js';
 
 /**
  * The desk's corpus, typed at the import boundary — the generated leaves stay PURE DATA.
@@ -1138,7 +1139,7 @@ export function defenseCriminalProse(settlement, structureKey, options = {}) {
   const power = settlement?.powerStructure || {};
   const slots = {
     settlement: properFill(text(settlement?.name)),
-    seat: properFill(text(power.government)),
+    seat: properFill(printedRuleNameOf(settlement, () => text(power.government))),
   };
 
   // W2-A-LEAVES-2 (REVIEW-W2A F3): the capture lens's lines that deny a bought official are struck where the cast

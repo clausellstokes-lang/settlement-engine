@@ -13,6 +13,7 @@
  * Pure data transforms — no rng/Date.
  */
 import { stablePart } from './worldState.js';
+import { seatOfRecord } from '../seat/seatRead.js';
 import { dmKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (5): the owner-only guild verdict
 import { GUILD_TUNING } from '../corruption.js';
 import { detExp } from '../../kernel/detMath.js';
@@ -105,9 +106,13 @@ export function applyGuildToSettlement(settlement, strength) {
   if (Array.isArray(facs) && s > 0) {
     const floor = GUILD_TUNING.powerFloorBase + s * GUILD_TUNING.powerFloorRange;
     let changed = false;
+    // in the seat the floor is asked of the power's own weight; its office stands beside it
+    const seat = seatOfRecord(settlement);
+    const own = seat ? Math.max(0, 1 - (Number(seat.officePart) || 0) - (Number(seat.crisis?.part) || 0)) : 1;
     const mapped = facs.map((f) => {
       if (!isGuildRow(f)) return f;
-      const power = Math.max(Number(f.power) || 0, floor);
+      const held = Number(f.power) || 0;
+      const power = f.isGoverning === true && seat ? held + Math.max(0, floor - held * own) : Math.max(held, floor);
       const legitimacy = Math.min(Number.isFinite(f.legitimacy) ? f.legitimacy : 50, GUILD_TUNING.legitimacyCap);
       if (power === f.power && legitimacy === f.legitimacy) return f;
       changed = true;

@@ -154,7 +154,7 @@ import { ensureRelationshipState, relationshipKeyFromEdge, normalizeRelationship
 import {
   succorNews, refusalNews, defaultNews, refugeNews, purchaseNews, tradeOvertureNews,
 } from './generosityNews.js';
-import { clamp01 } from '../../kernel/math.js';
+import { clamp01 } from '../../kernel/math.js'; import { seatOfRecord } from '../seat/seatRead.js';
 
 // ── Kernel-local read-shapes (0-hole discipline: no `any`) ────────────────────
 /** A recursively-forkable seeded PRNG (the pulse rng confluence). */
@@ -298,16 +298,16 @@ function prosperity01Of(s) {
 function hasCharityRoster(s) {
   return hasCharityFacet(Array.isArray(s?.institutions) ? s.institutions : []);
 }
-/** The governing faction's category (highest power) → the structural-lens archetype. */
+/** The governing faction's category → the structural-lens archetype; a place that was never decided by the ranking reads its highest power. */
 /** @param {GenSettlement|undefined} s @returns {string} */
 function governingArchetypeOf(s) {
   const factions = Array.isArray(s?.powerStructure?.factions) ? s.powerStructure.factions : [];
-  let best = null;
-  let bestPower = -Infinity;
+  let best = null, bestPower = -Infinity;
   for (const f of factions) {
     const p = num(f?.power, 0);
     if (p > bestPower) { bestPower = p; best = f; }
   }
+  if (seatOfRecord(s)?.from === 'born') best = factions.find((f) => /** @type {{ isGoverning?: unknown }} */ (f)?.isGoverning === true) || best; // the holder need not be the strongest
   return String(best?.category || '');
 }
 /** @param {GenSettlement|undefined} s @returns {string} */

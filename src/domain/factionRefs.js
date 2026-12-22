@@ -10,7 +10,7 @@
  * Pure leaf: no catalog, world-pulse, store, or presentation imports.
  */
 
-/** @typedef {{ id?: unknown, faction?: unknown, name?: unknown }} FactionRefRecord */
+/** @typedef {{ id?: unknown, faction?: unknown, name?: unknown, formerNames?: unknown }} FactionRefRecord */
 
 /** @param {unknown} value @returns {string} */
 function refText(value) {
@@ -88,7 +88,10 @@ export function resolveFactionRef(factions, ref) {
   const nameMatches = factions.filter((faction) => (
     refText(faction?.faction) === target || refText(faction?.name) === target
   ));
-  return nameMatches.length === 1 ? nameMatches[0] : null;
+  if (nameMatches.length) return nameMatches.length === 1 ? nameMatches[0] : null;
+  // a name the power carried before: an old council's, once its row became the power's (`seat/foldSeat.js`), or one a maker changed
+  const former = factions.filter((faction) => Array.isArray(faction?.formerNames) && faction.formerNames.some((name) => refText(name) === target));
+  return former.length === 1 ? former[0] : null;
 }
 
 /**

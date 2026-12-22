@@ -25,7 +25,10 @@ import { seatsByHolder } from './seat/seatLaw.js';
 import { holderOf } from './seat/holderOfSeat.js';
 import { contestKindOf } from './seat/seatTable.js';
 import { SEAT_CONTEST_LIT, SEAT_CIRCUMSTANCE_TUNING, circumstanceFactorOf, seatCircumstancesOf } from './seat/seatCircumstances.js';
-import { weighedRecord } from './seat/governmentRecord.js'; // GOVERNMENT ONE 3: a saved place is weighed as it was born
+import { seatPowerOf, weighedRecord } from './seat/governmentRecord.js'; // a saved place is weighed as it was born
+import { capitalGovernmentName } from '../data/governmentNameAliases.js';
+import { officeInTheContestOf } from './seat/officeInTheContest.js';
+import { printedRuleNameOf, seatOfRecord } from './seat/seatRead.js';
 
 /** @typedef {import('./rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 
@@ -86,14 +89,17 @@ function byWeightDescThenName(a, b) { // the identifier is pinned by statBandsOv
  * and the circumstance factors together; dark, the kind is read as before and every factor is 1. Under the old law
  * (no marker, 1, or any foreign value) this function is byte-identical to the one before the seat law.
  *
- * @param {RulingPowerSettlement | null | undefined} settlement
+ * @param {RulingPowerSettlement | null | undefined} record
  * @returns {{ governing: Object|null,
  *            challengers: Array<{ name:string, archetype:string, power:number, weight:number }>,
  *            incumbent: { name:string|null, power:number, govMultiplier:number,
  *                         amplifiedWeight:number, gated:boolean } }}
  */
-export function coupContenders(settlement) {
-  settlement = weighedRecord(settlement);
+export function coupContenders(record) {
+  // THE ROWS THE ODDS ARE WEIGHED FROM (`seat/governmentRecord.js :: weighedRecord`): a saved place's as it was born, the office apart
+  // from the power that holds it, so its odds are those it had; a place whose seat the ranking decided, its rows as they stand.
+  const settlement = weighedRecord(record);
+  const seat = seatOfRecord(settlement);
   const ps = settlement?.powerStructure || {};
   const factions = Array.isArray(ps.factions) ? ps.factions : [];
   const governing = governingFactionOf(settlement);
@@ -128,16 +134,19 @@ export function coupContenders(settlement) {
     .slice(0, 3).map(({ at: _at, ...c }) => c); // the born position ranks the field and is never returned
 
   const incFactor = ladderEffectivePowerFactor(/** @type {{ npcLadder?: unknown }} */ (/** @type {unknown} */ (settlement)), governing);
-  const incumbentPower = incFactor === 1 ? num(governing?.power) : round2(num(governing?.power) * incFactor);
+  // where the ranking decided the seat the figure is the power's own, and the office stands beside it here alone (`seat/officeInTheContest.js`)
+  const office = seat?.from === 'born' ? officeInTheContestOf(settlement) : 0;
+  const incumbentPower = (incFactor === 1 ? num(governing?.power) : round2(num(governing?.power) * incFactor)) + office;
   const amplifiedWeight = round2(incumbentPower * govMultiplier);
   const gated = challengers.length < 3
     || amplifiedWeight >= challengers[challengers.length - 1].weight;
 
   return {
-    governing,
+    governing: seat ? governingFactionOf(record) : governing,
     challengers,
     incumbent: {
-      name: governing ? nameOf(governing) : null,
+      // the government is what the page says holds; a saved place's is the one that stands beneath its crisis or its occupiers
+      name: !governing ? null : seat?.from === 'folded' ? nameOf(governing) : printedRuleNameOf(record, () => nameOf(governing)),
       power: incumbentPower,
       govMultiplier,
       amplifiedWeight,
@@ -169,7 +178,8 @@ export function coupContenders(settlement) {
  *            incumbent:Object, reason:string }}
  */
 export function resolveCoupVerdict({ settlement, rng, severity = 0.6, rulingAuthorityScore = null, warSentimentAdj = 0, interventionAdj = 0, economicAdj = 0, foreignSeatAdj = 0, forceRatioFactor = 1 }) {
-  const { challengers, incumbent } = coupContenders(settlement);
+  const { challengers, incumbent: stands } = coupContenders(settlement);
+  const incumbent = seatOfRecord(settlement) && stands.name ? { ...stands, name: String(capitalGovernmentName(stands.name)) } : stands; // R-15, as it is printed
   if (!challengers.length) {
     return {
       holds: true, pHold: 1, roll: 0, winner: null, challengers, incumbent,
@@ -239,13 +249,22 @@ export function resolveCoupVerdict({ settlement, rng, severity = 0.6, rulingAuth
     };
   }
 
-  // The seat falls. Winner sampled ∝ weight — highest influence, best chance.
+  // The seat falls, unless it falls to the power that is in it. Winner sampled ∝ weight — highest influence, best chance.
   const total = challengers.reduce((sum, c) => sum + c.weight, 0);
   let pick = rng.random() * total;
   let winner = challengers[challengers.length - 1];
   for (const c of challengers) {
     pick -= c.weight;
     if (pick <= 0) { winner = c; break; }
+  }
+  // A saved place is weighed as it was born, and under the law it was born under its own holder may stand in the field: no ruler rises
+  // against itself, so where the draw falls to the power in the seat, or to a crisis council that is that power's own, the seat has
+  // held. Both numbers are drawn as before.
+  if (seatOfRecord(settlement) && (winner.name === seatPowerOf(settlement) || !(settlement.powerStructure?.factions || []).some((f) => nameOf(f) === winner.name))) {
+    return {
+      holds: true, pHold: round2(pHold), roll: round2(roll), winner: null, challengers, incumbent,
+      reason: `${incumbent.name || 'The ruling power'} rallied enough of the court to hold the seat.`,
+    };
   }
   return {
     holds: false, pHold: round2(pHold), roll: round2(roll),

@@ -46,6 +46,13 @@ export function seatMembersOf(record, bodyOfLabel = () => undefined) {
   const seat = factions.find((/** @type {SeatPower} */ f) => f?.isGoverning) || factions.find((/** @type {SeatPower} */ f) => nameOf(f) && nameOf(f) === String(ps.governingName || '')) || null;
   const name = seat ? nameOf(seat) : '';
   if (!name) return undefined;
+  // where the record has a seat the row is a whole power, and its members are not the government's: one who rules alone (a crown, an
+  // office, a steward) is one, however many stand in the power behind them
+  const stored = /** @type {{ seat?: { crisis?: { government?: { verdicts?: { body?: unknown } | null } } | null, verdicts?: { body?: unknown } | null } | null }} */ (ps).seat;
+  if (stored) {
+    const said = (stored.crisis ? stored.crisis.government?.verdicts : stored.verdicts)?.body;
+    if ((typeof said === 'boolean' ? said : bodyOfLabel()) === false) return false;
+  }
   const npcs = Array.isArray(/** @type {{ npcs?: unknown } | null | undefined} */ (record)?.npcs) ? /** @type {{ npcs: SeatPerson[] }} */ (record).npcs : [];
   const count = npcs.filter((/** @type {SeatPerson} */ n) => Array.isArray(n?.memberships)
     && n.memberships.some((/** @type {SeatMembership} */ m) => !!m && typeof m === 'object' && typeof m.power === 'string' && m.power !== '' && m.power === name)).length;

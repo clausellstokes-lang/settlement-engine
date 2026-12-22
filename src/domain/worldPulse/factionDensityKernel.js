@@ -420,6 +420,7 @@ export function densityCandidatePowersFrom(settlement) {
   const out = [];
   for (const category of present) {
     if (seatedCategories.has(category)) continue;
+    if (category === 'government' && ps.seat) continue; // the government is no power, so none rises for its houses
     const plain = POWER_NAME_OF_CATEGORY[category];
     const name = plain && blocNameUnderLaw(plain, settlement); // the governments, ONE 13
     if (!name || seatedKeys.has(plain) || seatedKeys.has(name)) continue;
