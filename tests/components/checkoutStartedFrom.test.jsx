@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * checkoutStartedFrom.test.jsx: A PACK OPENED FROM ACCOUNT SAYS SO (sheet 7 of the second pass, row 762), so that a checkout turned
- * back returns there. The press on the real page through the real lib/stripe.js, read in the request the server gets; what the server
+ * back returns there. The press on Pricing through the real lib/stripe.js, read in the request the server gets; what the server
  * does with it: supabase/functions/create-checkout/index.test.ts. Pricing says nothing: it is the server's own default.
  */
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
@@ -33,16 +33,20 @@ vi.mock('../../src/store/index.js', () => {
 
 import AccountPage from '../../src/components/AccountPage.jsx';
 import PricingPage from '../../src/components/PricingPage.jsx';
+import { startCheckout } from '../../src/lib/stripe.js';
 
 beforeEach(() => { M.asked.length = 0; });
 afterEach(cleanup);
 
-test('a pack pressed on Account says "account"; the same pack on Pricing says nothing', async () => {
+// RE-AIMED (PAGES 1, where NEW WORDS 9 meets NEW WORDS 13): row 968 took the packs off the Account page, so its press leads to
+// Pricing; a purchase that names Account is asked of lib/stripe.js itself.
+test('a pack started from Account says "account"; the same pack on Pricing says nothing', async () => {
   render(<AccountPage routeSection="subscription" onNavigateAdmin={() => {}} />);
-  fireEvent.click(screen.getByRole('button', { name: /^25\s*credits/ }));
-  await waitFor(() => expect(M.asked.length).toBe(1));
-  expect(M.asked[0]).toEqual(['create-checkout', { product: 'credits_25', startedFrom: 'account' }]);
+  expect(screen.getByRole('button', { name: 'See credit packs' })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: /^25\s*credits/ })).toBeNull(); // anchored: the press above
   cleanup();
+  await expect(startCheckout('credits_25', { startedFrom: 'account' })).rejects.toThrow('stopped here');
+  expect(M.asked).toEqual([['create-checkout', { product: 'credits_25', startedFrom: 'account' }]]);
   render(<PricingPage onNavigate={() => {}} />);
   fireEvent.click(await screen.findByRole('button', { name: /^Buy 25 credits/ }));
   await waitFor(() => expect(M.asked.length).toBe(2));
