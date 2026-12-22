@@ -69,6 +69,22 @@ const domainDir = resolve(repoRoot, 'src/domain');
 // violation. Shrink-only resumes from this set.
 const BASELINE_EDGES = Object.freeze({
   'src/domain/coherence/checkDraftEdit.js': ['../../generators/structuralValidator.js'],
+  // QUILLS 2, by its order (2026-12-22): the ready texts of a part are the engine's own sentences, read where a part is edited
+  'src/domain/editKit/ready/arrival.js': ['../../../generators/narrative/arrivalScene.js'],
+  'src/domain/editKit/ready/character.js': ['../../../generators/narrative/historyCoherence.js'],
+  'src/domain/editKit/ready/event.js': ['../../../generators/history/historyEventStrands.js', '../../../generators/history/historyPolicyData.js', '../../../generators/history/siegeEnding.js', '../../../generators/historyGenerator.js'],
+  'src/domain/editKit/ready/founding.js': ['../../../generators/narrative/foundingRowAdmits.js', '../../../generators/narrativeGenerator.js'],
+  'src/domain/editKit/ready/income.js': ['../../../generators/economy/incomeLineSiblings.js'],
+  'src/domain/editKit/ready/origin.js': ['../../../generators/narrativeGenerator.js', '../../../generators/priorityHelpers.js'],
+  'src/domain/editKit/ready/past.js': ['../../../generators/generationContext.js', '../../../generators/historyGenerator.js'],
+  'src/domain/editKit/ready/power.js': ['../../../generators/power/rosterText.js'],
+  'src/domain/editKit/ready/pressure.js': ['../../../generators/narrativeGenerator.js'],
+  'src/domain/editKit/ready/quarrel.js': ['../../../generators/generationContext.js', '../../../generators/helpers.js', '../../../generators/power/conflicts.js'],
+  'src/domain/editKit/ready/recentConflict.js': ['../../../generators/factionDynamics.js', '../../../generators/helpers.js', '../../../generators/power/governanceLabelRoster.js', '../../../generators/power/governanceNarrative.js'],
+  'src/domain/editKit/ready/safety.js': ['../../../generators/economy/guardPaidFromDefence.js', '../../../generators/safetyProfile.js'],
+  'src/domain/editKit/ready/six.js': ['../../../generators/recordBatteryFindings.js'],
+  'src/domain/editKit/ready/tension.js': ['../../../generators/history/tensionByMemory.js', '../../../generators/history/troubleHooksOf.js', '../../../generators/historyGenerator.js', '../../../generators/historyTemplate.js'],
+  'src/domain/editKit/ready/tie.js': ['../../../generators/power/relationshipArchetypes.js'],
   'src/domain/relationships/neighbourBackLink.js': ['../../generators/crossSettlementConflicts.js'],
   'src/domain/worldPulse/institutionLifecycle.js': ['../../generators/computeActiveChains.js'],
   'src/domain/worldPulse/resourceDynamicsKernel.js': ['../../generators/computeActiveChains.js', '../../generators/terrainHelpers.js'],

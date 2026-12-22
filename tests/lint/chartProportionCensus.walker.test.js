@@ -199,7 +199,7 @@ const CHART_CENSUS = Object.freeze([
     id: 'defense-threat-row',
     path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'level',
     drawn: 'sc',
-    figure: 'statusCase(scoreBand(sc))',
+    figure: 'scoreWordPrinted(scoreBand(sc))', // re-read at the join, 2026-12-22: the same band of the same `sc`, printed by the page's one word for it
     // The bar's `sc` and the badge's band are the SAME lookup into the same score map, so
     // the resolved field sets are identical rather than merely overlapping — every term of
     // `threatScores` reaches both. Declared in full: an edit to that map is exactly the
@@ -216,7 +216,7 @@ const CHART_CENSUS = Object.freeze([
     id: 'defense-capability-row',
     path: 'src/components/new/tabs/DefenseTab.jsx', dim: 'level',
     drawn: 'Math.min(100,cap.score)',
-    figure: 'statusCase(scoreBand(cap.score))',
+    figure: 'scoreWordPrinted(scoreBand(cap.score))', // re-read at the join, 2026-12-22, as the row above
     verdict: 'one-source', sharedOn: ['score'],
   },
   // ── HISTORY: the strip is the kit's timeline since LOOK WORLD A 1 (2026-12-14); its ticks are placed through the
