@@ -714,7 +714,7 @@ scopedEnv.test('a signed-in single_dossier WITHOUT a saveId stays valid (one-sho
   assertEquals(admin.settlementLookups.length, 0);     // no ownership read attempted
 });
 
-scopedEnv.test('an ANONYMOUS single_dossier IGNORES saveId (never reads settlements, empty save_id)', async () => {
+scopedEnv.test('an ANONYMOUS single_dossier with a saveId is refused (400): a saved settlement is its account\'s (never reads settlements)', async () => {
   const stripe = makeStripe();
   const token = 'x'.repeat(40);
   const admin = makeSaveAdminClient({ id: 'save_1', user_id: 'whoever' });
@@ -722,10 +722,8 @@ scopedEnv.test('an ANONYMOUS single_dossier IGNORES saveId (never reads settleme
     req({ product: 'single_dossier', checkoutToken: token, saveId: 'save_1' }),  // no auth → anonymous
     { stripeClient: stripe.stripeClient, userClient: makeUserClient(null), adminClient: admin.factory },
   );
-  assertEquals(res.status, 200);
-  const metadata = (stripe.created[0].metadata as Record<string, string>);
-  assertEquals(metadata.anonymous, 'true');
-  assertEquals(metadata.save_id, '');                  // anonymous never binds durable rights
+  assertEquals(res.status, 400);
+  assertEquals(stripe.created.length, 0);              // nothing is sold
   assertEquals(admin.settlementLookups.length, 0);     // anonymous never reads settlements
 });
 

@@ -535,7 +535,7 @@ export async function handleCreateCheckout(
         // A saved settlement is an account's own: its purchase is never a buyer's without one.
         throw new Error('Not authenticated');
       }
-    } else if (!isAnonymousProduct) {
+    } else if (!isAnonymousProduct || saveId) {
       throw new Error('Missing authorization header');
     }
 

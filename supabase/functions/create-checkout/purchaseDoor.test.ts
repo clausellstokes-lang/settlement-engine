@@ -289,6 +289,7 @@ scopedEnv.test('a purchase for a saved settlement is its account\'s: a session t
   const buy = { product: 'single_dossier', checkoutToken: 't'.repeat(40), saveId: 'save_1' };
   d.session.known = false;
   assertEquals((await d.press(buy)).status, 400);
+  assertEquals((await d.press(buy, false)).status, 400); // and one that sends no session at all
   assertEquals(d.pages, []);
   // A settlement of the page itself is sold to such a buyer as to one without an account.
   assertEquals((await d.press({ product: 'single_dossier', checkoutToken: 'u'.repeat(40), settlement: { name: 'Ashford' } })).status, 200);

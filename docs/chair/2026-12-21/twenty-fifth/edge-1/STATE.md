@@ -88,6 +88,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
   its last body, with the one settling line. One case in debtPaidOnce, red before it; one plant red, taken out.
 - (B: 246) HELD: an attempt left open does not end an account's automatic reloads: claim_auto_reload_attempt, restated from 178, its last body,
   with one statement more. autoReloadGoesOn.pglite.test.js (3 cases), 2 red before it; four plants red, taken out. The sweep of 158 stays.
+- (C) HELD: a purchase for a saved settlement that sends no session is refused as any other without its account's. Its case, red before it; one
+  plant red, taken out.
 
 ## RED, AND WHY
 - tests/docs/deployRunbookFreshness.test.js, "names the current migration head file": red on the base (docs/DEPLOY.md, not this seat's file).
@@ -109,6 +111,8 @@ Every commit of a cure is HELD for its second reader (READER 4 and READER 1, bot
 - creditsOfAReturnedPayment, my own case of a month: what is owed past the pack is nought once a later month has paid it. Cause: the point above.
 - stripe-webhook/index.test.ts, two stubs know the filter of a standing account. No assertion moved. Cause: the point on staff's name.
 - tests/lint/.migration-searchpath-baseline.json: the row of service_adjust_credits is taken out (the list may only shrink; 246 names its search path).
+- create-checkout/index.test.ts, a buyer without an account who names a saved settlement: 200 and the name left aside -> 400 and nothing sold; that
+  no settlement is read stands. Cause: the point above, by the second chair's word.
 
 ## FOR STRIKING
 - none
