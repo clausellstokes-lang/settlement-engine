@@ -151,16 +151,17 @@ describe('the Campaigns third tab', () => {
     mocks.galleryApi.fetchGalleryMaps.mockResolvedValue({ items: [CAMPAIGN_TILE] });
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText('The Reach')).toBeTruthy();
-    expect(screen.getByLabelText('World age: a year old')).toBeTruthy();
-    expect(screen.getByLabelText('4 settlements')).toBeTruthy();
+    expect(screen.getByText(/World age: a year · 4 settlements/)).toBeTruthy();
     expect(screen.queryByLabelText('Aliveness 87 out of 100')).toBeNull();
     expect(screen.queryByText(/Living world/)).toBeNull();
-    expect(screen.getByLabelText('This realm is at war')).toBeTruthy();
-    expect(screen.getByText('by Keeper of Maps')).toBeTruthy();
+    expect(screen.getByText('At war')).toBeTruthy();
+    expect(screen.getByText(/^by Keeper of Maps/)).toBeTruthy();
     // Anon caps bind the ACTION: the import affordance is present and pressing
     // it produces the premium notice, not a hidden grid.
-    fireEvent.click(screen.getByText('Import (premium)'));
-    expect(await screen.findByText(/premium feature/i)).toBeTruthy();
+    // RE-AIMED (NEW WORDS 3, the second pass's rows 133 and 134): "Import", the plan's name beside it, and the line names the plan
+    expect(screen.getByText('Cartographer').className).toBe('lk-act__state');
+    fireEvent.click(screen.getByRole('button', { name: 'Import The Reach' }));
+    expect(await screen.findByText('Importing comes with Cartographer.')).toBeTruthy();
     expect(mocks.storeState.importGalleryMapWithCampaign).not.toHaveBeenCalled();
   });
 
@@ -171,8 +172,8 @@ describe('the Campaigns third tab', () => {
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText('The Reach')).toBeTruthy();
     expect(screen.queryByLabelText(/Aliveness/)).toBeNull();
-    expect(screen.queryByLabelText(/World age/)).toBeNull();
-    expect(screen.queryByLabelText('This realm is at war')).toBeNull();
+    expect(screen.queryByText(/World age/)).toBeNull();
+    expect(screen.queryByText('At war')).toBeNull();
   });
 });
 
@@ -185,18 +186,18 @@ describe('the Campaigns tab — full filter/search/sort parity', () => {
     mocks.galleryApi.fetchGalleryMaps.mockResolvedValue({ items: [] });
   });
 
-  test('renders the honest campaign facets: Backdrop + Has settlements + Importable + Tags', async () => {
+  test('renders the honest campaign facets: Backdrop + With settlements + Importable + Tags', async () => {
     mocks.galleryApi.fetchGalleryMaps.mockResolvedValue({ items: [CAMPAIGN_TILE] });
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText('The Reach')).toBeTruthy();
-    expect(screen.getByText('Filters')).toBeTruthy();
+    expect(screen.getByRole('complementary', { name: 'Filters' })).toBeTruthy(); // RE-AIMED (NEW WORDS 3, the second pass's row 194): the list's own column
     expect(screen.getByText('Backdrop')).toBeTruthy();
     // Has-settlements IS coherent for campaigns (member_count can be > 0) — the
     // facet struck on the blank-maps tab is shown here.
-    expect(screen.getByLabelText('Has settlements')).toBeTruthy();
-    expect(screen.getByLabelText('Importable only')).toBeTruthy();
-    // The dynamic tag vocabulary renders as chips (button, capitalized human()).
-    expect(screen.getByRole('button', { name: 'frontier' })).toBeTruthy();
+    expect(screen.getByLabelText('With settlements')).toBeTruthy();
+    expect(screen.getByLabelText('Importable')).toBeTruthy();
+    // The dynamic tag vocabulary renders as tick boxes, in sentence case.
+    expect(screen.getByLabelText('Frontier')).toBeTruthy();
     // The result-count chip reports the shared-campaign count.
     expect(screen.getByText('1 shared campaign')).toBeTruthy();
   });
@@ -204,18 +205,18 @@ describe('the Campaigns tab — full filter/search/sort parity', () => {
   test('toggling has-settlements refetches with the facet AND kind=map_with_campaign intact', async () => {
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText(/No shared campaigns yet/i)).toBeTruthy();
-    fireEvent.click(screen.getByLabelText('Has settlements'));
+    fireEvent.click(screen.getByLabelText('With settlements'));
     await waitFor(() => expect(mocks.galleryApi.fetchGalleryMaps).toHaveBeenLastCalledWith(
       expect.objectContaining({ filters: expect.objectContaining({ hasSettlements: true, kind: ['map_with_campaign'] }) }),
     ));
   });
 
-  test('a filtered-empty result offers Clear filters, and clearing refetches unfiltered', async () => {
+  test('a filtered-empty result offers "Show all campaigns", and pressing it refetches unfiltered', async () => {
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText(/No shared campaigns yet/i)).toBeTruthy();
-    fireEvent.click(screen.getByLabelText('Importable only'));
-    expect(await screen.findByText(/No campaigns match those filters/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    fireEvent.click(screen.getByLabelText('Importable'));
+    expect(await screen.findByText('No campaigns match.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all campaigns' }));
     expect(await screen.findByText(/No shared campaigns yet/i)).toBeTruthy();
     await waitFor(() => expect(mocks.galleryApi.fetchGalleryMaps).toHaveBeenLastCalledWith(
       expect.objectContaining({ filters: expect.objectContaining({ importable: false, kind: ['map_with_campaign'] }) }),
@@ -225,7 +226,7 @@ describe('the Campaigns tab — full filter/search/sort parity', () => {
   test('changing the sort refetches with the server sort key', async () => {
     render(<GalleryCampaigns onNavigate={vi.fn()} />);
     expect(await screen.findByText(/No shared campaigns yet/i)).toBeTruthy();
-    fireEvent.change(screen.getByLabelText('Sort campaigns'), { target: { value: 'most_imported' } });
+    fireEvent.change(screen.getByLabelText('Sort by'), { target: { value: 'most_imported' } });
     await waitFor(() => expect(mocks.galleryApi.fetchGalleryMaps).toHaveBeenLastCalledWith(
       expect.objectContaining({ sort: 'most_imported', filters: expect.objectContaining({ kind: ['map_with_campaign'] }) }),
     ));

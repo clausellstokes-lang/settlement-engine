@@ -140,6 +140,7 @@ describe('gallery.js — fetchPublicGallery (community listing)', () => {
     // The patron-deity facet is withheld while the Realm and custom content are closed
     // (tests/components/doorsCuresGalleryFilters.test.jsx holds that); opened, it is sent as here.
     DOORS.open = ['realm'];
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true'); // "Importable" is sent only while the Import line is drawn (the next case)
     await fetchPublicGallery({
       page: 0,
       filters: {
@@ -169,6 +170,12 @@ describe('gallery.js — fetchPublicGallery (community listing)', () => {
         atWar: true,
       },
     }));
+    vi.unstubAllEnvs();
+  });
+
+  it('"Importable" is not applied while no Import line is drawn (NEW WORDS 3, the second pass\'s row 96)', async () => {
+    await fetchPublicGallery({ page: 0, filters: { importable: true, hasImage: true } });
+    expect(supabase.rpc).toHaveBeenCalledWith('list_gallery_dossiers', expect.objectContaining({ filters: { hasImage: true } }));
   });
 
   it('surfaces the new facet columns on the sanitized tile', async () => {

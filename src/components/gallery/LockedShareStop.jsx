@@ -57,7 +57,7 @@ export function useLockedShareStop(save) {
   // callback refs, so the parts read no ref while they draw
   const cancelAt = useCallback((/** @type {HTMLButtonElement | null} */ el) => { cancelRef.current = el; }, []);
   const pressAt = useCallback((/** @type {HTMLButtonElement | null} */ el) => { pressRef.current = el; }, []);
-  return { stands, asking: stands && asking, busy, failed, open, cancel, stop, cancelAt, pressAt };
+  return { stands, link: wayOf(save) === 'private', asking: stands && asking, busy, failed, open, cancel, stop, cancelAt, pressAt };
 }
 
 /** The at-rest press, in the row's cell; drawn while the door stands and no question is open. @param {{ door: any }} props */
@@ -76,7 +76,7 @@ export function LockedShareQuestion({ door }) {
   if (!door.asking) return null;
   return (
     <div data-locked-share-question="" style={{ display: 'flex', padding: '0.5rem 1rem 0.75rem' }}>
-      <Ask kind="stop" question={W.stopQuestion} note={W.stopNote} more={SHARE_SETTINGS.frozenStopNote} actWords={W.stop}
+      <Ask kind="stop" question={W.stopQuestion} note={door.link ? SHARE_SETTINGS.frozenStopLinkNote : SHARE_SETTINGS.frozenStopNote} actWords={W.stop}
         onAct={door.stop} onCancel={door.cancel} busy={door.busy} failed={door.failed} cancelRef={door.cancelAt} />
     </div>
   );

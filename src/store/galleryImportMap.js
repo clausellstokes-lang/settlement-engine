@@ -125,14 +125,14 @@ export async function importGalleryMapImpl(get, slug, expectedSession = null) {
     || staffUnlocksPaidFeatures(initialState.auth?.role)
   );
   if (!canCreate) {
-    throw new Error('Importing maps is a premium feature.');
+    throw new Error('Importing comes with Cartographer.');
   }
 
   const session = expectedSession || captureGalleryImportSession(initialState);
   assertGalleryImportSession(get, session);
 
   const { fetchGalleryMap } = await import('../lib/gallery.js');
-  const shared = await fetchGalleryMap(slug);
+  const shared = await fetchGalleryMap(slug).catch((cause) => { throw new Error('The map was not imported. Try again.', { cause }); });
   assertGalleryImportSession(get, session);
   if (!shared) {
     throw new Error('That shared map is no longer available.');
@@ -151,7 +151,7 @@ export async function importGalleryMapImpl(get, slug, expectedSession = null) {
   if (backdrop.customBackdrop?.imageUrl) {
     let imageUrl = backdrop.customBackdrop.imageUrl;
     if (!isSafeBackdropUrl(imageUrl)) {
-      throw new Error('That shared map has no importable backdrop.');
+      throw new Error('This map has no picture to import.');
     }
 
     const ownerId = session.ownerId;
@@ -185,14 +185,14 @@ export async function importGalleryMapImpl(get, slug, expectedSession = null) {
     // seed so comparable geography can be regenerated on this device.
     mapState.seed = backdrop.seed ?? null;
   } else {
-    throw new Error('That shared map has no backdrop to import.');
+    throw new Error('This map has no picture to import.');
   }
 
   assertGalleryImportSession(get, session);
   const campaignName = shared.name ? `${shared.name} (imported)` : 'Imported map';
   const newId = get().createCampaign(campaignName);
   if (!newId) {
-    throw new Error('Could not create a campaign for the imported map.');
+    throw new Error('The map was not imported. Try again.');
   }
 
   get().saveCampaignMap(newId, mapState);
@@ -226,7 +226,7 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
     || staffUnlocksPaidFeatures(initialState.auth?.role)
   );
   if (!canCreate) {
-    throw new Error('Importing campaigns is a premium feature.');
+    throw new Error('Importing comes with Cartographer.');
   }
 
   const session = captureGalleryImportSession(initialState);
@@ -235,7 +235,7 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
   assertGalleryImportSession(get, session);
 
   const { fetchGalleryMap } = await import('../lib/gallery.js');
-  const payload = await fetchGalleryMap(slug);
+  const payload = await fetchGalleryMap(slug).catch((cause) => { throw new Error('The campaign was not imported. Try again.', { cause }); });
   assertGalleryImportSession(get, session);
   if (!payload) {
     throw new Error('That shared campaign is no longer available.');
@@ -335,10 +335,9 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
       Object.values(saveIdBySourceId),
       session.ownerId,
     );
-    const partialCopy = cleanupIncompleteCount === 1 ? 'copy may' : 'copies may';
     const message = cleanupIncompleteCount > 0
-      ? `Import failed while copying settlements; ${cleanupIncompleteCount} partial ${partialCopy} remain in the importing account.`
-      : 'Import failed while copying settlements; copied settlements were removed.';
+      ? `The campaign was not imported. ${cleanupIncompleteCount} of its settlements may still be in your Library.`
+      : 'The campaign was not imported. Try again.';
     /** @type {Error & { cleanupIncompleteCount?: number }} */
     const wrapped = new Error(message, { cause: error });
     if (cleanupIncompleteCount > 0) {
@@ -416,7 +415,7 @@ export async function importGalleryMapWithCampaignImpl(get, set, slug) {
     payload.name ? `${payload.name} (imported)` : 'Imported campaign',
   );
   if (!campaignId) {
-    throw new Error('Could not create the imported campaign.');
+    throw new Error('The campaign was not imported. Its settlements are in your Library.');
   }
 
   set(state => {

@@ -272,7 +272,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
     expectLockedVerbWithNote(screen.getByRole('button', { name: /^Awaken the pantheon/ }));
   });
 
-  it('GalleryDetail: the non-premium "Import (premium)" step is locked, the premium Import is not', () => {
+  it('GalleryDetail: the non-premium "Import" step is locked, the premium Import is not', () => {
     setStore({ savedSettlements: [] });
     const dossier = {
       id: 'd1', slug: 'x', name: 'Xtown',
@@ -281,7 +281,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
       voteState: {}, reactionState: {},
     };
     render(<GalleryDetail dossier={dossier} auth={{ user: { id: 'u1' }, tier: 'free' }} onNavigate={vi.fn()} onVote={vi.fn()} />);
-    expectLockedWithPill(screen.getByText('Import (premium)', { selector: 'button' }));
+    expectLockedWithPill(screen.getByText('Import', { selector: 'button' }));
 
     cleanup();
     render(<GalleryDetail dossier={dossier} auth={{ user: { id: 'u1' }, tier: 'premium' }} onNavigate={vi.fn()} onVote={vi.fn()} onImport={vi.fn()} />);

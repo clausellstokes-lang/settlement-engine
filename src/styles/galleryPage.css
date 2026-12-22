@@ -12,7 +12,7 @@
 }
 .sg .gx-input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 .sg .gx-input:placeholder-shown { text-overflow: ellipsis; }
-.sg .gx-input:disabled { cursor: not-allowed; color: var(--oc-ink-secondary); }
+.sg .gx-input:disabled, .sg .gx-find select:disabled { cursor: not-allowed; color: var(--oc-ink-secondary); }
 
 /* the head: title and tagline at the left, the one gold action at the right */
 .sg .gx-headrow { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-6); flex-wrap: wrap; margin: 0 0 var(--space-6); }
@@ -33,7 +33,7 @@
 
 /* filters at the left, the list at the right (desk); filters behind one fold (phone) */
 .sg .gx-browse { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-.sg .gx-side .sg-filters ul { columns: 1; }
+.sg .gx-side .sg-filters ul, .sg .gx-phonefilters .sg-filters ul { columns: 1; }
 /* each fold's mark: the site's one pair (the chair's correction of 18:41 UTC: open the down triangle, folded the up one),
    at the row's right end; the browser's own sideways marker not drawn (SITE-PAGE GALLERY 11, unit (b)). Written one
    step more particular than the kit's `.sg .sg-filters summary { display: list-item }` (GALLERY 12, unit C), so the head
@@ -52,6 +52,9 @@
 .sg .gx-notice-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
 .sg .gx-notice-row p { margin: 0; }
 .sg .gx-more { margin: var(--space-6) 0 0; text-align: center; }
+/* what failed, said beside it: a plain line in the alert lines' house ink */
+.sg .gx-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-rubric); }
+.sg .gx-told { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
 
 /* the listing (SITE-PAGE GALLERY 12, the owner's order of 21:52 UTC on 2026-12-15): NO BOX, it lies on the paper as
    Create's "Founding Worlds" entries do (foundingWorldsCards.css, `.sg-fw-col`): the picture in the kit's plate and
@@ -59,11 +62,13 @@
    the foot under the kit's hairline, level across a row (the column fills its row; the foot takes the space left) */
 .sg .gx-card { display: flex; flex-direction: column; min-width: 0; height: 100%; }
 .sg .gx-card .sg-plate { margin: 0 0 var(--space-4); }
+.sg .gx-card .sg-plate-ring { padding: 0; } /* the picture as wide as the name, the text and the rule under it */
 .sg .gx-card .gx-pic { display: block; width: 100%; }
 .sg .gx-card-body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
 .sg .gx-card h3 { margin: 0; overflow-wrap: anywhere; }
 .sg .gx-card p { margin: 0; }
 .sg .gx-card .sg-card-meta { margin: 0; }
+.sg .gx-card .gx-nopic { display: flex; align-items: center; justify-content: center; height: 120px; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 .sg .gx-line { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 .sg .gx-summary { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body); overflow-wrap: anywhere; }
 .sg .gx-desc { font-family: 'Lora', Georgia, serif; font-size: 16px; line-height: 1.5; color: var(--oc-ink-body);
@@ -73,12 +78,15 @@
 .sg .gx-card .gx-foot { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--oc-ink-hairline);
   display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .sg .gx-card .gx-foot > button { flex: none; }
+.sg .gx-card .gx-figures { display: flex; align-items: center; white-space: pre; }
 .sg .gx-card .gx-foot > .gx-copy { margin-left: auto; }
+.sg .gx-card .gx-foot .lk-act { flex: none; }
+.sg .gx-card .gx-foot .lk-act__words { color: var(--oc-ink-body); text-decoration: underline 1px; text-underline-offset: 0.15em; } /* a shared map's View and Import, in the form of a settlement's Share */
 /* the placeholder while the list loads: the same form, the plate's ring standing empty at the picture's height */
 .sg .gx-ph .gx-ph-pic { height: 120px; }
 .sg .gx-nocase { text-transform: none; }
-.sg .gx-vote .gx-vote-n { font-weight: 600; }
-.sg .gx-vote[aria-pressed="true"] .gx-vote-n { font-weight: 900; text-decoration: underline 2px; text-underline-offset: 3px; }
+.sg .gx-vote .gx-vote-n { font-weight: 400; }
+.sg .gx-vote[aria-pressed="true"] .gx-vote-n { text-decoration: underline 2px; text-underline-offset: 3px; }
 .sg .gx-vote[aria-pressed="true"] .gx-vote-mark { color: var(--color-gold-500); }
 
 @media (max-width: 900px) {
@@ -92,7 +100,12 @@
   .sg .gx-headrow { display: block; }
   .sg .gx-headrow .sg-actions { margin-top: var(--space-5); align-items: flex-start; } /* the head's action takes its words' width, not the line's (GALLERY 12, unit C) */
   .sg .gx-tabs { gap: var(--space-5); }
-  .sg .gx-find { grid-template-columns: minmax(0, 1fr) auto; }
+  .sg .gx-find { grid-template-columns: minmax(0, 1fr) 4.875rem; }
   .sg .gx-find > .sg-field:first-child { grid-column: 1 / -1; }
-  .sg .gx-find .gx-phonefilters[open] { grid-column: 1 / -1; }
+  /* the Filters press keeps its place beside Sort by, open or shut: the fold lies over the whole row with its press at the
+     right end, Sort by stands above it, and the filters open under both */
+  .sg .gx-find > .sg-field:nth-child(2) { grid-area: 2 / 1; position: relative; z-index: 1; align-self: start; }
+  .sg .gx-find > .gx-phonefilters { grid-area: 2 / 1 / auto / -1; }
+  .sg .gx-find > .gx-phonefilters > summary { display: flex; width: max-content; margin-left: auto; }
+  .sg .gx-find > .gx-phonefilters[open] > summary { margin-bottom: calc(var(--space-6) + var(--space-5)); }
 }

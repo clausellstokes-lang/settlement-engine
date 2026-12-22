@@ -3,7 +3,8 @@ import '../../../styles/organicDevices.css';
 import '../../../styles/organicRelationships.css';
 import { relColor } from '../../../domain/display/relationshipColors.js';
 import { Surface } from '../../organic/Manuscript.jsx';
-import { SectionFold, SectionHead, Entry, ClerksWord, Unfolded, Verb, labelWords } from '../../organic/Devices.jsx';
+import FilterChoice from '../../organic/FilterChoice.jsx';
+import { SectionFold, SectionHead, Entry, ClerksWord, Unfolded, labelWords } from '../../organic/Devices.jsx';
 import { useStore } from '../../../store/index.js';
 import { NEIGHBOUR_MIRROR_HEADING, neighbourMirrorLines } from '../../../domain/display/neighbourMirror.js';
 import { relationshipsDeskLists } from '../../../domain/display/stateProse/relationshipsDeskRead.js'; // DS-REL-1 · the two lists, assembled ONCE
@@ -298,14 +299,14 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
           {REL_TYPES.map(({key,label})=>{
             const n=typeFilterCountOf(rels,key);
             if(n==null) return null;
-            return <Verb key={key} onAction={()=>setTypeFilter(key)} pressed={typeFilter===key}>{`${label} (${n})`}</Verb>;
+            return <FilterChoice key={key} onPick={()=>setTypeFilter(key)} chosen={typeFilter===key}>{`${label} (${n})`}</FilterChoice>;
           })}
         </p>
         {/* From filter (only when neighbours exist) */}
         {neighbours.length>0&&<p className="lk-relationships-filters">
           <span className="lk-entry__label">From:</span>
           {['all',...orderByName(allSettlements,name=>name)].map(name=>(
-            <Verb key={name} onAction={()=>setFromFilter(name)} pressed={fromFilter===name}>{name==='all'?'All settlements':name}</Verb>
+            <FilterChoice key={name} onPick={()=>setFromFilter(name)} chosen={fromFilter===name}>{name==='all'?'All settlements':name}</FilterChoice>
           ))}
         </p>}
         {byKindThenName(filteredRels,{kindOf:rel=>rel.typeName||rel.type,nameOf:rel=>rel.npc1Name,thenOf:rel=>rel.npc2Name}).map((rel,i)=><TieEntry key={`rel_${i}`} rel={rel} settlement={r} reader={reader}/>)}

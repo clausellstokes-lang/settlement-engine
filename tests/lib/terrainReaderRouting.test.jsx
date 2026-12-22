@@ -166,6 +166,29 @@ describe('P-6 · shared-dossier head terrain (src/lib/seoDossier.js)', () => {
   it("a dossier-level 'auto' sentinel is not printed", async () => {
     expect(await describeFor({ name: 'Ashford', slug: 'a1', terrain: 'auto', settlement: { config: FRESH } })).toBe(LINE);
   });
+
+  // RE-AIMED (NEW WORDS 3, the second pass's row 132): the line named the engine's terrain ("on riverside terrain"); it names none now, whatever the record holds.
+  it.each([['a contradicting legacy save', { settlement: { config: LEGACY_CONTRADICTION } }], ['a fresh save', { settlement: { config: FRESH } }],
+    ["a dossier-level 'auto' sentinel", { terrain: 'auto', settlement: { config: FRESH } }]])('%s: the whole line, with no terrain in it', async (_label, over) => {
+    expect(await describeFor({ name: 'Ashford', slug: 'a1', tier: 'town', ...over })).toBe('Ashford, a town. Forged and shared on SettlementForge.');
+  });
+
+  // RE-AIMED (NEW WORDS 4, row 263): the sentence names no terrain at all now, so no two reads of it can disagree
+  const BARE = 'Ashford, a settlement forged and shared on SettlementForge.';
+  it('a contradicting legacy save: no terrain is named', async () => {
+    const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: LEGACY_CONTRADICTION } });
+    expect(text).toBe(BARE);
+  });
+
+  it('a fresh save: no terrain is named', async () => {
+    const text = await describeFor({ name: 'Ashford', slug: 'a1', settlement: { config: FRESH } });
+    expect(text).toBe(BARE);
+  });
+
+  it("a dossier-level 'auto' sentinel is never printed", async () => {
+    const text = await describeFor({ name: 'Ashford', slug: 'a1', terrain: 'auto', settlement: { config: FRESH } });
+    expect(text).toBe(BARE);
+  });
 });
 
 // ── Site 4 — src/components/gallery/GalleryDetail.jsx (the dossier meta line) ─

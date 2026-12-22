@@ -24,7 +24,7 @@ import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
-const OPEN = 'How ready the settlement is for each threat. As your campaign goes on, only Disasters & famine is judged again.';
+const OPEN = 'How ready the settlement is for each threat. As your campaign goes on, only Disasters and famine is judged again.';
 const CLOSED = 'How ready the settlement is for each threat.';
 
 /** The PDF tree walked to its text leaves (as tests/components/houseLabelEverySurface.test.jsx does). */
@@ -70,7 +70,7 @@ describe('the Realm opened by the one helper: today\'s caption', () => {
   test('both faces print today\'s sentence', () => {
     H.open = [DOOR.REALM];
     const { page, pdf } = captions(TOWN);
-    expect(page).toEqual([OPEN.replace('Disasters & Famine', 'Disasters and famine')]); // LISTS 2, W3: the page's words; the print's follow with its own part
+    expect(page).toEqual([OPEN]); // LISTS 2, W3: the page's words; both faces name the row by the word it prints
     expect(pdf).toEqual([OPEN]);
   });
 });

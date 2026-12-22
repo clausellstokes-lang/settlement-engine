@@ -5,7 +5,7 @@
  *
  * The guarantee: for every combination of the living-world sections the editor offers (the empty one included), on
  * SHARE's three seed campaigns and SHARE 2's two (`mapShareSeeds.js`), the share the editor makes is ACCEPTED, at
- * publish (`MapShareEditor` → `lib/gallery.js :: shareMap` → `publish_map`) and at save ("Save gallery details" →
+ * publish (`MapShareEditor` → `lib/gallery.js :: shareMap` → `publish_map`) and at save ("Save details" →
  * `updateMapGalleryMetadata`, the direct update of `saved_maps` and its guard), and the row then holds exactly the
  * sections chosen. A persisted section list naming a section the editor no longer offers is read without it and
  * written back without it. THE TWIN PIN: every key the editor offers (`WorldSectionToggles.jsx :: WORLD_SECTIONS`) and
@@ -157,9 +157,9 @@ describe('every snapshot the map share editor can make is stored, at publish and
     const faults = [];
     for (const run of RUNS) {
       await unshare(run.campaign.id);
-      const pub = await press(run, { isPublic: false, sections: null, button: 'Share to gallery' });
+      const pub = await press(run, { isPublic: false, sections: null, button: 'Share' });
       if (pub.error) faults.push(`${run.label} publish: "${pub.error}" (the editor shows: ${pub.shownError})`);
-      const save = await press(run, { isPublic: true, sections: null, button: 'Save gallery details' });
+      const save = await press(run, { isPublic: true, sections: null, button: 'Save details' });
       if (save.error) faults.push(`${run.label} save: "${save.error}" (the editor shows: ${save.shownError})`);
     }
     expect(faults).toEqual([]);
@@ -171,7 +171,7 @@ describe('every snapshot the map share editor can make is stored, at publish and
     for (const run of RUNS) {
       for (const combo of COMBOS) {
         await unshare(run.campaign.id);
-        const out = await press(run, { isPublic: false, sections: combo, button: 'Share to gallery' });
+        const out = await press(run, { isPublic: false, sections: combo, button: 'Share' });
         const row = await rowOf(run.campaign.id);
         n += 1;
         if (out.error) { faults.push(`${run.label} [${combo}] publish refused: ${out.error}`); continue; }
@@ -188,7 +188,7 @@ describe('every snapshot the map share editor can make is stored, at publish and
     let n = 0;
     for (const run of RUNS) {
       for (const combo of COMBOS) {
-        const out = await press(run, { isPublic: true, sections: combo, button: 'Save gallery details' });
+        const out = await press(run, { isPublic: true, sections: combo, button: 'Save details' });
         const row = await rowOf(run.campaign.id);
         n += 1;
         if (out.error) { faults.push(`${run.label} [${combo}] save refused: ${out.error}`); continue; }
@@ -204,7 +204,7 @@ describe('every snapshot the map share editor can make is stored, at publish and
     const run = RUNS[0];
     const persisted = ['worldClock', 'chronicle', 'pantheon', 'warNetwork', 'dashboard'];
     await q('update public.saved_maps set gallery_world_sections = $2::jsonb where id = $1', [run.campaign.id, JSON.stringify(persisted)]);
-    const out = await press(run, { isPublic: true, sections: null, button: 'Save gallery details' });
+    const out = await press(run, { isPublic: true, sections: null, button: 'Save details' });
     const row = await rowOf(run.campaign.id);
     expect([out.error, out.extra, out.shown]).toEqual([null, [], OFFERED]);
     expect(row.gallery_world_sections).toEqual(persisted.filter((k) => OFFERED.includes(k)));

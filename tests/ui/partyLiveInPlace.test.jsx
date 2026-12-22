@@ -13,12 +13,13 @@ vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: vi.fn() }));
 // A stand-in for the dossier view that holds its own state, as OutputContainer holds the open tab.
 vi.mock('../../src/components/PublicDossierView.jsx', () => ({
-  default: function Body({ dossier }) {
+  default: function Body({ dossier, barVisit }) {
     const [tab, setTab] = useState('overview');
     useEffect(() => { mounts.count += 1; }, []);
     return (
       <div data-testid="dossier-body" data-tab={tab} data-name={dossier?.settlement?.npcs?.[0]?.name || ''}>
         <button type="button" onClick={() => setTab('people')}>People</button>
+        {barVisit?.line}
       </div>
     );
   },

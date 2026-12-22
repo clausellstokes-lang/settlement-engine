@@ -902,6 +902,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             embedded={hideHeader}
           />
         )}
+        {barVisit?.line && <div className="lk-db-said">{barVisit.line}</div>}
         {/* P104 — Welcome credit gift card. Self-gates inside; shown to
             signed-in users on their first saved dossier when their ledger
             still has an available welcome grant. */}

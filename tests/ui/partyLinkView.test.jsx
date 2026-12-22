@@ -14,7 +14,8 @@ import { render, screen, cleanup } from '@testing-library/react';
 
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 vi.mock('../../src/lib/seoDossier.js', () => ({ setSharedDossierMeta: vi.fn() }));
-vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: ({ dossier }) => <div data-testid="dossier-body" data-share-dm={String(dossier?.shareDm === true)} /> }));
+vi.mock('../../src/components/PublicDossierView.jsx', () => ({ default: ({ dossier, barVisit, rail }) => <div data-testid="dossier-body" data-share-dm={String(dossier?.shareDm === true)}>
+  <b data-testid="bar-name">{barVisit?.name}</b><p>{barVisit?.line}</p>{rail?.visit?.acts?.map((a) => <div key={a.id}>{a.node}</div>)}</div> }));
 vi.mock('../../src/components/gallery/GalleryComments.jsx', () => ({ default: () => <div data-testid="comments" /> }));
 vi.mock('../../src/components/gallery/GalleryMoreByCreator.jsx', () => ({ default: () => <div data-testid="more-by-creator" /> }));
 vi.mock('../../src/components/gallery/GalleryImage.jsx', () => ({ default: () => null }));
@@ -51,8 +52,9 @@ describe("the players' page (party link) carries no social chrome", () => {
   test('keeps the title, the author, the dossier and a Report link', async () => {
     await renderDetail(partyLink);
     expect(await screen.findByTestId('party-link-view')).toBeTruthy();
-    expect(screen.getByRole('heading', { level: 1, name: 'Saltmoor' })).toBeTruthy();
-    expect(screen.getByText(/Shared with the players by The Owner/)).toBeTruthy();
+    // RE-AIMED (NEW WORDS 4, rows 265 and 266): the name is the dark bar's, the line and Report the dossier's own
+    expect((await screen.findByTestId('bar-name')).textContent).toBe('Saltmoor');
+    expect(screen.getByText(/Shared by The Owner/)).toBeTruthy();
     expect(await screen.findByTestId('dossier-body')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Report' })).toBeTruthy();
   });

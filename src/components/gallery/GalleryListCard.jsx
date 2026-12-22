@@ -3,11 +3,11 @@ import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
 import { REACTION_VOCAB } from '../../data/galleryReactionVocab.js';
 import { formatNumber, human, populationLabel, shareGalleryDossier, TERRAIN_LABELS, voteCountLabel } from './galleryUtils.js';
+import { listingTags } from './listingWords.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import Button from '../primitives/Button.jsx';
 import InkMark from '../primitives/InkMark.jsx';
 import GalleryImage from './GalleryImage.jsx';
-import { orderByName } from '../../design/organic/lookOrder.js';
 
 /**
  * GalleryListCard: one listing on the Gallery's list (`/gallery`) and on every hub. SINCE SITE-PAGE GALLERY 12 (the
@@ -83,9 +83,11 @@ const AS_LINK = {
 // The vote with no box (SITE-PAGE GALLERY 12): its mark and its figure alone, in the foot's type; its target 44 px.
 const NO_BOX = {
   minHeight: 44,
+  // the target's width by its own padding, taken back by its margins, so the gap after the figure is the line's own
   minWidth: 44,
+  padding: '0 10px',
   justifyContent: 'flex-start',
-  padding: 0,
+  margin: '0 -10px',
   border: 0,
   '--sf-btn-bg': 'transparent',
   color: 'inherit',
@@ -97,7 +99,7 @@ const NO_BOX = {
  * The vote control: VoteButton's behaviour to the letter (its pressed state, its spoken name and title, its
  * handler, its disabled state, its 44 px target), with no box (SITE-PAGE GALLERY 12). It prints the
  * mark and the count as a figure (X-4 point 2 (j), SITE-PAGE GALLERY 11 unit (e)), the mark now the thumbs-up (CURES
- * LOOK B 1, unit (32)); the voted state told by weight, a rule and the mark in the page's own gold
+ * LOOK B 1, unit (32)); the voted state told by a rule and the mark in the page's own gold
  * (`.gx-vote[aria-pressed="true"]`).
  */
 function ListVoteButton({ name, count = 0, voted = false, disabled = false, onClick }) {
@@ -130,7 +132,7 @@ function ListVoteButton({ name, count = 0, voted = false, disabled = false, onCl
   );
 }
 
-export default function GalleryListCard({ item, onOpen, onVote, voting }) {
+export default function GalleryListCard({ item, onOpen, onVote, voting, voteFailed = false }) {
   // What the share did, said as it is (STRICT D, D88): the device's sheet shared it, or the link was copied.
   const [shared, setShared] = useState(null);
   const descriptionHtml = useMemo(
@@ -139,10 +141,10 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
   );
   const onShare = async () => {
     const r = await shareGalleryDossier({ slug: item.slug, name: item.name });
-    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); }
+    if (r.ok) { setShared(r.method); setTimeout(() => setShared(null), 1600); } else if (!r.cancelled) setShared('no');
   };
   const name = item.name || t('gallery.untitled');
-  // The facts line (RULED-1 G3): "Town · River Valley · 141 pop.", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word
+  // The facts line (RULED-1 G3): "Town · River valley · population 141", parted as the Founding Worlds' line (GALLERY 12), the terrain in the filter's own word
   // (TERRAIN_LABELS, the one source the filter and Create draw from), the population as populationLabel prints it.
   // A tier or a terrain with no label is cased by its class (`gx-cap`), as its tick box is (the chair's CHOICE (1)).
   const meta = [
@@ -150,14 +152,7 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
     { key: 'terrain', label: item.terrain ? (TERRAIN_LABELS[item.terrain] || human(item.terrain)) : null, cased: !TERRAIN_LABELS[item.terrain] },
     { key: 'pop', label: item.population ? populationLabel(item.population) : null, cased: false },
   ].filter(m => m.label);
-  const facts = [
-    item.governmentType,
-    item.magicLevel && `${human(item.magicLevel)} magic`,
-    item.stability,
-    item.primaryResource,
-  ].filter(Boolean);
-  // THE CUT FIRST, then the maker's tags that are shown A to Z (LISTS 134): the tags seen stay those the maker wrote first.
-  const tags = [...facts, ...orderByName((item.tags || []).filter(Boolean).slice(0, 5 - facts.length), human)];
+  const tags = listingTags(item);
   const said = readersSay(item.reactions);
   return (
     <li className="gx-card">
@@ -189,18 +184,25 @@ export default function GalleryListCard({ item, onOpen, onVote, voting }) {
             ].filter(Boolean).map((mark, i) => <span key={i}>{i > 0 ? SEP : ''}{mark}</span>)}
           </p>
         )}
-        {tags.length > 0 && <p className="gx-line gx-cap">{tags.map(tag => human(tag)).join(SEP)}</p>}
+        {tags.length > 0 && <p className="gx-line">{tags.join(SEP)}</p>}
         {said && <p className="gx-line">{`Readers say \u201C${said}\u201D`}</p>}
         <div className="gx-line gx-foot">
-          <ListVoteButton name={name} count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
-          <span>{counted(item.viewCount, 'view', 'views')}</span>
-          <span>{counted(item.commentCount, 'comment', 'comments')}</span>
+          {/* one weight and one gap, parted as the lines above are; a private link keeps no counts and takes no like: Share alone */}
+          {!item.unlisted && (
+            <span className="gx-figures">
+              <ListVoteButton name={name} count={item.netVotes} voted={item.voted} disabled={voting} onClick={() => onVote(item)} />
+              <span>{SEP}{counted(item.viewCount, 'view', 'views')}</span>
+              <span>{SEP}{counted(item.commentCount, 'comment', 'comments')}</span>
+            </span>
+          )}
           {/* "Share", the owner's word for a press that shares (STRICT D, D87): the device's share sheet where there is one,
               else the link copied; its spoken name names the card's settlement. */}
-          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} aria-label={shared ? undefined : `Share ${name}`} style={AS_LINK}>
-            {shared === 'copy' ? 'Link copied' : shared ? 'Shared' : 'Share'}
+          <Button variant="ghost" size="sm" className="gx-copy" onClick={onShare} aria-label={shared && shared !== 'no' ? undefined : `Share ${name}`} style={AS_LINK}>
+            {shared === 'copy' ? 'Link copied' : shared && shared !== 'no' ? 'Shared' : 'Share'}
           </Button>
         </div>
+        {voteFailed && <p role="alert" className="gx-fail">{t('errors.voteSaveFail')}</p>}
+        {shared === 'no' && <p role="alert" className="gx-fail">The link was not copied. Open the settlement and copy its address.</p>}
       </div>
     </li>
   );

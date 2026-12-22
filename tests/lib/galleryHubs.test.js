@@ -12,6 +12,7 @@
  *   • crawlability posture: no hub path is guarded or noindexed.
  */
 import { describe, it, expect } from 'vitest';
+import { vi } from 'vitest';
 import { GALLERY_HUBS, HUB_BY_PATH, resolveHub } from '../../src/lib/galleryHubs.js';
 import { TERRAIN_OPTIONS, TIER_OPTIONS } from '../../src/components/gallery/galleryUtils.js';
 import { resolveLocation, viewToPath } from '../../src/lib/routes.js';
@@ -19,12 +20,13 @@ import { NOINDEX_VIEWS, RETIRED_VIEWS } from '../../scripts/generate-sitemap.mjs
 
 describe('the hub manifest', () => {
   // RE-AIMED (51), the owner's word of 2026-12-16: was "+ the two boolean hubs (15 total)" with most-alive among them.
-  // RE-AIMED (the second pass, row 1045): at-war stands with the Realm's door alone (tests/lib/galleryAtWarDoor.test.js); was 14 with it.
-  it('is exactly the canonical vocabularies while the Realm is closed (13 total)', () => {
+  // RE-AIMED (NEW WORDS 3, the second pass's row 145): was "+ the one boolean hub, at-war (14 total)"; at-war stands only while the Realm's door is open (the case below).
+  it('is exactly the canonical vocabularies (13 total) while the Realm is closed', () => {
     expect(GALLERY_HUBS).toHaveLength(TERRAIN_OPTIONS.length + TIER_OPTIONS.length);
     for (const kind of TERRAIN_OPTIONS) expect(HUB_BY_PATH[`/gallery/terrain/${kind}`]).toBeTruthy();
     for (const tier of TIER_OPTIONS) expect(HUB_BY_PATH[`/gallery/tier/${tier}`]).toBeTruthy();
     expect(HUB_BY_PATH['/gallery/at-war']).toBeUndefined();
+    expect(resolveHub({ facet: 'at-war' })).toBeNull();
     expect(HUB_BY_PATH['/gallery/most-alive']).toBeUndefined();
   });
 
@@ -38,6 +40,17 @@ describe('the hub manifest', () => {
       expect(hub.blurb.length).toBeGreaterThan(20);
       expect(hub.query.filters || hub.query.sort).toBeTruthy();
     }
+  });
+
+  it('the Realm\'s door open: at-war is a collection again, with its locked query (14 total)', async () => {
+    vi.resetModules();
+    vi.doMock('../../src/lib/underDevelopment.js', async (orig) => ({ ...(await orig()), doorClosed: () => false }));
+    const open = await import('../../src/lib/galleryHubs.js');
+    expect(open.GALLERY_HUBS).toHaveLength(TERRAIN_OPTIONS.length + TIER_OPTIONS.length + 1);
+    expect(open.HUB_BY_PATH['/gallery/at-war'].query.filters).toEqual({ atWar: true });
+    expect(open.HUB_BY_PATH['/gallery/at-war'].title).toBe('Settlements at war');
+    vi.doUnmock('../../src/lib/underDevelopment.js');
+    vi.resetModules();
   });
 });
 

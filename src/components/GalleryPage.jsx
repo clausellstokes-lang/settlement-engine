@@ -105,6 +105,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     hasMore,
     listLoading,
     listError,
+    moreFailed,
     sort,
     setSort,
     search,
@@ -116,12 +117,14 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
     dossierError,
     unlistedCampaign,
     voteBusyId,
+    voteFailedId,
     reactionBusyKey,
     reportBusyId,
     importBusyId,
     importedSlugs,
     actionError,
     actionNotice,
+    actionAt,
     loadMore,
     retryList,
     openDossier,
@@ -207,6 +210,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
           error={dossierError}
           actionError={actionError}
           actionNotice={actionNotice}
+          actionAt={actionAt}
           onBack={backToList}
           onOpen={openDossier}
           onVote={voteOn}
@@ -261,6 +265,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
               hasMore={hasMore}
               listLoading={listLoading}
               listError={listError}
+              moreFailed={moreFailed}
               actionError={actionError}
               actionNotice={actionNotice}
               sort={sort}
@@ -269,6 +274,7 @@ export default function GalleryPage({ onNavigate, routeSlug = null, routeHub = n
               setSearch={setSearch}
               filters={filters}
               voteBusyId={voteBusyId}
+              voteFailedId={voteFailedId}
               loadMore={loadMore}
               onRetryList={retryList}
               openDossier={openDossier}

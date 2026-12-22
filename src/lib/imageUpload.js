@@ -46,12 +46,12 @@ export function validateImageFile(file) {
   if (!file) return { ok: false, error: 'No file selected.' };
   const type = String(file.type || '').toLowerCase();
   if (!ACCEPTED_IMAGE_TYPES.includes(type)) {
-    return { ok: false, error: 'Use a JPEG, PNG, WebP, or GIF image.' };
+    return { ok: false, error: 'Use a JPEG, PNG, WebP or GIF image.' };
   }
   const size = Number(file.size) || 0;
-  if (size <= 0) return { ok: false, error: 'That file looks empty.' };
+  if (size <= 0) return { ok: false, error: 'That file is empty. Choose another.' };
   if (size > MAX_IMAGE_BYTES) {
-    return { ok: false, error: `Image is too large (max ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB).` };
+    return { ok: false, error: `The image is over ${Math.round(MAX_IMAGE_BYTES / (1024 * 1024))} MB. Choose a smaller one.` };
   }
   return { ok: true };
 }
@@ -133,6 +133,9 @@ export async function removeGalleryCover(url) {
 // ── Custom map backdrops (Project 1) ─────────────────────────────────────────
 export const MAP_BACKDROP_BUCKET = 'map-backdrops';
 
+/** What a chosen map image that cannot be opened says. */
+export const IMAGE_NOT_READ = 'That image could not be read. Choose another.';
+
 /**
  * Decode + downscale a user-picked image to fit within maxDim on its longest
  * side, preserving PNG/WebP transparency. Returns { blob, w, h, type } where w/h
@@ -151,7 +154,7 @@ export function downscaleImageFile(file, maxDim = 4096) {
       URL.revokeObjectURL(url);
       const w0 = img.naturalWidth || img.width;
       const h0 = img.naturalHeight || img.height;
-      if (!w0 || !h0) { reject(new Error('Could not read that image.')); return; }
+      if (!w0 || !h0) { reject(new Error(IMAGE_NOT_READ)); return; }
       const scale = Math.min(1, maxDim / Math.max(w0, h0));
       const w = Math.max(1, Math.round(w0 * scale));
       const h = Math.max(1, Math.round(h0 * scale));
@@ -167,12 +170,12 @@ export function downscaleImageFile(file, maxDim = 4096) {
         ctx.drawImage(img, 0, 0, w, h);
         const type = /png/i.test(file.type) ? 'image/png' : (/webp/i.test(file.type) ? 'image/webp' : 'image/jpeg');
         canvas.toBlob(
-          (blob) => blob ? resolve({ blob, w, h, type }) : reject(new Error('Could not process that image.')),
+          (blob) => blob ? resolve({ blob, w, h, type }) : reject(new Error(IMAGE_NOT_READ)),
           type, 0.92,
         );
-      } catch (e) { reject(e instanceof Error ? e : new Error('Could not process that image.')); }
+      } catch { reject(new Error(IMAGE_NOT_READ)); }
     };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not read that image.')); };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error(IMAGE_NOT_READ)); };
     img.src = url;
   });
 }

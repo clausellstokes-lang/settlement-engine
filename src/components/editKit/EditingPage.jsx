@@ -18,6 +18,7 @@ import { useDeletePart } from '../townPages/useDeletePart.js';
 import { calledAt } from './calledBy.js';
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
+import { webAddress } from '../../lib/descriptionWriting.js';
 import { exec } from '../GalleryDescriptionEditor.jsx';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
@@ -333,7 +334,7 @@ export default function EditingPage({ address, saveId = null }) {
   });
   const openLink = () => { refs.current[active]?.remember(); setLinkUrl(''); setLinkOpen(true); };
   const applyLink = () => {
-    const url = linkUrl.trim();
+    const url = webAddress(linkUrl);
     setLinkOpen(false);
     if (!url) return;
     refs.current[active]?.restore();
@@ -410,7 +411,7 @@ export default function EditingPage({ address, saveId = null }) {
           </span>
           {linkOpen && (
             <span className="ek-tools__link">
-              <input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} aria-label="Link URL" placeholder={'https://\u2026'}
+              <input value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} aria-label="Link address" placeholder={'https://\u2026'}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); applyLink(); } if (e.key === 'Escape') setLinkOpen(false); }}
                 // eslint-disable-next-line jsx-a11y/no-autofocus -- the link field opens to be typed in, as the Description editor's does
                 autoFocus />

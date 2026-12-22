@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
+import { cleanWriting, dropWriting, pasteWriting } from '../../lib/descriptionWriting.js';
 import { capVisible, exec } from '../GalleryDescriptionEditor.jsx';
 import { CircleArrow } from './editMarks.jsx';
 import Button from '../primitives/Button.jsx';
@@ -103,7 +104,7 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
     if (sel && sel.rangeCount && area.current && area.current.contains(sel.anchorNode)) range.current = sel.getRangeAt(0).cloneRange();
   };
   const emit = () => {
-    const clean = capVisible(sanitizeGalleryHtml(area.current?.innerHTML || ''), MAX_VISIBLE);
+    const clean = capVisible(cleanWriting(area.current?.innerHTML || ''), MAX_VISIBLE);
     onChange(clean);
     return clean;
   };
@@ -111,7 +112,7 @@ const EditingField = forwardRef(function EditingField({ id, name, state, seed, m
   return (
     <div className="ek-field">
       <div ref={area} id={id} className={cls} contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
-        aria-label={name} tabIndex={0} onInput={emit} onBlur={emit} onFocus={onFocus} onKeyUp={keep} onMouseUp={keep} />
+        aria-label={name} tabIndex={0} onInput={emit} onBlur={emit} onFocus={onFocus} onKeyUp={keep} onMouseUp={keep} onPaste={pasteWriting} onDrop={dropWriting} />
       {maker && (
         <Button variant="ghost" style={NO_BOX} className="ek-mark ek-field__back" aria-label="Put back the original"
           title="Put back the original" onClick={onPutBack}>

@@ -67,7 +67,7 @@ const CAMPAIGN_ID = '11111111-2222-4333-8444-555555555555';
 // handed to updateMapGalleryMetadata.
 async function saveAndCaptureBag() {
   fireEvent.click(screen.getByRole('button', { name: /Gallery details/i }));
-  const saveBtn = await screen.findByRole('button', { name: /Save gallery details/i });
+  const saveBtn = await screen.findByRole('button', { name: 'Save details' });
   fireEvent.click(saveBtn);
   await waitFor(() => expect(updateMapGalleryMetadata).toHaveBeenCalled());
   return updateMapGalleryMetadata.mock.calls[0][1];
@@ -106,9 +106,9 @@ describe('MapShareEditor import opt-in PRESERVE-ON-OMIT', () => {
     await waitFor(() => expect(screen.getByText('Public')).toBeTruthy());
 
     fireEvent.click(screen.getByRole('button', { name: /Gallery details/i }));
-    const checkbox = await screen.findByLabelText(/Allow others to import this map/i);
+    const checkbox = await screen.findByLabelText('Let others import a copy');
     fireEvent.click(checkbox); // concrete owner choice → a real boolean is written
-    fireEvent.click(screen.getByRole('button', { name: /Save gallery details/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save details' }));
     await waitFor(() => expect(updateMapGalleryMetadata).toHaveBeenCalled());
 
     expect(updateMapGalleryMetadata.mock.calls[0][1].importable).toBe(true);

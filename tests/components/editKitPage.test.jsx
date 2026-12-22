@@ -185,6 +185,17 @@ describe('the tools draw marks, not words (the chair\'s ruling of 20:48 UTC, poi
     expect(tools[1].querySelector('i')).not.toBeNull();
     expect(tools[2].querySelector('u')).not.toBeNull();
   });
+  it('an address typed without its beginning is given it (NEW WORDS 4, row 204)', async () => {
+    await openFlood();
+    const had = document.execCommand;
+    document.execCommand = vi.fn();
+    fireEvent.mouseDown(screen.getByRole('button', { name: 'Add link' }));
+    const line = document.querySelector('.ek-tools__link input');
+    fireEvent.change(line, { target: { value: 'example.com' } });
+    fireEvent.keyDown(line, { key: 'Enter' });
+    expect(document.execCommand).toHaveBeenLastCalledWith('createLink', false, 'https://example.com');
+    document.execCommand = had;
+  });
   it('the marks\' module imports nothing', async () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(`${process.cwd()}/src/components/editKit/toolMarks.jsx`, 'utf-8');

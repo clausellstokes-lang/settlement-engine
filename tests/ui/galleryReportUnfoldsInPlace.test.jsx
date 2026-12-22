@@ -60,8 +60,9 @@ describe('(g): the Report form unfolds in place under the comment', () => {
 
   test('its words, Cancel and Escape unchanged', async () => {
     const form = await openReport();
-    for (const w of ['Reason', 'Cancel', 'Send report']) expect(form.textContent).toContain(w);
-    expect(screen.getByRole('textbox', { name: 'Report notes' }).getAttribute('placeholder')).toBe('Notes');
+    // RE-AIMED (NEW WORDS 3, the second pass's row 129): the form takes the settlement's report's heading, its printed "Notes" and its line
+    for (const w of ['Report comment', 'Reason', 'Notes', 'Reports go to the site\u2019s team.', 'Cancel', 'Send report']) expect(form.textContent).toContain(w);
+    expect(screen.getByRole('textbox', { name: 'Notes' }).getAttribute('placeholder')).toBeNull(); // RE-AIMED too (NEW WORDS 4, row 250): its label is printed
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByRole('button', { name: 'Send report' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Report' }));

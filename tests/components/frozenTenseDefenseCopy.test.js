@@ -58,13 +58,13 @@ describe('frozen-tense display honesty — DefenseTab (FROZEN_VS_LIVE snapshot f
     const src = read(DEFENSE_TAB);
     expect(src).toMatch(/How ready the settlement is for each threat\./);
     // The one live bar keeps its currency in the same sentence.
-    expect(src).toMatch(/As your campaign goes on, only Disasters & famine is judged again\./);
+    expect(src).toMatch(/As your campaign goes on, only Disasters and famine is judged again\./);
   });
 
   test('the PDF twin caption carries the same first-survey framing (screen↔PDF parity)', () => {
     const pdf = read(DEFENSE_PDF);
     expect(pdf).toMatch(/How ready the settlement is for each threat\./);
-    expect(pdf).toMatch(/As your campaign goes on, only Disasters & famine is judged again\./);
+    expect(pdf).toMatch(/As your campaign goes on, only Disasters and famine is judged again\./);
   });
 
   test('the bare present-tense caption cannot return on either surface', () => {

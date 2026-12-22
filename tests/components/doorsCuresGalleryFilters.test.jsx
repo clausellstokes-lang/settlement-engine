@@ -72,7 +72,7 @@ afterEach(cleanup);
 
 describe('the Realm and custom content closed: "Has patron deity" is neither drawn nor applied', () => {
   test('the sidebar does not draw it; the other toggles stand', () => {
-    expect(toggles(NAMING)).toEqual(['Curated', 'Featured', 'Importable', 'With an image', 'With comments']); // LISTS 131: A to Z // RE-AIMED (STRICT D, D50 to D53)
+    expect(toggles(NAMING)).toEqual(['Curated', 'Featured', 'With a cover image', 'With comments']); // LISTS 131: A to Z // RE-AIMED (STRICT D, D50 to D53; NEW WORDS 3, rows 96 and 103: no "Importable" while no Import line is drawn)
   });
 
   test('a state naming it is not counted and narrows nothing', async () => {
@@ -89,7 +89,7 @@ describe.each([
 ])('%s by the one helper: drawn, counted and sent as today', (_label, doors) => {
   test('drawn, counted, sent', async () => {
     H.open = doors();
-    expect(toggles(NAMING)).toEqual(['Curated', 'Featured', 'Importable', 'With a patron deity', 'With an image', 'With comments']); // LISTS 131: A to Z // RE-AIMED (STRICT D, D50 to D54)
+    expect(toggles(NAMING)).toEqual(['Curated', 'Featured', 'With a cover image', 'With a patron deity', 'With comments']); // LISTS 131: A to Z // RE-AIMED (STRICT D, D50 to D54; NEW WORDS 3, rows 96 and 103)
     expect(activeFilterCount(NAMING)).toBe(2);
     cleanup();
     expect(offersClear(DEITY_ONLY)).toBe(true);

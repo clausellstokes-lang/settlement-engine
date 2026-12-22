@@ -61,11 +61,11 @@ function foldRows(listed, linked) {
 const ACTS = {
   unlist: {
     state: W.stateListed, control: W.removeControl, confirm: W.removeConfirm,
-    question: removeQuestion, done: W.removed, failed: W.removeFailed, flag: 'listed',
+    question: removeQuestion, done: W.removed, working: W.working, failed: W.removeFailed, flag: 'listed',
   },
   unlink: {
     state: W.stateLinked, control: W.endControl, confirm: W.endConfirm,
-    question: endQuestion, done: W.ended, failed: W.endFailed, flag: 'linked',
+    question: endQuestion, done: W.ended, working: W.ending, failed: W.endFailed, flag: 'linked',
   },
 };
 
@@ -190,7 +190,7 @@ export default function AccountShareTakeDown({ userId }) {
                         )}
                         <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap' }}>
                           <Button variant="danger" size="sm" busy={busy} onClick={run}>
-                            {busy ? W.working : a.confirm}
+                            {busy ? a.working : a.confirm}
                           </Button>
                           <Button ref={cancelRef} variant="ghost" size="sm" disabled={busy} onClick={cancel}>
                             {W.cancel}

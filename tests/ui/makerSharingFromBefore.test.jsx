@@ -109,7 +109,7 @@ describe('U5-C: the line for a share from before', () => {
     }
     expect(seen).toEqual([
       ['true, changes', CHANGES], ['true, up to date', UP_TO_DATE], ['null', CHANGES], ['absent', CHANGES],
-      ['"false"', CHANGES], ['0', CHANGES], ['not shared', null],
+      ['"false"', CHANGES], ['0', CHANGES], ['not shared', 'This settlement is not shared.'], // RE-AIMED (NEW WORDS 4, row 207)
     ]);
     expect(document.body.textContent).not.toContain(PRIVATE_LINE);
   });

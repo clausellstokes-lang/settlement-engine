@@ -25,10 +25,10 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
  * honour the same key.
  */
 export const WORLD_SECTIONS = Object.freeze([
-  ['worldClock', 'World clock', 'The in-world date, season, and how many ticks the realm has lived.'],
-  ['pantheon', 'Pantheon', 'The deities, their tiers, and how many settlements hold each faith.'],
-  ['warNetwork', 'War and network', 'Live sieges, trade wars, realm contest records, and the public channels between settlements.'],
-  ['dashboard', 'Dashboard', 'The simulation rules in play and the realm-arc summary of its epics.'],
+  ['worldClock', 'World clock', 'The date in the world: its year, month, week and season.'],
+  ['pantheon', 'Pantheon', 'The deities by rank, and how many settlements hold each faith.'],
+  ['warNetwork', 'War and network', 'Sieges, trade wars and the ties between settlements that are no secret.'],
+  ['dashboard', 'State of the realm', 'The simulation rules in play and the realm-arc summary of its epics.'],
 ]);
 
 /**
@@ -55,7 +55,7 @@ export default function WorldSectionToggles({ enabled, onToggle }) {
           Share the living world
         </span>
         <span style={{ color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.4 }}>
-          All sections start on. Switch off anything you would rather keep to yourself. Private DM detail is never included.
+          All four start ticked. Untick any you would rather keep to yourself. Your DM notes and secrets are never included.
         </span>
       </div>
       {orderByName(WORLD_SECTIONS, ([, label]) => label).map(([key, label, helper]) => {

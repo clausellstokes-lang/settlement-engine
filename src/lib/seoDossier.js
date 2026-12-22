@@ -12,20 +12,14 @@
  * already renders reach the head. No seed, DM note, or raw settlement blob.
  */
 import { ORIGIN, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
-import { SIZE_LABEL } from '../config/tierFacts.js';
-
-/** Minimal humanizer for slug/enum values (river_valley → River Valley). */
-function humanize(v) {
-  if (!v || typeof v !== 'string') return '';
-  return v.replace(/[_-]+/g, ' ').replace(/(?<![\p{L}\p{N}_])[\p{L}\p{N}_]/gu, (c) => c.toUpperCase()).trim();
-}
+import { sharedDossierLine } from './sharedDossierLine.js';
 
 /**
  * Enrich the head for a specific shared dossier. Upgrades the title + OG/Twitter
  * title and description to the settlement's real name and coarse facts, and emits
  * a CreativeWork JSON-LD node linked to the site graph. Safe no-op for a missing
  * or nameless dossier. The next route change's applyDocumentHead resets it.
- * @param {{ name?: string, slug?: string, tier?: string, terrain?: string,
+ * @param {{ name?: string, slug?: string, tier?: string,
  *           publishedAt?: string, settlement?: object }} dossier
  */
 export function setSharedDossierMeta(dossier) {
@@ -34,18 +28,7 @@ export function setSharedDossierMeta(dossier) {
   if (!name) return;
 
   const slug = dossier.slug;
-  const tier = SIZE_LABEL[dossier.tier] || humanize(dossier.tier);
-  const population = Number(dossier.settlement?.population) || null;
-
-  // What it is and how many live there: the figure is exact, so no "about"; the picture beside the line names the terrain.
-  // The crawler's head says the same line (api/_galleryMeta.js).
-  const kind = [
-    tier ? `a ${tier.toLowerCase()}` : 'a settlement',
-    population ? `of ${population.toLocaleString('en-US')} people` : '',
-  ].filter(Boolean).join(' ');
-  const description = tier || population
-    ? `${name}, ${kind}. Forged and shared on SettlementForge.`
-    : `${name}, a settlement forged and shared on SettlementForge.`;
+  const description = sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population });
 
   const pageTitle = `${name} · ${SITE_NAME}`;
   const canonical = slug ? `${ORIGIN}/gallery/${encodeURIComponent(slug)}` : `${ORIGIN}/gallery`;

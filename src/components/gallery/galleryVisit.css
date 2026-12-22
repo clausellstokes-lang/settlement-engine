@@ -56,17 +56,21 @@
 .gv-community .sg.gv-cards { padding: 0; background: transparent; }
 .gv-community .gv-cards .sg-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); }
 @media (max-width: 900px) { .gv-community .gv-cards .sg-cards { grid-template-columns: 1fr; gap: var(--space-7); } }
-.gv-community .gv-more { margin: 0; display: flex; justify-content: center; }
+.gv-community .gv-more { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 1rem; }
+/* what failed, said beside it: a plain line in the alert lines' house ink (makerSharing.css :: .ms-error) */
+.gv-fail { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-rubric); }
+.gv-told { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
 
 /* THE COMMENTS, STRAIGHT ON THE PAPER: no box round the list or a comment; a hairline between two comments. */
 .gv-comments { display: grid; gap: 0.9rem; scroll-margin-top: 6rem; }
 .gv-comments__head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
-.gv-comments__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: 1.35rem; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
+.gv-comments__title { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: var(--lk-t2, 1.6875rem); line-height: 1.2; font-weight: 700; color: var(--oc-ink-deepest, #1B1408); }
 .gv-comments__count { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.875rem; /* FIXES 7, i-29: 14 px on a phone too (it was 13.6; 14 from 640 already) */ font-weight: 800; color: var(--oc-ink-secondary, #6B5340); }
 /* The owner's floors (Z-7 point 5 (c)): 14 px on a desk, from the house's line where the chrome's sizes turn. */
 @media (min-width: 640px) { .gv-comments__count { font-size: 0.875rem; } }
 .gv-comments__head .lk-act { margin-left: 0.6rem; }
 .gv-comments__write { display: grid; gap: 0.6rem; }
+.gv-comments__used { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }
 /* one ruled line to write on */
 .gv-comments__line {
   width: 100%; box-sizing: border-box; resize: vertical; min-height: 2.2rem;
@@ -75,7 +79,12 @@
   padding: 0.35rem 0;
 }
 .gv-comments__line:focus-visible { outline: none; border-bottom-color: var(--oc-ink-deepest, #1B1408); }
-.gv-comments__empty { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.9rem; color: var(--oc-ink-body, #4A3B22); }
+.gv-comments__empty, .gv-readers__line--none { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: var(--lk-t3, 1.125rem); line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
+/* what is typed so far, in the form of Sharing's counts (NEW WORDS 4, row 235) */
+.gv-comments__left { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }
+/* what a press came to, beside it, with no box (row 256): a failure in the alert lines' red, a result in the page's ink */
+.gv-said { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body, #4A3B22); }
+.gv-said--bad { color: var(--oc-rubric); }
 .gv-comments__list { list-style: none; margin: 0; padding: 0; }
 .gv-comment { padding: 0.9rem 0; }
 .gv-comment + .gv-comment { border-top: 1px solid var(--oc-ink-hairline, #C8B89A); }
@@ -105,13 +114,10 @@
 .gv-comment__replies { list-style: none; margin: 0.4rem 0 0; padding: 0 0 0 1rem; border-left: 1px solid var(--oc-ink-hairline, #C8B89A); }
 .gv-comment--reply { padding: 0.6rem 0; }
 .gv-comment__more { padding: 0.3rem 0 0; }
-.gv-comments__more { padding-top: 0.3rem; }
+.gv-comments__more { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; padding-top: 0.3rem; }
 .gv-comment__more .lk-act__press, .gv-comments__more .lk-act__press { font-size: 14px; color: var(--oc-ink-body, #4A3B22); }
 .gv-comments__write--reply { margin-top: 0.6rem; }
-/* (c) THE MAKER'S MARK: a small gold uppercase word beside the maker's name */
-.gv-comment__maker { font-family: 'Nunito', system-ui, sans-serif; font-size: 0.75rem; font-weight: 900; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--color-gold-500); }
-@media (min-width: 640px) { .gv-comment__maker { font-size: 0.875rem; } }
+/* (c) THE MAKER'S MARK: the word in the dates' own ink and size, beside the maker's name (GalleryComments.jsx) */
 /* THE PIN: "Pinned" (and a pinned reply's "Reply to {name}") above the comment, in the quiet ink */
 .gv-comment__pinned { display: flex; gap: 0.6rem; margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 0.8rem; font-weight: 800;
   color: var(--oc-ink-secondary, #6B5340); }
@@ -143,7 +149,7 @@
 
 /* "READERS SAY" (unit (48), the chair's message of 06:36 UTC on 2026-12-16): the comments' head form above them; its one line of
    the top three picks at the 14 px floor in the body's ink; "Add yours" unfolds the six phrases under it, wrapping. */
-.gv-readers__line { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
+.gv-readers__line:not(.gv-readers__line--none) { margin: 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
 .gv-readers__picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* (56) A SETTLEMENT THAT DOES NOT OPEN: the paper sheet on the Gallery's own painting, its height by its text; its title and the

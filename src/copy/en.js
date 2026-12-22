@@ -979,18 +979,21 @@ export const en = Object.freeze({
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
     emptyTitle:   'No settlements shared yet.',
-    emptyBody:    'A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match.',
+    // "Only yours" and "Only private links" with nothing of one's own to show; a phone, which does not share, prints `emptyMine` alone.
+    emptyMine:    'You have shared no settlements yet.',
+    emptyMineHow: 'Share one from its page, under Community, Sharing.',
+    emptyPrivate: 'None of your settlements has a private link.',
     clearFilters: 'Clear filters',
     // A search or filters that find nothing: the one act clears both (GalleryList), named by its result (STRICT D, D67).
     showAll:      'Show all settlements',
-    loadError:    'The Gallery could not be loaded.',
+    loadError:    'The Gallery did not load.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
     backToList:   'Back to the Gallery',
     // What hiding does, said once on every screen where a share's eyes are set (the share veil's bar, the
     // fourteenth chair's record; adopted by the sixteenth chair, the owner's veto on wordings standing).
-    hidingIsNotProtection: 'Hiding keeps a thing off the page your players read. It does not protect it from someone who inspects the data.',
+    hidingIsNotProtection: 'A person, institution, power, past event or tension you hide keeps its name on the page. Someone who inspects the data may still find the rest.',
   },
 
   // ── The page not found (NOT FOUND 1, units (n1) and (n2); the owner's word of 2026-12-16, which replaces the
@@ -1129,12 +1132,18 @@ export const en = Object.freeze({
     interviewUnavailable: 'The question was not answered. Try again.',
     // SB5 (error-copy burn-down): gallery + draft-export literals migrated off
     // their components so the ratchet keeps shrinking toward zero.
-    reportSendFail: 'Report could not be sent.',
-    galleryLoadFail: 'The Gallery could not be loaded.',
-    voteSaveFail:   'Your like could not be saved.',
+    reportSendFail: 'The report was not sent. Try again.',
+    galleryLoadFail: 'These settlements did not load. Reload the page.',
+    galleryMoreFail: 'More settlements did not load. Try again.',
+    voteSaveFail:   'Your like was not saved. Try again.',
     // WORDS 2, group B2 (the owner's sheet of 2026-12-21): the Gallery comments' failures, routed through the register.
-    commentsLoadFail:  'Comments did not load. Try again.',
+    commentsLoadFail:  'Comments did not load. Reload the page.',
+    commentsReadFail:  'Comments did not load. Reload the page.',
+    commentsMoreFail:  'More comments did not load. Try again.',
     commentPostFail:   'The comment was not posted. Try again.',
+    commentTooMany:    'The comment was not posted: too many this hour. Try again later.',
+    replyPostFail:     'The reply was not posted. Try again.',
+    replyUnread:       'Your reply was posted. Reload the page to see it.',
     commentDeleteFail: 'The comment was not deleted. Try again.',
     commentLikeFail:   'Your like was not saved. Try again.',
     pdfExportFail:  'The PDF was not made. Try again.',
@@ -1152,7 +1161,8 @@ export const en = Object.freeze({
     worldBookFail:       'The world book was not made. Try again.',
     feedbackSendFail:    'The message was not sent. Try again.',
     shareCanonFirst:     '{action} before sharing this dossier publicly.',
-    publishBlocked:      'Can’t share yet: {count} consistency {issues} to resolve: {details}',
+    publishBlocked:      'It was not shared: its food figures contradict each other. Write to Support.',
+    publicBlocked:       'It was not made public: its food figures contradict each other. Write to Support.',
     mapPlaceFail:        'That placement could not be saved. Try again.',
     mapLoadFail:         'The map did not load. Try again.',
     mapNotReady:         'The map is not ready yet. Give it a moment, then try again.',
@@ -1176,9 +1186,10 @@ export const en = Object.freeze({
     pwEnterBoth:         'Enter your current and new password.',
     pwTooShort:          'Your password must be at least eight characters.',
     pwMismatch:          'The new passwords do not match.',
-    cropPrepFail:        'Could not prepare the image for cropping.',
-    cropExportFail:      'Could not export the cropped image. The source may not allow cross-origin use.',
-    imageLoadFail:       'Could not load the image.',
+    cropFail:            'The image was not cropped. Try again.',
+    imageLoadFail:       'That image could not be read. Choose another.',
+    imageUploadFail:     'The image was not uploaded. Try again.',
+    mapImageFail:        'The map image was not imported. Try again.',
     previewFail:         'The preview could not be made. Try again.',
     realmAdvancingSaveLater: 'The realm is advancing. Give it a moment, then save your rules.',
     rulesSaveFail:       'The rules could not be saved. Try again.',

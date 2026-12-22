@@ -27,23 +27,26 @@ import {
 } from '../lib/importScrub.js';
 import { staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
 
+/** A refusal keeps its own words on the page; any other failure is told in the page's one line (hooks/useGalleryPageState.js). */
+const refusal = (words, cause) => Object.assign(new Error(words, cause ? { cause } : undefined), { refusal: true });
+
 export async function importGallerySettlementImpl(get, set, slug) {
   const st = get();
-  if (!st.auth?.user) throw new Error('Sign in to import settlements.');
+  if (!st.auth?.user) throw refusal('Sign in to import settlements.');
   // Premium gate (parity with importGalleryMap): tier==='premium' covers both
   // Cartographer and Founder; developer/admin roles pass for testing. Sharing to
   // the gallery is free — this gate is on IMPORT only. The import RPC is the
   // server-authoritative gate; this is a clean message + no wasted round-trip.
   const canImport = st.auth?.tier === 'premium' || staffUnlocksPaidFeatures(st.auth?.role);
-  if (!canImport) throw new Error('Importing settlements is a premium feature.');
+  if (!canImport) throw refusal('Importing comes with Cartographer.');
   // Slot pre-flight for a friendly message; the 014 trigger is the real gate.
   const max = (typeof st.maxSaves === 'function') ? st.maxSaves() : Infinity;
   const activeNow = activeSaveCount(st.savedSettlements);
   if (Number.isFinite(max) && activeNow + 1 > max) {
-    throw new Error('Your library is full. Free up a slot or upgrade to import more settlements.');
+    throw refusal('Your library is full. Free up a slot or upgrade to import more settlements.');
   }
   const dossier = await fetchDossierForImport(slug);
-  if (!dossier) throw new Error('That settlement is not available to import.');
+  if (!dossier) throw refusal('That settlement is not available to import.');
   const src = (dossier.settlement && typeof dossier.settlement === 'object') ? dossier.settlement : {};
   const importedAt = new Date().toISOString();
   const entry = {
@@ -92,8 +95,9 @@ export async function importGallerySettlementImpl(get, set, slug) {
   try {
     newSaveId = await savesService.save(entry);
   } catch (err) {
-    // Surface the save-limit trigger's message verbatim (server-authoritative).
-    throw new Error(err?.message || 'Import failed while saving the settlement.', { cause: err });
+    // Surface the save-limit trigger's message verbatim (server-authoritative); any other failure is the page's one line.
+    if (/save limit reached/i.test(err?.message || '')) throw refusal(err.message, err);
+    throw new Error('The settlement was not imported. Try again.', { cause: err });
   }
   set(state => { state.savedSettlements.push({ ...entry, id: newSaveId, savedAt: Date.now() }); });
   try { track(EVENTS.GALLERY_IMPORTED, { kind: 'settlement' }); } catch { /* analytics never affects import */ }

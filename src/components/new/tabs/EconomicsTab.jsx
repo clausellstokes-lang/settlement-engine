@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { printedGroupingOf } from '../../../data/categoryVocabulary.js';
-import Button from '../../primitives/Button.jsx';
+import FilterChoice from '../../organic/FilterChoice.jsx';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicEconomicsLedger.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -71,13 +71,6 @@ export const LEDGER_CHOICES = Object.freeze({ total: DEVICE_CHOICES.total, trans
  * box (its border, rounding, ground, size, weight, colour, padding) is unset here so the ledger's sheet draws them as words
  * with a drawn underline (.lk-ledger-filter). A box round a word is a pill (the device counter).
  */
-const AS_WORDS = Object.freeze({ border: undefined, padding: undefined, minHeight: undefined, fontSize: undefined, // the ghost's shadow is none
-  fontWeight: undefined, fontFamily: undefined, color: undefined, transition: undefined }); // and its rounding draws nothing without a border
-// LOOK 1, row L2 (the census's owner sheet, v-1): the chosen filter is the house's chosen blot (Button's CHOSEN ink), its line
-// and its fill off; the words take the blot's own colour once the late sheet draws the patch, the body's ink until then.
-const AS_CHOSEN = Object.freeze({ ...AS_WORDS, '--blot-ink': 'var(--oc-btn-blotchosen)', '--blot-words': 'var(--oc-btn-blotchosenink)',
-  color: 'var(--blot-on, var(--oc-ink-body))' });
-
 /** The two positions the page draws twice (a rung and its lenses), spelled once each, as the live tab spells them. */
 const FOOD_SECURITY_MOUNT = 'economics.foodSecurity';
 const SHADOW_ECONOMY_MOUNT = 'economics.shadowEconomy';
@@ -210,7 +203,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
     <SectionFold head={`${LEDGER_HEADS['economics-flows']}${f.flowCount.words}`} open={f.impairedCount > 0} id="economics-flows">
       <p className="lk-ledger-filters">
         {f.filters.map((x) => (
-          <Button key={x.key} type="button" variant="ghost" className={flowFilter === x.key ? 'lk-ledger-filter sf-blot' : 'lk-ledger-filter'} style={flowFilter === x.key ? AS_CHOSEN : AS_WORDS} aria-pressed={flowFilter === x.key} onClick={() => setFlowFilter(x.key)}>{x.label}</Button>
+          <FilterChoice key={x.key} chosen={flowFilter === x.key} onPick={() => setFlowFilter(x.key)}>{x.label}</FilterChoice>
         ))}
       </p>
       {fg.groups.map((g) => <React.Fragment key={g.label}>{g.label && <GroupLabel count={`(${g.members.length})`}>{g.label}</GroupLabel>}{g.members.map((m, k) => (m.svc ? <LedgerService key={k} svc={m.svc} town={town} impairedHouses={f.impairedHouses} /> : (() => { const { chain, at: i } = m;

@@ -31,7 +31,7 @@ export async function updateSharedPage(settlementId) {
  * nothing readers are sent; `pressed` (U5-C): whether the copy readers are served was taken under the new rules, exactly as
  * answered (true, false), else null. Null where the read fails or answers nothing.
  * @param {string} settlementId
- * @returns {Promise<{ shared: boolean, up_to_date: boolean | null, pressed: boolean | null } | null>}
+ * @returns {Promise<{ shared: boolean, way: string | null, up_to_date: boolean | null, pressed: boolean | null } | null>}
  */
 export async function fetchSharedPageStatus(settlementId) {
   if (!isConfigured || !settlementId) return null;
@@ -40,6 +40,7 @@ export async function fetchSharedPageStatus(settlementId) {
     if (error || !data || typeof data !== 'object') return null;
     return {
       shared: data.shared === true,
+      way: typeof data.way === 'string' ? data.way : null,
       up_to_date: typeof data.up_to_date === 'boolean' ? data.up_to_date : null,
       pressed: typeof data.pressed === 'boolean' ? data.pressed : null,
     };
