@@ -81,7 +81,7 @@ describe("the tab a reader's page opens on is the page's own choice and the read
         for (let i = 0; i < subs(container).length && !link; i++) {
           fireEvent.click(subs(container)[i]);
           await settle();
-          link = container.querySelector('[id^="sf-panel-"] button[data-entity-type="npc"]');
+          link = container.querySelector('[id^="sf-panel-"] [role="link"][data-entity-type="npc"]');
         }
       }
       expect(link, 'anti-vacuity: the page holds a link to a person').toBeTruthy();

@@ -148,7 +148,7 @@ describe("on a phone, a person's card on a reader's page is opened by the reader
       fireEvent.click(/** @type {Element} */ (/** @type {Element} */ (card).querySelector('summary')));
       expect(/** @type {HTMLDetailsElement} */ (card).open, "the reader's press opens it").toBe(true);
 
-      const link = await onSomeTab(() => container.querySelector('[id^="sf-panel-"] button[data-entity-type="npc"]'));
+      const link = await onSomeTab(() => container.querySelector('[id^="sf-panel-"] [role="link"][data-entity-type="npc"]'));
       expect(link, 'anti-vacuity: the page holds a link to a person').toBeTruthy();
       const name = String(/** @type {Element} */ (link).getAttribute('aria-label')).replace(/^Go to /, '');
       const anchor = index.npcs.find((/** @type {any} */ n) => n.label === name || n.currentName === name)?.anchor;
