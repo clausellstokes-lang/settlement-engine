@@ -564,12 +564,14 @@ export const createCampaignSlice = (set, get) => {
    */
   pinLegacyCampaignContentBindings: (customContent) => {
     let changed = false;
+    // Read before the change begins: the binding keeps this very value (PAGES 1, B2).
+    const environment = get().activeContentEnvironment;
     set(state => {
       for (const campaign of state.campaigns || []) {
         if (campaign.contentBinding) continue;
         campaign.contentBinding = legacyCampaignContentBinding(
           customContent,
-          state.activeContentEnvironment,
+          environment,
         );
         campaign.contentBindingHistory = [];
         campaign.contentBindingStatus = 'pinned';
