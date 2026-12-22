@@ -88,7 +88,7 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
     // THE WAY BACK (M-ACT (3)): the site bar's Forge; an unsaved draft of a signed-in maker asks first; confirmed, Create starts afresh
     await page.locator('nav[aria-label="Primary"]').getByRole('button', { name: 'Forge', exact: true }).filter({ visible: true }).first().click();
     await expect(page.locator('[data-question]').getByText('Leave this draft?')).toBeVisible();
-    await page.getByRole('button', { name: 'Discard and start new' }).click();
+    await page.getByRole('button', { name: 'Discard draft' }).click();
     await expect(page.getByRole('button', { name: /^Forge a town/ })).toBeVisible({ timeout: 20_000 });
   });
 

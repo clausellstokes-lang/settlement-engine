@@ -255,7 +255,7 @@ export default function TownPowersPage({ saveId, onClose }) {
           </aside>
         </div>
       )}
-      <ConfirmDialog open={!!asking} tone="warning" title={owed ? W.owedLeaveTitle : W.leaveTitle} body={owed ? W.owedLeaveBody : W.leaveBody}
+      <ConfirmDialog open={!!asking} tone={owed ? 'warning' : 'danger'} title={owed ? W.owedLeaveTitle : W.leaveTitle} body={owed ? W.owedLeaveBody : W.leaveBody}
         cancelLabel={owed ? W.owedStay : W.keep} confirmLabel={owed ? W.owedLeave : W.discard}
         onCancel={() => setAsking(null)}
         onConfirm={() => { const go = asking; setAsking(null); clearGuard.current(); go?.(); }} />

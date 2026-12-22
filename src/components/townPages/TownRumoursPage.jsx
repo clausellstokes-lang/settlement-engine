@@ -222,7 +222,7 @@ export default function TownRumoursPage({ kind, saveId, onClose }) {
           </aside>
         </div>
       )}
-      <ConfirmDialog open={!!asking} tone="warning" title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
+      <ConfirmDialog open={!!asking} tone="danger" title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
         onCancel={() => setAsking(null)}
         onConfirm={() => { const go = asking; setAsking(null); clearGuard.current(); go?.(); }} />
     </Surface>

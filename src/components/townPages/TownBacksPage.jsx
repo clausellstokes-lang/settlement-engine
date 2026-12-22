@@ -132,7 +132,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   // "LEAVE THIS EDIT?" ASKED IN PLACE (POP-UPS 9, unit (d); as the editing page asks it, Q15): the bookmark's Cancel line becomes
   // the question, its words and both answers letter for letter; where no bookmark stands, the page asks it at its foot.
   const ask = asking ? {
-    key: 'town-leave', tone: 'warning', title: W.leaveTitle, body: W.leaveBody, cancelLabel: W.keep, confirmLabel: W.discard,
+    key: 'town-leave', tone: 'danger', title: W.leaveTitle, body: W.leaveBody, cancelLabel: W.keep, confirmLabel: W.discard,
     onCancel: () => setAsking(null),
     onConfirm: () => { const go = asking; setAsking(null); clearGuard.current(); go?.(); },
   } : null;

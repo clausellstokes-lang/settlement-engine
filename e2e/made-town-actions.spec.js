@@ -73,7 +73,7 @@ test.describe('THE GALLERY VISITOR\'S PAGE (M-ACT (2))', () => {
 /**
  * M-ACT (3) (POP-UPS 2; the owner's "Yes:" of about 19:58 UTC on 2026-12-20): THE SITE BAR'S FORGE ON A MADE TOWN is the way back.
  * At the same three sizes (the bottom bar's Forge on the phone), signed out and signed in: pressed, an unsaved town asks "Leave
- * this draft?" in place (no dialog), the mark on "Cancel"; "Cancel" keeps the town; pressed again and "Discard and start new",
+ * this draft?" in place (no dialog), the mark on "Keep draft"; "Keep draft" keeps the town; pressed again and "Discard draft",
  * Forge's first screen stands and the town is gone.
  */
 test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
@@ -96,12 +96,12 @@ test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
         await expect(q).toBeVisible();
         await expect(q).toContainText('Leave this draft?');
         await expect(page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]'), 'no dialog').toHaveCount(0);
-        await expect(q.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
-        await q.getByRole('button', { name: 'Cancel', exact: true }).click();
+        await expect(q.getByRole('button', { name: 'Keep draft', exact: true })).toBeFocused();
+        await q.getByRole('button', { name: 'Keep draft', exact: true }).click();
         await expect(q).toHaveCount(0);
-        await expect(page.locator('.lk-dr__verbs--draft'), 'Cancel keeps the town').toHaveCount(1);
+        await expect(page.locator('.lk-dr__verbs--draft'), 'Keep draft keeps the town').toHaveCount(1);
         await forge.click();
-        await page.locator('[data-question]').getByRole('button', { name: 'Discard and start new' }).click();
+        await page.locator('[data-question]').getByRole('button', { name: 'Discard draft' }).click();
         await expect(page.locator('.lk-dr__verbs--draft'), 'the town gone').toHaveCount(0, { timeout: 15_000 });
         await expect(page.getByLabel('Make a settlement'), 'Forge\'s first screen').toBeVisible({ timeout: 15_000 });
       });

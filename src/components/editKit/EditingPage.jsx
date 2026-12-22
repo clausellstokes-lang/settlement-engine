@@ -218,7 +218,7 @@ export default function EditingPage({ address }) {
   const stands = !!kit.owner && !!frame;
   // THE LEAVE QUESTION, ASKED IN PLACE (POP-UPS 1, unit (2)): in the Cancel line's place, its words and its two answers as before
   const ask = asking ? {
-    key: askKey, tone: 'warning', title: PAGE_WORDS.leaveTitle, body: PAGE_WORDS.leaveBody, cancelLabel: PAGE_WORDS.keep, confirmLabel: PAGE_WORDS.discard,
+    key: askKey, tone: 'danger', title: PAGE_WORDS.leaveTitle, body: PAGE_WORDS.leaveBody, cancelLabel: PAGE_WORDS.keep, confirmLabel: PAGE_WORDS.discard,
     onCancel: () => setAsking(null),
     onConfirm: () => { const go = asking; setAsking(null); changedRef.current = false; clearGuard.current(); go?.(); },
   } : null;
