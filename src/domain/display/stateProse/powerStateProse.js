@@ -965,7 +965,7 @@ export function politicsEndPoolKey(projection) {
 }
 
 /** The held seams of the power desk's lines whose verb or pronoun follows a power's name alone, one power's and many's. */
-const POWER_NUMBER_SEAMS = Object.freeze(/** @type {ReadonlyArray<readonly [string, string]>} */ ([
+export const POWER_NUMBER_SEAMS = Object.freeze(/** @type {ReadonlyArray<readonly [string, string]>} */ ([
   [' outweighs everyone', ' outweigh everyone'], [' who wants its place', ' who wants their place'], [' holds on, but has to', ' hold on, but have to'],
   [' keeps it only because the office is still its own', ' keep it only because the office is still their own'],
   [' governs as though it is not sure', ' govern as though they are not sure'], [' has not yet moved', ' have not yet moved'], [' can muster for itself', ' can muster for themselves'],

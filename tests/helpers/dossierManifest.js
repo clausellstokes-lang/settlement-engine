@@ -60,6 +60,7 @@ import { join } from 'node:path';
 
 import { drawVariant, variantIsAudible } from '../../src/domain/display/stateProse/stateProseKernel.js';
 import { DOSSIER_MOUNTS } from '../../src/domain/display/stateProse/dossierMounts.js';
+import { POWER_NUMBER_SEAMS } from '../../src/domain/display/stateProse/powerStateProse.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { deskReturns } from '../../scripts/prose-rate-corpus.mjs';
 import { loadStateLeaves, ROOT } from './dossierCorpus.js';
@@ -236,9 +237,14 @@ export function cellsOfTown(settlement, input) {
     seen.set(mount, rungIndex + 1);
     const pool = input.pools.get(`${rung.blockId} :: ${rung.poolKey}`) || [];
     const audible = pool.filter((v) => variantIsAudible(v, input.audience));
-    const candidates = pool.filter(
-      (v) => v.angle === rung.angle && templateMatches(v.text, rung.text),
+    const matching = (/** @type {string} */ text) => pool.filter(
+      (v) => v.angle === rung.angle && templateMatches(v.text, text),
     );
+    const plain = matching(rung.text);
+    // A POWER WHOSE NAME IS PLURAL TAKES ITS NUMBER at the desk's own seams ("the Merchants have not yet moved to take it"),
+    // so a sentence no template matches is read once more with those seams turned back; a sentence one matches is read as before.
+    const candidates = plain.length > 0 ? plain
+      : matching(POWER_NUMBER_SEAMS.reduce((said, [one, many]) => said.replaceAll(many, one), rung.text));
     const { chosen, ambiguous } = resolveCandidates(candidates);
     const drawn = drawVariant(audible, rung.blockId, rung.poolKey, input.seed);
     // ⭐⭐ A COMPOSED UNIT IS IDENTIFIED BY THE COMPOSER, A ONE-PIECE UNIT BY ITS TEXT
