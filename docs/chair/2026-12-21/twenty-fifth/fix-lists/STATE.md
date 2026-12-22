@@ -43,12 +43,16 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - (A) run by name: the 180 files of tests/security that read the chain or the register, with migrationSearchPathPin, boxedPanels and
   editModeVerbsInTheBox: green but one case, migrationSequenceAll "gapless": the chain runs 225, 231 here (225, 232 on fix-after; 225, 231 on
   makers: red on both parents). 226 to 230 come from other lanes at the join.
-- editModeSharedCopy runs alone, by itself; its answer stands with the next push.
+- On ca75f7ef4e, by name, the 186 files of the chain and the register: 2,498 cases green, one red, the same number gap (226 to 230 fill it at
+  the join). editModeSharedCopy, run alone: 163 of 163.
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
 
 ## NOT BUILT, WAITING
-- The wide run by name of the chain's files on this tip is at work; its answer stands with the next push.
-- The merge of FIX 4's tip, on the chair's word; what READER 1's list of closed tabs asks of 233, not yet received.
+- 238, two small tables: the day, the state and the number of an account's requests are the server's own; a ticket is held to the same
+  limits on every road. Ahead of the rest; READER 1's lines not yet received. HELD for READER 1.
+- The merge of FIX 4's tip, when it has made its last re-aim; it still stood at b25ce6b73b at 02:00 UTC.
+- What READER 1's list of closed tabs asks of 233, not yet received. HELD.
+- The next free number is 239.
 
 ## FOR THE JOIN
 - 235 (another lane) restates no step of the record a page serves, so the tiles stand after it. A later file that changes what
