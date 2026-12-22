@@ -356,7 +356,7 @@ export default function PricingPage({ onNavigate }) {
             </Button>
           </p>
           <h3 className="pr-h3-gap">{tp('band3.packs.heading')}</h3>
-          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead')}</p><p>{monthlyBuys}</p></div>
+          <div className="sg-prose"><p>{t('pricing.creditPacks.subhead', { monthly: monthlyBuys })}</p></div>
           <div className="sg-table-wrap">
             <table className="sg-table pr-packs">
               <thead>

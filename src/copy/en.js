@@ -631,7 +631,7 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. Larger packs cost less per credit.',
+      subhead:  'A settlement’s narration costs 5 credits, or 2 on a fast model. {monthly} Larger packs cost less per credit.',
       pack:     '{credits} credits',
       perEach:  '{price}',
       best:     'Best value',

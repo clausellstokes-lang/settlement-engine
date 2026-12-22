@@ -103,7 +103,7 @@ describe('PricingPage — the five-band drift contract', () => {
     const text = container.textContent;
     const { monthlyCredits } = TIERS.cartographer;
     const [standard, fast] = [getAiCostForModel('narrative'), getAiCostForModel('narrative', AI_MODEL_OPTIONS.find((o) => o.costTier === 'fast').key)];
-    expect(text).toContain('Cartographer’s 30 credits a month pay for 6 narrations, or 15 on a fast model.');
+    expect(text).toContain('or 2 on a fast model. Cartographer’s 30 credits a month pay for 6 narrations, or 15 on a fast model. Larger packs');
     expect([monthlyCredits, monthlyCredits / standard, monthlyCredits / fast]).toEqual([30, 6, 15]);
     const tasks = [...container.querySelectorAll('table.pr-tasks tbody th')].map((th) => th.textContent);
     expect(tasks.length).toBeGreaterThan(0);
