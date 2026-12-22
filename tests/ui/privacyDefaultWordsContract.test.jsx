@@ -34,7 +34,10 @@ describe('the Data section states each default as the switch holds it (P9)', () 
   test('the research row and the lead say off by default', () => {
     const { container } = render(<PrivacySettings bare />);
     // P6 and P11 (ruled by message): the lead and the row still say off by default.
-    expect(container.textContent).toMatch(/Research is pseudonymous and off until you turn it on\. You can turn it\s+off at any time\./);
+    // RE-AIMED (NEW WORDS 13, rows 985 to 987): each switch says for itself how it starts; the lead keeps the one promise.
+    expect(container.textContent).toContain('Whatever you choose here, your campaign text and notes are not collected. You can change these settings at any time.');
+    expect(container.textContent).toContain('under a pseudonym and without cookies. It is on until you turn it off.');
+    expect(container.textContent).toContain('only as totals across many people. It is off until you turn it on.');
     expect(container.textContent).toMatch(/It is off until you turn it on\./);
   });
 });

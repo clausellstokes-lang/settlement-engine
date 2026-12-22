@@ -79,7 +79,18 @@ describe('PrivacySettings — the silent research disclosure', () => {
     // P9 (2026-12-06): the row said "It's on by default; you can turn it off here at
     // any time." beside a switch that v3 draws off; this line pinned those words. It
     // now reads the default as stored (tests/ui/privacyDefaultWordsContract.test.jsx).
-    expect(screen.getByText(/It is off until you turn it on\./i)).toBeTruthy();
+    expect(screen.getByText(/make the forge better\..*It is off until you turn it on\.$/i)).toBeTruthy();
+  });
+
+  // NEW WORDS 13, row 985: the one switch that starts on says so, but not where "Do Not Track" has it off.
+  test('product analytics says that it is on, except where the browser says "Do Not Track"', () => {
+    const line = 'Which features are used and where people get stuck, under a pseudonym and without cookies.';
+    render(<PrivacySettings />);
+    expect(screen.getByText(`${line} It is on until you turn it off.`)).toBeTruthy();
+    cleanup();
+    setDNT(true);
+    render(<PrivacySettings />);
+    expect(screen.getByText(line)).toBeTruthy();
   });
 
   // RE-POINTED for consent model v3 (§359.6): research is person-adjacent, so it

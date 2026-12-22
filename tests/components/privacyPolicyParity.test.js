@@ -46,9 +46,9 @@ describe('privacy policy ↔ shipped consent model parity', () => {
   });
 
   it('the market-research licensing tier is disclosed, with its opt-in default', () => {
-    // The settings toggle says data "may be shared or licensed to the
-    // worldbuilding market" — the policy must carry the same disclosure.
-    expect(settings).toMatch(/shared or licensed to the\s+worldbuilding market/);
+    // The settings toggle says the data may be shared with the worldbuilding market or licensed to it
+    // (NEW WORDS 13, row 987) — the policy must carry the same disclosure.
+    expect(settings).toContain('It may be shared with the worldbuilding market or licensed to it, only as totals across many people.');
     expect(policy).toMatch(/market-research/);
     expect(policy).toMatch(/shared or\s+licensed/);
     expect(policy).toMatch(/off by\s+default/);
