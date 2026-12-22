@@ -12,7 +12,7 @@
  *   TwoCol        — flex: 1 / flex: 1 with optional gap
  *   ThreeCol      — three even columns
  *   BulletList    — tight bullet list, optional editable
- *   InlineMeta    — small caps meta line (e.g. "TIER · POPULATION · TERRAIN")
+ *   InlineMeta    — small meta line (e.g. "Tier · Population · Terrain")
  *   FieldRow      — tight definition-row with EditableText value
  *   GoldRule      — thin gold rule (used between dense sections)
  *
@@ -20,9 +20,9 @@
  */
 import React from 'react';
 import { View, Text } from '@react-pdf/renderer';
-import { type, palette, space, toneBg, pt, swatch } from '../theme.js';
+import { type, palette, space, pt } from '../theme.js';
 import { EditableText, EditableProse } from './Editable.jsx';
-import { stripZwnj, safe } from '../lib/format.js';
+import { stripZwnj, safe, oneCapital } from '../lib/format.js';
 
 // strip ZWNJ from anything destined for an uppercase-styled Text node
 function up(s) {
@@ -49,7 +49,11 @@ export function SafeText({ children, ...props }) {
 }
 
 // ── ChapterBand: dense section opener ───────────────────────────────────────
-export function ChapterBand({ eyebrow, title, accent, sub }) {
+// `chapter` ({ no, onPage }) is what SettlementPDF hands every chapter: its number among the
+// chapters that are printed (row 1475), and the ear for the page it begins on, which Contents
+// prints (row 1477). `eyebrow` stands for a caller with a number of its own.
+export function ChapterBand({ eyebrow, chapter, title, accent, sub }) {
+  const no = chapter?.no || eyebrow;
   return (
     <View
       style={{
@@ -63,9 +67,10 @@ export function ChapterBand({ eyebrow, title, accent, sub }) {
       wrap={false}
     >
       <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
-        {eyebrow && (
+        {chapter?.onPage && <View render={({ pageNumber }) => { chapter.onPage(pageNumber); return null; }} />}
+        {no && (
           <Text style={{ ...type.label, color: accent || palette.gold, marginRight: 8, fontSize: pt['10'] }}>
-            {up(eyebrow)}
+            {up(no)}
           </Text>
         )}
         <Text style={{ ...type.section, color: palette.ink, fontSize: pt['16'] }}>{val(title)}</Text>
@@ -79,20 +84,16 @@ export function ChapterBand({ eyebrow, title, accent, sub }) {
 
 // ── ChapterHeadline: single-line insight that sits under the ChapterBand ────
 // Lets a DM scan the chapter title + headline together to decide whether to
-// flip past or read deeper. Tone color tints the leading marker bar.
-export function ChapterHeadline({ children, tone = 'gold' }) {
+// flip past or read deeper. `tone` is still handed by the chapters; the line is plain ink
+// on the page, with no bar and no ground (row 1472).
+export function ChapterHeadline({ children }) {
   if (!children) return null;
-  const accent = palette[tone] || palette.gold;
   return (
     <View
       style={{
         flexDirection: 'row',
         alignItems: 'flex-start',
         marginBottom: space.sm,
-        paddingLeft: 6,
-        paddingVertical: 3,
-        borderLeft: `2pt solid ${accent}`,
-        backgroundColor: swatch['#FAF3E8'],
       }}
       wrap={false}
     >
@@ -119,9 +120,7 @@ export function StatStrip({ stats, marginBottom = space.sm }) {
     <View
       style={{
         flexDirection: 'row',
-        backgroundColor: swatch['#FAF3E8'],
-        border: `0.4pt solid ${palette.border}`,
-        borderRadius: 2,
+        borderBottom: `0.4pt solid ${palette.border}`,
         marginBottom,
       }}
       wrap={false}
@@ -131,9 +130,8 @@ export function StatStrip({ stats, marginBottom = space.sm }) {
           key={`s-${i}`}
           style={{
             flex: s.flex || 1,
-            paddingHorizontal: 6,
+            paddingRight: 8,
             paddingVertical: 5,
-            borderLeft: i > 0 ? `0.4pt solid ${palette.border}` : undefined,
           }}
         >
           {/* RUNG 2: the NAME of the figure beneath it. `label_plain` drops the capitals
@@ -301,7 +299,7 @@ export function InlineMeta({ parts, color = palette.muted }) {
   const filtered = (parts || []).filter(p => p);
   if (!filtered.length) return null;
   return (
-    <Text style={{ ...type.label, color, fontSize: pt['8'], letterSpacing: 0.2 }}>
+    <Text style={{ ...type.label, color, fontSize: pt['8'], }}>
       {filtered.map(p => up(p)).join('  ·  ')}
     </Text>
   );
@@ -337,20 +335,15 @@ export function HairRule({ marginVertical = 4 }) {
 // ── Tag: tiny category tag (smaller than Pill) ───────────────────────────────
 export function Tag({ tone = 'muted', children }) {
   const fg = palette[tone] || palette.muted;
-  const bg = toneBg[tone] || toneBg.muted;
   return (
     <View
       style={{
-        backgroundColor: bg,
-        paddingHorizontal: 4,
-        paddingVertical: 1,
-        borderRadius: 1.5,
         alignSelf: 'flex-start',
-        marginRight: 3,
+        marginRight: 8,
         marginBottom: 2,
       }}
     >
-      <Text style={{ ...type.pill, fontSize: pt['7'], color: fg, letterSpacing: 0.15 }}>{up(children)}</Text>
+      <Text style={{ ...type.pill, fontSize: pt['8'], color: fg }}>{typeof children === 'string' ? oneCapital(up(children)) : children}</Text>
     </View>
   );
 }

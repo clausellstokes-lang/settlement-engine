@@ -72,7 +72,7 @@ function ventureMarkOnPill(town, svc) {
 /** @param {unknown} town @param {unknown} svc */
 const buyableOnPage = (town, svc) => !UNBUYABLE_VENTURE_MARKS.has(/** @type {string} */ (ventureMarkOnPill(town, svc)));
 
-export function Services({ settlement, narrativeMode, vm, stateProse }) {
+export function Services({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const s = vm.services || {};
   // BH: the owner's document lists the rows a town offers because it holds their house, after its stored rows; the
   // absences are read off the same list, so a category a derived row fills is not named absent.
@@ -92,7 +92,7 @@ export function Services({ settlement, narrativeMode, vm, stateProse }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="05"
+        chapter={chapter}
         title="Services"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={`${total} buyable across ${buyableCats.length} ${plural(buyableCats.length, 'category', 'categories')}`}

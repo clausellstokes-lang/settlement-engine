@@ -4,13 +4,19 @@
  * Levels:
  *   1 → page_head (rare; usually the Section primitive owns level 1)
  *   2 → section   (mid-chapter break)
- *   3 → sub       (gold uppercase eyebrow-as-heading)
+ *   3 → sub       (gold, one capital)
  *   4 → sub_alt   (muted variant for tertiary breaks)
  *
  * Pass `color` to override (e.g. AI purple for narrative-only headings).
+ *
+ * A heading never ends a page (row 1471): it asks for room for its first lines after it.
  */
 import { View, Text } from '@react-pdf/renderer';
 import { type, palette, space } from '../theme.js';
+import { oneCapital } from '../lib/format.js';
+
+/** The room, in points, a heading keeps under it before the page may end. */
+export const HEADING_AHEAD = 48;
 
 const LEVELS = {
   1: type.page_head,
@@ -23,11 +29,11 @@ export function Heading({ level = 2, children, color, eyebrow, marginTop = space
   const baseStyle = LEVELS[level] || type.section;
   const style = color ? { ...baseStyle, color } : baseStyle;
   return (
-    <View style={{ marginTop, marginBottom }}>
+    <View minPresenceAhead={HEADING_AHEAD} wrap={false} style={{ marginTop, marginBottom }}>
       {eyebrow && (
         <Text style={{ ...type.sub_alt, color: palette.muted, marginBottom: 2 }}>{eyebrow}</Text>
       )}
-      <Text style={style}>{children}</Text>
+      <Text style={style}>{typeof children === 'string' ? oneCapital(children) : children}</Text>
     </View>
   );
 }

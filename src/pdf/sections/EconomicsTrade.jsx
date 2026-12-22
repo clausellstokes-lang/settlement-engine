@@ -60,7 +60,7 @@ function renderedTradeLabel(economy, direction, item) {
   return shown;
 }
 
-export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
+export function EconomicsTrade({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const e = vm.economics;
   // PDF-CURE MS-1 ROUTES: the record's chains in the order the slice keeps them (a chain printed by its name), so a row's
   // outputs are its card's, never the raw record's. ROUTES 3 (the security reader's amend): by the CARD's own reader
@@ -75,7 +75,7 @@ export function EconomicsTrade({ settlement, narrativeMode, vm, stateProse }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="07"
+        chapter={chapter}
         title="Economics & trade"
         accent={narrativeMode ? palette.ai : palette.gold}
       />

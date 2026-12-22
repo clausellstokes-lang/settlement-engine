@@ -37,7 +37,7 @@ const FORCE_GROUPS = [
   { key: 'arcane', label: 'ARCANE DEFENCE', accent: palette.ai },
 ];
 
-export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
+export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const d = vm.defense;
   const foodEndurance = foodEnduranceLine(settlement);
 
@@ -46,7 +46,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="10"
+        chapter={chapter}
         title="Defence & security"
         accent={narrativeMode ? palette.ai : palette.gold}
       />

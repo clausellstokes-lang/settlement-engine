@@ -28,13 +28,13 @@ function Eyebrow({ children, color }) {
   );
 }
 
-export function TonightAtTheTable({ settlement, narrativeMode }) {
+export function TonightAtTheTable({ settlement, chapter = null, narrativeMode }) {
   const sheet = composeTonightSheet(settlement);
 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="02"
+        chapter={chapter}
         title={TONIGHT_COPY.title}
         accent={narrativeMode ? palette.ai : palette.gold}
       />

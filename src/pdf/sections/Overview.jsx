@@ -38,7 +38,7 @@ import { proseToPlainText } from '../primitives/ProseText.jsx';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { factsOf } from '../../domain/facts/factsOf.js';
 import { safetyQualifierLed } from '../../domain/display/safetyShown.js'; import { prosperityInCrisisLed } from '../../domain/display/prosperityInCrisis.js'; // COHERENCE-UPKEEP-6 (ruling D(iii)): the sentence led by the word it explains
-export function Overview({ settlement, narrativeMode, vm, stateProse, historyPrinted = true }) {
+export function Overview({ settlement, chapter = null, narrativeMode, vm, stateProse, historyPrinted = true }) {
   // ONE HOME PER EXPORT (the chair's B4 ruling (2), 2026-11-09): with History in the variant, the tension
   // descriptions and the historical character live there; without it (campaign_state), here in full.
   const historyAt = 'History & founding (17)';
@@ -51,7 +51,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="01"
+        chapter={chapter}
         title="Overview"
         accent={narrativeMode ? palette.ai : palette.gold}
       />

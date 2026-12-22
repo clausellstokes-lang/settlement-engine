@@ -1,33 +1,27 @@
 /**
- * Callout — bordered prose block with tinted background and accent rule.
+ * Callout — a passage with its own small heading, on the bare page.
  *
- * Used for thesis statements, food-balance verdicts, AI-only notes, and any
- * passage that should visually peel off the body text. The tone prop drives
- * background tint + left-border colour.
+ * No box, no ground, no bar at the left (row 1472: the settlement's page draws none).
+ * A heading written in capitals prints with one (row 1468). `tone` colours the heading
+ * alone; the Surveyor's (`ai`) keeps its violet.
  */
 import { View, Text } from '@react-pdf/renderer';
-import { type, palette, space, toneBg, pt } from '../theme.js';
+import { type, palette, space, pt } from '../theme.js';
+import { oneCapital } from '../lib/format.js';
 
 export function Callout({ tone = 'gold', title, kicker, children }) {
-  const bg = toneBg[tone] || toneBg.gold;
   const accent = palette[tone] || palette.gold;
   return (
     <View
-      style={{
-        marginVertical: space.sm,
-        padding: space.md,
-        backgroundColor: bg,
-        borderLeft: `2pt solid ${accent}`,
-        borderRadius: 2,
-      }}
+      style={{ marginVertical: space.sm }}
     >
       {kicker && (
-        <Text style={{ ...type.label, color: accent, fontSize: pt['7.5'], marginBottom: 3 }}>
-          {kicker}
+        <Text minPresenceAhead={24} style={{ ...type.label, color: accent, fontSize: pt['10'], marginBottom: 3 }}>
+          {typeof kicker === 'string' ? oneCapital(kicker) : kicker}
         </Text>
       )}
       {title && (
-        <Text style={{ ...type.section, color: accent, fontSize: pt['13'], marginBottom: 4 }}>
+        <Text minPresenceAhead={24} style={{ ...type.section, color: accent, fontSize: pt['13'], marginBottom: 4 }}>
           {title}
         </Text>
       )}

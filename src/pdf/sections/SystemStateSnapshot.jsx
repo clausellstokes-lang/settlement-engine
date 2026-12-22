@@ -52,7 +52,7 @@ const DIM_META = {
 };
 const DIM_ORDER = ['resilience', 'volatility', 'externalThreat', 'resourcePressure'];
 
-export function SystemStateSnapshot({ settlement, narrativeMode, vm, causalDetail = false }) {
+export function SystemStateSnapshot({ settlement, chapter = null, narrativeMode, vm, causalDetail = false }) {
   const state = vm?.systemState;
   if (!state) {
     // No SystemState (e.g. legacy save) — render the chapter shell with
@@ -60,7 +60,7 @@ export function SystemStateSnapshot({ settlement, narrativeMode, vm, causalDetai
     return (
       <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
         <ChapterBand
-          eyebrow="03"
+          chapter={chapter}
           title="Current state"
           accent={narrativeMode ? palette.ai : palette.gold}
         />
@@ -74,7 +74,7 @@ export function SystemStateSnapshot({ settlement, narrativeMode, vm, causalDetai
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="03"
+        chapter={chapter}
         title="Current state"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub="Four dimensions, scored 0-100, banded for quick reads"

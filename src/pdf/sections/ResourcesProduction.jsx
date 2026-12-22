@@ -32,7 +32,7 @@ const _STATUS_TONE = { full: 'good', partial: 'warn', unexploited: 'bad' };
 const VALUE_TONE  = { 'very high': 'good', high: 'good', medium: 'warn', low: 'muted' };
 const SEVERITY_TONE = { high: 'bad', medium: 'warn', low: 'muted' };
 
-export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse }) {
+export function ResourcesProduction({ settlement, chapter = null, narrativeMode, vm, stateProse }) {
   const r = vm.resources;
 
   // Group chain rows by status for sectioning
@@ -49,7 +49,7 @@ export function ResourcesProduction({ settlement, narrativeMode, vm, stateProse 
   return (
     <PageChrome settlement={settlement} narrativeMode={narrativeMode}>
       <ChapterBand
-        eyebrow="08"
+        chapter={chapter}
         title="Resources & production"
         accent={narrativeMode ? palette.ai : palette.gold}
         sub={r.terrain ? cap(r.terrain) : null}
