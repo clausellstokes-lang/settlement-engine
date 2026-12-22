@@ -68,8 +68,10 @@ describe('(a) and (b) the seat passes to another power', () => {
     const next = /** @type {any} */ (once.settlement);
     lawOf(next);
     expect(seatPowerOf(next)).toBe(winner);
-    expect(rowsOf(next).map((/** @type {any} */ f) => f.faction).sort()).toEqual(rowsOf(s).map((/** @type {any} */ f) => f.faction).sort());
-    expect(rowsOf(next).some((/** @type {any} */ f) => f.faction === deposed)).toBe(true);
+    // the Elders or the Officials leave the list with the seat where the ranking decided it (R-17); every other deposed power stays on it
+    const leaves = s.powerStructure.seat.from === 'born' && ['Elders', 'Officials'].includes(deposed);
+    expect(rowsOf(next).map((/** @type {any} */ f) => f.faction).sort()).toEqual(rowsOf(s).map((/** @type {any} */ f) => f.faction).filter((/** @type {string} */ n) => !(leaves && n === deposed)).sort());
+    expect(rowsOf(next).some((/** @type {any} */ f) => f.faction === deposed)).toBe(!leaves);
     expect(next.powerStructure.seat.why).toBe(null);
     expect(next.powerStructure.seat.from).toBe(s.powerStructure.seat.from);
     expect(next.powerStructure.seat.vacant).toBe(false);
