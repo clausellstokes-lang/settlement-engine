@@ -46,7 +46,7 @@ const FIRST_MEMBER = Object.freeze({ small: 'First Elder', other: 'First Council
 
 /** The keys a reader may have of the seat, in this order: whatever else is written there is not served (the twin's list alike). */
 export const READER_SEAT_KEYS = Object.freeze([
-  'v', 'kind', 'sex', 'way', 'box', 'name', 'title', 'first', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant',
+  'v', 'from', 'kind', 'sex', 'way', 'box', 'name', 'title', 'first', 'desc', 'modifier', 'modifiers', 'verdicts', 'officePart', 'crisis', 'why', 'vacant',
 ]);
 /** The keys a reader may have of a government that stands inside the seat (a crisis's). */
 export const READER_GOVERNMENT_KEYS = Object.freeze(['way', 'name', 'title', 'desc', 'modifier', 'modifiers', 'verdicts']);
