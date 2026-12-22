@@ -19,10 +19,9 @@
  * carries one (ALLEGIANCE-CAR3).
  */
 import { describe, it, expect, beforeAll } from 'vitest';
-import { PGlite } from '@electric-sql/pglite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { netCurrentFunctionsSql } from './migrationChainPglite.js';
+import { chainDb } from './migrationChainPglite.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget (gallerySanitizer.pglite.test.js)
 const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase', 'migrations');
@@ -103,15 +102,13 @@ function plant(rec) {
 
 describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boost on a public page (pglite)', () => {
   let db;
-  const sanitize = async (obj) => (await db.query('select public._gallery_sanitize_public_json($1::jsonb) as out', [JSON.stringify(obj)])).rows[0].out;
+  // 254: every read hands the sanitizer the record in the reader's face, as the page's own twin does
+  const sanitize = async (obj) => (await db.query('select public._gallery_sanitize_public_json(public._reader_face_record($1::jsonb)) as out', [JSON.stringify(obj)])).rows[0].out;
   /** @type {any[]} */
   let records = [];
 
   beforeAll(async () => {
-    db = new PGlite();
-    await db.exec('create schema if not exists public;');
-    await db.exec(netCurrentFunctionsSql()); // THE CLOSE (2026-12-02): 204's helpers, which the net-current sanitizer's root call (214) ends in
-    await db.exec(SANITIZER.sql);
+    db = (await chainDb()).db; // the whole chain, so that a record is read as the page's doors read it
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const configs = [
       { settType: 'city', culture: 'germanic', priorityCriminal: 95, priorityMilitary: 10 }, // criminal
@@ -223,21 +220,24 @@ describe('I-10 — no hidden allegiance, handler tie, pursuit goal or hidden boo
       const secrets = dmStrings(view);
       checked += secrets.length;
       const pub = [JSON.stringify(toPublicSafe(rec)), JSON.stringify(await sanitize(rec))];
+      // each string is looked for as the maker reads it and as a page would tell it, the seat's power by the name the page gives it
+      const own = String(rec.powerStructure.governingName); const told = (/** @type {string} */ x) => x.replaceAll(own, String(/** @type {any} */ (toPublicSafe(rec)).powerStructure.governingName));
       // anchored: the control just below plants these strings on a public row and counts them on both projections
-      for (const x of secrets) for (const text of pub) expect(text, x).not.toContain(x);
+      for (const x of secrets) for (const text of pub) for (const form of [x, told(x)]) expect(text, form).not.toContain(form);
       // the control: the maker's own page of the same settlement says it in one of the two forms, so this arm cannot go empty
       const agents = view ? view.rulingThree.filter((f) => f.answersTo) : [];
       if (agents.length) {
-        const own = renderToStaticMarkup(createElement(PowerTab, { powerStructure: rec.powerStructure, settlement: rec })).replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
-        for (const f of agents) expect(answersOf(f).some((x) => own.includes(x)), `${answersOf(f)[0]}: the maker's own page`).toBe(true);
+        const ownPage = renderToStaticMarkup(createElement(PowerTab, { powerStructure: rec.powerStructure, settlement: rec })).replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+        for (const f of agents) expect(answersOf(f).some((x) => ownPage.includes(x)), `${answersOf(f)[0]}: the maker's own page`).toBe(true);
         answering += agents.length;
       }
       // the control: the same strings planted on a public row are counted on both projections
       if (secrets.length) {
         const planted = JSON.parse(before);
-        planted.powerStructure.factions[0].desc = secrets.join(' | ');
-        expect(JSON.stringify(toPublicSafe(planted)), 'control, client').toContain(secrets[0]);
-        expect(JSON.stringify(await sanitize(planted)), 'control, server').toContain(secrets[0]);
+        // a row the page prints with its own words: the row in the seat is told in the reader's face
+        planted.powerStructure.factions.find((f) => !f.isGoverning && !f.hidden).desc = secrets.join(' | ');
+        expect(JSON.stringify(toPublicSafe(planted)), 'control, client').toContain(told(secrets[0]));
+        expect(JSON.stringify(await sanitize(planted)), 'control, server').toContain(told(secrets[0]));
       }
     }
     expect(hiddenBoosts, 'a hidden boost is among the towns (anti-vacuity)').toBeGreaterThan(0);
