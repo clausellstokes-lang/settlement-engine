@@ -145,8 +145,8 @@ export function summary(step, before, after) {
 }
 
 /**
- * ONE TRADE GOOD'S ROW (TOWN PAGES 3): its name; opened, the fit's facts, then "Add", or every reason, the warning and
- * "Add anyway".
+ * ONE TRADE GOOD'S ROW (TOWN PAGES 3): its name; under it, always open (NO FOLDS; the owner's words of 2026-12-22, "remove all
+ * of the collapsibles accross the dossier!"), the fit's facts, then "Add", or every reason, the warning and "Add anyway".
  * @param {{ row: { label: string, fit: { fits: boolean, reasons: any[], facts?: any[] } }, side: 'export' | 'import', town: string,
  *   ctx: any, picked: string | null, working: boolean, onTake: (choice: any, forced: boolean) => void }} props
  */
@@ -158,8 +158,8 @@ function GoodRow({ row, side, town, ctx, picked, working, onTake }) {
   const choice = { side, label: row.label };
   return (
     <li className={picked === key ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={key}>
-      <details className="tp-fold">
-        <summary aria-label={row.label}><span className="tp-row"><span className="tp-name">{row.label}</span></span></summary>
+      <div className="tp-open">
+        <p className="tp-open__line"><span className="tp-row"><span className="tp-name">{row.label}</span></span></p>
         <div className="tp-detail">
           {(row.fit.facts || []).map((f) => fact(f, ctx)).filter(Boolean).map((line) => <p key={line} className="tp-note">{line}</p>)}
           {row.fit.fits ? (
@@ -172,7 +172,7 @@ function GoodRow({ row, side, town, ctx, picked, working, onTake }) {
             </div>
           )}
         </div>
-      </details>
+      </div>
     </li>
   );
 }
@@ -346,8 +346,8 @@ function AddingPage({ kind, saveId, onClose }) {
                   const ctx = { townName: town, townSize: String(base?.tier || ''), population: typeof base?.population === 'number' ? base.population : null, crisis: choice.type };
                   return (
                     <li key={choice.type} className={picked === choice.type ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={choice.type}>
-                      <details className="tp-fold">
-                        <summary aria-label={sentenceCase(choice.label)}><span className="tp-row"><span className="tp-name">{sentenceCase(choice.label)}</span></span></summary>
+                      <div className="tp-open">
+                        <p className="tp-open__line"><span className="tp-row"><span className="tp-name">{sentenceCase(choice.label)}</span></span></p>
                         <div className="tp-detail">
                           {choice.note && <p>{choice.note}</p>}
                           {choice.hook && <p>{W.atTable} {choice.hook}</p>}
@@ -361,7 +361,7 @@ function AddingPage({ kind, saveId, onClose }) {
                             </div>
                           )}
                         </div>
-                      </details>
+                      </div>
                     </li>
                   );
                 })}
@@ -387,14 +387,14 @@ function AddingPage({ kind, saveId, onClose }) {
                     const isPicked = picked === choice.name;
                     return (
                       <li key={choice.name} className={isPicked ? 'tp-item tp-item--picked' : 'tp-item'} data-town-choice={choice.name}>
-                        <details className="tp-fold">
-                          <summary>
+                        <div className="tp-open">
+                          <p className="tp-open__line">
                             <span className="tp-row">
                               <span><span className="tp-name">{instName(choice.name, base)}</span>{choice.required && <span className="tp-core" title={W.coreTitle}>{W.core}</span>}
                                 {note && <span className="tp-note tp-note--row">{note}</span>}</span>
                               {choice.sizes && <span className="tp-fact"><span className="sr-only">{`${W.size}: `}</span>{sizeSpan(choice.sizes)}</span>}
                             </span>
-                          </summary>
+                          </p>
                           <div className="tp-detail">
                             {descOf(choice) && <p>{descOf(choice)}</p>}
                             {facts.length > 0 && <dl className="tp-facts">{facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
@@ -409,7 +409,7 @@ function AddingPage({ kind, saveId, onClose }) {
                               </div>
                             )}
                           </div>
-                        </details>
+                        </div>
                       </li>
                     );
                   })}
