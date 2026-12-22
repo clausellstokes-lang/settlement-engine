@@ -11,6 +11,7 @@ The order: `docs/chair/2026-12-21/twenty-fifth/seats/SEAT-NEW-WORDS-18.txt` and 
 | 1300, 1305, 1307 to 1310, 1312 to 1315: the institutions' own lines, six houses' names, twenty-six services' names; 1306's words | a3be0182a9 |
 | 1243: either apostrophe, in the twelve searches the row names (the Compendium's own two in 1a3e442201); 1277, 1281, 1282 on a settlement's pages | ffa06f2d78 |
 | 1244 to 1261, 1263 to 1270, 1272 to 1274 (their marks), 1277 to 1283, 1290, 1291, 1296 to 1299, 1301 to 1304, 1306, 1311, 1354 | 1a3e442201 |
+| The pins that followed | 2614592b25, f37d56f2ea |
 | 1262 (The Great Calamity under G) | already so: c9f284c238 |
 | 1284 (the heading "Reading a settlement" gone) | already so: 0eb95f32c0 |
 
@@ -82,22 +83,50 @@ None: no row of this list is held.
   StressRows, SearchExamples), `catalogTabsRestore`, `metropolisOpenBand`, `tests/design/` (compendiumFoldMark, SearchWords, TierWord),
   `tests/domain/` (compendiumSearch, compendiumSearchDrift, priorityBands), `tests/components/doorsCuresCompendiumCount`,
   `tests/copy/compendiumWordsBritish`.
+- By the same rows: `tests/copy/houseNamesBritish`, `tests/domain/institutionDisplayName`, `tests/domain/display/houseNameRowsFive`,
+  `tests/components/bar3ServicesRows` (the Institutions tab prints the plain line), `tests/data/w2FixData6Rows`,
+  `tests/generators/resolveCrisisCast`, `tests/domain/crisisHooks`, `tests/domain/crisisStandInWords` (row 1281).
+- Inventories: `tests/lint/.prose-numerics-baseline.json` one row out (a multiplier gone from Calamity, row 1265);
+  `finalLinesPrintGate` (the crises are read in `sectionLists.js` once, no longer three times in the page);
+  `heraldContaminationFence` (`nameMarks.js`, a leaf that imports nothing); `institutionLabelSeam.census` (one lookup key).
 - `tests/ui/compendiumEntryCensus.test.jsx`: every entry of the base is still reached by its address, but eleven named there with why.
 - New: `tests/ui/compendiumOneList.test.jsx`, `tests/ui/compendiumSecondPass.test.jsx`,
   `tests/domain/display/institutionDescPlain.test.js`.
 
+## STOP (tests/security, the chair's)
+
+- `tests/security/houseDescReadCensus.test.js` "the census holds every row": `CatalogTabs.jsx BARE` is pinned 3, found 2. Rows 1300 and 1307
+  to 1315: the institution card prints the plain line through one reader (`catalogText`), so one bare read went and none was added.
+  Proposed answer: the row's count 3 to 2, and the pinned total 21 to 20. The file is not touched.
+
 ## RED, NOT SORTED
 
-The first of the parts run by name; none reads what this lane changed, as far as its own line says:
+Run once by name, some 280 files. None of these reads what this lane changed, as far as its own line says; most look for a person, a
+place or a count the ground no longer gives.
 
-- tests/ui/compendiumGrammar.test.jsx, "has an index by class": it looks for "Defense", the page prints "Defence".
-- tests/components/generatorPresentationTranslation.test.jsx, "pairs every priority setting": it looks for a line "Medium" by itself.
-- tests/components/layeredConfigurationPanel.test.jsx, "the fork address ceiling".
-- tests/components/libraryDetailNoApplyRegenerate.test.js, "the other verbs stay".
-- tests/components/officeOneWord127.test.jsx, the two cases of dp-village-126.
-- tests/pdf/restoredSubsections.test.js, "every backed house prints its powers" (Coaching inn).
-- tests/ui/institutionsRollProves.test.jsx, "each house's address on its own entry" (72 houses for 73).
-- tests/domain/townEdit/weightSeamOtherKinds.test.js, "a new person added".
+- tests/ui: compendiumGrammar "has an index by class" (it looks for "Defense", the page prints "Defence"); institutionsRollProves "each
+  house's address" (72 houses for 73); peopleRollProves, three cases (62 people for 63); safetyReaderBytes
+  "every reader surface hashes" (its pinned hashes do not match on this ground; this lane's plain lines print on some of those surfaces,
+  so it may have moved them as well: not told apart here).
+- tests/components: generatorPresentationTranslation "pairs every priority setting" (a line "Medium" by itself); layeredConfigurationPanel
+  "the fork address ceiling"; libraryDetailNoApplyRegenerate "the other verbs stay"; officeOneWord127, the two of dp-village-126;
+  forcedHouseNotes "THE PICKER"; institutionsFabricGroup "lists houses only"; kindClaimNotFlat "the fixtures"; bar3ServicesRows
+  "REWORDED"; crisisStoppedRows S5 and S8; defenseForceCardNoProvenance "every force card"; phoneChromeFloor.census, three;
+  primitives/editorHalo A2a and A2b.
+- tests/domain: townEdit/weightSeamOtherKinds "a new person added"; townEdit/houseAdd "a town that took an added person first";
+  tailCrisisBatch3, two; dossier/dossierSearchWords "the scrivener's house"; titleKeyDoor127, two; display/goodNamesPrinted (e);
+  crisisHooks and crisisStandInWords, the towns r2s-plague_onset-thorp-0, r2r-city-19 and r2r-thorp-5 (their people have other names).
+- tests/generators: bar3PlacesRows, one row; upkeepVocation "RED-FIRST, the page". tests/data: w2FixData6Rows CENSUS-2 b;
+  tailHistoryBatch1 Y1. tests/pdf: restoredSubsections "every backed house prints its powers" (Coaching inn).
+- tests/store: personRenameGuardWide, 25 (Fang Sun is not in the town). tests/copy: voiceMechanics (veilHeldHouseFormerLines.js).
+- tests/build: vendorPdfLazy, six (validationOnPage.js and veilHeldHouseLines.js in the first paint).
+- tests/lint: proseNumerics (rows of files that are not mine moved or joined); wiringCensusDeclared; finalLinesPrintGate ARM 3b;
+  institutionLabelSeam.census (TownPersonPage.jsx); lucideTotality (npcComponents.jsx, a row to bank); negativeAssertionAnchor;
+  partyPlacingLines; samenessHideable.
+- tests/security (28 files that read what this lane changed, run by name): printedFiguresOnPlayersPage "one writer and one category" (a line
+  of rumorLift.js, not touched here, that the case does not list); playerBookFeedAtRest "real campaigns" (6 lines dropped for 5, all six by
+  the stored name "Black market", not touched here); traditionDescriptionSharedPage "born towns the pool found repeating" (the two towns
+  have other names). houseDescReadCensus is this lane's own: see STOP.
 
 ## SEEN
 
