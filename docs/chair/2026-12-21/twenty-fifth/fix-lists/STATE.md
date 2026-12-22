@@ -39,7 +39,10 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
   type it declares. hashAndSealFindTheirExtension.pglite.test.js (8 cases), 5 red without it.
 - f704580c62 (241) HELD for READER 1: the re-aim the chair named (RE-AIMED below).
 - 2efa9e01e9: the merge of FIX 4's closed tip, adabec6dd6: its re-aims, its STATE, and the print's and the journal's levers. No clash.
-- READ AND STANDING, by READER 1: 237 at 21f928f347 and B3 at 9fe09a26c0.
+- e5531e2d5a (233, more) HELD for READER 4: a closed box closes on every copy: the defence's vulnerabilities, by the page's own pattern. Red without
+  its line; one case more holds a setting of the town whose key the tab's cut must leave, its plant red.
+- READ AND STANDING, by READER 1: 237 at 21f928f347, B3 at 9fe09a26c0, 61a88c28f9, 241 with the five files. By READER 4: 61a88c28f9 but for the
+  box above, be80486d65.
 
 ## WHO WRITES THE SEVEN COLUMNS, AND THE GALLERY'S DATE (B1; every caller under src)
 | caller | what it writes | answer |
@@ -62,9 +65,17 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 - FIX 4's base reds stand as its STATE names them (docCounts, architectureFreshness, migrationRehearsal, by the migrations' number).
 
 ## NOT BUILT, WAITING
-- What a reader sends back. Every unit ordered is built.
-- The wide run of the chain's files on this tip is at work.
-- The next free number is 242 (239 is MEND 2's).
+- On bb74e748af, by name, the 191 files of the chain and the register: 2,541 cases green, one red, the number gap; editModeSharedCopy alone,
+  163 of 163.
+- FOUR UNITS MORE, each a commit of its own, HELD, on READER 1's lines, not yet received:
+  1. 233: the default set is closed on every copy. (galleryListsReadATile's cases of a copy from before 225 move with it: this seat's own.)
+  2. 233: the shared copy reads its houses once; a case that counts.
+  3. 238: a closed account's usage record goes with the account.
+  4. 242, the file's name neutral, each part a commit: (a) a closed account's name and address stay removed, with one update; (b) an empty
+     Summary is kept as empty text, _gallery_text_limits from 222; (c) an edit whose words hold a link is saved, and (d) an entry the row already
+     holds is not judged again, _dossier_edits_check from 225; (e) a picture its maker removed stays removed; (f) the old function
+     purge_expired_plan_inactive_settlements, which nothing calls, is dropped. This is row 1207 of sheet 10 as well.
+- THE NUMBERS: 243, 244 and 250 are FIX 6's; 245, 249, 251 and 252 FIX 7's; 246 EDGE 1's; 247 EDGE 2's; 248 waits; the next free one is 253.
 
 ## FOR THE JOIN
 - TRIED with 226 to 230 laid in (from their lanes): no function is stated both there and here; the seven case files of this lane's units are
@@ -100,6 +111,6 @@ beside this one. All of it is HELD for a second reader (READER 4; READER 1 for 2
 ## RESUME PLAN
 1. Read SEAT-FIX-5.txt, COMMON-TWENTY-FIFTH.md, this file and FIX 4's STATE; `npm ci`; work at this lane's tip.
 2. The words of B, of C's conditions and of 237 are in the chair's and READER 1's messages; ask the chair for them again.
-3. All five units are built and pushed; cure what READER 4 and READER 1 find, each in a commit of its own.
+3. Build the four units under NOT BUILT, WAITING, on READER 1's lines; cure what READER 4 and READER 1 find, each in a commit of its own.
 4. FIX 4's closed tip is merged.
 5. Memory: at most three heavy test processes at once; editModeSharedCopy alone.
