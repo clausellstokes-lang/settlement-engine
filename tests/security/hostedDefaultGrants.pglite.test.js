@@ -91,10 +91,10 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
     // SERVER-VEIL 7: the save's checker joins the staff three (217 revokes it from anon and public; the guard calls it as the writing user)
     // EDIT MODE 10 (225): the five functions of Edit mode's maker join, each revoked from anon and public by 225
     // CHAIN 3 (228, the chair's ruling of 2026-12-21): the press of several eyes joins, revoked from anon and public by 228
-    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
+    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'set_founder_chair_bio(text)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
     expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
-    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(10);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(11);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;
@@ -142,7 +142,7 @@ describe('the register guard: every class known, and both client roles held to i
     const digest = createHash('sha256').update(open.join('\n')).digest('hex');
     expect({ count: open.length, digest }).toEqual({ count: 54, digest: 'ad016fae4dd3ce1b20f87c44198a2588c62205e656f8fc5bf7108ddef1ca039c' });
     // The other side of the same line: a row moved from USER to ANYONE, or added there, moves this count.
-    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(57); // 253: three to SERVER
+    expect(Object.values(FUNCTION_CLASSES).filter((c) => c === 'ANYONE').length).toBe(58); // 253: three to SERVER; 255: one more
   });
   // POINT 2: a trigger function is never called directly whatever its grant: every TRIGGER row returns type trigger, and a
   // direct call raises as anon and as authenticated.

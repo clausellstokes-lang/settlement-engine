@@ -103,6 +103,9 @@
  * FIX 6 (2026-12-22), by hand, by the grants migration 253 states: list_curated_dossiers(), list_founder_seats_public() and
  * get_private_link_target(text) ANYONE -> SERVER (each revoked from public, anon and authenticated; no page calls one).
  * _saved_map_takedown_guard() TRIGGER (revoked likewise). The functions 253 re-states keep their rows. ANYONE -3, SERVER +3, TRIGGER +1.
+ * FIX 6 (2026-12-22), by hand, by the grants migration 255 states: list_founder_chairs_public() ANYONE (granted to anon and authenticated
+ * by name: the open Hall reads it); set_founder_chair_bio(text) USER (granted to authenticated by name, revoked from public and anon; a
+ * chair's holder alone, checked inside), also in SIGNED_IN_ONLY. ANYONE +1, USER +1.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -117,6 +120,7 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
+  "set_founder_chair_bio(text)": "a holder's own line: a chair's holder alone, signed in; 255 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
 });
@@ -470,6 +474,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_curated_dossiers()": 'SERVER', // 253
   "list_featured_dossiers()": 'ANYONE',
   "list_featured_maps()": 'ANYONE',
+  "list_founder_chairs_public()": 'ANYONE', // 255
   "list_founder_seats_public()": 'SERVER', // 253
   "list_gallery_comment_mention_names(uuid)": 'USER',
   "list_gallery_comment_replies(uuid,timestamp with time zone,uuid)": 'ANYONE',
@@ -608,6 +613,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_dossier_eye(uuid,text,boolean)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "set_featured(uuid,boolean,integer)": 'USER',
   "set_featured_map(uuid,boolean,integer)": 'USER',
+  "set_founder_chair_bio(text)": 'USER', // 255
   "set_founder_credit_listed(boolean)": 'USER',
   "set_founder_display_optin(text,text)": 'USER',
   "set_gallery_comment_hidden(uuid,boolean,text,uuid)": 'SERVER',
