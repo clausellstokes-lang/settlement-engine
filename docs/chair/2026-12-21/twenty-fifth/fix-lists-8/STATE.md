@@ -12,6 +12,7 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
   3ca766a262 (7) the end of a Surveyor plan locks the profile first.
   b5249e7a59, f1d33cce33 (4) a stored key has a known provider, a length and an active account; its re-aim first.
   e9aaedc254, 8a17cd8ca9, 1087ec4523 (5) the count of a map's imports is the server's own; its two re-aims after it.
+  227bad051b (1, more; READER 4 beside READER 1) a settlement made active is answered with the true count.
 - (1), (3) and (7) tried with sessions at once on a scratch Postgres 16 holding the whole chain.
 - 250_the_counts.sql, each unit a commit, red on the base and green with its lines; theCounts.pglite.test.js.
   d85162d8a3 (1) the night's count is grouped by the word it writes.
@@ -20,14 +21,12 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
   737383d652 (4) a limit in the settings is read whatever its size.
 - (250) 20,000 ordinary events of eight kinds: the night's count and every report answer the same rows before and after.
 - Every line of both files has a plant that reds its case, taken out.
-- f9a6d5071b: the merge of the server ground (7db15a069c). No clash; none of its files states a function of 244 or 250.
+- f9a6d5071b and the merge after it: the server ground (7db15a069c, 071a692849). No clash; none of its files states a function of 244 or 250.
 
 ## WAITING
-- hostedDefaultGrants, the visitor's USER set: 53, digest 00d084a9ef11f5ba982a24884ae79e450d9dbc8cc50324c5d04d0543ef28c355, by the chair's word, in a commit
-  of its own once the chair's 54 (071a692849) stands on the ground and is merged here.
+- 252 (C): its points and READER 1's SQL come by message.
 
 ## RED AND WHY
-- hostedDefaultGrants, "the USER rows a visitor may execute are the pinned set": the line above.
 - migrationSequenceAll "gapless", docCounts, architectureFreshness, migrationRehearsal: by the migrations' number; the holes close at the join.
 
 ## FOR STRIKING
@@ -40,6 +39,7 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
 - b5249e7a59 surveyorProbeTierSql: a stand-in for account_is_active in its own small schema; no assertion moved.
 - 8a17cd8ca9 serverOwnedColumns: a map's import is counted by the server's call; the count stays 1.
 - 1087ec4523 hostedDefaultGrants, the list to 212: one row more, bump_map_import(text).
+- a95d852974 hostedDefaultGrants, the visitor's USER set: 54 to 53, digest 00d084a9ef11.
 
 ## SIGNED BY THE SEAT
 - tests/lint/.migration-searchpath-baseline.json: two rows out (reactivate_free_settlement, update_external_name), as the guard asks.
@@ -51,4 +51,4 @@ Files: 244, 250, 252. All of it is HELD for READER 1 (252: READER 4 beside it).
 ## RESUME PLAN
 1. Read SEAT-FIX-8.txt, COMMON-TWENTY-FIFTH.md and this file; `npm ci`; work at this lane's tip.
 2. The words of A, B and C are in the second chair's and READER 1's messages; ask the second chair for them again.
-3. Next: the pin under WAITING; then 252 (C), the last; cure what READER 1 and READER 4 find, each in a commit of its own.
+3. Next: 252 (C), the last; cure what READER 1 and READER 4 find, each in a commit of its own.
