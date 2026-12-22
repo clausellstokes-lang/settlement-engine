@@ -103,7 +103,10 @@
     "veil-cure-guards-red-first-2026-12-06": "VEIL-CURE STEP 1 (the sixteenth chair's seat, 2026-12-06): the guards made whole, tests only. tests/security/veilNamesInCampaignRecord.test.js now reads H in every form the product prints for a hidden thing (its stored name, its display name and label, the label the event registry prints for its target id; each from the product's own functions), matches a hidden power's form in any letter case, and holds NAME PER PLACE (a string listed on the member that shows the name is a fault once it also names another member town of the campaign); tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx holds a game master's other-case form of a hidden power's name in a custom history event: in no string of the players' record at rest and not printed by the players' History tab. WHY A RATIONALE: both files hold constructed controls in memory beside the campaigns, so a regression reds them with no sweep plant. EXECUTED RED, each control with its amendment removed and restored byte for byte: name per place off (1 of 13, the NAME PER PLACE control); the printed forms off (1 of 13, the EVERY PRINTED FORM control); the case-blind power match off (1 of 13, the same control, its other-case plant). The new case file is red on its base 76a06fd88a, 2 of 3 (4 of 4 births each); its NOT VACUOUS arm green. The campaigns' faults are unchanged by the new forms (2, 8, 48, 2) and their LISTED sets stay empty. VEIL-CURE STEP 2 (houses): the veil withholds whole every string of the record that names a house it hid whole, in each form the product prints for it (src/domain/display/veilWithheld.js :: withholdStringsNamingHiddenHouses, called at the end of galleryVeil.js :: applyVeil). Arms in the scan file: HOUSES per campaign (no such string, and the rows of the record at rest equal its neutral twin's, list for list), NOT VACUOUS across the four, and three CONSTRUCTED arms (each form, a list entry, a word that only begins with a form, a form a shown house carries, a control with nothing hidden). EXECUTED RED on the base: the HOUSES arms of the two campaigns that held such strings, NOT VACUOUS, the namesake control, and 2 of the 3 constructed arms. MUTANTS EXECUTED, one per cure line, each red and restored byte for byte: the call removed (11 red); the stored-name form, the label form, the registry-label form each removed (7 each); the shown forms not passed (6); the shown exception removed (6); the empty-list return removed (7); whole words dropped (7); a list entry kept (6); no walk into a list's rows, no walk into a record's values, a record's string kept (11 each). The control without a mutant: 5 red, all five the power arms the cure does not reach; every count above includes those five. SERVER-VEIL UNIT 1 (2026-12-06): tests/security/hiddenPowerAnyCaseOnHistoryTab.test.jsx now reads the players' record at rest AS SERVED (the migration chain under PGlite, get_gallery_dossier as anon, then the client's door at rest; tests/security/servedRecordPglite.js): red on that road at 6a1029bdb3, 2 of 3 (4 of 4 births each), its NOT VACUOUS arm green.",
     "veil-cure-2-tie-titles-red-first-2026-12-06": "VEIL-CURE 2 UNIT 1 (the sixteenth chair's seat, 2026-12-06): a guard, tests only, no cure. tests/security/tieTextNamesNoWithheldTitle.test.jsx holds, on 14 own-seed records (twelve births, all six sizes with and without the criminal dial; two towns run forward through the product's events and twelve ticks), each stamped and unstamped, that no served tie's description or tension names a role or title the players' record at rest withholds from one of that tie's own people (any letter case, whole words, a leading the dropped, five letters or more; a title a shown card prints is the page's own), that such a tie is served with its row and without that key (never an emptied string), NOT VACUOUS across the set, and a CONTROL pinning a shown person's title by name. WHY A RATIONALE: the arms assert on records the product generates and projects, and the guarantee is already held at the lane's tip by src/domain/display/publicSafe.js :: publicVeilPass (CL-5, the twin of migration 214), so the plant lives in production code with no sweep label. EXECUTED RED, the plant restored byte for byte (cmp equal): CL-5's tie-text withholding removed reds GUARANTEE and WITHHELD WHOLE (20 faults each, on four of the fourteen towns); NOT VACUOUS and CONTROL stay green. Green on the parent 9d13a030fb, 4 of 4.",
     "server-veil-5-unit-f-fold-table-red-first-2026-12-06": "SERVER-VEIL 5, UNIT F (the sixteenth chair's builder seat, 2026-12-06): the fold's table is one committed literal on both sides (src/domain/display/publicSafe.js :: CASE_FOLD and migration 217 :: _gallery_fold_case, both written by scripts/generate-case-fold-table.mjs), every one-to-one case pair of every plane at Unicode 17.0 and eight named one-way entries. tests/security/caseFoldEngineDifferences.test.js holds, with no database: the table names its Unicode version, one entry per source, none across a plane, the eight one-way entries each to its named target; no pair of the table contradicts the running engine (on any version); at the table's own version the EXACT list of code points where the table and the engine's toLowerCase differ (34 at 17.0), on another version the engine's additions logged, never failed; and the generator reproduces the committed table exactly at its version. WHY A RATIONALE: the arms read the committed literal and the engine directly and execute every code point of every plane, so a regression of the table reds them with no sweep plant, and a sweep plant's git-checkout revert is the shared-tree hazard of wf8a-faith-kind-pools-executed-2026-08-21. EXECUTED RED on the parent 29705f56b8: 3 of 4 (all but the no-contradiction arm, which the parent's engine-derived table also holds); green 4 of 4 on the cure; the chain file's four unit-F arms red 4 of 18 on the parent, green 18 of 18. PLANTS EXECUTED, each restored byte for byte (sha256 checked): an Armenian pair dropped from 217's literal only (chain file 3, this file 0); a Deseret pair dropped from the client's literal only (chain file 2, this file 3); the capital sharp s dropped from both (chain file 1, this file 3); the client's fold built per UTF-16 unit (chain file 2, this file 1); a pair of the client's table changed to contradict the engine (chain file 2, this file 3).",
-    "server-veil-units-2-4-red-first-2026-12-06": "SERVER-VEIL UNITS 2 AND 4 (the sixteenth chair's builder seat, 2026-12-06; migration 217 and its client twin). tests/security/hiddenPowerAnyCase.pglite.test.js holds, on the whole migration chain under PGlite beside 216, as anon through the gallery dossier and a shared map's member (tests/security/servedRecordPglite.js): no string of the served record or of the served chronicle names a hidden power in any letter case; the server's case fold equals the client's over U+0020..U+D7FF; the server's text mask equals the client's on a case set; an old save's hidden power (its roster keyed name) is masked in the record and the log; the client projects the server's record and masks the server's log; a town with nothing hidden and the owner's Reveal DM share are byte-equal to 216. tests/security/oldRosterShapeOnPlayersPage.test.jsx holds, on three served births turned to the old roster shape, that the players' Overview, History and Power tabs name the hidden power in no letter case and that a share not known prints no figure (no percent, no power figure, no row figure, no heading of shares), with a control in the current shape. WHY A RATIONALE: both files carry their witnesses in memory (constructed towns, births) and read the migration chain directly, so a regression reds them with no sweep plant, and a sweep plant's git-checkout revert is the shared-tree hazard of wf8a-faith-kind-pools-executed-2026-08-21. EXECUTED RED on the parent 8de420015: the chain file 6 of 7 (all but the byte-equal arm), the page file 2 of 4. PLANTS EXECUTED, each restored byte for byte (sha256 checked): 217's root mask back to the exact replace (4 red across the chain file and the History-tab file); 217's log mask back to the exact replace (2); the client's mask compared unfolded (2); the client reading faction only (1); 217's hidden names reading faction only (2); one Cyrillic capital dropped from 217's fold table (1); every share read as known (1); the roster row printing its raw figure (1); the bar's figure label kept for an unknown share (1); the heading's tail printed with no share known (1). SERVER-VEIL 2, UNIT 4 RULED (b) (2026-12-06): a power's name is read by ONE rule on both sides, the estate's one reader (src/domain/factionRefs.js :: factionDisplayNameOf; 217 :: _gallery_power_name: faction trimmed by JavaScript's trim, else name; a number's text). Four arms in the chain file: a padded hidden name and an empty or blank faction beside a name, on the three roads and the page; the client twin on those towns and a hidden number; the twin over every character of U+0001..U+FFFF at either end and inside a name; the twin over a sample of every form JSON.stringify writes for a finite number of size 1e-6 up to 1e21. EXECUTED RED on the parent 1f0a10cdb2: 4 of 11 (the two road arms by the leak; the two twin arms, the parent having no such reader). PLANTS EXECUTED, each restored byte for byte (sha256 checked): the client's names back to faction ?? name (2 red); the client's row drop reading faction (1); the client's log public names reading faction ?? name (1); 217's trim the database's default (3); 217's number read as no name (3); 217 with no fall-through to name (5); 217's row drop reading faction (2); 217's log public names reading faction (4). THE READER'S SIX PROOFS (the chair's message, 2026-12-06): the number's text made one rule on both sides (217 :: _gallery_js_number_text: the stored decimal's fewest digits that read back as the same double, printed by ECMAScript's Number::toString; an overflow no number, an underflow 0), pinned over every biased exponent of the double with both signs and subnormals and over stored texts JSON.stringify never writes; the trim and the fall for every kind of faction; ONE READER ON EVERY ROAD over a new, an old and a mixed roster (the server's names, the root pass, the log's mask and public names, the client's twins, the page on three roads). The file 13 of 13. PLANTS RE-EXECUTED on the 13 arms, each restored byte for byte: client names faction ?? name 3; client drop 1; client log public names 2; default trim 5; number as no name 4; number as the database prints it 1; number not shortened 1; number with no exponent form 1; no fall-through 8; SQL drop 2; SQL log public names 5. SERVER-VEIL 3, B0 (a reference to a power is read as a power's name is, on both sides): the arm 'A REFERENCE IS READ AS A NAME IS (B0)' red on the parent c4ccd047d1, green at a8f365044; seven plants each red and restored byte for byte (sha256): the client's conflicts, stakes and log target read as stored (3), the SQL's conflicts, stakes in one entry, stakes in an array and log target read as stored (4). SERVER-VEIL 3, B1 (no column of a served gallery row names a hidden power of its record, in any letter case): the arm 'THE COLUMNS OF A SERVED ROW (B1)' red on the parent a8f365044, green with the cure; five plants each red and restored byte for byte (sha256): a dossier column unmasked, a listings-only column unmasked, no hidden names read, the names read by another rule than the one reader (each the chain file), the tile rows' search_path left bare (tests/lint/migrationSearchPathPin.test.js)."
+    "server-veil-units-2-4-red-first-2026-12-06": "SERVER-VEIL UNITS 2 AND 4 (the sixteenth chair's builder seat, 2026-12-06; migration 217 and its client twin). tests/security/hiddenPowerAnyCase.pglite.test.js holds, on the whole migration chain under PGlite beside 216, as anon through the gallery dossier and a shared map's member (tests/security/servedRecordPglite.js): no string of the served record or of the served chronicle names a hidden power in any letter case; the server's case fold equals the client's over U+0020..U+D7FF; the server's text mask equals the client's on a case set; an old save's hidden power (its roster keyed name) is masked in the record and the log; the client projects the server's record and masks the server's log; a town with nothing hidden and the owner's Reveal DM share are byte-equal to 216. tests/security/oldRosterShapeOnPlayersPage.test.jsx holds, on three served births turned to the old roster shape, that the players' Overview, History and Power tabs name the hidden power in no letter case and that a share not known prints no figure (no percent, no power figure, no row figure, no heading of shares), with a control in the current shape. WHY A RATIONALE: both files carry their witnesses in memory (constructed towns, births) and read the migration chain directly, so a regression reds them with no sweep plant, and a sweep plant's git-checkout revert is the shared-tree hazard of wf8a-faith-kind-pools-executed-2026-08-21. EXECUTED RED on the parent 8de420015: the chain file 6 of 7 (all but the byte-equal arm), the page file 2 of 4. PLANTS EXECUTED, each restored byte for byte (sha256 checked): 217's root mask back to the exact replace (4 red across the chain file and the History-tab file); 217's log mask back to the exact replace (2); the client's mask compared unfolded (2); the client reading faction only (1); 217's hidden names reading faction only (2); one Cyrillic capital dropped from 217's fold table (1); every share read as known (1); the roster row printing its raw figure (1); the bar's figure label kept for an unknown share (1); the heading's tail printed with no share known (1). SERVER-VEIL 2, UNIT 4 RULED (b) (2026-12-06): a power's name is read by ONE rule on both sides, the estate's one reader (src/domain/factionRefs.js :: factionDisplayNameOf; 217 :: _gallery_power_name: faction trimmed by JavaScript's trim, else name; a number's text). Four arms in the chain file: a padded hidden name and an empty or blank faction beside a name, on the three roads and the page; the client twin on those towns and a hidden number; the twin over every character of U+0001..U+FFFF at either end and inside a name; the twin over a sample of every form JSON.stringify writes for a finite number of size 1e-6 up to 1e21. EXECUTED RED on the parent 1f0a10cdb2: 4 of 11 (the two road arms by the leak; the two twin arms, the parent having no such reader). PLANTS EXECUTED, each restored byte for byte (sha256 checked): the client's names back to faction ?? name (2 red); the client's row drop reading faction (1); the client's log public names reading faction ?? name (1); 217's trim the database's default (3); 217's number read as no name (3); 217 with no fall-through to name (5); 217's row drop reading faction (2); 217's log public names reading faction (4). THE READER'S SIX PROOFS (the chair's message, 2026-12-06): the number's text made one rule on both sides (217 :: _gallery_js_number_text: the stored decimal's fewest digits that read back as the same double, printed by ECMAScript's Number::toString; an overflow no number, an underflow 0), pinned over every biased exponent of the double with both signs and subnormals and over stored texts JSON.stringify never writes; the trim and the fall for every kind of faction; ONE READER ON EVERY ROAD over a new, an old and a mixed roster (the server's names, the root pass, the log's mask and public names, the client's twins, the page on three roads). The file 13 of 13. PLANTS RE-EXECUTED on the 13 arms, each restored byte for byte: client names faction ?? name 3; client drop 1; client log public names 2; default trim 5; number as no name 4; number as the database prints it 1; number not shortened 1; number with no exponent form 1; no fall-through 8; SQL drop 2; SQL log public names 5. SERVER-VEIL 3, B0 (a reference to a power is read as a power's name is, on both sides): the arm 'A REFERENCE IS READ AS A NAME IS (B0)' red on the parent c4ccd047d1, green at a8f365044; seven plants each red and restored byte for byte (sha256): the client's conflicts, stakes and log target read as stored (3), the SQL's conflicts, stakes in one entry, stakes in an array and log target read as stored (4). SERVER-VEIL 3, B1 (no column of a served gallery row names a hidden power of its record, in any letter case): the arm 'THE COLUMNS OF A SERVED ROW (B1)' red on the parent a8f365044, green with the cure; five plants each red and restored byte for byte (sha256): a dossier column unmasked, a listings-only column unmasked, no hidden names read, the names read by another rule than the one reader (each the chain file), the tile rows' search_path left bare (tests/lint/migrationSearchPathPin.test.js).",
+    "subject-coupled-2026-12-22": "THE ONE GROUND (2026-12-22): the test files of tests/copy, tests/data, tests/design, tests/domain, tests/edgeFunctions, tests/lint, tests/security and tests/ui that came with the ordered work and had no entry. THE CLASS, MEASURED FOR EACH FILE when its entry was written, by the shared predicate tests/lint/mutationCoverage.shared.mjs :: subjectCouplingOf: the file imports a module of src, api or scripts, or reads production source from disk, and asserts on what came back (tests/design/blotGrey.test.js names its stylesheet as path parts, which the predicate does not read; read by hand). WHY RATIONALE, NOT kind:'mutation': the code a sweep plant would change is the code each file already runs or reads, so a plant would prove only that a test tests its own subject (the reason of generators-tree-admitted-subject-coupled-2026-08-30); and a sweep plant's revert is a git checkout in the live shared worktree, which the shared-tree protocol forbids. WHAT IS NOT CLAIMED: no mutant was run for these entries; a file whose lane ran one says so in its own head or in its lane's STATE.",
+    "pglite-chain-executed-2026-12-22": "THE ONE GROUND (2026-12-22): the PGlite suites of tests/security that came with the ordered work and had no entry. THE CLASS, MEASURED FOR EACH FILE when its entry was written: the file, by itself or through its bench under tests/security, boots PGlite, lays the committed migrations on it and asserts on what the database answers. WHY RATIONALE, NOT kind:'mutation': the subject is committed migration SQL, which the suite executes; a plant would change a shared migration file in the live worktree, and each boot is heavy (the reasons of pglite-executed). WHAT IS NOT CLAIMED: no mutant was run for these entries; a file whose lane ran one says so in its own head or in its lane's STATE.",
+    "shared-cases-coupled-2026-12-22": "THE ONE GROUND (2026-12-22): files whose assertions stand in a shared module of cases or a shared helper under tests, and not in the file itself. THE CLASS, MEASURED FOR EACH FILE when its entry was written by following its imports inside tests: the file or its shared cases import production modules, and the shared module asserts on what they give. WHY RATIONALE, NOT kind:'mutation': as subject-coupled-2026-12-22. WHAT IS NOT CLAIMED: no mutant was run for these entries."
   },
   "invariants": {
     "tests/security/servedVeilWhole.pglite.test.jsx": { "kind": "rationale", "rationale": "SERVER-VEIL 19 and every later veil seat (migration 217, and its client twin): the lane's own guarantees whole on every road, one block a label. Each block red first at its cure's parent, its plants red and each file restored byte for byte (sha256 checked): the file first at d3c58f216 (SERVER-VEIL 19, R1), each later block with its own cure's commit; each block's red-first run and plants in the lane's STATE (docs/chair/2026-12-05/sixteenth/server-veil/STATE.md), under its label's own section. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, as every pglite-executed proof beside it; its mutation target is committed migration SQL and the client twin, and each boot is heavy. Introduced on lane/server-veil-2026-12-06; in the join by merge 45 (THE JOIN'S CURES 11 found it without a row; the chair's T-2 point 3 (a))." },
@@ -5440,6 +5443,1118 @@
     "tests/lint/appVoice.walker.test.js": {
       "kind": "rationale",
       "rationale": "Introduced by PLAIN LAST 1, unit 6 (lane/plain-last-2026-12-14; its STATE is docs/chair/2026-12-13/nineteenth/plain-last/STATE.md): the guard that the app does not speak of itself (N-90). It reads the app's own surfaces (src/copy and src/components, less the legal, staff and developer pages, a shut door's own page and the look's samples) for five rules drawn from the plain lanes' cured rows: the machinery's names, a forecast of a wait, the app's we, the old verb for making a settlement, and the retired second words. A line that breaks a rule is a finding unless it is a row of the shrink-only register tests/lint/appVoice.register.json, each row counted and naming its keeper, under two ceilings that only fall. Built red first: one plant a rule, a line the lanes retired, each red naming its own rule, taken out with the file's sha256 shown equal, as that STATE records. WHY RATIONALE, NOT kind:'mutation': the walker carries the same five plants IN MEMORY beside their cured twins and runs them on every run, so each rule's catching power is proven with no sweep plant; and a sweep plant's revert is a git checkout of the mutated file against the live shared worktree, which the program's shared-tree protocol forbids (the standing reason at wf8a-faith-kind-pools-executed-2026-08-21). Entry signed by the seat PLAIN LAST 3 (N-96 (a)), the chair's row (iv) of merge 38."
+    },
+    "tests/copy/compendiumWordsBritish.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/contactDescBritish.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/cultureLinesBritish.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/defenceGroupsPrinted.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/defencePrinted.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/houseDescBritish.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/houseNamesBritish.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/legalNoteWords.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/oneSupportAddress.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/sectionLabelsBritish.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/serviceLinesBritish.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/serviceNamesBritish.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/siteLabelsBritish.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/townFit.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/townFitCrisis.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/townFitDoor.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/copy/townFitGoods.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/basePowerNames.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/basePowerNamesWords.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/blocNames.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/governmentGrid.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/namingSignedSwaps.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/people/governmentPerson.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/people/nameParts.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/seatTitles.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/data/titleOfTheSeat.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/accountPagesOnPaper.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/blotCurrentSectionLink.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/blotGrey.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/blotNoBoxBeforeSheet.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/boxedPanels.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/compendiumFiltersGap.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/compendiumFoldMark.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/editKitInks.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/galleryMakerPage.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/lookRowPlateRing.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/paperEdgeLaw.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/routeSheetFloors.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/design/signinBlotGap.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/domain/facts/finalRecordCensusPlanted.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/domain/townEdit/weightUnweighedCallers.scan.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/edgeFunctions/aCityIsNarrated.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/edgeFunctions/buildAndRevise.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/edgeFunctions/narrationWithoutDailyLife.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/generators/alpinePastureFeeds.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/basePowerNamesAtBirth.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/conflictNoTwice.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/crimeCrisisOnce.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalBrakes.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalCapture.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalDefence.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalOpening.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalPower.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalRoad.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalRungs.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalTake.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/criminalTakeStopped.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/crisisAddsNoPower.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/culturesChosenOnly.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/featureNoRepeat.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/forcedGoodAlwaysExported.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/forgedLinesSayWho.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/incomeSettlers.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/incomeShares.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/incomeSharesCall.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/laterStepsOneSeat.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/needListOnce.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/pastBeforeTheGovernment.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/castMembersBeforeBase.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/culturesAfrican.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameDie.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameFormsGuarantee.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameMaker.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameMakerWiring.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameOriginNotTown.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsArabic.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsCeltic.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsCelticPeoples.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsEastAsian.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsGermanic.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsGreek.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsLatin.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsMesoamerican.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsNorse.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsSlavic.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsSouthAsian.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsSteppe.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameRowsSteppePeoples.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameSeatsByBirth.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/nameTownYields.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/namesOffered.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/namesOwnLanguage.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/namesWired.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/noOwnParent.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/oneWordNameTaken.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/tieKindCap.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/tieKindLean.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/tieKindWiden.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/people/townNameJoin.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/power/rulerKinBasePowerNames.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/routeTerrainResources.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/rulerPlaceLaw.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/rulerPlaceTail.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/seatAloneOnTheList.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/seatDecidedAfterTheLastEconomy.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/siegeUnderground.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/weightPass.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/lint/governmentNeverAPower.walker.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/lint/guideControls.guard.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/lint/noGreenWords.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/lint/oneList.walker.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/lint/oneSpelling.walker.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/authRecoveryCounts.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/autoReloadGoesOn.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/balanceReadFaster.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/cardEyeBeforePress.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/cardEyeEveryDrawnId.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/cardEyeWholeSave.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/cardFocusReadsThePagePhone.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/chainEyePressWhole.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/chainPowerFieldEye.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/chainPressRetiresStale.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/chainRenameCarry.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/chronicleLooserForms.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/chronicleSlugFromLabel.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/closedEventNewsLine.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/closedPersonCardTwin.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/closedPowerFigures.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/codeCreditsNotLost.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/countOfPictures.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/creditGrantsOnTheChain.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/creditsOfAReturnedPayment.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/criminalOrderOwnPart.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/dayOfItsOwn.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/debtPaidOnce.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/dossierBoughtAgain.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/dossierSearchExampleWithheld.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/dossierSearchWords.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitCarry.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitCarryFold.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitHiddenCount.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitInert.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitOneEye.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitPage.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitRegenReport.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitSecretEye.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitSecretTrue.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitSignedOut.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitSwitch.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitSwitchWriter.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editKitUnmarked.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editModeSharedCopy.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/editPageLockedShare.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editPageNameOnly.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editPagePressedSignal.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/editPagePreview.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editPageSharing.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editPageSwitch.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsAgreement.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/editTabsAlwaysOn.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsBookmarkActions.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsCarryAgreement.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/editTabsCrisis.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsDailyLife.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsDefense.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsEconomics.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsFoundations.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsGuidance.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsHeldLineForms.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsInstitutions.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsMagic.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsNpcs.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsNpcsSecretEye.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsNpcsWordsOneWay.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsOutlook.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsOverview.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsPageTwin.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsPlotHooks.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsPower.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsPowerNoShare.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsRelationships.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsResources.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsRumors.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsServerKinds.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsServices.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/editTabsShareLine.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsSpokenNames.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/editTabsTraditions.test.jsx": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/enginePostedLists.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/fasterReads.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/finalGatesHeldPlanted.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/firstHundredRoll.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/foundersHallOnTheServer.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/frozenPageDoor.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/galleryByMakerName.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/galleryCommentReplies.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/galleryCommentVotes.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/galleryListsReadATile.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/galleryMakerIdentity.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/galleryPublicNameUngated.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/galleryReactionPick.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/gallerySearchPlainLetters.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/hashAndSealFindTheirExtension.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/hiddenPowersUnsaid.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/hideAllTakesRumours.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/hideGoesFirst.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/hideGoesFirstRoads.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/hidesCarriedWithTheirCard.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/hookNamesMakerOnly.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/keptAsWrittenAndAsRemoved.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/liftedRumorServed.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/limits.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/makerImportCopy.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/makersKeyFromTheVault.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/makersOwnWords.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/makersOwnWordsFaced.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/makersOwnWordsHeldBack.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/namesWithTheirMarks.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/narrationLineReadsThePage.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/newWordsEveryRoad.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/paidTokenKeepsItsMark.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/privateLinkNoRumour.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/readersFace.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/readersFaceBeside.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/readersFaceCases.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/readersFaceHides.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/readersFaceNames.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/readersFaceTwoPages.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/readersFaceWhole1.test.js": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/readersFaceWhole2.test.js": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/readersFaceWhole3.test.js": {
+      "kind": "rationale",
+      "ref": "shared-cases-coupled-2026-12-22"
+    },
+    "tests/security/redeemCodeTakenAgain.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/registerClassesMadeTrue.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/removedNarrationSharedCopy.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/renameOntoHiddenName.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/renameRoadsHiddenName.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/requestsAndTickets.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/rumourEditsServed.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/rumoursReaderNoTruth.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/searchResultsAsPage.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/seatsTransfers.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/servedBacksArticle.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/servedBacksPushLine.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/servedBacksSums.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/servedPageDoorParity.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/servedPageDoorReads.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/servedPowerRowKeys.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/servedSharesAddUp.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/serverColumnsNamed.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/shareAnySavedSettlement.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/shareOneWay.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/sharedChronicleByLifecycle.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/sharedCopyFollowsThePage.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/showingKeepsToItsOwn.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/shownPowerRowDoor.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/singleTextEyes.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/smallCures.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/staffReadsOwnSignIn.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/staffsDoors.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/staffsListsAndMaps.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/storeBacksLineArticle.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/storeBacksLineHidden.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/theCounts.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/ticketNumbersAndThreads.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/tieKindsHiddenAtRest.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/townPagesConnectionsReaders.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/townPagesOneDoor.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/townPagesPersonOneDoor.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/townPagesSecretLineReaders.pglite.test.jsx": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/security/veilMarksOwnWords.test.js": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/withheldNamesWithAMark.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/security/wordsFollowARename.pglite.test.js": {
+      "kind": "rationale",
+      "ref": "pglite-chain-executed-2026-12-22"
+    },
+    "tests/ui/compendiumEntryCensus.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/ui/galleryTitleContract.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/ui/savedHeadStripInTheBar.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/ui/savedSettlementTitleContract.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/ui/spineRecordOnPaper.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
+    },
+    "tests/ui/townPowersCanonElsewhere.test.jsx": {
+      "kind": "rationale",
+      "ref": "subject-coupled-2026-12-22"
     }
   },
   "meta": {
