@@ -3399,6 +3399,14 @@ async function dispatchStripeEvent(
 
       if (profile?.userId) {
         if (profile.isFounder) {
+          // The chair keeps premium; the subscription is gone all the same, so its id goes too, or the
+          // account goes on offering to manage it. Only where it is still the deleted one, and fail loud,
+          // as the arm below does.
+          const { error: founderClearErr } = await supabase.from('profiles')
+            .update({ stripe_subscription_id: null })
+            .eq('id', profile.userId)
+            .eq('stripe_subscription_id', subscription.id);
+          if (founderClearErr) throw new Error(`Clearing a Founder's subscription id failed: ${founderClearErr.message}`);
           console.log(`User ${profile.userId} kept premium after subscription deletion (Founder Lifetime)`);
           break;
         }

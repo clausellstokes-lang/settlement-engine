@@ -850,6 +850,68 @@ scopedEnv.test('a REDELIVERED delete on an already-free user is a no-op (no rete
   assertEquals(stub.rpc.some((c) => c.fn === 'handle_premium_downgrade'), false);  // idempotent — not re-downgraded
 });
 
+// ── A Founder whose own subscription ends: the id goes, premium stays ────────
+/** One profile row; an update reaches it only where every filter matches, as the database's would. */
+function makeFounderRowStub(recorded: string, updateError: { message: string } | null = null) {
+  const claims = makeClaimTable();
+  const row: Record<string, unknown> = { id: 'founder_u', is_founder: true, stripe_customer_id: 'cus_sub', stripe_subscription_id: recorded, tier: 'premium' };
+  const rpc: string[] = [];
+  const authUpdates: unknown[] = [];
+  // deno-lint-ignore no-explicit-any
+  const client: any = {
+    auth: { admin: { updateUserById: (_id: string, attrs: unknown) => { authUpdates.push(attrs); return Promise.resolve({ error: null }); } } },
+    from: (table: string) => table === 'processed_webhook_events' ? claims.builder() : ({
+      select: () => {
+        const b = { eq: () => b, ilike: () => b, maybeSingle: () => Promise.resolve({ data: table === 'profiles' ? { ...row } : null, error: null }) };
+        return b;
+      },
+      update: (vals: Record<string, unknown>) => {
+        const wants: Array<[string, unknown]> = [];
+        // deno-lint-ignore no-explicit-any
+        const b: any = {
+          eq: (col: string, v: unknown) => { wants.push([col, v]); return b; },
+          then: (done: (v: unknown) => unknown) => {
+            if (!updateError && wants.every(([col, v]) => row[col] === v)) Object.assign(row, vals);
+            return Promise.resolve({ error: updateError }).then(done);
+          },
+        };
+        return b;
+      },
+    }),
+    rpc: (fn: string) => { rpc.push(fn); return Promise.resolve({ error: null }); },
+  };
+  return { row, rpc, authUpdates, claims, adminClient: () => client };
+}
+const ended = async (stub: ReturnType<typeof makeFounderRowStub>, subId: string) => {
+  const body = subscriptionDeletedEvent(subId);
+  return await handleStripeWebhook(req(body, { 'stripe-signature': await sign(body, SECRET) }), stub);
+};
+
+scopedEnv.test('a FOUNDER whose subscription ends: its id goes, and premium stays', async () => {
+  const stub = makeFounderRowStub('sub_F');
+  assertEquals((await ended(stub, 'sub_F')).status, 200);
+  assertEquals(stub.row, { id: 'founder_u', is_founder: true, stripe_customer_id: 'cus_sub', stripe_subscription_id: null, tier: 'premium' });
+  assertEquals([stub.rpc.includes('handle_premium_downgrade'), stub.authUpdates.length], [false, 0]);
+});
+
+scopedEnv.test("a FOUNDER's older subscription reported late: nothing changes", async () => {
+  const stub = makeFounderRowStub('sub_NEW');
+  const before = { ...stub.row };
+  assertEquals((await ended(stub, 'sub_OLD')).status, 200);
+  assertEquals(stub.row, before);
+  assertEquals([stub.rpc.includes('handle_premium_downgrade'), stub.authUpdates.length], [false, 0]);
+});
+
+scopedEnv.test("a FOUNDER's id that could not be cleared fails loud, so that the notice comes again", async () => {
+  const stub = makeFounderRowStub('sub_F', { message: 'write refused' });
+  // It is thrown out of the handler (the platform answers 500), and the event's claim is given back for the next delivery.
+  let said = '';
+  await ended(stub, 'sub_F').catch((e) => { said = String(e.message); });
+  assertEquals(said, "Clearing a Founder's subscription id failed: write refused");
+  assertEquals(stub.claims.releases, ['evt_del_sub_F']);
+  assertEquals(stub.row.stripe_subscription_id, 'sub_F');
+});
+
 // ── customer.subscription.updated: pause / resume (downgrade audit + addendum) ─
 // Stripe's portal "pause" sets pause_collection WITHOUT a .deleted — so a paused
 // Cartographer sub must downgrade (it no longer pays), and resumption must restore.
