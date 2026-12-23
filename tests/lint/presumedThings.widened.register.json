@@ -2076,6 +2076,12 @@
     "after-base: whole-copy-2026-12",
     "Scribes copy and keep the books of the faith, and the devout guard them.",
     "f933a464ab51f446"
+   ],
+   [
+    "house: theater",
+    "family",
+    "A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a wor",
+    "31f4902de265c111"
    ]
   ],
   "src/data/defenceWeights.js": [
@@ -6781,6 +6787,18 @@
     "after-base: close-unprinted",
     "Funeral rites, said by the parish priest, who comes or is sent for.",
     "c0f3deced43ff3eb"
+   ],
+   [
+    "house: theater",
+    "family",
+    "Hire a theatre for private performances or special events.",
+    "9b9919b28a9f58e8"
+   ],
+   [
+    "house: theater",
+    "family",
+    "Hire theatre space during off-hours for private performances or rehearsals.",
+    "a5b94c14a95d6c68"
    ]
   ],
   "src/data/institutionalCatalog.js": [
@@ -7731,6 +7749,18 @@
     "after-base: close-false",
     "A stone quarry and its dressing yards, worked whenever good stone can be had.",
     "5e6eade704056c99"
+   ],
+   [
+    "house: theater",
+    "family",
+    "Cities keep permanent theatres.",
+    "1db9c5f191da163f"
+   ],
+   [
+    "house: theater",
+    "family",
+    "the theatre manager",
+    "89a9091a9c07f2b4"
    ]
   ],
   "src/data/magicTraditionHouses.js": [
@@ -9051,6 +9081,24 @@
     "family",
     "In a hard year, the families who got the musty grain will be the ones who go hungry, and they will know why",
     "e5a644643d22e6fd"
+   ],
+   [
+    "house: theater",
+    "family",
+    "the theatre manager",
+    "89a9091a9c07f2b4"
+   ],
+   [
+    "house: theater",
+    "family",
+    "The cast is close to walking out, and a theatre with no players closes",
+    "651bbcaab1abe189"
+   ],
+   [
+    "house: theater",
+    "family",
+    "Lets the theatre's cellar be used at night by people whose business it does not ask about",
+    "5a85caf7e30a4850"
    ]
   ],
   "src/data/personHooksByTitle.js": [
@@ -9095,6 +9143,12 @@
     "family",
     "Their star performer has received a letter that has frightened them into silence.",
     "f176f0a76a503c1e"
+   ],
+   [
+    "house: theater",
+    "family",
+    "The owner of the theatre has sold it to someone who will not give a name, and the lease ends at midsummer.",
+    "57c1520ad2c647c5"
    ]
   ],
   "src/data/powerData.js": [
@@ -11487,6 +11541,12 @@
     "family",
     "Craft guilds (100-150+)",
     "7879ea7be9a45494"
+   ],
+   [
+    "house: theater",
+    "family",
+    "Theatre, music, commissioned art",
+    "a4467f597494500d"
    ]
   ],
   "src/data/traditionCorpus.js": [
@@ -14513,6 +14573,12 @@
     "family",
     "The clergy's hidden files are being read out before witnesses, and the official who kept them for pay is being asked why",
     "39243cedc1306eb2"
+   ],
+   [
+    "house: theater",
+    "family",
+    "With enforcement restored, the official came clean; the theatre was confessed, and the fees refunded on the courthouse s",
+    "d4c5ed12b48dd824"
    ]
   ],
   "src/domain/display/causeConjunctionRole/criminal.js": [
@@ -15093,6 +15159,18 @@
     "family",
     "With the clergy's scandal resolved, the envoy came clean; the misdirected inquiries were answered honestly, however late",
     "a23ed2b79d772883"
+   ],
+   [
+    "house: theater",
+    "family",
+    "With the occupation ended, the envoy came clean; the pre-approved theatre was confessed, and the reported petitioners so",
+    "01e52605dae3063a"
+   ],
+   [
+    "house: theater",
+    "family",
+    "It is public that the envoy's protests were theatre by agreement, and the petitioners who were reported for asking help ",
+    "77115382c17826d7"
    ]
   ],
   "src/domain/display/causeConjunctionRole/dissident.js": [
@@ -20227,6 +20305,12 @@
     "family",
     "Hundreds of houses of worship across every district, the faith woven into each neighbourhood.",
     "72cdf865945d9470"
+   ],
+   [
+    "house: theater",
+    "family",
+    "Several standing theatres worked by professional companies, a mark of urban culture.",
+    "65d187702fc0a8e7"
    ]
   ],
   "src/domain/display/labelBands.js": [
@@ -21239,6 +21323,12 @@
     "after-base: whole-copy-2026-12",
     "Smuggling & contraband",
     "b497b63970bd792f"
+   ],
+   [
+    "house: theater",
+    "family",
+    "Performance & theatre",
+    "c69c5a1c398cc985"
    ]
   ],
   "src/domain/display/realmArcSentences.js": [
@@ -23015,6 +23105,24 @@
     "after-base: whole-copy-2026-12",
     "without *legitimizing the insurgency",
     "c477728d222a08de"
+   ],
+   [
+    "house: theater",
+    "family",
+    "envoy's protests were *theatre by agreement, and",
+    "f55cfca8caa38c80"
+   ],
+   [
+    "house: theater",
+    "family",
+    "the *theatre was confessed, and",
+    "7d69a12e2a14e0a3"
+   ],
+   [
+    "house: theater",
+    "family",
+    "the pre-approved *theatre was confessed, and",
+    "c51bea9368d40103"
    ]
   ],
   "src/domain/display/tradeFlowEconomics.js": [

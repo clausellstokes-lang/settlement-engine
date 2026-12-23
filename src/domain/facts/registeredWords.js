@@ -465,7 +465,7 @@ const HAND_WRITTEN_HEAD = /^(?:watch|walls?|gates?|palisade|earthworks?|monaster
 const phrasePattern = (words) => {
   const esc = (/** @type {string} */ w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const last = words[words.length - 1].replace(/'s$|s'$|'$/, '').replace(/ies$/, 'y').replace(/(?<!s)s$/, '');
-  const body = [...words.slice(0, -1).map((w) => esc(w).replace(/'s$|s'$/, "(?:'s|s'|s)?")), esc(last).replace(/y$/, '(?:y|ies)')].join('\\s+');
+  const body = [...words.slice(0, -1).map((w) => esc(w).replace(/'s$|s'$/, "(?:'s|s'|s)?")), esc(last).replace(/y$/, '(?:y|ies)').replace(/^theater$/, 'theat(?:er|re)')].join('\\s+');
   return { key: [...words.slice(0, -1), last].join(' '), re: new RegExp(`\\b${body}(?:s|es|'s|s')?\\b`, 'i') };
 };
 
