@@ -5,7 +5,8 @@
 - Done, all six points, each pushed: with the forge on the server, the eight kinds of change that work a settlement over are worked there by the
   same door. The record, the "What changes" lines and the refusals equal the browser's door, after JSON, for all eight kinds in a thorp, a town,
   a city, a metropolis and a town with everything forced on, whole and cut after every working.
-- One press costs one request up to a metropolis, two or three with everything forced on; never more than five workings (the longest change found).
+- On this machine one press costs one request up to a metropolis, two to four with everything forced on. A slower host takes more: five workings
+  are the longest change found, one a request at the worst, and the browser stops at six.
 - A press nobody answers leaves the working copy and every chosen name as they stood, "Yes" or "No" alike, and one line says why.
 - THE JOIN MUST BUILD THE ENGINE BUNDLE (`npm run build:edge-shared`): I committed none, so tests/build/engineTownChange*.test.js, the function's
   own Deno cases and the browser tests are green only with a bundle built from this tree.
@@ -23,7 +24,10 @@ Milliseconds of processor time (the function's own module loaded before the cloc
 | town | 162 KB | 877, one | 638, one | 575, one |
 | city | 249 KB | 1,083, one | 910, one | 810, one |
 | metropolis | 395 KB | 1,217, one | 1,085, one | 961, one |
-| everything forced on | 963 KB, at most 1,258 KB | 1,202 + 1,216 + 1,244, three | 1,227 + 1,413, two | 1,260 + 1,369, two |
+| everything forced on | 963 KB, at most 1,405 KB | 1,202 + 1,216 + 1,244, three | 1,227 + 1,413, two | 1,260 + 1,369, two |
+
+The longest change, an institution under a ruler of the maker's choice: thorp 545, town 1,257, city 1,403, metropolis 1,551, one request each;
+everything forced on 1,388 + 1,347 + 1,298 + 1,349, four.
 
 The time that passes is about two thirds of it. On a slower machine a press takes more requests, not longer ones: a request makes its first
 working whatever it costs, and begins another only inside WORK_BUDGET_MS (1,200 ms). NOT MEASURED on the hosted function: no deploy was mine.
