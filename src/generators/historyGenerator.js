@@ -649,18 +649,18 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
     return cats[0];
   };
 
-  // Pick categories (no repeats)
+  // Pick categories: one roll a slot, and a kind may come again. The old "no repeats" sent a long past
+  // through all eight kinds, so the three kinds that hold one event alone (the Purge, the Occupation, the
+  // Migration) stood in nearly every city. `usedNames` keeps an event from coming twice; a slot whose kind is
+  // used up stays empty, as before.
+  //
+  // The number of slots is unchanged, and so is the way they are spread over the settlement's age: an old
+  // place still remembers more than a young one, and the caps by size above stand
+  // as they were.
   const events = [];
-  const usedCats = new Set();
   const usedNames = new Set(); // prevent same event template appearing twice
   for (let i = 0; i < eventCount; i++) {
-    let cat,
-      attempts = 0;
-    do {
-      cat = pickCategory();
-      attempts++;
-    } while (usedCats.has(cat) && attempts < 5);
-    usedCats.add(cat);
+    const cat = pickCategory();
 
     // Seeded pick among ALL still-unused templates matching this category (was a
     // find() that always returned the first match → no variety, and a re-picked
@@ -738,7 +738,7 @@ const generateRelationshipEvent = (age, tier, config, context, worldLaw, hookFac
     anchoredTypes.add(cat);
 
     const contextTokens = generateTradeNarrative2(cat, context) || {};
-    if (_rng() < 0.6) {
+    if (_rng() < 0.1) { // rarely: at 0.6 the same eight events (the Siege for every disaster) were most places' past
       const anchorType = ANCHOR_TYPE_MAP[cat];
       const tmpl = anchorType
         ? HISTORICAL_EVENTS_DATA.find(event => (

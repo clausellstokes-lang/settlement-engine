@@ -360,10 +360,10 @@ export const generateStress = (settlement, config = {}) => {
   const sorted = fired.sort(
     (a, b) => (STRESS_SEVERITY_WEIGHT[b] || 0) - (STRESS_SEVERITY_WEIGHT[a] || 0)
   );
-  // Second stress: only fires ~10% of the time when a primary exists
+  // Second stress: where two or more arose, a second stays three times in ten
   const active = sorted.length === 0 ? []
                : sorted.length === 1 ? sorted
-               : _rng() < 0.10 ? sorted.slice(0, 2) : sorted.slice(0, 1);
+               : _rng() < 0.30 ? sorted.slice(0, 2) : sorted.slice(0, 1);
 
   if (active.length === 0) return null;
   if (active.length === 1) return buildStressEntry(name, active[0], STRESS_TYPE_MAP[active[0]]);
