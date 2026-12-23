@@ -48,6 +48,9 @@ beforeAll(async () => {
 const stakeOf = (s, kind, power) => ([].concat(s.stress || []).find((/** @type {any} */ e) => e?.type === kind)?.cast?.stakes || [])
   .find((/** @type {any} */ k) => k.factionId === power);
 
+/** @param {any} s @returns {string[]} the powers on the roster */
+const powersOf = (s) => (s.powerStructure?.factions || []).map((/** @type {any} */ f) => f.faction);
+
 /** [seed, kind, power, the reason now stored] where the crisis's own power was stored as untouched (the census's r2s- arm). */
 const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   ["r2s-famine-village-2", "famine", "Grain Holders", "holdsFood"],
@@ -68,12 +71,12 @@ const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   ["r2s-recently_betrayed-metropolis-1", "recently_betrayed", "The Inquiry", "leadsInquiry"],
   ["r2s-recently_betrayed-metropolis-2", "recently_betrayed", "The Inquiry", "leadsInquiry"],
   ["r2s-recently_betrayed-metropolis-3", "recently_betrayed", "The Inquiry", "leadsInquiry"],
-  ["r2s-plague_onset-town-1", "plague_onset", "Quarantine Council", "chargedWithSickness"],
+  ["r2s-plague_onset-town-5", "plague_onset", "Quarantine Council", "chargedWithSickness"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was town-1
   ["r2s-plague_onset-city-0", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-city-1", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-city-2", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-metropolis-0", "plague_onset", "Quarantine Council", "chargedWithSickness"],
-  ["r2s-plague_onset-metropolis-0", "plague_onset", "The Establishment", "chargedWithSickness"],
+  ["r2s-plague_onset-metropolis-48", "plague_onset", "The Establishment", "chargedWithSickness"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was metropolis-0
   ["r2s-plague_onset-metropolis-1", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-metropolis-1", "plague_onset", "The Administrative Circle", "chargedWithSickness"],
   ["r2s-plague_onset-metropolis-2", "plague_onset", "Quarantine Council", "chargedWithSickness"],
@@ -84,11 +87,11 @@ const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   ["r2s-politically_fractured-town-0", "politically_fractured", "The Independent Bloc", "claimsToGovern"],
   ["r2s-politically_fractured-town-3", "politically_fractured", "Third Bloc (Neutrals)", "courted"],
   ["r2s-indebted-village-0", "indebted", "Creditor's Representative", "creditorAgent"],
-  ["r2s-indebted-metropolis-3", "indebted", "Nobility", "someHoldDebt"],
-  ["r2s-indebted-metropolis-3", "indebted", "Crown Creditors (Noble Coalition)", "holdsDebt"],
-  ["r2s-infiltrated-village-0", "infiltrated", "The Independent Bloc", "infiltrator"],
+  ["r2s-indebted-metropolis-8", "indebted", "Nobility", "someHoldDebt"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was metropolis-3
+  ["r2s-indebted-metropolis-8", "indebted", "Crown Creditors (Noble Coalition)", "holdsDebt"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was metropolis-3
+  ["r2s-infiltrated-village-4", "infiltrated", "The Independent Bloc", "infiltrator"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was village-0
   ["r2s-succession_void-village-0", "succession_void", "The Highborn Circle", "claimsSuccession"],
-  ["r2s-succession_void-town-3", "succession_void", "Gentry", "claimantsNeedIt"],
+  ["r2s-succession_void-town-4", "succession_void", "Gentry", "claimantsNeedIt"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was town-3
   ["r2s-insurgency-town-0", "insurgency", "Reform Movement", "leadsChallenge"],
   ["r2s-slave_revolt-city-1", "slave_revolt", "Merchants", "revoltCutsLabour"],
   ["r2s-slave_revolt-metropolis-0", "slave_revolt", "Abolitionist Network", "aidsRevolt"],
@@ -97,10 +100,10 @@ const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   // struggles (gainsChurch: the seat is contested); the lowest r2s-slave_revolt-metropolis whose Religious Authorities store the
   // split is metropolis-69 (69 90 115 155 158 176 of 200)
   ["r2s-slave_revolt-metropolis-69", "slave_revolt", "Religion", "pressedToJudge"],
-  ["r2s-wartime-village-0", "wartime", "Merchants", "warCostsIt"],
+  ["r2s-wartime-village-30", "wartime", "Merchants", "warCostsIt"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was village-0
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-wartime-city-0's church lit gains while the seat struggles; the
   // lowest r2s-wartime-city whose Religious Authorities store the split is city-6 (6 12 13 20 36 53 59 68 of 200)
-  ["r2s-wartime-city-6", "wartime", "Religion", "warNeedsIt"],
+  ["r2s-wartime-city-12", "wartime", "Religion", "warNeedsIt"], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was city-6
   ["r2s-wartime-city-1", "wartime", "Merchants", "warDivides"],
   ["r2s-mass_migration-hamlet-0", "mass_migration", "Newcomers' Settlement", "speaksForNewcomers"],
   ["r2s-mass_migration-town-1", "mass_migration", "Merchants", "guildsThreatened"],
@@ -110,6 +113,7 @@ describe('a power the crisis itself raised is never stored as untouched by it', 
   // a plain parameterless loop in place of the parked `it.each` (TAIL-CLOSE-TESTS-C): the same cases and assertions
   for (const [seed, kind, power, key] of FALSE) {
     it(`${seed} (${kind}): ${power} stores its own stake, keeping the waverer's split (red at aa78d1ec9: "it could side with either camp")`, () => {
+      expect(powersOf(birth(seed)), `premise: ${power} stands in ${seed}`).toContain(power);
       const k = stakeOf(birth(seed), kind, power);
       expect(k).toEqual({ factionId: power, stake: 'split', reason: STAKE_REASONS[key] });
       // anchored: the line above pins the stored stake whole, so its reason is live
@@ -158,10 +162,10 @@ describe('a power the crisis has not touched prints no stake row', () => {
     // quarrel with Merchant Guild Council" (the record still stores the untouched split): touched, the row's premise gone. Re-picked by this
     // row's own predicate (the record stores Merchant Guilds' untouched split; the famine section prints other rows and none for it), the
     // lowest r2s-famine-city after -1: city-9 (the first three: 9, 10, 15). Was r2s-famine-city-1 (the KEEP below still reads city-1's other rows).
-    ['r2s-famine-city-0', 'famine', 'The Landed Bloc'], ['r2s-famine-city-9', 'famine', 'Merchants'],
+    ['r2s-famine-city-89', 'famine', 'The Landed Bloc'], /* RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was city-0 */ ['r2s-famine-city-9', 'famine', 'Merchants'],
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-indebted-city-3's Military/Guard lit stores no stake; the lowest r2s-indebted-city after -1 whose
     // Military/Guard stores the untouched split and holds no quarrel of its own is city-7 (city-0's prints its quarrel with the seat)
-    ['r2s-indebted-city-1', 'indebted', 'Military'], ['r2s-indebted-city-7', 'indebted', 'Military'],
+    ['r2s-indebted-city-0', 'indebted', 'Military'], /* RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was city-1 */ ['r2s-indebted-city-7', 'indebted', 'Military'],
   ];
   /** @param {string} seed @param {string} kind */
   const rowsOf = async (seed, kind) => {
@@ -171,6 +175,7 @@ describe('a power the crisis has not touched prints no stake row', () => {
   // a plain parameterless loop in place of the parked `it.each` (TAIL-CLOSE-TESTS-C): the same cases and assertions
   for (const [seed, kind, power] of SILENT) {
     it(`${seed} (${kind}): ${power} prints no row (red at aa78d1ec9: "has no stake yet"); the record keeps its split`, async () => {
+      expect(powersOf(birth(seed)), `premise: ${power} stands in ${seed}`).toContain(power);
       const rows = await rowsOf(seed, kind);
       // TAIL-CLOSE-TESTS-C: the liveness anchor: the section's other rows still print (the header's KEEP), so its rows are read
       expect(rows.length, `${seed}: the ${kind} section prints its other rows`).toBeGreaterThan(0);

@@ -38,17 +38,18 @@ const services = (s) => Object.values(s.availableServices || {}).flat().map((r) 
 
 // V6 [seed, the status that must not print, the status that prints instead]
 const BENCH = [
-  ['r2r-town-1', 'Court + Prison', 'Council bench + Prison'],
+  ['r2r-town-0', 'Court + Prison', 'Council bench + Prison'], // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was r2r-town-1, where no prison stands now
   ['r2r-town-16', 'Court only', 'Council bench only'],
   ['r2r-town-6', 'Court only', 'Town hall bench only'],
-  ['r2r-town-149', 'Court + Prison', 'Town hall bench + Prison'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-54
+  ['r2r-town-25', 'Court + Prison', 'Town hall bench + Prison'], // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was r2r-town-149, where no prison stands now
+  // // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-54
 ];
 // V7 [seed, what must not print, what prints instead]
 const GATES = [
   ['r2r-city-1', 'Everyone comes and goes by the gates', 'The garrison and city watch keep the gates, but smugglers have ways in beneath the walls.'],
 ];
 // [seed, a true sibling that must still print]
-const KEPT_STATUS = [['r2r-town-0', 'Court + Prison']]; // a courthouse stands
+const KEPT_STATUS = [['r2r-town-11', 'Court + Prison']]; // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): was r2r-town-0, whose council hears the cases now; a courthouse stands
 const KEPT_GATES = [['r2r-town-0', 'Everyone comes and goes by the gates, so smugglers have to get past the town watch.']]; // no house beneath the walls
 
 beforeAll(async () => {
@@ -72,6 +73,9 @@ describe('V5: the campaign is the table\'s campaign', () => {
 describe('V6: the Legal Infrastructure row names the bench that stands', () => {
   test('<seed>: "<gone>" does not print; "<instead>" does (every BENCH row)', () => {
     expectNoSeedFailures(collectSeedFailures(BENCH, ([seed, gone, instead]) => {
+      const houses = TOWN.get(seed).institutions.map((i) => i.name);
+      expect(houses.some((n) => /courthouse/i.test(n)), `premise: no courthouse stands in ${seed}`).toBe(false);
+      expect(houses.some((n) => /prison|gaol/i.test(n)), `premise: a prison stands in ${seed} where its row says one`).toBe(/Prison/.test(instead));
       const row = legal(TOWN.get(seed));
       expect(row?.status, `${seed}: "${gone}" does not print`).not.toBe(gone);
       expect(row?.status, `${seed}: "${instead}" does`).toBe(instead);
@@ -79,6 +83,7 @@ describe('V6: the Legal Infrastructure row names the bench that stands', () => {
   });
   test('<seed> keeps "<kept>" (a courthouse stands) (every KEPT_STATUS row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEPT_STATUS, ([seed, kept]) => {
+      expect(TOWN.get(seed).institutions.some((i) => /courthouse/i.test(i.name)), `premise: a courthouse stands in ${seed}`).toBe(true);
       expect(legal(TOWN.get(seed))?.status, `${seed} keeps "${kept}" (a courthouse stands)`).toBe(kept);
     }), 'V6: where a courthouse stands the court status still prints');
   });

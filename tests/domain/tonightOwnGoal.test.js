@@ -77,7 +77,8 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
     // words (its secret), never the role's line (was: Publicola Maximus, /^do Iulia Laenas a favour /)
     // RE-AIMED 2026-12-22 (the grid's law): the two readers' towns above (was Severus Sabinus and Eudoxia Bryennios)
     expect(by('rpf-city-succession_void+politically_fractured-1', 'Hierophon son of Herakleides')?.line).toBe('make sure every decision of Organized Crime this season goes out under their own name.');
-    expect(by('rpf-village-politically_fractured-2', 'Eo Hyunji')?.line).toBe('find one person willing to speak against Gil Yeonghwan, and keep them safe until they do.');
+    // RE-KEYED BY IDENTITY 2026-12-23 (d4c98b156a, thirteen cultures: the village is of another people): the same instigator, the same goal, their names of today (were Eo Hyunji and Gil Yeonghwan)
+    expect(by('rpf-village-politically_fractured-2', 'Aina Ajikẹ')?.line).toBe('find one person willing to speak against Ilọri Ariyọ, and keep them safe until they do.');
   });
 
   it('GUARD: a cast person whose card carries no goal still voices the role\'s line, true of the role', () => {
