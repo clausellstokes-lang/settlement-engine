@@ -26,8 +26,17 @@ async function open(page, path) {
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await page.locator('.lk-tabs__sub.is-on').first().waitFor({ state: 'attached', timeout: 60_000 });
   }
-  await page.waitForFunction(() => document.querySelectorAll('[style*="--blot-own-calm"]').length > 3, null, { timeout: 30_000 });
-  await page.waitForTimeout(1200);
+  await dealt(page);
+}
+/** Every control of the page is drawn and dealt: the page's own requests ended, and the count of dealt controls held for 1.2 s (a
+ * control that arrives with a late part of the page, as the landing's samples and the Forge's sizes do, is waited for). */
+async function dealt(page) {
+  await page.waitForLoadState('networkidle');
+  await page.waitForFunction(() => {
+    const n = document.querySelectorAll('[style*="--blot-own-calm"]').length;
+    const w = window; if (w.__dealt !== n) { w.__dealt = n; w.__dealtAt = performance.now(); }
+    return n > 3 && performance.now() - w.__dealtAt > 1200;
+  }, null, { timeout: 30_000 });
 }
 /** Each dealt control's words and its two outlines, in the page's order. */
 const outlines = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((el) => el.getBoundingClientRect().width > 0).map((el) => ({
@@ -61,8 +70,7 @@ test.describe('every blot its own outline', () => {
       expect(worn, 'every patch on the page wears its control\'s own outline').toBe(0);
       if (path === '/forge') return; // a made draft is forged again on a reload: another town
       await page.reload();
-      await page.waitForFunction(() => document.querySelectorAll('[style*="--blot-own-calm"]').length > 3, null, { timeout: 30_000 });
-      await page.waitForTimeout(1200);
+      await dealt(page);
       expect(await outlines(page), 'the same outlines after a reload').toEqual(first);
     });
   }
