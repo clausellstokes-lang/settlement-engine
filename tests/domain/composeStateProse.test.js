@@ -282,7 +282,7 @@ describe('⭐ THE BASE-SIDE SYNTHESIS — every recorded cell, against the compo
     expect(mismatch.slice(0, 5), 'a cell the composer would coordinate differently').toEqual([]);
     expect(mismatch.length).toBe(0);
     expect(checked, 'the whole recorded table').toBe(run.cells.length);
-    expect(run.rows.size, 'and the table is the full DRIFT corpus').toBe(1050);
+    expect(run.rows.size, 'and the table is the full DRIFT corpus').toBe(1218); // 2026-12-22: 1,050 and 168 for the 84 configurations of the two new cultures
   }, 300_000);
 
   it('⭐ THE CELL ARM CAN NOW TELL `vid` FROM `index`: the blind spot closed at car 8a-1', () => {

@@ -740,7 +740,7 @@
    "lines": [
     {
      "lineId": "DAILY_LIFE_CONTEXT.DEFENSE_CONTEXT['Vulnerable']",
-     "text": "The settlement has minimal defenses. A determined raiding party could take it. People are aware of this and it shapes how they live. They know where to run, they keep their valuables hidden, they have arrangements with neighbours for emergencies. The watch exists mainly to deal with drunks.",
+     "text": "The settlement has minimal defences. A determined raiding party could take it. People are aware of this and it shapes how they live. They know where to run, they keep their valuables hidden, they have arrangements with neighbours for emergencies. The watch exists mainly to deal with drunks.",
      "needs": [
       "watch"
      ],
