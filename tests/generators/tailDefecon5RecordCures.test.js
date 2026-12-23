@@ -32,9 +32,11 @@ function censusBirth(seed) {
 // and the view and the tab print them. `r2s-succession_void-metropolis-3`: old 2035, new 2034 (the tab's remainder of
 // rounded rows was a pound above the true gap). `r2r-thorp-32`: old "1 lb/day, not 2", new 2 lb/day in both homes (2 lb
 // of 16, 13%, the writer's true gap), so it moves to KEEP.
+// RECORDED AGAIN 2026-12-23 (RUN 17; 3d53e4737e what stands where, 967fc90e9b what a place sells and buys): both homes still print one figure, and it
+// moved with the houses and the stores: succession_void-metropolis-3 old 2034, new 6330; wartime-metropolis-2 old 20281, new 20519
 const R3_GONE = [
-  ['r2s-succession_void-metropolis-3', 2034, 0],
-  ['r2s-wartime-metropolis-2', 20281, 19232],
+  ['r2s-succession_void-metropolis-3', 6330, 0],
+  ['r2s-wartime-metropolis-2', 20519, 19232],
   ['r2s-under_siege-hamlet-2', 65, 66],
 ];
 /** R3: [seed, the shortfall both homes already shared] */

@@ -20,7 +20,11 @@ import { corpusConfig } from '../lint/presumedThings.shared.mjs';
 // BAR2-PLACES (the chair's ruling (PL6), 2026-11-15; re-keyed by identity): the war's side is now the crisis summary's, so
 // presume-town-25 tells the loss and no longer reaches the right-side pool; the three towns below (measured: no smith, the
 // right side of the war) keep the arm live.
-const SEEDS = [...Array.from({ length: 60 }, (_, i) => `presume-town-${i}`), 'presume-town-655', 'presume-town-743', 'presume-town-975'];
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 3d544685b9 how a place is ruled): none of presume-town-0..3999 is at
+// war on the right side with no smith, so the war is set by the form's own setting: presume-town-655, -743, -975 -> the lowest three so born, 64, 195, 398.
+const AT_WAR = ['presume-town-64', 'presume-town-195', 'presume-town-398'];
+const WAR = { selectedStresses: ['wartime'], selectedStressesRandom: false };
+const SEEDS = [...Array.from({ length: 60 }, (_, i) => `presume-town-${i}`), ...AT_WAR.map((seed) => `${seed} at war`)];
 
 /** the forges row's and its twin's heads (their text up to the commodity), at this town's own name @param {string} name */
 const forgesHeads = (name) => {
@@ -36,8 +40,10 @@ describe('the wartime pressure line names the forges only where a smith stands',
   it('no town without a smith hears of its forges; the twin tells the war there', () => {
     const seen = { twin: 0 };
     // seed-loop: collected — every town is judged, and a red names each seed that printed the forges with no smith
-    const failures = collectSeedFailures(SEEDS, (seed) => {
-      const town = generateSettlementPipeline({ ...corpusConfig('town') }, null, { seed, customContent: {} });
+    const failures = collectSeedFailures(SEEDS, (key) => {
+      const [seed, , war] = key.split(' ');
+      const town = generateSettlementPipeline({ ...corpusConfig('town'), ...(war ? WAR : {}) }, null, { seed, customContent: {} });
+      if (war) expect([[].concat(town.stress || []).some((/** @type {any} */ e) => e?.type === 'wartime'), factsOf(town).hasInstitution('smith')], `premise: ${key}: at war, and no smith`).toEqual([true, false]);
       const sentence = String(town.pressureSentence || '');
       const [forges, twin] = forgesHeads(town.name);
       if (!sentence.includes(forges) && !sentence.includes(twin)) return;
@@ -46,7 +52,7 @@ describe('the wartime pressure line names the forges only where a smith stands',
       expectAbsentWithAnchor(sentence, forges, twin, `${seed}: no smith`);
     });
     expectNoSeedFailures(failures, 'the forges line reads the smith');
-    // the arm is live: the measured towns (presume-town-655, -743, -975) take the twin
+    // the arm is live: the measured towns (presume-town-64, -195, -398, at war) take the twin
     expect(seen.twin, 'no town without a smith reached the twin').toBeGreaterThan(0);
   }, 120_000);
 });

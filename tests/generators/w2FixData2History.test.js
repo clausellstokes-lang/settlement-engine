@@ -74,11 +74,13 @@ describe('W2-FIX-DATA-2 item 1: the route context\'s word at village size and be
 });
 
 /** The cold list's fixture towns this item reads (`town.config` and `town.seed` as the list gives them). */
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3f08e515fe the past): the three calm towns whose flood or surge is gone take the lowest seed of the same shape that has one
+// told with its ground named (the word this file asks about): thorp review-w2b-1 -> 9, village 11 -> 7, city 24 -> 5
 const FIXTURE = [
-  { id: 'c01-thorp-none', seed: 'review-w2b-1', config: { settType: 'thorp', selectedStressesRandom: false, selectedStresses: [], stressType: null, stressTypes: [] }, rows: [3, 7], text: 'lower districts' },
-  { id: 'c11-village-none', seed: 'review-w2b-11', config: { settType: 'village', selectedStressesRandom: false, selectedStresses: [], stressType: null, stressTypes: [] }, rows: [29], text: 'lower districts' },
+  { id: 'c01-thorp-none', seed: 'review-w2b-9', config: { settType: 'thorp', selectedStressesRandom: false, selectedStresses: [], stressType: null, stressTypes: [] }, rows: [3, 7], text: 'lower districts' },
+  { id: 'c11-village-none', seed: 'review-w2b-7', config: { settType: 'village', selectedStressesRandom: false, selectedStresses: [], stressType: null, stressTypes: [] }, rows: [29], text: 'lower districts' },
   { id: 'c13-village-famine', seed: 'review-w2b-13', config: { settType: 'village', stressType: 'famine', stressTypes: ['famine'] }, rows: [204], text: 'the waterfront' },
-  { id: 'c24-city-none', seed: 'review-w2b-24', config: { settType: 'city', selectedStressesRandom: false, selectedStresses: [], stressType: null, stressTypes: [] }, rows: [282], text: 'the waterfront' },
+  { id: 'c24-city-none', seed: 'review-w2b-5', config: { settType: 'city', selectedStressesRandom: false, selectedStresses: [], stressType: null, stressTypes: [] }, rows: [282], text: 'the waterfront' },
 ];
 
 describe('W2-FIX-DATA-2 item 1: the fixture towns print no false place word', () => {
@@ -88,6 +90,7 @@ describe('W2-FIX-DATA-2 item 1: the fixture towns print no false place word', ()
       const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...t.config }), null, { seed: t.seed, customContent: {} });
       const texts = [...s.history.historicalEvents, ...s.history.currentTensions].map((e) => String(e.description));
       expect(texts.length).toBeGreaterThan(0);
+      if (/^review-w2b-(?:9|7|5)$/.test(t.seed)) expect(texts.some((d) => /surge of magic.* (?:marked|left its mark on) the /.test(d)), `premise: ${t.seed}: a surge told with its ground named`).toBe(true);
       expect(texts.filter((d) => d.includes(t.text))).toEqual([]);
       // RE-KEYED BY IDENTITY (TAIL-HISTORY batch 2, the chair's Y5, 2026-11-15): c01's flood is a current tension with no
       // flood on its timeline, now told as a live quarrel (`byMemory.unanchored`): its flood still prints, in those words.
