@@ -118,6 +118,13 @@ S16 AN EXCLUDED GOVERNMENT (rows 706, 938). A DM excludes the "Household elder" 
    and it stands all the same, because some government must stand. TRUE AFTERWARDS: another government of that size that is not excluded
    stands in its place, without a new draw; where all are excluded, it stays as today.
 
+S17 A RUMOUR WHOSE HOUSE OR PERSON IS GONE (row 809; src/domain/townEdit/rumourEdit.js; added 13:36 UTC). A DM's own rumour is placed at
+   a house, the house is taken out later, and from then on every Save of the Rumours page is refused with "This institution is no
+   longer in ...", whatever they changed. TRUE AFTERWARDS: what the stored rumour already named and what is gone now is let go at the
+   next Save (the place is left empty, a person's place too, where the DM's own words stand; a line of a pool keeps what the page
+   shows for it), the rumour keeps its words, and the Save goes through. A house or a person chosen anew that does not stand is
+   refused as today.
+
 S9, S11, S13 to S16 move letters of forged towns: name them in STATE as above, record nothing.
 Rows to run at the end: 0 to 199 as said, and every row named here.
 STILL NOT A FAULT: a good made here and brought in as well (a place can need more than it makes); food sold by a hungry place where the
