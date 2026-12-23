@@ -43,3 +43,17 @@ describe('"Undo" is loaded with its first press (UNDO 1)', () => {
     expect(src).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*(?:takeBack|townEditSession)/m); // anchored: the same source is found to import takeBack dynamically on the line above
   });
 });
+
+describe('the maker\'s change log is loaded with its first change (CHRONICLE 1)', () => {
+  it('its writer, its words, its page and its cards ride no first paint, and each is asked for by a dynamic import alone', () => {
+    const at = (/** @type {string} */ name) => `src/components/changeLog/${name}`;
+    for (const path of ['changeLogWriter.js', 'changeFacts.js', 'changeLogWords.js', 'ChangeLogTab.jsx', 'keptCards.jsx'].map(at).concat('src/lib/changeLogRow.js', 'src/domain/changeLog/changeLog.js')) {
+      expectAbsentWithAnchor(eager, path, 'src/store/settlementSlice.js', `${path} rides first paint`);
+    }
+    const last = readFileSync(resolve(ROOT, 'src/store/lastChange.js'), 'utf8');
+    expect(last).toMatch(/import\(\s*'\.\.\/components\/changeLog\/changeLogWriter\.js'\s*\)/);
+    expect(last).not.toMatch(/^\s*import\s[^(]*from\s+'[^']*changeLog\//m); // anchored: the same source is found to import the writer dynamically on the line above
+    const tabs = readFileSync(resolve(ROOT, 'src/components/dossier/dossierLazyTabs.js'), 'utf8');
+    for (const name of ['ChangeLogTab', 'keptCards']) expect(tabs).toMatch(new RegExp(`import\\(\\s*'\\.\\./changeLog/${name}\\.jsx'\\s*\\)`));
+  });
+});

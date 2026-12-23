@@ -3,6 +3,8 @@
  * (SERVER-VEIL, units 2 and 4; migration 217).
  *
  * The guarantees:
+ *   RE-AIMED (CHRONICLE 1, D (the owner's word of 2026-12-23): no shared page serves a chronicle, so the lines of the log are read on the shared map's member, the one read that
+ *   serves them; the Gallery's serves none, asserted beside each).
  *   (unit 2) no string of the served record or of the served chronicle names a hidden power in any letter case, and the
  *     server's pass and the client's twin apply one rule (`publicSafe.js :: CASE_FOLD`, `foldCase`, `maskText`; 217 ::
  *     `_gallery_fold_case`, `_gallery_mask_text`);
@@ -183,7 +185,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     expect(found(now)).toEqual([]);
     const page = atRestOfRoad('gallery', now.gallery);
     expect(stringsOf(page).filter((t) => anyCase(t, 'The Quiet Hand')), 'the page cut from it').toEqual([]);
-    expect(page.chronicle.map((e) => e.narrativeSummary)).toEqual([`${MASK} lost standing.`, 'The Harbour mill was damaged.']);
+    expect([now.gallery.chronicle, page.chronicle], 'the Gallery serves and draws no chronicle').toEqual([[], []]);
+    expect(atRestOfRoad('member', now.member).chronicle.map((e) => e.narrativeSummary)).toEqual([`${MASK} lost standing.`, 'The Harbour mill was damaged.']);
   });
 
   it('UNIT 4: an old save\'s hidden power (keyed `name`) is masked in the record and the log; a shown power\'s line stays', async () => {
@@ -191,7 +194,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     const found = (served) => stringsOf([served.gallery.data, served.gallery.chronicle, served.member.settlement, served.member.chronicle]).filter((t) => anyCase(t, 'Ashen Circle'));
     expect(found(was).length, 'anchored: 216 served the old shape\'s hidden name').toBeGreaterThan(0);
     expect(found(now)).toEqual([]);
-    expect(now.gallery.chronicle.map((e) => e.narrativeSummary)).toEqual([`The ${MASK} met at night.`, 'The Mill Guild met at noon.', 'Mill Guild recovered.']);
+    expect(now.gallery.chronicle).toEqual([]);
+    expect(now.member.chronicle.map((e) => e.narrativeSummary)).toEqual([`The ${MASK} met at night.`, 'The Mill Guild met at noon.', 'Mill Guild recovered.']);
     expect(now.gallery.data.powerStructure.factions.map((f) => f.name), 'the hidden row leaves; the shown rows stay').toEqual(['Village Elders', 'Mill Guild']);
   });
 
@@ -200,7 +204,7 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       const served = await head.roads(town, log);
       expect(clientTwin(town), town.name).toEqual(served.gallery.data);
       const pick = (e) => JSON.parse(JSON.stringify({ id: e.id, appliedAt: e.appliedAt, narrativeSummary: e.narrativeSummary, cause: e.cause, event: e.event && { id: e.event.id, type: e.event.type, cause: e.event.cause } }));
-      expect(maskChronicleHiddenNames(log.map(pick), town, log), town.name).toEqual(served.gallery.chronicle.map(pick));
+      expect(maskChronicleHiddenNames(log.map(pick), town, log), town.name).toEqual(served.member.chronicle.map(pick));
     }
     expect(hiddenPowerNamesOf(OLD()), 'anchored: the old shape\'s hidden name is read').toEqual(['Ashen Circle']);
   });
@@ -211,7 +215,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     // (was: published_at, updated_at, author_name, id, public_slug); and (54), migration 223: `maker_avatar` beside them; and
     // EDIT MODE 2, migration 225: `dossier_edits`, the maker's edited words, which the 225 case pins (a town with none serves []);
     // and EDIT MODE 10 (B1), migration 225: `pressed`, whether the copy was taken under the new rules, which the 225 case pins
-    const untimed = ({ published_at: _p, updated_at: _u, author_name: _n, maker_name: _m, maker_avatar: _a, dossier_edits: _e, pressed: _b, id: _i, public_slug: _s, ...rest }) => rest;
+    const untimed = ({ published_at: _p, updated_at: _u, author_name: _n, maker_name: _m, maker_avatar: _a, dossier_edits: _e, pressed: _b, id: _i, public_slug: _s, chronicle: _c, ...rest }) => rest;
+    expect([was.gallery.chronicle.length, now.gallery.chronicle], 'the chronicle, set aside above: 216 served the line, no page serves it now').toEqual([1, []]);
     expect(JSON.stringify(untimed(now.gallery))).toBe(JSON.stringify(untimed(was.gallery)));
     expect(JSON.stringify({ ...now.member, old_id: 0, public_slug: 0 })).toBe(JSON.stringify({ ...was.member, old_id: 0, public_slug: 0 }));
     expect(JSON.stringify(now.link.dossier)).toBe(JSON.stringify(was.link.dossier));
@@ -239,11 +244,13 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(stringsOf(atRestOfRoad('gallery', now.gallery)).filter((t) => forms[town.name].some((n) => anyCase(t, n))), `${town.name}: the page`).toEqual([]);
     }
     const pad = await head.roads(PADDED(), PADDED_LOG);
-    expect(pad.gallery.chronicle.map((e) => e.narrativeSummary), 'anchored: the bare name is masked where a string begins').toEqual([`${MASK}'s men were seen.`]);
+    expect(pad.gallery.chronicle).toEqual([]);
+    expect(pad.member.chronicle.map((e) => e.narrativeSummary), 'anchored: the bare name is masked where a string begins').toEqual([`${MASK}'s men were seen.`]);
     expect(hiddenPowerNamesOf(EMPTY()), 'anchored: the client reads the name beside an empty or blank faction').toEqual(['Ashen Circle', 'Grey Lantern']);
     const empty = await head.roads(EMPTY(), EMPTY_LOG);
     expect(empty.gallery.data.powerStructure.factions.map((f) => factionDisplayNameOf(f)), 'a row named (by the one rule) as a hidden power leaves too').toEqual(['Village Elders', 'Mill Guild']);
-    expect(empty.gallery.chronicle.map((e) => e.narrativeSummary), 'a shown power of the old shape keeps its line').toEqual([`${MASK} and ${MASK} met.`, 'Mill Guild recovered.']);
+    expect(empty.gallery.chronicle).toEqual([]);
+    expect(empty.member.chronicle.map((e) => e.narrativeSummary), 'a shown power of the old shape keeps its line').toEqual([`${MASK} and ${MASK} met.`, 'Mill Guild recovered.']);
   });
 
   it('UNIT 4 (the one reader): the client twin equals the server on these towns, a hidden name that is a number included', async () => {
@@ -251,7 +258,7 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       const served = await head.roads(town, log);
       expect(clientTwin(town), town.name).toEqual(served.gallery.data);
       const pick = (e) => JSON.parse(JSON.stringify({ id: e.id, appliedAt: e.appliedAt, narrativeSummary: e.narrativeSummary, cause: e.cause, event: e.event && { id: e.event.id, type: e.event.type, cause: e.event.cause } }));
-      expect(maskChronicleHiddenNames(log.map(pick), town, log), town.name).toEqual(served.gallery.chronicle.map(pick));
+      expect(maskChronicleHiddenNames(log.map(pick), town, log), town.name).toEqual(served.member.chronicle.map(pick));
     }
     const num = await head.roads(NUMBERED(), []);
     expect(num.gallery.data.powerStructure.factions[0].desc, 'anchored: a number\'s text is masked').toBe(`The elders owe ${MASK} crowns.`);
@@ -344,8 +351,9 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(clientTwin(town), `${shape}: the client's twin of the root pass`).toEqual(served.gallery.data);
       expect(served.gallery.data.powerStructure.factions.map((f) => factionDisplayNameOf(f)), `${shape}: the rows`).toEqual(ROSTERS[shape].filter((f) => !f.hidden).map((f) => factionDisplayNameOf(f)));
       // the log's mask and its public names (a shown power's line is kept), and the client's twin of both
-      expect(served.gallery.chronicle.map((e) => e.narrativeSummary), `${shape}: the log`).toEqual([`${MASK} agents were seen.`, 'Town Watch recovered.']);
-      expect(maskChronicleHiddenNames(rosterLog.map(pick), town, rosterLog), `${shape}: the client's twin of the log`).toEqual(served.gallery.chronicle.map(pick));
+      expect(served.gallery.chronicle, `${shape}: the Gallery`).toEqual([]);
+      expect(served.member.chronicle.map((e) => e.narrativeSummary), `${shape}: the log`).toEqual([`${MASK} agents were seen.`, 'Town Watch recovered.']);
+      expect(maskChronicleHiddenNames(rosterLog.map(pick), town, rosterLog), `${shape}: the client's twin of the log`).toEqual(served.member.chronicle.map(pick));
       // the page, on each road
       for (const road of ['gallery', 'member', 'link']) {
         const page = atRestOfRoad(road, served[road]);
@@ -392,12 +400,13 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(rec.stressors, `${road}: the crises' stakes`).toEqual([{ type: 'siege' }]); // RE-AIMED (10): a crisis's parts are kept back with the plot hooks (233)
       for (const name of ['Black Hand', '1234.5']) expectPresentThenAbsent(JSON.stringify(town), JSON.stringify(rec), name, `${road}: ${name} stands nowhere in the served copy`);
     }
-    for (const chronicle of [served.gallery.chronicle, served.member.chronicle]) {
+    expect(served.gallery.chronicle).toEqual([]);
+    for (const chronicle of [served.member.chronicle]) {
       expect(chronicle.map((e) => e.narrativeSummary), 'the log: a shown power\'s line stays; a target no shown power names is masked')
         .toEqual(['Mill Guild recovered.', `${MASK} was impaired.`, `Power ${MASK} fell.`]);
     }
     expect(clientTwin(town), 'the client\'s twin of the record').toEqual(served.gallery.data);
-    expect(maskChronicleHiddenNames(REFS_LOG.map(pick), town, REFS_LOG), 'the client\'s twin of the log').toEqual(served.gallery.chronicle.map(pick));
+    expect(maskChronicleHiddenNames(REFS_LOG.map(pick), town, REFS_LOG), 'the client\'s twin of the log').toEqual(served.member.chronicle.map(pick));
     for (const road of ['gallery', 'member', 'link']) {
       const page = atRestOfRoad(road, served[road]);
       expect(stringsOf(page).filter((t) => anyCase(t, 'Black Hand')), `the page on the ${road} road`).toEqual([]);
@@ -510,7 +519,7 @@ describe('217 on the whole chain, as anon, beside 216', () => {
   const expectTwin = (town, log, served) => {
     const pick = (e) => JSON.parse(JSON.stringify({ id: e.id, appliedAt: e.appliedAt, narrativeSummary: e.narrativeSummary, cause: e.cause, event: e.event && { id: e.event.id, type: e.event.type, cause: e.event.cause } }));
     expect(clientTwin(town), `${town.name}: the client's twin of the record`).toEqual(served.gallery.data);
-    expect(maskChronicleHiddenNames(log.map(pick), town, log), `${town.name}: the client's twin of the log`).toEqual(served.gallery.chronicle.map(pick));
+    expect(maskChronicleHiddenNames(log.map(pick), town, log), `${town.name}: the client's twin of the log`).toEqual(served.member.chronicle.map(pick));
   };
   /** The columns a gallery row cuts from the record, as anon: the dossier's own, and the listing's. */
   const columnsOf = async (w, town, gallery) => {
@@ -529,7 +538,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     expect(now.gallery.data.powerStructure.factions.map((f) => f.faction), 'the hidden rows leave').toEqual(['Town Council']);
     expect(now.gallery.data.powerStructure.factions[0].desc, '(i) a string of the record').toBe(`The council fears ${MASK}.`);
     expect(now.gallery.data.history.historicalEvents.map((e) => e.description), '(i) the record\'s history').toEqual([`Coin from ${MASK}.`, `A vow to ${MASK}.`]);
-    for (const chronicle of [now.gallery.chronicle, now.member.chronicle]) {
+    expect(now.gallery.chronicle).toEqual([]);
+    for (const chronicle of [now.member.chronicle]) {
       expect(chronicle.map((e) => e.narrativeSummary), '(ii) the lines of the log').toEqual([`${MASK} lost standing.`, `${MASK} was seen.`, `${MASK} paid.`]);
     }
     const cols = await columnsOf(head, town, now.gallery);
@@ -550,7 +560,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
     }
     expect(now.gallery.data.powerStructure.factions[0].desc, '(i) a string of the record').toBe(`The council fears ${MASK}.`);
     expect(now.gallery.data.history.historicalEvents[0].description, '(i) the record\'s history').toBe(`Coin from ${MASK}.`);
-    for (const chronicle of [now.gallery.chronicle, now.member.chronicle]) {
+    expect(now.gallery.chronicle).toEqual([]);
+    for (const chronicle of [now.member.chronicle]) {
       expect(chronicle.map((e) => e.narrativeSummary), '(ii) the lines of the log, an astral letter kept on each side of the name').toEqual([`${MASK} lost standing.`, `\u{10400}${MASK}\u{10428} met.`]);
     }
     const cols = await columnsOf(head, town, now.gallery);
@@ -606,7 +617,8 @@ describe('217 on the whole chain, as anon, beside 216', () => {
       expect(strings.filter((t) => t.includes(form) || t.includes(name)), `${entry}: no served string holds ${JSON.stringify(form)} or ${JSON.stringify(name)}`).toEqual([]);
     }
     expect(now.gallery.data.history.historicalEvents.map((e) => e.description), 'each in a string of the record').toEqual(ONE_WAY_PROBES.map(() => `The toll went to ${MASK}.`));
-    for (const chronicle of [now.gallery.chronicle, now.member.chronicle]) {
+    expect(now.gallery.chronicle).toEqual([]);
+    for (const chronicle of [now.member.chronicle]) {
       expect(chronicle.map((e) => e.narrativeSummary), 'each in a line of the log').toEqual(ONE_WAY_PROBES.map(() => `${MASK} was seen.`));
     }
     expect(now.gallery.data.powerStructure.factions.map((f) => f.faction), 'the hidden rows leave').toEqual(['Town Council']);

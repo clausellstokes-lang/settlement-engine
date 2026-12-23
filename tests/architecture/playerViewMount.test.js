@@ -74,7 +74,7 @@ describe('S-E-4-c: a mount passes playerView only where the page is public', () 
     expect(mountFault('<OutputContainer settlement={s} readOnly saveId={id} playerView />')).toBe('playerView with a saveId');
     expect(mountFault('<OutputContainer settlement={s} playerView={!shareDm} />')).toBe('playerView without readOnly');
     expect(mountFault('<OutputContainer settlement={s} readOnly={false} playerView />')).toBe('playerView without readOnly');
-    expect(mountFault('<OutputContainer settlement={settlement} readOnly playerView={!shareDm} publicChronicle={chronicle} />')).toBeNull();
+    expect(mountFault('<OutputContainer settlement={settlement} readOnly playerView={!shareDm} ownWords={ownWords} />')).toBeNull();
     expect(mountFault('<OutputContainer settlement={s} readOnly saveId={id} playerView={false} />')).toBeNull();
     expect(containerMounts('<a/><OutputContainer x={() => { return 1; }} playerView />')).toEqual(['<OutputContainer x={() => { return 1; }} playerView />']);
   });

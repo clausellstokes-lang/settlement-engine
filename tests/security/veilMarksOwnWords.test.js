@@ -49,6 +49,8 @@ describe('a served copy that holds the maker\'s words', () => {
       expect(marks.length).toBeGreaterThan(0);
       expect(veilGroupingsOf(page.settlement)).toEqual(marks);
       const told = JSON.stringify(page.chronicle);
+      // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): a gallery share serves no chronicle; the page at rest, a shared map's member's, does
+      if (road === 'a gallery share') { expect(page.chronicle).toEqual([]); return; }
       expect(told).toContain('The fair was held.');
       expect(told).not.toContain(line); // anchored: the same chronicle text is found to hold the fair's line on the line above
     });

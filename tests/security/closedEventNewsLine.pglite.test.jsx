@@ -88,7 +88,8 @@ describe('C1 pinned per kind: the id the real writer stamps is the id the chain 
 });
 
 describe('C1 on the roads that serve the chronicle, a hidden power captured', () => {
-  it('the listed read and a shared map\'s member: the line served while its card is open, withheld once it is closed', async () => {
+  // RE-AIMED (CHRONICLE 1, D (the owner's word of 2026-12-23): no shared page serves a chronicle): the listed read serves no line, open or closed
+  it('a shared map\'s member: the line served while its card is open, withheld once it is closed; the listed read: no line at all', async () => {
     const { rec, line, news } = captureKind(HIDDEN);
     const reads = [];
     for (const overrides of [null, closing(line)]) {
@@ -100,6 +101,7 @@ describe('C1 on the roads that serve the chronicle, a hidden power captured', ()
       reads.push({ gallery: JSON.stringify(gallery.chronicle.map((e) => e.id)), member: JSON.stringify((map.members || [])[0].chronicle.map((e) => e.id)) });
     }
     const id = `"wizard_news.3.faction_capture.${SAVE}:an_unseen_interest"`;
-    for (const road of ['gallery', 'member']) expectPresentThenAbsent(reads[0][road], reads[1][road], id, `C1, ${road}`);
+    expectPresentThenAbsent(reads[0].member, reads[1].member, id, 'C1, member');
+    expect(reads.map((r) => r.gallery)).toEqual(['[]', '[]']);
   }, PGLITE_BOOT_TIMEOUT_MS);
 });

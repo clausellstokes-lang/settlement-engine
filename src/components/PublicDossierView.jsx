@@ -59,7 +59,7 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true,
     );
   }
 
-  const { settlement, name, tier, publishedAt, viewCount, shareDm, chronicle } = dossier;
+  const { settlement, name, tier, publishedAt, viewCount, shareDm } = dossier;
   // row 1223: the maker's words, by part and field, drawn where each part stands
   const ownWords = Array.isArray(dossier.ownWords) ? dossier.ownWords : NO_WORDS;
   const tierLabel = TIER_LABELS[tier] || tier;
@@ -114,16 +114,13 @@ export default function PublicDossierView({ dossier, onForge, showHeader = true,
 
       {/* The dossier itself, read-only. Player view by default (DM content hidden);
           when the owner opted into "Reveal DM-private content" (shareDm), render in
-          DM mode so secrets, NPC goals, the DM Compass, etc. are shown. The event
-          Chronicle renders in BOTH modes: a public dossier has no saved
-          campaignState to read the eventLog from, so the gallery RPC ships an
-          allowlisted projection (titles + summaries; migration 032) as its own
-          column, threaded here as publicChronicle. A Gallery visitor's page
+          DM mode so secrets, NPC goals, the DM Compass, etc. are shown. No chronicle
+          stands on a shared page in either mode (CHRONICLE 1). A Gallery visitor's page
           (gallery/GalleryDetail.jsx) hands the box's visitor lines and the bar's
           visitor facts through `rail` and `barVisit`; every other host hands
           neither, and its page is as it was. */}
       <OwnWordsContext.Provider value={ownWords}>
-        <OutputContainer settlement={settlement} readOnly playerView={!shareDm} publicChronicle={chronicle} rail={rail} barVisit={barVisit} barWord={barWord} />
+        <OutputContainer settlement={settlement} readOnly playerView={!shareDm} rail={rail} barVisit={barVisit} barWord={barWord} />
       </OwnWordsContext.Provider>
     </article>
   );

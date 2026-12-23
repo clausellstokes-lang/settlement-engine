@@ -1,31 +1,33 @@
 # RUN 23, STATE (lane/run-23-2026-12-23)
 
 ## REPORT
-1. Of 62 red cases in 38 files, 57 are green; 34 of the 38 files are green whole. Five cases stay red, each on purpose.
-2. Red, the site is wrong, the chair's to order: publicProseEquality, soak1k-10 (F2, the guard's pay told two ways).
-3. Red, two orders meet, the chair's to rule: tabSentencesOnce, x50-trim-20 (F3, one mark three times on a tab).
+1. Of 62 red cases in 38 files, 59 are green; 36 of the 38 files are green whole. Three cases stay red, each on purpose.
+2. Cured by the chair's order: F2, the guard line is one on the reader's face and in the owner's player view; and F3, a failing house says its
+   whole mark once on the Services tab, its later rows "Failing." alone. Each was red before, is green after, in a commit of its own.
+3. Neither cure needs a line in a database file: none was touched and none is asked for.
 4. Red, a register's rise, the chair's to enter: pageCensus.walker, r2r-metropolis-0 (P18; no count range is printed there).
 5. Red here, two cases, DIAL 5's: pdf/goldenViewModel. It is left as it was.
-6. One fault of the site found and cured (F1): the PDF's Defence head said no one was trained to hold the wall over a chapter that prints a force.
+6. Found and cured earlier (F1): the PDF's Defence head said no one was trained to hold the wall over a chapter that prints a force.
 7. No question was softened: no check removed, no list shortened, no bar moved. Two readings were made exact, and the chair may look at them:
    a name is read whole (partyPageSeatHolderAgrees), and two crises are read as the sheet joins them (tonightSheetOnce).
 8. One measured count was read again in a commit of its own: magicAudience, 63 to 66.
-9. Two seeds lie past the first 400 (pdfCureChainVenture, pdfcure-village-895 and 1488): no size of the family shows the case sooner.
-10. Nothing the forge reads was changed. Type check and lint: clean at the end.
+9. No fault of the forge itself was met. Nothing the forge reads was changed.
+10. The 87 other test files that read the guard line or the save's stamp were run with F2 and F3 and without: the same 79 cases are red both
+   ways, 24 of them under tests/security. But for the pageCensus row, none is of this list; none was
+   touched, and LEFT names the files.
 
 ## FINDINGS
 F1 (cured, a page's line only). hl-1204-hamlet-slavic-11 and hl-1204-hamlet-south_asian-2: the PDF's Defence head says "palisade or
    earthworks, and no one trained to hold it" over a chapter that prints a travelling hedge wizard among its forces. Written by
    src/pdf/lib/headlines.js, defenseHeadline, the branch with a wall and no paid force. Cure: the clause is withheld where a force prints,
    as the branch without a wall already does.
-F2 (not cured, the case stays red: components/publicProseEquality, "defense, soak1k-10"). The guard line of the reader's face and of the
-   owner's own player view differ on the watch's pay: one says well paid, the other says the pay is being cut. The record bears out the
-   second. Read by src/domain/facts/orderForce.js:60 (payCut), printed by src/domain/display/guardLineUnderTheLaw.js:296. Smallest cure:
-   the save ships the finished sentence, as it ships the other defence lines. That changes what a share shows: the chair's to order.
-F3 (not cured, the case stays red: components/tabSentencesOnce). x50-trim-20, Services tab: "Failing: a venture going under." stands three
-   times, once on each row of the Blacksmith (Armour repair, Horseshoeing, Tool repair). True of each row, but said three times on one tab.
-   Written by src/domain/facts/supplyStory.js, ventureMarkText. Two orders meet: a sentence once a tab (X-50), and every row of a failing
-   house wears the mark (D-6). Smallest cure: the first row says the whole mark, the later rows "Failing." alone.
+F2 (cured by the chair's order; components/publicProseEquality, "defense, soak1k-10"). The guard line of the reader's face and of the
+   owner's own player view differed on the watch's pay. The save now ships the finished sentence, in the place of the stamp that already
+   carried the guard line, so an eye on the guard assessment, or a maker's own words, take it out as they did. A maker's own line prints as
+   written. A copy stamped by an older save reads as before, until its next save.
+F3 (cured by the chair's order; components/tabSentencesOnce, x50-trim-20). "Failing: a venture going under." stood three times on the
+   Services tab, once on each row of the Blacksmith. The first row says it whole, the later rows of that house "Failing." alone; where a
+   category is folded shut, the whole mark stands on the first row the open page shows. The printed export keeps its marks.
 
 ## RE-KEYED (file, old seed, new seed; one cause for all: the forge's figures set for the opening, 3d53e4737e to d4c98b156a)
 components:
@@ -69,9 +71,11 @@ pdf:
 
 ## CURED ON THE SITE
 - F1, src/pdf/lib/headlines.js.
+- F2, src/domain/display/defenseDisplay.js, src/components/new/publicProseCompose.js, src/components/new/tabs/DefenseTab.jsx,
+  src/pdf/lib/viewModelBodySlices.js; its own test, tests/domain/display/guardLineShips.test.js.
+- F3, src/components/new/tabs/servicesView.js, src/components/new/tabs/ServicesTab.jsx, src/domain/display/crisisStoppedRow.js.
 
 ## FOR THE CHAIR
-- F2 and F3 above: which way.
 - components/pageCensus.walker, r2r-metropolis-0: the grid's row reads P17 and the page now reads P17 and P18, so the case stays red. No count
   range is printed on any of its pages: P18 is read here off a chain's stored list of houses (the chain "Bowyer & fletcher"), not off a line.
   The register's own door refuses a rise and every earlier rise was entered by the chair's ruling, so it is not entered here. Asked:
@@ -79,4 +83,32 @@ pdf:
 
 ## LEFT and why
 - pdf/goldenViewModel: DIAL 5's (its STATE records the surface, and its lane re-aims the case).
-- F2, F3 and the pageCensus row: red on purpose, each named above.
+- The pageCensus row: red on purpose, named above.
+- Not of this list, red at this lane's tip before the two last cures and after them, the same seven cases: domain/leftMarks (4),
+  domain/supplyStoryLaw (2), ui/servicesBillProves (1).
+- Not of this list, red with and without the two last cures, found by the run beside the lane before them (file, red cases):
+  - components/cultureTrueGrid.owner.test.jsx: 5
+  - components/cultureTrueGrid.players.test.jsx: 5
+  - components/defenseNoWatchNoGuards.test.jsx: 1
+  - components/dossierPhoneFloorAllViews.test.jsx: 2
+  - components/groveCircleSixSurfaces.test.jsx: 3
+  - components/historyTab.test.jsx: 1
+  - domain/bar5SafetyLawBand.test.js: 2
+  - domain/bar6CrimeOneReading.test.js: 1
+  - domain/bar7OrderUnderTheLaw.test.js: 3
+  - domain/powerKindKeepsOnRename.test.js: 5
+  - domain/viabilityTruePage.test.js: 18
+  - generators/bar8Watch.test.js: 3
+  - generators/faultsWatch.test.js: 5
+  - security/dmEditDefenseCopyByName.test.jsx: 2
+  - security/figurelessRosterReadsEmpty.test.js: 1
+  - security/finalGatesHeld.test.jsx: 3
+  - security/institutionDescSharedPage.test.js: 1
+  - security/ownWordsStamp.test.jsx: 1
+  - security/playerBookFeedAtRest.test.js: 1
+  - security/playerExportFeedAtRest.test.js: 1
+  - security/rumourEditsServed.pglite.test.jsx: 1
+  - security/showingKeepsToItsOwn.pglite.test.jsx: 3
+  - security/tieTextNamesNoWithheldTitle.test.jsx: 1
+  - security/traditionDescriptionSharedPage.test.js: 1
+  - security/verySafeLineFloor.test.jsx: 8

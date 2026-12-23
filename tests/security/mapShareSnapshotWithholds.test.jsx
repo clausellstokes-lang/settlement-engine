@@ -42,11 +42,15 @@ vi.mock('../../src/lib/mapThumb.js', () => ({ captureMapThumb: async () => null,
 
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { foldCase } from '../../src/domain/display/publicSafe.js';
-import { CAMPAIGNS, bear, campaignOf, isRec, listOf, wholeWord, withheldOf } from './mapShareSeeds.js';
+import { CAMPAIGNS as SHARED, bear, campaignOf, isRec, listOf, wholeWord, withheldOf } from './mapShareSeeds.js';
 import { mapShareWorldSnapshot } from '../../src/components/gallery/mapShareSnapshot.js';
 import MapShareEditorOverlay from '../../src/components/map/MapShareEditorOverlay.jsx';
 
 afterEach(() => { cleanup(); });
+
+// RE-KEYED 2026-12-23: the second campaign's infiltrated member was share-2-c, which stamps no hidden power under the older law now (3d53e4737e, what
+// stands where); share-2-c-3 is the lowest share-2-c-# that hides a power, a house and a title. The other members and campaigns are as they were.
+const CAMPAIGNS = SHARED.map((spec) => (spec.c === 'share-2-c' ? { ...spec, c: 'share-2-c-3' } : spec));
 
 /** The bag the share editor publishes, as the owner presses "Share" on the world map's overlay. */
 async function publishedBy({ campaign, saves }) {

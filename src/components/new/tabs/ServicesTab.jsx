@@ -173,6 +173,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   const { b, sets } = entries;
   const deskProse = economyDeskRead(settlement, { publicDossier, playerView, publicSite: 'economy:services', tier: settlement?.tier, impairedInstitution: b.impairedInstitution });
   const plan = impactPlanOf(services, b.catOrder, (cat) => !closed.has(cat), sets, b.cmp);
+  const failingAgain = b.failingSaidAbove((cat) => !closed.has(cat)); // X-50: a failing house's whole mark once a tab
   const missingWords = b.missing.map((k) => (Ts[k]?.label ? tokenCase(Ts[k].label) : null)).filter(Boolean).join(', ');
 
   return (
@@ -197,7 +198,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
                 <SectionFold head={head} id={`svc-cat-${cat}`}>
                   {[...list].sort(b.cmp).map((svc, i) => (
                     <React.Fragment key={i}>
-                      <Service svc={b.shown(svc)} sets={sets} settlement={settlement} impactShown={plan.get(svc)?.impactShown || false} />
+                      <Service svc={b.shown(svc, failingAgain)} sets={sets} settlement={settlement} impactShown={plan.get(svc)?.impactShown || false} />
                       {deskProse.impairedService && b.impairedRow && b.impairedRow.cat === cat && b.impairedRow.svc === svc && (
                         <div data-testid="services-impaired-house-line">
                           <BillLines mount={CATALOG_MOUNT} settlementName={settlement?.name} tier={settlement?.tier} rungs={[deskProse.impairedService]} />

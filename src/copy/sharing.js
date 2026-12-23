@@ -15,8 +15,6 @@ export const SHARING = Object.freeze({
   /** Under "Who can see this" while Public is chosen (the chair's rulings of 17:38 and 19:09 UTC): a line of privacy,
    *  worded as the chair ruled row 35 of the apple pass at 12:18 UTC on 2026-12-19. FOR THE OWNER with the rest of Sharing. */
   publicYouLine: 'Your email stays private. The Gallery page shows your public name and picture.',
-  /** The same, where the record holds an event, or cannot say that it holds none (NEW WORDS 4, row 202). */
-  chronicleLine: 'Your email stays private. The Gallery page shows your public name and picture, and your settlement’s chronicle: each event’s title and summary.',
   /** The notes where the way changes (the old panel's, letter for letter): Public chosen on a town shared by link; Private
    *  chosen on a listed town. */
   toPublicNote: SHARE_SETTINGS.toPublicNote,

@@ -2,6 +2,8 @@
 
 ## REPORT
 
+WAITS FOR THE FORGE'S LAST TIP. What is recorded stands at f86e58faee.
+
 - The registers and lists of PART 3 are taken again, one commit each, and both long runs are green at the tip: property/editCorpusRatchet
   (8 of 8) and domain/mergeLadderHeldKeys (8 of 8). Every law in them holds; figures alone moved, each traced to its commit.
 - Seven cases or fixtures of tests/lint and tests/domain are re-aimed or cured by a changed test; none was deleted or skipped.
@@ -35,6 +37,22 @@ Green and unmoved: proseNumerics, ruinFilterRoster, proseCorpusBytes, build/doma
 Ten settlements read old beside new (bfd3bae1dd and f86e58faee, one a size and people): the name and the count of people stay; the houses
 that go and come, the powers, the word for safety, the exports and the past move, each as a commit of the tuning says it should. Two of
 the ten keep every house.
+
+## HOW TO RECORD AGAIN
+
+After the new tip of lane/forge-stands-2026-12-23 is merged into this lane, `npm ci` if the lock moved, then in this order:
+
+1. `npx vitest run tests/lint/tuningRegister.walker.test.js`; red: `node scripts/count-tuning-inventory.mjs` says what moved, its head says the door.
+2. `node scripts/wiring-census.mjs --check`; red: `node scripts/wiring-census.mjs`, then tests/lint/proseWiringCensus.walker.test.js (the clean
+   town's count is a figure in the test).
+3. `node scripts/presumed-things-door.mjs --shrink-arm2` (about eight minutes; it can only take rows out).
+4. `npx vitest run` with these, by name; each red line prints old and new, the figure is written by hand with its commit: tests/lint/
+   {observedShapeReaders,writerReach,institutionTable,oneSpelling,noLegacyFactionReaders,recordRegisterTotality,exportTokenCoverage,
+   governmentNeverAPower,samenessHideablePublicWave,proseTasteInterested,presumptionClasses,namesInSentences}, all .walker.test.js but
+   exportTokenCoverage and samenessHideablePublicWave.
+5. Last, ten minutes and five: tests/property/editCorpusRatchet.test.js and tests/domain/mergeLadderHeldKeys.test.js. A figure that moved
+   shows as a red line; no script writes them, and a red law among them is a finding, never a figure.
+6. `npm run typecheck:ratchet`, push in the background.
 
 ## RE-AIMED
 
@@ -79,12 +97,7 @@ the ten keep every house.
 
 - tests/components, tests/pdf, tests/joins, tests/store, tests/lib and the browser's file: RUN 22, RUN 23 and RUN 25 hold them. tests/copy
   had no red case.
-- Seeds found for RUN 23's list before I saw it, each run green in my checkout, not committed:
-  defenseCriminalNoteOnce town 11 to 5; defenseForceNamesLabelled r2r-town-11 to 27; pdf2ReadsTheTabs r2r-village-13 to 28;
-  pdfCureChainVenture pdfcure-village-21 to pdfcure-village-895 (Brickmaker, Stone & Construction) and to pdfcure-town-1495 (the Cooper that
-  leaves), pdfcure-town-40 to pdfcure-village-998; pdfCureCraftWorkshopLine pdfcure-town-5 to 17 and 80 to 119; pdfCureFailingMark
-  pdfcure-town-29 to 45 and pdfcure-hamlet-3 to 120; pdfCureServicesVenture pdfcure-town-29 to 45, rows 39 to 48, buyable 37 to 47;
-  pdfCureGoalResourceKeys to pdfcure-town-429; tailDisplayCivic3V2 famine-metropolis-1 to 2 and famine-metropolis-3 clay to 38 iron ore;
-  tailExportsPdfBatch1 r2r-city-21 to 1 and r2r-city-1 to 6; tailExportsPdf2Batch2 famine-town-1 to 23, r2r-metropolis-14 to
-  r2s-under_siege-metropolis-2, under_siege-town-2 to 6 (the house row alone), r2r-village-52 to r2r-town-0, slave_revolt-village-3 to
-  r2r-town-15, r2r-metropolis-23 to 4 (the guild) and to r2r-hamlet-1 (the cover).
+- src/lib/formName.js and its test went back in 23fe49e620, by the chair's word: RUN 25's way stays. The nine store files went back in the
+  same commit, for RUN 25 holds a cure for each of them and two would meet at the join. Nothing is lost: mine stand in 11a2cb10a5,
+  7add908ade, e9f4535765, 28ef392547, 03ba648ce4, f3a3c73f52, de062fa57e, bd9bd5128c and 05d5484839, if the chair wants them.
+- The PDF files: RUN 23 has re-keyed them; my own drafts were never committed.

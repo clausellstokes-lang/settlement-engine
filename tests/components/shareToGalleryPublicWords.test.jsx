@@ -49,13 +49,14 @@ function renderWithin(phase) {
 }
 
 describe('the place where a DM shares a dossier to the Gallery says the page is public', () => {
-  test('canon: the dialog says the email stays private and the gallery page is publicly visible', () => {
+  test('canon: the dialog says the email stays private, and speaks of no chronicle', () => {
     const { container } = renderDialog('canon');
     const text = container.textContent;
     // SHARE MODEL, the words (row 10, ruled at 13:18 UTC on 2026-12-16): the first sentence gone, the second shortened.
     expect(text).toContain('Your email stays private.');
     expect(text).not.toContain('Public dossiers appear in the gallery.'); // anchored: the same text is found to hold the privacy line on the line above
-    expect(text).toContain('publicly visible on the Gallery page');
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no chronicle is public, so no line says that one is
+    expect(text).not.toMatch(/event chronicle|visible on the Gallery page/i); // anchored: the same text is found to hold the privacy line above
   });
 
   test('not yet canon: the dialog says the dossier is shared publicly', () => {

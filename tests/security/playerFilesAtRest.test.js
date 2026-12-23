@@ -304,12 +304,10 @@ describe('a file made for players is made from the same record as the players\' 
       'src/components/OutputContainer.jsx': (src) => /if \(saveId == null \|\| typeof s\.getCampaignForSettlement !== 'function'\) return null;/.test(src)
         && /saveId \? s\.savedSettlements\.find\(x => x\.id === saveId\) : null/.test(src)
         && !/<OutputContainer[^>]*\bsaveId=/.test(code('src/components/PublicDossierView.jsx')),
-      // The maker's own sharing lines: whether the lists are empty, no line of any.
-      'src/components/gallery/MakerSharing.jsx': (src) => (src.match(/\bpulseHistory\b/g) || []).length === 2 && /world\?\.eventLog, world\?\.pulseHistory\]\.every\(none\);/.test(src),
+      // RE-AIMED (CHRONICLE 1, D): MakerSharing.jsx and PublicDossierView.jsx left this list, for neither reads a feed or a chronicle any longer.
       // Readers of what a producer above stored: they print it as stored.
       'src/components/gallery/CampaignStatePanel.jsx': (src) => !/\b(serializeWorldSnapshotPublic|wizardNews|pulseHistory)\b/.test(src),
       'src/components/gallery/CampaignWorldView.jsx': (src) => /atRestDossier\(/.test(src) && !/\b(wizardNews|pulseHistory)\b/.test(src),
-      'src/components/PublicDossierView.jsx': (src) => !/\b(wizardNews|pulseHistory)\b/.test(src),
       // The realm-arc digest (SHARE unit 4): deity, member and commodity names from the pantheon and the war ledgers; no line
       // of any feed. Executed on SHARE's own seeds (52 campaigns, with and without the members' ids): 0 of 232 arc strings
       // name a hidden power, a hidden house or a withheld title. Its two callers print the digest alone.
@@ -330,7 +328,8 @@ describe('a file made for players is made from the same record as the players\' 
       // are held by the veil guard's string scan (VEIL-GUARD).
       // RE-AIMED (C1, the chair's named re-aim (2) of 2026-12-21): the same veilChronicle, now inside withoutClosedEventNews with
       // closedEventNewsIds(source, veilOverrides) (was: veilChronicle alone); the claim unchanged
-      'src/lib/gallery.js': (src) => /chronicle:\s*withoutClosedEventNews\(veilChronicle\(settlement,\s*(\/\*\* @type \{any\} \*\/ )?\(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\), snapshotAt\), closedEventNewsIds\(source, veilOverrides\)\)/.test(src)
+      // RE-AIMED (CHRONICLE 1, D): the same mapping, for a shared map's member alone; a shared page's is an empty list
+      'src/lib/gallery.js': (src) => /chronicle:\s*!memberChronicle \? \[\] : withoutClosedEventNews\(veilChronicle\(settlement,\s*(\/\*\* @type \{any\} \*\/ )?\(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\), snapshotAt\), closedEventNewsIds\(source, veilOverrides\)\)/.test(src)
         && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
     };
     const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);
@@ -341,7 +340,8 @@ describe('a file made for players is made from the same record as the players\' 
     expect(through).toEqual(['src/components/gallery/mapShareSnapshot.js', 'src/components/map/ChroniclersLetterPanel.jsx', 'src/domain/briefs/composers.js', 'src/lib/worldExport.js', 'src/utils/generateWorldBook.js']);
     // 17 -> 18 (EDIT PAGE 1, U2c): the census of readers grows by one reader under the same proof; no ceiling is raised.
     // 18 -> 19: the maker's own sharing page (MakerSharing.jsx) asks whether the lists are empty; its row stands above.
+    // 19 -> 17 (CHRONICLE 1, D; the owner's word of 2026-12-23): MakerSharing.jsx and PublicDossierView.jsx read no feed and no chronicle any longer.
     // When ShareToGallery.jsx goes, its row goes and the pin falls by one.
-    expect(rows.length).toBe(19);
+    expect(rows.length).toBe(17);
   });
 });

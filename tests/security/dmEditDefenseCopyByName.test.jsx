@@ -4,7 +4,8 @@
  * 8): S-A-5 matched a Defense copy to its house by catalogue id, which many copies lack (214 C | 265 V), so a house edited
  * after a reopen printed generated words on the Defense surfaces. A copy with NO catalogue id matches its house by NAME when
  * exactly one roster house holds that name; two answer neither (S-A-5's rule).
- *   C:dp-town-2, its Barracks edited after a reopen.
+ *   C:dp-town-5, its Barracks edited after a reopen (RE-KEYED 2026-12-23 from C:dp-town-2, which has no Barracks since 3d53e4737e,
+ *   what stands where: the lowest dp-town-# whose one Barracks has a Defense copy with no catalogue id).
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
@@ -32,8 +33,9 @@ describe('S-E-5: a copy with no catalogue id matches its house by name', () => {
   /** @type {any} */ let reopened;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const row = TOWNS.find((t) => t.plan === 'C' && t.seed === 'dp-town-2');
-    const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+    const row = TOWNS.find((t) => t.plan === 'C' && t.seed.startsWith('dp-town-')); // the family's one config: dp-town-5 stands outside the fixture
+    const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: 'dp-town-5', customContent: {} });
+    expect(b.institutions.filter((i) => i.name === HOUSE).length, 'premise: the town holds one Barracks').toBe(1);
     reopened = JSON.parse(JSON.stringify(withPublicProse(b, composePublicProse(b))));
     applyUserEdit(reopened.institutions.find((i) => i.name === HOUSE), 'desc', TYPED, { editedAt: '2026-11-28T20:40:00Z' });
   }, 180000);

@@ -240,16 +240,14 @@ describe('216 on the whole chain', () => {
     expect({ ...now, chronicle: null }).toEqual({ ...was, chronicle: null });
   });
 
-  it("the players' page (src/lib/gallery.js) prints the mask: the gallery page and the campaign member page", async () => {
+  it("the players' page (src/lib/gallery.js) prints the mask on the campaign member page, and the gallery page no line", async () => {
     const page = await fetchPublicDossier('lm-hidden');
-    const lines = page.chronicle.map((e) => e.narrativeSummary);
-    expect(lines).toContain(`${MASK} lost standing.`);
-    // anchored: the page's chronicle holds the masked line asserted just above
-    expect(JSON.stringify(page.chronicle)).not.toContain(HIDDEN[0]);
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle, whatever its answer holds; the member's page holds the masked line
+    expect(page.chronicle).toEqual([]);
     const detail = await fetchGalleryMap('lm-map');
     const m = detail.members.find((x) => x.old_id === ROWS[0][0]);
     const atRest = atRestDossier({ name: m.name, tier: m.tier, data: m.settlement, chronicle: m.chronicle });
-    expect(atRest.chronicle.map((e) => e.narrativeSummary)).toContain(`${MASK} recovered.`);
+    expect(atRest.chronicle.map((e) => e.narrativeSummary)).toEqual(expect.arrayContaining([`${MASK} recovered.`, `${MASK} lost standing.`]));
     // anchored: the member page's chronicle holds the masked line asserted just above
     expect(JSON.stringify(atRest.chronicle)).not.toContain(HIDDEN[0]);
   });
@@ -302,22 +300,26 @@ describe('216 on the whole chain', () => {
       ...(e.event ? { event: pick(e.event, ['id', 'type', 'cause', 'partyCaused']) } : {}) }));
     const frozen = (row) => ({ ...row, gallery_member_overrides: writeShareVeil({}, [], { mode: 'snapshot', at: '2026-12-31T00:00:00.000Z', snapshot: row.data }) });
 
-    it('a served row (with and without a hidden power, live and frozen) comes out with the chronicle it was served', async () => {
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle: the door is asked by the road that keeps the log (a shared
+    // map's member), and the page of the same row, live and frozen, holds none
+    it('a served row (with and without a hidden power) comes out with the chronicle it was served on the member\'s road, and with none on the page, live and frozen', async () => {
       for (const slug of ['lm-hidden', 'lm-plain', 'lm-blank']) {
         const row = await head.dossier(slug);
         expect(row.chronicle.length, `anchored: ${slug} serves lines`).toBeGreaterThan(0);
-        sameBytes((await pageOf(row)).chronicle, doorShape(row.chronicle), `${slug} live`);
-        sameBytes((await pageOf(frozen(row))).chronicle, doorShape(row.chronicle), `${slug} frozen`);
+        sameBytes(atRestDossier(row).chronicle, doorShape(row.chronicle), `${slug} live`);
+        expect([(await pageOf(row)).chronicle, (await pageOf(frozen(row))).chronicle], `${slug}: the page`).toEqual([[], []]);
       }
     });
 
     it("a row holding an owner's record is masked there; under \"Reveal DM\" it is served as the record is", async () => {
       const row = { ...(await base.dossier('lm-hidden')), data: clone(HID_BIRTH) };
       expect(JSON.stringify(row.chronicle), "anchored: the row's lines name the power").toContain(HIDDEN[0]);
-      const page = await pageOf(row);
+      const page = atRestDossier(row);
+      expect((await pageOf(row)).chronicle, 'the page of the same row').toEqual([]);
       expectPresentThenAbsent(JSON.stringify(row.chronicle), JSON.stringify(page.chronicle), HIDDEN[0]);
       sameBytes(page.chronicle, doorShape(masked(row.chronicle, HIDDEN)), 'masked');
-      const revealed = await pageOf({ ...row, gallery_share_dm: true });
+      const revealed = atRestDossier({ ...row, gallery_share_dm: true });
+      expect((await pageOf({ ...row, gallery_share_dm: true })).chronicle).toEqual([]);
       sameBytes(revealed.chronicle, doorShape(row.chronicle), 'Reveal DM');
     });
   });

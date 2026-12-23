@@ -5,10 +5,9 @@
  *   (a) a minimal hand-built town: its players' page, stamped and unstamped, is byte for byte the page of the same town with
  *       an empty roster;
  *   (b) a born town with every power's figure removed: the UNSTAMPED page is byte for byte the empty-roster page;
- *   (c) the same town STAMPED: the only part of the page that differs from the empty-roster page is the stamp's traditions
- *       block. NAMED LIMIT, for the owner's open item on the old save shape: on a save whose roster carries no figures, the
- *       stamped page still names its powers as keepers of traditions while its roster prints none. The limit is pinned by
- *       name so it cannot widen silently.
+ *   (c) the same town STAMPED: no part of the page differs from the empty-roster page. The limit this part named until
+ *       2026-12-23 (the stamp's traditions block) has fallen away: where no power carries a standing, the stamp is composed
+ *       as for a town of no powers (publicProseCompose.js), so the stamped page says what the unstamped one says.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -69,10 +68,10 @@ describe('a roster with no figure prints what an empty roster prints', () => {
     expect(JSON.stringify(pageOf(figureless, false))).toBe(JSON.stringify(pageOf(empty, false)));
   });
 
-  test('(c) the same town stamped: only the stamp\'s traditions block differs (the named limit)', () => {
+  test('(c) the same town stamped: no part of the page differs', () => {
     const { figureless, empty } = twins(BORN);
     const page = pageOf(figureless, true);
     expect(page.powerStructure.factions).toEqual([]);
-    expect(differingParts(page, pageOf(empty, true))).toEqual(['publicProse.blocks.traditions']);
+    expect(differingParts(page, pageOf(empty, true))).toEqual([]);
   });
 });

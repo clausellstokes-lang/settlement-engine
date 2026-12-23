@@ -187,16 +187,18 @@ describe('a tie\'s text on the players\' record at rest names no role or title t
     expect(naming.flatMap((r) => r.ties.filter((x) => x.row).map((x) => `${r.label}: ${tieKey(x.tie)}`))).toEqual([]);
   });
 
-  it('CONTROL: a shown person\'s title prints by name, on the card and in the tie\'s text (veil-cure-2-town-plain, Gopāl son of Hamsarāja, "the innkeeper")', () => {
+  it('CONTROL: a shown person\'s title prints by name, on the card and in the tie\'s text (veil-cure-2-town-plain, Gauraka from Hosahatta, "the boatwright")', () => {
     // RE-AIMED 2026-12-23 (81215189b0 re-dealt the town's ties): was Shūra, "the potter", whose one tie of today names no title; Gopāl's rivalry names his.
+    // RE-KEYED BY IDENTITY 2026-12-23 (3d53e4737e, what stands where, re-dealt the town's ties): was Gopāl son of Hamsarāja, "the innkeeper", whom no tie names by his title
+    // now; the first tie served today that names a shown person's title is Gauraka's rivalry.
     // The person's tie is one the page serves by default: a tie of debt or of leverage starts hidden (the veil's unit 2).
     for (const state of ['unstamped', 'stamped']) {
       const r = RECORDS.find((x) => x.label === `veil-cure-2-town-plain (${state})`);
-      const card = (r.players.npcs || []).find((c) => c.name === 'Gopāl son of Hamsarāja');
-      expect(card?.title).toBe('the innkeeper');
-      expect(card?.role).toBe('the innkeeper');
+      const card = (r.players.npcs || []).find((c) => c.name === 'Gauraka from Hosahatta');
+      expect(card?.title).toBe('the boatwright');
+      expect(card?.role).toBe('the boatwright');
       const ties = (r.players.relationships || []).filter((t) => t.from === card.id || t.to === card.id);
-      expect(ties.some((t) => TEXT_KEYS.some((k) => typeof t[k] === 'string' && t[k].includes('the innkeeper')))).toBe(true);
+      expect(ties.some((t) => TEXT_KEYS.some((k) => typeof t[k] === 'string' && t[k].includes('the boatwright')))).toBe(true);
       expect(faultsOf(r.label, r.owner, r.players)).toEqual([]);
     }
   });
