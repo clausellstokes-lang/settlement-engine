@@ -1,9 +1,7 @@
-/** Shared visual unread numeral. Accessible names live on its parent control. */
-import { semantic, swatch } from '../../design/tokens.js';
-import { FS } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
-
+/**
+ * The number of what is unread (MESSAGES 2; the owner's words of 2026-12-23, "a simple parenthises around a number"): "(3)" in the
+ * ink of the words beside it, "(9+)" above nine, nothing at zero. Accessible names live on its parent control.
+ */
 export function normalizeUnreadCount(count) {
   const numeric = Number(count);
   return Number.isFinite(numeric) && numeric > 0 ? Math.floor(numeric) : 0;
@@ -15,23 +13,13 @@ export function unreadMessagesLabel(base, count) {
   return `${base}, ${unread} unread message${unread === 1 ? '' : 's'}`;
 }
 
+/** @param {{ count?: number, style?: import('react').CSSProperties }} props */
 export default function UnreadMessageBadge({ count, style }) {
-  const mobile = useIsMobile();
   const unread = normalizeUnreadCount(count);
   if (!unread) return null;
   return (
-    <span
-      aria-hidden="true"
-      data-operator-unread-badge="true"
-      style={{
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        width: 18, height: 18, clipPath: 'circle(50%)', boxSizing: 'border-box',
-        background: semantic.operatorAlert, color: swatch.white,
-        fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, lineHeight: 1,
-        ...style,
-      }}
-    >
-      {unread > 9 ? '9+' : unread}
+    <span aria-hidden="true" data-operator-unread-badge="true" style={{ flex: 'none', whiteSpace: 'nowrap', ...style }}>
+      ({unread > 9 ? '9+' : unread})
     </span>
   );
 }

@@ -20,7 +20,7 @@
  *     the plate's accessible name and in a title on the text. The plate's name is the visible name
  *     when there is one, then "Account menu", plus the unread count, so the spoken name begins
  *     with the visible text (WCAG 2.5.3; the census's row iii-63, FIXES 2). The rule is GREEN for members and SLATE for
- *     elevated accounts; the unread badge sits on the slip's corner.
+ *     elevated accounts; the number of unread messages, "(3)", stands after the name, or after the circle (MESSAGES 2).
  *
  * THE MENU drops below the plate, right-aligned to it, inside the header, and shifts right
  * only as far as it must to keep MENU_W clear of the page's left edge (a phone's plate sits
@@ -86,7 +86,7 @@ import PublicAvatar, { CIRCLE, ringOf } from './primitives/PublicAvatar.jsx';
 import InkMark from './primitives/InkMark.jsx';
 import { padTarget, slipFont } from './nav/arrowGeometry.js';
 import { PHONE_CHROME_FLOOR } from '../design/proseScale.js';
-import UnreadMessageBadge, { unreadMessagesLabel } from './account/UnreadMessageBadge.jsx';
+import UnreadMessageBadge, { normalizeUnreadCount, unreadMessagesLabel } from './account/UnreadMessageBadge.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
 
 /**
@@ -125,6 +125,9 @@ const px = (n) => `${n}px`;
  * from 375 px up, at 390 at 8.5 px, and at 1024 px at 11 px).
  */
 export const SLIP_FLOOR = FS.nano;
+
+/** The least room a shortened name keeps beside the unread number, CSS px: about four letters and the ellipsis at 12 px. */
+const SHORTEST_NAME = 40;
 
 /** The widest the menu renders (a four-digit balance measured 284 px), plus slack. */
 export const MENU_W = 292;
@@ -264,6 +267,8 @@ export default function AccountMenu({
   const WORD_FLOOR = 12;
   const nameMax = Math.max(WORD_FLOOR, slipFont(layout.s));
   const nameRef = useRef(null);
+  const countRef = useRef(null);
+  const countShown = Math.min(normalizeUnreadCount(messageUnreadCount), 10);
   const [nameSize, setNameSize] = useState(nameMax);
   const [circle, setCircle] = useState(false);
 
@@ -278,7 +283,14 @@ export default function AccountMenu({
       const size = nameMax;
       el.style.fontSize = px(size);
       setNameSize(size);
-      setCircle(el.scrollWidth > el.clientWidth || slip.h < WORD_FLOOR);
+      // THE NUMBER BESIDE THE NAME (MESSAGES 2): the name alone decides the circle, as before the number; beside the number a long
+      // name is shortened, and where fewer than about four letters of it would be left the circle takes its place.
+      const count = countRef.current;
+      if (count) count.style.display = 'none';
+      const alone = el.scrollWidth > el.clientWidth;
+      if (count) count.style.display = '';
+      const short = el.scrollWidth > el.clientWidth && el.clientWidth < SHORTEST_NAME;
+      setCircle(alone || short || slip.h < WORD_FLOOR);
     };
     fit();
     document.fonts?.ready.then(fit);
@@ -288,7 +300,7 @@ export default function AccountMenu({
     const fonts = typeof document !== 'undefined' ? document.fonts : null;
     fonts?.addEventListener?.('loadingdone', fit);
     return () => { live = false; fonts?.removeEventListener?.('loadingdone', fit); };
-  }, [name, nameMax, slip.w, slip.h, isAnon]);
+  }, [name, nameMax, slip.w, slip.h, isAnon, countShown]);
   // Status reads in the slip's RULE, never in a wash: slate for elevated accounts, green
   // for members, the house gold text step when signed out (tests/design/contrast.test.js).
   const rule = isAnon ? GOLD_TXT : isElevated ? SLATE : GREEN;
@@ -410,10 +422,12 @@ export default function AccountMenu({
           // THE MEMBER'S CIRCLE in the name's place (CURES LOOK B 3): the Account's own avatar, centred on the slip, as tall as
           // the plate allows; decorative here, the plate's accessible name carries the name.
           <span aria-hidden="true" data-sf-plate-circle="" style={{
-            position: 'absolute', pointerEvents: 'none',
-            left: px(slip.x - plate.x + slip.w / 2 - circleSize / 2), top: px(slip.y - plate.y + slip.h / 2 - circleSize / 2),
+            position: 'absolute', pointerEvents: 'none', display: 'flex', alignItems: 'center',
+            left: px(slip.x - plate.x + slip.w / 2), top: px(slip.y - plate.y + slip.h / 2), transform: 'translate(-50%, -50%)',
           }}>
             <PublicAvatar identity={{ displayName: name, imageUrl: avatarUrl || '', optedIn: true }} rung="micro" size={circleSize} ring="gold" eager />
+            {/* after the circle, on the slip's own parchment, since words on the bare brass cannot be read */}
+            <UnreadMessageBadge count={messageUnreadCount} style={{ marginLeft: 1, padding: '1px 2px', background: PARCH_100, color: INK, fontFamily: sans, fontWeight: 700, fontSize: px(WORD_FLOOR), lineHeight: 1 }} />
           </span>
         )}
         <span style={circle ? { ...slipStyle, visibility: 'hidden' } : slipStyle}>
@@ -427,11 +441,12 @@ export default function AccountMenu({
           >
             {name}
           </span>
-          {!open && (
-            <UnreadMessageBadge
-              count={messageUnreadCount}
-              style={{ position: 'absolute', right: -5, bottom: -5, pointerEvents: 'none', zIndex: 1, visibility: 'visible' }}
-            />
+          {/* the number keeps its place and its size, whatever the name's length; beside the circle it stands there instead */}
+          {countShown > 0 && (
+            <span ref={countRef} style={{ flex: 'none', marginLeft: 3, fontSize: nameSize, letterSpacing: 'normal' }}>
+              {!circle && <UnreadMessageBadge count={messageUnreadCount} />}
+              {circle && <span aria-hidden="true">({countShown > 9 ? '9+' : countShown})</span>}
+            </span>
           )}
         </span>
       </ArrowControl>

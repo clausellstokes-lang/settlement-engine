@@ -17,37 +17,43 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
-import { cleanWriting, dropWriting, pasteWriting, webAddress } from '../../lib/descriptionWriting.js';
+import { cleanWriting, dropWriting, pasteWriting, quoteChosen, webAddress } from '../../lib/descriptionWriting.js';
 import { exec, visibleText, capVisible } from '../GalleryDescriptionEditor.jsx';
 import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } from '../editKit/toolMarks.jsx';
 import Button from '../primitives/Button.jsx';
 
 /** A tool's press: close set, a tap's height, no box of its own (the shared Button draws the blot when pressed). */
 const TOOL = Object.freeze({ padding: '0 0.4rem', minHeight: 40, gap: 0 });
+const TALL_TOOL = Object.freeze({ ...TOOL, minHeight: 44 });
 /** A mark's press with no state (Link, Clear, and the link field's two): the body's ink, as an unpressed tool. */
 const PLAIN = Object.freeze({ ...TOOL, color: 'var(--oc-ink-body)' });
 
 /** The browser's word on a state at the caret; none where it has none to give. @param {string} cmd */
 function stateOf(cmd) {
   try {
+    if (cmd === 'quote') return quoteChosen();
     if (cmd === 'formatBlock') return String(document.queryCommandValue?.('formatBlock') || '').toLowerCase() === 'h3';
     return document.queryCommandState?.(cmd) === true;
   } catch { return false; }
 }
-const STATEFUL = ['bold', 'italic', 'underline', 'formatBlock', 'insertUnorderedList', 'insertOrderedList'];
+const STATEFUL = ['bold', 'italic', 'underline', 'formatBlock', 'insertUnorderedList', 'insertOrderedList', 'quote'];
 
-/** @param {{ value?: string, onChange?: (html: string) => void, maxLength?: number }} props */
-export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4000 }) {
+/** The Description's own cleaner; a private message brings its own (`writing`: no link, a quote; MESSAGES 2). */
+const DESCRIPTION = Object.freeze({ name: 'Description', clean: sanitizeGalleryHtml, written: cleanWriting, quotes: false });
+
+/** @param {{ value?: string, onChange?: (html: string) => void, maxLength?: number,
+ *   writing?: { name: string, clean: (html: string) => string, written: (html: string) => string, quotes: boolean, tall?: boolean } }} props */
+export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4000, writing = DESCRIPTION }) {
   const ref = useRef(/** @type {HTMLDivElement|null} */ (null));
   const savedRange = useRef(/** @type {Range|null} */ (null));
   const [linkUrl, setLinkUrl] = useState('');
   const [linkOpen, setLinkOpen] = useState(false);
-  const [used, setUsed] = useState(() => visibleText(sanitizeGalleryHtml(value || '')).length);
+  const [used, setUsed] = useState(() => visibleText(writing.clean(value || '')).length);
   const [pressed, setPressed] = useState(/** @type {Record<string, boolean>} */ ({}));
 
   // Seed the writing area once; thereafter it is uncontrolled (cleaned on the way out), as today's editor.
   useEffect(() => {
-    if (ref.current) ref.current.innerHTML = sanitizeGalleryHtml(value || '');
+    if (ref.current) ref.current.innerHTML = writing.clean(value || '');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -65,8 +71,8 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
 
   const emit = () => {
     const raw = ref.current?.innerHTML || '';
-    let clean = cleanWriting(raw);
-    const capped = capVisible(clean, maxLength);
+    let clean = writing.written(raw);
+    const capped = capVisible(clean, maxLength, writing.clean);
     if (capped !== clean && ref.current) {
       ref.current.innerHTML = capped;
       const sel = typeof window !== 'undefined' ? window.getSelection() : null;
@@ -109,8 +115,8 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
   };
 
   /** One stateful tool: the shared Button's choice, black while pressed at the caret. */
-  const tool = (mark, name, command, val) => (
-    <Button key={name} variant="secondary" aria-pressed={!!pressed[command]} aria-label={name} title={name} style={TOOL}
+  const tool = (mark, name, command, val, state = command) => (
+    <Button key={name} variant="secondary" aria-pressed={!!pressed[state]} aria-label={name} title={name} style={writing.tall ? TALL_TOOL : TOOL}
       onMouseDown={(e) => cmdMouseDown(e, command, val)} onClick={(e) => cmdClick(e, command, val)}>
       <span aria-hidden="true">{mark}</span>
     </Button>
@@ -125,11 +131,12 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
         {tool('H', 'Heading', 'formatBlock', 'h3')}
         {tool(<BulletsMark />, 'Bulleted list', 'insertUnorderedList')}
         {tool(<NumbersMark />, 'Numbered list', 'insertOrderedList')}
-        <Button variant="ghost" aria-label="Add link" title="Add link" style={PLAIN}
+        {writing.quotes && tool('\u201c', 'Quote', 'formatBlock', 'blockquote', 'quote')}
+        {!writing.quotes && <Button variant="ghost" aria-label="Add link" title="Add link" style={PLAIN}
           onMouseDown={(e) => { e.preventDefault(); openLinkPopover(); }} onClick={(e) => { if (e.detail === 0) openLinkPopover(); }}>
           <span aria-hidden="true"><LinkMark /></span>
-        </Button>
-        <Button variant="ghost" aria-label="Clear formatting" title="Clear formatting" style={PLAIN}
+        </Button>}
+        <Button variant="ghost" aria-label="Clear formatting" title="Clear formatting" style={writing.tall ? { ...PLAIN, minHeight: 44 } : PLAIN}
           onMouseDown={(e) => cmdMouseDown(e, 'removeFormat')} onClick={(e) => cmdClick(e, 'removeFormat')}>
           <span aria-hidden="true"><ClearMark /></span>
         </Button>
@@ -152,9 +159,9 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
         </span>
       )}
       <div ref={ref} className="ms-desc__area" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
-        aria-label="Description" tabIndex={0} onInput={() => { emit(); readPressed(); }} onBlur={() => { emit(); readPressed(); }}
+        aria-label={writing.name} tabIndex={0} onInput={() => { emit(); readPressed(); }} onBlur={() => { emit(); readPressed(); }}
         onKeyUp={() => { saveSelection(); readPressed(); }} onMouseUp={() => { saveSelection(); readPressed(); }} onFocus={readPressed}
-        onPaste={pasteWriting} onDrop={dropWriting} />
+        onPaste={(e) => pasteWriting(e, writing.written)} onDrop={dropWriting} />
       <span className="ms-count" aria-live="polite">
         {used >= maxLength && <>The limit is {maxLength.toLocaleString('en-US')} characters. Anything past it is cut. </>}
         {used.toLocaleString('en-US')} / {maxLength.toLocaleString('en-US')}

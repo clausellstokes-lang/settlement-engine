@@ -98,6 +98,15 @@ export async function listMyOperatorMessages({
   return messageRows(data).map(normalizeOperatorMessage).filter(Boolean).sort(newestFirst);
 }
 
+/** One of the caller's own messages, whole; null where it is not theirs. @param {string} messageId */
+export async function getMyOperatorMessage(messageId) {
+  const id = text(messageId).trim();
+  if (!id) return null;
+  const { data, error } = await requireClient().rpc('get_my_operator_message', { p_message_id: id });
+  if (error) throw error;
+  return messageRows(data).map(normalizeOperatorMessage).find(Boolean) || null;
+}
+
 /** Read the authoritative unread receipt count (not merely the loaded page). */
 export async function getMyOperatorUnreadCount() {
   const client = requireClient();

@@ -119,11 +119,17 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
   const activeSaves = activeSaveCount(savedSettlements);
   const inactiveSaves = inactiveRetentionCount(savedSettlements);
   const isMobile = useIsMobile();
-  const {
-    messages: operatorMessages,
-    unreadCount: operatorUnreadCount,
-    loading: operatorMessagesLoading,
-  } = useOperatorMessages();
+  const { unreadCount: operatorUnreadCount, readSiteMessage, epoch: mailEpoch } = useOperatorMessages();
+  // The message a ticket answers ("Reply in Support"), read whole by its own id; a late answer for another person is not kept.
+  const [answered, setAnswered] = useState(null);
+  useEffect(() => {
+    if (routeSection !== 'support' || !routeMessageId) return undefined;
+    let live = true;
+    readSiteMessage(routeMessageId).then((message) => { if (live) setAnswered({ epoch: mailEpoch, id: routeMessageId, message }); })
+      .catch((e) => console.error('The message a ticket answers did not load:', e));
+    return () => { live = false; };
+  }, [mailEpoch, readSiteMessage, routeMessageId, routeSection]);
+  const answeredMessage = answered?.epoch === mailEpoch && answered.id === routeMessageId && answered.message?.kind === 'direct' ? answered.message : null;
 
   // Left-nav section selection is URL-owned so direct links and Back/Forward
   // remain truthful. Profile is the fail-closed default. Panels mount on
@@ -489,9 +495,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       {section === 'support' && (
         <AccountSupportSection
           auth={auth}
-          operatorMessage={operatorMessagesLoading ? null : operatorMessages.find(message => (
-            message.id === routeMessageId && message.kind === 'direct'
-          ))}
+          operatorMessage={answeredMessage}
         />
       )}
 

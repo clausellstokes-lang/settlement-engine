@@ -42,11 +42,11 @@ export function visibleText(html) {
 // mid-tag: shave whole trailing text nodes, then the final node char-by-char,
 // until the visible budget fits. Re-sanitize the result so any node we emptied
 // is re-balanced. Returns the original when it already fits.
-export function capVisible(clean, maxLength) {
+export function capVisible(clean, maxLength, cleaner = sanitizeGalleryHtml) {
   if (typeof document === 'undefined') {
     // DOM-less fallback: slice the stripped text and re-sanitize (no markup to keep).
     const text = visibleText(clean);
-    return text.length > maxLength ? sanitizeGalleryHtml(text.slice(0, maxLength)) : clean;
+    return text.length > maxLength ? cleaner(text.slice(0, maxLength)) : clean;
   }
   const box = document.createElement('div');
   box.innerHTML = clean;
@@ -61,7 +61,7 @@ export function capVisible(clean, maxLength) {
     node.textContent = node.textContent.slice(0, remaining);
     remaining = 0;
   }
-  return sanitizeGalleryHtml(box.innerHTML);
+  return cleaner(box.innerHTML);
 }
 
 function ToolbarButton({ icon: Icon, title, word, onMouseDown, onClick }) {
@@ -202,7 +202,7 @@ export default function GalleryDescriptionEditor({ value = '', onChange, maxLeng
         tabIndex={0}
         onInput={emit}
         onBlur={emit}
-        onPaste={pasteWriting}
+        onPaste={(e) => pasteWriting(e)}
         onDrop={dropWriting}
         onKeyUp={saveSelection}
         onMouseUp={saveSelection}
