@@ -19,6 +19,7 @@ if (value('row', null) !== null) {
   await runRow(Number(value('row', 0)), counter(empty()), { again: true, tell: (line) => out(line) }); process.exit(0);
 } else if (process.send) {
   quiet(); const [{ openSite }, { runRow }, { counter, empty, finished }] = await Promise.all([import('./site.mjs'), import('./row.mjs'), import('./counts.mjs')]); await openSite(); quiet();
+  process.on('disconnect', () => process.exit(0));
   process.on('message', async (/** @type {any} */ job) => {
     if (job.stop) process.exit(0);
     const c = empty(); const count = counter(c); /** @type {string[]} */ const sent = [];

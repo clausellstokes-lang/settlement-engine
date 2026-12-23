@@ -63,7 +63,7 @@ export const OFFERS = {
       const typed = s.chance(0.25);
       const role = typed ? s.pick(TYPED_LINES.role) : s.pick(site.addPerson.addablePersonRoles());
       const live = site.roster.liveInstitutions(t);
-      return { change: { kind: 'add-person', role: typeof role === 'string' ? role : role.role ?? role.name, institution: live.length && s.chance(0.6) ? s.pick(live).name : null, ...(s.chance(0.3) ? { name: s.pick(TYPED_NAMES) } : {}) }, red: false, page: 'person' };
+      return { change: { kind: 'add-person', role: typeof role === 'string' ? role : role.role ?? role.name, ...(typed ? { roleTyped: true } : {}), institution: live.length && s.chance(0.6) ? s.pick(live).name : null, ...(s.chance(0.3) ? { name: s.pick(TYPED_NAMES) } : {}) }, red: false, page: 'person' };
     },
     'add-rumour': (t, s) => {
       const now = site.rumourEdits.rumourEditsOf(t); const id = `${site.rumourEdits.OWN_RUMOUR_PREFIX}${s.int(1e9).toString(36)}`;

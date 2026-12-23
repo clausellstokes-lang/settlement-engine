@@ -131,6 +131,9 @@ export function sense(t, born = false) {
     ['a crisis', [t.stress].flat().filter(Boolean), (/** @type {any} */ c) => c?.type], ['a tie', list(t.relationships), (/** @type {any} */ r) => `${r?.from}>${r?.to}`], ['a quarrel', list(t.conflicts), (/** @type {any} */ c) => [...list(c?.parties)].sort().join('+')], ['a past event', list(t.history?.historicalEvents), (/** @type {any} */ e) => e?.name], ['a tension', list(t.history?.currentTensions), (/** @type {any} */ e) => e?.type]]))
     for (const n of twice(values, nameOf)) say(`twice: ${what}`, n);
   const sales = list(eco.primaryExports).map(bare); for (const g of sales) if (sales.some((x) => x !== g && x.startsWith(`${g} (`))) say('twice: an export beside its own longer name', g);
+  const made = new Set(list(eco.localProduction).map(bare)); for (const g of new Set(list(eco.primaryImports).map(bare))) if (made.has(g)) say('trade: a good both brought in and made here', g);
+  for (const p of list(t.npcs)) if (p.gender === 'male' && /\bthe madam\b/i.test(JSON.stringify(p.secret ?? ''))) say('people: a man is the madam in his own secret', p.role);
+  { const lead = new Map(); for (const f of list(t.powerStructure?.factions)) { const first = String(f.desc ?? '').split(/(?<=[.!?])\s/)[0]; if (first.length < 30) continue; if (lead.has(first)) say('powers: two of them are described by one sentence', `${lead.get(first)} and ${f.faction}`); else lead.set(first, f.faction); } }
   const sold = new Set(sales); for (const g of list(eco.primaryImports)) if (sold.has(bare(g))) say('trade: a good both sold and bought', g);
   const off = t.config?.magicExists === false || t.config?.priorityMagic === 0;
   if (off) {
@@ -231,4 +234,26 @@ export function whereApart(a, b, at = '') {
   if (a === b) return [];
   if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) return [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => k !== 'publicProse').flatMap((k) => whereApart(a[k], b[k], `${at}.${k}`)).slice(0, 12);
   return a === undefined && b === undefined ? [] : [at];
+}
+
+/**
+ * What a maker gave or took away stands through every later change. `held` is kept from change to change: the row's own memory of them.
+ * @param {Map<string, any>} held @param {any} change the change just made @param {any} t the settlement after it @returns {Fault[]}
+ */
+export function stillKept(held, change, t) {
+  /** @type {Fault[]} */ const out = [];
+  const powers = new Set(list(t.powerStructure?.factions).map((f) => f.faction)); const [, act, thing] = /^(add|remove)-(institution|export|import|crisis)$/.exec(change.kind) || []; const name = change.name ?? change.label ?? change.type;
+  for (const [key, was] of held) {
+    const lost = was.kind === 'power' ? !powers.has(was.name) && powers.has(was.from) : was.kind === 'government' ? site.record.governmentNameOf(t) !== was.name : THINGS[was.kind](t, was.name) !== was.stands;
+    if (!lost) continue;
+    held.delete(key);
+    if (was.kind === 'government' && ['choose-ruler', 'choose-government', 'rename-government'].includes(change.kind)) continue; // another government, another name
+    if (was.kind === 'power' && change.kind === 'rename-powers') continue;
+    if (act && was.kind === thing && was.name === name) continue;
+    out.push([`kept: ${was.kind === 'power' ? 'the name a maker gave a power' : was.kind === 'government' ? 'the name a maker gave the government' : was.stands ? `${was.kind} added by the maker` : `${was.kind} removed by the maker`} ${was.stands === false ? 'is back' : 'is gone'} after ${change.kind}`, was.name]);
+  }
+  if (act && THINGS[thing](t, name) === (act === 'add')) held.set(`${thing}:${name}`, { kind: thing, name, stands: act === 'add' });
+  if (change.kind === 'rename-powers') for (const [from, to] of change.renames) held.set(`power:${to}`, { kind: 'power', from, name: to });
+  if (change.kind === 'rename-government') held.set('government', { kind: 'government', name: change.to });
+  return out;
 }

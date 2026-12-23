@@ -2,15 +2,15 @@
 import { makeChange, nextChange, openRow, sortsOf } from './changes.mjs';
 import { countMoved, countSettlement, headline } from './figures.mjs';
 import { clearPage, constraintsShown, forgeRow, layPage, press } from './forge.mjs';
-import { askedFor, beyondTheDelta, didAsAsked, plainPath, printedOf, printedWords, recordWords, sameRecord, sense, whereApart } from './judges.mjs';
+import { askedFor, beyondTheDelta, didAsAsked, plainPath, printedOf, printedWords, recordWords, sameRecord, sense, stillKept, whereApart } from './judges.mjs';
 import { takeEvents } from './collector.mjs';
 import { planOf } from './plan.mjs';
 import { freeTheMachine, seedTheMachine, stream } from './rng.mjs';
+import { countChange, countForged, FIELD_OF, laidByCharacter, pickedByHand } from './truth.mjs';
 import { emptyShelf, get, set, site } from './site.mjs';
 
 /** @typedef {[string, string]} Fault */
 const SLOW = 2000;
-const list = (/** @type {any} */ v) => (Array.isArray(v) ? v : []);
 const settled = async () => { for (let i = 0; i < 4; i += 1) await new Promise((done) => { setTimeout(done, 0); }); };
 /** What stands in `now` and did not in `was`: a fault is told at the step that brought it. @param {Fault[]} now @param {Fault[]} was */
 const fresh = (now, was) => { const had = new Map(); for (const [k] of was) had.set(k, (had.get(k) || 0) + 1); return now.filter(([k]) => { const n = had.get(k) || 0; if (n) { had.set(k, n - 1); return false; } return true; }); };
@@ -62,6 +62,8 @@ function toggled(/** @type {any} */ s, /** @type {'institutions'|'goods'|'servic
  * @returns {Promise<{ forged: any, final: any, plan: any }>}
  */
 export async function runRow(number, count, how = {}) {
+  // what the row did, and once beside it that this row did it: a report folds what fewer than three people did
+  const once = new Set(); const mine = { add: (/** @type {string} */ k, n = 1) => { count.add(k, n); if (!once.has(k)) { once.add(k); count.add(k.replace(/^did/, 'who')); } } };
   const plan = planOf(number); const { sample } = plan; const print = !how.print || Math.floor(number / 2) % how.print === 0;
   const tell = how.tell ?? (() => {}); const sendOn = how.events ?? (() => {});
   emptyShelf();
@@ -75,7 +77,7 @@ export async function runRow(number, count, how = {}) {
   count.mean(`cpu|forge|${size}`, made.cpu);
   if (made.cpu > SLOW) { count.slow({ row: number, size, ms: Math.round(made.cpu), step: 'forged' }); count.add(`over two seconds|forged|${size}`); }
   tell(`forged ${t.name}, ${size}, ${t.population} people, ${Math.round(made.cpu)} ms`);
-  countSettlement(t, plan, made.asked, count);
+  countSettlement(t, plan, made.asked, count); countForged(t, made.page?.config, pickedByHand(plan), mine); { const laid = laidByCharacter(plan, made.page?.config); if (laid) mine.add(`did|laid by a character|monsters|${laid}`); }
   const forged = structuredClone(t); const born = JSON.stringify(forged);
   let words = recordWords(t); let stands = sense(t, true); say('forged', [...words, ...stands, ...askedFor(t, plan, made.asked)]);
   let told = /** @type {Fault[]} */ ([]);
@@ -84,10 +86,10 @@ export async function runRow(number, count, how = {}) {
   seedTheMachine(`after:${number}`);
   let final = t;
   try {
-    const kept = await saveAndOpen(t); sendOn('save', kept.events); say('saved', kept.faults); count.mean(`bytes|${size}`, kept.bytes); count.add(`bytes over|${band(kept.bytes)}`); count.add('saves');
+    const kept = await saveAndOpen(t); sendOn('save', kept.events); say('saved', kept.faults); count.mean(`bytes|${size}`, kept.bytes); count.add(`bytes over|${band(kept.bytes)}`); count.add('saves'); if (kept.row) count.add('did|saved');
     if (JSON.stringify(t) !== born) say('saved', [['saved: the save itself moves the settlement', '']]);
     if (kept.row && !(how.changesEvery && Math.floor(number / 2) % how.changesEvery)) {
-      openRow(kept.row); const s = stream(`changes:${number}`);
+      openRow(kept.row); const s = stream(`changes:${number}`); const byMaker = new Map();
       stands = sense(kept.row.settlement);
       for (const [n, sort] of sortsOf(number, plan.changes).entries()) {
         const row = get().savedSettlements[0]; const before = row.settlement; const held = JSON.stringify(before);
@@ -100,6 +102,7 @@ export async function runRow(number, count, how = {}) {
         if (done.cpu > SLOW) { count.slow({ row: number, size, ms: Math.round(done.cpu), step }); count.add(`over two seconds|${name}|${size}`); }
         tell(`${step}${red ? ' (red)' : ''} ${JSON.stringify(change).slice(0, 220)} -> ${done.ok ? `done, ${done.delta.length} lines` : `refused: ${done.code}`}, ${Math.round(done.cpu)} ms`);
         if (!done.ok) {
+          count.add(`did|refused a change|${done.code ?? 'no code'}`);
           count.add(`change|${name}|refused|${done.code ?? 'no code'}${offer.field ? `|${offer.field}` : ''}`);
           if (!done.code) say(step, [[`change: ${name} is refused without a code`, '']]);
           if (['kind_failed', 'bad_delta', 'bad_left'].includes(done.code)) say(step, [[`change: ${name} fails inside (${done.code})`, String(typeof done.detail === 'string' ? done.detail : JSON.stringify(done.detail))]]);
@@ -108,11 +111,11 @@ export async function runRow(number, count, how = {}) {
         }
         count.add(`change|${name}|done`); count.mean(`change|${name}|lines of the delta`, done.delta.length); count.mean(`change|${name}|left unsaid`, done.left.length);
         if (!done.saved?.ok) say(step, [[`change: ${name} is made and not saved (${done.saved?.code})`, '']]);
-        const after = get().savedSettlements[0].settlement;
+        const after = get().savedSettlements[0].settlement; if (done.saved?.ok) { countChange(change, before, after, mine); if (offer.shown?.length) count.add('did|ready lines'); }
         if (JSON.stringify(before) !== held) say(step, [[`change: ${name} moves the settlement it was handed`, '']]);
         const w = headline(before); const h = headline(after); let moved = 0; for (const k of Object.keys(h)) if (h[k] !== w[k]) { moved += 1; count.add(`change|${name}|moves|${k}`); } count.mean(`change|${name}|figures moved`, moved);
         const nowWords = recordWords(after); const nowStands = sense(after);
-        say(step, [...beyondTheDelta(before, done.after, done.delta, change), ...didAsAsked(change, before, done.after, done.left), ...fresh(nowWords, words).map(([k, x]) => /** @type {Fault} */ ([k, x])), ...fresh(nowStands, stands)]);
+        say(step, [...beyondTheDelta(before, done.after, done.delta, change), ...didAsAsked(change, before, done.after, done.left), ...stillKept(byMaker, change, after), ...fresh(nowWords, words).map(([k, x]) => /** @type {Fault} */ ([k, x])), ...fresh(nowStands, stands)]);
         words = nowWords; stands = nowStands; final = after;
       }
       const last = await site.saves.read(kept.row.id);
@@ -120,7 +123,7 @@ export async function runRow(number, count, how = {}) {
       if (print && final !== t) { try { say('changed', fresh(printedWords(printedOf(final)), told)); } catch (e) { say('changed', [[`throws at the print: ${/** @type {Error} */ (e).message.slice(0, 100)}`, String(/** @type {Error} */ (e).stack).slice(0, 300)]]); } }
       if (number % 8 < 2) await inAndOut(final, stream(`pair:${number}`), say, count);
     }
-    if (number % 10 < 2) await movedAfterwards(plan, made.page, forged, say, count, sendOn);
+    if (number % 10 < 2) await movedAfterwards(mine, plan, made.page, forged, say, count, sendOn);
     else if (number % 10 < 4) await reRolled(plan, made.page, forged, say, count, sendOn);
   } finally { freeTheMachine(); }
   if (how.again && number % 100 < 2) {
@@ -148,13 +151,14 @@ async function inAndOut(t, s, say, count) {
 }
 
 /** The same seed forged again with one setting moved. */
-async function movedAfterwards(/** @type {any} */ plan, /** @type {any} */ page, /** @type {any} */ was, /** @type {any} */ say, /** @type {any} */ count, /** @type {any} */ sendOn) {
+async function movedAfterwards(/** @type {any} */ mine, /** @type {any} */ plan, /** @type {any} */ page, /** @type {any} */ was, /** @type {any} */ say, /** @type {any} */ count, /** @type {any} */ sendOn) {
   const s = stream(`moved:${plan.row}`);
   clearPage(); takeEvents(); layPage(page); site.reasons.choicesForged();
   let what = null; for (let i = 0; i < 6 && !what; i += 1) what = MOVES[s.pick(Object.keys(MOVES))](s, page);
   if (!what) return;
   const made = await press(plan, { seed: was._seed, label: `moved:${plan.row}` }); sendOn('forge', made.events);
   if (made.fault || !made.settlement) { say('moved', [[`throws at a second forging with ${what}: ${made.fault?.message?.slice(0, 80) ?? made.refusal?.reason}`, String(made.fault?.stack ?? '').slice(0, 200)]]); return; }
+  const field = FIELD_OF[what] ?? (what.startsWith('priority') ? 'priorities' : ''); const picked = pickedByHand(plan).filter((f) => !(what === 'magic on' && f === 'magic')); countForged(made.settlement, get().config, [...new Set([...picked, ...(field ? [field] : [])])], mine);
   countMoved(what, was, made.settlement, count); say(`forged again, ${what}`, [...recordWords(made.settlement), ...sense(made.settlement, true)]);
   if (made.settlement._seed !== was._seed) say('moved', [['moved: the second forging has another seed', '']]);
 }
@@ -166,7 +170,7 @@ async function reRolled(/** @type {any} */ plan, /** @type {any} */ page, /** @t
   seedTheMachine(`section:${plan.row}`);
   try { await get().regenSection(section); await settled(); } catch (e) { say('re-rolled', [[`throws at the re-roll of ${section}: ${/** @type {Error} */ (e).message.slice(0, 80)}`, String(/** @type {Error} */ (e).stack).slice(0, 200)]]); return; }
   sendOn('re-roll', takeEvents());
-  const now = get().settlement; count.add(`re-roll|${section}|asked`);
+  const now = get().settlement; count.add(`re-roll|${section}|asked`); count.add('did|re-rolled a section');
   if (!now) { say('re-rolled', [[`re-roll: ${section} leaves no settlement`, '']]); return; }
   const apart = Object.keys({ ...was, ...now }).filter((k) => JSON.stringify(was[k]) !== JSON.stringify(now[k])); if (!apart.length) count.add(`re-roll|${section}|nothing moved`); for (const k of apart) count.add(`re-roll|${section}|moved|${k}`);
   const w = [...recordWords(was), ...sense(was)]; say(`re-rolled ${section}`, fresh([...recordWords(now), ...sense(now)], w));

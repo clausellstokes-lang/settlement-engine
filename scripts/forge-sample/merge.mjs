@@ -10,4 +10,4 @@ const done = finished(all);
 const faults = Object.fromEntries(Object.entries(done.faults).sort((a, b) => b[1].rows - a[1].rows || (a[0] < b[0] ? -1 : 1)));
 const counts = Object.fromEntries(Object.entries(done.counts).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
 writeFileSync(value('out'), JSON.stringify({ rows: done.rows, blocks: files.length, faults, slow: done.slow, counts, sentences: Object.fromEntries(Object.entries(done.sentences).slice(0, value('sentences') ? Number(value('sentences')) : 6000)) }, null, 1));
-console.log(`${done.rows} rows, ${Object.keys(faults).length} kinds of fault, ${Object.keys(counts).length} counts`);
+if (value('brief')) console.log(`${done.rows} ${Object.values(faults).reduce((n, f) => n + f.times, 0)}`); else console.log(`${done.rows} rows, ${Object.keys(faults).length} kinds of fault, ${Object.keys(counts).length} counts`);

@@ -1,76 +1,93 @@
 # SAMPLES: STATE
-Lane lane/samples-2026-12-23. Written 2026-12-23 12:37 UTC. The context of this seat began once with a summary; both pages were read again after it.
-Figures are sealed (samples/sealed/); this file holds rules, files and row numbers alone. One row again, with all it says: node scripts/forge-sample/run.mjs --row N
+Lane lane/samples-2026-12-23, cut from the chair's page. Written 2026-12-23 13:07 UTC. The context of this seat has begun with a summary more than once; both pages were read again after the latest.
+Figures are sealed (samples/sealed/); this file holds rules, files, row numbers and times alone. One row again: node scripts/forge-sample/run.mjs --row N
 
 ## DONE
-- The tool: plan, forging, changes, judges, proof of the judges, counts, figures, runner, merger (scripts/forge-sample/)
+- The tool: plan, forging, changes (every kind of kindTable.js), judges, counts, figures, runner, merger, slider sweep, comparison with the usage totals (scripts/forge-sample/)
 - Every judge caught its planted fault: node scripts/forge-sample/judgesProof.mjs
 - The plan's cover: every value by row 1,000, every pair by row 10,000 except what the page keeps apart: node scripts/forge-sample/coverage.mjs
-- 100 rows (0 to 99): whole, 96 s on 4 processes
+- 100 rows (0 to 99): whole, 96 s. 1,000 rows (0 to 999): whole, 875 s. 4 processes on this machine
+- The five sliders from 0 to 100 at 24 seeds each: every one moves its own figures in its own direction, none stands still, 84 s
+- The events of each step through the server's own check, the whole chain of migrations, the roll-up and the reports: every event stored, no statement of the chain failed
 
-## WHAT IS BROKEN (rows 0 to 99; the first ten rows of each)
-Read at its cause:
-- A forced service of a standing house is not offered: the later rolls (upkeep, demand, crime) do not read that it was forced. src/generators/services/serviceRollMaterialization.js
-- A forced Shipyard does not stand where the trade route forbids it, and nothing says so: rows 12, 66. src/data/institutionalCatalog.js (its forbidden routes)
-- Famine removed and added again is taken as done, moves many parts, and does not stand: row 10. src/domain/townEdit/houseCrisis.js
-- Choosing a ruler drops a power out of the list; people's cards, quarrels and printed lines still name it, and other powers' shares move unlisted: src/domain/townEdit/rulerChoose.js
-- Two empty lines in print: the note of a threat, and the note of the criminal structure. src/pdf/sections/DefenseSecurity.jsx
-- Re-rolling the people leaves the prominent relationship pointing at people who are gone: src/store/settlementRegenAction.js
-Not yet read at its cause, or perhaps the judge's reading:
-- print: an empty line, Entry: rows 4, 10, 23, 27, 29, 32, 35, 38, 43, 48
-- receipt: dramatic_tension, Dramatic pressure exists without an explanation. stress[]: rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
-- receipt: narrative_realization, Active stress has no realized explanatory prose. stress[]: rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
-- graph: NPC references a missing power faction. npcs[].memberships[].power: rows 2, 15, 18, 28, 34, 36, 43, 49, 56, 71
-- delta: choose-ruler moves what it does not list, change powerStructure.factions[].power: rows 2, 15, 18, 28, 36, 49, 56, 71, 74, 81
-- delta: choose-ruler moves what it does not list, remove powerStructure.factions[]: rows 2, 15, 18, 28, 36, 49, 56, 71, 74, 81
-- asked: a forced service of a house that stands is not offered: rows 2, 28, 30, 40, 46, 62, 66, 76, 78, 84
-- receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].desc: rows 8, 12, 20, 30, 31, 42, 66, 76, 90
-- print: an empty line, PageChrome: rows 14, 24, 32, 48, 62, 66, 72, 73
-- graph: Prominent relationship references a missing notable NPC. prominentRelationship.npc1: rows 2, 23, 33, 63, 82, 83, 92
-- graph: Prominent relationship references a missing notable NPC. prominentRelationship.npc2: rows 2, 23, 33, 63, 82, 83, 92
-- graph: A house carries more than one face. npcs[].institution: rows 20, 23, 43, 45, 80
-- graph: Conflict references a missing power faction. conflicts[].parties[]: rows 18, 49, 69, 74, 81
-- receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.short: rows 8, 12, 42, 66
-- twice: an export beside its own longer name: rows 4, 38, 42, 62
-- receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.long: rows 8, 30, 66
-- asked: a forced institution does not stand (no reason said): rows 12, 66
-- delta: choose-ruler moves what it does not list, add powerStructure.factions[]: rows 56, 91
-- receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.safetyProfile.crimeTypes[].desc: rows 36, 72
-- receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.safetyProfile.safetyLabel: rows 36, 72
-- receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicViability.issues[].description: rows 36, 72
-- receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicViability.issues[].message: rows 36, 72
-- receipt: content_boundaries, Content falls outside the custom generated-theme profile. powerStructure.factions[].desc: rows 36, 72
-- receipt: user_intent, Explicitly required institution is absent from the final roster. _config._institutionToggles: rows 12, 66
-- trade: a good both sold and bought: rows 5, 14
-- change: add-crisis did not do what it was asked: rows 10
-- change: add-institution fails inside (kind_failed): rows 15
-- change: remove-import fails inside (kind_failed): rows 15
-- magic off: an institution of magic stands: rows 30
-- print: a word twice in a row: rows 59
-- receipt: content_boundaries, Content falls outside the custom generated-theme profile. institutions[].exclusionConditions[]: rows 30
-- receipt: resource_truth, A chain prints a resource whose row refuses the town's access. economicState.activeChains[].resource: rows 14
-- receipt: structural, A miller needs grain: either from local farmland or via market access. structural.dependency_violation: rows 56
-- receipt: user_intent, Explicit stress premise is absent without an explained decline. _config.stressTypes: rows 10
-- receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.customTradeLabels.imports[]: rows 64
-- receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.primaryImports[]: rows 64
-- receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.customTradeLabels.exports[]: rows 94
-- receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.primaryExports[]: rows 94
-- seat: nobody holds it and it is not said to stand empty: rows 0
-- words: a word twice in a row: rows 59
+## WHAT IS BROKEN (rows are the first ten of rows 0 to 999; a file named is where the seat saw the fault come from or be thrown; the mending is not tried)
+1. A power named by the maker gets its old name back when an institution is added (tried on rows 21 and 190 with each power that does not rule: lost every time; kept when an import is added) and when a crisis is removed (row 190). The working of a change takes powerStructure.factions whole: src/domain/townEdit/houseWorking.js (UNIT_RULES). Rows 190
+2. Choosing a ruler takes the Elders or the Officials off the list (so ordered) and leaves people, quarrels and printed lines naming them, and says neither in its delta: src/domain/townEdit/rulerChoose.js. Rows 2, 15, 18, 28, 34, 36, 43, 49, 56, 69
+3. Nobody holds the seat after a change took its holder, and it is not said to stand empty: src/domain/townEdit/houseRemove.js, houseCrisis.js. Rows 0, 169, 222, 244, 247, 254, 338, 400, 442, 444
+4. A crisis is added, taken as done, moves many parts and does not stand: src/domain/townEdit/houseCrisis.js. Rows 10, 474, 610, 690
+5. After the ruling power is renamed, later changes fail inside with "Power intent replay changed the generated faction identity roster". Again: row 190, rename The Occupiers, then add an institution or an import; without the renaming both are taken. In the five rows opened (15, 268, 369, 446, 468) a renaming came first, in three of them the renamed power was then chosen to rule. A renamed ruler does not always bring it: row 21 renames the Elders and goes on. Thrown in src/generators/power/economyReconciliation.js. Rows 15, 268, 369, 446, 468, 485, 494, 594, 635, 766
+6. A house set to back a power that does not stand is taken as done and the backing is lost: src/domain/townEdit/houseBacks.js. Rows 190, 216, 274, 332, 359, 369, 388, 480, 506, 850
+7. A crisis added carries no line that explains it, by the site's own receipt: src/domain/townEdit/houseCrisis.js. Rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
+8. A crisis added brings a theme the content setting shuts out (slavery): src/domain/townEdit/houseCrisis.js. Rows 36, 72, 120, 126, 158, 176, 312, 430
+9. Dealing the people again leaves the prominent relationship on people who are gone: src/store/settlementRegenAction.js. Rows 2, 23, 33, 63, 82, 83, 92, 103, 113, 142
+10. A forced service of a standing house is not offered: the later rolls do not read that it was forced: src/generators/services/serviceRollMaterialization.js. Rows 2, 28, 30, 40, 46, 62, 66, 76, 78, 84
+11. A forced Shipyard does not stand where the trade route forbids it, and nothing says so: src/data/institutionalCatalog.js. Rows 12, 66, 130, 330, 394, 518, 542, 662, 708, 794
+12. An excluded institution of elders stands. Rows 706, 938
+13. Magic is off, and a power of the Arcane, its people and their aims stand all the same. Rows 8, 12, 20, 30, 31, 42, 66, 76, 90, 104
+14. A good is sold and bought at once. Rows 5, 14, 180, 221, 299, 309, 314, 328, 330, 420
+15. A good is brought in and made here at once: src/generators/economy/economicState.js. Rows 10, 27, 29, 41, 59, 106, 127, 128, 129, 131
+16. A good stands beside its own longer name in the exports. Rows 4, 38, 42, 62, 120, 126, 145, 170, 178, 186
+17. Two powers are described by one sentence (a bloc has the words of the power it leans on). Rows 4, 8, 10, 12, 20, 23, 27, 29, 30, 35
+18. A man is "the madam" in his own secret (the keeper of the house). Rows 12, 29, 35, 42, 43, 61, 62, 66, 67, 75
+19. A name with one word twice in a row. Rows 59, 101, 163, 238, 712, 986
+20. An empty line in print under a threat and under the criminal structure: src/pdf/sections/DefenseSecurity.jsx. Rows 4, 10, 14, 23, 24, 27, 29, 32, 35, 38
+21. More people are named than live there. Rows 244, 766
+22. A settlement of constant monsters has neither wall nor force, by the site's own receipt. Rows 156, 302, 414, 808, 848
+23. The powers do not add up after an institution was added. Rows 966
+24. An added export cannot be removed again. Rows 232, 585
+25. An added crisis does not say it changes other people and ties. Rows 610
+26. The record saved opens as another record. Rows 741
+- Every other kind, by its rule and its rows: samples/faults.txt
+
+## AGAINST THE USAGE TOTALS (figures sealed)
+Forgings, saves, saved changes, visits, people, the values forged and chosen, and the names picked agree with the tool's own count, except:
+- A change that is refused is counted by no report: src/store/townEditSession.js counts only a Save
+- A section dealt again is sent (regeneration_triggered) and shown by none of the reports of report_usage
+- Goods the site itself sells, such as the services sold as goods, are said as "other" in the picks: src/components/townPages/pickedNames.js
+- The report of picks and of the pairs ends at its two hundredth line and does not say that more follows: supabase/migrations/262_usage_totals.sql
+- A ready-made character of the priorities lays a monster threat on the page, and the report of what is chosen says the person chose it: src/lib/forgedValues.js
+- A government chosen is said by the name of the list; the settlement may print another form of it
+- Shown by no report: how large a save is, what a change moved, whether what was forced stands, a red name taken
+- By design: what fewer than three people did is folded; a name typed by hand is said as "other"
+
+## THE TEN READ BY EYE (rows 3, 9, 11, 12, 16, 18, 27, 41, 61, 91; the text itself sealed as 100-ten)
+Row 16 was read whole by the seat; the nine others whole by three readers of the seat's own, whose findings the seat then looked up in the text.
+Looked up and standing:
+- One institution says no lawful slave market stands here, and one stands: row 12
+- Magic asked away, and still: a gambling house kept honest by a spell of truth, warded weapons, "the arcane orders", a power of the Arcane: row 12
+- Magic said to be relied upon where nobody works it: row 18
+- A noun of the wrong sex: a man who keeps the house is "the madam" in his own secret: rows 12, 61
+- A person wants to find out whether another meets anyone of a power that other belongs to: row 9
+- A town at iron mines and iron deposits says its iron is brought in: row 61
+- A secret about "their product" on a garrison commander; a buyer and a slate of prices on a first citizen: rows 61, 12
+- "The merchants are closing the gap" on a power the Merchants have already passed: rows 3, 41
+- The fire "left the buildings standing ... the place was rebuilt afterwards": rows 9, 61
+- Two powers side by side with one and the same description: rows 12, 27
+- "Each tension is described in chapter 16", and the quarrels between powers under it are not there: row 41
+- Medicinal herbs both brought in and made here: row 41. Precious metals sold and brought in: row 91
+- No prison stands, and a prisoner died in the cells: row 91
+- Coal out of a charcoal burner's kiln: row 11
+- The place grows less food than it eats and sells an agricultural surplus: row 18
+- Nobody treats the sick, and the readiness for sickness is called adequate: row 41
+- "Has gone quiet", and is a person to voice tonight: rows 41, 9
+- A line about today glued behind an old event ("Talk here still comes back to ... A leading figure is gone"): rows 27, 16
+- An Elder Council protests in a thorp that has none: row 16
+- A duel in their youth between people a generation apart: row 27. A mapmaker wants the monarch's position: row 12
+- A hall settlement on the best shoreline, printed of a desert metropolis: row 12
+Struck: the count beside "The powers" leaves the blocs out by design (src/pdf/sections/PowerStructure.jsx)
 
 ## NOT FOUND
 - A limit in the code on the size of a saved settlement. The size of each save is counted.
 
 ## NOT BUILT
-- The maker's own words on a part (the editing page) as a kind of change
-- The slider sweep; the comparison with the usage totals; the workflow for the large runs
+- The maker's own words on a part (the editing page's stored lines) as a kind of change
+- A neighbour, a DM's own institutions, resources and trade routes, faith and its gods: the site itself has these pages closed, and a forge drops them
 
-## WHAT THE PAGE REFUSES TO COMBINE
-- Listed by node scripts/forge-sample/coverage.mjs
+## HELD
+- The large runs: .github/workflows/forge-sample.yml listens to scripts/forge-sample/large-run.json on lane/samples-* alone. The file is not there. It is pushed only on the chair's word.
 
 ## RESUME PLAN
-1. The slider sweep (scripts/forge-sample/sweep.mjs): 0, 25, 50, 75, 100 at the same seeds
-2. The 1,000: run.mjs --from 0 --to 999 --jobs 4 --out DIR --events; merge.mjs; seal.sh; push
-3. The usage comparison on pglite from the events-*.jsonl of rows 0 to 9,999
-4. The 10,000 in blocks; a stopped run goes on where it was
-5. The workflow for the large runs, its shards sealed; then "SAMPLES READY FOR THE LARGE RUNS:" and stop
+1. node scripts/forge-sample/run.mjs --from 0 --to 9999 --jobs 4 --out DIR --events (a stopped run goes on where it was; about two and a half hours)
+2. merge.mjs, usage.mjs, seal.sh for 10000-report and 10000-usage; STATE and faults.txt; push
+3. "SAMPLES READY FOR THE LARGE RUNS:" and end the turn
+4. On the chair's word: push large-run.json, such as {"from":0,"to":99999,"shard":2500,"print":10,"changes":1}

@@ -1,0 +1,60 @@
+name: Forge sample
+
+# The large runs of scripts/forge-sample on lane/samples-* alone, and only when the run file itself is pushed.
+# A log says two numbers and no more: rows done, faults found. Every shard is sealed before it leaves its machine.
+on:
+  push:
+    branches: ['lane/samples-*']
+    paths: ['scripts/forge-sample/large-run.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forge-sample
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.cut.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: cut
+        run: node scripts/forge-sample/shards.mjs >> "$GITHUB_OUTPUT"
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts > /dev/null 2>&1
+      - name: Rows
+        env:
+          FROM: ${{ matrix.shard.from }}
+          TO: ${{ matrix.shard.to }}
+          PRINT: ${{ matrix.shard.print }}
+          CHANGES: ${{ matrix.shard.changes }}
+        run: sh scripts/forge-sample/shard.sh "$FROM" "$TO" "$PRINT" "$CHANGES" "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard.from }}
+          path: ${{ runner.temp }}/shard-*.seal
+          if-no-files-found: error
+          retention-days: 14

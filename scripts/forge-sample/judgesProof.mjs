@@ -1,6 +1,6 @@
 /** forge-sample/judgesProof.mjs: every judge catches its fault once on a planted one, and says nothing of it where it was not planted.  node scripts/forge-sample/judgesProof.mjs */
 import { forgeRow } from './forge.mjs';
-import { askedFor, beyondTheDelta, didAsAsked, printedWords, recordWords, sameRecord, sense, whereApart, wordFaults } from './judges.mjs';
+import { askedFor, beyondTheDelta, didAsAsked, printedWords, recordWords, sameRecord, sense, stillKept, whereApart, wordFaults } from './judges.mjs';
 import { planOf } from './plan.mjs';
 import { openSite, site } from './site.mjs';
 
@@ -40,6 +40,9 @@ plantOne('a house that is gone', /^people: a house/, s, (t) => { const key = t.n
 for (const [what, plant] of /** @type {const} */ ([['an institution', (/** @type {any} */ t) => t.institutions.push(t.institutions[0])], ['a person', (/** @type {any} */ t) => t.npcs.push({ ...t.npcs[0], id: 'x' })], ['a power', (/** @type {any} */ t) => t.powerStructure.factions.push(t.powerStructure.factions[0])], ['an export', (/** @type {any} */ t) => t.economicState.primaryExports.push(t.economicState.primaryExports[0])],
   ['an import', (/** @type {any} */ t) => t.economicState.primaryImports.push(t.economicState.primaryImports[0])], ['a tie', (/** @type {any} */ t) => t.relationships.push(t.relationships[0])], ['a quarrel', (/** @type {any} */ t) => t.conflicts.push(t.conflicts[0])], ['a past event', (/** @type {any} */ t) => t.history.historicalEvents.push(t.history.historicalEvents[0])], ['a tension', (/** @type {any} */ t) => t.history.currentTensions.push(t.history.currentTensions[0])], ['a crisis', (/** @type {any} */ t) => { t.stress = [t.stress, t.stress].flat(); }]])) plantOne(`${what} twice`, new RegExp(`^twice: ${what}$`), s, plant);
 plantOne('sold and bought', /^trade: a good both/, s, (t) => { t.economicState.primaryImports.push(t.economicState.primaryExports[0]); });
+plantOne('brought in and made here', /^trade: a good both brought/, s, (t) => { t.economicState.localProduction = [...(t.economicState.localProduction || []), 'Moon cheese']; t.economicState.primaryImports.push('Moon cheese'); });
+plantOne('a man as the madam', /^people: a man is the madam/, s, (t) => { t.npcs[0].gender = 'male'; t.npcs[0].secret = { what: 'x', stakes: 'some would sooner see the madam gone' }; });
+plantOne('two powers under one sentence', /^powers: two of them/, s, (t) => { const [a, b] = t.powerStructure.factions; b.desc = a.desc = 'They keep the mill, the bridge and the road here. More.'; });
 plantOne('an institution of magic with magic off', /^magic off: an institution/, s, (t) => { t.config.magicExists = false; t.institutions.push({ name: 'Wizard\'s tower' }, { name: 'Mages\' guild (100-300 members)' }, ...Object.values(site.lookups.getFullCatalogWithTierMeta()).flatMap((r) => Object.keys(/** @type {any} */ (r))).map((name) => ({ name }))); });
 plantOne('a service of magic with magic off', /^magic off: a service/, s, (t) => { t.config.magicExists = false; t.availableServices.magic = [{ name: 'Spells' }]; });
 { // two claims the site lists as excluding each other, both said to hold: the site's own reader of a claim is replaced for this one judge and put back
@@ -71,4 +74,8 @@ planted('a change that did nothing', did, (t) => { t.relationships = town.relati
 planted('a record that opens as another', (t) => (sameRecord(t, done.town.settlement) ? [] : whereApart(done.town.settlement, t)), (t) => { t.population += 1; });
 const taken = site.door.applyTownChange(row, { kind: 'remove-institution', name: town.institutions[5].name });
 { const t = structuredClone(taken.town.settlement); const judge = () => didAsAsked({ kind: 'remove-institution', name: town.institutions[5].name }, town, t, taken.left).filter(([k]) => k.startsWith('gone')); const clean = judge().length; t.pressureSentence = `All eyes are on the ${town.institutions[5].name}.`; const right = judge().length > clean; if (!right) bad += 1; out(`${right ? 'caught' : 'MISSED'}  a name that stays behind`); }
+{ // a name given, a house taken away: later both are undone
+  const held = new Map(); const [first] = town.powerStructure.factions; const t = structuredClone(town); t.powerStructure.factions[0].faction = 'The Quiet Hands'; t.institutions = t.institutions.slice(1); const gone = town.institutions[0].name;
+  const clean = [...stillKept(held, { kind: 'rename-powers', renames: [[first.faction, 'The Quiet Hands']] }, t), ...stillKept(held, { kind: 'remove-institution', name: gone }, t), ...stillKept(held, { kind: 'remove-tie' }, t)].length;
+  const right = !clean && stillKept(held, { kind: 'remove-tie' }, town).length === 2; if (!right) bad += 1; out(`${right ? 'caught' : 'MISSED'}  what a maker gave or took away, undone by a later change`); }
 out(bad ? `${bad} judges missed` : 'every judge caught its planted fault'); process.exit(bad ? 1 : 0);
