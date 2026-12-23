@@ -39,7 +39,9 @@ vi.mock('../../src/domain/display/stateProse/stateProseKernel.js', async (import
 });
 
 /** The census towns in which a detector fired at the base (8aef8e7d4), by kind. */
-const SPENT_AT_BASE = Object.freeze(['r2r-hamlet-10', 'r2r-village-45', 'r2r-town-38', 'r2r-metropolis-11', 'r2r-metropolis-42', 'r2s-under_siege-village-1', 'r2s-indebted-hamlet-1', 'r2s-recently_betrayed-metropolis-0']);
+// RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-38, whose leading source works its ground now; the lowest r2r-town whose leading source stands on spent ground
+// RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2s-recently_betrayed-metropolis-0; the lowest of its family whose leading source stands on spent ground
+const SPENT_AT_BASE = Object.freeze(['r2r-hamlet-10', 'r2r-village-45', 'r2r-town-3', 'r2r-metropolis-11', 'r2r-metropolis-42', 'r2s-under_siege-village-1', 'r2s-indebted-hamlet-1', 'r2s-recently_betrayed-metropolis-212']);
 const PLOTS_AT_BASE = Object.freeze(['r2r-thorp-3', 'r2r-thorp-33', 'r2r-thorp-59', 'r2r-hamlet-23', 'r2r-hamlet-47', 'r2s-famine-hamlet-2', 'r2s-recently_betrayed-thorp-2', 'r2s-religious_conversion-thorp-0']);
 // (a spread of each row's towns at the base: E1 31 spent-ground and 98 own-plots towns, E2 38, E3 55 of the 720)
 const AT_BASE = Object.freeze({
@@ -49,7 +51,8 @@ const AT_BASE = Object.freeze({
 });
 /** The chair's FS1 (CORPUS-DEF's measure): towns of the 720 that printed FISH_BOUGHT_LINE at the base over a fishing chain the rites
  * hold up (13 of the 19), and two that printed it with no rites (6 of 19: the KEEP: still bought in). */
-const RITES_AT_BASE = Object.freeze(['r2r-town-6', 'r2r-city-35', 'r2r-metropolis-11', 'r2s-wartime-city-1']);
+// RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-metropolis-11, which has no fished-out line now; the lowest r2r-metropolis that buys its fish in over a chain the rites hold
+const RITES_AT_BASE = Object.freeze(['r2r-town-6', 'r2r-city-35', 'r2r-metropolis-6', 'r2s-wartime-city-1']);
 const BOUGHT_KEEP = Object.freeze(['r2r-town-3', 'r2r-city-34']);
 const SEEDS = [...new Set([...Object.values(AT_BASE).flat(), ...RITES_AT_BASE, ...BOUGHT_KEEP])];
 

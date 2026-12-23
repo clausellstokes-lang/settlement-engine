@@ -125,10 +125,12 @@ const blind = (s) => ({ ...s, economicState: { ...s.economicState, primaryImport
 /** Towns of the base whose house the law marked there (4c3a3c03b), each a different kind of buyer. */
 const CONTROLS = [
   ['r2r-village-4', 'Potter'],
-  ['r2r-town-18', 'Vintner'],
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-18, which keeps no vintner on bought grapes now; the lowest calm r2r-town that does
+  ['r2r-town-22', 'Vintner'],
   // RE-KEYED BY IDENTITY (BIRTH-2, 2026-11-17): r2r-village-14's fuller now has its wool of the pasture a house there proves
   // (`supplyStory.js`); the same claim, a fuller marked only when the birth's words are struck, stands in r2r-town-28
-  ['r2r-city-1', 'Fuller'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-28
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-city-1, whose fuller has its wool of the ground now; the lowest calm r2r-city whose fuller buys it in
+  ['r2r-city-9', 'Fuller'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-28
   ['r2r-town-14', 'Weavers/Textile workers'],
   ['r2r-village-6', 'Brickmaker'],
   ['r2r-town-6', "Cobbler's guild"],
@@ -154,7 +156,8 @@ describe('BIRTH-1: a house that buys its material has it brought in; a source ho
       expect([...housesShortOfInput(s).keys()].sort(), `${seed}: the page's mark is the fact's`).toEqual([...housesShortOf(s).keys()].sort());
     });
     expectNoSeedFailures(failures, 'every calm town is born and read');
-    expect(read, 'the calm towns on a connected road read (225 of the 720 and 64 of the 150 at 4c3a3c03b)').toBe(289);
+    // RE-MEASURED 2026-12-23: 289 to 292 (3f08e515fe, the past: 225 to 228 of the 720; the 150 hold 64 as before)
+    expect(read, 'the calm towns on a connected road read (228 of the 720 and 64 of the 150 at f86e58fa)').toBe(292);
     expect(found.filter((f) => !LEFT.includes(f)), 'a buyer marked, or a source house marked off its own spent ground').toEqual([]);
     expect(LEFT.filter((f) => !found.includes(f)), 'a counted exception is cured: strike it from EXCEPTIONS').toEqual([]);
   }, 1_800_000);

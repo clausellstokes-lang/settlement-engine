@@ -28,7 +28,9 @@ describe('S-D-Y2-d: no calm recent change beside a crime wave', () => {
   /** @type {any} */ let town;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const row = TOWNS.find((t) => t.plan === 'V' && t.seed === 'dp-city-143');
+    // RE-AIMED 2026-12-23 (3f08e515fe: the past): was V dp-city-143, which holds no crime wave now; the lowest V dp-city whose recent change is
+    // drawn from the calm list beside a wave (every V dp-city is born on one form, read from the stored town's row)
+    const row = { ...TOWNS.find((t) => t.plan === 'V' && t.seed === 'dp-city-143'), seed: 'dp-city-18' };
     const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
     town = withPublicProse(b, composePublicProse(b));
   }, 240000);
@@ -39,7 +41,7 @@ describe('S-D-Y2-d: no calm recent change beside a crime wave', () => {
     expect(c8?.needs, 'C8 stands, needing the wave').toEqual(['crime wave']);
   });
 
-  it('V dp-city-143 (a crime wave): the owner\'s page, a shared page and the PDF\'s chapter print no calm recent change', () => {
+  it('V dp-city-18 (a crime wave): the owner\'s page, a shared page and the PDF\'s chapter print no calm recent change', () => {
     expect(crimeWaveStands(town)).toBe(true);
     const owner = deriveDailyLife(town, { audience: 'owner' }).slots.recent_changes?.text;
     const shared = deriveDailyLife(galleryPayloadFor(town)).slots.recent_changes?.text;
