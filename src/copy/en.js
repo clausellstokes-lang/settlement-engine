@@ -934,6 +934,7 @@ export const en = Object.freeze({
     publicNameRefusal: {
       taken: 'That name is taken. Choose another.',
       notAllowed: 'That name cannot be used. Choose another.',
+      likeId: 'That name looks like an account ID. Choose another.',
       rule: 'Use 3 to 24 letters, numbers or underscores.',
       failed: 'The name was not changed. Try again.',
     },

@@ -337,7 +337,7 @@ describe('writing', () => {
     ['mail_limit_new', "You've written to 10 new people in a day. Try again tomorrow."],
     ['mail_limit', "That's a lot in one hour. Try again later."],
     ['mail_body', 'Write a message of 5,000 characters or fewer.'],
-    ['mail_subject', 'Write a subject of 120 characters or fewer.'],
+    ['mail_subject', 'Write a subject of 80 characters or fewer.'],
     ['mail_gone', "Your message wasn't sent. Try again."],
     ['other', "Your message wasn't sent. Try again."],
   ])('refused with %s, it says so and keeps every word written', async (code, sentence) => {
@@ -366,12 +366,24 @@ describe('writing', () => {
     const mail = await write();
     await fill({ subject: ' ' });
     await press('Send');
-    expect(screen.getByRole('alert').textContent).toBe('Write a subject of 120 characters or fewer.');
+    expect(screen.getByRole('alert').textContent).toBe('Write a subject of 80 characters or fewer.');
     fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'A' } });
     await type('<p> </p>');
     await press('Send');
     expect(screen.getByRole('alert').textContent).toBe('Write a message of 5,000 characters or fewer.');
     expect(mail.sendPrivateMessage).not.toHaveBeenCalled();
+  });
+
+  it('the subject holds 80 characters and counts them; at the limit it says so (the owner, 2026-12-23)', async () => {
+    await write();
+    const line = /** @type {HTMLInputElement} */ (screen.getByLabelText('Subject'));
+    const count = () => document.getElementById(/** @type {string} */ (line.getAttribute('aria-describedby'))).textContent;
+    expect(line.maxLength).toBe(80);
+    expect(count()).toBe('0 / 80');
+    fireEvent.change(line, { target: { value: 'A question' } });
+    expect(count()).toBe('10 / 80');
+    fireEvent.change(line, { target: { value: 'x'.repeat(80) } });
+    expect(count()).toBe('The limit is 80 characters. Anything past it is cut. 80 / 80');
   });
 
   it('a draft half written asks before it is left; nothing written is left at once', async () => {

@@ -39,7 +39,7 @@ comment on column public.profiles.private_messages_on is
 
 create table if not exists public.private_threads (
   id         uuid primary key default gen_random_uuid(),
-  subject    text check (char_length(subject) between 1 and 120), -- null once both have deleted the whole conversation
+  subject    text check (char_length(subject) between 1 and 80), -- null once both have deleted the whole conversation
   created_at timestamptz not null, -- the time of its first message
   last_at    timestamptz not null  -- the time of its newest message
 );
@@ -139,6 +139,29 @@ insert into public.reserved_external_names (name) values ('settlementforge'), ('
 
 -- Nor a name that reads as it, or as one of the reserved names with underscores or figures about it. Asked when a name changes alone:
 -- whoever holds a name keeps it. The refusal is update_external_name's own (075).
+-- And never a name in the form of an account ID (SF-, seven letters and figures; 075) or of a request's number, in any spelling a
+-- name allows (the owner, 2026-12-23: "We have to make sure that unique ids can never be confused with public ids as in a user can't
+-- have a unique id format."). The page asks the same first (src/lib/publicName.js :: readsAsAnId).
+create or replace function public._reads_as_an_id(p_name text)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select replace(lower(coalesce(p_name, '')), '_', '') ~ '^[s5]f([2-9a-hjkmnp-tv-z]{7}|[0-9]{4,}|(?=[a-z]*[0-9])[0-9a-z]{6,8})$'
+      or lower(coalesce(p_name, '')) ~ '(^|_)[s5]f_?([2-9a-hjkmnp-tv-z]{7}|[0-9]{4,}|(?=[a-z]*[0-9])[0-9a-z]{6,8})(_|$)';
+$$;
+revoke all on function public._reads_as_an_id(text) from public, anon, authenticated;
+-- For this one "never" is the rule: a name that has the form already gives way to one the site gives.
+do $$
+declare r record;
+begin
+  for r in select id from public.profiles where public._reads_as_an_id(external_name) loop
+    update public.profiles set external_name = public.gen_external_name() where id = r.id;
+  end loop;
+end;
+$$;
+
 create or replace function public._refuse_site_like_name()
 returns trigger
 language plpgsql
@@ -148,6 +171,9 @@ begin
   if position('settlementforge' in replace(translate(lower(replace(new.external_name, '_', '')), '01i3457', 'olleast'), 'rn', 'm')) > 0
      or exists (select 1 from public.reserved_external_names r where r.name = regexp_replace(lower(new.external_name), '[_0-9]', '', 'g')) then
     raise exception 'That name is reserved';
+  end if;
+  if public._reads_as_an_id(new.external_name) then
+    raise exception 'That name reads as an account ID';
   end if;
   return new;
 end;
@@ -590,7 +616,7 @@ begin
 
   if not public._mail_open(v_me) then raise exception 'mail_off'; end if;
   if not public._mail_body_ok(p_body) then raise exception 'mail_body'; end if;
-  if p_to is not null and char_length(v_subject) not between 1 and 120 then raise exception 'mail_subject'; end if;
+  if p_to is not null and char_length(v_subject) not between 1 and 80 then raise exception 'mail_subject'; end if;
   if (select count(*) from public.private_messages m where m.sender_id = v_me and m.created_at > v_at - interval '1 hour') >= 60 then
     raise exception 'mail_limit';
   end if;

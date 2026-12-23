@@ -4,7 +4,7 @@ import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
 import DescriptionOnPaper from '../../gallery/DescriptionOnPaper.jsx';
 import '../../gallery/makerSharing.css';
 import { MAIL_WORDS as W, refusalWords } from '../../../copy/privateMessages.js';
-import { MESSAGE_LIMIT, SUBJECT_LIMIT, cleanMessage, cleanMessageWriting } from '../../../lib/messageHtml.js';
+import { MESSAGE_LIMIT, SUBJECT_LIMIT, cleanMessage, cleanMessageWriting, forwardedSubject } from '../../../lib/messageHtml.js';
 import { visibleText } from '../../GalleryDescriptionEditor.jsx';
 import { usedTool } from '../../../lib/usage.js';
 import { setLeaveGuard } from '../../../hooks/useRoute.js';
@@ -27,7 +27,8 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
   const [name, setName] = useState(/** @type {string|null} */ (null));
   const [finding, setFinding] = useState(false);
   const [noOne, setNoOne] = useState(/** @type {string|null} */ (null));
-  const [subject, setSubject] = useState(forward?.subject || '');
+  const begun = forwardedSubject(forward?.subject || '');
+  const [subject, setSubject] = useState(begun);
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [fault, setFault] = useState(/** @type {string|null} */ (null));
@@ -36,7 +37,7 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
   const first = useRef(/** @type {HTMLDivElement|null} */ (null));
   const sentKey = useRef({ print: '', key: '' });
   const words = visibleText(body).trim();
-  const dirty = !!words || (!thread && (!!to.trim() || subject !== (forward?.subject || '')));
+  const dirty = !!words || (!thread && (!!to.trim() || subject !== begun));
 
   useEffect(() => { /** @type {HTMLElement|null|undefined} */ (first.current?.querySelector('input, [contenteditable]'))?.focus(); }, []);
   useEffect(() => () => { lookup.current += 1; }, []);
@@ -103,11 +104,18 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
             <p role="status" className="mail-found">{name}</p>
             <Said said={noOne ? { words: noOne, bad: true } : null} />
           </form>
-          <label htmlFor={`${id}-s`} className="mail-field" style={PART_NAME}>
-            {W.subject}
-            <input id={`${id}-s`} aria-label={W.subject} value={subject} maxLength={SUBJECT_LIMIT} autoComplete="off" onChange={(e) => setSubject(e.target.value)}
-              style={{ ...LINE_FIELD, ...TALL }} />
-          </label>
+          <div className="mail-field">
+            <label htmlFor={`${id}-s`} className="mail-field" style={PART_NAME}>
+              {W.subject}
+              <input id={`${id}-s`} aria-label={W.subject} aria-describedby={`${id}-n`} value={subject} maxLength={SUBJECT_LIMIT} autoComplete="off"
+                onChange={(e) => setSubject(e.target.value)} style={{ ...LINE_FIELD, ...TALL }} />
+            </label>
+            {/* its count, in the words' own form (DescriptionOnPaper) */}
+            <span id={`${id}-n`} className="ms-count">
+              <span aria-live="polite">{subject.length >= SUBJECT_LIMIT && <>The limit is {SUBJECT_LIMIT} characters. Anything past it is cut. </>}</span>
+              {subject.length} / {SUBJECT_LIMIT}
+            </span>
+          </div>
         </>
       )}
       <DescriptionOnPaper onChange={setBody} maxLength={MESSAGE_LIMIT} writing={WRITING} />

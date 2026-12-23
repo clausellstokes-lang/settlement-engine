@@ -78,7 +78,6 @@
   color: var(--oc-ink-deepest, #1B1408); font-family: 'Nunito', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.5;
   padding: 0.35rem 0;
 }
-.gv-comments__line:focus-visible { outline: none; border-bottom-color: var(--oc-ink-deepest, #1B1408); }
 .gv-comments__empty, .gv-readers__line--none { margin: 0; font-family: 'Lora', 'Crimson Text', Georgia, serif; font-size: var(--lk-t3, 1.125rem); line-height: 1.5; color: var(--oc-ink-body, #4A3B22); }
 /* what is typed so far, in the form of Sharing's counts (NEW WORDS 4, row 235) */
 .gv-comments__left { justify-self: end; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary, #6B5340); font-variant-numeric: tabular-nums; }

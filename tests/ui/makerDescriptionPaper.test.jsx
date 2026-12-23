@@ -139,7 +139,16 @@ describe('UNIT D, the chair\'s cures of 00:10 UTC', () => {
     expect(m[1]).toMatch(/min-height:\s*calc\(6em \+ 0\.7rem\)/);
     expect(sheet(), 'the line height the four lines are counted in').toMatch(/\.ms-desc__area \{[^}]*line-height:\s*1\.5/);
   });
-  test('focus: the area takes the site\'s ring as the Summary does; nothing of the form takes it off', async () => {
+  // RE-AIMED (the owner's order of 2026-12-23: "For this no boxes please like the rest of the website"): the site's ring was a
+  // box round the field in use. Every field you write in now takes the thick line under its words; what is pressed keeps the ring.
+  test('focus: the area takes the site\'s thick line as the Summary does, no box; nothing of the form takes it off', async () => {
+    const floor = readFileSync(join(process.cwd(), 'src/styles/a11y.css'), 'utf8');
+    const ring = floor.indexOf('*:focus-visible {'), line = floor.indexOf(':is(input:not(');
+    expect(ring, 'anchored: the ring stands for what is pressed').toBeGreaterThan(-1);
+    expect(line, 'the fields\' own rule stands after it').toBeGreaterThan(ring);
+    const [head, body] = floor.slice(line, floor.indexOf('}', line)).split('{');
+    expect(head).toMatch(/input:not\(\[type='checkbox'\], \[type='radio'\][^)]*\), textarea, \[contenteditable\]:not\(\[contenteditable='false'\]\), \[role='textbox'\]\):focus-visible/);
+    expect(body).toMatch(/outline-color: transparent;[\s\S]*box-shadow: inset 0 -2px 0 currentColor;/);
     expect(sheet()).toMatch(/\.ms-/);
     expect(sheet(), 'no rule of the form takes the ring off').not.toMatch(/outline:\s*(none|0)/); // anchored: the same sheet is found to hold the form's rules on the line above
     const field = await mountForm();
