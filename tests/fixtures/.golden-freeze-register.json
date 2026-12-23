@@ -850,7 +850,7 @@
       "suite": "tests/simulation/presetLightingWitness.test.js",
       "recordEnv": null,
       "proofForm": null,
-      "sha256": "c5b180885c4326081d246543de0da693a0d0b1a997ef82b3c556280bba9df145",
+      "sha256": "f4519c53b35303277b181ce21ad6be3cc0e5bda6979875c835f11828b9bfe8df",
       "rows": 15,
       "seedSet": null,
       "distinctFloor": null,

@@ -67,8 +67,8 @@
       "bornWorldSha256": "aa20e7f52ad33153e5596083ae8411de03fa85183de5f8a4d6d19e737548c84a",
       "observedTicks": 52,
       "status": "complete",
-      "worldStateSha256": "3a4b5e0ec92558d19811e2abc01f15afecde2e076384c084805aa3ab7e95b8a7",
-      "wizardNewsSha256": "4caf8f2b48d05593bc1ca8283d6000e6167b2af5d2027fc8bdd6a38af2a52353",
+      "worldStateSha256": "33e0db114944190f912b1380606a46d8050e321e5242f1cfbe7f172e2d59fe62",
+      "wizardNewsSha256": "42ffdb7965b88803a45f21033c65ec7460ad6b368d6bdab0faf7674ac3fa5d49",
       "settlementUpdatesSha256": "3210dac3888b0d63a3d640abe1fd7fdd7a7aa7644366658f84ac6b03e7c51ad5",
       "regionalGraphSha256": "d8b3b7e12db27aece41081efbbcde4ecfd352d2a0a40f55ccc3266b6899165c6"
     },
@@ -83,8 +83,8 @@
       "bornWorldSha256": "6039eafa56dfc9f35109a272702fb6c7442ebad900323e324a03ceed3d8c286c",
       "observedTicks": 52,
       "status": "complete",
-      "worldStateSha256": "ef6a518a9ce2033b29ff2ce072d2b7a27598dcf01742ed64080ea5f4b93a6625",
-      "wizardNewsSha256": "9c86ef75a35e5cd2c8c44e8e36ab03f9dd880ceac509e4983f9071c6be4f6467",
+      "worldStateSha256": "5d618172967053fceb1e043024827a77a340d0943795ef7102756634618d063f",
+      "wizardNewsSha256": "f8aa0201deec67c82a26b65140238d37d149d72b5c2c9e19f929f1d737ba282c",
       "settlementUpdatesSha256": "3811bd5e5544eeeeaedb97be55cf08a6bd29c14c77b258246c0e463ff5a59916",
       "regionalGraphSha256": "5c065ca89b1e5385f1a152b830485f98273ce1a0835a6850d2f77ada26d05336"
     },
@@ -99,8 +99,8 @@
       "bornWorldSha256": "ad975aa7135aa0cd24ca3d72a3f8b03b2c024c265539a3c752bcbc17d3b90bf8",
       "observedTicks": 52,
       "status": "complete",
-      "worldStateSha256": "14c658122a32cd1db793af1844132cd66dcef9c549550e356173324f8d02e9bb",
-      "wizardNewsSha256": "33ad25955aca76ae597cf3ff10ac120703877c55a7f47e15e22d22ef1d5d2c90",
+      "worldStateSha256": "74dff5e33038dd568d339803cb928cc33084acb87874c5c1fd2f02bf35080482",
+      "wizardNewsSha256": "2c9884c887703fe711455132201757ddaaf2ded177dbb35610104811f2cf91e4",
       "settlementUpdatesSha256": "a57ff4d0f09d479ce66692326f53e9c76ef658fad166dff79b11d950b3337893",
       "regionalGraphSha256": "4c5afe6d69649df4b437b6ba1554663cafeef9832df41677b91aa5072c7a2448"
     },
@@ -115,9 +115,9 @@
       "bornWorldSha256": "d578f848d36b23cd09ec32ba205e9c54f6a2ce9b1139619417e747eed32c3ed2",
       "observedTicks": 52,
       "status": "complete",
-      "worldStateSha256": "0f02dd9cda03587c1ef8eb9af284c3bdf9cfb332607bfb8780ed9538dcdcbde0",
-      "wizardNewsSha256": "0b2053c54369c063aeb34a8a48d66a0f6cc292ec9c60d0549b97a43208ac8c5f",
-      "settlementUpdatesSha256": "550bff76c9732f0133b85f154f1a505f0e6df01fdeaeec532e7216e9795e0bd4",
+      "worldStateSha256": "17ac732efddd9c0075462a7ad61c42e99e6750d6b111986caf54d780ff02a841",
+      "wizardNewsSha256": "0c459cf2c6c171cbeed8d9f1d6b536ed3645dcdb0e2d4755c5f419aa1f9b56ea",
+      "settlementUpdatesSha256": "811deff865265730dd0c0262cbeec25c64c5e8e34ae6ab24fe9e2604a9ec89b2",
       "regionalGraphSha256": "edf21734db2302e651ab0364ac001f4de886baf3a0dc93a09acc1da45ed619d3"
     },
     {
@@ -147,8 +147,8 @@
       "bornWorldSha256": "80d5d57562060562b9c298081d28d1eb1283626f3f70b6a71951bede4968c9f9",
       "observedTicks": 52,
       "status": "complete",
-      "worldStateSha256": "cea734e4bc054b1b7d137f2940befdbf05f51b3bf1c7af32a34a17fa43cc62d1",
-      "wizardNewsSha256": "6ff8f941e54e990f6b45d64387973c122f779346f2a6fea3f38ac34fc1841dda",
+      "worldStateSha256": "dc1446f20501be3b05a07fb6f748e86a1713968f58c44169e10c7460373b7679",
+      "wizardNewsSha256": "d88f39960bca25d79639b127a210332c01b8328083b9b593eb96f2b2154ddbcd",
       "settlementUpdatesSha256": "6d5113d02ee352515a02bf8f632057a6a1d4f7d0ee0d65507bded24030a81b31",
       "regionalGraphSha256": "5c065ca89b1e5385f1a152b830485f98273ce1a0835a6850d2f77ada26d05336"
     },
@@ -163,8 +163,8 @@
       "bornWorldSha256": "49523ac653cdec5af29f7382a5cc4995c8d1eeae879c661717e4b4f96d3726d3",
       "observedTicks": 52,
       "status": "complete",
-      "worldStateSha256": "39aac7cebdcc1dced408925399a3866433353a07b6ce861f18b6c37538338534",
-      "wizardNewsSha256": "0b06e66007321d58148920b856f6cd77f3fa2ce7bacef538b8b3be0e3b70a215",
+      "worldStateSha256": "fa0ee9a02f7f7f2f3a3f0b54ad56511fb0fec328090515ab47383e13f2219b60",
+      "wizardNewsSha256": "c71b7d9ed8ebab709c5f4868903197ff1c922e186b5f44af2d08a304efd939a4",
       "settlementUpdatesSha256": "ec86e18f5a07af1fe2ab34cab7e221c690a070cc3aa7ff1d393403895fb664e2",
       "regionalGraphSha256": "1122ffb6ae5ce4f561ea043c899dc89c655769e2c2e268fd525efe3087aa9898"
     },
@@ -179,9 +179,9 @@
       "bornWorldSha256": "dfc191d7892fa60cf2743fe651253a16ede8db6d82725f4af6c1692511409f7c",
       "observedTicks": 52,
       "status": "complete",
-      "worldStateSha256": "26d1273f4271e922121a64cd9fed242404f9079e53cda43bcb8207302a7244c5",
-      "wizardNewsSha256": "64f9385a55cd7fbf4eb235b3bac86acc254694901b65363145fc3c1b19a4e458",
-      "settlementUpdatesSha256": "25c920b3b3800af7f0954eef32aa4a5ad3220040d7aee22811f646e5c58544bd",
+      "worldStateSha256": "f5fa581584d42b96972b55f47a47c32cf87abe0c8e8831b001c1e1a6f1da25cb",
+      "wizardNewsSha256": "20a20f1290bd6d5b1c02d05ebdd6351d6cfddfe10b225225d1a8280876548243",
+      "settlementUpdatesSha256": "ff4d2aa23ff2a1f3b9d6c7ad6046915c12219eba272aec39520927ee8acdfe78",
       "regionalGraphSha256": "8bc4478549f19b5b084db1120f4ab626f494c2b507940215544cffe0a5c497fa"
     }
   ]
