@@ -156,7 +156,8 @@ describe('BIRTH-1: a house that buys its material has it brought in; a source ho
       expect([...housesShortOfInput(s).keys()].sort(), `${seed}: the page's mark is the fact's`).toEqual([...housesShortOf(s).keys()].sort());
     });
     expectNoSeedFailures(failures, 'every calm town is born and read');
-    expect(read, 'the calm towns on a connected road read (225 of the 720 and 64 of the 150 at 4c3a3c03b)').toBe(289);
+    // RE-MEASURED 2026-12-23: 289 to 292 (3f08e515fe, the past: 225 to 228 of the 720; the 150 hold 64 as before)
+    expect(read, 'the calm towns on a connected road read (228 of the 720 and 64 of the 150 at f86e58fa)').toBe(292);
     expect(found.filter((f) => !LEFT.includes(f)), 'a buyer marked, or a source house marked off its own spent ground').toEqual([]);
     expect(LEFT.filter((f) => !found.includes(f)), 'a counted exception is cured: strike it from EXCEPTIONS').toEqual([]);
   }, 1_800_000);
