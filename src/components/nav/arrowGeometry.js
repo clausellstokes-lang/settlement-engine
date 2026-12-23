@@ -39,11 +39,11 @@
  * ..."; the chair's method ruling, 2026-11-09: the painting stays byte-identical and the plate moves
  * the way the slots already move wood). The painting set the blank plate [1623, 1877) between
  * binding 7's right edge (1566) and the arrowhead's binding (1889): 57 columns of plain wood on
- * its left, 12 of shaded wood on its right, its centre 22.5 columns toward the head. So the
+ * its left, 12 columns on its right, its centre 22.5 columns toward the head. So the
  * plate's band is re-composed at EVERY width, the uncut one included: PLATE_SHIFT columns of the
  * plain run before the plate are DROPPED at the stretch cut (the next range starts PLATE_SHIFT
  * columns on, joined by the cut's own crossfade over its filler), and PLATE_SHIFT columns of
- * filler are ADDED at a FIXED join in the shaded gap after it, toned to the plate's lit wood. The page width
+ * filler are ADDED at a FIXED join in the gap after it (SHADED_GAP), toned to the plate's lit wood. The page width
  * is unchanged (one drop, one fill of the same width), and the plate sits 35 columns from binding
  * 7 and 34 from the arrowhead's binding. Above S_MAX the plate's one part of the extra width is
  * split in two halves, one at each of its joins, so it stays centred as the band grows.
@@ -194,25 +194,25 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze([
  * @type {ReadonlyArray<Readonly<Span>>}
  */
 export const WOOD_RUNS = /* @__PURE__ */ Object.freeze([
-  // Forge's two runs, re-measured on the owner's repaint of 2026-12-16 (Create painted as Forge).
-  /* @__PURE__ */ Object.freeze({ x0: 548, x1: 574 }),
-  /* @__PURE__ */ Object.freeze({ x0: 641, x1: 668 }),
-  /* @__PURE__ */ Object.freeze({ x0: 702, x1: 726 }),
-  /* @__PURE__ */ Object.freeze({ x0: 813, x1: 836 }),
-  /* @__PURE__ */ Object.freeze({ x0: 870, x1: 895 }),
+  // Read again on 2026-12-23, when the shaft was lit and the letters darkened at the owner's order: seven runs reach one or two
+  // columns nearer to a letter, whose soft shade the light took away, and the last one a column
+  // further toward the plate. No letter, cord or cut moved.
+  /* @__PURE__ */ Object.freeze({ x0: 548, x1: 576 }),
+  /* @__PURE__ */ Object.freeze({ x0: 640, x1: 668 }),
+  /* @__PURE__ */ Object.freeze({ x0: 702, x1: 727 }),
+  /* @__PURE__ */ Object.freeze({ x0: 812, x1: 836 }),
+  /* @__PURE__ */ Object.freeze({ x0: 870, x1: 896 }),
   /* @__PURE__ */ Object.freeze({ x0: 968, x1: 994 }),
   // Compendium's two gaps, 10 and 11 columns wide: narrower than 2 x FE, so each takes a cut
   // with a 5-column crossfade (COMPENDIUM_FE).
   /* @__PURE__ */ Object.freeze({ x0: 1027, x1: 1037 }),
   /* @__PURE__ */ Object.freeze({ x0: 1176, x1: 1187 }),
   /* @__PURE__ */ Object.freeze({ x0: 1219, x1: 1250 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1337, x1: 1364 }),
-  // About's two runs, one column each re-read on 2026-12-22: the repaint's file was encoded again
-  // whole, which moved column 1431 to plain and column 1528 out of it. The painting is the same.
+  /* @__PURE__ */ Object.freeze({ x0: 1336, x1: 1364 }),
   /* @__PURE__ */ Object.freeze({ x0: 1397, x1: 1432 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1503, x1: 1528 }),
-  // Binding 7 to the blank plate (the run's last five columns carry the plate's one-pixel tip).
-  /* @__PURE__ */ Object.freeze({ x0: 1566, x1: 1628 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1502, x1: 1530 }),
+  // Binding 7 to the blank plate (the run's last six columns carry the plate's one-pixel tip).
+  /* @__PURE__ */ Object.freeze({ x0: 1566, x1: 1629 }),
 ]);
 
 /**
@@ -225,15 +225,17 @@ export const COMPENDIUM_FE = 5;
 export const PLATE_SHIFT = 22;
 
 /**
- * THE SHADED GAP between the plate's right tip (its outline ends at column 1876) and the
- * arrowhead's binding: columns [1877, 1885) are ink-free, cord-free wood in the binding's
- * shade (12 to 21 pixels per column under half the shaft's row median, so not "plain" by the
- * plain-wood test), and the binding's own shadow starts at 1885. The plate's fixed fill joins
- * the painting in its middle with a 4-column crossfade (PLATE_FILL_FE) on each side.
+ * THE GAP between the plate's right tip (its outline ends at column 1876) and the arrowhead's
+ * binding: columns [1877, 1885). The name is from the painting as it was first cut, when the
+ * binding's shade lay on this wood. Since 2026-12-23 (the owner: the off-colour band behind the
+ * sign-in plate goes) it is LIT wood: plain by the shaft's own light (at most one dark pixel a
+ * column, no cord), in the light of the wood before the plate (SLOT_TONE). The plain wood runs
+ * on to column 1886 and the binding's edge starts at 1887. The plate's fixed fill joins the
+ * painting in the gap's middle with a 4-column crossfade (PLATE_FILL_FE) on each side.
  */
 export const SHADED_GAP = /* @__PURE__ */ Object.freeze({ x0: 1877, x1: 1885 });
 
-/** The plate's fixed fill's crossfade width: half the shaded gap. */
+/** The plate's fixed fill's crossfade width: half the gap (SHADED_GAP). */
 export const PLATE_FILL_FE = 4;
 
 /**
@@ -244,7 +246,7 @@ export const PLATE_FILL_FE = 4;
  * kit's canvas prototype rendered seamlessly.
  *
  * THE PLATE'S TWO JOINS (2026-11-09; the plate's one cut was 1596 until then). 1586, in the
- * middle of the run [1566, 1628), DROPS PLATE_SHIFT columns: the next range starts at 1608, and
+ * middle of the run [1566, 1629), DROPS PLATE_SHIFT columns: the next range starts at 1608, and
  * the crossfade shows [1586, 1596) from the left and [1598, 1608) from the right, all plain wood,
  * fifteen columns clear of the plate's tip. 1881, in the middle of SHADED_GAP, adds a FIXED
  * PLATE_SHIFT columns of filler (times s) at every width. Each takes half the plate's part.
@@ -273,16 +275,15 @@ const PLATE_CUTS = CUTS.slice(-2);
  * @type {Readonly<Record<number, number>>}
  */
 export const SLOT_TONE = /* @__PURE__ */ Object.freeze({
-  558: 1.047, 657: 1.027, 713: 1.044, 825: 1.014, 881: 1.035, 982: 1.019, 1032: 1.050,
-  1181: 0.975, 1234: 0.994, 1350: 0.955, 1413: 0.981, 1516: 0.923,
-  // The plate's joins (2026-11-09): both sides of the drop are the run [1566, 1628), the tone
-  // its old cut 1596 had. The fixed fill takes the SAME tone: it continues the plate's band of
-  // lit wood, while the gap's shade (0.526 over [1877, 1885)) belongs to the arrowhead's
-  // binding and stays painted beside it. At 0.526 the fill read as a flat dark patch that grew
-  // with the page (the seat's screenshots at 1024 and 1920, 2026-11-09).
-  1586: 0.802, 1608: 0.802, 1881: 0.802,
+  558: 1.030, 657: 1.031, 713: 1.030, 825: 1.014, 881: 1.019, 982: 1.018, 1032: 1.041,
+  1181: 0.953, 1234: 0.978, 1350: 0.954, 1413: 0.957, 1516: 0.911,
+  // The plate's joins: both sides of the drop are the run [1566, 1629), the fixed fill stands in
+  // the gap [1877, 1885). Since 2026-12-23 the wood round the plate has one light on both sides
+  // of it (the owner: "can you remove that off color band behind the sign in plaque"), so one
+  // tone serves them all; the painter's shade in the gap (0.526) had shown the fill as a band.
+  1586: 0.857, 1608: 0.857, 1881: 0.857,
   // The compact arrow's tail crop still starts at 1596, in the same run.
-  1596: 0.802,
+  1596: 0.857,
 });
 
 /**

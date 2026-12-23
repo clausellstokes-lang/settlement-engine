@@ -65,7 +65,7 @@ const CATCH_UP = 1379.9;
  * Every cut that lacks its own `fe` (FE when it names none) columns of plain wood on either
  * side, as readable strings. A cut that DROPS columns shows [x, x + fe) from the left and
  * [x + drop - fe, x + drop) from the right (the plate's drop, 2026-11-09), so both must be in
- * one run; the plate's FIXED fill alone joins the painting in the measured SHADED_GAP instead.
+ * one run; the plate's FIXED fill alone joins the painting in the measured gap after it (SHADED_GAP) instead.
  * @param {ReadonlyArray<{ x: number, fe?: number, drop?: number, fixed?: number }>} cuts
  */
 function cutViolations(cuts) {
@@ -171,8 +171,8 @@ describe('(b) the measured tables agree with each other', () => {
     }
     // The plate's one cut was { x: 1596, fe: FE } until the plate was centred by composition
     // (2026-11-09): now a drop before it, clear of its tip by its crossfade, and a fixed fill in
-    // the shaded gap after it, clear of its right tip's outline (1876) and of the arrowhead's
-    // binding's shadow (from 1885).
+    // the gap after it, clear of its right tip's outline (1876) and of the arrowhead's binding
+    // (lit wood since 2026-12-23; its edge starts at 1887).
     expect(CUTS.slice(-2)).toEqual([{ x: 1586, fe: FE, drop: PLATE_SHIFT }, { x: 1881, fe: PLATE_FILL_FE, fixed: PLATE_SHIFT }]);
     expect(1586 + PLATE_SHIFT + FE).toBeLessThanOrEqual(PLATE.x0);
     expect([1881 - PLATE_FILL_FE, 1881 + PLATE_FILL_FE]).toEqual([SHADED_GAP.x0, SHADED_GAP.x1]);
@@ -608,7 +608,7 @@ describe('(h) each slot is toned to the wood beside its cut', () => {
     expect(fillers.map((f) => [f.toneL, f.toneR])).toEqual(CUTS.map((c) => [SLOT_TONE[c.x], SLOT_TONE[c.x + (c.drop ?? 0)]]));
     expect(Object.values(SLOT_TONE).every((k) => k > 0.7 && k < 1.2)).toBe(true);
     // The plate's fixed fill continues the plate's band of lit wood: the tone of the run its
-    // drop sits in, not the binding's shade it joins (2026-11-09).
+    // drop sits in (2026-11-09; since 2026-12-23 the gap it joins has that light too).
     expect(SLOT_TONE[1881]).toBe(SLOT_TONE[1586]);
   });
 
