@@ -1,0 +1,51 @@
+SEAT FORGE SPEED, THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+WHY. The owner ordered: from the opening on, forging runs on the server ("Switch it on.", 2026-12-23; the ruling W-133). One forge has
+to fit well inside the time the server has for one call. Every ordinary town does. A town with every institution forced on (a button
+on the open Create page) takes about twice as long as an ordinary metropolis.
+
+THE GOAL. The forced case takes at least 40 percent less processor time than on the commit you start from, an ordinary metropolis no
+more than today, and NOT ONE BYTE of any settlement is different. If a cure moves a town, the cure is wrong: nothing is recorded again.
+
+HOW YOU REPORT AND THE RULES: "HOW YOU REPORT" and "RULES" of SEATS-RUN-8-TO-12.txt beside this page hold for you, with these changes:
+you are cut from lane/join-all-2026-12-23; your own lane is lane/forge-speed-2026-12-23; NOT YOURS is everything but the speed of the
+forge (src/generators, src/data and the parts of src/domain a forge reads are open to you, for speed alone).
+
+MEASURE FIRST
+1. `npm ci`, `npm run build:edge-shared` (builds supabase/functions/_shared/engineBundle.js, what the server runs). NEVER commit a
+   bundle or its meta: the join builds them once, at its end.
+2. tools/onecold.mjs of this folder: a fresh process, the time of loading the forge and of ONE forge as the server's handler does it.
+   Its last argument is docs/chair/2026-11-10/deploy-check-force-all.json of the record lane. The median of five runs each, nothing
+   else running: heavy:town, heavy:city, heavy:metropolis, metropolis, town, thorp, seeds deploy-check-1 to 3.
+3. A profile of the forced town and the forced metropolis (`node --cpu-prof`), own time and time with what it calls. On the chair's
+   machine, a forced town: `oneSentence` in src/data/people/personMention.js 12 percent by itself (a pattern built anew for every
+   person in every sentence), garbage collection 5, `institutionLadderEvicts` 3, `houseHead` 3, `computeEffectiveMagicPresence` 2
+   (inside `getInstFlags`, 11 with what it calls, asked again and again for the same list), `defenseFactsOf` 1,
+   `liveInstitutions`; with what they call: weighFinalRecord 19, drawTies 16, dealGoals 14, secondMentions 13,
+   generateAvailableServices 10, getServiceTierInfo 8. Your own profile counts, not this one.
+
+THE PROOF, WRITTEN BEFORE THE FIRST CHANGE (in your scratch folder)
+A script that forges from a built bundle and writes one hash a town: six sizes with 20 seeds each, ordinary; three sizes with 10 seeds
+each, forced; ten with a crisis chosen; every culture once; ten with people and history rolled again (the two passes the server also
+runs) and ten re-derived with pins. Run on your base, kept; run after EVERY cure: every hash the same. At the end also the golden
+masters, tests/build/engineBundleReplay.test.js on your own bundle, the walkers named goldenFreeze and worldFactRederive, and the tests
+of the files you touched.
+
+WHAT IS ALLOWED
+- One reading of a fact per call or per pass instead of one per person or per sentence; a pattern or a set built once; an early exit
+  that gives the same answer; a loop instead of a chain of copies. Models: fda221e7be, 46581fb767, 6dd0466467.
+- Something remembered lives inside one call, or inside one forge and is let go at its end. Nothing a forge leaves behind reaches the
+  next one: a worker forges many towns.
+- TRAP: the list of institutions, the config and the people GROW and are rewritten while a town is forged. A memory keyed on the list
+  itself gives an old answer after a push. Key it on what the answer reads, or hand the answer on where nothing changes between.
+- The order in which the dice are drawn never changes.
+Start with the widest; stop when the goal is met with room to spare. No reshaping of code that is not hot.
+
+COMMITS. One per cure, the figures before and after in its message (milliseconds, your machine), the proof named. PUSH after every
+cure that is proven (in the background: the hook runs types and lint), so that the join can take what stands at any time.
+
+STATE: docs/chair/2026-12-23/twenty-sixth/forge-speed/STATE.md: REPORT (at most twelve lines, at the top: the figures before and
+after, by case), the cures with their commits, what is left and what it would give. Plain ASCII, no long dash, no model's name, no
+usage figure, no link.
+THE END. About an hour and a half. Your last commit's message begins with "FORGE SPEED ENDS:". Push it, then end your turn with the
+REPORT as your last words. A ruling you need: write it under FOR THE CHAIR in STATE, push, go on.
