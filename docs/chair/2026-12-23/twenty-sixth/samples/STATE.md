@@ -1,45 +1,51 @@
 # SAMPLES: STATE
-Lane lane/samples-2026-12-23, cut from the chair's page. Written 2026-12-23 13:23 UTC. The context of this seat has begun with a summary more than once; both pages were read again after the latest.
+Lane lane/samples-2026-12-23, cut from the chair's page. Written 2026-12-23 15:38 UTC. The context of this seat has begun with a summary more than once; both pages were read again after the latest.
 Figures are sealed (samples/sealed/); this file holds rules, files, row numbers and times alone. One row again: node scripts/forge-sample/run.mjs --row N
 
 ## DONE
 - The tool: plan, forging, changes (every kind of kindTable.js), judges, counts, figures, runner, merger, slider sweep, comparison with the usage totals (scripts/forge-sample/)
 - Every judge caught its planted fault: node scripts/forge-sample/judgesProof.mjs
 - The plan's cover: every value by row 1,000, every pair by row 10,000 except what the page keeps apart: node scripts/forge-sample/coverage.mjs
-- 100 rows (0 to 99): whole, 96 s. 1,000 rows (0 to 999): whole, 875 s. 4 processes on this machine
+- 100 rows (0 to 99): whole, 96 s. 1,000 rows (0 to 999): whole, 875 s. 10,000 rows (0 to 9,999): whole, 7454 s, two hours and four minutes. 4 processes on this machine, none fell
+- In the 10,000 nothing threw outside the changes named below, no row forged twice gave two records, and every save opened unchanged
 - The five sliders from 0 to 100 at 24 seeds each: every one moves its own figures in its own direction, none stands still, 84 s
 - The events of each step through the server's own check, the whole chain of migrations, the roll-up and the reports: every event stored, no statement of the chain failed
 
-## WHAT IS BROKEN (rows are the first ten of rows 0 to 999; a file named is where the seat saw the fault come from or be thrown; the mending is not tried)
-1. A power named by the maker gets its old name back when an institution is added (tried on rows 21 and 190 with each power that does not rule: lost every time; kept when an import is added) and when a crisis is removed (row 190). The working of a change takes powerStructure.factions whole: src/domain/townEdit/houseWorking.js (UNIT_RULES). Rows 190
-2. Choosing a ruler takes the Elders or the Officials off the list (so ordered) and leaves people, quarrels and printed lines naming them, and says neither in its delta: src/domain/townEdit/rulerChoose.js. Rows 2, 15, 18, 28, 34, 36, 43, 49, 56, 69
-3. Nobody holds the seat after a change took its holder, and it is not said to stand empty: src/domain/townEdit/houseRemove.js, houseCrisis.js. Rows 0, 169, 222, 244, 247, 254, 338, 400, 442, 444
-4. A crisis is added, taken as done, moves many parts and does not stand: src/domain/townEdit/houseCrisis.js. Rows 10, 474, 610, 690
-5. After the ruling power is renamed, later changes fail inside with "Power intent replay changed the generated faction identity roster". Again: row 190, rename The Occupiers, then add an institution or an import; without the renaming both are taken. In the five rows opened (15, 268, 369, 446, 468) a renaming came first, in three of them the renamed power was then chosen to rule. A renamed ruler does not always bring it: row 21 renames the Elders and goes on. Thrown in src/generators/power/economyReconciliation.js. Rows 15, 268, 369, 446, 468, 485, 494, 594, 635, 766
-6. A power the forge made at nought is given one point as a carried shift by the first step of any kind; the next step that leaves it at nought takes it for one a slider raised and drops it, with its person and its quarrel still there. Again: row 216, the first two changes; Manor goes: src/domain/townEdit/pushedPowers.js (settlePushed). Rows 216
+## WHAT IS BROKEN (rows are the first ten of rows 0 to 9999; a file named is where the seat saw the fault come from or be thrown; the mending is not tried)
+1. A power named by the maker gets its old name back when an institution is added (tried on rows 21 and 190 with each power that does not rule: lost every time; kept when an import is added) and when a crisis is added, a crisis removed or a house taken out; a government named by the maker likewise. The working of a change takes powerStructure.factions whole: src/domain/townEdit/houseWorking.js (UNIT_RULES). Rows 20, 43, 60, 69, 76, 88, 126, 130, 178, 190
+2. Choosing a ruler takes the Elders or the Officials off the list (so ordered) and leaves people, quarrels and printed lines naming them, and says neither in its delta: src/domain/townEdit/rulerChoose.js. Rows 2, 15, 18, 23, 28, 34, 36, 43, 49, 56
+3. Nobody holds the seat after a change took its holder, and it is not said to stand empty: src/domain/townEdit/houseRemove.js, houseCrisis.js. Rows 0, 28, 169, 222, 244, 247, 254, 334, 338, 369
+4. A crisis is added, taken as done, moves many parts and does not stand: src/domain/townEdit/houseCrisis.js. Rows 10, 474, 610, 690, 1542, 1656, 2106, 2146, 2232, 2396
+5. After the ruling power is renamed, later changes fail inside with "Power intent replay changed the generated faction identity roster". Again: row 190, rename The Occupiers, then add an institution or an import; without the renaming both are taken. In the five rows opened (15, 268, 369, 446, 468) a renaming came first, in three of them the renamed power was then chosen to rule. A renamed ruler does not always bring it: row 21 renames the Elders and goes on. Thrown in src/generators/power/economyReconciliation.js. Rows 15, 268, 369, 468, 485, 494, 594, 635, 766, 846
+6. A power the forge made at nought is given one point as a carried shift by the first step of any kind; the next step that leaves it at nought takes it for one a slider raised and drops it, with its person and its quarrel still there. Again: row 216, the first two changes; Manor goes. Row 2012: Merchants is renamed at the second change and is gone. The other rows were not opened and show the sign of this rule or of the next: src/domain/townEdit/pushedPowers.js (settlePushed). Rows 216, 2012, 3594, 4428, 5082, 5470, 6046, 6408, 6652, 7076
 7. A slider moved on a house changes which power leads the house's kind, and the stored moves are then laid on another power than the page showed. Again: row 506, Multiple garrisons, any power to 80; the Military falls behind The Shield Compact and the house backs that one: src/domain/dossier/powerSupport.js (powerIndex, leaderOf). Rows 506
-8. A rumour of the maker's own that names a house no longer standing stops every later save on the Rumours page until that rumour is changed: src/domain/townEdit/rumourEdit.js, and TownRumoursPage.jsx keeps the added ones as they are. Rows 809
-9. A second person of one house is offered and taken, and the site's own receipt calls it a fault: src/components/townPages/TownPersonPage.jsx against src/generators/generationReceiptJudgments.js. For the chair: which of the two is meant. Rows 20, 23, 43, 45, 49, 80, 116, 129, 134, 146
-10. A crisis added carries no line that explains it, by the site's own receipt: src/domain/townEdit/houseCrisis.js. Rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
-11. A crisis added brings a theme the content setting shuts out (slavery): src/domain/townEdit/houseCrisis.js. Rows 36, 72, 120, 126, 158, 176, 312, 430
-12. Dealing the people again leaves the prominent relationship on people who are gone: src/store/settlementRegenAction.js. Rows 2, 23, 33, 63, 82, 83, 92, 103, 113, 142
-13. A forced service of a standing house is not offered: the later rolls do not read that it was forced: src/generators/services/serviceRollMaterialization.js. Rows 2, 28, 30, 40, 46, 62, 66, 76, 78, 84
-14. A forced Shipyard does not stand where the trade route forbids it, and nothing says so: src/data/institutionalCatalog.js. Rows 12, 66, 130, 330, 394, 518, 542, 662, 708, 794
-15. An excluded institution of elders stands. Rows 706, 938
-16. Magic is off, and a power of the Arcane, its people and their aims stand all the same. Rows 8, 12, 20, 30, 31, 42, 66, 76, 90, 104
-17. A good is sold and bought at once. Rows 5, 14, 180, 221, 299, 309, 314, 328, 330, 420
-18. A good is brought in and made here at once: src/generators/economy/economicState.js. Rows 10, 27, 29, 41, 59, 106, 127, 128, 129, 131
-19. A good stands beside its own longer name in the exports. Rows 4, 38, 42, 62, 120, 126, 145, 170, 178, 186
-20. Two powers are described by one sentence (a bloc has the words of the power it leans on). Rows 4, 8, 10, 12, 20, 23, 27, 29, 30, 35
-21. A man is "the madam" in his own secret (the keeper of the house). Rows 12, 29, 35, 42, 43, 61, 62, 66, 67, 75
-22. A name with one word twice in a row. Rows 59, 101, 163, 238, 712, 986
-23. An empty line in print under a threat and under the criminal structure: src/pdf/sections/DefenseSecurity.jsx. Rows 4, 10, 14, 23, 24, 27, 29, 32, 35, 38
-24. More people are named than live there. Rows 244, 766
-25. A settlement of constant monsters has neither wall nor force, by the site's own receipt. Rows 156, 302, 414, 808, 848
-26. The powers do not add up after an institution was added. Rows 966
-27. An added export cannot be removed again. Rows 232, 585
-28. An added crisis does not say it changes other people and ties. Rows 610
-29. The record saved opens as another record. Rows 741
+8. A rumour of the maker's own that names a house no longer standing stops every later save on the Rumours page until that rumour is changed: src/domain/townEdit/rumourEdit.js, and TownRumoursPage.jsx keeps the added ones as they are. Rows 809, 3102, 5744, 6406, 6622, 8638, 9166
+9. A crisis added carries no line that explains it, by the site's own receipt: src/domain/townEdit/houseCrisis.js. Rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
+10. A crisis added brings a theme the content setting shuts out (slavery): src/domain/townEdit/houseCrisis.js. Rows 36, 72, 120, 126, 158, 176, 312, 430, 1016, 1078
+11. Dealing the people again leaves the prominent relationship on people who are gone: src/store/settlementRegenAction.js. Rows 2, 23, 33, 63, 82, 83, 92, 103, 113, 142
+12. A forced service of a standing house is not offered: the later rolls do not read that it was forced: src/generators/services/serviceRollMaterialization.js. Rows 2, 28, 30, 40, 46, 62, 66, 76, 78, 84
+13. A forced Shipyard does not stand where the trade route forbids it, and nothing says so: src/data/institutionalCatalog.js. Rows 12, 66, 130, 330, 394, 518, 542, 662, 708, 794
+14. An excluded institution of elders stands. Rows 706, 938, 2352, 2690, 3630, 4214, 4770, 4844, 5370, 6014
+15. Magic is off, and a power of the Arcane, its people and their aims stand all the same. Rows 8, 12, 20, 30, 31, 42, 66, 76, 90, 104
+16. A good stands beside its own longer name in the exports. Rows 4, 38, 42, 62, 120, 126, 145, 170, 178, 186
+17. Two powers are described by one sentence (a bloc has the words of the power it leans on). Rows 4, 8, 10, 12, 20, 23, 27, 29, 30, 35
+18. A man is "the madam" in his own secret (the keeper of the house). Rows 12, 29, 35, 42, 43, 61, 62, 66, 67, 75
+19. A name with one word twice in a row. Rows 59, 101, 163, 238, 712, 986, 1207, 1287, 1381, 1563
+20. An empty line in print under a threat and under the criminal structure: src/pdf/sections/DefenseSecurity.jsx. Rows 4, 10, 14, 23, 24, 27, 29, 32, 35, 38
+21. A settlement of constant monsters has neither wall nor force, by the site's own receipt. Rows 156, 302, 414, 626, 808, 848, 1284, 1380, 1584, 1650
+22. An export whose name is longer than 80 characters is sold by the site and can never be taken out: "Captive trade: ..." and "Slave trade: ..." (rows 2624, 3252): src/domain/townEdit/houseGoods.js (bad_good). Rows 2624, 3252
+23. The last person can be taken out, and nobody is named in the place. Rows 1533, 4559, 5464, 5678, 6466, 7906
+24. What a maker took out or put in comes back or goes at a later change: an export or an import removed is back, an added one is gone. Rows 174, 643, 1624, 1662, 2050, 2085, 2547, 3872, 3964, 4090
+25. The name of the ruler is not the name of the power in the seat. Rows 2894, 5464, 6284, 8400
+26. Two people of one settlement have the same name. Rows 973, 2184, 3221, 6636, 7876, 7940
+27. A person's change or a power's new name moves the maker's own rumour and does not say so: dmNotes.rumours. Rows 2018, 2415, 3638, 4882, 5042, 5314, 5464, 5886, 7683, 9644
+28. A house of magic can be added where magic is off, and then stands with its services. Rows 30, 350, 600, 688, 809, 992, 1171, 1542, 2332, 2530
+29. A service is excluded and offered all the same. Rows 6322, 7636, 9354
+30. No crisis was asked for, and one stands. Rows 6338, 6984, 9114
+31. The trade line says the opposite of the prosperity beside it. Rows 536, 715, 974, 998, 2307, 2334, 2447, 2670, 2706, 2870
+32. A sentence on a tie begins with a small letter. Rows 518, 1641, 2759, 3494, 6120, 6194, 6842, 9738
+33. The powers do not add up after an institution was added. Rows 966, 3102, 4977, 6178, 7599, 8757, 9387
+34. An added crisis does not say it changes other people and ties. Rows 388, 610, 868, 1524, 1774, 1813, 1962, 2446, 2474, 2566
 - Every other kind, by its rule and its rows: samples/faults.txt
 
 ## AGAINST THE USAGE TOTALS (figures sealed)
@@ -79,6 +85,10 @@ Looked up and standing:
 - A hall settlement on the best shoreline, printed of a desert metropolis: row 12
 Struck: the count beside "The powers" leaves the blocs out by design (src/pdf/sections/PowerStructure.jsx)
 
+## BUILT, BY SHA
+- 6c7a0eaf6 the tool and the 100; 69b0f65ce the 1,000, the comparison, the sweep, the workflow file; 90c0f2d27 the tool offers only what the page offers; the commit of the 10,000 after it
+- Tests re-aimed: none. Red: none known; the hook of each push passed. Nothing under src, supabase, tests or public is touched
+
 ## NOT FOUND
 - A limit in the code on the size of a saved settlement. The size of each save is counted.
 
@@ -86,14 +96,22 @@ Struck: the count beside "The powers" leaves the blocs out by design (src/pdf/se
 - The maker's own words on a part (the editing page's stored lines) as a kind of change
 - A neighbour, a DM's own institutions, resources and trade routes, faith and its gods: the site itself has these pages closed, and a forge drops them
 
-## THE TOOL'S OWN ERRORS, FOUND IN THE 1,000 AND CURED (1000-report and 1000-usage were made before the cure; the 10,000 is made after it)
-- It offered what the page does not: sliders on fabric houses; edits of rumours no longer made; a tie of a person with themselves; the name a government already has; a role that is not the house's own. So the refusals not_an_option and unknown_rumour in those two sealed files are the tool's, not the site's
+## THE TOOL'S OWN ERRORS, FOUND IN THE 1,000 AND CURED AND THE 10,000
+- 1000-report and 1000-usage: it offered sliders on fabric houses, edits of rumours no longer made, a tie of a person with themselves, the name a government already has, a role that is not the house's own. So the refusals not_an_option and unknown_rumour there are the tool's. Cured before the 10,000
+- 10000-report: "add-import did not do what it was asked" and "added and then not removable (good_not_held)" are not faults: the change itself tells that the good is folded under another or beyond the list. The refusals good_held are the tool's. Both kinds are left out of this file and of faults.txt, and cured for the large runs
+- 10000-usage: two forgings are missing from the reports: the tool went on before the site's own event had left (rows 162 and 7971 hold a late one). Cured; the site loses none
+- Row 741 of the 1,000 opened as another record (mapEdits); after the cure of the offers the row has other changes and no row of the 10,000 does so
+
+## RULED NO FAULT BY THE CHAIR (still counted in the sealed files)
+- A good brought in and made here, or sold and bought; a second face of a house; more people named than live in a tiny place; a forced Shipyard inland; a crossroads as a chain's resource; a conflict with a power that left
+
 
 ## HELD
 - The large runs: .github/workflows/forge-sample.yml listens to scripts/forge-sample/large-run.json on lane/samples-* alone. The file is not there. It is pushed only on the chair's word.
 
 ## RESUME PLAN
-1. node scripts/forge-sample/run.mjs --from 0 --to 9999 --jobs 4 --out DIR --events (a stopped run goes on where it was; about two and a half hours)
-2. merge.mjs, usage.mjs, seal.sh for 10000-report and 10000-usage; STATE and faults.txt; push
-3. "SAMPLES READY FOR THE LARGE RUNS:" and end the turn
-4. On the chair's word: push large-run.json, such as {"from":0,"to":99999,"shard":2500,"print":10,"changes":1}
+1. Wait for the chair's word on the large runs; nothing else is open
+2. The word given: write scripts/forge-sample/large-run.json, commit it alone, push. The 100,000: {"from":0,"to":99999,"shard":2500,"print":10,"changes":1}. The million: {"from":0,"to":999999,"shard":4000,"print":10,"changes":10}
+3. The measure is on this machine with 4 processes: a hundred rows take 76 s with "changes":1 and 33 s with "changes":10, both with "print":10. So a shard of the 100,000 is about 32 minutes, one of the million about 22, twenty at once. A shard of GitHub's may take longer; a job ends at 350 minutes
+4. Each shard's sealed file is an artifact of its own; the chair opens them and adds them up with merge.mjs --in DIR --out report.json
+5. The runs forge what stands on this lane: join the cures first if they are to be tried

@@ -105,7 +105,7 @@ export async function runRow(number, count, how = {}) {
           count.add(`did|refused a change|${done.code ?? 'no code'}`);
           count.add(`change|${name}|refused|${done.code ?? 'no code'}${offer.field ? `|${offer.field}` : ''}`);
           if (!done.code) say(step, [[`change: ${name} is refused without a code`, '']]);
-          if (['kind_failed', 'bad_delta', 'bad_left'].includes(done.code)) say(step, [[`change: ${name} fails inside (${done.code})`, String(typeof done.detail === 'string' ? done.detail : JSON.stringify(done.detail))]]);
+          if (['kind_failed', 'bad_delta', 'bad_left', 'bad_good'].includes(done.code)) say(step, [[`change: ${name} fails inside (${done.code})`, String(typeof done.detail === 'string' ? done.detail : JSON.stringify(done.detail))]]);
           if (change.kind === 'edit-rumours') say(step, [[`change: the rumours cannot be saved for what an earlier one names (${done.code})`, String(JSON.stringify(done.detail ?? ''))]]);
           if (JSON.stringify(get().savedSettlements[0].settlement) !== held) say(step, [[`change: ${name} was refused and yet moved something`, '']]);
           continue;
@@ -144,7 +144,7 @@ async function inAndOut(t, s, say, count) {
   const put = site.door.applyTownChange(row, offer.change); if (!put.ok) return;
   const took = site.door.applyTownChange(put.town, { kind: `remove-${thing}`, ...(thing === 'institution' ? { name } : thing === 'crisis' ? { type: name } : { label: name }) });
   count.add(`in and out|${thing}|asked`);
-  if (!took.ok) { say('in and out', [[`gone: ${thing} added and then not removable (${took.code})`, name]]); return; }
+  if (!took.ok) { if (!(put.left ?? []).some((/** @type {any} */ l) => ['beyond_cap', 'folded_under'].includes(l.cause))) say('in and out', [[`gone: ${thing} added and then not removable (${took.code})`, name]]); return; } // one the change itself told would not stand is not looked for
   const word = thing === 'crisis' ? site.stress.STRESS_TYPE_MAP[name]?.label ?? name : name; const any = { anyCase: thing !== 'institution' };
   const had = new Set(site.live.namesStanding(t, word, any).parts); const has = site.live.namesStanding(took.town.settlement, word, any).parts.filter((/** @type {string} */ p) => !had.has(p));
   for (const p of has) say('in and out', [[`gone: ${thing} added and then removed is still named in ${p}`, name]]);

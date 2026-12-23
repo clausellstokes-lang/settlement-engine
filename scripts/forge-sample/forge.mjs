@@ -2,7 +2,7 @@
  * forge-sample/forge.mjs: a row's settings laid on the Create page's own state, one press at a time, and the page's own forge pressed
  * (store/settlementGenerateAction.js through the store). What comes out is what a person gets.
  */
-import { takeEvents } from './collector.mjs';
+import { heldEvent, takeEvents } from './collector.mjs';
 import { dealt, freeTheMachine, seedTheMachine, stream } from './rng.mjs';
 import { get, set, site } from './site.mjs';
 
@@ -164,6 +164,8 @@ export async function press(plan, { seed, label = `press:${plan.row}` } = {}) {
   const used = process.cpuUsage(started);
   // what the forge sends of itself is not waited on by the page: it is waited for here
   for (let i = 0; i < 6; i += 1) await settled();
+  // its hashes are worked beside the row, and a busy machine takes longer over them
+  for (let i = 0; settlement && i < 2000 && !heldEvent('generation_completed'); i += 1) await settled();
   console.error = said; console.warn = warned;
   freeTheMachine();
   return { settlement, events: takeEvents(), cpu: (used.user + used.system) / 1000, fault, refusal: get().lastRefusal };

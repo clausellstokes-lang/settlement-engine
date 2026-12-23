@@ -202,7 +202,7 @@ export function didAsAsked(change, before, after, left) {
   const [, act, thing] = /^(add|remove)-(institution|export|import|crisis)$/.exec(change.kind) || [];
   const name = change.name ?? change.label ?? change.type;
   // a good beyond what the page lists is said so in what the change leaves for the maker
-  if (act && THINGS[thing](after, name) !== (act === 'add') && !(act === 'add' && list(left).some((l) => l.cause === 'beyond_cap'))) not(name);
+  if (act && THINGS[thing](after, name) !== (act === 'add') && !(act === 'add' && list(left).some((l) => ['beyond_cap', 'folded_under'].includes(l.cause)))) not(name);
   if (act === 'remove') {
     const word = thing === 'crisis' ? String([before.stress].flat().find((c) => c?.type === name)?.label ?? name) : name;
     const still = thing === 'institution' ? site.live.namesStanding(after, word).parts.filter((/** @type {string} */ p) => p !== 'availableServices') : [];

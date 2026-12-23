@@ -45,8 +45,9 @@ export const OFFERS = {
     },
     'add-export': (t, s) => {
       const held = site.goodsListed.heldGoods(t).exports;
-      const bare = new Set(held.map((/** @type {string} */ e) => e.toLowerCase().replace(/\s*\([^)]*\)$/, '')));
-      const labels = site.goodFit.goodsUniverse().map((/** @type {any} */ g) => g.label).filter((/** @type {string} */ l) => !bare.has(l.toLowerCase()) && site.goodsListed.goodListed(l, 'export', held));
+      const own = new Set(held.map((/** @type {string} */ e) => e.toLowerCase())); // "Healing waters (bottled)" is a name whole (goodFit.js `goodChoices`)
+      const bare = new Set([...own].map((e) => e.replace(/\s*\([^)]*\)$/, '')));
+      const labels = site.goodFit.goodsUniverse().map((/** @type {any} */ g) => g.label).filter((/** @type {string} */ l) => !bare.has(l.toLowerCase()) && !own.has(l.toLowerCase()) && site.goodsListed.goodListed(l, 'export', held));
       const got = oneListed(labels, s, (l) => site.goodFit.goodFit(t, l));
       return got && { change: { kind: 'add-export', label: got.name }, red: !got.fit.fits, page: 'trade' };
     },
