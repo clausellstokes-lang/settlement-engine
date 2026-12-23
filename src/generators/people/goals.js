@@ -499,7 +499,8 @@ function cellCandidates(family, kind, vantage, slots, ctx, held, extra = {}) {
   // card (the keyed intent) keep the record's names, so every reader that matches a power by name still finds it.
   // NAMES-1 (the seventh chair's ruling CN1 of 2026-11-20): WITH ITS ARTICLE ("the Elder Council", "the Guard"), "The" where
   // the slot opens the line (the line's first letter is raised below); the slot contract never writes "the {power}".
-  const said = Object.fromEntries(Object.entries({ ...slots, self: HELD_SELF }).map(([k, v]) => [k, PROSE_SLOTS.has(k) && typeof v === 'string' && v ? powerNameWithArticle(v) : v]));
+  const heldSlots = { ...slots, self: HELD_SELF };
+  const said = Object.fromEntries(Object.entries(heldSlots).map(([k, v]) => [k, PROSE_SLOTS.has(k) && typeof v === 'string' && v ? powerNameWithArticle(v) : v]));
   const people = personCardsOf(slots, ctx);
   const poolId = `goalFamilies:${family}.${kind}.${vantage}`;
   /**
@@ -512,9 +513,9 @@ function cellCandidates(family, kind, vantage, slots, ctx, held, extra = {}) {
     const out = [];
     for (const { template, named, notes } of admittedIn(counted ? cell : reserve, poolId, counted, ctx)) {
       // NAMES-3 (CV7): a line's agreement forms (`{power|it|them}`) take their power's own number, from the record's name
-      const agreed = fillAgreement(template, slots);
+      const agreed = template.includes('|') ? fillAgreement(template, slots) : template;
       // NAMES-1 (CN2): a person's later mention in the line is a pronoun, a surname, a role or a given name
-      const sayWith = (/** @type {string} */ self) => { const f = fillLine(agreed, { ...said, self }); return f && secondMentions(f[0].toUpperCase() + f.slice(1), people); };
+      const sayWith = (/** @type {string} */ self) => { const f = fillLine(agreed, self === HELD_SELF ? said : { ...said, self }); return f && secondMentions(f[0].toUpperCase() + f.slice(1), people); };
       const text = sayWith(HELD_SELF);
       if (!text) continue;
       // GOALS-I13: a line taken out because another card holds it reads that holder
@@ -527,7 +528,7 @@ function cellCandidates(family, kind, vantage, slots, ctx, held, extra = {}) {
       // GOALS-1 (the chair's check of 10:48 UTC): a gentle line on a harsh tie is refused, marked (never dropped), draw-free
       const harshTie = !!extra.tie && arr(rec(/** @type {Rec} */ (GOAL_LINE_NOT_ON_TIES)[template])[extra.tie.type]).includes(extra.tie.strength);
       // E8: `{self}` takes the held form in the wording, as the line wrote it before the slot
-      out.push({ family, kind, text, target: extra.target ?? null, slots: used, refs: extra.refs ?? [], notes, ...(fewMembers || harshTie ? { refused: true } : {}), wording: wordingOf(template, { ...slots, self: HELD_SELF }), call, ...(named.includes('self') ? { selfText: sayWith } : {}) });
+      out.push({ family, kind, text, target: extra.target ?? null, slots: used, refs: extra.refs ?? [], notes, ...(fewMembers || harshTie ? { refused: true } : {}), wording: wordingOf(template, heldSlots), call, ...(named.includes('self') ? { selfText: sayWith } : {}) });
     }
     return out;
   };
