@@ -88,25 +88,28 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
   // Small community flag — used to gate crime types that require criminal infrastructure
   const _isSmallCommunity = ['thorp','hamlet'].includes(tier) && !hasCriminalOrg;
 
-  const communityOrderBonus =
-    hasCriminalOrg    ? 0 :
-    tier === 'thorp'  ? 1.25 :
-    tier === 'hamlet' ? 1.20 :
-    tier === 'village'? 1.20 :
-    tier === 'town'   ? 1.20 :  // Raised: clean towns should read Moderate like villages
-    tier === 'city'   ? 0.8  : 0;
+  // a fence known by word of mouth is no gang: in a small place whose only house of crime it is, half the neighbours' hold stays
+  const fenceAlone = hasCriminalOrg && !tierAtLeast(tier, 'town')
+    && !institutions.some((institution) => institutionMatchesRegex(institution, /thieves|criminal|gang|smuggler/i));
 
-  // For settlements with criminal orgs but formal courts: partial floor
+  const communityOrderBonus =
+    fenceAlone        ? 0.75 :
+    hasCriminalOrg    ? 0 :
+    tier === 'thorp'  ? 1.5 :
+    tier === 'hamlet' ? 1.5 :
+    tier === 'village'? 1.5 :
+    tier === 'town'   ? 0.9 :  // a clean town reads Moderate at the least unless almost nobody guards it
+    tier === 'city'   ? 0.5 : 0;
+
+  // For settlements with criminal orgs but formal courts: a part of its own beside the force
   // A court system actively suppresses crime even if not eliminating it
   const hasFormatLaw = inst.hasCourtSystem || inst.hasPrison;
-  const courtOrderFloor =
-    !hasCriminalOrg ? 0 :
-    hasFormatLaw && tierAtLeast(tier, 'city')  ? 1.25 :  // city+: garrison+watch+court → Moderate floor
-    hasFormatLaw && tier === 'town'            ? 1.20 :  // town with court → Moderate floor (court suppresses crime)
-    0;
+  const courtOrderBonus =
+    hasCriminalOrg && hasFormatLaw && tierAtLeast(tier, 'town') ? 0.6 : 0;
 
-  // Effective safety score used for label assignment
-  const effectiveSafety = Math.max(safetyRatio, communityOrderBonus, courtOrderFloor);
+  // Effective safety score used for label assignment: the neighbours and the courts count BESIDE the
+  // force, never instead of it, so the word follows the place and not its size alone
+  const effectiveSafety = safetyRatio + communityOrderBonus + courtOrderBonus;
 
   // ── Safety label and description ─────────────────────────────────────────
   // Stress conditions override the base label with crisis-specific ones.
@@ -288,10 +291,10 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     safetyDesc = crimeLead +
       `protection is bought, and those who cannot pay go without.${garNote}`;
   // ── Safety label thresholds ─────────────────────────────────────────────
-  // effectiveSafety = max(militaryEffective/criminalEffective, communityBonus, courtFloor)
+  // effectiveSafety = militaryEffective/criminalEffective + communityBonus + courtBonus
   // Intended meaning:
-  //   >= 3.5  Very Safe   — military 3.5× stronger than criminal presence (fortress towns, occupations)
-  //   >= 2.0  Safe        — military clearly dominant, criminal elements suppressed
+  //   >= 3.5  Very Safe   — order far stronger than criminal presence (fortress towns, quiet places well guarded)
+  //   >= 2.0  Safe        — force, neighbours and courts together clearly dominant, criminal elements suppressed
   //   >= 1.2  Moderate    — functional equilibrium; law present but crime exists
   //   >= 0.6  Unsafe      — criminal activity measurably outpaces enforcement
   //   <  0.6  Dangerous   — organized crime or crisis has overwhelmed the watch

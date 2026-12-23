@@ -14,8 +14,9 @@
  *   (a) DARK — every (defence label x size x prosperity label) cell, with no fourth argument, with
  *       1 and with garbage, is today's function, byte for byte.
  *   (b) LIT — inside the usual range the term is 0; a band above / below gives +-round(points x
- *       scale); the bound holds; a walled city is 0 and a city at Defensible is negative; the
- *       range names only real readiness bands, low never above high.
+ *       scale); the bound holds; a walled city is 0 and a city at Lightly Defended is negative (it
+ *       was Defensible until 2026-12-23: a great place is harder to hold, so Defensible is usual
+ *       for a city now); the range names only real readiness bands, low never above high.
  *   (c) BORN, forced — six births, one a size, under 2: the defence breakdown is the rule applied
  *       to the town's own readiness label and size, and the score is 50 plus the breakdown,
  *       clamped. The same six without the marker are byte-identical to `_fortuneLawVersion: 1`.
@@ -51,6 +52,8 @@ const LIT = SIZE_RELATIVE_FORTUNE_LAW_VERSION;
 /** The readiness bands, lowest first, read off the one ladder (it is held highest first). */
 const BAND_ORDER = READINESS_BANDS.map((band) => band.label).reverse();
 const PROSPERITY_LABELS = Object.keys(STANDING.prosperityPoints);
+/** Law 1's own prosperity points: the law's table but for `Poor`, the one word where the two part (2026-12-23). */
+const LAW_ONE_POINTS = Object.freeze({ ...STANDING.prosperityPoints, Poor: -10 });
 /** Every defence label the function can be handed: the ladder's, the contribution table's, and
  *  two it does not know. */
 const DEFENCE_LABELS = [...new Set([...BAND_ORDER, ...Object.keys(DEFENSE_CONTRIB)]), 'Moated', null];
@@ -101,9 +104,9 @@ describe('(a) DARK: under law 1 every cell computes exactly as today', () => {
         for (const prosperity of [...PROSPERITY_LABELS, 'Unheard-of']) {
           const economy = economyOf(prosperity);
           const today = computePublicLegitimacy(economy, /** @type {any} */ (label), tier);
-          // Today's terms, from today's tables: the prosperity table is the law's own (equal on
-          // purpose), the defence term the contribution table weighed by the size's scale.
-          const prosperityTerm = STANDING.prosperityPoints[/** @type {keyof typeof STANDING.prosperityPoints} */ (prosperity)] ?? 0;
+          // Today's terms, from today's tables: the prosperity table is law 1's (`LAW_ONE_POINTS`),
+          // the defence term the contribution table weighed by the size's scale.
+          const prosperityTerm = LAW_ONE_POINTS[/** @type {keyof typeof LAW_ONE_POINTS} */ (prosperity)] ?? 0;
           const defenceTerm = Math.round((DEFENSE_CONTRIB[/** @type {keyof typeof DEFENSE_CONTRIB} */ (label)] ?? 0) * legitimacyDefScale(tier));
           expect(today.breakdown, `${tier} / ${label} / ${prosperity}`).toEqual({ prosperity: prosperityTerm, safety: 0, defense: defenceTerm, food: 0 });
           expect(today.score).toBe(clamp(50 + prosperityTerm + defenceTerm, 0, 100));
@@ -175,12 +178,12 @@ describe('(b) LIT: under law 2 defence is judged against the size\'s usual range
     expect(clamped, 'no cell reaches the bound: the clamp is unproven').toBeGreaterThan(0);
   });
 
-  it('a walled city (Well-Defended) is 0, and a city at Defensible is negative', () => {
+  it('a walled city (Well-Defended) is 0, and a city at Lightly Defended is negative', () => {
     const city = (/** @type {string} */ label) => computePublicLegitimacy(economyOf('Moderate'), label, 'city', LIT).breakdown.defense;
     expect(city('Well-Defended')).toBe(0);
-    expect(city('Defensible')).toBeLessThan(0);
-    expect(city('Defensible')).toBe(litDefence('Defensible', 'city'));
-    // and today it is the reverse: the walled city is paid, the Defensible one is not docked
+    expect(city('Lightly Defended')).toBeLessThan(0);
+    expect(city('Lightly Defended')).toBe(litDefence('Lightly Defended', 'city'));
+    // and today it is the reverse: the walled city is paid
     expect(computePublicLegitimacy(economyOf('Moderate'), 'Well-Defended', 'city').breakdown.defense).toBeGreaterThan(0);
   });
 
