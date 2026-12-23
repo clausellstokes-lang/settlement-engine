@@ -1,4 +1,8 @@
-# MESSAGES 3: STATE (2026-12-23 12:35 UTC)
+# MESSAGES 3: STATE (2026-12-23 12:49 UTC)
+
+NOT ENDED: 667e76747 ended the page as it stood at 11:57 UTC. The page of 12:07 UTC was read at 12:40; its A7 to A10 are in this commit
+(the pause, its ticket, the opening words of every ticket; the automatic row in the list of reports is gone). B5, the words of B7 and C follow.
+What stands below is of the first page until the last commit writes it anew.
 
 One context ended with a summary between parts A and B; the common page, the seat's page and this file were read again first.
 

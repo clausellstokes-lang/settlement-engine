@@ -7,8 +7,8 @@
 --
 -- -- WHAT THIS DOES
 --   1. profiles.private_messages_from, who can write to a person: 'anyone' (as every account begins), 'id' (only who has the account ID)
---      or 'nobody' (closed in both directions). Five tables: private_threads, private_thread_people, private_messages, private_blocks,
---      private_message_reports. archived_at on 194's receipts and 221's notices.
+--      or 'nobody' (closed in both directions). Six tables: private_threads, private_thread_people, private_messages, private_blocks,
+--      private_message_reports, sending_pauses. archived_at on 194's receipts and 221's notices.
 --   2. The calls of a signed-in person: get_my_mail_counts, list_my_mail, get_my_mail_thread, find_person_to_write, send_private_message,
 --      set_my_mail_state, block_person_in_mail, unblock_person_in_mail, list_my_mail_blocks, report_private_message, get_my_mail_settings,
 --      set_my_mail_from, get_my_mail_export.
@@ -16,8 +16,11 @@
 --   4. A closed account takes its conversations with it (194's purge, restated).
 --   5. A public name that passes for the site or its staff is refused when a name changes (a trigger on profiles.external_name).
 --   6. list_gallery_by_maker_name (231) says of a person whether they take messages by their public name (takes_messages).
---   7. The same message sent three times to one person, or to five people who never answered, within a day puts one automatic row on the
---      staff's list of reports. Nothing is refused and nobody is blocked by it.
+--   7. The same private message three times to one person, or to five people who never answered, within a day pauses its sender's private
+--      messages; the same comment three times within a day, under settlements of others, pauses its writer's comments and hides those. A
+--      ticket opens in their name (support_messages), and its first Resolved or Closed ends the pause. add_gallery_comment and
+--      reply_gallery_comment (221) ask it; gallery_comments.hidden_pause_id says which comments a pause hides.
+--   8. list_ticket_thread (232) begins with the ticket's own opening words.
 --
 -- -- WHAT HOLDS
 --   Every table has row security on, no policy and no grant to a client role: the functions below are the only road, and each asks
@@ -26,13 +29,16 @@
 --   one answer for all who are not. Who was written to by their public name gets one message until they answer; the one who waits hears the
 --   same whatever the other person does.
 --   A conversation's rows are changed under the lock of its private_threads row, and its times are taken under that lock, so that a
---   message is always later than what was read or deleted before it. A person's sends stand in one line (an advisory lock a sender).
+--   message is always later than what was read or deleted before it. A person's sends stand in one line (an advisory lock a sender), and
+--   their comments in another, so that a pause opens once.
+--   A pause is known by its own row alone: no ticket of a person's own starts, holds or ends one.
 --
 -- @rollback: Forward-fix first. Reversal (DESTRUCTIVE: every private message, block and report of one goes): restate
---   purge_operator_records_on_profile_deletion from 194, list_gallery_by_maker_name from 231, list_open_report_targets from 253 and
---   resolve_report_target from 256; drop the
---   trigger refuse_site_like_name on public.profiles and the functions this file makes; take 'settlementforge' and 'settlement_forge' out
---   of public.reserved_external_names; drop table public.private_message_reports, public.private_blocks, public.private_messages,
+--   purge_operator_records_on_profile_deletion from 194, add_gallery_comment and reply_gallery_comment from 221, list_gallery_by_maker_name
+--   from 231, list_ticket_thread from 232, list_open_report_targets from 253 and resolve_report_target from 256; drop the trigger
+--   refuse_site_like_name on public.profiles, the trigger end_pause on public.support_messages, and the functions this file makes; take 'settlementforge' and 'settlement_forge' out
+--   of public.reserved_external_names; alter table public.gallery_comments drop column hidden_pause_id (what a pause hides
+--   stays hidden); drop table public.sending_pauses, public.private_message_reports, public.private_blocks, public.private_messages,
 --   public.private_thread_people, public.private_threads; alter table public.profiles drop column private_messages_from. The two archived_at
 --   columns may stay.
 -- -----------------------------------------------------------------------------
@@ -78,7 +84,7 @@ create table if not exists public.private_messages (
   forward_at        timestamptz,
   forward_subject   text,
   forward_body      text,
-  same_key          uuid, -- the same for the same words (_mail_same_key); goes when they go
+  same_key          uuid, -- the same for the same words (_same_words_key); goes when they go
   unique (sender_id, sender_key),
   unique (thread_id, created_at),
   constraint private_messages_forward_shape check (
@@ -101,21 +107,16 @@ create table if not exists public.private_blocks (
 );
 create index if not exists private_blocks_blocked_idx on public.private_blocks (blocked_id);
 
--- A report keeps a copy of the words reported, so that it stands when both have deleted the message. A row without a reporter is the
--- automatic flag of the same message sent many times: one for a sender and a same_key until staff resolve it. Once they dismiss it, of the
--- message nothing stays in it but the key, the count and the times.
+-- A report keeps a copy of the words reported, so that it stands when both have deleted the message.
 create table if not exists public.private_message_reports (
   id                uuid primary key default gen_random_uuid(),
-  message_id        uuid,
-  reporter_id       uuid references auth.users(id) on delete cascade,
+  message_id        uuid not null,
+  reporter_id       uuid not null references auth.users(id) on delete cascade,
   reported_id       uuid not null references auth.users(id) on delete cascade,
-  automatic         text check (automatic in ('one_person', 'many_people')),
-  automatic_count   integer, -- how many times to the one person, or to how many people
-  same_key          uuid,
-  reason            text not null check (reason in ('unsafe_content', 'private_information', 'spam', 'copyright', 'other', 'repeated_message')),
+  reason            text not null check (reason in ('unsafe_content', 'private_information', 'spam', 'copyright', 'other')),
   note              text not null default '' check (char_length(note) <= 2000),
   subject           text,
-  body              text,
+  body              text not null,
   sent_at           timestamptz not null,
   forward_kind      text check (forward_kind in ('person', 'site')),
   forward_writer_id uuid references auth.users(id) on delete set null,
@@ -125,34 +126,50 @@ create table if not exists public.private_message_reports (
   status            text not null default 'open' check (status in ('open', 'resolved', 'dismissed')),
   created_at        timestamptz not null default now(),
   updated_at        timestamptz not null default now(),
-  unique (message_id, reporter_id),
-  constraint private_message_reports_shape check (
-    case when automatic is null
-         then reporter_id is not null and message_id is not null and body is not null and automatic_count is null and same_key is null
-              and reason <> 'repeated_message'
-         else reporter_id is null and automatic_count is not null and same_key is not null and reason = 'repeated_message'
-              and (status = 'dismissed' or (message_id is not null and body is not null)) end)
+  unique (message_id, reporter_id)
 );
-create unique index if not exists private_message_reports_automatic_idx on public.private_message_reports (reported_id, same_key)
-  where automatic is not null and status <> 'resolved';
 create index if not exists private_message_reports_open_idx on public.private_message_reports (created_at) where status = 'open';
 create index if not exists private_message_reports_forward_writer_idx on public.private_message_reports (forward_writer_id) where forward_writer_id is not null;
+
+-- A pause of one person's sending, of messages or of comments: opened by the server with its ticket when the same words were sent many
+-- times, ended by that ticket's first Resolved or Closed. The copy of the words stands in the ticket alone.
+create table if not exists public.sending_pauses (
+  id                uuid primary key default gen_random_uuid(),
+  user_id           uuid not null references public.profiles(id) on delete cascade,
+  kind              text not null check (kind in ('messages', 'comments')),
+  ticket_id         uuid not null unique references public.support_messages(id) on delete cascade,
+  how               text not null check (how in ('one_person', 'many_people', 'comments')),
+  count             integer not null, -- how many times, or to how many people
+  forward_writer_id uuid references auth.users(id) on delete set null, -- who wrote the words forwarded in the copy
+  started_at        timestamptz not null,
+  ended_at          timestamptz,
+  constraint sending_pauses_kind_and_how check ((kind = 'comments') = (how = 'comments'))
+);
+create unique index if not exists sending_pauses_one_open_idx on public.sending_pauses (user_id, kind) where ended_at is null;
+create index if not exists sending_pauses_user_idx on public.sending_pauses (user_id, kind, ended_at);
+create index if not exists sending_pauses_forward_writer_idx on public.sending_pauses (forward_writer_id) where forward_writer_id is not null;
+-- A comment that a pause hides carries its id, so that exactly these can come back.
+alter table public.gallery_comments add column if not exists hidden_pause_id uuid references public.sending_pauses(id) on delete set null;
+create index if not exists gallery_comments_hidden_pause_idx on public.gallery_comments (hidden_pause_id) where hidden_pause_id is not null;
 
 alter table public.private_threads enable row level security;
 alter table public.private_thread_people enable row level security;
 alter table public.private_messages enable row level security;
 alter table public.private_blocks enable row level security;
 alter table public.private_message_reports enable row level security;
+alter table public.sending_pauses enable row level security;
 -- Deliberately NO policy.
 revoke all on table public.private_threads from public, anon, authenticated;
 revoke all on table public.private_thread_people from public, anon, authenticated;
 revoke all on table public.private_messages from public, anon, authenticated;
 revoke all on table public.private_blocks from public, anon, authenticated;
 revoke all on table public.private_message_reports from public, anon, authenticated;
+revoke all on table public.sending_pauses from public, anon, authenticated;
 
 comment on table public.private_threads is 'A conversation of exactly two people (263). Row security on, no policy; read through the mail functions alone.';
-comment on table public.private_messages is 'Private messages (263). Staff read none of them; a reported or automatically flagged one is read from private_message_reports. Row security on, no policy.';
-comment on table public.private_message_reports is 'Reported private messages, and the automatic flags of the same message sent many times, with a copy of the words (263). Read by read_reported_message() alone, which writes the audit.';
+comment on table public.private_messages is 'Private messages (263). Staff read none of them; a reported one is read from private_message_reports. Row security on, no policy.';
+comment on table public.private_message_reports is 'Reported private messages with a copy of the words (263). Read by read_reported_message() alone, which writes the audit.';
+comment on table public.sending_pauses is 'Pauses of a person''s private messages or comments after the same words many times (263), each with its ticket. Row security on, no policy; written by the server alone.';
 
 alter table public.operator_message_receipts add column if not exists archived_at timestamptz;
 alter table public.gallery_comment_notices add column if not exists archived_at timestamptz;
@@ -265,6 +282,8 @@ begin
   delete from public.private_message_reports where reporter_id = p_user or reported_id = p_user;
   update public.private_message_reports set forward_writer_id = null where forward_writer_id = p_user;
   delete from public.private_blocks where blocker_id = p_user or blocked_id = p_user;
+  delete from public.sending_pauses where user_id = p_user; -- the copy of the words leaves their tickets with them (_pause_copy_gone)
+  update public.sending_pauses set forward_writer_id = null where forward_writer_id = p_user;
 end;
 $$;
 revoke all on function public._purge_private_mail(uuid) from public, anon, authenticated;
@@ -334,33 +353,31 @@ end;
 $$;
 revoke all on function public._mail_body_ok(text) from public, anon, authenticated;
 
--- Words in small letters without spaces, punctuation, signs and unseen characters. The ranges stand beside the classes, for what a class
--- holds outside the plain letters is the database's own setting.
-create or replace function public._mail_bare(p_words text)
+-- Words in small letters without spaces, punctuation, signs, unseen characters and @names. The ranges stand beside the classes, for what a
+-- class holds outside the plain letters is the database's own setting.
+create or replace function public._bare_words(p_words text)
 returns text
 language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select regexp_replace(lower(coalesce(p_words, '')),
+  select regexp_replace(lower(regexp_replace(coalesce(p_words, ''), '@[A-Za-z0-9_]+', '', 'g')),
     '[[:space:][:punct:][:cntrl:]\u0001-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u00A9\u00AB-\u00B4\u00B6-\u00B9\u00BB-\u00BF\u00D7\u00F7'
     || '\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u2000-\u206F\u2E00-\u2E7F\u2800\u3000-\u3003\u3008-\u3020\u3030\u3164'
     || '\uFE00-\uFE19\uFE30-\uFE6F\uFEFF\uFF01-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65\uFFA0\uFFF0-\uFFFB\U000E0000-\U000E0FFF]', '', 'g');
 $$;
-revoke all on function public._mail_bare(text) from public, anon, authenticated;
+revoke all on function public._bare_words(text) from public, anon, authenticated;
 
--- One key for the same message: its own words, then the forwarded ones, bare, without the public name of the person it goes to. None for a
--- short message: fewer than 20 signs left.
-create or replace function public._mail_same_key(p_body text, p_forward_body text, p_name text)
+-- One key for the same words, of a message or a comment. None for short ones: fewer than 20 signs left.
+create or replace function public._same_words_key(p_words text)
 returns uuid
 language sql
 immutable
 set search_path = public, pg_temp
 as $$
-  select case when char_length(w.t) >= 20 then md5(w.t)::uuid end
-    from (select replace(public._mail_bare(public._mail_plain(p_body) || public._mail_plain(p_forward_body)), public._mail_bare(p_name), '') as t) w;
+  select case when char_length(w.t) >= 20 then md5(w.t)::uuid end from (select public._bare_words(p_words) as t) w;
 $$;
-revoke all on function public._mail_same_key(text, text, text) from public, anon, authenticated;
+revoke all on function public._same_words_key(text) from public, anon, authenticated;
 
 -- -- 4. who may write to whom -----------------------------------------------------------------------------------------------
 -- The choice is not 'nobody', the account active and no request to delete it standing. A definer, for account_is_active is read with no caller's
@@ -661,11 +678,83 @@ $$;
 revoke all on function public.get_my_mail_thread(uuid) from public, anon;
 grant execute on function public.get_my_mail_thread(uuid) to authenticated;
 
--- -- 6. writing -------------------------------------------------------------------------------------------------------------
--- The same message, counted after a send over its sender's last 24 hours: three times to this person, or to five people who have never
--- written to the sender, puts one automatic row on the staff's list. While that row is open the latest count and time stand in it; a
--- dismissed one stays as it is; a resolved one is left and a new one opened. Nothing is refused and the sender is told nothing.
-create or replace function public._flag_same_message(p_message uuid)
+-- -- 6. the pause ------------------------------------------------------------------------------------------------------------
+-- The number of the ticket of this person's open pause of this kind, or null.
+create or replace function public._sending_pause(p_user uuid, p_kind text)
+returns text
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select t.ticket_number from public.sending_pauses s join public.support_messages t on t.id = s.ticket_id
+   where s.user_id = p_user and s.kind = p_kind and s.ended_at is null;
+$$;
+revoke all on function public._sending_pause(uuid, text) from public, anon, authenticated;
+
+-- The opening words of a pause's ticket: with the copy of the words while the pause lasts, without it (null) after.
+create or replace function public._pause_opening(p_how text, p_count integer, p_copy text)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case p_how
+           when 'many_people' then 'An automatic check found the same private message sent to ' || p_count || ' people who hadn''t answered you, within a day.'
+           when 'one_person' then 'An automatic check found the same private message sent to one person ' || p_count || ' times within a day.'
+           else 'An automatic check found the same comment posted ' || p_count || ' times within a day.' end
+      || E'\n\n'
+      || case when p_how = 'comments'
+              then 'Those comments are hidden, and you can''t write new ones, until Support has looked at it and this ticket is resolved.'
+              else 'You can''t send private messages until Support has looked at it and this ticket is resolved. You still receive messages and can read all of them.' end
+      || E'\n\nIf you had a good reason, reply here and tell us.\n\n'
+      || case when p_copy is null then 'The copy of the ' || case when p_how = 'comments' then 'comment' else 'message' end || ' has been deleted.'
+              else 'The ' || case when p_how = 'comments' then 'comment' else 'message' end || E':\n' || p_copy end;
+$$;
+revoke all on function public._pause_opening(text, integer, text) from public, anon, authenticated;
+
+-- Opens a pause with its ticket, in the person's own name, and the staff's note under it. Called under the sender's lock.
+create or replace function public._start_pause(p_user uuid, p_how text, p_count integer, p_copy text, p_forward_writer uuid default null)
+returns public.sending_pauses
+language plpgsql
+set search_path = public, pg_temp
+as $$
+declare
+  v_kind   text := case when p_how = 'comments' then 'comments' else 'messages' end;
+  v_ticket uuid;
+  v_pause  public.sending_pauses;
+begin
+  insert into public.support_messages (user_id, email, subject, message, status, category, priority, metadata)
+    values (p_user, coalesce(nullif(btrim((select u.email::text from auth.users u where u.id = p_user)), ''), 'unknown'),
+            case v_kind when 'comments' then 'Your comments are paused' else 'Your private messages are paused' end,
+            public._pause_opening(p_how, p_count, p_copy), 'new', case v_kind when 'comments' then 'gallery' else 'account' end, 'high',
+            jsonb_build_object('automatic', v_kind))
+    returning id into v_ticket;
+  insert into public.support_ticket_events (ticket_id, author_id, author_role, kind, visibility, body)
+    values (v_ticket, null, 'automatic', 'internal_note', 'internal',
+            case v_kind when 'comments'
+              then 'Opened by the automatic check. Resolved: the hidden comments come back and this person can comment again. Closed: the comments stay hidden and this person can comment again.'
+              else 'Opened by the automatic check. Resolved or Closed: this person can send private messages again.' end);
+  insert into public.sending_pauses (user_id, kind, ticket_id, how, count, forward_writer_id, started_at)
+    values (p_user, v_kind, v_ticket, p_how, p_count, p_forward_writer, clock_timestamp())
+    returning * into v_pause;
+  return v_pause;
+end;
+$$;
+revoke all on function public._start_pause(uuid, text, integer, text, uuid) from public, anon, authenticated;
+
+-- From when this person's sends of this kind are counted: 24 hours back, and nothing from before the end of their last pause.
+create or replace function public._counted_since(p_user uuid, p_kind text, p_at timestamptz)
+returns timestamptz
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select greatest(p_at - interval '24 hours', (select max(s.ended_at) from public.sending_pauses s where s.user_id = p_user and s.kind = p_kind));
+$$;
+revoke all on function public._counted_since(uuid, text, timestamptz) from public, anon, authenticated;
+
+-- After a message: the same one three times to this person, or to five people who have never written to the sender, opens a pause.
+create or replace function public._pause_same_message(p_message uuid)
 returns void
 language plpgsql
 set search_path = public, pg_temp
@@ -675,34 +764,276 @@ declare
   v_other  uuid;
   v_key    uuid;
   v_at     timestamptz;
+  v_copy   text;
+  v_writer uuid;
   v_times  integer;
   v_people integer;
 begin
-  select m.sender_id, o.user_id, m.same_key, m.created_at into v_sender, v_other, v_key, v_at
+  select m.sender_id, o.user_id, m.same_key, m.created_at, m.forward_writer_id,
+         public._mail_plain(m.body, true) || case when m.forward_body is null then '' else E'\n\nForwarded:\n' || public._mail_plain(m.forward_body, true) end
+    into v_sender, v_other, v_key, v_at, v_writer, v_copy
     from public.private_messages m join public.private_thread_people o on o.thread_id = m.thread_id and o.user_id <> m.sender_id
    where m.id = p_message;
+  if v_key is null then return; end if;
   select count(*) filter (where o.user_id = v_other),
          count(distinct o.user_id) filter (where not public._mail_wrote(o.user_id, v_sender))
     into v_times, v_people
     from public.private_messages m join public.private_thread_people o on o.thread_id = m.thread_id and o.user_id <> m.sender_id
-   where m.sender_id = v_sender and m.same_key = v_key and m.created_at > v_at - interval '24 hours';
-  if v_people < 5 and v_times < 3 then return; end if;
-  insert into public.private_message_reports as r (message_id, reported_id, automatic, automatic_count, same_key, reason, subject, body, sent_at,
-                                                   forward_kind, forward_writer_id, forward_at, forward_subject, forward_body)
-    select m.id, m.sender_id, case when v_people >= 5 then 'many_people' else 'one_person' end, case when v_people >= 5 then v_people else v_times end,
-           m.same_key, 'repeated_message', case when s.seat = 1 then t.subject end, m.body, m.created_at, -- the subject as in a report
-           m.forward_kind, m.forward_writer_id, m.forward_at, m.forward_subject, m.forward_body
-      from public.private_messages m
-      join public.private_threads t on t.id = m.thread_id
-      join public.private_thread_people s on s.thread_id = m.thread_id and s.user_id = m.sender_id
-     where m.id = p_message
-    on conflict (reported_id, same_key) where automatic is not null and status <> 'resolved' do update
-      set automatic = excluded.automatic, automatic_count = excluded.automatic_count, updated_at = now()
-      where r.status = 'open';
+   where m.sender_id = v_sender and m.same_key = v_key and m.created_at > public._counted_since(v_sender, 'messages', v_at);
+  if v_people >= 5 then
+    perform public._start_pause(v_sender, 'many_people', v_people, v_copy, v_writer);
+  elsif v_times >= 3 then
+    perform public._start_pause(v_sender, 'one_person', v_times, v_copy, v_writer);
+  end if;
 end;
 $$;
-revoke all on function public._flag_same_message(uuid) from public, anon, authenticated;
+revoke all on function public._pause_same_message(uuid) from public, anon, authenticated;
 
+-- After a comment or a reply: the same one three times, under settlements that are not the writer's own, opens a pause and hides those.
+create or replace function public._pause_same_comment(p_comment uuid)
+returns void
+language plpgsql
+set search_path = public, pg_temp
+as $$
+declare
+  v_writer uuid;
+  v_key    uuid;
+  v_body   text;
+  v_since  timestamptz;
+  v_ids    uuid[];
+  v_pause  public.sending_pauses;
+begin
+  select c.user_id, public._same_words_key(c.body), c.body, public._counted_since(c.user_id, 'comments', c.created_at)
+    into v_writer, v_key, v_body, v_since
+    from public.gallery_comments c join public.settlements s on s.id = c.settlement_id
+   where c.id = p_comment and s.user_id is distinct from c.user_id;
+  if v_key is null then return; end if;
+  select array_agg(c.id) into v_ids
+    from public.gallery_comments c join public.settlements s on s.id = c.settlement_id
+   where c.user_id = v_writer and s.user_id is distinct from v_writer and c.created_at > v_since
+     and c.deleted_at is null and c.hidden_at is null and public._same_words_key(c.body) = v_key
+     and c.id in (select st.id from public._gallery_comments_standing(
+                    array(select x.id from public.gallery_comments x where x.user_id = v_writer and x.created_at > v_since)) as st(id));
+  if coalesce(cardinality(v_ids), 0) < 3 then return; end if;
+  v_pause := public._start_pause(v_writer, 'comments', cardinality(v_ids), v_body);
+  update public.gallery_comments c
+     set hidden_at = v_pause.started_at, hidden_by = null, hidden_reason = 'The same comment many times (automatic)', hidden_pause_id = v_pause.id,
+         updated_at = now()
+   where c.id = any(v_ids);
+end;
+$$;
+revoke all on function public._pause_same_comment(uuid) from public, anon, authenticated;
+
+-- The end, on every road by which a ticket's status changes: its first Resolved or Closed. The copy of the words leaves the ticket. With
+-- Resolved the comments this pause still hides come back: one that staff hid or showed since carries another time or name.
+create or replace function public._end_pause()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_pause public.sending_pauses;
+begin
+  update public.sending_pauses s set ended_at = clock_timestamp() where s.ticket_id = new.id and s.ended_at is null returning * into v_pause;
+  if v_pause.id is null then return new; end if;
+  new.message := public._pause_opening(v_pause.how, v_pause.count, null);
+  if new.status = 'resolved' then
+    update public.gallery_comments c set hidden_at = null, hidden_reason = null, updated_at = now()
+     where c.hidden_pause_id = v_pause.id and c.hidden_at = v_pause.started_at and c.hidden_by is null;
+  end if;
+  update public.gallery_comments c set hidden_pause_id = null where c.hidden_pause_id = v_pause.id;
+  return new;
+end;
+$$;
+revoke all on function public._end_pause() from public, anon, authenticated;
+drop trigger if exists end_pause on public.support_messages;
+create trigger end_pause before update of status on public.support_messages
+  for each row when (new.status in ('resolved', 'closed') and new.status is distinct from old.status) execute function public._end_pause();
+
+-- An open pause that goes with its person's account, or that loses the writer of what was forwarded, takes the copy out of its ticket.
+create or replace function public._pause_copy_gone()
+returns trigger
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+begin
+  if old.ended_at is null and (tg_op = 'DELETE' or (old.forward_writer_id is not null and new.forward_writer_id is null)) then
+    update public.support_messages t set message = public._pause_opening(old.how, old.count, null) where t.id = old.ticket_id;
+  end if;
+  return null;
+end;
+$$;
+revoke all on function public._pause_copy_gone() from public, anon, authenticated;
+drop trigger if exists pause_copy_gone on public.sending_pauses;
+create trigger pause_copy_gone after delete or update of forward_writer_id on public.sending_pauses
+  for each row execute function public._pause_copy_gone();
+
+-- 232's body, with the lines marked 263: a thread begins with the ticket's own opening words.
+create or replace function public.list_ticket_thread(p_id uuid)
+returns table (
+  id uuid,
+  author_role text,
+  kind text,
+  visibility text,
+  body text,
+  created_at timestamptz
+)
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_owner uuid;
+  v_agent boolean;
+begin
+  if p_id is null then raise exception 'a ticket id is required'; end if;
+  v_agent := public.current_user_is_support_or_higher();
+  select sm.user_id into v_owner from public.support_messages sm where sm.id = p_id;
+  if v_owner is null then
+    -- ticket missing or (for a non-agent) not theirs → empty
+    if not v_agent then return; end if;
+  end if;
+  if not v_agent and v_owner is distinct from auth.uid() then
+    return; -- not the owner, not an agent → nothing
+  end if;
+
+  return query -- 263
+    select sm.id, case when exists (select 1 from public.support_ticket_events a where a.ticket_id = sm.id and a.author_role = 'automatic')
+                       then 'automatic' else 'user' end, 'user_reply'::text, 'user'::text, sm.message, sm.created_at
+      from public.support_messages sm where sm.id = p_id;
+  return query
+    select e.id, e.author_role, e.kind, e.visibility, e.body, e.created_at
+      from public.support_ticket_events e
+     where e.ticket_id = p_id
+       -- the OWNER never sees an internal note; an agent sees everything.
+       and (v_agent or e.visibility = 'user')
+     order by e.created_at asc;
+end;
+$$;
+
+-- 221's two writers, with the lines marked 263.
+create or replace function public.add_gallery_comment(target_settlement_id uuid, comment_body text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  comment_id uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'Sign in to comment';
+  end if;
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+  -- 263: one comment of a person at a time, and none while their comments are paused
+  perform pg_advisory_xact_lock(hashtextextended('gallery_comment:' || auth.uid()::text, 0));
+  if public._sending_pause(auth.uid(), 'comments') is not null then
+    raise exception '%', 'You can''t comment until your ticket ' || public._sending_pause(auth.uid(), 'comments')
+      || ' is resolved. It''s in your account, under ' || chr(8220) || 'Support' || chr(8221) || '.';
+  end if;
+
+  -- Velocity guard (125): at most 20 accepted comments/hour/user, comments and replies together under ONE key.
+  if public._consume_action_rate_limit(auth.uid(), 'gallery_comment', 3600) > 20 then
+    raise exception '%', 'You are commenting too quickly ' || chr(8212) || ' please slow down and try again shortly.';
+  end if;
+
+  if char_length(trim(coalesce(comment_body, ''))) < 1 then
+    raise exception 'Comment cannot be empty';
+  end if;
+  if char_length(trim(comment_body)) > 2000 then
+    raise exception 'Comment is too long';
+  end if;
+
+  -- 195: THE CIVILITY GUARD, after the cheap length gates and before the settlement lookup.
+  if public.civility_blocked(comment_body) then
+    raise exception 'That comment can''t be posted. Think this is wrong? Feedback & support.';
+  end if;
+
+  perform 1 from public.settlements
+    where id = target_settlement_id and is_public = true;
+  if not found then
+    raise exception 'Settlement is not public';
+  end if;
+
+  insert into public.gallery_comments(settlement_id, user_id, body)
+    values (target_settlement_id, auth.uid(), trim(comment_body))
+    returning id into comment_id;
+
+  perform public._gallery_comment_notify(comment_id);
+  perform public._pause_same_comment(comment_id); -- 263
+  return comment_id;
+end;
+$$;
+
+create or replace function public.reply_gallery_comment(target_comment_id uuid, reply_body text)
+returns uuid
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  new_reply_id uuid;
+  v_settlement uuid;
+  v_thread uuid;
+begin
+  if auth.uid() is null then
+    raise exception 'Sign in to comment';
+  end if;
+  if not public.account_is_active(auth.uid()) then
+    raise exception 'account is not active';
+  end if;
+  -- 263: one comment of a person at a time, and none while their comments are paused
+  perform pg_advisory_xact_lock(hashtextextended('gallery_comment:' || auth.uid()::text, 0));
+  if public._sending_pause(auth.uid(), 'comments') is not null then
+    raise exception '%', 'You can''t comment until your ticket ' || public._sending_pause(auth.uid(), 'comments')
+      || ' is resolved. It''s in your account, under ' || chr(8220) || 'Support' || chr(8221) || '.';
+  end if;
+
+  -- Velocity guard (125): the comment's own counter, 20 an hour for comments and replies together.
+  if public._consume_action_rate_limit(auth.uid(), 'gallery_comment', 3600) > 20 then
+    raise exception '%', 'You are commenting too quickly ' || chr(8212) || ' please slow down and try again shortly.';
+  end if;
+
+  if char_length(trim(coalesce(reply_body, ''))) < 1 then
+    raise exception 'Comment cannot be empty';
+  end if;
+  if char_length(trim(reply_body)) > 2000 then
+    raise exception 'Comment is too long';
+  end if;
+
+  -- 195: THE CIVILITY GUARD, as for a comment.
+  if public.civility_blocked(reply_body) then
+    raise exception 'That comment can''t be posted. Think this is wrong? Feedback & support.';
+  end if;
+
+  select c.settlement_id, coalesce(c.thread_id, c.id)
+    into v_settlement, v_thread
+    from public.gallery_comments c
+    join public.settlements s on s.id = c.settlement_id
+    where c.id = target_comment_id
+      and c.deleted_at is null
+      and c.hidden_at is null
+      and s.is_public = true;
+  if not found or not public._gallery_comment_shown(target_comment_id) then
+    raise exception 'Comment is not available';
+  end if;
+
+  insert into public.gallery_comments(settlement_id, user_id, body, reply_to_id, thread_id)
+    values (v_settlement, auth.uid(), trim(reply_body), target_comment_id, v_thread)
+    returning id into new_reply_id;
+
+  perform public._gallery_comment_notify(new_reply_id);
+  perform public._pause_same_comment(new_reply_id); -- 263
+  return new_reply_id;
+end;
+$$;
+
+-- -- 7. writing -------------------------------------------------------------------------------------------------------------
 create or replace function public.send_private_message(
   p_key uuid,
   p_body text,
@@ -712,7 +1043,7 @@ create or replace function public.send_private_message(
   p_forward_source text default null,
   p_forward_id uuid default null
 )
-returns table (thread uuid, message uuid, at timestamptz)
+returns table (thread uuid, message uuid, at timestamptz, paused text)
 language plpgsql
 security definer
 set search_path = public, pg_temp
@@ -741,10 +1072,11 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('private_mail:' || v_me::text, 0));
 
   -- the same key again
-  return query select m.thread_id, m.id, m.created_at from public.private_messages m where m.sender_id = v_me and m.sender_key = p_key;
+  return query select m.thread_id, m.id, m.created_at, public._sending_pause(v_me, 'messages') from public.private_messages m where m.sender_id = v_me and m.sender_key = p_key;
   if found then return; end if;
 
   if not public._mail_open(v_me) then raise exception 'mail_off'; end if;
+  if public._sending_pause(v_me, 'messages') is not null then raise exception 'mail_paused'; end if;
   if not public._mail_body_ok(p_body) then raise exception 'mail_body'; end if;
   if p_to is not null and char_length(v_subject) not between 1 and 80 then raise exception 'mail_subject'; end if;
   if (select count(*) from public.private_messages m where m.sender_id = v_me and m.created_at > v_at - interval '1 hour') >= 60 then
@@ -823,21 +1155,23 @@ begin
     insert into public.private_threads (subject, by_name, created_at, last_at) values (v_subject, v_by_name, v_at, v_at) returning id into v_thread;
     insert into public.private_thread_people (thread_id, user_id, seat) values (v_thread, v_me, 1), (v_thread, v_other, 2);
   end if;
-  v_same := public._mail_same_key(p_body, v_f_body, (select p.external_name from public.profiles p where p.id = v_other));
+  -- its own words, then the forwarded ones, without the public name of the person it goes to
+  v_same := public._same_words_key(replace(public._bare_words(public._mail_plain(p_body) || ' ' || public._mail_plain(v_f_body)),
+                                           public._bare_words((select p.external_name from public.profiles p where p.id = v_other)), ''));
   insert into public.private_messages (id, thread_id, sender_id, sender_key, body, created_at,
                                        forward_kind, forward_writer_id, forward_at, forward_subject, forward_body, same_key)
     values (v_message, v_thread, v_me, p_key, p_body, v_at, v_f_kind, v_f_who, v_f_at, v_f_subj, v_f_body, v_same);
   -- back to the inbox of the person it reaches
   update public.private_thread_people p set archived_at = null
    where p.thread_id = v_thread and p.user_id = v_other and p.archived_at is not null;
-  if v_same is not null then perform public._flag_same_message(v_message); end if;
-  return query select v_thread, v_message, v_at;
+  perform public._pause_same_message(v_message);
+  return query select v_thread, v_message, v_at, public._sending_pause(v_me, 'messages');
 end;
 $$;
 revoke all on function public.send_private_message(uuid, text, text, uuid, text, text, uuid) from public, anon;
 grant execute on function public.send_private_message(uuid, text, text, uuid, text, text, uuid) to authenticated;
 
--- -- 7. read, unread, archived, back, deleted ---------------------------------------------------------------------------------
+-- -- 8. read, unread, archived, back, deleted ---------------------------------------------------------------------------------
 create or replace function public.set_my_mail_state(p_source text, p_ids uuid[], p_state text)
 returns integer
 language plpgsql
@@ -919,15 +1253,15 @@ $$;
 revoke all on function public.set_my_mail_state(text, uuid[], text) from public, anon;
 grant execute on function public.set_my_mail_state(text, uuid[], text) to authenticated;
 
--- -- 8. who can write, the blocks, a report --------------------------------------------------------------------------------------
+-- -- 9. who can write, the blocks, a report --------------------------------------------------------------------------------------
 create or replace function public.get_my_mail_settings()
-returns table (messages_from text, account_id text, public_name text)
+returns table (messages_from text, account_id text, public_name text, paused text)
 language sql
 stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select p.private_messages_from, p.account_number, p.external_name from public.profiles p where p.id = auth.uid();
+  select p.private_messages_from, p.account_number, p.external_name, public._sending_pause(p.id, 'messages') from public.profiles p where p.id = auth.uid();
 $$;
 revoke all on function public.get_my_mail_settings() from public, anon;
 grant execute on function public.get_my_mail_settings() to authenticated;
@@ -1029,7 +1363,7 @@ $$;
 revoke all on function public.report_private_message(uuid, text, text) from public, anon;
 grant execute on function public.report_private_message(uuid, text, text) to authenticated;
 
--- -- 9. one's own data --------------------------------------------------------------------------------------------------------
+-- -- 10. one's own data --------------------------------------------------------------------------------------------------------
 create or replace function public.get_my_mail_export()
 returns jsonb
 language sql
@@ -1039,6 +1373,7 @@ set search_path = public, pg_temp
 as $$
   select jsonb_build_object(
     'who_can_write', (select p.private_messages_from from public.profiles p where p.id = auth.uid()),
+    'paused', public._sending_pause(auth.uid(), 'messages'),
     'blocked', coalesce((select jsonb_agg(jsonb_build_object('name', b.name, 'at', b.at) order by b.at, b.id) from public.list_my_mail_blocks() b), '[]'::jsonb),
     'conversations', coalesce((
       select jsonb_agg(jsonb_build_object('id', c.thread_id, 'subject', c.subject, 'name', public._mail_name(c.other_id), 'archived', c.archived,
@@ -1048,9 +1383,8 @@ $$;
 revoke all on function public.get_my_mail_export() from public, anon;
 grant execute on function public.get_my_mail_export() to authenticated;
 
--- -- 10. the staff -------------------------------------------------------------------------------------------------------------
--- A reported or automatically flagged message, by its own id: the one road by which staff read one, and each reading leaves its line in the
--- audit log. Of an automatic row they see that it is one, its count and its time, and never to whom the others went.
+-- -- 11. the staff -------------------------------------------------------------------------------------------------------------
+-- A reported message, by its own id: the one road by which staff read one, and each reading leaves its line in the audit log.
 create or replace function public.read_reported_message(p_message uuid)
 returns jsonb
 language plpgsql
@@ -1069,10 +1403,8 @@ begin
            'writer', jsonb_build_object('name', public._mail_name(r.reported_id),
                                         'account_id', (select p.account_number from public.profiles p where p.id = r.reported_id)),
            'forwarded', f.said || case when f.said ? 'body' then jsonb_build_object('body', public._mail_plain(f.said ->> 'body', true)) else '{}'::jsonb end,
-           'reports', (select jsonb_agg(case when x.automatic is not null
-                                             then jsonb_build_object('automatic', x.automatic, 'count', x.automatic_count, 'at', x.updated_at)
-                                             else jsonb_build_object('name', public._mail_name(x.reporter_id), 'account_id', p.account_number,
-                                                                     'reason', x.reason, 'note', x.note, 'status', x.status, 'at', x.updated_at) end
+           'reports', (select jsonb_agg(jsonb_build_object('name', public._mail_name(x.reporter_id), 'account_id', p.account_number,
+                                                           'reason', x.reason, 'note', x.note, 'status', x.status, 'at', x.updated_at)
                                         order by x.updated_at, x.id)
                          from public.private_message_reports x left join public.profiles p on p.id = x.reporter_id
                         where x.message_id = r.message_id))
@@ -1117,10 +1449,9 @@ as $$
     union all
     select 'comment', cr.comment_id, cr.id, cr.user_id, cr.reason, cr.created_at from public.gallery_comment_reports cr where cr.status = 'open'
     union all -- 263
-    select 'message', pr.message_id, pr.id, coalesce(pr.reporter_id, pr.reported_id), pr.reason, pr.created_at from public.private_message_reports pr where pr.status = 'open'
+    select 'message', pr.message_id, pr.id, pr.reporter_id, pr.reason, pr.created_at from public.private_message_reports pr where pr.status = 'open'
   ), nth as (
-    select one.*, row_number() over (partition by one.user_id, one.kind = 'message' and one.reason = 'repeated_message' /* 263: a sender's automatic rows, a line of their own */
-                                     order by one.created_at, one.id) as n
+    select one.*, row_number() over (partition by one.user_id order by one.created_at, one.id) as n
       from one where public.current_user_is_privileged()
   ), g as (
     select nth.kind, nth.target_id, min(nth.n) as n, count(*)::integer as c, array_agg(distinct nth.reason) as reasons, max(nth.created_at) as latest
@@ -1187,11 +1518,6 @@ begin
       set status = clean_status, updated_at = now()
       where message_id = p_target_id and status = 'open';
     get diagnostics moved = row_count;
-    -- an automatic row dismissed keeps of the message its key, its count and its times alone
-    update public.private_message_reports
-      set message_id = null, subject = null, body = null,
-          forward_kind = null, forward_writer_id = null, forward_at = null, forward_subject = null, forward_body = null
-      where message_id = p_target_id and automatic is not null and status = 'dismissed';
   else
     raise exception 'Invalid report kind: %', p_kind;
   end if;
@@ -1214,7 +1540,7 @@ begin
 end;
 $$;
 
--- -- 11. a person's page in the Gallery --------------------------------------------------------------------------------------
+-- -- 12. a person's page in the Gallery --------------------------------------------------------------------------------------
 -- 231's body, with the two lines marked 263: whether this person takes messages by their public name. It says what the person chose, and
 -- nothing of any block.
 create or replace function public.list_gallery_by_maker_name(

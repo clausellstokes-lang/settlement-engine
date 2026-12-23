@@ -116,6 +116,7 @@ function normalizePrivateMessages(data) {
   if (!isRecord(raw) || !['anyone', 'id', 'nobody'].includes(raw.who_can_write) || !Array.isArray(raw.blocked) || !Array.isArray(raw.conversations)) return null;
   return {
     whoCanWrite: raw.who_can_write,
+    pausedByTicket: typeof raw.paused === 'string' ? raw.paused : null,
     blocked: raw.blocked.filter(isRecord).map((b) => ({ name: nullableString(b.name), at: nullableString(b.at) })),
     conversations: raw.conversations.filter(isRecord).map((c) => ({
       id: nullableString(c.id),
