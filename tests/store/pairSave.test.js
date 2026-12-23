@@ -201,7 +201,10 @@ describe('a conflict between two powers: its address is its powers and its cause
 
 describe('a conflict its maker changed, or wrote words on, and an institution that comes afterwards', () => {
   it('stays as they made it, in both its homes, where the forged one would have moved', async () => {
-    const forged = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'village', selectedStressesRandom: false, selectedStresses: [] }), _seatLawVersion: 3 }, null, { seed: 'pool-0', customContent: {} }));
+    // RE-KEYED 2026-12-23 (RUN 25): pool-0 to pool-89. Since the houses of a place were tuned (3d53e4737e) pool-0's conflict is between the Merchants and
+    // the Artisans, whose order a militia does not change; pool-89 is the lowest of the family whose forged conflict it moves (0 to 400 read).
+    const forged = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'village', selectedStressesRandom: false, selectedStresses: [] }), _seatLawVersion: 3 }, null, { seed: 'pool-89', customContent: {} }));
+    expect(forged.conflicts.length > 0 && !forged.institutions.some((/** @type {any} */ i) => i.name === 'Citizen militia'), 'premise: a conflict, and no militia yet').toBe(true);
     const [quarrel] = forged.conflicts;
     const from = cardPartAddress('conflict', quarrel);
     const entry = { field: ['stakes'], html: 'More than either will say.', font: 'lora', size: 'body', ink: 'ink' };

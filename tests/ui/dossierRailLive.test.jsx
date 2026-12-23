@@ -464,7 +464,8 @@ const folded = (c) => ['sections', 'actions'].filter((w) => partOf_(c, w) && !pa
 async function fold(c, which) { await act(async () => { fireEvent.click(partOf_(c, which).querySelector(':scope > summary')); }); }
 
 describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s mark, the device\'s memory', () => {
-  afterEach(() => { vi.restoreAllMocks(); document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
+  // THE CALL ITSELF WRITTEN 2026-12-23 (RUN 25): the words above say the waiting write is dropped after each case; on a slow machine it came in F5's second
+  afterEach(() => { vi.restoreAllMocks(); clearSpill(); document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
 
   // RE-AIMED BY EDIT TABS 3, unit J5 (R9 on a dossier page; the owner's words of 2026-12-19, "So every dossier page should have the section links in the bookmark as well"): an owner's tab with no list prints no part (was three heads, which now list).
   test('F1, F2: THE PARTS. The sections and the actions each a native disclosure whose one child line is its words, the press target whole with no control inside; one part where one stands', async () => {

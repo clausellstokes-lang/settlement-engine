@@ -40,6 +40,8 @@
  *
  * FIXTURE RE-SEATED `-50`/npcs[3] to `-5`/npcs[11] on 2026-12-22 (the names by people and the powers of today re-deal the roster): under this mint -5's keeper of npc_monastery_or_friary moves to npc_almshouse, the first keeper of a house in -0..-8 that moves.
  *
+ * FIXTURE RE-SEATED `-5`/npcs[11] to `-0`/npcs[8] on 2026-12-23 (RUN 25; 3d53e4737e, other houses stand and the roster is dealt anew): under this mint -0's keeper of npc_monastery_or_friary moves to npc_small_hospital, the lowest of -0..-60.
+ *
  * @enforced-by this test
  */
 import { describe, test, expect, beforeEach, vi } from 'vitest';
@@ -67,7 +69,7 @@ vi.mock('../../src/lib/campaigns.js', () => {
 });
 
 // Same pinned mint as the pin-remap suite: under this reroll seed, paired with the
-// fixture seed below, the npcs[11] keeper provably inherits a DIFFERENT slot id.
+// fixture seed below, the npcs[8] keeper provably inherits a DIFFERENT slot id.
 vi.mock('../../src/kernel/prng.js', async (importOriginal) => ({
   ...(await importOriginal()),
   generateSeed: () => 'pins-regen-remap-fixed',
@@ -127,9 +129,10 @@ beforeEach(() => {
 describe('REGEN — a person\'s world state follows the person, and the stranger inherits nothing', () => {
   test('npcStates re-key the keeper, drop everyone replaced, and never cross settlements', async () => {
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
-    const town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-5', customContent: {} }));
-    town.npcs[11]._authored = true; // PEOPLE-1 CAST: the keeper that moves under the re-seated fixture (header)
-    const target = town.npcs[11];
+    const town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-0', customContent: {} }));
+    expect(town.npcs[8].id, 'premise: the keeper, by identity').toBe('npc_monastery_or_friary');
+    town.npcs[8]._authored = true; // PEOPLE-1 CAST: the keeper that moves under the re-seated fixture (header)
+    const target = town.npcs[8];
     const bystander = town.npcs[0];
     expect(String(bystander.id), 'the fixture needs a second, unauthored roster member')
       .not.toBe(String(target.id));
@@ -215,9 +218,10 @@ describe('REGEN — a person\'s world state follows the person, and the stranger
 
   test('a graduated keeper keeps ONE durable identity across the slot move', async () => {
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
-    const town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-5', customContent: {} }));
-    town.npcs[11]._authored = true; // PEOPLE-1 CAST: the keeper that moves under the re-seated fixture (header)
-    const target = town.npcs[11];
+    const town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-0', customContent: {} }));
+    expect(town.npcs[8].id, 'premise: the keeper, by identity').toBe('npc_monastery_or_friary');
+    town.npcs[8]._authored = true; // PEOPLE-1 CAST: the keeper that moves under the re-seated fixture (header)
+    const target = town.npcs[8];
 
     // A LIT world — the ledger's whole surface is an early return when the
     // consequence economy is dark, so the graduation below needs the flag.
