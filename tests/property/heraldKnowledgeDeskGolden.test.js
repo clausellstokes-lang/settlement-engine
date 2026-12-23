@@ -144,7 +144,10 @@ describe('the knowledge desk — the non-omniscient Herald golden (captured firs
     // 475 → 372 at THE WHOLE COPY OF 2026-12-22 (DIAL 1; the owner's word of 2026-12-20 19:28:49 UTC, ODQ §934.105; record
     // docs/shift-records/2026-12-22-the-whole-copy-herald-knowledge-desk-golden.json): the realm's towns are born with the whole
     // copy's causes, so the year's news is re-dealt: 319 section rows leave, 216 arrive (itemCount 473 → 370).
-    expect(Object.keys(manifest)).toHaveLength(372);
+    // 372 → 374 at THE SECOND RECORDING OF 2026-12-23 (DIAL 5; the owner's word of 2026-12-20 19:28:49 UTC, ODQ §934.105; record
+    // docs/shift-records/2026-12-23-the-second-recording-herald-knowledge-desk-golden.json): the stored towns move by the record's
+    // causes, so the year's news is re-dealt: 183 section rows leave, 185 arrive (itemCount 370 → 372).
+    expect(Object.keys(manifest)).toHaveLength(374);
   });
 
   it('the declared refile set is exactly the knowledge desk the routing table carries', () => {
@@ -211,9 +214,9 @@ describe('the knowledge desk — the non-omniscient Herald golden (captured firs
       // the round's declared moves re-deal the year at the line's final tree (f76fe38fd); the year's misjudgment beats are now 3 (15, 19, 4), all on knowledge.
       // Re-dealt at THE WHOLE COPY OF 2026-12-22 (its record is named at the row count above):
       // the year's misjudgment beats are now 3 (28, 4, 7), all on knowledge.
+      // Re-dealt at THE SECOND RECORDING OF 2026-12-23 (its record is named at the row count above):
+      // the year's misjudgment beats are now 1 (7), on knowledge.
       expect(misjudged).toEqual([
-        'wizard_news.28.belief_misjudgment.soak-b.soak-d',
-        'wizard_news.4.belief_misjudgment.soak-a.soak-c',
         'wizard_news.7.belief_misjudgment.soak-b.soak-d',
       ]);
       for (const id of misjudged) {
