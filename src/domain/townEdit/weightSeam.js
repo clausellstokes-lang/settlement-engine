@@ -50,10 +50,11 @@ export function simulatorsFigures(settlement) {
   const workedPower = new Map(list(rec(worked.powerStructure).factions).map((f) => [String(f.faction), f.power]));
   const own = list(rec(settlement.powerStructure).factions).filter((f) => !laid(f));
   const figured = own.map((f) => (workedPower.has(String(f.faction)) ? { ...f, power: workedPower.get(String(f.faction)) } : f));
-  // a list that does not add up to the working's holds a power the working has no figure for (a maker seated the Elders beside the Manor):
+  // a list that does not add up to the working's holds a power the working has no figure for (a maker seated the Elders beside the Manor), or
+  // lacks one the working raised under the held seat (a second group of a kind that no longer rules):
   // two figures of two lists are never mixed, and the town keeps its own
   const sum = (/** @type {Rec[]} */ rows) => rows.reduce((n, f) => n + (Number(f.power) || 0), 0);
-  const factions = own.every((f) => workedPower.has(String(f.faction))) || Math.round(sum(figured)) === Math.round(sum(list(rec(worked.powerStructure).factions))) ? figured : own;
+  const factions = Math.round(sum(figured)) === Math.round(sum(list(rec(worked.powerStructure).factions))) ? figured : own;
   const eco = rec(worked.economicState);
   return {
     ...settlement,
