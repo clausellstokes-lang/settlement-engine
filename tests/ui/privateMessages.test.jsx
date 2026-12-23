@@ -585,9 +585,10 @@ describe('the pause', () => {
   const LINE = "You can't send private messages until your ticket SF-000123 is resolved.";
   const settings = (paused, over = {}) => vi.fn().mockResolvedValue({ messagesFrom: 'anyone', accountId: 'SF-7654321', publicName: 'Ann_Writes', paused, ...over });
   const none = (...words) => { for (const w of words) expect(screen.queryByRole('button', { name: w })).toBeNull(); };
+  const lines = () => screen.queryAllByRole('status').filter((el) => el.textContent === LINE);
   /** The line stands once, and its press is Account, Support. */
   const stands = async () => {
-    expect(screen.getAllByText(LINE)).toHaveLength(1);
+    expect(lines()).toHaveLength(1);
     toTicket.mockClear();
     await press('Open the ticket');
     expect(toTicket).toHaveBeenCalledTimes(1);
@@ -596,7 +597,7 @@ describe('the pause', () => {
   it('stands in the place of the writing area; the list, the folders and the foot stand as they were', async () => {
     const mail = await open(mailBox(ALL, { getMyMailSettings: settings('SF-000123') }));
     expect(names()).toHaveLength(4);
-    expect(screen.queryByText(LINE)).toBeNull();
+    expect(lines()).toHaveLength(0);
     expect(button('Anyone')).toBeTruthy();
     await press('Write a message');
     await stands();

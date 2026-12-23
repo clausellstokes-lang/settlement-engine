@@ -23,9 +23,11 @@ export function Said({ said }) {
 
 /** While one's messages are paused: the line and the way to its ticket, in the place of what would send. @param {{ ticket: string, onTicket: () => void }} props */
 export function Paused({ ticket, onTicket }) {
+  const [before, after] = pausedWords(ticket).split(ticket);
   return (
     <div className="mail-acts">
-      <Said said={{ words: pausedWords(ticket) }} />
+      {/* the ticket's number is never broken in two at its hyphen */}
+      <p role="status" className="mail-said">{before}<span style={{ whiteSpace: 'nowrap' }}>{ticket}</span>{after}</p>
       <Button variant="secondary" onClick={onTicket} style={TALL}>{W.openTicket}</Button>
     </div>
   );

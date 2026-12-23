@@ -137,13 +137,9 @@ function MessagesPage({ onReply, onTicket, to }) {
   if (writing) {
     return (
       <div className="mail">
+        {paused && <Button variant="ghost" onClick={() => close({ writing: null })} style={{ alignSelf: 'flex-start', ...GHOST_LINE.md, ...TALL }}>{W.back}</Button>}
         <h3 className="mail-subject">{writing.forward ? W.forward : W.write}</h3>
-        {paused ? (
-          <>
-            <Button variant="ghost" onClick={() => close({ writing: null })} style={{ alignSelf: 'flex-start', ...GHOST_LINE.md, ...TALL }}>{W.back}</Button>
-            <Paused ticket={paused} onTicket={onTicket} />
-          </>
-        ) : <MailWriting mail={mail} forward={writing.forward} begin={writing.to} off={off} leaveRef={leaveRef} onPaused={readSettings} onCancel={() => close({ writing: null })}
+        {paused ? <Paused ticket={paused} onTicket={onTicket} /> : <MailWriting mail={mail} forward={writing.forward} begin={writing.to} off={off} leaveRef={leaveRef} onPaused={readSettings} onCancel={() => close({ writing: null })}
           onSent={(sent) => {
             leaveRef.current = null;
             // a forward sent ends on the list, and Back from there is the conversation it came from
