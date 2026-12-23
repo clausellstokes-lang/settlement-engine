@@ -140,8 +140,8 @@ export const TROUBLE_HOOK_TEMPLATE_LINES = Object.freeze({
   ]),
   succession_crisis: Object.freeze([
     { at: 0, plotHook: 0, needs: ['ruler: lord'] },
-    { at: 1, plotHook: 1, needs: [], excludes: ['ruler: council', 'ruler: elder', 'crisis: succession_void'] },
-    { at: 2, plotHook: 2, needs: [], excludes: ['ruler: council', 'ruler: elder', 'crisis: succession_void'] },
+    { at: 1, plotHook: 1, needs: [], excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] },
+    { at: 2, plotHook: 2, needs: [], excludes: ['ruler: council', 'ruler: elder', 'ruler: occupier', 'crisis: succession_void'] },
   ]),
   outside_debt: Object.freeze([
     { at: 0, plotHook: 0, needs: [] },

@@ -2165,7 +2165,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name} has started paying off the guild debts that tied the two of them together. ${s.name} reads it as a plan to leave.`, colour: true },
       { line: (r, s) =>
-        `${s.name} has been seen at ${r.name}'s counting-house in daylight. That was never part of the arrangement.`, colour: true },
+        `${s.name} has been seen at ${r.name}'s door in daylight. That was never part of the arrangement.`, colour: true },
       { line: (r, s) => `${r.name}'s eldest has found the second ledger and asked what ${s.name}'s initials mean.`, colour: true },
     ], ['economy', 'criminal']),
     type: 'patron_client',
