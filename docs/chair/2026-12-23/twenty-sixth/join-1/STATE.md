@@ -1,8 +1,8 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: the forge, RUN 6 to RUN 12, DIAL 2, DIAL 4, the held lines, the telemetry, MESSAGES 1 and USAGE 1 are in. Awaited: DIAL 3, the rulings (with the
-  samples), the second ends of RUN 11 and DIAL 2, USAGE 2, MESSAGES 2, the legal lines. The closing steps are not begun.
+- Under way: the forge, RUN 6 to RUN 12, DIAL 2 to DIAL 4, the held lines, the telemetry, MESSAGES 1 and USAGE 1 are in. Awaited: the rulings (with the
+  samples), the second ends of RUN 11 and DIAL 2, RUN 13, USAGE 2, MESSAGES 2, the legal lines. The closing steps are not begun.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -23,10 +23,15 @@
   move: the held lines' text stands.
 - lane/messages-1-2026-12-23 at 9333cfd517: no conflict.
 - lane/usage-1-2026-12-23 at c546eb1b16: no conflict.
+- lane/dial-3-2026-12-23 at cf50d7940f: no conflict. The shapes' register still counts the older news corpus (421 lines, now 404): first closing step.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
   crisis's moves ride the chunk of what they read. boot-smoke PASS, 720 of 720 chunks; engineChunkLazy green.
+- src/lib/supabase.js, 47164c44f6 (asked by the chair): its three settings are read where there is no build too. The browser's list held 0 cases
+  and holds 631 on Chromium in 94 files. A build with an address and a key was read: both reach the client.
+- src/data/readyLines/crimePatterns.js, 75a16b787f (asked by the chair): two tables, one export, the same letters in the same order;
+  validate:data ends 0.
 
 ## CHECKED ON THE WAY
 - The golden masters, plain and lit, goldenFreeze.walker and worldFactRederive on the copy with DIAL 2 in it: 103 of 103. No merge moved a letter.
