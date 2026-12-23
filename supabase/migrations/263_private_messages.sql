@@ -608,13 +608,11 @@ begin
       select case when m.forward_body is not null then m.forward_kind else 'person' end,
              case when m.forward_body is not null then m.forward_writer_id else m.sender_id end,
              case when m.forward_body is not null then m.forward_at else m.created_at end,
-             -- the subject is the words of who opened the conversation (seat 1): it goes with their messages alone
-             case when m.forward_body is not null then m.forward_subject
-                  when me.seat <> case when m.sender_id = v_me then 2 else 1 end then t.subject end,
+             -- a person's message carries no subject, for it is the words of who opened the conversation; a copy of the site's keeps the site's
+             case when m.forward_body is not null then m.forward_subject end,
              case when m.forward_body is not null then m.forward_body else m.body end
         into v_f_kind, v_f_who, v_f_at, v_f_subj, v_f_body
         from public.private_messages m
-        join public.private_threads t on t.id = m.thread_id
         join public.private_thread_people me on me.thread_id = m.thread_id and me.user_id = v_me
        where m.id = p_forward_id and m.created_at > me.deleted_before;
     elsif p_forward_source = 'site' then

@@ -563,7 +563,7 @@ describe('263: private messages', () => {
       await report(BEN, m);
       const { thread: other } = await send(CAT, { to: ANN, subject: 'Cats subject' });
       await block(CAT, other);
-      expect((await thread(DAN, second)).messages[0].forwarded).toMatchObject({ from: 'Ann_Writes', subject: 'Anns subject', body: '<p>Anns words.</p>' });
+      expect((await thread(DAN, second)).messages[0].forwarded).toMatchObject({ from: 'Ann_Writes', subject: null, body: '<p>Anns words.</p>' });
 
       await close(ANN);
       expect([await thread(BEN, t), await thread(CAT, other)]).toEqual([null, null]);
@@ -602,21 +602,21 @@ describe('263: private messages', () => {
       const { message: m } = await send(ANN, { to: BEN, subject: 'The first', body: '<p>Mine <b>first</b>.</p>' });
       const { thread: t2, message: m2 } = await send(BEN, { to: CAT, body: '<p>See this.</p>', source: 'person', of: m });
       const inThread = (await thread(CAT, t2)).messages[0];
-      expect(inThread).toMatchObject({ body: '<p>See this.</p>', forwarded: { from: 'Ann_Writes', subject: 'The first', body: '<p>Mine <b>first</b>.</p>' } });
+      expect(inThread).toMatchObject({ body: '<p>See this.</p>', forwarded: { from: 'Ann_Writes', subject: null, body: '<p>Mine <b>first</b>.</p>' } });
       expect(Object.keys(inThread.forwarded).sort()).toEqual(['at', 'body', 'from', 'subject']);
       const { thread: t3 } = await send(CAT, { to: DAN, source: 'person', of: m2 });
       expect((await thread(DAN, t3)).messages[0].forwarded).toEqual(inThread.forwarded);
       expect((await exported(DAN)).conversations[0].messages[0].forwarded).toEqual(inThread.forwarded);
     });
 
-    it('the subject is its opener\'s: a forwarded or reported answer does not carry it over the other person\'s name', async () => {
+    it('the subject is its opener\'s: a forward of a person\'s message carries none, a report only where the reported person opened', async () => {
       const { thread: t, message: opened } = await send(ANN, { to: BEN, subject: 'Words of Ann' });
       const { message: answer } = await send(BEN, { thread: t, body: '<p>An answer.</p>' });
       const { message: later } = await send(ANN, { thread: t, body: '<p>Once more.</p>' });
       const subjectOf = async (from, of) => (await thread(DAN, (await send(from, { to: DAN, source: 'person', of })).thread)).messages[0].forwarded;
       for (const from of [ANN, BEN]) {
-        expect(await subjectOf(from, opened)).toMatchObject({ from: 'Ann_Writes', subject: 'Words of Ann' });
-        expect(await subjectOf(from, later)).toMatchObject({ from: 'Ann_Writes', subject: 'Words of Ann' });
+        expect(await subjectOf(from, opened)).toMatchObject({ from: 'Ann_Writes', subject: null });
+        expect(await subjectOf(from, later)).toMatchObject({ from: 'Ann_Writes', subject: null, body: '<p>Once more.</p>' });
         expect(await subjectOf(from, answer)).toMatchObject({ from: 'BenOfTheHill', subject: null, body: '<p>An answer.</p>' });
       }
       await report(ANN, answer);
@@ -629,6 +629,9 @@ describe('263: private messages', () => {
       const mine = await siteMessage(ANN);
       const { thread: t } = await send(ANN, { to: BEN, source: 'site', of: mine });
       expect((await thread(BEN, t)).messages[0].forwarded).toMatchObject({ from: 'SettlementForge', subject: 'A notice', body: '<p>Line one.<br>Two &lt; three &amp; four.</p>' });
+      // and the copy of that copy keeps the site's subject
+      const { thread: t2 } = await send(BEN, { to: CAT, subject: 'Of my own', source: 'person', of: (await thread(BEN, t)).messages[0].id });
+      expect((await thread(CAT, t2)).messages[0].forwarded).toMatchObject({ from: 'SettlementForge', subject: 'A notice' });
       const his = await siteMessage(BEN);
       for (const wrong of [{ source: 'site', of: his }, { source: 'site', of: null }, { source: null, of: mine }, { source: 'reply', of: mine }, { source: 'person', of: mine }]) {
         expect(await code(send(ANN, { to: BEN, ...wrong }))).toBe('mail_forward');
