@@ -123,8 +123,11 @@ describe('254: what is kept beside the settlement', () => {
       await as('authenticated', OWNER, () => q("update public.settlements set data = $2::jsonb where right(id::text, 4) = $1 and id::text like '%00000027%'", [k, JSON.stringify(held)]));
       return logOf(k);
     };
-    for (const [name, read] of [['a copy nobody shares', unshared], ['saved since the press', savedSince]]) {
-      expect((await read({})).map((e) => [e.id, e.narrativeSummary]), name).toEqual([[line.id, line.narrativeSummary]]);
+    // RE-AIMED (CHRONICLE 1, D): a shared map's member stands as it is saved now, so a log read beside it is told by the saved record, which keeps the
+    // power back; was the page's own read, beside the copy the last press took, which kept nobody back
+    const told = ['wizard_news.12.faction_capture.t1:officials', 'The Officials took the council house.'];
+    for (const [name, read, want] of [['a copy nobody shares', unshared, [line.id, line.narrativeSummary]], ['saved since the press', savedSince, told]]) {
+      expect((await read({})).map((e) => [e.id, e.narrativeSummary]), name).toEqual([want]);
       expect(await read(close), `${name}, the event closed`).toEqual([]);
     }
   });
