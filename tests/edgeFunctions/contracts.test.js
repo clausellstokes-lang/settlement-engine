@@ -843,7 +843,7 @@ describe('generate-narrative DM campaign context contract', () => {
     // (a) recorded facts + preservation rules govern mechanics
     expect(body).toMatch(/recorded facts, numbers, names, and the preservation rules govern all mechanics and structure/);
     // (b) authoritative flavor where the settlement data is silent
-    expect(body).toMatch(/AUTHORITATIVE for flavor, species, culture, identity, and campaign ties wherever the settlement data is silent/);
+    expect(body).toMatch(/AUTHORITATIVE for flavour, species, culture, identity, and campaign ties wherever the settlement data is silent/);
     expect(body).toMatch(/established truth, not suggestion/);
     // (c) conflicts resolve toward the recorded fact
     expect(body).toMatch(/the recorded fact wins/);

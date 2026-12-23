@@ -5,6 +5,7 @@
 // byte-identical. Pure-ish string construction — no auth, no spend, no streaming.
 import { deepClone, isEmptyPayload } from './jsonUtils.ts';
 import { CACHE_BREAKPOINT } from './promptCache.ts';
+import { HOUSE_SPELLING } from '../_shared/houseSpelling.ts';
 import {
   buildAiGroundingPayload,
   forbiddenChanges,
@@ -54,13 +55,13 @@ ${GUIDANCE_FENCE_CLOSE}
 
 AUTHORITY LADDER for using this context:
 (a) The settlement's recorded facts, numbers, names, and the preservation rules govern all mechanics and structure.
-(b) The DM campaign context is AUTHORITATIVE for flavor, species, culture, identity, and campaign ties wherever the settlement data is silent — weave it through the prose as established truth, not suggestion.
+(b) The DM campaign context is AUTHORITATIVE for flavour, species, culture, identity, and campaign ties wherever the settlement data is silent — weave it through the prose as established truth, not suggestion.
 (c) Invent only in service of (a) and (b). On any conflict, the recorded fact wins and the context bends around it.`;
 }
 
 // ── Prompt building blocks ──────────────────────────────────────────────────
 
-const HOUSE_STYLE = `Voice: confident, unhurried, a little wry. Prose that earns each sentence. No adjective fatigue, no "nestled," no "bustling," no "quiet dignity," no "tapestry of," no "belies," no "whispers of." No game mechanics language, no stat numbers, no parenthetical asides explaining lore. Present tense where apt. Always replace generic detail with something specific to THIS settlement's data.`;
+const HOUSE_STYLE = `Voice: confident, unhurried, a little wry. Prose that earns each sentence. No adjective fatigue, no "nestled," no "bustling," no "quiet dignity," no "tapestry of," no "belies," no "whispers of." No game mechanics language, no stat numbers, no parenthetical asides explaining lore. Present tense where apt. Always replace generic detail with something specific to THIS settlement's data. ${HOUSE_SPELLING}`;
 
 // PRONOUN-LINK CONTRACT (deploy-gated). Inert until this edge function is
 // deployed. Names are linked by the server automatically; this asks the clerk to
@@ -79,7 +80,7 @@ const PRONOUN_LINK_CONTRACT = `PRONOUN LINKS (mark, do not overreach):
 const PRESERVATION_RULES = `STRICT FACT PRESERVATION:
 - Keep every proper noun from the source: names, titles, places, relationships.
 - Keep every numerical fact and categorical fact.
-- Do not invent new NPCs, factions, institutions, or events — except people, peoples, or lore the DM CAMPAIGN CONTEXT explicitly names: reference them as color; never give them stats, numbers, or structural/mechanical roles.
+- Do not invent new NPCs, factions, institutions, or events — except people, peoples, or lore the DM CAMPAIGN CONTEXT explicitly names: reference them as colour; never give them stats, numbers, or structural/mechanical roles.
 - Do not contradict any source fact.
 - You MAY restructure sentences, improve rhythm, add sensory texture, and tie details to the thesis.
 - If a source string is already concrete and specific, you may lightly polish or leave it alone — a non-change is better than drift.
@@ -506,7 +507,7 @@ const REFINEMENT_PASSES: Record<string, PassSpec> = {
 - historicalCharacter: a short sentence characterizing the settlement's historical pattern (prosperity/calamity/resilience etc.).
 - prominentRelationshipPhrasing: one sentence on the settlement's most important relational dynamic (a patron, a faction tie, a signature rivalry).
 
-Let the thesis color what matters in each one. A sentence that could describe any settlement must be replaced.
+Let the thesis colour what matters in each one. A sentence that could describe any settlement must be replaced.
 
 ${PRESERVATION_RULES}
 
@@ -598,7 +599,7 @@ Return JSON: { "items": [{ "id": <number>, "summary": "<refined>", "crisisHook":
     },
     instruction: `Refine each faction's DESC (this is the field the UI displays). Keep name, governing status, and power level EXACT.
 
-Aim for 2-3 sentences per faction. What are they actually doing here RIGHT NOW in THIS settlement? What do they want that they'd never admit? The thesis should color how you frame their role.
+Aim for 2-3 sentences per faction. What are they actually doing here RIGHT NOW in THIS settlement? What do they want that they'd never admit? The thesis should colour how you frame their role.
 
 ${PRESERVATION_RULES}
 
@@ -1595,7 +1596,7 @@ function chronicleBlock(chronicleContext: Record<string, unknown> | null): strin
 RECENT CHRONICLE (what has happened here, newest first; "party": true entries are the table's own deeds — weight these heavily):
 ${JSON.stringify(stripFencesDeep(chronicleContext), null, 2)}
 
-Let this color the current mood and ongoing situation. Do NOT invent new events beyond this list; reference it only as background that has already happened.`;
+Let this colour the current mood and ongoing situation. Do NOT invent new events beyond this list; reference it only as background that has already happened.`;
 }
 
 function relationshipMemoryBlock(relationshipMemoryContext: Record<string, unknown> | null): string {
@@ -1609,7 +1610,7 @@ function relationshipMemoryBlock(relationshipMemoryContext: Record<string, unkno
 REGIONAL RELATIONSHIP MEMORY FOR DAILY LIFE:
 ${JSON.stringify(stripFencesDeep(relationshipMemoryContext), null, 2)}
 
-Use this strongly as background pressure on ordinary routines: market caution, patrol tempo, sanctions, tribute, vassal levies, ally hesitation, patron protection, rumors, road checks, and who ordinary people avoid or trust. Do NOT invent new relationships, battles, NPCs, or events beyond this memory.`;
+Use this strongly as background pressure on ordinary routines: market caution, patrol tempo, sanctions, tribute, vassal levies, ally hesitation, patron protection, rumours, road checks, and who ordinary people avoid or trust. Do NOT invent new relationships, battles, NPCs, or events beyond this memory.`;
 }
 
 function buildDailyLifePrompt(
