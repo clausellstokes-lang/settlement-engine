@@ -210,6 +210,8 @@ export const landing = {
     // 2026-12-06 (SITE-DEFECTS C, P40; an OWNER VETO POINT): re-grounded on the timeline the third join re-derived at
     // 64fcebd4dc (Étaín Sullivan shielding their people at week 11, crime taking hold at week 12); Uathach O'Neill and
     // the broken trade routes left the run. Only the name and the week-twelve beat moved.
+    // 2026-12-23 (the owner: Cnocby, Mossgate and Black Crag again; the figures of a place set for the opening): the run
+    // now follows the militia captain, pressed by the lord (week 5), exposed by the priest (6), rallying supporters (10).
     // `body2` (the twelve weeks retold in a sentence) went with ruled line 24: the card beside it prints them.
     // The chronicle beside the realm map is the REGION's band, not the town's —
     // two cards that now say different things, and a reader needs to be told why.

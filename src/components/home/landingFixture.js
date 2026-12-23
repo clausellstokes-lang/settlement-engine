@@ -78,7 +78,7 @@ export const fixture = {
     "tier": "village",
     "eyebrow": "road village · mountain",
     "prose": "Cnocby has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house. Earth-banked enclosures and older rounded foundations remain visible between newer halls.",
-    "pressure": "Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off.",
+    "pressure": "Fearadhach O'Leary and Deòiridh Fharranta have been handed the same dispute to settle together. The first meeting is next week.",
     "hooks": [
       {
         "kind": "NPC",
@@ -95,7 +95,7 @@ export const fixture = {
         "rest": " · The promise was made in writing, and the paper is now in the hands of someone who wants a price for it."
       }
     ],
-    "hooksMore": 15
+    "hooksMore": 16
   },
   "voice": {
     "receipts": [
@@ -113,7 +113,7 @@ export const fixture = {
       },
       {
         "label": "institution",
-        "text": "blacksmith · selected (Base chance 4% lifted by ×2.50 from nearby resources + terrain.)"
+        "text": "blacksmith · selected (Base chance 90% lifted by ×2.50 from nearby resources + terrain.)"
       }
     ],
     "narrated": "The road comes up through Cnocby, past stands of mountain timber cut faster than they can grow back. The village keeps one smith, for the mountain favours the craft."
@@ -123,9 +123,9 @@ export const fixture = {
       {
         "axis": "Trade connectivity",
         "from": "adequate",
-        "to": "critical",
-        "tone": "danger",
-        "reason": "Wartime pressure disrupts trade flows. Trade route strain disrupts trade flows."
+        "to": "strained",
+        "tone": "warning",
+        "reason": "Criminal pressure disrupts trade flows. Settlement has road trade access."
       },
       {
         "axis": "Religious authority",
@@ -135,11 +135,11 @@ export const fixture = {
         "reason": "Vael (major) gives the priesthood its standing. No priesthood holds any power here."
       },
       {
-        "axis": "Social trust",
-        "from": "adequate",
-        "to": "strained",
-        "tone": "warning",
-        "reason": "Criminal pressure erodes communal trust. Public legitimacy 33 colours trust."
+        "axis": "Public legitimacy",
+        "from": "strained",
+        "to": "critical",
+        "tone": "danger",
+        "reason": "Monsters plague the region, and its defences are too weak to answer them. The crown cannot protect its people. Alliance burden erodes public legitimacy."
       }
     ],
     "advance": [
@@ -150,34 +150,34 @@ export const fixture = {
         "text": "Cnocby has grown too small for so many powers. The Artisans are now part of the Elders, and their people answer to it."
       },
       {
-        "week": "Week 3",
-        "season": "the spring of year 1",
-        "headline": "Fearadhach O'Leary rallies supporters",
-        "text": "Rallying supporters is how Fearadhach O'Leary means to take control of an institution."
-      },
-      {
         "week": "Week 5",
         "season": "the spring of year 1",
         "headline": "Ragallach MacCarthy suppresses Deòiridh Fharranta",
         "text": "To settle an old rivalry, Ragallach MacCarthy has turned to moving against Deòiridh Fharranta."
       },
       {
-        "week": "Week 10",
+        "week": "Week 6",
         "season": "the spring of year 1",
-        "headline": "Cairistìona the Carpenter pushes through reforms",
-        "text": "Cairistìona the Carpenter means to win the public's trust, and pushing through reforms is the road they have taken."
+        "headline": "Síthmaith Ní Dwyer exposes Deòiridh Fharranta",
+        "text": "Exposing Deòiridh Fharranta is how Síthmaith Ní Dwyer means to restore order."
       },
       {
         "week": "Week 10",
         "season": "the spring of year 1",
-        "headline": "Cnocby goes onto a war footing",
-        "text": "Cnocby is mustering its levies and doubling its watch."
+        "headline": "Deòiridh Fharranta rallies supporters",
+        "text": "Rallying supporters is how Deòiridh Fharranta means to settle an old rivalry."
       },
       {
         "week": "Week 11",
         "season": "the spring of year 1",
-        "headline": "Relations between Cúil Coll and Cnocby are put to the test",
-        "text": "Cnocby is bound by its alliance to stand with Cúil Coll, which is under threat, and must decide how far to go."
+        "headline": "Relations between Ile-pupa and Cnocby are put to the test",
+        "text": "Cnocby is bound by its alliance to stand with Ile-pupa, which is under threat, and must decide how far to go."
+      },
+      {
+        "week": "Week 12",
+        "season": "the spring of year 1",
+        "headline": "Riacán mac Fionnán pushes through reforms",
+        "text": "Riacán mac Fionnán is pushing through reforms in a bid to win the public's trust."
       }
     ],
     "chronicle": [
@@ -191,12 +191,12 @@ export const fixture = {
         "kind": "war",
         "tone": "war",
         "week": "Week 7",
-        "text": "Cúil Coll is mustering its levies and doubling its watch."
+        "text": "Ile-pupa is mustering its levies and doubling its watch."
       },
       {
         "kind": "crime",
         "tone": "danger",
-        "week": "Week 10",
+        "week": "Week 12",
         "text": "Thieves and racketeers are working Cnocby's streets in the open."
       }
     ],
@@ -208,11 +208,10 @@ export const fixture = {
         "tone": "neutral"
       },
       {
-        "from": "Cúil Coll",
-        "to": "Cnocby",
-        "type": "border incident",
-        "tone": "danger",
-        "week": "Week 12"
+        "from": "Cnocby",
+        "to": "Belgunta",
+        "type": "trade partner",
+        "tone": "neutral"
       }
     ],
     "pins": [
@@ -221,10 +220,10 @@ export const fixture = {
         "dotTone": "gold"
       },
       {
-        "name": "Cúil Coll",
-        "dotTone": "danger",
-        "tag": "Border incident",
-        "tagTone": "danger"
+        "name": "Ile-pupa",
+        "dotTone": "warning",
+        "tag": "Criminal pressure",
+        "tagTone": "warning"
       }
     ],
     "neighbors": [
@@ -241,7 +240,7 @@ export const fixture = {
         "tier": "town"
       },
       {
-        "name": "Cúil Coll",
+        "name": "Ile-pupa",
         "tier": "village"
       }
     ]
