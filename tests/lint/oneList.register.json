@@ -2,6 +2,14 @@
   "note": "THE GUARD OF THE ONE LIST (tests/lint/oneList.walker.test.js). Each row: a place that holds a retired word of T-49 point 4 today, the unit of the strict pass that cures it, or OUT (a line the pass does not reach) and its printer. It only shrinks. THE RULE british RE-AIMED BY THE OWNER'S ORDER (the owner's word of about 17:00 UTC on 2026-12-19, \"British spelling everywhere\"; the chair's ruling of 18:08 UTC, Z-33 point 9): it keeps the -ise forms alone, and its 30 rows of the -our and -re forms left the register, being the one spelling now.",
   "rows": [
     {
+      "rule": "try-again-forms",
+      "file": "src/copy/privateMessages.js",
+      "text": "That's a lot in one hour. Try again later.",
+      "count": 1,
+      "unit": "OUT",
+      "keeps": "the order of MESSAGES 2 (2026-12-23, point 3), letter for letter: trying again at once fails, so the act is later"
+    },
+    {
       "rule": "customer-support",
       "file": "src/components/AccountPage.jsx",
       "text": "Customer Support",

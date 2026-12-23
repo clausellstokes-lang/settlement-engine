@@ -91,9 +91,12 @@ describe('AccountPage — decomposition smoke', () => {
 
   test('honors a Messages section deep link', async () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
-    render(<AccountPage routeSection="messages" onNavigateAdmin={() => {}} />);
+    // RE-AIMED (MESSAGES 2): the list is asked for when the page opens, so the calls are answered here
+    const OperatorMessagesProvider = (await import('../../src/components/account/OperatorMessagesProvider.jsx')).default;
+    const { mailBox } = await import('../helpers/mailBox.js');
+    render(<OperatorMessagesProvider mail={mailBox()}><AccountPage routeSection="messages" onNavigateAdmin={() => {}} /></OperatorMessagesProvider>);
     expect(screen.getAllByText('Messages').length).toBeGreaterThan(1);
-    expect(screen.getByText(/^No messages\./)).toBeTruthy();
+    expect(await screen.findByText(/^No messages\./)).toBeTruthy();
   });
 
   // CURES LOOK 3, unit (49) (the chair's order of 07:07 UTC on 2026-12-16): Profile has no "Save profile" (it saved only the AI
@@ -124,21 +127,22 @@ describe('AccountPage — decomposition smoke', () => {
   test('resolves a direct message query into the Support ticket prelink', async () => {
     const AccountPage = (await import('../../src/components/AccountPage.jsx')).default;
     const OperatorMessagesProvider = (await import('../../src/components/account/OperatorMessagesProvider.jsx')).default;
-    const service = {
-      listMyOperatorMessages: vi.fn().mockResolvedValue([{
-        id: 'message-route', kind: 'direct', messageClass: 'service', senderRole: 'admin',
-        subject: 'Route-linked concern', body: 'Please reply.', createdAt: '2026-08-02T12:00:00.000Z', readAt: null,
-      }]),
-      getMyOperatorUnreadCount: vi.fn().mockResolvedValue(1),
-      markOperatorMessageRead: vi.fn(),
-    };
+    // RE-AIMED (MESSAGES 2): the one message is read whole by its own id, with no list of messages asked for
+    const { mailBox } = await import('../helpers/mailBox.js');
+    const mail = mailBox();
+    const readSiteMessage = vi.fn().mockResolvedValue({
+      id: 'message-route', kind: 'direct', messageClass: 'service', senderRole: 'admin',
+      subject: 'Route-linked concern', body: 'Please reply.', createdAt: '2026-08-02T12:00:00.000Z', readAt: null,
+    });
     render(
-      <OperatorMessagesProvider service={service}>
+      <OperatorMessagesProvider mail={mail} readSiteMessage={readSiteMessage}>
         <AccountPage routeSection="support" routeMessageId="message-route" onNavigateAdmin={() => {}} />
       </OperatorMessagesProvider>,
     );
     expect((await screen.findByLabelText(/subject/i)).value).toBe('Re: Route-linked concern');
     expect(screen.getByRole('status').textContent).toBe('This ticket is about a message from SettlementForge.');
+    expect(readSiteMessage).toHaveBeenCalledWith('message-route');
+    expect(mail.listMyMail).not.toHaveBeenCalled();
   });
 });
 

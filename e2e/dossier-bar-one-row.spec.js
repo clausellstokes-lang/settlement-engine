@@ -36,12 +36,13 @@ async function savedPage(page) {
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const town = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}));
   expect(town.id, 'positive control: the town was saved').toBeTruthy();
-  // A CALM TOWN, whichever the forge dealt: a threat or a crisis prints its own word in the bar, and on a phone such words fold under the
-  // name by the bar's own rule. And the two days are told apart: first saved on the 6th of December 2026, last changed on the 21st
+  // A CALM TOWN, whichever the forge dealt: a threat or a crisis prints its own word in the bar, and on a phone two such words
+  // fold under the name by the bar's own rule; the one row read here is the name, the seal and the days
   await page.evaluate(() => {
     const saves = JSON.parse(localStorage.getItem('dnd_settlement_saves'));
     saves[0].settlement.stress = null;
     saves[0].settlement.config = { ...saves[0].settlement.config, monsterThreat: 'heartland' };
+    // the two days told apart: first saved on the 6th of December 2026, last changed on the 21st
     Object.assign(saves[0], { savedAt: new Date(2026, 11, 6, 12).getTime(), timestamp: new Date(2026, 11, 21, 12).toISOString() });
     localStorage.setItem('dnd_settlement_saves', JSON.stringify(saves));
   });
