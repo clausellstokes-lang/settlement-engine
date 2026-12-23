@@ -13,8 +13,8 @@
  */
 import { createPRNG, generateSeed } from '../kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../kernel/rngContext.js';
-import { CULTURES } from '../data/worldFactOptions.js';
 import { generateSettlementName } from '../generators/npcGenerator.js';
+import { cultureLeftToChance } from '../generators/steps/resolveConfig.js';
 import { townBlockOf } from '../generators/people/nameMaker.js';
 
 /** @typedef {{ text: string, seedFor: (config: Record<string, any>) => string }} FormName */
@@ -36,10 +36,10 @@ export function traditionRolled(config, seed) {
     + (config.monsterThreat === 'random_threat' ? 1 : 0);
   const rng = createPRNG(seed).fork('resolveConfig');
   for (let i = 0; i < before; i += 1) rng.random();
-  return rng.pick(CULTURES);
+  return cultureLeftToChance(rng.random());
 }
 
-/** Far past need: the rarest pair (one tradition of eleven, one people of five) misses this often less than once in 10^15. */
+/** Far past need: the rarest pair (one tradition of thirteen, one people of five) misses this often less than once in 10^15. */
 const TRIES = 2000;
 
 /**
@@ -50,7 +50,7 @@ const TRIES = 2000;
 export function drawFormName(chosen, last = '') {
   const birth = generateSeed();
   const rng = createPRNG(birth);
-  const culture = leftToChance(chosen) ? rng.pick(CULTURES) : String(chosen);
+  const culture = leftToChance(chosen) ? cultureLeftToChance(rng.random()) : String(chosen);
   const was = setActiveRng(rng);
   let text = '';
   try {
