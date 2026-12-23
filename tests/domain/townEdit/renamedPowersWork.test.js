@@ -9,6 +9,7 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { backingRowFor } from '../../../src/data/institutionBacking.js';
 import { ALL_CATALOG_NAMES } from '../../../src/domain/institutions/institutionCategory.js';
 import { sizesFromTown } from '../../../src/domain/townEdit/weightSizes.js';
+import { governmentChoicesOf } from '../../../src/domain/townEdit/governmentChoose.js';
 import { rulerChoicesOf } from '../../../src/domain/townEdit/rulerChoose.js';
 import { offeredPointsOf } from '../../../src/domain/townEdit/pushedPowers.js';
 import { oneStepOfEach } from './oneStepOfEach.js';
@@ -102,5 +103,38 @@ describe('a power that stands on something', () => {
     expect(raised).toBeTruthy();
     const named = must(must(s, { kind: 'rename-powers', renames: [[raised, HERS]] }), { kind: 'rename-government', to: RULE });
     expect(stepsLosing(named, s, raised)).toEqual([]);
+  }, 120_000);
+});
+
+describe('a power a crisis raised', () => {
+  test('keeps the name its maker gave when an institution is added, taken out, or another crisis leaves', () => {
+    const lost = []; let asked = 0;
+    for (const [size, crises] of [['thorp', ['mass_migration', 'indebted']], ['village', ['indebted', 'religious_conversion', 'famine']]]) {
+      const s = copy(generateSettlementPipeline({ ...birthConfig({ settType: size, selectedStressesRandom: false, selectedStresses: crises }), _seatLawVersion: 3 }, null, { seed: 'crisis-renamed', customContent: {} }));
+      const house = s.institutions[0].name;
+      for (const power of rowsOf(s)) {
+        const named = must(s, { kind: 'rename-powers', renames: [[power, HERS]] });
+        for (const change of [{ kind: 'add-institution', name: 'Market square' }, { kind: 'remove-institution', name: house }, ...crises.map((type) => ({ kind: 'remove-crisis', type }))]) {
+          const plain = rowsOf(must(s, change)); const now = rowsOf(must(named, change));
+          asked += Number(plain.includes(power));
+          if (now.includes(power) || now.includes(HERS) !== plain.includes(power)) lost.push(`${size}: ${power}: ${change.kind} ${change.type ?? change.name}: ${now.join(', ')}`);
+        }
+      }
+    }
+    expect(asked).toBeGreaterThan(10);
+    expect(lost).toEqual([]);
+  }, 120_000);
+});
+
+describe('a government a maker chose', () => {
+  test.each(['thorp', 'hamlet', 'village', 'town'])('%s: an institution that would give the seat to another power is added, and the seat stays', (size) => {
+    const s = forge(size, 'house-of-another');
+    const { id } = governmentChoicesOf(s).filter((g) => !g.on).at(-1);
+    const chosen = must(s, { kind: 'choose-government', name: id });
+    for (const name of ['Noble governor', 'Royal seat', 'Merchant oligarchy']) {
+      const done = step(chosen, { kind: 'add-institution', name });
+      expect([name, done.ok, done.detail ?? done.code ?? null]).toEqual([name, true, null]);
+      expect(done.town.settlement.powerStructure.seat.name).toBe(chosen.powerStructure.seat.name);
+    }
   }, 120_000);
 });
