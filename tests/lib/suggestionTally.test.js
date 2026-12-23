@@ -27,8 +27,8 @@ function visit() {
 const only = () => { expect(sent.events).toHaveLength(1); expect(sent.events[0][0]).toBe(EVENTS.SUGGESTIONS_SEEN); return sent.events[0][1]; };
 
 describe('the code of a line', () => {
-  test('six to twelve small letters and digits, the same whoever is named in it, however the marks are written, in a village and in a city', () => {
-    expect(code('Mira Vale owes Bo Ash money.')).toMatch(/^[a-z0-9]{6,12}$/);
+  test('eleven small letters and digits, the same whoever is named in it, however the marks are written, in a village and in a city', () => {
+    expect(code('Mira Vale owes Bo Ash money.')).toMatch(/^[a-z0-9]{11}$/);
     expect(new Set([code('Mira Vale owes Bo Ash money.'), code('Bo Ash owes Mira money'), suggestionCode('{a} owes {b} money.')]).size).toBe(1);
     expect(code('The Quiet Hand\u2019s seat in this village')).toBe(suggestionCode("{form's} seat in this city"));
     expect(code('A salt road.')).not.toBe(code('A salt mine.'));
@@ -47,12 +47,12 @@ describe('the page\'s end', () => {
     expect(e).toMatchObject({ field: 'founding_reason', page: 'founding', tried: [code('A ford.'), code('A mill.')], kept: [code('A mill.')], end: 'kept', again: 1, size: 'village', culture: 'norse', crises: [] });
     expect([...e.shown].sort()).toEqual([code('A salt road.'), code('A ford.'), code('A mill.')].sort());
   });
-  test.each([
-    ['own words saved', true, 'Something of my own.', 'own'], ['the words it had', true, 'Old words.', 'unchanged'], ['left with the words it had', false, 'Old words.', 'unchanged'],
-    ['left after a change', false, 'A ford.', 'cancelled'], ['own words left', false, 'Something of my own.', 'cancelled'],
-  ])('%s', (_case, saved, now, end) => {
-    visit().end(saved, held(now), TOWN);
-    expect(only()).toMatchObject({ end, kept: [] });
+  test('own words saved, the words it had, and a page left with a change and without one', () => {
+    for (const [saved, now, end] of /** @type {const} */ ([[true, 'Something of my own.', 'own'], [true, 'Old words.', 'unchanged'], [false, 'Old words.', 'unchanged'], [false, 'A ford.', 'cancelled'], [false, 'Something of my own.', 'cancelled']])) {
+      sent.events.length = 0;
+      visit().end(saved, held(now), TOWN);
+      expect(only(), `${saved} ${now}`).toMatchObject({ end, kept: [] });
+    }
   });
   test('words the forge would write again are no words of the maker\'s', () => {
     visit().end(true, held('The forge says so.', { given: 'The forge says so.' }), TOWN);

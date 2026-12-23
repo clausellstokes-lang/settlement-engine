@@ -8,6 +8,7 @@
  * @enforced-by tests/lib/suggestionTally.test.js
  */
 import { fnv1a32, mix32 } from '../kernel/proseHash.js';
+import { slugify } from '../kernel/slugify.js';
 import { CRISIS_KINDS, crisisOf } from '../domain/facts/crisisKind.js';
 import { withKnownValues } from './forgedValues.js';
 import { track, EVENTS } from './analytics.js';
@@ -20,9 +21,9 @@ const SIGN = '\uE001';
 const PLACE = '\uE002';
 
 /** @param {unknown} v @returns {string} words of any kind as a code: small letters and digits, everything else one underline */
-export const asCode = (v) => String(v ?? '').replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+export const asCode = (v) => slugify(String(v ?? '').replace(/([a-z0-9])([A-Z])/g, '$1_$2'), { sep: '_' });
 /** A catalogue name's code. @param {unknown} name */
-export const nameCode = (name) => String(name ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 64);
+export const nameCode = (name) => slugify(name, { sep: '_', max: 64 });
 
 /** @param {unknown} v @returns {any[]} */
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -61,13 +62,13 @@ export function wordsCompared(words, names) {
 }
 
 /**
- * The code of a suggested line: 12 small letters and digits.
+ * The code of a suggested line: 11 small letters and digits (twelve could be taken for an id, which the totals leave out).
  * @param {unknown} words @param {ReadonlyArray<string>} [names] the settlement's own names
  * @returns {string}
  */
 export function suggestionCode(words, names = []) {
   const text = wordsCompared(words, names);
-  return `${fnv1a32(text).toString(36).padStart(7, '0')}${mix32(fnv1a32(`~${text}`)).toString(36).padStart(7, '0').slice(-5)}`;
+  return `${fnv1a32(text).toString(36).padStart(7, '0')}${mix32(fnv1a32(`~${text}`)).toString(36).padStart(7, '0').slice(-4)}`;
 }
 
 /** What an event says of the settlement: closed lists alone. @param {any} settlement */

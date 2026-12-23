@@ -2,8 +2,8 @@ import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { ALL_GOVERNMENT_NAMES, CRISIS_ROWS, OLD_GOVERNMENT_NAMES } from '../../data/governmentGrid.js';
 import { BASE_POWER_RENAMES, BASE_POWER_WORDS } from '../../data/basePowerNames.js';
 import { CRISIS_KINDS } from '../../domain/facts/crisisKind.js';
-import { goodsUniverse } from '../../domain/townEdit/goodFit.js';
-import { importChoices } from '../../domain/townEdit/houseGoods.js';
+import { SUPPLY_CHAIN_NEEDS } from '../../data/goods/chains.js';
+import { GOOD_CATALOG } from '../../domain/region/goodsCatalog.js';
 import { governmentNameOf, seatPowerOf } from '../../domain/seat/governmentRecord.js';
 import { nameCode, pickedNames } from '../../lib/suggestionTally.js';
 
@@ -17,7 +17,7 @@ const OTHER = 'other';
 const plain = (label) => String(label ?? '').replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+\s*$/i, '').trim().toLowerCase();
 /** @type {Set<string> | null} */
 let goods = null;
-const isGood = (/** @type {unknown} */ label) => { goods ??= new Set([...goodsUniverse().map((g) => g.label), ...importChoices()].map(plain)); return goods.has(plain(label)); };
+const isGood = (/** @type {unknown} */ label) => { goods ??= new Set([...Object.values(SUPPLY_CHAIN_NEEDS).flatMap((need) => (need.chains || []).flatMap(({ outputs }) => outputs || [])), ...Object.values(GOOD_CATALOG).filter((g) => g.kind === 'good').map((g) => g.label)].map(plain)); return goods.has(plain(label)); };
 const GOVERNMENTS = new Set([...ALL_GOVERNMENT_NAMES, ...OLD_GOVERNMENT_NAMES].map(nameCode));
 const POWERS = new Set([...Object.keys(BASE_POWER_WORDS), ...Object.keys(BASE_POWER_RENAMES), ...CRISIS_ROWS.stays].map(nameCode));
 

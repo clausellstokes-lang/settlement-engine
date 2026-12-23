@@ -109,7 +109,7 @@ describe('sixty settlements, every kind of suggested line', () => {
     expect(named.map(([words]) => words)).toEqual([]);
   });
   test('every code is one an event takes', () => {
-    expect([...known.keys()].filter((code) => !/^[a-z0-9]{12}$/.test(code))).toEqual([]);
+    expect([...known.keys()].filter((code) => !/^[a-z0-9]{11}$/.test(code))).toEqual([]);
     expect([...known.values()].filter((k) => !k.words || !/^[a-z_]+$/.test(k.field))).toEqual([]);
   });
 });
