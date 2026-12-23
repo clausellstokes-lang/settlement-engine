@@ -265,6 +265,12 @@ describe('a conversation', () => {
     const copy = screen.getByRole('region', { name: 'Forwarded message' });
     expect(copy.textContent).toMatch(/From Ann_Writes, 20 Dec 2026, \d\d:\d\dThe reeveShe is yours\.$/);
     expect(screen.getByText('The forwarded message is gone: its writer closed their account.')).toBeTruthy();
+    // sent on, the first goes as its first writer's; the second, its copy gone, as its own words (the server's own reading)
+    await press(screen.getAllByRole('button', { name: 'Forward' })[0]);
+    expect(screen.getByRole('region', { name: 'Forwarded message' }).textContent).toMatch(/^Forwarded messageFrom Ann_Writes, .*She is yours\.$/);
+    await press('Cancel');
+    await press(screen.getAllByRole('button', { name: 'Forward' })[1]);
+    expect(screen.getByRole('region', { name: 'Forwarded message' }).textContent).toMatch(/^Forwarded messageFrom BenOfTheHill, .*I ran it last night\.$/);
   });
 });
 
@@ -389,7 +395,11 @@ describe('writing', () => {
     expect(screen.getByLabelText('Subject').value).toBe('Your crisis');
     fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });
     await press('Find');
-    await press('Send'); // no words of one's own are needed
+    await press('Send'); // the server takes no forward without words of one's own
+    expect(screen.getByRole('alert').textContent).toBe('Write a message of 5,000 characters or fewer.');
+    expect(mail.sendPrivateMessage).not.toHaveBeenCalled();
+    await type('<p>See this.</p>');
+    await press('Send');
     expect(mail.sendPrivateMessage).toHaveBeenCalledWith(expect.objectContaining({ to: 'SF-2', forward: { source: 'person', id: 'm2' } }));
   });
 
@@ -401,6 +411,7 @@ describe('writing', () => {
     expect(document.querySelector('img')).toBeNull();
     fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });
     await press('Find');
+    await type('<p>See this.</p>');
     await press('Send');
     expect(mail.sendPrivateMessage).toHaveBeenCalledWith(expect.objectContaining({ forward: { source: 'site', id: 'direct-1' } }));
   });
@@ -495,6 +506,7 @@ describe('what is counted', () => {
     await press(screen.getAllByRole('button', { name: 'Forward' })[0]);
     fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });
     await press('Find');
+    await type('<p>See this.</p>');
     await press('Send');
     await press('Write a message');
     fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });

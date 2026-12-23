@@ -71,7 +71,7 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
     if (busy) return;
     setFault(null);
     if (!thread && (!subject.trim() || subject.trim().length > SUBJECT_LIMIT)) { setFault(refusalWords('mail_subject')); return; }
-    if (!forward && !words) { setFault(refusalWords('mail_body')); return; }
+    if (!words) { setFault(refusalWords('mail_body')); return; }
     const message = { body, to: thread ? null : to.trim(), thread, subject: thread ? null : subject.trim(), forward: forward && { source: forward.source, id: forward.id } };
     const print = JSON.stringify(message);
     if (sentKey.current.print !== print) sentKey.current = { print, key: crypto.randomUUID() };

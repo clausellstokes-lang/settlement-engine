@@ -144,6 +144,8 @@ for (const width of [390, 1280]) {
       await page.getByLabel('To', { exact: true }).fill('SF-1234567');
       await page.keyboard.press('Enter');
       await expect(page.locator('.mail-found')).toHaveText('MarrowQuill');
+      await page.getByRole('textbox', { name: 'Message' }).click();
+      await page.keyboard.type('See this.');
       await standsWell(page, 'a forward');
       await button('Send').click();
       await expect(page.locator('.mail').getByText('Sent.', { exact: true })).toBeVisible();
