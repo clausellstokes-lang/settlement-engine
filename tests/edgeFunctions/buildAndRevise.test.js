@@ -3,7 +3,8 @@
  *
  * Both sides run their own code: the page's transport (src/lib/surveyorWrite.js) makes the request, the function's own
  * handler reads it, and the answer goes back to the page. Only the wire between them, the database and the writer are
- * stand-ins, and the writer sets no key that its prompt does not name.
+ * stand-ins, and the writer sets no key that its prompt does not name. The request says a browser's name, as every
+ * browser does: the functions refuse a caller that says none since 6a25afedbf.
  */
 import { describe, it, expect, vi, beforeAll, beforeEach, afterAll } from 'vitest';
 
@@ -15,7 +16,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
       invoke: async (slug, { body }) => {
         wire.sent.push(body);
         const res = await wire.handlers[slug](new Request(`https://edge/${slug}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: JSON.stringify(body),
+          method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/140.0' }, body: JSON.stringify(body),
         }));
         return res.ok ? { data: await res.json(), error: null } : { data: null, error: { message: 'refused', context: res } };
       },

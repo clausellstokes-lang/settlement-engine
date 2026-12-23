@@ -76,15 +76,15 @@ evidence must be checked independently.
 
 ## Current release blockers
 
-1. **Migration train.** Working-tree migration head 263 is 0 migrations ahead
-   of the live-verified production head 263 (`supabase/applied-head.json`; the
-   owner applied 122–200 to production on 2026-09-16, 201–203 on 2026-09-20,
-   204 on 2026-12-02 and 205–263 on 2026-12-24, the opening day: 204 is master's ledger-leak cure,
+1. **Migration train.** Working-tree migration head 263 is 59 migrations ahead
+   of the live-verified production head 204 (`supabase/applied-head.json`; the
+   owner applied 122–200 to production on 2026-09-16, 201–203 on 2026-09-20, and
+   204 on 2026-12-02: 204 is master's ledger-leak cure,
    `204_bare_user_edit_ledgers_public.sql`: a served record carries each DM edit
    as the bare fact, and a stored gallery snapshot is never wider than its row's
    switch). THE CLOSE (2026-12-02) moved the working line's own migrations from
-   204–212 to 205–213 (the thirteenth chair's ruling, OWNER-REQUEST step 4). The fifty-nine
-   of the opening day's `supabase db push`, in order: 205 (ENGINE-5's
+   204–212 to 205–213 (the thirteenth chair's ruling, OWNER-REQUEST step 4). Fifty-nine
+   wait on the owner's `supabase db push`, in order: 205 (ENGINE-5's
    `report_engine_generations`), 206 (the public sanitizer drops the people car's
    three retired keys, FIX-EXPORT-KEYS) and 207 (the public sanitizer reads the
    card's veil bit, FIX-PUBLIC-VEIL; docs/FIX_PUBLIC_VEIL_2026-11-07.md, THE DEPLOY
@@ -115,9 +115,9 @@ evidence must be checked independently.
    a wave of its own (what people do, in totals: the totals of a day, the reports that read them,
    and the raw events deleted after 90 days); and 263, a wave of its own (private messages between the
    site's people, and the staff's reading of a reported one).
-   Both figures are derived by the freshness pin rather than kept by hand. The nineteen
-   waves (205 to 263) go up with the opening; their clone rehearsal, wave receipts and rollback
-   practice stay open.
+   Both figures are derived by the freshness pin rather than kept by hand. The nineteen pending
+   waves (205 to 263) need clone rehearsal, wave receipts, rollback practice, and then
+   an authorized deployment.
    <!-- @enforced-by tests/docs/architectureFreshness.test.js (both migration figures derived from the filesystem) -->
 2. **Live-service proof.** Local code cannot prove production Stripe, Supabase,
    DNS/TLS, CSP reporting, alert delivery, backup retention, or restore timing.

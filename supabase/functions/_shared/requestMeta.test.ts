@@ -51,6 +51,7 @@ Deno.test('naming a service of ours further on allows nothing', () => {
   for (const ua of ['curl/8.5.0 Supabase', 'python-requests/2.32 Stripe/1.0', 'scraper pg_net/0.14', 'curl/8 UptimeRobot/2.0', 'wget Pingdom']) assertEquals(answered(ua), false, ua);
 });
 
-Deno.test("a log's class names the pattern, readably", () => {
-  assertEquals([botUaClass('GPTBot/1.2'), botUaClass('undici'), botUaClass('pg_net/0.14.0'), botUaClass('')], ['bot', 'undici', 'allowed:pg_net', 'empty']);
+Deno.test("a log's class names the pattern of the list, readably; a name the general rule alone refuses has none", () => {
+  assertEquals([botUaClass('curl/8.5.0'), botUaClass('undici'), botUaClass('pg_net/0.14.0'), botUaClass('')], ['curl', 'undici', 'allowed:pg_net', 'empty']);
+  assertEquals([botUaClass('GPTBot/1.2'), answered('GPTBot/1.2')], ['unclassified', false]);
 });

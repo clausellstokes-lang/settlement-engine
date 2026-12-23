@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T14:03:53.255Z",
+  "generatedAt": "2026-12-23T12:06:22.310Z",
   "entry": "src/engine/serviceEntry.js",
-  "sourceHash": "7396cde5c90de4ec",
-  "engineVersion": "7ee0edb2383d1651",
-  "builtFromCommit": "e21504979542d557433ec54a8d1aad473eec109c",
+  "sourceHash": "80398c3c4fd0c001",
+  "engineVersion": "c39db60d21c97f36",
+  "builtFromCommit": "84abcdcb000fad227c012de85109e2495fdd93ca",
   "inputs": [
-    "../q3/node_modules/seedrandom/seedrandom.js",
+    "node_modules/seedrandom/seedrandom.js",
     "src/data/arrivalProse.js",
     "src/data/backingBase.js",
     "src/data/bandLadders.js",

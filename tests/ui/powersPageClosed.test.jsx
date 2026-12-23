@@ -1,8 +1,8 @@
 /** @vitest-environment jsdom */
 /**
- * THE RENAMES' PAGE IS OPEN SINCE THE OPENING DAY, AND HAS ONE WAY IN. It was closed until its Save was cured (the chair's ruling of
- * 2026-12-21) and opens with file 228: "Change powers" in the Power page's Actions is the one way into that page, listed while
- * `POWERS_PAGE_OPEN` is true. The page's own cases (tests/ui/townPowersPage.test.jsx) draw and press the same line.
+ * THE RENAMES' PAGE IS CLOSED UNTIL ITS SAVE IS CURED (the chair's ruling of 2026-12-21 on a second reader's findings): "Change powers"
+ * in the Power page's Actions is the one way into that page, and it is not listed while `POWERS_PAGE_OPEN` is false. The page's own
+ * cases open it by a module double (tests/ui/townPowersPage.test.jsx), where the same line is drawn and pressed.
  */
 import { expect, test } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -10,12 +10,11 @@ import { join } from 'node:path';
 import { addingActOf } from '../../src/components/townPages/AddMark.jsx';
 import { POWERS_PAGE_OPEN } from '../../src/components/townPages/powersPageOpen.js';
 
-test('the renames\' page is open: the switch is true, and the line is answered where a door stands and nowhere else', () => {
-  expect(POWERS_PAGE_OPEN).toBe(true);
+test('the renames\' page is closed: the switch is false and no line is answered, even where a door stands', () => {
+  expect(POWERS_PAGE_OPEN).toBe(false);
   const door = { saveId: 's1', open() {} };
   expect(addingActOf('institutions', door), 'anchored: the door is good for a page that has its line').not.toBeNull();
-  expect(addingActOf('power', door)).not.toBeNull();
-  expect(addingActOf('power', null)).toBeNull();
+  expect(addingActOf('power', door)).toBeNull();
 });
 
 test('the line is the one way in: no other file under src names the powers page\'s kind for the bookmark or opens it', () => {

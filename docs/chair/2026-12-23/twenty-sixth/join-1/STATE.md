@@ -1,7 +1,7 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: every lane is in but CENSUS 1, which is awaited. The closing steps are begun with what it does not move.
+- Under way: every lane is in but SAMPLE CURES. The bundles, the limits and the lists come once more after the tuning and its recording (AC-6, 9).
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -37,6 +37,11 @@
 - lane/last-cures-2026-12-23 at c82f657a6f, with lane/legal-2026-12-23 at 3bc085742d (THE LEGAL LINES STAND) in it: no conflict. Again at 679be2baa3: no conflict.
 - lane/dial-3-2026-12-23 at fdca8f037a (DIAL 3 ENDS AGAIN; it lays DIAL 2's patch itself): no conflict.
 - lane/census-1-2026-12-23 at f7cf5b6689 (CENSUS 1 ENDS): no conflict.
+- lane/census-1-2026-12-23 at f7cf5b6689 and lane/last-cures-2026-12-23 at a5f0724111: no conflict.
+- lane/last-cures-2026-12-23 at cfd4d82949: one conflict, how vendorPdfLazy finds the engine's file; theirs is taken.
+- lane/gate-2026-12-23 at ae7276f07b, lane/human-2026-12-23 at 6546c0a43f: no conflict.
+- lane/messages-3-2026-12-23 at 871e73acf4, again at 0108855587: Privacy's sum; its two switched pins take the messages' change letter for letter.
+- lane/forge-speed-2026-12-23 at efd596073f: no conflict; one cure laid nearer its pool, 0fcfe045fe. Both golden masters and the fence stand.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
@@ -61,7 +66,7 @@
   the classes take 12 lines, their base 2170 to 2178. ccee5fba0e
 - The tuning inventory: readers and lines alone, through its door. a2149ad6bd
 - The wiring census and the prose figures. 7a6f8610fa. Seventeen drawn pages by the rulings' mark and bar. 84abcdcb00
-- The mutation manifest needed no row.
+- The mutation manifest: two rows for the day's two new files. The page clash census: 43, by hand, by AC-5, 7. d49a9f9a92
 - lint/sovereigntyLightingContract is not taken: the chair's AC-4, 6 rewrites its files and takes its census last.
 
 ## CHECKED ON THE WAY
@@ -76,12 +81,14 @@
 ## STILL RED
 
 ## FOR THE CHAIR
-1. NOT BANKED, as ruled ("any other is listed"). Presumed things, 4 lines: "Left to the forge" (Combinations.jsx, valueNames.js), "Composed by the
-   forge" (SuggestionsTab.jsx), and Privacy's "When you forge, an event also says ...". Read: the site's own verb, no smithy; the register's reason
-   "after-base: site-verb-2026-12" says that very thing. One strip site: OverviewTab.jsx, `said`, the developer page's own sentences, no pool.
-   Classes: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods); and governanceNarrative.js, twice, a comment the
-   scan reads as a line, because the template above it (line 604) holds a comment with quotes.
-2. THE SHAPES. Two reads of true fields had no row: `dossier_edits` of a saved row (houseWorking.js) and the catalogue's `outputs`
-   (admin/usage/pickedNames.js). A row for them asks a new schema of that register. They are now taken apart at the door of their function, as
-   townPages/pickedNames.js already does; the instrument does not see that form. If you would rather have the rows, it is an act of its own.
-3. THE CLASSES' BASE went 2170 to 2178: the twelve lines you ruled in could not stand without it.
+1. NOT BANKED, one class line: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods). AC-7, 5 does not name it.
+   Your three rulings of that point are laid (4fcd24027b). It was the braces of the comment, not its quote signs, that misled the scan.
+2. A SIGNED RECORD IS OWED: the register of frozen files still holds the old sum of tests/property/espionageRiderDormancyFence.test.js
+   (26937295...4f9b; the file is 90b9df99...cacb since cfd4d82949). One case of lint/goldenFreeze.walker stays red until your record stands. I sign none.
+3. THE OWNER'S: the security test of the server's log lines (the case "REPORTED, NOT FIXED") is red since 6a25afedbf: a name that ends in bot
+   is known as one now, on purpose. Its two expected words 'unclassified' become 'bot'. That file is one of the two of AC-6, 5, and this
+   environment refuses it to me as it did to you: I left it alone.
+4. THE SHAPES. Two reads of true fields had no row (`dossier_edits`, houseWorking.js; `outputs`, admin/usage/pickedNames.js); they are taken apart at
+   the door of their function, as townPages/pickedNames.js does. You ruled in AC-7 that they stay so.
+5. THE CLASSES' BASE went 2170 to 2178 for the twelve lines you ruled in; 2177 stand now.
+6. THE FIRST LOAD, as you said in AC-5, 8: src/lib/supabase.js, fb3c4079aa. The client is 341 bytes again in a build without keys; a build with them holds both.

@@ -1,8 +1,8 @@
 /**
  * THE TOWN'S POWERS RENAMED BY ITS MAKER (TOWN SECOND 7, unit 6; the owner's words of 2026-12-20, about 18:41 and 18:44 UTC: one page
  * that lists every power as written, each with a field). On the maker's own saved town, at 1440 by 900 and at 820 by 1180: the page is
- * open since the opening day (townPages/powersPageOpen.js; closed before it, by the same constant), so the line "Change powers" in the
- * bookmark's "Actions" opens the page; every power stands in its own field as written; nothing is saved by typing;
+ * closed by its one constant (townPages/powersPageOpen.js), so the Power tab lists no way into it; with that constant true, by a double
+ * of its module alone, the line "Change powers" in the bookmark's "Actions" opens the page; every power stands in its own field as written; nothing is saved by typing;
  * Save renames, and the Power tab and the saved town carry the new name.
  */
 import { test, expect } from '@playwright/test';
@@ -13,7 +13,7 @@ const MAKER = {
 };
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180 }]) {
-  test(`at ${viewport.width} by ${viewport.height}: the Power tab lists "Change powers" once; the line opens the page and Save renames a power`, async ({ page }) => {
+  test(`at ${viewport.width} by ${viewport.height}: the Power tab lists no "Change powers" while the page is closed; opened, the line opens the page and Save renames a power`, async ({ page }) => {
     test.setTimeout(300_000);
     await page.setViewportSize(viewport);
     await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, MAKER);
@@ -30,7 +30,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
     await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
     // RE-AIMED (e47c50436a, 5e5fb32f6f): old, one quill "Rename the powers" on the Power tab; new, the line "Change powers" in the
-    // bookmark's "Actions".
+    // bookmark's "Actions", not listed while the page is closed.
     const press = page.locator('[data-town-add="powers"]').filter({ visible: true });
     const fold = page.locator('details.lk-dr-row__more').filter({ visible: true });
     const unfold = async () => { if (await fold.count() && !(await fold.first().evaluate((d) => d.open))) await fold.first().locator('summary').click(); };
@@ -43,7 +43,16 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 820, height: 1180
       await expect(page.getByRole('button', { name: 'Hide marks', exact: true }).filter({ visible: true }), 'the Power tab\'s own line').toHaveCount(1);
     };
     await toPower();
-    await expect(page.getByRole('button', { name: /^Rename the powers$/ }), 'no second way in').toHaveCount(0);
+    await expect(press, 'closed: the way into the page is not listed').toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^(Rename the powers|Change powers)$/ }), 'closed: under no name').toHaveCount(0);
+    await page.route('**/townPages/powersPageOpen.js*', async (route) => {
+      const res = await route.fetch();
+      const body = (await res.text()).replace('POWERS_PAGE_OPEN = false', 'POWERS_PAGE_OPEN = true');
+      expect(body, 'positive control: the double says true').toContain('POWERS_PAGE_OPEN = true');
+      await route.fulfill({ response: res, body });
+    });
+    await page.reload();
+    await toPower();
     await expect(press, 'open: one line on the Power tab').toHaveCount(1);
     await expect(press.first()).toContainText('Change powers');
     await press.first().click();

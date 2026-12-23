@@ -1,7 +1,7 @@
 Legal
 Terms of service
 The agreement between you and SettlementForge when you use the service: what each owes the other.
-Last updated 24 December 2026. Version 3, a draft not yet reviewed by a lawyer.
+Last updated 2 August 2026. Version 2, a draft not yet reviewed by a lawyer.
 The service
 SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from conditions such as its size and terrain.
 Two parts are optional. One is narration: AI writes it from what the simulator made. The other is the Realm, where time passes and your settlements change with it; it is under development.

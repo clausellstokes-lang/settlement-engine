@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T14:03:52.380Z",
+  "generatedAt": "2026-12-23T12:06:21.846Z",
   "entry": "src/domain/aiGrounding.js",
-  "sourceHash": "30d0706d558331c9",
+  "sourceHash": "885bd57f37ea5bbb",
   "inputs": [
-    "../q3/node_modules/seedrandom/seedrandom.js",
+    "node_modules/seedrandom/seedrandom.js",
     "src/data/bandLadders.js",
     "src/data/basePowerNames.js",
     "src/data/blocNames.js",

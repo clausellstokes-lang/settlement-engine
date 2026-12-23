@@ -23,7 +23,7 @@ vi.mock('../../src/lib/saves.js', async (importOriginal) => {
     return useStore.getState().savedSettlements.find((/** @type {any} */ r) => String(r.id) === String(id)) || null;
   } } };
 });
-// the powers' page is open since the opening day (powersPageOpen.js); the module double says so too, whatever the constant says
+// the powers' page is closed for release (powersPageOpen.js): its case opens it by a module double, as its own test does
 vi.mock('../../src/components/townPages/powersPageOpen.js', () => ({ POWERS_PAGE_OPEN: true }));
 
 import RumorsTab from '../../src/components/new/tabs/RumorsTab.jsx';
