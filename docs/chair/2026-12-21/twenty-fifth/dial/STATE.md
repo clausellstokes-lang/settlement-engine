@@ -155,7 +155,7 @@ MERGE 3's closing tip.
   Left there: V:dp-hamlet-84 lost its "guild" row (a win), to be taken out of the register after the merge.
 
 ## MERGED (22:10 to 23:00 UTC on 2026-12-22)
-- gov-7 66967432c7, RUN 1 ed4d988b44, RUN 5 88b176a17c, RUN 2 43c8b0c20b, RUN 3 158cc8f3ab, RUN 4 3a2dde2a0b, quills-3 347236a0c2 (the NPC's page). The chair says every HELD
+- gov-7 66967432c7, RUN 1 ed4d988b44, RUN 5 88b176a17c, RUN 2 43c8b0c20b, RUN 3 158cc8f3ab, RUN 4 3a2dde2a0b, quills-3 347236a0c2 (the NPC's page), then a19da4ece1 (the rumour's page). The chair says every HELD
   commit among them has been read and stands. `peopleOfTheCrises` keeps both sides: a power nobody speaks for brings no card, and each card has its dealing line.
 - A crisis's person holds one tie ("A crisis's person holds one tie" in the log): on a stream of their own, law 3 alone; also one who had none because they were alone. The
   temporary voices have none. `people/ties` is green. The default reader's view of 609 towns was held old beside new: the same.
@@ -163,17 +163,22 @@ MERGE 3's closing tip.
 ## RECORDED ONCE AFTER THE MERGES (23:14 to 23:45), AND TO BE RECORDED AGAIN
 - 8f479a7bd4 golden master (233 of 609 rows), 75e49793c0 lit twin (602), 04153351fb the Herald's desk (one content hash), 26e92c053b the fence (96 of 360), 8bb1962610 the
   promise (60), 81dde573bf the band (5 of 60), 32cba2f421 four counts (no town), c3f6a41822 the sample pages' frozen towns. Prose, map, print, steadings, witness did not move.
-- HELD SINCE 00:23 UTC ON 2026-12-23: the owner ordered that every power something in the place backs is there; the chair builds it on `lane/quills-3-2026-12-22` and sends the
-  commit. It moves nearly every new settlement (law 3), no older law. NOTHING of a settlement is recorded before it is merged.
+- HELD SINCE 00:23 UTC ON 2026-12-23 (the chair, 00:23 and 00:38): two orders of the owner move the forge first, both in ONE commit the chair sends: every power that something in the
+  place supports stands, the list no longer cut to a number (law 3 alone); and every pool in the British spelling, the -ize forms kept, some stored sentences with it (every law, so the
+  golden master moves too). NOTHING of a settlement is recorded before that commit is merged; nor the writer reach, the shapes and (D) begun.
+- Done meanwhile, no forged town in them: `modeSpeedsWy1` and `believedMarketsTr3` (words of the news alone, leaf beside leaf), `census2eTables`, five anchors.
 
 ## NOT DONE BY THIS SEAT, FOR THE OWNER'S OWN WORD OR HAND
-- RUN 4's any-cast baseline (2195 to 2752), the `labelJoins` row and `samenessHideable`'s signature: each loosens a guard, and that session's own controls refused them. The chair
-  approved them twice; a chair's approval does not lift such a refusal, so they are not laid from here either. Their exact steps stand in RUN 4's STATE.
+- WAITS FOR THE OWNER'S WORD (the chair asks them): RUN 4's any-cast baseline (2195 to 2752), the `labelJoins` row, `samenessHideable`'s signature. Each loosens a guard, and that
+  session's own controls refused them. They stay red; the exact steps stand in RUN 4's STATE. The fifth ring of `layerBoundaries` loosens nothing and is not begun.
 - RUN 5's re-said lines of "The Crown That Will Not Hold" and one moved line: 8 hits of `presumedThings` (7 in `data/foundingSeeds.js`, 1 in `descWordsBritish.js`), 7 of
   `presumptionClasses` (5 there, 2 a comment of `governanceNarrative.js`), and one strip site in `npcStructure.js`. The doors refuse a NEW line by their own rule ("it declares"); the
   stale rows are out (6 and 3). Asked: whether they are banked under a word of the chair's, as the base of 2026-12-22 was.
 
 ## RED, NOT SORTED, SINCE (B)
+- `architecture/layerBoundaries`: a ring of quills-3's, `components/editKit/namesFollow.js` and `store/townEditSession.js` (the writer handed in by the caller would break it; the
+  chair's file), and RUN 4's fifth ring.
+- SEEN: a proposal reads "Whoever works at Iron Vale's the Smithy" where a house's name carries its article.
 - `property/statecraftExposureBand` (72 scandals, the band ends at 57), `property/habitNeutralIdentity` (a source text), `components/economicsFoodTail` (two seeds),
   `lint/institutionLabelSeam.census`, `lint/oneSpelling.walker` (41 lines, 52 stale: the register is another seat's).
 
@@ -207,8 +212,8 @@ By the clock: steps 1 to 5 about an hour, 6 and 7 about an hour and a half, 8 a 
      LOOK_SAMPLE_TOWNS: those two towns are frozen on purpose and the sample pages read their older layout;
    - the readers' words: DOSSIER_WORDS_RECORD=1 on `ui/dossierWordsHold`; `$R/safety-reader-proof.test.jsx.txt` laid as `tests/ui/zzSafetyProof.test.jsx`, run with
      SAFETY_READER_BYTES_RECORD=1 (it must end green, or an owner's line stands on a reader's page: STOP), taken out again; then `ui/safetyReaderBytes` plain;
-   - `domain/modeSpeedsWy1` (BASE_PULSE_HASH) and `domain/believedMarketsTr3` (BASE_SHA.pulse): no forged town is in them, so FIRST find what moved: the same records driven at the base and
-     here, leaf beside leaf; words alone may move; a line names the cause;
+   - `domain/modeSpeedsWy1` (BASE_PULSE_HASH) and `domain/believedMarketsTr3` (BASE_SHA.pulse) hold no forged town but the words of the news: if the spelling moves them, drive the same
+     records at a19da4ece1 and here, leaf beside leaf; words alone may move; a line names the cause;
    - `domain/editWorldFactResources` (rows 0, 21, 42): captured with the step of before its change planted (`git show 478ffbc4c6` holds the way), never from the live step alone;
    - `node scripts/distill-intent-atlas.mjs`; `domain/composeStateProse` DECLARED_APART (285 cells for 232) by the pools it names;
    - `generators/people/goalSentencesOnceInTown` (its two reference fixtures: `tests/fixtures/goalHashes.mjs`, `rosterSets.mjs`; the names of people moved every town: a ruling is needed
@@ -216,8 +221,8 @@ By the clock: steps 1 to 5 about an hour, 6 and 7 about an hour and a half, 8 a 
    - RUN 4's: `newsVoiceContract` (404 introductions for 421: the CORPUS figures in `scripts/lib/news-voice-contract.mjs`), `newsHeadlineContract`, `proseFamilyContract`,
      `siteCoherenceRatchet` (UPDATE_SITE_COHERENCE_BASELINE=1 prints the literal, never writes it), `poolDominance` (`node scripts/census/pool-dominance.mjs --tighten`; it raises no
      ceiling: a pool that rose is read first), `pageClashCensus`.
-7. REGISTERS: `node scripts/presumed-things-door.mjs --shrink`, `node scripts/presumption-classes-door.mjs --shrink`, `node scripts/wiring-census.mjs`; the mutation manifest's rows for the
-   test files the merges brought; then WRITER REACH: one `--rebank` under the chair's word of 21:25 UTC on 2026-12-22, the reason beside each family (names of powers and persons used
+7. REGISTERS: `node scripts/presumed-things-door.mjs --shrink`, `node scripts/presumption-classes-door.mjs --shrink`, `node scripts/wiring-census.mjs`; the mutation manifest (green at this
+   tip); `lint/sourceCitationIntegrity`, last: each shift record joins its `tree` count (186, 199 at this tip), a line in the baseline and in the walker's head; then WRITER REACH: one `--rebank` under the chair's word of 21:25 UTC on 2026-12-22, the reason beside each family (names of powers and persons used
    as keys; the staple's own numbers; what the simulation alone reads); THE SHAPES: scan, read each new row, admit by cause, act 2 by `$R/shape-49-review-builder.py.txt` and the
    commands in the head of `scripts/migrate-observed-shape-readers.mjs`; the readings are made again from the new scan and are not pushed.
 8. `npm run build:edge-shared`, its own commit; `build/engineBundleReplay` (ten minutes); after a build of the site `node scripts/boot-smoke.mjs` and `git checkout -- public/sitemap.xml`.
