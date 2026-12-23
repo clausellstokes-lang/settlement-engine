@@ -14,6 +14,7 @@ import { dirname, join } from 'node:path';
 import { resolveMetaRoute, buildMetaForKind } from '../../api/_metaShell.js';
 import { cardFactsOf, injectGalleryMeta, ORIGIN } from '../../api/_galleryMeta.js';
 import { TIER_STOCK_IMAGES } from '../../src/domain/display/tierStockImage.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import metaShellHandler from '../../api/meta-shell.js';
 import galleryMetaHandler from '../../api/gallery-meta.js';
 
@@ -71,7 +72,7 @@ describe('the unlisted class UNFURLS but never indexes (V-20)', () => {
 
   it('takes its few facts from the row the link is served by, and nothing else', () => {
     const facts = cardFactsOf({ name: 'Duskhollow', tier: 'town', unlisted: true, author_name: 'SaltwickSam', dossier: { population: 3400, secret: 'unsaid' } });
-    expect(JSON.stringify(facts)).not.toContain('unsaid');
+    expectAbsentWithAnchor(JSON.stringify(facts), 'unsaid', '3400');
     const m = buildMetaForKind(route, facts, { supabaseUrl: SUPA });
     expect(m.cardTitle).toBe('Duskhollow by SaltwickSam'); // the name the link's own page shows
     expect(m.description).toBe('Duskhollow, a town of 3,400 people. Forged and shared on SettlementForge.');
@@ -93,6 +94,7 @@ describe('the unlisted class UNFURLS but never indexes (V-20)', () => {
     // The card is still present (unfurl works): title + the painting injected, not at the house card's size.
     expect(out).toContain('og:title" content="Duskhollow');
     expect(out).toContain(`og:image" content="${ORIGIN}${TIER_STOCK_IMAGES.village}"`);
+    // anchored: the line above finds the card's own picture in the same page
     expect(out).not.toMatch(/og:image:(?:width|height)/);
   });
 });

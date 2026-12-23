@@ -126,8 +126,10 @@ describe('buildGalleryMeta', () => {
     const shell = SAMPLE_HTML.replace('<meta name="twitter:card"', '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta name="twitter:card"');
     const out = injectGalleryMeta(shell, buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', summary: '"><script>x</script>' }, { origin: ORIGIN }));
     expect(out).toContain(`<meta property="og:image" content="${ORIGIN}${TIER_STOCK_IMAGES.village}" />`);
+    // anchored: the line above finds the card's own picture in the same page
     expect(out).not.toMatch(/og:image:(?:width|height)/);
     expect(out).toContain('content="Oakmere: a settlement shared on SettlementForge"');
+    // anchored: the line above finds the card's own words in the same page
     expect(out).not.toContain('<script>x');
     // the house card keeps its own size
     expect(injectGalleryMeta(shell, { image: `${ORIGIN}/og-craft.png` })).toMatch(/og:image:width" content="1200"/);
@@ -452,6 +454,7 @@ describe('the served head of a shared settlement', () => {
     const { html, asked } = await served({ get_gallery_dossier: [ROW], get_gallery_summaries: [] });
     expect(html).toContain('content="Oakmere, a town of 640 people. Forged and shared on SettlementForge."');
     expect(html).toContain(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
+    // anchored: the lines above find the card's own words and picture in the same page
     expect(html).not.toMatch(/never-said|not_this_one/);
     expect(html).toContain('<meta property="og:title" content="Oakmere" />');
     expect(asked).toEqual([['get_gallery_dossier', { dossier_slug: 'oakmere' }], ['get_gallery_summaries', { p_slugs: ['oakmere'] }]]);
