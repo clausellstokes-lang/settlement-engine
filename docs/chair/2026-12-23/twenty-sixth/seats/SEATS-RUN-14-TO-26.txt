@@ -1,0 +1,256 @@
+SEATS RUN 14 TO RUN 26, THE TWENTY-SIXTH CHAIR, 2026-12-23: THE CASES THAT RELY ON WHAT ONE SEED HELD
+
+WHY. The forge's figures were set for the opening (AC-7 to AC-9 of CHAIR-HANDOFF-TWENTY-SIXTH.md): which institutions stand, safe or
+dangerous, how a place is ruled, what it sells and buys, its past, thirteen cultures. Every seed deals another settlement now. GitHub's run
+51397136617, on this very copy, has 1,043 red cases in 496 files of 57,867; nearly all of them forge a named seed and expect the
+settlement it used to be. 440 of these files stand below, in thirteen lists. The rest is DIAL 5, 6 and 7's (they record at the same
+time), JOIN 1's and the chair's.
+
+HOW YOU REPORT. On GitHub ALONE: at the top of your STATE file, on your own lane, your last commit's message beginning as this page says.
+Send no message to the chair's session, never ask the owner to pass anything on. The chair may write to you: read what comes, act on it.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. In short: your own lane alone, `git push origin HEAD:refs/heads/<your lane>`;
+NO PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; no built bundle in a commit; the repository is public.
+
+START
+1. You are cut from lane/forge-stands-2026-12-23 at f86e58faee. `npm ci`. S is a scratch folder outside the repository.
+   OLD side, where every case below was green: `git fetch origin lane/join-all-2026-12-23`, then `git worktree add --detach $S/base
+   bfd3bae1dd`, node_modules linked into it: it shows what the old seed's settlement held.
+2. `git fetch origin lane/chair-2026-11-08`, then `git show FETCH_HEAD:docs/chair/2026-12-21/twenty-fifth/run/ghreds.py > $S/ghreds.py`
+   and `python3 -I $S/ghreds.py 51397136617 $S/reds` (REDS.json: file, case, first line), and
+   `git show FETCH_HEAD:docs/chair/2026-12-23/twenty-sixth/tools/seedfind.mjs > $S/seedfind.mjs`: it finds the lowest seeds of a family whose
+   settlement shows a thing, in plain node with three workers (400 villages in under a minute); its head says how to ask. DIAL 6 may push a
+   shared body of seeds under docs/chair/2026-12-23/twenty-sixth/dial-6/tools/ on its own lane.
+3. Run your files once, by name, in parts, three workers at most, in the background, exit codes in a log. That is your work-list.
+
+HOW. For each red case ask first: IS THE SITE RIGHT ON THIS SETTLEMENT?
+(a) THE SETTLEMENT NO LONGER SHOWS THE CASE (the house, the crisis, the power, the person or the line the case is about is not there): the case
+    is RE-KEYED to the lowest seed of the same family that shows it by itself. Searched, never guessed, never picked for being easy. The case
+    keeps its question word for word; its premise is asserted first ("premise: a fence stands and no inn"), so that the next move of the
+    forge says at once what is missing. A comment names the old seed, the new one and this page's cause. No seed among four hundred: take
+    the next family the file already uses, or force the house by the form's own settings; else FOR THE CHAIR.
+(b) ANOTHER LINE OF THE SAME POOL WAS DRAWN: the case reads the pool it means (its export), not one sentence of it, as the files that say
+    "RE-KEYED BY IDENTITY" do.
+(c) A COUNT OF SETTLEMENTS THAT SHOW A THING FELL UNDER ITS FLOOR ("expected 8 to be at least 9"): the floor stands; the sample takes further
+    seeds of the same family until it is met. A ceiling, a bar or a share that a rule keeps ("no sentence in more than fifteen of a hundred
+    places") is NEVER moved and no seed is changed under it: write what you measured FOR THE CHAIR and go on.
+(d) THE SITE IS WRONG ON THIS SETTLEMENT: it prints what the case says must not be printed, or lost what it must print, though the thing stands.
+    THAT IS A FINDING, the most useful thing you can bring. The seed is NOT changed and the case stays red. At once, not at the end: one entry
+    in STATE under FINDINGS (the seed, the line, why it is untrue there, the file and line that writes it, the smallest cure you would lay),
+    commit, push, go on. What only a page prints may be cured by you (red before, green after, a commit of its own); what a forge writes
+    is not touched: THE FORGE STANDS STILL while it is recorded, so nothing in src/generators, src/data or the parts of src/domain a forge
+    reads is changed by you.
+(e) A stored list, a hash or a figure of a recording that no door signs: record it by the file's own way, a commit of its own, old and new
+    and the cause in the message. A surface with a signed door (tests/helpers/goldenRecordDoor.js) is DIAL 5's: leave it.
+THE CHAIR NAMES HEREWITH, under the owner's signing of 19:28:49 UTC on 2026-12-20: every case re-keyed by (a), (b), (c) and every list of (e) whose
+cause is one of these: SAMPLE CURES S1 to S18 (lane/sample-cures-2026-12-23), the six commits of the tuning (3d53e4737e what stands where,
+d2c40b09df safe or dangerous, 3d544685b9 how a place is ruled, 967fc90e9b what a place sells and buys, 3f08e515fe the past, d4c98b156a the
+cultures). Many of your files moved once before, in RUN 8 to RUN 12: `git log --oneline -5 -- <file>` shows how the last seat re-keyed it.
+NEVER a softer question: no expect taken out, no condition made wider, no seed list shortened, no "or" added to get green.
+A PASS OVER THE SITE'S OWN WORDS (labels, notices, the Guide) is read beside you and joined after you: a case that pins such a word and is
+red for the word alone is not yours.
+NOT YOURS: the home page's village and the three cards (the chair makes them again beside you): src/components/home/landingFixture.js,
+src/data/sampleSettlements.js, copy/landingProseGrounding, copy/landingNarrationGrounding, data/foundingWorldBones, ui/homeLanding,
+build/landingChronicleTagCategory. STOP, NEVER TOUCH: tests/property/espionageRiderDormancyFence.
+
+COMMITS. One a cause or a bundle of like files, the message names the files, old seed and new. Push in bundles, in the background (the hook
+runs types and lint, about four minutes). STATE, lists alone, docs/chair/2026-12-23/twenty-sixth/run-<n>/STATE.md: REPORT (at most twelve
+lines, at the top); FINDINGS (as they come); RE-KEYED (file, old seed, new seed); CURED ON THE SITE; FOR THE CHAIR; LEFT and why. Plain ASCII,
+no long dash, no model's name, no usage figure, no link, the owner is "they". What a maker hides and how a reader could have seen it is
+never written: say "the reader's face".
+THE END. Run your own files once more, by name, and `npm run typecheck:ratchet` and `npm run lint`. Work through to the end without asking; a
+ruling you need stands FOR THE CHAIR, and you go on. Your last commit's message begins with "RUN <n> ENDS:". Push it, then end your turn
+with the REPORT as your last words. Two to three hours are a good measure: the widest cause first.
+
+NOTES TO THE PARTS
+RUN 24. data/foundingSeeds.probe proves the texts of src/data/foundingSeeds.js: a text that is no longer true of the settlement the site forges
+is said again (five facts, each held by the probe) or takes another seed that lives up to it; that file moves no forged settlement and is yours.
+RUN 25. The browser's two red cases are yours too: e2e/search-results-as-page.spec.js, "a person drawn by the name alone carries its page's look"
+at 1440 and at 390 ("each follows another of its list"). ui/shareSheetClosesServed.pglite and store/*: a rename must reach every place; there a
+red case may well be (d).
+RUN 26. You are the one seat that may write in tests/security. Every commit there carries "HELD" in its first line; the chair and a second
+reader read it. A case there is never re-keyed to a weaker question, and (d) is asked twice: what the settlement hides from a player must be
+told nowhere. What you learn of how a reader could see a withheld thing goes into no pushed line: write "a finding for the chair" in STATE
+and the particulars into your last words alone. No password, key or address is opened.
+
+THE LISTS (the figure is the number of red cases)
+
+RUN 14, lane/run-14-2026-12-23 (35 files, 95 cases)
+generators/arrivalCrisisRoster.test.js 1, generators/arrivalFishKeyDeclared.test.js 1, generators/arrivalRedrawDeclared.test.js 1,
+generators/bar2PayAndGrain.test.js 3, generators/bar2People2Trade.test.js 7, generators/bar2PeopleTies.test.js 2,
+generators/bar2Places2Rows.test.js 1, generators/bar2PlacesRows.test.js 2, generators/bar2RecordLines.test.js 1,
+generators/bar3People2Rows.test.js 6, generators/bar3PeoplePowers.test.js 1, generators/bar3PeopleTies.test.js 8,
+generators/bar3PlacesRows.test.js 4, generators/bar3PowersLines.test.js 6, generators/bar4HistoryOneTelling.test.js 4,
+generators/bar4ScenePresumption.test.js 2, generators/bar5WorldLines.test.js 1, generators/bar6RecordGuards.test.js 2,
+generators/bar7Lines.test.js 1, generators/bar7Scenes.test.js 1, generators/bar8FishRows.test.js 6, generators/bar8Income.test.js 2,
+generators/bar8People.test.js 4, generators/bar8Powers.test.js 2, generators/bar8Rows.test.js 4, generators/bar8Scenes.test.js 1,
+generators/bar8Watch.test.js 3, generators/blocLineSharedPower.test.js 1, generators/claimsReadInHallForm.test.js 1,
+generators/coherenceAgreeCures.test.js 9, generators/conflictRelationsTwin.test.js 2, generators/criminalCapture.test.js 1,
+generators/customFoodImpact.integration.test.js 1, generators/defenceMonotone.test.js 1, generators/defenceParts.test.js 2
+
+RUN 15, lane/run-15-2026-12-23 (42 files, 79 cases)
+generators/defenceTwinLines.test.js 2, generators/desertWithholdsHouses.test.js 9, generators/economicHistoryRecent.test.js 1,
+generators/economicRatingCappedByProsperity.test.js 1, generators/faultsNeed.test.js 2, generators/faultsPeople.test.js 2,
+generators/faultsRows.test.js 5, generators/faultsWatch.test.js 5, generators/fenceWordOfMouthTavern.test.js 2,
+generators/fishRowOnWater.test.js 1, generators/foodShareOneHome.test.js 1, generators/forcedServiceOffered.test.js 1,
+generators/fortuneLawMerits.test.js 4, generators/foundingOneFounder.test.js 1, generators/gapSaysWhichKind.test.js 1,
+generators/generationCertificationCorpus.test.js 1, generators/generationWorldLaw.test.js 1, generators/goodsExcludeHolds.test.js 1,
+generators/highTempleCouncilGround127.test.js 1, generators/historyCrimeWaveSignal.test.js 1, generators/hookThemeDraws.test.js 1,
+generators/hookTruthAtBirth.test.js 3, generators/houseDescLateReRead.test.js 1, generators/houseInputReaches.test.js 4,
+generators/houseOfWorkEarns.test.js 1, generators/incomeLinesSayTheRecord.test.js 3, generators/informantNoThievesGuild.test.js 1,
+generators/isolationSupport.test.js 1, generators/layoutNamesWhatStands.test.js 1, generators/magicCountOnce.test.js 2,
+generators/nameHeldThroughAssembly.test.js 1, generators/npcStructureBody.test.js 1, generators/outlookIssuesSayTheWorld.test.js 1,
+generators/pdfCureCrimeGovtWaypoint.test.js 2, generators/people/boundCardLines.test.js 1, generators/people/castMembersBeforeBase.test.js
+2, generators/people/councilSeatsOfTheKind.test.js 3, generators/people/dealingLineOnceInTown.test.js 1,
+generators/people/dualHatPoliticalMass.test.js 2, generators/people/handlerPoolAdmits.test.js 1,
+generators/people/holderTitleForms.test.js 2, generators/people/lordNotGovernment.test.js 1
+
+RUN 16, lane/run-16-2026-12-23 (42 files, 79 cases)
+generators/people/mintedFaceUnderworld.test.js 1, generators/people/mintedLordKeepsLines.test.js 1,
+generators/people/noCrossedTieOrGoal.test.js 1, generators/people/seatHolderCard.test.js 2, generators/people/styledTitleOnRows.test.js 1,
+generators/people/titleLinesClaimTheTrade.test.js 3, generators/people/titleLinesNeedWhatTheyOffer.test.js 1,
+generators/politicalFlavorHeresyHunted.test.js 1, generators/power/bar2People3Funding.test.js 1, generators/power/bar2PeoplePowers.test.js
+2, generators/power/claimRungReadsRoster.test.js 1, generators/power/conflictLadderReadsRoster.test.js 2,
+generators/power/hallBirthNames.test.js 1, generators/power/seatNamedAsItSits.test.js 2, generators/power/stabilityReadsReadiness.test.js
+1, generators/power/standingAgainstFigure.test.js 1, generators/power/standingReadsTheNamedPower.test.js 1,
+generators/power/tailPowers3Conflict.test.js 3, generators/power/tailPowers3Labels.test.js 2, generators/power/tailPowers4Batch1.test.js
+2, generators/power/tailPowers4Batch2.test.js 2, generators/powerVerbAgreement.test.js 1, generators/powersReadTheRosterP31.test.js 6,
+generators/prosperityStanding.test.js 4, generators/relationLinesSayTheRecord.test.js 1, generators/resolveConfigReceipts.test.js 1,
+generators/rosterFinalUnderHeldRoster.test.js 1, generators/safetyDescSpread.test.js 5, generators/safetyForceLines.test.js 2,
+generators/safetyLinesSayTheRecord.test.js 1, generators/safetyModerateSmallPlace.test.js 3, generators/safetySurvivalLineListed.test.js
+1, generators/seat/seatHolderLines.test.js 4, generators/servicesSeverityPlaceholder.test.js 1, generators/siegeUnderground.test.js 1,
+generators/stableHistoryMajorCount.test.js 1, generators/standingReadsTheRivalItRead.test.js 1, generators/stapleMillBakersByBread.test.js
+4, generators/stapleTableNamesItsGrain.test.js 1, generators/stapleWithheldKeepsDraws.test.js 3,
+generators/stapleWithheldPageReads.test.js 4, generators/stapleWithheldTraceLine.test.js 1
+
+RUN 17, lane/run-17-2026-12-23 (36 files, 90 cases)
+generators/stewardNoteReadsWhole.test.js 1, generators/stressFactionsClaimWhatTheRecordHolds.test.js 4,
+generators/stressLateReRead.test.js 1, generators/tailCrisisIronHooks.test.js 2, generators/tailDefecon5RecordCures.test.js 2,
+generators/tailDefeconBatch3Lines.test.js 5, generators/tailDefeconBatch4Lines.test.js 1, generators/tailDefeconExportSide.test.js 5,
+generators/tailDefeconMadeListTableRows.test.js 1, generators/tailDefeconMadeListWhole.test.js 2,
+generators/tailDefeconSafetyLines.test.js 6, generators/tailDefeconServiceLines.test.js 1, generators/tailDisplayCivic3V3.test.js 1,
+generators/tailNarrativeRows.test.js 8, generators/tailTies2Batch1.test.js 3, generators/tailTies3Batch1.test.js 2,
+generators/tailTies4Batch1.test.js 1, generators/tailTies4Batch2.test.js 2, generators/tailTies4Batch3.test.js 2,
+generators/tailTiesBatch1.test.js 2, generators/tailTiesBatch2.test.js 2, generators/tensionTemplateDeclaration.test.js 2,
+generators/terrainPoolsHookLines.test.js 1, generators/timberHookForestHeld.test.js 1, generators/timberManagedFelling.test.js 1,
+generators/tollNamePrintedEverywhere.test.js 4, generators/troubleHooksPools.test.js 1, generators/truceRowAndOneDominant.test.js 2,
+generators/upkeepCapacityGaps.test.js 3, generators/upkeepHired.test.js 3, generators/urbanBandInstitutions.test.js 4,
+generators/w2FixData2History.test.js 3, generators/w2FixDataHistoryItems.test.js 8, generators/warContractsSecretProsperity.test.js 1,
+generators/wartimeForgesSmith.test.js 1, generators/worstEventLine.test.js 1
+
+RUN 18, lane/run-18-2026-12-23 (29 files, 94 cases)
+domain/bar3Defecon2Lines.test.js 5, domain/bar3DefeconLines.test.js 3, domain/bar4CorpusDefKinds.test.js 2,
+domain/bar4CorpusEcoKinds.test.js 2, domain/bar4MarkPromise.test.js 2, domain/bar4PeopleKinds.test.js 6, domain/bar4SafetyKinds.test.js 1,
+domain/bar5ChainsLaw3.test.js 1, domain/bar5LawBandFloor.test.js 3, domain/bar5PowersStanding.test.js 1, domain/bar5SafetyLawBand.test.js
+2, domain/bar6CrimeOneReading.test.js 1, domain/bar6EconStateShown.test.js 1, domain/bar6HousesSovereign.test.js 2,
+domain/bar6PowersCards.test.js 3, domain/bar6ScenesGoods.test.js 2, domain/bar6SeamEcon.test.js 1, domain/bar7OrderUnderTheLaw.test.js 3,
+domain/bar8DesksDef.test.js 2, domain/bar8DesksEco.test.js 4, domain/bar8Marks2.test.js 3, domain/basePowerNamesSavedTown.test.js 4,
+domain/birthKindsLaw.test.js 2, domain/calmBesideWave.test.jsx 1, domain/chainWorking.test.js 1, domain/close7FoodFact.test.js 1,
+domain/close7Mirror.test.js 1, domain/corpusCureGuards.test.js 19, domain/corpusEcoTailGuards.test.js 15
+
+RUN 19, lane/run-19-2026-12-23 (39 files, 72 cases)
+domain/crimeDeniedBesideBackgroundCrime.test.js 1, domain/criminalStructureFact.test.js 1, domain/crisisHooks.test.js 1,
+domain/crisisLeverNotBrunt.test.js 1, domain/crisisNamesWhatItHolds.test.js 1, domain/crisisRenameCascade.test.js 1,
+domain/dailyLifeOffice.test.js 2, domain/dailyLifeSickCareClergy.test.js 1, domain/defenseEveryBandHasItsLine.test.js 1,
+domain/defenseInvasionWithinACriticalBand.test.js 2, domain/defenseMagicReliance.test.js 1, domain/defensePostureAgainstItsFacts.test.js
+5, domain/defenseSupplyUnderACrisis.test.js 2, domain/display/arcaneNoneLeftOutBesideAMage.test.js 1,
+domain/display/basePowerHouseLink.test.js 1, domain/display/clericalCareNeedsClergy.test.js 1,
+domain/display/criminalSwayReadsHall.test.js 1, domain/display/economyDeskReadsTheCards.test.js 2,
+domain/display/gapLineHousesByKind.test.js 2, domain/display/gapReadsPrintedImports.test.js 1, domain/display/institutionDescShown.test.js
+2, domain/display/legalRowReadsTheRoster.test.js 1, domain/display/noOneRingWhereRingsRival.test.js 1,
+domain/display/outputInWords.test.jsx 1, domain/display/priceListNames.test.js 2, domain/display/tensionCause.test.js 2,
+domain/dossier/backingBaseYardstick.test.js 1, domain/events/rulingPowerWordFollowsShare.test.js 2,
+domain/facts/apothecaryWorksTheHerbs.test.js 1, domain/facts/finalRecordCensus.test.js 1, domain/facts/seatOutranked.test.js 1,
+domain/faithContenderWeight.test.js 1, domain/faultsBirth.test.js 4, domain/faultsDesks.test.js 3, domain/fortuneLastingSentence.test.js
+7, domain/fortuneMeritSentence.test.js 5, domain/generalStateProseDesk.test.js 2, domain/generationLawsSavedPlace.test.js 2,
+domain/governmentNameDoors127.test.js 4
+
+RUN 20, lane/run-20-2026-12-23 (37 files, 74 cases)
+domain/governmentRenameStores127.test.js 1, domain/lastVariety.test.js 3, domain/leftLines.test.js 2, domain/leftMarks.test.js 4,
+domain/mergeLadderHistory.test.js 1, domain/meritsPlace.test.js 2, domain/nameHoldsItsRole.test.js 1, domain/officeTwinRules127.test.js 1,
+domain/oneServiceOneName.test.js 2, domain/oppositeSentencePairs.test.js 1, domain/outlookSaysThePages.test.js 1,
+domain/people/hallDecidesUnderOccupation.test.js 2, domain/people/hallLineReadsCrime.test.js 1,
+domain/personRenameReachesSentences.test.js 1, domain/plotHooksEventLabelsHistory.test.js 1, domain/powerKindKeepsOnRename.test.js 5,
+domain/powerProseNameInSentences.test.js 5, domain/powerRenameCascadeHomes.test.js 1, domain/powerRenameWritesOnce.test.js 1,
+domain/powerSentenceName.test.js 1, domain/r3c10FoodLinesTrue.test.js 4, domain/r3c8ReaderLinesTrue.test.js 2,
+domain/r3c9ReaderLinesTrue.test.js 2, domain/recordMerge.test.js 3, domain/rumors/rumourEdits.test.js 1, domain/rumors/townRumors.test.js
+1, domain/safetyCrimeWaveExcludes.test.jsx 2, domain/seat/rulerBornChosenSent.test.js 1, domain/seat/seatChainHolder.test.js 7,
+domain/seat/seatLawSavedTown.test.js 2, domain/seat/seatTable.test.js 1, domain/supply/supplyTownInputs.test.js 1,
+domain/supplyLineWord.test.js 2, domain/supplyStoryLaw.test.js 2, domain/tailCrisisBatch2.test.js 3, domain/tailCrisisBatch3.test.js 2,
+domain/tailCrisisBatch4.test.js 1
+
+RUN 21, lane/run-21-2026-12-23 (32 files, 86 cases)
+domain/tailCrisisBatch7.test.js 3, domain/tailCrisisBatch8.test.js 10, domain/tailDefeconDisplayLines.test.js 2,
+domain/tailDisplayCivic2Batch1.test.js 1, domain/tailDisplayCivic3V1.test.js 2, domain/tailDisplayCivic4BatchA.test.js 2,
+domain/tailDisplayCivic4BatchB.test.js 2, domain/tailDisplayCivicBatch3.test.js 1, domain/tonightOwnGoal.test.js 1,
+domain/tonightSheetCast.test.js 1, domain/townCartographyCalibration.test.js 2, domain/townEdit/addPerson.test.js 1,
+domain/townEdit/addPersonOverlay.test.js 1, domain/townEdit/goodFit.test.js 1, domain/townEdit/houseAbsorb.test.js 1,
+domain/townEdit/personAttributeName.test.js 1, domain/townEdit/personAttributeSecret.test.js 1, domain/townEdit/powerRename.test.js 1,
+domain/townEdit/removalLeavesNoWords.test.js 1, domain/townEdit/removePerson.test.js 1, domain/townEdit/setQuarrel.test.js 1,
+domain/traditionNeedsHeld.test.js 1, domain/trouble/troubleLawSavedTown.test.js 4, domain/undercityConnectivity.test.js 1,
+domain/undercityMonotoneComponents.test.js 2, domain/verySafeWaveLine.test.jsx 1, domain/viabilityRenderedPage.test.jsx 6,
+domain/viabilityTruePage.test.js 18, domain/voices/voicePlan.test.js 13, domain/voices/voicesRoots.test.js 1,
+domain/voices/voicesRulesHeld.test.js 1, domain/voices/voicesWhisper.test.js 1
+
+RUN 22, lane/run-22-2026-12-23 (33 files, 70 cases)
+components/bar2MagicWords.test.jsx 2, components/bar2ServicesRows.test.jsx 1, components/bar3LabelWords.test.jsx 3,
+components/bar3LabelWords2.test.jsx 3, components/bar3LabelWords3.test.jsx 2, components/bar3ServicesRows.test.jsx 5,
+components/bar7EconTab.test.jsx 3, components/chainPrintName.test.jsx 1, components/contenderBoundWord.test.jsx 1,
+components/crisisStoppedRows.test.jsx 6, components/crisisTab.test.jsx 1, components/cultureTrueGrid.owner.test.jsx 5,
+components/cultureTrueGrid.players.test.jsx 5, components/defenseForceCardHouseLabel.test.jsx 2,
+components/defenseNoWatchNoGuards.test.jsx 1, components/displayEconCrisisMarks.test.jsx 3, components/displayEconFlowsMagicFood.test.jsx
+2, components/displayEconRelianceFoodWords.test.jsx 2, components/displayEconStoresFacetTimber.test.jsx 3,
+components/dossierPhoneFloorAllViews.test.jsx 2, components/economicsChainOutputsBorneOut.test.jsx 2,
+components/economicsClergyProvision.test.jsx 1, components/economicsFoodBalanceRowOneHome.test.jsx 1,
+components/economicsGoodsPillsBorneOut.test.jsx 1, components/economicsImportsAreArrivals.test.jsx 1,
+components/economicsNeedSentence.test.jsx 1, components/economyPostureShown.test.js 1, components/formSaysWhatForgeDoes.test.jsx 1,
+components/governingModifierSurfaces.test.jsx 1, components/groveCircleSixSurfaces.test.jsx 3, components/handlerNotCrossed.test.jsx 1,
+components/historyEventCategoryLabel.test.jsx 2, components/historyTab.test.jsx 1
+
+RUN 23, lane/run-23-2026-12-23 (38 files, 62 cases)
+components/kindClaimNotFlat.test.jsx 4, components/leftChainCards.test.jsx 2, components/magicAudience.test.jsx 1,
+components/magicRoleFoodProvision.test.jsx 1, components/magicRoleRowsReadTheirHomes.test.jsx 1,
+components/npcCardAllegianceHandler.test.jsx 1, components/pageCensus.walker.test.jsx 1, components/partyPageSeatHolderAgrees.test.js 1,
+components/pdfCureIncomeMixServed.test.jsx 3, components/pdfCureMagicRule.test.jsx 1, components/pdfCurePreviewAudience.test.jsx 1,
+components/playersCardCategoryWithheld.test.jsx 6, components/powerStrata.test.jsx 1, components/publicProseEquality.test.jsx 2,
+components/resourceCardNeedsHousesHere.test.jsx 1, components/resourceGradeReadsChainLeaf.test.jsx 1,
+components/searchCardAudience.test.jsx 1, components/substrateFoodOneHome.test.jsx 1, components/tabSentencesOnce.test.jsx 1,
+components/tailCrisisK26.test.jsx 1, components/tailDisplayCivicBatch1.test.jsx 2, components/tailDisplayCivicBatch2.test.jsx 2,
+components/tailDisplayCivicBatch4.test.jsx 1, components/tonightSeatSecret.test.jsx 1, components/tonightSheetOnce.test.jsx 2,
+pdf/defenseCriminalNoteOnce.test.jsx 1, pdf/defenseForceNamesLabelled.test.jsx 1, pdf/goldenViewModel.test.js 2,
+pdf/headlinesStanding.walker.test.js 1, pdf/pdf2ReadsTheTabs.test.jsx 1, pdf/pdfCureChainVenture.test.jsx 3,
+pdf/pdfCureCraftWorkshopLine.test.jsx 2, pdf/pdfCureFailingMark.test.jsx 1, pdf/pdfCureGoalResourceKeys.test.jsx 1,
+pdf/pdfCureServicesVenture.test.jsx 3, pdf/tailDisplayCivic3V2.test.jsx 2, pdf/tailExportsPdf2Batch2.test.jsx 2,
+pdf/tailExportsPdfBatch1.test.jsx 2
+
+RUN 24, lane/run-24-2026-12-23 (25 files, 44 cases)
+data/faceHonorificsHolder.test.js 2, data/foundingSeeds.probe.test.js 1, data/tailHistoryBatch1.test.js 1, data/tailHistoryBatch2.test.js
+2, data/tailHistoryBatch3.test.js 2, data/tailHistoryBatch4.test.js 2, data/tailHistoryBatch5.test.js 2, data/tailHistoryBatch6.test.js 2,
+data/tailHouses10OwnTrade.test.js 1, data/tailHouses11RowsLeft.test.js 1, data/tailHouses1Gaps.test.js 2, data/tailHouses2Pronouns.test.js
+1, data/tailHouses3DefenceDeposit.test.js 2, data/tailHouses5ExportsTerrain.test.js 1, data/tailHouses7GovernanceWords.test.js 1,
+data/tailHouses9GovernanceAbsence.test.js 2, data/tensionSpareWordings.test.js 1, data/w2FixData11Rows.test.js 1,
+data/w2FixData12Rows.test.js 4, data/w2FixData13Rows.test.js 2, data/w2FixData14Rows.test.js 1, data/w2FixData4Round.test.js 4,
+data/w2FixData5Rows.test.js 2, data/w2FixData6Rows.test.js 2, display/coherenceLineByDesignRead.test.js 2
+
+RUN 25, lane/run-25-2026-12-23 (29 files, 38 cases)
+edgeFunctions/governmentNamesEdgeSrc127.test.js 1, foundry/journalMarksCrisisRows.test.js 5, generation.test.js 1, joins/cascade.test.js
+1, lib/formName.test.js 2, lib/instantWorld/mundaneRealmAcceptance.test.js 1, lib/suggestionWords.test.js 1,
+simulation/tierInertiaEnvelope.test.js 1, store/locksEngine.test.js 1, store/npcStateRegenRebind.test.js 2, store/pairSave.test.js 1,
+store/pinnedNpcRegenRemap.test.js 1, store/powerRenameAiCopyOnce.test.js 1, store/powerRenameAiCopySecondTarget.test.js 1,
+store/powerRenameGuardCarried.test.jsx 1, store/powerRenameGuardKeys.test.jsx 1, store/powerRenameNameWhole.test.jsx 1,
+store/townRenameReachesCampaign.test.js 1, ui/chainCardNoHouse.test.jsx 1, ui/dossierHouseTwins.test.jsx 1, ui/dossierRailLive.test.jsx 1,
+ui/everyNameIsALink.test.jsx 2, ui/hamperInstitutionWord.test.jsx 1, ui/institutionsRollProves.test.jsx 1, ui/peopleRollProves.test.jsx 2,
+ui/servicesBillProves.test.jsx 1, ui/shareSheetClosesServed.pglite.test.jsx 1, ui/townBacksProjection.test.js 2,
+ui/townRumoursPage.test.jsx 1
+
+RUN 26, lane/run-26-2026-12-23 (23 files, 46 cases)
+security/dmEditDefenseCopyByName.test.jsx 2, security/editKitCarryFold.test.js 1, security/figurelessRosterReadsEmpty.test.js 1,
+security/finalGatesHeld.test.jsx 3, security/hiddenPowerAnyCaseOnHistoryTab.test.jsx 3, security/institutionDescSharedPage.test.js 1,
+security/ledgerLeakCriminalIncome.test.js 5, security/ledgerLeakPartyAndCampaign.test.jsx 3, security/ledgerLeakSql.pglite.test.js 2,
+security/mapShareSnapshotWithholds.test.jsx 1, security/oldRosterShapeOnPlayersPage.test.jsx 2, security/ownWordsStamp.test.jsx 1,
+security/playerBookFeedAtRest.test.js 1, security/playerExportFeedAtRest.test.js 1, security/readersFaceHides.pglite.test.js 1,
+security/readersFaceTwoPages.test.js 1, security/rumourEditsServed.pglite.test.jsx 1, security/showingKeepsToItsOwn.pglite.test.jsx 3,
+security/tieTextNamesNoWithheldTitle.test.jsx 1, security/townPagesConnectionsReaders.pglite.test.jsx 1,
+security/traditionDescriptionSharedPage.test.js 1, security/veilNamesInCampaignRecord.test.js 2, security/verySafeLineFloor.test.jsx 8
