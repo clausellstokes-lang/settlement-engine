@@ -43,8 +43,10 @@ const CLAIMS = /raiders stay away|would think again|could be held|credible again
 // Critical and drawing a claiming pool above it, are twelve thorps with walls and townspeople; the two below are an occupied one
 // ("credible against raiders" above Critical, as Makropyrgos's walls-and-townsfolk pool) and a calm one ("would see off a raid").
 const REAL = ['r2s-occupied-thorp-0', 'r2r-thorp-8'];
-/** Walls with townspeople; a force with no walls; walls with a garrison (each at peace, Adequate at birth). */
-const MADE_FROM = { 'rr3-thorp-calm-port-1': 'walls with citizen militia', 'rr3-town-calm-rand-1': 'force with NO walls', 'rr3-town-occupied-rand-4': 'walls AND professional garrison' };
+/** RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): rr3-town-calm-rand-1 stands behind walls now; -15 is the calm town of the shape, a professional
+ * force and no perimeter, whose line above the band claims to answer raiders.
+ * Walls with townspeople; a force with no walls; walls with a garrison (each at peace, Adequate at birth). */
+const MADE_FROM = { 'rr3-thorp-calm-port-1': 'walls with citizen militia', 'rr3-town-calm-rand-15': 'force with NO walls', 'rr3-town-occupied-rand-4': 'walls AND professional garrison' };
 const CRITICAL = 10;
 const TOWNS = {};
 beforeAll(async () => {
@@ -58,7 +60,7 @@ describe('the Invasion row claims no hold beside its own Critical band (ruling (
     expect(REAL.map((seed) => scoreBand(TOWNS[seed].defenseProfile.scores.military))).toEqual(['CRITICAL', 'CRITICAL']);
     const f = (seed) => standingDefenseForces(TOWNS[seed]);
     expect(f('rr3-thorp-calm-port-1').walls.present && f('rr3-thorp-calm-port-1').militia.present && !f('rr3-thorp-calm-port-1').garrison.present).toBe(true);
-    expect(!f('rr3-town-calm-rand-1').walls.present && (f('rr3-town-calm-rand-1').garrison.present || f('rr3-town-calm-rand-1').mercenary.present)).toBe(true);
+    expect(!f('rr3-town-calm-rand-15').walls.present && (f('rr3-town-calm-rand-15').garrison.present || f('rr3-town-calm-rand-15').mercenary.present)).toBe(true);
     expect(scoreBand(CRITICAL)).toBe('CRITICAL');
   });
   test('beside a Critical band no line says the place holds, deters or sees off a raid', () => {

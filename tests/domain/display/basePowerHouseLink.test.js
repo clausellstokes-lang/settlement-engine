@@ -29,7 +29,8 @@ function resolvedBefore(/** @type {any} */ name, /** @type {any} */ settlement) 
 }
 
 describe('a town born now: its Merchants and Artisans find their houses', () => {
-  const town = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-2', customContent: {} });
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): c24-town-2 keeps no merchant guilds house now; c24-town-4 holds both powers and both houses
+  const town = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-4', customContent: {} });
   const names = town.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
 
   test('the born town holds the new names and the guild houses (the case stands on a real birth)', () => {

@@ -23,9 +23,11 @@ function cfgFor(seed) {
   throw new Error(seed);
 }
 /** Towns where one person held both at 3a4198e0f: the four natural kinds, a hamlet to a city. */
-const SEEDS = ['r2r-hamlet-10', 'r2r-hamlet-27', 'r2r-village-28', 'r2r-village-58', 'r2r-town-37', 'r2r-city-47',
-  'r2s-famine-village-1', 'r2s-famine-town-2', 'r2s-plague_onset-village-0', 'r2s-plague_onset-village-1',
-  'r2s-plague_onset-town-3', 'r2s-monster_pressure-town-0'];
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the lever's holder is no candidate for the brunt any more in r2r-village-58, r2r-town-37,
+// r2s-famine-village-1 and r2s-plague_onset-town-3; the four now in their places, the same sizes and crises, bite.
+const SEEDS = ['r2r-hamlet-10', 'r2r-hamlet-27', 'r2r-village-28', 'r2r-village-50', 'r2r-town-180', 'r2r-city-47',
+  'r2s-famine-village-2', 'r2s-famine-town-2', 'r2s-plague_onset-village-0', 'r2s-plague_onset-village-1',
+  'r2s-plague_onset-town-5', 'r2s-monster_pressure-town-0'];
 
 /** @type {Array<{ seed: string, s: any }>} */
 const rows = [];

@@ -40,14 +40,15 @@ const printed = (t) => JSON.stringify(deriveDailyLife(t));
 /** @type {Record<string, any>} */ const TOWN = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  TOWN.lipotsy = generateSettlementPipeline(birthConfig({ ...CREATE_TOWN }), null, { seed: 'mx99sgwy003x5azt4jutu3gb', customContent: {} });
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): ACCEPT A's own seed (mx99sgwy003x5azt4jutu3gb) keeps a hospital now; ar15-clergy-1 is a
+  // town of the same dials whose only care is its clergy's
+  TOWN.lipotsy = generateSettlementPipeline(birthConfig({ ...CREATE_TOWN }), null, { seed: 'ar15-clergy-1', customContent: {} });
   TOWN.grid = Array.from({ length: 36 }, (_, i) => generateSettlementPipeline(birthConfig({ ...CREATE_TOWN, settType: ['hamlet', 'village', 'town', 'city'][i % 4] }), null, { seed: `ar15-guard-${i}`, customContent: {} }));
 }, 300000);
 
 describe('AR-15: no "no healer" line where the Defense tab prints care', () => {
   it('the fixture: Lipotsy prints "Clergy care"', () => {
-    // RE-AIMED 2026-12-22 (the grid's law): was "Lipotsy"; the same seed is now named Chervenaaw
-    expect(TOWN.lipotsy.name).toBe('Chervenaaw');
+    expect(TOWN.lipotsy.name).toBe('Compitumae'); // was Chervenaaw, and "Lipotsy" before it
     expect(row(TOWN.lipotsy, 'Medical Readiness')).toBe('Clergy care');
   });
   it('Lipotsy holds sick care, and its Daily Life says no line that no healer stands', () => {

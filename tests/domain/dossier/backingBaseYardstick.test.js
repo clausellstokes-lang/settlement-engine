@@ -30,7 +30,9 @@ beforeAll(async () => {
     SAMPLE.push({ group: [`family:${ruleFormOf(nameOf(governingFactionOf(town)))?.family ?? 'unplaced'}`], town });
   }
   const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
-  for (const crisis of CRISES) for (const tier of TIERS.slice(TIERS.indexOf(/** @type {any} */ (STRESS_TYPE_MAP)[crisis].requiresTier || 'thorp'))) for (let n = 0; n < 3; n += 1) {
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): six births a size, was three: over three the succession crisis read 41.50 with the base and
+  // 40.70 without, by the draw of its eighteen towns; over 6, 12, 20 and 30 a size it stands closer with it, and so does every other crisis over six
+  for (const crisis of CRISES) for (const tier of TIERS.slice(TIERS.indexOf(/** @type {any} */ (STRESS_TYPE_MAP)[crisis].requiresTier || 'thorp'))) for (let n = 0; n < 6; n += 1) {
     const town = make(tier, `pl-${crisis}-${tier}-${n}`, { selectedStressesRandom: false, selectedStresses: [crisis] });
     SAMPLE.push({ group: [`crisis:${crisis}`], town });
   }

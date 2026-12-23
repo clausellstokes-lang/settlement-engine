@@ -38,11 +38,13 @@ describe('R-E1: the denial prints beside a pattern that itself denies organisati
   // as do all ten soak1k towns whose only pattern is "Background crime" (362 411 452 506 572 686 740 800 848 884, each with a
   // covert service). The arm keeps its identity: soak1k-362's own record, MADE with nothing criminal held (its criminal income
   // row and its criminal services removed), Background crime its only pattern.
-  it('soak1k-362 made with nothing criminal held (Background crime alone): the Defense tab and the print chapter print the denial', async () => {
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): soak1k-362's tier now keeps a covert way of crime once those are taken out; soak1k-452, a village
+  // with Background crime alone, shows the same.
+  it('soak1k-452 made with nothing criminal held (Background crime alone): the Defense tab and the print chapter print the denial', async () => {
     await ensureLaws();
     // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): Organized Crime counts among the village's powers today,
     // so the village with nothing criminal among them is born under the seat law before
-    const born = birth(362, { _seatLawVersion: 2 }).settlement;
+    const born = birth(452, { _seatLawVersion: 2 }).settlement;
     expect(born.powerStructure.factions.some((/** @type {any} */ f) => f?.category === 'criminal')).toBe(false);
     const s = { ...born, availableServices: { ...born.availableServices, criminal: [] },
       economicState: { ...born.economicState, incomeSources: (born.economicState.incomeSources || []).filter((/** @type {any} */ r) => r?.isCriminal !== true) } };

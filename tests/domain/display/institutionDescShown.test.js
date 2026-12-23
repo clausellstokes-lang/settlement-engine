@@ -20,8 +20,11 @@ import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** @param {string} seed */
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-metropolis-4's customs house is stored "by road or harbour" now;
+// dp-metropolis-19 of the same fixture stores the "by road" line beside its docks. dp-town-36's toll bridge
+// stands under no siege now; dp-city-98 (plan C, its size alone) stores the siege twin
 const bornTown = (seed) => {
-  const row = TOWNS.find((t) => t.seed === seed);
+  const row = seed === 'dp-city-98' ? { seed, config: { settType: 'city' } } : TOWNS.find((t) => t.seed === seed);
   const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
   return withPublicProse(town, composePublicProse(town));
 };
@@ -35,47 +38,47 @@ describe('S-A site 1: a stored house description re-answered on the final record
   /** @type {Record<string, string>} */ const before = {};
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    for (const seed of ['dp-metropolis-4', 'dp-hamlet-12', 'dp-town-36']) { t[seed] = bornTown(seed); before[seed] = JSON.stringify(t[seed]); }
+    for (const seed of ['dp-metropolis-19', 'dp-hamlet-12', 'dp-city-98']) { t[seed] = bornTown(seed); before[seed] = JSON.stringify(t[seed]); }
   }, 120000);
 
   it('NOT VACUOUS: each named town stores the line the final record refuses', () => {
-    const m = t['dp-metropolis-4'];
+    const m = t['dp-metropolis-19'];
     expect(factsOf(m).hasInstitution('docks')).toBe(true);
     expect(houseOf(m, 'Customs house').desc).toMatch(/by road,|by the main roads|main roads\./);
     expect(houseOf(m, 'Customs house').desc).not.toMatch(/harbour|port/); // anchored: the line above proves the description is the stored "by road" line
     expect(factsOf(t['dp-hamlet-12']).terrain).toBe('forest');
     expect(houseOf(t['dp-hamlet-12'], 'Charcoal burner').desc).toMatch(/whenever wood can be had/);
-    expect(houseOf(t['dp-town-36'], 'Toll bridge').desc).toMatch(/though no one has crossed since the roads were cut\.$/); // the control: right as stored
+    expect(houseOf(t['dp-city-98'], 'Toll bridge').desc).toMatch(/though no one has crossed since the roads were cut\.$/); // the control: right as stored
   });
 
   it('THE OWNER\'s PAGE (the Institutions tab) prints the line the final record admits', () => {
-    expect(institutionDescription(houseOf(t['dp-metropolis-4'], 'Customs house'), t['dp-metropolis-4'], { audience: 'owner' })).toBe('Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.');
+    expect(institutionDescription(houseOf(t['dp-metropolis-19'], 'Customs house'), t['dp-metropolis-19'], { audience: 'owner' })).toBe('Levies charged on all trade in and out by road or harbour, collected by officials of crown or town.');
     expect(institutionDescription(houseOf(t['dp-hamlet-12'], 'Charcoal burner'), t['dp-hamlet-12'], { audience: 'owner' })).toMatch(/^Kiln crews in the surrounding woodland supply charcoal/);
-    expect(institutionDescription(houseOf(t['dp-town-36'], 'Toll bridge'), t['dp-town-36'], { audience: 'owner' })).toBe(houseOf(t['dp-town-36'], 'Toll bridge').desc.trim()); // the control: unchanged
+    expect(institutionDescription(houseOf(t['dp-city-98'], 'Toll bridge'), t['dp-city-98'], { audience: 'owner' })).toBe(houseOf(t['dp-city-98'], 'Toll bridge').desc.trim()); // the control: unchanged
   });
 
   it('THE PDF, handed the record gated on the caller\'s thread (S-A-2), prints the same line as the tab', () => {
-    const failures = collectSeedFailures([['dp-metropolis-4', 'Customs house'], ['dp-hamlet-12', 'Charcoal burner'], ['dp-town-36', 'Toll bridge']], ([seed, name]) => {
+    const failures = collectSeedFailures([['dp-metropolis-19', 'Customs house'], ['dp-hamlet-12', 'Charcoal burner'], ['dp-city-98', 'Toll bridge']], ([seed, name]) => {
       expect(pdfDescOf(t[seed], name), `${seed} ${name}`).toBe(institutionDescription(houseOf(t[seed], name), t[seed], { audience: 'owner' }));
     });
     expectNoSeedFailures(failures, 'the PDF prints the tab\'s line for every planted house');
   });
 
   it('THE SHARED PAGE (S-E-2): a set that reads the roster is re-answered on the FLOOR (the docks stand in it); a terrain set is re-answered', () => {
-    const customs = houseOf(t['dp-metropolis-4'], 'Customs house');
-    expect(institutionDescShown(customs, t['dp-metropolis-4'], { audience: 'reader' })).toBe(institutionDescShown(customs, t['dp-metropolis-4'], { audience: 'owner' }));
-    expect(institutionDescShown(customs, t['dp-metropolis-4'], { audience: 'reader' })).not.toBe(customs.desc.trim()); // anchored: the owner's re-answer (line above) differs from the stored line (the S-A owner arm)
+    const customs = houseOf(t['dp-metropolis-19'], 'Customs house');
+    expect(institutionDescShown(customs, t['dp-metropolis-19'], { audience: 'reader' })).toBe(institutionDescShown(customs, t['dp-metropolis-19'], { audience: 'owner' }));
+    expect(institutionDescShown(customs, t['dp-metropolis-19'], { audience: 'reader' })).not.toBe(customs.desc.trim()); // anchored: the owner's re-answer (line above) differs from the stored line (the S-A owner arm)
     expect(institutionDescShown(houseOf(t['dp-hamlet-12'], 'Charcoal burner'), t['dp-hamlet-12'], { audience: 'reader' })).toMatch(/^Kiln crews in the surrounding woodland/);
-    expect(institutionDescShown(houseOf(t['dp-town-36'], 'Toll bridge'), t['dp-town-36'], { audience: 'reader' })).toBe(houseOf(t['dp-town-36'], 'Toll bridge').desc.trim());
+    expect(institutionDescShown(houseOf(t['dp-city-98'], 'Toll bridge'), t['dp-city-98'], { audience: 'reader' })).toBe(houseOf(t['dp-city-98'], 'Toll bridge').desc.trim());
   });
 
   it('a DM\'s edited description (the DM\'s own words, which no table holds) prints as written', () => {
-    expect(institutionDescShown({ name: 'Customs house', desc: 'Our own words.', _userEdits: { desc: { originalValue: 'x' } } }, t['dp-metropolis-4'], { audience: 'owner' })).toBe('Our own words.');
-    expect(institutionDescShown({ name: 'Customs house', desc: 'Our own words.' }, t['dp-metropolis-4'], { audience: 'owner' })).toBe('Our own words.');
+    expect(institutionDescShown({ name: 'Customs house', desc: 'Our own words.', _userEdits: { desc: { originalValue: 'x' } } }, t['dp-metropolis-19'], { audience: 'owner' })).toBe('Our own words.');
+    expect(institutionDescShown({ name: 'Customs house', desc: 'Our own words.' }, t['dp-metropolis-19'], { audience: 'owner' })).toBe('Our own words.');
   });
 
   it('S-A-3: A DM\'s WORDS ARE NEVER RE-ANSWERED: a table line the DM typed verbatim, for a house the final record refuses, prints as the DM wrote it', () => {
-    const m = t['dp-metropolis-4'];
+    const m = t['dp-metropolis-19'];
     const typed = 'Levies charged on all trade in and out by road, collected by officials of crown or town.'; // the docks-less twin, verbatim
     const edited = { ...m, institutions: m.institutions.map((i) => (i.name === 'Customs house' ? { ...i, desc: typed, _userEdits: { desc: { originalValue: i.desc, editedAt: '2026-11-28T00:00:00Z' } } } : i)) };
     const house = houseOf(edited, 'Customs house');

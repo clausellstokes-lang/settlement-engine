@@ -34,7 +34,8 @@ const FALSE_TOWNS = {
   // hall stands at adversarial is metropolis-120 (120 128 of 200), each row's own rung and first words restored
   'r2r-city-52': ['none', 'Nobody at the head of the City-State Council'], // NAMES-1 (CN1): the article
   'r2r-metropolis-120': ['adversarial', "The Thieves' Guild works against"], // the largest size; NAMES-1 (CN1): the article
-  'r2r-town-31': ['adversarial', "The Thieves' Guild works against"], // RE-AIMED (the crime lane, SEAT-CRIME-4 (b)(2)): was equilibrium, 'Nobody at the head of the Guild Council'; the rung read from the new sum. Before that: // NAMES-1 (CN1): the article; the climate alone (TAIL-POWERS-B re-keyed by identity: "... and Guild Council has not set out to stamp ...")
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-31's hall reads equilibrium now; town-142 is the lowest r2r town at adversarial with a crime modifier
+  'r2r-town-142': ['adversarial', "The Thieves' Guild works against"], // was r2r-town-31. RE-AIMED (the crime lane, SEAT-CRIME-4 (b)(2)): was equilibrium, 'Nobody at the head of the Guild Council'; the rung read from the new sum. Before that: // NAMES-1 (CN1): the article; the climate alone (TAIL-POWERS-B re-keyed by identity: "... and Guild Council has not set out to stamp ...")
   // THE EQUILIBRIUM SPECIMEN BY IDENTITY (the crime lane, the chair's YES under SEAT-CRIME-4's ruling (b)(2)): r2r-town-31 held it
   // and left it (the rung read from the new sum, above); r2r-city-74 is the first town of the r2r draw (thorp to city, 200 each)
   // whose hall reads equilibrium now with a crime modifier on its ruler, a line that clears the head and no chip

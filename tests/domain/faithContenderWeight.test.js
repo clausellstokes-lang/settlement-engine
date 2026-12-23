@@ -33,9 +33,12 @@ function cfgFor(seed) {
  * (village-10 48/52, village-13, village-16) or matches (village-23 50/50, town-24 38/38); a third power outweighs it
  * though the governor does not (rr3-town-religious_conversion-rand-3: the Merchant Guilds' 36 over its 33, the Church
  * Council governing at 31). */
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-24's contender outweighs its governor now; r2r-town-18 (33 under a governor's 58) is the town
+// whose governor outweighs in its place, and rr3-town-religious_conversion-rand-126 (32 over a governor's 26, under another's 42) the
+// town of the third power, where rand-3 was
 const SEEDS = ['r2r-village-9', 'r2r-village-19', 'r2r-village-28', 'r2r-village-29', 'r2s-succession_void-village-3',
-  'r2s-succession_void-village-0', 'r2r-village-10', 'r2r-village-13', 'r2r-village-16', 'r2r-village-23', 'r2r-town-24',
-  'rr3-town-religious_conversion-rand-3'];
+  'r2s-succession_void-village-0', 'r2r-village-10', 'r2r-village-13', 'r2r-village-16', 'r2r-village-23', 'r2r-town-18',
+  'rr3-town-religious_conversion-rand-126'];
 
 /** @type {Array<{ seed: string, f: any, gov: number, other: number, lines: readonly string[] }>} */
 const rows = [];

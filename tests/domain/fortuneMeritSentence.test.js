@@ -59,13 +59,15 @@ const WIDEST = [
   ...Object.entries(CARD_KINDS).flatMap(([kind, k]) => Object.keys(k.fields).map((field) => `class:${kind}:${field}`)),
 ].filter((address) => isHideable(address));
 
-/** The six places of PAGES.md (the ruled draft's instrument): [seed, size, dials]. */
+/** The six places of PAGES.md (the ruled draft's instrument): [seed, size, dials].
+ * RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): hxd-metropolis-73, visitor-village-8 and visitor-town-97 have weathered nothing now;
+ * hxd-metropolis-70, visitor-village-1 and visitor-town-9 are the same sizes and dials, each with the merit. */
 const PLACES = [
-  ['hxd-metropolis-73', 'metropolis', {}],
+  ['hxd-metropolis-70', 'metropolis', {}],
   ['visitor-thorp-71', 'thorp', { _randomizePriorities: true }],
   ['visitor-hamlet-21', 'hamlet', { _randomizePriorities: true }],
-  ['visitor-village-8', 'village', { _randomizePriorities: true }],
-  ['visitor-town-97', 'town', { _randomizePriorities: true }],
+  ['visitor-village-1', 'village', { _randomizePriorities: true }],
+  ['visitor-town-9', 'town', { _randomizePriorities: true }],
   ['visitor-city-14', 'city', { _randomizePriorities: true }],
 ];
 
@@ -128,7 +130,7 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const [seed, size, dials] of PLACES) SIX.push({ seed: /** @type {string} */ (seed), record: born(/** @type {string} */ (seed), /** @type {string} */ (size), /** @type {object} */ (dials), 2) });
   // the law-1 town FORCES law 1 in its own config (the flip, 2026-11-23: born markerless it was law 1 only while the dial was dark)
-  LAW1 = born('hxd-metropolis-73', 'metropolis', {}, 1);
+  LAW1 = born('hxd-metropolis-70', 'metropolis', {}, 1);
   for (let i = 0; i < 40 && !UNMERITED; i += 1) {
     const t = born(`visitor-town-${i}`, 'town', { _randomizePriorities: true }, 2);
     if (!meritsOf(t).length && t.powerStructure?.publicLegitimacy?.label) UNMERITED = t;

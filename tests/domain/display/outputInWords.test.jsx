@@ -69,7 +69,7 @@ const T = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   T.noMarket = hxd('thorp', 0);
-  T.all = hxd('city', 3);
+  T.all = hxd('city', 8); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was hxd-city-3, which gets nearly all now; city-8 is the lowest that gets all
   T.siege = census('village', 'under_siege', 0);
   T.sample = [...['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'].flatMap((s) => [0, 1, 2].map((i) => hxd(s, i))),
     ...['hamlet', 'city', 'metropolis'].flatMap((s) => [0, 1].map((i) => census(s, null, i)))];

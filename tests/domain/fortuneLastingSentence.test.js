@@ -86,13 +86,16 @@ const widestOf = (pub) => {
  * Tolerated), Kilwood (both, under 200 years), and two places merited by LASTING alone whose standing opens on the place
  * (Bergstadt under 200 years, Tenoco over), found by seed search on the visitor pool. [seed, size].
  */
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): visitor-village-8, visitor-hamlet-55 and visitor-village-13 hold no lasting merit now. In their places:
+// visitor-village-185 (both merits, over 200 years), visitor-hamlet-155 (LASTING alone, under 200, the standing opens on the place)
+// and visitor-village-154 (the same, over 200): each place holds what the one before it held.
 const PLACES = [
   ['visitor-thorp-52', 'thorp'],
-  ['visitor-village-8', 'village'],
+  ['visitor-village-185', 'village'],
   ['visitor-hamlet-139', 'hamlet'],
   ['visitor-hamlet-31', 'hamlet'],
-  ['visitor-hamlet-55', 'hamlet'],
-  ['visitor-village-13', 'village'],
+  ['visitor-hamlet-155', 'hamlet'],
+  ['visitor-village-154', 'village'],
 ];
 
 /** @param {string} seed @param {string} size @param {number|null} law the marker forced after birthConfig, or none */
@@ -128,8 +131,10 @@ const slotsOf = (record) => ({
   ...TIMES[/** @type {string} */ (spanOf(record))],
 });
 
+/** the names the rows were filled with (onIt cuts one whole) @type {Set<string>} */
+const PLACE_NAMES = new Set();
 /** @param {string} text @param {Record<string, string>} slots */
-const fill = (text, slots) => text.replace(/\{(\w+)\}/g, (/** @type {string} */ _m, /** @type {string} */ k) => slots[k] ?? '');
+const fill = (text, slots) => (PLACE_NAMES.add(slots.place), text).replace(/\{(\w+)\}/g, (/** @type {string} */ _m, /** @type {string} */ k) => slots[k] ?? '');
 
 /**
  * The pool's row filled for this record (the place's name opening it), COMPUTED; null where the row's case is not the
@@ -138,7 +143,11 @@ const fill = (text, slots) => text.replace(/\{(\w+)\}/g, (/** @type {string} */ 
 const fillOf = (record, line) => (caseOf(record) === line.when && spanOf(record) ? fill(line.text, slotsOf(record)) : null);
 
 /** @param {string} sentence the row filled @returns {string} the same row opening on "It" */
-const onIt = (sentence) => `It${sentence.slice(sentence.indexOf(' '))}`;
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): two of the places are named in two words, so the name is cut whole, never at its first space
+const onIt = (sentence) => {
+  const name = [...PLACE_NAMES].filter((n) => sentence.startsWith(`${n} `)).sort((a, b) => b.length - a.length)[0];
+  return `It${sentence.slice(name ? name.length : sentence.indexOf(' '))}`;
+};
 
 /** @param {string} hay @param {string} needle */
 const countOf = (hay, needle) => hay.split(needle).length - 1;
@@ -219,7 +228,7 @@ describe('U7b (a): the LASTING sentence, directly after the standing, where LAST
   it('every place merited by LASTING alone prints the keyed pick, once, right after the standing; nothing else moved', () => {
     expect(DRAWN).toBeTruthy();
     const alone = SIX.filter(({ record }) => caseOf(record) === 'alone');
-    expect(alone.map(({ seed }) => seed)).toEqual(['visitor-thorp-52', 'visitor-hamlet-139', 'visitor-hamlet-55', 'visitor-village-13']);
+    expect(alone.map(({ seed }) => seed)).toEqual(['visitor-thorp-52', 'visitor-hamlet-139', 'visitor-hamlet-155', 'visitor-village-154']);
     const failures = collectSeedFailures(alone, ({ seed, record }) => {
       const merited = paragraphOf(record);
       const { without, bare } = placementOf(record);
@@ -265,7 +274,7 @@ describe('U7b (b): both merits, the fixed line; the "It" opening', () => {
   it('where both merits credit, the fixed line prints directly after the first merit\'s sentence, and no drawn row prints', () => {
     expect(FIXED).toBeTruthy();
     const both = SIX.filter(({ record }) => caseOf(record) === 'both');
-    expect(both.map(({ seed }) => seed)).toEqual(['visitor-village-8', 'visitor-hamlet-31']);
+    expect(both.map(({ seed }) => seed)).toEqual(['visitor-village-185', 'visitor-hamlet-31']);
     const failures = collectSeedFailures(both, ({ seed, record }) => {
       const merited = paragraphOf(record);
       const { without } = placementOf(record);
@@ -309,7 +318,7 @@ describe('U7b (b): both merits, the fixed line; the "It" opening', () => {
 
   it('where both merits credit but the first merit\'s sentence did not print (its event\'s stored name empty), the place takes a drawn row, not the fixed one', () => {
     expect(FIXED).toBeTruthy();
-    const { seed, record } = /** @type {{ seed: string, record: any }} */ (SIX.find((p) => p.seed === 'visitor-village-8'));
+    const { seed, record } = /** @type {{ seed: string, record: any }} */ (SIX.find((p) => p.seed === 'visitor-village-185'));
     // the planted record: the weathered event's stored name emptied in a copy, the merits it credits unchanged
     const planted = structuredClone(record);
     const original = String(/** @type {any} */ (weatheredCatastrophe(record)).name).trim();

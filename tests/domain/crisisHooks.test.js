@@ -253,7 +253,7 @@ describe('crisisHooksOf: a plural power agrees', () => {
   });
 });
 
-// R2-CODE-B-9: the plague slot on the census's own births (CENSUS-2 seeds and dials): r2r-town-37's lever is the dean
+// R2-CODE-B-9: the plague slot on the census's own births (CENSUS-2 seeds and dials): r2s-plague_onset-town-5's lever is the dean
 // of the parish churches (the red); r2s-plague_onset-thorp-0's is the temporary Healer and r2r-city-19's the
 // apothecary (the guards, whose levers ARE healers and keep their names).
 describe('the plague slot on born towns: the dean is not named the healer, the healers still are', () => {
@@ -270,10 +270,11 @@ describe('the plague slot on born towns: the dean is not named the healer, the h
   };
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 60_000);
 
-  it('r2r-town-37: the dean holds the lever and the sentence keeps its own words', () => {
-    const s = born('r2r-town-37');
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-37 keeps an apothecary now, who holds the lever; r2s-plague_onset-town-5's dean holds it
+  it('r2s-plague_onset-town-5: the dean holds the lever and the sentence keeps its own words', () => {
+    const s = born('r2s-plague_onset-town-5');
     const hook = plagueHookOf(s);
-    // re-keyed at the landing: town-37 keeps no healer, so it stores the data lane's twin (745c05a1f), its own words kept
+    // re-keyed at the landing: a town that keeps no healer stores the data lane's twin (745c05a1f), its own words kept
     expect(hook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural. Reaching them means crossing a quarantine that is not being enforced consistently.');
   });
 
