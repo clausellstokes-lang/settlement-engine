@@ -32,7 +32,7 @@ export const getPriorities = (config = {}) => ({
  * @param {any} [config] @returns {number}
  */
 export const neighbourMilitaryFactorOf = (config = {}) => {
-  const neighborType = (config?.neighborRelationship?.relationshipType || '').toLowerCase();
+  const { neighborRelationship } = config ?? {}, neighborType = (neighborRelationship?.relationshipType || '').toLowerCase(); // written by steps/resolveNeighbour.js where a neighbour is bound
   for (const [kind, factor] of Object.entries(DEFENCE_TUNING.neighbour)) if (neighborType.includes(kind)) return factor;
   return 1;
 };
@@ -220,7 +220,7 @@ export const hasTeleportationInfra = (institutions = [], config = {}) => {
   // masonry — no magic, no magical trade. Checked BEFORE _magicTradeOnly so a
   // stale injected flag can never resurrect magical transit in a no-magic
   // campaign. Internal guard: call sites no longer need to re-check magicExists.
-  if (config?.magicExists === false) return false;
+  const { magicExists } = config ?? {}; if (magicExists === false) return false;
   // _magicTradeOnly flag is set by isolationGenerator after injection, or pre-derived
   // by generateSettlement before the structural validator runs — trust it explicitly.
   if (config?._magicTradeOnly === true) return true;
@@ -389,7 +389,7 @@ export const getInstFlags = (config = {}, institutions = []) => {
   const crimeDegradeMilitary = Math.min(1, Math.max(0.42, 1 - (criminalEffective - 50) / 170));
   const militaryInstMult     = inst.hasMilitaryInst ? 1.0 : 0.4;
 
-  const neighborType = (config.neighborRelationship?.relationshipType || '').toLowerCase();
+  const { neighborRelationship } = config, neighborType = (neighborRelationship?.relationshipType || '').toLowerCase();
   const neighborMilMult = neighbourMilitaryFactorOf(config); // COHERENCE-UPKEEP-5 (R14): the one reading, shared with defence
 
   const militaryEffective = clamp(
