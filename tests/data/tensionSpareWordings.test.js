@@ -140,6 +140,17 @@ describe('PAGE-2 T1 · a tension\'s spare wordings, used always', () => {
     const base = BASE_SEEDS.map((row) => bornWith(baseGen, row));
     vi.doUnmock('../../src/data/historyData.js');
     vi.resetModules();
+    // THE QUOTE (2026-12-23, RUN 24): `history.siegeNarrative` closes on the first current tension's own sentence
+    // (siegeCapability.js), so a tension that takes a spare wording takes it there too. The base's line is asked for with that
+    // one sentence said as the town says it now, and is then compared to the letter; every other line is compared as it stands.
+    let quotes = 0;
+    const requoted = (b, now) => {
+      const line = b.history?.siegeNarrative;
+      const said = `: ${b.history?.currentTensions?.[0]?.description}.`;
+      if (typeof line !== 'string' || !line.endsWith(said)) return b;
+      quotes++;
+      return { ...b, history: { ...b.history, siegeNarrative: `${line.slice(0, -said.length)}: ${now.history.currentTensions[0].description}.` } };
+    };
     const mask = (s) => JSON.parse(JSON.stringify({ ...s, history: { ...s.history,
       currentTensions: (s.history?.currentTensions || []).map((t) => ({ ...t, description: '<masked>' })) } }));
     let tensions = 0;
@@ -147,13 +158,14 @@ describe('PAGE-2 T1 · a tension\'s spare wordings, used always', () => {
     expectNoSeedFailures(collectSeedFailures(BASE_SEEDS, (row) => {
       const i = BASE_SEEDS.indexOf(row);
       const now = towns.find((t) => t.row.seed === row.seed).s;
-      expect(mask(now), row.seed).toEqual(mask(base[i]));
+      expect(mask(now), row.seed).toEqual(mask(requoted(base[i], now)));
       base[i].history.currentTensions.forEach((t, j) => {
         tensions++;
         if (t.description !== now.history.currentTensions[j].description) moved++;
       });
     }), 'T1 (4): every field but the tensions\' descriptions is unchanged against the base');
     console.info(`[T1] tensions whose text moved: ${moved} of ${tensions} (${((100 * moved) / tensions).toFixed(1)}%) over ${BASE_SEEDS.length} towns`);
+    expect(quotes, 'premise: a living memory that quotes a tension is in the sample').toBeGreaterThan(0);
     expect(moved, 'premise: the base is the tree before the cure (the choice moved some tension)').toBeGreaterThan(0);
   }, 600_000);
 });
