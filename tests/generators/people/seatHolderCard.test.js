@@ -11,6 +11,7 @@
  * Births through birthConfig with the census's dials (DEFAULT_CONFIG and the browser's random dials, the review's
  * own seeds): literals, read from the record.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the holder's card is the same card by id, its people drawn anew: r2r-thorp-0 Isa, r2s-occupied-city-0 Tansea Krestos son of Anorewos, r2r-city-0 Seble Maryam daughter of Pawlos; the Archmage's seat r2r-town-1 -> r2r-city-17 (the arcane hold no seat in r2r-town 0..399; the lowest seat with an Archmage in the next family)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -93,10 +94,10 @@ describe('COHERENCE-POWERS-5 — the seat-holder\'s card (REVIEW-POWERS-2 N1–N
 
   it('N1: the review\'s four towns — the holder reads the seat\'s row, office first, house second', () => {
     const cases = {
-      'r2r-thorp-0': 'Eight Lizard',
+      'r2r-thorp-0': 'Isa',
       'r2s-insurgency-town-0': 'Munā al-Sahliyya', // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_parish_churches_2_5, its seat line as before; was Ghazi al-Rumi
-      'r2s-occupied-city-0': 'Radulf Gürtler',
-      'r2r-city-0': 'Ljubica daughter of Zoran',
+      'r2s-occupied-city-0': 'Tansea Krestos son of Anorewos',
+      'r2r-city-0': 'Seble Maryam daughter of Pawlos',
     };
     const misses = [];
     for (const [seed, name] of Object.entries(cases)) {
@@ -117,13 +118,14 @@ describe('COHERENCE-POWERS-5 — the seat-holder\'s card (REVIEW-POWERS-2 N1–N
     expect(misses).toEqual([]);
   }, 600_000);
 
-  it('N2: the review\'s two towns — the city\'s Lord Burgomaster and the town\'s Archmage read high', () => {
+  it('N2: the review\'s two towns — the city\'s Lord Burgomaster and the arcane seat\'s Archmage read high', () => {
     const misses = [];
     // RE-PINNED 2026-12-14 (NAME FORMS C 2, the Arabic-inspired row): r2r-town-1's holder is the same card, npc_teleportation_circle; was Tabassum al-Dimashqi
-    for (const [seed, name] of Object.entries({ 'r2r-city-0': 'Ljubica daughter of Zoran', 'r2r-town-1': 'Lamia bint Man' })) {
+    for (const [seed, name] of Object.entries({ 'r2r-city-0': 'Seble Maryam daughter of Pawlos', 'r2r-city-17': 'Boghach of the Tuhsi' })) {
       const s = born(seed);
       const c = holderOf(s);
       if (c?.name !== name) misses.push(`${seed}: the seat row names ${c?.name}, not ${name}`);
+      else if (seed === 'r2r-city-17' && !/archmage/i.test(c.role)) misses.push(`${seed}: premise: the holder is an Archmage, not ${c.role}`);
       else if (c.influence !== 'high' || !(c.power >= 8 && c.power <= 10)) misses.push(`${seed}: ${name} reads ${c.influence} (power ${c.power})`);
     }
     expect(misses).toEqual([]);

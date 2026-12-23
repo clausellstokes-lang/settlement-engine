@@ -8,6 +8,7 @@
  * The towns are the nine of the 600 Create births (ACCEPT A's config, seeds ar28-create-<i>) whose record held such a pair
  * at 05013bf60c, the last commit before D-2: 10 ties and 6 goal lines among them.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the nine births of the 600 whose record holds a crossed pair with assignHandlers' pool off; 4, 430 and 460 stay, 220 268 406 418 562 581 hold none now and give way to 11 40 173 203 239 256
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -24,7 +25,7 @@ const CREATE = Object.freeze({
 });
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** The nine towns whose record held a crossed pair before D-2 (index, name). */
-const NINE = /** @type {const} */ ([[4, 'Melantopia'], [220, 'Khadatdavan'], [268, 'Nordwarden'], [406, 'Tamhnach Gob'], [418, 'Neuenhoven'], [430, 'Charmura'], [460, 'Khor al-Tamr'], [562, 'Polynaulochos'], [581, 'Hosasandra']]); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
+const NINE = /** @type {const} */ ([[4, 'Melantopia'], [11, 'Cozyahualco'], [40, 'Megalzeugma'], [173, 'Somapat'], [203, 'Tepetlatlauhca'], [239, 'Periyaner'], [256, 'Hieraara'], [430, 'Charmura'], [460, 'Khor al-Tamr']]); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
 
 /** Every crossed pair's residue on the record: its ties and its ALLEGIANCE goal lines. @param {any} t */
 function residuesOf(t) {

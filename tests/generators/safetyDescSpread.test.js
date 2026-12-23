@@ -128,6 +128,18 @@ describe('(b) every pool row the line prints is admitted by the FINAL record', (
   }, SLOW);
 });
 
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the 150 places a size no longer hold two of the kinds arm (c)
+// names. The kinds stand; arm (c) alone reads two births more (the bar's sample is the same 150): the lowest further
+// hxd-village seed that reads Moderate behind walls with no force, and, since none of hxd-village 0..899 or hxd-town 0..499
+// reads Moderate behind walls with a militia alone, the lowest hxd-village seed that does so with the two houses required
+// by the form's own settings.
+const FURTHER = Object.freeze([
+  { seed: 'hxd-village-194', toggles: {} },
+  { seed: 'hxd-village-41', toggles: { 'village::Defense::Citizen militia': { require: true }, 'village::Defense::Palisade or earthworks': { require: true } } },
+]);
+const furtherBorn = () => FURTHER.map(({ seed, toggles }) => ({ seed, t: /** @type {any} */ (generateSettlementPipeline(
+  birthConfig({ ...DEFAULT_CONFIG, settType: 'village', ...(Object.keys(toggles).length ? { _institutionToggles: toggles } : {}) }), null, { seed, customContent: {} })) }));
+
 /** Today's line, spelled as the writer spelled it before the cure, for the branches the cure composes. */
 const TODAY = Object.freeze({
   tiny: 'The neighbours keep an eye on one another, and what trouble there is, everyone soon hears of.',
@@ -141,8 +153,8 @@ describe('(c) canonical at zero: a seedless call prints today\'s line in every c
   it('Moderate (small place; village and up under each force; walls or none) and Unsafe with a garrison, byte for byte', async () => {
     const seen = new Set();
     const wrong = [];
-    for (const size of SIZES) {
-      for (const b of await bornOf(size)) {
+    for (const size of [...SIZES, 'further']) {
+      for (const b of size === 'further' ? furtherBorn() : await bornOf(size)) {
         const { config, tier, institutions } = b.t;
         const p = generateSafetyProfile(config, tier, institutions); // no active stream: seedless
         const d = defenceOf({ institutions });

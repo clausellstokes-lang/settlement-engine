@@ -41,6 +41,7 @@
  *
  * @enforced-by this test
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest u6p-village that shows each case under the settings here: u6p-village-3 -> 4 (the Merchants hold the Elder Council by R2 and a conflict clause stands on the row), u6p-village-18 -> 140 (the Military holds the seat at rank 2; the lower seeds at that rank, 2 6 53, are a Manor's); each W line is the pool's row for the new holder
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 /** The switches, read live by the mocks: the build (`lit`), fortune's dial (`fortune`), the new paths forced off (`off`), a holder planted (`holder`). */
@@ -237,7 +238,7 @@ describe('U6 (4): the licensed pair takes W2', () => {
 describe('U6 (5): under law 1 not one byte moves', () => {
   it('five births (a town, a village, a city, and two lit witness seeds born dark, one an R2 seat), law 1, against law 1 with the new paths and the final-record pass off', () => {
     // every row run and collected, never an `each` (sovereigntyLightingContract's park debt only shrinks)
-    expectNoSeedFailures(collectSeedFailures([['town', 'u6d-town-0'], ['village', 'u6d-village-0'], ['city', 'u6d-city-0'], ['city', 'u6t-city-4'], ['village', 'u6p-village-3']], ([settType, seed]) => {
+    expectNoSeedFailures(collectSeedFailures([['town', 'u6d-town-0'], ['village', 'u6d-village-0'], ['city', 'u6d-city-0'], ['city', 'u6t-city-4'], ['village', 'u6p-village-4']], ([settType, seed]) => {
       build(false);
       sw.off = false;
       const on = born(settType, seed);
@@ -259,21 +260,21 @@ function diffPaths(a, b, at = '') {
 }
 
 describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the final record (R2)', () => {
-  it('u6p-village-3 (a village): the Merchant Guilds hold the Elder Council by R2; W1 and W3 land, and the pass runs after the cast and before the conflicts read the row', () => {
+  it('u6p-village-4 (a village): the Merchant Guilds hold the Elder Council by R2; W1 and W3 land, and the pass runs after the cast and before the conflicts read the row', () => {
     build(true);
     sw.off = true;
-    const before = born('village', 'u6p-village-3');
+    const before = born('village', 'u6p-village-4');
     sw.off = false;
-    const after = born('village', 'u6p-village-3');
+    const after = born('village', 'u6p-village-4');
     expect(holderOf(/** @type {any} */ (after), { audience: 'owner' }).rule, 'the holder is the person\'s first power (R2)').toBe('R2');
     const row = (/** @type {any} */ s) => s.powerStructure.factionRelationships.find((/** @type {any} */ r) => r.pair.includes('Elder Council') && r.pair.includes('Merchants'));
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants');
     expect(row(after).narrative, 'W1, then the conflicts\' clause on the rewritten row')
       // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "The Elder Council's seats are filled by the Merchant Guilds. Even so, ..."
-      .toBe('The Merchants sit in the Elder Council and make its rulings. Even so, the two are now at odds over a broken promise of support.');
+      .toBe('Whoever comes before the Elder Council comes before the Merchants. Even so, the two are now at odds over hoarding against a rise in price.');
     // anchored: the pre-U6 row had the seat need the holder's taxes and loans
     expectPresentThenAbsent(row(before).narrative, row(after).narrative, 'needs the taxes and loans', 'the R2 form<->holder row');
-    expect(holder(after).desc, 'W3 on the R2 holder').toBe('The established merchants fund civic works. They sit in the Elder Council themselves, and its rulings are their own.');
+    expect(holder(after).desc, 'W3 on the R2 holder').toBe('The established merchants fund civic works. They hold the Elder Council, and nothing it decides is decided without them.');
     // THE ORDERING PROOF (E65 (e)): the pass ran once, on a record whose people were cast, before `withConflictRelations` wrote its clause
     expect(sw.passCalls.length, 'the pass ran once on the lit birth').toBe(1);
     expect(sw.passCalls[0].npcs, 'the people were cast when the pass ran').toBeGreaterThan(0);
@@ -281,16 +282,16 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
     expect(row(after).narrative.includes(' Even so, '), 'the conflicts read the rewritten row after it').toBe(true);
   });
 
-  it('u6p-village-18 (a village): a RANK-2 holder (the Military Party) takes W3 in place of "always at the table"', () => {
+  it('u6p-village-140 (a village): a RANK-2 holder (the Military Party) takes W3 in place of "always at the table"', () => {
     build(true);
     sw.off = true;
-    const before = born('village', 'u6p-village-18');
+    const before = born('village', 'u6p-village-140');
     sw.off = false;
-    const after = born('village', 'u6p-village-18');
+    const after = born('village', 'u6p-village-140');
     const holder = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Military');
     expect(after.powerStructure.factions.indexOf(holder(after)), 'the holder stands at rank 2').toBe(2);
     // // births (d) re-deal (2026-12-21, the chair's ruling D): the W line is a variant keyed on the holder's name, born now under the simpler name, so the same seed draws another line of the same pool; was "They are the ones who sit in the Headman's Authority, and its word is theirs."
-    expect(holder(after).desc, 'W3 at rank 2').toContain("They sit in the Headman's Authority themselves, and its rulings are their own.");
+    expect(holder(after).desc, 'W3 at rank 2').toContain('They are the ones who sit in the Elder Council, and its word is theirs.');
     // anchored: the pre-U6 rank-2 holder was "always at the table"
     expectPresentThenAbsent(holder(before).desc, holder(after).desc, 'They are always at the table, but cannot set their own terms.', 'the rank-2 holder');
   });
@@ -314,9 +315,9 @@ describe('U6 (6): THE FINAL-RECORD PASS (E65): the holder known only on the fina
   it('it draws nothing from the stream (E65 (a)): a lit birth with the pass off differs only in the rows it rewrites', () => {
     build(true);
     sw.passOff = true;
-    const off = born('village', 'u6p-village-3');
+    const off = born('village', 'u6p-village-4');
     sw.passOff = false;
-    const on = born('village', 'u6p-village-3');
+    const on = born('village', 'u6p-village-4');
     const moved = diffPaths(JSON.parse(JSON.stringify(off)), JSON.parse(JSON.stringify(on)));
     expect(moved.length, 'the pass moved the record').toBeGreaterThan(0);
     expect(moved.filter((p) => !/^powerStructure\.(factionRelationships\.\d+\.narrative|factions\.\d+\.desc)$/.test(p)), 'nothing else moved').toEqual([]);
@@ -363,9 +364,9 @@ describe('U6 (8): THE LADDER\'S TOTALITY (E70 (a)): every rank line the ladder w
 });
 
 describe('U6 (9): A NAMED GAP (E70 (b)): regenSection("npcs") re-runs no final-record pass', () => {
-  it('u6p-village-3 (a village, R2): the people regenerated, the holder stands, and its lines are the birth\'s, carried, not re-derived', () => {
+  it('u6p-village-4 (a village, R2): the people regenerated, the holder stands, and its lines are the birth\'s, carried, not re-derived', () => {
     build(true);
-    const birth = born('village', 'u6p-village-3');
+    const birth = born('village', 'u6p-village-4');
     sw.passCalls = [];
     const { _preservation, ...parts } = /** @type {any} */ (regenNPCsPipeline(birth, birth.config, { seed: 'u6r-0' }));
     const after = { ...birth, ...parts };
@@ -380,7 +381,7 @@ describe('U6 (9): A NAMED GAP (E70 (b)): regenSection("npcs") re-runs no final-r
     const desc = (/** @type {any} */ s) => s.powerStructure.factions.find((/** @type {any} */ f) => f.faction === 'Merchants').desc;
     expect(row(after), 'the form<->holder row is the birth\'s').toBe(row(birth));
     expect(desc(after), 'the holder row is the birth\'s').toBe(desc(birth));
-    expect(desc(after), 'and it still says the holder holds the seat').toContain('They sit in the Elder Council themselves, and its rulings are their own.');
+    expect(desc(after), 'and it still says the holder holds the seat').toContain('They hold the Elder Council, and nothing it decides is decided without them.');
   });
 });
 

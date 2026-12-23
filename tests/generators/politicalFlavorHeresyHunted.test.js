@@ -6,11 +6,12 @@
  * the Faith tab's "…hunts heresy openly…" line reads). The row's words are unchanged; a refused row resolves draw-free to
  * the hash argmax over the admitted rows (`historyCoherence.js :: flavorOf`), inside its own substream.
  *
- * The town is the acceptance read's: seed accb-1204-w3-4 "Becanha" (a city, culture mesoamerican, magic off, the store's
+ * The town is the acceptance read's: seed accb-1204-w3-4 "Becanha" (read as a town since 2026-12-23, a city before; culture mesoamerican, magic off, the store's
  * random sliders), whose heresy stance is 'hunted'.
  *
  * @enforced-by npx vitest run tests/generators/politicalFlavorHeresyHunted.test.js
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): accb-1204-w3-4 is read as a town: with the row's exclusion off none of 600 cities of the family draws the wariness line under a hunt now, and the town of this very seed does
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -28,7 +29,7 @@ describe('AR-10: the wariness row is not drawn where the faith hunts heresy now'
   /** @type {any} */ let becanha;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    becanha = generateSettlementPipeline(birthConfig({ settType: 'city', culture: 'mesoamerican', magicExists: false, _randomizePriorities: true }), null, { seed: 'accb-1204-w3-4', customContent: {} });
+    becanha = generateSettlementPipeline(birthConfig({ settType: 'town', culture: 'mesoamerican', magicExists: false, _randomizePriorities: true }), null, { seed: 'accb-1204-w3-4', customContent: {} });
   });
 
   it('the fixture: Matlalapan (Becanha in the older names) hunts heresy', () => {

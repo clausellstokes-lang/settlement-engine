@@ -92,7 +92,8 @@ describe('COHERENCE-POWERS-8 R2 · a woman\'s row agrees with her card', () => {
     // the six read 9 ends at 3909655c3. p8-city-3 is added, the first town of the same scan at 3909655c3 with the exposure
     // that the list did not hold (Yasmeen ibn Sina, the senior abbot, 3 rows); the scan read exposure only.
     let gendered = 0;
-    const failures = collectSeedFailures(['p8-town-138', 'p8-town-10', 'p8-city-10', 'p8-metropolis-11', 'p8-city-3', 'p8-city-1', 'p8-village-1'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the seven read 9 ends; the floor of 10 stands and the sample takes p8-city-0 (3 ends)
+    const failures = collectSeedFailures(['p8-town-138', 'p8-town-10', 'p8-city-10', 'p8-metropolis-11', 'p8-city-3', 'p8-city-1', 'p8-village-1', 'p8-city-0'], (seed) => {
       const wrong = ends(born(seed)).filter(([c, word]) => {
         if (c.gender !== 'female') return word !== c.role;
         // RE-KEYED BY IDENTITY (TAIL-TITLES K-C): the exposure is the FACE she holds (`institution.title`); her role now bears its form

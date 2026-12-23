@@ -9,6 +9,7 @@
  * Each prints the line true at its label or in that state (power/claimStanding.js :: settleClaimsToLabel;
  * power/factionStanding.js :: annotateFactionStanding). RED AT THE BASE (bcad1a358) on every cured pair; KEEP pairs green.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest unlisted r2r-city whose craft guild stands Suppressed on the secondary line, r2r-city-58 -> r2r-city-23
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
@@ -142,7 +143,7 @@ describe('TAIL-POWERS batch 2 · the towns read: what each prints instead (birth
         "Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.",
         "The trades regulate their own production and apprenticeships, but carry little weight beyond the workshops."
     ],
-    "r2r-city-58": [
+    "r2r-city-23": [
         "Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.",
         "The trades regulate their own production and apprenticeships, but carry little weight beyond the workshops."
     ],

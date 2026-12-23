@@ -11,6 +11,7 @@
  * presence" where no garrison stands (3). A DECLARED MOVE: `powerStructure.stability` in those 20 towns, nothing else.
  * Births as the census's 720 (each pair red at the base); KEEP: each word where the record bears it.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): r2r-town-54 -> r2r-metropolis-40 (a religious power of weight under a seat that is no church: none of r2r-town 0..399, so the file's next family); r2r-town-9 -> r2r-town-25 (a garrison, the plain word)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -78,8 +79,8 @@ describe('TAIL-POWERS-3 · batch 1: the account names a power by its prose form;
   const KEEP = /** @type {Record<string, string>} */ ({
     'r2r-thorp-0': 'Stable', // no Legitimacy Crisis
     'r2r-metropolis-11': 'Stable (theocratic governance)', // a High Theocratic Council governs
-    'r2r-town-54': 'Stable (theocratic governance)', // a religious power of weight stands
-    'r2r-town-9': 'Ordered (strong military presence)', // a garrison stands
+    'r2r-metropolis-40': 'Stable (theocratic governance)', // a religious power of weight stands (26), a Ducal Governorship governs
+    'r2r-town-25': 'Ordered (strong military presence)', // a garrison stands
   });
   for (const [seed, keep] of Object.entries(KEEP)) {
     it(`KEEP ${seed}: "${keep}" still prints where the record bears it`, () => {
