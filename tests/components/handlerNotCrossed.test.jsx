@@ -165,7 +165,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     expectAbsentWithAnchor(text, 'handled by Hovawib Josefs', 'handled by Volfmar Schenkel', 'Breitenholz: the Thieves\' Guild\'s leader handles no Underground agent');
   });
 
-  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Svetloaw keeps a handler who sits in a criminal SEAT', () => {
+  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Endagebeya keeps a handler who sits in a criminal SEAT', () => {
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
     const veda = savedBeforeD2(born(430, 'city'));
     expect(veda.name).toBe('Charmura');
@@ -188,13 +188,16 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     // that holds the premise on the merged tree; the town, its third and the handler are named anew
     // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane): the same birth and the same two cards' places under their new names (was
     // Krasnotsy: Stepan Stepanov through Veronika Cvjetkovi\u0107)
-    const nanda = born(234, 'city');
-    expect(nanda.name).toBe('Svetloaw');
-    const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Yan Glebov');
+    // RE-KEYED 2026-12-23 (RUN 22): was ar28-create-234 (Svetloaw, Yan Glebov through Ksenia Vladislavova), whose three hold no such handler now;
+    // -1294 is the lowest of the cities ar28-create-0..1599 that hold the premise (no metropolis of 0..399 does): the opening's figures
+    // (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const nanda = born(1294, 'city');
+    expect(nanda.name).toBe('Endagebeya');
+    const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Amata Giyorgis daughter of Walda Gabreel');
     const seat = nanda.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning);
     expect(seat.category, 'the premise: a criminal seat').toMatch(/criminal/);
     expect(nanda.npcs.find((/** @type {any} */ c) => c.name === kept.answersTo?.handler).memberships.map((/** @type {any} */ m) => m.power), 'the premise: the handler sits in the guild and in the criminal seat').toEqual(expect.arrayContaining(['The Hidden Hand', seat.faction]));
-    expect(kept.answersTo).toEqual({ guild: 'The Hidden Hand', handler: 'Ksenia Vladislavova' });
+    expect(kept.answersTo).toEqual({ guild: 'The Hidden Hand', handler: 'Lazab Warqa daughter of Matewos' });
   }, 120000);
 
   it('the house "Backs" lines are the record\'s, unchanged by the reader', () => {

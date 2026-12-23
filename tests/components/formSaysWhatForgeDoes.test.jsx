@@ -148,11 +148,13 @@ describe('Exports, whichever size a choice was made at (312, 323)', () => {
 
 describe('Institutions', () => {
   const WIZ = "Wizard's tower";
-  const born = (toggles) => generateSettlementPipeline(birthConfig({ settType: 'city', magicExists: true, priorityMagic: 50, _institutionToggles: toggles }), null, { seed: 'form-says-0', customContent: {} })
+  // RE-KEYED 2026-12-23 (RUN 22): was form-says-0; its own size places the tower now, so a force taken back could not show; the lowest of the family whose own size does not: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  const born = (toggles) => generateSettlementPipeline(birthConfig({ settType: 'city', magicExists: true, priorityMagic: 50, _institutionToggles: toggles }), null, { seed: 'form-says-2', customContent: {} })
     .institutions.some((i) => i.name === WIZ);
 
   test('one forced before Size changed is forced still, as the forge places it; the press takes it back (323)', () => {
     const toggles = { [`town::Magic::${WIZ}`]: FORCED };
+    expect(born({}), 'premise: its own size does not place it').toBe(false);
     expect(born(toggles), 'the forge places it').toBe(true);
     seat({ settType: 'city' }, { institutionToggles: toggles });
     const { container } = render(<InstitutionalGrid />);
