@@ -320,12 +320,12 @@ function AddingPage({ kind, saveId, onClose }) {
             {searchField}
             <RedKey town={town} />
             {kind === 'trade' && (
-              <div className="tp-sizes" role="group" aria-label={W.sides}>
+              <div className="tp-sizes" role="group" aria-label={W.sides} data-blot-set="">
                 {[['export', W.exports], ['import', W.imports]].map(([id, words]) => <Button key={id} size="sm" variant={side === id ? 'primary' : 'ghost'} aria-pressed={side === id} onClick={() => setSide(id)}>{words}</Button>)}
               </div>
             )}
             {kind === 'institution' && (
-              <div className="tp-sizes" role="group" aria-label={W.sizes}>
+              <div className="tp-sizes" role="group" aria-label={W.sizes} data-blot-set="">
                 {[null, ...SIZES].map((id) => (
                   <Button key={id || 'all'} size="sm" variant={size === id ? 'primary' : 'ghost'} aria-pressed={size === id} onClick={() => setSize(id)}>{id ? sizeWord(id) : ALL_SIZES}</Button>
                 ))}

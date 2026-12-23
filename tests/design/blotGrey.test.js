@@ -7,7 +7,10 @@
  *       painted top bar, the phone's bottom bar, the sign-in sheet or the pop-up;
  *   (3) the grey is found inside a set marked `data-blot-set`, by `:has()`, and painted in the late ink alone;
  *   (4) the fade is the site's ink time on its ink curve, and stands only where more motion is not refused;
- *   (5) the late sheet sets no size, padding, margin or font: nothing moves.
+ *   (5) the late sheet sets no size, padding, margin or font: nothing moves;
+ *   (6) a row of one choice is marked `data-blot-set` (the chosen one greys while another is under the pointer), a row where
+ *       several may stand chosen `data-blot-each` (the grey is the one under the pointer, the one a press takes off; the
+ *       owner's question of 2026-12-23: the grey shows what is left, and what is being clicked off).
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -59,5 +62,27 @@ describe('the grey blot, as the late sheet writes it', () => {
   it('(5) nothing of it sets a size, a padding, a margin or a font', () => {
     expect(grey).toContain('--blot-hover-ink');
     expect(grey).not.toMatch(/(^|[\s;{])(width|height|min-width|min-height|padding|margin|font-size|font-weight|border-width|line-height)\s*:/); // anchored: the same rules are found to hold the hover ink on the line above
+  });
+
+  const src = (p) => readFileSync(resolve(process.cwd(), 'src', 'components', p), 'utf-8');
+  const marks = (text, mark) => text.split(mark).length - 1;
+
+  it('(6) a row of one choice is a set', () => {
+    for (const [file, n] of [['townPages/TownAddingPage.jsx', 2], ['compendium/CatalogTabs.jsx', 1], ['gallery/MakerSharing.jsx', 4],
+      ['new/tabs/EconomicsTab.jsx', 1], ['new/tabs/RelationshipsTab.jsx', 2]]) {
+      expect(marks(src(file), 'data-blot-set'), `${file}: its rows of one choice`).toBe(n);
+    }
+    // the archetypes stand in several groups and are one choice: the section is the set
+    expect(src('generate/CharacterPresetCard.jsx')).toContain('<section className="cr-section" aria-labelledby="cr-character" data-blot-set="">');
+  });
+
+  it('(6) a row where several may stand chosen greys the one under the pointer alone', () => {
+    for (const [file, n] of [['ConfigurationPanel.jsx', 4], ['townPages/TownAddingPage.jsx', 1], ['gallery/ReadersSay.jsx', 1],
+      ['new/tabs/InstitutionsTab.jsx', 1], ['compendium/CustomContentEditor.jsx', 1], ['admin/AdminTrendsPanel.jsx', 1]]) {
+      expect(marks(src(file), 'data-blot-each'), `${file}: its rows of several`).toBe(n);
+    }
+    expect(marks(src('ConfigurationPanel.jsx'), 'data-blot-set'), 'no crisis turns grey because another is under the pointer').toBe(0);
+    expect(src('generate/ChoiceGroup.jsx')).toContain("many ? { 'data-blot-each': '' } : { 'data-blot-set': '' }");
+    expect(grey).toMatch(/\[data-blot-each\] \.sf-blot\[aria-pressed="true"\]:not\(:disabled\):hover::before \{\s*background-color: var\(--oc-btn-blotgrey\);/);
   });
 });

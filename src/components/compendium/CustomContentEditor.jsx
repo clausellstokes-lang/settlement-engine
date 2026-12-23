@@ -99,7 +99,7 @@ function ChoicePills({ field, options, draft, setDraft }) {
   const mobile = useIsMobile();
   const selected = new Set(listValue(draft[field]));
   return (
-    <div data-blot-set style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '4px 0' }}>
+    <div data-blot-each="" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, padding: '4px 0' }}>
       {orderByName(options, option => optionPrinted(field, option)).map(option => {
         const active = selected.has(option);
         return (

@@ -206,7 +206,7 @@
       --sf-link-ink: var(--oc-btn-blotchosenink);
       color: var(--oc-btn-blotchosenink);
     }
-    /* (b) where dozens stand chosen at once (`data-blot-each`, REMOVING 1): the grey is the chosen one's under the pointer, and no other's */
+    /* (b) where several may stand chosen at once (`data-blot-each`, REMOVING 1): the grey is the chosen one's under the pointer, and no other's */
     [data-blot-each] .sf-blot[aria-pressed="true"]:not(:disabled):hover::before { background-color: var(--oc-btn-blotgrey); }
     /* (b) the grey: the chosen one of a set while another choice of it is under the pointer */
     [data-blot-set]:has(:is(button, a[href], [role="tab"], [role="radio"], [role="option"]):not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not(.is-on):hover)
@@ -222,7 +222,7 @@
       transition: background-color var(--oc-motion-ink) var(--oc-ease-ink);
     }
     /* the chosen option keeps the wave's own settling (a11y.css) beside the fade */
-    [data-blot-set] .sf-blot.sf-btn:is([aria-pressed], [aria-checked], [aria-selected]):not([data-skin='launch']):not(:disabled)::before {
+    :is([data-blot-set], [data-blot-each]) .sf-blot.sf-btn:is([aria-pressed], [aria-checked], [aria-selected]):not([data-skin='launch']):not(:disabled)::before {
       transition: --sf-wave-reach 600ms ease-out, background-color var(--oc-motion-ink) var(--oc-ease-ink);
     }
   }
