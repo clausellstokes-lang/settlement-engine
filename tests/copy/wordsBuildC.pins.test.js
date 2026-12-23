@@ -339,7 +339,7 @@ export const HAND_BANKED = {
     ['src/components/primitives/AvailableAtLaunchDialog.jsx', 'house: library', '07a3472be8c7d003'],
     // PLAIN REST 1, unit 5: re-keyed by identity from 6b4073c49958532e (D6's "... to show it here." cut).
     ['src/components/screen/DmScreen.jsx', 'house: library', '07912b09d91c0faf'],
-    ['src/components/settlements/CampaignFolder.jsx', 'house: library', 'fe1ffd9e6115b12f'],
+    // CampaignFolder.jsx's row fe1ffd9e6115b12f left with its sentence, by the door at 02b1f6452a (RUN 8).
     // RE-PINNED (the chair's ruling of 16:16 UTC on 2026-12-19): from 78021194a1fc27e8; the line drawn now, "This
     // cannot be undone. {expected} stays in your Library, marked destroyed.", was written by `e474954e03` (STRICT F 1,
     // the Library's and the DM Screen's words built by the table), by `git log -S` on merge 18 `2836fee819a9`.
@@ -350,7 +350,8 @@ export const HAND_BANKED = {
   'after-base: words-2026-12': [
     // P13 (by message): re-keyed by identity from 1011d9def0e473a6; P12's row 3317f0f84e18e01b left with no successor
     // (its new title, "Market research", is under the walker's three-word floor and is not read).
-    ['src/components/PrivacySettings.jsx', 'market', '16345c6df416a581'],
+    // Re-keyed by identity from 16345c6df416a581 at 02b1f6452a: the sentence as ef2e057b88 left it (RUN 8).
+    ['src/components/PrivacySettings.jsx', 'market', 'cd8bdd71fcd9fb49'],
   ],
   'after-base: site-verb-2026-12': [
     ['src/components/surveyor/ConstructionPanel.jsx', 'smith', '43af114b270a1472'],
