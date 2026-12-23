@@ -1,0 +1,89 @@
+SEAT SAMPLES: SETTLEMENTS BY THE HUNDRED TO THE MILLION, THEN CHANGED, COUNTED, AND HELD AGAINST THE USAGE TOTALS
+THE TWENTY-SIXTH CHAIR, 2026-12-23, 12:15 UTC
+
+HOW YOU REPORT (the owner's word, 2026-12-23, about 06:10 UTC: no builder's report may end up with them to carry over).
+Your report goes on GitHub ALONE: at the top of your STATE file, pushed on your own lane, your last commit's message beginning
+"SAMPLES ENDS:". Send NO message to the chair's session: it cannot receive any, and a refusal there is expected. NEVER ask the owner to
+paste or pass on anything. Your last words in your own session: one line that you are finished. The chair watches your lane and may write
+to you; read it and go on.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. Your own lane alone, by `git push origin HEAD:refs/heads/<your lane>`; NO PULL
+REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no hosted database, no supabase
+command; nothing is ever sent to the live site; the repository is public.
+YOU CHANGE NOTHING UNDER src, supabase, tests OR public. The forge stands still. You build one tool and say what it finds; the chair rules.
+
+YOU ARE CUT FROM lane/join-all-2026-12-23 at e56494a746, the whole site joined. Your lane: lane/samples-2026-12-23. It is NOT joined into
+the release: no register, list or ratchet needs to learn your files. STATE: docs/chair/2026-12-23/twenty-sixth/samples/STATE.md, lists alone.
+
+THE OWNER'S ORDER, letter for letter (12:08 UTC):
+  "Oh after all of the engine is built, please do a 100, 1,000, 10,000, 100,000, and 1 million random sample generations appropriately
+  spaced out amongst all generation configurations for forging, then edits, deletions, and additions of objects in the settlement (sliders,
+  institutions, etc) to make sure they are fine tuned and also that those things are appropriately captured and match what we can get from
+  the telemetry you're building. Any questions or how would you refine?"
+WHAT THE CHAIR ANSWERED AND THEY READ, which binds you:
+  Each step has its own job: 100 are read by eye; at 1,000 every choice on the Create page comes up; at 10,000 every pair of choices comes
+  up together; 100,000 and a million are for the rare faults. What one step finds is cured before the next starts. Two kinds of sample: one
+  spread evenly over all settings, to find faults; one that follows what people are likely to pick, and that is the one to tune by. After
+  forging the test adds, removes and edits things at random on each settlement (institutions, sliders, goods, crises, people), then checks
+  that the settlement still makes sense and that it saves and opens unchanged. The test keeps its own count of everything it did, and the
+  usage totals must show the same numbers, up to 10,000, on a test database. The owner gets one page with the figures for each size, and
+  everything odd listed by number. It runs on GitHub's machines. What is broken is cured before the opening; pure tuning goes into the
+  first update.
+
+WHAT EXISTS, to take from and not to write again: scripts/power-law-corpus.mjs (forges by the thousand in several processes, with changes
+through the door), scripts/page-clash-census.mjs, scripts/soak/coveringArray.mjs, pool.mjs, seedLedger.mjs, docs/GENERATION_CONTRACTS.md,
+tests/property, src/domain/certification, src/domain/facts/claimExclusions.js, tests/security/usageTotals.pglite.test.js with
+hostedDefaultHarness.js. Measured by the chair on this tip, processor time of one forging in a process that has forged before: thorp 48 ms,
+hamlet 66, village 85, town 170, city 387, metropolis 405; the mean 194.
+
+THE TOOL: scripts/forge-sample/, plain Node, run as
+  node scripts/forge-sample/run.mjs --from 0 --to 999 --jobs 4 --out /some/dir      rows by their number; the directory outside the tree
+  node scripts/forge-sample/run.mjs --row 4711                                     one row again, with all it says
+  node scripts/forge-sample/merge.mjs --in /some/dir --out report.json             counts added up; faults with their first examples
+1. THE PLAN. A row is worked out from its number alone: its sample, its seed, its settings, its changes. So any oddity is forged again by
+   its number, and a million rows need no list. Even numbers: the even sample; odd numbers: the likely one.
+   EVEN: every setting of the Create page over its whole range and independent of the others: size (and an own population), trade route,
+   terrain, culture, monsters, magic and its level, content, age, the five sliders (whole range, both ends and the middle more often),
+   resources left, chosen and spent, crises (left to chance, none, each one, two or three together), institutions, goods and services forced
+   and excluded, faith and its gods, a DM's own institutions, resources and trade routes. The lists are read from the code's own tables at
+   run time, never copied. By row 1,000 every value has come up; by row 10,000 every pair of values of two settings. What the page refuses
+   to combine is left out and named.
+   LIKELY: the page as it opens, most settings left to chance, one to three picked, sizes weighted. There are no live figures to go by; the
+   weights stand in one small table with a reason each, to be replaced by the usage totals after the opening.
+2. FORGED AS THE SITE DOES IT: the calls and the later steps of src/store/settlementGenerateAction.js, so that what is judged is what a
+   person gets, not a bare pipeline's answer.
+3. CHANGED: one to twelve changes on each settlement, additions, edits and removals in equal parts, by applyTownChange
+   (src/domain/townEdit/door.js, every kind of kindTable.js), each drawn from what the page itself would offer for this settlement (the
+   adding pages' lists with their red names, the ready lines of src/domain/editKit/ready, a DM's own typed words). And the sliders and
+   toggles as a person changes them afterwards: the same seed forged again with one of them moved, and the re-roll of a section.
+4. JUDGED BY THE TOOL, after the forging and after every change. A fault has a kind, a count, the sizes, and its first ten row numbers.
+     it throws, or refuses without a code; the same row twice gives two records (every 50th row is run twice);
+     words: undefined, NaN, null, an unfilled slot, "[object", a word twice in a row, a double space, an empty line where a line is printed;
+     sense: the powers' shares and the population add up; people, institutions, powers and ties point at what is there; the seat is held;
+     nobody and nothing stands twice; what was forced stands, what was excluded does not, a chosen crisis stands; no magic where it is off; a
+     good is not both sold and bought; the contracts of docs/GENERATION_CONTRACTS.md and the exclusions the site itself lists;
+     saved and opened through the site's own functions the record is the same, and its size stays under the limit of a save;
+     a change does what its delta says and nothing else; a refused one touches nothing; what was added and then removed is gone everywhere;
+     each slider, from 0 to 100 at the same seeds, moves its own figures and in its own direction; a setting that moves nothing is named;
+     the slowest rows, and every one above two seconds of processor time.
+   See every judge catch its fault once on a planted one.
+5. THE FIGURES, by size and by sample, counts alone, so that shards are added up and a million need no more memory than a thousand:
+     each institution: how often it stands against its own chance in the catalogue; those that stand almost always (95 of 100) or almost
+     never (1 of 100) where they are allowed; how many there are; each good sold and bought; prosperity, food, safety, legitimacy, defence;
+     each crisis; who rules and by what right; the powers' shares, first and last, open and secret; people by office, sex and heritage;
+     ties and quarrels; how often one and the same sentence stands in two settlements (the fifty most frequent, by the place they are
+     printed); for each kind of change: how often it is refused and why, and how much it moves.
+     And beside each setting: what it moves, from the even sample.
+6. AGAINST THE USAGE TOTALS, rows 0 to 9,999: for every forging, change and save the events the site would send, made by the site's own
+   functions (EVENTS, src/lib/forgedValues.js, usageReasons.js, usage.js, suggestionTally.js), taken through the server's own check of an
+   event, written into the whole chain of migrations on pglite, rolled up by roll_up_usage and read by report_usage. Each report's figures
+   against the tool's own counts: the same number, or the difference with its cause. Then a table: what the tool knows and no report shows,
+   and what a report shows wrongly or under another name.
+7. THE RUNS. 100: in your session; print ten whole settlements of different sizes in plain words into STATE's folder (samples/ten.md) and
+   read them yourself. 1,000 and 10,000: in your session. Push the merged report and the list of faults after each step and go on to the
+   next one unless a fault spoils the counting of the next; the chair reads along. 100,000 and 1,000,000: on GitHub's machines, by a
+   workflow file on your lane alone that listens to pushes of lane/samples-* and to one small run file, at most 20 jobs at once with 4
+   processes each, the counts as artifacts. START THEM ONLY ON THE CHAIR'S WORD: the release's own full test run needs the same machines.
+   If the push of a workflow file is refused, say so in STATE and stop there.
+   A person's time counts too: say at each step what it took.
