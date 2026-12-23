@@ -55,7 +55,9 @@ describe('the cold list\'s town, born as the app births it', () => {
     const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village', selectedStressesRandom: false, selectedStresses: ['insurgency'], _randomizePriorities: true }), null, { seed, customContent: {} }));
     const majors = (s.history.historicalEvents || []).filter((/** @type {any} */ e) => e.severity === 'major' || e.severity === 'catastrophic');
     expect(majors.length).toBeGreaterThan(1);
-    expect(s.history.historicalCharacter, 'the character names its first two majors').toContain('Migration and the Occupation');
+    // RE-AIMED 2026-12-23 (DIAL 5): the seed stands; its first two majors are the Migration and the Purge now (was the Migration and the Occupation); the past (3f08e515fe)
+    expect(majors.slice(0, 2).map((/** @type {any} */ e) => e.name)).toEqual(['The Migration', 'The Purge']);
+    expect(s.history.historicalCharacter, 'the character names its first two majors').toContain('Migration and the Purge');
     expect(s.history.historicalCharacter).not.toMatch(DENIES); // anchored: the line above asserts the character names two majors
   });
 });
