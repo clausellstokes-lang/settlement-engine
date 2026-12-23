@@ -127,16 +127,15 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
       const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
       expect(id).toBeTruthy();
       await page.goto(`/settlements/${encodeURIComponent(id)}`);
-      // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)), so with
-      // purchases closed a maker's saved page draws no action line: the bookmark is waited on, and holds none
-      if (PURCHASES_OPEN) await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
-      else { await expect(page.locator('aside.lk-dr')).toBeVisible({ timeout: 30_000 }); await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act')).toHaveCount(0); }
+      // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)). RE-AIMED AGAIN
+      // (6cc78bf585, the owner's order of about 15:18 UTC on 2026-12-22): old, with purchases closed the saved page held no line; new, it
+      // holds one, "Hide marks", read below as every line is
+      await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
       await layHeads(page);
       await page.mouse.move(0, 0);
-      // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c)); the rest are hidden till purchases open, so
-      // with purchases closed the saved page's box holds no actions to read
-      if (PURCHASES_OPEN) expect((await read('its saved page')).lines.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
-      else await expect(page.locator('aside.lk-dr .lk-dr__actions'), 'the saved page draws no action line while purchases are closed').toHaveCount(0);
+      const saved = (await read('its saved page')).lines.map((l) => l.words);
+      if (PURCHASES_OPEN) expect(saved.length, 'positive control: the saved page draws its actions').toBeGreaterThan(2);
+      else expect(saved, 'the saved page\'s one line while purchases are closed').toEqual(['Hide marks']);
       expect(given, 'no action\'s words are cut').toEqual([]);
       expect(faults).toEqual([]);
     });
@@ -238,10 +237,10 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await expect(page.locator('.lk-dr__verbs--draft [data-draft-action="save"] .lk-act__press')).toHaveText('Saved to Library', { timeout: 10_000 });
     const id = await page.evaluate(() => String(JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0]?.id ?? ''));
     await page.goto(`/settlements/${encodeURIComponent(id)}`);
-    // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)), so with
-    // purchases closed a maker's saved page draws no action line: the bookmark is waited on, and holds none
-    if (PURCHASES_OPEN) await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
-    else { await expect(page.locator('aside.lk-dr')).toBeVisible({ timeout: 30_000 }); await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act')).toHaveCount(0); }
+    // RE-AIMED (FIX 2): "Share" left the reading pages (EDIT TABS 6 unit (c), e9741f017d, the owner's standard (viii)). RE-AIMED AGAIN
+    // (6cc78bf585): with purchases closed the page holds one line, "Hide marks", which carries no quiet word
+    await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act').first()).toBeVisible({ timeout: 30_000 });
+    if (!PURCHASES_OPEN) await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__press')).toHaveText(['Hide marks']);
     await layHeads(page);
     // the box held narrow by a sheet of the case's own (the part re-hands its width as the box changes size), so that the real
     // lines that carry a quiet word cannot hold it
@@ -332,23 +331,27 @@ test.describe('THE BOX\'S ACTIONS AS LINES (X-2 point 3 (c))', () => {
     await more.locator('summary').click();
     const presses = more.locator('.lk-dr-row__menu .lk-act__press');
     await expect(presses.first()).toBeVisible();
-    // the save first, so the menu holds an acting line beside it ("Share"; "Forge again" is drawn no more)
-    await more.locator('.lk-dr-row__menu .lk-act__press', { hasText: /^Save to Library$/ }).click();
-    if (!(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
-    await expect(more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Share' })).toBeVisible({ timeout: 10_000 });
-    await expect(more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Forge again' }), 'no "Forge again"').toHaveCount(0);
+    const forge = more.locator('.lk-dr-row__menu .lk-act__press', { hasText: /^Save to Library$/ }); // the acting line read
+    await forge.hover();
+    expect(await forge.locator('.lk-act__words').evaluate((el) => getComputedStyle(el).textDecorationLine), 'an acting line under the pointer').toBe('underline');
     await page.mouse.move(0, 0);
-    const lines = await presses.evaluateAll((ps) => ps.map((p) => ({ words: p.querySelector('.lk-act__words').textContent,
-      line: getComputedStyle(p.querySelector('.lk-act__words')).textDecorationLine, weight: getComputedStyle(p).fontWeight, height: p.getBoundingClientRect().height })));
+    // RE-AIMED (32eb9749fc: a new settlement's Actions on a phone offer no Share, as the saved page): old, the acting line read was "Share",
+    // beside the saved one; new, the menu's one line is read before the save and after it, and no "Share" is drawn
+    const before = await read(presses);
+    await forge.click();
+    if (!(await page.locator('.lk-dr-row__menu').isVisible())) await more.locator('summary').click();
+    await expect(more.locator('.lk-dr-row__menu .lk-act__press', { hasText: 'Saved to Library' })).toBeVisible({ timeout: 10_000 });
+    await expect(more.locator('.lk-dr-row__menu .lk-act', { hasText: /Forge again|Share/ }), 'no "Forge again" and no "Share"').toHaveCount(0);
+    await page.mouse.move(0, 0);
+    const lines = [...before, ...await read(presses)];
+    async function read(at) { return at.evaluateAll((ps) => ps.map((p) => ({ words: p.querySelector('.lk-act__words').textContent,
+      line: getComputedStyle(p.querySelector('.lk-act__words')).textDecorationLine, weight: getComputedStyle(p).fontWeight, height: p.getBoundingClientRect().height }))); }
     const rem = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
-    expect(lines.length, 'positive control: the menu draws its lines (the saved line and "Share")').toBeGreaterThan(1);
+    expect(lines.length, 'positive control: the menu draws its lines (the save, before it and after)').toBeGreaterThan(1);
     for (const l of lines) {
       expect(l.line, `${l.words}: no underline at rest`).toBe('none');
       expect(l.weight, `${l.words}: weight normal`).toBe('400');
       expect(l.height, `${l.words}: a finger's height (2.75rem)`).toBeGreaterThanOrEqual(2.75 * rem - 0.5);
     }
-    const forge = more.locator('.lk-dr-row__menu .lk-act', { hasText: 'Share' }).locator('.lk-act__press'); // the acting line read
-    await forge.hover();
-    expect(await forge.locator('.lk-act__words').evaluate((el) => getComputedStyle(el).textDecorationLine), 'an acting line under the pointer').toBe('underline');
   });
 });
