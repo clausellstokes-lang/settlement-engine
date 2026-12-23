@@ -11,7 +11,7 @@ An account ID.
 Your recovery answers, as one-way codes, so that you can get back in.
 Your public name is seen by everyone: on what you share, on your comments, and on a page of your own in the Gallery. Every account has that page, even with nothing shared. A picture you upload stands beside your name on the settlements you share in the Gallery. You can change both under “Profile” in your account.
 The first hundred accounts are also shown to every visitor, by public name and picture, on the page called “The First Hundred”.
-Settlements are forged on our server. When you forge, your choices go there, with the seed and any name you typed. When you regenerate the people or the history of a draft, the whole draft goes there. The server sends the result back and keeps no copy.
+Settlements are forged on our server. When you forge, your choices go there, with the seed and any name you typed. When you regenerate the people or the history of a draft, the whole draft goes there. When you add or remove an institution, a crisis or a trade good, the whole settlement goes there, with the words you have written on it. The server sends the result back and keeps no copy.
 What you save to your account is stored so that you can open it again. What you share leaves out a settlement’s seed, the code it was forged from, and its private settings.
 How you use the site
 We record which features are used and where people get stuck. Each such record is a usage event; together they keep the site working and let us find and fix problems.
@@ -30,7 +30,7 @@ If your browser sends a Do Not Track signal, we honour it in full: no usage even
 Your choices are remembered. When you are signed in, your account keeps them too, so that an opt-out follows you to your other devices.
 Your account also keeps each change you make to these switches, as your consent history: which switch, its old and new setting, and the time. It is a lasting record, kept with your account, so that what you chose can be shown and checked without relying on analytics.
 Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails, it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept with the report for 30 days.
-Our server’s own record of each forging is separate as well, and nothing here stops it. It holds the time, how long the forging took, whether it worked, and a one-way code made from your account or, without one, from your IP address. We use it to see what the forge costs and to look into abuse. It holds nothing of the settlement, and is deleted after 90 days.
+Our server’s own record of each forging, and of each such change, is separate as well, and nothing here stops it. It holds the time, how long the server took, whether it worked, and a one-way code made from your account or, without one, from your IP address. We use it to see what the forge costs and to look into abuse. It holds nothing of the settlement, and is deleted after 90 days.
 What usage and research leave out, and what we do not sell
 Usage events and research never include your private campaign text, your NPCs’ secrets, your personal notes or your private messages. We do not sell your personal data.
 What goes to an AI
