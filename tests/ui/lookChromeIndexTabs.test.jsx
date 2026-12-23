@@ -88,9 +88,10 @@ describe.each(FACES)('the index of tabs on $name', (face) => {
     expect(screen.queryByRole('button', { name: /Scroll tabs/ })).toBeNull();
     for (const tab of container.querySelectorAll('[role="tab"]')) {
       // RE-AIMED (FIX 1): once the late sheet has measured it, the app's button carries its own blot's shape and nothing else
-      // (BLOT EACH 1, (B1); lib/blotLate.js): its `--blot-own-calm` and `--blot-own-tight`, each a drawn mask. Was: no style at all.
+      // (BLOT EACH 1, (B1); lib/blotLate.js): its `--blot-own-calm` and `--blot-own-tight`, each a drawn mask, and as a choice
+      // its faint blot (`--blot-own-faint`, the owner, 2026-12-23). Was: no style at all.
       const own = tab.getAttribute('style');
-      expect(own === null || /^(--blot-own-(calm|tight): url\("data:image\/svg\+xml,[^"]*"\);?\s*){1,2}$/.test(own), `${tab.textContent}: no inline drawing of its own`).toBe(true);
+      expect(own === null || /^(--blot-own-(calm|tight|faint): url\("data:image\/svg\+xml,[^"]*"\);?\s*){1,3}$/.test(own), `${tab.textContent}: no inline drawing of its own`).toBe(true);
       expect(tab.className).toMatch(/lk-tabs__(group|sub)/);
     }
   });
