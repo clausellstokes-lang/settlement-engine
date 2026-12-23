@@ -7,6 +7,23 @@
  *   POST { op: 'stepMeta', engineVersion? } →  200 { stepMeta, engineVersion }
  *   POST { op: 'regenSection', section, settlement, config, locks?, seed?, engineVersion? }
  *                                          →  200 { parts, engineVersion, generatedAt }
+ *   POST { op: 'townChange', save, change, workings?, engineVersion? }
+ *                                          →  200 { ok: true, settlement, delta, left, engineVersion }
+ *                                           | 200 { ok: false, code, detail?, engineVersion }
+ *                                           | 200 { more, engineVersion }
+ *
+ * THE TOWN CHANGE OP (EDIT SERVICE, 2026-12-23). `townChange` runs the whole of the town editor's one door
+ * VERBATIM from the bundle — `applyTownChange(save, change)`, the call `src/store/townEditSession.js` makes
+ * with a local engine — for a change whose kind works the town over (`WORKING_KINDS`: an institution, a
+ * crisis, an export and an import, added or removed) and for no other kind. `save` is the saved row's own
+ * fields that the door reads (the settlement; what `isCanonSave` reads; `dossier_edits`;
+ * `gallery_member_overrides`), and it answers the changed settlement, the difference and what is left, or the
+ * door's own refusal. No seed and no config: the door works from the record. It keeps nothing of the settlement.
+ * NO REQUEST COSTS MORE THAN A FORGING. One change works the town over one to five times. The first working of
+ * a request is always made; another is begun only while the time since the request's work began plus the time of
+ * the last working stays within WORK_BUDGET_MS. A request that stops there answers `more`, the workings made
+ * so far (`src/domain/townEdit/houseWorking.js :: withWorkings`), and the client sends the same body with them as
+ * `workings` until the door has its answer.
  *
  * THE SECTION REGENERATION OP (ENGINE-5 unit 1). `regenSection` runs the client's own pass
  * VERBATIM from the bundle — `regenNPCsPipeline(settlement, config, { locks?, seed? })` for
@@ -56,14 +73,15 @@
  *   CORS preflight → method gate (POST) → bot guard (403) → the signed-out door's own short
  *   closing (429 `signed_out_busy`; a caller with no Bearer token only) → body cap (413: a declared length
  *   past it before any read; any other body read only up to it) + parse (413/400)
- *   → for derive and regenSection, an account (401 `sign_in_required`: no Bearer token, or one that
+ *   → for derive, regenSection and townChange, an account (401 `sign_in_required`: no Bearer token, or one that
  *   resolves to nobody; not logged in the cost log) → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → the
  *   length of every list and name a metered body carries (413) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity for a generate (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
  *   rate guard (429 `rate_limited`, and `signed_out_busy` past the day's number of an address with no
- *   account; staff skip it) → for a caller with no account, the count of all of them
+ *   account; staff skip it; a townChange has a count of its own, TOWN_CHANGE_RATE_LIMITS, and never touches the
+ *   count of forgings) → for a caller with no account, the count of all of them
  *   together (429 `signed_out_busy`) → generate (422 on a generator throw) → 200.
  *
  * Anonymous callers are served a generate and stepMeta (verify_jwt = false in supabase/config.toml): generation
@@ -84,7 +102,7 @@
  * empty or closed, this running copy answers callers without a Bearer token at once for
  * SIGNED_OUT_PAUSE_MS. A bucket that does not answer refuses, as the per-caller guard does.
  *
- * THE COST LOG (ENGINE-5 unit 4). Every METERED call — generate, derive, regenSection, from
+ * THE COST LOG (ENGINE-5 unit 4). Every METERED call — generate, derive, regenSection, townChange, from
  * the identity step on — writes one `engine_generate` row to `analytics_events` (the registry's
  * own name, `src/lib/analyticsEvents.js`, through the edge bundle): props { op, outcome
  * ('ok' | 'failed' | 'rate_limited' | 'refused'), duration_ms (from the request's arrival),
@@ -110,7 +128,8 @@
  *     `current_account_session` row { user_id, session_id (from the token), device_label (a
  *     browser and a system read from the user agent, `deviceLabelFromRequest`), signed_in_at,
  *     updated_at }. That row is how one session at a time is held.
- *   - A generator throw (the 422, on generate, derive or regenSection): one `logError` line
+ *   - A generator throw (the 422, on generate, derive or regenSection; on townChange a throw of the door, the 422,
+ *     or a kind of change that threw inside it, the door's own refusal `kind_failed`): one `logError` line
  *     { level, fn, user (the account id, or null), error (the message, redacted), ts, stage,
  *     engineVersion }.
  *   - An error of the account_is_active check: one `logError` line { level, fn, user (the
@@ -135,6 +154,7 @@ import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { checkUserIpRate, countedAddress, readBodyWithin, takeFromSharedBucket } from '../_shared/rateLimit.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 import {
+  applyTownChange,
   birthConfig,
   generateSettlementPipeline,
   getStepMeta,
@@ -143,6 +163,8 @@ import {
   regenNPCsPipeline,
   runGenerationRequest,
   VANILLA_CONTENT_ENVIRONMENT,
+  withWorkings,
+  WORKING_KINDS,
 } from '../_shared/engineBundle.js';
 import engineMeta from '../_shared/engineBundle.meta.json' with { type: 'json' };
 import { EVENTS as ANALYTICS_EVENTS, EVENTS_REV as ANALYTICS_EVENTS_REV } from '../_shared/analyticsEventsBundle.js';
@@ -158,6 +180,23 @@ export const ENGINE_GENERATE_RATE_LIMITS = Object.freeze({
   // person: a household, a table of players or a school shares one. Past this number signing in cures it, and the reply says so.
   perDaySignedOut: { max: 40, windowSeconds: 86_400, prefix: 'engd' },
 });
+
+/**
+ * The changes of a saved settlement have a count of their own, for one account: a maker presses one name after another, and one
+ * press may take more than one request. It never touches the count of forgings.
+ */
+export const TOWN_CHANGE_RATE_LIMITS = Object.freeze({
+  perMinute: { max: 90, windowSeconds: 60, prefix: 'engtm' },
+  perDay: { max: 1000, windowSeconds: 86_400, prefix: 'engtd' },
+});
+
+/**
+ * How long a townChange may go on working the town over, in milliseconds: another working is begun only while the time since the
+ * request's work began plus the time of the last working stays within it. The first working of a request is always made.
+ */
+export const WORK_BUDGET_MS = 1200;
+/** The most workings a townChange may bring: the door makes no more than these for one change (tests/build/engineTownChange.test.js). */
+const MAX_WORKINGS = 5;
 
 /** The one bucket of every caller with no account, when its `system_config` row can't be read. */
 export const SIGNED_OUT_BUCKET = Object.freeze({ capacity: 1200, refillPerSec: 20 });
@@ -202,17 +241,18 @@ const MAX_GENERATE_REST_BYTES = 32 * 1024;
 /**
  * `derive` carries a pins bag cut from a whole settlement record (a city's record is ~250 KB, a
  * town's forged with everything on ~1.5 MB);
- * `regenSection` carries the record itself. Both are held to this cap.
+ * `regenSection` carries the record itself, and `townChange` the record and the workings made so far. All are held to this cap.
  */
 const MAX_DERIVE_BODY_BYTES = 2 * 1024 * 1024;
-const OPS: ReadonlyArray<string> = Object.freeze(['generate', 'derive', 'stepMeta', 'regenSection']);
+const OPS: ReadonlyArray<string> = Object.freeze(['generate', 'derive', 'stepMeta', 'regenSection', 'townChange']);
 /** The ops a whole settlement record may ride (the 2 MiB cap). */
-const RECORD_OPS: ReadonlyArray<string> = Object.freeze(['derive', 'regenSection']);
+const RECORD_OPS: ReadonlyArray<string> = Object.freeze(['derive', 'regenSection', 'townChange']);
 /** Each metered op's record bags: outside the 32 KB rule, inside the whole-body cap. */
 const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.freeze({
   generate: Object.freeze([]),
   derive: Object.freeze(['pins']),
   regenSection: Object.freeze(['settlement', 'locks']),
+  townChange: Object.freeze(['save', 'workings']),
 });
 /**
  * A POSTED TOWN IS MEASURED BEFORE IT IS READ: the most entries a list of a metered body may hold.
@@ -267,6 +307,8 @@ const signedOutDoor = newSignedOutDoor();
 type Deps = {
   adminClient?: () => EngineAdmin;
   now?: () => Date;
+  /** The clock of a townChange's budget, in milliseconds. */
+  clock?: () => number;
   signedOutDoor?: SignedOutDoor;
 };
 
@@ -302,9 +344,8 @@ async function isStaff(admin: EngineAdmin, userId: string): Promise<boolean> {
 type RateDial = { max: number; windowSeconds: number; prefix: string };
 
 /** Both windows, one identity key. Null when both are under rate; else the window that refused. */
-async function refusingDial(admin: EngineAdmin, identity: string, signedOut: boolean): Promise<RateDial | null> {
-  const { perMinute, perDay, perDaySignedOut } = ENGINE_GENERATE_RATE_LIMITS;
-  for (const dial of [perMinute, signedOut ? perDaySignedOut : perDay]) {
+async function refusingDial(admin: EngineAdmin, identity: string, dials: ReadonlyArray<RateDial>): Promise<RateDial | null> {
+  for (const dial of dials) {
     const ok = await checkUserIpRate(admin, {
       prefix: dial.prefix,
       userId: identity,
@@ -460,6 +501,21 @@ function pastItsLength(body: unknown): { maxEntries: number } | { maxChars: numb
   return null;
 }
 
+/**
+ * May one more working be begun? Asked before each. The time of the last working is read from ask to ask, so it holds what the
+ * door did between the two as well.
+ */
+function workingBudget(clock: () => number): () => boolean {
+  const began = clock();
+  let lastBegan: number | null = null;
+  return () => {
+    const now = clock();
+    const may = lastBegan === null || (now - began) + (now - lastBegan) <= WORK_BUDGET_MS;
+    lastBegan = now;
+    return may;
+  };
+}
+
 export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promise<Response> {
   const startedAt = Date.now();
   const cors = getCorsHeaders(req);
@@ -499,7 +555,7 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     return json({ error: 'payload_too_large', maxBytes: MAX_BODY_BYTES }, 413, cors);
   }
 
-  // ── The two ops on a settlement that stands are an account's own: asked before anything the body carries is measured ─
+  // ── The ops on a settlement that stands are an account's own: asked before anything the body carries is measured ─
   const authHeader = req.headers.get('Authorization');
   // No service-role client means no identity and no rate guard; refuse rather than serve unmetered.
   const unserved = () => {
@@ -519,8 +575,8 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (!userId) return signIn();
     known = { admin, userId };
   }
-  const { seed, config, engineVersion, pins, section, settlement, locks } = body;
-  if (op !== 'stepMeta') {
+  const { seed, config, engineVersion, pins, section, settlement, locks, save, change, workings } = body;
+  if (op !== 'stepMeta' && op !== 'townChange') {
     // A regeneration's seed is optional (the pass mints one); every other op's is required.
     const seedOptional = op === 'regenSection' && seed === undefined;
     if (!seedOptional && (typeof seed !== 'string' || seed.length === 0 || seed.length > MAX_SEED_CHARS)) {
@@ -529,9 +585,13 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (!isPlainObject(config)) return json({ error: 'invalid_config' }, 400, cors);
   }
   if (op !== 'stepMeta') {
-    const rest: Record<string, unknown> = { ...(config as Record<string, unknown>) };
-    for (const bag of GENERATE_TOGGLE_BAGS) delete rest[bag];
-    const outer: Record<string, unknown> = { ...body, config: rest };
+    // A townChange has no config: whatever it calls one is measured whole.
+    const outer: Record<string, unknown> = { ...body };
+    if (op !== 'townChange') {
+      const rest: Record<string, unknown> = { ...(config as Record<string, unknown>) };
+      for (const bag of GENERATE_TOGGLE_BAGS) delete rest[bag];
+      outer.config = rest;
+    }
     for (const bag of RECORD_BAGS[op]) delete outer[bag];
     const restBytes = new TextEncoder().encode(JSON.stringify(outer)).length;
     if (restBytes > MAX_GENERATE_REST_BYTES) {
@@ -547,6 +607,15 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (!isPlainObject(settlement)) return json({ error: 'invalid_settlement' }, 400, cors);
     if (locks !== undefined && locks !== null && !isPlainObject(locks)) {
       return json({ error: 'invalid_locks' }, 400, cors);
+    }
+  }
+  if (op === 'townChange') {
+    if (!isPlainObject(save) || !isPlainObject(save.settlement)) return json({ error: 'invalid_settlement' }, 400, cors);
+    if (!isPlainObject(change) || typeof change.kind !== 'string' || !WORKING_KINDS.has(change.kind)) {
+      return json({ error: 'invalid_change', kinds: [...WORKING_KINDS] }, 400, cors);
+    }
+    if (workings !== undefined && (!Array.isArray(workings) || workings.length > MAX_WORKINGS || !workings.every(isPlainObject))) {
+      return json({ error: 'invalid_workings' }, 400, cors);
     }
   }
   if (op === 'derive' && pins !== undefined
@@ -593,11 +662,13 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
   // ── Rate guard (fail closed) ────────────────────────────────────────────────────────
   if (!staff) {
     const identity = userId ? `u:${userId}` : await addressIdentity(callerIp);
-    const refusedBy = await refusingDial(admin, identity, !userId);
+    const limits = op === 'townChange' ? TOWN_CHANGE_RATE_LIMITS : ENGINE_GENERATE_RATE_LIMITS;
+    const refusedBy = await refusingDial(admin, identity,
+      [limits.perMinute, userId ? limits.perDay : ENGINE_GENERATE_RATE_LIMITS.perDaySignedOut]);
     if (refusedBy) {
       const refused = refusedBy === ENGINE_GENERATE_RATE_LIMITS.perDaySignedOut
         ? signedOutBusy()
-        : json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors);
+        : json({ error: 'rate_limited', limits }, 429, cors);
       return (await firstRefusalInWindow(admin, refusedBy, identity)) ? metered(refused, 'rate_limited') : refused;
     }
     if (!userId && !(await signedOutMayForge(admin, door))) {
@@ -634,6 +705,28 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
       return metered(json({ parts, engineVersion: ENGINE_VERSION, generatedAt }, 200, cors), 'ok');
     } catch (e) {
       logError(FN, userId, e, { stage: 'regenSection', engineVersion: ENGINE_VERSION });
+      return metered(json({ error: 'generation_failed' }, 422, cors), 'failed');
+    }
+  }
+
+  // ── A change of a saved settlement: the town editor's one door, verbatim, within the budget ──
+  if (op === 'townChange') {
+    try {
+      await loadGenerationLawPayloads();
+      const mayWork = workingBudget(deps.clock ?? (() => performance.now()));
+      const { answer, short, workings: made } = withWorkings(
+        (workings ?? []) as Array<Record<string, unknown>>, mayWork, () => applyTownChange(save, change));
+      if (short) return metered(json({ more: made, engineVersion: ENGINE_VERSION }, 200, cors), 'ok');
+      if (!answer.ok) {
+        const { code, detail } = answer;
+        const threw = code === 'kind_failed';
+        if (threw) logError(FN, userId, detail, { stage: 'townChange', engineVersion: ENGINE_VERSION });
+        return metered(json({ ok: false, code, ...(detail === undefined ? {} : { detail }), engineVersion: ENGINE_VERSION }, 200, cors), threw ? 'failed' : 'ok');
+      }
+      const { town, delta, left } = answer;
+      return metered(json({ ok: true, settlement: town.settlement, delta, left, engineVersion: ENGINE_VERSION }, 200, cors), 'ok');
+    } catch (e) {
+      logError(FN, userId, e, { stage: 'townChange', engineVersion: ENGINE_VERSION });
       return metered(json({ error: 'generation_failed' }, 422, cors), 'failed');
     }
   }
