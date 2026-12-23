@@ -20,19 +20,22 @@ const poolRes = (key) => DOSSIER_STATE_PROSE_ECONOMY['DS-ECO-10'].pools[key].map
 const rows = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const tier of ['thorp', 'village']) {
-    for (let i = 0; i < 100; i += 1) {
+  for (const [tier, crisis] of [['thorp', null], ['village', null], ['village', 'under_siege']]) {
+    for (let i = crisis ? 38 : 0; i < (crisis ? 39 : 100); i += 1) {
       const seed = `ar-${tier}-${i}`;
-      const s = JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier }), null, { seed, customContent: {} })));
+      const s = JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: tier, ...(crisis ? { selectedStressesRandom: false, selectedStresses: [crisis] } : {}) }), null, { seed, customContent: {} })));
       const u = /** @type {any} */ (economyDeskRead(s, { tierNoun: tier, tier, playerView: false }))?.exportPosture;
-      rows.push({ seed, recordStatus: deriveExportPosture(s).status, shown: exportsAsPrinted(s).length, text: u ? (u.text ?? u.sentence ?? null) : null });
+      rows.push({ seed: crisis ? `${seed}+${crisis}` : seed, recordStatus: deriveExportPosture(s).status, shown: exportsAsPrinted(s).length, text: u ? (u.text ?? u.sentence ?? null) : null });
     }
   }
 }, 600_000);
 
 describe('the export posture states a count only as the page prints the exports (AR-2b)', () => {
   it('the corpus holds a record whose posture count the page disagrees with, both ways (non-vacuity)', () => {
-    expect(rows.find((r) => r.seed === 'ar-village-6')).toMatchObject({ recordStatus: 'limited', shown: 0 });
+    // RE-KEYED 2026-12-23 (RUN 22): was ar-village-6, which sends out several goods now and prints one. Neither ar-village-0..399 nor
+    // ar-thorp-0..399 holds a record of one export that the page leaves out, so the crisis is chosen in the form, the sample kept whole and
+    // one row longer: ar-village-38 besieged is the lowest. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    expect(rows.find((r) => r.seed === 'ar-village-38+under_siege')).toMatchObject({ recordStatus: 'limited', shown: 0 });
     expect(rows.find((r) => r.seed === 'ar-thorp-67')).toMatchObject({ recordStatus: 'established', shown: 1 });
   });
   it('a "limited" sentence prints only where the page prints exactly one export', () => {

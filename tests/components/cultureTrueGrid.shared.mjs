@@ -5,7 +5,7 @@
  *
  * THE GRID: of the census's C corpus (SAMENESS-MEASURE's plan rows, `dp-<size>-<i>`, born `{ settType }` at the row's seed),
  * one town and one hamlet of each of the eleven cultures (the first of each in the corpus), plus one city and one
- * metropolis for the houses that live only there (the cathedral, "the bishop"). 24 towns. Each row's culture is pinned, so
+ * metropolis for the houses that live only there (the cathedral, "the bishop"). 25 towns. Each row's culture is pinned, so
  * a drift of the birth reds the anti-vacuity arm, not the judge.
  *
  * THE JUDGE: a printed line holding a frozen word (tests/helpers/cultureTrueWords.js) is a VIOLATION unless an ALLOWANCE
@@ -24,10 +24,15 @@ import { DOSSIER_STATE_PROSE_WAR_FAITH } from '../../src/data/dossierStateProse/
 export const GRID = Object.freeze([
   ...[['germanic', 4], ['latin', 1], ['celtic', 5], ['arabic', 9], ['norse', 6], ['slavic', 3], ['east_asian', 0], ['mesoamerican', 20],
     ['south_asian', 8], ['steppe', 16], ['greek', 31]].map(([culture, i]) => ({ seed: `dp-town-${i}`, size: 'town', culture: String(culture) })),
-  ...[['germanic', 7], ['latin', 3], ['celtic', 16], ['arabic', 5], ['norse', 2], ['slavic', 0], ['east_asian', 21], ['mesoamerican', 11],
-    ['south_asian', 4], ['steppe', 1], ['greek', 18]].map(([culture, i]) => ({ seed: `dp-hamlet-${i}`, size: 'hamlet', culture: String(culture) })),
+  // RE-KEYED 2026-12-23 (RUN 22): hamlets 7, 3, 11 and 4 are born of other peoples now; the first hamlet of each of the four cultures again: 14, 10, 15 and 13.
+  // Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23), the cultures' among them (d4c98b156a)
+  ...[['germanic', 14], ['latin', 10], ['celtic', 16], ['arabic', 5], ['norse', 2], ['slavic', 0], ['east_asian', 21], ['mesoamerican', 15],
+    ['south_asian', 13], ['steppe', 1], ['greek', 18]].map(([culture, i]) => ({ seed: `dp-hamlet-${i}`, size: 'hamlet', culture: String(culture) })),
   { seed: 'dp-city-0', size: 'city', culture: 'arabic' },
   { seed: 'dp-metropolis-0', size: 'metropolis', culture: 'arabic' },
+  // ONE ROW MORE 2026-12-23 (RUN 22): the row's almshouse prints the line that church-endowment below reads, which no row above prints now; the lowest
+  // town of the corpus that does. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  { seed: 'dp-town-12', size: 'town', culture: 'celtic' },
 ]);
 
 /**
@@ -133,7 +138,6 @@ export const ALLOWANCES = Object.freeze([
   { id: 'church-embedded', unit: '127c', source: 'power/rulingStructure.js:598 -> powerStructure', pages: ['owner', 'players'], re: /Church institutions are well-embedded in civic life/ },
   { id: 'woodcarver-church', unit: '127c', source: 'institutionalCatalog.js / institutionDescVariants.js (Woodcarver) -> institutions[].desc', pages: ['owner', 'players'], re: /sacred images and reliquaries/ },
   { id: 'church-land', unit: '127c', source: 'factionDynamics.js:764 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Church land exemptions and the church's rules/ },
-  { id: 'church-charities', unit: '127c', source: 'factionDynamics.js:775 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Merchants pay for churches, (?:charities|hospitals) and indulgences/ },
   { id: 'church-endowment', unit: '127c', source: 'institutionDescVariants.js (Almshouse) -> institutions[].desc', pages: ['owner', 'players'], re: /church endowment/i },
   { id: 'parish-priest-rites', unit: '127c', source: 'institutionServices.js (Access to parish church) -> availableServices', pages: ['owner', 'players'], re: /said by the parish priest/ },
   { id: 'npc-no-say-church', unit: '127c', source: 'npcStructureVariants.js -> npcs[] constraint', pages: ['owner'], re: /no say over the church or its clergy/ },
@@ -155,7 +159,10 @@ export const ALLOWANCES = Object.freeze([
 // whose government is no power and whose ruler takes the people's own title, does not print.
 // EVERY MAJOR POWER FOR EVERY SETTLEMENT (R126, 81215189b0; named by the twenty-sixth chair, 2026-12-23): 8 -> 9. The merchants and the
 // faith now stand beside each other in dp-town-1, so the old line two branches under church-land's prints there: church-charities.
-export const ALLOWANCE_CEILING = 9;
+// RUN 22, 2026-12-23: 9 -> 8. church-charities reads no line of the grid any more and leaves by this file's law: dp-town-1's merchants and faith
+// do not stand so now, and no birth of the corpus prints the line (dp-town, dp-city and dp-metropolis -0..199). The judge is the stricter for it:
+// a row that prints it again is a violation. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+export const ALLOWANCE_CEILING = 8;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen

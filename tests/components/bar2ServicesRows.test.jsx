@@ -49,13 +49,16 @@ const MARKS = [SIEGE, OUTBREAK, FAMINE, 'Short of'];
 const MARKED = [
   // RE-KEYED BY IDENTITY (FIX 1): at join 27 (9dfdb81e1, the powers and the economy) r2s-under_siege-metropolis-0 and -3 no longer
   // print these quarry rows, nor r2s-famine-city-2 its pastries; the same claims (the row prints, marked) on -4, -6 and city-3
-  ['r2s-under_siege-metropolis-4', 'Dressed stone blocks for construction. Consistency and size matter for fortifications.', SIEGE], // C13957 (the quarry beyond the walls)
-  ['r2s-under_siege-metropolis-6', 'Rough stone for road beds and fill. Bulk sale, low value per unit.', SIEGE], // C13957's rubble
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-4; its row says the siege and the short stone together; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-metropolis-11', 'Dressed stone blocks for construction. Consistency and size matter for fortifications.', SIEGE], // C13957 (the quarry beyond the walls)
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-metropolis-6; it sells no rubble now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-metropolis-11', 'Rough stone for road beds and fill. Bulk sale, low value per unit.', SIEGE], // C13957's rubble
   ['r2s-under_siege-city-0', 'Major performances, competitions, and public spectacles.', SIEGE], // C3997 (the fairs stopped)
   ['r2s-famine-city-3', 'Pies, tarts, and pastries. More expensive, available to those who can afford it.', FAMINE], // C4138 (the grain failed)
   ['r2s-under_siege-town-0', 'Fish sold daily from the morning catch. Selection varies by season.', SIEGE], // the fish market under a siege
   ['r2s-plague_onset-town-2', "Read the day's register of arrivals and what each of them reported.", OUTBREAK], // the listening post's arrivals
-  ['r2s-famine-metropolis-2', 'Tripe, tallow, bone, hide. Nothing wasted. By-products sold to chandlers and tanners.', FAMINE], // the butchers' livestock
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-famine-metropolis-2; its butchers sell no offal row now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-famine-metropolis-18', 'Tripe, tallow, bone, hide. Nothing wasted. By-products sold to chandlers and tanners.', FAMINE], // the butchers' livestock
   ['r2r-town-54', 'Assemble merchants with compatible routes into shared caravans for safety and economy.', 'Short of camels.'], // C31592 ("No camels reach the caravanserai.")
   // SV6 (batch 2, the chair's ruling of 2026-11-15): a house on a ground the page prints as depleted is short of it
   // RE-KEYED BY IDENTITY 2026-11-18 (LEFT-KEYS K5, R8): r2r-town-45's Mine works a live gemstone seam beside its spent iron, and a

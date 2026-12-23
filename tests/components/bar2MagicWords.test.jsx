@@ -58,7 +58,8 @@ const arcaneNote = (/** @type {any} */ t) => (deriveSupportingCapabilities(t).fi
 const RELIANCE = [
   ['r2r-village-11', 'Relied upon', 'None'], // its one dependent a divine note on a town holding no divine tradition
   ['r2r-village-20', 'Relied upon', 'None'],
-  ['r2r-town-45', 'Integral', 'Relied upon'], // one printed dependent
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-45; it leans on its magic less now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-town-25', 'Integral', 'Relied upon'], // one printed dependent
   ['r2r-city-21', 'Integral', 'Relied upon'],
 ];
 const RELIANCE_KEEP = [['r2r-village-13', 'Relied upon'], ['r2r-village-12', 'Relied upon']];
@@ -71,7 +72,8 @@ const ROLES_KEEP = [['r2r-village-3', 'Defence:Absent'], ['r2r-village-16', 'Def
 // [seed, the headline that must not print, the level it prints]
 const HEADLINE = [['r2r-city-14', 'Moderate', 'Low'], ['r2r-city-0', 'Moderate', 'Low'], ['r2r-thorp-8', 'Limited', 'Medium']];
 const ARCANE = ['r2r-village-12', 'r2r-village-14', 'r2r-village-23'];
-const ARCANE_KEEP = ['r2r-village-0', 'r2r-village-1'];
+// RE-KEYED 2026-12-23 (RUN 22): was r2r-village-0; it has some arcane support now; the lowest of the family that shows it (village-1 stands here already): the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+const ARCANE_KEEP = ['r2r-village-3', 'r2r-village-1'];
 
 describe('BAR2-LABELS batch 2: every magic word reads what the record shows magic doing (LB1)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

@@ -22,7 +22,8 @@ const TOLL = { label: 'Strategic Crossroads Toll', resource: 'Strategic Crossroa
 /** seed → [access, the label printed, the source printed] */
 const SEEDS = {
   'r2read-village-1': ['river', 'River Toll', 'River traffic'],
-  'r2r-city-14': ['river', 'River Toll', 'River traffic'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-14; it takes no toll on the river now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  'r2r-city-22': ['river', 'River Toll', 'River traffic'],
   'r2read-metropolis-2': ['port', 'Harbour Dues', 'Harbour traffic'],
   'r2r-village-2': ['port', 'Harbour Dues', 'Harbour traffic'],
   'r2r-town-14': ['crossroads', 'Strategic Crossroads Toll', 'Strategic Crossroads'],

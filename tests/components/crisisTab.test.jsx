@@ -19,6 +19,7 @@ import { orderByGroup } from '../../src/design/organic/lookOrder.js';
 import { CRISIS_ROLE_LABEL } from '../../src/domain/crisis/crisisCast.js';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { stakeReasonShown } from '../../src/domain/crisis/crisisPage.js';
+import { castReasonShown } from '../../src/domain/crisis/crisisHooks.js';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
@@ -109,7 +110,9 @@ describe('the Crisis page', () => {
       // by the role printed, then by name (LISTS 2, Part 13)
       const cast = orderByGroup(entry.cast.roles, { groupOf: (r) => CRISIS_ROLE_LABEL[r.role], nameOf: (r) => r.name }).flatMap((g) => g.members);
       expect(rows.map((r) => r.getAttribute('data-role'))).toEqual(cast.map((r) => r.role));
-      cast.forEach((r, j) => { expect(rows[j].textContent).toContain(r.name); expect(rows[j].textContent).toContain(r.reason); });
+      cast.forEach((r, j) => { expect(rows[j].textContent).toContain(r.name); expect(rows[j].textContent).toContain(castReasonShown(r.reason)); });
+      // RE-KEYED BY IDENTITY 2026-12-23 (RUN 22): the second pick for a part stands in this cast now, and the page prints a stored reason without the
+      // builder's note of it (the ruling R1, `crisisHooks.js :: castReasonShown`), read here by its export. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
       // re-keyed by identity (TAIL-CRISIS-6, K25 (c)): a row per stake the record holds, but none for a power the crisis has
       // not touched (the record's split "it could side with either camp" with no quarrel and no seat: silence is true)
       const stakeRows = q.queryAllByTestId('crisis-stake').length;

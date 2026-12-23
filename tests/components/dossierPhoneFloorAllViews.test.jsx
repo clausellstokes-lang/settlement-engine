@@ -816,6 +816,9 @@ const desktopShape = (perView) => Object.fromEntries(
 // ── RE-MEASURED 2026-12-22 (RUN 2), one run, both widths. CAUSE: the fixture town is another birth since the law of the seat, the names
 // by people and the pools four times as long, and its pages print the second pass's lines; ten views moved, the sub-14 and sub-12 counts
 // stay nought in every one. NOT BISECTED per view. The view "World/Rumours & news" is "World/Rumours" (row 693).
+// RE-MEASURED 2026-12-23 (RUN 22), one run, both widths: Summary/Plot hooks 88 -> 86, World/Daily life 8 -> 9, World/History 25 -> 21; the
+// sub-14 and sub-12 counts stay nought in every view. CAUSE, read in the record and not in a fold: the settlement's past is another
+// since the opening's figures (the past's among them, 3f08e515fe): five events where six stood, two hooks of theirs where six stood.
 const DESKTOP_BASELINE = Object.freeze({
   // RE-MEASURED ONCE at MERGE-TRAIN's final tip (2026-11-09, the allegiance train; BRIEF-MERGE-TRAIN §0.3, GREEN-BASE §4.4's form),
   // the same walk: World/NPCs 220 -> 284, bisected on the desktop walk at the merge points' stages — 220 at the base, CAR1 +3
@@ -833,7 +836,7 @@ const DESKTOP_BASELINE = Object.freeze({
 // ── RE-MEASURED 2026-11-10 (STYLE-2-MERGE-4, point 24; SW-8 RENAME-POWERS C9-6 d12e20112, the power generators):
 // Plot Hooks 88 -> 89 on both arms. Red on SW-8's own tip b951ce7da and unkeyed there; bisected over the lane: green at
 // c85fd3f85, red at d12e20112 (the conflict hooks reworded). No token moved; sub12 0.
-  "Summary/Plot hooks":  { measured: 88, sub14: 0 },
+  "Summary/Plot hooks":  { measured: 86, sub14: 0 },
   "Systems/Services":    { measured: 105, sub14: 0 }, // 103 -> 107 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each
   "Systems/Institutions": { measured: 221, sub14: 0 }, // T1-14, measured 2026-10-30 by this walk; 62 → 71 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine face rows each gain the "Connection:" label, a line of its own
   // 47 -> 40 (2026-10-30, UX consolidation U1, RULINGS-T2 T2-1..T2-8): no desktop token moved; the page lost
@@ -900,13 +903,13 @@ const DESKTOP_BASELINE = Object.freeze({
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, the chair's ruling R24o (1)): measured/sub14 9 -> 8. The cause is R24h (A2's
   // fca95c197, "no food grievance where the page prints the place fed"; green at its parent, red at it, by run): one line, a
   // false food grievance on this fed city (the commoner-resentments slot), is no longer printed. No token moved; no other view moved.
-  "World/Daily life":    { measured: 8, sub14: 0 },
+  "World/Daily life":    { measured: 9, sub14: 0 },
   "World/Rumours": { measured: 12, sub14: 0 }, // X-7a launch teaser (BUILD-T1 registers it always)
   "World/War":           { measured: 1, sub14: 0 }, // X-7a launch teaser, same
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions measured/sub14 5 -> 7. CAUSE: the founding traditions key on the
   // town's id (genesis.js, a 0.10.0 birth): this fixed seed's town founds another set, with two more rites; nothing else moved.
   "World/Traditions":    { measured: 8, sub14: 0 },
-  "World/History":       { measured: 25, sub14: 0 },
+  "World/History":       { measured: 21, sub14: 0 },
   "Summary/Crisis": { measured: 15, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/DM notes": { measured: 2, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/Campaign context": { measured: 1, sub14: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
@@ -1071,7 +1074,7 @@ const MOBILE_BASELINE = Object.freeze({
   "Summary/Foundations": { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // 37 -> 38 and Relationships 57 -> 58 (2026-10-31, the G2 + W2-LINKS composition at the merge): one conflict
   // line more (X-26a); both sub-floor counts stay where they were.
-  "Summary/Plot hooks":  { prose: 88, chrome: 0, sub14: 0, sub12: 0 },
+  "Summary/Plot hooks":  { prose: 86, chrome: 0, sub14: 0, sub12: 0 },
   "Systems/Services":    { prose: 105, chrome: 0, sub14: 0, sub12: 0 }, // 102 -> 106 BH-5f (2026-12-05): the two rows the fixture town offers by its houses (BH), a name and a line each; both clear the floor
   "Systems/Institutions": { prose: 221, chrome: 0, sub14: 0, sub12: 0 }, // 61 → 70 OWNER-WORDS-DOSSIER item 1 (2026-11-09): the nine "Connection:" labels, each at the prose floor
   // prose 39 -> 33 (2026-10-30, UX consolidation U1): the duplicate blocks left the page; no floor moved.
@@ -1119,12 +1122,12 @@ const MOBILE_BASELINE = Object.freeze({
   // sub12 0; the fixture's owner read carries no owner-only line, so its mark adds no chrome row).
   // RE-MEASURED 2026-11-25 (CLOSE-7 ANCHORS-2, R24o (1)): prose 9 -> 8. The cause is R24h (fca95c197): the false food grievance
   // leaves the commoner-resentments slot; sub14 0 and sub12 0 hold; no other view moved.
-  "World/Daily life":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
+  "World/Daily life":    { prose: 9, chrome: 0, sub14: 0, sub12: 0 },
   "World/Rumours": { prose: 12, chrome: 0, sub14: 0, sub12: 0 },
   "World/War":           { prose: 1, chrome: 0, sub14: 0, sub12: 0 },
   // ── RE-MEASURED 2026-11-28 (point 124 K1b): World/Traditions prose 5 -> 7, sub14 and sub12 still 0. CAUSE: as DESKTOP_BASELINE's.
   "World/Traditions":    { prose: 8, chrome: 0, sub14: 0, sub12: 0 },
-  "World/History":       { prose: 25, chrome: 0, sub14: 0, sub12: 0 },
+  "World/History":       { prose: 21, chrome: 0, sub14: 0, sub12: 0 },
   "Summary/Crisis": { prose: 14, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/DM notes": { prose: 2, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
   "Notes/Campaign context": { prose: 1, chrome: 0, sub14: 0, sub12: 0 }, // ADDED (FIX 3): the view is measured since the walk renders the maker's page and reads its short forms
