@@ -74,7 +74,7 @@ export function everyKind(settlement) {
  */
 export const ADDS_THAT_TAKE_IN = /** @type {const} */ ([
   ['town', 'putback-4', "Furrier's district", 1, 7, 8],
-  ['village', 'smaller-42', "Caravan masters' exchange", 2, 10, 11],
+  ['village', 'smaller-42', "Caravan masters' exchange", 2, 11, 11],
   ['city', 'smaller-77', "Mages' district", 2, 10, 11],
 ]);
 /** How many smaller institutions an added one takes in here. @param {Rec} settlement @param {string} name @returns {number} */
