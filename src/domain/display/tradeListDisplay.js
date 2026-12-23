@@ -549,18 +549,18 @@ function rawCardStoppedByCrisis(good, chains, settlement) {
   const own = chains.filter((c) => grounds.includes(String(c.resourceInputKey)));
   // W2-C-LEAVES-12 (the chair, 14:10 UTC): where no card works the good's ground, a famine that failed every such ground of
   // the town's own (`landFailed`) stops it too (r2s-famine-thorp-1: grazing land, no herd card, "Raw wool, Livestock")
-  if (own.length === 0) return grounds.length > 0 && landFailed(settlement, grounds, herdsFailed(settlement) ? ['alpine_pasture'] : []);
-  return own.every((c) => WORKING_CHAIN_STATUSES.includes(String(c.status)) && (chainCrisisStateShown(c, settlement) === 'impaired' || (herdsFailed(settlement) && c.resourceInputKey === 'alpine_pasture' && chainCarrierOf(c, settlement).kind === 'own')));
+  if (own.length === 0) return grounds.length > 0 && landFailed(settlement, grounds);
+  return own.every((c) => WORKING_CHAIN_STATUSES.includes(String(c.status)) && chainCrisisStateShown(c, settlement) === 'impaired');
 }
 
 /**
  * Whether every ground of the town's own that yields a good is one a famine in force failed (`chainStateShown.js ::
  * failedGroundsOf`): a famine that failed the grain mills no flour and grows no grain here.
  * @param {Parameters<typeof localProductionAsPrinted>[0]} settlement @param {ReadonlyArray<string>} grounds
- * @param {ReadonlyArray<string>} [beside] the ground the exports read as failed beside them (`herdsFailed`) @returns {boolean}
+ * @returns {boolean}
  */
-function landFailed(settlement, grounds, beside = []) {
-  const failed = [...failedGroundsOf(settlement), ...beside];
+function landFailed(settlement, grounds) {
+  const failed = failedGroundsOf(settlement);
   if (failed.length === 0) return false;
   const near = /** @type {{ config?: { nearbyResources?: unknown } }} */ (settlement || {}).config?.nearbyResources;
   const mine = grounds.filter((g) => (Array.isArray(near) ? near.map(String) : []).includes(g));
@@ -1194,15 +1194,4 @@ export function withMagicRule(list, record, options = {}) {
   if (options.magicRule === false) return [...list];
   const kept = list.filter((entry) => magicalGoodOfferedHere(entry, record, options));
   return kept.length === 0 && list.length > 0 ? [...list] : kept;
-}
-
-/**
- * THE HERDS FAILED ON THE HIGH PASTURE TOO (RUN 22, 2026-12-23; rr3-hamlet-famine-rand-0): the birth counts the grazing land and the
- * alpine pasture as the one livestock source (`generators/foodLand.js`), and `FOOD_SOURCE_GROUND` names the grazing land alone. So a
- * famine that took the herds left "Raw wool", "Live sheep" and "Livestock" among the exports by the high pasture, beside two cards
- * that print "Supply disrupted". The exports alone read this; the shared table is a forge's, and is not touched.
- * @param {unknown} settlement @returns {boolean}
- */
-function herdsFailed(settlement) {
-  return failedGroundsOf(settlement).includes('grazing_land');
 }
