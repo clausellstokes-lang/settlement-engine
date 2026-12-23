@@ -1,0 +1,26 @@
+import json,glob,random,sys
+# read-moved.py <old folder> <new folder> <examples a field> <seed> <scratch> [fields to skip]: every moved field, how many rows, examples old beside new
+A,B,N,seed,P=sys.argv[1],sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]+'/'; skip=sys.argv[6:] 
+def load(d):
+    r={}
+    for f in sorted(glob.glob(P+d+'/*.json')): r.update(json.load(open(f)))
+    return r
+a,b=load(A),load(B); seen={}
+def add(p,k,x,y): seen.setdefault(p,[]).append((k,x,y))
+def walk(x,y,p,k):
+    if type(x)!=type(y): add(p,k,x,y);return
+    if isinstance(x,dict):
+        for q in x.keys()|y.keys():
+            if q not in x or q not in y: add(p+'.'+q,k,x.get(q),y.get(q))
+            else: walk(x[q],y[q],p+'.'+q,k)
+    elif isinstance(x,list):
+        if len(x)!=len(y): add(p+'[]len',k,len(x),len(y)); return
+        for u,v in zip(x,y): walk(u,v,p+'[]',k)
+    elif x!=y: add(p,k,x,y)
+rows={k for k in a if a[k]!=b[k]}
+for k in rows: walk(json.loads(a[k]),json.loads(b[k]),'',k)
+random.seed(seed)
+for p,v in sorted(seen.items(),key=lambda q:-len({r[0] for r in q[1]})):
+    if any(s in p for s in skip): continue
+    print('##',p,'rows',len({r[0] for r in v}))
+    for k,x,y in random.sample(v,min(N,len(v))): print('  ',k[:48],'\n     -',str(x)[:230],'\n     +',str(y)[:230])

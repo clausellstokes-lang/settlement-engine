@@ -884,7 +884,9 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // history/pastBeforeTheGovernment.js (the history's own named stream, asked early and laid back), people/crisisPeople.js (two, the people a
     // crisis brings, forked 'crisis-people'), power/economyReconciliation.js (the schism's pick, above) and
     // steps/powerEconomyReconcilePass.js (the economy made over by its own steps' streams, once the grid's house joined).
-    expect(count(() => true, /createPRNG\(/)).toBe(67);
+    // 67 -> 69 on 2026-12-22 (the last merges): people/crisisPeople.js 2 -> 4: a crisis's person's hook drawn again where the town tells it, and
+    // their one tie, both forked 'crisis-people' off the birth's own seed. No draw of the world's sequence is consumed.
+    expect(count(() => true, /createPRNG\(/)).toBe(69);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "47d760213046a18648fb1037edaebbc7950866f5",
+  "measuredAtSha": "2b952f801eaff7fa7315c49f80e01a5ca1810d96",
   "measuredBy": "DIAL 1",
-  "date": "2026-12-22",
-  "note": "2026-12-22, after the merge of gov-7, the five RUN lanes and quills-3: six.js is handful.js, two new numbers have names and draft rows, five tables have other readers; no value moved",
+  "date": "2026-12-23",
+  "note": "2026-12-23, the powers of a place and what a crisis moves (R126, R128 to R132): 22 new tables with draft rows; the others have other readers; no older value moved",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -658,6 +658,7 @@
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
         "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -680,7 +681,8 @@
         "src/domain/worldPulse/thievesGuild.js",
         "src/generators/economy/crimeReading.js",
         "src/generators/economy/criminalCapture.js",
-        "src/generators/economy/incomeShares.js"
+        "src/generators/economy/incomeShares.js",
+        "src/generators/power/crisisFigures.js"
       ],
       "namedDependents": [
         "src/domain/worldPulse/npcAgency.js"
@@ -711,6 +713,7 @@
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
         "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -733,7 +736,8 @@
         "src/domain/worldPulse/thievesGuild.js",
         "src/generators/economy/crimeReading.js",
         "src/generators/economy/criminalCapture.js",
-        "src/generators/economy/incomeShares.js"
+        "src/generators/economy/incomeShares.js",
+        "src/generators/power/crisisFigures.js"
       ],
       "namedDependents": [
         "src/domain/display/deityEffects.js"
@@ -765,6 +769,7 @@
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
         "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -787,7 +792,8 @@
         "src/domain/worldPulse/thievesGuild.js",
         "src/generators/economy/crimeReading.js",
         "src/generators/economy/criminalCapture.js",
-        "src/generators/economy/incomeShares.js"
+        "src/generators/economy/incomeShares.js",
+        "src/generators/power/crisisFigures.js"
       ],
       "namedDependents": [
         "src/domain/causalState.js",
@@ -826,6 +832,7 @@
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
         "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -848,7 +855,8 @@
         "src/domain/worldPulse/thievesGuild.js",
         "src/generators/economy/crimeReading.js",
         "src/generators/economy/criminalCapture.js",
-        "src/generators/economy/incomeShares.js"
+        "src/generators/economy/incomeShares.js",
+        "src/generators/power/crisisFigures.js"
       ],
       "namedDependents": []
     },
@@ -879,6 +887,7 @@
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
         "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -901,7 +910,8 @@
         "src/domain/worldPulse/thievesGuild.js",
         "src/generators/economy/crimeReading.js",
         "src/generators/economy/criminalCapture.js",
-        "src/generators/economy/incomeShares.js"
+        "src/generators/economy/incomeShares.js",
+        "src/generators/power/crisisFigures.js"
       ],
       "namedDependents": [
         "src/domain/worldPulse/thievesGuild.js"
@@ -931,6 +941,7 @@
         "src/domain/facts/criminalStructureKey.js",
         "src/domain/facts/rivalRings.js",
         "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/domain/people/allegiance.js",
         "src/domain/settlementMigrations.js",
         "src/domain/undercity/colonization.js",
@@ -953,7 +964,8 @@
         "src/domain/worldPulse/thievesGuild.js",
         "src/generators/economy/crimeReading.js",
         "src/generators/economy/criminalCapture.js",
-        "src/generators/economy/incomeShares.js"
+        "src/generators/economy/incomeShares.js",
+        "src/generators/power/crisisFigures.js"
       ],
       "namedDependents": [
         "src/domain/corruptionLeash.js",
@@ -1024,6 +1036,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1049,6 +1062,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1126,6 +1140,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1153,6 +1168,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1179,6 +1195,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1190,11 +1207,36 @@
         "src/generators/density/densityRoll.js"
       ]
     },
+    "src/domain/density/densityBands.js#HOUSES_ALONE_SHARE": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 219,
+      "spanDigest": "19e1f7d4dcfd90d7faee8c19e2cc27e9b4a3fc011ab4a47c5096fd5cc2163f37",
+      "leaves": {
+        "value": 0.5
+      },
+      "dependents": [
+        "src/domain/density/densityCadence.js",
+        "src/domain/density/densityLaw.js",
+        "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
+        "src/domain/worldPulse/factionCompetition.js",
+        "src/generators/density/applyDensityLaw.js",
+        "src/generators/density/densityAscension.js",
+        "src/generators/density/densityRoll.js",
+        "src/generators/density/successionGrammar.js",
+        "src/generators/density/titularSuccession.js"
+      ],
+      "namedDependents": [
+        "src/domain/seat/majorPowers.js"
+      ]
+    },
     "src/domain/density/densityBands.js#PARTICULAR_TILTS": {
       "exported": true,
       "idiom": "literal",
       "keys": 6,
-      "line": 235,
+      "line": 242,
       "spanDigest": "0fcad894eddf31bda5952e3440afb48a6b37334ffc236bdffc6909c5a3d1889e",
       "leaves": {
         "prosperity": 0.2,
@@ -1208,6 +1250,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1223,7 +1266,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 3,
-      "line": 255,
+      "line": 262,
       "spanDigest": "a4ad2f589d833a90fc0f60b976f2057933d2bb664d60966d8ee038330435ba59",
       "leaves": {
         "base": 0.22,
@@ -1234,6 +1277,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1249,7 +1293,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 3,
-      "line": 280,
+      "line": 287,
       "spanDigest": "053163b7b6dedb46f48cfa63f4cc7a1165fc2af738ed21bb32d84db32c6387e2",
       "leaves": {
         "min": 0,
@@ -1260,6 +1304,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1275,7 +1320,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 2,
-      "line": 297,
+      "line": 304,
       "spanDigest": "cf12a2a87a946f8b7021c7e71b26eeade80c54a186b53cc2106915e286816e4e",
       "leaves": {
         "ruling_seat": 8,
@@ -1285,6 +1330,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1300,7 +1346,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 10,
-      "line": 336,
+      "line": 343,
       "spanDigest": "3b0b37bb4b82c22ce1945bfeaafa72b02d27b1b37990f4dd48a4575090ba4fa8",
       "leaves": {
         "continuityBase": 0.35,
@@ -1318,6 +1364,7 @@
         "src/domain/density/densityCadence.js",
         "src/domain/density/densityLaw.js",
         "src/domain/density/densityRungs.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/worldPulse/factionCompetition.js",
         "src/generators/density/applyDensityLaw.js",
         "src/generators/density/densityAscension.js",
@@ -1652,7 +1699,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 740,
+      "line": 792,
       "spanDigest": "8ec1eb2f2f45cd86006c3b379a3b78202226263e2eed7f7fe78f30d01a97edce",
       "leaves": {
         "value": 0.1
@@ -1663,19 +1710,22 @@
         "src/components/new/tabs/institutionsHelpers.js",
         "src/components/new/tabs/power/PowerStrata.jsx",
         "src/components/new/tabs/powerView.js",
-        "src/components/townPages/TownBacksPage.jsx",
         "src/components/townPages/backsProjection.js",
         "src/domain/display/stateProse/magicFlagTruth.js",
         "src/domain/dossier/seatHolder.js",
+        "src/domain/institutions/houseBonds.js",
+        "src/domain/seat/majorPowers.js",
         "src/domain/townEdit/addPerson.js",
         "src/domain/townEdit/backsFeed.js",
         "src/domain/townEdit/houseBacks.js",
         "src/domain/townEdit/houseCrisis.js",
+        "src/domain/townEdit/pushedPowers.js",
         "src/generators/economy/crimeReading.js",
         "src/generators/economy/criminalCapture.js",
         "src/generators/economy/incomeShares.js",
         "src/generators/people/castPowers.js",
         "src/generators/people/representatives.js",
+        "src/generators/power/crisisBonds.js",
         "src/generators/power/rosterText.js",
         "src/generators/power/rulerKin.js",
         "src/pdf/sections/Institutions.jsx"
@@ -1913,6 +1963,7 @@
         "src/domain/display/governanceAccount.js",
         "src/domain/display/stateProse/economyStateProse.js",
         "src/domain/fortune/fortuneMerits.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/generators/economy/prosperity.js",
         "src/generators/factionDynamics.js",
         "src/generators/power/rulingStructure.js"
@@ -1920,9 +1971,236 @@
       "namedDependents": [
         "src/domain/display/governanceAccount.js",
         "src/domain/fortune/fortuneMerits.js",
+        "src/domain/institutions/crisisAnswers.js",
         "src/generators/economy/prosperity.js",
         "src/generators/factionDynamics.js"
       ]
+    },
+    "src/domain/institutions/crisisAnswers.js#PART": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 6,
+      "line": 68,
+      "spanDigest": "a488bfb415f7f8ff3f8842cba563cf70aacb75a80e7bfa1c6b872523afc30f61",
+      "leaves": {
+        "least": 0.1,
+        "leastPer": 0.1,
+        "leastTop": 0.4,
+        "most": 0.2,
+        "mostPer": 0.15,
+        "mostTop": 0.5
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#RALLY": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 4,
+      "line": 73,
+      "spanDigest": "ca573aa3af3aa8b7d8e13a0a7db049e89a7b6b4475cc5e408e7b454db81e9c89",
+      "leaves": {
+        "base": -0.1,
+        "need": 0.5,
+        "unity": 0.4,
+        "luck": 0.5
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#QUARRELS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 3,
+      "line": 75,
+      "spanDigest": "f5b21e9f751b2a33fb011b6b7cf634ec33d3bb397a934d243f0cace1fb1bfdeb",
+      "leaves": {
+        "lesser": 0.5,
+        "usual": 0.75,
+        "reach": 1.25
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#NEED_PULL": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 76,
+      "spanDigest": "a2a9d24f102332c5e650aa5f091f2073bd31298b0f0d1c7fb5725afa9e90fd85",
+      "leaves": {
+        "value": 1.5
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#UNITY": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 3,
+      "line": 78,
+      "spanDigest": "7cd4061675d0606517ca00c0115cff6dfa1f8becd98a6693f557bfc9aa377305",
+      "leaves": {
+        "trust": 0.5,
+        "small": 0.25,
+        "concord": 0.25
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#SMALL": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 6,
+      "line": 80,
+      "spanDigest": "2454ce8580df5414a95ccd9ca9c9ea8b1a8733731064d7f59b20b5b8235fd6bc",
+      "leaves": {
+        "thorp": 1,
+        "hamlet": 0.6,
+        "village": 0.2,
+        "town": -0.2,
+        "city": -0.6,
+        "metropolis": -1
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#TRADE_BOND": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 83,
+      "spanDigest": "4088204f330ff08e86c6188218e50ba1c17ac99a79e9809d32693332d3ed71a6",
+      "leaves": {
+        "value": 0.5
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#BOND_STOPS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 84,
+      "spanDigest": "1154f869f2124d2961a1e816b457e930d1a4d27a9b86a0e3c78c6db1c3db2847",
+      "leaves": {
+        "value": -0.6
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#BOND_PULL": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 85,
+      "spanDigest": "5cb9c7d3c2d5d7e30b4112576a87797133ce888905acb827535e85a3da078419",
+      "leaves": {
+        "value": 3
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#RULER_PULL": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 87,
+      "spanDigest": "736d14a93cf51b2f0c92dcf9c4c3d844748a1b53d19296679f05eaa1b98575a8",
+      "leaves": {
+        "housed": 2.25,
+        "bare": 0.75
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#TRUST_PULL": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 88,
+      "spanDigest": "4fc2f69a72efffbd5448cc2866a8752f2ed3d5750f08c22fe553e27fb7b5170b",
+      "leaves": {
+        "value": 3
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#CALL": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 90,
+      "spanDigest": "f392c5f89b3f8615587a4469c6b8b2314b1ef802e311909cf70618939b150aab",
+      "leaves": {
+        "value": 0.5
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/crisisAnswers.js#CALLS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 91,
+      "spanDigest": "53c43489131c58f88c7635b11e435aa88272449eb2756cbe8ed9f21ea386ab42",
+      "leaves": {
+        "value": 8
+      },
+      "dependents": [
+        "src/generators/power/crisisBonds.js",
+        "src/generators/power/crisisFigures.js",
+        "src/generators/power/rulingStructure.js"
+      ],
+      "namedDependents": []
     },
     "src/domain/institutions/defenseInstitutionBuckets.js#MOST_ANSWERS": {
       "exported": false,
@@ -1950,6 +2228,109 @@
         "src/generators/power/claimStanding.js",
         "src/generators/safetyLineTruth.js",
         "src/generators/safetyProfile.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/houseBonds.js#TIE_COUNTS": {
+      "exported": true,
+      "idiom": "literal",
+      "keys": 7,
+      "line": 25,
+      "spanDigest": "3dba36c9088af22e5ba68f9aa9113f5f59342be4b1841759533d9600ef2565a6",
+      "leaves": {
+        "ally": 1,
+        "family": 1,
+        "mentor_student": 1,
+        "respect": 0.75,
+        "patron_client": 0.5,
+        "rival": -0.75,
+        "enemy": -1
+      },
+      "dependents": [
+        "src/components/new/tabs/PowerTab.jsx",
+        "src/domain/seat/crisisCurb.js",
+        "src/generators/power/crisisBonds.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/houseBonds.js#PEOPLE_SCALE": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 27,
+      "spanDigest": "f697482c82b3ba4b412a4409625e387c216f81941554e58b6a6971530584c7ee",
+      "leaves": {
+        "value": 4
+      },
+      "dependents": [
+        "src/components/new/tabs/PowerTab.jsx",
+        "src/domain/seat/crisisCurb.js",
+        "src/generators/power/crisisBonds.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/houseBonds.js#POWERS_PART": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 28,
+      "spanDigest": "0ad4d4bcd17bc8cbef91760362c29609b7222e0185f35ec8fdf8221f4030eb75",
+      "leaves": {
+        "value": 0.25
+      },
+      "dependents": [
+        "src/components/new/tabs/PowerTab.jsx",
+        "src/domain/seat/crisisCurb.js",
+        "src/generators/power/crisisBonds.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/houseBonds.js#QUARREL": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 2,
+      "line": 30,
+      "spanDigest": "ea6c5cc6622c7277470c5598891e2e5ab5d067d426cfddec8e73b774c6a01d1b",
+      "leaves": {
+        "high": -0.5,
+        "moderate": -0.25
+      },
+      "dependents": [
+        "src/components/new/tabs/PowerTab.jsx",
+        "src/domain/seat/crisisCurb.js",
+        "src/generators/power/crisisBonds.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/houseBonds.js#RULER_FAVOUR": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 31,
+      "spanDigest": "358507b200617e5dfb4ccf496490f9f0209c05dccdaeb710e925fedfba280208",
+      "leaves": {
+        "value": 0.25
+      },
+      "dependents": [
+        "src/components/new/tabs/PowerTab.jsx",
+        "src/domain/seat/crisisCurb.js",
+        "src/generators/power/crisisBonds.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/institutions/houseBonds.js#NEVER_STOPS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 32,
+      "spanDigest": "c471e8f30345813cefa67da0a0f935ee1a7b89135961c2a9a950e82e8d112286",
+      "leaves": {
+        "value": -0.5
+      },
+      "dependents": [
+        "src/components/new/tabs/PowerTab.jsx",
+        "src/domain/seat/crisisCurb.js",
+        "src/generators/power/crisisBonds.js"
       ],
       "namedDependents": []
     },
@@ -2351,6 +2732,8 @@
         "src/domain/facts/rulingBody.js",
         "src/domain/facts/seatHeld.js",
         "src/domain/institutions/backingBase.js",
+        "src/domain/institutions/crisisMoves.js",
+        "src/domain/institutions/houseBonds.js",
         "src/domain/institutions/institutionTable.js",
         "src/domain/people/allegiance.js",
         "src/domain/people/cardVeil.js",
@@ -2362,6 +2745,7 @@
         "src/domain/powerNameHidden.js",
         "src/domain/rulingPowerCoup.js",
         "src/domain/rulingPowerSeat.js",
+        "src/domain/seat/crisisCurb.js",
         "src/domain/seat/holderOfSeat.js",
         "src/domain/seat/seatCircumstances.js",
         "src/domain/simulationSpine.js",
@@ -2371,6 +2755,7 @@
         "src/domain/townEdit/houseCrisis.js",
         "src/domain/townEdit/houseRemove.js",
         "src/domain/townEdit/powerRename.js",
+        "src/domain/townEdit/pushedPowers.js",
         "src/domain/townEdit/removePerson.js",
         "src/domain/townEdit/rulerChoose.js",
         "src/domain/townEdit/setQuarrel.js",
@@ -2405,6 +2790,7 @@
         "src/generators/people/rareSecrets.js",
         "src/generators/people/representatives.js",
         "src/generators/power/conflicts.js",
+        "src/generators/power/crisisBonds.js",
         "src/store/settlementPendingEditWriters.js"
       ],
       "namedDependents": []
@@ -2446,6 +2832,27 @@
         "src/domain/worldPulse/seatIntervention.js",
         "src/domain/worldPulse/stressorGates.js",
         "src/domain/worldPulse/warSeatBooks.js"
+      ],
+      "namedDependents": []
+    },
+    "src/domain/rumors/rumorWords.js#READY_OF_A_SOURCE": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 462,
+      "spanDigest": "7a28e2bcec812a997c8e475c3ff100dfa007d24a9df84101674997923cc1c56b",
+      "leaves": {
+        "value": 12
+      },
+      "dependents": [
+        "src/components/new/publicProseCompose.js",
+        "src/components/new/tabs/RumorsTab.jsx",
+        "src/components/townPages/TownRumoursPage.jsx",
+        "src/domain/display/veilRegeneration.js",
+        "src/domain/rumors/whisper.js",
+        "src/domain/townEdit/rumourEdit.js",
+        "src/foundry/journalPages.js",
+        "src/utils/generateSettlementPDF.js"
       ],
       "namedDependents": []
     },
@@ -2496,6 +2903,7 @@
       ],
       "namedDependents": [
         "src/components/townPages/TownRumoursPage.jsx",
+        "src/domain/rumors/rumorWords.js",
         "src/domain/townEdit/rumourEdit.js"
       ]
     },
@@ -2517,6 +2925,7 @@
       ],
       "namedDependents": [
         "src/components/townPages/TownRumoursPage.jsx",
+        "src/domain/rumors/rumorWords.js",
         "src/domain/townEdit/rumourEdit.js"
       ]
     },
@@ -3775,7 +4184,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 36,
+      "line": 37,
       "spanDigest": "3d934f17b1bb1c272a8524c0dee214188d616be4f982e4c76451f4ac82429ca5",
       "leaves": {
         "value": 1
@@ -3835,7 +4244,7 @@
       "exported": true,
       "idiom": "mixed",
       "keys": 11,
-      "line": 56,
+      "line": 57,
       "spanDigest": "edd22df40410d10957da4dba097760085093170b452b048c8080493b1f4a306a",
       "leaves": {
         "bySize.0": 0,
@@ -4123,7 +4532,6 @@
         "value": 12
       },
       "dependents": [
-        "src/components/townPages/TownRumoursPage.jsx",
         "src/domain/rumors/rumorWords.js",
         "src/domain/rumors/rumourEdits.js",
         "src/domain/rumors/townRumors.js",
@@ -10242,10 +10650,26 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 62,
+      "line": 51,
       "spanDigest": "4a4fc0e06c1a6fb48862fbea97cf4eb89ebe4a9e8835f5cfa2bb3f5ceaedc87c",
       "leaves": {
         "value": 1000
+      },
+      "dependents": [
+        "src/domain/townEdit/rulerChoose.js",
+        "src/generators/power/rulingStructure.js",
+        "src/generators/power/seatDecision.js"
+      ],
+      "namedDependents": []
+    },
+    "src/generators/power/seatedRoster.js#OFFICE_IN_A_CRISIS": {
+      "exported": false,
+      "idiom": "literal",
+      "keys": 1,
+      "line": 53,
+      "spanDigest": "b148b2a49cef4c5db9cd4fd89d282b21b6be204f660feeda0ab4101d73118c5a",
+      "leaves": {
+        "value": 0.75
       },
       "dependents": [
         "src/domain/townEdit/rulerChoose.js",
@@ -10902,11 +11326,11 @@
   },
   "unclosed": [],
   "totals": {
-    "tables": 344,
-    "keys": 2449,
+    "tables": 366,
+    "keys": 2496,
     "unregisteredNamed": 541,
     "bareDecimals": 6863,
     "zeroDependentTables": 12,
-    "zeroNamedDependentTables": 231
+    "zeroNamedDependentTables": 252
   }
 }

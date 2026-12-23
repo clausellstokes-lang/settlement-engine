@@ -14,22 +14,22 @@
     },
     {
       "id": "n0",
-      "name": "Keshigordu",
+      "name": "Bozkala",
       "tier": "town"
     },
     {
       "id": "n1",
-      "name": "Skáloy",
+      "name": "Sommersal",
       "tier": "city"
     },
     {
       "id": "n2",
-      "name": "Aryagrad",
+      "name": "Belgunta",
       "tier": "town"
     },
     {
       "id": "n3",
-      "name": "Penshaw",
+      "name": "Cúil Coll",
       "tier": "village"
     }
   ],
@@ -37,24 +37,24 @@
   "captureWidth": 1440,
   "deviceScaleFactor": 2,
   "pixelWidth": 2280,
-  "pixelHeight": 1124,
-  "tip": "8f0ac299364d88a60a10cde4d965e50101dcf8ff",
-  "capturedAt": "2026-09-19",
+  "pixelHeight": 1118,
+  "tip": "32dacf2628ecf5a16bca01cd719dc19cb05d257c",
+  "capturedAt": "2026-12-23",
   "note": "A screenshot of the product rendering its own realm. Re-cut with `node scripts/capture-landing-realm.mjs`.",
   "files": {
     "webp": {
       "path": "public/landing-maps/realm-cnocby.webp",
-      "bytes": 123346,
+      "bytes": 117494,
       "served": "first — the engine picks ONE format (src/config/pageBackgrounds.js probe)"
     },
     "png": {
       "path": "public/landing-maps/realm-cnocby.png",
-      "bytes": 478138,
+      "bytes": 459793,
       "served": "the fallback, for engines that cannot decode WebP"
     }
   },
   "encoding": {
-    "capturedBytes": 906121,
+    "capturedBytes": 891202,
     "quantized": "sharp png palette q90 effort 9",
     "webp": "sharp webp q80 effort 6",
     "by": "scripts/capture-landing-realm.mjs (declared in SHARP_SCRIPTS)"

@@ -755,7 +755,9 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     // it: the name of a form (lib/formName.js 2), the crisis's people (2), the past before the government, the institutions'
     // step, the reconciliation and its step (1 each). Each seeds its own named stream; none is this member's.
     expect(createPrngSites('src/domain')).toBe(48);
-    expect(createPrngSites('src')).toBe(67);
+    // 2026-12-22 (the last merges, DIAL 1): 67 -> 69, src/domain unmoved: people/crisisPeople.js 2 -> 4, a crisis's person's hook drawn again where the
+    // town tells it (RUN 3) and their one tie, both forked 'crisis-people' off the birth's own seed.
+    expect(createPrngSites('src')).toBe(69);
   }, 180_000);
 
   test("A6 — the receipt stays the record's and the trace refresher is a measured no-op", () => {

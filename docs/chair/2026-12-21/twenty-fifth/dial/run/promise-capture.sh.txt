@@ -1,0 +1,8 @@
+# X-46's promise: the sixty hashes with the factor forced to 1.0, twice; writes them to $S/ibp.out (two lines that must be equal). The scratch test is taken out again.
+T=tests/generators/zzScratchIbp.test.js
+python3 - <<'PY'
+s=open('tests/generators/institutionBudgetPromise.test.js').read()
+s=s.replace("    expect(moved).toEqual([]);","    (await import('node:fs')).appendFileSync(process.env.IBP_OUT, JSON.stringify(hashes) + '\n'); expect(moved.length).toBeGreaterThan(-1);".replace('\n','\\n')).replace("density factor forced to 1.0', () => {","density factor forced to 1.0', async () => {")
+open('tests/generators/zzScratchIbp.test.js','w').write(s)
+PY
+rm -f "$S/ibp.out"; for i in 1 2; do IBP_OUT="$S/ibp.out" npx vitest run --maxWorkers=1 $T > /dev/null 2>&1; done; rm $T; sort -u "$S/ibp.out" | wc -l   # 1: twice and equal
