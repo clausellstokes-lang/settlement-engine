@@ -21,7 +21,7 @@
  * @returns {Promise<Response>}
  */
 import { cardFactsOf, injectGalleryMeta } from './_galleryMeta.js';
-import { resolveMetaRoute, buildMetaForKind } from './_metaShell.js';
+import { resolveMetaRoute, publicRouteOf, buildMetaForKind } from './_metaShell.js';
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
 const SUPABASE_ANON = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
@@ -67,6 +67,13 @@ async function fetchDataForRoute(route) {
   if (route.kind === 'gallery-unlisted') {
     return cardFactsOf(await rpc('get_unlisted_dossier', { p_slug: route.slug }));
   }
+  if (route.kind === 'gallery-public') {
+    const [row, said] = await Promise.all([
+      rpc('get_gallery_dossier', { dossier_slug: route.slug }),
+      rpc('get_gallery_summaries', { p_slugs: [route.slug] }),
+    ]);
+    return cardFactsOf(row, said);
+  }
   // 'gallery-index' carries no per-record fetch. A generic-but-valid card renders
   // without it. (The /world seed post is retired, point 129.)
   return null;
@@ -75,7 +82,7 @@ async function fetchDataForRoute(route) {
 export default async function handler(request) {
   const url = new URL(request.url);
   const origin = url.origin;
-  const route = resolveMetaRoute({ pathname: url.pathname, searchParams: url.searchParams });
+  let route = resolveMetaRoute({ pathname: url.pathname, searchParams: url.searchParams });
 
   // SB4: the shell is unreachable — NEVER redirect into a rewritten route. The
   // old target /gallery rewrites straight back into THIS function (vercel.json),
@@ -85,10 +92,15 @@ export default async function handler(request) {
   const html = await fetchIndexHtml(origin);
   if (!html) return Response.redirect(`${origin}/`, 302);
 
-  const meta = buildMetaForKind(route, await fetchDataForRoute(route), {
-    origin,
-    supabaseUrl: SUPABASE_URL,
-  });
+  // The site's own button copies /gallery?slug=<slug> for a private link and for a settlement in the Gallery alike. The private read
+  // comes first; where it finds none, the Gallery's does, and that settlement gets the card and the address of its Gallery page.
+  let data = await fetchDataForRoute(route);
+  if (!data && route.kind === 'gallery-unlisted') {
+    const shared = publicRouteOf(route);
+    const found = shared && (await fetchDataForRoute(shared));
+    if (found) { route = shared; data = found; }
+  }
+  const meta = buildMetaForKind(route, data, { origin, supabaseUrl: SUPABASE_URL });
 
   // Unknown pattern (kind 'none'): serve the shell unchanged so the SPA boots.
   if (!meta) {

@@ -184,6 +184,41 @@ describe('the meta-shell + gallery-meta HANDLERS serve what the pure halves prom
     expect(res.headers.get('cache-control')).toBe('private, no-store');
   });
 
+  // The site's own button copies /gallery?slug=<slug> for a settlement in the Gallery (MakerSharing.jsx :: addressFor, galleryUtils.js).
+  it('a Gallery settlement\'s address in the ?slug= form draws the card its /gallery/<slug> page draws, and may be indexed', async () => {
+    const asked = [];
+    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+      const rpc = String(url).split('/rpc/')[1];
+      if (!rpc) return new Response(SHELL_HTML, { status: 200, headers: { 'content-type': 'text/html' } });
+      asked.push([rpc, JSON.parse(init.body)]);
+      const answers = {
+        get_unlisted_dossier: [],
+        get_gallery_dossier: [{ name: 'Duskhollow', tier: 'town', population: 3400, maker_name: 'MarrowQuill', gallery_image_url: '' }],
+        get_gallery_summaries: [{ gallery_summary: 'A marsh town with one dry road.' }],
+      };
+      return new Response(JSON.stringify(answers[rpc]), { status: 200, headers: { 'content-type': 'application/json' } });
+    }));
+    vi.stubEnv('VITE_SUPABASE_URL', SUPA);
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'anon');
+    vi.resetModules();
+    const { default: shell } = await import('../../api/meta-shell.js');
+    const { default: page } = await import('../../api/gallery-meta.js');
+    const res = await shell(new Request('https://x.test/api/meta-shell?gallery=1&slug=ab12cd34ef56'));
+    const html = await res.text();
+    expect(asked).toEqual([
+      ['get_unlisted_dossier', { p_slug: 'ab12cd34ef56' }],
+      ['get_gallery_dossier', { dossier_slug: 'ab12cd34ef56' }],
+      ['get_gallery_summaries', { p_slugs: ['ab12cd34ef56'] }],
+    ]);
+    expect(html).toContain('Duskhollow by MarrowQuill');
+    expect(html).toContain('A marsh town with one dry road.');
+    expect(html).toBe(await (await page(new Request('https://x.test/api/gallery-meta?slug=ab12cd34ef56'))).text());
+    expect((html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i) || [])[1]).toBe('https://x.test/gallery/ab12cd34ef56');
+    expect(res.headers.get('x-robots-tag')).toBeNull();
+    expect(res.headers.get('cache-control')).toMatch(/^public,/);
+    vi.unstubAllEnvs();
+  });
+
   it('the gallery index serves indexable (no x-robots-tag), its own canonical', async () => {
     stubFetch();
     const res = await metaShellHandler(new Request('https://x.test/api/meta-shell?gallery=1'));

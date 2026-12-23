@@ -20,13 +20,15 @@
  *
  * THE CONTRACT WITH THE FOLD (report these rewrites):
  *   { source: '/gallery',       destination: '/api/meta-shell?gallery=1' }
- * A `/gallery?slug=X` request merges to `?gallery=1&slug=X` -> unlisted (noindex).
+ * A `/gallery?slug=X` request merges to `?gallery=1&slug=X` -> unlisted (noindex), or, where X is a
+ * settlement of the Gallery (the site's own button copies this form for it too), that settlement's Gallery card.
  * Bare `/gallery` -> the gallery index card.
  * The PUBLIC /gallery/:slug path keeps its own gallery-meta rewrite (unchanged).
  */
 import {
   buildGalleryMeta,
   galleryCardImage,
+  isValidGallerySlug,
   ORIGIN,
   SITE_NAME,
 } from './_galleryMeta.js';
@@ -58,6 +60,15 @@ export function resolveMetaRoute(req = {}) {
   if (onGallery) return { kind: 'gallery-index', noindex: false };
 
   return { kind: 'none', noindex: false };
+}
+
+/**
+ * The same address read as a settlement of the Gallery: the site's own button copies /gallery?slug=<slug> for both, so the handler asks
+ * for this route once the private read has found nothing. Its card, its address and its place in a search are those of /gallery/<slug>.
+ * @param {{ slug?: string }} route @returns {{ kind: 'gallery-public', slug: string, noindex: false } | null}
+ */
+export function publicRouteOf(route) {
+  return isValidGallerySlug(route.slug) ? { kind: 'gallery-public', slug: /** @type {string} */ (route.slug), noindex: false } : null;
 }
 
 /**
@@ -98,6 +109,9 @@ export function buildMetaForKind(route, data, opts = {}) {
         noindex: true,
       };
     }
+
+    case 'gallery-public':
+      return { ...buildGalleryMeta(route.slug, data, { origin, supabaseUrl }), noindex: false };
 
     default:
       return null;
