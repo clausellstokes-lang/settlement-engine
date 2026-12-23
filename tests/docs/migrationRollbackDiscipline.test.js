@@ -77,6 +77,7 @@ describe('migration rollback discipline', () => {
     'email_preferences', 'support_messages', 'support_ticket_events',
     'operator_messages', 'operator_message_receipts',
     'operator_message_delivery_jobs', 'consent_change_records',
+    'private_threads', 'private_thread_people', 'private_messages', 'private_blocks', 'private_message_reports',
     'current_account_session', 'reserved_external_names',
     'analytics_identity_links', 'analytics_device_links',
   ];

@@ -127,6 +127,10 @@
  * functions 259 re-states keep their rows. NOBODY +14, TRIGGER +1.
  * FIX 9 (2026-12-22), by hand, by the grants migration 260 states: the two tables of a hidden power's lines and houses, the seven functions
  * that read them and the face under its second name, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +10.
+ * MESSAGES 1 (2026-12-23), by hand, by the grants migration 263 states: the thirteen calls of a person's private messages and the staff's
+ * read_reported_message(uuid), USER (revoked from public and anon, granted to authenticated by name), each also in SIGNED_IN_ONLY; eleven helpers
+ * NOBODY and two trigger functions TRIGGER (revoked from public, anon and authenticated). The three functions 263 re-states keep their rows.
+ * USER +14, NOBODY +11, TRIGGER +2.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -134,15 +138,29 @@ export const KEPT_OPEN_REASONS = Object.freeze({
 
 export const SIGNED_IN_ONLY = Object.freeze({
   "_gallery_world_snapshot_is_safe(jsonb)": "the invoker guard of saved_maps calls it as the writing user; 217 revokes it from anon and public",
+  "block_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "find_person_to_write(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "get_my_mail_counts()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "get_my_mail_export()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "get_my_mail_settings()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "get_my_mail_thread(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "list_my_mail(text,text,integer,timestamp with time zone,text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "list_my_mail_blocks()": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "press_dossier_eyes(uuid,text[],boolean)": "one press of several eyes: the maker alone, signed in; 228 revokes it from anon and public",
   "preview_shared_page(uuid,text)": "Preview as reader: the maker alone, signed in; 225 revokes it from anon and public",
+  "read_reported_message(uuid)": "staff call it signed in from the browser; 263 revokes it from anon and public",
+  "report_private_message(uuid,text,text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "save_dossier_part(uuid,text,jsonb)": "one part's words saved: the maker alone, signed in; 225 revokes it from anon and public",
+  "send_private_message(uuid,text,text,uuid,text,text,uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_curated(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_dossier_eye(uuid,text,boolean)": "one eye moved: the maker alone, signed in; 225 revokes it from anon and public",
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_founder_chair_bio(text)": "a holder's own line: a chair's holder alone, signed in; 255 revokes it from anon and public",
+  "set_my_mail_state(text,uuid[],text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
+  "set_my_mail_switch(boolean)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
+  "unblock_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
 });
 
@@ -301,6 +319,16 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_import_campaign_shape(jsonb)": 'NOBODY',
   "_import_patch_campaign_members(jsonb,uuid,boolean,timestamp with time zone)": 'NOBODY',
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
+  "_mail_body_ok(text)": 'NOBODY', // 263
+  "_mail_conversations(uuid)": 'NOBODY', // 263
+  "_mail_find(uuid,text)": 'NOBODY', // 263
+  "_mail_forwarded(text,uuid,timestamp with time zone,text,text)": 'NOBODY', // 263
+  "_mail_may_write(uuid,uuid)": 'NOBODY', // 263
+  "_mail_messages(uuid,uuid)": 'NOBODY', // 263
+  "_mail_name(uuid)": 'NOBODY', // 263
+  "_mail_notices(uuid)": 'NOBODY', // 263
+  "_mail_open(uuid)": 'NOBODY', // 263
+  "_mail_plain(text,boolean)": 'NOBODY', // 263
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
@@ -320,6 +348,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_page_door_cut(jsonb,settlements)": 'NOBODY', // 226 (the page's door, held on the hosted side)
   "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
   "_party_link_served_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_private_forward_gone()": 'TRIGGER', // 263
+  "_private_thread_unpaired()": 'TRIGGER', // 263
+  "_purge_private_mail(uuid)": 'NOBODY', // 263
   "_reader_face(jsonb,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_anothers(jsonb,text,text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_backs(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -468,6 +499,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "assert_current_session()": 'USER',
   "attach_ai_spend_to_claim(uuid,text,uuid)": 'SERVER',
   "bind_redemption_session(uuid,text)": 'SERVER',
+  "block_person_in_mail(uuid)": 'USER', // 263
   "bump_map_import(text)": 'SERVER',
   "bump_public_view(text,text)": 'ANYONE',
   "can_email_user(uuid,text)": 'SERVER',
@@ -537,6 +569,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "fail_account_deletion_cleanup_job(uuid,uuid,text,integer)": 'SERVER',
   "fail_operator_message_delivery_job(uuid,uuid,text)": 'SERVER',
   "finalize_application_command(uuid,text,text,text,jsonb,text)": 'NOBODY',
+  "find_person_to_write(text)": 'USER', // 263
   "first_hundred_roll()": 'ANYONE', // 230 (HUNDRED 1, the chair's named order): granted to anon and authenticated by name
   "format_ticket_number(bigint)": 'ANYONE',
   "founder_buyback_enabled()": 'USER',
@@ -556,6 +589,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "get_gallery_vote_state(uuid)": 'ANYONE',
   "get_my_email_preferences()": 'USER',
   "get_my_gallery_comment_notice_unread_count()": 'USER',
+  "get_my_mail_counts()": 'USER', // 263
+  "get_my_mail_export()": 'USER', // 263
+  "get_my_mail_settings()": 'USER', // 263
+  "get_my_mail_thread(uuid)": 'USER', // 263
   "get_my_operator_message(uuid)": 'USER',
   "get_my_operator_service_export()": 'USER',
   "get_my_operator_unread_count()": 'USER',
@@ -607,6 +644,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "list_gallery_reports(text,integer)": 'USER',
   "list_my_gallery_comment_notices(integer)": 'USER',
   "list_my_gallery_dossiers()": 'USER',
+  "list_my_mail(text,text,integer,timestamp with time zone,text)": 'USER', // 263
+  "list_my_mail_blocks()": 'USER', // 263
   "list_my_operator_messages(integer,timestamp with time zone,uuid)": 'USER',
   "list_my_tickets()": 'USER',
   "list_my_unlisted_dossiers()": 'ANYONE',
@@ -651,6 +690,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "purge_operator_records_on_profile_deletion()": 'TRIGGER',
   "queue_operator_broadcast(uuid,text,text,text,text,text,integer)": 'SERVER',
   "reactivate_free_settlement(uuid)": 'USER',
+  "read_reported_message(uuid)": 'USER', // 263
   "reconcile_credit_balances()": 'NOBODY',
   "record_operator_message_delivery_result(uuid,uuid,uuid,uuid,text,text,text,text)": 'SERVER',
   "record_operator_message_email_result(uuid,uuid,text,text,text,text)": 'SERVER',
@@ -687,6 +727,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "report_npc_distribution(text,date,date)": 'SERVER',
   "report_operational_obligation_health(integer)": 'SERVER',
   "report_preferences(date,date)": 'SERVER',
+  "report_private_message(uuid,text,text)": 'USER', // 263
   "report_proposal_decisions(date,date)": 'SERVER',
   "report_pulse_mutations(date,date)": 'SERVER',
   "report_referral_funnel(date,date)": 'SERVER',
@@ -724,6 +765,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "run_pricing_resync_nightly()": 'SERVER',
   "run_retention_warning_nightly()": 'SERVER',
   "save_dossier_part(uuid,text,jsonb)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
+  "send_private_message(uuid,text,text,uuid,text,text,uuid)": 'USER', // 263
   "service_adjust_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_set_credits(uuid,uuid,integer,text)": 'SERVER',
   "service_update_profile_metadata(uuid,uuid,jsonb,text)": 'SERVER',
@@ -740,6 +782,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_founder_display_optin(text,text)": 'USER',
   "set_gallery_comment_hidden(uuid,boolean,text,uuid)": 'SERVER',
   "set_my_email_preference(uuid,text,boolean)": 'USER',
+  "set_my_mail_state(text,uuid[],text)": 'USER', // 263
+  "set_my_mail_switch(boolean)": 'USER', // 263
   "set_my_security_answers(text,text,text,text)": 'USER',
   "set_my_telemetry_consent(uuid,jsonb,text)": 'USER',
   "set_ticket_status(uuid,uuid,text,text)": 'SERVER',
@@ -778,6 +822,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "transfer_case_open(smallint,uuid,text,text)": 'SERVER',
   "transfer_case_regress_awaiting_payment(text)": 'SERVER',
   "transfer_case_reverse(uuid,text)": 'SERVER',
+  "unblock_person_in_mail(uuid)": 'USER', // 263
   "unpin_gallery_comment(uuid)": 'USER',
   "unpublish_map(uuid)": 'USER',
   "unpublish_settlement(uuid)": 'ANYONE',

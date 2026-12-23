@@ -29,7 +29,8 @@ const M_081 = MIG('081', 'client_error_events');
 const M_157 = MIG('157', 'money_events');
 const M_137 = MIG('137', 'founder_seats');
 const M_194 = MIG('194', 'operator_messages');
-const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194].every(existsSync);
+const M_263 = MIG('263', 'private_messages');
+const have = [M_041, M_036, M_160, M_081, M_157, M_137, M_194, M_263].every(existsSync);
 const rd = (f) => (existsSync(f) ? readFileSync(f, 'utf-8') : '');
 const SRC_041 = rd(M_041);
 const SRC_036 = rd(M_036);
@@ -38,6 +39,7 @@ const SRC_081 = rd(M_081);
 const SRC_157 = rd(M_157);
 const SRC_137 = rd(M_137);
 const SRC_194 = rd(M_194);
+const SRC_263 = rd(M_263);
 
 /** The deny-all targets: [table, migration-source]. RLS-on + zero policies = deny-all. */
 const TARGETS = [
@@ -56,6 +58,12 @@ const TARGETS = [
   ['operator_message_receipts', () => SRC_194],
   ['operator_message_delivery_jobs', () => SRC_194],
   ['consent_change_records', () => SRC_194],
+  // Private messages between people, their blocks and the reported ones: the definer functions of 263 alone.
+  ['private_threads', () => SRC_263],
+  ['private_thread_people', () => SRC_263],
+  ['private_messages', () => SRC_263],
+  ['private_blocks', () => SRC_263],
+  ['private_message_reports', () => SRC_263],
 ];
 
 /** Owner-SELECT targets: [table, migration-source]. RLS-on + EXACTLY ONE owner-scoped
@@ -87,7 +95,7 @@ const relrowsecurity = async (table) =>
 const policyCount = async (table) =>
   (await db.query(`select count(*)::int c from pg_policies where schemaname = 'public' and tablename = $1`, [table])).rows[0].c;
 
-it('all census migrations (041/036/160/081/157/137/194) are present (suite is not vacuous)', () => {
+it('all census migrations (041/036/160/081/157/137/194/263) are present (suite is not vacuous)', () => {
   expect(have).toBe(true);
 });
 
@@ -107,6 +115,11 @@ describe.runIf(have)('deny-all RLS census (pglite)', () => {
       create table public.operator_message_receipts (message_id uuid, user_id uuid, primary key(message_id,user_id));
       create table public.operator_message_delivery_jobs (id uuid primary key);
       create table public.consent_change_records (id uuid primary key);
+      create table public.private_threads (id uuid primary key);
+      create table public.private_thread_people (thread_id uuid, user_id uuid, primary key(thread_id,user_id));
+      create table public.private_messages (id uuid primary key);
+      create table public.private_blocks (id uuid primary key);
+      create table public.private_message_reports (id uuid primary key);
     `);
   }, 60000);
 
