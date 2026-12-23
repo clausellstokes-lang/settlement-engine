@@ -16,14 +16,15 @@ import { housesShortOfInput } from '../../src/domain/display/crisisStoppedRow.js
 import { STORY_OF_RECORD } from '../../src/domain/facts/supplyStory.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil } from '../../src/domain/display/galleryVeil.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds the row's own rule: the worked-out mine bar0-metropolis-calm-rand-32 -> 11 (11 15 18 of 200), the mine beside the potter's clay 29 -> 18 (the one of 200), the timber house that stands abandoned bar0-village-calm-rand-40 (a sawmill) -> 56 (a carpenter: no sawmill stands abandoned in any family cached here, 3,000 settlements)
 
 /** The towns, with the house whose story line the base doubled and the general line that must stay (a row with no story). */
 const TOWNS = Object.freeze({
   'bar0-hamlet-under_siege-rand-37': { house: "hunter's lodge", story: 'is worked out' },
-  'bar0-metropolis-calm-rand-32': { house: 'mine', story: 'is worked out' },
-  'bar0-metropolis-calm-rand-29': { house: 'mine', story: 'is worked out', keeps: 'No clay reaches the potter.' },
+  'bar0-metropolis-calm-rand-11': { house: 'mine', story: 'is worked out' },
+  'bar0-metropolis-calm-rand-18': { house: 'mine', story: 'is worked out', keeps: 'No clay reaches the potter.' },
   'bar0-town-calm-rand-32': { house: 'potter', story: 'stands abandoned' },
-  'bar0-village-calm-rand-40': { house: 'sawmill', story: 'stands abandoned' },
+  'bar0-village-calm-rand-56': { house: 'carpenter', story: 'stands abandoned' },
   'bar0-town-calm-rand-29': { house: null, keeps: 'No clay reaches the potter.' },
   // a worked-out peat cutter: its marsh yields reeds, and the page's mark reads "peat" off the general line in its own reading
   'r2r-hamlet-49': { house: 'peat cutter', story: 'is worked out' },
@@ -92,7 +93,7 @@ describe('BAR8-J-ROWS G1: one house, one material, one gap line', () => {
       const lines = resourceGapLines(BORN.get(seed)).map((l) => l.impact);
       expect(lines, `${seed}`).toContain(want.keeps);
     }), 'a row with no story line keeps its general line');
-    const lines = resourceGapLines(BORN.get('bar0-metropolis-calm-rand-29')).map((l) => l.impact);
+    const lines = resourceGapLines(BORN.get('bar0-metropolis-calm-rand-18')).map((l) => l.impact);
     expectAbsentWithAnchor(lines, 'No coal reaches the mine.', 'No clay reaches the potter.');
     expect(housesShortOfInput(BORN.get('r2r-hamlet-49')).get('Peat cutter'), 'the worked-out peat cutter\'s mark keeps its peat').toBe('peat');
   });

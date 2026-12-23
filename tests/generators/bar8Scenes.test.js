@@ -37,6 +37,7 @@ import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { canonStressors } from '../../src/domain/canonicalAccessors.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): C19722 bar0-metropolis-calm-rand-45 -> 13, the lowest whose fish market stands alone over a spent river fishery with its salted fish bought in (13 27 78 of 200)
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-metropolis-calm-rand-29 -> bar0-metropolis-calm-rand-21
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
@@ -119,7 +120,7 @@ describe('BAR8-SCENES item 2 (12b): the boom rows want the ironwork in full', ()
 
 describe('BAR8-SCENES item 3 (11b): the racks and the gutting want the fish taken here', () => {
   const pool = () => sense('fish').dominant;
-  for (const [seed, id] of [['bar0-town-occupied-rand-45', 'C36591'], ['bar0-metropolis-calm-rand-45', 'C19722']]) {
+  for (const [seed, id] of [['bar0-town-occupied-rand-45', 'C36591'], ['bar0-metropolis-calm-rand-13', 'C19722']]) {
     test(`${id}, ${seed}: a fish market alone over an exhausted river fishery, salted fish bought in`, () => {
       const s = town(seed);
       // the premise: no taker of fish stands; the river fishery is spent; the imports bring salted fish for it

@@ -24,6 +24,7 @@ import { CAST_REASONS } from '../../src/domain/crisis/crisisCast.js';
 import { membersByRank } from '../../src/domain/people/membership.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): r2s-under_siege-thorp-1 -> 33, the lowest of its family (born under law 2, as here) whose slavic texture draws this row (33 83 118 of 200)
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2s-famine-town-2 -> r2s-famine-town-7
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
@@ -91,8 +92,8 @@ describe('BAR2-PLACES-2: the rows read the town', () => {
   });
 
   describe('the slavic social texture claims no oven house, no bathhouse and no wells the town may lack', () => {
-    it('CURED r2r-thorp-23, r2s-wartime-metropolis-1, r2s-under_siege-thorp-1', () => {
-      expectNoSeedFailures(collectSeedFailures(['r2r-thorp-23', 'r2s-wartime-metropolis-1', 'r2s-under_siege-thorp-1'], (seed) => {
+    it('CURED r2r-thorp-23, r2s-wartime-metropolis-1, r2s-under_siege-thorp-33', () => {
+      expectNoSeedFailures(collectSeedFailures(['r2r-thorp-23', 'r2s-wartime-metropolis-1', 'r2s-under_siege-thorp-33'], (seed) => {
         const s = born(seed);
         expect(s.culturalIdentity?.socialTexture).toMatch(NEW_SLAVIC);
         expectAbsentWithAnchor(JSON.stringify(s), OLD_SLAVIC.source, 'Shared water and seasonal work make private life unusually communal.', `${seed}: the old slavic texture is gone, its rewording prints`);

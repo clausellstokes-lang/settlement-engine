@@ -21,6 +21,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { ARRIVAL_TENSIONS } from '../../src/data/arrivalProse.js';
 import { textOf } from '../../src/domain/facts/textOf.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds the row's own rule: r2r-hamlet-5 -> 78, r2r-city-30 -> 84, r2r-metropolis-41 -> 50; C34241 keeps its village (a militia alone, no patrol line, the same twin), whose next beat is another line
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-59 -> r2r-town-126
 
 /**
@@ -70,7 +71,7 @@ describe('BAR2-PLACES: the rows read the town', () => {
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-thorp-10 -> r2r-thorp-23, a slavic thorp (the row above's
     // own town) whose people line is the oven's reword
     ['C26954 class: the arrival oven', 'r2r-thorp-23', /Smoke rises from a shared oven/, /Smoke rises from a household oven, and a neighbour stops in to share its warmth\./],
-    ['C14917 no crowd', 'r2r-hamlet-5', /for a crowd to gather/, /loudly enough for the neighbours to stop and listen\./],
+    ['C14917 no crowd', 'r2r-hamlet-78', /for a crowd to gather/, /loudly enough for the neighbours to stop and listen\./],
     // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): the anchor was 'Well-fed children run errands from door to door.';
     // the thorp keeps the guard, its tension slot computed from the prosperous pool
     ['C23710 no busy street', 'r2r-thorp-49', /through a busy street/, slotOf(ARRIVAL_TENSIONS.prosperous, /through a busy street/)],
@@ -78,7 +79,7 @@ describe('BAR2-PLACES: the rows read the town', () => {
     // refused it below a village, and the small working quarry's twin prints there now, by design. The same claim (no ore claimed; the
     // slot says what the record bears) on the line that prints, and beside it a town of a village or more where the endless line prints
     ['C10029 no ore', 'r2r-hamlet-6', /Ore carts and stone carts/, /A laden cart or two comes down from the workings in a day, and no more\./],
-    ['C10029 no ore (a village or more)', 'r2r-city-30', /Ore carts and stone carts/, /Laden carts from the workings grind along the road/],
+    ['C10029 no ore (a village or more)', 'r2r-city-84', /Ore carts and stone carts/, /Laden carts from the workings grind along the road/],
     ["C34242 no carpenter's bench", 'r2r-thorp-41', /a carpenter's bench/, /Curls of shavings and chips of bark blow across the lane\./],
     ['C15795 no ruling syndicate', 'r2r-metropolis-30', /The ruling criminal syndicate/, /The criminal syndicate the city has never rooted out/],
     ['C15795 class: no dominant power', 'r2r-metropolis-5', /A dominant underworld power/, /An underworld power the city has never rooted out/],
@@ -92,7 +93,7 @@ describe('BAR2-PLACES: the rows read the town', () => {
     // batch 2 (the chair's grant VW2: the atoms `patrol` and `iron at hand`), on the towns the bar's readers met
     ['C3297 no blades without iron', 'bar0-city-under_siege+famine-rand-5', /sound of blades being made/, /The forges of \S+ stand cold: there is no iron left to make blades from\./],
     ['C34238 no enforced order without a patrol', 'bar0-village-famine-rand-5', /orderly in the way that a settlement is orderly/, /is quiet in the way a hungry settlement is quiet\. The rationing markers are painted on the doors, and people keep to their own thresholds\./],
-    ['C34241 no guard patrol with a militia alone', 'bar0-village-famine-rand-5', /A guard patrol passes/, /people keep to their own thresholds\. Curls of shavings and chips of bark blow across the lane\./],
+    ['C34241 no guard patrol with a militia alone', 'bar0-village-famine-rand-5', /A guard patrol passes/, /people keep to their own thresholds\. Members of some association walk together, each wearing the same small badge, and greet one another by it\./],
   ]);
   it('the flagged line no longer prints, and its slot says what the record bears (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([id, seed, gone, instead]) => {
@@ -106,7 +107,7 @@ describe('BAR2-PLACES: the rows read the town', () => {
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
     ['the river: the water was the only road', 'r2r-thorp-0', /Sited at the water's edge, where the river was the only road worth having/],
     ['VW2: blades where the iron is at hand (local)', 'r2r-town-126', /The hammering echoes throughout \S+, and most of it is the sound of blades being made\./],
-    ['VW2: blades where the iron is at hand (imported, no siege)', 'r2r-metropolis-41', /most of it is the sound of blades being made\./],
+    ['VW2: blades where the iron is at hand (imported, no siege)', 'r2r-metropolis-50', /most of it is the sound of blades being made\./],
     ['VW2: the patrol where a garrison stands', 'r2r-city-44', /A guard patrol passes and everyone steps aside\./],
   ]);
   it('the true siblings still print (every row)', () => {

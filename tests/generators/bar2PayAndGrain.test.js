@@ -21,6 +21,7 @@ import { PAID_IN_FULL, manyForce } from '../../src/generators/safetyLineTruth.js
 import { FUNDED_EMBATTLED } from '../../src/generators/structuralValidator.js';
 import { chainNeedLine } from '../../src/domain/display/chainNeedShown.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): r2r-metropolis-134 -> 53 (the lowest whose gate is 1 and whose guard line takes the disciplined branch: 53 60 185 of 200), r2r-town-9 -> 15 (the lowest whose gate is below 1 and whose garrison and town watch are disciplined: 15 16 57 of 400), r2r-town-10 -> 25 (the lowest whose gate is 1 and whose guard line is well paid: 25 34 45 of 400)
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-10 -> r2r-town-2, r2r-town-21 -> r2r-town-22, r2r-town-34 -> r2r-town-35
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -48,7 +49,7 @@ describe('BAR2-LABELS-2 batch 4: the defenders\' pay reads the military gate (LB
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): the gates of r2r-city-6 (0.88) and r2r-metropolis-0 (0.76) lit are below 1 (fortune moves the purse);
     // the lowest r2r-city and r2r-metropolis whose gate is 1 and whose guard line takes the disciplined branch are city-98
     // (98 135 167 of 200) and metropolis-134 (alone of 200)
-    const failures = collectSeedFailures(['r2r-town-28', 'r2r-city-98', 'r2r-metropolis-134'], (seed) => {
+    const failures = collectSeedFailures(['r2r-town-28', 'r2r-city-98', 'r2r-metropolis-53'], (seed) => {
       const t = town(seed);
       expect(gate(t), `${seed}: the gate`).toBe(1);
       expect(IRREGULAR.test(guard(t)), `${seed}: no irregular pay`).toBe(false);
@@ -62,13 +63,13 @@ describe('BAR2-LABELS-2 batch 4: the defenders\' pay reads the military gate (LB
   }, 240_000);
 
   test('NOT "well paid, well equipped" where the gate is below 1 (the irregular-pay line prints); KEEP: at 1 it stands', () => {
-    const t = town('r2r-town-9');
-    expect(gate(t), 'r2r-town-9: the gate below 1').toBeLessThan(1);
-    expect(WELL_PAID.test(guard(t)), 'r2r-town-9: no well paid').toBe(false);
-    expect(guard(t).startsWith('The garrison and town watch are disciplined but resource-constrained: motivated with inadequate equipment and irregular pay.'), 'r2r-town-9: the irregular-pay line').toBe(true);
-    const keep = town('r2r-town-10');
-    expect(gate(keep), 'r2r-town-10: the gate').toBe(1);
-    expect(WELL_PAID.test(guard(keep)), 'r2r-town-10 keeps well paid').toBe(true);
+    const t = town('r2r-town-15');
+    expect(gate(t), 'r2r-town-15: the gate below 1').toBeLessThan(1);
+    expect(WELL_PAID.test(guard(t)), 'r2r-town-15: no well paid').toBe(false);
+    expect(guard(t).startsWith('The garrison and town watch are disciplined but resource-constrained: motivated with inadequate equipment and irregular pay.'), 'r2r-town-15: the irregular-pay line').toBe(true);
+    const keep = town('r2r-town-25');
+    expect(gate(keep), 'r2r-town-25: the gate').toBe(1);
+    expect(WELL_PAID.test(guard(keep)), 'r2r-town-25 keeps well paid').toBe(true);
   }, 240_000);
 
   test('NOT "chronically underfunded" where the gate is 1 (the funded twin prints); KEEP: below 1 it stands', () => {

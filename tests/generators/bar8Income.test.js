@@ -19,6 +19,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import * as leaf from '../../src/domain/display/incomeOrdinaryLines.js';
 import * as siblings from '../../src/generators/economy/incomeLineSiblings.js';
 import { importsAsPrinted, chainOutputsShown } from '../../src/domain/display/tradeListDisplay.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds the row's own rule: a livestock service row beside livestock on the critical imports bar0-town-calm-rand-46 -> 12 and bar0-city-wartime-rand-0 -> 12; the escort chain through a veteran's lodge alone bar0-town-calm-rand-47 -> 40 (30, the lowest, stands here already)
 
 const RITES = /\brites keep the catch coming\b/;
 const BOUGHT = /^The fishery here is fished out; the fish sold now is salted and bought in\.$/;
@@ -33,10 +34,10 @@ const TOWNS = Object.freeze({
   'r2r-metropolis-45': ['rites'], // the story idle
   'bar0-city-under_siege+famine-rand-45': ['imported'], // C0893
   'bar0-city-under_siege+famine-rand-27': ['imported'],
-  'bar0-town-calm-rand-46': ['livestock'],
+  'bar0-town-calm-rand-12': ['livestock'],
   // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest of the family that prints a livestock service row: 33 -> 0
-  'bar0-city-wartime-rand-0': ['livestock'],
-  'bar0-town-calm-rand-47': ['hunt'], // C36003
+  'bar0-city-wartime-rand-12': ['livestock'],
+  'bar0-town-calm-rand-40': ['hunt'], // C36003
   'bar0-town-calm-rand-30': ['hunt'],
 });
 

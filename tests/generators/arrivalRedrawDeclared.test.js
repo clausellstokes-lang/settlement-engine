@@ -13,6 +13,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): soak1k-95 -> 153, the lowest of 1,000 that prints the queue (153 183 263 305; its crisis is neither a threat nor unrest)
 
 // DIAL 2 (2026-12-23, the chair's cure d): the line whole, since its new twin under a siege ends in the same words; the twin is asked for beside it.
 const PILGRIMS = /Pilgrims in travel-stained cloaks queue patiently for their turn at the holy places/;
@@ -33,7 +34,7 @@ describe('the arrival scene redraws a refused line once (CENSUS-1f unit 2)', () 
     expectNoSeedFailures(failures, 'no threat or unrest birth prints the pilgrims queue');
   }, 60_000);
 
-  it('the pilgrims queue still prints where nothing refuses it (soak1k-95, indebted)', () => {
-    expect(PILGRIMS.test(birth(95).settlement.arrivalScene || '')).toBe(true);
+  it('the pilgrims queue still prints where nothing refuses it (soak1k-153, an outbreak of disease)', () => {
+    expect(PILGRIMS.test(birth(153).settlement.arrivalScene || '')).toBe(true);
   }, 30_000);
 });
