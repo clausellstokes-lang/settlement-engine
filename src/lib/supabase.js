@@ -14,9 +14,10 @@
 
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl  = import.meta.env?.VITE_SUPABASE_URL  || '';
-const supabaseAnon = import.meta.env?.VITE_SUPABASE_ANON_KEY || '';
-const forceLocalData = import.meta.env?.VITE_E2E_LOCAL_DATA === 'true';
+// `import.meta.env &&`, not `?.`: both load where there is no build, and this form alone still lets a build without keys drop the client.
+const supabaseUrl  = (import.meta.env && import.meta.env.VITE_SUPABASE_URL)  || '';
+const supabaseAnon = (import.meta.env && import.meta.env.VITE_SUPABASE_ANON_KEY) || '';
+const forceLocalData = (import.meta.env && import.meta.env.VITE_E2E_LOCAL_DATA) === 'true';
 
 // When env vars are missing, create a dummy client that won't crash but won't connect.
 // This allows local dev without Supabase configured.
