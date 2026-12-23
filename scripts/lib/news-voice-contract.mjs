@@ -263,8 +263,13 @@ const TOTAL_KEYS = Object.freeze(['identities', 'distinctValues', 'occurrences']
 // two trees' corpora are equal byte for byte). HOMES THAT LEAVE: applied|army_homecoming, applied|strategy_return_home,
 // applied|stressor_birth_rebellion, queued|npc_sabotage. HOMES THAT ARRIVE: applied|legitimacy_pressure, applied|npc_bargain, applied|npc_exploit,
 // applied|npc_ladder, applied|trade_pressure, queued|stressor_birth_magic_deadzone. The voice debt stays EMPTY. Conservation 404 - 0 = 404.
+// RE-RECORDED 2026-12-23, THE LAST RECORDING (DIAL 6; the owner's signing of 2026-12-20, 19:28:49 UTC), IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY.
+// 404/0/404/44 -> 408/1/407/37. Cause: the tuning, 3d53e4737e to d4c98b156a: the towns of the observed year hold other houses and another past, so another
+// crisis stands in it, a debt and a broken market where an insurgency and raiders stood. HOMES THAT LEAVE: applied|commons_gathering, applied|legitimacy_pressure, applied|npc_exploit, applied|stressor_aftermath, applied|stressor_birth_insurgency,
+// applied|stressor_birth_monster_raider_pressure, applied|stressor_escalate_insurgency, applied|stressor_residual, queued|conflict_pressure, realm|realm_insurgency.
+// HOMES THAT ARRIVE: applied|stressor_birth_indebtedness, applied|stressor_birth_market_shock, compound|compound_calling_of_debts. The voice debt stays EMPTY. Conservation 408 - 1 = 407.
 const CORPUS = Object.freeze({
-  pulseRoots: 12, introductions: 404, retirements: 0, finalEntries: 404, homes: 44,
+  pulseRoots: 12, introductions: 408, retirements: 1, finalEntries: 407, homes: 37,
 });
 
 export const NEWS_VOICE_PROTECTED_SUBSTRATE = Object.freeze([

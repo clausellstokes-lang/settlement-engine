@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "corpus": {
     "pulseRoots": 12,
-    "introductions": 404,
-    "retirements": 0,
-    "finalEntries": 404,
-    "homes": 44
+    "introductions": 408,
+    "retirements": 1,
+    "finalEntries": 407,
+    "homes": 37
   },
   "retroDetection": {
     "rows": [
