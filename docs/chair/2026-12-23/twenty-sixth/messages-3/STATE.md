@@ -1,59 +1,72 @@
-# MESSAGES 3: STATE (2026-12-23 12:49 UTC)
+# MESSAGES 3: STATE (2026-12-23 13:16 UTC)
 
-NOT ENDED: 667e76747 ended the page as it stood at 11:57 UTC. The page of 12:07 UTC was read at 12:40; its A7 to A10 are in this commit
-(the pause, its ticket, the opening words of every ticket; the automatic row in the list of reports is gone). B5, the words of B7 and C follow.
-What stands below is of the first page until the last commit writes it anew.
-
-One context ended with a summary between parts A and B; the common page, the seat's page and this file were read again first.
+Contexts that began with a summary: two (between parts A and B of the first page; in part A of the changed page). The seat's page and this file were read again each time.
 
 ## BUILT
-- 677af644e part A, the server: file 263 changed in place, its tests and the lists that read it.
-- d178914a9 part B, the pages: writing by public name or account ID, a person's page, a conversation's two lines, the foot, the staff's queue, the reasons, the Guide.
-- efda15dcb part C, HELD LINES ALONE: "Private messages" on the Privacy page, with its pins. Every ordered paragraph was compared with the order's own text by a script: letter for letter.
-- Part D: the look, below. e2e/private-messages.spec.js holds the road from a person's page to the sent message at 390 and at 1280 (4 cases, green).
+- 677af644e part A of the page of 11:57 UTC: file 263 changed in place, its tests and the lists that read it.
+- d178914a9 part B: writing by public name or account ID, a person's page, a conversation's two lines, the foot, the reasons, the Guide.
+- efda15dcb part C, HELD LINES ALONE, superseded in its two cases by 500d8ddcf.
+- 667e76747 the end of the page of 11:57 UTC. The page of 12:07 UTC was read at 12:40.
+- 7316fd4c7 part A of the changed page, A7 to A10: the key of the same words, the pause and its ticket, a thread's opening words, the comments a pause hides, the export's paused. The first A7 (an automatic row in the list of reports) is gone from the server.
+- 2bb568582 B5 and B7: the pause on Messages and under a comment or a reply; the first A7 is gone from the staff's list, both files as on the base.
+- 500d8ddcf part C, HELD LINES ALONE: the Privacy page's three paragraphs, the Terms' two places, their pins. Each paragraph compared with the order's own text by a script: letter for letter.
+- d5de6c36f after the look: the ticket's number is not broken at its hyphen; the way back stands over the heading.
 
 ## HELD
-- tests/security/privateMessages.pglite.test.js: 93 cases. galleryByMakerName.pglite.test.js: 20 cases.
-- Ten plants on scratch copies, each red by name: a name that finds whatever the choice; "No one" still open; the wait not asked for a new message; the wait not asked in the conversation; a wait that never ends; no flag; a dismissed flag that keeps its copy; a staff reading open to anyone; "Write a message" offered for everybody; a block not asked.
-- Signed out, on the configured client in a browser at 1440 and 390: the press opens the sign-in, and after it the writing page stands with the name found and nothing sent.
+- tests/security: sendingPause.pglite (new, 29 cases), privateMessages.pglite, galleryByMakerName.pglite (20); eighteen more server files that read these tables and functions, green but for the one row below.
+- tests/ui, tests/lib, tests/copy, tests/design, tests/components: the sixteen files of these pages, 211 cases, green.
+- e2e/private-messages.spec.js: the whole road, and the road from a person's page to the sent message, at 390 and at 1280 (4 cases, green).
+- Fourteen plants of the pause on scratch copies, each red by name: a send not refused; a comment not refused; people who answered counted; the last pause forgotten; the copy left in the ticket after its end, after the account is gone, after the writer of what was forwarded is gone; Closed that brings comments back; staff's own hide undone; one's own settlement counted; another ticket that ends the pause; the internal note shown to the person; a thread open to another person; names not taken out of the words. Of the first page's ten plants eight still stand (red before); the two on automatic rows went with them.
+- Types 167 of 167, the strict set 1113 of 1113, lint without an error.
 
-## WHAT I SAW (1440 and 390 wide; no state scrolls sideways, every press measured is 44 px or more)
-- A person's page: the link under the title, in the form of "Back to the Gallery"; on one's own page none.
-- Writing: the hint; the name filled in and the found name in its true spelling under it; nobody found, the line in red and Send pale; mail_wait over Send, the words kept.
+## WHAT I SAW (1440 and 390 wide; no state scrolls sideways, every press measured on Messages is 44 px or more)
+- A person's page: the link under the title; on one's own page none. Signed out: the press opens the sign-in, after it the writing page with the name found and nothing sent.
+- Writing: the hint; the name filled in, the found name in its true spelling under it; nobody found, the line in red and Send pale; mail_wait over Send, the words kept.
 - A conversation: one's own wait, the line and no Reply; the other's, the line over Reply.
 - The foot: three choices in one row at 1440, two rows at 390, the chosen one black, its line under them; with "No one" the press of "Write a message" says the ordered line.
-- The staff's queue at 1440: "Repeated message", and both automatic lines with count and date. At 390 the staff's page shows its figures alone, as before.
-- Seen and left: a choice that scrolls under a resting mouse shows its hover ink before its blot is drawn (every choice of the site; a phone has no hover).
+- The pause on Messages, from the answer of the send that began it: "Sent.", the line, "Open the ticket"; no Reply, no Forward; Report, Mark unread, Archive, Delete and Block stand. On the writing page the line and the press alone. Back from the ticket is the line again.
+- The pause under a comment and under a reply: the line in red where a refusal stands, the words kept in the field.
+- The ticket in the person's account: its number, its subject, "New", then the opening words in paragraphs with the message and the forwarded one.
+- The ticket in the staff's queue at 1440: the same words, then the internal note. At 390 the staff's page shows its figures alone, as before.
+- Seen and left: a choice that scrolls under a resting mouse shows its hover ink before its blot is drawn (every choice of the site).
 
-## RED AND WHY (none is of this lane; each is red in the same cases on a copy without parts B and C, and the lint files but the last two also on the seat's base)
+## RED AND WHY (none is of this lane; each is red in the same cases on the seat's base or on a copy without these parts)
 - tests/lint: oneSpelling (2), contractTestAntiVacuity (1), economyReadModelCoverage (1), negativeAssertionAnchor (1), presumptionClasses (2), sourceCitationIntegrity (2), presumedThings (3), pageClashCensus (1).
-- tests/components: doorSites.walker (1: admin/usage/PeopleTab.jsx is in no table), landingFooterMigration (1).
-- tests/ui: homeLanding (44: Funnel.homepageView is missing from the test's stand-in), dossierRailLive (3).
-- tests/security/staffsDoors.pglite.test.js (1): 262's report_usage is not in its list of bodies that read a role.
+- tests/components: doorSites.walker (1), landingFooterMigration (1). tests/ui: homeLanding (44), dossierRailLive (3), supportQueuePanel (1: the whole admin page does not find "Support Queue").
+- tests/security/staffsDoors.pglite.test.js (1): 262's report_usage is not in its list.
 
 ## NOT FOUND
-- Another page or test that says only reported messages are read. The two sentences found (the Privacy page, its parity test) say both cases now.
+- Another page or test that says only reported messages are read.
 
 ## NOT BUILT
-- Two sessions at once on a real PostgreSQL: not run. The locks and the one row for a flag are held on the one-connection test database only.
+- An e-mail for the ticket the check opens: the sender of e-mails is in supabase/functions, not this seat's.
+- Two sessions at once on a real PostgreSQL: not run. The locks are held on the one-connection test database only.
 
 ## FOR STRIKING (gaps in the order closed with the smallest thing)
+- "@" and the letters after it leave the words before they are compared, whatever their length.
+- A pause keeps who wrote what was forwarded; when that person closes their account the whole copy leaves the ticket, the pause stands.
+- A comment hidden by a pause carries the pause's own time, the reason "The same comment many times (automatic)" and no name; hidden or shown by staff since, it is theirs.
+- With "No one" chosen and a pause open, the server says mail_off first; the page shows the pause's line.
+- The settings and the export name the pause of messages; the pause of comments is told by the refusal alone.
+- While paused, the line of one's own wait is not said beside it. The line over Reply about the other's wait stands.
+- "Open the ticket" opens Account, Support, where the ticket is in the list; not the ticket itself.
+- A send refused by a pause the page did not know of asks for the settings again; what was being written goes with the writing area.
+- On the writing page "Back to messages" stands while paused, for Cancel goes with the writing area.
 - One who waits hears mail_wait whatever the other person has chosen or done since.
-- An automatic row takes the count and the kind of the latest send; dismissed, it lets go of the message's ID too.
-- The staff's list prints "Repeated message" with a capital beside the other reasons in small letters; an automatic line's date stands after its sentence.
-- The name in the address is kept in the address; the browser's entry holds which screen stands, so loaded again after Cancel the list stands.
-- Arrived by the address with "No one" chosen: the line of mail_off, where the lookup found nobody.
-- The waiting line stands in place of the lines on who may write; in a blocked conversation neither wait is said.
-- Signed out: what follows the sign-in is a new kept intent ('write-message'), let go when the sign-in is closed. A settlement that waits to be saved at the same sign-in goes first, and then the person's page stays.
+- The name in the address is kept in the address; loaded again after Cancel the list stands. Arrived by it with "No one" chosen: the line of mail_off.
+- In a blocked conversation neither wait is said.
+- Signed out: what follows the sign-in is a new kept intent ('write-message'), let go when the sign-in is closed; a settlement that waits to be saved goes first.
 - One's own page is known by reading one's own public name; until it is read, no link.
-- The Guide's two sentences take that file's curled apostrophe (person's).
+- The Guide's two sentences take that file's curled apostrophe.
 
 ## TESTS RE-AIMED (each by the order's own words or shapes)
-- tests/helpers/mailBox.js, tests/ui/privateMessages.test.jsx, tests/lib/privateMessages.test.js, e2e/private-messages.spec.js: the switch to the three choices; "Account ID" to "Public name or account ID"; the old sentences of nobody found and mail_off to the new.
-- tests/components/privacyPolicyParity.test.js, tests/copy/pins/legal-privacy.txt, tests/design/legalLinkInk.test.jsx: the Privacy page's old paragraphs to the new; the text's sum 04bc128f to 4ca79b3b.
-- tests/security/galleryByMakerName.pglite.test.js, galleryListsReadATile.pglite.test.js: the read of a person's settlements is taken from 263, one key more (takes_messages).
-- tests/lib/operatorMessageExport.test.js, functionGrantClasses, hostedDefaultGrants, profileColumnGrants: the export's who_can_write and 263's functions and column by their new names.
-- New: tests/store/writeAfterSignIn.test.js.
+- tests/helpers/mailBox.js, tests/ui/privateMessages.test.jsx, tests/lib/privateMessages.test.js, e2e/private-messages.spec.js: the three choices; the new hint and lines; `paused` in two answers.
+- tests/components/privacyPolicyParity.test.js, tests/copy/pins/legal-privacy.txt and legal-terms.txt, tests/design/legalLinkInk.test.jsx: Privacy 04bc128f to 4ca79b3b to a8cb834d; Terms a35a816f to 1058b075.
+- tests/security/registerClassesMadeTrue.pglite.test.js (2 cases), tests/ui/accountTickets.test.jsx, tests/ui/supportQueuePanel.test.jsx: a thread begins with the ticket's opening words.
+- tests/security/privateMessages.pglite.test.js: the same words many times moved to sendingPause.pglite.test.js.
+- tests/security/galleryByMakerName.pglite.test.js, galleryListsReadATile.pglite.test.js: the read of a person's settlements is taken from 263, one key more.
+- tests/lib/operatorMessageExport.test.js, functionGrantClasses, hostedDefaultGrants, profileColumnGrants, scripts/ops/migrationRehearsalCore.mjs: 263's functions, table, column and the export by their names.
+- New: tests/store/writeAfterSignIn.test.js, tests/security/sendingPause.pglite.test.js.
 
 ## RESUME PLAN
 - Nothing is left of the order. A next seat starts from this tip.
