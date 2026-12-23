@@ -112,16 +112,16 @@ const FIXED = Object.freeze([0, 21, 42]);
  */
 const PRE_CHANGE = Object.freeze({
   0: Object.freeze({
-    derived: '5559e3157478abe38f899f9d5f7e7c187ae364f28fec015221cbc949b8386879',
-    replay: 'd4c0f4e9e347f19c070811c0232b8f49a5523fdbe3e4ade050511c31b2d99ed8',
+    derived: '20b9068e1796833f28ad9c3167ce7f8906d4dafa7b2eacc5780baf4b8c4b046e',
+    replay: 'd3c4c8e8b32ce9b0378d297d44534215cd98abf828bb45b0f3340ed07b2073d1',
   }),
   21: Object.freeze({
-    derived: '71ea4d5f28843f3a8027fe9ec2e23824d13c585a2df7b742cb4e000b01f65d4e',
-    replay: 'c45eaea50e57a9f9f117ee888fad277ebc7932cc18760e5e3f77d15bed4547ac',
+    derived: '91943b57f84b912cd16bc7c92934134c257e1b7311901c85e115b53b343cdb62',
+    replay: '63bb1c9851d6f751d0f743bf7a68b2e3a78c9a7d3d21b0fb5198b682be354a0e',
   }),
   42: Object.freeze({
-    derived: '8ff7bc4882f09a98c985e04c4d19918d0ba132da738fe61f13f7df4a17f7b547',
-    replay: 'ba5c465c307f64bc4db336cd9450f47dcaeb69d5837db70b251d5986b112fbc7',
+    derived: '71f7b4cc5e37f25c084c946e51eff55908a4e7b392b8ba465870d5e11fe13e1a',
+    replay: '902493ccd66671660753a9b1915d32dd105955e364745713dc18c811e4f3aa05',
   }),
 });
 // ── RE-CAPTURED 2026-10-01, the urban band (ODQ §934.86), BY THE SAME PLANT AND NEVER FROM THE LIVE STEP ALONE ─────
@@ -320,6 +320,14 @@ describe('EM-B2b2 — the DM\'s nearby-resources word survives resolveResources'
 // detached worktree at c9a0b1c14) and the live step produced the SAME six digests (cmp-equal, the live run twice and equal); A2 and A6 read the stored
 // six green at the first close's tip 0dee69e17; on every row the fresh generation equals the dormant re-derivation. Row 21's `derived` is the
 // re-recorded golden's control row (71ea4d5f, town|germanic|plains|road|civilized).
+
+// ── RE-CAPTURED 2026-12-23, THE LAST RECORDING BEFORE THE RELEASE (DIAL 2, the chair's word), BY THE SAME PLANT ── Rows 0, 21, 42 moved (six
+// digests) by what the forge changed since 2026-11-19: its causes stand in the golden master's own records, the last two
+// docs/shift-records/2026-12-22-the-powers-and-the-spelling-generator-golden-master.json and docs/shift-records/2026-12-23-the-forge-stands-generator-golden-master.json.
+// Re-captured: THE LANE-ERA pre-EM-B2b2 step (the live resolveResources.js less EM-B2b2's own 31 lines, sha256 82db709a...; it read adfd3ba4... at
+// the last capture, and the step has changed since, PORTS 1's route terrain among it) planted over a COPY of the tree (a detached worktree) and the live step produced the SAME
+// six digests (cmp-equal, the live run three times and equal, before and after the five cures of this day, which move none of the three rows); on every row
+// the fresh generation equals the dormant re-derivation. Row 21's `derived` is the golden's control row (91943b57, town|germanic|plains|road|civilized).
 
     const layer = layerOf([[ROOT_KEY, [...DM_ROSTER]]]);
 
