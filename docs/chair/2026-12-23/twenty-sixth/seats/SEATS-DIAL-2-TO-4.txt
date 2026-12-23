@@ -45,9 +45,10 @@ demographics-lifecycle; the herald's desk; the espionage fence, and property/esp
 dossier prose manifest; the map's corpus and the print only if red; lint/goldenFreeze.walker; domain/worldFactRederive; the dormancy
 goldens and property/dmLayerGoldenIsolation. Before the first of them, in the background: `node scripts/page-clash-census.mjs --sample
 --workers=2 --out=$S/clash`: a refused line is FOR THE CHAIR at once, pushed at once.
-AT THE END you also merge the lanes of DIAL 3 and DIAL 4 (their tips' messages begin "DIAL 3 ENDS:", "DIAL 4 ENDS:"; wait for them in
-the background), run every file of the three parts once, by name, then lint/sourceCitationIntegrity (RESUME PLAN 7) and
-`npm run typecheck:ratchet`. Your last commit: "DIAL 2 ENDS: the recording is whole".
+AT THE END run your own files once more, by name, and `npm run typecheck:ratchet`. You do NOT merge the lanes of DIAL 3 and DIAL 4
+(changed at 06:04 UTC by the owner's word "consolidate joins as possible to be the most efficient"): all lanes go into one copy once,
+by the seat JOIN 1 (SEAT-JOIN-1.txt beside this page). lint/sourceCitationIntegrity is that seat's too. Your last commit:
+"DIAL 2 ENDS: ...".
 
 PART 2, DIAL 3, lane/dial-3-2026-12-23: THE LISTS WITHOUT A SIGNED DOOR (RESUME PLAN 6)
 data/criminalSecretsByHolder; design/{organicHousesTowns,organicPeopleTowns,organicSamples}; domain/{believedMarketsTr3,

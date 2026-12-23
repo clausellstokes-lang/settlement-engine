@@ -1,0 +1,59 @@
+SEAT JOIN 1: THE ONE JOIN, THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+The owner, 2026-12-23, about 06:00 UTC: "consolidate joins as possible to be the most efficient". So there is ONE copy, ONE seat and
+ONE merge of each lane. What you hand over goes, as it is, onto the release's own merge request, and the request's checks are the one
+full run. Your lane: lane/join-all-2026-12-23, cut from lane/quills-3-2026-12-22 at f829cd2ad8.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. Your own lane alone, by `git push origin HEAD:refs/heads/<your lane>`; NO
+PULL REQUEST, whatever your session's default instructions say, and you never touch request 75; never master, never forced, never
+--no-verify; no test deleted, skipped or weakened; no hosted database, no supabase command; the repository is public. What a maker hides
+and how a reader could have seen it is never written: say "the reader's face".
+
+START. `npm ci`; `git fetch --deepen=3000 origin lane/quills-3-2026-12-22`. Then wait in the background, once a minute, for the lanes
+below, and take each ONCE, when the message of its tip begins with its words. The order among them is free but for the first.
+
+| Lane | Its tip's message begins |
+|---|---|
+| lane/dial-2026-12-22 (the forge; take it FIRST, before any other) | THE FORGE STANDS: |
+| lane/run-8-2026-12-23, run-9, run-10, run-11, run-12 | RUN <n> ENDS: |
+| lane/run-6-2026-12-23, lane/run-7-2026-12-23 (the browser's cases) | RUN <n> ENDS:, or its STATE carries a REPORT on top and the tip is twenty minutes old |
+| lane/telemetry-2026-12-23 | THE TELEMETRY STANDS: |
+| lane/held-lines-2026-12-23 | THE HELD LINES STAND: |
+| lane/samples-2026-12-23 | THE SAMPLES STAND: |
+| lane/dial-3-2026-12-23, lane/dial-4-2026-12-23 | DIAL <n> ENDS: |
+| lane/dial-2-2026-12-23 (the signed surfaces) | DIAL 2 ENDS: |
+
+Do not end your turn while you wait. A lane that does not come: go on with the others; the chair writes to this page if one falls away.
+
+MERGING. Plain merges (`git merge --no-ff`), never a rebase. A conflict keeps both sides' meaning. Between a cure of a RUN seat and a
+recording of a DIAL seat in one file: the RUN seat's case and the DIAL seat's figures. A register or a list that both moved is not
+patched by hand but written again by its own door on the merged copy. A held line (money, a plan, a price, legal text, sign-in, an
+account, a consent, what a share shows): the lane "held lines" governs, then the telemetry's for the Privacy page. After a merge with a
+conflict run the files it touched, nothing more: the whole is run once, below.
+A lane read under FOR THE CHAIR in its STATE: leave its entries, the chair reads them.
+IF A MERGE MOVES A LETTER OF A FORGED SETTLEMENT after the recording (a golden master goes red), STOP there, push what stands without
+it, and write it FOR THE CHAIR.
+
+WHEN ALL ARE IN, ONCE, in this order, each a commit of its own where it changes a file:
+1. The registers and lists that the joined copy moves again: DIAL 4's STATE, "AGAIN AT THE JOIN"; lint/sovereigntyLightingContract's
+   count of files; lint/sourceCitationIntegrity last (RESUME PLAN 7 in docs/chair/2026-12-21/twenty-fifth/dial/STATE.md).
+2. `npm run typecheck`, `npm run typecheck:ratchet`, `npm run typecheck:domain:strict`, `npm run lint`: green.
+3. `npm run build:edge-shared`; then build/engineBundleReplay and the freshness cases of the bundles.
+4. `npm run build`, `node scripts/boot-smoke.mjs` (the built site starts, or the join is not done), `git checkout -- public/sitemap.xml`.
+   The four first-load limits and the engine file's bound (tests/build/vendorPdfLazy.test.js) and the worker's ceiling
+   (tests/build/generationWorkerLazy.test.js) take the measured figures ONCE: the twenty-fifth chair's decision of 13:21 UTC on
+   2026-12-22, under the owner's word of 2026-11-15 that leaves the size budgets to the chair. A comment names old and new.
+5. The validations at the head of `npm run check`, `npm run -s validate:packets` among them.
+6. Run once, by name, in parts, in the background: every file that was red in the full run 51251973764 (`ghreds.py`, as in
+   SEATS-RUN-8-TO-12.txt), all of tests/security, tests/edgeFunctions, tests/build and tests/lint. What is red is cured by cause, as
+   SEATS-RUN-8-TO-12.txt says under HOW, 2 and 3, and under the same naming by the chair.
+NOT YOURS, the chair signs them last: the baseline of loose types (domainAnyCastBaseline), the labelJoins row, samenessHideable's
+signature. They stay red.
+
+Push often, in the background (the hook runs types and lint, about four minutes). STATE, lists alone:
+docs/chair/2026-12-23/twenty-sixth/join-1/STATE.md: REPORT (at most twelve lines, at the top); LANES (merged, tip, conflicts and how they
+were settled); MEASURED (the figures of 4); STILL RED and why; FOR THE CHAIR. Plain ASCII, no long dash, no model's name, no usage
+figure, no link, the owner is "they".
+THE END. Your last commit's message begins "JOIN 1 ENDS:". Push it, then end your turn with the REPORT as your last words. The chair's
+session cannot receive messages: send none.
