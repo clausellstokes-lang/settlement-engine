@@ -306,8 +306,10 @@ export const annotateFactionStanding = (factions, force = { body: 'garrison' }, 
               merchantRivalForNoble.power > power + 12
                 ? (bornNameOf(merchantRivalForNoble.faction) === 'Merchant Guilds' ? 'The merchant guilds now have more say' : merchantAheadSaid(merchantRivalForNoble) + ' more say now') + ': the noble families keep their titles, their land and their precedence, but the money has moved.' // BAR6-POWERS (10f-weight, C110252): it names the power it weighed (the old words, byte for byte, where that is the Merchant Guilds)
                 : merchantRivalForNoble.power > power
-                  ? 'The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down.'
-                  : NOBLE_STILL_AHEAD;
+                  ? 'The merchants have drawn ahead, and the noble families are using every law and every social tie they have to slow them down.'
+                  : merchantRivalForNoble.power === power
+                    ? 'The merchants have drawn level, and the noble families are using every law and every social tie they have to slow them down.'
+                    : NOBLE_STILL_AHEAD;
             standing = standing ? standing + ' ' + nobleMerchantNote : nobleMerchantNote;
           }
         }

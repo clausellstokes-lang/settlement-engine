@@ -2146,6 +2146,19 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", needs: Object.freeze(["coast"]) }),
     Object.freeze({ text: "Professional cartographers, guild-organized, producing regional maps, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", twinOf: "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", excludes: Object.freeze(["coast"]) }),
   ]),
+  // SAMPLE CURES S9 (2026-12-23): a weapon is warded only where magic is; elsewhere the outfitter's gear is told without it.
+  "Specialized adventuring gear. Warded weapons, silver weapons, etc.": Object.freeze([
+    Object.freeze({ text: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized adventuring gear. Warded weapons, silver weapons, etc.", excludes: Object.freeze(["magic"]) }),
+  ]),
+  "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.": Object.freeze([
+    Object.freeze({ text: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.", excludes: Object.freeze(["magic"]) }),
+  ]),
+  "Gear for those who go underground. Warded weapons, silver weapons, and such.": Object.freeze([
+    Object.freeze({ text: "Gear for those who go underground. Warded weapons, silver weapons, and such.", needs: Object.freeze(["magic"]) }),
+    Object.freeze({ text: "Gear for those who go underground. Ropes, lanterns, silver weapons, and such.", twinOf: "Gear for those who go underground. Warded weapons, silver weapons, and such.", excludes: Object.freeze(["magic"]) }),
+  ]),
 });
 
 /**

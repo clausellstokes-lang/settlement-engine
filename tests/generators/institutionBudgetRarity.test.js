@@ -7,7 +7,10 @@
  * resident dragon stays occasional", chair ruling round 3 item 2); and, by the chair's rule of
  * 2026-11-04 (unit 6: a row whose own text calls it rare), the village Cartographer's workshop
  * ("Rare enough that most villages don't have one"), the town Teleportation circle ("Rare permanent
- * circle") and the city and metropolis Sewage system ("Rare but critical for health").
+ * circle") and the city and metropolis Sewage system ("Rare but critical for health"). Since 2026-12-23 also the
+ * houses a hamlet, a village or a town has SOMETIMES, whatever its size within its kind (an inn, a hedge wizard, a
+ * fence, a friary, a small hospital, a scribe of scrolls, a lord's man), and, under a mark of their own
+ * (`everyday: true`, `isEverydayRow`), the trades a place can hardly be without: a smith stood in four towns of ten.
  *
  * Red-first (at 03c6395, before the mark): under the factor, high-magic metropolises at d up to 4
  * drew the 0.06 dragon in 19 of 60 (terrainPoolsDragonLicence) — the authored rarity scaled away.
@@ -15,7 +18,7 @@
 import { createHash } from 'node:crypto';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { isDensityExempt } from '../../src/data/institutionBudget.js';
-import { institutionalCatalog, isRareRow, rareRows } from '../../src/data/institutionalCatalog.js';
+import { institutionalCatalog, isEverydayRow, isRareRow, rareRows } from '../../src/data/institutionalCatalog.js';
 import { configForIndex } from '../../scripts/audit/generation-certification-soak.mjs';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -45,8 +48,10 @@ describe('X-46 car 3 — rows with an authored rarity are exempt from the densit
 
   it('marks exactly the rows the catalogue authors as rare, registry-only, and exempts them', () => {
     expect(rareRows().map(({ tier, name }) => `${tier}|${name}`)).toEqual([
-      "village|Cartographer's workshop", 'town|Teleportation circle', 'city|Sewage system',
-      'metropolis|Sewage system', 'metropolis|Dragon resident',
+      'hamlet|Traveling hedge wizard',
+      "village|Travelers' inn", "village|Cartographer's workshop", "village|Lord's steward", 'village|Hedge wizard', 'village|Fence (word of mouth)',
+      'town|Monastery or friary', 'town|Small hospital', "town|Lord's appointee", 'town|Scroll scribe', 'town|Teleportation circle', 'town|Street gang',
+      'city|Sewage system', 'metropolis|Sewage system', 'metropolis|Dragon resident',
     ]);
     expect(isRareRow('town', "Cartographer's workshop")).toBe(false); // the town's text claims no rarity
     expect(isRareRow('metropolis', 'Dragon resident')).toBe(true);
@@ -55,6 +60,27 @@ describe('X-46 car 3 — rows with an authored rarity are exempt from the densit
     for (const block of Object.values(institutionalCatalog)) {
       for (const group of Object.values(block)) for (const row of Object.values(group)) expect(Object.hasOwn(row, 'rare')).toBe(false);
     }
+  });
+
+  // The everyday trade (2026-12-23), the second mark of the same kind: a house stands as often as its own chance says.
+  it('marks exactly the everyday trades of a village, a town and a city, registry-only, and exempts them', () => {
+    const everyday = [];
+    for (const [tier, block] of Object.entries(institutionalCatalog)) {
+      for (const group of Object.values(block)) {
+        for (const [name, row] of Object.entries(group)) {
+          expect(Object.hasOwn(row, 'everyday')).toBe(false);
+          if (!isEverydayRow(tier, name)) continue;
+          everyday.push(`${tier}|${name}`);
+          expect(isDensityExempt(tier, name), `${tier}|${name}`).toBe(true);
+          expect(isRareRow(tier, name) || row.required === true, `${tier}|${name}: one mark a row, and never on a must`).toBe(false);
+        }
+      }
+    }
+    expect(everyday).toEqual([
+      'village|Ale house', 'village|Blacksmith', 'village|Carpenter', 'village|Cobbler', 'village|Midwife',
+      'town|Blacksmiths (3-10)', 'town|Carpenters (5-15)', 'town|Apothecary (established)', "town|Cobbler's guild", 'town|Bakers (5-15)',
+      'city|Blacksmiths (3-10)', 'city|Bakers (5-15)',
+    ]);
   });
 
   it('80 high-magic metropolises keep the dragon occasional: at most 16 draw it', () => {
@@ -82,12 +108,13 @@ describe('X-46 car 3 — rows with an authored rarity are exempt from the densit
   // Re-keyed 2026-11-04 (unit 6): the control cells are those where NO marked row can roll — thorps,
   // hamlets and magic-off towns (the village Cartographer, the town circle's magic, the city and
   // metropolis sewage and the dragon all out of reach); the first form's magic-off cells of every
-  // tier would now part on the sewage rows, by design.
+  // tier would now part on the sewage rows, by design. Re-keyed 2026-12-23: a town has marked houses without
+  // magic too (a friary, a small hospital, a lord's appointee), so the cells are thorps and magic-off hamlets.
   it('sixty cells where no marked row can roll are byte-identical with the marks in force and withdrawn (and a high-magic one is not)', async () => {
     const without = await pipelineWithoutRarity();
     const moved = [];
     for (let i = 0; i < 60; i += 1) {
-      const config = { ...configForIndex(i), settType: ['thorp', 'hamlet', 'town'][i % 3], magicExists: false };
+      const config = { ...configForIndex(i), settType: ['thorp', 'hamlet'][i % 2], magicExists: false };
       const seed = `x46-rare-control-${i}`;
       if (hashOf(born(config, seed)) !== hashOf(without(config, seed))) moved.push(i);
     }

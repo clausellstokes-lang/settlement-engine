@@ -13,6 +13,7 @@ import { MERCHANT_CRAFT_VOTE } from '../factionDynamics.js';
 import { legitimacyHeldTensions } from '../../data/historyData.js'; // BAR4-HISTORY C26792
 import { inferFactionCategory } from './factionCategories.js';
 import { backingArchetypeOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
+import { BLOC_LINES } from '../../data/blocNames.js';
 import { MAJOR_KINDS, rowOfKind } from '../../domain/seat/majorPowers.js';
 import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js';
 import { isMaterializedCustomContent } from '../../domain/content/customContentSemanticAuthority.js';
@@ -97,7 +98,9 @@ export function settleStandingToRoster(powerStructure, annotated, force) {
     const host = before.get(name) ? null : hostByStanding(String(f?.desc || ''), before);
     // under the governments' own law a power its houses alone raised (domain/seat/majorPowers.js) joined after the sentences were written: it had
     // none, and takes the final list's as every other power does; so does one that left the list and was raised again (`standingHeld`)
-    const joined = !host && !f?.contestsNiche && seated ? NO_STANDING : undefined;
+    // a second group with a line of its own (data/blocNames.js) dropped its host's sentence at the mint: it takes the final list's wherever its host had one
+    const ownLine = !!f?.contestsNiche && f.desc === BLOC_LINES[String(f.of || '')] && !!before.get(String(f.contestsNiche))?.standing;
+    const joined = !host && (!f?.contestsNiche || ownLine) && seated ? NO_STANDING : undefined;
     const had = before.get(name) || (host ? before.get(host) : joined);
     const old = seated ? standingHeld(String(f?.desc || ''), had, beside.get(name)) : had;
     const now = after.get(name);

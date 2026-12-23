@@ -60,9 +60,9 @@ export function holdTheSeat(ctx, held, anew) {
     const said = { modifiers, tail: String(told?.said.tail ?? '') };
     decision = { ...held, ...saidAnew(held, said), folk: saidAnew(held.folk, said), vacant: held.vacant && modifiers.includes('vacant') };
   }
-  // the Elders or the Officials stand on the list while they hold the seat, and only then
+  // the Elders or the Officials stand on the list while they hold the seat, and only then; so does a lord whom the office alone put there
   const plain = plainHolderOf(ctx.tier);
-  const factions = ctx.powerStructure.factions.filter((/** @type {Rec} */ row) => row.faction !== plain || held.power === plain);
+  const factions = ctx.powerStructure.factions.filter((/** @type {Rec} */ row) => row.faction === held.power || (row.faction !== plain && !(row.isGoverning === true && row.rawPower === 0)));
   ctx.powerStructure = layGovernment({ ...ctx.powerStructure, factions }, /** @type {SeatDecision} */ (decision));
 }
 

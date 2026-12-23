@@ -484,7 +484,7 @@ export function rulingChainOf(settlement, options) {
       absence = {
         kind: /** @type {'unrecorded'} */ ('unrecorded'),
         claimants: [],
-        line: 'No holder recorded.',
+        line: 'No one is named to the seat.',
       };
     }
   }

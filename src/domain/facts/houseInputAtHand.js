@@ -204,7 +204,7 @@ export function localProducerSupplies(requirement, institutions) {
  * @typedef {{
  *   config?: { tradeRouteAccess?: unknown, stressTypes?: unknown, [key: string]: unknown } | null,
  *   economicState?: { localProduction?: unknown, primaryImports?: unknown,
- *     foodSecurity?: { importPct?: unknown, foodRecord?: { foodSources?: unknown, normalImportPct?: unknown } | null } | null } | null,
+ *     foodSecurity?: { importPct?: unknown, foodRecord?: { foodSources?: unknown, normalImportPct?: unknown, grownPct?: unknown } | null } | null } | null,
  *   institutions?: ReadonlyArray<unknown> | null,
  *   resourceAnalysis?: { imports?: { critical?: unknown } | unknown[] | null, gaps?: unknown } | null,
  * }} InputRecord the record, or the generator's record in the making (the same fields)
@@ -292,6 +292,7 @@ function inputAtHandCore(record, chainKey, house, chain) {
   const oneGood = Object.prototype.hasOwnProperty.call(ONE_GOOD_BOUGHT, chainKey) ? ONE_GOOD_BOUGHT[chainKey] : [];
   if (oneGood.length && fed.some((imp) => oneGood.some((n) => importBrings(imp, n, house)))) return 'imported';
   const food = es.foodSecurity?.foodRecord;
+  if (spec?.staple && Number(food?.grownPct) >= 100) return 'local'; // a town that grows all it eats feeds its mills and ovens from its own harvest
   if (spec?.food && arr(food?.foodSources).some((x) => spec.food?.includes(str(x)))) return 'imported';
   if (spec?.staple && (Number(food?.normalImportPct) > 0 || Number(es.foodSecurity?.importPct) > 0)) return 'imported';
   return 'missing';

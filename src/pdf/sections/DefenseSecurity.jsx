@@ -179,7 +179,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
               {scoreWordPrinted(row.status)}
             </Text>
           </View>
-          <Text style={TEXT}>{safe(row.assess)}</Text>
+          {row.assess ? <Text style={TEXT}>{safe(row.assess)}</Text> : null}
         </Entry>
       ))}
 
@@ -234,7 +234,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
               <Text style={NAME}>
                 Criminal structure: {statusCase(d.criminalStructure.label)}
               </Text>
-              <Text style={TEXT}>{safe(d.criminalStructure.note)}</Text>
+              {d.criminalStructure.note ? <Text style={TEXT}>{safe(d.criminalStructure.note)}</Text> : null}
             </View>
           )}
           {/* Each kind of crime with its lines, as on the page (row 1508). */}
@@ -283,7 +283,9 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
             <Entry key={`sc-${i}`} first={i === 0}>
               <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
                 <Text style={{ ...NAME, marginRight: 6 }}>{safe(capabilityNameShown(sc.label))}</Text>
-                <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontWeight: 700, flex: 1 }}>{safe(capabilityStatusShown(sc))}</Text>
+                {capabilityStatusShown(sc)
+                  ? <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontWeight: 700, flex: 1 }}>{safe(capabilityStatusShown(sc))}</Text>
+                  : <View style={{ flex: 1 }} />}
                 {/* ⛔ THE BAND WORD, NEVER THE DIGIT (R-5b item #20): what `DefenseTab` prints for the same score,
                     through the same two functions. */}
                 {sc.score != null && (
@@ -292,7 +294,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
                   </Text>
                 )}
               </View>
-              <Text style={TEXT}>{safe(sc.note)}</Text>
+              {sc.note ? <Text style={TEXT}>{safe(sc.note)}</Text> : null}
             </Entry>
           ))}
         </View>
