@@ -172,7 +172,8 @@ describe('EM-R0c — the merge: the consequence of an edit is the difference of 
     // household-named housing menus). 51 at the integration tip and at each of the nine wave-lane tips, the same
     // histogram (12 rows at one entry), so the wave does not move it.
     // 2026-12-22 (THE WHOLE COPY, DIAL 1): 51 -> 49 of the same 63 rows, re-measured by `withFood()`.
-    expect(subjects.length, 'the rows carrying a food collection the two re-derivations can outgrow').toBe(49);
+    // 2026-12-23 (the forge's figures set for the opening: what stands where, 3d53e4737e): 49 -> 51 of the same 63 rows, by `withFood()`.
+    expect(subjects.length, 'the rows carrying a food collection the two re-derivations can outgrow').toBe(51);
 
     const padded = [];
     const leaked = [];
@@ -200,7 +201,8 @@ describe('EM-R0c — the merge: the consequence of an edit is the difference of 
     // 2026-10-30, the service re-map (RS-1..RS-13, ODQ §934.101): 61 -> 63, A3's re-measured denominator again.
     // 2026-11-08 (GREEN-BASE): 63 -> 51, A3's re-measured denominator again (69960e5d9, then 696ea58b6).
     // 2026-12-22 (THE WHOLE COPY): 51 -> 49, A3's re-measured denominator again.
-    expect(subjects.length, 'the rows whose food collection has two entries to permute').toBe(49);
+    // 2026-12-23 (the forge's figures set for the opening): 49 -> 51, A3's re-measured denominator again.
+    expect(subjects.length, 'the rows whose food collection has two entries to permute').toBe(51);
 
     const notJoined = [];
     const neighboursMoved = [];
@@ -230,7 +232,8 @@ describe('EM-R0c — the merge: the consequence of an edit is the difference of 
     // 2026-10-30, checked against the service re-map (ODQ §934.101): 61 at f39d5ae2^ and at f39d5ae2, unmoved.
     // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4, the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): 61 -> 50, the measured value of this arm's own
     // run at the golden's tree 8c11f73ea: the round's declared economy moves (the income shares re-cut from the town's own record) leave 11 rows one entry.
-    expect(subjects.length, 'the rows whose income shares have two entries to re-cut').toBe(50);
+    // 2026-12-23 (the forge's figures set for the opening: what a place sells and buys, 967fc90e9b): 50 -> 52, by `withIncome()`.
+    expect(subjects.length, 'the rows whose income shares have two entries to re-cut').toBe(52);
 
     const notWhole = [];
     const survived = [];
