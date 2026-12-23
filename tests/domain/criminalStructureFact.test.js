@@ -14,6 +14,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { deriveCriminalStructure } from '../../src/domain/display/defenseDisplay.js';
+import { isCriminalInstitution } from '../../src/domain/corruption.js';
 import { criminalStructurePoolKey } from '../../src/domain/display/stateProse/defenseStateProse.js';
 
 const NULL_POOL = 'structure null (nothing organized recognized)';
@@ -28,10 +29,14 @@ describe('the criminal structure reads the roster and the one detector', () => {
     expect(criminalStructurePoolKey(deriveCriminalStructure(settlement)?.key)).not.toBe(NULL_POOL);
   });
 
-  it('soak1k-759: a street gang is a semi-organized structure', () => {
+  it('soak1k-45: a street gang is a semi-organized structure', () => {
     // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): Organized Crime counts among the town's powers today, so the
     // town whose street gang stands alone is born under the seat law before
-    const { settlement } = birth(759, { _seatLawVersion: 2 });
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was soak1k-759, whose gang now stands beside front businesses, which rightly read as organized; soak1k-45 is the lowest
+    // birth of the corpus whose street gang stands alone
+    const { settlement } = birth(45, { _seatLawVersion: 2 });
+    expect(settlement.institutions.filter((i) => isCriminalInstitution(i)).map((i) => i.name), 'premise: a street gang, and no other house of crime').toEqual(['Street gang']);
+    expect(settlement.powerStructure.factions.some((f) => f.category === 'criminal'), 'premise: no power of crime').toBe(false);
     expect(deriveCriminalStructure(settlement)?.key).toBe('semi-organized');
   });
 

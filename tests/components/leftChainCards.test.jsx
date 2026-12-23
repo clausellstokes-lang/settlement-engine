@@ -20,7 +20,7 @@
  *       page's short mark (`crisisStoppedRow.js :: rowShortOf`), a good the town's own live ground yields apart (the
  *       pills' rule (ii)); or L5's three anchors lose the outputs a maker printed bare bears out;
  *   (c) L7: where every smelting or working house of the metal trade is marked short and a mine of the trade is at work
- *       (r2r-metropolis-24, r2s-monster_pressure-metropolis-2), the metal share does not print its twin
+ *       (r2r-metropolis-24 and the others of FORGE_IDLE below), the metal share does not print its twin
  *       (`incomeLineSiblings.js :: METAL_FORGE_IDLE_LINE`, its declaration admitted by the town's facts), on the rendered
  *       tab; or the twin prints where a smith works (bar0-hamlet-calm-rand-29, the 150's town of the row, its smith fed
  *       since the supply rule's births: the line as before);
@@ -90,14 +90,19 @@ const towns = new Map();
 const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(seed, born(seed)); return towns.get(seed); };
 
 /** THE CHAIR'S SEVENTEEN (the worklist's head, measured over the 720 at 4a9735d2f9): each mine's one chain, "Iron & Metalwork", on spent iron. */
-const SEVENTEEN = ['r2r-town-45', 'r2r-metropolis-9', 'r2r-metropolis-15', 'r2r-metropolis-17', 'r2r-metropolis-24', 'r2r-metropolis-29',
-  'r2r-metropolis-37', 'r2r-metropolis-40', 'r2r-metropolis-57', 'r2s-indebted-metropolis-2', 'r2s-infiltrated-metropolis-1',
-  'r2s-infiltrated-metropolis-2', 'r2s-insurgency-metropolis-0', 'r2s-insurgency-metropolis-3', 'r2s-monster_pressure-metropolis-2',
-  'r2s-politically_fractured-metropolis-1', 'r2s-succession_void-city-0'];
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): nine of the seventeen hold no such mine any more (r2r-metropolis-9,
+// -17, -29, -37, -40; r2s-infiltrated-metropolis-1, -2; r2s-monster_pressure-metropolis-2; r2s-politically_fractured-metropolis-1). In their place stand the seven other
+// towns of the 720 that hold one today, so the list is again all the 720 hold (fifteen), and the two lowest r2r-metropolis past the 720, 63 and 67, which keep it seventeen.
+const SEVENTEEN = ['r2r-town-45', 'r2r-city-32', 'r2r-metropolis-14', 'r2r-metropolis-15', 'r2r-metropolis-24', 'r2r-metropolis-41',
+  'r2r-metropolis-51', 'r2r-metropolis-57', 'r2r-metropolis-59', 'r2s-indebted-metropolis-2', 'r2s-insurgency-metropolis-0',
+  'r2s-insurgency-metropolis-3', 'r2s-mass_migration-metropolis-1', 'r2s-monster_pressure-metropolis-0', 'r2s-succession_void-city-0',
+  'r2r-metropolis-63', 'r2r-metropolis-67'];
 /** A mine on its only, spent iron ground, worked out and marked (measured at the base). */
 const ON_ITS_ONLY_SPENT_GROUND = ['r2r-town-12', 'r2r-village-51'];
 /** L7's towns at the base (the row's five hamlets and the 150's town are fed since the supply rule's births). */
-const FORGE_IDLE = ['r2r-metropolis-24', 'r2s-monster_pressure-metropolis-2'];
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): these three are the towns of the 900 with an idle forge beside a mine at
+// work today (r2s-monster_pressure-metropolis-2 left, r2s-mass_migration-metropolis-1 and r2s-monster_pressure-metropolis-0 came).
+const FORGE_IDLE = ['r2r-metropolis-24', 'r2s-mass_migration-metropolis-1', 'r2s-monster_pressure-metropolis-0'];
 const SMITH_WORKS = 'bar0-hamlet-calm-rand-29';
 /** L5's anchors: an output a maker printed bare bears out, which the fact's wider short set took off the card. */
 const L5_ANCHORS = [

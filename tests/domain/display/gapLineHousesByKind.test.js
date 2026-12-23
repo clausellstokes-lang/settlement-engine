@@ -98,7 +98,8 @@ describe('the half-way line names only the houses the roster lacks by kind (item
   }, 60000);
 
   test('H23: on the census\'s towns, no gap row and no half-way line names as missing a house the roster holds by family or by ladder', () => {
-    const seeds = ['r2r-town-31', 'r2r-town-39', 'r2r-town-49', 'r2r-city-27', 'r2r-city-32', 'r2r-city-55', 'r2s-insurgency-city-2'];
+    const seeds = ['r2r-town-31', 'r2r-town-39', 'r2r-town-49', 'r2r-city-27', 'r2r-city-32', 'r2r-city-55', 'r2s-insurgency-city-2',
+      'r2r-town-115']; // A FURTHER SEED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): the seven hold no half-way line now and the anchor asks one; r2r-town-115 is the lowest r2r town with one
     /** The live roster holds a house of the named one's kind: the catalogue's family, or the ladder either way. @param {any} town @param {string} name */
     const heldByKind = (town, name) => {
       const want = familyOfInstitution({ name })?.key;
@@ -150,8 +151,10 @@ describe('R1: a house of the missing house\'s trade finishes the work, and one f
     }), 'a half-way line prints beside its finisher');
   }, 240000);
 
-  test('the four true lines still print (Tanners alone): r2r-town-49, r2s-mass_migration-town-0', () => {
-    for (const seed of ['r2r-town-49', 'r2s-mass_migration-town-0']) {
+  // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): a finisher stands in both towns now, and the page rightly prints nothing; the lowest of each family with the Tanners alone:
+  // r2r-town-49 -> -115, r2s-mass_migration-town-0 -> -75
+  test('the four true lines still print (Tanners alone): r2r-town-115, r2s-mass_migration-town-75', () => {
+    for (const seed of ['r2r-town-115', 'r2s-mass_migration-town-75']) {
       expect(halfWay(birthCensus(seed)), seed).toEqual(["Work on the animal hides here stops half-way: no leatherworkers' guild finishes it."]);
     }
   }, 120000);

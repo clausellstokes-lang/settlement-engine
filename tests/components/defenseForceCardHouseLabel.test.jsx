@@ -32,7 +32,8 @@ function birth(seed) {
 
 // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): rr3-town-occupied-rand-4 has no gates now; the first
 // occupied town of that family with walls and gates.
-const SEEDS = ['r2r-town-11', 'r2s-famine-town-3', 'rr3-town-occupied-rand-24'];
+// RE-KEYED 2026-12-23 (RUN 22): was r2s-famine-town-3; (and r2r-town-27 was r2r-town-11) their forces read otherwise now; the lowest of each family that show it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+const SEEDS = ['r2r-town-27', 'r2s-famine-town-9', 'rr3-town-occupied-rand-24'];
 /** The catalogue's machinery in a name: a digit-led count range or floor, or the registry's gating condition. */
 const CATALOGUE_BRACKET = /\((?:\d[^)]*|high magic|if walled)\)/i;
 

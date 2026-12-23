@@ -39,16 +39,20 @@ beforeAll(() => {
   // SW-8 RENAME-POWERS (2026-11-09) re-keyed the anti-vacuity by identity: the corpus's only shared
   // note was "Multiple Criminal Factions" + "Red Light District" on the catch-all; the owner's map
   // renamed the first "Rival Gangs", which now (rightly) takes the gang note, so no generated town
-  // shares a note any more. The guard keeps its case by PLANTING it: seed 11's own record with a
+  // shares a note any more. The guard keeps its case by PLANTING it: seed 5's own record with a
   // street gang beside its rival gangs, two operations that fall to the one gang note.
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): seed 11's record
+  // holds no rival gangs any more; seed 5 is the lowest of the sixty whose record does.
   {
-    const settlement = generateSettlementPipeline(SEEDS[11].config, null, { seed: SEEDS[11].seed, customContent: {} });
+    const settlement = generateSettlementPipeline(SEEDS[5].config, null, { seed: SEEDS[5].seed, customContent: {} });
     const sp = settlement.economicState.safetyProfile;
+    expect(sp.criminalInstitutions, 'anchored: the record holds rival gangs, and no street gang of its own').toContain('Rival Gangs');
+    expect(sp.criminalInstitutions.includes('Street Gang')).toBe(false);
     sp.criminalInstitutions = [...sp.criminalInstitutions, 'Street Gang'];
     const vm = buildViewModel({ settlement });
     const leaves = deepText(DefenseSecurity({ settlement, narrativeMode: false, vm, stateProse: null }));
     const ops = sp.criminalInstitutions;
-    ROWS.push({ seed: `${SEEDS[11].seed}+street-gang`, leaves, notes: [...new Set(ops.map((n) => criminalOpNote(n)).filter(Boolean))], ops });
+    ROWS.push({ seed: `${SEEDS[5].seed}+street-gang`, leaves, notes: [...new Set(ops.map((n) => criminalOpNote(n)).filter(Boolean))], ops });
   }
 }, 600000);
 

@@ -129,9 +129,15 @@ describe('AR-17 · a players\' card with no sex in hand', () => {
  * an unveiled power of that name and its civic category reads (the category the generator's own name law gives it).
  */
 describe('AR-4 · the players\' chip of a veiled power reads its printed name', () => {
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the towns before are ruled in the open, or by a hidden power that carries no modifier. The family's
+  // dials are by its number i: the size by i mod 7 (3 town, 4 city, 5 metropolis), the criminal slider 60 + (7i mod 41). Each new one is the lowest of its size whose
+  // ruler is veiled, the first two with a modifier besides: town 17 (was 3), metropolis 117 (was 5), town 31 (was 10); city 67 holds.
+  // Case (i) asks for more than three veiled rows on the readers' pages, and two of these towns carry none, so the list takes the two lowest
+  // numbers whose page holds one: metropolis 5 (one) and city 11 (two).
   const CRIM = Object.freeze([
-    ['pagecure-crim-3', { settType: 'town', priorityCriminal: 81 }], ['pagecure-crim-5', { settType: 'metropolis', priorityCriminal: 95 }],
-    ['pagecure-crim-10', { settType: 'town', priorityCriminal: 89 }], ['pagecure-crim-67', { settType: 'city', priorityCriminal: 78 }],
+    ['pagecure-crim-17', { settType: 'town', priorityCriminal: 97 }], ['pagecure-crim-117', { settType: 'metropolis', priorityCriminal: 100 }],
+    ['pagecure-crim-31', { settType: 'town', priorityCriminal: 72 }], ['pagecure-crim-67', { settType: 'city', priorityCriminal: 78 }],
+    ['pagecure-crim-5', { settType: 'metropolis', priorityCriminal: 95 }], ['pagecure-crim-11', { settType: 'city', priorityCriminal: 96 }],
   ]);
   const LABEL = { government: 'Government', criminal: 'Criminal', other: 'Other' };
   // RE-AIMED 2026-12-22 (RUN 2, the law of the seat): a hidden power that holds the seat stands only under the seat law before the grid's, so these towns are born under it

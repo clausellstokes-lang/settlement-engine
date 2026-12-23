@@ -29,11 +29,16 @@ const instOf = (town, name) => (town.institutions || []).find((/** @type {any} *
 describe('W2-FIX-DATA-11: the bar\'s rows in the data lane\'s files', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
-  test('REVIEW-BAR-0 #185: the two smelter variants stand "between the mine and the smithy" only where both stand (r2r-town-1, r2r-town-9 no mine; r2r-town-38 no smith); r2r-town-11 keeps it', () => {
+  test('REVIEW-BAR-0 #185: the two smelter variants stand "between the mine and the smithy" only where both stand (r2r-town-1, r2r-town-9 no mine; r2r-town-92 no smith); r2r-town-11 keeps it', () => {
     const BETWEEN = /It stands between the mine and the smithy|what the mine yields to what the smith/;
-    expectNoSeedFailures(collectSeedFailures(['r2r-town-1', 'r2r-town-9', 'r2r-town-38'], (seed) => {
-      const smelter = instOf(bornCensus(seed), 'Smelter');
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-town-38 -> r2r-town-92, the lowest
+    // r2r-town whose Smelter stands with no smith
+    expectNoSeedFailures(collectSeedFailures(['r2r-town-1', 'r2r-town-9', 'r2r-town-92'], (seed) => {
+      const town = bornCensus(seed);
+      const smelter = instOf(town, 'Smelter');
       expect(smelter, `${seed} holds a Smelter`).toBeDefined();
+      const lacks = seed === 'r2r-town-92' ? /smith|forge|metalwork/i : /\bmines?\b|mining/i;
+      expect((town.institutions || []).filter((/** @type {any} */ i) => lacks.test(i.name)).map((/** @type {any} */ i) => i.name), `premise: ${seed} lacks its mine or its smith`).toEqual([]);
       expect(String(smelter.desc), seed).toMatch(/by the bar|in bars for whoever will buy them/);
       // anchored: the same description is shown directly above to print its by-the-bar reword
       expect(String(smelter.desc), seed).not.toMatch(BETWEEN);

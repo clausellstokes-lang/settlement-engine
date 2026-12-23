@@ -12,7 +12,7 @@
  * sold abroad), and so are the institutional services: this file reads the EXPORT lists only.
  *
  * THIS FILE REDS WHEN
- *   · (1) the three named births (a city's "Legal services", a metropolis's "Educational services", town gd-nat-9's "Quality
+ *   · (1) the three named births (a city's "Legal services", a metropolis's "Educational services" (gd-nat-11 since 2026-12-23), town gd-nat-9's "Quality
  *     tools and weapons": each exported with no toggle, and exported excluded before TOGGLES (b)) print the excluded good in
  *     the record's export lists, the exports the Economics tab prints (`tradeListsAsPrinted`, the tab's and the twins' one
  *     reader), or the PDF view model's export fields;
@@ -51,25 +51,29 @@ function vmExports(vm) {
   return out;
 }
 
-/** (2) The fourteen births that export a catalogue good of their tier: (seed, tier, the good), as the P3 trace drew them. */
+/** (2) The fourteen births that export a catalogue good of their tier: (seed, tier, the good), as the P3 trace drew them.
+ * RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): six of the
+ * fourteen (gd-nat-5, -10, -16, -17, -22, -23) no longer export the good they were listed for, so they proved nothing. In their place, the births of the
+ * same thirty that export a good of their tier's catalogue today: -10 and -23 by the good they export now, -17 (Legal services), -21, -27, -29. The
+ * test asserts the premise (exported with no toggle) for every row. */
 const EXPORTING = [
   ["gd-nat-3", "town", "Guild-manufactured goods"],
   ["gd-nat-4", "city", "Legal services"],
-  ["gd-nat-5", "metropolis", "Educational services"],
   ["gd-nat-9", "town", "Quality tools and weapons"],
-  ["gd-nat-10", "city", "Legal services"],
+  ["gd-nat-10", "city", "Quality tools and weapons"],
   ["gd-nat-11", "metropolis", "Educational services"],
   ["gd-nat-14", "village", "Livestock"],
   ["gd-nat-15", "town", "Guild-manufactured goods"],
-  ["gd-nat-16", "city", "Legal services"],
-  ["gd-nat-17", "metropolis", "Educational services"],
+  ["gd-nat-17", "metropolis", "Legal services"],
   ["gd-nat-19", "hamlet", "Raw wool"],
-  ["gd-nat-22", "city", "Legal services"],
-  ["gd-nat-23", "metropolis", "Educational services"],
+  ["gd-nat-21", "town", "Guild-manufactured goods"],
+  ["gd-nat-23", "metropolis", "Legal services"],
+  ["gd-nat-27", "town", "Guild-manufactured goods"],
   ["gd-nat-28", "city", "Legal services"],
+  ["gd-nat-29", "metropolis", "Legal services"],
 ];
 /** (1) Three named among them. */
-const NAMED = ['gd-nat-4', 'gd-nat-5', 'gd-nat-9'];
+const NAMED = ['gd-nat-4', 'gd-nat-11', 'gd-nat-9']; // gd-nat-5 -> gd-nat-11, 2026-12-23: the lowest metropolis that exports Educational services
 
 describe('1. the named births: exported with no toggle, absent from every printed export list when excluded', () => {
   for (const seed of NAMED) {
@@ -92,6 +96,7 @@ describe('2. fourteen exporting births: the excluded good leaves the exports, 14
   test('every birth', () => {
     const failures = [];
     for (const [seed, tier, good] of EXPORTING) {
+      expect(names(born(seed, tier).economicState.primaryExports, good), `premise: ${seed} ${tier} exports "${good}" with no toggle`).toBe(true);
       const town = born(seed, tier, { [`${tier}_good_${good}`]: EXCLUDE });
       if (names(town.economicState.primaryExports, good)) failures.push(`${seed} ${tier}: "${good}" excluded yet exported`);
       if (names(tradeListsAsPrinted(town).exports, good)) failures.push(`${seed} ${tier}: "${good}" excluded yet printed among the exports`);

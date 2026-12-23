@@ -6,6 +6,7 @@
  * quieter"). They now read the count of major events: one, as before; two or more, a line true of several, which
  * names the first two. Draw-free: a branch inside the drawn closure.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): RE-KEYED BY IDENTITY: the same town, its first two majors read from its own record (the Migration and the Purge now, the Migration and the Occupation before)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { POLITICAL_FLAVOR } from '../../src/generators/narrativeText.js';
 import { textOf } from '../../src/domain/facts/textOf.js';
@@ -55,7 +56,8 @@ describe('the cold list\'s town, born as the app births it', () => {
     const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village', selectedStressesRandom: false, selectedStresses: ['insurgency'], _randomizePriorities: true }), null, { seed, customContent: {} }));
     const majors = (s.history.historicalEvents || []).filter((/** @type {any} */ e) => e.severity === 'major' || e.severity === 'catastrophic');
     expect(majors.length).toBeGreaterThan(1);
-    expect(s.history.historicalCharacter, 'the character names its first two majors').toContain('Migration and the Occupation');
+    const [first, second] = majors.map((/** @type {any} */ e) => String(e.name).replace(/^The /, ''));
+    expect(s.history.historicalCharacter, 'the character names its first two majors').toContain(`${first} and the ${second}`);
     expect(s.history.historicalCharacter).not.toMatch(DENIES); // anchored: the line above asserts the character names two majors
   });
 });

@@ -17,7 +17,9 @@ describe('the crime-wave tension reads the crime signal', () => {
 
   // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): soak1k-134 now lists Organized Crime. 134 -> 102, the lowest of the
   // 1,000 with no crime signal that tells a crime wave once the writer's own refusal is taken out (102 115 447 471 528 534 608 610 830 842)
-  for (const i of [102, 830]) {
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+  // soak1k-830 now holds a criminal power. 830 -> 82, by the same measure (the refusal taken out in a scratch copy: 82, 102, ...)
+  for (const i of [82, 102]) {
     it(`soak1k-${i}: a place with no criminal faction or house tells no crime wave`, () => {
       const { settlement } = birth(i);
       expect(crimeSignalOf({ seats: settlement.powerStructure.factions, estate: settlement.institutions }).present).toBe(false);

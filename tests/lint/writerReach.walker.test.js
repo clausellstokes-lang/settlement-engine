@@ -339,7 +339,7 @@ describe('writer-with-no-reader ratchet: the frozen register', () => {
     // rivalTriumphBand x3, warReturnedSettlementIds on pulseHistory); scripts/lib/writer-dark-register.mjs names each consumer.
     // 40 -> 33 (2026-12-22, the one ground): seven rows struck by clause S (recallTargetId x3, rivalTriumphBand x3,
     // warReturnedSettlementIds): the changed births' corpus reaches none of them; scripts/lib/writer-dark-register.mjs names each.
-    expect(WRITER_DARK_REGISTER.length).toBe(33); // SW-B7b (2026-11-09): + `situationDesc on economicState`, engine-internal, the Economics fallback's read left with the economy desk's public branch (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
+    expect(WRITER_DARK_REGISTER.length).toBe(32); // 2026-12-23 (DIAL 7): 33 -> 32, `cascadeAdded on charter` left by clause S (3d53e4737e) // SW-B7b (2026-11-09): + `situationDesc on economicState`, engine-internal, the Economics fallback's read left with the economy desk's public branch (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
     expect(liveEvidence.map((row) => row.identity).sort())
       .toEqual(WRITER_DARK_REGISTER.map((row) => row.identity).sort());
     for (const row of liveEvidence) {
@@ -562,7 +562,7 @@ describe('writer-with-no-reader ratchet: the live judgment', () => {
     // 33 -> 32 (2026-11-15, TAIL-CLOSE-REACH-1): `situationDesc on economicState` struck, LIT, file-grained, by the quick guide's read (clause S).
     // 32 -> 40 (2026-11-15, TAIL-CLOSE-REACH-1, ruling WR1): the eight engine-internal rows of the close, each DARK and registered.
     // 40 -> 33 (2026-12-23, DIAL 4): the seven rows struck from the register at 6ed9578bd leave the bank with this rebank.
-    expect(registeredAndDark.length).toBe(33); // SW-B7b (2026-11-09): + `situationDesc on economicState` (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
+    expect(registeredAndDark.length).toBe(32); // 2026-12-23 (DIAL 7): 33 -> 32, as above // SW-B7b (2026-11-09): + `situationDesc on economicState` (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
     expect(baseline.darkUnregistered.length).toBe(cohort.length - registeredAndDark.length);
     expect(reviewableDark(cohort).length).toBe(baseline.reviewableDarkCount);
     expect(reviewableDark(cohort).length).toBeLessThan(cohort.length);

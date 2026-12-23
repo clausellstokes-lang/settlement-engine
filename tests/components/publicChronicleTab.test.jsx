@@ -1,20 +1,14 @@
 /** @vitest-environment jsdom */
 /**
- * tests/components/publicChronicleTab.test.jsx — the Chronicle on public
- * gallery dossiers (migration 032).
+ * tests/components/publicChronicleTab.test.jsx: NO CHRONICLE ON A SHARED PAGE (CHRONICLE 1; the owner's word of 2026-12-23, "Chronicles does not
+ * show in shared").
  *
- * The Chronicle tab used to be blanket-hidden from the player view — and even
- * un-hidden it would have rendered permanently empty, because a public dossier
- * has no saved campaignState to read the eventLog from. The gallery RPC now
- * ships an allowlist-projected `chronicle` column, threaded
- * PublicDossierView → OutputContainer as `publicChronicle`. These tests pin:
- *   - the public player view shows the Chronicle (fed by publicChronicle)
- *     while DM Summary / DM Notes / AI Notes stay hidden;
- *   - the owner path is untouched: collectChronicle consults publicChronicle
- *     ONLY when there is no save entry at all.
+ * RE-AIMED to that order: these cases held the tab "Chronicle" a public dossier drew from the column of migration 032. Now a shared page
+ * handed one all the same draws no "Chronicle" and no "Notes", in either mode, and prints no line of it; and the maker's own feed is what it was, a
+ * settlement with no save entry having none.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 
 const mocks = vi.hoisted(() => ({
   storeState: {
@@ -40,7 +34,7 @@ vi.mock('../../src/components/new/tabs/OverviewTab', () => ({
 import PublicDossierView from '../../src/components/PublicDossierView.jsx';
 import { collectChronicle } from '../../src/components/OutputContainer.jsx';
 
-// What gallery.js sanitizeChronicle hands the view: allowlisted entries only.
+// A list a page could still be handed; gallery.js hands an empty one.
 const publicChronicle = [
   {
     appliedAt: '2026-02-03T00:00:00Z',
@@ -66,98 +60,31 @@ const dossier = () => ({
 
 afterEach(cleanup);
 
-describe('public gallery dossier — Chronicle tab', () => {
-  test('player view surfaces the Chronicle with the projected entries', async () => {
-    render(<PublicDossierView dossier={dossier()} showHeader={false} />);
-
-    // RE-AIMED (GALLERY VISITOR 1; the chair's order of 09:35 UTC on 2026-12-16): a shared page shows no "Notes"; its
-    // "Chronicle" stands in Notes' place while the chronicle has entries (was: click the "Notes" group, whose only sub-tab
-    // was the Chronicle). The owner-private tabs stay hidden.
-    fireEvent.click(await screen.findByText('Chronicle'));
-    expect(screen.queryByText('Notes')).toBeNull(); // anchored: the "Chronicle" tab is found and pressed on the line above
-
-    // Entering the group auto-selects its first visible sub-tab → Chronicle.
-    expect(await screen.findByText('A tremor damaged the granary.')).toBeTruthy();
-    expect(screen.getByText('The party cleared the flooded mine.')).toBeTruthy();
-    // Titles derive from the allowlisted event.type.
-    expect(screen.getByText('natural disaster')).toBeTruthy();
-    // Party attribution survives the projection.
-    expect(screen.getByTitle('Caused by the party')).toBeTruthy();
-
-    // Owner-private surfaces stay off the public page. The strings are the tab
-    // strip's own labels (TABS in OutputContainer) — a renamed label must move
-    // these pins with it or they go vacuous.
-    expect(screen.queryByText('DM notes')).toBeNull();
-    expect(screen.queryByText('AI notes')).toBeNull();
-    expect(screen.queryByText('Campaign context')).toBeNull();
-    expect(screen.queryByText('DM Summary')).toBeNull();
-  });
-
-  test('a shareDm dossier keeps the notes tabs off the page while the Chronicle stays', async () => {
-    // "Reveal DM-private content" turns playerView OFF, so the playerView
-    // hide-list stops guarding the notes tabs and the readOnly + no-saveId gate
-    // is the only one left. ai_notes used to fall through it and published an
-    // editable, unsavable Campaign Context box to whoever opened the link.
-    render(<PublicDossierView dossier={{ ...dossier(), shareDm: true }} showHeader={false} />);
-
-    // RE-AIMED (09:35): was click 'Notes'
-    fireEvent.click(await screen.findByText('Chronicle'));
-
-    // Asserted BEFORE the positive control: an ai_notes tab here does not merely
-    // sit in the strip, it takes the Notes group's landing slot, so a Chronicle
-    // assertion would fail first and name the wrong defect.
-    expect(screen.queryByText('DM notes')).toBeNull();
-    expect(screen.queryByText('AI notes')).toBeNull();
-    expect(screen.queryByText('Campaign context')).toBeNull();
-    // Positive control: the group rendered and landed on the Chronicle, so the
-    // absences above are about the gate, not an unrendered strip.
-    expect(await screen.findByText('A tremor damaged the granary.')).toBeTruthy();
-  });
-
-  // RE-AIMED (09:35): was 'an empty chronicle renders the tab with its empty state (no crash)', clicking "Notes" and finding
-  // "No chronicle yet": a visitor never sees a tab called Notes, nor an empty one.
-  test('an empty chronicle shows neither a "Chronicle" nor a "Notes" tab (no crash)', async () => {
-    render(<PublicDossierView dossier={{ ...dossier(), chronicle: [] }} showHeader={false} />);
-    expect(await screen.findByText('Summary')).toBeTruthy();
-    expect(screen.queryByText('Chronicle')).toBeNull(); // anchored: the tab strip is found ("Summary") on the line above
-    expect(screen.queryByText('Notes')).toBeNull(); // anchored: the tab strip is found ("Summary") above
-    expect(screen.queryByText(/No chronicle yet/)).toBeNull(); // anchored: the tab strip is found above
-  });
+describe('a shared page has no chronicle, whatever it is handed', () => {
+  for (const [what, over] of [['as a player reads it', {}], ['with everything shown', { shareDm: true }], ['with an empty list', { chronicle: [] }]]) {
+    test(what, async () => {
+      render(<PublicDossierView dossier={{ ...dossier(), ...over }} showHeader={false} />);
+      expect(await screen.findByText('Summary')).toBeTruthy();
+      // The maker's own tabs stay off the page: the strings are the tab strip's own labels (OutputContainer.jsx).
+      for (const label of ['Chronicle', 'Notes', 'DM notes', 'Campaign context', 'Versions']) expect(screen.queryByText(label), label).toBeNull(); // anchored: the tab strip is found ("Summary") above
+      for (const line of [/tremor damaged/, /cleared the flooded mine/, /natural disaster/, /No chronicle yet/, /No changes here/]) expect(screen.queryByText(line)).toBeNull(); // anchored: the page is drawn, above
+    });
+  }
 });
 
-describe('collectChronicle — owner path unchanged, public path fed', () => {
+describe('collectChronicle: the maker\'s events of play', () => {
   const settlement = { recentEvents: [] };
-  const ownerEntry = {
-    appliedAt: '2026-01-05T00:00:00Z',
-    narrativeSummary: 'Owner-authored festival.',
-    event: { id: 'own-1', type: 'festival', cause: 'authoring' },
-  };
+  const ownerEntry = { appliedAt: '2026-01-05T00:00:00Z', narrativeSummary: 'Owner-authored festival.', event: { id: 'own-1', type: 'festival', cause: 'authoring' } };
 
-  test('a save entry makes publicChronicle inert — owner feed is identical', () => {
-    const withLog = { campaignState: { startedAt: '2026-01-01T00:00:00Z', eventLog: [ownerEntry] } };
-    const intruder = [{ narrativeSummary: 'SHOULD NOT APPEAR', event: { id: 'x', type: 'intruder' } }];
-    expect(collectChronicle(withLog, settlement, intruder)).toEqual(collectChronicle(withLog, settlement));
-
-    // Even a save entry WITHOUT an eventLog never falls through to the prop.
-    const withoutLog = { campaignState: { startedAt: '2026-01-01T00:00:00Z' } };
-    expect(collectChronicle(withoutLog, settlement, intruder)).toEqual(collectChronicle(withoutLog, settlement));
+  test('a saved settlement\'s log is read, newest first, by the shared chronicleFeed helper', () => {
+    const feed = collectChronicle({ campaignState: { startedAt: '2026-01-01T00:00:00Z', eventLog: [ownerEntry, ...publicChronicle] } }, settlement);
+    expect(feed.map((e) => e.id)).toEqual(['evt-2', 'evt-1', 'own-1']);
+    expect(feed[0]).toMatchObject({ title: 'mine_cleared', summary: 'The party cleared the flooded mine.', partyCaused: true, source: 'party' });
+    expect(feed[1]).toMatchObject({ title: 'natural_disaster', summary: 'A tremor damaged the granary.', source: 'manual' });
   });
 
-  test('a public dossier (no save entry) reads the projected chronicle as manual events', () => {
-    const feed = collectChronicle(null, settlement, publicChronicle);
-    expect(feed).toHaveLength(2);
-    // Newest first; normalized by the shared chronicleFeed helper.
-    expect(feed[0]).toMatchObject({
-      id: 'evt-2', title: 'mine_cleared', summary: 'The party cleared the flooded mine.',
-      partyCaused: true, source: 'party',
-    });
-    expect(feed[1]).toMatchObject({
-      id: 'evt-1', title: 'natural_disaster', summary: 'A tremor damaged the granary.',
-      source: 'manual',
-    });
-  });
-
-  test('no save entry and no public chronicle stays an empty feed', () => {
+  test('a saved settlement with no log, and no saved settlement at all, have an empty feed', () => {
+    expect(collectChronicle({ campaignState: { startedAt: '2026-01-01T00:00:00Z' } }, settlement)).toEqual([]);
     expect(collectChronicle(null, settlement)).toEqual([]);
   });
 });

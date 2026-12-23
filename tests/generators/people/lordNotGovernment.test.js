@@ -43,7 +43,9 @@ describe('COHERENCE-POWERS-7 (R1) · a minted lord holds no office and owes no g
   });
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('every seed: a minted lord holds no office and owes no governor\'s debts', () => {
-    expectNoSeedFailures(collectSeedFailures(['r2r-city-1', 'r2r-town-9', 'r2r-village-27', 'r2s-recently_betrayed-city-2', 'r2s-succession_void-metropolis-3'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): town-9 -> -15,
+    // the lowest of its family that mints a lord
+    expectNoSeedFailures(collectSeedFailures(['r2r-city-1', 'r2r-town-15', 'r2r-village-27', 'r2s-recently_betrayed-city-2', 'r2s-succession_void-metropolis-3'], (seed) => {
     const s = born(seed);
     const lords = minted(s);
     expect(lords.length, 'premise: a lord is minted here').toBeGreaterThan(0);

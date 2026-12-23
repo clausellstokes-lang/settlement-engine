@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * cultureTrueGrid.owner.test.jsx — POINT 127, ARM B (the owner's page): the 24 towns of cultureTrueGrid.shared.mjs born
+ * cultureTrueGrid.owner.test.jsx — POINT 127, ARM B (the owner's page): the 25 towns of cultureTrueGrid.shared.mjs born
  * as the census births them, rendered through the real OutputContainer as the owner sees it, walked (every group, sub-tab
  * and disclosure: pageCensusWalk.shared.mjs :: walkDossier), and judged: no printed line holds a frozen word
  * (tests/helpers/cultureTrueWords.js) beyond a culture's own word and the named SHRINK-ONLY allowances (127b, 127c).

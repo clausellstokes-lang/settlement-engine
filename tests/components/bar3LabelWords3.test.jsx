@@ -73,9 +73,11 @@ const fullCard = (t, res) => exploitationGroupsShown(t).full.find((/** @type {an
 // item 0: [seed] the floodplain card prints neither surplus word where the record offers no surplus (the smallest size it
 // reaches, the largest, an occupation); KEEP: a town whose record offers a surplus
 const NO_SURPLUS = ['r2r-town-29', 'r2r-metropolis-50', 'r2s-occupied-town-1'];
-const SURPLUS_KEEP = ['r2r-village-27', 'r2s-recently_betrayed-town-1'];
+// RE-KEYED 2026-12-23 (RUN 22): was r2s-recently_betrayed-town-1; it sends no grain out now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+const SURPLUS_KEEP = ['r2r-village-27', 'r2s-recently_betrayed-town-66'];
 // L3b: [seed, resource] a Full card under a field-stopping siege whose every chain card prints Impaired
-const SIEGE_FULL = [['r2r-hamlet-0', 'grain'], ['r2s-under_siege-city-3', 'livestock'], ['r2s-under_siege-metropolis-0', 'mountain_timber']];
+// RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-3; its herds are not worked to the full now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+const SIEGE_FULL = [['r2r-hamlet-0', 'grain'], ['r2s-under_siege-city-2', 'livestock'], ['r2s-under_siege-metropolis-0', 'mountain_timber']];
 // KEEP: fish under an open sea (the sea chain runs), and a fish card with a vulnerable sea chain beside an impaired river one
 // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2s-under_siege-city-0's fish card now takes "impaired": its every live Via
 // house carries the siege's mark (the Fish market "Stopped by the siege.", the Salt works and the Cooper curtailed), which

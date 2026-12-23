@@ -36,7 +36,8 @@ function textNodes(root) {
 let town; let nodes;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  town = appBirth('rr2s-city-occupied-rand-1');
+  // RE-KEYED 2026-12-23 (RUN 22): was rr2s-city-occupied-rand-1; its past holds no such event now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  town = appBirth('rr2s-city-occupied-rand-3');
   const { container } = render(<HistoryTab settlement={town} />);
   for (let p = 0; p < 4; p += 1) for (const b of [...container.querySelectorAll('[aria-expanded="false"]')]) fireEvent.click(b);
   nodes = textNodes(container);

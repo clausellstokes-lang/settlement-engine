@@ -14,7 +14,7 @@ import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
-const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
+const { forgeTownOf, forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { applyDrawnAdd } = await import('./drawnAdd.js');
 const { NPC_PRESENTATION_MODES } = await import('../../../src/data/npcData.js');
 const { mergeNPCLists } = await import('../../../src/generators/npcGenerator.js');
@@ -30,7 +30,9 @@ const MODES = new Set(['dangerous_presents_safe', 'compromised_presents_professi
 
 /** @type {any[]} */
 let towns;
-beforeAll(() => { towns = forgeTowns(); }, 120_000);
+// ONE TOWN MORE (RUN 21, 2026-12-23): with what stands where set again (3d53e4737e) no repeat is listed on the fourteen;
+// amend-m2-74 is the lowest further seed of the family that lists one
+beforeAll(() => { towns = [...forgeTowns(), forgeTownOf(74)]; }, 120_000);
 
 describe('town editor: the political overlay, for the newcomer alone', () => {
   test('chained adds: some newcomer carries the overlay\'s secret and presentation; nothing the delta does not list changes', () => {

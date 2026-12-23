@@ -61,7 +61,7 @@ const W = '[\\p{L}\\p{N}\\p{M}_]';
 /** @type {any} */ let hamlet; /** @type {any} */ let metro;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  hamlet = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-0', customContent: {} }); // its rule belongs to the seat law before the grid's
+  hamlet = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-6', customContent: {} }); // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-hamlet-0; the lowest plan-C hamlet where the Elder Council stands; // its rule belongs to the seat law before the grid's
   metro = generateSettlementPipeline({ ...birthConfig({ settType: 'metropolis' }), _seatLawVersion: 2 }, null, { seed: 'dp-metropolis-59', customContent: {} });
 }, HEAVY);
 

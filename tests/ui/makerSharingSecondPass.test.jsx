@@ -215,17 +215,18 @@ test('a phone\'s Off line ends after its first sentence, as On\'s does (199)', a
   expect(form().querySelector('[data-sharing-switch-line]').textContent).toBe('Shows the secrets, the plot hooks and what each person wants.');
 });
 
-describe('the line of privacy: the short one only where the record says it holds no event (202)', () => {
+// RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23, "Chronicles does not show in shared"): no shared page has a chronicle, so the one line
+// stands whatever the record holds; it was a longer one, naming the chronicle, where an event stood or could not be ruled out
+describe('the line of privacy: one line, whatever events the record holds (202)', () => {
   const SHORT = 'Your email stays private. The Gallery page shows your public name and picture.';
-  const LONG = 'Your email stays private. The Gallery page shows your public name and picture, and your settlement’s chronicle: each event’s title and summary.';
   const E = [{ id: 'e' }];
   const was = useStore.getState().campaigns;
   afterEach(() => { useStore.setState({ campaigns: was }); });
   test.each([
-    ['no event on any path', { eventLog: [] }, null, SHORT], ['its own log', { eventLog: E }, null, LONG],
-    ['the pulse', { eventLog: [], worldPulse: { events: E } }, null, LONG], ['its world\'s log', { eventLog: [], worldState: { eventLog: E } }, null, LONG],
-    ['the owning campaign\'s pulse', { eventLog: [] }, { pulseHistory: E }, LONG], ['a campaign with none', { eventLog: [] }, { pulseHistory: [] }, SHORT],
-    ['no record of its state', undefined, null, LONG], ['a state with no log', {}, null, LONG], ['a log that is no list', { eventLog: 'x' }, null, LONG],
+    ['no event on any path', { eventLog: [] }, null, SHORT], ['its own log', { eventLog: E }, null, SHORT],
+    ['the pulse', { eventLog: [], worldPulse: { events: E } }, null, SHORT], ['its world\'s log', { eventLog: [], worldState: { eventLog: E } }, null, SHORT],
+    ['the owning campaign\'s pulse', { eventLog: [] }, { pulseHistory: E }, SHORT], ['a campaign with none', { eventLog: [] }, { pulseHistory: [] }, SHORT],
+    ['no record of its state', undefined, null, SHORT], ['a state with no log', {}, null, SHORT], ['a log that is no list', { eventLog: 'x' }, null, SHORT],
   ])('%s', async (_name, campaignState, worldState, words) => {
     useStore.setState({ campaigns: worldState ? [{ id: 'c', settlementIds: ['zq-save'], worldState }] : [] });
     await mount({ ...PUBLIC, campaignState });

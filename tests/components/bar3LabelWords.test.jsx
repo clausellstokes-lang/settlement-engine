@@ -69,7 +69,8 @@ const foundations = (t) => {
 // [seed, the row that must not print, the row that prints instead]
 const ROLES = [
   ['r2r-thorp-0', 'Defence:Occasional', 'Defence:Absent'],
-  ['r2r-metropolis-40', 'Defence:Occasional', 'Defence:Absent'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-40; magic takes a part in its defence now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-7', 'Defence:Occasional', 'Defence:Absent'],
   ['r2s-under_siege-thorp-1', 'Defence:Occasional', 'Defence:Absent'],
   ['r2r-thorp-4', 'Healing:Common', 'Healing:Absent'],
   ['r2r-metropolis-1', 'Healing:Common', 'Healing:Absent'],
@@ -81,7 +82,8 @@ const ROLES_KEEP = [['r2r-town-10', 'Defence:Occasional'], ['r2r-village-8', 'He
 const RELIANCE = [
   ['r2r-city-11', 'Integral', 'Relied upon'],
   ['r2r-metropolis-3', 'Integral', 'Relied upon'],
-  ['r2s-wartime-city-2', 'Integral', 'Relied upon'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-wartime-city-2; it leans on its magic less now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-wartime-city-11', 'Integral', 'Relied upon'],
 ];
 // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2r-town-56 and r2r-city-5 lean on one thing now;
 // the first r2r town and the first r2r city of two or more.
@@ -91,14 +93,16 @@ const FOUNDATIONS = [
   ['r2r-hamlet-1', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2s-under_siege-hamlet-0', 'Healing capacityAdequate', 'Healing capacityStrained'],
   ['r2r-city-1', 'Law & orderStrong', 'Law & orderStrained'], // RE-AIMED 2026-12-22 (RUN 2, row 503): the highest mark of every row but Food is "Strong", here and below
-  ['r2r-town-15', 'Law & orderAdequate', 'Law & orderStrained'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-15; no crime wave stands in it now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-town-10', 'Law & orderAdequate', 'Law & orderStrained'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2s-occupied-city-1 lit holds no crime wave and
   // no r2s-occupied city does; the first r2s city of the census's order with a crime wave whose row bands Adequate without
   // it (the crime wave set aside in scratch) is r2s-indebted-city-2.
   // RE-KEYED 2026-12-22 (RUN 2, the law of the seat and the names re-dealt every birth): r2s-indebted-city-2 holds no crime wave over an Adequate row;
   // the first of the family that does.
   ['r2s-indebted-city-4', 'Law & orderAdequate', 'Law & orderStrained'],
-  ['r2r-thorp-1', 'Criminal opportunityContained', 'Criminal opportunityElevated'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-thorp-1; its criminal opportunity reads otherwise now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-thorp-6', 'Criminal opportunityContained', 'Criminal opportunityElevated'],
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-metropolis-1 lit holds no crime wave and no
   // r2r metropolis of the census bands Contained without its crime wave; the first metropolis of the census's order that
   // does is r2s-politically_fractured-metropolis-0 (A JUDGEMENT: the other arm, the same size).
@@ -109,7 +113,8 @@ const FOUNDATIONS = [
 ];
 const FOUNDATIONS_KEEP = [
   ['r2r-village-0', 'Healing capacityAdequate'], // a healer or clergy kept
-  ['r2r-town-10', 'Law & orderStrong'], // no crime wave
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-town-10; a crime wave stands in it now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-town-25', 'Law & orderStrong'], // no crime wave
 ];
 
 describe('BAR3-LABELS batch 1: the magic words and the Foundations labels say what the record holds (L1, L2)', () => {

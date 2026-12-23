@@ -35,7 +35,8 @@ import { atomsOf, declarationOf } from '../../src/domain/facts/factVocabulary.js
 import { economicSurvivalBandOf } from '../../src/domain/display/defenseScoreBands.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-const SEEDS = ['agree-village-28', 'agree-village-30', 'agree-village-40', 'agree-village-43', 'agree-village-45'];
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where): the lowest seed of the same family that shows the row by itself: agree-village-30, 40, 45 -> 17, 102, 120; cold-village-130, 139, 168, 193, 220, 46, 65, 73, 98 -> 248, 287, 368, 370, 378, 407, 418, 441, 443 (each keeps a force of its own now, or no hired one; the lists keep their length)
+const SEEDS = ['agree-village-17', 'agree-village-28', 'agree-village-43', 'agree-village-102', 'agree-village-120'];
 const HIRED = /mercenar|free company|adventurers'|hireling hall/i;
 /** The flags the one defence writer reads. @param {any} s */
 const forcesOf = (s) => getInstFlags(s.config, s.institutions).inst;
@@ -58,19 +59,19 @@ function withWatchInstead(s) {
  * (probes/UPKEEP-CAPACITY/r2scan.mjs: 0 at c72917251, 0 at 0a07f98c7 and 2133873fe, 8 at 8ef42a051). The 36 hired-only
  * births of the corpus (docs/chair/2026-11-13/UPKEEP-CAPACITY-MEASURE.md), in the app's own shape.
  */
-const HIRED_ONLY = ['agree-village-28', 'agree-village-30', 'agree-village-40', 'agree-village-43', 'agree-village-45',
+const HIRED_ONLY = ['agree-village-17', 'agree-village-28', 'agree-village-43', 'agree-village-102', 'agree-village-120',
   'cold-hamlet-113', 'cold-hamlet-120', 'cold-hamlet-122', 'cold-hamlet-132', 'cold-hamlet-152', 'cold-hamlet-162',
   'cold-hamlet-181', 'cold-hamlet-182', 'cold-hamlet-201', 'cold-hamlet-206', 'cold-hamlet-238', 'cold-hamlet-239',
-  'cold-hamlet-56', 'cold-hamlet-91', 'cold-village-130', 'cold-village-133', 'cold-village-139', 'cold-village-168',
-  'cold-village-193', 'cold-village-203', 'cold-village-220', 'cold-village-46', 'cold-village-65', 'cold-village-73',
-  'cold-village-80', 'cold-village-98', 'fresh6-hamlet-22', 'fresh6-hamlet-38', 'fresh6-hamlet-41', 'fresh6-hamlet-58',
+  'cold-hamlet-56', 'cold-hamlet-91', 'cold-village-80', 'cold-village-133', 'cold-village-203', 'cold-village-248',
+  'cold-village-287', 'cold-village-368', 'cold-village-370', 'cold-village-378', 'cold-village-407', 'cold-village-418',
+  'cold-village-441', 'cold-village-443', 'fresh6-hamlet-22', 'fresh6-hamlet-38', 'fresh6-hamlet-41', 'fresh6-hamlet-58',
   'fresh6-hamlet-8'];
 
 describe('a hired force stands in for a standing one, to a lesser degree', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('the counterfactual is a watch and no hired force (anchored)', () => {
-    const s = born('agree-village-45');
+    const s = born('agree-village-17');
     const home = forcesOf(s);
     expect(home.hasCharterHall || home.hasMercenary).toBe(true);
     expect(home.hasGarrison || home.hasWatch || home.hasMilitia).toBe(false);

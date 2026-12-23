@@ -64,7 +64,7 @@ const SETT_TYPES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 
 const TERRAINS = Object.freeze(['plains', 'hills', 'forest', 'riverside', 'coastal', 'mountain', 'desert']);
 const ROUTES = Object.freeze(['road', 'river', 'port', 'crossroads', 'isolated', 'mountain_pass']);
 const ARM_A_SEEDS = Object.freeze(['scw0-a1', 'scw0-a2', 'scw0-a3', 'scw0-a4', 'scw0-a5']);
-const ARM_B_SEED = 'scw0-b1';
+const ARM_B_SEED = 'scw0-b2'; // re-aimed scw0-b1 to scw0-b2 on 2026-12-23: the tuning deals the corpus again and no port of b1 ships "Milled lumber"; the first seed after it where one does
 const CORPUS_SIZE = 462;
 
 /**

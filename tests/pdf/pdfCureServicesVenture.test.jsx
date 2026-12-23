@@ -83,20 +83,23 @@ function read(town) {
 describe('AR-14: the PDF\'s Services chapter follows the page\'s venture marks', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('Novoichi (ACCEPT A w1-town-1): the abandoned rows carry the page\'s mark and leave the buyable figure', () => {
-    const town = birth('mx99sgwy000dw6uq0d5pm5gk', 'town');
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): Novoichi's Brickmaker sells no roof tiles now, so one row alone is marked there; this case asks for
+  // rows, and pdfcure-town-13 (Unguwar-ruwa, an abandoned Cobbler's guild) is the lowest pdfcure-town with more than one. Novoichi keeps the cases below.
+  test('Unguwar-ruwa (pdfcure-town-13): the abandoned rows carry the page\'s mark and leave the buyable figure', () => {
+    const town = birth('pdfcure-town-13', 'town');
     const { text, rows, buyable, cats, counted, kinds } = read(town);
     const marked = rows.filter((r) => r.mark);
-    expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Fired brick', ABANDONED], ['Roof tiles', ABANDONED]]);
-    // the acceptance read saw 34 printed; the buy/hire seat's derived rows (its last sha) bring the page to 39
-    expect(rows.length).toBe(39);
+    expect(marked.map((r) => [label(r.svc), r.mark])).toEqual([['Military boots', ABANDONED], ['Shoe repair', ABANDONED], ['Standard boots', ABANDONED]]);
+    // the page's rows, the buy/hire seat's derived rows among them (Novoichi's were 39 and 37)
+    expect(rows.length).toBe(56);
     for (const r of marked) expect(text).toContain(`${label(r.svc)} (${r.mark})`);
     expect([counted, kinds], 'the abandoned rows are not counted').toEqual([buyable, cats]);
-    expect(buyable).toBe(37);
+    expect(buyable).toBe(53);
   });
 
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-29 holds no failing venture now; pdfcure-town-45 is the lowest pdfcure-town that does (here and in AR-14c below)
   test('a failing venture still trades: its rows carry the page\'s mark and stay counted', () => {
-    const town = birth('pdfcure-town-29', 'town');
+    const town = birth('pdfcure-town-45', 'town');
     const { text, rows, buyable, cats, counted, kinds } = read(town);
     const marked = rows.filter((r) => r.mark);
     expect(marked.length).toBeGreaterThan(0);
@@ -153,7 +156,7 @@ describe('AR-14c (the chair\'s ruling, 2026-12-04): each kind\'s count in bracke
   });
 
   test('a failing venture\'s rows stay counted on their card', () => {
-    const town = birth('pdfcure-town-29', 'town');
+    const town = birth('pdfcure-town-45', 'town');
     const { rows } = expectCardCounts(town);
     expect(rows.some((r) => r.mark === FAILING)).toBe(true);
   });

@@ -19,7 +19,7 @@
  *
  * "KEEPS LAW 1" means, at every step: the config (and its `_config` echo) carries no
  * `_troubleLawVersion`; `resolveTroubleLawVersion` reads 1; and `history.currentTensions` (types, in
- * order) equal the dark build's same step. The place is the visitor's city `visitor-city-3` (K0's
+ * order) equal the dark build's same step. The place is the visitor's city `visitor-city-0` (K0's
  * pool), whose tensions the law WOULD move (arm 0 computes both lists), so "equal" can fail.
  *
  * ⚠ THE ONE STEP THAT RE-ROLLS HISTORY ITSELF is `regenSection('history')`: it mints a fresh seed
@@ -52,9 +52,10 @@ const LAW = '../../../src/domain/trouble/troubleLaw.js';
 const KEY = '_troubleLawVersion';
 const LIVING_KEY = '_livingContentLawVersion';
 
-/** K0's visitor pool: a city whose tensions the trouble law WOULD move. */
+/** K0's visitor pool: a city whose tensions the trouble law WOULD move. RE-KEYED on 2026-12-23 (RUN 21; 3f08e515fe, the past): the law
+ *  moves nothing at visitor-city-3 now; visitor-city-0 is the lowest whose tensions it moves (arm 0 asserts it). */
 const SIZE = 'city';
-const SEED = 'visitor-city-3';
+const SEED = 'visitor-city-0';
 const NOW = '2026-11-20T23:00:00.000Z';
 const TICK_REF = 'world_pulse.trouble-saved-town.1';
 const LONG = 180_000;

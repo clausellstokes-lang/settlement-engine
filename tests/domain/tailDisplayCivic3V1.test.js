@@ -53,7 +53,7 @@ const clauseAfterSentinel = (blockId, poolKey, vid, slots) => {
 };
 const S0 = '\u0000';
 const POW6 = /** @param {string} f */ (f) => clauseAfterSentinel('DS-POW-6', 'GM ADVISORY: the commander is a political actor', 4, { seat: S0, settlement: S0, faction: f });
-const POW4 = /** @param {string} c */ (c) => clauseAfterSentinel('DS-POW-4', 'riskLabel: Contested', 4, { settlement: S0, counterpart: c, faction: 'the Merchant Guild Council' }); // NAMES-1 (CN1): the article
+const POW4 = /** @param {string} c @param {string} [seat] */ (c, seat = 'the Merchant Guild Council') => clauseAfterSentinel('DS-POW-4', 'riskLabel: Contested', 4, { settlement: S0, counterpart: c, faction: seat }); // NAMES-1 (CN1): the article
 // Re-keyed BY IDENTITY (TAIL-CLOSE-DISPLAY-2, red 9): r2r-metropolis-50's pair is DS-POW-4 Critical v1, which
 // TAIL-CORPUS-DEF-2 reworded (51217c0e, DECLARED: "the office no longer shields the seat; no slot as a verb's subject")
 // on the joined line before this guard joined it: the same town, the same vid, computed as the two above.
@@ -75,26 +75,30 @@ const CURED = [
   // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE-2, 2026-11-23; CLOSE-6's ruling): the case is the hall-as-subject form.
   // Lit, r2r-city-37 no longer prints it, nor any r2r-city of 200; r2r-town-7 is the lowest census r2r seed that prints the
   // pair (town 7, 111, 188; metropolis 69 ...). The original pair kept (was r2r-city-37)
-  ['r2r-town-7', 'The hall is at odds with the Military/Guard.', 'The hall is at odds with the Military.'],
+  // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was r2r-town-7, whose Military is no longer estranged
+  ['r2r-town-145', 'The hall is at odds with the Military/Guard.', 'The hall is at odds with the Military.'],
   // point 124 (the arrangement keys on the town's id): r2r-village-50 now names its two estranged powers as the subject; the pair
   // in that arrangement (was 'The hall is at odds with the Military/Guard and the Religious Authorities.' / '... the Guard and ...')
   ['r2r-village-50', 'The Military/Guard and the Religious Authorities are at odds with it.', 'The Military and Religion are at odds with it.'], // RE-AIMED 2026-12-21 (the chair's ruling: "Religion" takes no article)
   // point 124: r2r-town-27 and r2r-hamlet-128 swapped DS-POW-6's two forms under the id key; each row keeps its own form and moves
   // to the town that prints it (was r2r-town-27 here, r2r-hamlet-128 in the "answers to" row below)
   ['r2r-hamlet-128', POW6('Military/Guard'), POW6(powerNameWithArticle('Military'))], // NAMES-1 (CN1): the article
-  ['r2r-city-37', POW4('Military/Guard'), POW4(powerNameWithArticle('Military'))], // NAMES-1 (CN1): the article
+  // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was r2r-city-37, whose Military holds the hall itself now; -62 is the lowest that draws the line, its hall the Royal Authority
+  ['r2r-city-62', POW4('Military/Guard', 'the Royal Authority'), POW4(powerNameWithArticle('Military'), 'the Royal Authority')], // NAMES-1 (CN1): the article
   ['r2r-metropolis-50', POW4C('Military/Guard'), POW4C(powerNameWithArticle('Military'))], // NAMES-1 (CN1): the article
   // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE-2, 2026-11-23; CLOSE-6's ruling): the case is the sentence-start
   // "answers to" form. Lit, r2r-hamlet-27's Guard no longer answers to the hall; r2r-hamlet-128 is the lowest r2r-hamlet of 200
   // that prints it (128, 143), its hall the Feudal Stewardship (was r2r-hamlet-27, 'Military/Guard answers to the Elder Council')
   ['r2r-town-27', POW6A('Military/Guard', 'Feudal Appointee'), POW6A(powerSentenceName('Military'), 'Feudal Appointee')], // the leaf's sentence-start form: the power leads (point 124: was r2r-hamlet-128, its hall the Feudal Stewardship)
-  ['r2r-metropolis-8', 'Noble Claimant (Senior Line) and Noble Claimant (Reform Line) contend for it.', 'The Senior Line and the Reform Line contend for it.'],
+  // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was r2r-metropolis-8, whose crisis raises no claimants now, nor does any r2r-metropolis of 400;
+  // the file's other family, a vacant seat asked for: r2s-succession_void-city-55 is the lowest that names both lines
+  ['r2s-succession_void-city-55', 'Noble Claimant (Senior Line) and Noble Claimant (Reform Line) contend for it.', 'The Senior Line and the Reform Line contend for it.'],
   ['r2r-metropolis-39', 'Bloc will back whichever side meets its price.', 'The Neutrals will back whichever side meets their price.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [
   ['r2r-town-27', 'Feudal Appointee'],
-  ['r2r-city-37', 'Merchant Guild Council'],
+  ['r2r-city-1', 'Merchant Guild Council'], // RE-KEYED 2026-12-23 (3d53e4737e, 3d544685b9: what stands, how a place is ruled): was r2r-city-37, whose hall is the Military City Council now
 ];
 const TEXT = new Map();
 beforeAll(async () => {

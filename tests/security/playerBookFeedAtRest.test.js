@@ -189,7 +189,8 @@ describe('a file made for players is made from the same record as the players\' 
     expect(lines).toBeGreaterThan(3000);
     expect(dropped.filter((l) => !/black market tolerance/.test(l))).toEqual([]);
     // 5 -> 2: in settlements of today no "Hidden Hand" and no guild stands as a power, so three such lines are not written
-    expect(dropped.length).toBe(2);
+    // RE-RECORDED 2026-12-23 (3d53e4737e, what stands where): 2 -> 3, each the accepted black market line (the line above), of a power that stands there
+    expect(dropped.length).toBe(3);
   }, 600000);
 
   test('a campaign with nothing hidden prints its feed as before', async () => {

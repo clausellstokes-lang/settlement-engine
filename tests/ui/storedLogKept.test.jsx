@@ -29,11 +29,11 @@ async function brought(campaignState) {
   return { state: entries[0].campaignState, line: document.querySelector('[data-sharing-chronicle]').textContent };
 }
 
-test('a row with a date of canon, one event and no phase keeps its event, and the short line is not said for it', async () => {
+test('a row with a date of canon, one event and no phase keeps its event', async () => {
   const event = { id: 'e1', timestamp: '2026-02-01T00:00:00Z', narrativeSummary: 'The bridge fell.' };
   const { state, line } = await brought({ canonizedAt: '2026-01-15T00:00:00Z', eventLog: [event] });
   expect(state.eventLog).toEqual([event]);
-  expect(line).toBe(SHARING.chronicleLine);
+  expect(line).toBe(SHARING.publicYouLine); // RE-AIMED (CHRONICLE 1, D): one line, whatever the log holds
 });
 
 test('a row with no log is given an empty one, as before', async () => {

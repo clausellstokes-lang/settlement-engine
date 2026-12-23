@@ -6,6 +6,7 @@
  * print, and its twin does. THE LAW runs over births of every size and of the crises the lines print under.
  * Red at the lane's base (995293e81).
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): #1080's row to the lowest rr2s-city-occupied-rand whose merchants keep a hired company, rand-1 (no hired body stands) -> rand-43; #1377's row to the lowest rr2s-metropolis-plague_onset-port with organised crime, port-1 (no criminal house stands) -> port-4
 import { beforeAll, describe, expect, test } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
@@ -33,9 +34,9 @@ describe('the readers\' towns: the cured line does not print, its twin does', ()
     ['rv2-under_siege-town-0', /maintains? standard patrol|walks? the usual rounds|patrols? on a regular round|on the rounds most hours/, /(?:is|are) held for the defence, and few patrols can be spared from it\./], // #459 (TAIL-DEFECON #20616: re-keyed by identity, a force of two takes the plural; TAIL-DISPLAY-CIVIC-3 V3: under the siege the patrol slot prints the siege's twin)
     ['rr2s-city-calm-rand-1', /exists on paper\. Chronically underpaid/, /^Some of the garrison and city watch take bribes from whoever has coin\./], // #713
     ['rr2s-metropolis-calm-rand-1', /exists on paper\. Chronically underpaid/, /^Some of the garrison and city watch take bribes from whoever has coin\./], // #1201
-    ['rr2s-city-occupied-rand-1', /largely a formality/, /keep their own mercenary companies beside the/], // #1080
+    ['rr2s-city-occupied-rand-43', /largely a formality/, /keep their own mercenary companies beside the/], // #1080
     ['rr2s-metropolis-calm-rand-1', /^Hunger-driven theft/, /^Theft of food, livestock, and stored goods by people with too little/], // #1173
-    ['rr2s-metropolis-plague_onset-port-1', /does little harm/, /^Some goods change hands here without a licence or a duty paid\.$/], // #1377
+    ['rr2s-metropolis-plague_onset-port-4', /does little harm/, /^Some goods change hands here without a licence or a duty paid\.$/], // #1377
     ['rww-town-under_siege-1', /^Territorial gangs control specific districts/, /^A street gang controls part of the place/], // #ww-516
     ['rww-thorp-under_siege-1', /military command has taken charge/, /^Those holding the place keep order/], // #ww-275
   ];

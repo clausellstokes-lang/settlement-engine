@@ -19,6 +19,7 @@ import { ARRIVAL_SENSES } from '../../src/data/arrivalProse.js';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): r2r-hamlet-12 -> 81, the lowest whose arrival draws the saws' rasp line on the named stream (81 137 306 of 400); the four plain cloth lines are reached by two named towns beside the census's (below)
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CRISES = ['famine', 'indebted', 'infiltrated', 'insurgency', 'mass_migration', 'monster_pressure', 'occupied', 'plague_onset',
@@ -129,11 +130,11 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
 
   // BAR4-SCENES-2 (2026-11-16, the chair's ruling of 09:07: a twin whose STATE IS REACHABLE stays though neither population
   // draws it, and ONE constructed record proves it). The saws' twin prints in none of the 720 and none of the fresh 300; its
-  // state (the timber sense's "rasp of the saws" slot drawn where no timber is at hand) is reached here: r2r-hamlet-12 draws
+  // state (the timber sense's "rasp of the saws" slot drawn where no timber is at hand) is reached here: r2r-hamlet-81 draws
   // the rasp line on the arrival scene's own stream; stripped of its timber, the SAME slot prints the twin and every other
   // beat of the scene is unchanged (a twin keeps its slot and spends no redraw).
   it('REACHABLE: the saws\' twin prints in the slot where the rasp line is drawn and no timber is at hand', () => {
-    const b = /** @type {{ town: any }} */ (BORN.get('r2r-hamlet-12'));
+    const b = /** @type {{ town: any }} */ (born0('r2r-hamlet-81'));
     const scene = (/** @type {any} */ s) => {
       setActiveRng(createPRNG('bar4-scenes-2-saws-0').fork('arrival-scene'));
       try { return String(composeArrivalScene(s)); } finally { clearActiveRng(); }
@@ -247,7 +248,9 @@ describe('kind A1: no arrival or overview line shows what the town\'s present st
       return { ...town, economicState: { ...e, primaryExports: (e.primaryExports || []).filter((/** @type {unknown} */ w) => !traded(w)), incomeSources: (e.incomeSources || []).filter((/** @type {unknown} */ w) => !traded(w)) } };
     };
     // 2026-12-22: no census town of today draws the stonecutters' chisels on the sixty streams; r2r-hamlet-81, the lowest hamlet that does, stands beside them
-    const reached = [...BORN.values(), born0('r2r-hamlet-81')];
+    // 2026-12-23 (RUN 14): nor any that draws the cloth sense's four plain lines; r2r-village-313 (the seam, the counter, the cord) and
+    // r2s-wartime-village-24 (the doorway), the lowest found of 1,600 r2r hamlets, villages, thorps and towns and 1,860 under a crisis
+    const reached = [...BORN.values(), born0('r2r-hamlet-81'), born0('r2r-village-313'), born0('r2s-wartime-village-24')];
     const unproved = twins.filter((/** @type {any} */ x) => !reached.some(({ town: born, lines }) => {
       // a town whose scene speaks from this pool (its sense and its field the ones the slot draws from), or, for a `lines` pool no
       // census town reaches, a town of the same sense that speaks from its `dominant` pool, its trade words struck

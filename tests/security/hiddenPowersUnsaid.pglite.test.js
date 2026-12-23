@@ -1,7 +1,8 @@
 /**
  * tests/security/hiddenPowersUnsaid.pglite.test.js: migration 260 on the whole chain, beside its twin on the page (domain/seat/readerFace.js).
  * A POWER ITS MAKER HIDES IS SPOKEN OF BY NO OTHER POWER'S LINE, and the house its own kind of government sits in leaves with it, on every
- * road a reader takes; every other sentence stands, and the whole share is the maker's own opening of everything.
+ * road a reader takes; every other sentence stands, and the whole share is the maker's own opening of everything. And (2026-12-23) what the town's
+ * notes and its history say by a power's share follows the powers the page shows (domain/seat/crisisMovesUnsaid.js; migration 254).
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { PGLITE_BOOT_TIMEOUT_MS, T } from './makersOwnWordsBench.js';
@@ -20,8 +21,8 @@ const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title
 describe('260: a hidden power is spoken of by no other power\'s line', () => {
   let w;
   beforeAll(async () => { w = await newBench(); }, PGLITE_BOOT_TIMEOUT_MS);
-  const server = async (s) => (await w.q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]))[0].j;
-  const page = (s) => { const f = readerFaceOf(s); const ps = f.powerStructure; return clone(ps.seat ? { ...f, powerStructure: { ...ps, seat: readerSeat(ps.seat, ps.factions, ps.governingName) } } : f); };
+  const server = async (s, held = null) => (await w.q('select public._reader_face_record($1::jsonb, $2::jsonb) as j', [JSON.stringify(s), held && JSON.stringify(held)]))[0].j;
+  const page = (s, held = null) => { const f = readerFaceOf(s, held); const ps = f.powerStructure; return clone(ps.seat ? { ...f, powerStructure: { ...ps, seat: readerSeat(ps.seat, ps.factions, ps.governingName) } } : f); };
 
   it('the two tables are one, and each sentence leaves its row on both sides alike, first, last or between two others', async () => {
     const [t] = await w.q('select public._reader_rival_notes() as notes, public._reader_holder_houses() as houses');
@@ -127,5 +128,72 @@ describe('260: a hidden power is spoken of by no other power\'s line', () => {
         expect(said(await server(seen)), `${called} is shown`).toEqual(said(seen));
       }
     }
+  });
+
+  it('what the town\'s notes and its history say by a power\'s share follows the powers the page shows, on both sides alike', async () => {
+    const council = { ...FOLK, way: 'council', box: 'folk.town.council', name: 'Council of Notables', title: null, first: 'Speaker' };
+    /** A town whose seat `holder` holds, beside `rows`; `more`: what else the record holds. */
+    const seated = (holder, category, rows, { folk = FOLK, name = 'Holder Council', hidden = true, ...more } = {}) => ({ name: 'Quill Ford', tier: 'town', population: 900, _seatLawVersion: 3, ...more,
+      powerStructure: { governingName: holder, government: name, stability: 'Stable', conflicts: [], factionRelationships: [],
+        seat: { v: 1, from: 'born', kind: category, sex: null, way: folk.way, box: `${category}.town.${folk.way}`, name, title: 'Holder', desc: 'Holder words', modifier: null, modifiers: [], verdicts: null, officePart: 0, crisis: null, standing: null, vacant: false, captureState: null, why: null, folk },
+        factions: [{ faction: holder, power: 40, category, isGoverning: true, desc: 'Holder words', ...(hidden ? { hidden: true } : {}) }, ...rows] } });
+    const both = async (town, held = null) => {
+      const told = page(town, held);
+      expect(await server(town, held)).toEqual(told);
+      return told;
+    };
+    const military = (power) => ({ faction: 'Military', category: 'military', power, desc: 'x' });
+    const ring = (power) => ({ faction: 'The Dock Ring', category: 'criminal', power, desc: 'x' });
+
+    // the notes on what the trade holds: by a power of it the page shows, on the page's own figures; every other note stands
+    const note = (type, tab) => ({ type, tab, severity: 'notable', note: 'Words.' });
+    const [economics, overview, faith, siege] = [note('power_economic', 'economics'), note('power_economic', 'overview'), note('power_economic', 'power'), note('stress_economic', 'economics')];
+    const coherenceNotes = [economics, siege, faith, overview];
+    for (const [shown, left] of [[0, [siege, faith]], [20, [siege, faith]], [21, [economics, siege, faith]], [35, [economics, siege, faith]], [36, coherenceNotes]]) {
+      const holds = seated('Organized Crime', 'criminal', [...(shown ? [ring(shown)] : []), military(60 - shown)], { coherenceNotes, hidden: false });
+      expect((await both(holds)).coherenceNotes, `in the seat, beside ${shown}`).toEqual(left);
+      // beside the folk's own seat, hidden by its maker: the shares are the page's, taken over the powers it shows
+      const beside = { ...holds, powerStructure: { governingName: 'Officials', factions: [{ faction: 'Officials', category: 'government', power: 20, isGoverning: true, desc: 'x' }, { faction: 'Organized Crime', category: 'criminal', power: 100, hidden: true, desc: 'x' }, ...(shown ? [ring(shown)] : []), military(80 - shown)] } };
+      expect((await both(beside)).coherenceNotes, `beside the seat, beside ${shown}`).toEqual(left);
+      const copy = { ...beside, powerStructure: { ...beside.powerStructure, factions: beside.powerStructure.factions.map(({ hidden: _h, ...f }) => f) } };
+      expect((await both(copy, beside)).coherenceNotes, `an older copy, beside ${shown}`).toEqual(left);
+      expect((await both(copy)).coherenceNotes, 'positive control: nothing hidden, every note stands').toEqual(coherenceNotes);
+    }
+
+    // what an old event of faith left: by the standing of the faith the page shows, with the ages the birth reads
+    const SAYS = { weak: 'set up ways of doing things that have since changed: the faith has lost much of its hold here since, and the settlement now runs its affairs with little say from the clergy.',
+      strong: 'set up ways of doing things that have since changed: the faith has kept its hold here ever since, and its strength today was built up over the years.',
+      quarrel: 'left trouble that has never been put right: the quarrel it started between the clergy and the settlement\'s rulers has never been settled.' };
+    const line = (says, years) => ({ annotation: `As of the founding survey, the Pilgrimage (${years} years ago) ${SAYS[says]} What it left behind (a shrine) is still part of the place.`, eventType: 'religious', yearsAgo: years });
+    const trade = { annotation: 'As of the founding survey, the Fair (90 years ago) hit the settlement hard, and it has since recovered: the trade was rebuilt.', eventType: 'economic', yearsAgo: 90 };
+    const abbey = (power) => ({ faction: 'The Abbey Temple', category: 'religious', power, desc: 'x' });
+    const legacy = async (was, years, rows) => (await both(seated('Religion', 'religious', rows, { history: { legacyAnnotations: [trade, line(was, years)] } }))).history.legacyAnnotations;
+    for (const was of ['strong', 'weak']) {
+      for (const years of [61, 300]) {
+        expect(await legacy(was, years, [military(60)]), `${was} ${years}: the page shows no faith`).toEqual([line('weak', years), trade].sort((a, b) => (was === 'weak' ? (a === trade ? -1 : 1) : 0)));
+        expect(await legacy(was, years, [abbey(15), military(45)]), `${was} ${years}: a weak one`).toEqual(was === 'weak' ? [trade, line('weak', years)] : [line('weak', years), trade]);
+        expect(await legacy(was, years, [abbey(30), military(30)]), `${was} ${years}: a strong one`).toEqual([trade, line('strong', years)]);
+      }
+      expect(await legacy(was, 120, [abbey(20), military(40)]), `${was}: neither`).toEqual([trade, line('quarrel', 120)]);
+      expect(await legacy(was, 121, [abbey(20), military(40)]), `${was}: neither, and long ago`).toEqual([trade]);
+    }
+    expect(await legacy('quarrel', 40, [military(60)]), 'a young event keeps its line').toEqual([trade, line('quarrel', 40)]);
+
+    // the sides of a quarrel of faith, and the way of an old seizure of power
+    const history = (way) => ({ currentTensions: [{ type: 'religious_tension', factions: ['Religion', 'Reformists'] }, { type: 'old_seizure', description: `One figure took power by ${way} and held it.` }], historicalEvents: [{ type: 'political', yearsAgo: 9, description: `Through ${way}, one ruler seized control.` }] });
+    expect((await both(seated('Religion', 'religious', [military(60)], { history: history('revolt') }))).history).toEqual({ ...history('revolt'), currentTensions: [{ type: 'religious_tension', factions: ['the orthodox clergy', 'Reformists'] }, history('revolt').currentTensions[1]] });
+    const seizure = async (...rows) => { const h = (await both(seated('Organized Crime', 'criminal', rows, { history: history('guild coalition') }))).history; return [h.currentTensions[1], h.historicalEvents[0]].map((x) => x.description); };
+    const by = (way) => [history(way).currentTensions[1].description, history(way).historicalEvents[0].description];
+    expect(await seizure(military(60)), 'guilds do not lead').toEqual(by('legal manoeuvring'));
+    expect(await seizure({ faction: 'Artisans', category: 'economy', power: 60, desc: 'x' }), 'guilds lead').toEqual(by('guild coalition'));
+
+    // the folk's title keeps the marks of its letters, and a house of the town its own name
+    const ruler = { id: 'npc_seat', name: 'Ana', title: 'the holder', role: 'the holder', category: 'government', institution: { kind: 'power', key: 'Religion', title: 'the holder', veiled: true }, memberships: [{ power: 'Religion', rank: 1, share: 1, veiled: true }] };
+    const marked = await both(seated('Religion', 'religious', [military(60)], { folk: { ...FOLK, title: 'Naq\u012bb' }, npcs: [ruler], pressureSentence: 'The holder keeps the gate, and the Holder the keys.' }));
+    expect([marked.npcs[0].title, marked.npcs[0].role, marked.pressureSentence]).toEqual(['the naq\u012bb', 'the naq\u012bb', 'The naq\u012bb keeps the gate, and the Naq\u012bb the keys.']);
+    const houses = { institutions: [{ name: 'Town council', catalogId: 'town_council', category: 'government' }], economicState: { compound: { inst: { names: ['town council'] } } }, availableServices: { legal: [{ name: 'A hearing', institution: 'Town council' }] } };
+    const kept = await both(seated('Organized Crime', 'criminal', [military(60)], { folk: council, name: 'Town Council', ...houses, arrivalScene: 'The Town Council sits at noon.' }));
+    expect({ institutions: kept.institutions, economicState: kept.economicState, availableServices: kept.availableServices }).toEqual(houses);
+    expect([kept.powerStructure.government, kept.arrivalScene]).toEqual(['Council of Notables', 'The Council of Notables sits at noon.']);
   });
 });

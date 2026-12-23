@@ -1305,20 +1305,23 @@ describe('the history chapter', () => {
     expect(severeTowns).toBeGreaterThan(0);
   }, 60_000);
 
+  // FURTHER SEEDS 2026-12-23 (RUN 19; 3f08e515fe, the past): the three seeds write no anchored religious event now and the case asks one; that count alone
+  // goes on through the gen2 letters to the first that does (gen2-k); the two bars read the same three seeds as before.
   it('MEASURED RESIDUE: the duration ladder tops out below this chapter\'s subject', () => {
     // ⛔ THE FINDING, PINNED SO IT CANNOT DECAY. `{timeband_since}` is the ADVERBIAL column
     // and the sixth band (`older_than_bearers`) is PREDICATE-ONLY, so the slot is unfillable
     // beyond a generation — while generated history is mostly centuries old. Both halves are
     // counted here: the day either the ladder or the generator moves, this arm moves with it.
     let events = 0; let beyond = 0; let anchoredReligious = 0;
-    for (const seed of ['sf-test-2026-04', 'gen2-a', 'gen2-b']) {
+    const MEASURED = ['sf-test-2026-04', 'gen2-a', 'gen2-b'];
+    for (const seed of [...MEASURED, ...'cdefghijk'].map((s) => (s.length === 1 ? `gen2-${s}` : s))) {
       for (const settType of ['hamlet', 'town', 'city', 'metropolis']) {
         const s = generateSettlementPipeline(
           { settType, culture: 'germanic', tradeRouteAccess: 'road' }, null, { seed, customContent: {} },
         );
         for (const e of (s.history?.historicalEvents || [])) {
-          events += 1;
-          if ((e.yearsAgo || 0) > 60) beyond += 1;
+          if (MEASURED.includes(seed)) events += 1;
+          if (MEASURED.includes(seed) && (e.yearsAgo || 0) > 60) beyond += 1;
           if (e.type === 'religious' && e.anchored === true) anchoredReligious += 1;
         }
       }
@@ -1852,9 +1855,10 @@ describe('DS-GEN-8 — the remnant, the fallen city and the steadings (a lawful 
     // what makes the presence a reading of the flag rather than of the seed.
     // ruin-5..ruin-10 joined the scan 2026-09-30 (the urban band, ODQ §934.86): after the
     // same-seed shift none of the twelve wrote a ruin; ruin-9 and ruin-10 are the first that do.
+    // ruin-11 joins 2026-12-23 (RUN 19; 3f08e515fe, the past): none of the eighteen writes a ruin now; it is the first after them that does.
     const SEEDS = ['sf-test-2026-04', 'gen3-a', 'gen3-b', 'gen3-c', 'gen3-e', 'gen3-f',
       'gen3-g', 'gen3-h', 'ruin-1', 'ruin-2', 'ruin-3', 'ruin-4', 'ruin-5', 'ruin-6', 'ruin-7',
-      'ruin-8', 'ruin-9', 'ruin-10'];
+      'ruin-8', 'ruin-9', 'ruin-10', 'ruin-11'];
     const site = { settType: 'city', culture: 'celtic', terrainOverride: 'hills', tradeRouteAccess: 'river' };
     /** @param {object} config @param {string} seed */
     const ruinOf = (config, seed) => generateSettlementPipeline(config, null, { seed, customContent: {} })

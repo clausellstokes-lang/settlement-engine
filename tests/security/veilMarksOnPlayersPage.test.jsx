@@ -193,12 +193,13 @@ const ARMS = {
   'src/lib/gallery.js :: sanitizeDossier → veilChronicle': {
     block: 'a chronicle line naming a house the veil hides whole',
     owner: (s) => textOf(<ChronicleTab entries={collectChronicle({ campaignState: { eventLog: LOG } }, s)} />),
-    players: (d) => textOf(<ChronicleTab entries={collectChronicle(null, d.settlement, d.chronicle)} />),
+    players: (d) => textOf(<ChronicleTab entries={collectChronicle({ campaignState: { eventLog: d.chronicle } }, d.settlement)} />),
     printed: (text, s) => text.includes(housesOf(s).hidden[0]),
     /** The control line, naming a house the page shows, is printed on the players' page (the reader is exercised). */
     control: (text, s) => text.includes(housesOf(s).shown[0]),
-    /** The party link serves no chronicle (D, below), so this reader is not reached on that road. */
-    roads: (road) => !road.startsWith('the party link'),
+    /** The party link and, since CHRONICLE 1 (D), a Gallery share serve no chronicle (D, below), so this reader is not reached on those roads: it is the
+     *  shared map's member's, whose page is the page at rest. RE-AIMED (the owner's word of 2026-12-23): was the party link alone. */
+    roads: (road) => road.startsWith('the page at rest'),
   },
 };
 
@@ -269,14 +270,14 @@ describe('B. what the owner\'s veil hides by mark is not printed on the players\
 });
 
 describe('D. where a reader is not reached from a rendered page', () => {
-  it('every reader renders on the page at rest and on a gallery share; the chronicle\'s reader alone is not reached on the party link, which serves no chronicle', async () => {
+  it('every reader renders on the page at rest; the chronicle\'s reader alone is not reached on a gallery share or the party link, which serve no chronicle', async () => {
     expect(Object.keys(ARMS).length + Object.keys(FILE_ARMS).length).toBe(readerCensus(markAccessors().readers).length);
     // A reader listed with file arms prints no page, so no road reaches it: it is held by its files, above.
     expect(Object.keys(FILE_ARMS)).toEqual(['src/domain/display/playersFeedAtRest.js :: playersFeedAtRest → veilChronicle',
       'src/pdf/lib/viewModelBodySlices.js :: defenseSlice → isVeiled', 'src/pdf/lib/viewModelBodySlices.js :: defenseSlice → veilGroupingsOf']);
     const skipped = Object.entries(ARMS).flatMap(([reader, arm]) => Object.keys(ROADS).filter((r) => arm.roads && !arm.roads(r)).map((r) => `${reader} @ ${r}`));
-    expect(skipped).toEqual(['src/lib/gallery.js :: sanitizeDossier → veilChronicle @ the party link (lib/gallery.js :: fetchPublicDossier, unlisted)']);
-    const link = await ROADS['the party link (lib/gallery.js :: fetchPublicDossier, unlisted)'](STATES.born);
-    expect(link.chronicle).toEqual([]);
+    const without = ['a gallery share at rest (lib/gallery.js :: fetchPublicDossier)', 'the party link (lib/gallery.js :: fetchPublicDossier, unlisted)'];
+    expect(skipped).toEqual(without.map((road) => `src/lib/gallery.js :: sanitizeDossier → veilChronicle @ ${road}`));
+    for (const road of /** @type {Array<keyof typeof ROADS>} */ (without)) expect((await ROADS[road](STATES.born)).chronicle, road).toEqual([]);
   });
 });

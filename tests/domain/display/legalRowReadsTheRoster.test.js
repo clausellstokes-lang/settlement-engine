@@ -39,8 +39,10 @@ describe('the Legal Infrastructure row names a court only where a house holds on
     expect(legal(town(['Town hall'], [{ name: 'Dispute arbitration', institution: 'Town council' }]))?.status, 'a service of a house not here').toBe('None');
   });
 
-  test('the reader\'s towns: rww-town-calm-1\'s Town hall holds no court; the flag said one', () => {
-    const s = birthRww('rww-town-calm-1');
+  // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rww-town-calm-1's Town hall offers dispute arbitration now, so its bench stands and the row rightly says so; the lowest
+  // calm town whose flag says a court while no house holds one is rww-town-calm-4
+  test('the reader\'s towns: rww-town-calm-4\'s Town hall holds no court; the flag said one', () => {
+    const s = birthRww('rww-town-calm-4');
     expect(s.economicState.compound.inst.hasCourtSystem, 'anchored: the flag').toBe(true);
     expect(s.institutions.some((/** @type {any} */ i) => /courthouse|court buildings/i.test(i.name)), 'anchored: no courthouse').toBe(false);
     expect(legal(s)?.status).toBe('None');

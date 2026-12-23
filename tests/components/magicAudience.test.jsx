@@ -168,6 +168,8 @@ describe('(b) for each audience, the chains the line names are printed by that a
     // the town leans on; the line names them on every audience's page alike (3 x 18).
     // RE-MEASURED 2026-11-23 (THE FLIP, both birth laws lit): 54 -> 63 (3 x 21), read by this test on the lit births; the
     // failures list above stays empty.
-    expect(named).toBe(63);
+    // RE-MEASURED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): 63 -> 66 (3 x 22), read by this test; the failures
+    // list above stays empty.
+    expect(named).toBe(66);
   }, 900_000);
 });

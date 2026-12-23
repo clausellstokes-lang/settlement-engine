@@ -208,7 +208,7 @@ export function defenseSlice(active) {
     threatReadiness,
     militaryStress,
     readiness:             dp.readiness || null,
-    guardAssessment:       deriveGuardAssessment(s, { audience }), // S-D-Y1-e: the owner's document, or a veiled copy's reader
+    guardAssessment:       deriveGuardAssessment(s, { audience, shipped: audience === 'reader' }), // S-D-Y1-e: the owner's document, or a veiled copy's reader
     institutions:          dp.institutions || {},
     armedForces,
     safetyLabel:           safetyShownOf(s).band, // sheet 10, row 1120: the mark alone

@@ -92,9 +92,10 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // owner's own classification; a veiled block is dropped on the way out (galleryVeil.js).
   // The criminal lens also carries the card's organized-ring note as drawn by the owner's seed
   // (`ringNote`, VEIL-FIX R3): the shared record has no seed to draw its vantage from.
-  ...DEFENSE_LENSES.map((lens) => /** @type {const} */ ([`defense:${lens}`, (/** @type {any} */ s, /** @type {boolean} */ publicDossier, /** @type {{veiledRecord: any}} */ ctx) => {
+  ...DEFENSE_LENSES.map((lens) => /** @type {const} */ ([`defense:${lens}`, (/** @type {any} */ s, /** @type {boolean} */ publicDossier, /** @type {{veiledRecord: any, servedRecord?: any}} */ ctx) => {
     const csd = criminalStructureOf(ctx?.veiledRecord ?? s); // AR-1: the ring's note read off the record after the strip (its seed kept), as the lens is
     const drawn = defenseDeskRead(s, { publicDossier, playerView: true, tier: s?.tier, crimStructure: csd?.key ?? null, veiledRecord: ctx?.veiledRecord })[lens];
+    if (lens === 'posture') return withGuardLineShipped(drawn, guardLineToShip(s, ctx?.servedRecord)); // the guard line beside these rungs ships finished
     return lens === 'criminal' && drawn && typeof csd?.note === 'string' ? { ...drawn, ringNote: csd.note } : drawn;
   }])),
   // THE POWER DESK (powerDeskRead.js is its one caller). The blocs (DS-POW-7) read the played
@@ -162,7 +163,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // from it, so the save stamps nothing and its persisted shape stays the mint's.
   if (isPhantomRecord(settlement)) return null;
   // ONE 4: what is composed here is served, so every block is drawn from the reader's face of the town, the maker's hides with it
-  const faced = readerFaceOf(settlement);
+  const faced = withoutStandingless(readerFaceOf(settlement));
   const facedOverrides = readerFaceOverridesOf(memberOverrides, settlement);
   /** @type {Record<string, unknown>} */
   const blocks = {};
@@ -224,4 +225,16 @@ function liftedRumorRowsOf(settlement, memberOverrides) {
     .filter((w) => lifted.has(w.id) && rumorLiftable(settlement, w.id) && shown(w.id))
     .map((w) => ({ telling: String(w.telling), heard: String(w.heard) }));
   return rows.length ? rows : null;
+}
+import { guardLineToShip, withGuardLineShipped } from '../../domain/display/defenseDisplay.js'; // at the END, so no cited line moves
+
+/**
+ * A ROSTER IN WHICH NO POWER CARRIES A STANDING, no figure and no word of the old save's shape, prints no power (`printedFigures.js`), so what
+ * is composed for its page is composed as for a town of no powers. One standing in the roster, a figure or a word, and it is read as it stands.
+ * @param {any} town the reader's face of the town @returns {any}
+ */
+function withoutStandingless(town) {
+  const rows = town?.powerStructure?.factions;
+  if (!Array.isArray(rows) || !rows.length || rows.some((row) => ['number', 'string'].includes(typeof row?.power))) return town;
+  return { ...town, powerStructure: { ...town.powerStructure, factions: [] } };
 }

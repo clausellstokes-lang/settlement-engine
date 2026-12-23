@@ -18,7 +18,7 @@
       "src/domain/display/stateProse/stressorsStateProseCandidates.js": "ee0548fc8b662da76e4bf85a1fae30433e9f738277c774e16c6a7abd7fb93552",
       "src/domain/display/stateProse/warFaithStateProseCandidates.js": "b5b193dd2a2c83d077da5f82fd4a5fc5f5ad15a3b6a214725daf41ede442324b"
     },
-    "producerIndexFiles": 1767
+    "producerIndexFiles": 1769
   },
   "totals": {
     "pools": 861,
@@ -54934,12 +54934,12 @@
       "name": "INSTITUTION_DESC_VARIANTS",
       "drawKind": "H",
       "drawSite": "assembleInstitutions.js:65 shipFreeDesc + :1004 kernel/proseHash.js pickVariant over [catalogDesc, ...variants]",
-      "lines": 1144,
+      "lines": 1148,
       "declares": [],
       "lineDeclares": {
         "church": 2,
         "coast": 9,
-        "colour": 726,
+        "colour": 722,
         "crisis: famine": 3,
         "crisis: occupied": 1,
         "crisis: under_siege": 17,
@@ -54951,6 +54951,7 @@
         "institution: mine": 6,
         "institution: smith": 6,
         "institution: tavern": 6,
+        "magic": 4,
         "market": 23,
         "mercenary": 10,
         "navigable": 8,
@@ -54964,6 +54965,7 @@
         "no institution: bank": 6,
         "no institution: docks": 6,
         "no institution: tavern": 4,
+        "no magic": 4,
         "no navigable": 6,
         "no need not brought in: silk": 4,
         "no need not brought in: spice": 4,

@@ -12,6 +12,7 @@
  *    merchant power governs: "... a consistent civic presence, though other powers set the course here." (new words).
  * No draw: the rungs are fixed lines chosen by the roster. Every expected word is a literal.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest r2r-town where no council sits and the Thieves' Guild stands at the lower rung, r2r-town-40 -> r2r-town-37 (a Feudal Appointee's seat)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { settleClaimsToLabel } from '../../../src/generators/power/claimStanding.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -89,9 +90,10 @@ describe('POWERS-11 · the guard towns (the census\'s 720 shape)', () => {
   // course here" (claimStanding.js :: settleArcaneToPractitioners); the rung's pin moves, by its meaning (a town's leading
   // merchant power that does not hold the seat), to the first such town of the same census, r2r-town-25 (r2r-town-0..199:
   // r2r-town-25 under a Military Council, r2r-town-141 under a Feudal Appointee)
-  it('r2r-town-40 (no council sits): its Thieves\' Guild reads the lower rung; r2r-town-25: its leading merchants read the new rung', () => {
-    const t40 = born('town', 'r2r-town-40').powerStructure.factions;
-    expect(String(t40.find((f) => f.faction === "Thieves' Guild")?.desc)).toMatch(/^Criminal network operating in shadows/);
+  it('r2r-town-37 (no council sits): its Thieves\' Guild reads the lower rung; r2r-town-25: its leading merchants read the new rung', () => {
+    const t37 = born('town', 'r2r-town-37').powerStructure.factions;
+    expect(String(t37.find((f) => f.isGoverning)?.faction), 'premise: no council sits').toBe('Feudal Appointee');
+    expect(String(t37.find((f) => f.faction === "Thieves' Guild")?.desc)).toMatch(/^Criminal network operating in shadows/);
     const t25 = born('town', 'r2r-town-25').powerStructure.factions;
     expect(String(t25.find((f) => f.faction === 'Merchants')?.desc)).toMatch(/^Merchants with local reach; a consistent civic presence, though other powers set the course here\./);
   }, 120_000);

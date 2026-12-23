@@ -136,7 +136,7 @@ describe('the visitor\'s page shows of a settlement nothing it did not show', ()
     expect(p.settlement).toBe(FIXTURE.settlement);
     expect(p.readOnly).toBe(true);
     expect(p.playerView).toBe(true);
-    expect(p.publicChronicle).toBe(FIXTURE.chronicle);
+    expect(Object.keys(p).filter((k) => /chronicle/i.test(k))).toEqual([]); // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23, "Chronicles does not show in shared"): was publicChronicle
     expect(p.saveId ?? null).toBe(null);
   });
 });

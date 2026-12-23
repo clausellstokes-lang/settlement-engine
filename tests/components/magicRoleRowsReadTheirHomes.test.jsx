@@ -44,8 +44,10 @@ describe('the Magic tab\'s role rows read the homes that speak of each role (#10
     expectAbsentWithAnchor(rows({ ...base, economicState: {}, defenseProfile: { traditions: { hasArcane: true } } }), 'Defence:Absent', 'Economy:Absent', 'the defence\'s arcane tradition');
   });
 
-  test('the reader\'s town: rr2s-city-occupied-rand-1 sells alchemy and prints no "Economy:Absent"; a hamlet that sells none keeps it', () => {
-    const s = birthApp('rr2s-city-occupied-rand-1');
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): rand-1 exports no alchemical trade now; rand-21 is the lowest of its family that does while its
+  // profile says absent (was rand-1)
+  test('the reader\'s town: rr2s-city-occupied-rand-21 sells alchemy and prints no "Economy:Absent"; a hamlet that sells none keeps it', () => {
+    const s = birthApp('rr2s-city-occupied-rand-21');
     expect(deriveMagicPosture(s).roles.economic, 'anchored: the profile says absent').toBe('absent');
     expect(s.economicState.primaryExports, 'anchored: the export').toContain('Alchemical trade (potions, reagents)');
     const shown = rows(s);

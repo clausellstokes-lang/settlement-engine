@@ -7,6 +7,10 @@
  * fetchPublicDossier must surface row.chronicle WITHOUT routing it through
  * toPublicSafe, while re-applying the server's per-entry allowlist so a
  * drifted or malicious row can never smuggle extra keys to the viewer.
+ *
+ * RE-AIMED (CHRONICLE 1; the owner's word of 2026-12-23, "Chronicles does not show in shared"): whatever the answer holds, the Gallery's page is
+ * handed an EMPTY list. The allowlist stays for the one road that is still handed a chronicle, a shared map's member behind its closed door
+ * (atRestDossier), and each case below asks both.
  */
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
@@ -20,7 +24,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 }));
 
 import { supabase } from '../../src/lib/supabase.js';
-import { fetchPublicDossier } from '../../src/lib/gallery.js';
+import { atRestDossier, fetchPublicDossier } from '../../src/lib/gallery.js';
 
 afterEach(() => vi.clearAllMocks());
 
@@ -33,6 +37,13 @@ function queueDossierRow(row) {
     .mockResolvedValueOnce({ data: [], error: null });              // more by creator
 }
 
+/** The Gallery's page is handed nothing; the shared map's member, what the allowlist lets through. */
+async function onBothRoads(row) {
+  queueDossierRow(row);
+  expect((await fetchPublicDossier('s1')).chronicle).toEqual([]);
+  return atRestDossier(row);
+}
+
 const baseRow = () => ({
   id: '1', public_slug: 's1', name: 'Bramblefen', tier: 'town',
   data: { name: 'Bramblefen', population: 1200 },
@@ -41,7 +52,7 @@ const baseRow = () => ({
 
 describe('fetchPublicDossier — chronicle column (migration 032)', () => {
   it('surfaces well-formed chronicle entries un-stripped (separate column, not toPublicSafe)', async () => {
-    queueDossierRow({
+    const dossier = await onBothRoads({
       ...baseRow(),
       // The settlement data ALSO carries a chronicle key — the toPublicSafe
       // denylist must keep stripping that one while the column survives.
@@ -60,7 +71,6 @@ describe('fetchPublicDossier — chronicle column (migration 032)', () => {
         },
       ],
     });
-    const dossier = await fetchPublicDossier('s1');
     expect(dossier.chronicle).toEqual([
       {
         appliedAt: '2026-02-03T00:00:00Z',
@@ -79,7 +89,7 @@ describe('fetchPublicDossier — chronicle column (migration 032)', () => {
   });
 
   it('filters a malicious entry down to the allowlist end-to-end (defense in depth)', async () => {
-    queueDossierRow({
+    const dossier = await onBothRoads({
       ...baseRow(),
       chronicle: [{
         // Allowlisted keys survive…
@@ -109,7 +119,6 @@ describe('fetchPublicDossier — chronicle column (migration 032)', () => {
         timestamp: { nested: 'object' },
       }],
     });
-    const dossier = await fetchPublicDossier('s1');
     expect(dossier.chronicle).toHaveLength(1);
     const entry = dossier.chronicle[0];
     expect(Object.keys(entry).sort()).toEqual(['appliedAt', 'cause', 'event', 'id', 'narrativeSummary', 'partyCaused']);
@@ -118,14 +127,11 @@ describe('fetchPublicDossier — chronicle column (migration 032)', () => {
   });
 
   it('tolerates a missing or malformed chronicle column (older server, bad row)', async () => {
-    queueDossierRow(baseRow()); // no chronicle column at all (pre-032 server)
-    expect((await fetchPublicDossier('s1')).chronicle).toEqual([]);
+    expect((await onBothRoads(baseRow())).chronicle).toEqual([]); // no chronicle column at all (pre-032 server)
 
-    queueDossierRow({ ...baseRow(), chronicle: 'not-an-array' });
-    expect((await fetchPublicDossier('s1')).chronicle).toEqual([]);
+    expect((await onBothRoads({ ...baseRow(), chronicle: 'not-an-array' })).chronicle).toEqual([]);
 
-    queueDossierRow({ ...baseRow(), chronicle: [null, 'string-entry', 42, {}, [1, 2]] });
-    expect((await fetchPublicDossier('s1')).chronicle).toEqual([]);
+    expect((await onBothRoads({ ...baseRow(), chronicle: [null, 'string-entry', 42, {}, [1, 2]] })).chronicle).toEqual([]);
   });
 
   it('caps a runaway chronicle at the newest 50 entries client-side too', async () => {
@@ -134,8 +140,7 @@ describe('fetchPublicDossier — chronicle column (migration 032)', () => {
       appliedAt: `2026-01-01T00:00:${String(i % 60).padStart(2, '0')}Z`,
       narrativeSummary: `Event ${i}`,
     }));
-    queueDossierRow({ ...baseRow(), chronicle: entries });
-    const dossier = await fetchPublicDossier('s1');
+    const dossier = await onBothRoads({ ...baseRow(), chronicle: entries });
     expect(dossier.chronicle).toHaveLength(50);
     // Newest = the array tail (append-ordered log).
     expect(dossier.chronicle[0].id).toBe('log-30');

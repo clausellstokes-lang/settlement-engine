@@ -19,17 +19,20 @@ import { CRIMINAL_KINDS } from '../../../src/domain/voices/houseFamily.js';
 
 const TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const PER_TIER = 3;
+// RE-AIMED 2026-12-23 (the forge's figures set for the opening): no town of the first three a tier tells a true rumor of a secret now (a rare
+// source is at hand in each), so the floor of that case takes the lowest further seed of the two families that tell one
+const FURTHER = Object.freeze([['thorp', 7], ['hamlet', 8]]);
 /** @type {Array<{ seed: string, tier: string, s: Record<string, any> }>} */ const born = [];
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
   await dens.loadGenerationLawPayloads();
-  for (const tier of TIERS) {
-    for (let i = 0; i < PER_TIER; i += 1) {
-      const seed = `rm-${tier}-${i}`;
-      born.push({ seed, tier, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier }), null, { seed, customContent: {} }) });
-    }
-  }
+  const bear = (/** @type {string} */ tier, /** @type {number} */ i) => {
+    const seed = `rm-${tier}-${i}`;
+    born.push({ seed, tier, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier }), null, { seed, customContent: {} }) });
+  };
+  for (const tier of TIERS) for (let i = 0; i < PER_TIER; i += 1) bear(tier, i);
+  for (const [tier, i] of FURTHER) bear(String(tier), Number(i));
 }, 240_000);
 
 /** @param {unknown} v @returns {any} */

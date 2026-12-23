@@ -29,7 +29,9 @@ const born = (seed) => {
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [r2s[1]], selectedStressesRandom: false, settType: r2s[2] }), null, { seed, customContent: {} });
 };
 /** Three of the 55 that held STRONG beside Poor or Struggling at the base (a town, a city, a metropolis; one under a crisis). */
-const WITNESSES = ['r2r-town-11', 'r2r-city-19', 'r2r-metropolis-7', 'r2s-under_siege-town-0'];
+// RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+// under_siege-town-0 -> -6, the lowest of its family whose uncapped arithmetic reaches the Strong cut beside a below-means prosperity (-0 reaches 64.3 now)
+const WITNESSES = ['r2r-town-11', 'r2r-city-19', 'r2r-metropolis-7', 'r2s-under_siege-town-6'];
 const DRAW = [...TIERS.flatMap((t) => [0, 1, 2, 3].map((i) => `r2r-${t}-${i}`)), ...WITNESSES];
 /** The ladder's three lowest rungs, read from the canonical ladder itself. */
 const BELOW_MEANS = PROSPERITY_TIERS.slice(0, prosperityRank('Poor') + 1);

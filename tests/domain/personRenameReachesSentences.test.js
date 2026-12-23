@@ -26,7 +26,7 @@ import { ownerSetNameOf, renameTownInRecord } from '../../src/domain/townRename.
 import { personBareNameRewrite, personNameRewrite } from '../../src/domain/personRename.js';
 import { applySettlementLifecycleOutcomeToSettlement } from '../../src/domain/worldPulse/settlementLifecycleFirstClass.js';
 import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { savedBeforeSteppeV21 } from '../helpers/savedBeforeSteppeV21.js';
+import { savedBeforeSteppeV21, V21_HOLDER } from '../helpers/savedBeforeSteppeV21.js';
 
 const HEAVY = 120_000;
 const NEW = 'Odalric Venn';
@@ -77,16 +77,18 @@ function savedBeforeD4V78(t) {
  * @param {any} t @returns {any}
  */
 function savedBeforeNorseM98(t) {
-  const named = { npc_international_trade_center: 'Hildigunn Illugason (the exchange master)', npc_mills_2_5: 'Hildigunn Illugason (the miller)', npc_stone_quarry: 'Alfhild Svensson' };
+  // RE-KEYED BY IDENTITY 2026-12-23 (RUN 20; the forge's figures set for the opening): no stone quarry stands in today's birth, so the saved
+  // creditor's tie is held by the furrier, whose tie runs to the exchange master too; the sentence names that trade (was the quarry master)
+  const named = { npc_international_trade_center: 'Hildigunn Illugason (the exchange master)', npc_mills_2_5: 'Hildigunn Illugason (the miller)', npc_furrier_s_district: 'Alfhild Svensson' };
   for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
-  const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_stone_quarry' && r.from === 'npc_stone_quarry' && r.to === 'npc_international_trade_center');
+  const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_furrier_s_district' && r.from === 'npc_furrier_s_district' && r.to === 'npc_international_trade_center');
   // RE-AIMED 2026-12-22: today's birth draws this tie as another kind; the saved tie's kind too
   Object.assign(tie, {
     type: 'debtor_creditor',
     typeName: 'Outstanding Debt',
     archetypeKey: 'old_debt',
     proseVariant: 9,
-    description: 'Hildigunn Illugason (the exchange master) stood surety for Alfhild Svensson once, and the quarry master has kept every term since so that Illugason would never have to pay.',
+    description: 'Hildigunn Illugason (the exchange master) stood surety for Alfhild Svensson once, and the master furrier has kept every term since so that Illugason would never have to pay.',
     tension: "Hildigunn Illugason the exchange master's surety for Alfhild Svensson still stands, and Illugason would like to be released from it.",
     npc1Name: 'Alfhild Svensson',
     npc2Name: 'Hildigunn Illugason (the exchange master)',
@@ -113,27 +115,21 @@ function savedBeforeSouthAsianV99(t) {
   return t;
 }
 /**
- * RE-AIMED 2026-12-22 (the grid's law): today's birth holds the nobles' card as npc_power_nobility (was npc_power_noble_families)
- * and three of the saved ties run to other people; a town saved before the row holds the ids `savedBeforeSteppeV21` names.
- * @param {any} born
- */
-function heldAsSaved(born) {
-  const t = JSON.parse(JSON.stringify(born).split('npc_power_nobility').join('npc_power_noble_families'));
-  for (const [from, to] of [['npc_merchant_guilds_15_40', 'npc_red_light_district'], ['npc_veiled_c253182cd2c83fa3', 'npc_cobbler_s_guild'], ['npc_cobbler_s_guild', 'npc_weavers_textile_workers']]) {
-    t.relationships.find((/** @type {any} */ r) => r.id === `tie_${from}` && r.from === from).to = to;
-  }
-  return t;
-}
-/**
  * RE-AIMED 2026-12-22 (the grid's law): today's births of V dp-village-575 and C dp-city-71 draw other ties (no plan-V village of
  * 0 to 1199 holds the K12-S1 shape, no plan-C city of 0 to 299 prints a surname's "a hold on ... too"), so each is read as a town
  * saved before holds it (the birth at b5f1943b67: the same ids), in the form of `savedBeforeNorseM98`: the names swapped
  * whole, the one tie restored. The assertions are unchanged.
- * @param {any} born @param {Array<[string, string]>} names today's name, the saved name @param {any} tie the saved tie's fields
+ * RE-KEYED BY IDENTITY 2026-12-23 (RUN 20; the forge's figures set for the opening): today's name is read from the card that
+ * bears it, by its id; it was written out, and every seed names its people anew since.
+ * @param {any} born @param {Array<[string, string]>} names the card's id, the saved name @param {any} tie the saved tie's fields
  */
 function savedWithTie(born, names, tie) {
   let text = JSON.stringify(born);
-  for (const [now, then] of names) text = text.split(now).join(JSON.stringify(then).slice(1, -1));
+  for (const [id, then] of names) {
+    const now = born.npcs.find((/** @type {any} */ n) => n.id === id)?.name;
+    if (!now) throw new Error(`premise: the saved town's card ${id} stands`);
+    text = text.split(now).join(JSON.stringify(then).slice(1, -1));
+  }
   const t = JSON.parse(text);
   Object.assign(t.relationships.find((/** @type {any} */ r) => r.id === tie.id && r.from === tie.from), tie);
   return t;
@@ -145,7 +141,7 @@ function savedRoles(t, roles) {
 }
 /** K12-S1's V dp-village-575 as saved: the mentor tie (also the town's prominent tie) and the keyed goal. @param {any} born */
 function savedBeforeV575(born) {
-  const t = savedWithTie(born, [['M\u00f6ge of the J\u00fcrkin', "Moge of the Ba'arin"], ['M\u00f6ge daughter of Yis\u00fcgei', 'Moge daughter of Yisugei']], {
+  const t = savedWithTie(born, [['npc_blacksmith', "Moge of the Ba'arin"], ['npc_lord_s_steward', 'Moge daughter of Yisugei']], {
     id: 'tie_npc_blacksmith', from: 'npc_blacksmith', to: 'npc_lord_s_steward', type: 'mentor_student', typeName: 'Mentor and Successor', archetypeKey: 'mentor_legacy', proseVariant: 4,
     npc1Name: "Moge of the Ba'arin", npc2Name: 'Moge daughter of Yisugei', npc1Role: 'the smith', npc2Role: 'the steward',
     description: "Moge daughter of Yisugei spent seven years at Moge of the Ba'arin's side. Half of the people Moge daughter of Yisugei deals with first came through Moge of the Ba'arin's door.",
@@ -160,7 +156,7 @@ function savedBeforeV575(born) {
   return t;
 }
 /** K12-S3's C dp-city-71 as saved: the two cards' names, the holder's role and the debt tie. @param {any} born */
-const savedBeforeC71 = (born) => savedRoles(savedWithTie(born, [['Gong Ai', 'Lanying Wang'], ['Zhang Ai', 'Kozue Gao']], {
+const savedBeforeC71 = (born) => savedRoles(savedWithTie(born, [['npc_merchant_guilds_15_40', 'Lanying Wang'], ['npc_enchanter_s_shop', 'Kozue Gao']], {
   id: 'tie_npc_merchant_guilds_15_40', from: 'npc_merchant_guilds_15_40', to: 'npc_enchanter_s_shop', type: 'debtor_creditor', typeName: 'Outstanding Debt', archetypeKey: 'old_debt', proseVariant: 2,
   npc1Name: 'Lanying Wang', npc2Name: 'Kozue Gao', npc1Role: 'Lord Mayor', npc2Role: 'the enchanter',
   description: 'Lanying Wang owes Kozue Gao for an old kindness. Neither mentions it, and both know exactly how much is still owed.',
@@ -170,8 +166,8 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   // AS SAVED BEFORE THE STEPPE-INSPIRED ROW (2026-12-14, NAME FORMS C 5; N-137 point 3 (a)): the row draws no whole name twice in a
   // town, so the seat holder's bracket no longer stands; the record's source moves, the assertions are unchanged
-  born.V = savedBeforeSteppeV21(heldAsSaved(generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} })));
-  born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born.V = savedBeforeSteppeV21(generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} }));
+  born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-0', customContent: {} }); // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-town-2, whose person two stored sentences name; the lowest plan-C town whose person more than two name
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
   born.V99S = savedBeforeSouthAsianV99(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} })); // K12's measured case, as saved before the South-Asian-inspired row
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
@@ -200,7 +196,7 @@ const otherNames = (s, except) => [...(s.npcs || []).map((n) => n.name).filter((
 /** the renamed person: V's bracketed seat holder, and C's first plain-named person a stored sentence names @param {'V'|'C'} k */
 function personOf(k) {
   const s = born[k];
-  if (k === 'V') return 'Senggum Chagatai (the senior guild master)';
+  if (k === 'V') return V21_HOLDER;
   return (s.npcs || []).map((n) => n.name).find((n) => !/\(/.test(n) && (s.relationships || []).some((r) => String(r.description || '').includes(n)));
 }
 
@@ -221,7 +217,7 @@ function reachesTheSentences(k) {
 
 describe('K12: the person\'s rename reaches the generated sentences (the town\'s rule)', () => {
   it('V dp-city-21, a bracketed name: no stored sentence keeps the old name, in either form', () => { reachesTheSentences('V'); });
-  it('C dp-town-2, a plain name: no stored sentence keeps the old name', () => { reachesTheSentences('C'); });
+  it('C dp-town-0, a plain name: no stored sentence keeps the old name', () => { reachesTheSentences('C'); });
   it('the Library\'s immutable form (npcRenameChanges) moves the same sentences and never mutates its input', () => {
     for (const k of /** @type {const} */ (['V', 'C'])) {
       const s = clone(born[k]); const who = personOf(k); const before = JSON.stringify(s);
@@ -503,7 +499,7 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
     expect(leafWith(sir, 'spent seven years at'), 'Sir Moge of the Ba\'arin the elder\'s, once').toEqual(leafWith(s, 'at Moge of the Ba\'arin\'s side')
       .map((t) => t.replace('at Moge of the Ba\'arin\'s side', 'at Sir Moge of the Ba\'arin the elder\'s side').replace('through Moge of the Ba\'arin\'s door', 'through Sir Moge of the Ba\'arin the elder\'s door')));
   });
-  it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (60 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
+  it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (100 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
     /** @type {string[]} */ const faults = [];
     let renames = 0;
     for (const s of [born.V98, born.V99]) {
@@ -523,7 +519,8 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
     // captain), four shapes each (was 36)
     // RE-AIMED 2026-12-22 (the grid's law): the two villages' sentences name twelve people, four shapes each (was 44)
     // 2026-12-23 (81215189b0, R126: one NPC more in most places): fifteen people, four shapes each (was 48)
-    expect(renames, 'the premise: the reader\'s 48 renames, grown to 60').toBe(60);
+    // 2026-12-23 (RUN 20; the forge's figures set for the opening): twenty-five people, four shapes each (was 60)
+    expect(renames, 'the premise: the reader\'s 48 renames, grown to 100').toBe(100);
     expect(faults).toEqual([]);
   });
   it('THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte', () => {

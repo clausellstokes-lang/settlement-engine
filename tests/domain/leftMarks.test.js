@@ -62,8 +62,19 @@ const CENSUS = [
   ...CRISES.flatMap((c) => SIZES.flatMap((size) => Array.from({ length: 4 }, (_, i) => `r2s-${c}-${size}-${i}`))),
 ];
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+/**
+ * RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): r2r-town-54 stands no butchers now, and no
+ * birth of 1,360 (400 r2r-town, 60 of each r2s-<crisis>-town, 60 r2r-city) stands butchers short of livestock by itself: a place that
+ * stands them buys their beasts. The house is therefore required by the form's own setting on the lowest r2r-town where the page still
+ * names livestock as needed and not brought in beside it (139 of 0 to 299). A row's name -> [its seed, the form's settings].
+ */
+const REQUIRED = /** @type {Record<string, [string, Record<string, unknown>]>} */ ({ 'r2r-town-139, butchers required': ['r2r-town-139', { 'town::Crafts::Butchers (3-8)': { allow: true, require: true } }] });
 /** CENSUS-3 seedcfg.mjs's r2r-/r2s- arms, verbatim in shape (as bar6MarksLaw8.test.js). @param {string} seed */
 const born = (seed) => {
+  if (Object.prototype.hasOwnProperty.call(REQUIRED, seed)) {
+    const [from, houses] = REQUIRED[seed];
+    return generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'town' }), _institutionToggles: houses }, null, { seed: from, customContent: {} });
+  }
   let m = /^r2r-(\w+)-\d+$/.exec(seed);
   if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: m[1] }), null, { seed, customContent: {} });
   m = /^r2s-(\w+)-(\w+)-\d+$/.exec(seed);
@@ -87,7 +98,7 @@ const markOf = (s, name) => {
 
 describe('L25 · SEAM-ECON\'s houses: short where the page says their good is not had, and the reader\'s two mends', () => {
   const ROWS = /** @type {Array<[string, string, string | null, string]>} */ ([
-    ['r2r-town-54', 'Butchers (3-8)', 'Short of livestock.', 'the need list names livestock; no import brings it (a town on no road)'],
+    ['r2r-town-139, butchers required', 'Butchers (3-8)', 'Short of livestock.', 'the need list names livestock; no import brings it'],
     ['r2s-religious_conversion-town-2', 'Apothecary (established)', 'Short of medicinal herbs.', 'the need list names medicinal herbs; no import brings them'],
     ['r2r-village-13', 'Apothecary', null, '"Herbs and forage" on the imports brings the herbs (the mend)'],
     ['r2r-metropolis-19', 'Butchers (3-8)', null, '"Game and hides" on the imports is the butchers\' stock (the mend)'],
@@ -108,14 +119,16 @@ describe('L25 · SEAM-ECON\'s houses: short where the page says their good is no
         if (want && String(rowMarkText(s, 'house', h) ?? '').includes(want)) marked.push(`${seed} · ${h.name}`);
       }
     }), 'every census town is born and read');
-    expect(marked.sort(), 'the houses of the table marked short of their good').toEqual(['r2r-town-54 · Butchers (3-8)', 'r2s-religious_conversion-town-2 · Apothecary (established)']);
+    expect(marked.sort(), 'the houses of the table marked short of their good').toEqual(['r2s-religious_conversion-town-2 · Apothecary (established)']); // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): 'r2r-town-54 · Butchers (3-8)' stood here too, that town stands no butchers now
   }, 1_800_000);
 });
 
 describe('L16 · the house that works only a surplus is short where the page\'s food line is short', () => {
   const SHORT = ['r2r-hamlet-27', 'r2s-under_siege-hamlet-1', 'r2s-under_siege-hamlet-3', 'r2s-wartime-village-3'];
-  const FED = ['r2r-hamlet-31', 'r2r-hamlet-44', 'r2r-hamlet-56', 'r2r-village-22', 'r2r-village-42', 'r2s-monster_pressure-hamlet-2',
-    'r2s-politically_fractured-village-0', 'r2s-politically_fractured-village-1', 'r2s-slave_revolt-hamlet-2', 'r2s-succession_void-hamlet-1'];
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): each the lowest of its family not yet read that stands a maltster;
+  // were r2r-village-42 and r2s-politically_fractured-village-0, which stand none now
+  const FED = ['r2r-hamlet-31', 'r2r-hamlet-44', 'r2r-hamlet-56', 'r2r-village-22', 'r2r-village-36', 'r2s-monster_pressure-hamlet-2',
+    'r2s-politically_fractured-village-1', 'r2s-politically_fractured-village-79', 'r2s-slave_revolt-hamlet-2', 'r2s-succession_void-hamlet-1'];
   test('the four maltsters on a short food line read "Short of grain."; the ten on a food line that is not short do not (every row, the three views)', () => {
     expectNoSeedFailures(collectSeedFailures([...SHORT, ...FED], (seed) => {
       const mark = String(markOf(town(seed), 'Maltster'));
@@ -186,7 +199,9 @@ describe('M7 · ruling BR11: under a siege, a house beside a critical dependency
     }), 'every town is born and read');
     expect(besieged, 'the besieged towns read (the anchor)').toBeGreaterThan(40);
     expect(found, 'a house of a material bare beside a critical dependency card of it').toEqual([]);
-    expectNoSeedFailures(collectSeedFailures(['bar0-city-under_siege+famine-rand-28', 'bar0-city-under_siege+famine-rand-35'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was -28, whose managed forest gives it its own timber now; -1 is the
+    // lowest of its family whose three houses all read the siege
+    expectNoSeedFailures(collectSeedFailures(['bar0-city-under_siege+famine-rand-1', 'bar0-city-under_siege+famine-rand-35'], (seed) => {
       for (const house of ['Carpenters (5-15)', 'Cooper', 'Sawmill (commercial)']) expect(markOf(town(seed), house), `${seed} · ${house}`).toBe('Curtailed by the siege.');
     }), 'the positive anchor');
   }, 1_800_000);

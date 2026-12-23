@@ -43,10 +43,12 @@ beforeAll(async () => {
 const hooks = (s) => [].concat(s.stress || []).filter(Boolean).flatMap((e) => crisisHooksOf(s, e).map((h) => h.text)).join(' ');
 
 /** Rows whose rule belongs to the seat law before the grid's (a crisis's own body under its old name): each is born under it. */
-const OLDER_LAW = new Set(['r2r-hamlet-35']);
+const OLDER_LAW = new Set(['r2r-hamlet-4']);
 
 /** [seed, words that must NOT print, what prints in their place] (READ-ALL row ids) */
 const FALSE = [
+  // RE-AIMED 2026-12-23 (how a place is ruled, set for the opening, 3d544685b9), each the lowest of its family that prints the line: r2s-indebted-city-2 -> -30
+  // (its seat was the archmage's), r2r-thorp-22 -> -25 (its insurgency turns on another), r2r-hamlet-35 -> -4 (its bloc no longer outweighs the seat)
   // RE-AIMED 2026-12-22 (the grid's law): a council that governs is no power, so the holder is "of the Elders" or "of the Officials"; the seeds are the lowest of each family that take the clause
   // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same holder anew (was Eir Ragnarsson)
   ['r2s-indebted-thorp-1', 'come to terms: holds the seat.', '\u00c1sbj\u00f6rg Fastad\u00f3ttir of the Elders, who holds the seat, is the one who would come to terms.'], // 11595; RE-AIMED 2026-12-22 (the grid's law): the council is the power Elders; the same holder, named by the grown pools
@@ -57,10 +59,9 @@ const FALSE = [
   ['r2s-slave_revolt-thorp-4', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11671
   ['r2s-religious_conversion-thorp-0', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11569
   ['r2s-slave_revolt-thorp-2', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11668
-  ['r2s-indebted-city-2', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
-  // the same card by id (`npc_fishing_community`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Akna Balam)
-  ['r2r-thorp-22', 'Elders: holds the seat', 'it is aimed at Ah Dzulub Kutz of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
-  ['r2r-hamlet-35', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, whose power already carries more weight than whoever holds the seat, and gains as the seat weakens, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's
+  ['r2s-indebted-city-30', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
+  ['r2r-thorp-25', 'Elders: holds the seat', 'it is aimed at Tlacoton of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
+  ['r2r-hamlet-4', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, whose power already carries more weight than whoever holds the seat, and gains as the seat weakens, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall
   // ("whoever wins it over decides how the insurgency goes"); the lowest r2s-insurgency-town whose hook names the Guard as the loser is
   // town-33 (33 75 102 103 104 124 of 200), the row's own line restored
@@ -77,7 +78,8 @@ const KEEP = [
   // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same line, its holder named by the
   // Latin-inspired row (was Lepidus Brutus)
   // RE-AIMED 2026-12-22 (the grid's law): the occupier's power is "The Occupiers" (were r2r-thorp-1 and the Occupation Authority)
-  ['r2s-occupied-thorp-0', "the occupier's orders come through Swanahilt of the Occupiers."], // a clause that says its reason
+  // RE-AIMED 2026-12-23 (the forge's figures set for the opening): the same thorp, its occupiers' first is another person (was Swanahilt)
+  ['r2s-occupied-thorp-0', "the occupier's orders come through Gozfrid of the Occupiers."], // a clause that says its reason
 ];
 
 describe('TAIL-CRISIS batch 3: the cast hook says its reason of the holder', () => {

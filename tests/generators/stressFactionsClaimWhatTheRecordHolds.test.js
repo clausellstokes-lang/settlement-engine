@@ -25,6 +25,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 3d544685b9 how a place is ruled): the lowest seed of the same family that shows the row by itself: r2r-town-96 -> 50, r2s-recently_betrayed-town-160 -> 234, r2r-city-259 -> 31, KEEP r2s-religious_conversion-town-8 -> 4
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape @param {string} seed */
 function born(seed) {
@@ -46,11 +47,11 @@ const PAIRS = [
   // its faith; the lowest r2s-religious_conversion-village whose faith draws it is village-7 (7 8 9 15 18 19 of 200)
   ['r2s-religious_conversion-village-7', 'claiming the legitimate succession', 'One of two rival sides, each claiming to be the true faith: the legal standing of their records is contested.'],
   ['r2s-religious_conversion-metropolis-0', 'claiming the legitimate succession', 'One of two rival sides, each claiming to be the true faith: the legal standing of their records is contested.'],
-  ['r2r-town-96', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
-  ['r2s-recently_betrayed-town-160', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  ['r2r-town-50', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  ['r2s-recently_betrayed-town-234', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 lit draws no bread hook; the lowest r2r-city that draws
   // it is city-12 (12 23 56 95 100 105 of 200)
-  ['r2r-city-259', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
+  ['r2r-city-31', 'a baker says he was told to raise it', 'Bread went up twice this month, and one of the sellers says they were told to raise it.'],
 ];
 /** KEEP: a true sibling of a cured line, green before and after [seed, words that must still print] */
 const KEEP = [
@@ -58,7 +59,7 @@ const KEEP = [
   // (`stressFactions.js`, its length mod 3); under the close's C1 r2s-religious_conversion-town-0's council is born the
   // "Council of Aldermen" (was "Corrupt Council") and draws the rival-sides line; the lowest r2s-religious_conversion-town
   // that draws this line is town-8.
-  ['r2s-religious_conversion-town-8', 'Losing congregation to the new faith faster than leadership acknowledges publicly.'],
+  ['r2s-religious_conversion-town-4', 'Losing congregation to the new faith faster than leadership acknowledges publicly.'],
   ['r2s-wartime-metropolis-0', 'coordinating supply, conscription, and military contracting.'],
 ];
 /** @type {Record<string, string>} */

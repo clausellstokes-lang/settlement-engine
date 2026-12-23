@@ -9,8 +9,11 @@
  *   F11  Session Mode's own Tonight sheet and hook panel read the gated record (mutant: the stored record).
  * And THE AUDIENCE REACHES `printRecordOf` (S-A-4 (1)'s rule at its callers): it takes the audience its caller states
  * (none stated: the record as stored); `TableView.jsx` and `SessionMode.jsx` state theirs.
- *   V:dp-town-107 (a Tonight sheet the gate moves, on a stored person's hook planted in the test), C:dp-hamlet-26 (a hook the gate drops), V:dp-metropolis-4 (a house the
+ *   V:dp-town-107 (a Tonight sheet the gate moves, on a stored person's hook planted in the test), C:dp-hamlet-26 (a hook the gate drops), V:dp-metropolis-1 (a house the
  *   owner's page re-answers).
+ * RE-KEYED 2026-12-23 (3d53e4737e, what stands where; d2c40b09df, safe or dangerous), each to the lowest of its family that shows the case:
+ *   V:dp-metropolis-4 to -1 (a Customs house the owner's page re-answers); in F5-b V:dp-city-104 to -26 (Very Safe, a crime wave) and
+ *   V:dp-city-26 to -8 (Very Safe, an organised house, no wave).
  */
 import React from 'react';
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach, afterAll } from 'vitest';
@@ -54,7 +57,8 @@ afterEach(() => cleanup());
 afterAll(() => loadVoices());
 
 const born = (plan, seed, law = {}) => {
-  const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
+  // a seed outside the fixture is born on its family's one config
+  const row = TOWNS.find((t) => t.plan === plan && t.seed === seed) || { ...TOWNS.find((t) => t.plan === plan && t.seed.startsWith(seed.replace(/\d+$/, ''))), seed };
   const b = generateSettlementPipeline({ ...birthConfig(row.config), ...law }, null, { seed: row.seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
@@ -74,7 +78,7 @@ const movedOf = (s) => { const gated = new Set(sheetStrings(composeTonightSheet(
 
 describe('S-E-1: the four gates, each held by a behaviour its mutant breaks', () => {
   /** @type {Record<string, any>} */ const t = {};
-  beforeAll(async () => { await loadGenerationLawPayloads(); t.tonight = planted(born('V', 'dp-town-107')); t.hooks = born('C', 'dp-hamlet-26', OLDER); t.house = born('V', 'dp-metropolis-4'); }, 240000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); t.tonight = planted(born('V', 'dp-town-107')); t.hooks = born('C', 'dp-hamlet-26', OLDER); t.house = born('V', 'dp-metropolis-1'); }, 240000);
 
   it('NOT VACUOUS: the gate moves the planted line of V:dp-town-107\'s Tonight sheet and drops a hook of C:dp-hamlet-26', () => {
     expect(movedOf(t.tonight).length).toBeGreaterThan(0);
@@ -84,6 +88,7 @@ describe('S-E-1: the four gates, each held by a behaviour its mutant breaks', ()
 
   it('F5: a house description with NO audience stated prints as stored (the reader fails closed)', () => {
     const house = t.house.institutions.find((i) => i.name === 'Customs house');
+    expect(house, 'premise: the metropolis holds a Customs house').toBeTruthy();
     const stored = house.desc.trim();
     expect(institutionDescShown(house, t.house, { audience: 'owner' })).not.toBe(stored); // the owner's page re-answers it
     expect(institutionDescShown(house, t.house)).toBe(stored);
@@ -96,11 +101,12 @@ describe('S-E-1: the four gates, each held by a behaviour its mutant breaks', ()
   it('F5-b: the Very Safe sentence with NO audience stated prints AS STORED, on a wave town and an organised-house town', () => {
     const STORED = /^Visitors can walk anywhere at any hour, and there is little crime(?:; the [^.;]+? sees to that)?\./;
     const failures = [];
-    for (const seed of ['dp-city-104', 'dp-city-26']) {
+    for (const seed of ['dp-city-26', 'dp-city-8']) {
       const town = born('V', seed);
       const stored = String(town.economicState.safetyProfile.safetyDesc);
       if (!STORED.test(stored)) { failures.push(`${seed}: not Very Safe`); continue; }
-      if (seed === 'dp-city-104' && !crimeWaveStands(town)) failures.push(`${seed}: no wave`);
+      if (seed === 'dp-city-26' && !crimeWaveStands(town)) failures.push(`${seed}: no wave`);
+      if (seed === 'dp-city-8' && (crimeWaveStands(town) || !town.institutions.some((i) => /thieves'? guild|multiple criminal|underground city|front business/i.test(String(i.name))))) failures.push(`${seed}: premise: an organised house stands and no wave`);
       // NOT VACUOUS: the owner's audience re-answers it (Y1 (i) on the wave town, (ii) on the house town)
       if (verySafeLineShown(stored, town, { audience: 'owner' }) === stored) failures.push(`${seed}: the owner's line is the stored one`);
       if (verySafeLineShown(stored, town) !== stored) failures.push(`${seed}: the leaf, no audience`);

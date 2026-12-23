@@ -40,8 +40,10 @@ describe('PREVIEW-AUDIENCE: the owner\'s player-view screen answers the players\
     window.matchMedia = window.matchMedia || (() => /** @type {any} */ ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
   });
 
-  test('Víkvik: the owner\'s own view lists "Land claims" on both tabs; the preview lists it on neither', () => {
-    const t = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, settType: 'thorp' }), null, { seed: 'pdfcure-thorp-0', customContent: {} });
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-thorp-0's Informal elder consensus offers land claims to both audiences now; thorp-3 is the lowest of
+  // the family whose claims the owner's audience alone holds (was pdfcure-thorp-0, Víkvik)
+  test('Hammerfjeld: the owner\'s own view lists "Land claims" on both tabs; the preview lists it on neither', () => {
+    const t = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, settType: 'thorp' }), null, { seed: 'pdfcure-thorp-3', customContent: {} });
     const derived = (/** @type {'owner' | 'player'} */ audience) => townOffersOf(t, { audience }).filter((r) => r.derived).map((r) => r.name);
     expect(derived('owner'), 'the owner\'s audience holds it (non-vacuity)').toContain('Land claims');
     expectAbsentWithAnchor(derived('player').concat(['(players)']), 'Land claims', '(players)', 'the players\' audience');

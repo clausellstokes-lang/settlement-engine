@@ -3,6 +3,9 @@
  * governments, alike but for the power in the seat (`readersFacePair.js`); the two readers' pages are compared whole, word for word.
  *
  * The seeds are those whose other rolls (the people's names, a quarrel's cause) do not hang on that power's name.
+ *
+ * RE-KEYED 2026-12-23 (3d53e4737e, what stands where; 3d544685b9, how a place is ruled), three villages, each to the lowest pair-# not already
+ * here: pair-0 to pair-3 and pair-30 to pair-10 (the folk hold neither seat now), pair-24 to pair-4 (its people's roll hangs on the holder's name).
  */
 import { describe, expect, it } from 'vitest';
 import { pairOf } from './readersFacePair.js';
@@ -11,8 +14,8 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 const CRIME = { holder: 'Organized Crime', kind: 'criminal', category: 'criminal' };
 const FAITH = { holder: 'Religion', kind: 'religious', category: 'religious' };
 /** @type {ReadonlyArray<readonly [number, string, typeof CRIME]>} the seed, the size, the other holder */
-const PAIRS = [[0, 'village', CRIME], [1, 'town', CRIME], [3, 'hamlet', CRIME], [5, 'thorp', CRIME], [7, 'town', CRIME], [21, 'hamlet', CRIME], [23, 'thorp', CRIME], [24, 'village', CRIME],
-  [30, 'village', CRIME], [33, 'hamlet', CRIME], [37, 'town', CRIME], [47, 'thorp', CRIME], [60, 'village', CRIME], [65, 'thorp', CRIME], [5, 'thorp', FAITH], [15, 'hamlet', FAITH], [21, 'hamlet', FAITH]];
+const PAIRS = [[3, 'village', CRIME], [1, 'town', CRIME], [3, 'hamlet', CRIME], [5, 'thorp', CRIME], [7, 'town', CRIME], [21, 'hamlet', CRIME], [23, 'thorp', CRIME], [4, 'village', CRIME],
+  [10, 'village', CRIME], [33, 'hamlet', CRIME], [37, 'town', CRIME], [47, 'thorp', CRIME], [60, 'village', CRIME], [65, 'thorp', CRIME], [5, 'thorp', FAITH], [15, 'hamlet', FAITH], [21, 'hamlet', FAITH]];
 const page = (/** @type {any} */ s) => JSON.parse(JSON.stringify(toPublicSafe(s)));
 
 describe('the reader\'s face, two whole pages', () => {

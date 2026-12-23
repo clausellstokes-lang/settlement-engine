@@ -31,8 +31,10 @@ function textNodes(root) {
   for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.nodeValue.trim()) out.push(n.nodeValue.trim());
   return out;
 }
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): r3t-city-calm-rand-1's record says Secure beside one part in a hundred of the need unmet, where every
+// surface prints Pressured by the ruling (facts/foodBandShown.js), so record and row part by law there; rand-0 is the lowest whose stored word the ruling leaves (was rand-1)
 const SEEDS = ['rr2s-town-under_siege-rand-1', 'rr2s-metropolis-plague_onset-port-1', 'rr2s-city-famine-rand-1',
-  'rr2s-thorp-calm-rand-1', 'rr2s-village-famine-rand-1', 'r3t-hamlet-under_siege-rand-3', 'r3t-city-calm-rand-1', 'r3t-metropolis-famine-rand-3'];
+  'rr2s-thorp-calm-rand-1', 'rr2s-village-famine-rand-1', 'r3t-hamlet-under_siege-rand-3', 'r3t-city-calm-rand-0', 'r3t-metropolis-famine-rand-3'];
 const ROWS = [];
 beforeAll(async () => {
   await loadGenerationLawPayloads();

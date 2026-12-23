@@ -227,9 +227,11 @@ describe('behavior: seeded generation produces cascade output', () => {
     generateSettlementPipeline(config, null, { seed, customContent: {} });
 
   test('pinned seed: a town generation includes cascade additions with receipts', () => {
-    const s = gen(TOWN_CFG, 'cascade-join-3');
+    // RE-KEYED 2026-12-23 (RUN 25): cascade-join-3 to cascade-join-0. Since 3d53e4737e (what stands where) the cascade adds nothing to -3's
+    // town (it added two); -0 is the lowest of the family to which it adds.
+    const s = gen(TOWN_CFG, 'cascade-join-0');
     const adds = (s.institutions || []).filter((i) => i.cascadeAdded);
-    expect(adds.length).toBeGreaterThan(0);
+    expect(adds.length, 'premise: the cascade adds to this town').toBeGreaterThan(0);
     for (const add of adds) {
       expect(Array.isArray(add.tags)).toBe(true);
       expect(add.source).toBe('cascade');

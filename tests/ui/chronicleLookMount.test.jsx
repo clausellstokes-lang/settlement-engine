@@ -84,8 +84,10 @@ describe('the Chronicle in the kit\'s devices, on every face', () => {
     expect([...container.querySelectorAll('.lk-word > [title]')].map((w) => w.getAttribute('title'))).toEqual(expect.arrayContaining(['A change you made', 'Caused by the party']));
   });
 
-  it('a reader\'s page: the projected chronicle, drawn as handed', () => {
-    const entries = collectChronicle(null, settlement, projected);
+  // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23, "Chronicles does not show in shared"): a reader has no chronicle; rows of this shape are drawn on the maker's own page
+  it('rows as a share once projected them: none for a reader; on the maker\'s page, drawn as handed', () => {
+    expect(collectChronicle(null, settlement), 'a reader').toEqual([]);
+    const entries = collectChronicle({ campaignState: { eventLog: projected } }, settlement);
     expect(entries.length, 'NOT VACUOUS').toBe(2);
     const { container } = render(<ChronicleTab entries={entries} />);
     expectKitAnnals(container, entries);

@@ -51,15 +51,18 @@ const birthCensus = (seed) => {
  * beside an exported good that house does not make (at f9db28270): "Smelter … quality tools and weapons" (r2s-under_siege-
  * city-3, SIEGE), "Fish market … fish oil" (r2r-village-2), "Caravanserai … camel leather" (r2r-town-9), "Mages' district …
  * mineral salts" (r2r-metropolis-43), "Mill … beer" (r2r-village-32), "Fish market … fish oil" (rr3-metropolis-infiltrated-rand-5). */
+// RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): r2s-under_siege-city-3 files no card full now; the lowest of its family with a full card and no such line is city-0
 const FULL_SILENT = ['r2r-village-5', 'r2r-thorp-36', 'r2r-thorp-13', 'r2s-under_siege-hamlet-0', 'r2r-metropolis-3',
-  'r2s-under_siege-city-3', 'r2r-village-2', 'r2r-town-9', 'r2r-metropolis-43', 'r2r-village-32', 'rr3-metropolis-infiltrated-rand-5'];
+  'r2s-under_siege-city-0', 'r2r-village-2', 'r2r-town-9', 'r2r-metropolis-43', 'r2r-village-32', 'rr3-metropolis-infiltrated-rand-5'];
 /** …and towns where the roster holds the house, the house makes the good and an export holds it: the sentence stands, filled
  * from the record (a Potter and roof tiles in a famine metropolis; a Tannery and leather goods; a Potter in a town). */
 // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2r-village-52's full livestock card (Butcher, Tannery, Dairy farmer) stands, but
 // the town no longer exports leather goods, cheese or preserved meat (its exports: flour, wool, livestock, ...), so the desk is
 // rightly silent. The same claim (house on the roster, good exported, the line stands) in r2r-city-8 (a Potter and roof
 // tiles); no r2r town of 300 (hamlet to metropolis, 0..59) keeps the Tannery's leather line now.
-const FULL_KEPT = ['r2s-famine-metropolis-2', 'r2r-city-8', 'r2r-town-15'];
+// RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): neither files the clay full now; the lowest of each family whose Potter and roof tiles keep the line:
+// r2s-famine-metropolis-2 -> -84, r2r-city-8 -> -75
+const FULL_KEPT = ['r2s-famine-metropolis-84', 'r2r-city-75', 'r2r-town-15'];
 
 const BUCKET = /** @type {const} */ ({ unexploited: 'unexploited', partiallyExploited: 'partial', fullyExploited: 'full' });
 
@@ -122,8 +125,10 @@ describe('DS-ECO-11\'s exploitation line reads the grade the cards print (P1-c)'
     }), 'a full line names what the town lacks');
   }, 240000);
 
-  test('the reader\'s town: the hides a Tanner (established) works are not "unexploited" to the desk (rr2s-city-occupied-rand-1)', () => {
-    const town = birthApp('rr2s-city-occupied-rand-1');
+  test('the reader\'s town: the hides a Tanner (established) works are not "unexploited" to the desk (rr2s-city-occupied-rand-2)', () => {
+    // RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): no card of rand-1 leads unexploited now; the lowest of the family whose filing leads with the hides is rand-2
+    const town = birthApp('rr2s-city-occupied-rand-2');
+    expect(leadingExploitation(town.resourceAnalysis)?.row.rawResource, 'premise: the hides lead the filing').toBe('animal hides');
     expect(leadingExploitation(town.resourceAnalysis)?.bucket, 'anchored: the filing leads with the hides').toBe('unexploited');
     const lead = leadingExploitation(exploitationForDesk(town));
     expect(lead?.row.rawResource === 'animal hides' && lead.bucket === 'unexploited').toBe(false);

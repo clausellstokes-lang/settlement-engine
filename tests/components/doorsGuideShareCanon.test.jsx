@@ -65,7 +65,7 @@ const LINE = 'Mark Canon before sharing the dossier publicly.';
 const ERROR = 'Mark Canon before sharing this dossier publicly.';
 // SHARE MODEL, the words (ruled at 13:18 UTC on 2026-12-16): the lines about the unlisted link are gone (rows 11 to 14).
 const REST = '';
-const PUBLIC_LINE = 'Your email stays private. Your settlement’s event chronicle (event titles and summaries) is publicly visible on the Gallery page.';
+const PUBLIC_LINE = 'Your email stays private.'; // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): was with a second sentence, on the event chronicle
 const note = (c, head) => [...c.querySelectorAll('span')].find((s) => s.textContent.startsWith(head));
 // SHARE MODEL, S2 (b): the export control is the apply button "Share" once "Public" is chosen.
 const exportButton = () => applyButton('Share');

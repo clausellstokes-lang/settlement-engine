@@ -95,8 +95,10 @@ describe('the Imports line prints what trade brings; a need prints as a need (it
     expect(plainGoodName('gold/silver bars')).toBe('gold and silver bars');
     expect(plainGoodName('Copper ore')).toBe('Copper ore');
     // the smallest and the largest towns that print the need, an occupation, a famine and a siege among them
-    expectNoSeedFailures(collectSeedFailures(['r2s-infiltrated-town-1', 'r2s-famine-town-0', 'r2s-under_siege-city-0',
-      'r2s-occupied-metropolis-0', 'r2s-mass_migration-metropolis-3'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 22): was r2s-infiltrated-town-1; it shows no such import now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    expectNoSeedFailures(collectSeedFailures(['r2s-infiltrated-town-21', 'r2s-famine-town-0', 'r2s-under_siege-city-0',
+      // RE-KEYED 2026-12-23 (RUN 22): was r2s-mass_migration-metropolis-3; it shows no such import now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+      'r2s-occupied-metropolis-0', 'r2s-mass_migration-metropolis-26'], (seed) => {
       const town = birthDials(seed);
       expect(importsAsPrinted(town).needed, `${seed}: anchored, the record's need`).toContain('gold/silver ore');
       const { needs } = tradeColumn(town);
@@ -105,7 +107,9 @@ describe('the Imports line prints what trade brings; a need prints as a need (it
       expect(needs, `${seed}: no slash label`).not.toMatch(/\//);
     }), 'a slash label on the needs line');
     // the Resources card: the smallest and the largest towns that print the precious-metals card (an occupied hamlet among them)
-    expectNoSeedFailures(collectSeedFailures(['r2s-wartime-thorp-1', 'r2s-occupied-hamlet-1', 'r2s-succession_void-town-1'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 22): r2s-succession_void-town-1 was the largest; its smiths work the ore now, and no town of that crisis (0..399) leaves it
+    // unworked, the card that prints the whole chain. The largest that does is a village of the same crisis, the lowest of its family. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    expectNoSeedFailures(collectSeedFailures(['r2s-wartime-thorp-1', 'r2s-occupied-hamlet-1', 'r2s-succession_void-village-350'], (seed) => {
       const town = /** @type {any} */ (birthDials(seed));
       const { container, unmount } = render(<ResourcesTab settlement={town} narrativeNote={null} />);
       // RE-AIMED AT THE SWITCH (TABS SWITCH A 2, T-19 point 2 (c)): the kit's flow line spaces its arrows; read as the old card ran them

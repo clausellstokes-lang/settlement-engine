@@ -7,7 +7,8 @@
  */
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
-import { bench, PGLITE_BOOT_TIMEOUT_MS, T, TOWN, PARTS, RECORD_ROADS, READS, own, has, rec, plain, card } from './makersOwnWordsBench.js';
+import { sharedMapLog } from './sharedMapLog.js';
+import { bench, PGLITE_BOOT_TIMEOUT_MS, OWNER, T, TOWN, PARTS, RECORD_ROADS, READS, own, has, rec, plain, card } from './makersOwnWordsBench.js';
 
 const FOLK = { way: 'office', box: 'folk.town.office', name: 'Town Mayor', title: 'Mayor', desc: 'The townsfolk choose a mayor.', modifier: null, modifiers: [], verdicts: { ruler: 'civic', body: false, office: null, form: {} } };
 const RISE = { name: 'Rise of the Red Hand', description: 'FORGED RISE' };
@@ -61,7 +62,8 @@ describe("the maker's words beside the reader's face of the seat", () => {
     await w.q('update public.settlements set campaign_state = $2::jsonb where id = $1', [T, JSON.stringify({ phase: 'canon', eventLog: [{ id: 'log-1', type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary: 'The military took the council house by night.' }] })]);
     await w.press();
     const page = (await w.roads({ previews: false })).listed;
-    expect(page.chronicle.map((e) => e.narrativeSummary)).toEqual(['The Officials took the council house by night.']);
+    expect(page.chronicle).toEqual([]); // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle: its lines are read on the shared map
+    expect((await sharedMapLog(w.q, w.anon, OWNER, T)).map((e) => e.narrativeSummary)).toEqual(['The Officials took the council house by night.']);
   });
 
   it('the words a maker wrote on the card of the power that holds the seat, kept back by hand or a crime by birth, are laid nowhere; those of another power stand on its card', async () => {
@@ -90,7 +92,8 @@ describe("the maker's words beside the reader's face of the seat", () => {
     }
     await w.q('update public.settlements set campaign_state = $2::jsonb where id = $1', [T, JSON.stringify({ phase: 'canon', eventLog: [{ id: 'log-1', type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary: "The thieves' guild took the council house by night." }] })]);
     await w.press();
-    expect((await w.roads({ previews: false })).listed.chronicle.map((e) => e.narrativeSummary)).toEqual(['The Officials took the council house by night.']);
+    expect((await w.roads({ previews: false })).listed.chronicle).toEqual([]);
+    expect((await sharedMapLog(w.q, w.anon, OWNER, T)).map((e) => e.narrativeSummary)).toEqual(['The Officials took the council house by night.']);
   });
 
   it('every road tells them so, the previews too, and a link whose address names the power leaves with its words kept', async () => {

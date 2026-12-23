@@ -13,6 +13,7 @@
  * overrides leave override receipts; untouched choices leave no false claims.
  */
 
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest receipts-iso-town-# whose isolation leaves the gap to label, receipts-iso-town-2 -> receipts-iso-town-0
 import { describe, test, expect } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 
@@ -40,7 +41,7 @@ describe('explicit isolation carries a support-model receipt', () => {
   test('town + no-magic + explicit isolated stays isolated and labels its support gap', () => {
     const s = gen(
       { ...BASE_CFG, settType: 'town', magicExists: false, tradeRouteAccess: 'isolated' },
-      'receipts-iso-town-2',
+      'receipts-iso-town-0',
     );
     expect(s.config.tradeRouteAccess).toBe('isolated');
 

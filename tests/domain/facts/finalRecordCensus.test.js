@@ -33,6 +33,9 @@ import { tierNounFor } from '../../../src/domain/display/stateProse/weaveBlock.j
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const SAMPLE = [
   ...TOWNS.map((t) => ({ plan: t.plan, seed: t.seed, config: t.config })),
+  // A FURTHER TOWN 2026-12-23 (RUN 19; 3f08e515fe, the past): V:dp-metropolis-4 stores the harbour line itself now; the lowest V metropolis that stores the
+  // refused "by road" line beside its docks is dp-metropolis-2, born of the one config every V metropolis takes
+  { plan: 'V', seed: 'dp-metropolis-2', config: TOWNS.find((t) => t.seed === 'dp-metropolis-4').config },
   ...TIERS.flatMap((tier) => Array.from({ length: 5 }, (_, n) => ({ plan: 'C', seed: `dp-${tier}-${n + 100}`, config: { settType: tier } }))),
 ];
 const HOOK_POOLS = [...HISTORICAL_EVENTS_DATA.map((d) => d.plotHooks).filter(Array.isArray), ...Object.values(NPC_FACTION_LOYALTY).filter(Array.isArray)];
@@ -77,7 +80,7 @@ describe('S-A census: the final record refuses no stored line the page prints (a
 
   it('NOT VACUOUS: over the STORED lines (what the base printed) the replay finds the measure\'s refusals', () => {
     const stored = towns.flatMap(({ id, town }) => findings(town, (i) => (typeof i.desc === 'string' ? i.desc.trim() : ''), collectPlotHooks(town).map((h) => h.text)).map((x) => `${id} ${x}`));
-    expect(stored.some((x) => x.startsWith('V:dp-metropolis-4 desc Customs house'))).toBe(true);
+    expect(stored.some((x) => x.startsWith('V:dp-metropolis-2 desc Customs house'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-12 desc Charcoal burner'))).toBe(true);
     expect(stored.some((x) => x.startsWith('C:dp-hamlet-26 hook: Someone is sabotaging both guilds'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-106 hook: A journeyman denied mastership'))).toBe(true); // HOOKS 3 (2026-12-21, the chair's ruling (a)): re-aimed from 'V:dp-town-107 hook: Three guards have gone missing' (the town no longer draws it since the hook stores grew); a stored person's hook is witnessed in finalRecordCensusPlanted.test.js

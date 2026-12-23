@@ -28,9 +28,11 @@ beforeAll(async () => { await loadGenerationLawPayloads(); });
 function cfgFor(seed) {
   const m = /^(rr2s|rww|bar0)-(\w+?)-([a-z_+]+?)(?:-(rand|port))?-(\d+)$/.exec(seed); // bar0: the bar's readers' shape, the same
   if (!m) throw new Error(seed);
-  return birthConfig({ ...DEFAULT_CONFIG, ...(m[4] === 'port' ? { tradeRouteAccess: 'port' } : {}), settType: m[2],
+  return birthConfig({ ...DEFAULT_CONFIG, ...(m[4] === 'port' ? { tradeRouteAccess: 'port' } : {}), ...(HOUSES_OUT[seed] ? { _institutionToggles: HOUSES_OUT[seed] } : {}), settType: m[2],
     selectedStressesRandom: false, selectedStresses: m[3] === 'calm' ? [] : m[3].split('+'), _randomizePriorities: true });
 }
+/** The houses kept out by the form's own setting, by seed. @type {Record<string, Record<string, { allow: boolean }>>} */
+const HOUSES_OUT = { 'rr2s-city-wartime-rand-4': { 'city::Crafts::Blacksmiths (3-10)': { allow: false } } };
 const birth = (seed) => generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
 const lines = (s) => (s.economicState?.incomeSources || []).map((e) => e.desc);
 
@@ -40,7 +42,9 @@ describe('the reader\'s towns: the cured line does not print', () => {
     ['rr2s-town-under_siege-rand-1', LOCAL_COAL_SOLD_LINE, null], // #501: nothing sold out by road under a siege
     ['rr2s-town-under_siege-rand-1', GRAIN_BOUGHT_LINE, null], // #438: nothing bought in under a siege
     ['rr2s-town-under_siege-rand-1', WOOL_LOCAL_LINE, WOOL_LOCAL_WORKED_LINE], // #437: no fullers, and no cloth sold across the region
-    ['rr2s-hamlet-calm-rand-1', IRON_IMPORTED_LINE, null, 'Iron & Metalwork'], // #145: no smithy, no iron brought in
+    // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+    // rr2s-hamlet-calm-rand-1 -> -18 (its town holds a smith today and rightly says so), the lowest of its family with no smithy and the iron row taken off
+    ['rr2s-hamlet-calm-rand-18', IRON_IMPORTED_LINE, null, 'Iron & Metalwork'], // #145: no smithy, no iron brought in
     ['rr2s-village-famine-rand-1', QUARRY_LINE, null, 'Stone Quarrying'], // #277: a stone resource, no quarry house
     // re-keyed by identity (PORTS 1, 2026-12-22): #621's town, port-1, now holds fishing grounds and a fish market; port-2 has no fishing house
     ['rr2s-town-indebted-port-2', FISH_EXPORT_LINE, null, /^Fish & /], // #621: no fishing house
@@ -53,7 +57,9 @@ describe('the reader\'s towns: the cured line does not print', () => {
     // BAR7-ECON after the second reader (the chair's point (3), 2026-11-17): METAL_WORKED_LINE's anchor, the row the re-key above
     // moved: a city whose metal houses are a smelter and metalworkers, no smithy, on its own iron: "Local ore feeds the smithy
     // directly." is cured to the plain line (its smelting chain vulnerable, not impaired)
-    ['rr2s-city-wartime-rand-1', LOCAL_ORE_LINE, METAL_WORKED_LINE],
+    // RE-KEYED 2026-12-23 (RUN 15, the cause above): a smithy stands in every city and town of the family that works its own ore (none in 400 of six of its
+    // crises), so the house is kept out by the form's own setting (HOUSES_OUT): rr2s-city-wartime-rand-1 -> -4, the lowest that then holds the case
+    ['rr2s-city-wartime-rand-4', LOCAL_ORE_LINE, METAL_WORKED_LINE],
     ['rww-metropolis-wartime-1', TITHES_RENTS_LINE, TITHES_RENTS_PLAIN_LINE], // #ww-414: the third source does not dominate
   ];
   test('the re-key\'s anchor (BAR7-ECON, 2026-11-17): #1301\'s metropolis holds its iron chain impaired', () => {
@@ -73,7 +79,8 @@ describe('the reader\'s towns: the cured line does not print', () => {
     }
   });
   test('the anchor: where an alchemist house stands and no siege, the original prints', () => {
-    const s = birth('rr2s-metropolis-wartime-rand-1'); // #1248's town: at this tip its roster holds an Alchemist quarter
+    // RE-KEYED 2026-12-23 (RUN 15, the cause above): #1248's town, metropolis-wartime-rand-1, has its alchemy impaired today; -4 is the lowest of its family that sells
+    const s = birth('rr2s-metropolis-wartime-rand-4');
     expect(s.institutions.some((i) => /alchemist/i.test(i.name))).toBe(true);
     expect(lines(s)).toContain(ALCHEMY_TRADE_LINE);
   });
@@ -142,7 +149,8 @@ describe('the grain line: none left to sell, only where none is sold and the har
   const GRAIN_SOLD_OUT = /\b(?:grain|flour)\b/i;
   const grainRow = (s) => (s.economicState?.incomeSources || []).find((e) => e.source === 'Grain Sales');
   test("the reader's towns (#ww-339: the grain harvest failed, flour sold out; #ww-1357: flour sold out) and a calm town selling flour: the line does not print", () => {
-    for (const seed of ['rww-metropolis-famine-1', 'rww-city-recently_betrayed-1', 'rr2s-town-calm-rand-1']) {
+    // RE-KEYED 2026-12-23 (RUN 15, the cause above): city-recently_betrayed-1 -> -5, the lowest of its family with a Grain Sales row and flour sold out
+    for (const seed of ['rww-metropolis-famine-1', 'rww-city-recently_betrayed-5', 'rr2s-town-calm-rand-1']) {
       const s = birth(seed);
       expect(grainRow(s)?.desc, seed).toBe(''); // the Grain Sales row stands, with no sentence
       expect(lines(s), seed).not.toContain(GRAIN_OWN_FIELDS_LINE); // anchored: the row was asserted present above

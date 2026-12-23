@@ -48,6 +48,10 @@ const tabText = (town) => {
 /** @param {any} town @param {string} chainId */
 const chainOf = (town, chainId) => (town.economicState.activeChains || []).find((/** @type {any} */ c) => c.chainId === chainId);
 const COURT_OUTPUTS = ['Civil disputes', 'Criminal trials', 'Notary services'];
+/** What the form is told of a row's settlement (the thatcher forced, those who saw left out), by its seed. @type {Record<string, object>} */
+const TOLD_IN_THE_FORM = { 'r2s-slave_revolt-village-0': {
+  'village::Crafts::Carpenter': { allow: false, require: false, forceExclude: true }, 'village::Crafts::Sawmill': { allow: false, require: false, forceExclude: true },
+  'village::Crafts::Thatcher': { allow: true, require: true, forceExclude: false } } };
 /** The census's and the reader's shapes (REVIEW-W2-C-LEAVES render.rr3s.jsx :: cfgFor: r2r, r2s, rr3). @param {string} seed */
 const birthAny = (seed) => {
   if (seed.startsWith('rr3-')) {
@@ -59,7 +63,7 @@ const birthAny = (seed) => {
     selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
   const m = /** @type {RegExpMatchArray} */ (seed.match(/^r2r-(\w+)-\d+$/) || seed.match(/^r2s-(\w+)-(\w+)-\d+$/));
   const cfg = seed.startsWith('r2r-') ? { ...DEFAULT_CONFIG, ...dials, settType: m[1] }
-    : { ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] };
+    : { ...DEFAULT_CONFIG, ...dials, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2], ...(TOLD_IN_THE_FORM[seed] ? { _institutionToggles: TOLD_IN_THE_FORM[seed] } : {}) };
   return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
 };
 /** W2-C-LEAVES-12 ruling (3), at f9db28270: a card's output no house of its row stands for (a Mine and master-crafted weapons;
@@ -71,7 +75,10 @@ const birthAny = (seed) => {
 // a Mine and no smith); the kept guard r2r-village-28 (a lone smith: no fine arms in its record now) moves to r2r-town-58,
 // Blacksmiths (3-10), the town BAR6-RECORD's hand-back names.
 const OUTPUT_SILENT = [['r2r-hamlet-6', 'iron', 'Quality tools and weapons'], ['r2r-hamlet-40', 'iron', 'Quality tools and weapons'],
-  ['r2s-famine-town-0', 'iron', 'Quality tools and weapons'], ['r2s-slave_revolt-village-0', 'timber', 'Milled lumber'],
+  // RE-KEYED 2026-12-23 (RUN 22): r2s-famine-town-0 was the famine row; a town under a famine always seats a smith now (r2s-famine-town-0..399),
+  // so the famine settlement is a village, the lowest of its family. r2s-slave_revolt-village-0 seats a carpenter now, as every settlement read with a
+  // thatcher does (0..399 of six families), so the form forces its Thatcher and leaves out its Carpenter and Sawmill (TOLD_IN_THE_FORM). Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-famine-village-29', 'iron', 'Quality tools and weapons'], ['r2s-slave_revolt-village-0', 'timber', 'Milled lumber'],
   ['r2r-town-4', 'harbour_trade', 'Ship construction']];
 /** …and guards, where a house of the good's row stands: the output keeps printing. */
 const OUTPUT_KEPT = [['r2r-town-58', 'iron', 'Master-crafted weapons'], ['r2r-town-8', 'iron', 'Master-crafted weapons']];
@@ -85,7 +92,8 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
   // B1(i) its birth no longer seats a Courthouse; the lowest rww-town-occupied that seats one, its law chain printing the three
   // court outputs, is rww-town-occupied-0. The assertions are unchanged.
   test('no court\'s work where no courthouse stands (#555, rr2s-town-plague_onset-rand-1); the guard town with a courthouse keeps it (rww-town-occupied-0)', () => {
-    const town = birthApp('rr2s-town-plague_onset-rand-1');
+    // RE-KEYED 2026-12-23 (RUN 22): was rr2s-town-plague_onset-rand-1; a courthouse stands there now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const town = birthApp('rr2s-town-plague_onset-rand-0');
     expect(chainOf(town, 'law_governance')?.outputs, 'anchored: the record\'s outputs').toEqual(expect.arrayContaining(COURT_OUTPUTS));
     expect(liveInstitutionNames(town).some((n) => /courthouse|court building/i.test(n)), 'anchored: no courthouse').toBe(false);
     const t = tabText(town);
@@ -112,6 +120,7 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
     expectNoSeedFailures(collectSeedFailures([...OUTPUT_SILENT, ...OUTPUT_KEPT], (row) => {
       const [seed, chainId, good] = row;
       const town = /** @type {any} */ (birthAny(seed));
+      if (seed === 'r2s-slave_revolt-village-0') expect(liveInstitutionNames(town).filter((n) => /thatcher|carpenter|sawmill/i.test(n)), 'premise: a thatcher alone').toEqual(['Thatcher']);
       expect(chainOf(town, chainId)?.outputs, `${seed}: anchored, the record's ${chainId} outputs`).toContain(good);
       const shown = chainOutputsShown(chainOf(town, chainId), town);
       if (OUTPUT_SILENT.includes(row)) expectPresentThenAbsent(chainOf(town, chainId)?.outputs, shown, good, `${seed}: ${good} with no house that makes it`);
@@ -167,7 +176,8 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
     expectPresentThenAbsent(college, chainOutputsShown(bards, town(['Bardic college'], { priorityMagic: 50, magicExists: false })), 'Magical entertainment', 'no magic works here');
     expect(illusion(town(['Bardic college'], { priorityMagic: 50, magicExists: false })), 'no row where no magic works').toEqual([]);
     // …and on the births: a siege, a famine and an occupation among them, the smallest and the largest towns that reach each
-    expectNoSeedFailures(collectSeedFailures(['r2s-infiltrated-town-1', 'r2s-under_siege-town-0', 'rr3-city-occupied-rand-4', 'r2r-metropolis-8'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 22): was rr3-city-occupied-rand-4; (and r2s-infiltrated-town-21 was -1) no carrier of spices or no iron made there now; the lowest of each family that show both: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    expectNoSeedFailures(collectSeedFailures(['r2s-infiltrated-town-21', 'r2s-under_siege-town-0', 'rr3-city-occupied-rand-2', 'r2r-metropolis-8'], (seed) => {
       const t = /** @type {any} */ (birthAny(seed));
       expect(liveInstitutionNames(t).some((n) => /merchant guilds|luxury goods quarter|annual fair/i.test(n)), `${seed}: anchored, a carrier stands`).toBe(true);
       expect(chainOutputsShown(chainOf(t, 'spices_dyes'), t), `${seed}: the spices the merchants carry`).toContain('Rare spices and exotic dyes');
@@ -175,7 +185,7 @@ describe('a chain card prints only the outputs its houses bear out (item 7)', ()
       expectAbsentWithAnchor(localProductionAsPrinted(t), 'Rare spices and exotic dyes', 'iron', `${seed}: not made here`);
       for (const x of exportsAsPrinted(t).filter((e) => e.startsWith('Rare spices'))) expect(x, `${seed}: carried through`).toMatch(/\(transit\)/);
     }), 'the spices are carried, never made here');
-    expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, boolean]>} */ ([['r2s-famine-city-0', true], ['r2s-occupied-metropolis-0', true], ['r2r-town-0', false]]), ([seed, kept]) => {
+    expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, boolean]>} */ ([/* RE-KEYED 2026-12-23 (RUN 22): was r2s-famine-city-0, which holds no bardic college now; the lowest of the family that does: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23) */ ['r2s-famine-city-2', true], ['r2s-occupied-metropolis-0', true], ['r2r-town-0', false]]), ([seed, kept]) => {
       const t = /** @type {any} */ (birthAny(seed));
       expect(liveInstitutionNames(t).some((n) => /bardic college/i.test(n)), `${seed}: anchored`).toBe(kept);
       expect(chainOutputsShown(chainOf(t, 'performance'), t).includes('Magical entertainment'), `${seed}: the bards' magic`).toBe(kept);

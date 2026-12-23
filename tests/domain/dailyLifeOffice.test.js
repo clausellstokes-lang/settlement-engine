@@ -273,10 +273,12 @@ describe('(d) L8 to L12 in the legitimacy pool, each printed only where its need
     });
     expectNoSeedFailures(failures, 'L8..L12 print only where their needs hold');
   });
-  it('born places of the corpus: L12 admitted on C dp-hamlet-139, -124, -137 (office, own house, a grievance); not on the steward thorps C dp-thorp-107, -109, -186 (a "Lord\'s reeve")', () => {
+  it('born places of the corpus: L12 admitted on C dp-hamlet-139, -3, -17 (office, own house, a grievance); not on the steward thorps C dp-thorp-107, -109, -186 (a "Lord\'s reeve")', () => {
     const C = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
     // RE-AIMED 2026-12-22 (the grid's law): was dp-hamlet-122, and the thorps dp-thorp-102, -110, -127
-    for (const seed of ['dp-hamlet-139', 'dp-hamlet-124', 'dp-hamlet-137']) {
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): dp-hamlet-124 and -137 have no steward's office now; the lowest two hamlets of the corpus where L12's
+    // three needs hold are dp-hamlet-3 and -17
+    for (const seed of ['dp-hamlet-139', 'dp-hamlet-3', 'dp-hamlet-17']) {
       const rec = C(seed);
       expect(filterDeclared([L12], { facts: factsOf(rec) }).map((l) => l.id), seed).toEqual([L12.id]);
     }
@@ -313,8 +315,10 @@ describe('(f) E5: the elder lines need the elders\' office, never a headman\'s',
     for (const l of ELDER) expect([...l.needs], l.id).toEqual(['office: elders']);
   });
   // RE-AIMED 2026-12-22 (the grid's law): was dp-hamlet-22 and dp-hamlet-66
-  it('C dp-hamlet-23, dp-hamlet-25, dp-village-22 (a Headman\'s Authority): none of the three prints', () => {
-    for (const seed of ['dp-hamlet-23', 'dp-hamlet-25', 'dp-village-22']) {
+  // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): a lord's manor rules dp-hamlet-23 and dp-village-22 now; the lowest hamlet and village of the corpus under a Headman's
+  // Authority are dp-hamlet-5 and dp-village-0
+  it('C dp-hamlet-5, dp-hamlet-25, dp-village-0 (a Headman\'s Authority): none of the three prints', () => {
+    for (const seed of ['dp-hamlet-5', 'dp-hamlet-25', 'dp-village-0']) {
       const rec = generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
       expect(officeAt(rec).headman, `${seed}: a headman's office`).toBe(true);
       const text = Object.values(deriveDailyLife(rec).slots).map((x) => x.text).join(' ');

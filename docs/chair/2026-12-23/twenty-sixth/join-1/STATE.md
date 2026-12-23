@@ -1,8 +1,9 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way. Still to come in: SAMPLE CURES, and what EDIT SERVICE's second reader asks. The bundles, the limits and the lists come once more
-  after the tuning and its recording (AC-6, 9; AC-8, 8). The one list left open till then: sourceCitationIntegrity, one signed record more (213 to 214).
+- Under way. The forge is lane/forge-stands at f86e58faee. In: DIAL 7, RUN 14 to 26, CHRONICLE. Still to come: the forge's last tip that DIAL 5
+  waits for, DIAL 5 and 6, lane/words-3 (the pass over every word), each once.
+- After them, once: the lists left to me, the bundles, the build with its limits, the validations, the wide runs.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -45,6 +46,30 @@
 - lane/forge-speed-2026-12-23 at efd596073f: no conflict; one cure laid nearer its pool, 0fcfe045fe. Both golden masters and the fence stand.
 - lane/gate-2026-12-23 again at 9c929c6fca, lane/last-cures-2026-12-23 again at 65446c8327: no conflict.
 - lane/edit-service-2026-12-23 at c543264d70 and lane/privacy-changes-2026-12-23 at 1b4abad7b2: no conflict. Its bundle-bound cases wait for the final bundles.
+- lane/edit-service-2026-12-23 again at a89a4b5ff0: no conflict.
+- lane/sample-cures-2026-12-23 at 8855b665c3 (SAMPLE CURES ENDS): three conflicts, both sides kept (houseWorking.js, houseCrisis.js, rosterText.js): a working under
+  its maker's names is ONE working of the server's book; the second try of a crisis put back names what it reads. townEdit, seat, power, the server's road: green.
+- lane/forge-stands-2026-12-23 at f86e58faee (the sample cures and the tuning, the chair's one copy): crossed with my own merge of SAMPLE CURES, so by a merge and
+  not a forward move; no conflict. Proved after it: no file differs from that copy but this page and one steadied test (accountSeatTransferPanelSilent).
+- lane/run-24-2026-12-23 at 8120385811: no conflict.
+- lane/run-14-2026-12-23 at 9859bee23e: no conflict.
+- lane/run-16-2026-12-23 at c27cc3a90a: no conflict.
+- lane/run-25-2026-12-23 at 94c609a01d: no conflict.
+- lane/run-17-2026-12-23 at 770b88b60f: no conflict.
+- lane/dial-7-2026-12-23 at 3996a37179: no conflict. Its points 1 to 3 and 5 wait for the chair's ruling.
+- lane/run-22-2026-12-23 at a178d24171: no conflict.
+- lane/run-15-2026-12-23 at 148ed6ecf2: no conflict.
+- lane/run-19-2026-12-23 at facca0b9b0: no conflict.
+- lane/run-21-2026-12-23 at 71df251d5b: no conflict.
+- lane/run-23-2026-12-23 at 4a527f50bf: no conflict.
+- lane/run-26-2026-12-23 at dbdbdd2aef: no conflict.
+- lane/run-18-2026-12-23 at 96e5dec67c: no conflict.
+- lane/run-20-2026-12-23 at 68b79ea795: no conflict.
+- lane/chronicle-2026-12-23 at 1629fce9b0: no conflict. Its second reader's cures are taken as they come.
+- lane/run-22-2026-12-23 again at 0eeb5a0131: no conflict.
+- lane/run-23-2026-12-23 again at f8163551f5: no conflict.
+- lane/run-26-2026-12-23 again at 035cb67f29: one conflict at the foot of publicProseCompose.js, both sides kept.
+- lane/dial-7-2026-12-23 again at 5b80fad3d1: its page alone.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the

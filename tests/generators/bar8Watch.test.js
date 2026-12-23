@@ -21,19 +21,20 @@ import { nightOnlyText } from '../../src/domain/facts/forceHours.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { declarationAdmits, declarationOf } from '../../src/domain/facts/factVocabulary.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds the row's own rule: the lawless row where no court sits bar0-town-occupied-rand-25 -> 28 (28 52 61 of 300); a court and a gaol rand-28 -> 4 (4 36 75); the Warden's Lodge beside a night-only Town watch bar0-town-calm-rand-437 -> 54 (54 132 of 200)
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-town-occupied-rand-47 -> bar0-town-occupied-rand-25, bar0-town-calm-rand-31 -> bar0-town-calm-rand-0
 
 /** The towns of each rule: the base's instances (positives) and a town that keeps the line truly (negatives). */
 const TOWNS = Object.freeze({
-  'bar0-town-occupied-rand-25': ['13a'], // C39616: "The court sits" under "Prison only / Detention without process."
-  'bar0-town-occupied-rand-28': ['13a-keep'], // a court sits and a gaol holds: the line stays
+  'bar0-town-occupied-rand-28': ['13a'], // C39616: "The court sits" under "Prison only / Detention without process."
+  'bar0-town-occupied-rand-4': ['13a-keep'], // a court sits and a gaol holds: the line stays
   'bar0-village-calm-rand-46': ['13e'], // C42053: the household rota walks "after dark"
   'bar0-town-calm-rand-0': ['13e'], // the 150's instances
   'bar0-town-calm-rand-41': ['13e'],
   // FAULTS-WATCH item 2 (2026-11-18; FR9: a gate held is a post, not a round): rand-36's Town watch walks the night and holds
   // the gates, so it no longer keeps the day; RE-KEYED BY IDENTITY to rand-39, whose Barracks keep the day beside its watch
   'bar0-town-calm-rand-39': ['13e-keep'], // a force that keeps the day: the line stays
-  'bar0-town-calm-rand-437': ['13e'], // BR29 (2): a night-only Town watch; the atom held only by a Warden's Lodge
+  'bar0-town-calm-rand-54': ['13e'], // BR29 (2): a night-only Town watch; the atom held only by a Warden's Lodge
 });
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
@@ -147,8 +148,8 @@ describe('13e · the watch on its rounds by day only where the force walks by da
     expectNoSeedFailures(failures, '13e positives');
   });
   // BAR8-K-WATCH-2 (BR29 (2)): the reader's town, where the old name table held the atom true by a Warden's Lodge alone
-  it('bar0-town-calm-rand-437: a Warden\'s Lodge beside a night-only Town watch does not put the watch on its rounds by day', () => {
-    const t = BORN.get('bar0-town-calm-rand-437');
+  it('bar0-town-calm-rand-54: a Warden\'s Lodge beside a night-only Town watch does not put the watch on its rounds by day', () => {
+    const t = BORN.get('bar0-town-calm-rand-54');
     const names = (t.institutions || []).map((/** @type {any} */ i) => String(i?.name));
     expect(names, 'premise: the lodge stands').toContain("Warden's Lodge");
     expect(names, 'premise: the night-only watch stands').toContain('Town watch');

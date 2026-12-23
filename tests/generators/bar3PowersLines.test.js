@@ -20,6 +20,7 @@ import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/do
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { governanceAccountOf } from '../../src/domain/display/governanceAccount.js';
 import { FAILED_SOURCE_WORDS } from '../../src/generators/economy/foodBalance.js'; // the famine line's words, computed (proseDrawnAnchors)
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): born under law 2, as here, the lowest seed of the same family of 200 that holds the row's own rule: r2s-wartime-town-1 -> 0, r2r-village-8 -> 6 (its seat~guard row symbiotic), r2r-town-2 -> 4, r2r-town-1 -> 54 (the same relation row of the seat and the faith, now under a Feudal Appointee: no town of 200 seats an Arcane Council at odds with Religion), r2s-occupied-hamlet-1 -> 2, r2r-town-79 -> 86
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-town-34 -> r2r-town-79
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
@@ -47,7 +48,7 @@ const accountOf = (t) => String(governanceAccountOf(t)?.text || '');
 
 /** [row, town, what is read, the refused words, what prints instead] */
 const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, string]>} */ ([
-  ['C9941', 'r2s-wartime-town-1', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'into an arm of the war'],
+  ['C9941', 'r2s-wartime-town-0', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'into an arm of the war'],
   ['C9941', 'r2s-wartime-metropolis-2', (t) => descOf(t, /military|guard/i), 'into a primary power centre', 'into an arm of the war'],
   ['C11669', 'r2r-town-47', (t) => descOf(t, /military|guard/i), 'Undermanned and underfunded', 'Small for a place of this size; it cannot enforce the law everywhere at once, and it knows it.'],
   ['C11669', 'r2s-wartime-town-0', (t) => descOf(t, /military|guard/i), 'Undermanned and underfunded', 'Kept small before the war, and the war has put more on it than it was built to carry.'],
@@ -57,17 +58,17 @@ const REFUSED = /** @type {Array<[string, string, (t: any) => string, string, st
   // predicate (the ladder's shadow rung, `power/factionStanding.js`: the military at rank 1 under a governing first power,
   // the gap over 6 and at most 14, neither the seat's holder apart nor its contested challenger), never the line's words;
   // its seat~guard row is symbiotic, the bargain C45570 reads (was r2r-village-46)
-  ['C45570', 'r2r-village-8', (t) => descOf(t, /military|guard/i), 'they are waiting for a chance to push back', ', close enough to matter and too far behind to lead.'],
-  ['C27440', 'r2r-town-2', conflictOf, 'The merchants have stopped attending the sessions.', 'The merchants have argued against every one of them, and nothing has been settled yet.'],
+  ['C45570', 'r2r-village-6', (t) => descOf(t, /military|guard/i), 'they are waiting for a chance to push back', ', close enough to matter and too far behind to lead.'],
+  ['C27440', 'r2r-town-4', conflictOf, 'The merchants have stopped attending the sessions.', 'The merchants have argued against every one of them, and nothing has been settled yet.'],
   ['C36418', 'r2r-hamlet-28', conflictOf, 'The last harvest failed badly.', `The ${FAILED_SOURCE_WORDS.fish} failed badly this year.`],
   ['C36418', 'r2s-famine-thorp-1', conflictOf, 'The last harvest failed badly.', `The ${FAILED_SOURCE_WORDS.livestock} failed badly this year.`],
-  ['C21481', 'r2r-town-1', (t) => relationOf(t, 'Arcane Council', 'Religion'), 'Each props up the other.', 'but the two are now at odds over'],
+  ['C21481', 'r2r-town-54', (t) => relationOf(t, 'Feudal Appointee', 'Religion'), 'Each props up the other.', 'but the two are now at odds over'],
   // the bargain may still be told, but it does not END the row: the quarrel follows it (' ‖' marks the row's end)
-  ['C31100', 'r2s-occupied-hamlet-1', accountOf, 'Nothing large is settled in the hall without bargaining', 'Nothing large is settled in the hall until the occupiers have approved it.'],
+  ['C31100', 'r2s-occupied-hamlet-2', accountOf, 'Nothing large is settled in the hall without bargaining', 'Nothing large is settled in the hall until the occupiers have approved it.'],
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal town-9's quarrels (its seat's
   // one quarrel is now with the Merchants, none with the Military); r2r-town-34 is the lowest r2r-town of 200 whose bargain row
   // "each needs the other to stay strong" stands beside a conflict of its pair BELOW HIGH (the Guild Council ~ the Military, moderate)
-  ['C51168', 'r2r-town-79', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
+  ['C51168', 'r2r-town-86', (t) => `${relationOf(t, 'Guild Council', 'Military')} ‖`, 'each needs the other to stay strong. ‖', 'Even so, the two are now at odds over'],
 ]);
 /** KEEP: [row, town, what is read, the true sibling that still prints] */
 const KEEP = /** @type {Array<[string, string, (t: any) => string, string]>} */ ([

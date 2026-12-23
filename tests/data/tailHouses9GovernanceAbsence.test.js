@@ -46,29 +46,33 @@ const MC = 'Mayor and council';
  */
 const VE_POOL = [String(institutionalCatalog.village.Government[VE].desc), ...INSTITUTION_DESC_VARIANTS[`village|Government|${VE}`]];
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-town-13 -> r2r-town-19; r2s-famine-town-3 -> r2s-famine-town-2; r2r-village-4 -> r2r-village-18; r2r-city-6 -> r2r-city-14; r2r-metropolis-40 -> r2r-metropolis-74; r2r-metropolis-45 -> r2r-metropolis-79.
 /** [seed, house, the old words (must not print), the rewording's words (print instead)] */
 const RED = [
   ['r2r-town-1', TC, 'With no formal government in place', 'sees to the town\'s common business'],
   ['r2r-town-29', TC, 'With no formal government in place', 'sees to the town\'s common business'],
-  ['r2r-town-13', TC, 'Where nothing official exists', 'settle its common business by consensus'],
+  ['r2r-town-19', TC, 'Where nothing official exists', 'settle its common business by consensus'],
   ['r2r-town-16', TC, 'Where nothing official exists', 'settle its common business by consensus'],
-  ['r2s-famine-town-3', TC, 'in the absence of formal authority', 'sees to the town\'s common affairs'],
+  ['r2s-famine-town-2', TC, 'in the absence of formal authority', 'sees to the town\'s common affairs'],
   ['r2s-occupied-town-0', TC, 'in the absence of formal authority', 'sees to the town\'s common affairs'],
-  ['r2r-village-4', VE, 'in the absence of formal authority', VE_POOL[0]],
+  ['r2r-village-18', VE, 'in the absence of formal authority', VE_POOL[0]],
   ['r2r-village-15', VE, 'Where no formal authority exists', VE_POOL[2]],
   ['r2r-village-19', VE, 'In the want of any formal power', VE_POOL[1]],
   ['r2r-city-0', MC, 'An elected council', 'A civic council backed by a complete administrative staff'],
   ['r2r-city-12', MC, 'An elected council', 'A civic council backed by a complete administrative staff'],
-  ['r2r-city-6', MC, 'Elected civic council', 'Civic council with full administrative apparatus'],
+  ['r2r-city-14', MC, 'Elected civic council', 'Civic council with full administrative apparatus'],
   ['r2r-city-45', MC, 'Elected civic council', 'Civic council with full administrative apparatus'],
-  ['r2r-metropolis-40', MC, 'put in by vote', 'A civic council with the full apparatus of office beneath it'],
-  ['r2r-metropolis-45', MC, 'put in by vote', 'A civic council with the full apparatus of office beneath it'],
+  ['r2r-metropolis-74', MC, 'put in by vote', 'A civic council with the full apparatus of office beneath it'],
+  ['r2r-metropolis-79', MC, 'put in by vote', 'A civic council with the full apparatus of office beneath it'],
 ];
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-town-0 -> r2r-town-56; r2r-town-3 -> r2r-town-36.
 /** [seed, house, the words its text still names]: the true siblings (the town tier's hedged Mayor and council), green before and after. */
 const KEEP = [
-  ['r2r-town-0', MC, 'whether elected or named to office'],
-  ['r2r-town-3', MC, 'Elected or appointed town leadership'],
+  ['r2r-town-56', MC, 'whether elected or named to office'],
+  ['r2r-town-36', MC, 'Elected or appointed town leadership'],
   ['r2r-town-6', MC, 'come to office by vote or appointment'],
 ];
 

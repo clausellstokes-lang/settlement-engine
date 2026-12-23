@@ -233,8 +233,9 @@ describe('V-9 (13)-c: the ruler\'s coup chip says the page\'s own band, the word
     return { band: coupRiskLabel(/** @type {any} */ (coupContenders(s))), chips: screen.queryAllByLabelText(/^Coup risk:/).map((c) => c.textContent) };
   };
   // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): the lowest dp-town of today at that band; was dp-town-42
-  it('C dp-town-422, a Critical seat: the chip reads "Critical"', async () => {
-    expect(await chipOf('dp-town-422', 'town')).toEqual({ band: 'Critical. The seat could fall', chips: ['Critical'] });
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): dp-town-11 is the lowest dp-town at that band now whose seat is held, a vacant seat has no chip (was dp-town-422)
+  it('C dp-town-11, a Critical seat: the chip reads "Critical"', async () => {
+    expect(await chipOf('dp-town-11', 'town')).toEqual({ band: 'Critical. The seat could fall', chips: ['Critical'] });
   }, 120_000);
   // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): the lowest dp-thorp of today at that band; was dp-thorp-1
   // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): dp-thorp-12 is the lowest dp-thorp at that band now (was dp-thorp-19)

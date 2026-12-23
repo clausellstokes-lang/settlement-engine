@@ -51,7 +51,11 @@ const LOG = [
 /** The gallery page of one stored row, by the real client road. */
 async function page(data, overrides, chronicle = LOG) {
   H.answer = { get_gallery_dossier: [{ id: 'g1', name: data.name, tier: data.tier, public_slug: 'g', data: toPublicSafe(json(data)), gallery_share_dm: false, gallery_member_overrides: overrides, chronicle: json(chronicle) }] };
-  return fetchPublicDossier('g');
+  const drawn = await fetchPublicDossier('g');
+  // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle, whatever its answer holds. What a line withholds is asked of the same veil,
+  // over the settlement the page draws: the shared map's member reads its lines through it (ledgerLeakChronicleRoads.test.jsx)
+  expect(drawn.chronicle).toEqual([]);
+  return { ...drawn, chronicle: veilChronicle(drawn.settlement, json(chronicle), drawn.snapshotAt) };
 }
 const lines = (d) => d.chronicle.map(e => e.narrativeSummary);
 const houseAddress = (data, name) => {

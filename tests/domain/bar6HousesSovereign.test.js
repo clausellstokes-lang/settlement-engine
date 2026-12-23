@@ -73,10 +73,12 @@ const FREE = { institutions: [{ name: 'Weekly market' }, { name: 'Village elder'
 // place of today searched that keeps one of these houses (r2r-village 0..299, r2r-metropolis, -city and -town), so the case, a house whose place
 // has no sovereign, is born under the seat law before (`ROWS_LAW`)
 const ROWS_LAW = 2;
-const ROWS = Object.freeze(['r2r-village-2', 'r2r-village-6', 'r2r-metropolis-34']);
+// RE-AIMED 2026-12-23 (3d53e4737e: what stands where): were r2r-village-2 and -6, which keep no such house now; the two lowest r2r-villages under that law that keep one with no sovereign
+const ROWS = Object.freeze(['r2r-village-87', 'r2r-village-208', 'r2r-metropolis-34']);
 const KEEP = Object.freeze(['r2r-village-1', 'r2r-metropolis-41']);
 const SIEGE = 'r2s-under_siege-town-0';
-const CALM = 'r2r-town-1';
+// RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-1, which keeps no butcher now; the lowest calm r2r-town that sells the three meats
+const CALM = 'r2r-town-0';
 /** the wide read's C16139 (the brewery's "regional distribution" under a siege) and its KEEP under a war that closes no road */
 const BREW_SIEGE = 'bar0-city-under_siege+famine-rand-33';
 const BREW_WAR = 'bar0-city-wartime-rand-34';

@@ -90,7 +90,8 @@ describe('(b) the controls: a printed "Pressured" keeps its shortage line (R24a 
   }, 120000);
   it('the twin of dm24-hamlet-1 (read24/dm24-twins.jsonl: the visitor\'s hamlet config, seed dm24-hamlet-1) prints Pressured, and keeps it', () => {
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet', _randomizePriorities: true }), null, { seed: 'dm24-hamlet-1', customContent: {} });
-    expect(s.name).toBe('Ball\u016bt al-Ahmar');
+    // RE-KEYED BY IDENTITY 2026-12-23 (d4c98b156a: the cultures): the same seed's town was Ball\u016bt al-Ahmar
+    expect(s.name).toBe('Maygebeya');
     expect(atomHolds('food: = pressured', factsOf(s))).toBe(true);
     expect(shortageSaid(s).some((w) => w.startsWith('food_culture.'))).toBe(true);
   }, 120000);

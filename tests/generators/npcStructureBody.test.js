@@ -81,14 +81,18 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
   }, 720_000);
 
   it('THE GUARD: the true rows still print (the head of the town\'s one armed power; a noble body\'s lesser member)', () => {
-    const calm = born('rpf-town-calm-13');
+    // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): rpf-town-calm-13's seat is shaped from outside
+    // today, and its armed head takes no calm row; rpf-town-calm-0 is the lowest of its family with one armed power, its head in quiet times
+    const calm = born('rpf-town-calm-0');
+    expect(calm.powerStructure.factions.filter((f) => f.category === 'military').length, 'premise: one armed power').toBe(1);
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the armed head's calm row is pooled
     // (`data/npcStructureVariants.js :: POSITION_VARIANTS`); the head of the town's one armed power prints a member of it
-    expect(memberOf('military__stable__dominant', calm.npcs.find((c) => c.name === 'Uedelhildis Taube')?.structuralPosition), 'the armed head\'s row').toBe(true);
+    expect(memberOf('military__stable__dominant', calm.npcs.find((c) => c.name === 'Anangalīlā daughter of Sukhavarman')?.structuralPosition), 'the armed head\'s row').toBe(true);
     // the census's 720 shape (SECOND-WAVE-CENSUS births: every random dial on)
     const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
       selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'village' }), null, { seed: 'r2r-village-179', customContent: {} });
+    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'village' }), null, { seed: 'r2r-village-1166', customContent: {} });
+    // RE-KEYED 2026-12-23 (RUN 15, the cause above): r2r-village-179 -> r2r-village-1166, the lowest of the family whose Manor's lesser miller takes the row
     // RE-PICKED 2026-12-23 (81215189b0): r2r-town-55 -> r2r-village-179; no r2r-town of 700 holds a noble power's lesser miller now
     const miller = town.npcs.find((c) => c.title === 'the miller' && firstPower(c, town)?.category === 'noble');
     expect(miller?.structuralPosition).toBe('Belongs to a lesser old family, behind the leading one.');

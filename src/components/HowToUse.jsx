@@ -350,7 +350,7 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
   { group: 'notes', label: 'Notes', tabs: [
     ['dm_notes', 'DM notes', 'Your own. No reader sees them, and no AI is sent them.'],
     ['ai_notes', 'Campaign context', 'What an AI should know of your campaign when it narrates a settlement in prose. It is sent with every narration, and may show in it.'],
-    ['chronicle', 'Chronicle', 'What happens to the settlement as time passes.'],
+    ['chronicle', 'Chronicle', 'Every change you make to the settlement, with its date and time.'],
     ['versions', 'Versions', 'The snapshots you take, and the way back to each.'],
   ]},
 ]);
@@ -359,11 +359,10 @@ export const DOSSIER_TAB_GROUPS = Object.freeze([
 // switch until they are ready, so the Guide names neither. They stay in the list above, which mirrors TAB_GROUPS.
 export const GUIDE_UNNAMED_TABS = Object.freeze(['war', 'faith']);
 
-/** The tabs the Guide leaves out now: the two above, "Guidance" until purchases open, "Chronicle" until the Realm does. */
+/** The tabs the Guide leaves out now: the two above, and "Guidance" until purchases open. */
 const unnamedTabs = () => [
   ...GUIDE_UNNAMED_TABS,
   ...(purchasesOpen() ? [] : ['dm_compass']),
-  ...(doorClosed(DOOR.REALM) ? ['chronicle'] : []),
 ];
 
 function ReadDossier() {

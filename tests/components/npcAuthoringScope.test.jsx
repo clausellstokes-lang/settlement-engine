@@ -144,7 +144,6 @@ describe('OutputContainer NPC authoring scope', () => {
         settlement={settlement}
         readOnly
         canAuthorNpc
-        publicChronicle={[]}
       />,
     );
 

@@ -28,7 +28,8 @@ const veiledHeld = (ov, stored) => { const o = JSON.parse(JSON.stringify(ov)); i
 
 // RE-AIMED (B) (EDIT MODE 15): the lines (B) takes from the two towns' frozen copies, each by the held row it serves (the blocks of the
 // default set; in the city, its four houses of crime by their cards, with what the cut takes for them)
-const LL_HELD_HOUSES = { 'll-a': [], 'll-b': ['Multiple criminal factions', 'Front businesses', 'Rookery', 'Black market'] };
+// RE-KEYED 2026-12-23: the town was ll-a, where a Street gang stands since 3d53e4737e (what stands where); ll-a-2 is the lowest ll-a-# with no house of crime
+const LL_HELD_HOUSES = { 'll-a-2': [], 'll-b': ['Multiple criminal factions', 'Front businesses', 'Rookery', 'Black market'] };
 const lessHeldByB = (ov, seed) => {
   const o = JSON.parse(JSON.stringify(ov));
   const s = o.$veil.snapshot;
@@ -132,8 +133,10 @@ describe.runIf(hasCure)('the ledger leak under the whole chain, as anon', () => 
 
   beforeAll(async () => {
     ({ db } = await chainDb());
-    towns = [['town', 'll-a'], ['city', 'll-b']].map(([settType, seed]) => {
+    towns = [['town', 'll-a-2'], ['city', 'll-b']].map(([settType, seed]) => {
       const born = generateSettlementPipeline({ settType }, null, { seed, customContent: {} });
+      const held = json(born).institutions.filter((h) => String(h.category).toLowerCase() === 'criminal').map((h) => h.name).sort();
+      expect(held, `premise: ${seed} holds the houses of crime its line names`).toEqual([...LL_HELD_HOUSES[seed]].sort());
       return { seed, clean: json(born), rec: plant(born) };
     });
   }, PGLITE_BOOT_TIMEOUT_MS);

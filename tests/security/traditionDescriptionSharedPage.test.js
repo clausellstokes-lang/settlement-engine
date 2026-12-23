@@ -799,13 +799,16 @@ describe('TRAD-3 UNIT 4, THE DEAD\'S CAUSE (the chair\'s item 3): the reader nam
   // blocks' predicates (probed): arabic-0 -> arabic-2 (2 born causes), latin-4 -> latin-6 (1), metropolis-latin-0 ->
   // metropolis-latin-2 (it holds a granary, so in UNIT 7 (1) it is no control, as trad-f-town-germanic is not). Every
   // assertion stands word for word.
-  const SPECS = [['city', 'arabic', 'trad-dead-city-arabic-2'], ['city', 'latin', 'trad-dead-city-latin-6'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-2']];
+  // RE-KEYED 2026-12-23 (3f08e515fe, the past; 3d53e4737e, what stands where): arabic-2 holds no graded event and latin-6 no rite of the dead now. By the
+  // same rule, the first of each series from 0 that meets BOTH blocks' predicates (searched): arabic-2 -> arabic-3, latin-6 -> latin-49; metropolis-latin-2 is kept.
+  const SPECS = [['city', 'arabic', 'trad-dead-city-arabic-3'], ['city', 'latin', 'trad-dead-city-latin-49'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-2']];
   const DEAD = ['great_fire', 'great_flood', 'plague_years', 'external_threat'];
   const graded = (e) => DEAD.includes(e.templateType) && ['major', 'catastrophic'].includes(e.severity);
   const towns = SPECS.map(([tier, culture, seed]) => {
     const t = born(tier, culture, seed);
     const house = t.institutions.find((i) => isHideableHouse(i));
     const target = [...t.history.historicalEvents].filter(graded).sort((a, b) => a.yearsAgo - b.yearsAgo)[0];
+    if (!house || !target) throw new Error(`premise: ${seed} holds a hideable house and a graded event of the dead`);
     const eventName = `The ${house.name} ${target.templateType === 'external_threat' ? 'Siege' : 'Disaster'}`;
     const planted = { ...t, history: { ...t.history, historicalEvents: t.history.historicalEvents.map((e) => (e === target ? { ...e, name: eventName } : e)) } };
     const veiled = applyVeil(planted, new Set([`card:institution:${CARD_KINDS.institution.idOf(house)}`]));
@@ -1089,7 +1092,7 @@ describe('TRAD-4 UNIT 7 (1): the dead\'s event named by a hidden house\'s bare f
   // this block under the id key; trad-c-town-greek-27 is the first of its series from 0 that meets every arm. It holds a granary, so
   // it is no control. No seed of the series to 400 is both (probed). trad-f-town-germanic is kept.
   const SPECS = [['town', 'germanic', 'trad-f-town-germanic'], ['town', 'greek', 'trad-c-town-greek-27'],
-    ['city', 'arabic', 'trad-dead-city-arabic-2'], ['city', 'latin', 'trad-dead-city-latin-6'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-2']];
+    ['city', 'arabic', 'trad-dead-city-arabic-3'], ['city', 'latin', 'trad-dead-city-latin-49'], ['metropolis', 'latin', 'trad-dead-metropolis-latin-2']];
   const bareOf = (name) => String(name).replace(/\s*\([^)]*\)\s*$/, '');
   /** The town with its first hideable house renamed and a graded great fire, two years ago, named `eventName`. */
   const plant = (t, houseName, eventName) => {
@@ -1177,8 +1180,10 @@ describe('TRAD-4 UNIT 7 (2): a DM-made power with no mapped category whose descr
   // RE-KEYED BY IDENTITY (point 124 K1b, RULING K1b-1 (b)): under the id key none of the four towns moves the owner's keeper
   // for either archetype (the CONTROL: 0 and 0 towns moved). trad-curate-town -> trad-curate-town-84, the first seed of its
   // series from 0 where BOTH plants move the owner's keeper and the reader's texts stand (probed); the other three are kept.
+  // RE-KEYED 2026-12-23 (3d53e4737e, what stands where): no temple keeper moves in trad-curate-town-84 now; trad-curate-town-217 is the lowest of its
+  // series, of four hundred, where BOTH plants move the owner's keeper and the reader's texts stand (searched).
   const towns = [['thorp', 'celtic', 'trad-curate-thorp'], ['hamlet', 'slavic', 'trad-curate-hamlet'], ['village', 'germanic', 'trad-curate-village'],
-    ['town', 'arabic', 'trad-curate-town-84']].map(([tier, culture, seed]) => born(tier, culture, seed));
+    ['town', 'arabic', 'trad-curate-town-217']].map(([tier, culture, seed]) => born(tier, culture, seed));
   const withPower = (t, power) => ({ ...t, powerStructure: { ...t.powerStructure, factions: [...(t.powerStructure?.factions || []), power] } });
   const noDescription = (power) => { const { description, ...rest } = power; return rest; };
   const rites = (t) => shownTraditionsOf(t, []).recs;

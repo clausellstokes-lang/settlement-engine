@@ -67,7 +67,7 @@ beforeAll(async () => {
   const campaign = { id: 'k212', name: 'K2-12 Campaign', settlementIds: [...ids], worldState: { rngSeed: 'observed-shape-corpus', tick: 1, simulationRules, calendar: { elapsedWeeks: 20, year: 1 }, spatialCanonVersion: 1, spatialDigest, relationshipStates: { [`edge.${ids[0]}.${ids[1]}`]: { relationshipType: 'trade_partner', trust: 0.4, resentment: 0.2 } }, stressors: [] }, regionalGraph: ensureRegionalGraph({ edges, channels }), wizardNews: { currentTick: 1, entries: [] } };
   // THE TOWNS LIVE (READER 124's recipe, 02:36 UTC): each month's result applied by the store's own applier
   // (`campaignPulseHelpers.js :: applyWorldPulseResultToState`), so the next month reads the lived records (16 of 16 move;
-  // 452 news entries; the 33 leaves of the record's two lived homes).
+  // 452 news entries; the leaves of the record's two lived homes, 29 of them).
   for (let i = 0; i < 12; i += 1) {
     const out = simulateCampaignWorldPulse({ campaign, saves, interval: 'one_month', commit: true, now: '2026-01-01T00:00:00.000Z' });
     const state = { savedSettlements: saves.map((x) => ({ ...x })), activeSaveId: null, settlement: null, systemState: null, editedAt: null, phase: 'canon', eventLog: [] };
@@ -178,7 +178,7 @@ describe('(g) the shields: another town\'s person and house that hold the old na
 });
 
 describe('(h) the record\'s two lived homes', () => {
-  it('activeConditions[].causes[].reason and populationHistory[].reason follow the rename (the 33 leaves of the lived world)', () => {
+  it('activeConditions[].causes[].reason and populationHistory[].reason follow the rename (the 29 leaves of the lived world)', () => {
     const { campaign, saves } = world;
     let seen = 0;
     for (const save of saves) {
@@ -192,7 +192,8 @@ describe('(h) the record\'s two lived homes', () => {
       expect(lived(rec).filter((t) => wordRe(old).test(t)).length, `${old}: the old name in the two homes`).toBe(0);
       expect(lived(rec).filter((t) => wordRe(NEW).test(t)).length, `${old}: the new name there`).toBe(before);
     }
-    expect(seen, 'the premise: the lived world\'s 33').toBe(33);
+    // RE-READ 2026-12-23 (RUN 25): 33 to 29, the lives the sixteen towns live since the forge's figures were set for the opening (3d53e4737e to d4c98b156a)
+    expect(seen, 'the premise: the lived world\'s 29').toBe(29);
   }, HEAVY);
 });
 

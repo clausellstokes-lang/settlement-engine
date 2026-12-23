@@ -36,16 +36,19 @@ const row = (vid) => pool().find((v) => v && v.vid === vid) ?? null;
 const filled = (vid, name) => { const r = row(vid); if (!r) throw new Error(`DS-DEF-3 Very Safe holds no vid ${vid}`); return String(r.text).replace('{settlement}', name); };
 /** A row as the page prints it: `{settlement}` the town's name, and the kernel's tier noun for "town" ("The city's record …"). */
 const printedRe = (vid, name) => { const r = row(vid); if (!r) throw new Error(`DS-DEF-3 Very Safe holds no vid ${vid}`); return new RegExp(String(r.text).split('{settlement}').map((part) => part.split(/\btown\b/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[a-z]+')).join(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); };
+/** V's birth: every V row of the fixture carries the one form (its size aside), so a V town the fixture does not list is born by the same. */
 const born = (seed) => {
-  const r = TOWNS.find((t) => t.plan === 'V' && t.seed === seed);
-  const b = generateSettlementPipeline(birthConfig(r.config), null, { seed: r.seed, customContent: {} });
+  const r = TOWNS.find((t) => t.plan === 'V' && t.seed === seed) ?? TOWNS.find((t) => t.plan === 'V');
+  const b = generateSettlementPipeline(birthConfig({ ...r.config, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
 const stampText = (v) => (typeof v === 'string' ? v : Array.isArray(v) ? v.map(stampText).join('\n') : v && typeof v === 'object' ? Object.values(v).map(stampText).join('\n') : '');
 const ownerDefense = (s) => { const { container, unmount } = render(<DefenseTab settlement={s} narrativeNote={null} publicDossier={false} playerView={false} />); const t = container.textContent || ''; unmount(); return t; };
 
 describe('S-D-Y2-b: the Very Safe pool beside a crime wave', () => {
-  const WAVE_TOWNS = ['dp-city-8', 'dp-city-104', 'dp-city-143', 'dp-metropolis-8', 'dp-metropolis-89'];
+  // RE-KEYED on 2026-12-23 (RUN 21; 3f08e515fe, the past, and d2c40b09df, safe or dangerous): dp-city-8, -104, -143 and dp-metropolis-8, -89
+  // are no longer Very Safe beside a crime wave; these are the lowest three cities and two metropolises of V that are
+  const WAVE_TOWNS = ['dp-city-26', 'dp-city-82', 'dp-city-90', 'dp-metropolis-88', 'dp-metropolis-98'];
   /** @type {Record<string, any>} */ const t = {};
   beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of WAVE_TOWNS) t[s] = born(s); }, 600000);
 
@@ -59,6 +62,7 @@ describe('S-D-Y2-b: the Very Safe pool beside a crime wave', () => {
   it('the five V wave towns: the owner\'s Defense tab and the reader\'s stamp print the chair\'s line, and none of #1 to #4', () => {
     const failures = collectSeedFailures(WAVE_TOWNS, (seed) => {
       const s = t[seed];
+      expect(s.economicState?.safetyProfile?.safetyLabel, `premise: ${seed} is Very Safe`).toBe('Very Safe');
       expect(crimeWaveStands(s), `${seed} holds the wave`).toBe(true);
       const owner = ownerDefense(s);
       const stamp = stampText(s.publicProse?.blocks?.['defense:state']);

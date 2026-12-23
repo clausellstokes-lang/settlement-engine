@@ -19,7 +19,9 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
-const CASES = /** @type {const} */ ([['dp-town-26', 'Temple Council', 'Church Council'], ['dp-city-20', 'High Temple Council', 'Ecclesiastical Council']]);
+// RE-KEYED 2026-12-23 (RUN 25): dp-town-26 to dp-town-13. Since the houses of a place were tuned (3d53e4737e) no Temple Council rules -26; -13 is the
+// lowest dp-town of the plan that it rules, and whose grounding says so.
+const CASES = /** @type {const} */ ([['dp-town-13', 'Temple Council', 'Church Council'], ['dp-city-20', 'High Temple Council', 'Ecclesiastical Council']]);
 /** @param {unknown} payload @param {string} name @returns {string} the payload with the government's name as one token, in every
  *  spelling the payload gives it: as written, lower-cased in a sentence ("ruled by a temple council"), and as an id's slug
  *  ("faction.temple_council"), with the article that agrees with it (measured: the only places the two payloads differ) */
@@ -36,6 +38,7 @@ describe('127-7 (b): the AI grounding entry, from src, grounds an old-named town
       const row = rows.find((/** @type {any} */ r) => r.seed === seed);
       // BORN UNDER LAW 2 (the dial at 3, 2026-12-22): these two were read under the law before the grid of governments
       const now = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
+      expect(now.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning)?.faction, `premise: ${seed} is ruled by it`).toBe(name);
       towns.push({ seed, name, oldName, now, old: JSON.parse(JSON.stringify(now).split(name).join(oldName)) });
     }
   });

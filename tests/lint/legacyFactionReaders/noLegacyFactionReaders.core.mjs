@@ -86,8 +86,8 @@ export const OTHER_SHAPES = Object.freeze({
   // the powers under another name of the variable (a power structure before, after or handed in), a tension's names, and the ladder.
   'src/domain/display/veilRestore.js:23': 'the veil\'s own list of a record\'s power cards (galleryVeil.js :: CARD_KINDS.faction.lists, which holds an older record\'s second home), read so that a hidden one stays hidden',
   'src/domain/rulingPower.js:520': 'the powers: the power structure the seat passed to',
-  'src/domain/seat/changeOfRuler.js:158': 'the powers: the power structure the seat passed to',
-  'src/domain/seat/changeOfRuler.js:222': 'the powers: the power structure before', 'src/domain/seat/changeOfRuler.js:225': 'the powers: the power structure as worked',
+  'src/domain/seat/changeOfRuler.js:160': 'the powers: the power structure the seat passed to',
+  'src/domain/seat/changeOfRuler.js:224': 'the powers: the power structure before', 'src/domain/seat/changeOfRuler.js:227': 'the powers: the power structure as worked',
   'src/domain/seat/foldSeat.js:217': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:218': 'the powers: born = powerStructure',
   'src/domain/seat/foldSeat.js:236': 'the powers: born = powerStructure', 'src/domain/seat/foldSeat.js:290': 'the powers: born = powerStructure',
   'src/domain/seat/seatRead.js:110': 'the powers: held = the power structure handed in',

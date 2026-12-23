@@ -253,7 +253,7 @@ describe('crisisHooksOf: a plural power agrees', () => {
   });
 });
 
-// R2-CODE-B-9: the plague slot on the census's own births (CENSUS-2 seeds and dials): r2r-town-37's lever is the dean
+// R2-CODE-B-9: the plague slot on the census's own births (CENSUS-2 seeds and dials): r2r-town-180's lever is the dean
 // of the parish churches (the red); r2s-plague_onset-thorp-0's is the temporary Healer and r2r-city-19's the
 // apothecary (the guards, whose levers ARE healers and keep their names).
 describe('the plague slot on born towns: the dean is not named the healer, the healers still are', () => {
@@ -270,8 +270,12 @@ describe('the plague slot on born towns: the dean is not named the healer, the h
   };
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 60_000);
 
-  it('r2r-town-37: the dean holds the lever and the sentence keeps its own words', () => {
-    const s = born('r2r-town-37');
+  it('r2r-town-180: the dean holds the lever and the sentence keeps its own words', () => {
+    // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was r2r-town-37, whose lever is an apothecary now, rightly named the healer; r2r-town-180 is the lowest r2r town in a
+    // plague whose lever is the dean
+    const s = born('r2r-town-180');
+    const lever = [].concat(s.stress).find((e) => e?.type === 'plague_onset')?.cast?.roles.find((r) => r.role === 'lever');
+    expect(s.npcs.find((n) => n.id === lever?.id)?.role, 'premise: the dean holds the lever').toMatch(/dean/i);
     const hook = plagueHookOf(s);
     // re-keyed at the landing: town-37 keeps no healer, so it stores the data lane's twin (745c05a1f), its own words kept
     expect(hook).toBe('The first person to name the outbreak has gone quiet. Their last message suggested the disease is not natural. Reaching them means crossing a quarantine that is not being enforced consistently.');

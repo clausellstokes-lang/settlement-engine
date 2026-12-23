@@ -498,6 +498,11 @@ the mundane census is EMPTY and no band is asked to move. This block and the tes
 every power that something in a place supports now stands on its list (81215189b0, R126). The other four axes hold, and every
 ratio stays inside PENDING_BANDS. This block and the test header were moved in ONE act.
 
+⚠️ **RE-RECORDED 2026-12-23 (RUN 25), ONE SAME-SEED SHIFT, BOTH TWINS MOVE.** institutions `96 vs 99` → `102 vs 105` (0.970 →
+0.971), factions `29 vs 31` → `29 vs 30` (0.935 → 0.967), services `119 vs 124` → `123 vs 134` (0.960 → 0.918), history events
+`15 vs 17` → `16 vs 16` (0.882 → 1.000): the forge's figures set for the opening (3d53e4737e to d4c98b156a). Members `5 vs 5`
+hold. The mundane census is EMPTY, and every ratio stays inside PENDING_BANDS. This block and the test header were moved in ONE act.
+
 ⚠️ **RE-RECORDED 2026-11-08 (MERGE-WAVE, GREEN-BASE §4.6; meant for the W7 HOOKS merge point, applied at the
 GREEN-BASE point), TWO SAME-SEED SHIFTS, BOTH TWINS MOVE.** services `126 vs 130` → `121 vs 124` (0.969 → 0.976),
 born at MERGE-R2's 10b8f09b4 (REVIEW-INTAKE unit 2's proxy menus, 69960e5d9, composed with census-1f's −1/−2,

@@ -49,6 +49,9 @@ const TWO_ROLES = {
   "mages' guild": { arcane: ['military', 'monster', 'internal'], magic: ['magical'] },
   'hedge wizard': { arcane: ['military', 'monster', 'internal'], magic: ['magical'] },
   // UPKEEP-CAPACITY C6: a magic house in the same two roles, seen once the alchemist no longer opens the arcane part beside it.
+  // 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): the largest rung of the mages' guild's ladder, seen once in this corpus
+  // (once8-under_siege-metropolis-7), in the ladder's own two roles and no other.
+  "mages' district": { arcane: ['military', 'monster', 'internal'], magic: ['magical'] },
   'scroll scribe': { arcane: ['military', 'monster', 'internal'], magic: ['magical'] },
   // UPKEEP-CAPACITY C6 (the chair's G5): the alchemist's shop and quarter are a trade; they open no arcane part.
   'alchemist shop': { alchemists: ['economic'], magic: ['magical'] },

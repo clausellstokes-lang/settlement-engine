@@ -51,13 +51,15 @@ const denied = (/** @type {any} */ t, /** @type {string} */ house) => (house ===
 // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants hold a power in every city born today,
 // so the nine MG rows, whose case is a city with no merchant power, are born under the seat law before (`OLDER_LAW`); r2r-city-50 and -33 hold
 // one there too, and the next cities of 0..59 that draw the same line with none are -2 and -44
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-city-6 -> r2r-city-20; r2r-city-42 -> r2r-city-70; r2s-under_siege-city-1 -> r2s-under_siege-city-12.
 const RED = [
-  ['r2r-city-6', MG, 'Powerful political force.', "They handle much of the city's trade."],
-  ['r2r-city-42', MG, 'Powerful political force.', "They handle much of the city's trade."],
+  ['r2r-city-20', MG, 'Powerful political force.', "They handle much of the city's trade."],
+  ['r2r-city-70', MG, 'Powerful political force.', "They handle much of the city's trade."],
   ['r2r-city-48', MG, 'Powerful political force.', "They handle much of the city's trade."],
   ['r2r-city-2', MG, 'in politics', "Much of the city's trade is in their hands."],
   ['r2r-city-27', MG, 'in politics', "Much of the city's trade is in their hands."],
-  ['r2s-under_siege-city-1', MG, 'in politics', "Much of the city's trade is in their hands."],
+  ['r2s-under_siege-city-12', MG, 'in politics', "Much of the city's trade is in their hands."],
   ['r2r-city-15', MG, 'Politically', "Between them they handle much of the city's trade."],
   ['r2r-city-44', MG, 'Politically', "Between them they handle much of the city's trade."],
   ['r2r-city-54', MG, 'Politically', "Between them they handle much of the city's trade."],

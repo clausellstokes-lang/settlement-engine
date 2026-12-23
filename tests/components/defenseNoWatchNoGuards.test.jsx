@@ -18,7 +18,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { NO_WATCH_SMALL } from '../../src/generators/safetyProfile.js';
-import { quarrelUnderViolence } from '../../src/generators/safetyLineTruth.js';
+import { NO_WATCH_OCCUPIED, quarrelUnderViolence } from '../../src/generators/safetyLineTruth.js';
 import { GUARD_LAW_SIBLINGS, guardLineUnderTheLaw } from '../../src/domain/display/guardLineUnderTheLaw.js';
 
 const STRESSES = [
@@ -82,7 +82,10 @@ describe('one reader of the watch fact on the Defense tab', () => {
     // record holds no families as a party, each member and twin prints its party-free form (`guardLineUnderTheLaw.js`:
     // "the neighbours", "the heads of households"), which opens on the same absence; those forms are members.
     const partyFree = (/** @type {string} */ m) => guardLineUnderTheLaw(m, { history: { currentTensions: [] } });
-    const members = [...new Set(NO_WATCH_SMALL.flatMap((member) => [member, quarrelUnderViolence(member, 'Dangerous')]).flatMap((m) => [m, ...twinsOf(m)]).flatMap((m) => [m, partyFree(m)]))];
+    // RE-KEYED BY IDENTITY 2026-12-23 (RUN 22): under an occupation the third vantage prints its declared twin (`safetyLineTruth.js ::
+    // NO_WATCH_OCCUPIED`: "No one of the place is paid to keep order; the occupiers keep their own"), which says the same absence; it is a
+    // member as the other twins are. Cause: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const members = [...new Set([...NO_WATCH_SMALL, NO_WATCH_OCCUPIED].flatMap((member) => [member, quarrelUnderViolence(member, 'Dangerous')]).flatMap((m) => [m, ...twinsOf(m)]).flatMap((m) => [m, partyFree(m)]))];
     const saying = TABS.filter(({ text }) => members.some((member) => text.includes(member))).length;
     expect(saying, 'the guard assessment no longer reads the absence').toBeGreaterThan(TABS.length * 0.9);
   });

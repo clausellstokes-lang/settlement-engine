@@ -30,15 +30,19 @@ describe('W2-FIX-DATA-13: the measured rows in the data lane\'s files', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
   // DATA-SMELTER (the chair's 11:31 ruling): the catalogue's own Smelter text named "mine and smithy" in 57 of the 96
-  // towns it printed in where the roster lacks one (r2r-town-26 neither; r2r-town-34; r2s-under_siege-city-2 no mine).
+  // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-town-26 -> r2r-town-92,
+  // the lowest r2r-town whose Smelter stands with neither.
+  // towns it printed in where the roster lacks one (r2r-town-92 neither; r2r-town-34; r2s-under_siege-city-2 no mine).
   test('DATA-SMELTER: no Smelter description names a mine or a smithy the roster lacks', () => {
-    expectNoSeedFailures(collectSeedFailures(['r2r-town-26', 'r2r-town-34', 'r2s-under_siege-city-2'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-town-92', 'r2r-town-34', 'r2s-under_siege-city-2'], (seed) => {
       const town = bornCensus(seed);
       const names = roster(town);
       const hasMine = names.some((n) => /\bmines?\b|mining/i.test(n));
       const hasSmith = names.some((n) => /smith|forge|metalwork/i.test(n));
       const smelter = (town.institutions || []).find((/** @type {any} */ i) => i.name === 'Smelter');
       expect(smelter, seed).toBeTruthy();
+      expect(hasMine && hasSmith, `premise: ${seed} lacks a mine or a smithy`).toBe(false);
+      if (seed === 'r2r-town-92') expect([hasMine, hasSmith], `premise: ${seed} holds neither`).toEqual([false, false]);
       const desc = String(smelter.desc || '');
       expect(desc, `${seed}: the Smelter's description names its ore`).toMatch(/\bore\b/);
       if (!hasMine) expect(desc, seed).not.toMatch(/\bmine\b/i); // anchored: the same desc is shown above to name its ore
@@ -48,16 +52,22 @@ describe('W2-FIX-DATA-13: the measured rows in the data lane\'s files', () => {
 
   // THE CHAIR'S 12:11 HIGH (REVIEW-W2-FIX-DATA-4): the history tables' lasting effects named districts and quarters in
   // thorps, hamlets and villages (39 thorps and hamlets, 21 villages of the 730); RULED: quarters and districts belong to
-  // a town or larger. r2r-town-1 is the guard town: a town keeps both lines.
+  // a town or larger. r2r-town-2 is the guard town: a town keeps both lines.
   test('the history names no district, quarter or ward below a town; a town keeps them', () => {
     const SMALL = /\bdistricts?\b|\bquarters?\b|\bwards?\b/i;
-    expectNoSeedFailures(collectSeedFailures(['r2r-thorp-58', 'r2s-indebted-thorp-0', 'r2r-hamlet-15', 'r2r-village-2'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-thorp-58 -> -5,
+    // r2s-indebted-thorp-0 -> -4, r2r-hamlet-15 -> -3, r2r-village-2 -> -0, the lowest of each family that keep the event's effect
+    expectNoSeedFailures(collectSeedFailures(['r2r-thorp-5', 'r2s-indebted-thorp-4', 'r2r-hamlet-3', 'r2r-village-0'], (seed) => {
       const town = bornCensus(seed);
       const effects = ['historicalEvents', 'currentTensions'].flatMap((k) => (town.history?.[k] || []).flatMap((/** @type {any} */ e) => e.lastingEffects || []));
       expect(effects.filter((line) => SMALL.test(String(line))), `${seed} (${town.tier})`).toEqual([]);
       expect(effects.some((line) => /^(Newcomers and the old families|The merchant families and the labouring families) still keep apart$/.test(String(line))), `${seed} keeps the event's effect in its own words`).toBe(true);
     }), 'no lasting effect below a town names a district, a quarter or a ward');
-    const guard = JSON.stringify(bornCensus('r2r-town-1').history);
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-town-1 -> -2,
+    // the lowest r2r-town whose history prints both lines
+    const guardTown = bornCensus('r2r-town-2');
+    expect(guardTown.tier, 'premise: the guard is a town').toBe('town');
+    const guard = JSON.stringify(guardTown.history);
     expect(guard).toContain('Newcomer and old-family districts remain socially distinct');
     expect(guard).toContain("The merchant quarter and the labourers' quarter remain walled apart");
   }, 120_000);

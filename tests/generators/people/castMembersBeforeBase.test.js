@@ -4,6 +4,10 @@
  * The part every house owes the ruling seat and a crisis's lean make no member; a maker's push moves influence only: it
  * makes no member and unmakes none. Each count below is the figure the same seed gave on the tree before the base
  * (b81a15f6).
+ * RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): the ruling kind's town
+ * c24-town-5 -> -10, the lowest a Merchant oligarchy rules; the occupied town stands under today's roster. The figures are today's, and the base is what they are
+ * held against: with the cast read from the houses' shares AFTER the base, the ruling power of c24-town-10 holds 26 of 28 (here 8), and the Occupation Authority of
+ * pl-occupied-town-13 holds 23 of 26 (here 2); every other count is the same.
  */
 import { describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -22,11 +26,11 @@ const rulerOf = (s) => s.powerStructure.factions.find((/** @type {any} */ f) => 
 
 describe('a town\'s people are cast by their houses\' own rows, before the base', () => {
   test('a town under one ruling kind does not cast nearly everyone into the ruling power', () => {
-    const s = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-5', customContent: {} });
+    const s = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-10', customContent: {} });
     expect(rulerOf(s)).toBe('Merchant oligarchy');
-    expect(s.npcs.length).toBe(17);
+    expect(s.npcs.length).toBe(28);
     expect(membersOf(s)).toEqual({
-      'Merchant oligarchy': 4, 'Military': 2, 'Merchants': 2, 'Religion': 1, 'Artisans': 9, 'Gentry': 2,
+      'Merchant oligarchy': 8, 'Military': 3, 'Merchants': 6, 'Religion': 2, 'Artisans': 12, 'Gentry': 2,
     });
   });
 
@@ -34,9 +38,9 @@ describe('a town\'s people are cast by their houses\' own rows, before the base'
     const s = generateSettlementPipeline({ settType: 'town', selectedStressesRandom: false, selectedStresses: ['occupied'] }, null,
       { seed: 'pl-occupied-town-13', customContent: {} });
     expect(rulerOf(s)).toBe('Town Council');
-    expect(s.npcs.length).toBe(27);
+    expect(s.npcs.length).toBe(26);
     expect(membersOf(s)).toEqual({
-      'Occupation Authority': 2, 'Merchants': 6, 'Town Council': 9, 'Artisans': 12, 'Religion': 1, 'Resistance Network': 1,
+      'Occupation Authority': 2, 'Merchants': 6, 'Town Council': 8, 'Artisans': 9, 'Religion': 3, 'Resistance Network': 1,
     });
   });
 });

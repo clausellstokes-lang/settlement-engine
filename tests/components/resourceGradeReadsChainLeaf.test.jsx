@@ -123,8 +123,10 @@ describe('the grade cards read the chain leaf through the sentence\'s own readin
     expect(rows.map((/** @type {any} */ r) => [r.status, r.processing, r.output])).toEqual([['partial', null, null]]);
   }, 60000);
 
-  test('the reader\'s town: the hides beside a Tanner (established) are not Unexploited (rr2s-city-occupied-rand-1, #1065)', () => {
-    const town = birthApp('rr2s-city-occupied-rand-1');
+  test('the reader\'s town: the hides beside a Tanner (established) are not Unexploited (rr2s-city-occupied-rand-11, #1065)', () => {
+    // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): rand-1's city lost its tanner; rand-11 is the lowest with a Tanner
+    // (established) whose hides the record files Unexploited.
+    const town = birthApp('rr2s-city-occupied-rand-11');
     const cards = cardsOf(town).filter((c) => c.resource === resourceDisplayName('animal hides'));
     expect(cards.length).toBe(1);
     expect(cards[0].badge).toBe('Partially exploited');

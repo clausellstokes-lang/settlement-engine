@@ -22,7 +22,8 @@ const BOUND = new Set(['dependent', 'symbiotic', 'subordinate']);
  * Authorities dependent (bound), the Craft Guilds tense (not bound) */
 // RE-KEYED 2026-12-22 (RUN 2, the law of the seat): no contender of dp-town-16 is bound to its ruler now; dp-town-5 is the first of the
 // family with both, the Officials ruling, the Merchants bound to them and the Military free.
-const SEED = 'dp-town-5';
+// RE-KEYED 2026-12-23 (RUN 22): was dp-town-5; none of its contenders is bound now; the lowest of the family with both, the Gentry ruling, the Military and the Religion bound to them, the newcomers free: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+const SEED = 'dp-town-0';
 /** @type {any} */ let town = null;
 beforeAll(async () => {
   await loadGenerationLawPayloads();

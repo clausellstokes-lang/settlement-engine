@@ -34,7 +34,8 @@ describe('the crime wave is a public crime fact: no hide of a house moves it', (
   /** @type {Array<{ seed: string, shown: any, ids: string[] }>} */ const towns = [];
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    for (const row of TOWNS.filter((t) => t.plan === 'V')) {
+    // every town of the fixture since 2026-12-23, not those of the plan V alone: the tuning deals the crises again, and V holds three
+    for (const row of TOWNS) {
       const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
       const s = withPublicProse(b, composePublicProse(b));
       if (!crimeWaveStands(s)) continue;

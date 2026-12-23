@@ -35,7 +35,8 @@ const declaring = () => {
 };
 
 /** the control: the census's town where the line printed beside an outranked seat at 600b7683a (CENSUS-3's r2s- shape) */
-const CONTROL = 'r2s-under_siege-city-2'; // ENGINE-CURE 19: was 'r2s-under_siege-city-1' (above); RE-AIMED 2026-12-22 (the grid's law): was city-4
+// RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): the seat of city-2 is outranked by none now; the lowest of the family whose seat is, is city-5
+const CONTROL = 'r2s-under_siege-city-5'; // was city-2; ENGINE-CURE 19: was 'r2s-under_siege-city-1' (above); RE-AIMED 2026-12-22 (the grid's law): was city-4
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @type {any} */ let controlTown = null;
 beforeAll(async () => {

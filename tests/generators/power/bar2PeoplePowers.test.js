@@ -14,6 +14,7 @@
  * RED AT THE BASE (f8042b61a): every refused pair; KEEP pairs green before and after. No bare negative: each pair names
  * what prints instead, or that the slot is silent by design (`null`, the relation line named as the one home).
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest seed of the same family that shows the row: bar0-city-under_siege+famine-rand-9 -> rand-34 (the idle toll post); r2r-hamlet-128 keeps its case (the Military decides, the hall keeps the title), its hall is now the Free Elder Council
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -64,12 +65,12 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-hamlet-27's Guard lit stands "about as strong as" the hall, so no relation line names it the decider;
   // the lowest r2r-hamlet whose governing note carries the claim and whose relation line names the Guard as the decider is
   // hamlet-128 (of 200; 143 and 167 print the line with no claim on the note)
-  ['r2r-hamlet-128', 'Holds the title; the decisions that matter are made by Military.', 'The Feudal Stewardship keeps the title; the Military makes the decisions that matter.'], // NAMES-1 (CN1): the article
+  ['r2r-hamlet-128', 'Holds the title; the decisions that matter are made by Military.', 'The Free Elder Council keeps the title; the Military makes the decisions that matter.'], // NAMES-1 (CN1): the article
   // PP9
   ['r2r-hamlet-26', 'Sells ore by the cart; hires workers by the week.', 'Sells ore by the cart, from what the workings still give; hires workers by the week.'],
   ['r2r-hamlet-32', 'Has been sending miners into a gallery they know is unsafe, because the ore there is the richest', 'Has sent miners into a gallery they knew was unsafe, because the ore there was the richest'],
   // PP10: the siege twin (C3525's town); the occupier's own line (C28193's town; a thorp's "gap is narrow")
-  ['bar0-city-under_siege+famine-rand-9', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.', 'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'],
+  ['bar0-city-under_siege+famine-rand-34', 'Carters are waiting at the post because two sets of men each claim the right to collect the toll.', 'The toll post has stood idle since the road closed, and two sets of men each claim the right to collect when it opens.'],
   ['bar0-town-occupied-rand-3', 'so they get their way through petitions and procedure instead.', 'It does not bargain for its way: the Merchant Council carries out what it decides, whatever its numbers.'], // NAMES-1 (CN1): the article
   ['r2r-thorp-27', 'The gap between them and the governing council is narrow. A single shift in patronage, scandal, or armed muscle could swap their positions.', 'It does not bargain for its way: the Household Council carries out what it decides, whatever its numbers.'], // NAMES-1 (CN1): the article
 ]);

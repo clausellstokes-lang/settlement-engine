@@ -92,8 +92,10 @@ const WALLED_HARBOUR = world('city', 'riverside', '1');
 // floors are KEPT, and the arm is driven by ONE stored change on a real walled tunnel town, in
 // UC-2's own `withShare` idiom (undercityMonotoneComponents.test.js): tag 9 (the first walled
 // tunnel town, 0.5) with its stored criminal share set to 40, which reads 0.40.
+// RE-KEYED '9' to '14' on 2026-12-23 (RUN 21; 3d53e4737e, what stands where): tag 9's town digs no tunnel now; 14 is the lowest
+// walled town of the family that digs one, at 0.5 as before.
 const withShare = (s, effective) => ({ ...s, economicState: { ...s.economicState, safetyProfile: { ...(s.economicState?.safetyProfile ?? {}), compound: { criminalEffective: effective } } } });
-const BAND_TOWN = withShare(world('town', 'plains', '9'), 40);
+const BAND_TOWN = withShare(world('town', 'plains', '14'), 40);
 
 /** UC-4's own spelling of a razed wall (`undercityColonization.test.js`), the ONE stored change. */
 const razed = (s) => ({ ...s, defenseProfile: { ...(s.defenseProfile || {}), hasWalls: false, walls: [], institutions: {} } });
@@ -300,6 +302,7 @@ describe('MF-UC5 — the undercity connectivity graph', () => {
   it('ISOLATION IS A FIRST-CLASS VISIBLE FACT, AND IT SAYS WHY: on a town whose criminal share sits between UC-2’s cellar floor and UC-4’s tunnel floor the bypass is a node with nobody to serve and is reported isolated as UNREACHED, the isolation set is exactly the nodes no edge touches with every reason drawn from the closed list, and marking that one component sealed in UC-4’s own spelling re-reports the same node as SEVERED — the cause rather than the symptom', () => {
     const s = BAND_TOWN;
     const base = undercityOf(s);
+    expect(defenseProfileHasWalls(s.defenseProfile), 'premise: a walled town').toBe(true);
     // The premise, read through UC-4's own driver: the share sits inside the window.
     expect(base.drivers.criminalShare).toBe(0.4);
     const g = deriveUndercityConnectivity(s, { undercity: base });

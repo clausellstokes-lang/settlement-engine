@@ -32,7 +32,6 @@
   {"thing": "market", "path": ".institutions[].desc", "text": "game at market", "reason": "figure", "note": "\"at market\": to sell, wherever the selling is", "towns": 1},
   {"thing": "market", "path": ".institutions[].desc", "text": "game to market", "reason": "figure", "note": "\"to market\": to sell, wherever the selling is", "towns": 1},
   {"thing": "market", "path": ".npcs[].physical.clothes", "text": "from a market they want to be asked about", "reason": "hedge", "note": "the clothes came from somewhere else", "towns": 4},
-  {"thing": "market", "path": ".npcs[].secret.stakes", "text": "looking in every market", "reason": "figure", "note": "every market, anywhere", "towns": 2},
   {"thing": "mercenary", "path": ".institutions[].desc", "text": "mercenaries put out to pasture", "reason": "past", "note": "put out to pasture: their service is past", "towns": 6},
   {"thing": "mercenary", "path": ".institutions[].desc", "text": "retired soldiers and mercenaries", "reason": "past", "note": "retired: their service is past", "towns": 18},
   {"thing": "mercenary", "path": ".institutions[].desc", "text": "retired soldiers and sellswords", "reason": "past", "note": "retired: their service is past", "towns": 12},

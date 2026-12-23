@@ -75,7 +75,8 @@ const RELIANCE_NAMES = [
   ['r2r-thorp-34', ' · for food (magical provision)'],
   ['r2r-hamlet-27', ' · for alchemy & reagents'],
   ['r2s-under_siege-town-0', ' · for food (divine provision) and hunting & trapping'],
-  ['r2r-metropolis-1', ' · for bowyer & fletcher, spellcasting services and timber'],
+  // RE-AIMED 2026-12-23 (RUN 22), the same settlement: more of its chains lean on magic now, each named from its own record's note: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-1', ' · for boatbuilding & river transport, bowyer & fletcher, magical items & enchanting, reed & marsh harvest, spellcasting services and timber'],
 ];
 // [seed, the facet that must not print, the facet that prints instead]
 const ACCEPTANCE = [
@@ -96,7 +97,8 @@ const SIEGE_CHAINS = [
 // foundling home) keeps "running": a house of it works on
 const SIEGE_KEEP = [['r2s-under_siege-town-1', 'parish', 'running'], // one of its houses works on
   // RE-AIMED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): a siege does not stop smuggling, so its card keeps its word
-  ['r2r-metropolis-14', 'smuggling', 'entrepot'], ['r2s-under_siege-metropolis-3', 'smuggling', 'entrepot']];
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-14; no siege stands about it now; the lowest of the family under a siege whose smuggling is an entrepot: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-69', 'smuggling', 'entrepot'], ['r2s-under_siege-metropolis-3', 'smuggling', 'entrepot']];
 // RULING SW1b (the chair, 2026-11-15 23:41 UTC; vetoable by the owner; BAR3-CLOSE-SWEEP-A): every crisis that marks houses,
 // not the siege alone. [seed, chain id, the state that must not print, the state that prints instead]
 const CRISIS_CHAINS = [
@@ -109,7 +111,8 @@ const CRISIS_KEEP = [
 ];
 const TRADE = [
   ['r2r-city-35', 'Trade connectivityCollapsed', 'Trade connectivityCritical'],
-  ['r2s-indebted-city-1', 'Trade connectivityCollapsed', 'Trade connectivityCritical'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-indebted-city-1; its trade no longer reads collapsed; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-indebted-city-4', 'Trade connectivityCollapsed', 'Trade connectivityCritical'],
 ];
 // item 5: RECOVERING's v4 is struck where a corrupt official prints; kept where none
 const CRIME_POOL = 'DS-POW-6::capture pressure RECOVERING (strong security, prosperity)';

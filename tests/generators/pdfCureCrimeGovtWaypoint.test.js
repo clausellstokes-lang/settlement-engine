@@ -36,7 +36,10 @@ const readOf = (t) => {
 // Vatansaray and Drumshaw: a smuggling waypoint, no criminal power (the flag raised at 981e60db48), with what each reads now
 const WAYPOINT = /** @type {Array<[string, string, string, string, string[]]>} */ ([
   ['pdfcure-hamlet-1', 'hamlet', 'Vulnerable (decisions shaped from outside)', 'Moderate', []],
-  ['pdfcure-village-53', 'village', 'Anxious — people fear the sickness more than they heed orders', 'Dangerous — Plague Unrest — Plague Conditions', ['Background crime', 'quarantine violation', 'plague profiteering']],
+  // RE-KEYED BY IDENTITY 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): the same village, its one criminal
+  // house and its stability and safety words as they were; its magic stands higher, so its hedge wizard's trade writes "Magical crime" where "Background crime" stood
+  // (`safetyProfile.js`: the background row is written where no other is)
+  ['pdfcure-village-53', 'village', 'Anxious — people fear the sickness more than they heed orders', 'Dangerous — Plague Unrest — Plague Conditions', ['Magical crime', 'quarantine violation', 'plague profiteering']],
 ]);
 // Ventoplenum and Bhagaagam: a Thieves' Guild and a bought hall beside their gangs; the flag and its words stand
 const BORNE = /** @type {Array<[string, string]>} */ ([['pdfcure-town-66', 'town'], ['pdfcure-town-80', 'town']]);

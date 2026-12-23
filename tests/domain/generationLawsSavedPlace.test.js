@@ -86,7 +86,11 @@ vi.mock('../../src/lib/supabase.js', async (importOriginal) => {
 const LONG = 180_000;
 const NOW = '2026-11-22T15:00:00.000Z';
 const TICK_REF = 'world_pulse.saved-place.1';
-/** A town every law WOULD move (measured live in (f)). */
+/**
+ * A town every law WOULD move (measured live in (f)). RE-KEYED 2026-12-23 (RUN 19; 3f08e515fe, the past): was saved-place-town-7, whose standing and fortune
+ * read alike lit and dark now; saved-place-town-8 is the lowest of the family every arm below holds on (each of 0 to 6 leaves a
+ * step of the walk or a law's reading unmoved, and an arm says so).
+ */
 const CONFIG = Object.freeze({
   settType: 'town',
   culture: 'germanic',
@@ -94,7 +98,7 @@ const CONFIG = Object.freeze({
   tradeRouteAccess: 'crossroads',
   monsterThreat: 'civilized',
 });
-const SEED = 'saved-place-town-7';
+const SEED = 'saved-place-town-8';
 
 /** The register's rows, in its own order (the order `birthConfig` spreads the mints). */
 const ROWS = Object.freeze(Object.entries(TREE_LAWS));

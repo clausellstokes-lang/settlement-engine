@@ -93,7 +93,7 @@ const NOT = /** @type {const} */ ([
   // record at the merged tree; the point not traced here); the same card, the famine still silences it
   // RE-AIMED 2026-12-21 (INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares): Grain Sales 4% -> 6%,
   // Entrepôt Trade 13% -> 12%; the same card, the famine still silences it
-  ['r2s-famine-town-1', 'economics', 'Contributes to Grain sales, 6% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt trade, 14% of income'], // RE-AIMED 2026-12-22 (RUN 2, row 575): the income source's name in sentence case; the transit share is 14% of today's birth
+  ['r2s-famine-town-1', 'economics', 'Contributes to Grain sales, 4% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt trade, 9% of income'], // RE-AIMED 2026-12-23 (RUN 22): 6% -> 4% and 14% -> 9%, the same settlement's shares today: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23); // RE-AIMED 2026-12-22 (RUN 2, row 575): the income source's name in sentence case; the transit share is 14% of today's birth
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11): the
   // besieged forge's card claims no share now, and its share prints the siege's mark (the share is still 2% on the record).
@@ -113,9 +113,10 @@ const TWIN = /** @type {const} */ ([
 const KEEP = /** @type {const} */ ([
   ['r2r-thorp-0', 'magic', 'Reliance on magicNone'],
   ['r2r-village-25', 'magic', 'Reliance on magicNone'], // BAR2-LABELS LB1 (2026-11-15): its one dependent a food note the card does not print (no provision): re-keyed
-  ['r2s-famine-town-2', 'economics', 'Many households go short, and hunger is already here.'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-famine-town-2; its hunger is told otherwise now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-famine-town-0', 'economics', 'Many households go short, and hunger is already here.'],
   ['r2r-town-6', 'economics', 'Law enforcement, patrol and gate control here depend on iron brought in'],
-  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt trade, 14% of income'], // 12 -> 14, today's birth, and row 575's sentence case (RUN 2, 2026-12-22); the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge); 13 -> 12 (INCOME SHARES 3, the ordered rule)
+  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt trade, 9% of income'], // RE-AIMED 2026-12-23 (RUN 22): 14% -> 9%, today's shares: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23); // 12 -> 14, today's birth, and row 575's sentence case (RUN 2, 2026-12-22); the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge); 13 -> 12 (INCOME SHARES 3, the ordered rule)
   // RE-KEYED BY IDENTITY (TAIL-DISPLAY-ECON-4, the chair's ruling X25.1): batch 2's silence gave way to the crisis leaf
   // (`crisisStoppedRow.js`), whose table holds the forge and the mine at work under a siege ("Iron & Metalwork": NONE);
   // the Income Sources row prints the same share unmarked. The same town, the same line: it prints again.
@@ -127,7 +128,7 @@ const KEEP = /** @type {const} */ ([
   // 'Contributes to Iron & Metalwork - 2% of income'] claimed a besieged forge at work, which no besieged town can bear under
   // BR11. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a state
   // that cuts no supply and stops no forge: r2r-city-6, no crisis, its iron its own (none bought in).
-  ['r2r-city-6', 'economics', { card: 'Iron & metalwork', line: 'Contributes 3% of income' }], // 4% -> 3%, today's birth, and row 575 (RUN 2, 2026-12-22); THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule); 3% -> 4% at the powers' join (2026-12-21: the same ordered rules, the lanes together)
+  ['r2r-city-6', 'economics', { card: 'Iron & metalwork', line: 'Contributes 4% of income' }], // RE-AIMED 2026-12-23 (RUN 22): 3% -> 4%, today's shares: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23); // 4% -> 3%, today's birth, and row 575 (RUN 2, 2026-12-22); THE SWITCH: card-scoped, the NOT row's positive; 5% -> 3% (INCOME SHARES 3, the ordered rule); 3% -> 4% at the powers' join (2026-12-21: the same ordered rules, the lanes together)
 ]);
 
 afterEach(cleanup);
