@@ -18,6 +18,7 @@ import { deriveCausalState } from '../../src/domain/causalState.js';
 import { defenseWallOf, defenceHeldOf } from '../../src/domain/institutions/defenseInstitutionBuckets.js';
 import { DEFENCE_TUNING, DEFENCE_WEIGHT_REASONS, DEFENCE_WORDS } from '../../src/data/defenceWeights.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): by the branch's own anchors, never by the equality asked, the lowest unlisted seed of the same family: rv2-calm-hamlet-33, -56 -> 44, 52 (14 44 52 188 260 of 400), rv2-calm-village-132, -176 -> 1, 120 (1 5 120 213 of 300), rv2-wartime-village-62 -> 100 (4 100 of 200)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
@@ -336,8 +337,8 @@ describe('the martial will is not paid on the hired branch either (W3)', () => {
   // hold, no crisis on the will), never by the equality asserted: the lowest unlisted seed of its own rv2- family (scanned
   // 0..199, calm-hamlet to 799): calm-hamlet 14 33 56 260; calm-village 5 132 176; wartime-village 4 62
   // (was calm-hamlet-9, calm-hamlet-28, calm-village-1, calm-village-38, wartime-village-30)
-  const READER = ['calm-hamlet-14', 'calm-hamlet-33', 'calm-hamlet-56', 'calm-hamlet-260', 'calm-village-5', 'calm-village-132',
-    'calm-village-176', 'wartime-hamlet-33', 'wartime-village-4', 'wartime-village-62'];
+  const READER = ['calm-hamlet-14', 'calm-hamlet-44', 'calm-hamlet-52', 'calm-hamlet-260', 'calm-village-5', 'calm-village-1',
+    'calm-village-120', 'wartime-hamlet-33', 'wartime-village-4', 'wartime-village-100'];
   /** @type {Array<[string, any]>} */
   const hiredOnly = [];
   beforeAll(async () => {
