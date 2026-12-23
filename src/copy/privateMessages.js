@@ -9,22 +9,23 @@ export const MAIL_WORDS = Object.freeze({
   unread: 'Unread', selectAll: 'Select all', earlier: 'Show earlier messages', loadingEarlier: 'Loading earlier messages\u2026',
   markRead: 'Mark read', markUnread: 'Mark unread', toArchive: 'Archive', toInbox: 'Move to inbox', remove: 'Delete',
   back: 'Back to messages', answer: 'Reply', forward: 'Forward', block: 'Block', unblock: 'Unblock', report: 'Report',
-  send: 'Send', sending: 'Sending\u2026', cancel: 'Cancel', find: 'Find', to: 'To', accountId: 'Account ID', subject: 'Subject', message: 'Message',
+  send: 'Send', sending: 'Sending\u2026', cancel: 'Cancel', find: 'Find', to: 'To', toHint: 'Public name or account ID', subject: 'Subject', message: 'Message',
   forwarded: 'Forwarded message',
   you: 'You',
   loading: 'Loading your messages\u2026', retry: 'Try again',
   loadFailed: 'Your messages did not load.', earlierFailed: 'Earlier messages did not load.', openFailed: 'This message did not load.',
   notChanged: 'This was not changed. Try again.',
-  noOne: 'No one found. Check the account ID.',
+  noOne: "No one found. Check the spelling. Some people don't take messages.",
   sentSaid: 'Sent.',
   blockedSaid: 'Blocked.',
   reportedSaid: 'Reported. Staff can read this message.',
   gone: 'The forwarded message is gone: its writer closed their account.',
-  switchName: 'Private messages', yes: 'Yes', no: 'No',
-  switchOn: 'People who know your account ID can write to you, and you can write to them.',
-  switchOff: "No one can find you or write to you, and you can't write to anyone. SettlementForge can still write to you.",
+  whoName: 'Who can write to you', anyone: 'Anyone', id: 'People with my account ID', nobody: 'No one',
+  idLine: 'Only people who have your account ID can start a conversation with you.',
+  nobodyLine: "No one can find you or write to you, and you can't write to anyone. SettlementForge can still write to you.",
   yourId: 'Your account ID', yourIdUse: 'Give it to people who should be able to write to you.', copy: 'Copy', copied: 'Copied',
   blockedPeople: 'Blocked',
+  openTicket: 'Open the ticket',
   reason: 'Reason', notes: 'Notes', sendReport: 'Send report',
   leaveTitle: 'Leave this page?', leaveBody: 'Your changes are not saved and will be lost.', keep: 'Keep editing', discard: 'Discard changes',
 });
@@ -37,13 +38,14 @@ export const EMPTY_WORDS = Object.freeze({
 
 const HOUR = "That's a lot in one hour. Try again later.";
 const REFUSED = Object.freeze({
-  mail_off: 'Your private messages are off. Turn them on to write.',
+  mail_off: "You've chosen \u201cNo one\u201d under \u201cWho can write to you\u201d. Choose another to write.",
+  mail_wait: "You've already written to this person. You can write again once they answer.",
   mail_closed: "This person can't receive messages right now.",
   mail_not_found: MAIL_WORDS.noOne,
   mail_limit_new: "You've written to 10 new people in a day. Try again tomorrow.",
   mail_limit: HOUR, mail_limit_find: HOUR, mail_limit_report: HOUR,
   mail_body: 'Write a message of 5,000 characters or fewer.',
-  mail_subject: 'Write a subject of 120 characters or fewer.',
+  mail_subject: 'Write a subject of 80 characters or fewer.',
   mail_words: "This message can't be sent. If this is wrong, write to Support.",
 });
 
@@ -54,6 +56,19 @@ const REFUSED = Object.freeze({
 export function refusalWords(code, other = "Your message wasn't sent. Try again.") {
   return (code && Object.hasOwn(REFUSED, code)) ? REFUSED[/** @type {keyof typeof REFUSED} */ (code)] : other;
 }
+
+/** The line of each choice of who can write. @param {'anyone'|'id'|'nobody'} from @param {string} name one's own public name */
+export function whoLine(from, name) {
+  if (from === 'anyone') return `People can find you by your public name, ${name}, or by your account ID.`;
+  return from === 'id' ? MAIL_WORDS.idLine : MAIL_WORDS.nobodyLine;
+}
+
+/** While one's messages are paused: the number of the ticket that decides. @param {string} ticket */
+export const pausedWords = (ticket) => `You can't send private messages until your ticket ${ticket} is resolved.`;
+/** To the one who wrote by a public name and waits for the answer. @param {string} name */
+export const waitsWords = (name) => `You can write again once ${name} answers.`;
+/** To the one who was written to by their public name and has not answered. @param {string} name */
+export const byNameWords = (name) => `${name} found you by your public name and can't write again until you answer.`;
 
 /** What is asked before things are deleted. @param {number} count @param {boolean} [conversation] the one thing is a conversation */
 export function deleteWords(count, conversation = true) {

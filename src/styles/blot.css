@@ -227,3 +227,16 @@
     }
   }
 }
+
+/* THE FIELD YOU WRITE IN TAKES NO BOX (the owner, 2026-12-23: "For this no boxes please like the rest of the website"). While it
+ * is in use the line under its words turns thick, in the ink of those words, so it reads on the paper and on the dark grounds
+ * alike; it stands for the field's own thin line, which steps back. Every button, link and choice keeps the ring. The outline is
+ * transparent, not gone: a screen in forced colours, which paints no shadow, still draws it. One class more than
+ * `.sg :focus-visible` (styles/siteGrammar.css) weighs, so it holds in every build order. It stands in this late sheet because the first
+ * one is full; until this one arrives a field shows the ring (a11y.css). */
+:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image']), textarea, [contenteditable]:not([contenteditable='false']), [role='textbox']):focus-visible {
+  outline-color: transparent;
+  border-radius: 0;
+  border-bottom-color: transparent !important; /* some fields write their thin line inline */
+  box-shadow: inset 0 -2px 0 currentColor;
+}

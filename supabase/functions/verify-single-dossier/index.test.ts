@@ -116,7 +116,7 @@ const paidSession = (overrides: Record<string, unknown> = {}) => ({
 const req = (body: unknown) =>
   new Request('https://edge/verify-single-dossier', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
 

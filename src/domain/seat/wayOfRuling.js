@@ -92,7 +92,8 @@ const WOMAN_RULES = 0.5;
 /** @typedef {{ walls?: boolean, citadel?: boolean, garrison?: boolean, monsters?: boolean, port?: boolean, crossroads?: boolean, wealth?: boolean, academy?: boolean, loneTower?: boolean }} WhatStands */
 
 /**
- * THE MAKEUP OF THE POWERS, one of three or none: far ahead (the next power has two fifths of the holder's weight or less),
+ * THE MAKEUP OF THE POWERS, one of three or none: far ahead (the next power has two fifths of the holder's weight or less, or
+ * no other power counts at all, as in most thorps),
  * many small (five powers or more, the largest at 25.5 in a hundred or less), near equal (the next has three quarters or more).
  * It is read on the powers' OWN weights.
  * @param {number} seat the holder's own weight @param {ReadonlyArray<number>} others every other power's
@@ -100,7 +101,8 @@ const WOMAN_RULES = 0.5;
  */
 export function makeupOf(seat, others) {
   const stand = others.filter((n) => n > 0);
-  if (!stand.length || !(seat > 0)) return null;
+  if (!(seat > 0)) return null;
+  if (!stand.length) return 'far_ahead';
   const next = Math.max(...stand);
   if (next <= seat * MAKEUP_BOUNDS.farAhead) return 'far_ahead';
   const all = stand.reduce((a, b) => a + b, seat);

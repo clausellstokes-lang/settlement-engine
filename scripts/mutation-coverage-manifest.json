@@ -5877,6 +5877,42 @@
       "kind": "rationale",
       "rationale": "TOWN WEIGHT 2, (b2): THE RULE OF WEIGHT IN THE SIMULATOR'S OWN RUN (`src/generators/weightPass.js`, called once on the final record in `generateSettlementPipeline.js`, by the chair's ruling (B) of 11:49 UTC on 2026-12-19). Introduced by commit bb7ef25bb3 (2026-12-19: \"TOWN WEIGHT 2 (b2): the rule of weight on the simulator's final record, by the chair's ruling (B)\"); the lane's record names it (docs/chair/2026-12-18/twenty-third/fixes-2/STATE.md). WHY RATIONALE, NOT kind:'mutation': it forges real settlements and reads the finished record; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
     },
+    "tests/data/keepersSecrets.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S13: the secrets of the keeper of a house and of its quarter, whole and in their order. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/blocSpeaksForItself.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S14: a second group of one kind has the line of the kind it leans on, never its host's. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/excludedGovernment.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S16: a government the DM excludes does not stand. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/forcedServiceOffered.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S8: a service the DM forces is offered where its house stands. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/people/fathersNameAfterMac.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S11: a name that begins with Mac is never a father's name, and no second name repeats the word before it. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/power/merchantsAndLandedFamilies.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S15: what a noble power's card says of the merchants is true of the two shares. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/regenDealsTheProminentTie.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S6: people made anew get a prominent tie of their own. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/wardedWeaponsNeedMagic.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S9: no house sells warded weapons where magic does not exist. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
+    "tests/generators/worstEventLine.test.js": {
+      "kind": "rationale",
+      "rationale": "SAMPLE CURES S18: the line on a place's worst event does not contradict itself. WHY RATIONALE, NOT kind:mutation: it was red on the parent commit and is green with the cure; it reads the finished record or the table itself; no standing plant for it stands in the sweep. Written 2026-12-23."
+    },
     "tests/lint/governmentNeverAPower.walker.test.js": {
       "kind": "rationale",
       "rationale": "THE GUARD (GOVERNMENT ONE 14): NO GOVERNMENT IS A POWER. Introduced by commit cc03b94bd9 (2026-12-22: \"ONE 14: the guard: no government is a power, through every door and in every list\"); the lane's record names it (docs/chair/2026-12-21/twenty-fifth/government-1/STATE.md). WHY RATIONALE, NOT kind:'mutation': it reads the source or the tables as they stand, with its own controls; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
@@ -6544,6 +6580,14 @@
     "tests/security/usageTotals.pglite.test.js": {
       "kind": "rationale",
       "rationale": "migration 262 on the WHOLE chain as the hosted platform runs it (tests/security/hostedDefaultHarness.js): the totals of a day and the reports, their closed lists, the fold of fewer than three people, and the server's role alone may call any of it. Introduced by commit 13f459a726 (2026-12-23: 'Telemetry (R118), part 2: file 262, the totals and the reports'). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
+    },
+    "tests/lint/humanCheckTokens.walker.test.js": {
+      "kind": "rationale",
+      "rationale": "over the whole of src, every call of the sign-in service that takes the token of the human check names it, and every call to the app's own sign-in actions hands one on; the methods are read from the installed library. Introduced by commit 41f3cd952c (2026-12-23, lane/human-2026-12-23). WHY RATIONALE, NOT kind:'mutation': no standing plant for it stands in the sweep. Row written by JOIN 1 on 2026-12-23, where the joined copy was found without one."
+    },
+    "tests/security/sendingPause.pglite.test.js": {
+      "kind": "rationale",
+      "rationale": "migration 263 on the WHOLE chain, called in the browser's own role: the same message or comment sent many times opens a ticket in the sender's name and pauses that kind of sending until the ticket ends; the copy of the words lasts no longer than the pause. Introduced by commit 7316fd4c7f (MESSAGES 3, 2026-12-23); the plants made on scratch copies are in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by JOIN 1 on 2026-12-23, where the joined copy was found without one."
     },
     "tests/security/privateMessages.pglite.test.js": {
       "kind": "rationale",

@@ -145,6 +145,15 @@ function normalizedName(value) {
   return String(value || '').trim().toLowerCase();
 }
 
+/** `UPGRADE_CHAINS` by its lesser name, and `SUBSUMPTION_RULES` by each lesser's normalized name with the greaters' normalized phrases: built once from the two tables above (FORGE SPEED), which stay the one spelling. @type {Map<string, Set<string>>} */
+const UPGRADES_OF = new Map();
+for (const [lesser, greater] of UPGRADE_CHAINS) UPGRADES_OF.set(lesser, (UPGRADES_OF.get(lesser) ?? new Set()).add(greater));
+/** @type {Map<string, string[]>} */
+const ABSORBERS_OF = new Map();
+for (const rule of SUBSUMPTION_RULES) {
+  for (const lesser of rule.lesser.map(normalizedName)) ABSORBERS_OF.set(lesser, [...(ABSORBERS_OF.get(lesser) ?? []), normalizedName(rule.greater)]);
+}
+
 /**
  * True when `greaterName` is the centralized ladder reason that
  * `lesserName` may be absent from a normalized roster.
@@ -154,18 +163,12 @@ export function institutionLadderEvicts(greaterName, lesserName) {
   const lesser = String(lesserName || '');
   if (!greater || !lesser) return false;
 
-  if (UPGRADE_CHAINS.some(([candidateLesser, candidateGreater]) => (
-    candidateGreater === greater && candidateLesser === lesser
-  ))) {
-    return true;
-  }
+  if (UPGRADES_OF.get(lesser)?.has(greater)) return true;
 
+  const absorbers = ABSORBERS_OF.get(normalizedName(lesser));
+  if (!absorbers) return false;
   const normalizedGreater = normalizedName(greater);
-  const normalizedLesser = normalizedName(lesser);
-  return SUBSUMPTION_RULES.some(rule => (
-    normalizedGreater.includes(normalizedName(rule.greater))
-    && rule.lesser.some(candidate => normalizedName(candidate) === normalizedLesser)
-  ));
+  return absorbers.some(phrase => normalizedGreater.includes(phrase));
 }
 
 /**

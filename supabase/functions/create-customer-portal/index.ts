@@ -7,9 +7,9 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
 import Stripe from 'https://esm.sh/stripe@14.14.0?target=deno';
-import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
+import { botGuard } from '../_shared/requestMeta.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
-import { checkUserIpRate } from '../_shared/rateLimit.ts';
+import { checkUserIpRate, countedCaller } from '../_shared/rateLimit.ts';
 import { logError } from '../_shared/logError.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
@@ -84,11 +84,10 @@ export async function handleCreateCustomerPortal(
     // rate-limit audit). Reuses ingest_check_rate (migration 036), FAIL-CLOSED,
     // with a function-scoped 'ccp' key prefix so buckets never collide with
     // ingest-events' bare keys. DEPLOY rides the owner batch.
-    const { ip } = readRequestMeta(req);
     const underRate = await checkUserIpRate(supabaseAdmin, {
       prefix: 'ccp',
       userId: user.id,
-      ip,
+      ip: countedCaller(req),
       userMax: 20,
       userWindowSeconds: 3600,
       ipMax: 60,

@@ -233,7 +233,8 @@
   border-radius: 0;
 }
 .sg .sg-help-line { margin: var(--space-2) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary); }
-/* The focus mark is the product's own (a11y.css *:focus-visible, 3 px --sf-focus); the grammar never removes it. */
+/* The focus mark is the product's own (a11y.css *:focus-visible, 3 px --sf-focus; a field you write in takes the thick line
+   of blot.css instead); the grammar never removes it. */
 .sg :focus-visible { outline: 3px solid var(--sf-focus); outline-offset: 2px; }
 
 /* ------------------------------------------------------------------ 9. FOLDED FILTERS */

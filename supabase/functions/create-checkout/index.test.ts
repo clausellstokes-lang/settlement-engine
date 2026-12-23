@@ -23,6 +23,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 
 const scopedEnv = installScopedTestEnv({
+  PURCHASES_OPEN: 'true',
   STRIPE_SECRET_KEY: 'sk_test_dummy',
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
@@ -130,7 +131,7 @@ function makeAdminClient(
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://edge/create-checkout', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body),
   });
 

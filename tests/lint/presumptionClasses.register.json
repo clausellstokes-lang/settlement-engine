@@ -1,7 +1,7 @@
 {
  "about": "THE PRESUMPTION-CLASSES WALKER'S REGISTER (tests/lint/presumptionClasses.walker.test.js; BAR6-GUARD, the chair's ruling BG1 of 2026-11-16). TODAY'S DEBT, SHRINK-ONLY: one row a (file, class, line) that held a presumption-class word and declared nothing that answers it at the base. A row is [class, status at the base, the line's first 120 characters, literalHash(the whole line)]. Written ONLY by scripts/presumption-classes-door.mjs: --shrink removes the rows a cure leaves stale and lowers the ceiling; --bank debt-at-base banks only a line whose whole literal stood in its file at the base. A NEW line is never banked: it declares. THE BASE MOVED ONCE, by the twenty-fifth chair's word of 2026-12-22, from afa46d644 to the whole copy at c9cd959862: 438 lines, after the base: whole copy, December, are debt written down, not cured, and the ceiling only falls from there. No other seat edits this file or the walker (BG1); the round's close re-banks it through its door.",
  "base": "c9cd959862",
- "ceiling": 2178,
+ "ceiling": 2177,
  "rows": {
   "src/components/PrivacySettings.jsx": [
    ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
@@ -764,7 +764,7 @@
    ["size","none","If that arrangement became known, the district would close, and the person paid would deny it first","355066520b0e7470"],
    ["size","none","The gang thinks the streets were lost in fair fights; if they knew the truth, they would turn","377aaff064f0ad2c"],
    ["size","none","Builds to order; half paid at the start, a quarter at the launch, the rest at delivery.","53df80a5b92b2cb8"],
-   ["size","none","The women are close to turning on the madam, and they know a great deal about the district's customers","5575717c05a82f43"],
+   ["size","none","The women are close to turning on the keeper, and they know a great deal about the district's customers","a91463e01704d432"],
    ["size","none","Takes a monthly payment to keep patrols away from certain streets on certain nights","7626d9683dc35c81"],
    ["size","none","The streets that were left alone have seen crimes, and the payments are written down somewhere","8c1fad66f606ca49"],
    ["size","none","Offers a drink and a seat; asks who recommended the district.","992c8f666eeda1b3"],
@@ -2534,8 +2534,7 @@
    ["threat","none","The guild is stronger than they are. They can only make arrests where it is safe to, and everyone knows it.","1775747a779825d8"]
   ],
   "src/generators/power/governanceNarrative.js": [
-   ["office","none",", factionCategories.js), not its name sniffed for \"garrison\"; measured equal over the 720\n    seatIsMilitary: factions.f","2b7817565cc2eb84"],
-   ["office","none"," +\n      ' filed a formal protest. The protest was returned unread.',\n    // OWNER-WORDS-DOSSIER item 3b (2026-11-09): t","5d9e440d81ffffc4"],
+   ["office","none","Two noble houses are contesting the succession. Both have legal arguments. Both have soldiers. The settlement is watchin","1f72e4a8ded426d8"],
    ["office","none","Several households disappeared following a tax audit. The garrison commander has not been available for comment.","bd3bae1f4216b53a"],
    ["office","none","The commander-prelate has declared a heresy investigation into a rival settlement. The garrison is mobilizing.","c569631ebc99e1ad"],
    ["office","none","A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and ha","e3079fde4df0f720"],
@@ -2547,10 +2546,10 @@
    ["sovereign","none","The crown has called in military levies from the noble houses. Two houses have complied. One has not, and has not explai","01292ea36b18660c"],
    ["sovereign","none","Monster attacks on the outlying farms have not stopped. The village is debating whether to build proper defences or peti","387f2fd177af823b"],
    ["sovereign","none","A noble house passed intelligence to a rival power. The crown knows. The house denies it. The crown cannot yet afford to","47888eee209aa763"],
-   ["sovereign","none"," +\n      ' filed a formal protest. The protest was returned unread.',\n    // OWNER-WORDS-DOSSIER item 3b (2026-11-09): t","5d9e440d81ffffc4"],
-   ["sovereign","none","\n      : 'A farmstead a short walk from here was destroyed last night. The family is gone. No one is going to look for t","94a700051589bf2f"],
+   ["sovereign","none","The crown owes the noble houses more than it can repay. Three of its decisions this year were reversed after private mee","7e4e6623fd3b05c6"],
    ["sovereign","none","The crown's last order took six weeks to get through the noble houses that were meant to pass it on. The crown and the n","dbee79551cb60b28"],
-   ["sovereign","none","A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and ha","e3079fde4df0f720"]
+   ["sovereign","none","A noble house has begun recruiting its own soldiers beyond its traditional levy obligation. The crown has noticed and ha","e3079fde4df0f720"],
+   ["sovereign","none","The throne is vacant and the council of succession has deadlocked. Every power that benefits from the current stalemate ","ef30464a28ba73bb"]
   ],
   "src/generators/power/governingStressVignettes.js": [
    ["goods","none","The garrison has doubled and the crown pays its bills, so contracts for grain, leather and ironwork go to anyone who can","c947322632a6dab8"],

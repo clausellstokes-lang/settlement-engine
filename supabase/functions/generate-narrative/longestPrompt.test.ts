@@ -69,7 +69,7 @@ async function run(body: Row | string) {
   console.info = console.error = console.warn = () => {};
   try {
     const res = await handleGenerateNarrative(
-      new Request('https://edge/generate-narrative', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: typeof body === 'string' ? body : JSON.stringify(body) }),
+      new Request('https://edge/generate-narrative', { method: 'POST', headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: typeof body === 'string' ? body : JSON.stringify(body) }),
       { userClient: () => user, adminClient: () => admin },
     );
     const text = await res.text();

@@ -39,7 +39,7 @@ import { random as _rng } from '../../kernel/rngContext.js';
 import { onStream, seatHouseOf, SEAT_CARD_ID } from './representatives.js';
 import { birthFactsOf } from '../../domain/facts/factsOf.js';
 import { pairSharesPlaceOf } from './pairPlace.js';
-import { sharesPower } from '../../domain/facts/sharedPower.js';
+import { powersMeet, powersOf, sharesPower } from '../../domain/facts/sharedPower.js';
 import { tieArchetype } from '../npc/tieKind.js';
 import { widenedTie } from '../npc/tieWiden.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
@@ -190,9 +190,11 @@ export function drawTies(cards, place, rng, only = {}) {
   // its own fork exactly as before (the target, the kind, the strength); then the prose, which draws nothing, in the same
   // order. So the pair's ties are known before a line is chosen, and a pair's SECOND tie takes the temper of its first
   // (`inTemperOf`): no draw is added, moved or re-ordered.
+  const powers = new Map(cast.map((c) => [c, powersOf(c)])); // each card's powers read once: no draw writes a membership
   const drafts = sources.map((from) => {
+    const mine = /** @type {Set<string>} */ (powers.get(from));
     const others = cast.filter((c) => c !== from && c.id !== from.id);
-    const weights = others.map((c) => weightOf.get(c) * (sharesPower(from, c) ? SHARED_POWER_FACTOR : 1));
+    const weights = others.map((c) => weightOf.get(c) * (powersMeet(mine, /** @type {Set<string>} */ (powers.get(c))) ? SHARED_POWER_FACTOR : 1));
     const fork = family.fork(String(from.id));
     const handler = handlerOf(from);
     const forced = handler || (isOtherMint(from) && seatCard && seatCard !== from && seatCard.id !== from.id ? seatCard : null);

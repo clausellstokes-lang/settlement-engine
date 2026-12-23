@@ -4,22 +4,22 @@ import Pill from '../../primitives/Pill.jsx';
 import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
 import { ActionLine } from '../../organic/ActionLine.jsx';
 import { BODY, CARD_HDR, GOLD_SOFT, GOLD_TXT } from '../../theme.js';
-import { MAIL_WORDS as W, blockWords, deleteWords, refusalWords } from '../../../copy/privateMessages.js';
+import { MAIL_WORDS as W, blockWords, byNameWords, deleteWords, refusalWords, waitsWords } from '../../../copy/privateMessages.js';
 import { accountDate } from '../../../lib/accountDates.js';
 import { usedTool } from '../../../lib/usage.js';
 import { GHOST_LINE } from '../accountTheme.js';
 import MailWriting from './MailWriting.jsx';
-import { Forwarded, MailWords, ReportMessage, Said, TALL } from './MailParts.jsx';
+import { Forwarded, MailWords, Paused, ReportMessage, Said, TALL } from './MailParts.jsx';
 
 /**
  * MailConversation: A CONVERSATION OPENED, OR ONE MESSAGE OF THE SITE (MESSAGES 2). Opening it marks it read. The conversation
- * stands oldest message first, "Reply" its chief action; the site's message keeps its look and "Reply in Support".
+ * stands oldest message first, "Reply" its chief action (while one's messages are paused, `paused` the ticket's number, its line in the place of Reply and Forward), and says where one of the two waits for the other's answer; the site's message keeps its look and "Reply in Support".
  * @param {{ mail: any, readSiteMessage: (id: string) => Promise<any>, open: { source: string, id: string, unread: boolean, archived: boolean },
- *   act: (source: string, ids: string[], state: string) => Promise<void>, messagesOn: boolean|null, leaveRef: { current: any },
- *   onBack: () => void, onForward: (forward: any) => void, onAnswered: () => void, onBlocked: () => void,
+ *   act: (source: string, ids: string[], state: string) => Promise<void>, messagesOn: boolean|null, paused: string|null, onTicket: () => void, onPaused: () => Promise<void>, leaveRef: { current: any },
+ *   onBack: () => void, onForward: (forward: any) => void, onAnswered: (sent: any) => void, onBlocked: () => void,
  *   onReplyInSupport?: (message: any) => void }} props
  */
-export default function MailConversation({ mail, readSiteMessage, open, act, messagesOn, leaveRef, onBack, onForward, onAnswered, onBlocked, onReplyInSupport }) {
+export default function MailConversation({ mail, readSiteMessage, open, act, messagesOn, paused, onTicket, onPaused, leaveRef, onBack, onForward, onAnswered, onBlocked, onReplyInSupport }) {
   const site = open.source === 'site';
   const [shown, setShown] = useState(/** @type {any} */ (null));
   const [failed, setFailed] = useState(false);
@@ -133,13 +133,14 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
           <div className="mail-words mail-words--plain">{shown.body}</div>
         </div>
         <Said said={said} />
+        {paused && !question && <Paused ticket={paused} onTicket={onTicket} />}
         {question || (
           <div className="mail-acts">
             {shown.kind === 'direct' && <Button variant="primary" onClick={() => onReplyInSupport?.(shown)} style={TALL}>Reply in Support</Button>}
-            <Button variant="secondary" onClick={() => forwardOn({
+            {!paused && <Button variant="secondary" onClick={() => forwardOn({
               source: 'site', id: shown.id, subject: shown.subject,
               shown: { from: W.site, at: shown.createdAt || shown.deliveredAt, subject: shown.subject, body: shown.body, plain: true },
-            })} style={TALL}>{W.forward}</Button>
+            })} style={TALL}>{W.forward}</Button>}
             {acts}
           </div>
         )}
@@ -147,7 +148,9 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
     );
   }
 
-  const cannot = shown.blocked || shown.canWrite ? null : refusalWords(messagesOn === false ? 'mail_off' : 'mail_closed');
+  const cannot = shown.blocked || paused ? null
+    : shown.waits ? waitsWords(shown.name)
+      : !shown.canWrite ? refusalWords(messagesOn === false ? 'mail_off' : 'mail_closed') : null;
   return (
     <article className="mail-open" aria-labelledby="mail-subject">
       {back}
@@ -170,12 +173,12 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
               }} />
             ) : (
               <div className="mail-message__acts">
-                <ActionLine words={W.forward} onClick={() => leave(() => forwardOn({
+                {!paused && <ActionLine words={W.forward} onClick={() => leave(() => forwardOn({
                   source: 'person', id: m.id, subject: shown.subject,
                   // the copy of a copy keeps the first writer; where that copy is gone, the message's own words go, as the server sends them.
                   // A person's message goes without its subject (it is the opener's of the conversation), as the server keeps it.
                   shown: m.forwarded && !m.forwarded.gone ? m.forwarded : { from: m.mine ? W.you : shown.name, at: m.at, subject: '', body: m.body },
-                }))} />
+                }))} />}
                 {!m.mine && !m.reported && <ActionLine words={W.report} onClick={() => setReporting(m.id)} />}
               </div>
             )}
@@ -184,14 +187,16 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
         ))}
       </ol>
       <Said said={said} />
-      {answering ? (
-        <MailWriting mail={mail} thread={open.id} leaveRef={leaveRef} onCancel={() => setAnswering(false)}
-          onSent={() => { leaveRef.current = null; setAnswering(false); setSaid({ words: W.sentSaid }); onAnswered(); load(); }} />
+      {answering && !paused ? (
+        <MailWriting mail={mail} thread={open.id} leaveRef={leaveRef} onPaused={onPaused} onCancel={() => setAnswering(false)}
+          onSent={(sent) => { leaveRef.current = null; setAnswering(false); setSaid({ words: W.sentSaid }); onAnswered(sent); load(); }} />
       ) : question || (
         <>
+          {shown.byName && !shown.blocked && <Said said={{ words: byNameWords(shown.name) }} />}
+          {paused && <Paused ticket={paused} onTicket={onTicket} />}
           {cannot && <Said said={{ words: cannot }} />}
           <div className="mail-acts">
-            {shown.canWrite && !shown.blocked && <Button variant="primary" onClick={() => { setSaid(null); setAnswering(true); }} style={TALL}>{W.answer}</Button>}
+            {!paused && shown.canWrite && !shown.waits && !shown.blocked && <Button variant="primary" onClick={() => { setSaid(null); setAnswering(true); }} style={TALL}>{W.answer}</Button>}
             {acts}
             {!shown.blocked && <Button variant="secondary" disabled={busy} onClick={() => setAsking('block')} style={TALL}>{W.block}</Button>}
           </div>

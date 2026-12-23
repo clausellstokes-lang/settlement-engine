@@ -2,7 +2,7 @@ import { withConflictRelations } from './factionDynamics.js'; import { wordsAtFi
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
 import { settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from './power/rosterText.js'; import { settleCrisisMoves } from './power/crisisBonds.js';
-import { weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
+import { weighedProsperityOf, weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
 /**
  * generateSettlementPipeline.js — Pipeline-based settlement generation.
  *
@@ -18,10 +18,10 @@ import { createPRNG, generateSeed } from '../kernel/prng.js';
 import { setActiveRng, clearActiveRng, getActiveRng } from '../kernel/rngContext.js';
 import { runPipeline } from './pipeline.js';
 import { drawTies, tieRoleOf } from './people/ties.js'; // 127-35: tieRoleOf, a tie's stored copy of a role
-import { generateRepresentatives } from './people/representatives.js';
+import { generateRepresentatives, onStream } from './people/representatives.js';
 import { dealGoals, refuseWantsBesideSecrets } from './people/goals.js'; // GOALS-2: the want refused beside the secret, a post-pass (twice)
 import { dealRareSecrets } from './people/rareSecrets.js'; // SECRETS-1: the very rare secrets, beside the goals
-import { generateConflicts } from './powerGenerator.js';
+import { generateConflicts, genRelNarrative } from './powerGenerator.js';
 import { carryBornQuarrels } from './power/conflicts.js';
 import { generateHistory } from './historyGenerator.js';
 import { enrichNpcCoherence, withHallCapture } from './narrativeGenerator.js'; // MERGE-CAR: CENSUS-4 R12's fitFactionRoster retired (the chair's SC-1 ruling: superseded by construction — memberships born by rank)
@@ -85,6 +85,8 @@ import { boundReflexives } from '../data/people/personMention.js'; import { deal
  *   `config` retain the conservative direct-caller meaning of explicit inputs.
  * @param {Object} [options.contentProvenance] - Exact reviewed environment and
  *   optional campaign-binding identity retained beside materialized definitions.
+ * @param {boolean} [options.prosperityAlone] - The rule of weight's second run (FORGE SPEED): it reads the
+ *   prosperity and nothing else, so the run ends where that figure is final and answers it alone.
  * @returns {Object} Complete settlement data object (same shape as old generateSettlement)
  */
 export function generateSettlementPipeline(config = {}, importedNeighbour = null, options = {}) {
@@ -148,11 +150,16 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
     _traceClock: 0,
   };
 
-  const run = () => runPipeline(initialContext, rng, { onStep: options.onStep, pins: /** @type {{ pins?: Record<string, unknown> }} */ (options).pins });
+  const prosperityAlone = options.prosperityAlone === true;
+  const run = () => runPipeline(initialContext, rng, { onStep: options.onStep, pins: /** @type {{ pins?: Record<string, unknown> }} */ (options).pins, ...(prosperityAlone ? { until: 'generateNarratives' } : {}) });
 
   const finalCtx = options.customContent !== undefined
     ? withCustomContent(options.customContent, run)
     : run();
+
+  if (prosperityAlone) { // every step after `generateNarratives` leaves the prosperity and what the rule weighs it by (the houses, the road, the crises, the resources) as they stand; the rule is laid as on a final record
+    return { economicState: { prosperity: weighedProsperityOf(finalCtx) } };
+  }
 
   // Attach seed to settlement for replay
   if (finalCtx.settlement) {
@@ -206,7 +213,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
 
   const standingsWrittenOn = standingRosterOf(finalCtx.settlement?.powerStructure?.factions);
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) finalCtx.settlement = settleCrisisMoves(finalCtx.settlement); // the grid's law: the houses asked again, with their people's ties and the powers' quarrels
-  if (/** @type {{ unweighed?: boolean }} */ (options).unweighed !== true) weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs; TOWN SECOND 1 (the chair's ruling of 05:25 UTC on 2026-12-20): not where the town editor's institution kinds ask with `unweighed`, whose seam lays the rule once
+  if (/** @type {{ unweighed?: boolean }} */ (options).unweighed !== true) weighFinalRecord(finalCtx.settlement, () => generateSettlementPipeline(withoutForcedToggles(config), importedNeighbour, { seed, customContent: options.customContent, prosperityAlone: true }), /** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? null); // TOWN WEIGHT 2 (the chair's ruling (B) of 2026-12-19): the rule of weight; the second run only where a forced institution weighs; TOWN SECOND 1 (the chair's ruling of 05:25 UTC on 2026-12-20): not where the town editor's institution kinds ask with `unweighed`, whose seam lays the rule once
   if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) { // the grid's law: the standing sentences on the last figures (Organized Crime's is laid last)
     finalCtx.settlement.powerStructure = settleStandingToRoster(finalCtx.settlement.powerStructure, standingsWrittenOn, standingForceOf(finalCtx.settlement.institutions));
   }
@@ -636,6 +643,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // RECORD's power structure, re-reading the writer's own birth seed (`rederive`) — draw-free, so it moves no draw.
     const hallStructure = withHallCapture({ ...settlement, config, npcs: goaledRoster }, goaledRoster, { rederive: true });
     const powerStructure = hallStructure ? withConflictRelations(hallStructure, drawnQuarrels) : hallStructure;
+    /* SAMPLE CURES S6: the prominent tie is dealt anew among the people who stand, on a child stream of its own as at a birth; a phrase the maker wrote stays theirs */ const dealtTie = onStream(getActiveRng().fork('prominent-relationship'), () => genRelNarrative({ ...settlement, config, npcs: goaledRoster, relationships: finalRelationships })) ?? null; const ownPhrase = /** @type {any} */ (settlement)._userEdits?.['prominentRelationship.phrasing']; const prominentRelationship = ownPhrase && 'value' in ownPhrase ? { ...dealtTie, phrasing: ownPhrase.value } : dealtTie;
     // the record's trace keeps every other step's run; the subject's run is the regeneration's (re-stamped on the
     // trace's own clock, ts = position). Dormant: a record with no allegiance before or after carries no new key.
     const priorTrace = Array.isArray(/** @type {any} */ (settlement).simulationTrace) ? /** @type {any} */ (settlement).simulationTrace : [];
@@ -645,7 +653,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       : {};
     return {
       npcs: goaledRoster,
-      relationships: finalRelationships,
+      relationships: finalRelationships, prominentRelationship,
       conflicts,
       // the derived hall, returned so the record holds what a full generation of this cast holds (absent on a record
       // with no power structure, so its parts keep the key set they always had). FIX-SECTION-REGEN cause 2: the

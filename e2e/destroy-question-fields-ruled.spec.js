@@ -53,7 +53,8 @@ function readField(el) {
     ground: alpha(cs.backgroundColor) > 0 ? cs.backgroundColor : null,
     box: { top: side('Top'), right: side('Right'), left: side('Left') },
     rule: side('Bottom'),
-    ring: cs.outlineStyle !== 'none' ? parseFloat(cs.outlineWidth) || 0 : 0,
+    ring: cs.outlineStyle !== 'none' && alpha(cs.outlineColor) > 0 ? parseFloat(cs.outlineWidth) || 0 : 0,
+    line: /inset/.test(cs.boxShadow) && alpha(cs.boxShadow) > 0 ? Math.abs(parseFloat(cs.boxShadow.replace(/^rgba?\([^)]*\)\s*\S+\s+/, ''))) || 0 : 0,
   };
 }
 
@@ -111,7 +112,17 @@ for (const [width, height] of [[620, 900], [1440, 900]]) {
       expect(rest.rule, `${width}: "${name}" stands on a rule`).toBeGreaterThanOrEqual(1);
       await field.focus();
       const held = await field.evaluate(readField);
-      expect(held.ring, `${width}: "${name}" keeps the keyboard's ring`).toBeGreaterThanOrEqual(3);
+      // RE-AIMED (the owner's order of 2026-12-23: "For this no boxes please like the rest of the website"): the field in use draws
+      // no box, not the ring's either; the line under its words turns thick instead (styles/blot.css).
+      expect(held.ring, `${width}: "${name}" draws no box while it is in use`).toBe(0);
+      expect(held.box, `${width}: "${name}" draws no box while it is in use`).toEqual({ top: 0, right: 0, left: 0 });
+      expect(rest.line, `${width}: "${name}" at rest has its thin line alone`).toBe(0);
+      expect(held.line, `${width}: "${name}" in use stands on a thick line`).toBeGreaterThanOrEqual(2);
     }
+    // the ring stays on what is pressed: the next stop of the keyboard after the last field
+    await page.keyboard.press('Tab');
+    const pressed = await page.evaluate(() => { const e = document.activeElement; const cs = getComputedStyle(e); return { tag: e.tagName, ring: cs.outlineStyle !== 'none' && !/, 0\)$/.test(cs.outlineColor) ? parseFloat(cs.outlineWidth) || 0 : 0 }; });
+    expect(pressed.tag, `${width}: the keyboard goes on to a button`).toBe('BUTTON');
+    expect(pressed.ring, `${width}: a button keeps the keyboard's ring`).toBeGreaterThanOrEqual(3);
   });
 }

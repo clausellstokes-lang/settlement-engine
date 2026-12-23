@@ -46,7 +46,7 @@ echo "[verify-email] POST ${URL}"
 echo "[verify-email] template: welcome"
 echo ""
 
-curl -sS -X POST "$URL" \
+curl -sS -A "Mozilla/5.0 (mail check)" -X POST "$URL" \
   -H "Authorization: Bearer ${JWT}" \
   -H "Content-Type: application/json" \
   -d '{"template":"welcome","payload":{"displayName":"verify-email smoke test"}}' \

@@ -248,8 +248,8 @@ export function materializeInstitutionServiceRolls(input) {
     config,
     worldLaw,
   } = input;
-  const criminalEffective =
-    getInstFlags(config, institutions).criminalEffective;
+  const flags = getInstFlags(config, institutions); // one reading for the pass: the config, the roster and its houses stand still in it
+  const { criminalEffective } = flags;
   const seen = new Set();
   const materializedByIdentity = new Map();
   const ambiguousDefinitionKeys = new Set();
@@ -312,7 +312,11 @@ export function materializeInstitutionServiceRolls(input) {
         service.category,
       )) continue;
       const identityKey = availableServiceIdentityKey(service);
-      if (seen.has(identityKey)) {
+      // A SERVICE THE DM FORCED IS OFFERED wherever the world's own law allows it: every roll below is made as it always was, and none
+      // of them, nor a like-named service another house's roll left out, holds a forced one back.
+      const forced = service.forced === true;
+      const leftOutBefore = seen.has(identityKey) && !materializedByIdentity.has(identityKey);
+      if (seen.has(identityKey) && !(forced && leftOutBefore)) {
         const materialized = materializedByIdentity.get(identityKey) || [];
         for (const existing of materialized) {
           if (ambiguousDefinitionKeys.has(identityKey)) {
@@ -354,8 +358,7 @@ export function materializeInstitutionServiceRolls(input) {
         : getServiceTierInfo(
             service.name,
             institution.name,
-            config,
-            institutions,
+            flags,
           );
       const category = customService
         ? (
@@ -368,7 +371,7 @@ export function materializeInstitutionServiceRolls(input) {
 
       // Preserve the old short-circuit order: both rng calls are conditional,
       // and changing their sequence would perturb all later seeded output.
-      if (
+      const rolled = leftOutBefore || (
         !(
           category === 'criminal'
           && isCriminalProvider(institution)
@@ -379,14 +382,14 @@ export function materializeInstitutionServiceRolls(input) {
           && demandMultiplier < 1
           && rng() > demandMultiplier
         )
-        && buckets[category]
-      ) {
+      );
+      if ((rolled || forced) && buckets[category]) {
         // CENSUS-1f (site 15): resolved AFTER the rolls, so no roll moves.
-        const row = resolveServiceRow(service, facts);
+        const row = resolveServiceRow(service, facts) ?? (forced ? service : null);
         if (!row) continue;
         // COHERENCE-UPKEEP (ruling 4): a bought service is kept as far as the place can pay, by a
         // draw-free roll; the seeded rolls above are untouched.
-        const bought = !customService && !isOwnService(service, String(institution.name || '')) && (BOUGHT_CATEGORIES.has(category)
+        const bought = !forced && !customService && !isOwnService(service, String(institution.name || '')) && (BOUGHT_CATEGORIES.has(category)
           || serviceDomainOf(service.name, institution.name) === 'commercial');
         const share = bought ? boughtShare('services', keep) : 1;
         if (share < 1 && upkeepRoll(upkeepSeed, String(institution.name || ''), String(service.name || '')) >= share) {

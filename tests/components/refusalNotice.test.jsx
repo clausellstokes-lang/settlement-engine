@@ -256,6 +256,8 @@ describe('the lane records a reason for every gate it closes', () => {
   }
   test('engine_rate_limited: the service\'s typed refusal records its own reason and says its own sentence', () =>
     engineRefusalSaysItsOwnSentence('engine_rate_limited', 'ENGINE_RATE_LIMITED', 'refusals.engineRateLimited.body'));
+  test('engine_signed_out_busy: the service\'s typed refusal records its own reason and says its own sentence', () =>
+    engineRefusalSaysItsOwnSentence('engine_signed_out_busy', 'ENGINE_SIGNED_OUT_BUSY', 'refusals.engineSignedOutBusy.body'));
   test('engine_unavailable: the service\'s typed refusal records its own reason and says its own sentence', () =>
     engineRefusalSaysItsOwnSentence('engine_unavailable', 'ENGINE_UNAVAILABLE', 'refusals.engineUnavailable.body'));
 

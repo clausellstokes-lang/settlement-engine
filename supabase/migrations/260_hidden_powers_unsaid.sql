@@ -44,6 +44,8 @@ as $$
       "Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.",
       "Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.",
       "[^.:]+ ha(?:s|ve) more say(?: now)?: the noble families keep their titles, their land and their precedence, but the money has moved\\.",
+      "The merchants have drawn ahead, and the noble families are using every law and every social tie they have to slow them down\\.",
+      "The merchants have drawn level, and the noble families are using every law and every social tie they have to slow them down\\.",
       "The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down\\.",
       "Still ahead of merchant interests in real influence, for now\\. They know the gap is narrowing and are arranging marriages accordingly\\.",
       "[^.!?]*[Mm]erchant [Gg]uilds[^.!?]*[.!?]"],

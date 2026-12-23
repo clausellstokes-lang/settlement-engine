@@ -96,7 +96,7 @@ export const USAGE_CODES = Object.freeze({
       name: 'Forge',
       reasons: {
         daily_cap: 'Limit of the day reached', tier: 'Size too large for the account', tier_too_small: 'Size too small for the account', resolved_tier: 'Size drawn too large for the account',
-        generation_failed: 'The forging failed', stale_build: 'An older version of the site was open', engine_version_retired: 'The engine has a newer version', engine_rate_limited: 'Too many tries',
+        generation_failed: 'The forging failed', stale_build: 'An older version of the site was open', engine_version_retired: 'The engine has a newer version', engine_rate_limited: 'Too many tries', engine_signed_out_busy: 'Too many without an account',
         engine_unavailable: 'The engine did not answer', engine_unsupported: 'The engine cannot do this', pre_gen_locked: 'Choices closed to the account', auth_required: 'Not signed in',
         account_inactive_forge: 'Account not active', session_moved: 'Signed in on another device', other: 'Something else',
       },

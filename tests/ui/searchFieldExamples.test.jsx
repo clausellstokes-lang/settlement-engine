@@ -47,6 +47,7 @@ describe('(G) the Gallery\'s settlements search', () => {
     expect(GALLERY_SEARCH_EXAMPLE).toBe('Search this Gallery: village');
     expect(input.getAttribute('placeholder')).toBe('Search this Gallery: village');
     expect(input.getAttribute('aria-label')).toBe('Search settlements');
+    expect(input.maxLength, 'as many characters as the search reads (migration 261)').toBe(100);
     expect(container.querySelector('.sg-field-label').textContent).toBe('Search');
   });
   it('the example, typed as it stands, finds a shared village by the search\'s own rule; a made-up word finds none (the plant)', () => {

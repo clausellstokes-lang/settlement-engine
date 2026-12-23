@@ -131,7 +131,7 @@ function makeAdminClient(
 const req = (headers: Record<string, string> = {}) =>
   new Request('https://edge/create-customer-portal', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
   });
 
 scopedEnv.test('a bare email match without matching supabase_user_id metadata is NEVER adopted', async () => {

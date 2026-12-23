@@ -371,7 +371,7 @@ describe('7. U5-STALE\'s controls: a law-1 place is untouched; a holder with no 
     expect(seatCandidatesOf(after).map((n) => n.name), 'nobody wears the hat').toEqual([]);
     const chain = rulingChainOf(after);
     expect(chain.npc, 'the chain names nobody').toBeNull();
-    expect(chain.absence?.line, 'the seat reads unfilled').toBe('No holder recorded.');
+    expect(chain.absence?.line, 'the seat reads unfilled').toBe('No one is named to the seat.');
   }, 60_000);
 });
 

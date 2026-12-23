@@ -140,7 +140,7 @@ const GROUNDING = { headlines: [{ scope: 'realm', significance: 'major', headlin
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://edge/generate-chronicle', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 

@@ -10,7 +10,9 @@
  * Imported once from src/main.jsx so every view gets it automatically.
  *
  * Specific rules:
- *   - :focus-visible always shows a ring. Components must NOT override
+ *   - :focus-visible always shows a ring; on a field you write in the
+ *     late sheet (blot.css) turns it into the thick line under its
+ *     words. Components must NOT override
  *     this with `outline: none`. If the design needs a different ring
  *     color, override --sf-focus only.
  *   - prefers-reduced-motion collapses animation to 1ms — the

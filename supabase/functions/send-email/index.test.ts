@@ -160,18 +160,33 @@ const sweepPost = (
 ) =>
   new Request('https://edge/send-email', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body),
   });
+
+/** What a call from one of our functions says of itself, with the sweep's secret. */
+const FROM_A_FUNCTION = { 'User-Agent': 'Deno/2.1.4 (variant; SupabaseEdgeRuntime/1.65.3)', 'x-cron-secret': SWEEP_SECRET };
 
 const warningBody = (
   payload: Record<string, unknown> = { retentionUntil: '2026-07-10' },
   recipient: unknown = 'dm@example.com',
 ) => ({ template: 'retention_warning', recipient, payload });
 
+scopedEnv.test("a program's name is let by for the sweep's warning alone, and only with the sweep's header", async () => {
+  const name = { 'User-Agent': FROM_A_FUNCTION['User-Agent'] };
+  const { deps, sent, limited } = makeDeps();
+  for (const request of [
+    sweepPost(warningBody(), name),
+    sweepPost(warningBody(), { ...name, 'x-cron-secret': 'nope' }),
+    sweepPost(WELCOME, FROM_A_FUNCTION),
+    sweepPost(WELCOME, name),
+  ]) assertEquals((await handleSendEmail(request, deps)).status, 403);
+  assertEquals([sent, limited], [[], []]);
+});
+
 scopedEnv.test("the sweep's own call is admitted: one warning leaves for its recipient, with the date", async () => {
   const { deps, sent, limited } = makeDeps();
-  const res = await handleSendEmail(sweepPost(warningBody()), deps);
+  const res = await handleSendEmail(sweepPost(warningBody(), FROM_A_FUNCTION), deps);
   assertEquals(res.status, 200);
   assertEquals((await res.json()).ok, true);
   assertEquals(sent.length, 1);

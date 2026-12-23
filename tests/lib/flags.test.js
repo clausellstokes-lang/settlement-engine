@@ -111,6 +111,11 @@ describe('FLAGS registry', () => {
       'FLAGS registry — the surviving top-level nav flag anchors the retired mobile-chrome one');
   });
 
+  it('does not expose the check of a person as a flag: its one switch is the build\'s key (lib/humanCheck.js)', () => {
+    expectAbsentWithAnchor(Object.keys(FLAGS), 'perimeterCaptcha', 'copyGuard',
+      'FLAGS registry — the surviving guard flag anchors the check that no address and no browser store turns');
+  });
+
   it('every flag has a default + description', () => {
     for (const [name, decl] of Object.entries(FLAGS)) {
       expect(typeof decl.default).toBe('boolean');

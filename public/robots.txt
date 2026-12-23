@@ -22,6 +22,8 @@ Disallow: /verify-email
 Disallow: /confirm-email
 Disallow: /checkout/
 
+# Ordinary search and link previews are welcome.
+
 # ── AI-training / dataset crawlers: reserved (opt out of the whole site) ───────
 # SettlementForge's simulations, dossiers, and generated prose are the product.
 # We reserve them against text-and-data-mining for model training and against
@@ -33,8 +35,13 @@ Disallow: /checkout/
 #
 # NOT listed here (deliberately allowed) — the funnel depends on them: general
 # search indexers (Googlebot, Bingbot, DuckDuckBot, Applebot) and social-unfurl
-# fetchers (Slackbot, Twitterbot, facebookexternalhit, LinkedInBot, Discordbot).
+# fetchers (Slackbot, Twitterbot, facebookexternalhit, LinkedInBot, Discordbot,
+# TelegramBot, WhatsApp).
 # Each token below is a MODEL/AI crawler, blocked with a one-line reason.
+
+# Every program that gathers for the training of AI: the shared name for that use.
+User-agent: __usage_ai-training
+Disallow: /
 
 # OpenAI
 User-agent: GPTBot
@@ -55,12 +62,20 @@ User-agent: Claude-User
 Disallow: /
 User-agent: Claude-SearchBot
 Disallow: /
+User-agent: Claude-Agent
+Disallow: /
 
 # Google — Extended is the AI-training opt-out TOKEN; blocking it does NOT affect
 # Googlebot search indexing. GoogleOther is Google's non-search R&D crawler.
 User-agent: Google-Extended
 Disallow: /
 User-agent: GoogleOther
+Disallow: /
+User-agent: Google-CloudVertexBot
+Disallow: /
+User-agent: Google-Agent
+Disallow: /
+User-agent: Google-GeminiNotebook
 Disallow: /
 
 # Apple — Extended is the AI-training opt-out TOKEN; base Applebot (Siri/Spotlight
@@ -100,9 +115,27 @@ Disallow: /
 # Amazon (Alexa / AI knowledge)
 User-agent: Amazonbot
 Disallow: /
+User-agent: Amzn-SearchBot
+Disallow: /
+User-agent: Amzn-User
+Disallow: /
+
+# Mistral
+User-agent: MistralAI-Training
+Disallow: /
+User-agent: MistralAI-Index
+Disallow: /
+User-agent: MistralAI-User
+Disallow: /
+
+# xAI
+User-agent: GrokBot
+Disallow: /
 
 # Other model/dataset crawlers seen in the wild.
 User-agent: Diffbot
+Disallow: /
+User-agent: FirecrawlAgent
 Disallow: /
 User-agent: ImagesiftBot
 Disallow: /

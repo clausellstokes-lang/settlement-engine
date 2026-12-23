@@ -3,7 +3,7 @@
  * messageHtml.test.js: THE CLEANER OF A PRIVATE MESSAGE'S WORDS (MESSAGES 2): the contract's tags, no attribute, no link, no picture.
  */
 import { describe, expect, it } from 'vitest';
-import { MESSAGE_TAGS, cleanMessage, cleanMessageWriting } from '../../src/lib/messageHtml.js';
+import { MESSAGE_TAGS, cleanMessage, cleanMessageWriting, SUBJECT_LIMIT, forwardedSubject } from '../../src/lib/messageHtml.js';
 
 const tagsIn = (html) => [...new Set([...html.matchAll(/<\/?([a-z0-9]+)/gi)].map((m) => m[1].toLowerCase()))].sort();
 
@@ -50,5 +50,19 @@ describe('cleanMessageWriting', () => {
     expect(out).toMatch(/<blockquote>(?:<p>)?two(?:<\/p>)?<\/blockquote>/);
     expect(out).toContain('<p>three four</p>');
     expect(tagsIn(out).every((t) => MESSAGE_TAGS.includes(t))).toBe(true);
+  });
+});
+
+describe('the subject a forward begins with', () => {
+  it('is the message\'s own; a longer one ends at its last whole word within the limit', () => {
+    expect(SUBJECT_LIMIT).toBe(80);
+    expect(forwardedSubject('About your Gallery item')).toBe('About your Gallery item');
+    expect(forwardedSubject(undefined)).toBe('');
+    const long = 'The new site opens on Thursday, and here is what changes for your settlements and maps';
+    expect(long.length).toBeGreaterThan(SUBJECT_LIMIT);
+    expect(forwardedSubject(long)).toBe('The new site opens on Thursday, and here is what changes for your settlements');
+    expect(forwardedSubject('x'.repeat(160))).toBe('x'.repeat(80));
+    const edge = `${'x'.repeat(76)} end more`;
+    expect(forwardedSubject(edge)).toBe(`${'x'.repeat(76)} end`);
   });
 });

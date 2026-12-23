@@ -94,7 +94,7 @@ async function run(handler: Handler, body: Row, o: Opts) {
   console.error = console.warn = (...a: unknown[]) => { logged.push(a); };
   try {
     const res = await handler(
-      new Request('https://edge/task', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: JSON.stringify(body) }),
+      new Request('https://edge/task', { method: 'POST', headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' }, body: JSON.stringify(body) }),
       {
         userClient: () => user,
         adminClient: () => admin,

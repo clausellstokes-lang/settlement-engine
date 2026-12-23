@@ -51,7 +51,7 @@ import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution,
 import { hookPoolFor, POWER_BANDS, seatPoolFor } from './poolMap.js';
 import { powerBandOfRole } from '../npcGenerator.js';
 import { drawCardHooks, dualHatHouseOf, HOOKS_FORK_LABEL, houseKindOf, mintPowerFace, officeTitleFor, onStream, seatHouseOf, SEAT_CARD_ID } from './representatives.js';
-import { OTHER_CARD_PREFIX, otherMintRowFor } from './mintTitles.js';
+import { OTHER_CARD_PREFIX, otherMintRowFor, seatMintTitleFor } from './mintTitles.js';
 import { titleForHolder } from '../../data/holderTitleForms.js'; import { FACES_127 } from '../../data/officeHolderForms.js'; // TAIL-TITLES K-C; CULTURE-TRUE 127 (127-35): 127's faces, one keyed list
 import { CLAIMANT_FACE, HOUSELESS_CRIMINAL_FACE } from '../../data/stressPowerFaces.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
@@ -213,9 +213,10 @@ class CarriedSecrets extends Set {
  *
  * @param {Record<string, any>} settlement @param {Array<Record<string, any>>} cards
  * @param {{ fork: (label: string) => any } | null} rng @param {unknown} [seed]
+ * @param {string | null} [sent] the ruling power, where it came after the birth and sends its own officer (`mintedFaceOf`); a birth names none
  * @returns {Landed}
  */
-export function landMemberships(settlement, cards, rng, seed = settlement?._seed ?? null) {
+export function landMemberships(settlement, cards, rng, seed = settlement?._seed ?? null, sent = null) {
   const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
   const institutions = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
   const powers = factions.map((f) => nameOf(f)).filter(Boolean);
@@ -292,7 +293,7 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
     || (isCriminalPower(f) && !housed(nameOf(f)));
   const sentFaced = factions.filter((f) => {
     const name = nameOf(f);
-    return name && name !== governing && (!BACKING_ARCHETYPES.includes(backingArchetypeOf(f)) || mintsBySent(f))
+    return name && (name !== governing || name === sent) && (name === governing || !BACKING_ARCHETYPES.includes(backingArchetypeOf(f)) || mintsBySent(f))
       && !existingIds.has(mintIdOf(f)) && stressPowerRowOf(settlement, f)?.veiled !== true; // R123: a power that works in secret names no speaker
   });
   // COHERENCE-POWERS-6 (item 1): a noble body with no landed house's head among its members mints its lord, AFTER every
@@ -337,7 +338,8 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
       const name = nameOf(f);
       const id = mintIdOf(f);
       existingIds.add(id);
-      const row = stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f) ? CLAIMANT_FACE
+      const row = name === governing ? { ...seatPoolFor(tier), title: seatMintTitleFor(name, office).title } // the officer the ruling power sent, titled as the birth's seat is
+        : stressPowerRowOf(settlement, f)?.claimant === true || lordless.includes(f) ? CLAIMANT_FACE
         : isCriminalPower(f) && otherMintRowFor(name).fallback ? HOUSELESS_CRIMINAL_FACE : otherMintRowFor(name);
       const naming = { id, houseKey: null, veiled: isVeiledPower(f), noblePower: nobleMint(f) ? name : null, seat: nobleMint(f) ? mintSeats.get(name) ?? null : null, lordSeat: lordSeatOf(governing, govSeat, office), townName: settlement?.name ?? null, takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: seed }; const draw = () => mintPowerFace(row, mintCtx, { hook: false, naming }); // NAME FORMS BUILD 2: the maker's reading
       const card = mintStream ? onStream(mintStream.fork(powerSlug(name)), draw) : draw();
@@ -384,14 +386,15 @@ export function landMemberships(settlement, cards, rng, seed = settlement?._seed
 
 /**
  * THE ONE FACE OF A POWER THAT RISES AFTER THE BIRTH (R123; domain/townEdit/houseCrisis.js): the face the mint above gives it over
- * the town as it stands, its membership landed and its rank not dealt; null where the birth mints that power none. Reads
+ * the town as it stands, its membership landed and its rank not dealt; null where the birth mints that power none. A power that
+ * rules by a crisis (the Occupiers) has its officer, with the seat's title. Reads
  * copies: nobody already made is touched.
  * @param {Record<string, any>} settlement @param {string} power its name @param {any} rng the newcomer's own stream
  * @returns {Record<string, any> | null}
  */
 export function mintedFaceOf(settlement, power, rng) {
   const cards = structuredClone(Array.isArray(settlement?.npcs) ? settlement.npcs : []);
-  return landMemberships(settlement, cards, rng).all.slice(cards.length).find((card) => card.institution.key === power) ?? null;
+  return landMemberships(settlement, cards, rng, settlement?._seed ?? null, power).all.slice(cards.length).find((card) => card.institution.key === power) ?? null;
 }
 
 /**

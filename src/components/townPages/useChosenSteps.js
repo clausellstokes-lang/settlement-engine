@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { applyTownEditChange, selectTownEdit, stepBackTownEdit } from '../../store/townEditSession.js';
+import { applyTownEditChange, layBackTownEdit, selectTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
+import { isUnanswered } from '../../lib/townChangeRefusal.js';
 
 /**
  * townPages/useChosenSteps.js: SEVERAL CHOICES IN ONE WORKING COPY (NO FOLDS, unit G; the owner's words of 2026-12-22, "Add anyway
@@ -10,6 +11,10 @@ import { applyTownEditChange, selectTownEdit, stepBackTownEdit } from '../../sto
  * writes the save. "Yes" takes one change through the one door (`applyTownEditChange`). "No" steps back to that change, leaves it
  * out and lays the later ones again, each through the door on the town as it then stands. A change the door refuses, at its press
  * or when it is laid again, is no step: its choice goes back to "No" and its reason is kept for the page.
+ *
+ * A PRESS NO DOOR ANSWERED (EDIT SERVICE, 2026-12-23) is no refusal: the working copy and every choice stand as they stood before that
+ * press, "Yes" or "No" alike, and the press says why. So where one of the later choices is not answered after a "No", the
+ * whole press is taken back, what the door refused on the way with it.
  *
  * The presses are worked one after another, so a second press made while the first is worked is never lost. When the last is
  * worked, what the page shows as chosen is set to what the working copy holds.
@@ -41,27 +46,41 @@ export function useChosenSteps(get, set, onSettled) {
   const chosenOf = (/** @type {Choice[]} */ list) => list.map((c) => ({ key: c.key, name: c.name, change: c.change }));
 
   const work = useCallback(async (/** @type {Choice} */ choice, /** @type {boolean} */ yes) => {
-    /** @param {Choice} c */
+    const before = { edit: get()[TOWN_EDIT_KEY], laid: laid.current };
+    /** What the door refused on this press, told once the whole press is answered. @type {Record<string, Refusal>} */
+    const refusals = {};
+    /** One change through the door; whether it was answered. @param {Choice} c */
     const lay = async (c) => {
       const change = c.anew ? c.anew(selectTownEdit(get())?.town?.settlement) : c.change;
       const result = await applyTownEditChange(get, set, change);
-      if (!open.current) return;
-      if (result.ok) { laid.current.push({ ...c, delta: result.delta, left: result.left }); return; }
-      setRefused((r) => ({ ...r, [c.key]: { name: c.name, code: result.code, detail: result.detail } }));
-      setChosen((list) => list.filter((x) => x.key !== c.key));
+      if (!open.current) return true;
+      if (result.ok) { laid.current = [...laid.current, { ...c, delta: result.delta, left: result.left }]; return true; }
+      const refusal = { name: c.name, code: result.code, detail: result.detail };
+      if (isUnanswered(result.code)) {
+        if (before.edit && laid.current !== before.laid) { layBackTownEdit(get, set, before.edit); laid.current = before.laid; }
+        setRefused((r) => ({ ...r, [choice.key]: { ...refusal, name: choice.name } }));
+        return false;
+      }
+      refusals[c.key] = refusal;
+      return true;
     };
     const at = laid.current.findIndex((c) => c.key === choice.key);
-    if (yes) { if (at < 0) await lay(choice); return; }
-    if (at < 0) return;
-    const later = laid.current.slice(at + 1);
-    for (let n = laid.current.length; n > at; n -= 1) stepBackTownEdit(get, set);
-    laid.current = laid.current.slice(0, at);
-    for (const c of later) { if (!open.current) return; await lay({ key: c.key, name: c.name, change: c.change, anew: c.anew }); }
+    if (yes ? at >= 0 : at < 0) return;
+    const later = yes ? [choice] : laid.current.slice(at + 1).map((c) => ({ key: c.key, name: c.name, change: c.change, anew: c.anew }));
+    if (!yes) {
+      for (let n = laid.current.length; n > at; n -= 1) stepBackTownEdit(get, set);
+      laid.current = laid.current.slice(0, at);
+    }
+    for (const c of later) { if (!open.current || !await lay(c)) return; }
+    if (!Object.keys(refusals).length || !open.current) return;
+    setRefused((r) => ({ ...r, ...refusals }));
+    setChosen((list) => list.filter((x) => !refusals[x.key]));
   }, [get, set]);
 
   const press = useCallback((/** @type {Choice} */ choice, /** @type {boolean} */ yes) => {
     setChosen((list) => (yes ? [...list.filter((c) => c.key !== choice.key), choice] : list.filter((c) => c.key !== choice.key)));
-    setRefused((r) => { if (!r[choice.key]) return r; const next = { ...r }; delete next[choice.key]; return next; });
+    // the choice's own line goes with its next press, and with any press a line of one that was not answered
+    setRefused((r) => Object.fromEntries(Object.entries(r).filter(([key, told]) => key !== choice.key && !isUnanswered(told.code))));
     waiting.current += 1;
     setWorking(true);
     line.current = line.current.then(async () => { if (open.current) await work(choice, yes); }).catch(() => {}).then(() => {

@@ -113,9 +113,10 @@ function normalizeForwarded(value) {
  */
 function normalizePrivateMessages(data) {
   const raw = Array.isArray(data) && data.length === 1 ? data[0] : data;
-  if (!isRecord(raw) || typeof raw.messages_on !== 'boolean' || !Array.isArray(raw.blocked) || !Array.isArray(raw.conversations)) return null;
+  if (!isRecord(raw) || !['anyone', 'id', 'nobody'].includes(raw.who_can_write) || !Array.isArray(raw.blocked) || !Array.isArray(raw.conversations)) return null;
   return {
-    messagesOn: raw.messages_on,
+    whoCanWrite: raw.who_can_write,
+    pausedByTicket: typeof raw.paused === 'string' ? raw.paused : null,
     blocked: raw.blocked.filter(isRecord).map((b) => ({ name: nullableString(b.name), at: nullableString(b.at) })),
     conversations: raw.conversations.filter(isRecord).map((c) => ({
       id: nullableString(c.id),

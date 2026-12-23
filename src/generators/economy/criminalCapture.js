@@ -40,7 +40,7 @@ import { markIsThePower, weighedRecord } from '../../domain/seat/governmentRecor
 /**
  * THE CAPTURE of a settled record (read only).
  * @param {any} town
- * @param {{ take?: number }} [given] `take`: the criminal line's share to count, in place of the share the record stores
+ * @param {{ take?: number, backs?: ReturnType<typeof houseBacksOf> }} [given] `take`: the criminal line's share to count, in place of the share the record stores; `backs`: this record's backings, where the caller has read them
  * @returns {{ capture: number, own: number, backed: number, power: string | null, houses: CaptureHouse[] }}
  *   `own`: the criminal houses' part; `backed`: the lawful houses' part; `power`: the first criminal power, or null
  */
@@ -53,7 +53,7 @@ export function criminalCaptureOf(town, given = {}) {
   // a criminal power in the seat is the power itself, and its houses' money is its own; an old criminal council was its government
   const seated = markIsThePower(town?.powerStructure);
   const powers = criminalPowersOf(town).filter((p) => seated || p.isGoverning !== true).map((p) => String(p.faction ?? p.name ?? ''));
-  const backs = houseBacksOf(town);
+  const backs = given.backs ?? houseBacksOf(town);
   /** The share of a house's backing that goes to the criminal power. @param {string} name */
   const toCrime = (name) => Math.min(1, (backs.get(name) || []).filter((b) => powers.includes(String(b.faction))).reduce((a, b) => a + (Number(b.share) || 0), 0));
   /** A house's count on a line: its size against the town times how far it works. @param {any} inst */

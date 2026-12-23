@@ -224,6 +224,7 @@ export const en = Object.freeze({
       createAcct:     'Create account',
       signIn:         'Sign in',
       resend:         'Resend link',
+      tryAgain:       'Try again',
       differentEmail: 'Use a different email',
       backToSignIn:   'Sign in',
     },
@@ -360,6 +361,11 @@ export const en = Object.freeze({
       resetFailed:      'The reset link was not sent. Try again.',
       magicLinkFailed:  'The sign-in link was not sent. Try again.',
       oauthFailed:      'Sign-in did not complete. Try again.',
+      // The check that a person is there (lib/humanCheck.js), read only where it is on: its token refused, and its
+      // script kept out. `{ways}` is the other ways in that the form draws.
+      humanCheck:       'The check that you are a person did not finish. Try again.',
+      humanCheckBlocked: 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”.',
+      humanCheckBlockedWays: 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with {ways}.',
     },
     // Under the press "Create account": the two slots are links, so the sentence stands in four parts.
     legal: {
@@ -429,6 +435,12 @@ export const en = Object.freeze({
     engineRateLimited: {
       rubric: 'Forge limit reached',
       body:   'Too many settlements were forged from here. Wait a while, then forge again.',
+    },
+    // Without an account: this address's number for the day, or the one count of everybody together, is used up (or that count is
+    // closed). Signing in cures each: an account is counted by itself.
+    engineSignedOutBusy: {
+      rubric: 'Forge busy',
+      body:   'Too many settlements were forged without an account. Sign in and you can still forge.',
     },
     // The engine service could not be reached: a network failure, a server fault, or a build
     // with no service configured (remote-path R3). The connection first. No "nothing was lost"
@@ -934,6 +946,7 @@ export const en = Object.freeze({
     publicNameRefusal: {
       taken: 'That name is taken. Choose another.',
       notAllowed: 'That name cannot be used. Choose another.',
+      likeId: 'That name looks like an account ID. Choose another.',
       rule: 'Use 3 to 24 letters, numbers or underscores.',
       failed: 'The name was not changed. Try again.',
     },
@@ -1143,6 +1156,7 @@ export const en = Object.freeze({
     commentsMoreFail:  'More comments did not load. Try again.',
     commentPostFail:   'The comment was not posted. Try again.',
     commentTooMany:    'The comment was not posted: too many this hour. Try again later.',
+    commentPaused:     "You can't comment until your ticket {ticket} is resolved. It's in your account, under \u201cSupport\u201d.",
     replyPostFail:     'The reply was not posted. Try again.',
     replyUnread:       'Your reply was posted. Reload the page to see it.',
     commentDeleteFail: 'The comment was not deleted. Try again.',

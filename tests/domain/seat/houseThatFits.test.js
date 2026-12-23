@@ -31,6 +31,14 @@ describe('the house that fits', () => {
     expect(houseThatGivesWay([{ name: 'Royal seat' }, { name: 'City administration' }], gov('government', 'council', 'City Council'), 'city')).toEqual({ leaves: 'Royal seat', comes: null });
   });
 
+  test('a house the maker keeps out never comes: another of the size that fits does, and where none fits the one that stands stays (SAMPLE CURES S16)', () => {
+    const out = (...names) => (name) => names.includes(name);
+    expect(houseThatGivesWay([{ name: "Lord's reeve" }], gov('government', 'council', 'Elder Council'), 'thorp', out('Informal elder consensus'))).toEqual({ leaves: "Lord's reeve", comes: 'Head-of-household consensus' });
+    expect(houseThatGivesWay([{ name: 'Merchant oligarchy' }], gov('arcane', 'crown', 'Wizard Queen'), 'city', out('Royal seat'))).toEqual({ leaves: 'Merchant oligarchy', comes: 'City administration' });
+    expect(houseThatGivesWay([{ name: 'Informal elder consensus' }], gov('government', 'office', "Headman's Authority"), 'thorp', out('Household elder'))).toBeNull();
+    expect(houseThatGivesWay([{ name: "Lord's reeve" }], gov('government', 'crown', 'Chieftain'), 'thorp', out('Household elder'))).toEqual({ leaves: "Lord's reeve", comes: null });
+  });
+
   test('a house the maker forced never changes, a fitting one stays, and none is added where none stands', () => {
     expect(houseThatGivesWay([{ name: 'Merchant oligarchy', forced: true }], gov('military', 'council', 'Military Council'), 'town')).toBeNull();
     expect(houseThatGivesWay([{ name: 'Royal seat' }], gov('merchant', 'crown', 'Merchant King'), 'city')).toBeNull();

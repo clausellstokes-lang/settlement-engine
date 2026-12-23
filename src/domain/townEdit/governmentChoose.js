@@ -133,10 +133,28 @@ export function layBox(settlement, box, said, why) {
   });
 }
 
+/** The powers a choice took off the list, put on it or moved (SAMPLE CURES S3): the Elders leave with the seat, and every weight is shared anew. @param {Rec} before @param {Rec} after @returns {import('./delta.js').DeltaLine[]} */
+function powerLinesOf(before, after) {
+  const byName = (/** @type {Rec} */ s) => new Map((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).map((/** @type {Rec} */ row) => [String(row?.faction || row?.name || ''), row]));
+  const [was, now] = [byName(before), byName(after)];
+  const cause = 'government_chosen';
+  /** @type {import('./delta.js').DeltaLine[]} */
+  const lines = [];
+  for (const name of new Set([...was.keys(), ...now.keys()])) {
+    const [old, row] = [was.get(name), now.get(name)];
+    const thing = /** @type {const} */ ({ kind: 'power', name });
+    if (!old || !row) lines.push({ op: row ? 'add' : 'remove', thing, cause });
+    else for (const field of new Set([...Object.keys(old), ...Object.keys(row)])) if (JSON.stringify(old[field]) !== JSON.stringify(row[field])) lines.push({ op: 'change', thing, field, cause });
+  }
+  const order = (/** @type {Map<string, Rec>} */ m, /** @type {Map<string, Rec>} */ other) => [...m.keys()].filter((name) => other.has(name)).join('|');
+  if (order(was, now) !== order(now, was)) lines.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure.factions' }, field: 'order', cause });
+  return lines;
+}
+
 /** The parts of the record a choice moved, as the door lists them. @param {Rec} before @param {Rec} after @param {string} field @returns {import('./delta.js').DeltaLine[]} */
 export function choiceDelta(before, after, field) {
   /** @type {import('./delta.js').DeltaLine[]} */
-  const delta = [{ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field, cause: 'government_chosen' }];
+  const delta = [{ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field, cause: 'government_chosen' }, ...powerLinesOf(before, after)];
   for (const key of Object.keys(after)) {
     if (key !== 'powerStructure' && JSON.stringify(before[key]) !== JSON.stringify(after[key])) delta.push({ op: 'change', thing: { kind: 'part', name: key }, cause: 'name_followed' });
   }

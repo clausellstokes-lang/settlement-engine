@@ -41,7 +41,7 @@ const session = (over: Record<string, unknown> = {}) => ({
 const post = (body: unknown) =>
   new Request('https://edge/verify-checkout-session', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: 'Bearer jwt' },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'content-type': 'application/json', authorization: 'Bearer jwt' },
     body: JSON.stringify(body),
   });
 

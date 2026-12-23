@@ -32,14 +32,20 @@
  * live record puts the old town back.
  *
  * CODES (never sentences): `edit_open`, `no_edit`, `no_save`, `no_settlement`, `canon_locked`,
- * `change_in_flight`, `door_unavailable`, `no_step`, `saved_town_moved`, `save_refused`, `save_failed`, and
- * every code of the door and of its kinds, handed through as they are.
+ * `change_in_flight`, `door_unavailable`, `no_step`, `saved_town_moved`, `save_refused`, `save_failed`, the codes of
+ * `lib/townChangeRefusal.js` for a change the server did not answer, and every code of the door and of its kinds, handed through as they are.
+ *
+ * WHERE THE DOOR STANDS (EDIT SERVICE, 2026-12-23). In a build whose forge stands on the server (`engineRemoteOpen`), the kinds of change
+ * that work the settlement over (`crimeRule.js :: WORKING_KINDS`) are worked by the same door there, and every other kind here. The kind
+ * alone decides it: a door that failed here is never asked of the server, nor the other way round.
  */
 import { isCanonSave } from '../domain/campaign/canon.js'; import { changeReason } from '../lib/usageReasons.js'; import { endedAction, tookTime } from '../lib/usage.js';
 import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
 import { adoptPublicProseAck } from './settlementSlice.js';
 import { saves } from '../lib/saves.js';
 import { asOneChange, ordered, rememberChange, unstamped } from './lastChange.js';
+import { engineRemoteOpen, runRemoteTownChange } from '../lib/engineRemote.js';
+import { townChangeCode } from '../lib/townChangeRefusal.js';
 
 /** The store key of the working copy. Absent (or null) is "no town edit open". */
 export const TOWN_EDIT_KEY = 'townEdit';
@@ -70,6 +76,8 @@ let doorPromise = null;
  * simulator awaits them): the door is pure and synchronous, and a town born under a law whose payload is lazy (the
  * living-content law) would otherwise fail in the working (TOWN HOUSE 5, the town chair's word of 07:04 UTC on
  * 2026-12-19). Idempotent and memoized by the loader itself.
+ *
+ * The door handed out sends a kind that works the settlement over to the server where the forge stands there (`doorOnTheServer`).
  */
 function loadDoor() {
   if (!doorPromise) {
@@ -77,13 +85,31 @@ function loadDoor() {
       const { loadGenerationLawPayloads } = await import('../domain/density/densityCreateBoundary.js');
       await loadGenerationLawPayloads();
       const { applyTownChange } = await import('../domain/townEdit/door.js');
-      return { applyTownChange: (/** @type {any} */ town, /** @type {any} */ change) => applyTownChange(town, change) };
+      const { WORKING_KINDS } = await import('../domain/townEdit/crimeRule.js');
+      return { applyTownChange: (/** @type {any} */ town, /** @type {any} */ change) => (engineRemoteOpen() && WORKING_KINDS.has(change?.kind)
+        ? doorOnTheServer(town, change) : applyTownChange(town, change)) };
     })().catch((fault) => {
       doorPromise = null;
       throw fault;
     });
   }
   return doorPromise;
+}
+
+/**
+ * The same door, on the server: what it reads of the row is sent (`domain/townEdit/sentRow.js`), and what it answers is laid on the row as the
+ * door here lays it. No answer is a code of `lib/townChangeRefusal.js`, never a throw, and nothing of the settlement moved.
+ * @param {unknown} save @param {unknown} change @returns {Promise<any>}
+ */
+async function doorOnTheServer(save, change) {
+  const row = /** @type {Record<string, any>} */ (save);
+  const { sentRow } = await import('../domain/townEdit/sentRow.js');
+  try {
+    const answer = await runRemoteTownChange({ save: sentRow(row), change: /** @type {Record<string, unknown>} */ (change) });
+    return answer.ok ? { ok: true, town: { ...row, settlement: answer.settlement }, delta: answer.delta, left: answer.left } : answer;
+  } catch (error) {
+    return { ok: false, code: townChangeCode(error) };
+  }
 }
 
 /**
@@ -169,6 +195,8 @@ export async function applyTownEditChange(get, set, change, opts) {
   const last = edit.steps.length ? edit.steps[edit.steps.length - 1] : null;
   const town = last ? last.town : edit.base;
   const count = edit.steps.length;
+  // The copy that asked, by its own steps: one thrown away and begun again on the same settlement meanwhile is another
+  const stands = () => editOf(get())?.steps === edit.steps;
   set((draft) => { draft[TOWN_EDIT_KEY].inFlight = true; });
   /** @type {any} */
   let result;
@@ -183,18 +211,16 @@ export async function applyTownEditChange(get, set, change, opts) {
     }
     result = await door(town, change);
   } finally {
-    // The copy may have been thrown away while the door was loading: write only into the edit that asked.
-    set((draft) => {
-      const held = editOf(draft);
-      if (held && held.saveId === edit.saveId && held.steps.length === count) held.inFlight = false;
-    });
+    // The copy may have been thrown away while the door was loading or at work: write only into the edit that asked.
+    if (stands()) set((draft) => { draft[TOWN_EDIT_KEY].inFlight = false; });
   }
+  // A session another device has claimed is the store's eviction to say, as for a re-roll (settlementRegenAction.js)
+  if (result?.code === 'session_superseded') get().evictSession?.();
   if (!result || !result.ok) {
     const code = result && typeof result.code === 'string' ? result.code : 'refused';
     return result && result.detail !== undefined ? { ok: false, code, detail: result.detail } : { ok: false, code };
   }
-  const now = editOf(get());
-  if (!now || now.saveId !== edit.saveId || now.steps.length !== count) return { ok: false, code: 'no_edit' };
+  if (!stands()) return { ok: false, code: 'no_edit' };
   const step = {
     change: /** @type {Record<string, unknown>} */ (change),
     town: result.town,
@@ -219,6 +245,21 @@ export function stepBackTownEdit(get, set) {
   if (!edit.steps.length) return { ok: false, code: 'no_step' };
   set((draft) => { draft[TOWN_EDIT_KEY].steps.pop(); });
   return { ok: true, count: edit.steps.length - 1 };
+}
+
+/**
+ * The steps as they stood before a press, laid back whole: for a press that stepped back and could not be worked to its end.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @param {TownEdit} before the working copy as it stood (the store's own, unchanged)
+ * @returns {{ok: true} | {ok: false, code: string}}
+ */
+export function layBackTownEdit(get, set, before) {
+  const edit = editOf(get());
+  if (!edit || edit.base !== before.base) return { ok: false, code: 'no_edit' };
+  if (edit.inFlight) return { ok: false, code: 'change_in_flight' };
+  set((draft) => { draft[TOWN_EDIT_KEY].steps = before.steps; });
+  return { ok: true };
 }
 
 /**

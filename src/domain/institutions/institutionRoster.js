@@ -38,7 +38,7 @@ const INACTIVE_STATUS = new Set(['ruined', 'removed', 'destroyed', 'remnant']);
 export function isLiveInstitution(inst) {
   if (!inst || typeof inst !== 'object') return false;
   if (inst._worldPulseInactive === true) return false;
-  return !INACTIVE_STATUS.has(String(inst.status || 'active').toLowerCase());
+  return !inst.status || inst.status === 'active' || !INACTIVE_STATUS.has(String(inst.status).toLowerCase());
 }
 
 /**

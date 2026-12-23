@@ -28,7 +28,7 @@ import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
 import { decisionOf } from '../../domain/seat/governmentRecord.js';
 import { recordTrace } from '../../domain/trace.js';
 import { pastBeforeTheGovernment } from '../history/pastBeforeTheGovernment.js';
-import { decideTheSeat, fitTheHouse } from '../power/seatDecision.js';
+import { decideTheSeat, fitTheHouse } from '../power/seatDecision.js'; import { institutionToggleFor } from '../institutionToggleReader.js';
 import {
   assertPowerEconomyFreshness,
   reconcilePowerStructure,
@@ -95,7 +95,7 @@ function governTheBirth(ctx, pins) {
     const row = /** @type {any} */ (institutionalCatalog)[tier]?.[category]?.[name];
     const house = row ? { category, name, ...row, source: 'generated' } : null;
     return house && ctx.generationContext.worldLaw.allowsInstitution(house) ? house : null;
-  }) : null;
+  }, (name) => { const asked = institutionToggleFor(config._institutionToggles, [tier], 'Government', name); return !!asked && asked.require !== true && (asked.allow === false || asked.forceExclude === true); }) : null;
   /** @type {Record<string, any>} */ let patch = {};
   if (swap) {
     for (const [name, result] of [[swap.leaves, 'gave_way'], [swap.comes, 'speaks_for_the_government']]) {

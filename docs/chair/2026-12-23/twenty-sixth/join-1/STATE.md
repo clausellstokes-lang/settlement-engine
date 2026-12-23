@@ -1,7 +1,8 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: every lane is in but CENSUS 1, which is awaited. The closing steps are begun with what it does not move.
+- Under way. Still to come in: SAMPLE CURES, and what EDIT SERVICE's second reader asks. The bundles, the limits and the lists come once more
+  after the tuning and its recording (AC-6, 9; AC-8, 8). The one list left open till then: sourceCitationIntegrity, one signed record more (213 to 214).
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -37,6 +38,13 @@
 - lane/last-cures-2026-12-23 at c82f657a6f, with lane/legal-2026-12-23 at 3bc085742d (THE LEGAL LINES STAND) in it: no conflict. Again at 679be2baa3: no conflict.
 - lane/dial-3-2026-12-23 at fdca8f037a (DIAL 3 ENDS AGAIN; it lays DIAL 2's patch itself): no conflict.
 - lane/census-1-2026-12-23 at f7cf5b6689 (CENSUS 1 ENDS): no conflict.
+- lane/census-1-2026-12-23 at f7cf5b6689 and lane/last-cures-2026-12-23 at a5f0724111: no conflict.
+- lane/last-cures-2026-12-23 at cfd4d82949: one conflict, how vendorPdfLazy finds the engine's file; theirs is taken.
+- lane/gate-2026-12-23 at ae7276f07b, lane/human-2026-12-23 at 6546c0a43f: no conflict.
+- lane/messages-3-2026-12-23 at 871e73acf4, again at 0108855587: Privacy's sum; its two switched pins take the messages' change letter for letter.
+- lane/forge-speed-2026-12-23 at efd596073f: no conflict; one cure laid nearer its pool, 0fcfe045fe. Both golden masters and the fence stand.
+- lane/gate-2026-12-23 again at 9c929c6fca, lane/last-cures-2026-12-23 again at 65446c8327: no conflict.
+- lane/edit-service-2026-12-23 at c543264d70 and lane/privacy-changes-2026-12-23 at 1b4abad7b2: no conflict. Its bundle-bound cases wait for the final bundles.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
@@ -47,13 +55,43 @@
   validate:data ends 0.
 - docs/implementation/PACKET_MANIFEST.json: WEB-3's three places name src/components/admin/usage/OtherTabs.jsx, which prints the report today
   (UsagePage.jsx only holds the frame and does not name it). validate:packets ends 0.
+- Three files, c5791c7650 and 3fcc407524: reads the shapes' instrument had no row for go by functions that stand (isBlocOrMovement), or
+  are written as the house writes them for the same table. No printed line moves. See FOR THE CHAIR 2.
+- Two lanes met in six files (the Proves files): RUN 13 took look-thorp-14, the chair's ruling 00bd239e9d keeps look-thorp. The ruling
+  stands, f8952d5226. 57 of 57.
+- tests/architecture/powerKindNameReads: one row, the name of a screen of Messages. c9396616a3.
+
+## THE REGISTERS, ONCE
+- Falls banked: bare waits 23 to 21, raw colours 749 to 748. b984d566b1
+- The shapes: shrunk by their own door, no row in. 90b4a8fd8e
+- Writer reach: 1376 to 1374, two in and four out, the map's size 1,500,000 by the ruling. e56494a746
+- Presumed words: 65 lines and 4 strip sites under the three reasons, 5 lines keep the row of what they reword, 11 stale rows out;
+  the classes take 12 lines, their base 2170 to 2178. ccee5fba0e
+- The tuning inventory: readers and lines alone, through its door. a2149ad6bd
+- The wiring census and the prose figures. 7a6f8610fa. Seventeen drawn pages by the rulings' mark and bar. 84abcdcb00
+- The mutation manifest: two rows for the day's two new files. The page clash census: 43, by hand, by AC-5, 7. d49a9f9a92
+- lint/sovereigntyLightingContract is not taken: the chair's AC-4, 6 rewrites its files and takes its census last.
 
 ## CHECKED ON THE WAY
 - The golden masters, plain and lit, goldenFreeze.walker and worldFactRederive on the copy with DIAL 2 in it: 103 of 103. Again with RUN 11's six rulings, the chair's
   rulings and DIAL 2's second recording in, the espionage fence with them: 124 of 124. No merge moved a letter that is not recorded.
+- The same with every lane but CENSUS 1 in, and DIAL 3's lists (dossierWordsHold, safetyReaderBytes, the organic towns, x46NpcBand,
+  institutionBudgetPromise, factLayers, poolDominance, siteCoherenceRatchet, pageClashCensus): 228 of 229, the one a drawn page since drawn.
+- typecheck:ratchet 167 of 167, typecheck:domain:strict 1113 of 1113, lint 0 errors. The bare typecheck prints the same 167.
 
 ## MEASURED
 
 ## STILL RED
 
 ## FOR THE CHAIR
+1. NOT BANKED, one class line: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods). AC-7, 5 does not name it.
+   Your three rulings of that point are laid (4fcd24027b). It was the braces of the comment, not its quote signs, that misled the scan.
+2. ANSWERED: the spies' fence has its signed row (65446c8327, joined). lint/goldenFreeze is green.
+3. ANSWERED: the log's class of a refused program (9c929c6fca, joined). The test file of the log's lines could not be run by me: this environment
+   refuses me the file. The rest of tests/security: 4,922 cases, none red, one skipped (before those two merges); the run of the whole must read that one file.
+4. THE SHAPES. Two reads of true fields had no row (`dossier_edits`, houseWorking.js; `outputs`, admin/usage/pickedNames.js); they are taken apart at
+   the door of their function, as townPages/pickedNames.js does. You ruled in AC-7 that they stay so.
+   AFTER THAT RULING, three more the same way in generators/priorityHelpers.js (the neighbour's type twice, the switch of magic once): old reads with a
+   writer, that the scan sees since FORGE SPEED dropped a call with empty settings. Say so if you want rows instead.
+5. THE CLASSES' BASE went 2170 to 2178 for the twelve lines you ruled in; 2177 stand now.
+6. THE FIRST LOAD, as you said in AC-5, 8: src/lib/supabase.js, fb3c4079aa. The client is 341 bytes again in a build without keys; a build with them holds both.

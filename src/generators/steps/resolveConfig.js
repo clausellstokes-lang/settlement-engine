@@ -134,7 +134,7 @@ registerStep('resolveConfig', {
         pool = pool.filter(r => r !== 'isolated');
       }
       if (pool.length === 0) pool = ['road'];
-      routePool = pool;
+      routePool = hubsCountedAgain(pool, tier);
     } else {
       routePool = townPlus && !canUseMagicalIsolation
         ? ['road','road','road','river','crossroads','port']
@@ -165,7 +165,7 @@ registerStep('resolveConfig', {
   })();
 
   const rawCulture = (config.culture === 'random_culture' || !config.culture)
-    ? rng.pick(CULTURES)
+    ? cultureLeftToChance(rng.random())
     : config.culture;
   // The old `mediterranean` fixture token fell through NPC naming and arrival
   // prose to the Germanic fallback. Canonicalize legacy/unknown tokens once:
@@ -357,7 +357,7 @@ registerStep('resolveConfig', {
       result: 'rolled',
       causes: [{
         source: config.culture ? `config.culture=${config.culture}` : 'config.culture=null',
-        reason: 'Culture not pinned: picked from canonical 11-culture catalog.',
+        reason: 'Culture not pinned: picked from every culture of the catalog.',
       }],
       downstreamEffects: [
         { target: 'namePool',          effect: 'culture-scoped' },
@@ -414,3 +414,28 @@ function knownAtResolve(tier) {
 // (historyGenerator.js, assembleInstitutions.js), so the three writes the prose census cites by line above
 // (tradeRouteAccess, monsterThreat, terrainType) stay where it reads them. ES imports are hoisted.
 import { atomHolds, declarationOf } from '../../domain/facts/factVocabulary.js';
+
+// At the end of the file on purpose: other files cite this one by line.
+/**
+ * WHERE GREAT ROADS AND WATERS MEET, THERE IS A CITY: the ports, rivers and crossroads a land offers count once more
+ * for a city and three times more for a metropolis. A land that offers none (the mountains) stays as it was, and the
+ * route is still one draw.
+ * @param {string[]} pool the routes the land offers @param {string} tier @returns {string[]}
+ */
+function hubsCountedAgain(pool, tier) {
+  const hubs = pool.filter(r => r === 'port' || r === 'river' || r === 'crossroads');
+  const times = tier === 'metropolis' ? 3 : tier === 'city' ? 1 : 0;
+  return [...pool, ...Array.from({ length: times }, () => hubs).flat()];
+}
+import { CHOSEN_ONLY_CULTURES } from '../../data/cultureProfiles.js';
+
+/**
+ * A CULTURE LEFT TO CHANCE is any a maker may choose, each as often as another, in one draw. The two that came last take an equal part of
+ * every older one's share, so a seed whose draw lies outside that part keeps the culture it had.
+ * @param {number} u the draw, 0 to 1 @returns {string}
+ */
+export function cultureLeftToChance(u) {
+  const slot = u * CULTURES.length;
+  const part = (slot % 1) * (CULTURES.length + CHOSEN_ONLY_CULTURES.length) - CULTURES.length;
+  return part < 0 ? CULTURES[Math.floor(slot)] : CHOSEN_ONLY_CULTURES[Math.floor(part)];
+}

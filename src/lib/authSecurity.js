@@ -40,14 +40,15 @@ function mockSaveAuth(data) {
 
 /**
  * A failure in the site's own words. The service's message goes to the log and is never printed: a page prints
- * `userMessage` alone, and its own line where there is none.
+ * `userMessage` alone, and its own line where there is none. The service's `code` goes with it, so that a form with the
+ * check of a person knows a refused token (components/perimeter/useHumanCheck.js).
  * @param {string} line
  * @param {unknown} [cause]
- * @returns {Error & { userMessage: string }}
+ * @returns {Error & { userMessage: string, code?: string }}
  */
 function told(line, cause) {
   if (cause) console.error('Account security:', cause);
-  return Object.assign(new Error(line), { userMessage: line });
+  return Object.assign(new Error(line), { userMessage: line, code: /** @type {any} */ (cause)?.code });
 }
 const PASSWORD_NOT_CHANGED = 'Your password was not changed. Try again.';
 
@@ -62,12 +63,16 @@ const PASSWORD_NOT_CHANGED = 'Your password was not changed. Try again.';
  * among them, says only that the password was not changed.
  *
  * @param {string} currentPassword
+ * @param {string} [captchaToken] the form's token when the check of a person is on; included only when present
  */
-async function supabaseReauthenticateWithPassword(currentPassword) {
+async function supabaseReauthenticateWithPassword(currentPassword, captchaToken) {
   const { data: { user } } = await supabase.auth.getUser();
   const email = user?.email;
   if (!email || !currentPassword) throw told(PASSWORD_NOT_CHANGED);
-  const { error } = await supabase.auth.signInWithPassword({ email, password: currentPassword });
+  const { error } = await supabase.auth.signInWithPassword({
+    email, password: currentPassword,
+    ...(captchaToken ? { options: { captchaToken } } : {}),
+  });
   if (error) {
     const wrong = error.code === 'invalid_credentials' || (!error.code && /invalid login credentials/i.test(error.message || ''));
     throw told(wrong ? 'That is not your current password. Check it and try again.' : PASSWORD_NOT_CHANGED, error);
@@ -82,10 +87,10 @@ async function supabaseReauthenticateWithPassword(currentPassword) {
  * password first (so a hijacked, still-open session can't silently rotate the
  * password), then updates. Errors map to the site's own lines.
  *
- * @param {{ currentPassword: string, newPassword: string }} args
+ * @param {{ currentPassword: string, newPassword: string, captchaToken?: string }} args
  */
-async function supabaseChangePassword({ currentPassword, newPassword }) {
-  await supabaseReauthenticateWithPassword(currentPassword);
+async function supabaseChangePassword({ currentPassword, newPassword, captchaToken }) {
+  await supabaseReauthenticateWithPassword(currentPassword, captchaToken);
   const { error } = await supabase.auth.updateUser({ password: newPassword });
   if (error) throw told(isSamePasswordError(error) ? 'That is already your password. Choose another.' : PASSWORD_NOT_CHANGED, error);
 }

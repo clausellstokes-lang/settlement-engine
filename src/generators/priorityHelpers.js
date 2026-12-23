@@ -32,16 +32,16 @@ export const getPriorities = (config = {}) => ({
  * @param {any} [config] @returns {number}
  */
 export const neighbourMilitaryFactorOf = (config = {}) => {
-  const neighborType = (config?.neighborRelationship?.relationshipType || '').toLowerCase();
+  const { neighborRelationship } = config ?? {}, neighborType = (neighborRelationship?.relationshipType || '').toLowerCase(); // written by steps/resolveNeighbour.js where a neighbour is bound
   for (const [kind, factor] of Object.entries(DEFENCE_TUNING.neighbour)) if (neighborType.includes(kind)) return factor;
   return 1;
 };
 
 // ─── Institution classification ──────────────────────────────────────────────
 
-/** True if any element of nameList contains any of the keywords. */
-const hasAny = (nameList, keywords) =>
-  keywords.some(k => nameList.some(n => n.includes(k)));
+/** True if any name contains any of the keywords. `names`: the lower-cased names, one to a line (no keyword holds a line
+ *  break, so a match lies inside one name). @param {string} names @param {ReadonlyArray<string>} keywords */
+const hasAny = (names, keywords) => keywords.some(k => names.includes(k));
 
 // Real port infrastructure only — word-bounded so 'Barge and river transport
 // company' and 'Teleportation circle' never read as harbours, and 'Airship
@@ -56,9 +56,9 @@ const PORT_INFRA_RE = /\b(?:port|docks?|harbou?r|shipyard|navy)\b/;
  * @param {Array<{name:string}>} institutions
  * @returns {Object} Boolean presence flags
  */
-const getInstitutionNames = (institutions = []) => {
-  const names = nativeSemanticNames(institutions)
-    .map(name => name.toLowerCase());
+export const getInstitutionNames = (institutions = []) => {
+  const nameList = nativeSemanticNames(institutions).map(name => name.toLowerCase());
+  const names = nameList.join('\n'); // one name to a line, for `hasAny`
   const home = defenseFactsOf({ institutions });
   return {
     hasMilitaryInst:  hasAny(names, ['garrison','barracks','guard','watch','citadel','walls','militia','mercenary','navy','charter hall']),
@@ -85,7 +85,7 @@ const getInstitutionNames = (institutions = []) => {
     hasMerchantGuild: hasAny(names, ['merchant guild','merchant oligarchy']),
     hasBank:          hasAny(names, ['bank','money changer','counting','stock exchange']),
     hasWarehouse:     hasAny(names, ['warehouse']),
-    hasPort:          names.some(n => PORT_INFRA_RE.test(n)),
+    hasPort:          nameList.some(n => PORT_INFRA_RE.test(n)),
     hasNavy:          hasAny(names, ['navy','major port']),
     hasGranary:       hasAny(names, ['granar']),
     hasHospital:      home.hasHospital || home.hasHealer, // COHERENCE-AGREE-7 (P1): the defence home's hospital or healer (the plural monasteries tend the sick; a ruined hospital does not)
@@ -101,8 +101,8 @@ const getInstitutionNames = (institutions = []) => {
     hasBlackMarket:   hasAny(names, ['black market','black market bazaar']),
     hasSmuggling:     hasAny(names, ['smuggling network','smuggling operation']),
     // UPKEEP-9 (#1082): a gang is a gang house (the two GANG_HOUSES_OF counts); a criminal front is not a gang.
-    hasGangInfra:     gangHousesOf(names) > 0, // TAIL-CLOSE-SRC-3: the crime home's gang houses (`crimeSignal.js :: gangHousesOf`)
-    names,
+    hasGangInfra:     gangHousesOf(nameList) > 0, // TAIL-CLOSE-SRC-3: the crime home's gang houses (`crimeSignal.js :: gangHousesOf`)
+    names: nameList,
   };
 };
 
@@ -155,7 +155,7 @@ export const computeEffectiveMagicPresence = (institutions = [], config = {}) =>
     institution => !isMaterializedCustomContent(institution),
   );
   const instNames = nativeSemanticNames(nativeInstitutions)
-    .map(name => name.toLowerCase());
+    .join('\n').toLowerCase(); // one name to a line: no keyword holds a line break
   const instCategories = nativeInstitutions
     .map(institution => (institution.category || '').toLowerCase());
 
@@ -164,7 +164,7 @@ export const computeEffectiveMagicPresence = (institutions = [], config = {}) =>
 
   for (const [tier, { keywords, weight }] of Object.entries(INST_WEIGHTS)) {
     for (const kw of keywords) {
-      if (instNames.some(n => n.includes(kw))) {
+      if (instNames.includes(kw)) {
         rawInstScore += weight;
         instSources.push({ name: kw, tier, weight });
       }
@@ -220,7 +220,7 @@ export const hasTeleportationInfra = (institutions = [], config = {}) => {
   // masonry — no magic, no magical trade. Checked BEFORE _magicTradeOnly so a
   // stale injected flag can never resurrect magical transit in a no-magic
   // campaign. Internal guard: call sites no longer need to re-check magicExists.
-  if (config?.magicExists === false) return false;
+  const { magicExists } = config ?? {}; if (magicExists === false) return false;
   // _magicTradeOnly flag is set by isolationGenerator after injection, or pre-derived
   // by generateSettlement before the structural validator runs — trust it explicitly.
   if (config?._magicTradeOnly === true) return true;
@@ -389,7 +389,7 @@ export const getInstFlags = (config = {}, institutions = []) => {
   const crimeDegradeMilitary = Math.min(1, Math.max(0.42, 1 - (criminalEffective - 50) / 170));
   const militaryInstMult     = inst.hasMilitaryInst ? 1.0 : 0.4;
 
-  const neighborType = (config.neighborRelationship?.relationshipType || '').toLowerCase();
+  const { neighborRelationship } = config, neighborType = (neighborRelationship?.relationshipType || '').toLowerCase();
   const neighborMilMult = neighbourMilitaryFactorOf(config); // COHERENCE-UPKEEP-5 (R14): the one reading, shared with defence
 
   const militaryEffective = clamp(

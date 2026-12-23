@@ -7,7 +7,11 @@ import { keepParagraphs } from './descriptionWriting.js';
 
 export const MESSAGE_TAGS = Object.freeze(['b', 'strong', 'i', 'em', 'u', 'p', 'br', 'ul', 'ol', 'li', 'h3', 'h4', 'blockquote']);
 export const MESSAGE_LIMIT = 5000;
-export const SUBJECT_LIMIT = 120;
+/** The owner, 2026-12-23: "Add an appropriate character limit in the mail subject line". One line on a computer, two on a phone. */
+export const SUBJECT_LIMIT = 80;
+/** What a forward begins with: a notice of the site's may have a longer subject than a person may write, so it ends at its last whole word. @param {string} [subject] */
+export const forwardedSubject = (subject = '') => (subject.length <= SUBJECT_LIMIT ? subject
+  : subject.slice(0, SUBJECT_LIMIT + 1).replace(/\s+\S*$/, '').slice(0, SUBJECT_LIMIT));
 
 const OPTIONS = Object.freeze({
   ALLOWED_TAGS: [...MESSAGE_TAGS], ALLOWED_ATTR: [], ALLOW_DATA_ATTR: false, ALLOW_ARIA_ATTR: false,

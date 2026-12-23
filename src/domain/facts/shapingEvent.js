@@ -4,8 +4,8 @@
  *
  * The record's `history.historicalCharacter` (one writer: `narrativeText.js :: buildStressProfile`) may name ONE past event
  * as why the place looks as it does ("The <Event> is why this place looks as it does …", "Everything before the <Event> is
- * referred to as 'the old settlement'. What exists now was built after …", "The <Event> left the buildings standing and
- * changed everything else; the place was rebuilt afterwards …"). The general desk's history row (DS-GEN-16) reads this
+ * referred to as 'the old settlement'. What exists now was built after …", "The <Event> changed everything here; the
+ * place was rebuilt afterwards …", with the older wording of it that saved settlements keep). The general desk's history row (DS-GEN-16) reads this
  * home at render time, so that one page names one shaping event: a row that would claim the shape for ANOTHER event
  * yields its twin (`generalStateProse.js`). The record is not touched.
  *
@@ -16,7 +16,7 @@
 export const CHARACTER_SHAPING_CLAIMS = Object.freeze([
   /^The (?<ev>[A-Z][\w' -]+?) is why this place looks as it does/,
   /^Everything before the (?<ev>[A-Z][\w' -]+?) is referred to as 'the old settlement'\. What exists now was built after/,
-  /^The (?<ev>[A-Z][\w' -]+?) left the buildings standing and changed everything else; the place was rebuilt afterwards/,
+  /^The (?<ev>[A-Z][\w' -]+?) (?:changed everything here|left the buildings standing and changed everything else); the place was rebuilt afterwards/,
 ]);
 
 /**

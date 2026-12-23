@@ -105,6 +105,8 @@ const BASELINE_EDGES = Object.freeze({
   'src/domain/townEdit/crownHeir.js': ['../../generators/people/ties.js'],
   'src/domain/townEdit/goodFit.js': ['../../generators/computeActiveChains.js', '../../generators/economy/finishedGoodsDemand.js', '../../generators/economy/nativeEconomicInputs.js', '../../generators/generationContext.js'],
   'src/domain/townEdit/governmentChoose.js': ['../../generators/people/peopleKeyOf.js'],
+  // gonePowers.js: the sentence on a power's standing, where it named a power that left, is the one the forge's own writer gives
+  'src/domain/townEdit/gonePowers.js': ['../../generators/power/rosterText.js'],
   'src/domain/townEdit/heldSeat.js': ['../../generators/power/economyReconciliation.js'],
   'src/domain/townEdit/houseCrisis.js': ['../../generators/people/castPowers.js'],
   'src/domain/townEdit/houseRemove.js': ['../../generators/people/goals.js', '../../generators/recordBatteryFindings.js'],
@@ -220,7 +222,7 @@ describe('architecture boundary — domain → generators ratchet', () => {
     ).toEqual([]);
   });
 
-  it('baseline is exactly the 43 files and 116 known edges (cardinality guard)', () => {
+  it('baseline is exactly the 44 files and 117 known edges (cardinality guard)', () => {
     // A coarse second lock: even if the per-file diff above were somehow fooled,
     // the total count must match the documented baseline. Lower is fine (cycle
     // shrank); higher means an edge crept in.
@@ -228,7 +230,8 @@ describe('architecture boundary — domain → generators ratchet', () => {
     // 103 since 2026-12-22: the 5 of old, 97 from the two editing folders and the Compendium's one (the chair's ruling at
     // BASELINE_EDGES: a changed settlement is forged by the same hands as a new one). 116 since the second list of that day: +16 -3, each
     // new edge named there with its reason; 43 files (setTie.js, setQuarrel.js and powerTie.js came, quarrel.js went).
-    expect(liveCount).toBeLessThanOrEqual(116);
+    // 117 and 44 files since 2026-12-23 (SAMPLE CURES S2): gonePowers.js, named there with its reason.
+    expect(liveCount).toBeLessThanOrEqual(117);
   });
 
   it('derives its repository root from this module URL, never the working directory', () => {

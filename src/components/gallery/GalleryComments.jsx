@@ -93,8 +93,13 @@ function ReportForm({ comment, onReport, onClose, onSent }) {
   );
 }
 
-/** What a comment or reply not posted says: the hour's limit by its own name (row 241), anything else its own line (`own`). */
-const postFailWords = (err, own) => (/commenting too quickly/i.test(String(err?.message || '')) ? t('errors.commentTooMany') : own);
+/** What a comment or reply not posted says: the hour's limit by its own name (row 241), a pause by its ticket (263), anything else its own line (`own`). */
+const postFailWords = (err, own) => {
+  const said = String(err?.message || '');
+  const ticket = /can't comment until your ticket (SF-\d+) is resolved/.exec(said)?.[1];
+  if (ticket) return t('errors.commentPaused', { ticket });
+  return /commenting too quickly/i.test(said) ? t('errors.commentTooMany') : own;
+};
 /** A label the page prints that is a public name, so a reply may start with it (not "A DM", not "Creator"). */
 const NAMEABLE = /^[A-Za-z0-9_]{3,24}$/;
 const nameable = (label) => typeof label === 'string' && NAMEABLE.test(label) && label !== 'Creator';

@@ -98,6 +98,7 @@ describe('generationFingerprint', () => {
     });
     expect(fp.stress_types).toEqual(['famine', 'other']);
     expect([fp.tier, fp.terrain_class, fp.prosperity]).toEqual(['other', 'other', 'other']);
+    // anchored: the lines above read this same summary, its crises and its three words, so it is there to be searched
     expect(JSON.stringify(fp)).not.toMatch(/Anna|Greyhollow|moor|rats|grief/);
   });
 

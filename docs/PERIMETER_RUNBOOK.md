@@ -21,7 +21,7 @@ activate the parts that ship **inert** (built, but off until you add keys/toggle
 | Host WAF / bot filter | Your host (Vercel / Cloudflare) dashboard — see below | Coarse volumetric + known-bot blocking at the edge, before requests reach the app | Application-aware abuse (a valid user hammering one endpoint) |
 | Server rate limits | Deno edge functions + Postgres RPCs | Per-user / per-IP ceilings on expensive + auth-adjacent endpoints; fail-closed | A distributed wave across many IPs + accounts under each ceiling |
 | Bot-wave telemetry | `ingest-events` velocity enrichment (`props._vband`) | Makes cadence anomalies **queryable** for review | Blocking (it observes; it does not stop) |
-| Human verification | Turnstile seam (managed/invisible) — **INERT until activated** | Raises cost for scripted auth + checkout abuse when active | Stopping a real human, or a user-credentialed agent |
+| Human verification | Turnstile on the sign-in roads — **off until the build carries the site key** | Raises cost for scripted sign-up and sign-in when the protection is on at the sign-in service | Stopping a real human, or a user-credentialed agent |
 | Server invariant walls | RLS + quota triggers + payment gates (pinned) | The authoritative correctness boundary — a bypassed client still can't cross them | (this is the real wall; everything above is deterrence) |
 
 **Rule of thumb:** everything above the last row is *deterrence and cost*. The
@@ -50,64 +50,70 @@ incident; the code-level limits are the always-on baseline.
 
 ---
 
-## Turnstile human-verification — activation checklist (CODE-COMPLETE; INERT until keyed)
+## Turnstile human verification: the sign-in roads
 
-The seam is now **code-complete and wired end to end** (WD-h), and ships **off**.
-With `perimeterCaptcha` false and no keys, the widget is never imported (zero eager
-bytes beyond the ~20-line `CaptchaGate` wrapper), no `captchaToken` is sent, and the
-server helper `verifyTurnstile` returns `{ ok: true, enforced: false }` — so nothing
-changes for anyone. **Activation is now KEYS + DASHBOARD ONLY — no code steps
-remain.** What is already wired:
+**The switch.** `humanCheckOn()` in `src/lib/humanCheck.js`: on when the build carries
+`VITE_TURNSTILE_SITE_KEY`, off when it does not. There is no other flag. A build
+without the key leaves the widget's code out, sends no token and prints no word of it
+(`tests/build/humanCheckFolds.test.js`, `tests/lib/humanCheckSwitch.test.jsx`).
 
-- **Client widget** — `CaptchaGate` (flag-gated + lazy) renders the managed/invisible
-  `TurnstileGate` in `AuthPanel` (sign-in + sign-up — covers the modal and the
-  `/signin` · `/register` pages), `PurchaseModal` (credit packs / premium / founder),
-  `BuyThisDossier` (the anon **and** signed-in-durable dossier confirms), and
-  `SingleDossierSuccessPage` (the post-payment return). The container reserves a
-  ≥44px touch target and degrades to a null token on script-block/expiry (never a
-  dead-end).
-- **Client token threading** — `authSignIn` / `authSignUp` pass `captchaToken` into
-  Supabase-native `signInWithPassword` / `signUp` (additive); `startCheckout` and
-  `verifySingleDossierPurchase` carry it in the edge-function body (additive).
-- **Server verify** — `verifyTurnstile(token, ip)` runs **before any Stripe call** in
-  `create-checkout` (**fail-closed**: a missing/failed token returns the house-register
-  403 and never opens the session) and in `verify-single-dossier`
-  (**verify-only-if-present**: a post-payment step, so a missing/blocked token NEVER
-  blocks a paying buyer — only a present-but-invalid token is rejected).
-- **CSP** — `https://challenges.cloudflare.com` is already allowed in the app block's
-  `script-src` + `frame-src` (static, flag-independent, harmless while inert; the
-  `/map/` fork policy is deliberately untouched). Pinned in `cspHeaderShape.test.js`.
+**The roads that carry a token when it is on:**
 
-To activate (keys + dashboard only):
+- create account, and sign-in with a password;
+- the sign-in link, and "Resend link";
+- the reset link asked for on the Account page;
+- the check of the current password when a password is changed;
+- the staff confirmation dialog in Admin.
 
-1. **Create a Turnstile widget** in the Cloudflare dashboard (managed mode). Note
-   the **site key** (public) and **secret key** (private).
-2. **Client site key** — set `VITE_TURNSTILE_SITE_KEY=<site key>` in the build
-   env (Vercel project env). Without it the widget renders nothing.
-3. **Flip the flag** — set `perimeterCaptcha` on (env `VITE_FLAG_PERIMETER_CAPTCHA=true`,
-   or `?flag.perimeterCaptcha=true` for a single-browser test).
-4. **Auth flows (sign-in / sign-up):** turn on **Supabase Dashboard → Authentication
-   → Settings → Enable Captcha protection**, provider **Turnstile**, and paste the
-   **secret key** there. *This dashboard toggle is what actually enforces auth
-   captcha* — the client token alone does nothing until it is on. (The logged-out
-   password-recovery flow is the security-question challenge through the already
-   bot-guarded + rate-limited `auth-recovery` edge function, not Supabase-native
-   captcha, so it needs no widget.)
-5. **Checkout flows:** set the edge-function secret `TURNSTILE_SECRET_KEY=<secret key>`
-   (`supabase secrets set`). `create-checkout` then enforces (fail-closed) and
-   `verify-single-dossier` enforces only a present token (never trapping a paid
-   buyer). The helper is inert until this secret is set.
-6. **Test:** with everything on, do a real sign-in, a sign-up, and a $2.99 dossier
-   purchase (including the **anonymous** buy path). Confirm the widget is invisible
-   for a normal human, that a blocked/expired token at checkout shows the house error
-   idiom (not a dead-end), and that a paid buyer returning to
-   `SingleDossierSuccessPage` still receives the PDF even if the challenge script is
-   blocked.
+Google, Discord, the recovery questions, a new password after the link and the deletion
+of an account carry none. Forging without an account carries none, on purpose: the front
+door does not depend on another company.
 
-**Deliberate exclusions (do NOT add captcha here):** the anonymous **generation**
-funnel (the conversion surface stays frictionless — rate limits + bot-wave
-telemetry cover it), and anything **inside Stripe's own hosted checkout page**
-(Stripe + Radar own that; we gate our door, not theirs).
+**What holds on each of them** (`src/components/perimeter/useHumanCheck.js`):
+
+- one token for one call; after the call, answered or failed, the widget is asked for a
+  new one;
+- a press before the token is there is held, busy, until it comes;
+- a script that does not load, or gives no answer in ten seconds, is "blocked": the form
+  says so, sends nothing, and offers "Try again", which loads the script anew;
+- the widget draws nothing unless the person has to act;
+- the script is asked for when such a form opens, and on no other page. The Privacy page
+  says so when the check is on;
+- `tests/lint/humanCheckTokens.walker.test.js` fails when a call of the sign-in service
+  that takes a token is written without one.
+
+`https://challenges.cloudflare.com` stands in the app block's `script-src` and `frame-src`
+(`vercel.json`, pinned in `tests/security/cspHeaderShape.test.js`).
+
+**The payment pages send no token yet** (`paymentCheckOn()` in `src/lib/humanCheck.js` is
+false). `TURNSTILE_SECRET_KEY` therefore STAYS UNSET until they do: with it set,
+`create-checkout` refuses every call that carries no token.
+
+### Switching it on, in this order
+
+1. **Make a Turnstile widget** in the Cloudflare dashboard (managed mode) and name the
+   site's host in it. It gives a **site key** (public) and a **secret key** (private).
+2. **The site key first.** Set `VITE_TURNSTILE_SITE_KEY` at the site's host and build the
+   site. The forms now carry a token, and the sign-in service does not ask for it yet.
+   Sign in once on the new site and see that it works.
+3. **Then the protection.** Supabase dashboard, Authentication, Captcha protection: choose
+   Turnstile, give it the **secret key**, and turn it on. From here on the service refuses
+   a protected call without a token. A tab that was opened before step 2 has to be loaded
+   again.
+4. **Try each road above** on a computer and on a phone: a wrong password and then the
+   right one, a sign-in link and its resend, a changed password, and a staff confirmation.
+
+### Undoing it
+
+Turn the Captcha protection off at Supabase. While Cloudflare's check itself works that is
+enough: the forms go on sending a token, and the service no longer asks for one. The site
+key can come out with a later build; never take it out while the protection is on.
+
+**Where Cloudflare's check itself is down or blocked**, the forms hold every e-mail and
+password call until the check answers, whatever the service asks for (Google and Discord go
+on working). Then do both, in this order: the protection off at Supabase, and at once a
+build of the site without `VITE_TURNSTILE_SITE_KEY`. Until that build is live, the forms
+still wait for the check.
 
 ---
 

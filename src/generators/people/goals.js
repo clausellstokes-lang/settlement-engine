@@ -185,6 +185,8 @@ const str = (v) => (typeof v === 'string' ? v : '');
 
 /** A person slot: the name before any parenthetical ("Milko Solovyov (the lanista)" → "Milko Solovyov"). @param {unknown} card */
 export const personName = (card) => bareNameOf(rec(card).name); // the bare base, by the leaf's one spelling (K12-S2)
+/** The cards by the name each prints, in the roster's order. @param {Iterable<Rec>} cards @returns {Map<string, Rec[]>} */
+const cardsByName = (cards) => { /** @type {Map<string, Rec[]>} */ const m = new Map(); for (const c of cards) { const n = personName(c), held = m.get(n); if (held) held.push(c); else m.set(n, [c]); } return m; };
 
 /**
  * THE {house} FILL (WRITE-GOALS §6): "the" + the display noun, lower-cased, the parenthetical stripped;
@@ -239,7 +241,7 @@ export function fillLine(line, slots) {
  */
 const quiet = (fn) => { /** @type {Rec[]} */ const notes = []; const { result } = withPresumptionLedger(fn, /** @type {any} */ (notes)); return { result, notes }; };
 /** @param {Candidate | null} c */
-const noteDrawn = (c) => { for (const n of c?.notes || []) notePresumption(/** @type {any} */ (n)); };
+const noteDrawn = (c) => { for (const n of c?.notes || []) notePresumption(/** @type {any} */ ({ ...n })); }; // a copy: a line's notes are shared by its candidates
 
 /** The slots a template names. @param {string} line @returns {string[]} */
 const slotsIn = (line) => [...String(line).matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
@@ -346,7 +348,7 @@ export function goalContextOf(settlement, cards, relationships) {
     reads: null,
     // GR1 (GOALS-1, the chair's rule): every `cellCandidates` call's id (its candidates' rotation group), and the reserve
     // lines' candidates of each call, filed apart from the draw (`GOAL_RESERVE_LINES`)
-    calls: { n: 0 },
+    calls: { n: 0 }, cardsNamed: cardsByName(byId.values()), /** a cell's admitted lines, by pool (`cellCandidates`) @type {Map<string, AdmittedLine[]>} */ admitted: new Map(),
     /** @type {Map<number, Candidate[]>} */
     reserve: new Map(),
     // the handler's agents: handler id → [{ agent, archetype }] (the agent's covert handler tie names the kind)
@@ -460,7 +462,7 @@ function personCardsOf(slots, ctx) {
   for (const k of PERSON_SLOTS) {
     const name = slots[k];
     if (typeof name !== 'string' || !name || out.some((c) => c.name === name)) continue;
-    const cards = [...ctx.byId.values()].filter((c) => personName(c) === name);
+    const cards = ctx.cardsNamed.get(name) ?? [];
     readCards(ctx, cards.map((c) => rec(c).id)); // GOALS-I13: every card that prints the name decides the second mentions
     if (cards.length === 1) out.push({ name, gender: rec(cards[0]).gender, role: ctx.workOf(cards[0]) }); // 127-35: the role word as printed
     else out.push({ name }, { name });
@@ -468,6 +470,7 @@ function personCardsOf(slots, ctx) {
   return out;
 }
 
+/** @typedef {{ template: string, named: string[], notes: Rec[] }} AdmittedLine a line the record's facts admit: its template, the slots it names, its ledger notes */
 /**
  * Every line of a cell the record fills and admits, unheld: the candidates of one sub-kind. GR1: every candidate carries
  * its WORDING and this call's id (`call`, its rotation group); the reserve lines of the cell (`GOAL_RESERVE_LINES`) are
@@ -490,7 +493,8 @@ function cellCandidates(family, kind, vantage, slots, ctx, held, extra = {}) {
   // card (the keyed intent) keep the record's names, so every reader that matches a power by name still finds it.
   // NAMES-1 (the seventh chair's ruling CN1 of 2026-11-20): WITH ITS ARTICLE ("the Elder Council", "the Guard"), "The" where
   // the slot opens the line (the line's first letter is raised below); the slot contract never writes "the {power}".
-  const said = Object.fromEntries(Object.entries({ ...slots, self: HELD_SELF }).map(([k, v]) => [k, PROSE_SLOTS.has(k) && typeof v === 'string' && v ? powerNameWithArticle(v) : v]));
+  const heldSlots = { ...slots, self: HELD_SELF };
+  const said = Object.fromEntries(Object.entries(heldSlots).map(([k, v]) => [k, PROSE_SLOTS.has(k) && typeof v === 'string' && v ? powerNameWithArticle(v) : v]));
   const people = personCardsOf(slots, ctx);
   const poolId = `goalFamilies:${family}.${kind}.${vantage}`;
   /**
@@ -501,27 +505,34 @@ function cellCandidates(family, kind, vantage, slots, ctx, held, extra = {}) {
   const build = (counted) => {
     /** @type {Candidate[]} */
     const out = [];
-    for (const line of counted ? cell : reserve) {
-      const { result: kept, notes } = quiet(() => filterDeclared([line], { facts: ctx.facts, poolId, surface: 'npcs' }));
-      if (!kept.length) continue;
-      const drawn = kept[0];
+    // the lines the facts admit, asked once a deal (the facts are one reading for the whole context); the pool is named here, beside its
+    // door, where the instrument of the presumed words follows it
+    const key = `${counted ? 'cell' : 'reserve'}:${poolId}`; const known = ctx.admitted.get(key); const admitted = known ?? [];
+    if (!known) {
+      for (const line of counted ? cell : reserve) {
+        const { result: kept, notes } = quiet(() => filterDeclared([line], { facts: ctx.facts, poolId, surface: 'npcs' }));
+        if (kept.length) admitted.push({ template: templateOf(kept[0]), named: slotsIn(templateOf(kept[0])), notes });
+      }
+      ctx.admitted.set(key, admitted);
+    }
+    for (const { template, named, notes } of admitted) {
       // NAMES-3 (CV7): a line's agreement forms (`{power|it|them}`) take their power's own number, from the record's name
-      const agreed = fillAgreement(templateOf(drawn), slots);
+      const agreed = template.includes('|') ? fillAgreement(template, slots) : template;
       // NAMES-1 (CN2): a person's later mention in the line is a pronoun, a surname, a role or a given name
-      const sayWith = (/** @type {string} */ self) => { const f = fillLine(agreed, { ...said, self }); return f && secondMentions(f[0].toUpperCase() + f.slice(1), people); };
+      const sayWith = (/** @type {string} */ self) => { const f = fillLine(agreed, self === HELD_SELF ? said : { ...said, self }); return f && secondMentions(f[0].toUpperCase() + f.slice(1), people); };
       const text = sayWith(HELD_SELF);
       if (!text) continue;
       // GOALS-I13: a line taken out because another card holds it reads that holder
       if (held.has(text)) { readCards(ctx, [holderOf(held, text)]); if (counted) ctx.refusals.n += 1; continue; }
-      const used = Object.fromEntries(slotsIn(templateOf(drawn)).map((k) => [k, slots[k]]));
+      const used = Object.fromEntries(named.map((k) => [k, slots[k]]));
       // BAR8 K-PEOPLE (14h); GOALS-I13: where the line sets a floor of members, its refusal reads the members counted
-      const minMembers = GOAL_LINE_MIN_MEMBERS[templateOf(drawn)] ?? 0;
+      const minMembers = GOAL_LINE_MIN_MEMBERS[template] ?? 0;
       if (extra.members && minMembers > 0) readCards(ctx, extra.members);
       const fewMembers = !!extra.members && minMembers > extra.members.length;
       // GOALS-1 (the chair's check of 10:48 UTC): a gentle line on a harsh tie is refused, marked (never dropped), draw-free
-      const harshTie = !!extra.tie && arr(rec(/** @type {Rec} */ (GOAL_LINE_NOT_ON_TIES)[templateOf(drawn)])[extra.tie.type]).includes(extra.tie.strength);
+      const harshTie = !!extra.tie && arr(rec(/** @type {Rec} */ (GOAL_LINE_NOT_ON_TIES)[template])[extra.tie.type]).includes(extra.tie.strength);
       // E8: `{self}` takes the held form in the wording, as the line wrote it before the slot
-      out.push({ family, kind, text, target: extra.target ?? null, slots: used, refs: extra.refs ?? [], notes, ...(fewMembers || harshTie ? { refused: true } : {}), wording: wordingOf(drawn, { ...slots, self: HELD_SELF }), call, ...(slotsIn(templateOf(drawn)).includes('self') ? { selfText: sayWith } : {}) });
+      out.push({ family, kind, text, target: extra.target ?? null, slots: used, refs: extra.refs ?? [], notes, ...(fewMembers || harshTie ? { refused: true } : {}), wording: wordingOf(template, heldSlots), call, ...(named.includes('self') ? { selfText: sayWith } : {}) });
     }
     return out;
   };

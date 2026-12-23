@@ -78,7 +78,7 @@ const DENY = { data: { allowed: false, ip_count: 99, email_count: 99 } };
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://edge/auth-recovery', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body),
   });
 

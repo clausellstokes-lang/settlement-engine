@@ -137,15 +137,16 @@ export function runTownChange(kinds, save, change) {
   const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed);
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
+  const goneLines = gonePowerLines(ruled, settled);
   const lineKey = (/** @type {{ op: unknown, thing: unknown, field?: unknown }} */ l) => JSON.stringify([l.op, l.thing, l.field ?? null]);
   const listedKeys = new Set(result.delta.map(lineKey));
   /** @type {import('./delta.js').DeltaLine[]} */
   const more = [...crimeRuleLines(/** @type {any} */ (result.settlement), /** @type {any} */ (ruled)),
-    ...stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (ruled), settled)]
+    ...stepEndLines(/** @type {import('./backsFeed.js').Rec} */ (ruled), settled), ...goneLines.lines]
     .filter((l, i, all) => !listedKeys.has(lineKey(l)) && all.findIndex((x) => lineKey(x) === lineKey(l)) === i);
   for (const line of followLines(followed)) if (!listedKeys.has(lineKey(line)) && !more.some((l) => lineKey(l) === lineKey(line))) more.push(line);
   const told = new Set(followed.where);
-  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: more.length ? [...result.delta, ...more] : result.delta, left: told.size ? left.filter((l) => !told.has(String(l.where))) : left };
+  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (settlement), settled, more.length ? [...result.delta, ...more] : result.delta), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */
@@ -161,7 +162,8 @@ export function applyTownChange(save, change) {
   if (!realKinds) realKinds = kindsByWord(/** @type {Record<string, unknown>} */ (/** @type {unknown} */ (KIND_TABLE)));
   return runTownChange(realKinds, save, change);
 }
-import { stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
+import { gonePowerLines, stillLeft } from './gonePowers.js'; // a power that left the list; at the end, so no cited line moves
+import { powersThatStayed, stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
 import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
 import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves

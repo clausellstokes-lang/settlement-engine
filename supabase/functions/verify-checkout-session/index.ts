@@ -31,14 +31,14 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import Stripe from 'https://esm.sh/stripe@14.14.0?target=deno';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
+import { botGuard } from '../_shared/requestMeta.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 // Per-user + per-IP fixed-window limiter (shared ingest_check_rate idiom, no new
 // migration). This was the last money endpoint with no server-side rate limit
 // (CYCLE-3 Wave 8 item M23): JWT auth + botGuard alone still let a compromised
 // token (or a script with a real login) amplify unbounded Stripe
 // checkout.sessions.retrieve calls.
-import { checkUserIpRate } from '../_shared/rateLimit.ts';
+import { checkUserIpRate, countedCaller } from '../_shared/rateLimit.ts';
 
 const defaultStripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, { apiVersion: '2023-10-16' });
 
@@ -107,7 +107,7 @@ async function withinRateLimit(req: Request, userId: string): Promise<boolean> {
     return await checkUserIpRate(admin, {
       prefix: 'vcs',
       userId,
-      ip: readRequestMeta(req).ip,
+      ip: countedCaller(req),
       userMax: 30,
       userWindowSeconds: 3600,
       ipMax: 90,

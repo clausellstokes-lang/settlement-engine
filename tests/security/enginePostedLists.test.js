@@ -1,7 +1,7 @@
 /**
  * enginePostedLists.test.js: A POSTED TOWN IS MEASURED BEFORE IT IS READ. Driven on the real
  * `engine-generate` handler (e2e/support/engineFunction.js): the length of every list a metered
- * body carries is held before any service-role client is made, and the largest towns the site
+ * body carries is held before the meter and any generation, and the largest towns the site
  * itself forges are served.
  */
 import { describe, it, expect, vi, beforeAll } from 'vitest';
@@ -36,13 +36,14 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
 }, 60_000);
 
-/** The handler's status and reply, and how many service-role clients it made. */
+/** The handler's status and reply to a caller signed in, and how many service-role clients it made: derive and regenSection make one,
+ * to know the account, before the body is measured; a generate makes none until it is. */
 async function answer(body) {
   let made = 0;
-  const admin = adminDouble();
+  const admin = adminDouble({ users: { 'jwt-u1': 'user-1' } });
   const res = await handle(new Request('https://edge.test/functions/v1/engine-generate', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'user-agent': UA, 'cf-connecting-ip': '203.0.113.9' },
+    headers: { 'Content-Type': 'application/json', 'user-agent': UA, 'cf-connecting-ip': '203.0.113.9', Authorization: 'Bearer jwt-u1' },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   }), { adminClient: () => { made += 1; return admin(); } });
   return { status: res.status, reply: await res.json(), made };
@@ -67,7 +68,7 @@ describe('engine-generate: a posted town is measured before it is read', () => {
     for (const [name, max] of Object.entries(NAMED)) {
       for (const list of [words, rows]) {
         expect(await regen({ deep: [{ [name]: list(max + 1) }] }), name).toEqual({
-          status: 413, reply: { error: 'payload_too_large', maxEntries: max }, made: 0,
+          status: 413, reply: { error: 'payload_too_large', maxEntries: max }, made: 1,
         });
         expect((await regen({ deep: [{ [name]: list(max) }] })).status, name).toBe(422);
       }
@@ -76,15 +77,15 @@ describe('engine-generate: a posted town is measured before it is read', () => {
   });
 
   it('any other list of words holds six hundred, a list of rows seven hundred', async () => {
-    expect(await regen({ names: words(601) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 0 });
+    expect(await regen({ names: words(601) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 1 });
     expect((await regen({ names: words(600) })).status).toBe(422);
     expect((await regen({ names: [...words(600), null] })).status).toBe(413);
-    expect(await regen({ npcs: rows(701) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 700 }, made: 0 });
+    expect(await regen({ npcs: rows(701) })).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 700 }, made: 1 });
     expect((await regen({ npcs: rows(700) })).status).toBe(422);
   });
 
   it('a word of a named list, and a faction, a resource, a pair or a party, holds two hundred letters', async () => {
-    const refusal = { status: 413, reply: { error: 'payload_too_large', maxChars: 200 }, made: 0 };
+    const refusal = { status: 413, reply: { error: 'payload_too_large', maxChars: 200 }, made: 1 };
     for (const at of [
       ...Object.keys(NAMED).map((name) => (word) => ({ [name]: [word] })),
       (word) => ({ npcs: [{ faction: word }] }),
@@ -101,7 +102,7 @@ describe('engine-generate: a posted town is measured before it is read', () => {
   it('a pins bag carries nothing of the run itself', async () => {
     for (const key of ['config', 'importedNeighbour', '_seed', '_traceClock']) {
       expect(await answer({ op: 'derive', seed: 's', config: { settType: 'thorp' }, pins: { npcs: [], [key]: {} } }), key)
-        .toEqual({ status: 400, reply: { error: 'invalid_pins' }, made: 0 });
+        .toEqual({ status: 400, reply: { error: 'invalid_pins' }, made: 1 });
     }
   });
 
@@ -116,12 +117,12 @@ describe('engine-generate: a posted town is measured before it is read', () => {
       { op: 'regenSection', section: 'npcs', config: {}, settlement: {}, locks: { npcs: words(601) } },
     ]) {
       const { status, made } = await answer(body);
-      expect({ status, made }, JSON.stringify(body).slice(0, 60)).toEqual({ status: 413, made: 0 });
+      expect({ status, made }, JSON.stringify(body).slice(0, 60)).toEqual({ status: 413, made: body.op ? 1 : 0 });
     }
   });
 
   it('an object that says it has a length is held as a list of that length', async () => {
-    const refused = { status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 0 };
+    const refused = { status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 1 };
     for (const length of [601, 10_000_000, '601', [601], { n: 601 }]) {
       expect(await regen({ npcs: { length } }), JSON.stringify(length)).toEqual(refused);
       expect(await answer({ op: 'derive', seed: 's', config: {}, pins: { npcs: { length } } }), `derive ${JSON.stringify(length)}`).toEqual(refused);
@@ -133,7 +134,7 @@ describe('engine-generate: a posted town is measured before it is read', () => {
     const depth = 20_000;
     const deep = `${'[{"a":'.repeat(depth)}[${words(601).map((w) => `"${w}"`).join(',')}]${'}]'.repeat(depth)}`;
     const body = `{"op":"regenSection","section":"npcs","config":{},"settlement":{"institutions":5,"deep":${deep}}}`;
-    expect(await answer(body)).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 0 });
+    expect(await answer(body)).toEqual({ status: 413, reply: { error: 'payload_too_large', maxEntries: 600 }, made: 1 });
   });
 });
 

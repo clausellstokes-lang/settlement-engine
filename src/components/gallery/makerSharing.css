@@ -38,7 +38,6 @@
 .ms-desc__url { border: 0; border-bottom: 1px solid var(--oc-ink-hairline); background: transparent; inline-size: 14rem; max-inline-size: 100%; padding: 0.35rem 0; font: inherit; font-size: 15px; color: var(--oc-ink-deepest); }
 .ms-desc__area { border: 0; border-bottom: 1px solid var(--oc-ink-hairline); background: transparent; max-height: 14rem; overflow-y: auto; padding: 0.35rem 0; color: var(--oc-ink-deepest); font-size: 15px; line-height: 1.5; }
 /* AT REST FOUR LINES TALL (the chair, 00:10 UTC): the site's floor for a focusable thing ([tabindex], a11y.css) outranks one
-   class, so the least height is set through the form and the field; it grows with the words to its own scroll. Focus is the
-   site's own ring, as on the form's other fields; the rule darkens beside it. */
+   class, so the least height is set through the form and the field; it grows with the words to its own scroll. In use it
+   takes the thick line of every field you write in (blot.css), no box. */
 .ms-form .ms-desc .ms-desc__area { min-height: calc(6em + 0.7rem); }
-.ms-desc__area:focus-visible { border-bottom-color: var(--oc-ink-deepest); }

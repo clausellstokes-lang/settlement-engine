@@ -98,8 +98,8 @@ describe('254: the server\'s face is the browser\'s', () => {
   }, 180_000);
 
   it('places born with another power in the seat, by every way of ruling: the same record and the same ids, word for word', async () => {
-    const born = [['real-199', 'town', { priorityMilitary: 95 }], ['real-27', 'city', { priorityMagic: 95 }], ['real-118', 'city', { priorityEconomy: 95 }], ['real-170', 'village', { priorityReligion: 95 }],
-      ['real-74', 'hamlet', { priorityReligion: 95 }], ['real-14', 'village', { priorityReligion: 95 }], ['real-43', 'town', { priorityMilitary: 95 }], ['real-255', 'town', { priorityMagic: 95 }]].map(([seed, size, dials]) => hiddenHolder(seed, size, dials));
+    const born = [['real-199', 'town', { priorityMilitary: 95 }], ['real-28', 'city', { priorityMagic: 95 }], ['real-28', 'city', { priorityEconomy: 95 }], ['real-170', 'village', { priorityReligion: 95 }],
+      ['real-2', 'hamlet', { priorityReligion: 95 }], ['real-0', 'village', { priorityReligion: 95 }], ['real-43', 'town', { priorityMilitary: 95 }], ['real-255', 'town', { priorityMagic: 95 }]].map(([seed, size, dials]) => hiddenHolder(seed, size, dials));
     const places = [...born, ...hiddenHolders(14)];
     const ruler = (s) => s.npcs.find((c) => (c.memberships ?? []).some((m) => m.power === s.powerStructure.governingName && m.rank === 1));
     expect([...new Set(places.map((s) => s.powerStructure.seat.way))].sort()).toEqual(expect.arrayContaining(['council', 'crown', 'office', 'steward']));

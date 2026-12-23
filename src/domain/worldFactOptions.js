@@ -19,9 +19,9 @@ export { TERRAIN_WEIGHTS, TERRAINS, CULTURES } from '../data/worldFactOptions.js
 import { CULTURES as DRAWN_CULTURES } from '../data/worldFactOptions.js';
 
 /**
- * THE CULTURES A MAKER MAY CHOOSE (CULTURES WIRE 1, the chair's ruling (d)): the eleven the engine draws, then the cultures a
- * maker alone chooses, in the order they were added. The gallery's filter and the editor's culture offer this list; the
- * random draw reads `CULTURES` alone (ruling (a)).
+ * THE CULTURES A MAKER MAY CHOOSE (CULTURES WIRE 1, the chair's ruling (d)): the eleven, then the cultures that came after
+ * them, in the order they were added. The gallery's filter and the editor's culture offer this list, and a culture left to
+ * chance is any of it, each as often as another (resolveConfig.js :: cultureLeftToChance).
  */
 export const CHOSEN_CULTURES = Object.freeze([...DRAWN_CULTURES, 'west_african', 'east_african']);
 

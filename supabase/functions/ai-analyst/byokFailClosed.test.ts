@@ -60,7 +60,7 @@ const askRequest = () =>
     method: 'POST',
     // No session_id claim in the header => the single-session gate allows and never
     // reads a table; no cf-connecting-ip => the IP bucket is skipped.
-    headers: { Authorization: 'Bearer test-token', 'Content-Type': 'application/json' },
+    headers: { 'User-Agent': 'Mozilla/5.0', Authorization: 'Bearer test-token', 'Content-Type': 'application/json' },
     body: JSON.stringify({ question: 'Who governs Ashford?', audience: 'dm', slices: [] }),
   });
 

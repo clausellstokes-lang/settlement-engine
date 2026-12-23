@@ -92,7 +92,6 @@
 .ek-field { position: relative; }
 .ek-field__words { display: block; font-family: var(--_serif); font-size: var(--lk-t3); line-height: 1.55; padding-bottom: 0.4375rem;
   border-bottom: 1px solid var(--_hairline); outline: none; min-block-size: 1.55em; }
-.ek-field__words:focus-visible { border-bottom-color: var(--_ink-strong); }
 .ek-field__words p { margin: 0; }
 .ek-field__back { position: absolute; right: -3rem; bottom: 0; }
 .ek-field__limit { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.2rem 0 0; }

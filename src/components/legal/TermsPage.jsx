@@ -119,7 +119,7 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
         <LegalList items={[
           'Put anything in the Gallery, or in a message to another person, that is illegal or hateful, or that you do not have the right to share.',
-          'Harass other people here, or send them advertising or the same message in bulk.',
+          'Harass other people here, send them advertising, or send or post the same words in bulk.',
           'Use the service to break the law or infringe someone else’s rights.',
           'Attempt to scrape, overload, reverse-engineer or bypass the service’s access controls or rate limits.',
           'Resell or redistribute access to the service as your own.',
@@ -127,6 +127,11 @@ export default function TermsPage({ scrollToId = null } = {}) {
         <LegalP>
           If someone sends you a message like that, you can block them and report it, under “Messages” in your
           account.
+        </LegalP>
+        <LegalP>
+          If the same private message or the same comment is sent several times within a day, an automatic check
+          pauses that person’s messages or comments and hides those comments. It opens a ticket with Support in
+          their name, where they can answer, and our staff decide.
         </LegalP>
       </LegalSection>
 

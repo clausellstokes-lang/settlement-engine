@@ -44,6 +44,14 @@ describe('261: the Gallery\'s searches read names by their plain letters', () =>
     }
   });
 
+  it('a search is read to 100 characters', async () => {
+    const inside = `ford${'%'.repeat(96)}`;
+    for (const read of [settlements, maps]) {
+      expect(await read(`${inside}zzqxvkj`)).toEqual(['Quill Ford']);
+      expect(await read(`${inside.slice(0, 93)}zzqxvkj`), 'control: inside the 100, every letter counts').toEqual([]);
+    }
+  });
+
   it('a plain search answers as before, row for row, over plain names; so do an empty one and the two signs a search may hold', async () => {
     const asked = ['', 'ford', 'FORD', 'plain words', 'harbour', '100%', '%', '_', 'd_mill', 'under_', 'nobody', 'mills & a'];
     const after = [];
