@@ -217,7 +217,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) { // the grid's law: the standing sentences on the last figures (Organized Crime's is laid last)
     finalCtx.settlement.powerStructure = settleStandingToRoster(finalCtx.settlement.powerStructure, standingsWrittenOn, standingForceOf(finalCtx.settlement.institutions));
   }
-  wordsAtFinalShares(finalCtx.settlement); settleInsurgencyToRecord(finalCtx.settlement); // the insurgency's summary on those words; ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
+  wordsAtFinalShares(finalCtx.settlement); settleInsurgencyToRecord(finalCtx.settlement); settleCastToFinalShares(finalCtx.settlement); // the insurgency's summary on those words; ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { mintedLordsAtStanding(finalCtx.settlement); settleConstraintsToRecord(finalCtx.settlement); } // the grid's law: a minted lord at the settled standing; a held cast stays as held
@@ -773,3 +773,4 @@ export function regenHistoryPipeline(settlement, handedConfig, options = {}) {
 }
 import { seatedRulerOf } from '../domain/seat/seatOffice.js'; // GOVERNMENT ONE 7: whose first the seat's person is; at the end, so no cited line moves
 import { personShownOf } from '../domain/seat/rulerTitleShown.js'; // R90: a sentence of a birth names the ruler by the official title
+import { settleCastToFinalShares } from '../domain/crisis/castAtFinalShares.js'; // the cast's words on a power's weight; at the end, so no cited line moves
