@@ -1,7 +1,17 @@
 # RUN 23, STATE (lane/run-23-2026-12-23)
 
 ## REPORT
-In work. Reproduced on this machine: 62 red cases in 38 files, the same as GitHub's run. Every file is read; the last whole run is to come.
+1. Of 62 red cases in 38 files, 57 are green; 34 of the 38 files are green whole. Five cases stay red, each on purpose.
+2. Red, the site is wrong, the chair's to order: publicProseEquality, soak1k-10 (F2, the guard's pay told two ways).
+3. Red, two orders meet, the chair's to rule: tabSentencesOnce, x50-trim-20 (F3, one mark three times on a tab).
+4. Red, a register's rise, the chair's to enter: pageCensus.walker, r2r-metropolis-0 (P18; no count range is printed there).
+5. Red here, two cases, DIAL 5's: pdf/goldenViewModel. It is left as it was.
+6. One fault of the site found and cured (F1): the PDF's Defence head said no one was trained to hold the wall over a chapter that prints a force.
+7. No question was softened: no check removed, no list shortened, no bar moved. Two readings were made exact, and the chair may look at them:
+   a name is read whole (partyPageSeatHolderAgrees), and two crises are read as the sheet joins them (tonightSheetOnce).
+8. One measured count was read again in a commit of its own: magicAudience, 63 to 66.
+9. Two seeds lie past the first 400 (pdfCureChainVenture, pdfcure-village-895 and 1488): no size of the family shows the case sooner.
+10. Nothing the forge reads was changed. Type check and lint: clean at the end.
 
 ## FINDINGS
 F1 (cured, a page's line only). hl-1204-hamlet-slavic-11 and hl-1204-hamlet-south_asian-2: the PDF's Defence head says "palisade or
