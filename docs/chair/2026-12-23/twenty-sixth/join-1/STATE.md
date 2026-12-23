@@ -1,7 +1,7 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: the forge, RUN 6 to RUN 9 and the held lines are in; the other lanes are awaited.
+- Under way: the forge, RUN 6 to RUN 9, DIAL 4 and the held lines are in; the other lanes are awaited.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -12,6 +12,7 @@
   holds RUN 8's one word too ("lean towards"). legalLinkInk and wordsBuildC.pins green, 249 of 249.
 - lane/run-9-2026-12-23 at a75d26b5ad: no conflict.
 - lane/run-7-2026-12-23 at 475d6e11f0: no conflict.
+- lane/dial-4-2026-12-23 at f767f19bde: no conflict.
 
 ## MEASURED
 
