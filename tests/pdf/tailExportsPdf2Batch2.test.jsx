@@ -82,6 +82,9 @@ const HEAD_SIEGE = /^The descriptions here are of ordinary times\. What the sieg
 const HEAD_SIEGE_SUPPLIED = /^The descriptions here are of ordinary times\. What the siege touches is marked\. A line marked short says what the house does when it is supplied\.$/m;
 // [id, seed, surface, must NOT print, what prints instead (one or more; null: the slot is silent by design); the
 // chapter's head line is the leaf's (ordinaryTimesLine)]
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a); each new town is the lowest of its family that prints the row's own
+// line: 11346 r2s-famine-town-1 -> 23; 25077 r2r-metropolis-14 -> r2s-under_siege-metropolis-2 (no r2r-metropolis of 0..399 prints it); E17/house r2s-under_siege-town-2 -> 6;
+// 05888 r2r-village-52 -> 80; 10202 r2s-slave_revolt-village-3 -> r2r-village-103 (no r2s-slave_revolt-village of 0..399 prints it); 28960 r2r-metropolis-23 -> 4.
 const NOT = [
   // E17: the chain rows of the worklist, marked by the leaf (crisisStoppedRow.js :: rowStoppedBy 'chain')
   // RE-KEYED BY IDENTITY (PDF-2 items 5 and 6, BRIEF-BAR8, 2026-11-17; rule R8): the Services card now reads the chain the
@@ -90,15 +93,15 @@ const NOT = [
   // not printed, and what prints instead is the famine's mark before the card's line.
   // RE-AIMED (rows 1522 and 1530): the chains print once, in Economics, each under its name with the mark on a line of its own
   ['11357', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Mills\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Mills\nNormally yields: Baked goods$/m],
-  ['11346', 'r2s-famine-town-1', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Brewery\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Brewery\nNormally yields: Ale/m],
-  ['25077', 'r2r-metropolis-14', 'economics', / · [^\n]*\nFrom: Strategic crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Strategic crossroads\nVia: Toll bridge/m],
+  ['11346', 'r2s-famine-town-23', 'economics', / · [^\n]*\nFrom: Grain fields\nVia: Brewery\n/, /^Scarce in the famine\.\nFrom: Grain fields\nVia: Brewery\nNormally yields: Ale/m],
+  ['25077', 'r2s-under_siege-metropolis-2', 'economics', / · [^\n]*\nFrom: Strategic crossroads\nVia: Toll bridge/, /^Stopped by the siege\.\nFrom: Strategic crossroads\nVia: Toll bridge/m],
   ['25075', 'r2s-plague_onset-city-0', 'economics', / · [^\n]*\nFrom: Strategic crossroads\nVia: Relay inn/, /^Curtailed by the outbreak\.\nFrom: Strategic crossroads\nVia: Relay inn/m], // the house prints as "Relay inn" since the houses were renamed
   // E17: a house, a service row with its description, a pill with none, an income share; and each chapter's head line
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the chair's AMENDMENT 1 (2), the trade catalog's one good): this town's Tanners and
   // Cobbler's guild now read their hides bought in with its "Wool, dairy, and livestock" (the livestock good's import), so no row
   // is short here and the siege's head line ends where it did before BAR7-CARDS (HEAD_SIEGE, as E17/income reads it)
-  ['E17/house', 'r2s-under_siege-town-2', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
+  ['E17/house', 'r2s-under_siege-town-6', 'institutions', /^Beds for merchants on the road\.$/m, [/^Curtailed by the siege\. Beds for merchants on the road\.$/m, HEAD_SIEGE]], // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/service', 'r2s-famine-city-3', 'institutions', /^: Daily bread\./m, /^: Scarce in the famine\. Daily bread\./m],
   ['E17/pill', 'r2s-under_siege-town-2', 'services', /^Accommodation$/m, [/^Accommodation \(stopped\)$/m, HEAD_SIEGE]], // re-keyed BIRTH-3 2026-11-17 (above, E17/house) // re-keyed BAR7-CARDS 2026-11-17 (above),
   ['E17/income', 'r2s-under_siege-town-2', 'economics', /^Local ore feeds the smithy directly/m, [/^Curtailed by the siege\. Local ore feeds the smithy directly/m, HEAD_SIEGE]], // the income row this town prints under the seat law 3; the magical trade's is drawn by none of the census's sieges
@@ -115,19 +118,20 @@ const NOT = [
   // card beside exported leather goods: the row keeps its town and its false line, and what prints instead is the
   // boots unbadged (the form of 17065 and 10234 above).
   ['16334', 'r2r-town-5', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Master-crafted weapons/m],
-  ['05888', 'r2r-village-52', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Boots and shoes/m],
-  ['10202', 'r2s-slave_revolt-village-3', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Pottery and ceramics/m],
+  ['05888', 'r2r-village-80', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Boots and shoes/m],
+  ['10202', 'r2r-village-103', 'economics', /EXPORT/, /^(Outputs|Normally yields): .*Pottery and ceramics/m],
   // E15 (1): the cover names the tab's first export; under a siege that stops trade the tab's Exports print none
   ['29296', 'r2r-village-21', 'cover', /Top export: Salted fish/, null],
   // E18: a criminal house by its label (institutionHouseLabel), no catalogue grade beside it
-  ['28960', 'r2r-metropolis-23', 'defense', /Thieves' Guild \(Powerful\)/, /^Thieves\u2019 guild$/m],
+  ['28960', 'r2r-metropolis-4', 'defense', /Thieves' Guild \(Powerful\)/, /^Thieves\u2019 guild$/m],
 ];
 // [seed, surface, must still print]
 const KEEP = [
   ['r2s-famine-city-6', 'economics', / · Running\nFrom: Strategic crossroads\nVia: Toll bridge, Relay inn, Customs house$/m], // a famine stops no road
   ['r2s-famine-town-1', 'economics', /^Transit duties, warehouse fees, and re-export premiums/m],
   ['r2r-city-0', 'cover', /^Top export: Furs and pelts$/m],
-  ['r2r-metropolis-23', 'cover', /^Top export: Recovered artefacts$/m],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the lowest r2r-metropolis whose first export is this one is 161 (was 23)
+  ['r2r-metropolis-161', 'cover', /^Top export: Recovered artefacts$/m],
 ];
 // A calm town marks nothing and prints no head line (the leaf's own rule: no stopping crisis, no mark).
 const CALM = [['r2r-city-0', 'institutions'], ['r2r-city-0', 'services'], ['r2r-city-0', 'economics']];

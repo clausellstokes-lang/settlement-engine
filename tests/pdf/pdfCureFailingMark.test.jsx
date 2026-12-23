@@ -60,8 +60,9 @@ function read(seed, size) {
   return { name: town.name, marks, pdf };
 }
 
-// a failing tannery (pdfcure-town-29) and charcoal burner (pdfcure-hamlet-3): 2 of the 7 failing towns of the 600
-const FAILING_TOWNS = /** @type {Array<[string, string]>} */ ([['pdfcure-town-29', 'town'], ['pdfcure-hamlet-3', 'hamlet']]);
+// a failing venture of each size, the lowest pdfcure-town and the lowest pdfcure-hamlet that hold one
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): was pdfcure-town-29 (a tannery) and pdfcure-hamlet-3 (a charcoal burner)
+const FAILING_TOWNS = /** @type {Array<[string, string]>} */ ([['pdfcure-town-45', 'town'], ['pdfcure-hamlet-120', 'hamlet']]);
 
 describe('D-6: a failing house is not called failed', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

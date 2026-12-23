@@ -126,9 +126,11 @@ const tabWord = (shown, town) => { const k = String(shown?.status ?? ''); return
  *  r2r-village-13); r2r-village-15 prints none of the chain and ground faults.
  *  RE-KEYED BY IDENTITY 2026-11-19 (LASTCLOSE-DOORS, the last close's whole check, C1 (b)): from r2r-village-0, whose live Common
  *  grazing land now proves its pasture (FAULTS-BIRTH's follow-ups, point 68, FR23): the PDF and the Resources tab both print
- *  `grazing_land`, true by the record (`groundsKeptOf`), so it is no longer a town with no proven ground. */
+ *  `grazing_land`, true by the record (`groundsKeptOf`), so it is no longer a town with no proven ground.
+ *  RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): r2r-village-13's head line says no
+ *  short sentence now, so the sample takes the lowest further r2r-village whose head line does, r2r-village-28 (item 7's floor of two stands). */
 const CENSUS = ['r2s-under_siege-village-0', 'r2s-plague_onset-city-0', 'r2s-famine-town-0', 'r2r-town-45', 'r2r-metropolis-9',
-  'r2r-village-8', 'r2r-hamlet-8', 'r2r-thorp-41', 'r2r-hamlet-10', 'r2r-village-13', 'r2r-village-15'];
+  'r2r-village-8', 'r2r-hamlet-8', 'r2r-thorp-41', 'r2r-hamlet-10', 'r2r-village-13', 'r2r-village-15', 'r2r-village-28'];
 /** The wide read's 150: a besieged and starving city with a spent iron card (bar0-city-under_siege+famine-rand-36), a
  *  besieged hamlet (bar0-hamlet-under_siege-rand-32), a proven ground (bar0-hamlet-calm-rand-27);
  *  bar0-village-calm-rand-30 prints none (RE-KEYED BY IDENTITY 2026-11-19, LASTCLOSE-DOORS: from bar0-village-calm-rand-28, whose

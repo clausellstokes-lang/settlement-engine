@@ -57,13 +57,15 @@ const CURED = [
   ['r2r-hamlet-28', 'fish', 'Fish'],
   ['r2s-famine-village-0', 'grain', 'Grain'],
   ['r2s-famine-thorp-1', 'livestock', 'Livestock'],
-  ['r2s-famine-metropolis-1', 'fish', 'Fish'],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): r2s-famine-metropolis-1's grounds list no fish now; the lowest r2s-famine-metropolis whose listed fish failed is 2
+  ['r2s-famine-metropolis-2', 'fish', 'Fish'],
   ['r2s-famine-city-3', 'grain', 'Grain'],
 ];
 // [seed, a resource that still prints Full, its journal cell]
 const KEPT = [
   ['r2s-famine-city-3', 'livestock', 'Livestock'], // a famine town's other full row (its failed source is grain)
-  ['r2s-famine-metropolis-3', 'clay', 'Clay'],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the lowest r2s-famine-metropolis whose clay prints full is 84 (was 3)
+  ['r2s-famine-metropolis-84', 'clay', 'Clay'],
 ];
 const BORN = new Map();
 beforeAll(async () => {
