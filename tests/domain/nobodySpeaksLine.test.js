@@ -19,6 +19,13 @@ describe('the line of a power with nobody on the page', () => {
     for (const r of ROWS) expect(leaderlessLineOf(town([row(r)]), r[0]), r[0]).toBe(NOBODY_SPEAKS_LINE);
   });
 
+  it('is not said where somebody of the power is on the page, whatever their rank', () => {
+    const s = town([row(ROWS[5]), row(ROWS[4])]);
+    s.npcs.push({ id: 'b', name: 'Bo', memberships: [{ power: 'Religion', rank: null }] });
+    expect(leaderlessLineOf(s, 'Military')).toBe(NOBODY_SPEAKS_LINE); // anchored: said of the other power of the same record
+    expect(leaderlessLineOf(s, 'Religion')).toBe('');
+  });
+
   it('is asked of the record handed: it reads alike whoever was left out of that record', () => {
     const bare = town([row(ROWS[5])]);
     expect(leaderlessLineOf({ ...bare, npcs: [] }, 'Religion')).toBe(leaderlessLineOf(bare, 'Religion'));

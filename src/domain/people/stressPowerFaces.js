@@ -92,6 +92,7 @@ export function leaderlessLineOf(settlement, power) {
   if (faction.isGoverning === true && rulingBodyOf(/** @type {any} */ (settlement)) === false) return '';
   const listedNpcs = rec(settlement).npcs;
   const npcs = Array.isArray(listedNpcs) ? listedNpcs : [];
+  if (membersByRank(npcs, power).length) return ''; // somebody of it is on the page
   return !npcs.length || npcs.some((card) => Array.isArray(rec(card).memberships)) ? NOBODY_SPEAKS_LINE : '';
 }
 
