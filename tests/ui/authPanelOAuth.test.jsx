@@ -86,7 +86,7 @@ describe('AuthPanel — OAuth buttons', () => {
   it('clicking Google invokes authOAuth("google")', async () => {
     await renderPanel();
     fireEvent.click(screen.getByRole('button', { name: /continue with google/i }));
-    expect(authOAuth).toHaveBeenCalledWith('google');
+    expect(authOAuth).toHaveBeenCalledWith('google', true); // the box "Stay signed in on this device" goes with the press
   });
 
   it('clicking Discord invokes authOAuth("discord") (interactive, not a stub)', async () => {
@@ -94,7 +94,7 @@ describe('AuthPanel — OAuth buttons', () => {
     const discord = screen.getByRole('button', { name: /continue with discord/i });
     expect(discord.disabled).toBe(false);
     fireEvent.click(discord);
-    expect(authOAuth).toHaveBeenCalledWith('discord');
+    expect(authOAuth).toHaveBeenCalledWith('discord', true);
   });
 });
 

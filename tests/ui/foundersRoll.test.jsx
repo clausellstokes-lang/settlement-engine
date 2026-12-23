@@ -104,7 +104,7 @@ describe('FounderCreditToggle — founder-only, dormant-safe', () => {
     rpc.mockResolvedValue({ data: null, error: { message: 'down' } });
     const Toggle = await importToggle();
     render(<Toggle />);
-    const box = await screen.findByRole('checkbox', { name: 'List your public name in the Founders’ credits' });
+    const box = await screen.findByRole('checkbox', { name: 'Show your public name as a founder' });
     fireEvent.click(box);
     expect((await screen.findByRole('alert')).textContent).toBe('Your choice was not saved. Try again.');
     expect(screen.getByRole('checkbox').checked).toBe(true);

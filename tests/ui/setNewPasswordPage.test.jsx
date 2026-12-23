@@ -89,7 +89,7 @@ describe('SetNewPasswordPage', () => {
     ['the password the account already has', { code: 'same_password', message: 'New password should be different from the old password.' },
       'That is already your password. Choose another.'],
     ['any other refusal', { message: 'session expired' },
-      'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.'],
+      'Your password was not set. Try again, or choose another password. If the reset link has expired, press “Sign in”, then “Reset password”.'],
   ])('%s has its own line, and the service is never quoted', async (_what, extra, line) => {
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     authUpdatePassword.mockRejectedValueOnce(Object.assign(new Error(extra.message), extra));

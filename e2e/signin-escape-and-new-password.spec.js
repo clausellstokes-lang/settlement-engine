@@ -186,7 +186,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     await wire(page, { put: PLANT === 'accept' ? 'ok' : 'refuse' });
     await page.goto(RECOVERY);
     await setPassword(page);
-    await expect(page.locator('main#main-content [role=alert]', { hasText: 'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.' })).toBeVisible({ timeout: 3000 });
+    await expect(page.locator('main#main-content [role=alert]', { hasText: 'Your password was not set. Try again, or choose another password. If the reset link has expired, press “Sign in”, then “Reset password”.' })).toBeVisible({ timeout: 3000 });
     await page.waitForTimeout(2500);
     expect(new URL(page.url()).pathname).toBe('/set-new-password');
     await expect(page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true })).toBeEnabled();
