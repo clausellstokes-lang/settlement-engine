@@ -47,8 +47,9 @@ describe('W2-FIX-DATA-5: round three\'s rows in the data lane\'s files', () => {
     // anchored: the same burial text is shown directly above to name a priest
     expect(burial).not.toMatch(/No clergy|nobody else to say them/);
   }, 60_000);
-  test('#331: a village\'s great fire burns no districts, quarters or streets, and names no wharves it lacks (rr2s-village-monster_pressure-rand-1)', () => {
-    const town = bornRr2s('rr2s-village-monster_pressure-rand-1');
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was rr2s-village-monster_pressure-rand-1, now rr2s-village-monster_pressure-rand-3
+  test('#331: a village\'s great fire burns no districts, quarters or streets, and names no wharves it lacks (rr2s-village-monster_pressure-rand-3)', () => {
+    const town = bornRr2s('rr2s-village-monster_pressure-rand-3');
     expect(town.tier).toBe('village');
     const fires = [...(town.history.historicalEvents || []), ...(town.history.currentTensions || [])].filter((/** @type {any} */ e) => (e.templateType || e.type) === 'great_fire').map((/** @type {any} */ e) => String(e.description));
     expect(fires.length, 'the village keeps its fire').toBeGreaterThan(0);
@@ -63,12 +64,13 @@ describe('W2-FIX-DATA-5: round three\'s rows in the data lane\'s files', () => {
     expect(historyText(town)).not.toMatch(/civic buildings|cathedral|The Great Construction/i);
   }, 60_000);
 
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was rww-hamlet-succession_void-3, now rww-hamlet-succession_void-6
   test('ww-544 (HIGH): no hook of an ailing or poisoned ruler while the seat stands empty (rww-hamlet-succession_void-1)', () => {
     // RULE8-RESEAT (PAGE-12, 2026-11-22): reseated from rww-hamlet-succession_void-1, whose history no longer prints the would-be
     // heir's hook. The current tension's pool (troubleHooks.js) draws by key since HOOKS-BUILD, by the mixed key since cure C
     // (there the line needs `ruler: lord`; the timeline template's plotHooks 0 needs nothing). rww-hamlet-succession_void-3 is
     // the first of rww-hamlet-succession_void-0..9 where all three expectations hold (3, 7, 8, 9).
-    const town = bornInc('rww-hamlet-succession_void-3');
+    const town = bornInc('rww-hamlet-succession_void-6');
     expect((Array.isArray(town.stress) ? town.stress : [town.stress]).map((/** @type {any} */ x) => x?.type)).toContain('succession_void');
     expect(historyText(town)).toContain('A would-be heir approaches outsiders');
     // anchored: the same history text is shown directly above to print the would-be heir's hook

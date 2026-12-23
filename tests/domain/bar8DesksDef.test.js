@@ -163,7 +163,8 @@ const ONE_MEMBER = ['r2r-hamlet-30', 'r2r-thorp-1', 'r2s-occupied-village-0', 'r
 // more members (`seatMembers`), v2 and its sibling v1 are admitted and the twin v6 refused, and the owner's printed dossier
 // says "goes to the whole <seat>"; the first such key not named already (0..119: 6, 25, 42, 45, 58, ...) is r2r-hamlet-42.
 // RE-AIMED 2026-12-23 (d55ba39def, the grid of governments, for 6 and 42; 81215189b0, every major power, for 25): 6, 25 and 42 left the arm; the scan's first three today
-const MANY_MEMBERS = ['r2r-hamlet-3', 'r2r-hamlet-4', 'r2r-hamlet-10'];
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-4, whose seat counts one member now
+const MANY_MEMBERS = ['r2r-hamlet-3', 'r2r-hamlet-10', 'r2r-hamlet-11'];
 
 describe('BAR8-DESKS-DEF · 14c over born census towns: the seat of one takes the twin, the seat of many the line (every town, every form)', () => {
   // A PLAIN TEST THAT LOOPS OVER THE ROWS (2026-11-18, BAR8-DESKS-2, ruling BR32 (3)): it was an `it.each`, which the
@@ -201,7 +202,8 @@ describe('BAR8-DESKS-2 · 13a: the internal row is keyed by the court the Legal 
     // RE-AIMED 2026-12-23 (d55ba39def: a new settlement is born under the grid of governments): a council and a town hall hear the cases of
     // r2r-town-15 and -4 now; the next r2r towns are -25 and -7
     const CASES = /** @type {Array<[string, string]>} */ ([
-      ['r2r-town-5', 'Internal Security: detention without process'], ['r2r-town-25', 'Internal Security: detention without process'],
+      // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-25
+      ['r2r-town-5', 'Internal Security: detention without process'], ['r2r-town-15', 'Internal Security: detention without process'],
       ['r2r-town-7', 'Internal Security: no legal infrastructure'], ['r2r-town-0', 'Internal Security: full legal chain (court AND prison)'],
     ]);
     expectNoSeedFailures(collectSeedFailures(CASES, ([seed, key]) => {

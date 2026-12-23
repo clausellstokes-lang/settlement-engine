@@ -52,12 +52,15 @@ const denied = (/** @type {any} */ t, /** @type {string} */ house) => (house ===
 // so the nine MG rows, whose case is a city with no merchant power, are born under the seat law before (`OLDER_LAW`); r2r-city-50 and -33 hold
 // one there too, and the next cities of 0..59 that draw the same line with none are -2 and -44
 const RED = [
-  ['r2r-city-6', MG, 'Powerful political force.', "They handle much of the city's trade."],
-  ['r2r-city-42', MG, 'Powerful political force.', "They handle much of the city's trade."],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-6
+  ['r2r-city-20', MG, 'Powerful political force.', "They handle much of the city's trade."],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-42
+  ['r2r-city-70', MG, 'Powerful political force.', "They handle much of the city's trade."],
   ['r2r-city-48', MG, 'Powerful political force.', "They handle much of the city's trade."],
   ['r2r-city-2', MG, 'in politics', "Much of the city's trade is in their hands."],
   ['r2r-city-27', MG, 'in politics', "Much of the city's trade is in their hands."],
-  ['r2s-under_siege-city-1', MG, 'in politics', "Much of the city's trade is in their hands."],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-under_siege-city-1
+  ['r2s-under_siege-city-12', MG, 'in politics', "Much of the city's trade is in their hands."],
   ['r2r-city-15', MG, 'Politically', "Between them they handle much of the city's trade."],
   ['r2r-city-44', MG, 'Politically', "Between them they handle much of the city's trade."],
   ['r2r-city-54', MG, 'Politically', "Between them they handle much of the city's trade."],

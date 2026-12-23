@@ -38,15 +38,18 @@ const APPOINTEE = "Lord's appointee";
 
 /** [seed, house, the old words (must not print), the rewording's words (print instead)] */
 const RED = [
-  ['r2r-city-31', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-31
+  ['r2r-city-6', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
   ['r2r-city-5', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
   ['r2r-city-24', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
   ['r2r-city-8', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2r-city-4', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2r-city-7', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2s-monster_pressure-city-3', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
-  ['r2r-metropolis-1', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
-  ['r2r-metropolis-14', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-metropolis-1
+  ['r2r-metropolis-52', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-metropolis-14
+  ['r2r-metropolis-70', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
   ['r2s-succession_void-town-0', APPOINTEE, "A man of the lord's choosing", "One of the lord's choosing"],
   ['r2r-town-59', APPOINTEE, "A man of the lord's choosing", "One of the lord's choosing"],
 ];

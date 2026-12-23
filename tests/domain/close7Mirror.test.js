@@ -39,9 +39,12 @@ const lineOf = (branch, id) => /** @type {any} */ (FOOD_CULTURE)[branch]?.find((
 /** @param {string} id */
 const dawnOf = (id) => DAWN_WORK.food.find((l) => l.id === id);
 
-/** @param {string} seed @param {'C'|'V'} corpus */
+const R_DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded', selectedStresses: ['famine'], selectedStressesRandom: false };
+/** @param {string} seed @param {'C'|'V'|'R'} corpus */
 function birth(seed, corpus) {
   const settType = seed.split('-')[1];
+  // the census's own famine towns (R): the random dials, a famine forced
+  if (corpus === 'R') return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...R_DIALS, settType: seed.split('-')[2] }), null, { seed, customContent: {} });
   const config = corpus === 'C' ? { settType } : { ...DEFAULT_CONFIG, settType, _randomizePriorities: true };
   return generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
 }
@@ -51,8 +54,10 @@ const slotsOf = (s) => deriveDailyLife(/** @type {any} */ (s), { audience: 'owne
 const fareBranchOf = (t) => Object.entries(FOOD_CULTURE).find(([, lines]) => lines.some((l) => t.includes(l.text)))?.[0] ?? null;
 
 /** THE CELL (R24d; A2's table at d447ee31e): printed Famine over production adequate (C 3, V 3) or surplus (C 1). */
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was C dp-village-54, whose production reads adequate now; no place of C or V of 0 to 199
+// searched holds a famine over a surplus, so the row is the lowest of the census's villages under a famine that does
 const CELL = /** @type {const} */ ([
-  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-171', 'adequate'], ['C', 'dp-village-76', 'adequate'], ['C', 'dp-village-54', 'surplus'],
+  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-171', 'adequate'], ['C', 'dp-village-76', 'adequate'], ['R', 'r2s-famine-village-29', 'surplus'],
   ['V', 'dp-hamlet-100', 'adequate'], ['V', 'dp-hamlet-139', 'adequate'], ['V', 'dp-village-76', 'adequate'],
 ]);
 // RE-AIMED 2026-12-22 (the grid's law): C dp-hamlet-171 stands for C dp-village-51, whose production reads strained now

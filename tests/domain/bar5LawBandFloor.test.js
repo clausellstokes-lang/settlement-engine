@@ -75,7 +75,8 @@ const CENSUS_720 = [
 const REAL_ROWS = /** @type {const} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): bar0-hamlet-calm-rand-33's model lit reads strained, so no floor lifts it; the lowest bar0-hamlet-calm-rand
   // quiet place whose model reads critical is rand-1 (1 8 9 16 17 19 ... of 0..149)
-  ['bar0-hamlet-calm-rand-1', 'critical'], ['bar0-hamlet-calm-rand-36', 'critical'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-hamlet-calm-rand-36
+  ['bar0-hamlet-calm-rand-1', 'critical'], ['bar0-hamlet-calm-rand-8', 'critical'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit) (A JUDGEMENT, AT ANOTHER SIZE): bar0-hamlet-calm-rand-34's model lit reads critical, and no
   // bar0-hamlet-calm-rand quiet place of 0..799 reads collapsed; the lowest quiet place of the file's other calm family that
   // does is bar0-thorp-calm-rand-185 (185 188 224 of 0..799)
@@ -90,7 +91,8 @@ const CONTROLS = /** @type {Array<[string, string, string]>} */ ([
   // r2r-hamlet-19 and r2r-town-0 read strained now. The lowest of each family that still reads critical is -2 and -54; no r2r-town of 0..141 does with a calm
   // Moderate page, so the town is one born under the seat law before
   ['r2s-infiltrated-thorp-2', 'critical', 'a small place under a crisis (infiltrated), Safety Moderate, no office of the law'],
-  ['r2r-hamlet-54', 'critical', 'a small place whose Safety word is Dangerous (a crime wave stands), no office of the law'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-54, no r2r-hamlet of 0 to 199 keeps the crime wave, the band and no office
+  ['r2s-monster_pressure-hamlet-21', 'critical', 'a small place whose Safety word is Dangerous (a crime wave stands), no office of the law'],
   ['r2r-town-148@2', 'critical', 'a place that keeps a Town watch and a Courthouse, no crisis, Safety Moderate'],
 ]);
 
@@ -139,9 +141,11 @@ describe('BAR5-BAND LB1: a quiet place without an office of the law prints its l
 // crisis (C dp-city-34, "Volatile — Succession Crisis"), keeps its band.
 describe('G9 (1): the place\'s own crime caps the law\'s band', () => {
   const C = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
-  test('C dp-city-12, -140, -143: a plain "Unsafe", and the band is not above strained', () => {
-    for (const seed of ['dp-city-12', 'dp-city-140', 'dp-city-143']) {
-      const s = C(seed);
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was C dp-city-12, -140 and -143; no C dp-city of 0 to 199 reads a plain Unsafe
+  // now, so the case is the census's own cities, the lowest three of r2r-city that hold it
+  test('r2r-city-5, -9, -11: a plain "Unsafe", and the band is not above strained', () => {
+    for (const seed of ['r2r-city-5', 'r2r-city-9', 'r2r-city-11']) {
+      const s = town(seed);
       expect(ownCrimeUnsafe(s), seed).toBe(true);
       expect(bandForVariable(s, 'law_order'), `${seed}: the model's band is unchanged`).toBe('adequate');
       expect(lawBandOf(s), seed).toBe('strained');

@@ -52,28 +52,30 @@ const WORDS = {
 
 /** [seed, type]: the smallest and the largest census town holding the type's tension with no event of it on the timeline */
 const UNANCHORED = [
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the smallest or the largest census town that holds it so today; was r2r-metropolis-8 (crime_wave), r2r-thorp-59 (resource_scarcity), r2r-metropolis-6 (resource_scarcity), r2r-town-0 (guild_conflict), r2s-religious_conversion-metropolis-3 (guild_conflict), r2s-indebted-metropolis-1 (outside_debt), r2r-metropolis-1 (external_threat), r2r-thorp-0 (magical_controversy), r2r-city-16 (magical_controversy), r2r-village-11 (trade_dispute), r2r-metropolis-13 (trade_dispute), r2r-thorp-42 (population_friction), r2r-city-24 (religious_tension), r2r-thorp-12 (infiltration_fear), r2s-under_siege-city-1 (infiltration_fear)
   // 2026-12-22: today's settlements (the seat law 3 and the names re-dealt the draw): guild_conflict's two and
   // external_threat's largest are the next that hold their tension with no event of it.
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-thorp-16 lit holds no crime_wave;
   // the smallest census town (by size, then population) holding it unanchored, lit, is r2r-thorp-8. The largest is kept.
-  ['r2r-thorp-8', 'crime_wave'], ['r2r-metropolis-8', 'crime_wave'],
-  ['r2r-thorp-59', 'resource_scarcity'], ['r2r-metropolis-6', 'resource_scarcity'],
-  ['r2r-town-0', 'guild_conflict'], ['r2s-religious_conversion-metropolis-3', 'guild_conflict'],
+  ['r2r-thorp-8', 'crime_wave'], ['r2r-metropolis-13', 'crime_wave'],
+  ['r2s-succession_void-thorp-0', 'resource_scarcity'], ['r2r-metropolis-8', 'resource_scarcity'],
+  ['r2r-village-6', 'guild_conflict'], ['r2r-metropolis-8', 'guild_conflict'],
   ['r2s-insurgency-thorp-2', 'legitimacy_crisis'], ['r2s-slave_revolt-metropolis-2', 'legitimacy_crisis'],
-  ['r2s-indebted-thorp-2', 'outside_debt'], ['r2s-indebted-metropolis-1', 'outside_debt'],
-  ['r2r-thorp-10', 'external_threat'], ['r2r-metropolis-1', 'external_threat'],
+  ['r2s-indebted-thorp-2', 'outside_debt'], ['r2r-metropolis-56', 'outside_debt'],
+  ['r2r-thorp-10', 'external_threat'], ['r2s-wartime-metropolis-0', 'external_threat'],
   ['r2s-politically_fractured-thorp-0', 'leadership_vacuum'], ['r2s-politically_fractured-metropolis-2', 'leadership_vacuum'],
   ['r2s-succession_void-thorp-3', 'succession_crisis'], ['r2r-metropolis-6', 'succession_crisis'],
-  ['r2r-thorp-0', 'magical_controversy'], ['r2r-city-16', 'magical_controversy'],
-  ['r2r-village-11', 'trade_dispute'], ['r2r-metropolis-13', 'trade_dispute'],
-  ['r2r-thorp-42', 'population_friction'], ['r2s-plague_onset-city-1', 'population_friction'],
-  ['r2s-infiltrated-thorp-3', 'religious_tension'], ['r2r-city-24', 'religious_tension'],
-  ['r2r-thorp-12', 'infiltration_fear'], ['r2s-under_siege-city-1', 'infiltration_fear'],
+  ['r2r-thorp-53', 'magical_controversy'], ['r2s-under_siege-city-0', 'magical_controversy'],
+  ['r2r-village-45', 'trade_dispute'], ['r2r-metropolis-43', 'trade_dispute'],
+  ['r2r-thorp-34', 'population_friction'], ['r2s-plague_onset-city-1', 'population_friction'],
+  ['r2s-infiltrated-thorp-3', 'religious_tension'], ['r2r-metropolis-6', 'religious_tension'],
+  ['r2r-thorp-20', 'infiltration_fear'], ['r2r-metropolis-5', 'infiltration_fear'],
 ];
 /** [seed, type]: a census town holding the type's tension WITH its own event on the timeline */
 // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-town-16 lit holds no guild_conflict; the
 // smallest census town holding it WITH its own event on the timeline, lit, is r2r-town-28.
-const KEEP = [['r2r-thorp-57', 'resource_scarcity'], ['r2r-town-28', 'guild_conflict'], ['r2r-hamlet-23', 'outside_debt'], ['r2r-thorp-16', 'external_threat'], ['r2r-town-30', 'leadership_vacuum'], ['r2r-village-9', 'succession_crisis'], ['r2r-hamlet-1', 'magical_controversy'], ['r2r-thorp-13', 'population_friction'], ['r2r-hamlet-55', 'religious_tension'], ['r2r-thorp-36', 'infiltration_fear']];
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the lowest of its family that keeps its own event, or the smallest census town that does where its family has none; was r2r-thorp-57 (resource_scarcity), r2r-town-28 (guild_conflict), r2r-hamlet-23 (outside_debt), r2r-town-30 (leadership_vacuum), r2r-hamlet-1 (magical_controversy), r2r-thorp-13 (population_friction), r2r-hamlet-55 (religious_tension), r2r-thorp-36 (infiltration_fear)
+const KEEP = [['r2r-thorp-46', 'resource_scarcity'], ['r2r-town-73', 'guild_conflict'], ['r2s-indebted-thorp-0', 'outside_debt'], ['r2r-thorp-16', 'external_threat'], ['r2r-town-113', 'leadership_vacuum'], ['r2r-village-9', 'succession_crisis'], ['r2r-hamlet-46', 'magical_controversy'], ['r2r-city-6', 'population_friction'], ['r2s-under_siege-town-1', 'religious_tension'], ['r2r-thorp-95', 'infiltration_fear']];
 
 /** @param {any} town @param {string} type */
 const tensionOf = (town, type) => (town.history?.currentTensions || []).find((/** @type {any} */ t) => t.type === type);

@@ -45,7 +45,8 @@ const CENSUS = [
 
 /** THE READ TOWNS of the worklist (REVIEW-BAR-4), each with the member its reader met and the kind it is. */
 const READ = [
-  { seed: 'bar0-hamlet-calm-rand-23', row: 'C18744', kind: 'D1', d: { blockId: 'DS-DEF-11', poolKey: 'UNWALLED-SMALL', vid: 4 } },
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-hamlet-calm-rand-23, which holds no live threat now; the lowest of its family that does
+  { seed: 'bar0-hamlet-calm-rand-2', row: 'C18744', kind: 'D1', d: { blockId: 'DS-DEF-11', poolKey: 'UNWALLED-SMALL', vid: 4 } },
   { seed: 'bar0-village-calm-rand-23', row: 'C45642', kind: 'D1', d: { blockId: 'DS-DEF-11', poolKey: 'UNWALLED-SMALL', vid: 4 } },
   { seed: 'bar0-town-calm-rand-22', row: 'C36862', kind: 'D2', d: { blockId: 'DS-DEF-9', poolKey: 'magicDependency false', vid: 2 } },
   { seed: 'bar0-metropolis-calm-rand-23', row: 'C31074', kind: 'D2', d: { blockId: 'DS-DEF-9', poolKey: 'magicDependency true, with a NAMED dependent chain', vid: 2 } },

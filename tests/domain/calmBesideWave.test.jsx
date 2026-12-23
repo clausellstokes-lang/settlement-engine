@@ -28,7 +28,8 @@ describe('S-D-Y2-d: no calm recent change beside a crime wave', () => {
   /** @type {any} */ let town;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    const row = TOWNS.find((t) => t.plan === 'V' && t.seed === 'dp-city-143');
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was dp-city-143, now dp-metropolis-4
+    const row = TOWNS.find((t) => t.plan === 'V' && t.seed === 'dp-metropolis-4');
     const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
     town = withPublicProse(b, composePublicProse(b));
   }, 240000);
@@ -39,7 +40,7 @@ describe('S-D-Y2-d: no calm recent change beside a crime wave', () => {
     expect(c8?.needs, 'C8 stands, needing the wave').toEqual(['crime wave']);
   });
 
-  it('V dp-city-143 (a crime wave): the owner\'s page, a shared page and the PDF\'s chapter print no calm recent change', () => {
+  it('V dp-metropolis-4 (a crime wave): the owner\'s page, a shared page and the PDF\'s chapter print no calm recent change', () => {
     expect(crimeWaveStands(town)).toBe(true);
     const owner = deriveDailyLife(town, { audience: 'owner' }).slots.recent_changes?.text;
     const shared = deriveDailyLife(galleryPayloadFor(town)).slots.recent_changes?.text;

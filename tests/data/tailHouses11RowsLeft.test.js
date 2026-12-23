@@ -40,12 +40,16 @@ const denied = (/** @type {any} */ t, /** @type {string} */ house) => (house ===
 
 /** [seed, house, the old words (must not print), the cure's words (print instead)] */
 const RED = [
-  ['r2r-village-2', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-village-2
+  ['r2r-village-124', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
   ['r2r-town-34', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
   ['r2s-famine-town-1', HL, 'Sends out hunting parties', 'Whenever game can be had, it sends out hunting parties'],
-  ['r2r-town-12', CH, 'by the main roads', 'entering and leaving by road.'],
-  ['r2r-city-20', CH, 'by the main roads', 'entering and leaving by road.'],
-  ['r2r-metropolis-9', CH, 'by the main roads', 'entering and leaving by road.'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-12, no cut-off town of 0 to 199 has the house now
+  ['r2s-occupied-metropolis-0', CH, 'by the main roads', 'entering and leaving by road.'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-20
+  ['r2r-city-48', CH, 'by the main roads', 'entering and leaving by road.'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-metropolis-9
+  ['r2r-metropolis-54', CH, 'by the main roads', 'entering and leaving by road.'],
   ['r2r-metropolis-44', CH, 'along the main roads', 'passing along the road.'],
 ];
 

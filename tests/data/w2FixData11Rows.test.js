@@ -29,9 +29,10 @@ const instOf = (town, name) => (town.institutions || []).find((/** @type {any} *
 describe('W2-FIX-DATA-11: the bar\'s rows in the data lane\'s files', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
-  test('REVIEW-BAR-0 #185: the two smelter variants stand "between the mine and the smithy" only where both stand (r2r-town-1, r2r-town-9 no mine; r2r-town-38 no smith); r2r-town-11 keeps it', () => {
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-38, now r2r-town-92
+  test('REVIEW-BAR-0 #185: the two smelter variants stand "between the mine and the smithy" only where both stand (r2r-town-1, r2r-town-9 no mine; r2r-town-92 no smith); r2r-town-11 keeps it', () => {
     const BETWEEN = /It stands between the mine and the smithy|what the mine yields to what the smith/;
-    expectNoSeedFailures(collectSeedFailures(['r2r-town-1', 'r2r-town-9', 'r2r-town-38'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-town-1', 'r2r-town-9', 'r2r-town-92'], (seed) => {
       const smelter = instOf(bornCensus(seed), 'Smelter');
       expect(smelter, `${seed} holds a Smelter`).toBeDefined();
       expect(String(smelter.desc), seed).toMatch(/by the bar|in bars for whoever will buy them/);

@@ -33,31 +33,48 @@ const effects = (/** @type {string} */ seed) => (bornCensus(seed).history?.histo
 
 /** [seed, the false words, what prints instead on the same slot (the declared twin)] */
 const MUST_NOT = [
-  ['r2r-thorp-32', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
-  ['r2s-wartime-hamlet-3', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-thorp-32
+  ['r2r-thorp-35', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-wartime-hamlet-3
+  ['r2s-wartime-hamlet-16', /Watch towers and muster drills/, /Every household still knows where to run if the alarm is raised again/],
   ['r2r-thorp-13', /standing levy roster/, /The heads of the families still keep count of who could be called on to fight/],
-  ['r2s-mass_migration-village-2', /standing levy roster/, /The heads of the families still keep count of who could be called on to fight/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-mass_migration-village-2
+  ['r2s-mass_migration-village-14', /standing levy roster/, /The heads of the families still keep count of who could be called on to fight/],
   ['r2r-thorp-4', /standing security office/, /Neighbours still watch one another, and the old informers are not forgotten/],
-  ['r2s-mass_migration-village-0', /standing security office/, /Neighbours still watch one another, and the old informers are not forgotten/],
-  ['r2r-thorp-1', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
-  ['r2s-wartime-village-3', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
-  ['r2r-thorp-5', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-mass_migration-village-0
+  ['r2s-mass_migration-village-10', /standing security office/, /Neighbours still watch one another, and the old informers are not forgotten/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-thorp-1
+  ['r2r-thorp-13', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-wartime-village-3
+  ['r2s-wartime-village-2', /Denunciation records/, /The names denounced in the panic are still remembered, and not forgiven/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-thorp-5
+  ['r2r-thorp-2', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
   ['r2s-plague_onset-thorp-2', /Two rival congregations/, /The faithful are still divided over how they ought to worship/],
   ['r2r-hamlet-51', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
-  ['r2r-village-0', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
-  ['r2r-thorp-21', /Emergency grain reserves mandated by ordinance/, /Every household has put grain by against lean years since the shortage/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-village-0
+  ['r2r-village-87', /standing council of arbitration/, /Wage disputes are still settled by the heads of the families/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-thorp-21
+  ['r2r-thorp-7', /Emergency grain reserves mandated by ordinance/, /Every household has put grain by against lean years since the shortage/],
   ['r2s-famine-town-0', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
-  ['r2s-famine-metropolis-1', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-famine-metropolis-1
+  ['r2s-famine-metropolis-0', /Emergency grain reserves mandated by ordinance/, /Grain was put by against lean years after the shortage, and it has not been enough/],
 ];
 /** [seed, the true original that must still print] */
 const KEEP = [
-  ['r2r-thorp-16', /Watch towers and muster drills maintained since the alarm/],
-  ['r2r-town-17', /A standing levy roster kept ready in the town archive/],
-  ['r2r-town-1', /A standing security office and informant network persist/],
-  ['r2r-town-16', /Denunciation records from the panic remain sealed in the archive/],
-  ['r2r-hamlet-4', /Two rival congregations still divide the settlement's faithful/],
-  ['r2r-town-0', /Wage disputes are settled by a standing council of arbitration, founded that year/],
-  ['r2r-village-3', /Emergency grain reserves mandated by ordinance since the shortage/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-thorp-16
+  ['r2r-thorp-26', /Watch towers and muster drills maintained since the alarm/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-17
+  ['r2r-town-1', /A standing levy roster kept ready in the town archive/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-1
+  ['r2r-town-6', /A standing security office and informant network persist/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-16
+  ['r2r-town-4', /Denunciation records from the panic remain sealed in the archive/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-4
+  ['r2r-hamlet-61', /Two rival congregations still divide the settlement's faithful/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-0
+  ['r2r-town-14', /Wage disputes are settled by a standing council of arbitration, founded that year/],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-village-3
+  ['r2r-village-39', /Emergency grain reserves mandated by ordinance since the shortage/],
 ];
 
 describe('TAIL-HISTORY batch 5 (Y16): a lasting effect names only the force, office or archive the place can hold', () => {

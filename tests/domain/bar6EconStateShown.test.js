@@ -64,7 +64,8 @@ describe('BAR6-ECON: the Economics tab and the economy desk read the page\'s own
     ['r2s-under_siege-town-0', '8d.income'],
     ['r2r-hamlet-0', '8e.open'],
     ['r2r-thorp-0', '9b.subsistence'],
-    ['r2r-town-12', '9c.carts'],
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-12
+    ['r2r-town-54', '9c.carts'],
     ['r2r-thorp-24', '9c.no-imports'],
   ];
   test('(b) THE POSITIVE CONTROL: in each town the detector finds its rule with the leaves read blind, and not through them', () => {

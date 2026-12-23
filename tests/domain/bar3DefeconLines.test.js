@@ -60,12 +60,15 @@ const NOT = [
   { row: 'C26238', seed: 'r2r-metropolis-29', read: (t) => safety(t, 'safetyDesc'), not: 'Everyone comes in by the gates, where the guard sees them.', instead: 'The guard keeps the gates, but smugglers have ways in beneath the walls.' },
   { row: 'C55188', seed: 'r2r-hamlet-11', read: (t) => safety(t, 'safetyDesc'), not: 'The constant monster threat keeps the guard exceptionally well-drilled and alert.', instead: 'The constant monster threat keeps everyone here on their guard.' },
   { row: 'C55187', seed: 'r2r-village-6', read: (t) => safety(t, 'safetyDesc'), not: 'The walls leave few ways in, and the guard watches them.', instead: 'The walls leave few ways in.' },
-  { row: 'C25320', seed: 'r2r-hamlet-19', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
-  { row: 'C25320', seed: 'bar0-thorp-calm-rand-8', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-19
+  { row: 'C25320', seed: 'r2r-hamlet-139', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-thorp-calm-rand-8
+  { row: 'C25320', seed: 'r2s-insurgency-thorp-0', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
   { row: 'C14930', seed: 'bar0-hamlet-under_siege-rand-7', read: crimeLines, not: "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity.", instead: "Fake relics and forged dispensations are sold here in the faith's name, by people who treat it as a commercial opportunity." },
   { row: 'C10009', seed: 'r2r-thorp-45', read: issueTexts, not: STORES, instead: GROWN },
   { row: 'C19458', seed: 'r2r-village-21', read: issueTexts, not: STORES, instead: GROWN_MAGIC },
-  { row: 'C20434', seed: 'r2s-under_siege-town-2', read: issueTexts, not: 'Settlement cannot cover ~1978 lbs of food per day (40% of needs) and has no dependable trade route.', instead: 'Settlement cannot cover ~2560 lbs of food per day (52% of needs) and has no dependable trade route.' },
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same town's hungry are fewer; the line counts them so (was ~2560)
+  { row: 'C20434', seed: 'r2s-under_siege-town-2', read: issueTexts, not: 'Settlement cannot cover ~1978 lbs of food per day (40% of needs) and has no dependable trade route.', instead: 'Settlement cannot cover ~2556 lbs of food per day (52% of needs) and has no dependable trade route.' },
 ];
 /** KEEP: each cured line's true sibling, where the state that made it false is absent. */
 const KEEP = [
@@ -87,18 +90,19 @@ describe('BAR3-DEFECON batch 1: the safety and food lines read the town they pri
 
   test('NOT C12387: "No single dominant organization" is not printed beside the one ring; the background line keeps its theft', () => {
     // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-1, which prints no background-crime line now
-    const lines = crimeLines(town('r2s-occupied-town-199'));
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-occupied-town-199; no such crisis's town of 0 to 29 holds one ring and the line; the lowest crisis town that does
+    const lines = crimeLines(town('r2s-politically_fractured-town-7'));
     const background = lines.find((l) => l.startsWith('Petty theft, minor fraud, and opportunistic violence are persistent'));
     expect(background, 'the background-crime line prints').toBeTypeOf('string');
     expect(String(background).startsWith(NO_DOMINANT), 'its no-dominant lead').toBe(false);
     expect(String(background)).toContain('driven by too many people with too little');
     // anchored: the lead looked for is the one the pool writes (ea521f2beb spells it organization): a town with no one ring still prints it
-    // (r2r-town-24, the lowest r2r-town of 200: 24 120)
-    expect(crimeLines(town('r2r-town-24')).filter((l) => l.startsWith(NO_DOMINANT)).length, 'the no-dominant lead prints where no ring stands').toBeGreaterThan(0);
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-24; no r2r-town of 0 to 199 prints it now; the lowest crisis town that does
+    expect(crimeLines(town('r2s-succession_void-town-21')).filter((l) => l.startsWith(NO_DOMINANT)).length, 'the no-dominant lead prints where no ring stands').toBeGreaterThan(0);
   }, 300_000);
 
   test("LAW 9's rule on the organized hands finds both of its lines as the pools write them", () => {
-    const loose = String(crimeLines(town('r2r-town-24')).find((l) => l.startsWith(NO_DOMINANT)));
+    const loose = String(crimeLines(town('r2s-succession_void-town-21')).find((l) => l.startsWith(NO_DOMINANT)));
     const [hands] = [...JSON.stringify(ECONOMY).matchAll(/"text":"([^"]*same organized hands each time[^"]*)"/g)].map((m) => m[1]);
     expect(hands, 'the pool holds the organized-hands line').toBeTypeOf('string');
     const page = (/** @type {string[]} */ lines) => ({ tabs: { 'Systems/Economics': lines }, all: lines.map((text, i) => ({ tab: 'Systems/Economics', i, text })), crises: new Set() });

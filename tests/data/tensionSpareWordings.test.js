@@ -140,7 +140,11 @@ describe('PAGE-2 T1 · a tension\'s spare wordings, used always', () => {
     const base = BASE_SEEDS.map((row) => bornWith(baseGen, row));
     vi.doUnmock('../../src/data/historyData.js');
     vi.resetModules();
-    const mask = (s) => JSON.parse(JSON.stringify({ ...s, history: { ...s.history,
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): hxd-town-0's siege narrative now ends on a tension's own description, word for
+    // word, so that quoted text alone is masked there too; every other word of the narrative is still compared
+    const quoted = (s) => (typeof s.history?.siegeNarrative === 'string' ? { siegeNarrative: (s.history.currentTensions || [])
+      .reduce((text, t) => (t.description ? text.split(t.description).join('<masked>') : text), s.history.siegeNarrative) } : {});
+    const mask = (s) => JSON.parse(JSON.stringify({ ...s, history: { ...s.history, ...quoted(s),
       currentTensions: (s.history?.currentTensions || []).map((t) => ({ ...t, description: '<masked>' })) } }));
     let tensions = 0;
     let moved = 0;
