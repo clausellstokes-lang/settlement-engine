@@ -2,34 +2,43 @@
 
 ## REPORT
 
-1. 23 files, 46 red cases at the start, the same as GitHub's. Now 3 are red, each a finding for the chair; 43 are green, with one more
-   that stood behind a file that died at load.
-2. No question was softened, no test deleted or skipped, no floor or ceiling moved, nothing in src or supabase changed.
+1. 23 files, 46 red cases at the start. All 46 are green now, with one more that stood behind a file that died at load. The last three
+   waited on findings; the chair's word of 2026-12-23 gave this seat their cure, and they are cured (FINDINGS).
+2. No question was softened, no test deleted or skipped, no floor or ceiling moved. The named limit of figurelessRosterReadsEmpty (c) is
+   gone: the case expects no differing part at all.
 3. Re-keyed: 20 files, each to the lowest seed of its series that shows the case, or by identity in the same town.
 4. Recorded again: three figures no door signs, in three commits of their own.
-5. The findings: veilNamesInCampaignRecord (1), figurelessRosterReadsEmpty (2), readersFaceTwoPages (3). 1 and 3 need a migration; 2
-   waits on a word of the chair. None was made by the tuning: each stands on the old base too, on other seeds or by an unmoved line.
-6. Each re-keyed file was seen to bite: its guard broken in a scratch copy, a case red on the new settlement, the plant taken out.
-7. Two files outside the list were opened by mistake, neither changed (FOR THE CHAIR 1).
-8. At the end by name: the 23 files, typecheck:ratchet and lint. Types and lint are green.
+5. The cures are on the page and on the server alike, compared in a scratch copy on some 780 settlements, damaged and old copies among
+   them, without one difference. Migrations 225, 254 and 260 are edited in place (205 to 263 are applied nowhere); no migration is added.
+6. The pairs of readersFaceTwoPages, widened in a scratch copy to a hundred seeds (438 pairs, 54 to 100 of each size and holder the file
+   holds): no differing line is left that comes from the holder. What still differs is another draw of the seed.
+7. Each cure was broken once in a scratch copy, the page's half and the server's half apart, and a case went red each time.
+8. By name at the end: the 23 files, and every test that names the changed files or functions. 31 of those files outside this seat's
+   list are red on the tip before these cures too, case for case the same (LEFT). Types and lint are green.
 
-## FINDINGS
+## FINDINGS, each cured by the chair's word of 2026-12-23
 
-1. A FINDING FOR THE CHAIR. security/veilNamesInCampaignRecord, the case HOUSES, city veil-scan-city (Medianaonia), under the older
-   law, after its campaign: the reader's face there loses rows it must print. The file's city is veil-scan-city-10 now (the older one
-   stamps no hidden power, so two other cases died on it), and the same finding stands there: the same rows, the same cure. Not of the tuning's making: the tuning only dealt a
-   settlement that shows it. The cure is one word in one SQL function, so it is a migration and not this seat's; it was tried on
-   the scratch chain in memory alone and brings every row back. The particulars are in the seat's last words. The case is not
-   softened and stays red on both cities.
-2. A FINDING FOR THE CHAIR. security/figurelessRosterReadsEmpty (c), town figures-town-0 (Tlaltepec): on a save whose roster carries
-   no figures the stamp's NAMED LIMIT is wider than its name: other blocks than the traditions differ too. It was so before the
-   tuning on other seeds of the family (figures-town-1, -2, -7, -10 among the first forty). The case is about the owner's open item
-   on the old save shape: whether the limit is widened by name or the stamp cured is the chair's. The seed is not changed and the
-   case stays red.
-3. A FINDING FOR THE CHAIR. security/readersFaceTwoPages, pair-1 (town) and pair-5 (thorp, the second holder): the two readers' pages
-   of the pair are not one. It is no roll of another seed: it stands on many seeds of the family. The cure needs a migration and is not
-   this seat's. The particulars are in the seat's last words. The two seeds are not changed and the case stays red. The other fifteen
-   pairs are one, and the case's floor behind them holds (measured in a scratch copy, since the case stops at its first red pair).
+1. security/veilNamesInCampaignRecord, HOUSES. Migration 225, _closed_kinds_cut: the comparison of a line's kind is null-safe. One word,
+   nothing else.
+2. security/figurelessRosterReadsEmpty (c). src/components/new/publicProseCompose.js: where no row of the roster carries a standing, no
+   figure and no word of the old shape, the page's prose is composed as for a town of no powers. One standing in the roster, a figure or
+   a word, and it is read as before.
+3. security/readersFaceTwoPages. The reader's face:
+   (a) a note of the town's that rests on a power's share follows the powers the page shows, on the figures the page prints; for a power
+       in the seat and for one beside it.
+   (b) what an old event left follows the standing of the power the page shows, with the ages the birth reads, and stands in the place
+       that standing gives it; where the standing bears no line, the row goes.
+   (c) of the single differences, four came from the face and are cured: a side of a current tension, the wording of an old event and of
+       the tension that remembers it, the marks on the letters of a title, and a house of the town that shares its government's name.
+       The rest (who the people are, their ties and quarrels, a person's impression) is another draw of the seed.
+
+THE LEAF AND ITS TWIN, as the chair's word asks them named: the page's half stands in src/domain/seat/crisisMovesUnsaid.js, the leaf where
+a hidden power is taken out of a reader's copy (readerFace.js stands at the lint's ceiling of lines and gains none); the server's half in
+254 (three new functions, _reader_face_shown, _reader_face_notes, _reader_face_faith, revoked from every role) and, for a power beside the
+seat, one call in 260, _reader_rivals_unsaid.
+
+TESTS CHANGED: figurelessRosterReadsEmpty (c) as above; hiddenPowersUnsaid.pglite gains one case that holds both halves to the cures;
+functionGrantClasses gains the three functions as NOBODY.
 
 ## RE-KEYED
 
@@ -47,7 +56,7 @@ and buys; E 3f08e515fe the past; F d4c98b156a the cultures. Each new seed is the
 - mapShareSnapshotWithholds: share-2-c to share-2-c-3 (A)
 - ownWordsStamp, its last case: V:dp-city-104 to -26 (B)
 - readersFaceHides: by identity, hidden-holder-8, Ackerleiten is Garin-kuka now (F)
-- readersFaceTwoPages: villages pair-0, -24, -30 to pair-3, -4, -10 (A, C); red still, finding 3
+- readersFaceTwoPages: villages pair-0, -24, -30 to pair-3, -4, -10 (A, C); green by the cure of finding 3
 - rumourEditsServed: rr-germanic-town-5 to -1 (A)
 - showingKeepsToItsOwn: pins-store-regen-5 to -48, zq-lift-34 to -94 (A)
 - tieTextNamesNoWithheldTitle, its control: the same town, "the innkeeper" to "the boatwright", the first shown person whom a tie served
@@ -67,7 +76,7 @@ was taken out. No plant touched this lane. rumourEditsServed carries its own pla
 
 ## CURED ON THE SITE
 
-None. No page's fault that this seat may cure was found.
+The three findings above, by the chair's word. Nothing that moves a letter of a forged settlement was changed.
 
 ## FOR THE CHAIR
 
@@ -77,11 +86,16 @@ None. No page's fault that this seat may cure was found.
    functions of tests/security/mapShareSeeds.js. All else is only called by the listed files and by scratch probes.
 2. tests/security/mapShareSeeds.js, a helper outside this seat's list, still names share-2-c, which stamps no hidden power now. The
    listed file puts share-2-c-3 in its place itself. If another file reads the helper, it needs the same word there.
-3. Figures-town-0, finding 2: is the named limit widened by name, or the stamp cured. The case waits on that word.
-4. Two places need a migration (findings 1 and 3).
+3. 260 was not among the files the chair's word names by number; it is the server's twin of the leaf the word allows, and has one call and
+   its comment more.
+4. A finding for the chair: neighbours of finding 3 that this seat's order does not name. Nothing of them is changed. The particulars are
+   in the seat's last words.
 
 ## LEFT
 
-- Red, each by a finding and not by its settlement: veilNamesInCampaignRecord HOUSES (1), figurelessRosterReadsEmpty (c) (2),
-  readersFaceTwoPages (3).
+- Red outside this seat's list, and red case for case on the tip before these cures (measured on both, 31 files that name a changed
+  file or a number like it): they wait on the seats whose lists they stand in. tests/lint/governmentNeverAPower.walker keeps its one.
+  tests/lint/factLayers.walker (READERS) and tests/build/engineBundleReplay (the committed bundle is older than the forge) are red on the tip
+  likewise, the first with the same list; neither names a file of this seat. check:observed-shape-readers cannot run in this checkout,
+  whose history is cut short.
 - No file of this list stands under RE-AIMED in the STATE of dial 5 or dial 7 (read again at the end). Dial 6 has no lane on origin.

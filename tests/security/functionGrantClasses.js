@@ -117,6 +117,8 @@
  * And one more, by the second chair's word, that tells the maker's own words (248) by the face: _reader_face_edits(jsonb,jsonb), revoked likewise. NOBODY +1.
  * And two more for a title in a sentence: _reader_face_titled(text,jsonb,text) and _reader_face_titles(jsonb,jsonb,integer), revoked likewise;
  * _reader_seat_crisis takes the folk's government as its last argument. NOBODY +2.
+ * And three more (RUN 26, 2026-12-23, the twenty-sixth chair's word) that tell the notes and the history by the powers the page shows:
+ * _reader_face_faith(jsonb,jsonb), _reader_face_notes(jsonb,jsonb) and _reader_face_shown(jsonb,jsonb), revoked likewise. NOBODY +3.
  * NAMES WITH THEIR MARKS (2026-12-22), by hand, by the grants migration 258 states (the second chair's word): _one_letter(text), _odd_letters(text),
  * _plain_letters(text) and _closed_strings_plain_cut(jsonb,text[],text[]), and the two tables 258 keeps under a second name, _gallery_case_pairs(text)
  * and _page_fold_pairs(text), NOBODY (revoked from public, anon and authenticated; they run only inside the shared readers, as their owner). The
@@ -372,6 +374,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_backs(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_counted(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_edits(jsonb,jsonb)": 'NOBODY', // 254 (the second chair's word of 2026-12-22: the maker's words)
+  "_reader_face_faith(jsonb,jsonb)": 'NOBODY', // 254 (RUN 26, the twenty-sixth chair's word of 2026-12-23)
   "_reader_face_given(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
   "_reader_face_halls(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_holder(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -383,6 +386,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_many(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_maps(jsonb[],jsonb[],boolean[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_named(text,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
+  "_reader_face_notes(jsonb,jsonb)": 'NOBODY', // 254 (RUN 26, the twenty-sixth chair's word of 2026-12-23)
   "_reader_face_numbered(jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_overrides(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_parted(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -394,6 +398,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_ruler(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_says(jsonb,jsonb,text[])": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_seat_word(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3: the ruler's card on the reader's face)
+  "_reader_face_shown(jsonb,jsonb)": 'NOBODY', // 254 (RUN 26, the twenty-sixth chair's word of 2026-12-23)
   "_reader_face_stakes(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_stands(jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_face_str(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)

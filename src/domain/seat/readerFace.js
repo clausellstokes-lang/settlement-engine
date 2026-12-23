@@ -28,7 +28,7 @@ import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
 import { slugify } from '../../kernel/slugify.js';
 import { governmentNameOf } from './governmentRecord.js';
-import { ruledByTheGrid } from './seatLaw.js'; import { closedMovesCut, movesUnsaid } from './crisisMovesUnsaid.js';
+import { ruledByTheGrid } from './seatLaw.js'; import { FAITH_SIDE, closedMovesCut, eventsFaced, faithFaced, isTrade, movesUnsaid, shownPowers, tradeNotesBorne } from './crisisMovesUnsaid.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, first: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
@@ -291,7 +291,7 @@ export function veiledHolderOf(settlement, held = null) {
   /** @type {Map<string, Form>} */
   const forms = new Map();
   for (const n of names) {
-    const exact = isOrdinaryWord(n);
+    const housed = governments.includes(n) && listOf(settlement.institutions).some((i) => isRec(i) && i.name !== n && foldCase(str(i.name)) === foldCase(n)), exact = housed || isOrdinaryWord(n); // a house of the town has the government's name in letters of its own: the house keeps it
     // a government is one; a power of a place born under the law is the folk, who are many, whatever the holder's own name is
     const plural = !governments.includes(n) && pluralPowerName(n);
     const many = plural || (born && !governments.includes(n));
@@ -301,7 +301,7 @@ export function veiledHolderOf(settlement, held = null) {
     // by their own hand, "the" and the name in any casing is the name too (faceText)
     for (const needle of exact ? [n, n.toUpperCase()] : [n, door, label]) if (needle.trim() !== '' && !forms.has(needle)) forms.set(needle, { needle, exact, many, turn: many && !plural });
     const low = foldCase(n).replace(/^the /, '').replace(/^arcane$/, 'mages'); // the people of that power are the mages
-    if (exact && (!crime || byHand) && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
+    if (exact && !housed && (!crime || byHand) && !forms.has(low)) forms.set(low, { needle: low, exact: false, many, turn: many && !plural, said: true });
   }
   return { row, seat, crisis, titles: titlesOf(seat, folk, tier), born, crime, own: [own], names, folk, power, office: born ? /** @type {Record<string, string>} */ (CIVIC_OFFICE_BY_SIZE)[tier] ?? CIVIC_OFFICE_BY_SIZE.town : folk.title ?? (isSmall(tier) ? FIRST_MEMBER.small : FIRST_MEMBER.other),
     forms: [...forms.values()].sort((a, b) => longestFirst(a.needle, b.needle)),
@@ -382,7 +382,7 @@ const literal = (text) => text.replace(/[\\.*+?^${}()|[\]]/g, '\\$&');
 const titleTold = (text, h, who) => h.titles.reduce((t, [was, now]) => {
   const before = h.names.includes(was) ? `${literal(who)}, the ` : /(?:(?<![A-Za-z])[Tt]he|['\u2019]s) /.source;
   return t.replace(new RegExp(`(${before}(?:Acting )?)${literal(was)}(?![A-Za-z0-9]|(?:['\u2019]s?)? [A-Z])`, 'g'), (_whole, head) => head + now)
-    .replace(new RegExp(`((?<![A-Za-z])[Tt]he (?:acting )?)${literal(foldCase(was))}(?![A-Za-z0-9])`, 'g'), (_whole, head) => head + foldCase(now));
+    .replace(new RegExp(`((?<![A-Za-z])[Tt]he (?:acting )?)${literal(was.toLowerCase())}(?![A-Za-z0-9])`, 'g'), (_whole, head) => head + now.toLowerCase());
 }, text);
 
 /** Whether a whole text is one of the names read here. @param {string} text @param {Holder} h */
@@ -520,7 +520,7 @@ const regentOf = (h) => (isRec(h.seat?.crisis) && isRec(h.seat.crisis.government
 const titleGiven = (h) => (h.folk.way === 'crown' ? regentOf(h) : null) ?? h.folk.title;
 /** The word on the card of a ruler who comes from no house of the town (generators/people/mintTitles.js :: seatMintTitleFor): the title given, or the first's; one born to the folk's crown is what they are among them. @param {Holder} h @returns {string} */
 const seatWord = (h) => (h.folk.way === 'crown' && regentOf(h) === null ? crownFaceWordOf(h.power) : null)
-  ?? `the ${foldCase(titleGiven(h) ?? textOr(isRec(h.seat?.folk) ? h.seat.folk.first : null) ?? h.office)}`;
+  ?? `the ${(titleGiven(h) ?? textOr(isRec(h.seat?.folk) ? h.seat.folk.first : null) ?? h.office).toLowerCase()}`; // told, so its letters keep their marks: the fold is for comparing
 
 /** The ruler's role on the face: under the grid's law the title an office gave is the folk's title, and a person's own work stands (generators/people/castPowers.js). @param {Rec} card @param {Holder} h @returns {unknown} */
 function roleFaced(card, h) {
@@ -664,8 +664,8 @@ const legacyFaced = (list, h, rows) => (Array.isArray(list) && !h.crime && /merc
   ? list.map((a) => (isRec(a) && typeof a.annotation === 'string' ? { ...a, annotation: a.annotation.replace(LEGACY_LINE[0], LEGACY_LINE[1]) } : a)) : list);
 
 /** The tensions as the face has them. @param {unknown} list @param {Holder} h @returns {unknown} */
-const tensionsFaced = (list, h) => (Array.isArray(list) && h.born && h.crime ? list.map((t) => (isRec(t) && t.type === 'crime_wave' && Array.isArray(t.factions)
-  ? { ...t, factions: t.factions.map((f) => (isHoldersName(str(f), h) ? TRADE_SIDE : f)) } : t)) : list);
+const tensionsFaced = (list, h) => (Array.isArray(list) && h.born ? list.map((t) => (isRec(t) && t.type === (h.crime ? 'crime_wave' : 'religious_tension') && Array.isArray(t.factions)
+  ? { ...t, factions: t.factions.map((f) => (isHoldersName(str(f), h) ? (h.crime ? TRADE_SIDE : FAITH_SIDE) : f)) } : t)) : list);
 
 /** The power structure on the face, its names not yet faced. @param {Rec} ps @param {Holder} h @returns {Rec} */
 function structureFaced(ps, h) {
@@ -851,10 +851,10 @@ export function faceOf(settlement, held = null) {
   if (isRec(s.history)) {
     const history = { ...s.history };
     if (Object.hasOwn(history, 'currentTensions')) history.currentTensions = tensionsFaced(history.currentTensions, h);
-    if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions));
+    const shown = shownPowers(out, held, h.power); for (const k of ['historicalEvents', 'currentTensions']) if (Object.hasOwn(history, k)) history[k] = eventsFaced(history[k], h, shown); if (Object.hasOwn(history, 'legacyAnnotations')) history.legacyAnnotations = faithFaced(legacyFaced(history.legacyAnnotations, h, listOf(/** @type {Rec} */ (s.powerStructure).factions)), h, shown);
     out.history = history;
   }
-  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler);
+  if (Array.isArray(s.relationships)) out.relationships = tiesFaced(s.relationships, h, ruler); if (h.crime && Object.hasOwn(s, 'coherenceNotes')) out.coherenceNotes = tradeNotesBorne(out, held, h.power);
   const told = withoutSelf(/** @type {Rec} */ (faced(titlesFaced(out, h, str(ruler?.name), listOf(s.npcs)[0] === ruler), h, ids, { root: true })));
   return { record: hallsPlain(told), ids, holder: h };
 }
@@ -885,7 +885,7 @@ function rivalsUnsaid(s, held) {
   const names = new Set([...rows, ...rowsOf(held)].filter((f) => f.hidden === true).map((f) => factionDisplayNameOf(f)));
   if (!names.size) return s;
   const hidden = (/** @type {Rec} */ f) => f.hidden === true || names.has(factionDisplayNameOf(f)); s = movesUnsaid(s, rows.filter(hidden), rows.filter((f) => !hidden(f)), [], false, { rowKinds, baseKind }); // nor by a house's move in a crisis
-  const shown = rows.filter((f) => !hidden(f)).map(baseKind);
+  if (Object.hasOwn(s, 'coherenceNotes') && rows.some((f) => hidden(f) && isTrade(f))) s = { ...s, coherenceNotes: tradeNotesBorne(s, held, seatedNameOf(/** @type {Rec} */ (s.powerStructure))) }; const shown = rows.filter((f) => !hidden(f)).map(baseKind); // nor by a note on what the trade holds
   const notes = [...new Set(rows.filter(hidden).flatMap((f) => [...rowKinds(f), baseKind(f)]))].filter((k) => k && !shown.includes(k)).flatMap((k) => /** @type {Record<string, ReadonlyArray<string>>} */ (RIVAL_NOTES)[k]);
   if (!notes.length) return s;
   let moved = false;
