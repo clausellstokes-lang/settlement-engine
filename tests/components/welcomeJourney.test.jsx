@@ -23,7 +23,7 @@ import { WELCOME_JOURNEY_FINGERPRINT } from '../../src/components/home/WelcomeJo
 // so the mount path stays quiet — mirrors homeLanding.test.jsx.
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
-  Funnel: {},
+  Funnel: { homepageView: vi.fn() },
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 

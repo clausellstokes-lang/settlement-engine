@@ -47,7 +47,7 @@ import { BOTTOM_NAV_H, FOOTER_INSET, FS } from '../../src/components/theme.js';
 // module); stub it so the mount path stays quiet.
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
-  Funnel: {},
+  Funnel: { homepageView: vi.fn() },
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 

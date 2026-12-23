@@ -21,7 +21,7 @@ import { landing, tl } from '../../src/copy/landing.js';
 import { fixture } from '../../src/components/home/landingFixture.js';
 
 vi.mock('../../src/lib/analytics.js', () => ({
-  track: vi.fn(), Funnel: {}, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+  track: vi.fn(), Funnel: { homepageView: vi.fn() }, EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 vi.mock('../../src/lib/gallery.js', () => ({
   fetchPublicGallery: async () => ({
