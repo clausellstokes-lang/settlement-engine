@@ -2,7 +2,16 @@
 
 ## REPORT
 
-Under way.
+1. Of the 29 files and 38 red cases, 28 files are green here and ONE CASE STAYS RED: simulation/tierInertiaEnvelope, a floor a rule keeps
+   (81 of 120, floor 93). It needs a ruling: FOR THE CHAIR, 1.
+2. The two browser cases of e2e/search-results-as-page.spec.js are green; the whole file, four of four, run in the browser here.
+3. Four faults of the site found and cured, a commit each: the form foretold a name of another people (F1); names bare on the Overview (F2) and
+   on the Defence page (F3); a suggested line without words on the developer page (F4).
+4. No question softened, no floor or bar moved, no test skipped. Each new seed is the lowest of its family that shows the case.
+5. ui/dossierRailLive F5 was red on GitHub alone, from a waiting write: shown both ways here with a wait put in; GitHub's own run is not yet seen.
+6. One record taken again by its own door: ui/dossierHouseTwins, ten towns, no miss.
+7. Type ratchet 167 of 167, lint without an error. 36 more files that name what I changed: the reds among them are all on GitHub's list already.
+8. Nothing of a forged settlement changed; no bundle committed; no pull request.
 
 ## FINDINGS
 
@@ -82,3 +91,8 @@ In the browser:
    "Sides"). Seen beside F2 and not changed.
 
 ## LEFT
+
+1. No file of the list was left to the DIAL lanes: DIAL 5's STATE names none of them under RE-AIMED but reports two as seen red (generation and
+   tierInertiaEnvelope); DIAL 7 changes none and has no STATE yet; DIAL 6 has no lane yet.
+2. Red on GitHub's list, seen and not mine: security/ownWordsStamp, dmEditDefenseCopyByName, oldRosterShapeOnPlayersPage, verySafeLineFloor;
+   components/formSaysWhatForgeDoes; generators/powerEconomyFreshness; lint/writerReach.walker.
