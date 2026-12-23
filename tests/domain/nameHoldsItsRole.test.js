@@ -35,29 +35,25 @@ const TOWNS = Object.freeze({
 });
 /** @type {Record<string, any>} */ const born = {};
 /**
- * RE-AIMED 2026-12-22 (the grid's law): today's birth holds the nobles' card as npc_power_nobility (was npc_power_noble_families)
- * and three of the saved ties run to other people; a town saved before the row holds the ids `savedBeforeSteppeV21` names.
- * @param {any} born
- */
-function heldAsSaved(born) {
-  const t = JSON.parse(JSON.stringify(born).split('npc_power_nobility').join('npc_power_noble_families'));
-  for (const [from, to] of [['npc_merchant_guilds_15_40', 'npc_red_light_district'], ['npc_veiled_c253182cd2c83fa3', 'npc_cobbler_s_guild'], ['npc_cobbler_s_guild', 'npc_weavers_textile_workers']]) {
-    t.relationships.find((/** @type {any} */ r) => r.id === `tie_${from}` && r.from === from).to = to;
-  }
-  return t;
-}
-/**
  * RE-AIMED 2026-12-22: no birth of the three C/V towns below holds a bracketed name now (no whole name is drawn twice in a town),
  * so each is read as a town saved before holds it: the named person's stored name carries the word the line would append.
  * @param {any} t @param {string} name @param {string} word
  */
 const bracketedAsSaved = (t, name, word) => JSON.parse(JSON.stringify(t).split(name).join(`${name} (${word})`));
+/** The person of a role in today's birth, by name. @param {any} t @param {string} role */
+const holderOf = (t, role) => String((t.npcs || []).find((/** @type {any} */ n) => n.role === role)?.name || `NO CARD OF ${role}`);
+/** the first person of V dp-city-21, told apart by the bracket as a town saved before holds them */ let FIRST = '';
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const [k, { seed, config }] of Object.entries(TOWNS)) born[k] = generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
   // AS SAVED BEFORE THE STEPPE-INSPIRED ROW (2026-12-14, NAME FORMS C 5; N-137 point 3 (a)): the row draws no whole name twice in a
   // town, so the seat holder's bracket no longer stands; the record's source moves, the assertions are unchanged
-  born['V dp-city-21'] = savedBeforeSteppeV21(heldAsSaved(born['V dp-city-21']));
+  // RE-KEYED BY IDENTITY 2026-12-23 (RUN 20; the forge's figures set for the opening): the seat and the page's first person
+  // are two people in today's birth, so the headline's case reads the first person bracketed as the saved town had them
+  const first = holderOf(born['V dp-city-21'], 'the senior guild master');
+  FIRST = `${first} (the senior guild master)`;
+  born['V dp-city-21, its first person bracketed'] = bracketedAsSaved(born['V dp-city-21'], first, 'the senior guild master');
+  born['V dp-city-21'] = savedBeforeSteppeV21(born['V dp-city-21']);
   born['C dp-metropolis-98'] = bracketedAsSaved(born['C dp-metropolis-98'], 'Thorfid Kárason', 'the senior craft-guild master'); // the seat's person, his house's title
   born['C dp-village-63'] = bracketedAsSaved(born['C dp-village-63'], 'Bian Jing', 'the miller'); // a rite's presider
   born['V dp-city-5'] = bracketedAsSaved(born['V dp-city-5'], 'Grania Sabinilla', 'the grove elder'); // a rite's presider
@@ -83,10 +79,10 @@ describe('K10: a name that already holds its role is not followed by it again', 
     }
   });
   it('the PDF\'s NPC headline, which Foundry reuses (V dp-city-21)', () => {
-    const s = born['V dp-city-21'];
+    const s = born['V dp-city-21, its first person bracketed'];
     const vm = buildViewModel({ settlement: normalizeSettlement(s), aiSettlement: null, aiDailyLife: null, narrativeMode: false, systemState: null, eventLog: [], phase: 'draft', campaign: null });
     const line = npcsHeadline(vm.npcs);
-    expect(line, 'the premise: the headline names the bracketed person').toContain('Senggum Chagatai (the senior guild master)');
+    expect(line, 'the premise: the headline names the bracketed person').toContain(FIRST);
     expect(doubledIn(s, [line])).toEqual([]);
   });
   it('the tradition frames "{person}, {title}" (C dp-village-63, V dp-city-5)', () => {

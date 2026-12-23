@@ -51,15 +51,18 @@ const page = (s) => [
 
 /** [seed, words that must NOT print, what prints in their place] (READ-ALL row ids) */
 const FALSE = [
-  ['r2s-famine-town-1', 'Merchants no stake yet', 'The Merchants are already at odds · in their own quarrel with the Merchant oligarchy'], // B12521
-  ['r2s-famine-city-0', 'Nobility no stake yet', 'The Nobility is already at odds · in its own quarrel with the Royal Authority'], // B13860
-  ['r2s-famine-metropolis-2', 'The Arcane Circle no stake yet', 'The Arcane Circle is already at odds · in its own quarrel with the City-State Council'], // B18039
-  ['r2s-mass_migration-city-1', 'Merchant Guild Council no stake yet', 'The Merchant Guild Council must answer for it · it governs here'], // 13199
+  // RE-AIMED 2026-12-23 (how a place is ruled, set for the opening, 3d544685b9), each the lowest of its family that prints the same standing: r2s-famine-town-1 -> -5,
+  // r2s-famine-city-0 -> -8 (its quarrel is with Religion), r2s-famine-metropolis-2 -> -61 (with the Arcane), r2s-mass_migration-city-1 -> -27,
+  // r2s-religious_conversion-metropolis-1 -> -12
+  ['r2s-famine-town-5', 'Merchants no stake yet', 'The Merchants are already at odds · in their own quarrel with the Merchant oligarchy'], // B12521
+  ['r2s-famine-city-8', 'Nobility no stake yet', 'The Nobility is already at odds · in its own quarrel with Religion'], // B13860
+  ['r2s-famine-metropolis-61', 'The Arcane Circle no stake yet', 'The Arcane Circle is already at odds · in its own quarrel with the Arcane'], // B18039
+  ['r2s-mass_migration-city-27', 'Merchant Guild Council no stake yet', 'The Merchant Guild Council must answer for it · it governs here'], // 13199
   ['r2s-mass_migration-city-3', 'Democratic assembly no stake yet', 'The Democratic assembly must answer for it · it governs here'], // 06464
   ['r2s-mass_migration-city-2', 'Merchant oligarchy no stake yet', 'The Merchant oligarchy must answer for it · it governs here'], // 13370
   ['r2r-hamlet-32', "Creditor's Representative no stake yet", "The Creditor's Representative is split · it speaks for the creditor the hamlet owes"], // K12: the verb; re-keyed by identity, TAIL-CRISIS-6 (K25 (a)): the debt's own party has its stake
   ['r2r-village-57', 'Artisans no stake yet', 'The Merchants gain · a rival claim to govern gains by it'], // K12: the verb, agreeing; re-keyed by identity, TAIL-CRISIS-6 (K25 (c)): the untouched row is silent by design, the section's other rows print
-  ['r2s-religious_conversion-metropolis-1', 'A small voice in the metropolis’s affairs belongs to the New Faith Community.', 'The New Faith Community is suppressed in the metropolis.'], // 03046
+  ['r2s-religious_conversion-metropolis-12', 'A small voice in the metropolis’s affairs belongs to the New Faith Community.', 'The New Faith Community is suppressed in the metropolis.'], // 03046
   ['r2r-town-21', 'A small voice in the town’s affairs belongs to Religion.', 'Religion is suppressed in the town.'], // 03046's shape (RE-AIMED 2026-12-21: "Religion" takes no article)
 ];
 

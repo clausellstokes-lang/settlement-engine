@@ -47,19 +47,22 @@ beforeAll(async () => {
 }, 120000);
 
 /** Rows whose rule belongs to the seat law before the grid's (a town's own council beside an occupier, a suppressed guild power, an estate's rule): each is born under it. */
-const OLDER_LAW = new Set(['r2s-under_siege-metropolis-6', 'r2r-thorp-27', 'r2s-occupied-metropolis-1', 'r2s-occupied-metropolis-0', 'r2r-metropolis-14', 'r2r-thorp-4', 'r2s-plague_onset-village-1']);
+const OLDER_LAW = new Set(['r2s-under_siege-metropolis-6', 'r2r-thorp-27', 'r2s-occupied-metropolis-1', 'r2s-occupied-metropolis-0', 'r2r-metropolis-203', 'r2r-thorp-14', 'r2s-plague_onset-village-1']);
 
+// RE-AIMED 2026-12-23 (the forge's figures set for the opening; six towns are of another culture now, so the clause is not theirs), each the lowest of its
+// family that takes the same twin: r2s-plague_onset-hamlet-1 -> -32, r2s-occupied-city-0 -> -14, r2r-hamlet-12 -> -193, r2s-mass_migration-hamlet-1 -> -112,
+// r2r-metropolis-14 -> -203, r2r-thorp-4 -> -14 (a true sibling); r2s-under_siege-town-0 stands, with six months of grain where it held seven
 /** [seed, clause that must NOT print, what the line prints in its place] (READ-ALL row ids in the comments) */
 const FALSE = [
   // estates: an elder's, a priest's or a council's rule, no lord and no landed power standing (09631 03978 09633 09630 09632 09626)
-  ['r2s-plague_onset-hamlet-1', 'run by its estates', 'Germanic-inspired. Ask about the place and you are told it is built in timber and stone.'],
+  ['r2s-plague_onset-hamlet-32', 'run by its estates', 'Germanic-inspired. Ask about the place and you are told it is built in timber and stone.'],
   ['r2r-village-21', 'run by its estates', 'built in timber and stone.'],
   ['r2s-under_siege-metropolis-6', 'run by guild and estate', 'Germanic-inspired, and it shows: built in timber and stone.'], // point 124 (the pick keys on the town's id): re-keyed by identity from r2s-under_siege-metropolis-0, probed
   ['r2s-under_siege-city-3', 'run by guild and estate', 'built in timber and stone.'],
   ['r2r-thorp-45', 'run by its estates', 'built in timber and stone.'],
   // under an occupation: who holds the place (09628 B03858 18585 18583 18459 12540 10066 10049 10048)
   ['r2s-occupied-village-0', 'run by its estates', 'built in timber and stone, held, for now, by another power.'],
-  ['r2s-occupied-city-0', 'run by guild and estate', 'held, for now, by another power.'],
+  ['r2s-occupied-city-14', 'run by guild and estate', 'held, for now, by another power.'],
   ['r2s-occupied-hamlet-9', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'], // TAIL-CRISIS-4 (K19): re-keyed by identity (no herds, no pasture)
   ['r2s-occupied-metropolis-2', 'held by clan and caravan', 'built on clan lines, held, for now, by another power.'],
   ['r2s-occupied-metropolis-3', 'under temple and guild', 'in quarters by trade, held, for now, by another power.'],
@@ -75,11 +78,11 @@ const FALSE = [
   ['r2s-under_siege-village-2', 'run by civic association', 'built on mountain ground.'],
   ['r2s-recently_betrayed-thorp-0', 'run by civic association', 'built on the open plain.'],
   ['r2s-famine-thorp-0', 'run by civic association', 'built on riverside ground.'],
-  ['r2r-hamlet-12', 'run by civic association', 'built in forest country.'],
+  ['r2r-hamlet-193', 'run by civic association', 'built in forest country.'],
   ['r2s-politically_fractured-hamlet-3', 'run by civic association', 'built on the open plain.'],
   // the harbour with no docks (10071 10054)
   ['r2s-indebted-village-3', 'built around the harbour', 'built on the coast.'],
-  ['r2s-mass_migration-hamlet-1', 'built around the harbour', 'Greek-inspired, built on the coast.'], // point 124: the scope line's FRAME (A29) keys on the town's id; the clause it bears is the same
+  ['r2s-mass_migration-hamlet-112', 'built around the harbour', 'Greek-inspired, and it shows: built on the coast.'], // point 124: the scope line's FRAME (A29) keys on the town's id; the clause it bears is the same
   // a hall that no roster holds (15013 03970 15016 15015 15026 03969)
   ['r2s-indebted-thorp-1', 'built around the hall', 'built on kin, oath and the assembly.'],
   ['r2s-recently_betrayed-thorp-1', 'built around the hall', 'built on kin, oath and the assembly.'],
@@ -88,7 +91,7 @@ const FALSE = [
   ['r2s-mass_migration-hamlet-2', 'built around the hall', 'built by the water, on kin, oath and the assembly.'],
   ['r2s-succession_void-hamlet-1', 'built around the hall', 'built by the water, on kin, oath and the assembly.'],
   // every guild power Suppressed (03971)
-  ['r2r-metropolis-14', 'under temple and guild', 'in quarters by trade, under the temple.'],
+  ['r2r-metropolis-203', 'under temple and guild', 'in quarters by trade, under the temple.'],
   // timber in the desert (18124 18128)
   ['r2r-thorp-10', 'timber compounds', 'built in compounds on land held in common, kin by kin.'],
   ['r2r-thorp-51', 'timber compounds', 'built in compounds on land held in common, kin by kin.'],
@@ -96,7 +99,7 @@ const FALSE = [
 
 /** [seed, a true sibling that must still print] */
 const KEEP = [
-  ['r2r-thorp-4', 'built in timber and stone, and run by its estates.'], // a lord's or a landed power's town
+  ['r2r-thorp-14', 'built in timber and stone, and run by its estates.'], // a lord's or a landed power's town
   ['r2r-town-17', 'and run by guild and estate.'],
   ['r2r-village-36', 'and run by patronage and law.'],
   ['r2r-town-15', 'and run by civic association.'], // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-8
@@ -122,7 +125,7 @@ const NOW = [
   // K1/K7 (READ-ALL 18671): the granary under a famine, and under a siege that leaves a gap
   ['r2s-famine-town-2', stores, 'about five months of grain.', 'Stores: a granary, about five months of grain, and the famine is eating into them.'],
   ['r2s-famine-town-4', stores, 'about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
-  ['r2s-under_siege-town-0', stores, 'about seven months of grain.', 'Stores: a granary, about seven months of grain, and the siege is eating into them.'],
+  ['r2s-under_siege-town-0', stores, 'about six months of grain.', 'Stores: a granary, about six months of grain, and the siege is eating into them.'],
   ['r2s-under_siege-city-0', stores, 'about nine months of grain.', 'Stores: a granary, about nine months of grain, and the siege is eating into them.'],
 ];
 /** [seed, surface, a true line that must still print] */

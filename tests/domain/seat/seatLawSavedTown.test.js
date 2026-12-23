@@ -96,7 +96,9 @@ const CONFIG = Object.freeze({
 });
 /** Measured: this seed bears a Town Council whose Merchant Guilds hold the seat by R2 (the law's read), with a Craft
  *  Guilds the dark kind read calls merchant and the lit one craft: the lit contest reads it apart from the dark one. */
-const SEED = 'saved-seat-12';
+// RE-AIMED 2026-12-23 (the forge's figures set for the opening): saved-seat-12 is born under a lord's appointee now; the lowest of the family born a Town
+// Council whose Merchants hold the seat by R2 beside the Artisans is -24
+const SEED = 'saved-seat-24';
 const FORM = 'Town Council';
 const TAKER = 'Merchants';
 
