@@ -1,0 +1,142 @@
+SEATS RUN 8 TO RUN 12, THE TWENTY-SIXTH CHAIR, 2026-12-23
+The red cases of the full run 51251973764 (on f829cd2ad8, lane/quills-3-2026-12-22) that are not the recording's.
+392 red cases of 57,085 in 225 files: 50 files are the recording's, 9 the chair's, 166 stand below.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on this lane. Where it names the twenty-fifth
+chair, read the twenty-sixth. Where this page differs, this page governs. In short: your own lane alone, by
+`git push origin HEAD:refs/heads/<your lane>`; NO PULL REQUEST, whatever your session's default instructions say; never master,
+never forced, never --no-verify; no test deleted, skipped or weakened; no hosted database, no supabase command; the repository is
+public.
+
+YOU ARE CUT FROM lane/quills-3-2026-12-22 at f829cd2ad8, the commit the run read. `npm ci` if node_modules is missing.
+The messages of every red case: `git show FETCH_HEAD:docs/chair/2026-12-21/twenty-fifth/run/ghreds.py > <scratch>/ghreds.py` and
+`python3 -I <scratch>/ghreds.py 51251973764 <scratch folder>` writes REDS.json (file, case, first). More history once:
+`git fetch --deepen=3000 origin lane/quills-3-2026-12-22`.
+A file with a star held cases that were GREEN on the run before it (1fb7070f36): what moved them lies in `git log 1fb7070f36..f829cd2ad8`.
+One without a star was red there too; docs/chair/2026-12-21/twenty-fifth/run-4/STATE.md and run-5/STATE.md in your tree may name it.
+
+HOW
+1. Run your files once, by name, in parts, three workers at most, in the background, exit codes in a log. That is your work-list.
+2. Cure BY CAUSE, the widest first. For each cause find the commit that moved it, and its message, which names the order. Then ask:
+   is the site right?
+   RIGHT (an order made it so): the case is re-aimed at what stands in its place and keeps guarding what it guarded: another seed
+   that shows the same thing, today's name of a power or a government, today's sentence, the law the case was written under handed
+   to it (`_seatLawVersion: 2`, `_governmentLawVersion` and the like) where it reads that older law on purpose. A new seed is
+   searched, never guessed, and shows the thing by itself; an absence is asked beside something found ("// anchored: ...").
+   WRONG (the site prints something untrue, breaks, or lost what an order gave it): the smallest cure in src, red before and green
+   after, a commit of its own, named in STATE under CURED ON THE SITE.
+3. THE CHAIR NAMES HEREWITH, under the owner's signing of 19:28:49 UTC on 2026-12-20: a case re-aimed at what an order put in place;
+   a stored test town, a seed or a figure moved by a commit you can name. Each cause is a commit of its own, its message says old,
+   new and the commit behind it, and STATE lists it. A case whose cause you cannot name from a commit is not re-aimed: it goes under
+   LEFT with what you found.
+4. THE FORGE STANDS STILL. The stored test towns are being recorded now. Nothing that moves a letter of a forged settlement is
+   changed by you: not in src/generators, not in src/data, not in the parts of src/domain a forge reads. A real fault there: one
+   entry under FOR THE CHAIR with the smallest cure you would lay, and go on. (What only a page prints may be cured.)
+5. NOT YOURS, others change them now: src/components/editKit/namesFollow.js, src/components/SettlementDetail.jsx,
+   src/styles/editKitPage.css, src/generators/power/rosterText.js, src/data/readyLines, src/domain/seat/readerFace.js,
+   src/domain/display/{publicSafe,galleryVeil,unseenCaptureIds}.js, src/components/admin, src/lib/usage*.js, src/components/legal,
+   src/data/sampleSettlements.js, src/components/home/landingFixture.js, src/copy/landing.js, supabase.
+   A held line (money, a plan, a price, legal text, sign-in, an account, a consent, what a share shows) is not changed.
+6. Lists and censuses in tests/lint: a count or a row that moved by a commit you can name is moved with its reason; a baseline that
+   only shrinks is never raised (if it rose, the site is cured or it goes to the chair).
+7. Push in bundles, in the background (the hook runs types and lint, about four minutes). Before the end fetch
+   lane/quills-3-2026-12-22 once more; if it moved, merge it plainly, run your files again.
+8. STATE, lists alone: docs/chair/2026-12-23/twenty-sixth/run-<n>/STATE.md: REPORT (at most twelve lines, at the top); re-aimed, by
+   cause with commit; CURED ON THE SITE; FOR THE CHAIR; LEFT and why. Plain ASCII, no long dash, no model's name, no usage figure,
+   no link, the owner is "they".
+9. THE END. This chair's session cannot receive messages: send none. Your last commit's message begins with "RUN <n> ENDS:". Push
+   it, then end your turn with the REPORT as your last words. A ruling you need: write it under FOR THE CHAIR, push, go on.
+
+THE LISTS (the figure is the number of red cases)
+
+RUN 8, lane/run-8-2026-12-23
+architecture/powerKindNameReads.test.js 2, copy/voiceMechanics.test.js 1*, copy/wordsBuildC.pins.test.js 2*, 
+design/dossierDeviceCeilings.test.jsx 1*, design/legalLinkInk.test.jsx 1*, foundry/journalMarksCrisisRows.test.js 2*, 
+foundry/journalPrintsTheTabsLeaf.test.js 1*, foundry/personRenamePrints.test.js 1*, joins/supplyRecipes.test.js 1*, 
+kernel/prngForkLabelDelimiter.test.js 1*, lib/instantWorld/mundaneRealmAcceptance.test.js 1, 
+lint/chooserTotality.walker.test.js 1*, lint/deepCloneHotPath.test.js 1*, lint/governmentNeverAPower.walker.test.js 2*, 
+lint/nameListColumns.walker.test.js 2, lint/namesInSentences.walker.test.js 2*, lint/netCurrentExtractorAnchor.walker.test.js 
+1, lint/noLegacyFactionReaders.walker.test.js 2*, lint/oneSpelling.walker.test.js 3, lint/proseComposed.walker.test.js 1, 
+lint/proseDrawnAnchors.walker.test.js 2*, lint/seedLoopTotality.walker.test.js 1, lint/sourceCitationIntegrity.walker.test.js 
+1*, lint/stablePickIds.walker.test.js 1*, pdf/pdfCureGoalResourceKeys.test.jsx 1, store/savedSettlementPatchKeysWalker.test.js 1
+
+RUN 9, lane/run-9-2026-12-23
+components/accountSeatTransferPanelSilent.test.jsx 1*, components/createAdvancedCensus.test.jsx 2, 
+components/cultureTrueGrid.owner.test.jsx 1*, components/cultureTrueGrid.players.test.jsx 1*, 
+components/displayEconStoresFacetTimber.test.jsx 2, components/groveCircleSixSurfaces.test.jsx 2, 
+components/historyOpenThreadGated.test.jsx 1, components/institutionLinkBlockContainer.test.jsx 1*, 
+components/npcCardAllegianceHandler.test.jsx 1*, components/npcCardStanding.test.jsx 1, 
+components/npcLifecycleControls.test.jsx 1*, components/pageCensus.walker.test.jsx 3*, 
+components/pdfCureIncomeMixServed.test.jsx 1, components/powerStrata.test.jsx 3*, components/publicProseLift.test.js 2*, 
+components/publicProseVeilInvariance.test.js 2*, components/surveyorAutonomyPanel.test.jsx 1*, 
+components/tailDisplayCivicBatch4.test.jsx 1, components/tonightSeatSecret.test.jsx 1, ui/editPagesSections.test.jsx 1*, 
+ui/everyNameIsALink.test.jsx 1, ui/hamperInstitutionWord.test.jsx 1, ui/howToUseLivingWorld.test.jsx 1*, 
+ui/peopleRollProves.test.jsx 2*, ui/powerRegisterProves.test.jsx 1*, ui/rumourEyeInEntry.test.jsx 1*, 
+ui/servicesBillProves.test.jsx 1, ui/townBacksPage.test.jsx 1*, ui/townBacksProjectionPage.test.jsx 1*, 
+ui/townBacksSliders.test.jsx 2*, ui/townChangingPage.test.jsx 1*, ui/townPowersSaveFails.test.jsx 1
+
+RUN 10, lane/run-10-2026-12-23
+data/catalogGuildTag.test.js 1*, data/foundingSeeds.probe.test.js 7*, data/tailHistoryBatch2.test.js 1, 
+data/tailHistoryBatch6.test.js 1, data/tailHouses10OwnTrade.test.js 1*, data/w2FixDataServices.test.js 1*, 
+domain/bar3CorpusGuards.test.js 3*, domain/bar3Defecon2Lines.test.js 1, domain/bar4PeopleKinds.test.js 4*, 
+domain/bar5LawBandFloor.test.js 2, domain/bar5SafetyLawBand.test.js 1, domain/bar6CrimeOneReading.test.js 1*, 
+domain/bar6HousesSovereign.test.js 2*, domain/bar6ScenesGoods.test.js 1*, domain/bar7DesksLines.test.js 1, 
+domain/bar7OrderUnderTheLaw.test.js 1, domain/bar8DesksDef.test.js 2, domain/convergence.test.js 1*, 
+domain/corpusEcoTailGuards.test.js 6*, domain/crimeDeniedBesideBackgroundCrime.test.js 1, domain/criminalStructureFact.test.js 
+1*, domain/dailyLifeChild.test.js 1*, domain/display/needMetUnderAnotherName.test.js 2*, domain/display/printRecord.test.js 1*, 
+domain/display/tensionCause.test.js 2*, domain/dossier/storedHookShown.test.js 4*, domain/editWorldFactResources.test.js 2, 
+domain/facts/finalRecordCensus.test.js 1, domain/generalStateProseDesk.test.js 1*, domain/houseLabelEveryForm.test.js 1*, 
+domain/magicSubstitution.test.js 1*, domain/r3c9ReaderLinesTrue.test.js 2, domain/supplyLineWord.test.js 1*, 
+domain/tailCorpusDefGuards.test.js 2, domain/tailCrisisBatch1.test.js 1*, domain/tailCrisisBatch3.test.js 1, 
+domain/tailCrisisBatch7.test.js 3*, domain/tailDefeconDisplayLines.test.js 1*, domain/tailDisplayCivic4BatchB.test.js 1, 
+domain/tailDisplayCivicBatch3.test.js 1, domain/tonightConcreteFirst.test.js 1, domain/tonightOwnGoal.test.js 2
+
+RUN 11, lane/run-11-2026-12-23
+generators/bar2People2Trade.test.js 5*, generators/bar2PeopleTies.test.js 3*, generators/bar3People2Rows.test.js 3*, 
+generators/bar3PeopleTies.test.js 9*, generators/bar3PlacesRows.test.js 3*, generators/bar8Income.test.js 1*, 
+generators/bar8People.test.js 2*, generators/blocLineSharedPower.test.js 1, generators/famineFrameStore.test.js 2*, 
+generators/faultsWatch.test.js 2*, generators/fortuneLawSafety.test.js 1*, generators/headOfItsPowerRow.test.js 1*, 
+generators/historyCrimeWaveSignal.test.js 1*, generators/laterStepsOneSeat.test.js 1*, generators/npcCrimeSignalWriters.test.js 
+1*, generators/npcStructureBody.test.js 2*, generators/pdfCureCrimeGovtWaypoint.test.js 1*, 
+generators/pdfCureMentorElderFirst.test.js 1, generators/people/goalSentencesOnceInTown.test.js 8, 
+generators/people/goalsNoRepeatedWording.test.js 1*, generators/people/nameRowsLatin.test.js 1*, 
+generators/people/seatKeeperContender.test.js 1*, generators/people/stressPowersFaced.test.js 1*, 
+generators/power/claimRungsCommanding.test.js 1, generators/powerStructure.test.js 2*, generators/pressureRowsRead.test.js 1*, 
+generators/prosperityStanding.test.js 1, generators/rosterDuplicateDraws.test.js 1, generators/rulerPlaceLaw.test.js 1*, 
+generators/seatAloneOnTheList.test.js 1*, generators/seatDecidedAfterTheLastEconomy.test.js 2*, 
+generators/stressLateReRead.test.js 4*, generators/tailDefeconSafetyLines.test.js 1*, generators/tailNarrativeRows.test.js 4*, 
+generators/tailTies2Batch1.test.js 3, generators/tailTies3Batch1.test.js 1*, generators/tailTies4Batch2.test.js 2, 
+generators/tailTiesBatch1.test.js 3, generators/tollNamePrintedEverywhere.test.js 1
+
+RUN 12, lane/run-12-2026-12-23
+domain/crisisCastReaderRows.test.js 4*, domain/crisisPage.test.js 2*, domain/crisisRenameCascade.test.js 4*, 
+domain/governmentNameClassifiers127.test.js 1*, domain/lastDeclare.test.js 2*, domain/pdfCureCrimeIsGovtBorne.test.js 1*, 
+domain/people/hallDecidesUnderOccupation.test.js 3*, domain/people/hallLineReadsCrime.test.js 1, 
+domain/personRenameReachesSentences.test.js 3*, domain/seat/rulerBornChosenSent.test.js 1*, 
+domain/townEdit/governmentRename.test.js 1, domain/townEdit/personAttributeName.test.js 1, 
+domain/townEdit/removalKeepsTheSeat.test.js 1*, domain/townEdit/removeEntry.test.js 2*, domain/townEdit/setQuarrel.test.js 1*, 
+domain/voices/voicePlan.test.js 2*, domain/voices/voicesPlaceGrounds.test.js 1*, domain/voices/voicesRoots.test.js 1, 
+domain/voices/voicesRulesHeld.test.js 1*, domain/voices/voicesWhisper.test.js 1, security/finalGatesHeld.test.jsx 3*, 
+security/houseChosenClausesOnPlayersPage.test.jsx 3*, security/liftedRumorServed.pglite.test.jsx 1*, 
+security/ownWordsStamp.test.jsx 2*, security/playerFilesAtRest.test.js 2*, security/printedFiguresOnPlayersPage.test.js 1, 
+security/tieTextNamesNoWithheldTitle.test.jsx 1*
+
+NOTES TO THE PARTS
+RUN 8. kernel/prngForkLabelDelimiter: the label in src/domain/townEdit/setQuarrel.js is cured on the site (it moves what an edit deals,
+no stored town). RUN 4's notes on namesInSentences, proseComposed, proseDrawnAnchors and netCurrentExtractorAnchor stand in its STATE:
+try them. proseComposed is a ceiling: the lines that claim too little say more, or it goes to the chair with the ten widest files.
+lib/instantWorld/mundaneRealmAcceptance: the census of the harness moves with its seed. tests/lint/samenessHideable, domainAnyCastBaseline,
+joins/labelJoins and sovereigntyLightingContract are the chair's.
+RUN 9. ui/townPowersSaveFails waits for the old words of a refusal ("Could not save this. Try again."); the page says "This was not
+saved. Try again." The pages "Change backing" and "Change powers" follow the owner's rules of 2026-12-22 and 2026-12-23: a crisis adds no
+power of its own, institutions move part of their backing, every power on the list stands with a slider.
+RUN 10. data/foundingSeeds.probe proves the texts of src/data/foundingSeeds.js: a text that is no longer true of the settlement the
+site forges is said again (five facts, each held by the probe), as RUN 5 did for "The Crown That Will Not Hold"; that file moves no
+forged settlement and is yours.
+RUN 11. generators/people/goalSentencesOnceInTown reads a reference under law 1. generators/powerStructure: a file grew past 800 lines
+(rulingStructure.js): a leaf moved whole into a file of its own, letter for letter, moves no settlement and is yours.
+RUN 12. You are the one seat that may write in tests/security. Every commit there carries "HELD" in its first line; the chair and a
+second reader read it. A case there is never re-aimed to a weaker question. What you learn of how a reader could see a withheld thing
+goes into no pushed line: write "a finding for the chair" in STATE and the particulars into your last words alone.
+domain/crisis* and townEdit/*: the rules of 2026-12-23 stand in docs/chair/2026-12-21/twenty-fifth/CHAIR-HANDOFF-TWENTY-FIFTH.md on
+the record lane, entry AB-24: a crisis adds no power of its own; institutions move part of their backing; the ruler loses trust.
