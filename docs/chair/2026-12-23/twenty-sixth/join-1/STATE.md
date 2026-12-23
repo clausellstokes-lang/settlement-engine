@@ -1,8 +1,8 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way. The forge is lane/forge-stands at f86e58faee. In: DIAL 7 and RUN 14 to 19, 21 to 26. Still to come: the forge's last tip that DIAL 5
-  waits for, DIAL 5 and 6, RUN 20, CHRONICLE, lane/words-3 (the pass over every word), each once.
+- Under way. The forge is lane/forge-stands at f86e58faee. In: DIAL 7, RUN 14 to 26, CHRONICLE. Still to come: the forge's last tip that DIAL 5
+  waits for, DIAL 5 and 6, lane/words-3 (the pass over every word), each once.
 - After them, once: the lists left to me, the bundles, the build with its limits, the validations, the wide runs.
 
 ## LANES (merged, tip, conflicts and how they were settled)
@@ -64,6 +64,8 @@
 - lane/run-23-2026-12-23 at 4a527f50bf: no conflict.
 - lane/run-26-2026-12-23 at dbdbdd2aef: no conflict.
 - lane/run-18-2026-12-23 at 96e5dec67c: no conflict.
+- lane/run-20-2026-12-23 at 68b79ea795: no conflict.
+- lane/chronicle-2026-12-23 at 1629fce9b0: no conflict. Its second reader's cures are taken as they come.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
