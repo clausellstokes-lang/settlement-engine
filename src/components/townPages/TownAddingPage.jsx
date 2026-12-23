@@ -35,7 +35,7 @@ import { reconcileTradeLists } from '../../domain/region/goodsCatalog.js';
 import { useChosenSteps, tellTogether } from './useChosenSteps.js';
 import { rankAddingRows, servicesOfInstitution, isHeldRow } from './addingSearch.js';
 import { institutionFit } from '../../domain/townEdit/institutionFit.js';
-import { heldEntries, heldTold } from './heldNames.js'; // REMOVING 1
+import { heldEntries, heldTold } from './heldNames.js'; import { countPicked } from './pickedNames.js'; // REMOVING 1
 import WhatChanges, { ToldPart, toldOf } from './WhatChanges.jsx';
 import { aToZ, crisisName, forItsSize, instName, summary } from './changeSummary.js';
 
@@ -263,7 +263,7 @@ function AddingPage({ kind, saveId, onClose }) {
     const result = await saveTownEdit(get, set);
     setSaving(false);
     if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
+    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) }); countPicked(base, chosen.map((c) => c.change));
     closedRef.current = true;
     onClose();
   };
