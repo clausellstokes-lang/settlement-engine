@@ -43,8 +43,9 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23): the sentences the code did not bear out are put right on both pages
   // (the pins in tests/copy/pins/ show each, old beside new). Before: 5215a684…2a70 and, for the Terms, 16a9e5b5…9a10.
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for private messages and the finer usage counts, both ordered by the owner
-  // that day: what each keeps and does is said on the page. Before: 425793ae…a5d9.
-  ['Privacy', PrivacyPage, '9067991c59ad02bb809e434598c06484469470dddb2baf27fb860c4a8fc95f88'],
+  // that day: what each keeps and does is said on the page; and for the card of a shared link, which shows the maker's public name,
+  // picture and words. Before: 425793ae…a5d9.
+  ['Privacy', PrivacyPage, '04bc128ff35f87bfe4be7d2e93b9586b167dac1f886a2d2700a100ef997b77b1'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

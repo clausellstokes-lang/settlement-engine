@@ -66,7 +66,7 @@ The random code, and the usage events waiting to be sent.
 Exporting and deleting your data
 You can export your saved work on your Account page, under “Data and privacy”. The export also holds our messages to you with their receipts, your private messages, the people you have blocked and your consent history.
 At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. A shared map or campaign comes down on your Account page. What you delete or take down closes at once.
-The preview that other sites and apps show under its link, with its name and main facts, may stay for up to two days more, and longer where an app keeps a copy of its own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support to remove it.
+The preview that other sites and apps show under its link, with its name, your public name, its picture and a few words about it, may stay for up to two days more, and longer where an app keeps a copy of its own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support to remove it.
 Deleting your account
 Your saved settlements, maps and campaigns are not deleted with your account, and what you have shared stays shared under your public name. Delete them, and stop the sharing, first. If you do not want your public name and picture to stay as they are, change them too, under “Profile”.
 Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. From the day you ask, private messages stop, both ways.

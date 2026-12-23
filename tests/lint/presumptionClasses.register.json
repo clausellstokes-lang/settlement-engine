@@ -7,7 +7,7 @@
    ["goods","none","SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ","cbb6390a1936348d"]
   ],
   "src/components/account/AccountDataPrivacySection.jsx": [
-   ["outside","none","Download your saved settlements, campaigns, received messages, and consent history as JSON. A very long history comes in","51a4dad5b098a449"],
+   ["outside","none","Download your saved settlements, campaigns, messages, and consent history as JSON. A very long history comes in a second","4bfbe35767f847e4"],
    ["outside","none","Your Library has room for 1 more, so only the first is imported.","8f869880fdd27745"],
    ["outside","none","Your Library has room for ${remainingSlots} more, so only the first ${remainingSlots} are imported.","c69e897fc501d7a7"]
   ],

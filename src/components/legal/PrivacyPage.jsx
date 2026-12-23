@@ -251,10 +251,10 @@ export default function PrivacyPage() {
           down closes at once.
         </LegalP>
         <LegalP>
-          The preview that other sites and apps show under its link, with its name and main facts, may stay for
-          up to two days more, and longer where an app keeps a copy of its own. A copy you let others import
-          stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support
-          to remove it.
+          The preview that other sites and apps show under its link, with its name, your public name, its picture
+          and a few words about it, may stay for up to two days more, and longer where an app keeps a copy of its
+          own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our
+          storage until you ask Support to remove it.
         </LegalP>
       </LegalSection>
 

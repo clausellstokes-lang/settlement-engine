@@ -62,8 +62,9 @@ export default function AccountDeleteAccount({ auth, onSignOut }) {
           <p style={{ fontSize: FS['14'], color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
             This asks for your account to be deleted. After a {DELETION_GRACE_DAYS}-day grace period it is closed, any
             subscription ends, and your sign-in, email address and display name are removed. Support can stop it before
-            then. Your saved settlements and campaigns are not deleted, and what you have shared stays shared under your
-            public name: delete them, and stop the sharing, first. The{' '}
+            then. Private messages stop as soon as you ask, and your conversations are deleted with the account, for the
+            other person too. Your saved settlements and campaigns are not deleted, and what you have shared stays shared
+            under your public name: delete them, and stop the sharing, first. The{' '}
             <a
               href={viewToPath('privacy')}
               onClick={(e) => {
