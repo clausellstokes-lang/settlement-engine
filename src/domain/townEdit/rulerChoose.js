@@ -65,12 +65,12 @@ function whyFromTheFacts(s) {
 }
 
 /** The first person of the power, where it has none yet: the face of the house its leader comes from, as at a birth. @param {Rec} s @param {string} power */
-function seatAFirst(s, power) {
+export function seatAFirst(s, power) {
   const people = Array.isArray(s.npcs) ? s.npcs : [];
   if (people.some((n) => Array.isArray(n?.memberships) && n.memberships.some((/** @type {Rec} */ m) => m?.power === power && m?.rank === 1))) return;
-  const row = rowsOf(s).find((f) => f.isGoverning);
+  const row = rowsOf(s).find((f) => nameOf(/** @type {any} */ (f)) === power);
   // made and not born (R90): under a crown too, the one a maker seats comes from a standing house of the town
-  const office = seatOfficeOf(s.powerStructure);
+  const office = row?.isGoverning ? seatOfficeOf(s.powerStructure) : null;
   const hat = dualHatHouseOf(liveInstitutions(s), row, office && { ...office, crown: false });
   const card = hat && people.find((n) => n?.institution?.kind === 'house' && n.institution.key === String(hat.house.name || '') && Array.isArray(n.memberships));
   if (!card) return;

@@ -64,9 +64,12 @@ export function powerWordsLeave(settlement, then, stream) {
   const now = new Set(powerNamesOf(settlement));
   const gone = anyOf(then.filter((name) => !now.has(name)));
   if (!gone) return { lines: [], left: [] };
-  return peopleSpeakAnew(settlement, (p) => [p.goal?.short, p.goal?.long].some((w) => gone.test(String(w ?? ''))),
+  return peopleSpeakAnew(settlement, (p) => [p.goal?.short, p.goal?.long, p.goal?.intent?.short?.target?.id, p.goal?.intent?.long?.target?.id].some((w) => gone.test(String(w ?? ''))),
     (secret) => gone.test(`${secret.what ?? ''} ${secret.stakes ?? ''}`), stream, 'words_of_gone_power');
 }
+
+/** The stream the words are written again on, of the town's own seed. @param {Rec} settlement @param {string} step @param {string} what */
+export const leavingStream = (settlement, step, what) => createPRNG(String(settlement._seed ?? settlement.id)).fork('town-edit').fork(step).fork(what);
 
 /**
  * @param {Rec} settlement the record after the change, written in place @param {Rec} before the record before it @param {string} type
@@ -77,7 +80,7 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
   const now = new Set(powerNamesOf(settlement));
   const gone = anyOf(powerNamesOf(before).filter((name) => !now.has(name)));
   const table = linesOfCrisis(type);
-  const stream = createPRNG(String(settlement._seed ?? settlement.id)).fork('town-edit').fork('remove-crisis').fork(type);
+  const stream = leavingStream(settlement, 'remove-crisis', type);
   const { lines, left } = peopleSpeakAnew(settlement,
     (p) => [p.goal?.intent?.short, p.goal?.intent?.long].some((i) => i?.family === 'CRISIS') || (!!gone && [p.goal?.short, p.goal?.long].some((w) => gone.test(String(w ?? '')))),
     (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(asThePoolsSpell(heldCardLine(w)))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis');

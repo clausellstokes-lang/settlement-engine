@@ -32,6 +32,7 @@ import { withOwnMoved } from '../seat/governmentRecord.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
 import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut, withoutPlaceRow } from '../factions/legitimacyPlace.js';
 import { raisePushed, settlePushed } from './pushedPowers.js'; // a major power the sliders raise
+import { withoutGonePowers } from './gonePowers.js';
 
 /** THE COUPLING: a house's part of the town's support moves the shares point for point. The owner may say softer or stronger. */
 export const BACKS_COUPLING = 1;
@@ -246,7 +247,8 @@ export function stepEnd(before, after, renamed = null) {
   const fed = settlePushed(clean, feedBacks(raisePushed(clean, was)));
   const passed = powerMoved(was, fed) ? withRulerPlaceCut(fed) : fed;
   // INCOME SHARES 1's reckoner, its one pure function, is laid here when it exists (the chair's ruling): no call yet.
-  return passed;
+  // what no step leaves behind: a power that left the list, named as one of the place (gonePowers.js)
+  return withoutGonePowers(was, passed);
 }
 
 /**
