@@ -2,6 +2,7 @@
 /** batchFacts.test.js - the device, the browser, the account and the page's pattern. */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { accountKind, browserFamily, deviceKind, pagePattern } from '../../src/lib/batchFacts.js';
+import { ROUTES } from '../../src/lib/routes.js';
 
 afterEach(() => { vi.unstubAllGlobals(); });
 
@@ -48,7 +49,15 @@ describe('batchFacts', () => {
       '/settlements/3f2504e0?tab=npcs#a': '/settlements/:id', '/settlements/abc/preview': '/settlements/:id/preview',
       '/gallery/old-mill': '/gallery/:id', '/gallery/by/Freya': '/gallery/by/:id', '/gallery/tier/town': '/gallery/tier/:id',
       '/compendium/tier-thorp': '/compendium/:id', '/3f2504e0': '/:other',
+      // an address the site does not have may hold a word a person typed: none of it is kept
+      '/lady-mirelle': '/:other', '/about/lady-mirelle': '/:other', '/checkout/lady-mirelle': '/:other', '/forge/lady-mirelle': '/:other',
     };
     expect(Object.fromEntries(Object.keys(of).map((p) => [p, pagePattern(p)]))).toEqual(of);
+  });
+
+  test('pagePattern names every page of the routing table whole', () => {
+    const paths = ROUTES.map((r) => r.path);
+    expect(paths.length).toBeGreaterThan(30);
+    expect(paths.map((p) => pagePattern(p))).toEqual(paths);
   });
 });

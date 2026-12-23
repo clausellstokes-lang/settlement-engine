@@ -1,0 +1,64 @@
+/**
+ * forgedValues.test.js: the values generation_completed may say of a new settlement. The lists of src/lib/forgedValues.js are the site's
+ * own, the totals of the database hold the same, and a word from outside them is said as 'other'.
+ */
+import { describe, test, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { FORGED_VALUES, withKnownValues } from '../../src/lib/forgedValues.js';
+import { populationBand } from '../../src/lib/structuralFingerprint.js';
+import { configArchetype } from '../../src/lib/constructionUsage.js';
+import { USAGE_CODES } from '../../src/lib/usageCodes.js';
+import { TIER_ORDER, PROSPERITY_TIERS, getMagicLevel } from '../../src/data/constants.js';
+import { CULTURE_PROFILE_KEYS, resolveCultureProfileKey } from '../../src/data/cultureProfiles.js';
+import { TERRAINS } from '../../src/data/worldFactOptions.js';
+import { MONSTER_THREAT_TIERS } from '../../src/data/monsterThreat.js';
+import { CRISIS_KINDS } from '../../src/domain/facts/crisisKind.js';
+import { RELATIONSHIP_TYPES } from '../../src/store/neighbourSlice.js';
+
+const read = (/** @type {string} */ file) => readFileSync(join(process.cwd(), file), 'utf8');
+const SQL = read('supabase/migrations/262_usage_totals.sql');
+const slug = (/** @type {string} */ v) => v.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+const sorted = (/** @type {Iterable<string>} */ list) => [...new Set(list)].sort();
+/** The closed list the totals hold for one field. @param {string} field */
+const held = (field) => sorted((new RegExp(`^ +\\('${field}', r\\.props ->> '[A-Za-z_]+', '([a-z0-9_ ]+)'\\)`, 'm').exec(SQL)?.[1] ?? '').split(' '));
+
+describe('the values a new settlement may be counted under', () => {
+  test('the lists are the site\'s own', () => {
+    expect(sorted(FORGED_VALUES.tier)).toEqual(sorted(TIER_ORDER));
+    expect(sorted(FORGED_VALUES.culture)).toEqual(sorted([...CULTURE_PROFILE_KEYS, resolveCultureProfileKey('something else')]));
+    expect(sorted(FORGED_VALUES.terrainType)).toEqual(sorted(TERRAINS));
+    expect(sorted(FORGED_VALUES.monsterThreat)).toEqual(sorted(MONSTER_THREAT_TIERS));
+    expect(sorted(FORGED_VALUES.prosperity)).toEqual(sorted(PROSPERITY_TIERS));
+    expect(sorted(FORGED_VALUES.neighbour_relationship_type)).toEqual(sorted(RELATIONSHIP_TYPES.map((t) => t.id)));
+    expect(FORGED_VALUES.relationship_type).toBe(FORGED_VALUES.neighbour_relationship_type);
+    expect(FORGED_VALUES.neighbour_tier).toBe(FORGED_VALUES.tier);
+    expect(sorted(FORGED_VALUES.magicLevel)).toEqual(sorted(Array.from({ length: 101 }, (_, n) => getMagicLevel(n))));
+    const routes = /const ROUTE_CHOICES=list\((\[.*\])\);/.exec(read('src/components/ConfigurationPanel.jsx'))?.[1] ?? '';
+    expect(sorted(['random_trade', ...FORGED_VALUES.tradeRouteAccess])).toEqual(sorted([...routes.matchAll(/\['([a-z_]+)','/g)].map((m) => m[1])));
+  });
+
+  test('the totals hold the same lists', () => {
+    /** @type {Record<string, string>} */
+    const fields = { size: 'tier', culture: 'culture', terrain: 'terrainType', trade_route: 'tradeRouteAccess', magic: 'magicLevel', monsters: 'monsterThreat', prosperity: 'prosperity' };
+    for (const [field, prop] of Object.entries(fields)) expect(held(field), field).toEqual(sorted(FORGED_VALUES[prop].map(slug)));
+    expect(held('population')).toEqual(sorted([1, 100, 500, 2000, 10000].map(populationBand)));
+    const axes = ['Military', 'Economy', 'Religion', 'Magic', 'Criminal'];
+    expect(held('priorities')).toEqual(sorted([configArchetype({}), ...axes.map((axis) => configArchetype(Object.fromEntries(axes.map((a) => [`priority${a}`, a === axis ? 95 : 10]))))].map(slug)));
+    expect(sorted((/'crisis', '([a-z_ ]+)'/.exec(SQL)?.[1] ?? '').split(' '))).toEqual(sorted(['none', ...CRISIS_KINDS]));
+  });
+
+  test('every code of the five events passes for a code in the totals', () => {
+    expect(SQL).toContain("~ '^[a-z0-9][a-z0-9_]{0,39}$' and r.code !~ '[0-9a-f]{12}'");
+    const codes = [...Object.entries(USAGE_CODES.tools).flatMap(([code, t]) => [code, ...Object.keys(t.acts), ...Object.keys(t.parts || {})]),
+      ...Object.entries(USAGE_CODES.actions).flatMap(([code, a]) => [code, ...Object.keys(a.reasons)]), ...Object.keys(USAGE_CODES.pages), ...Object.keys(USAGE_CODES.speeds), ...Object.keys(USAGE_CODES.surfaces)];
+    expect(codes.length).toBeGreaterThan(100);
+    expect(codes.filter((c) => !/^[a-z0-9][a-z0-9_]{0,39}$/.test(c) || /[0-9a-f]{12}/.test(c))).toEqual([]);
+  });
+
+  test('a value outside its list is said as other, and nothing else is touched', () => {
+    const said = { tier: 'town', culture: 'norse', terrainType: 'Lady Mirelle Wood', tradeRouteAccess: 'Mirelles Way', monsterThreat: 'Lord Vane', magicLevel: undefined, prosperity: 'Moderate', npc_count: 12 };
+    expect(withKnownValues(said)).toEqual({ ...said, terrainType: 'other', tradeRouteAccess: 'other', monsterThreat: 'other' });
+    expect(said.terrainType).toBe('Lady Mirelle Wood');
+  });
+});

@@ -441,6 +441,14 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   // reader engine-shared and so a first-paint seed; its userEditLines import (pinned to this chunk) then made
   // coherence-lazy, and data-lazy behind it, static first-paint chunks (+1.24 MB). Excised and pinned like the rest.
   '/src/domain/dossier/powerSupport.js',
+  // THE ONE JOIN (2026-12-23): both read powerSupport.js above and are read by lazy chunks alone. By the derivation they rode
+  // `engine-shared-lazy`, which then waited for this chunk while this chunk waits for it (through data-lazy and fortune-merits too): a
+  // ring of four, and the built site did not start. They ride with what they read. @guarded-by tests/build/bootSmoke.test.js (stage 1).
+  '/src/domain/seat/majorPowers.js',
+  '/src/domain/institutions/houseBonds.js',
+  // The answers of the houses are read by the engine alone, and read the law of fortune: by the derivation they stood for a first-load file and
+  // drew fortuneLaw.js into the first-paint closure (tests/build/engineChunkLazy.test.js, FORTUNE U6).
+  '/src/domain/institutions/crisisAnswers.js',
   '/src/domain/dossier/powerStrata.js',
   '/src/domain/dossier/seatHolder.js',
   '/src/domain/entities/factionRoleCatalog.js',

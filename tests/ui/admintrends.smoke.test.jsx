@@ -1,25 +1,19 @@
 /**
  * @vitest-environment jsdom
  *
- * tests/ui/admintrends.smoke.test.jsx — Decomposition lock-in.
+ * tests/ui/admintrends.smoke.test.jsx - the developer page's reads and refusals.
  *
- * AdminTrendsPanel.jsx was decomposed: its module-scope formatting helpers +
- * palette moved to src/components/admin/AdminTrendsShared.js, and its
- * presentational chart library (Empty/Select/Card/Kpi/MultiLineChart/
- * StackedBarChart/BarList/Heatmap/MiniTable) moved to
- * src/components/admin/AdminTrendsCharts.jsx. This is a behaviour-preserving
- * move, so the regression net is simply: the module still loads and wires the
- * extracted imports together. A broken relative-path/import in the split would
- * throw on the dynamic import below and fail this test.
+ * RE-AIMED (telemetry, 2026-12-23): the older Trends panel, its charts and its helpers are gone. What the
+ * Sim Tuning panel drew with stands in AdminSimTuningParts.jsx, and what the panel read is read by the
+ * developer page (admin/usage). The cases hold what they held: each read goes out with its keys and its
+ * dates, and a read that was refused is shown and never drawn as an empty table.
  *
- * The panel fires Supabase edge-function calls (via callAdmin) from effects on
- * mount, so we stub supabase.functions.invoke to keep the import graph quiet and
- * network-free. We keep the assertion light: the default export is a function.
+ * The page reads through supabase.functions.invoke from effects, so that call is stubbed.
  */
 
 import { describe, test, expect, vi } from 'vitest';
 
-// The panel's data layer calls supabase.functions.invoke('admin-actions', …)
+// The page's data layer calls supabase.functions.invoke('admin-actions', …)
 // from effects; stub it so importing the module pulls no real network wiring.
 vi.mock('../../src/lib/supabase.js', () => ({
   supabase: {
@@ -29,17 +23,14 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 vi.mock('../../src/lib/usageCodes.js', () => ({ USAGE_CODES: { tools: {}, actions: {}, pages: {}, speeds: {} } }));
 
-describe('AdminTrendsPanel — decomposition smoke', () => {
-  test('module loads and the default export is a function', async () => {
-    const mod = await import('../../src/components/admin/AdminTrendsPanel.jsx');
-    expect(typeof mod.default).toBe('function');
+describe('the parts the Trends library lent', () => {
+  test('the Sim Tuning panel has its own, each a function', async () => {
+    const mod = await import('../../src/components/admin/AdminSimTuningParts.jsx');
+    for (const name of ['Card', 'BarList', 'MiniTable', 'Empty', 'Select']) expect(typeof mod[name], name).toBe('function');
   });
 });
 
-// ── T7 survey (2026-10-30): the Usage Trends and Analytics dashboards exercised
-//    in jsdom. Every read goes to the right admin-actions action with the right
-//    keys, and a failed read is shown, never rendered as an empty table. ──
-import { render, screen, fireEvent, cleanup, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, waitFor, act, within } from '@testing-library/react';
 import { supabase as mockedSupabase } from '../../src/lib/supabase.js';
 import { afterEach, beforeEach } from 'vitest';
 
@@ -49,56 +40,62 @@ const trendInvoke = () => mockedSupabase.functions.invoke;
 function routeTrends(fail = {}) {
   trendInvoke().mockImplementation(async (_fn, { body }) => {
     if (fail[body.action]) return { data: { error: fail[body.action] }, error: null };
-    if (body.action === 'get_analytics_distribution' && body.field === 'config_signature') {
-      return { data: { rows: [{ dim: 'sig-aaaaaaaaaaaa', value: 12 }] }, error: null };
-    }
+    if (fail[body.report]) return { data: { error: fail[body.report] }, error: null };
+    if (body.report === 'versions') return { data: { rows: [{ version: 'aaaaaaaaaa', first_seen: '2026-12-20T06:00:00Z', visits: 12 }] }, error: null };
     return { data: { rows: [] }, error: null };
   });
 }
 const trendCalls = () => trendInvoke().mock.calls.map(([, { body }]) => body);
 
-describe('AdminTrendsPanel — reads and refusals (T7 survey)', () => {
+const TABS = ['What’s wrong', 'What people do', 'Forged', 'Money and AI', 'Server'];
+async function openPage(tab) {
+  const Page = (await import('../../src/components/admin/usage/UsagePage.jsx')).default;
+  await act(async () => { render(<Page />); });
+  if (tab) await act(async () => { fireEvent.click(screen.getByRole('button', { name: tab })); });
+}
+
+describe('the developer page: reads and refusals (what the Trends panel held)', () => {
   beforeEach(() => { trendInvoke().mockReset(); });
 
-  test('one load fires every report read with its keys and the date range', async () => {
+  test('the tabs together fire every report read with its keys and the date range', async () => {
     routeTrends();
-    const Panel = (await import('../../src/components/admin/AdminTrendsPanel.jsx')).default;
-    await act(async () => { render(<Panel />); });
-    const actions = new Set(trendCalls().map((b) => b.action));
-    for (const a of ['get_analytics_summary', 'get_analytics_distribution', 'get_analytics_crosstab', 'get_referral_funnel',
-      'get_pulse_mutations', 'get_stressor_genesis', 'get_proposal_decisions', 'get_regional_impacts', 'get_channel_funnel',
-      'get_regional_arcs', 'get_regional_propagation', 'get_analytics_trend', 'get_npc_distribution']) {
-      expect(actions.has(a), a).toBe(true);
+    await openPage();
+    for (const name of TABS) await act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
+    const usage = trendCalls().filter((b) => b.action === 'get_usage_report');
+    expect(new Set(usage.map((b) => b.report))).toEqual(new Set(['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages',
+      'road', 'forged', 'returns', 'ai', 'jobs', 'versions', 'lost']));
+    for (const b of usage) {
+      expect(b.from, b.report).toMatch(/^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/);
+      expect(b.to, b.report).toMatch(/^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/);
+      expect(Object.keys(b.filter), b.report).toEqual(['account', 'device', 'version', 'staff']);
     }
-    for (const b of trendCalls()) {
-      expect(b.from, b.action).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(b.to, b.action).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    }
-    expect(trendCalls().find((b) => b.action === 'get_analytics_crosstab')).toMatchObject({ rowField: 'culture', colField: 'terrain' });
+    expect(trendCalls().find((b) => b.action === 'get_referral_funnel')).toEqual({
+      action: 'get_referral_funnel', from: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/), to: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+    });
   });
 
-  test('a refused report read surfaces the soft error line', async () => {
-    routeTrends({ get_analytics_summary: 'Admin action failed' });
-    const Panel = (await import('../../src/components/admin/AdminTrendsPanel.jsx')).default;
-    await act(async () => { render(<Panel />); });
-    expect(await screen.findByText(/some panels could not load: admin action failed/i)).toBeTruthy();
+  test('a refused report read is named above the figures that lack it', async () => {
+    routeTrends({ actions: 'Admin action failed' });
+    await openPage();
+    expect(await screen.findByText('Without these reports, which could not be loaded: actions.')).toBeTruthy();
   });
 
-  test('a refused NPC distribution read is shown in its card, not as an empty table', async () => {
-    routeTrends({ get_npc_distribution: 'Admin action failed' });
-    const Panel = (await import('../../src/components/admin/AdminTrendsPanel.jsx')).default;
-    await act(async () => { render(<Panel />); });
-    expect(await screen.findByText(/npc distribution could not load: admin action failed/i)).toBeTruthy();
+  test('a refused read of one of the older reports is shown in its table, not as an empty table', async () => {
+    routeTrends({ get_referral_funnel: 'Admin action failed' });
+    await openPage('Money and AI');
+    const table = screen.getByRole('region', { name: 'Referrals' });
+    expect(within(table).getByRole('alert').textContent).toBe('This could not be loaded: Admin action failed.');
+    // anchored: the refusal is found in this same table on the line above
+    expect(table.textContent).not.toMatch(/nothing recorded/i);
   });
 
-  test('picking a config signature reads get_config_variance; a refusal is shown, not an empty table', async () => {
-    routeTrends({ get_config_variance: 'Admin action failed' });
-    const Panel = (await import('../../src/components/admin/AdminTrendsPanel.jsx')).default;
-    await act(async () => { render(<Panel />); });
-    const select = await screen.findByDisplayValue(/pick a config/i);
-    await act(async () => { fireEvent.change(select, { target: { value: 'sig-aaaaaaaaaaaa' } }); });
-    await waitFor(() => expect(trendCalls().some((b) => b.action === 'get_config_variance' && b.configSignature === 'sig-aaaaaaaaaaaa')).toBe(true));
-    expect(await screen.findByText(/variance could not load: admin action failed/i)).toBeTruthy();
+  test('picking a version reads the report for that version; a refusal is shown, not an empty table', async () => {
+    routeTrends();
+    await openPage('Forged');
+    routeTrends({ forged: 'Admin action failed' });
+    await act(async () => { fireEvent.change(screen.getByLabelText('Version'), { target: { value: 'aaaaaaaaaa' } }); });
+    await waitFor(() => expect(trendCalls().some((b) => b.report === 'forged' && b.filter.version === 'aaaaaaaaaa')).toBe(true));
+    expect((await screen.findByRole('alert')).textContent).toBe('This could not be loaded: Admin action failed.');
   });
 });
 

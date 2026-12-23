@@ -25,7 +25,7 @@
  *       carries the outcome and NOTHING else — never the code string.
  *   A4  the inherited consent gate: essential off, and DNT, each silence both.
  *   A5  EVENTS_REV is 15 and the generated dictionary carries both rows.
- *   A7  AdminTrendsPanel renders the funnel row from the report's own shape.
+ *   A7  the developer page's "Referrals" table prints the funnel row from the report's own shape.
  *   A8  the money path is structurally untouched: no emit under stripe-webhook,
  *       and no new writer on the referral tables.
  */
@@ -54,7 +54,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 // One client seam for all three surfaces: PurchaseModal + RedeemBlock reach the
-// RPCs, AdminTrendsPanel reaches the admin-actions edge function.
+// RPCs, the developer page reaches the admin-actions edge function.
 vi.mock('../../src/lib/supabase.js', () => ({
   isConfigured: true,
   withTimeout: (p) => p,
@@ -100,7 +100,9 @@ vi.mock('../../src/lib/launchGate.js', async (importOriginal) => ({ ...(await im
 import PricingPage from '../../src/components/PricingPage.jsx';
 import { purchasePartFileExists } from '../helpers/purchasePartGone.js';
 import { RedeemBlock } from '../../src/components/account/ReferralRedeemBlocks.jsx';
-import AdminTrendsPanel from '../../src/components/admin/AdminTrendsPanel.jsx';
+import { MoneyTab } from '../../src/components/admin/usage/OtherTabs.jsx';
+import { UsageProvider } from '../../src/components/admin/usage/UsageData.jsx';
+import { firstChoice } from '../../src/components/admin/usage/usageMath.js';
 import { EVENTS, EVENT_CLASS, EVENTS_REV } from '../../src/lib/analyticsEvents.js';
 import { setConsent } from '../../src/lib/consent.js';
 import { t } from '../../src/copy/index.js';
@@ -292,18 +294,18 @@ describe('WEB-3 — the referral loop emit wiring', () => {
     expect(dict).toContain('| `REDEEM_CODE_CHECKED` | `redeem_code_checked` | essential |');
   });
 
-  test('A7: AdminTrendsPanel renders the referral funnel row from the report shape', async () => {
+  test('A7: the developer page prints the referral funnel row from the report shape', async () => {
     mocks.adminRows.get_referral_funnel = [
       { bucket: '2026-08-20', intents_recorded: 7, referrals_granted: 3, referrals_clawed_back: 1 },
     ];
-    render(<AdminTrendsPanel />);
-    await screen.findByText('Referral funnel (intents → grants)');
-    // The figures reach the card, not just its title.
-    await screen.findByText('2026-08-20');
-    await waitFor(() => {
-      expect(screen.getAllByText('7').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('3').length).toBeGreaterThan(0);
-    });
+    render(<UsageProvider choice={firstChoice()} stamp={0}><MoneyTab /></UsageProvider>);
+    // RE-AIMED (telemetry, 2026-12-23): OLD the Trends panel's card, NEW the table "Referrals" of "Money and AI".
+    const table = await screen.findByRole('table', { name: 'Referrals' });
+    // The figures reach the table, each in its own column.
+    const cells = (/** @type {Element} */ row) => [...row.children].map((c) => c.textContent);
+    expect([...table.querySelectorAll('tr')].map(cells)).toEqual([
+      ['Day', 'Begun', 'Granted', 'Taken back'], ['2026-08-20', '7', '3', '1'],
+    ]);
   });
 
   test('A8: the money path is untouched — no emit under stripe-webhook, no new writer on the referral tables', () => {

@@ -1186,14 +1186,15 @@ export const MIGRATION_WAVES = Object.freeze([
     from: 262,
     to: 262,
     purpose: '262: the totals of a day (usage_daily, usage_lost_daily), the new columns of analytics_events and client_error_events, '
-      + 'the nightly job with the roll-up and the prune at 90 days, and the reports of the developer page (report_usage). '
+      + 'a nightly job of their own (usage-totals-daily) with the roll-up and the prune at 90 days, and the reports of the developer page (report_usage). '
       + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'The file carries its own @rollback annotation: 198\'s nightly and monthly functions are re-run and the new functions '
-        + 'dropped; raw events that were deleted do not come back, and their totals stand.',
+        'The file carries its own @rollback annotation: the job usage-totals-daily is unscheduled, 198\'s monthly prune and 238\'s '
+        + 'purge_analytics_for_user are re-run and the new functions dropped; raw events that were deleted do not come back, and '
+        + 'their totals stand.',
       ].join(' '),
     }),
     expectedObjects: Object.freeze([

@@ -321,6 +321,7 @@ pg_cron, in migration-024's exception-safe `DO $$ … cron.schedule … $$` styl
 | Job | Schedule | Action |
 |---|---|---|
 | `analytics-rollup-daily` | `25 3 * * *` | `rollup_analytics_daily()` (upsert yesterday) + `REFRESH MATERIALIZED VIEW CONCURRENTLY` all MVs |
+| `usage-totals-daily` (262) | `40 3 * * *` | `usage_nightly()`: the totals of each finished day, then raw events older than **90 days** of days that have their totals |
 | `analytics-prune-monthly` | `45 4 1 * *` | delete `analytics_events` older than **400 days**; delete `ingest_rate_buckets` older than 2 days. `edit_events` / `settlement_snapshots` are **never auto-pruned** — they *are* the dataset |
 | `research-export-monthly` | `15 5 2 * *` | `pg_net` POST (shared-secret header) → edge function `analytics-export`, which streams `research.snapshots` / `research.edits` / `analytics_daily_rollups` as gzipped **JSONL** to private bucket `research-exports/YYYY-MM/…`, cursored by `export_cursors` |
 
