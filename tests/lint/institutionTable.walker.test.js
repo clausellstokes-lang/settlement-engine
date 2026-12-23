@@ -246,8 +246,10 @@ describe('the column census, measured across the estate', () => {
     // ⭐ RE-MEASURED 2026-12-22: 1,821 -> 1,818, ONE cause, bisected by this walk's own sum over the first parents and then inside the crime
     // lane: c55e10c732 (crime step (v), the chair's ruling (B): a crisis reaches crime by the opening's lift alone), one row fewer in each of
     // metropolis-1, -2 and -4, the other twenty-seven unmoved. The liveness anchor is unchanged in kind.
-    expect(serviceRows, 'the header claims 1,818 instantiated service rows over these thirty')
-      .toBe(1818);
+    // ⭐ RE-MEASURED 2026-12-23 (DIAL 7): 1,818 -> 1,837, the tuning, this walk run at each commit: 3d53e4737e (what stands where) 1,839,
+    // d2c40b09df (safe or dangerous) 1,837, unmoved since. The liveness anchor is unchanged in kind.
+    expect(serviceRows, 'the header claims 1,837 instantiated service rows over these thirty')
+      .toBe(1837);
     expect(
       carriers,
       'a generation step began writing `settlement.services`. The schema declares the field and'
@@ -475,7 +477,8 @@ describe('THE HONESTY RULE — a column is `closed` only where every source the 
     // RE-MEASURED 2026-11-07 (the chair, at the integration merge): 21 → 22, the review-intake lane (63a7cd852; the same
     // figure on its own tip and at 262e8b255), the same re-generated world as the service-row move above; the filter
     // still drops real rows (the line below).
-    expect(orphans).toBe(22);
+    // RE-MEASURED 2026-12-23 (DIAL 7): 22 -> 23, the tuning: 3d53e4737e 25, d2c40b09df 23, unmoved since; the filter still drops real rows.
+    expect(orphans).toBe(23);
     expect([...dropped].some((name) => /lawless|informal|street gang|arcane underground|smuggling/i.test(name))).toBe(true);
     // anchored: the line above proves the filter dropped real rows, so an empty leak list
     // cannot be an empty scan
