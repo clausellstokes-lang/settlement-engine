@@ -6,7 +6,9 @@
  *
  * The house draws ONE focus mark for every control: `*:focus-visible` in
  * src/styles/a11y.css (a 3px ring in --sf-focus), and that stylesheet's own header
- * says a component must not override it with `outline: none`. The auth primitives'
+ * says a component must not override it with `outline: none`. (A field you write in has taken the thick
+ * line of its own there instead of the ring since the owner's order of 2026-12-23; an inline outline would
+ * still beat it.) The auth primitives'
  * Input carried exactly that inline, and an inline declaration beats the stylesheet,
  * so the Email address and Password fields on /signin (and every field of the family
  * that renders through this primitive) took keyboard focus with no mark at all:

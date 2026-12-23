@@ -9,8 +9,6 @@
   background-size: 100% 1.75rem; background-repeat: repeat;
 }
 .lk-slate .lk-notes-field { background-image: linear-gradient(180deg, transparent calc(1.75rem - 1px), var(--lk-slate-rule) calc(1.75rem - 1px)); }
-.lk-notes-field:focus { outline: 1px solid var(--_ink-secondary); outline-offset: 2px; }
-.lk-slate .lk-notes-field:focus { outline-color: var(--lk-slate-rule); }
 
 /* The AI notes in slate: the paragraph beneath the field in the slate ink. */
 .lk-slate .lk-notes-text { color: var(--lk-slate); margin-top: 0.6rem; }
