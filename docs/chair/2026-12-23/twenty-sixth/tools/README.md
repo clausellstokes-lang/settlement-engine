@@ -11,3 +11,4 @@ Both only write files; every commit is made by hand. Run the first with `python3
   files left as they are, whose single test would run near its limit of 20 seconds.
 - `onecold.mjs <tree> <size|heavy:size> <seed> <force-all json>`: the time of loading the forge and of one forge in a fresh process, as
   the server's handler does it, from the tree's built engine bundle.
+- `seal.mjs <public.pem> <file in> <file out>`: closes a file for the chair alone, with `chair-public.pem`. For the figures of the samples.

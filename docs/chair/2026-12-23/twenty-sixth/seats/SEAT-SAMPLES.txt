@@ -87,3 +87,16 @@ THE TOOL: scripts/forge-sample/, plain Node, run as
    processes each, the counts as artifacts. START THEM ONLY ON THE CHAIR'S WORD: the release's own full test run needs the same machines.
    If the push of a workflow file is refused, say so in STATE and stop there.
    A person's time counts too: say at each step what it took.
+
+ADDED AT 12:30 UTC ON 2026-12-23, AND IT GOVERNS: THE FIGURES ARE FOR THE OWNER ALONE.
+The figures are for the owner alone, and this repository is public today. So:
+  - Every file with figures (merged reports, tables, shares, lists of the most frequent sentences, the reports held against the usage totals)
+    is sealed before it leaves the machine:
+      node docs/chair/2026-12-23/twenty-sixth/tools/seal.mjs docs/chair/2026-12-23/twenty-sixth/tools/chair-public.pem report.json report.seal
+    (both files on lane/chair-2026-11-08; take them from there). Only report.seal is committed: docs/chair/2026-12-23/twenty-sixth/samples/
+    sealed/<step>-<name>.seal. The chair opens it. On GitHub's machines the shards seal too, before they are uploaded; the merging job cannot
+    open them, so each shard's sealed file is an artifact of its own and the chair adds them up here with your merge.mjs.
+  - A log of GitHub's prints two numbers and no more: rows done, faults found.
+  - STATE and commit messages say what is broken by its rule, its file and its row numbers, how many rows were done and how long it took.
+    They hold no share, no rate, no average and no table of figures. ten.md (ten whole settlements in words) is sealed as well.
+  - In your own session's words and tool output the figures may stand: it is not public.
