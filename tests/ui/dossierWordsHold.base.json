@@ -388,8 +388,8 @@
  },
  "look-words-thorp-1": {
   "overview.owner": [
-   "e022adc631778725",
-   218,
+   "691c70dc57fd82e7",
+   257,
    0
   ],
   "crisis.owner": [
@@ -403,8 +403,8 @@
    0
   ],
   "plot_hooks.owner": [
-   "4f01baa1314ec108",
-   91,
+   "489e2b423cef22f2",
+   116,
    0
   ],
   "institutions.owner": [
@@ -428,8 +428,8 @@
    0
   ],
   "power.owner": [
-   "7f29fdbcf8d11abb",
-   502,
+   "8d55eabd8486e23c",
+   501,
    0
   ],
   "defense.owner": [
@@ -458,8 +458,8 @@
    0
   ],
   "daily_life.owner": [
-   "1ee6a8eaf695ff95",
-   131,
+   "ca00e82bc668fb2a",
+   127,
    0
   ],
   "traditions.owner": [
@@ -468,8 +468,8 @@
    0
   ],
   "history.owner": [
-   "5af67736c43f9e64",
-   281,
+   "2def9d19f1a86497",
+   243,
    0
   ],
   "rumors.owner": [
@@ -488,8 +488,8 @@
    0
   ],
   "overview.players stamped at rest": [
-   "d9685ecb2a15bd72",
-   198,
+   "fe773c58805ae852",
+   237,
    0
   ],
   "substrate.players stamped at rest": [
@@ -523,8 +523,8 @@
    0
   ],
   "power.players stamped at rest": [
-   "57da930ad0183a16",
-   377,
+   "e7a121a7ca0eaf0b",
+   376,
    0
   ],
   "defense.players stamped at rest": [
@@ -553,8 +553,8 @@
    0
   ],
   "daily_life.players stamped at rest": [
-   "1ee6a8eaf695ff95",
-   131,
+   "ca00e82bc668fb2a",
+   127,
    0
   ],
   "traditions.players stamped at rest": [
@@ -563,8 +563,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "ffb81eab6bc0e60d",
-   276,
+   "da8c4b9b7125a436",
+   238,
    0
   ],
   "rumors.players stamped at rest": [
@@ -583,8 +583,8 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "72708605562615a3",
-   166,
+   "53742025d12d45cd",
+   205,
    0
   ],
   "substrate.players unstamped at rest": [
@@ -618,8 +618,8 @@
    0
   ],
   "power.players unstamped at rest": [
-   "dce6c12432abc714",
-   287,
+   "4b3d2fa2435d690f",
+   286,
    0
   ],
   "defense.players unstamped at rest": [
@@ -648,8 +648,8 @@
    0
   ],
   "daily_life.players unstamped at rest": [
-   "7eb3f7cef2131572",
-   115,
+   "68e3e55cda5e1adb",
+   111,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -658,8 +658,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "8c8495a28d1cc237",
-   235,
+   "0acc083a8aef22fa",
+   198,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -678,8 +678,8 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "f629ae16c5c1106f",
-   186,
+   "6e5009f3dcd1732b",
+   225,
    0
   ],
   "substrate.gallery, unmarked": [
@@ -713,8 +713,8 @@
    0
   ],
   "power.gallery, unmarked": [
-   "dce6c12432abc714",
-   287,
+   "4b3d2fa2435d690f",
+   286,
    0
   ],
   "defense.gallery, unmarked": [
@@ -743,8 +743,8 @@
    0
   ],
   "daily_life.gallery, unmarked": [
-   "7eb3f7cef2131572",
-   115,
+   "68e3e55cda5e1adb",
+   111,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -753,8 +753,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "8c8495a28d1cc237",
-   235,
+   "0acc083a8aef22fa",
+   198,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -775,8 +775,8 @@
  },
  "look-words-thorp-2": {
   "overview.owner": [
-   "bb057722f9802e30",
-   252,
+   "63239c5db4cc6310",
+   237,
    0
   ],
   "crisis.owner": [
@@ -785,7 +785,7 @@
    0
   ],
   "substrate.owner": [
-   "75abc1defd3cb0d5",
+   "ace100ee6cd50064",
    27,
    0
   ],
@@ -800,8 +800,8 @@
    0
   ],
   "services.owner": [
-   "5d38a50623aecd8e",
-   158,
+   "8a7374addb3753c6",
+   115,
    0
   ],
   "economics.owner": [
@@ -815,13 +815,13 @@
    0
   ],
   "power.owner": [
-   "f939ef3e12a75555",
-   390,
+   "058e56e5b3f33c4a",
+   412,
    0
   ],
   "defense.owner": [
-   "44d0aa57853a854e",
-   543,
+   "73762734deca145c",
+   490,
    0
   ],
   "magic.owner": [
@@ -835,8 +835,8 @@
    0
   ],
   "npcs.owner": [
-   "80c1502e86094046",
-   297,
+   "eb59fd077bdfbd05",
+   291,
    0
   ],
   "relationships.owner": [
@@ -845,8 +845,8 @@
    0
   ],
   "daily_life.owner": [
-   "7261e186ff959924",
-   147,
+   "9150c3c5b95034ef",
+   135,
    0
   ],
   "traditions.owner": [
@@ -875,12 +875,12 @@
    0
   ],
   "overview.players stamped at rest": [
-   "98386b6f9b291488",
-   236,
+   "4c73d210b408b1ce",
+   221,
    0
   ],
   "substrate.players stamped at rest": [
-   "6a3f5a4c0ad2c0ce",
+   "f3843cc40b9ce8dc",
    24,
    0
   ],
@@ -910,13 +910,13 @@
    0
   ],
   "power.players stamped at rest": [
-   "189aaac4cc4e4db0",
-   292,
+   "b0fd3e023d00d93e",
+   296,
    0
   ],
   "defense.players stamped at rest": [
-   "362417f34fff4eba",
-   449,
+   "7e5ab7b391223010",
+   420,
    0
   ],
   "magic.players stamped at rest": [
@@ -940,8 +940,8 @@
    0
   ],
   "daily_life.players stamped at rest": [
-   "7261e186ff959924",
-   147,
+   "9150c3c5b95034ef",
+   135,
    0
   ],
   "traditions.players stamped at rest": [
@@ -970,12 +970,12 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "f416dd631a4c9fe0",
-   191,
+   "7bc285f1f049d6d4",
+   176,
    0
   ],
   "substrate.players unstamped at rest": [
-   "6a3f5a4c0ad2c0ce",
+   "f3843cc40b9ce8dc",
    24,
    0
   ],
@@ -1005,13 +1005,13 @@
    0
   ],
   "power.players unstamped at rest": [
-   "5312caafd0dc79ec",
-   240,
+   "621e3200a37497a0",
+   250,
    0
   ],
   "defense.players unstamped at rest": [
-   "c927de2b0c534642",
-   270,
+   "f197a95dc8384cbc",
+   241,
    0
   ],
   "magic.players unstamped at rest": [
@@ -1035,8 +1035,8 @@
    0
   ],
   "daily_life.players unstamped at rest": [
-   "8a64ff37d5218fc8",
-   131,
+   "40bc80c045029d1d",
+   119,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -1065,12 +1065,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "0bc24fe17e17a2eb",
-   207,
+   "dea65bde087631c3",
+   192,
    0
   ],
   "substrate.gallery, unmarked": [
-   "75abc1defd3cb0d5",
+   "ace100ee6cd50064",
    27,
    0
   ],
@@ -1085,8 +1085,8 @@
    0
   ],
   "services.gallery, unmarked": [
-   "080811e02a46a991",
-   137,
+   "9d86185cda7434bf",
+   94,
    0
   ],
   "economics.gallery, unmarked": [
@@ -1100,13 +1100,13 @@
    0
   ],
   "power.gallery, unmarked": [
-   "12d9177322258a37",
-   279,
+   "041f74655ba6b96c",
+   289,
    0
   ],
   "defense.gallery, unmarked": [
-   "a2ba7dc82f5f50fd",
-   342,
+   "15787ae0b8556d0e",
+   289,
    0
   ],
   "magic.gallery, unmarked": [
@@ -1130,8 +1130,8 @@
    0
   ],
   "daily_life.gallery, unmarked": [
-   "8a64ff37d5218fc8",
-   131,
+   "40bc80c045029d1d",
+   119,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -1162,8 +1162,8 @@
  },
  "look-words-hamlet-0": {
   "overview.owner": [
-   "de644cb5f50969c3",
-   248,
+   "104c2da64bed6c14",
+   260,
    0
   ],
   "crisis.owner": [
@@ -1177,78 +1177,78 @@
    0
   ],
   "plot_hooks.owner": [
-   "1abfa56d98a800ed",
-   165,
+   "1d4782d4b623acab",
+   212,
    0
   ],
   "institutions.owner": [
-   "f9a82d478d1f4bf7",
-   183,
+   "65b2540557507b1f",
+   256,
    0
   ],
   "services.owner": [
-   "bb980668171de957",
-   125,
+   "29d719243935e869",
+   173,
    0
   ],
   "economics.owner": [
-   "7b190c8f5e7ae10d",
-   255,
+   "2b172feedd9326b4",
+   253,
    0
   ],
   "resources.owner": [
-   "4d8c968b271af9d2",
+   "e37c57b43a4017d3",
    73,
    0
   ],
   "power.owner": [
-   "f9da61c181817b38",
-   481,
+   "562d665c9635eeee",
+   553,
    0
   ],
   "defense.owner": [
-   "feb720bc7dce3b77",
+   "f20b7dc2fb4228ac",
    406,
    0
   ],
   "magic.owner": [
-   "d7bb45184f11df44",
+   "937b7a098cbc7334",
    31,
    0
   ],
   "viability.owner": [
-   "0298a9a0bab8c2ae",
+   "da61a85bfea0b7c0",
    8,
    0
   ],
   "npcs.owner": [
-   "2072eaf6624c93e1",
-   356,
+   "658079b42bd8695f",
+   500,
    0
   ],
   "relationships.owner": [
-   "7cd6f5886e18747d",
-   235,
+   "147c69a5b0a2c5d2",
+   339,
    0
   ],
   "daily_life.owner": [
-   "63330b0406c14aab",
-   131,
+   "41ae3565b0e1cbe4",
+   132,
    0
   ],
   "traditions.owner": [
-   "046915d3ef945293",
+   "cf7d53c65acea4dd",
    41,
    0
   ],
   "history.owner": [
-   "3d9d432a213c616c",
+   "dbaa607673ce5d33",
    152,
    0
   ],
   "rumors.owner": [
-   "2e9f300002aa3274",
-   104,
+   "e1b3a125a725a77b",
+   94,
    0
   ],
   "war.owner": [
@@ -1257,13 +1257,13 @@
    0
   ],
   "faith.owner": [
-   "e3e8df86ecfc076f",
-   41,
+   "4c1a172ba0ae2ea1",
+   37,
    0
   ],
   "overview.players stamped at rest": [
-   "0cbefd670bc62866",
-   226,
+   "45f665bac831cde1",
+   239,
    0
   ],
   "substrate.players stamped at rest": [
@@ -1277,67 +1277,67 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "c49f2ef9a984ebdc",
-   171,
+   "1ec081848c189f2b",
+   242,
    0
   ],
   "services.players stamped at rest": [
-   "bb980668171de957",
-   125,
+   "29d719243935e869",
+   173,
    0
   ],
   "economics.players stamped at rest": [
-   "616e89f44ee97476",
-   260,
+   "37879c43091a0c54",
+   258,
    0
   ],
   "resources.players stamped at rest": [
-   "4d8c968b271af9d2",
+   "e37c57b43a4017d3",
    73,
    0
   ],
   "power.players stamped at rest": [
-   "c031d7ea8363e33c",
-   408,
+   "fbd7e120a25c4d01",
+   479,
    0
   ],
   "defense.players stamped at rest": [
-   "d8004230fb8e69b2",
+   "384d02beb90c9e14",
    389,
    0
   ],
   "magic.players stamped at rest": [
-   "d7bb45184f11df44",
+   "937b7a098cbc7334",
    31,
    0
   ],
   "viability.players stamped at rest": [
-   "0298a9a0bab8c2ae",
+   "da61a85bfea0b7c0",
    8,
    0
   ],
   "npcs.players stamped at rest": [
-   "0bb3669a0564b7a9",
-   114,
+   "ea7304e8a817f768",
+   172,
    0
   ],
   "relationships.players stamped at rest": [
-   "bf714cd522e38cba",
-   129,
+   "da19a172f3347c13",
+   234,
    0
   ],
   "daily_life.players stamped at rest": [
-   "63330b0406c14aab",
-   131,
+   "41ae3565b0e1cbe4",
+   132,
    0
   ],
   "traditions.players stamped at rest": [
-   "544b4a71cc2a9241",
+   "f9b085c6e68ae921",
    38,
    0
   ],
   "history.players stamped at rest": [
-   "bda80cf51d41d717",
+   "429390b110ff5a05",
    147,
    0
   ],
@@ -1352,12 +1352,12 @@
    0
   ],
   "faith.players stamped at rest": [
-   "e3e8df86ecfc076f",
-   41,
+   "4c1a172ba0ae2ea1",
+   37,
    0
   ],
   "overview.players unstamped at rest": [
-   "d53e65fe06f4f7ca",
+   "f08888d13310aaf4",
    197,
    0
   ],
@@ -1372,18 +1372,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "c49f2ef9a984ebdc",
-   171,
+   "1ec081848c189f2b",
+   242,
    0
   ],
   "services.players unstamped at rest": [
-   "bb980668171de957",
-   125,
+   "29d719243935e869",
+   173,
    0
   ],
   "economics.players unstamped at rest": [
-   "92553f791b1f7a2a",
-   171,
+   "de36d30eae66c433",
+   169,
    0
   ],
   "resources.players unstamped at rest": [
@@ -1392,8 +1392,8 @@
    0
   ],
   "power.players unstamped at rest": [
-   "a5ebf11ae172550a",
-   331,
+   "c5168f388bb7efa0",
+   402,
    0
   ],
   "defense.players unstamped at rest": [
@@ -1412,18 +1412,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "0bb3669a0564b7a9",
-   114,
+   "ea7304e8a817f768",
+   172,
    0
   ],
   "relationships.players unstamped at rest": [
-   "bf714cd522e38cba",
-   129,
+   "da19a172f3347c13",
+   234,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "4d6a9de7418002fb",
-   110,
+   "12ec6d9569072881",
+   111,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -1447,13 +1447,13 @@
    0
   ],
   "faith.players unstamped at rest": [
-   "e3e8df86ecfc076f",
-   41,
+   "4c1a172ba0ae2ea1",
+   37,
    0
   ],
   "overview.gallery, unmarked": [
-   "3b8fc1e26a893309",
-   219,
+   "b88e0456782687ba",
+   218,
    0
   ],
   "substrate.gallery, unmarked": [
@@ -1467,18 +1467,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "c49f2ef9a984ebdc",
-   171,
+   "1ec081848c189f2b",
+   242,
    0
   ],
   "services.gallery, unmarked": [
-   "bb980668171de957",
-   125,
+   "29d719243935e869",
+   173,
    0
   ],
   "economics.gallery, unmarked": [
-   "92553f791b1f7a2a",
-   171,
+   "de36d30eae66c433",
+   169,
    0
   ],
   "resources.gallery, unmarked": [
@@ -1487,8 +1487,8 @@
    0
   ],
   "power.gallery, unmarked": [
-   "a5ebf11ae172550a",
-   331,
+   "c5168f388bb7efa0",
+   402,
    0
   ],
   "defense.gallery, unmarked": [
@@ -1507,18 +1507,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "0bb3669a0564b7a9",
-   114,
+   "ea7304e8a817f768",
+   172,
    0
   ],
   "relationships.gallery, unmarked": [
-   "7cd6f5886e18747d",
-   235,
+   "147c69a5b0a2c5d2",
+   339,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "4d6a9de7418002fb",
-   110,
+   "12ec6d9569072881",
+   111,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -1542,15 +1542,15 @@
    0
   ],
   "faith.gallery, unmarked": [
-   "e3e8df86ecfc076f",
-   41,
+   "4c1a172ba0ae2ea1",
+   37,
    0
   ]
  },
  "look-words-hamlet-1": {
   "overview.owner": [
-   "c0a2b77dd5690183",
-   270,
+   "aaffecfbdc20a220",
+   266,
    0
   ],
   "crisis.owner": [
@@ -1559,13 +1559,13 @@
    0
   ],
   "substrate.owner": [
-   "84d2ea804c19e688",
+   "af0c659d32824c20",
    27,
    0
   ],
   "plot_hooks.owner": [
-   "8825fd60dec2774e",
-   132,
+   "88969714fe3ef644",
+   156,
    0
   ],
   "institutions.owner": [
@@ -1589,13 +1589,13 @@
    0
   ],
   "power.owner": [
-   "09fa208145225c3c",
-   357,
+   "9043a2b87e893946",
+   394,
    0
   ],
   "defense.owner": [
-   "afef0c5ab56288f0",
-   454,
+   "61d0536d23fc4b33",
+   474,
    0
   ],
   "magic.owner": [
@@ -1609,7 +1609,7 @@
    0
   ],
   "npcs.owner": [
-   "91f58e2be1544926",
+   "b662d29903f3adfc",
    216,
    0
   ],
@@ -1619,8 +1619,8 @@
    0
   ],
   "daily_life.owner": [
-   "96adb7fca2c13196",
-   174,
+   "275689e225c7b197",
+   180,
    0
   ],
   "traditions.owner": [
@@ -1629,8 +1629,8 @@
    0
   ],
   "history.owner": [
-   "58310e45e08dda0d",
-   228,
+   "0eba34228c208e43",
+   224,
    0
   ],
   "rumors.owner": [
@@ -1644,17 +1644,17 @@
    0
   ],
   "faith.owner": [
-   "cb6b5c1d7c43d146",
-   37,
+   "b4d115115f7a48f6",
+   40,
    0
   ],
   "overview.players stamped at rest": [
-   "916327bfe0f783ce",
-   252,
+   "bd12836a91946d87",
+   248,
    0
   ],
   "substrate.players stamped at rest": [
-   "ae508da9ba1d1a90",
+   "c4197faa1a92d1a8",
    24,
    0
   ],
@@ -1684,13 +1684,13 @@
    0
   ],
   "power.players stamped at rest": [
-   "9331f57ff68bd644",
-   298,
+   "3fe060d96aa366a2",
+   333,
    0
   ],
   "defense.players stamped at rest": [
-   "5f609c4ccb71999f",
-   431,
+   "5368731db5dc3fa7",
+   451,
    0
   ],
   "magic.players stamped at rest": [
@@ -1704,7 +1704,7 @@
    0
   ],
   "npcs.players stamped at rest": [
-   "4ff278a561c7be3f",
+   "9b687f89fafe43e8",
    62,
    0
   ],
@@ -1714,8 +1714,8 @@
    0
   ],
   "daily_life.players stamped at rest": [
-   "96adb7fca2c13196",
-   174,
+   "275689e225c7b197",
+   180,
    0
   ],
   "traditions.players stamped at rest": [
@@ -1724,8 +1724,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "dac5d8dbe1920b04",
-   218,
+   "e0dbaa72b1553e3b",
+   214,
    0
   ],
   "rumors.players stamped at rest": [
@@ -1739,17 +1739,17 @@
    0
   ],
   "faith.players stamped at rest": [
-   "cb6b5c1d7c43d146",
-   37,
+   "b4d115115f7a48f6",
+   40,
    0
   ],
   "overview.players unstamped at rest": [
-   "6150f6ca3c52c4d5",
-   219,
+   "847eb9067c0de523",
+   215,
    0
   ],
   "substrate.players unstamped at rest": [
-   "ae508da9ba1d1a90",
+   "c4197faa1a92d1a8",
    24,
    0
   ],
@@ -1779,13 +1779,13 @@
    0
   ],
   "power.players unstamped at rest": [
-   "abe9d44873790959",
-   243,
+   "3f8c84e9c0bf6b86",
+   275,
    0
   ],
   "defense.players unstamped at rest": [
-   "ca60b5f90ee125f2",
-   247,
+   "dc80e72d8ebca488",
+   258,
    0
   ],
   "magic.players unstamped at rest": [
@@ -1799,7 +1799,7 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "4ff278a561c7be3f",
+   "9b687f89fafe43e8",
    62,
    0
   ],
@@ -1809,8 +1809,8 @@
    0
   ],
   "daily_life.players unstamped at rest": [
-   "325d91986c2da2b6",
-   160,
+   "88bbff505c57fac9",
+   166,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -1819,8 +1819,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "31c3ef5bc39b528e",
-   182,
+   "ff9e0dcf9b827058",
+   181,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -1834,17 +1834,17 @@
    0
   ],
   "faith.players unstamped at rest": [
-   "cb6b5c1d7c43d146",
-   37,
+   "b4d115115f7a48f6",
+   40,
    0
   ],
   "overview.gallery, unmarked": [
-   "3b3d036825665521",
-   237,
+   "bd14c5f08fccbed1",
+   233,
    0
   ],
   "substrate.gallery, unmarked": [
-   "84d2ea804c19e688",
+   "af0c659d32824c20",
    27,
    0
   ],
@@ -1874,13 +1874,13 @@
    0
   ],
   "power.gallery, unmarked": [
-   "abe9d44873790959",
-   243,
+   "3f8c84e9c0bf6b86",
+   275,
    0
   ],
   "defense.gallery, unmarked": [
-   "ca60b5f90ee125f2",
-   247,
+   "dc80e72d8ebca488",
+   258,
    0
   ],
   "magic.gallery, unmarked": [
@@ -1894,7 +1894,7 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "4ff278a561c7be3f",
+   "9b687f89fafe43e8",
    62,
    0
   ],
@@ -1904,8 +1904,8 @@
    0
   ],
   "daily_life.gallery, unmarked": [
-   "325d91986c2da2b6",
-   160,
+   "88bbff505c57fac9",
+   166,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -1914,8 +1914,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "31c3ef5bc39b528e",
-   182,
+   "ff9e0dcf9b827058",
+   181,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -1929,15 +1929,15 @@
    0
   ],
   "faith.gallery, unmarked": [
-   "cb6b5c1d7c43d146",
-   37,
+   "b4d115115f7a48f6",
+   40,
    0
   ]
  },
  "look-words-hamlet-2": {
   "overview.owner": [
-   "f85bd5b3097b1056",
-   238,
+   "7aa8e45771604c8d",
+   248,
    0
   ],
   "crisis.owner": [
@@ -1951,8 +1951,8 @@
    0
   ],
   "plot_hooks.owner": [
-   "df7cc5f212941c90",
-   207,
+   "35a574b8ce8504c3",
+   200,
    0
   ],
   "institutions.owner": [
@@ -1981,8 +1981,8 @@
    0
   ],
   "defense.owner": [
-   "0ba7277b98ba10da",
-   549,
+   "36ea9b7da7b1e1f3",
+   553,
    0
   ],
   "magic.owner": [
@@ -2006,8 +2006,8 @@
    0
   ],
   "daily_life.owner": [
-   "3245da8a056b32fd",
-   165,
+   "24c81e1db5323a17",
+   163,
    0
   ],
   "traditions.owner": [
@@ -2016,8 +2016,8 @@
    0
   ],
   "history.owner": [
-   "246bf3b3113e29ef",
-   269,
+   "4c201507a3904c9d",
+   267,
    0
   ],
   "rumors.owner": [
@@ -2036,8 +2036,8 @@
    0
   ],
   "overview.players stamped at rest": [
-   "49f7371e9b70b999",
-   219,
+   "380caf1381045fca",
+   229,
    0
   ],
   "substrate.players stamped at rest": [
@@ -2076,8 +2076,8 @@
    0
   ],
   "defense.players stamped at rest": [
-   "b73755e630a8b8ee",
-   526,
+   "f421e85a3801ab91",
+   530,
    0
   ],
   "magic.players stamped at rest": [
@@ -2101,8 +2101,8 @@
    0
   ],
   "daily_life.players stamped at rest": [
-   "3245da8a056b32fd",
-   165,
+   "24c81e1db5323a17",
+   163,
    0
   ],
   "traditions.players stamped at rest": [
@@ -2111,8 +2111,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "8b736ac0fad9998e",
-   254,
+   "7a44b463e348d8d9",
+   252,
    0
   ],
   "rumors.players stamped at rest": [
@@ -2131,8 +2131,8 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "a070ca2d8b2cb0bc",
-   185,
+   "f6027880b4bd8f7a",
+   195,
    0
   ],
   "substrate.players unstamped at rest": [
@@ -2171,8 +2171,8 @@
    0
   ],
   "defense.players unstamped at rest": [
-   "fc11f03bac870ae2",
-   310,
+   "aef9adad96060940",
+   316,
    0
   ],
   "magic.players unstamped at rest": [
@@ -2196,8 +2196,8 @@
    0
   ],
   "daily_life.players unstamped at rest": [
-   "5aa6173334ef7e6f",
-   149,
+   "01c52a73fe2ed452",
+   147,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -2206,8 +2206,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "3e19f7a0f8d0f6ac",
-   201,
+   "4429485cb4e47f5d",
+   213,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -2226,8 +2226,8 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "fe9a9bd917aed421",
-   204,
+   "ee514fa10ab78fac",
+   214,
    0
   ],
   "substrate.gallery, unmarked": [
@@ -2266,8 +2266,8 @@
    0
   ],
   "defense.gallery, unmarked": [
-   "fc11f03bac870ae2",
-   310,
+   "aef9adad96060940",
+   316,
    0
   ],
   "magic.gallery, unmarked": [
@@ -2291,8 +2291,8 @@
    0
   ],
   "daily_life.gallery, unmarked": [
-   "5aa6173334ef7e6f",
-   149,
+   "01c52a73fe2ed452",
+   147,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -2301,8 +2301,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "3e19f7a0f8d0f6ac",
-   201,
+   "4429485cb4e47f5d",
+   213,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -2323,7 +2323,7 @@
  },
  "look-words-village-0": {
   "overview.owner": [
-   "0792979179b8bac1",
+   "08187d3c61f19ed6",
    268,
    0
   ],
@@ -2333,28 +2333,28 @@
    0
   ],
   "substrate.owner": [
-   "02d1b6d6dcc88828",
+   "1872f321281bb1eb",
    27,
    0
   ],
   "plot_hooks.owner": [
-   "f1a08dbd0e43d242",
-   412,
+   "e008a751d825f0e9",
+   515,
    0
   ],
   "institutions.owner": [
-   "8b12c848ef0afa64",
-   532,
+   "063d44699eb3b5bf",
+   613,
    0
   ],
   "services.owner": [
-   "533c37e4ead5cfc0",
-   265,
+   "afa53c543779a79c",
+   336,
    0
   ],
   "economics.owner": [
-   "77152aace650cd8d",
-   401,
+   "987260f06f8e52ad",
+   416,
    0
   ],
   "resources.owner": [
@@ -2363,13 +2363,13 @@
    0
   ],
   "power.owner": [
-   "8dbfd3193853fba4",
-   793,
+   "fb68243b2bb1f624",
+   797,
    0
   ],
   "defense.owner": [
-   "3e5679de8b843556",
-   468,
+   "5fa314d31e46e586",
+   456,
    0
   ],
   "magic.owner": [
@@ -2378,23 +2378,23 @@
    0
   ],
   "viability.owner": [
-   "dd1c66ebc68b4608",
+   "ab320f8df2b9e678",
    18,
    0
   ],
   "npcs.owner": [
-   "c1dfeda6bb1f3f6e",
-   1195,
+   "c54793dafe1d02a5",
+   1472,
    0
   ],
   "relationships.owner": [
-   "3188b84a05e0a9e0",
-   706,
+   "cca7aec3d3689a2e",
+   899,
    0
   ],
   "daily_life.owner": [
-   "323a2308daa9e5e7",
-   163,
+   "a5a6ed9afe1abed2",
+   154,
    0
   ],
   "traditions.owner": [
@@ -2403,13 +2403,13 @@
    0
   ],
   "history.owner": [
-   "de0dfbc60c84d2ae",
-   255,
+   "ee7266a074dbd1e2",
+   262,
    0
   ],
   "rumors.owner": [
-   "8a30206321511845",
-   122,
+   "2273176566117b4b",
+   128,
    0
   ],
   "war.owner": [
@@ -2423,12 +2423,12 @@
    0
   ],
   "overview.players stamped at rest": [
-   "9ab7389b04c6443d",
-   235,
+   "8935a745378ce243",
+   233,
    0
   ],
   "substrate.players stamped at rest": [
-   "11b1e12f7b75355d",
+   "fef31d8d4c2c3e0e",
    24,
    0
   ],
@@ -2438,18 +2438,18 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "29ab117002773859",
-   509,
+   "37336af046492544",
+   586,
    0
   ],
   "services.players stamped at rest": [
-   "533c37e4ead5cfc0",
-   265,
+   "afa53c543779a79c",
+   336,
    0
   ],
   "economics.players stamped at rest": [
-   "ebd93cd5c39ee519",
-   406,
+   "948fca2e7ceb66ce",
+   421,
    0
   ],
   "resources.players stamped at rest": [
@@ -2458,13 +2458,13 @@
    0
   ],
   "power.players stamped at rest": [
-   "2f0a3132a5768bb0",
-   650,
+   "ce73c23a1e10aece",
+   655,
    0
   ],
   "defense.players stamped at rest": [
-   "66c60bdbce830127",
-   450,
+   "91efafd248fb39ef",
+   438,
    0
   ],
   "magic.players stamped at rest": [
@@ -2473,23 +2473,23 @@
    0
   ],
   "viability.players stamped at rest": [
-   "dd1c66ebc68b4608",
+   "ab320f8df2b9e678",
    18,
    0
   ],
   "npcs.players stamped at rest": [
-   "f3c853acc5cb71e8",
-   412,
+   "1329cd1d136345e5",
+   496,
    0
   ],
   "relationships.players stamped at rest": [
-   "67e44c54e3f6ee4e",
-   334,
+   "6677058cbdecdc38",
+   364,
    0
   ],
   "daily_life.players stamped at rest": [
-   "323a2308daa9e5e7",
-   163,
+   "a5a6ed9afe1abed2",
+   154,
    0
   ],
   "traditions.players stamped at rest": [
@@ -2498,8 +2498,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "5b9b906f18830ff8",
-   245,
+   "9428f1cf73fc8cb6",
+   252,
    0
   ],
   "rumors.players stamped at rest": [
@@ -2518,12 +2518,12 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "1746b81f04e022b1",
-   190,
+   "fe34661913b7ea6a",
+   188,
    0
   ],
   "substrate.players unstamped at rest": [
-   "11b1e12f7b75355d",
+   "fef31d8d4c2c3e0e",
    24,
    0
   ],
@@ -2533,18 +2533,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "29ab117002773859",
-   509,
+   "37336af046492544",
+   586,
    0
   ],
   "services.players unstamped at rest": [
-   "533c37e4ead5cfc0",
-   265,
+   "afa53c543779a79c",
+   336,
    0
   ],
   "economics.players unstamped at rest": [
-   "a86005cd3e1c418f",
-   305,
+   "f1555dbf262e0ce8",
+   331,
    0
   ],
   "resources.players unstamped at rest": [
@@ -2553,13 +2553,13 @@
    0
   ],
   "power.players unstamped at rest": [
-   "f3782127d83e89df",
-   566,
+   "833773fd8a910a36",
+   571,
    0
   ],
   "defense.players unstamped at rest": [
-   "f24d8c9ba79a0566",
-   271,
+   "cadf21ecc1685d2b",
+   261,
    0
   ],
   "magic.players unstamped at rest": [
@@ -2573,18 +2573,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "f3c853acc5cb71e8",
-   412,
+   "1329cd1d136345e5",
+   496,
    0
   ],
   "relationships.players unstamped at rest": [
-   "67e44c54e3f6ee4e",
-   334,
+   "6677058cbdecdc38",
+   364,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "2a3608015fbdf221",
-   142,
+   "1adc7b3a1b7fbf8d",
+   140,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -2593,8 +2593,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "0789676b2514f269",
-   188,
+   "a49425d7b73b8745",
+   194,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -2613,12 +2613,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "92c673ea675cba22",
+   "b8fd0dab6a903f27",
    223,
    0
   ],
   "substrate.gallery, unmarked": [
-   "02d1b6d6dcc88828",
+   "1872f321281bb1eb",
    27,
    0
   ],
@@ -2628,18 +2628,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "29ab117002773859",
-   509,
+   "37336af046492544",
+   586,
    0
   ],
   "services.gallery, unmarked": [
-   "533c37e4ead5cfc0",
-   265,
+   "afa53c543779a79c",
+   336,
    0
   ],
   "economics.gallery, unmarked": [
-   "a86005cd3e1c418f",
-   305,
+   "f1555dbf262e0ce8",
+   331,
    0
   ],
   "resources.gallery, unmarked": [
@@ -2648,13 +2648,13 @@
    0
   ],
   "power.gallery, unmarked": [
-   "f3782127d83e89df",
-   566,
+   "833773fd8a910a36",
+   571,
    0
   ],
   "defense.gallery, unmarked": [
-   "f24d8c9ba79a0566",
-   271,
+   "cadf21ecc1685d2b",
+   261,
    0
   ],
   "magic.gallery, unmarked": [
@@ -2668,18 +2668,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "f3c853acc5cb71e8",
-   412,
+   "1329cd1d136345e5",
+   496,
    0
   ],
   "relationships.gallery, unmarked": [
-   "3188b84a05e0a9e0",
-   706,
+   "cca7aec3d3689a2e",
+   899,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "2a3608015fbdf221",
-   142,
+   "1adc7b3a1b7fbf8d",
+   140,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -2688,8 +2688,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "0789676b2514f269",
-   188,
+   "a49425d7b73b8745",
+   194,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -2710,8 +2710,8 @@
  },
  "look-words-village-1": {
   "overview.owner": [
-   "9431391e96340b97",
-   364,
+   "08afa0e0bfed9f05",
+   370,
    0
   ],
   "crisis.owner": [
@@ -2725,8 +2725,8 @@
    0
   ],
   "plot_hooks.owner": [
-   "9bd7707956b1d322",
-   331,
+   "59080a70933a76d9",
+   372,
    0
   ],
   "institutions.owner": [
@@ -2755,8 +2755,8 @@
    0
   ],
   "defense.owner": [
-   "da4e213fe34c0b57",
-   565,
+   "da7b3d1185245402",
+   568,
    0
   ],
   "magic.owner": [
@@ -2790,8 +2790,8 @@
    0
   ],
   "history.owner": [
-   "5a729343d053ab50",
-   330,
+   "e36d422b94248a27",
+   391,
    0
   ],
   "rumors.owner": [
@@ -2810,8 +2810,8 @@
    0
   ],
   "overview.players stamped at rest": [
-   "817155f7ed2b2878",
-   304,
+   "ae280f6e7f448142",
+   310,
    0
   ],
   "substrate.players stamped at rest": [
@@ -2850,8 +2850,8 @@
    0
   ],
   "defense.players stamped at rest": [
-   "1ed9dafde3f87e30",
-   529,
+   "9f1b918a6af80e61",
+   532,
    0
   ],
   "magic.players stamped at rest": [
@@ -2885,8 +2885,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "14317ac05081a5c0",
-   309,
+   "279a4794b1f698cf",
+   370,
    0
   ],
   "rumors.players stamped at rest": [
@@ -2905,8 +2905,8 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "30d4d0fae0f691f3",
-   261,
+   "35ef98e8377e60db",
+   267,
    0
   ],
   "substrate.players unstamped at rest": [
@@ -2980,8 +2980,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "049d0150214f4954",
-   270,
+   "0f8c71c727b5fe8a",
+   331,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -3000,8 +3000,8 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "177f856109a96118",
-   297,
+   "cf5c46a2f25e91e5",
+   303,
    0
   ],
   "substrate.gallery, unmarked": [
@@ -3075,8 +3075,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "049d0150214f4954",
-   270,
+   "0f8c71c727b5fe8a",
+   331,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -3097,8 +3097,8 @@
  },
  "look-words-village-2": {
   "overview.owner": [
-   "7a9bd0c30e34844d",
-   244,
+   "e978a92e508891e8",
+   270,
    0
   ],
   "crisis.owner": [
@@ -3107,47 +3107,47 @@
    0
   ],
   "substrate.owner": [
-   "c186782993e211eb",
+   "1f5e8ab17374849a",
    28,
    0
   ],
   "plot_hooks.owner": [
-   "1fb764d57c256e37",
-   205,
+   "4ac4af172bc85326",
+   281,
    0
   ],
   "institutions.owner": [
-   "fae6ddb55f2d66fd",
-   325,
+   "aca49deded2e853f",
+   367,
    0
   ],
   "services.owner": [
-   "6d5d07d2385ab1d8",
-   187,
+   "7958a6ae521dda42",
+   209,
    0
   ],
   "economics.owner": [
-   "bf02920a1be04ab2",
-   264,
+   "0574296d5d6e9f2c",
+   285,
    0
   ],
   "resources.owner": [
-   "e3fd5b59a84b2a97",
-   80,
+   "8d8114298166a564",
+   81,
    0
   ],
   "power.owner": [
-   "9d8b2e7dee9e234c",
+   "22e584a4644ee39a",
    582,
    0
   ],
   "defense.owner": [
-   "628c2a92e7b484e2",
+   "fc5ebd927a436e62",
    446,
    0
   ],
   "magic.owner": [
-   "e0dcba610455875c",
+   "6f734230addbdd13",
    54,
    0
   ],
@@ -3157,18 +3157,18 @@
    0
   ],
   "npcs.owner": [
-   "130d90ceb1af5e91",
-   616,
+   "d86de0809792a052",
+   750,
    0
   ],
   "relationships.owner": [
-   "8925775356f1a9c7",
-   381,
+   "5519856abde361dc",
+   502,
    0
   ],
   "daily_life.owner": [
-   "c95b1127e131cfef",
-   121,
+   "e1f5f663f2095457",
+   131,
    0
   ],
   "traditions.owner": [
@@ -3177,13 +3177,13 @@
    0
   ],
   "history.owner": [
-   "bd5bea8f11e7a7a9",
-   243,
+   "8551ffe7de7bb933",
+   264,
    0
   ],
   "rumors.owner": [
-   "e1280c7aa10b808a",
-   127,
+   "a1c0a1dee64d0bcc",
+   128,
    0
   ],
   "war.owner": [
@@ -3197,12 +3197,12 @@
    0
   ],
   "overview.players stamped at rest": [
-   "7a9bd0c30e34844d",
-   244,
+   "e978a92e508891e8",
+   270,
    0
   ],
   "substrate.players stamped at rest": [
-   "c53d69e9514eb3d6",
+   "a4c57f338c658152",
    25,
    0
   ],
@@ -3212,37 +3212,37 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "f76843091a47dd61",
-   313,
+   "0800d23e43790b17",
+   355,
    0
   ],
   "services.players stamped at rest": [
-   "6d5d07d2385ab1d8",
-   187,
+   "7958a6ae521dda42",
+   209,
    0
   ],
   "economics.players stamped at rest": [
-   "ff7fc2fac2a253eb",
-   269,
+   "e05b3320dd1faad5",
+   290,
    0
   ],
   "resources.players stamped at rest": [
-   "e3fd5b59a84b2a97",
-   80,
+   "8d8114298166a564",
+   81,
    0
   ],
   "power.players stamped at rest": [
-   "6f09dff44fa8ff33",
-   416,
+   "07fff4a4bb6affc6",
+   418,
    0
   ],
   "defense.players stamped at rest": [
-   "f53ed949ea746cf6",
+   "916bbde5a8c9512e",
    428,
    0
   ],
   "magic.players stamped at rest": [
-   "e0dcba610455875c",
+   "6f734230addbdd13",
    54,
    0
   ],
@@ -3252,18 +3252,18 @@
    0
   ],
   "npcs.players stamped at rest": [
-   "b989a94da8a50aa9",
-   202,
+   "bf6f55034f0f952d",
+   250,
    0
   ],
   "relationships.players stamped at rest": [
-   "b58734283465048f",
-   145,
+   "46a2798e66a90569",
+   244,
    0
   ],
   "daily_life.players stamped at rest": [
-   "c95b1127e131cfef",
-   121,
+   "e1f5f663f2095457",
+   131,
    0
   ],
   "traditions.players stamped at rest": [
@@ -3272,8 +3272,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "18d3c468ce5b15c2",
-   238,
+   "74f01a9645c67fab",
+   259,
    0
   ],
   "rumors.players stamped at rest": [
@@ -3292,12 +3292,12 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "4829e2fa177c9465",
-   211,
+   "771086db69378932",
+   237,
    0
   ],
   "substrate.players unstamped at rest": [
-   "c53d69e9514eb3d6",
+   "a4c57f338c658152",
    25,
    0
   ],
@@ -3307,37 +3307,37 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "f76843091a47dd61",
-   313,
+   "0800d23e43790b17",
+   355,
    0
   ],
   "services.players unstamped at rest": [
-   "6d5d07d2385ab1d8",
-   187,
+   "7958a6ae521dda42",
+   209,
    0
   ],
   "economics.players unstamped at rest": [
-   "60f861925191a8ac",
-   166,
+   "4cbae0ac2e67d902",
+   179,
    0
   ],
   "resources.players unstamped at rest": [
-   "986787a2b1f0eb69",
-   23,
+   "afcb228126464bbb",
+   24,
    0
   ],
   "power.players unstamped at rest": [
-   "52244e6ac8279112",
-   313,
+   "5accee0706c54e20",
+   336,
    0
   ],
   "defense.players unstamped at rest": [
-   "c45387bbd900f0af",
+   "cce59655f4e70b7d",
    258,
    0
   ],
   "magic.players unstamped at rest": [
-   "b8e4bdd5c37016db",
+   "af4b4eb11b3e99c0",
    70,
    0
   ],
@@ -3347,18 +3347,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "b989a94da8a50aa9",
-   202,
+   "bf6f55034f0f952d",
+   250,
    0
   ],
   "relationships.players unstamped at rest": [
-   "b58734283465048f",
-   145,
+   "46a2798e66a90569",
+   244,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "bd0763878ff1abdc",
-   102,
+   "3f4f328506a69e0c",
+   113,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -3367,8 +3367,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "f1c42bd307c22f77",
-   192,
+   "5a6b2c9100ccb76f",
+   217,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -3387,12 +3387,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "4829e2fa177c9465",
-   211,
+   "771086db69378932",
+   237,
    0
   ],
   "substrate.gallery, unmarked": [
-   "c186782993e211eb",
+   "1f5e8ab17374849a",
    28,
    0
   ],
@@ -3402,37 +3402,37 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "f76843091a47dd61",
-   313,
+   "0800d23e43790b17",
+   355,
    0
   ],
   "services.gallery, unmarked": [
-   "6d5d07d2385ab1d8",
-   187,
+   "7958a6ae521dda42",
+   209,
    0
   ],
   "economics.gallery, unmarked": [
-   "60f861925191a8ac",
-   166,
+   "4cbae0ac2e67d902",
+   179,
    0
   ],
   "resources.gallery, unmarked": [
-   "986787a2b1f0eb69",
-   23,
+   "afcb228126464bbb",
+   24,
    0
   ],
   "power.gallery, unmarked": [
-   "52244e6ac8279112",
-   313,
+   "5accee0706c54e20",
+   336,
    0
   ],
   "defense.gallery, unmarked": [
-   "c45387bbd900f0af",
+   "cce59655f4e70b7d",
    258,
    0
   ],
   "magic.gallery, unmarked": [
-   "b8e4bdd5c37016db",
+   "af4b4eb11b3e99c0",
    70,
    0
   ],
@@ -3442,18 +3442,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "b989a94da8a50aa9",
-   202,
+   "bf6f55034f0f952d",
+   250,
    0
   ],
   "relationships.gallery, unmarked": [
-   "8925775356f1a9c7",
-   381,
+   "5519856abde361dc",
+   502,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "bd0763878ff1abdc",
-   102,
+   "3f4f328506a69e0c",
+   113,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -3462,8 +3462,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "f1c42bd307c22f77",
-   192,
+   "5a6b2c9100ccb76f",
+   217,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -3484,8 +3484,8 @@
  },
  "look-words-town-0": {
   "overview.owner": [
-   "4fa5d1a0cb0dc964",
-   290,
+   "064aa2a3885379eb",
+   259,
    0
   ],
   "crisis.owner": [
@@ -3494,47 +3494,47 @@
    0
   ],
   "substrate.owner": [
-   "b63e4e2490b1e3c2",
+   "6480e4a19d708217",
    27,
    0
   ],
   "plot_hooks.owner": [
-   "8ddd5434f5d963cf",
-   702,
+   "b5e0aba5c7e42350",
+   630,
    0
   ],
   "institutions.owner": [
-   "031d13b224666a9d",
-   878,
+   "13f85eff1ee6a032",
+   810,
    0
   ],
   "services.owner": [
-   "b305b727906eaa40",
-   598,
-   0
-  ],
-  "economics.owner": [
-   "0c7a560cefd6cb04",
-   561,
-   0
-  ],
-  "resources.owner": [
-   "9d9bf05fc3e39a81",
-   75,
-   0
-  ],
-  "power.owner": [
-   "ef8687b31020eaa8",
-   1002,
-   0
-  ],
-  "defense.owner": [
-   "b192615ece0db81d",
+   "863a6f5b2717d318",
    565,
    0
   ],
+  "economics.owner": [
+   "2d6cb092e0eb5b7f",
+   542,
+   0
+  ],
+  "resources.owner": [
+   "c46e7e2814fe2f2c",
+   61,
+   0
+  ],
+  "power.owner": [
+   "676dfab8616617f3",
+   927,
+   0
+  ],
+  "defense.owner": [
+   "60c9fa8b432df6fd",
+   574,
+   0
+  ],
   "magic.owner": [
-   "4828a7eb6a093d8c",
+   "e42397928c223bd0",
    23,
    0
   ],
@@ -3544,33 +3544,33 @@
    0
   ],
   "npcs.owner": [
-   "0fe978774a432286",
-   2414,
+   "e999c8c9043c5349",
+   2266,
    0
   ],
   "relationships.owner": [
-   "cb1c169620e7c317",
-   1502,
+   "a59dd35ff039a101",
+   1396,
    0
   ],
   "daily_life.owner": [
-   "fe17ef6d656041aa",
-   128,
+   "3ba265ea0edfe5f6",
+   127,
    0
   ],
   "traditions.owner": [
-   "0ccd04d75a465b95",
+   "7ee9e7dd2f2495a2",
    116,
    0
   ],
   "history.owner": [
-   "551198216933c98c",
-   197,
+   "0c283080de020a9b",
+   168,
    0
   ],
   "rumors.owner": [
-   "ba5dec4fb6371226",
-   201,
+   "0fab5f48fc5dac9f",
+   199,
    0
   ],
   "war.owner": [
@@ -3584,8 +3584,8 @@
    0
   ],
   "overview.players stamped at rest": [
-   "4bc691d1a78de6ec",
-   268,
+   "9d4bd5f2262e6ad2",
+   248,
    0
   ],
   "substrate.players stamped at rest": [
@@ -3599,37 +3599,37 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "73e9587ce84d99e9",
-   749,
+   "e729f2accef26288",
+   683,
    0
   ],
   "services.players stamped at rest": [
-   "5a7887e512fb1b8c",
-   570,
+   "51292fbb8c8fd347",
+   529,
    0
   ],
   "economics.players stamped at rest": [
-   "bb07a9f1a6b7c453",
-   552,
+   "2322f1d94c56fc24",
+   531,
    0
   ],
   "resources.players stamped at rest": [
-   "9d9bf05fc3e39a81",
-   75,
+   "c46e7e2814fe2f2c",
+   61,
    0
   ],
   "power.players stamped at rest": [
-   "b3af7b04c145cd4f",
-   719,
+   "18967a0ae332118d",
+   682,
    0
   ],
   "defense.players stamped at rest": [
-   "a58914fb6fd0c8df",
-   434,
+   "1186d31b808ec569",
+   443,
    0
   ],
   "magic.players stamped at rest": [
-   "4828a7eb6a093d8c",
+   "e42397928c223bd0",
    23,
    0
   ],
@@ -3639,28 +3639,28 @@
    0
   ],
   "npcs.players stamped at rest": [
-   "05d706b1b1d51dcc",
-   813,
+   "105b5f8010426d97",
+   766,
    0
   ],
   "relationships.players stamped at rest": [
-   "70b2220dece75215",
-   420,
+   "db057116f642d58e",
+   443,
    0
   ],
   "daily_life.players stamped at rest": [
-   "fe17ef6d656041aa",
-   128,
+   "3ba265ea0edfe5f6",
+   127,
    0
   ],
   "traditions.players stamped at rest": [
-   "6abfd357b88dd732",
+   "4125595b09cb12bf",
    97,
    0
   ],
   "history.players stamped at rest": [
-   "00d3d426c1f38d2a",
-   182,
+   "c8e035c4b7bca979",
+   163,
    0
   ],
   "rumors.players stamped at rest": [
@@ -3679,8 +3679,8 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "2a97f4bba3c12f22",
-   199,
+   "a717afbf950566c6",
+   179,
    0
   ],
   "substrate.players unstamped at rest": [
@@ -3694,37 +3694,37 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "73e9587ce84d99e9",
-   749,
+   "e729f2accef26288",
+   683,
    0
   ],
   "services.players unstamped at rest": [
-   "ae8221a41b006369",
-   547,
+   "b33e181eff924a9e",
+   506,
    0
   ],
   "economics.players unstamped at rest": [
-   "5e0b88f1b7f19973",
-   417,
+   "097fe5d9db87c8f6",
+   407,
    0
   ],
   "resources.players unstamped at rest": [
-   "77c2c8029f0ce7f3",
-   26,
+   "c9a3cc36ef75f746",
+   12,
    0
   ],
   "power.players unstamped at rest": [
-   "2ce025a117e4c9ab",
-   645,
+   "b1a000fae49edf0f",
+   610,
    0
   ],
   "defense.players unstamped at rest": [
-   "2cfcee80db77a84b",
-   255,
+   "9defc906c7cbb722",
+   256,
    0
   ],
   "magic.players unstamped at rest": [
-   "16ae6ee8b425f458",
+   "64b3632e9e0e833e",
    13,
    0
   ],
@@ -3734,18 +3734,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "05d706b1b1d51dcc",
-   813,
+   "105b5f8010426d97",
+   766,
    0
   ],
   "relationships.players unstamped at rest": [
-   "70b2220dece75215",
-   420,
+   "db057116f642d58e",
+   443,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "c4eabedf9e0e1421",
-   114,
+   "de058deec6a3c68d",
+   113,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -3754,8 +3754,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "d29dc7274601691e",
-   138,
+   "2b85bd7d14c39208",
+   119,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -3774,12 +3774,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "a7ecf93c6918f9aa",
-   221,
+   "a1fce3777e56300b",
+   190,
    0
   ],
   "substrate.gallery, unmarked": [
-   "b63e4e2490b1e3c2",
+   "6480e4a19d708217",
    27,
    0
   ],
@@ -3789,37 +3789,37 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "ac910d3fbdd100e9",
-   770,
+   "9281ee9e36de69af",
+   706,
    0
   ],
   "services.gallery, unmarked": [
-   "a5284c424933bc2e",
-   575,
+   "9ca306fc7988ad07",
+   542,
    0
   ],
   "economics.gallery, unmarked": [
-   "b7a992020c3d5d8b",
-   435,
+   "53169a495909b5eb",
+   425,
    0
   ],
   "resources.gallery, unmarked": [
-   "77c2c8029f0ce7f3",
-   26,
+   "c9a3cc36ef75f746",
+   12,
    0
   ],
   "power.gallery, unmarked": [
-   "0a5d00de4487f41d",
-   683,
+   "31e8dc953bb37722",
+   670,
    0
   ],
   "defense.gallery, unmarked": [
-   "6e7c982704ab1343",
-   352,
+   "a02d02542ce06cf3",
+   353,
    0
   ],
   "magic.gallery, unmarked": [
-   "16ae6ee8b425f458",
+   "64b3632e9e0e833e",
    13,
    0
   ],
@@ -3829,18 +3829,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "05d706b1b1d51dcc",
-   813,
+   "105b5f8010426d97",
+   766,
    0
   ],
   "relationships.gallery, unmarked": [
-   "c1e93985d38bef0a",
-   1301,
+   "c3170850dafd8d9b",
+   1136,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "c4eabedf9e0e1421",
-   114,
+   "de058deec6a3c68d",
+   113,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -3849,8 +3849,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "d29dc7274601691e",
-   138,
+   "2b85bd7d14c39208",
+   119,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -3871,38 +3871,38 @@
  },
  "look-words-town-1": {
   "overview.owner": [
-   "9ba5f77466d712e4",
-   366,
+   "4ec03d8197982235",
+   441,
    0
   ],
   "crisis.owner": [
-   "e34cb58581c8b1de",
-   195,
+   "aac6e672860c35de",
+   194,
    0
   ],
   "substrate.owner": [
-   "cc831dd122d81d18",
+   "6b36c4a2206f9faf",
    34,
    0
   ],
   "plot_hooks.owner": [
-   "485020b787ae6513",
-   710,
+   "3c7b0c2c8bf0f01f",
+   904,
    0
   ],
   "institutions.owner": [
-   "ce9878832c29c8df",
-   658,
+   "8fdfbe075c14f780",
+   872,
    0
   ],
   "services.owner": [
-   "b9a1633eaff67fbb",
-   513,
+   "77d9e52b27cce044",
+   634,
    0
   ],
   "economics.owner": [
-   "b592793bfa9a807a",
-   505,
+   "d2db3aff6923f24d",
+   554,
    0
   ],
   "resources.owner": [
@@ -3911,18 +3911,18 @@
    0
   ],
   "power.owner": [
-   "d55a70e488d69417",
-   780,
+   "71440aa42ef6d849",
+   838,
    0
   ],
   "defense.owner": [
-   "64c793a532bc93af",
-   660,
+   "d3be40cb9a445afe",
+   701,
    0
   ],
   "magic.owner": [
-   "a9a0a01dc3ce06c5",
-   40,
+   "83dfa32d5c5c693f",
+   45,
    0
   ],
   "viability.owner": [
@@ -3931,33 +3931,33 @@
    0
   ],
   "npcs.owner": [
-   "735e66742cce7aef",
-   1982,
+   "d4e2feeb56f3b604",
+   2411,
    0
   ],
   "relationships.owner": [
-   "9640dd8b4f0c4466",
-   1162,
+   "e095c0c6cedf9423",
+   1491,
    0
   ],
   "daily_life.owner": [
-   "bea68372f7ad0eba",
-   166,
+   "99a38876131446e5",
+   167,
    0
   ],
   "traditions.owner": [
-   "03812b91a4bcc7c8",
-   136,
+   "b7b0aac83b6663f1",
+   129,
    0
   ],
   "history.owner": [
-   "33a13e261550470f",
-   445,
+   "0ae0bd4bf5f2396c",
+   502,
    0
   ],
   "rumors.owner": [
-   "59a5601943f91e35",
-   192,
+   "516dee5c91562b84",
+   194,
    0
   ],
   "war.owner": [
@@ -3966,17 +3966,17 @@
    0
   ],
   "faith.owner": [
-   "2f3424af26851aee",
-   23,
+   "38f4e447789132de",
+   26,
    0
   ],
   "overview.players stamped at rest": [
-   "55dc942957e97a82",
-   322,
+   "6063188e043cdfb5",
+   398,
    0
   ],
   "substrate.players stamped at rest": [
-   "90fa4b9882649108",
+   "0f22679da6c3e429",
    31,
    0
   ],
@@ -3986,18 +3986,18 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "dbca420b95e61f69",
-   556,
+   "dd117a94cdea1f81",
+   735,
    0
   ],
   "services.players stamped at rest": [
-   "188c010159005fab",
-   465,
+   "03a966cc19d79039",
+   581,
    0
   ],
   "economics.players stamped at rest": [
-   "aaaca8f1463a9e13",
-   491,
+   "ee457e4f51f3b1c2",
+   540,
    0
   ],
   "resources.players stamped at rest": [
@@ -4006,18 +4006,18 @@
    0
   ],
   "power.players stamped at rest": [
-   "e030bb53dc15511f",
-   631,
+   "4a3ef1a0e0cd3dc1",
+   653,
    0
   ],
   "defense.players stamped at rest": [
-   "7947d97265e430a4",
-   495,
+   "1842e324aca87507",
+   536,
    0
   ],
   "magic.players stamped at rest": [
-   "a9a0a01dc3ce06c5",
-   40,
+   "83dfa32d5c5c693f",
+   45,
    0
   ],
   "viability.players stamped at rest": [
@@ -4026,28 +4026,28 @@
    0
   ],
   "npcs.players stamped at rest": [
-   "3494c2bc93098ed6",
-   631,
+   "2bbcc463ecdedc59",
+   782,
    0
   ],
   "relationships.players stamped at rest": [
-   "846606e2fb4fdc69",
-   371,
+   "4f7fadf37a3aad60",
+   496,
    0
   ],
   "daily_life.players stamped at rest": [
-   "bea68372f7ad0eba",
-   166,
+   "99a38876131446e5",
+   167,
    0
   ],
   "traditions.players stamped at rest": [
-   "2df262635838679b",
-   97,
+   "a959084d55611d4c",
+   96,
    0
   ],
   "history.players stamped at rest": [
-   "4987f78b0db4127e",
-   416,
+   "ba69160da269ab44",
+   463,
    0
   ],
   "rumors.players stamped at rest": [
@@ -4061,17 +4061,17 @@
    0
   ],
   "faith.players stamped at rest": [
-   "2f3424af26851aee",
-   23,
+   "38f4e447789132de",
+   26,
    0
   ],
   "overview.players unstamped at rest": [
-   "4984007b709c6acb",
-   241,
+   "f22f91513d1c18a9",
+   304,
    0
   ],
   "substrate.players unstamped at rest": [
-   "90fa4b9882649108",
+   "0f22679da6c3e429",
    31,
    0
   ],
@@ -4081,18 +4081,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "dbca420b95e61f69",
-   556,
+   "dd117a94cdea1f81",
+   735,
    0
   ],
   "services.players unstamped at rest": [
-   "188c010159005fab",
-   465,
+   "03a966cc19d79039",
+   581,
    0
   ],
   "economics.players unstamped at rest": [
-   "649ca82b96c53b3c",
-   378,
+   "8283e481ccdcacc5",
+   427,
    0
   ],
   "resources.players unstamped at rest": [
@@ -4101,18 +4101,18 @@
    0
   ],
   "power.players unstamped at rest": [
-   "2375716f46689a1e",
-   549,
+   "a41e5ba0df5facda",
+   574,
    0
   ],
   "defense.players unstamped at rest": [
-   "8461bbcb7aca3ce3",
-   264,
+   "420244f95d6b6df3",
+   285,
    0
   ],
   "magic.players unstamped at rest": [
-   "64b3632e9e0e833e",
-   13,
+   "685141836fdfbecb",
+   18,
    0
   ],
   "viability.players unstamped at rest": [
@@ -4121,18 +4121,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "3494c2bc93098ed6",
-   631,
+   "2bbcc463ecdedc59",
+   782,
    0
   ],
   "relationships.players unstamped at rest": [
-   "846606e2fb4fdc69",
-   371,
+   "4f7fadf37a3aad60",
+   496,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "8ba774d7d0e69a4e",
-   148,
+   "92f746702830757e",
+   149,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -4141,8 +4141,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "1fb6aaceed53f071",
-   372,
+   "1684d99cfa4ca48a",
+   424,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -4156,17 +4156,17 @@
    0
   ],
   "faith.players unstamped at rest": [
-   "2f3424af26851aee",
-   23,
+   "38f4e447789132de",
+   26,
    0
   ],
   "overview.gallery, unmarked": [
-   "4984007b709c6acb",
-   241,
+   "748dfcd10128a080",
+   322,
    0
   ],
   "substrate.gallery, unmarked": [
-   "cc831dd122d81d18",
+   "6b36c4a2206f9faf",
    34,
    0
   ],
@@ -4176,18 +4176,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "9c9600b4989cce4f",
-   604,
+   "97bf32bff0747bbd",
+   787,
    0
   ],
   "services.gallery, unmarked": [
-   "b9a1633eaff67fbb",
-   513,
+   "77d9e52b27cce044",
+   634,
    0
   ],
   "economics.gallery, unmarked": [
-   "a066a05b6c2f3dd0",
-   397,
+   "75b2845aa11584a0",
+   446,
    0
   ],
   "resources.gallery, unmarked": [
@@ -4196,18 +4196,18 @@
    0
   ],
   "power.gallery, unmarked": [
-   "8bc797db80162d35",
-   587,
+   "4d8696dedb828743",
+   612,
    0
   ],
   "defense.gallery, unmarked": [
-   "0919481396512ff8",
-   392,
+   "657b70e813643ea7",
+   413,
    0
   ],
   "magic.gallery, unmarked": [
-   "64b3632e9e0e833e",
-   13,
+   "685141836fdfbecb",
+   18,
    0
   ],
   "viability.gallery, unmarked": [
@@ -4216,18 +4216,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "3494c2bc93098ed6",
-   631,
+   "2bbcc463ecdedc59",
+   782,
    0
   ],
   "relationships.gallery, unmarked": [
-   "8c435677e3518a4a",
-   729,
+   "b61d4b3785a3faca",
+   962,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "8ba774d7d0e69a4e",
-   148,
+   "92f746702830757e",
+   149,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -4236,8 +4236,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "1fb6aaceed53f071",
-   372,
+   "1684d99cfa4ca48a",
+   424,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -4251,15 +4251,15 @@
    0
   ],
   "faith.gallery, unmarked": [
-   "2f3424af26851aee",
-   23,
+   "38f4e447789132de",
+   26,
    0
   ]
  },
  "look-words-town-2": {
   "overview.owner": [
-   "735d3f7a9024dccb",
-   321,
+   "a371f89eb9b2d1fd",
+   275,
    0
   ],
   "crisis.owner": [
@@ -4268,28 +4268,28 @@
    0
   ],
   "substrate.owner": [
-   "9b1de6c45f88d667",
-   27,
+   "18206b6775dc154e",
+   28,
    0
   ],
   "plot_hooks.owner": [
-   "fbb79000cef67faa",
-   428,
+   "2babd14ee6d2ddbf",
+   551,
    0
   ],
   "institutions.owner": [
-   "d1a166f91d8b89e4",
-   543,
+   "863222109648cca9",
+   735,
    0
   ],
   "services.owner": [
-   "c3790c14ad7cbb4d",
-   427,
+   "caa9a88b90607de4",
+   611,
    0
   ],
   "economics.owner": [
-   "377c86ec9d726483",
-   446,
+   "2922da94bb5f8d3d",
+   542,
    0
   ],
   "resources.owner": [
@@ -4298,53 +4298,53 @@
    0
   ],
   "power.owner": [
-   "845388e0b3da5468",
-   764,
+   "08088348cf585967",
+   1049,
    0
   ],
   "defense.owner": [
-   "f27183118cdeb05e",
-   464,
+   "ff1ac7ac48dc3038",
+   648,
    0
   ],
   "magic.owner": [
-   "b664ce108576c5d6",
-   41,
+   "897589f15ca2ad04",
+   55,
    0
   ],
   "viability.owner": [
-   "6e4a52ec5fe9d986",
-   19,
+   "76b7a2522019b803",
+   22,
    0
   ],
   "npcs.owner": [
-   "b61dbe95982b9441",
-   1457,
+   "44d78e9d73031a71",
+   1996,
    0
   ],
   "relationships.owner": [
-   "da80265e9cf5ed46",
-   885,
+   "7b07c7a16bfce26e",
+   1288,
    0
   ],
   "daily_life.owner": [
-   "590f38daf91796f5",
-   146,
+   "a2df5b84e429e8aa",
+   136,
    0
   ],
   "traditions.owner": [
-   "825c8722889b0770",
+   "7efb53f3738c7623",
    112,
    0
   ],
   "history.owner": [
-   "77ad02e9d1d67fde",
-   324,
+   "3c4d21749b1051db",
+   261,
    0
   ],
   "rumors.owner": [
-   "61666280fe077f7e",
-   200,
+   "6a9e24ed98c1f626",
+   201,
    0
   ],
   "war.owner": [
@@ -4358,13 +4358,13 @@
    0
   ],
   "overview.players stamped at rest": [
-   "7a51755141558110",
-   304,
+   "67895f35478cb5e3",
+   241,
    0
   ],
   "substrate.players stamped at rest": [
-   "c604d505c1ef57bd",
-   24,
+   "8741b161ea995a7b",
+   25,
    0
   ],
   "plot_hooks.players stamped at rest": [
@@ -4373,18 +4373,18 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "4870f71ed31203dd",
-   512,
+   "acf955f75cf64b9d",
+   629,
    0
   ],
   "services.players stamped at rest": [
-   "c3790c14ad7cbb4d",
-   427,
+   "78667c451cbd9994",
+   582,
    0
   ],
   "economics.players stamped at rest": [
-   "6bff2e3df176bab1",
-   451,
+   "472af8e68ba7d2b5",
+   540,
    0
   ],
   "resources.players stamped at rest": [
@@ -4393,48 +4393,48 @@
    0
   ],
   "power.players stamped at rest": [
-   "a17e23a852254f42",
-   681,
+   "0a425095fc65889e",
+   786,
    0
   ],
   "defense.players stamped at rest": [
-   "2d450ee9721b0d6c",
-   445,
+   "a174c56bae49ce42",
+   502,
    0
   ],
   "magic.players stamped at rest": [
-   "b664ce108576c5d6",
-   41,
+   "897589f15ca2ad04",
+   55,
    0
   ],
   "viability.players stamped at rest": [
-   "6e4a52ec5fe9d986",
-   19,
+   "76b7a2522019b803",
+   22,
    0
   ],
   "npcs.players stamped at rest": [
-   "818c314284e47412",
-   473,
+   "09ed5c0e9c5d33ba",
+   658,
    0
   ],
   "relationships.players stamped at rest": [
-   "d4d59ec421034538",
-   431,
+   "775c5e8563c0a129",
+   567,
    0
   ],
   "daily_life.players stamped at rest": [
-   "590f38daf91796f5",
-   146,
+   "a2df5b84e429e8aa",
+   136,
    0
   ],
   "traditions.players stamped at rest": [
-   "94cedecb06cf5a9f",
+   "1f27cd8e9e12c738",
    83,
    0
   ],
   "history.players stamped at rest": [
-   "b8c73aaa6a77d6d8",
-   307,
+   "7a637b06c698373d",
+   256,
    0
   ],
   "rumors.players stamped at rest": [
@@ -4453,13 +4453,13 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "a2445f9edbdc1986",
-   251,
+   "24c1a40fc15a9737",
+   188,
    0
   ],
   "substrate.players unstamped at rest": [
-   "c604d505c1ef57bd",
-   24,
+   "8741b161ea995a7b",
+   25,
    0
   ],
   "plot_hooks.players unstamped at rest": [
@@ -4468,18 +4468,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "4870f71ed31203dd",
-   512,
+   "acf955f75cf64b9d",
+   629,
    0
   ],
   "services.players unstamped at rest": [
-   "c3790c14ad7cbb4d",
-   427,
+   "78667c451cbd9994",
+   582,
    0
   ],
   "economics.players unstamped at rest": [
-   "ca9a29b60a2c0edb",
-   340,
+   "8d0b61b5fc4b5222",
+   413,
    0
   ],
   "resources.players unstamped at rest": [
@@ -4488,18 +4488,18 @@
    0
   ],
   "power.players unstamped at rest": [
-   "00707f61e5dda8eb",
-   592,
+   "05a0bf4ac6a2d438",
+   712,
    0
   ],
   "defense.players unstamped at rest": [
-   "f04dc5fccf14f2cd",
-   262,
+   "3817e81ba5859822",
+   287,
    0
   ],
   "magic.players unstamped at rest": [
-   "64b3632e9e0e833e",
-   13,
+   "ae54e42a080d1935",
+   70,
    0
   ],
   "viability.players unstamped at rest": [
@@ -4508,18 +4508,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "818c314284e47412",
-   473,
+   "09ed5c0e9c5d33ba",
+   658,
    0
   ],
   "relationships.players unstamped at rest": [
-   "d4d59ec421034538",
-   431,
+   "775c5e8563c0a129",
+   567,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "2be6b6c5fc86dcda",
-   129,
+   "bed1a362c52ceb11",
+   119,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -4528,8 +4528,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "9271a941e02f38a8",
-   273,
+   "a30a0c66539fba86",
+   220,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -4548,13 +4548,13 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "43db75f61e3c05c1",
-   268,
+   "16a54bb256e177a9",
+   208,
    0
   ],
   "substrate.gallery, unmarked": [
-   "9b1de6c45f88d667",
-   27,
+   "18206b6775dc154e",
+   28,
    0
   ],
   "plot_hooks.gallery, unmarked": [
@@ -4563,18 +4563,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "4870f71ed31203dd",
-   512,
+   "2bea835486153072",
+   646,
    0
   ],
   "services.gallery, unmarked": [
-   "c3790c14ad7cbb4d",
-   427,
+   "caa9a88b90607de4",
+   611,
    0
   ],
   "economics.gallery, unmarked": [
-   "ca9a29b60a2c0edb",
-   340,
+   "904b44e0effc2c20",
+   422,
    0
   ],
   "resources.gallery, unmarked": [
@@ -4583,18 +4583,18 @@
    0
   ],
   "power.gallery, unmarked": [
-   "00707f61e5dda8eb",
-   592,
+   "75d454c6fc0873eb",
+   749,
    0
   ],
   "defense.gallery, unmarked": [
-   "f04dc5fccf14f2cd",
-   262,
+   "c108be2c798501ff",
+   366,
    0
   ],
   "magic.gallery, unmarked": [
-   "64b3632e9e0e833e",
-   13,
+   "ae54e42a080d1935",
+   70,
    0
   ],
   "viability.gallery, unmarked": [
@@ -4603,18 +4603,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "818c314284e47412",
-   473,
+   "09ed5c0e9c5d33ba",
+   658,
    0
   ],
   "relationships.gallery, unmarked": [
-   "da80265e9cf5ed46",
-   885,
+   "2c83df4ca5fea8e7",
+   1161,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "2be6b6c5fc86dcda",
-   129,
+   "bed1a362c52ceb11",
+   119,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -4623,8 +4623,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "9271a941e02f38a8",
-   273,
+   "a30a0c66539fba86",
+   220,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -4645,8 +4645,8 @@
  },
  "look-words-city-0": {
   "overview.owner": [
-   "dd5a84396775cc61",
-   362,
+   "dc2aef7cb42c69a5",
+   336,
    0
   ],
   "crisis.owner": [
@@ -4655,13 +4655,13 @@
    0
   ],
   "substrate.owner": [
-   "9f48ee2cab0c8469",
+   "17f92c7c7bdcf53a",
    28,
    0
   ],
   "plot_hooks.owner": [
-   "813c7617eb643a0c",
-   1665,
+   "ccacb11c886f1214",
+   1701,
    0
   ],
   "institutions.owner": [
@@ -4675,8 +4675,8 @@
    0
   ],
   "economics.owner": [
-   "92cc5b3d4848195a",
-   1172,
+   "214ada96d889f233",
+   1167,
    0
   ],
   "resources.owner": [
@@ -4685,13 +4685,13 @@
    0
   ],
   "power.owner": [
-   "6299fe12f3f6f698",
-   1176,
+   "6322dbfac539c003",
+   1184,
    0
   ],
   "defense.owner": [
-   "51127ef6e5ca0baf",
-   874,
+   "84c1b8e61dc75035",
+   881,
    0
   ],
   "magic.owner": [
@@ -4715,18 +4715,18 @@
    0
   ],
   "daily_life.owner": [
-   "4d6baae9fd259572",
-   149,
+   "f807953794ac765b",
+   128,
    0
   ],
   "traditions.owner": [
-   "29f43e9bccc4b9d5",
-   203,
+   "32126bb2bcf0c87c",
+   215,
    0
   ],
   "history.owner": [
-   "ab15595a83992ae0",
-   346,
+   "e1b5a9f853206c21",
+   310,
    0
   ],
   "rumors.owner": [
@@ -4745,12 +4745,12 @@
    0
   ],
   "overview.players stamped at rest": [
-   "5fff77f4abdbbc3c",
-   355,
+   "d60555a92b9a30aa",
+   322,
    0
   ],
   "substrate.players stamped at rest": [
-   "89e6bbabd9d79bb2",
+   "782eee293eba45d4",
    25,
    0
   ],
@@ -4770,8 +4770,8 @@
    0
   ],
   "economics.players stamped at rest": [
-   "ce3e500c22a4fc78",
-   1159,
+   "928e681ce4c1249c",
+   1154,
    0
   ],
   "resources.players stamped at rest": [
@@ -4780,8 +4780,8 @@
    0
   ],
   "power.players stamped at rest": [
-   "6d52ee32719a09a1",
-   867,
+   "ab20537ef99df31c",
+   875,
    0
   ],
   "defense.players stamped at rest": [
@@ -4810,18 +4810,18 @@
    0
   ],
   "daily_life.players stamped at rest": [
-   "4d6baae9fd259572",
-   149,
+   "f807953794ac765b",
+   128,
    0
   ],
   "traditions.players stamped at rest": [
-   "773781cca796d2ae",
-   159,
+   "787d201dd2e8769f",
+   171,
    0
   ],
   "history.players stamped at rest": [
-   "aa6216d8c2774366",
-   335,
+   "c437d3956b5ab074",
+   305,
    0
   ],
   "rumors.players stamped at rest": [
@@ -4840,12 +4840,12 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "62e3f4923cd26e28",
-   282,
+   "801c89ed2f99bb0a",
+   249,
    0
   ],
   "substrate.players unstamped at rest": [
-   "89e6bbabd9d79bb2",
+   "782eee293eba45d4",
    25,
    0
   ],
@@ -4865,8 +4865,8 @@
    0
   ],
   "economics.players unstamped at rest": [
-   "dfc98ecf2b3c5912",
-   986,
+   "ab4e2cdbb0a6cb4d",
+   981,
    0
   ],
   "resources.players unstamped at rest": [
@@ -4875,8 +4875,8 @@
    0
   ],
   "power.players unstamped at rest": [
-   "0c870aeb40911fea",
-   785,
+   "1fe48ea8e5dbc174",
+   793,
    0
   ],
   "defense.players unstamped at rest": [
@@ -4905,8 +4905,8 @@
    0
   ],
   "daily_life.players unstamped at rest": [
-   "734429f32ffba8c6",
-   135,
+   "3dc7e0e84e276402",
+   114,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -4915,8 +4915,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "b1f2a4eb9a8bb3d2",
-   293,
+   "52d726ceddabcfac",
+   264,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -4935,12 +4935,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "62e3f4923cd26e28",
-   282,
+   "801c89ed2f99bb0a",
+   249,
    0
   ],
   "substrate.gallery, unmarked": [
-   "9f48ee2cab0c8469",
+   "17f92c7c7bdcf53a",
    28,
    0
   ],
@@ -4960,8 +4960,8 @@
    0
   ],
   "economics.gallery, unmarked": [
-   "db536bb90dbe26ef",
-   1010,
+   "5f9cfa10e36b3fb5",
+   1005,
    0
   ],
   "resources.gallery, unmarked": [
@@ -4970,8 +4970,8 @@
    0
   ],
   "power.gallery, unmarked": [
-   "50e4e818478d776d",
-   824,
+   "f89cc75ee473b8cc",
+   832,
    0
   ],
   "defense.gallery, unmarked": [
@@ -5000,8 +5000,8 @@
    0
   ],
   "daily_life.gallery, unmarked": [
-   "734429f32ffba8c6",
-   135,
+   "3dc7e0e84e276402",
+   114,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -5010,8 +5010,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "b1f2a4eb9a8bb3d2",
-   293,
+   "52d726ceddabcfac",
+   264,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -5032,13 +5032,13 @@
  },
  "look-words-city-1": {
   "overview.owner": [
-   "f226ef5a857c9e9a",
-   455,
+   "d0cf5ad4ffcf5a77",
+   461,
    0
   ],
   "crisis.owner": [
-   "227ee68e3c93b4da",
-   187,
+   "ba9f6f41c7436e38",
+   199,
    0
   ],
   "substrate.owner": [
@@ -5047,23 +5047,23 @@
    0
   ],
   "plot_hooks.owner": [
-   "254e7187ee198213",
-   1432,
+   "0d68094bb3e6b971",
+   1506,
    0
   ],
   "institutions.owner": [
-   "29987dcc0d59f35f",
-   1577,
+   "cd49caadd374bec4",
+   1647,
    0
   ],
   "services.owner": [
-   "c5c1a0ccbe5bc559",
-   1368,
+   "7a342572b7ce1bf6",
+   1330,
    0
   ],
   "economics.owner": [
-   "e5d083c693e9f0a9",
-   1048,
+   "502c9e5628552fe0",
+   1042,
    0
   ],
   "resources.owner": [
@@ -5072,13 +5072,13 @@
    0
   ],
   "power.owner": [
-   "923ea4c95e4ed405",
-   1222,
+   "b2c0a940e498b62d",
+   1266,
    0
   ],
   "defense.owner": [
-   "2ba30f73f2345902",
-   1021,
+   "bfc791c0a2d440cb",
+   1035,
    0
   ],
   "magic.owner": [
@@ -5092,33 +5092,33 @@
    0
   ],
   "npcs.owner": [
-   "9a7230b46735b4d4",
-   4631,
+   "0806389eb4fa43e0",
+   4891,
    0
   ],
   "relationships.owner": [
-   "b21f559d9a2e6dea",
-   2730,
+   "a45fc37979a14635",
+   2891,
    0
   ],
   "daily_life.owner": [
-   "9690bb53d2d9134c",
-   171,
+   "01a8de09f340e707",
+   166,
    0
   ],
   "traditions.owner": [
-   "7e8d2bda496963fc",
-   184,
+   "fcb05aaa2d2a7f80",
+   185,
    0
   ],
   "history.owner": [
-   "77d1a18b458a5457",
-   347,
+   "1b319a1515595e84",
+   372,
    0
   ],
   "rumors.owner": [
-   "42dc3c2d287182a5",
-   272,
+   "1c452e4785fd5080",
+   268,
    0
   ],
   "war.owner": [
@@ -5132,8 +5132,8 @@
    0
   ],
   "overview.players stamped at rest": [
-   "c610bdb0c00f7127",
-   429,
+   "69e3e177e477c6e6",
+   435,
    0
   ],
   "substrate.players stamped at rest": [
@@ -5147,18 +5147,18 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "f52b9d7dd5ee4761",
-   1407,
+   "d8a86e165bd34809",
+   1478,
    0
   ],
   "services.players stamped at rest": [
-   "a83cad22701e491d",
-   1278,
+   "d8f7fbd97ee0d286",
+   1247,
    0
   ],
   "economics.players stamped at rest": [
-   "399c7a925671ed96",
-   1045,
+   "1cf65ec04f8f4e29",
+   1039,
    0
   ],
   "resources.players stamped at rest": [
@@ -5167,13 +5167,13 @@
    0
   ],
   "power.players stamped at rest": [
-   "0ced2233f91f6b8d",
-   840,
+   "9eda190a0e6f19e0",
+   887,
    0
   ],
   "defense.players stamped at rest": [
-   "25752e943c99baba",
-   838,
+   "221722ac27ac1911",
+   852,
    0
   ],
   "magic.players stamped at rest": [
@@ -5187,18 +5187,18 @@
    0
   ],
   "npcs.players stamped at rest": [
-   "5f129fd971d78997",
-   1639,
+   "960b0706a3221b10",
+   1750,
    0
   ],
   "relationships.players stamped at rest": [
-   "c067ce9ad50f6009",
-   1104,
+   "befcc7a18c2d884a",
+   1199,
    0
   ],
   "daily_life.players stamped at rest": [
-   "9690bb53d2d9134c",
-   171,
+   "01a8de09f340e707",
+   166,
    0
   ],
   "traditions.players stamped at rest": [
@@ -5207,8 +5207,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "757c4064f8cdc7e8",
-   342,
+   "a223a475fcd2f67b",
+   351,
    0
   ],
   "rumors.players stamped at rest": [
@@ -5227,8 +5227,8 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "d34e784fda123998",
-   323,
+   "eb556fb091e33e67",
+   329,
    0
   ],
   "substrate.players unstamped at rest": [
@@ -5242,18 +5242,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "f52b9d7dd5ee4761",
-   1407,
+   "d8a86e165bd34809",
+   1478,
    0
   ],
   "services.players unstamped at rest": [
-   "a83cad22701e491d",
-   1278,
+   "d8f7fbd97ee0d286",
+   1247,
    0
   ],
   "economics.players unstamped at rest": [
-   "4f3dda9f3ae5aff8",
-   883,
+   "0a9521f96245edb2",
+   877,
    0
   ],
   "resources.players unstamped at rest": [
@@ -5262,13 +5262,13 @@
    0
   ],
   "power.players unstamped at rest": [
-   "854c68b3c04d01fb",
-   752,
+   "ac7edaa9e5ea99ac",
+   799,
    0
   ],
   "defense.players unstamped at rest": [
-   "def95d33e3a1ad91",
-   480,
+   "befbfe08c6a57bef",
+   482,
    0
   ],
   "magic.players unstamped at rest": [
@@ -5282,18 +5282,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "5f129fd971d78997",
-   1639,
+   "960b0706a3221b10",
+   1750,
    0
   ],
   "relationships.players unstamped at rest": [
-   "c067ce9ad50f6009",
-   1104,
+   "befcc7a18c2d884a",
+   1199,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "dd91450b1b8dc207",
-   153,
+   "764c8d6a73731e2f",
+   148,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -5302,8 +5302,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "29fbdbf50e93e414",
-   306,
+   "4da771475e3ae09e",
+   309,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -5322,8 +5322,8 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "d34e784fda123998",
-   323,
+   "eb556fb091e33e67",
+   329,
    0
   ],
   "substrate.gallery, unmarked": [
@@ -5337,18 +5337,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "b7895757fc6e23ca",
-   1484,
+   "4cf128f2102c0448",
+   1553,
    0
   ],
   "services.gallery, unmarked": [
-   "c5c1a0ccbe5bc559",
-   1368,
+   "7a342572b7ce1bf6",
+   1330,
    0
   ],
   "economics.gallery, unmarked": [
-   "c6e45e6fbd944237",
-   895,
+   "7b7f57ef78f0c4f2",
+   889,
    0
   ],
   "resources.gallery, unmarked": [
@@ -5357,13 +5357,13 @@
    0
   ],
   "power.gallery, unmarked": [
-   "2e306d1f84eb900e",
-   791,
+   "aa0fcbdda28bc016",
+   838,
    0
   ],
   "defense.gallery, unmarked": [
-   "4f8c89d84349b9b5",
-   639,
+   "084df293faddf6d8",
+   641,
    0
   ],
   "magic.gallery, unmarked": [
@@ -5377,18 +5377,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "5f129fd971d78997",
-   1639,
+   "960b0706a3221b10",
+   1750,
    0
   ],
   "relationships.gallery, unmarked": [
-   "6cae233ed2776461",
-   2199,
+   "f54a8ac95bbf0369",
+   2461,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "dd91450b1b8dc207",
-   153,
+   "764c8d6a73731e2f",
+   148,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -5397,8 +5397,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "29fbdbf50e93e414",
-   306,
+   "4da771475e3ae09e",
+   309,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -5419,8 +5419,8 @@
  },
  "look-words-city-2": {
   "overview.owner": [
-   "3afd0d3dda025865",
-   320,
+   "eccb8bb0716d610f",
+   362,
    0
   ],
   "crisis.owner": [
@@ -5429,28 +5429,28 @@
    0
   ],
   "substrate.owner": [
-   "035be7b5862e9a56",
+   "6c69131a965e2d72",
    28,
    0
   ],
   "plot_hooks.owner": [
-   "b8e51f546fb3c22a",
-   1288,
+   "a6118d7f56242ae0",
+   1377,
    0
   ],
   "institutions.owner": [
-   "cca57d6b57163123",
-   1585,
+   "568c07ec7427026e",
+   1617,
    0
   ],
   "services.owner": [
-   "f26be01bb178388e",
-   1072,
+   "61270cbe8a870db1",
+   1154,
    0
   ],
   "economics.owner": [
-   "cf7b26f9a5c0be0c",
-   910,
+   "84abc7327edf100b",
+   972,
    0
   ],
   "resources.owner": [
@@ -5459,18 +5459,18 @@
    0
   ],
   "power.owner": [
-   "ff2d417210abc368",
-   1178,
+   "cd33f31a565fb385",
+   1247,
    0
   ],
   "defense.owner": [
-   "afbe7b81136e2781",
-   804,
+   "81f66c28350f7259",
+   793,
    0
   ],
   "magic.owner": [
-   "3ff26b868dc86a97",
-   58,
+   "c84ea0f0aee35d2f",
+   55,
    0
   ],
   "viability.owner": [
@@ -5479,18 +5479,18 @@
    0
   ],
   "npcs.owner": [
-   "5ef42137f2661e67",
-   4250,
+   "c93d26f242ece36d",
+   4359,
    0
   ],
   "relationships.owner": [
-   "4347727b8dfdbf3e",
-   2972,
+   "abc8608f2e137491",
+   3077,
    0
   ],
   "daily_life.owner": [
-   "aa21709377932d41",
-   138,
+   "73d66030830f2de2",
+   147,
    0
   ],
   "traditions.owner": [
@@ -5499,12 +5499,12 @@
    0
   ],
   "history.owner": [
-   "f8066c499cc95564",
-   421,
+   "9010a2637e1f6180",
+   449,
    0
   ],
   "rumors.owner": [
-   "07fa5ae63a5d974d",
+   "3302fbf0c49136f1",
    267,
    0
   ],
@@ -5519,12 +5519,12 @@
    0
   ],
   "overview.players stamped at rest": [
-   "621e6158d7854cc7",
-   292,
+   "af6e7ec0de735ac7",
+   326,
    0
   ],
   "substrate.players stamped at rest": [
-   "8a0ecb07f44310de",
+   "af1fe2e892763332",
    25,
    0
   ],
@@ -5534,18 +5534,18 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "8f335432a1a97555",
-   1408,
+   "33ea1d97de6cc59e",
+   1444,
    0
   ],
   "services.players stamped at rest": [
-   "6a58a81a78f6bb03",
-   991,
+   "1e8ffc6c374f5e29",
+   1076,
    0
   ],
   "economics.players stamped at rest": [
-   "4a428b04d7f26cc6",
-   917,
+   "d07dcfcb7b7f686c",
+   979,
    0
   ],
   "resources.players stamped at rest": [
@@ -5554,18 +5554,18 @@
    0
   ],
   "power.players stamped at rest": [
-   "468c9f4bf3750b15",
-   817,
+   "e4f9342750d65061",
+   815,
    0
   ],
   "defense.players stamped at rest": [
-   "0ececed34f60e682",
-   658,
+   "b240d263ad155398",
+   640,
    0
   ],
   "magic.players stamped at rest": [
-   "3ff26b868dc86a97",
-   58,
+   "c84ea0f0aee35d2f",
+   55,
    0
   ],
   "viability.players stamped at rest": [
@@ -5574,18 +5574,18 @@
    0
   ],
   "npcs.players stamped at rest": [
-   "edf3bbdb6e03a5ae",
-   1441,
+   "365e26aba96fe1d3",
+   1469,
    0
   ],
   "relationships.players stamped at rest": [
-   "cf30dd2375d9263d",
-   1280,
+   "dd50296948062b70",
+   1268,
    0
   ],
   "daily_life.players stamped at rest": [
-   "aa21709377932d41",
-   138,
+   "73d66030830f2de2",
+   147,
    0
   ],
   "traditions.players stamped at rest": [
@@ -5594,8 +5594,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "81db405eb95f214c",
-   392,
+   "8ea32f1eedb88225",
+   402,
    0
   ],
   "rumors.players stamped at rest": [
@@ -5614,12 +5614,12 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "eba62bffed26b8d8",
-   224,
+   "6c4d33b7b4d50a4a",
+   258,
    0
   ],
   "substrate.players unstamped at rest": [
-   "8a0ecb07f44310de",
+   "af1fe2e892763332",
    25,
    0
   ],
@@ -5629,18 +5629,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "8f335432a1a97555",
-   1408,
+   "33ea1d97de6cc59e",
+   1444,
    0
   ],
   "services.players unstamped at rest": [
-   "6a58a81a78f6bb03",
-   991,
+   "1e8ffc6c374f5e29",
+   1076,
    0
   ],
   "economics.players unstamped at rest": [
-   "34c32c054f5b9b00",
-   783,
+   "700a5d5343e68156",
+   845,
    0
   ],
   "resources.players unstamped at rest": [
@@ -5649,18 +5649,18 @@
    0
   ],
   "power.players unstamped at rest": [
-   "f35678f36ac90bd3",
-   745,
+   "be92a45391075abb",
+   743,
    0
   ],
   "defense.players unstamped at rest": [
-   "c3da809e20e31eec",
-   341,
+   "16997c3a5e101ee3",
+   323,
    0
   ],
   "magic.players unstamped at rest": [
-   "ae05ce14343eba68",
-   75,
+   "9eda1bd016f28a4a",
+   72,
    0
   ],
   "viability.players unstamped at rest": [
@@ -5669,18 +5669,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "edf3bbdb6e03a5ae",
-   1441,
+   "365e26aba96fe1d3",
+   1469,
    0
   ],
   "relationships.players unstamped at rest": [
-   "cf30dd2375d9263d",
-   1280,
+   "dd50296948062b70",
+   1268,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "2197d720daf7b526",
-   124,
+   "7445c56e0dcd8b08",
+   133,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -5689,8 +5689,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "dce5165cac1dbc7f",
-   357,
+   "35d7480e3a33ca71",
+   360,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -5709,12 +5709,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "f034739af6b4d513",
-   245,
+   "ad1eb3347db73879",
+   280,
    0
   ],
   "substrate.gallery, unmarked": [
-   "035be7b5862e9a56",
+   "6c69131a965e2d72",
    28,
    0
   ],
@@ -5724,18 +5724,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "a23da4330e1a8c48",
-   1501,
+   "bb3fa439d4c07665",
+   1535,
    0
   ],
   "services.gallery, unmarked": [
-   "f26be01bb178388e",
-   1072,
+   "61270cbe8a870db1",
+   1154,
    0
   ],
   "economics.gallery, unmarked": [
-   "83a532d5dbcb44f3",
-   795,
+   "e1e9e49e74fc1462",
+   857,
    0
   ],
   "resources.gallery, unmarked": [
@@ -5744,18 +5744,18 @@
    0
   ],
   "power.gallery, unmarked": [
-   "c6db130735cccc0b",
-   784,
+   "89f1d74de864caa1",
+   782,
    0
   ],
   "defense.gallery, unmarked": [
-   "9d5bbe675fa0bb84",
-   444,
+   "b8a61f5daeb30c08",
+   426,
    0
   ],
   "magic.gallery, unmarked": [
-   "ae05ce14343eba68",
-   75,
+   "9eda1bd016f28a4a",
+   72,
    0
   ],
   "viability.gallery, unmarked": [
@@ -5764,18 +5764,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "edf3bbdb6e03a5ae",
-   1441,
+   "365e26aba96fe1d3",
+   1469,
    0
   ],
   "relationships.gallery, unmarked": [
-   "e6f8404f8d91cf3a",
-   2616,
+   "3d52ad8dca116c9a",
+   2578,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "2197d720daf7b526",
-   124,
+   "7445c56e0dcd8b08",
+   133,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -5784,8 +5784,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "dce5165cac1dbc7f",
-   357,
+   "35d7480e3a33ca71",
+   360,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -5806,8 +5806,8 @@
  },
  "look-words-metropolis-0": {
   "overview.owner": [
-   "ef176d5635a85d2c",
-   432,
+   "c4d29cf6cc8ee6f4",
+   440,
    0
   ],
   "crisis.owner": [
@@ -5821,23 +5821,23 @@
    0
   ],
   "plot_hooks.owner": [
-   "dfcb1a386444dd1f",
-   1645,
+   "254b9e35e1ff51a7",
+   1653,
    0
   ],
   "institutions.owner": [
-   "34b5fbc27489b66f",
-   2515,
+   "e9af00e50e8830ba",
+   2563,
    0
   ],
   "services.owner": [
-   "3a1307dee6d0dbff",
-   1722,
+   "874c15d4c20968fb",
+   1739,
    0
   ],
   "economics.owner": [
-   "6a71cf157ccbcb75",
-   1239,
+   "70eea6e78c679a3e",
+   1215,
    0
   ],
   "resources.owner": [
@@ -5846,13 +5846,13 @@
    0
   ],
   "power.owner": [
-   "a3fc360dd8037054",
-   1281,
+   "72bdb1f4c3471ae2",
+   1257,
    0
   ],
   "defense.owner": [
-   "6f5132125e07dbd7",
-   920,
+   "69d2b2cd8c9cb33f",
+   921,
    0
   ],
   "magic.owner": [
@@ -5866,17 +5866,17 @@
    0
   ],
   "npcs.owner": [
-   "3e80ddd125c85403",
-   5618,
+   "ba532b09da4e0247",
+   5704,
    0
   ],
   "relationships.owner": [
-   "8bcb81f46a7b685a",
-   3736,
+   "d2e7ecfdf9dd7d04",
+   3788,
    0
   ],
   "daily_life.owner": [
-   "15787fb8fb94ca5d",
+   "27261211d856a9f3",
    223,
    0
   ],
@@ -5886,13 +5886,13 @@
    0
   ],
   "history.owner": [
-   "1c54cc8aee9fba08",
-   652,
+   "d646eca4eeb3cb6c",
+   613,
    0
   ],
   "rumors.owner": [
-   "79c2aed22f4b4824",
-   350,
+   "bc590cc0c1e0a244",
+   342,
    0
   ],
   "war.owner": [
@@ -5906,8 +5906,8 @@
    0
   ],
   "overview.players stamped at rest": [
-   "49b3b515029658c4",
-   379,
+   "992e0287a0061039",
+   387,
    0
   ],
   "substrate.players stamped at rest": [
@@ -5921,18 +5921,18 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "c6ae016259cbe5e9",
-   2396,
+   "1df83736c4a9b712",
+   2445,
    0
   ],
   "services.players stamped at rest": [
-   "cd51cf173963817c",
-   1683,
+   "0104914c0801a69e",
+   1704,
    0
   ],
   "economics.players stamped at rest": [
-   "a53f1da6a6dd4eb3",
-   1132,
+   "cf631e9b34a5f8b8",
+   1108,
    0
   ],
   "resources.players stamped at rest": [
@@ -5941,13 +5941,13 @@
    0
   ],
   "power.players stamped at rest": [
-   "463e4333bae53073",
-   864,
+   "f983f177bf0fc809",
+   861,
    0
   ],
   "defense.players stamped at rest": [
-   "76f765ba18278898",
-   755,
+   "c7b0061374489566",
+   756,
    0
   ],
   "magic.players stamped at rest": [
@@ -5961,17 +5961,17 @@
    0
   ],
   "npcs.players stamped at rest": [
-   "0d97080392aa2bb2",
-   2001,
+   "28ab99474d7cc2a2",
+   2026,
    0
   ],
   "relationships.players stamped at rest": [
-   "d537ba4528f89fce",
-   1709,
+   "e33896e5a0e020c8",
+   1673,
    0
   ],
   "daily_life.players stamped at rest": [
-   "9f0eaee3011ede4c",
+   "78bf4663d9817861",
    205,
    0
   ],
@@ -5981,8 +5981,8 @@
    0
   ],
   "history.players stamped at rest": [
-   "2e6627da0b69e1ca",
-   637,
+   "ca486624b5fdec86",
+   593,
    0
   ],
   "rumors.players stamped at rest": [
@@ -6001,8 +6001,8 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "925515da888a750c",
-   270,
+   "5cb3d74fff3d5c77",
+   278,
    0
   ],
   "substrate.players unstamped at rest": [
@@ -6016,18 +6016,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "c6ae016259cbe5e9",
-   2396,
+   "1df83736c4a9b712",
+   2445,
    0
   ],
   "services.players unstamped at rest": [
-   "cd51cf173963817c",
-   1683,
+   "0104914c0801a69e",
+   1704,
    0
   ],
   "economics.players unstamped at rest": [
-   "e1d6c81eb0afeb8d",
-   930,
+   "b509f011b4319308",
+   906,
    0
   ],
   "resources.players unstamped at rest": [
@@ -6036,13 +6036,13 @@
    0
   ],
   "power.players unstamped at rest": [
-   "78cf9c75932da01d",
-   783,
+   "6f57ddd99d12e037",
+   780,
    0
   ],
   "defense.players unstamped at rest": [
-   "8562dd7d7f6d4b27",
-   416,
+   "f32d8994290e0418",
+   417,
    0
   ],
   "magic.players unstamped at rest": [
@@ -6056,17 +6056,17 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "0d97080392aa2bb2",
-   2001,
+   "28ab99474d7cc2a2",
+   2026,
    0
   ],
   "relationships.players unstamped at rest": [
-   "d537ba4528f89fce",
-   1709,
+   "e33896e5a0e020c8",
+   1673,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "50765e06175fe8d9",
+   "82d238d9c39f8c30",
    172,
    0
   ],
@@ -6076,8 +6076,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "3640de117c075d07",
-   596,
+   "dee7bca4f795d64b",
+   552,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -6096,8 +6096,8 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "48e60570ab919258",
-   274,
+   "5cd0b511c82e4761",
+   282,
    0
   ],
   "substrate.gallery, unmarked": [
@@ -6111,18 +6111,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "14a397f20cb4a72e",
-   2431,
+   "22448e567022521f",
+   2479,
    0
   ],
   "services.gallery, unmarked": [
-   "3a1307dee6d0dbff",
-   1722,
+   "874c15d4c20968fb",
+   1739,
    0
   ],
   "economics.gallery, unmarked": [
-   "4ad3c44a30a9612b",
-   1026,
+   "a1cfd593078d0e2b",
+   1002,
    0
   ],
   "resources.gallery, unmarked": [
@@ -6131,13 +6131,13 @@
    0
   ],
   "power.gallery, unmarked": [
-   "91a25e87b59fa1a5",
-   821,
+   "6b581fd2774bb4d4",
+   818,
    0
   ],
   "defense.gallery, unmarked": [
-   "d1e78d543de9a02a",
-   560,
+   "3234c5a18740c81b",
+   561,
    0
   ],
   "magic.gallery, unmarked": [
@@ -6151,17 +6151,17 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "0d97080392aa2bb2",
-   2001,
+   "28ab99474d7cc2a2",
+   2026,
    0
   ],
   "relationships.gallery, unmarked": [
-   "bb5ce533df6decff",
-   3541,
+   "50e2aeccf926e343",
+   3639,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "50765e06175fe8d9",
+   "82d238d9c39f8c30",
    172,
    0
   ],
@@ -6171,8 +6171,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "3640de117c075d07",
-   596,
+   "dee7bca4f795d64b",
+   552,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -6193,8 +6193,8 @@
  },
  "look-words-metropolis-1": {
   "overview.owner": [
-   "7281592d4bd1ef3b",
-   404,
+   "c95388a8068a49f8",
+   391,
    0
   ],
   "crisis.owner": [
@@ -6203,83 +6203,83 @@
    0
   ],
   "substrate.owner": [
-   "93de3cc59b0826ec",
+   "c29ffb10e4b5b6e1",
    28,
    0
   ],
   "plot_hooks.owner": [
-   "0ba2fd66518f0d03",
-   1925,
+   "19a2485814b96d2d",
+   2063,
    0
   ],
   "institutions.owner": [
-   "a490c48a3bc82c84",
-   2557,
+   "0874ebf61098aa43",
+   2637,
    0
   ],
   "services.owner": [
-   "d5603715174be1e6",
-   1838,
+   "6db917f2a673cf99",
+   1910,
    0
   ],
   "economics.owner": [
-   "f45c7697491a7b08",
-   1242,
+   "d18ece3555c5a879",
+   1214,
    0
   ],
   "resources.owner": [
-   "bfab339df27e6d12",
-   119,
+   "a047929eb8207bfb",
+   94,
    0
   ],
   "power.owner": [
-   "eeb3abd4b7ae939d",
-   1447,
+   "059dbdf2df337463",
+   1369,
    0
   ],
   "defense.owner": [
-   "38178c9a9cc63131",
-   954,
+   "7b70266dce9a26b0",
+   983,
    0
   ],
   "magic.owner": [
-   "86e6168c878a3898",
-   83,
+   "b230c8fc825ad063",
+   86,
    0
   ],
   "viability.owner": [
-   "eb8f569179758aec",
-   18,
+   "acde2071863d109f",
+   20,
    0
   ],
   "npcs.owner": [
-   "8e17fda91f548706",
-   7005,
+   "5ea509e4a30ac998",
+   7309,
    0
   ],
   "relationships.owner": [
-   "78a2270129fd0799",
-   5202,
+   "eb2e6b29de633e24",
+   5351,
    0
   ],
   "daily_life.owner": [
-   "bfe449f0d0b43d04",
-   129,
+   "fa3919937a2a51d7",
+   127,
    0
   ],
   "traditions.owner": [
-   "cf7a55a1ca9b1dc8",
-   297,
+   "4a0d9005ae5584c8",
+   273,
    0
   ],
   "history.owner": [
-   "d7e96a81c0b523fe",
-   451,
+   "68df32fa8bd146f4",
+   523,
    0
   ],
   "rumors.owner": [
-   "40022adad03c48df",
-   358,
+   "602e5de0c5b367e0",
+   354,
    0
   ],
   "war.owner": [
@@ -6293,12 +6293,12 @@
    0
   ],
   "overview.players stamped at rest": [
-   "a05f48bac9ed00c9",
-   355,
+   "12c723627e08510d",
+   384,
    0
   ],
   "substrate.players stamped at rest": [
-   "039d2f393f7be167",
+   "c53d69e9514eb3d6",
    25,
    0
   ],
@@ -6308,68 +6308,68 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "a129317b6b479617",
-   2342,
+   "cff92247e3ec4f23",
+   2416,
    0
   ],
   "services.players stamped at rest": [
-   "59c920dba8ff9b42",
-   1721,
+   "23925b0a7bd4a4dc",
+   1805,
    0
   ],
   "economics.players stamped at rest": [
-   "b558a39a3b8484a7",
-   1245,
+   "3d950c5391576004",
+   1185,
    0
   ],
   "resources.players stamped at rest": [
-   "bfab339df27e6d12",
-   119,
+   "a047929eb8207bfb",
+   94,
    0
   ],
   "power.players stamped at rest": [
-   "ff872ee4c11c0a6e",
-   977,
+   "960a26acd3cec314",
+   958,
    0
   ],
   "defense.players stamped at rest": [
-   "885a6281ee7e9e26",
-   769,
+   "8502d95e1a2b0ccc",
+   786,
    0
   ],
   "magic.players stamped at rest": [
-   "86e6168c878a3898",
-   83,
+   "b230c8fc825ad063",
+   86,
    0
   ],
   "viability.players stamped at rest": [
-   "eb8f569179758aec",
-   18,
+   "acde2071863d109f",
+   20,
    0
   ],
   "npcs.players stamped at rest": [
-   "5e0dc450b920bfec",
-   2339,
+   "e60555cc8b7ecf2d",
+   2460,
    0
   ],
   "relationships.players stamped at rest": [
-   "ae9106351f759773",
-   1584,
+   "2c63075424f1249c",
+   1775,
    0
   ],
   "daily_life.players stamped at rest": [
-   "bfe449f0d0b43d04",
-   129,
+   "fa3919937a2a51d7",
+   127,
    0
   ],
   "traditions.players stamped at rest": [
-   "7b17bdf3d0163777",
-   224,
+   "3cad656d2104a5e2",
+   201,
    0
   ],
   "history.players stamped at rest": [
-   "361f0abb476156e4",
-   446,
+   "c9fc66d28ef8c0a9",
+   492,
    0
   ],
   "rumors.players stamped at rest": [
@@ -6388,12 +6388,12 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "034c7ca2f20fc241",
-   248,
+   "0415c8fd2d95e0ac",
+   280,
    0
   ],
   "substrate.players unstamped at rest": [
-   "039d2f393f7be167",
+   "c53d69e9514eb3d6",
    25,
    0
   ],
@@ -6403,38 +6403,38 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "a129317b6b479617",
-   2342,
+   "cff92247e3ec4f23",
+   2416,
    0
   ],
   "services.players unstamped at rest": [
-   "59c920dba8ff9b42",
-   1721,
+   "23925b0a7bd4a4dc",
+   1805,
    0
   ],
   "economics.players unstamped at rest": [
-   "9f94773de15fc632",
-   1043,
+   "eab79197307ec6af",
+   1023,
    0
   ],
   "resources.players unstamped at rest": [
-   "f57df1c6efbae6a9",
-   74,
+   "d8a2ea06114420be",
+   47,
    0
   ],
   "power.players unstamped at rest": [
-   "7258e89ae926d0fe",
-   878,
+   "d5967bd8ceef87a1",
+   884,
    0
   ],
   "defense.players unstamped at rest": [
-   "eabd54b8805664e5",
-   420,
+   "afebc146d7573e29",
+   437,
    0
   ],
   "magic.players unstamped at rest": [
-   "3d716ace6ed005de",
-   93,
+   "c7f3852ad82fd10a",
+   96,
    0
   ],
   "viability.players unstamped at rest": [
@@ -6443,18 +6443,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "5e0dc450b920bfec",
-   2339,
+   "e60555cc8b7ecf2d",
+   2460,
    0
   ],
   "relationships.players unstamped at rest": [
-   "ae9106351f759773",
-   1584,
+   "2c63075424f1249c",
+   1775,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "5712a917e80f9696",
-   108,
+   "cbfec95782cb3ff1",
+   107,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -6463,8 +6463,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "d668c99641c17dbd",
-   405,
+   "abbdbd3f2299e921",
+   445,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -6483,12 +6483,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "ff21dae546e86b1d",
-   283,
+   "0415c8fd2d95e0ac",
+   280,
    0
   ],
   "substrate.gallery, unmarked": [
-   "93de3cc59b0826ec",
+   "c29ffb10e4b5b6e1",
    28,
    0
   ],
@@ -6498,38 +6498,38 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "1975872cb12eace6",
-   2457,
+   "330542df1b6e5629",
+   2536,
    0
   ],
   "services.gallery, unmarked": [
-   "d5603715174be1e6",
-   1838,
+   "6db917f2a673cf99",
+   1910,
    0
   ],
   "economics.gallery, unmarked": [
-   "48f2e7dc4db6d6c1",
+   "9fdd55d697e3259a",
    1063,
    0
   ],
   "resources.gallery, unmarked": [
-   "f57df1c6efbae6a9",
-   74,
+   "d8a2ea06114420be",
+   47,
    0
   ],
   "power.gallery, unmarked": [
-   "0bd693ac77c860fc",
-   917,
+   "4ec219c995740721",
+   923,
    0
   ],
   "defense.gallery, unmarked": [
-   "4bfc7bbd2038733c",
-   538,
+   "ec11cb934356f175",
+   592,
    0
   ],
   "magic.gallery, unmarked": [
-   "3d716ace6ed005de",
-   93,
+   "c7f3852ad82fd10a",
+   96,
    0
   ],
   "viability.gallery, unmarked": [
@@ -6538,18 +6538,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "5e0dc450b920bfec",
-   2339,
+   "e60555cc8b7ecf2d",
+   2460,
    0
   ],
   "relationships.gallery, unmarked": [
-   "734edf448487ad68",
-   4497,
+   "d76e90249ca8b94c",
+   4478,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "5712a917e80f9696",
-   108,
+   "cbfec95782cb3ff1",
+   107,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -6558,8 +6558,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "d668c99641c17dbd",
-   405,
+   "abbdbd3f2299e921",
+   445,
    0
   ],
   "rumors.gallery, unmarked": [
@@ -6580,8 +6580,8 @@
  },
  "look-words-metropolis-2": {
   "overview.owner": [
-   "38de98069e00d2eb",
-   413,
+   "5c65130c79a9cd14",
+   436,
    0
   ],
   "crisis.owner": [
@@ -6590,83 +6590,83 @@
    0
   ],
   "substrate.owner": [
-   "fbe79827656ccf84",
+   "0c8fb5ef8299f47e",
    28,
    0
   ],
   "plot_hooks.owner": [
-   "7d7953cd3f8b13ce",
-   1785,
+   "77632996d6a631c8",
+   1805,
    0
   ],
   "institutions.owner": [
-   "f5e88ad28406927e",
-   2522,
+   "9e183ffe327731c9",
+   2446,
    0
   ],
   "services.owner": [
-   "8d7b90d94c1e5a15",
-   1702,
+   "4500af5ec4106c03",
+   1721,
    0
   ],
   "economics.owner": [
-   "32210cb18d16b471",
-   1109,
+   "01c919f123654fe4",
+   1092,
    0
   ],
   "resources.owner": [
-   "290d693ad84b8143",
+   "fe6bd90b0e7cdef9",
    64,
    0
   ],
   "power.owner": [
-   "bca23849106f0452",
-   1327,
+   "68b62953f28cece2",
+   1315,
    0
   ],
   "defense.owner": [
-   "aa01da899d2a8e86",
-   921,
+   "dac8dca1dc3d2f27",
+   898,
    0
   ],
   "magic.owner": [
-   "a55eca593be40d06",
+   "9467ce3b5eeebec7",
    72,
    0
   ],
   "viability.owner": [
-   "e826224b682cbe07",
+   "b0ae320ad5bd71fa",
    20,
    0
   ],
   "npcs.owner": [
-   "ced54c90715bf1b1",
-   6538,
+   "fd1c8a733d53bab9",
+   6267,
    0
   ],
   "relationships.owner": [
-   "706b2673b93217d4",
-   4719,
+   "c069563262c77eba",
+   4682,
    0
   ],
   "daily_life.owner": [
-   "95970f1f7e2938a6",
-   131,
+   "1c1cc7f5690f347a",
+   128,
    0
   ],
   "traditions.owner": [
-   "ef30ed22b0811e62",
+   "c521ae547c7522c2",
    257,
    0
   ],
   "history.owner": [
-   "a9b43cf64d15f19e",
-   657,
+   "fe4e2688074cc69e",
+   777,
    0
   ],
   "rumors.owner": [
-   "49dd3e4c79b736d3",
-   355,
+   "8488e956791a411d",
+   351,
    0
   ],
   "war.owner": [
@@ -6680,12 +6680,12 @@
    0
   ],
   "overview.players stamped at rest": [
-   "632c1152966fe0c0",
-   346,
+   "974b920277af34e2",
+   372,
    0
   ],
   "substrate.players stamped at rest": [
-   "ddcd64bb9e691424",
+   "6e75ef101961e6d3",
    25,
    0
   ],
@@ -6695,68 +6695,68 @@
    0
   ],
   "institutions.players stamped at rest": [
-   "4bfb49062123123d",
-   2324,
+   "66c88c3537fc7bd6",
+   2272,
    0
   ],
   "services.players stamped at rest": [
-   "eeef786ceef1fb66",
-   1601,
+   "113656653cae3877",
+   1630,
    0
   ],
   "economics.players stamped at rest": [
-   "66557b960b50f1a5",
-   1073,
+   "22a640d882f8fce6",
+   1056,
    0
   ],
   "resources.players stamped at rest": [
-   "290d693ad84b8143",
+   "fe6bd90b0e7cdef9",
    64,
    0
   ],
   "power.players stamped at rest": [
-   "215f246223da2681",
-   856,
+   "6c1380c8c6625dbe",
+   828,
    0
   ],
   "defense.players stamped at rest": [
-   "14940ad06fee4f4a",
-   686,
+   "e91e7091e2aeda61",
+   691,
    0
   ],
   "magic.players stamped at rest": [
-   "a55eca593be40d06",
+   "9467ce3b5eeebec7",
    72,
    0
   ],
   "viability.players stamped at rest": [
-   "e826224b682cbe07",
+   "b0ae320ad5bd71fa",
    20,
    0
   ],
   "npcs.players stamped at rest": [
-   "db973b2c50726cf1",
-   2239,
+   "acbfe9ae07488458",
+   2171,
    0
   ],
   "relationships.players stamped at rest": [
-   "c470bbb4e65eb9d2",
-   1845,
+   "17782e031716c64c",
+   2038,
    0
   ],
   "daily_life.players stamped at rest": [
-   "95970f1f7e2938a6",
-   131,
+   "1c1cc7f5690f347a",
+   128,
    0
   ],
   "traditions.players stamped at rest": [
-   "2b8a3aabb5595cfc",
+   "429b4963f184a05b",
    205,
    0
   ],
   "history.players stamped at rest": [
-   "50e18d02c75987fd",
-   628,
+   "cc4a82026319c870",
+   736,
    0
   ],
   "rumors.players stamped at rest": [
@@ -6775,12 +6775,12 @@
    0
   ],
   "overview.players unstamped at rest": [
-   "03517f6a7e488531",
-   229,
+   "f48a7cd55f19a711",
+   255,
    0
   ],
   "substrate.players unstamped at rest": [
-   "ddcd64bb9e691424",
+   "6e75ef101961e6d3",
    25,
    0
   ],
@@ -6790,18 +6790,18 @@
    0
   ],
   "institutions.players unstamped at rest": [
-   "4bfb49062123123d",
-   2324,
+   "66c88c3537fc7bd6",
+   2272,
    0
   ],
   "services.players unstamped at rest": [
-   "eeef786ceef1fb66",
-   1601,
+   "113656653cae3877",
+   1630,
    0
   ],
   "economics.players unstamped at rest": [
-   "2fb5ed0e1b5d32f4",
-   888,
+   "a9ffdd73f68d3262",
+   871,
    0
   ],
   "resources.players unstamped at rest": [
@@ -6810,17 +6810,17 @@
    0
   ],
   "power.players unstamped at rest": [
-   "09c1a483356f8cf6",
-   762,
+   "99fcb086f2171e26",
+   756,
    0
   ],
   "defense.players unstamped at rest": [
-   "779d7c929f5155d5",
-   386,
+   "f0e3f8dafd71fe82",
+   391,
    0
   ],
   "magic.players unstamped at rest": [
-   "fe28f58375743047",
+   "c9969e93bd82f3a5",
    89,
    0
   ],
@@ -6830,18 +6830,18 @@
    0
   ],
   "npcs.players unstamped at rest": [
-   "db973b2c50726cf1",
-   2239,
+   "acbfe9ae07488458",
+   2171,
    0
   ],
   "relationships.players unstamped at rest": [
-   "c470bbb4e65eb9d2",
-   1845,
+   "17782e031716c64c",
+   2038,
    0
   ],
   "daily_life.players unstamped at rest": [
-   "229b94263a212e98",
-   117,
+   "ee2c27a557e38733",
+   114,
    0
   ],
   "traditions.players unstamped at rest": [
@@ -6850,8 +6850,8 @@
    0
   ],
   "history.players unstamped at rest": [
-   "aeda4958dbe96aed",
-   585,
+   "4250c90dff0e394c",
+   694,
    0
   ],
   "rumors.players unstamped at rest": [
@@ -6870,12 +6870,12 @@
    0
   ],
   "overview.gallery, unmarked": [
-   "dee218e911f51584",
-   282,
+   "b70dc9c7401980ff",
+   312,
    0
   ],
   "substrate.gallery, unmarked": [
-   "fbe79827656ccf84",
+   "0c8fb5ef8299f47e",
    28,
    0
   ],
@@ -6885,18 +6885,18 @@
    0
   ],
   "institutions.gallery, unmarked": [
-   "bc13422e98491b18",
-   2396,
+   "248a173ed6719715",
+   2327,
    0
   ],
   "services.gallery, unmarked": [
-   "8d7b90d94c1e5a15",
-   1702,
+   "4500af5ec4106c03",
+   1721,
    0
   ],
   "economics.gallery, unmarked": [
-   "261170c0adaad9a3",
-   931,
+   "0472990d896d7997",
+   914,
    0
   ],
   "resources.gallery, unmarked": [
@@ -6905,17 +6905,17 @@
    0
   ],
   "power.gallery, unmarked": [
-   "610c68d4bad5c686",
-   822,
+   "f07321141fafb13b",
+   816,
    0
   ],
   "defense.gallery, unmarked": [
-   "149c38bd2c98daaa",
-   561,
+   "14801be9e30f0332",
+   550,
    0
   ],
   "magic.gallery, unmarked": [
-   "fe28f58375743047",
+   "c9969e93bd82f3a5",
    89,
    0
   ],
@@ -6925,18 +6925,18 @@
    0
   ],
   "npcs.gallery, unmarked": [
-   "db973b2c50726cf1",
-   2239,
+   "acbfe9ae07488458",
+   2171,
    0
   ],
   "relationships.gallery, unmarked": [
-   "31891d70000258af",
-   3681,
+   "7c258a608f8ab8ba",
+   3867,
    0
   ],
   "daily_life.gallery, unmarked": [
-   "229b94263a212e98",
-   117,
+   "ee2c27a557e38733",
+   114,
    0
   ],
   "traditions.gallery, unmarked": [
@@ -6945,8 +6945,8 @@
    0
   ],
   "history.gallery, unmarked": [
-   "aeda4958dbe96aed",
-   585,
+   "4250c90dff0e394c",
+   694,
    0
   ],
   "rumors.gallery, unmarked": [
