@@ -75,7 +75,8 @@ const TIMBER_NOT = [
 ];
 const TIMBER_KEEP = 'r2r-city-4'; // imports Timber
 // RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-0 and r2s-wartime-city-2, both loosely organized now
-const RIVALS = ['r2r-metropolis-7', 'r2s-wartime-city-74'];
+// RE-AIMED 2026-12-23 (51275a65a2: the crime road reads the share after its last move): was r2s-wartime-city-74; the lowest wartime city of several gangs is -104
+const RIVALS = ['r2r-metropolis-7', 'r2s-wartime-city-104'];
 const ONE_RING = 'r2r-city-21'; // organized, a thieves' guild and its trade, no gang house
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
