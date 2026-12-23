@@ -1,0 +1,121 @@
+SEAT CHRONICLE: THE MAKER'S OWN CHANGES, WITH DATE AND TIME, ON THE NOTES TAB. THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+HOW YOU REPORT. On GitHub ALONE: at the top of your STATE file, on your own lane, your last commit's message beginning "CHRONICLE ENDS:".
+Send no message to the chair's session, never ask the owner to pass anything on. The chair may write to you: read what comes, act on it.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. In short: your own lane alone, `git push origin HEAD:refs/heads/<your lane>`;
+NO PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; no built bundle in a commit; the repository is public. No new faults are looked for
+outside your order. Work through to the end without asking.
+
+YOU ARE CUT FROM lane/forge-stands-2026-12-23 at f86e58faee. Your lane: lane/chronicle-2026-12-23. `npm ci` first.
+STATE: docs/chair/2026-12-23/twenty-sixth/chronicle/STATE.md, lists alone (REPORT at most twelve lines at the top; WHERE EACH THING STANDS;
+MEASURED; RE-AIMED; FOR THE CHAIR; LEFT and why). Plain ASCII, no long dash.
+Not yours, others change them now: src/generators, src/data, what a forge reads in src/domain; the words of any other page.
+
+THE OWNER'S ORDERS (2026-12-23), letter for letter:
+  "Oh... let's bring back chronicles in the notes tab. All it does is record any changes based on date and time that the user did. At the
+  top, there is a date range looker upper and filter of what kind of changes."
+  "No card links to removed cards because card links are only to active objects in the settlement. Though, if you delete a whole card then
+  maybe the whole card gets into chronicles."
+  "Chronicles does not show in shared."
+  On limits they were told, and did not strike: the last 500 changes and the last 50 deleted cards of each settlement, the oldest go first and
+  a line at the end of the list says so; one press of Save is one line; the same text rewritten within an hour is one line; the notes' line says
+  that they changed, never what was written; the same for every account. The two numbers are first guesses until you have measured (E).
+
+A. THE PAGE. Notes keeps its tabs in their order: DM notes, Campaign context, Chronicle, Versions. "Chronicle" stands there for the maker of a
+saved settlement, as "Versions" does (OutputContainer.jsx: a live saved row, never the player view, never a shared page, never a draft).
+From the top:
+  1. One line: "Every change you save, newest first. Only you see it."
+  2. One line: "From <date> to <date>", the two dates written straight into the line, no box round them, native date fields in the site's own
+     look for a field; at first from the day the settlement was created to today.
+  3. The kinds as plain words, one chosen, the site's own choice with the ink blot (organic/FilterChoice.jsx): All, Institutions, Trade goods,
+     Crises, Powers, People, Texts.
+  4. The list, by day, newest first. The day a small heading in the house's red small capitals, in the site's day form (formatDate); under it
+     each line: the time (24 hours, "15:45", as versionsView.js :: formatTs) and one sentence (C).
+  5. Where nothing stands in the chosen dates and kind: "No changes here."
+  6. At the very end, only where a line has dropped off: "Older changes are no longer kept."
+The oldest line is "Created the settlement.", at the row's own created time, never stored, only under All.
+No icon, no colour by kind, no table, no count, no box, no rule between lines. It is a page of a book: the kit's devices (organic/Devices.jsx), Lora
+for what is read, Nunito for what is pressed. It reads at 390 px wide; on a phone it is read like every tab.
+A NAME IN A LINE LINKS TO ITS CARD ONLY WHILE THAT THING STANDS IN THE SETTLEMENT (the dossier's own name links do this: useHashNames, the
+kit's `named`); else it is plain text. Nothing else in the page links.
+A LINE WITH MORE TO SHOW (a deleted card, or what came with the change) ends with one real button, "Show", then "Hide"; a press anywhere on such a
+line, but on a link, does the same. It opens right under the line:
+  a. for each deleted card its kept card: over it "As it was on <day>", then the card's name and its lines, letter for letter as the page
+     printed them for the maker that day, the maker's own words in their place. To read and copy: no link, no quill, no eye, no picture.
+  b. what came with it, by the names of that day, under the labels "Also added", "Also removed", "Government", "Ruler", "Pages that changed": what the
+     change pages show before Save (townPages/changeSummary.js, heldNames.js :: rulersTold), an empty label left out.
+The page has no button of its own that changes, clears or brings anything back: Undo and Versions do that.
+
+B. WHAT IS WRITTEN DOWN. Every saved change passes one place, src/store/lastChange.js :: rememberChange, called only once its write has landed, and
+`asOneChange` makes one press one change. Hang the writer there: loaded lazily (that module comes with the page; the first load must not
+grow), one entry a press however many halves it has. Roads: `record` (its steps are the kinds of src/domain/townEdit/kindTable.js), `part`,
+`name`, `notes`. Beside them: a snapshot restored (settlementVersionHistoryActions.js), and "Undo" and "Redo" (lastChange/pressLastChange.js), a
+line each. The eyes and the sharing are no change of the settlement: not written. A failed or missing log never fails, delays or undoes
+the change itself, and says nothing: the next line that is written carries it.
+An entry holds FACTS, never a sentence: when, which kinds, what was done to what (act, kind of thing, id or stored name, the name as printed that day,
+for a rename the old one too), what came with it (names), the kept cards. The sentences are made at view, so a word can be cured later.
+WHERE: the saved row's own `campaign_state`, a key of its own, `changeLog`, newest last; no column, no table. Every writer that builds that object
+afresh must carry it on: settlementSliceHelpers.js :: pickleCampaignState and all its callers, saves.js (migrateSaveToV2 and the upserts), the
+settlement slice, regenerate, version history, rename helpers, take back (Undo lays an older row: the log is never laid back), the campaign's
+writers. One truth, the row in `savedSettlements`; no second copy in the live slice. A second device's older copy must not wipe lines it has not
+seen: before a write join the two lists by entry id where the row at hand is newer than what this tab knew, if the writers let you; else say so.
+THE KEPT CARD: a person, an institution, a power, a crisis, an event, a tension that leaves, by the maker's press or along with it. Kept as plain
+lines, label and text, never as markup, taken while the settlement still holds it. Do not write a second maker of cards: read the one the
+page prints (draw the tab's own component from the settlement as it stood and read its lines, or its own view helpers); a case compares the two. A
+good, a tie, a quarrel, a rumour has no card to keep: its line says it.
+THE SAME TEXT AGAIN: where the newest entry is the same part's words, or the notes, and is less than an hour old, it takes the new time instead of a
+new entry. THE LIMITS: 500 entries, 50 kept cards a settlement; the oldest go first, a card goes before its line.
+READING: one reader takes the stored list, drops what has not the form, caps lengths, and never trusts it (a maker can bring in a data file of their
+own): text is printed as text.
+
+C. THE SENTENCES (mine, letter for letter; a word missing here: the smallest one in this voice, listed FOR THE CHAIR). Names as printed that day,
+curly apostrophes, British spelling with -ize. Several of one sort: "Added Mill, Blacksmith and Chapel." Several sorts in one press: "Added Mill
+and Blacksmith, removed Alehouse." (the first word large, the others small, one full stop).
+  institution: "Added Mill." "Removed Mill." what it backs: "Changed what Mill backs."
+  goods: "Added Grain to the exports." "Removed Grain from the exports." "Added Salt to the imports." "Removed Salt from the imports."
+  crises: "Added the crisis Famine." "Added the crises Famine and Plague." "Removed the crisis Famine."
+  powers: "Renamed Elders to The Grey Table." "Renamed the government from Town Council to The Nine." "Chose Merchants to rule." "Chose Merchant
+     Council as the government."
+  people: "Added Josefine Kern." "Removed Josefine Kern." "Renamed Josefine Kern to Ada Kern." "Changed Josefine Kern: role and age." (the page's
+     own labels, small). "Added a tie between A and B." "Changed the tie between A and B." "Removed the tie between A and B."; a quarrel alike.
+  texts: "Changed the words on Josefine Kern." (a card) "Changed the words in Daily life." (a page or a section, by its printed name) "Restored the
+     original words on Josefine Kern." (the maker's words taken off) "Renamed the settlement from Cnocby to Cnocmor." "Changed the DM notes."
+     "Changed the campaign context." "Changed the DM notes and the campaign context." "Added a rumour." "Changed a rumour." "Removed a rumour."
+     "Removed the event The Great Fire." a tension alike, by the word its page uses.
+  "Restored the snapshot Before the siege." "Undone: removed Josefine Kern." "Redone: removed Josefine Kern."
+The kinds of the choice: Institutions (come, go, what they back), Trade goods, Crises, Powers (names, ruler, government), People (people, ties,
+quarrels), Texts (words, notes, the settlement's name, rumours, events, tensions). A press that touches several kinds stands under each.
+
+D. THE CHRONICLE IS NOT ON A SHARED PAGE (the owner's word above). Today a listed settlement's page has a tab "Chronicle" in Notes' place, fed by the
+events of play (CHRONICLE_GROUP, `publicChronicle`, PublicDossierView.jsx). It goes, from every shared page and from the player view.
+The Gallery's read serves an empty list in its place: the last file that says it is supabase/migrations/233_shared_copy_follows_the_page.sql
+(`... as chronicle`), applied nowhere, so it is edited in place, as 260 was; its head says so in one line; the client's twin alike. The reads of
+shared campaigns and maps are behind closed doors: not touched. The words that told of it go: copy/sharing.js :: chronicleLine and every place
+that chooses it (publicYouLine alone stays), the like sentence in ShareToGallery.jsx ("Your email stays private." stays).
+A maker's old settlement may still hold events of play: they are the maker's, so on the maker's own page the old list is printed under the new
+one as it is today (ChronicleTab.jsx keeps doing that), and only where such events stand.
+Cases that asked how the shared chronicle is masked or drawn are RE-AIMED to the order: nothing of it is served or drawn, in each life of the
+settlement. None is deleted; the maskers themselves stay for the closed doors, with their own cases.
+THE GUIDE (HowToUse.jsx, the tabs' list): "Chronicle" is no longer among the tabs left out; its words: "Every change you make to the settlement, with its
+date and time."
+
+E. MEASURE, in bytes as stored: a plain line, a kept card (a person, an institution, the longest of 200 settlements), a full log (500 and 50), beside the
+settlement's own record of a village and a city. A full log above a third of a village's record: take 200 lines and 25 cards and say so. Count the
+requests a press of Save makes before and after: one more at most.
+
+F. PROOF. Red before, green after, each its own case:
+  1. every road and every kind of the table writes one entry with the right sentence; several changes in one press, one line; Undo, Redo;
+  2. the log outlives every writer of B, a reload of the row, a rename, a regenerate, a snapshot restored;
+  3. the limits; the same text again; a log that is broken, foreign or huge;
+  4. a link only while the thing stands; the kept card equal to the printed one;
+  5. NOBODY BUT THE MAKER: a settlement whose log holds a marked word, read through every road another person has (the Gallery's list and page, the
+     private link, the player view, the card of a link, an import of a Gallery copy, a shared map and campaign, the narrated copy, the usage
+     events): the word is in none. On the database side in tests/security with the scratch database those tests use.
+Look at your page in the browser with pictures of your own (the project's Playwright; computer 1440 and phone 390, light on boxes and lines: it must
+look like the rest of the dossier) before you call it done; pictures are not committed. Gates: typecheck:ratchet, typecheck:domain:strict, lint, your
+files and the re-aimed ones, tests/lint/appVoice.walker, tests/build's first-load limits where they need no fresh bundle. A red case that is red at
+f86e58faee too is not yours: list it.
+A second reader reads D and F5 after you. Commits by step, pushed as you go; the last begins "CHRONICLE ENDS:".
