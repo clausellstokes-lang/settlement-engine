@@ -22,10 +22,10 @@ import { CONFIGURED_URL } from '../playwright.config.js';
 const TREE = process.cwd();
 
 /** A town born on the landing button's road, linked to the proof village as the app links a neighbour on save. */
-async function makeTown() {
+async function makeTown(seed = 'search-look-8') {
   const fx = await import(pathToFileURL(join(TREE, 'scripts/generate-landing-fixture.mjs')).href);
   const { buildNeighbourBackLink } = await import(pathToFileURL(join(TREE, 'src/domain/relationships/neighbourBackLink.js')).href);
-  const town = JSON.parse(JSON.stringify(fx.birthOnTheButtonsRoad(fx.forgeConfigFor('town'), 'search-look-8')));
+  const town = JSON.parse(JSON.stringify(fx.birthOnTheButtonsRoad(fx.forgeConfigFor('town'), seed)));
   const village = await makeSettlement(TREE);
   const entry = { id: 'proof-save-1', name: town.name, tier: town.tier, settlement: { ...town, neighborRelationship: { name: village.name, tier: village.tier, relationshipType: 'trade_partner' } } };
   return buildNeighbourBackLink(entry, [{ id: 'proof-save-2', name: village.name, tier: village.tier, settlement: village }])?.settlement || town;
@@ -136,15 +136,19 @@ for (const width of [1440, 390]) {
 
 /** (S3) A PERSON DRAWN BY THE NAME ALONE: the players' link (the shared page as the Gallery serves it), its town handed two
  *  people who share a word, each by the name alone (as a closed card is sent); the word finds both, and the later one is read
- *  against the later one on the People page (its hairline with it). */
+ *  against the later one on the People page (its hairline with it).
+ *  RE-KEYED 2026-12-23 (RUN 25): search-look-8 to search-look-1, for these two cases alone. The results stand in the record's order and the People page A
+ *  to Z; since the houses of a place were tuned (3d53e4737e) the later of -8's two is the first of its page, and a first entry has no hairline. -1 is the
+ *  lowest of the family whose two who share a word stand in one order in both. */
 for (const width of [1440, 390]) {
   test(`at ${width}: a person drawn by the name alone carries its page's look`, async ({ browser }) => {
     test.setTimeout(120_000);
     const phone = width < 600;
-    const town = await makeTown();
+    const town = await makeTown('search-look-1');
     const word = mostShared((town.npcs || []).map((n) => n?.name));
     const cut = (town.npcs || []).filter((n) => typeof n?.name === 'string' && n.name.split(/\s+/).includes(word)).slice(0, 2);
     expect(cut.length, `two people share "${word}"`).toBe(2);
+    expect(cut.map((n) => n.name).sort((a, b) => a.localeCompare(b, 'en')), 'premise: the later of the two is the later by name').toEqual(cut.map((n) => n.name));
     town.npcs = town.npcs.map((n) => (cut.includes(n) ? { id: n.id, name: n.name } : n));
     const ctx = await browser.newContext({ viewport: { width, height: phone ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
     const page = await ctx.newPage();

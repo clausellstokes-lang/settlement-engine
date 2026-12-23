@@ -55,6 +55,11 @@ Figures read again on the same seed:
     in the call for it, and the call was never written; on a slow machine the case before wrote inside this one. Shown with a wait of 1.3 seconds
     put in: red without the call, in GitHub's own words, green with it.
 
+In the browser:
+
+24. e2e/search-results-as-page.spec.js, "a person drawn by the name alone", at 1440 and at 390: search-look-8 to search-look-1. The site is right:
+    the results stand in the record's order (src/domain/dossier/dossierSearch.js) and the People page A to Z, and -8's later one is its page's first.
+
 ## CURED ON THE SITE
 
 1. F1: src/lib/formName.js (red before: tests/lib/formName.test.js, "letter for letter").
@@ -73,5 +78,7 @@ Figures read again on the same seed:
 3. Names still bare on pages that tests/ui/everyNameIsALink.test.jsx does not count: "Gentry families with local land" on the Power page
    (src/generators/power/rulingStructure.js:539 writes the label), "Arcane defence" and "Arcane provision" on the Defence and Economics pages.
    No institution or power of the place has just that name; a ruling would say whether they are names.
+4. The sides of a tension stand A to Z on the History page and in the record's order on the Overview (src/components/new/tabs/OverviewTab.jsx,
+   "Sides"). Seen beside F2 and not changed.
 
 ## LEFT
