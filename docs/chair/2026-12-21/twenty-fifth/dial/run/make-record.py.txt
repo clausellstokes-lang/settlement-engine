@@ -20,7 +20,16 @@ CAUSE=("THE ONE RECORDING UNDER THE OWNER'S TWO ORDERS OF 2026-12-23 (lane/quill
 "and, over the recording with those five, the three cures of the forge that RUN 11 laid by the chair's rulings, merged at 98f8b251b9: "
 "(8) A TOWN ONE PERSON RULES DRAWS NO COUNCIL'S TIE (f94cb1dc0d), which moves none of the stored towns; "
 "(9) THE INSURGENCY'S SUMMARY IS READ ONCE MORE after the powers' last shares (3c5bd57426): the one of its two lines that is true then; "
-"(10) WHY THE SEAT IS HELD IS ASKED AGAIN on the finished list of powers, on their last shares and the last trust (95cd93dc9c): one stored key, under the governments' own law alone. ")
+"(10) WHY THE SEAT IS HELD IS ASKED AGAIN on the finished list of powers, on their last shares and the last trust (95cd93dc9c): one stored key, under the governments' own law alone. "
+"and, THE SECOND RECORDING OF 2026-12-23, over the joined copy bfd3bae1dd, taken from the forge as it stands for the opening (lane/forge-stands-2026-12-23 at f86e58faee), by the owner's word of 12:07, 12:54 and 12:55 UTC on 2026-12-23 "
+"that what is broken in the forged samples is put right and every distribution is brought into its range before the opening; the chair names every surface it moves (docs/chair/2026-12-23/twenty-sixth/seats/SEATS-DIAL-5-TO-7.txt on lane/chair-2026-11-08): "
+"(S) SAMPLE CURES, S1 to S18, what the samples showed to be broken, a commit each, named S in its first line (lane/sample-cures-2026-12-23 at 6cf23e12bd); "
+"(T1) WHAT STANDS WHERE (3d53e4737e): the everyday trades of a place no longer shrink with the rest, and what follows from the houses that stand; "
+"(T2) SAFE OR DANGEROUS follows the place, not its size alone (d2c40b09df); "
+"(T3) HOW A PLACE IS RULED follows the powers, also where one of them stands alone (3d544685b9); "
+"(T4) WHAT A PLACE SELLS AND BUYS (967fc90e9b); "
+"(T5) THE PAST, and where great places lie (3f08e515fe); "
+"(T6) A CULTURE LEFT TO CHANCE is any of the thirteen (d4c98b156a), which moves no row of the two golden masters. ")
 surface,action,rows,form,extra,name=sys.argv[1:7]
-r={"_doc":f"ONE SURFACE, ONE RECORD: {surface}. "+extra+f" Written at {SHA}.","ownerWords":OWNER,"ownerDate":"2026-12-20","odqRow":ODQ,"cause":CAUSE+extra,"seat":"DIAL 2 under the twenty-sixth chair, on branch lane/dial-2-2026-12-23","surfaces":[{"surface":surface,"action":action,"predictedRows":int(rows),"proofForm":form}]}
+r={"_doc":f"ONE SURFACE, ONE RECORD: {surface}. "+extra+f" Written at {SHA}.","ownerWords":OWNER,"ownerDate":"2026-12-20","odqRow":ODQ,"cause":CAUSE+extra,"seat":"DIAL 5 under the twenty-sixth chair, on branch lane/dial-5-2026-12-23","surfaces":[{"surface":surface,"action":action,"predictedRows":int(rows),"proofForm":form}]}
 p=f"docs/shift-records/2026-12-23-{name}.json"; open(p,'w',encoding='utf8').write(json.dumps(r,indent=2,ensure_ascii=False)+'\n'); print(p)
