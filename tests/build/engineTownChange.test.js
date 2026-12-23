@@ -17,21 +17,23 @@ import { doorAnswer, serverAnswer, wakeTheServer } from '../helpers/townChangeSe
 beforeAll(async () => { await loadGenerationLawPayloads(); await wakeTheServer(); }, 120_000);
 
 describe('the server\'s answer to a change is the browser\'s door\'s own', () => {
-  it.each(['thorp', 'town', 'city', 'metropolis'])('all eight kinds in a %s, with no book and with one cut after every working', async (settType) => {
+  it('all eight kinds in a thorp, a town, a city and a metropolis, with no book and with one cut after every working', async () => {
     const failures = [];
-    // seed-loop: collected; every kind runs, and the roster is asserted once below
-    for (const [settlement, change] of everyKind(bornAs({ settType }, `town-change-${settType}`))) {
+    // seed-loop: collected; every kind runs at every size, and the roster is asserted once below
+    const runs = ['thorp', 'town', 'city', 'metropolis'].flatMap((settType) => everyKind(bornAs({ settType }, `town-change-${settType}`)).map((run) => /** @type {const} */ ([settType, ...run])));
+    expect(runs).toHaveLength(32);
+    for (const [settType, settlement, change] of runs) {
       const save = savedRow(settlement);
       const own = doorAnswer(save, change);
       const whole = await serverAnswer(save, change);
       const cut = await serverAnswer(save, change, { cut: true });
-      if (JSON.stringify(whole.answer) !== own) failures.push(`${change.kind}: whole`);
-      if (JSON.stringify(cut.answer) !== own) failures.push(`${change.kind}: cut`);
-      if (!cut.answer.ok) failures.push(`${change.kind}: refused, ${cut.answer.code}`);
-      if (whole.requests !== 1 || cut.requests < 2 || cut.requests > 5) failures.push(`${change.kind}: ${whole.requests} and ${cut.requests} requests`);
+      if (JSON.stringify(whole.answer) !== own) failures.push(`${settType} ${change.kind}: whole`);
+      if (JSON.stringify(cut.answer) !== own) failures.push(`${settType} ${change.kind}: cut`);
+      if (!cut.answer.ok) failures.push(`${settType} ${change.kind}: refused, ${cut.answer.code}`);
+      if (whole.requests !== 1 || cut.requests < 2 || cut.requests > 5) failures.push(`${settType} ${change.kind}: ${whole.requests} and ${cut.requests} requests`);
     }
     expect(failures).toEqual([]);
-  }, 180_000);
+  }, 240_000);
 
   it('the longest change, an oversized institution under a ruler of the maker\'s own choice: five workings', async () => {
     const save = savedRow(underAnotherRuler(bornAs({ settType: 'village' }, 'town-change-ruler')));

@@ -150,25 +150,28 @@ describe('a press the server does not answer', () => {
     expect(act(c, 'Save').disabled).toBe(false);
   }, 60_000);
 
-  test.each([
-    [429, { error: 'rate_limited' }, 'Too many changes were made from here. Wait a while, then press it again.'],
-    [401, { error: 'sign_in_required' }, 'You are signed out. Sign in, then try again.'],
-    [403, { error: 'Account is not active' }, 'Account not active. The settlement is unchanged. If this is wrong, write to Support.'],
-    [413, { error: 'payload_too_large' }, 'This settlement is too large to change here. Trying again meets the same limit.'],
-    [409, { error: 'engine_version_retired', engineVersion: 'v2' }, 'SettlementForge was updated. Press \u201cSave\u201d to keep what you have, then reload the page.'],
-  ])('%s: its own line, and what is chosen stays', async (status, reply, line) => {
-    const { c } = await draw('trade');
-    const [a, b] = free(c);
-    watch.server = () => [status, reply];
-    await press(c, a);
-    expect(lines(c)).toEqual([[a, `${nameOf(c, a)}: ${status === 409 ? 'SettlementForge was updated. Reload the page.' : line}`]]);
-    watch.server = DOOR;
-    await press(c, a);
-    const stood = [on(c), copy().steps];
-    watch.server = () => [status, reply];
-    await press(c, b);
-    expect(lines(c)).toEqual([[b, `${nameOf(c, b)}: ${line}`]]);
-    expect([on(c), copy().steps]).toEqual(stood);
-    expect(act(c, 'Save').disabled).toBe(false);
-  }, 60_000);
+  test('each other failure has its own line, and what is chosen stays', async () => {
+    for (const [status, reply, line] of /** @type {Array<[number, any, string]>} */ ([
+      [429, { error: 'rate_limited' }, 'Too many changes were made from here. Wait a while, then press it again.'],
+      [401, { error: 'sign_in_required' }, 'You are signed out. Sign in, then try again.'],
+      [403, { error: 'Account is not active' }, 'Account not active. The settlement is unchanged. If this is wrong, write to Support.'],
+      [413, { error: 'payload_too_large' }, 'This settlement is too large to change here. Trying again meets the same limit.'],
+      [409, { error: 'engine_version_retired', engineVersion: 'v2' }, 'SettlementForge was updated. Press \u201cSave\u201d to keep what you have, then reload the page.'],
+    ])) {
+      watch.server = () => [status, reply];
+      const { c } = await draw('trade');
+      const [a, b] = free(c);
+      await press(c, a);
+      expect(lines(c)).toEqual([[a, `${nameOf(c, a)}: ${status === 409 ? 'SettlementForge was updated. Reload the page.' : line}`]]);
+      watch.server = DOOR;
+      await press(c, a);
+      const stood = [on(c), copy().steps];
+      watch.server = () => [status, reply];
+      await press(c, b);
+      expect(lines(c)).toEqual([[b, `${nameOf(c, b)}: ${line}`]]);
+      expect([on(c), copy().steps]).toEqual(stood);
+      expect(act(c, 'Save').disabled).toBe(false);
+      cleanup();
+    }
+  }, 120_000);
 });

@@ -8,7 +8,7 @@
  */
 import { VEIL_OVERRIDE_KEY } from '../display/galleryVeil.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {Record<string, unknown>} Rec */
 /** @param {unknown} v @returns {v is Rec} */
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 /** The fields of the row that tell a canon settlement; its `campaignState` holds the same two. */
@@ -18,7 +18,7 @@ const canonFieldsOf = (of) => Object.fromEntries(CANON_FIELDS.filter((key) => of
 
 /** The hides a change that works the settlement over can leave behind. @param {unknown} deltas @returns {unknown} */
 const hidesRead = (deltas) => (Array.isArray(deltas)
-  ? deltas.filter((d) => /:(?:npc|relationship|institution):/.test(String(d?.address ?? ''))).map(({ address, hidden }) => ({ address, hidden })) : deltas);
+  ? deltas.filter(isRec).filter((d) => /:(?:npc|relationship|institution):/.test(String(d.address ?? ''))).map(({ address, hidden }) => ({ address, hidden })) : deltas);
 
 /** @param {Rec} overrides @returns {Rec} */
 const overridesRead = (overrides) => Object.fromEntries(Object.entries(overrides).map(([key, entry]) => {
@@ -33,7 +33,7 @@ export function sentRow(row) {
     settlement,
     ...canonFieldsOf(row),
     ...(isRec(campaignState) ? { campaignState: canonFieldsOf(campaignState) } : {}),
-    ...(Array.isArray(words) ? { dossier_edits: [...new Set(words.map((entry) => String(entry?.part ?? '')))].map((part) => ({ part })) } : {}),
+    ...(Array.isArray(words) ? { dossier_edits: [...new Set(words.map((entry) => (isRec(entry) ? String(entry.part ?? '') : '')))].map((part) => ({ part })) } : {}),
     ...(isRec(overrides) ? { gallery_member_overrides: overridesRead(overrides) } : {}),
   };
 }
