@@ -129,7 +129,7 @@ export const MODERATE_WALLS = Object.freeze([
   Object.freeze({ text: ' The garrison keeps the walls; within them, the risk is the place\'s own.', needs: ['walls', 'garrison'] }),
 ]);
 
-/** Unsafe with a garrison: the opening sentence. */
+/** Unsafe: the opening sentence. */
 export const UNSAFE_OPENING = Object.freeze([
   Object.freeze({ text: 'Crime is a persistent and visible problem.' }),
   Object.freeze({ text: 'Crime here is common, and nobody pretends otherwise.' }),
@@ -145,6 +145,14 @@ export const UNSAFE_GARRISON = Object.freeze([
   Object.freeze({ text: 'Neither the garrison nor the watch keeps pace with it.', needs: ['garrison', 'watch'] }),
 ]);
 
+/** Unsafe with a watch and no garrison: the watch sentence. */
+export const UNSAFE_WATCH = Object.freeze([
+  Object.freeze({ text: 'The watch is stretched far beyond its capacity.', needs: ['watch'] }),
+  Object.freeze({ text: 'The watch cannot be everywhere, and the thieves know it.', needs: ['watch'] }),
+  Object.freeze({ text: 'There is more trouble here than the watch can answer.', needs: ['watch'] }),
+  Object.freeze({ text: 'The watch does what it can, and it is not enough.', needs: ['watch'] }),
+]);
+
 /** Unsafe: the advice (no travellers come in under a siege: every row excludes it). */
 export const UNSAFE_ADVICE = Object.freeze([
   Object.freeze({ text: 'Travellers are advised to move in groups and keep valuables hidden.', excludes: ['crisis: threat'] }), // the threat family (siege among it): the outside class's families, the branch's guarantee
@@ -158,4 +166,59 @@ export const UNSAFE_WALLS = Object.freeze([
   Object.freeze({ text: ' Walls slow entry but don\'t solve what happens inside them.', needs: ['walls'] }),
   Object.freeze({ text: ' The walls keep out what comes from beyond, not what is already within.', needs: ['walls'] }),
   Object.freeze({ text: ' The gates are kept, but the trouble is already inside.', needs: ['gate', 'guardPresence'] }),
+]);
+
+/** Safe: the opening sentence. Under a live crime wave every row gives way to one twin (`safetyLineTruth.js :: CRIME_WAVE_TWINS`), so the slots after it say nothing of how little crime there is. */
+export const SAFE_OPENING = Object.freeze([
+  Object.freeze({ text: 'Crime exists but is well-managed.' }),
+  Object.freeze({ text: 'There is some crime, and it is kept small.' }),
+  Object.freeze({ text: 'What crime there is seldom gets far.' }),
+  Object.freeze({ text: 'Crime is kept in hand here.' }),
+  Object.freeze({ text: 'Now and then someone is robbed or cheated; it is the exception.' }),
+  Object.freeze({ text: 'Crime happens here, but not often, and it rarely goes unanswered.' }),
+  Object.freeze({ text: 'Wrongs are done here as anywhere, and most are put right.' }),
+  Object.freeze({ text: 'Most nights here pass quietly.' }),
+]);
+
+/** Safe: the force sentence, by the branch's force. */
+export const SAFE_FORCE = Object.freeze({
+  garrison: Object.freeze([
+    Object.freeze({ text: 'The garrison is present and responsive.', needs: ['garrison'] }),
+    Object.freeze({ text: 'The garrison comes when it is called.', needs: ['garrison'] }),
+    Object.freeze({ text: 'The garrison answers quickly when it is needed.', needs: ['garrison'] }),
+    Object.freeze({ text: 'The garrison is seen in the streets, and it comes when it is called.', needs: ['garrison', 'tier: ≥ village'] }),
+  ]),
+  watch: Object.freeze([
+    Object.freeze({ text: 'The watch is present and responsive.', needs: ['watch'] }),
+    Object.freeze({ text: 'The watch comes when it is called.', needs: ['watch'] }),
+    Object.freeze({ text: 'The watch is soon there when it is called.', needs: ['watch'] }),
+    Object.freeze({ text: 'The watch knows its rounds and keeps them.', needs: ['watch'] }),
+    Object.freeze({ text: 'The watch makes its rounds, and people know whom to call.', needs: ['watch'] }),
+  ]),
+  militia: Object.freeze([
+    Object.freeze({ text: 'The militia is present and responsive.', needs: ['militia'] }),
+    Object.freeze({ text: 'The militia turns out when it is called.', needs: ['militia'] }),
+    Object.freeze({ text: 'When there is need, the militia turns out.', needs: ['militia'] }),
+    Object.freeze({ text: 'The militia is called out now and then, and comes.', needs: ['militia'] }),
+  ]),
+  none: Object.freeze([
+    Object.freeze({ text: 'Neighbours notice trouble and deal with it themselves.' }),
+    Object.freeze({ text: 'There is no watch; the neighbours deal with trouble themselves.' }),
+    Object.freeze({ text: 'What trouble there is, the neighbours see to.' }),
+    Object.freeze({ text: 'The households keep order among themselves.' }),
+    Object.freeze({ text: 'When something is wrong, the neighbours see to it.' }),
+    Object.freeze({ text: 'People here keep the peace among themselves.' }),
+    Object.freeze({ text: 'Order here is the neighbours\' own work.' }),
+  ]),
+});
+
+/** Safe: what there is to fear, before the clause on organized crime (`; organized crime has …`, the writer's own). */
+export const SAFE_RISK = Object.freeze([
+  Object.freeze({ text: 'Petty theft is the primary risk' }),
+  Object.freeze({ text: 'Most of what goes wrong is petty theft' }),
+  Object.freeze({ text: 'Things do go missing' }),
+  Object.freeze({ text: 'People here fear for their purses, not their lives' }),
+  Object.freeze({ text: 'The common offence is a small theft' }),
+  Object.freeze({ text: 'A cut purse or an empty shelf is the usual complaint' }),
+  Object.freeze({ text: 'What people lose, they lose to petty thieves' }),
 ]);

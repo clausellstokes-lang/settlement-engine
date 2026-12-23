@@ -74,6 +74,10 @@ const LOW_BEFORE = /\blow\s+$/i;
 const DIVIDE_AFTER = /^[^.;:!?]{0,40}\bdivide\b[^.;:!?]{0,20}\bfrom\b/i;
 /** A ROOM'S WALLS: the walls are covered with papers, a room's walls. "The walls are covered with charts weighted down by stones." */
 const ROOM_WALLS_AFTER = /^\s+are\s+covered\s+with\s+(?:charts|maps|papers|notes|drawings)\b/i;
+/** A HOUSE'S WALLS: painted walls that brighten the houses. "painted walls brighten the larger houses". */
+const HOUSE_WALLS_AFTER = /^\s+brighten\s+(?:\w+\s+){0,3}houses\b/i;
+/** A COMPOUND'S WALLS: the walls round a household's own yards. "compound walls of red earth enclose shaded yards". */
+const COMPOUND_BEFORE = /\bcompound\s+$/i;
 /** A SOLDIER'S PAST: a discharged, failed, former or retired soldier is a person's history, not a force here. "a discharged soldier who liked the view", "a failed soldier received a land grant", "Where retired soldiers and sellswords do their drinking." */
 const SOLDIER_PAST_BEFORE = /\b(?:discharged|failed|former|retired)\s+$/i;
 /** A SOLDIER'S DRESS: a person dressed the soldier's way. "soldier's practical dress with officer's insignia". */
@@ -103,6 +107,7 @@ const NOT_A_CLAIM = Object.freeze({
     WALLED_WORD.test(word) && (WALLED_THING_AFTER.test(after) || WALLED_APART_AFTER.test(after))
     || WALLS_WORD.test(word) && LOW_BEFORE.test(before) && DIVIDE_AFTER.test(after)
     || WALLS_WORD.test(word) && ROOM_WALLS_AFTER.test(after)
+    || WALLS_WORD.test(word) && (HOUSE_WALLS_AFTER.test(after) || COMPOUND_BEFORE.test(before))
   ),
   soldiers: (before, word, after) => (
     SOLDIER_PAST_BEFORE.test(before)

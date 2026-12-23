@@ -88,13 +88,13 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
   // Small community flag — used to gate crime types that require criminal infrastructure
   const _isSmallCommunity = ['thorp','hamlet'].includes(tier) && !hasCriminalOrg;
 
-  // a fence known by word of mouth is no gang: in a small place whose only house of crime it is, half the neighbours' hold stays
-  const fenceAlone = hasCriminalOrg && !tierAtLeast(tier, 'town')
-    && !institutions.some((institution) => institutionMatchesRegex(institution, /thieves|criminal|gang|smuggler/i));
+  // below a town one small house of crime (a fence, a bandits' friend, a smugglers' stop, a hiding place) leaves half the neighbours' hold; a second one, or a gang, takes it
+  const smallCrime = tierAtLeast(tier, 'town') ? 0 : institutions.filter((institution) => institutionMatchesRegex(institution, /fence|bandit|smuggl|outlaw/i)).length;
+  const gangStands = institutions.some((institution) => institutionMatchesRegex(institution, /thieves|criminal|gang|smuggler/i));
 
   const communityOrderBonus =
-    fenceAlone        ? 0.75 :
-    hasCriminalOrg    ? 0 :
+    smallCrime === 1 && !gangStands ? 0.75 :
+    hasCriminalOrg || smallCrime ? 0 :
     tier === 'thorp'  ? 1.5 :
     tier === 'hamlet' ? 1.5 :
     tier === 'village'? 1.5 :
@@ -322,11 +322,11 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     safetyLabel = 'Safe';
     // COHERENCE-UPKEEP-7 (item 3, the round-three cut's #104): where no garrison, watch or militia stands, no
     // enforcement is "present": the neighbours keep order (the tab's own "Nobody here is paid to keep order").
-    const lawLine = inst.hasGarrison ? 'The garrison is present and responsive.' : inst.hasWatch ? 'The watch is present and responsive.'
-      : inst.hasMilitia ? 'The militia is present and responsive.' : 'Neighbours notice trouble and deal with it themselves.';
+    const force = inst.hasGarrison ? 'garrison' : inst.hasWatch ? 'watch' : inst.hasMilitia ? 'militia' : 'none';
+    const slot = (/** @type {string} */ id, /** @type {ReadonlyArray<{ text: string }>} */ pool) => safetyDescSlot(`safe.${id}`, pool, institutions, tier, config); // each sentence slot from its pool
     const wallNote = inst.hasWalls && inst.hasGates ? ' The walls keep most trouble outside.' : ''; // AR-5: F5's gate home (defence.gate), as the Very-safe band reads it
     const courtNote = inst.hasCourtSystem && courthouse ? ' With a working court, organized crime treads carefully.' : ''; // UPKEEP-8: a court named only where a courthouse stands
-    safetyDesc = `Crime exists but is well-managed. ${lawLine} Petty theft is the primary risk; ` +
+    safetyDesc = `${slot('opening', SAFE_OPENING)} ${slot(`force.${force}`, SAFE_FORCE[force])} ${slot('risk', SAFE_RISK)}; ` +
       `organized crime has ${footholdWord(hasCriminalOrg || flags.inst.hasCriminalInst || institutions.some((i) => /gambl/i.test(String(i?.name ?? ''))))}.${courtNote}${wallNote}`; // TAIL-DISPLAY-CIVIC-4 (V10): safetyLineTruth.js
   } else if (effectiveSafety >= 1.2) {
     safetyLabel = 'Moderate';
@@ -336,10 +336,10 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     safetyDesc = tiny ? `${slot('tiny', TINY_MODERATE)}${wallNote}` : `${slot('opening', MIXED_OPENING)} ${slot(`force.${force}`, MIXED_FORCE[force])} ` + // UPKEEP-14 (f): no areas, paths or corners in a thorp or hamlet
       `${slot('corners', MIXED_CORNERS)}${wallNote}`;
   } else if (effectiveSafety >= 0.6) {
-    safetyLabel = 'Unsafe'; const composed = inst.hasGarrison && !hasStress('under_siege'), slot = (/** @type {string} */ id, /** @type {ReadonlyArray<{ text: string }>} */ pool) => (composed ? safetyDescSlot(`unsafe.${id}`, pool, institutions, tier, config) : String(lineText(pool[0]))); // PLACE-1: with a garrison, each slot from its pool
+    safetyLabel = 'Unsafe'; const composed = !hasStress('under_siege'), slot = (/** @type {string} */ id, /** @type {ReadonlyArray<{ text: string }>} */ pool) => (composed ? safetyDescSlot(`unsafe.${id}`, pool, institutions, tier, config) : String(lineText(pool[0]))); // PLACE-1: each slot from its pool
     const lawRef =
       inst.hasGarrison  ? slot('garrison', UNSAFE_GARRISON) :
-      inst.hasWatch      ? 'The watch is stretched far beyond its capacity.' :
+      inst.hasWatch      ? slot('watch', UNSAFE_WATCH) :
       inst.hasMilitia    ? 'The militia cannot maintain consistent coverage. They have other jobs to do.' :
       inst.hasMercenary  ? 'The mercenary company focuses on protecting those who pay them, not the general population.' :
                            'There is no meaningful guard presence.';
@@ -1133,7 +1133,7 @@ const ENFORCEMENT_STRUGGLES = ' Enforcement struggles to distinguish survival cr
 // ─── PLACE-1 (2026-11-20): the safety line's sentence slots, each from its declared pool (at the end, so no line above moves) ───
 // UPKEEP-14 (the chair's ruling (f), the bar's #166 #218) stands in the pools: a thorp's or a hamlet's Moderate line names no
 // areas, main paths or corners (`TINY_MODERATE`, index 0 its line of then); the village-and-up slots are the others.
-import { pickVariantMixed } from '../kernel/proseHash.js'; import { MIXED_CORNERS, MIXED_FORCE, MIXED_OPENING, MODERATE_WALLS, TINY_MODERATE, UNSAFE_ADVICE, UNSAFE_GARRISON, UNSAFE_OPENING, UNSAFE_WALLS } from '../data/safetyDescLines.js'; // one line: the file's line ceiling (max-lines)
+import { pickVariantMixed } from '../kernel/proseHash.js'; import { MIXED_CORNERS, MIXED_FORCE, MIXED_OPENING, MODERATE_WALLS, SAFE_FORCE, SAFE_OPENING, SAFE_RISK, TINY_MODERATE, UNSAFE_ADVICE, UNSAFE_GARRISON, UNSAFE_OPENING, UNSAFE_WALLS, UNSAFE_WATCH } from '../data/safetyDescLines.js'; // one line: the file's line ceiling (max-lines)
 
 /**
  * ONE SENTENCE SLOT OF THE SAFETY LINE (PLACE-1, the owner's order of 2026-11-20 on the sameness fault;

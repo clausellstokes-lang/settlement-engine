@@ -22,7 +22,7 @@ import { houseBacksOf } from '../../domain/dossier/powerSupport.js';
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { isDefenceOrOrder } from '../../domain/townEdit/weightWorking.js';
 import { isCriminalInstitution } from '../../domain/corruption.js';
-import { weighedRecord } from '../../domain/seat/governmentRecord.js'; // GOVERNMENT ONE 11
+import { weighedRecord } from '../../domain/seat/governmentRecord.js'; import { withoutLesserRungs } from '../../domain/institutions/houseScale.js'; // GOVERNMENT ONE 11
 
 /**
  * @typedef {{ dial: number, ceilBase: number, ceilStep: number, watchFloor: number, watchSpan: number, brokenChain: number,
@@ -119,7 +119,7 @@ export function crimeReadingAt(town, orderBefore, opts = {}, t = CRIMINAL_POWER_
   const rank = Math.max(0, prosperityRank(town?.economicState?.prosperity));
   const bought = crimePointsBoughtOf(capture, rank, t);
   const toCrime = (/** @type {string} */ name) => (road.power ? (backs.get(name) || []).filter((b) => String(b.faction) === road.power).reduce((a, b) => a + (Number(b.share) || 0), 0) : 0);
-  const guards = liveInstitutions(town).filter((i) => isDefenceOrOrder(String(i?.name)) && !isCriminalInstitution(/** @type {any} */ (i)));
+  const guards = withoutLesserRungs(liveInstitutions(town).filter((i) => isDefenceOrOrder(String(i?.name)) && !isCriminalInstitution(/** @type {any} */ (i)))); // the greatest house of each ladder: a lesser one beside it says nothing more
   const weightOf = (/** @type {any} */ i) => Number((backs.get(String(i.name)) || [])[0]?.weight) || 0;
   const gw = guards.reduce((a, i) => a + weightOf(i), 0);
   const corrupt = gw > 0 ? guards.reduce((a, i) => a + weightOf(i) * toCrime(String(i.name)), 0) / gw : 0;
