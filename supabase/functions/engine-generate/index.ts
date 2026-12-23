@@ -193,9 +193,10 @@ export const TOWN_CHANGE_RATE_LIMITS = Object.freeze({
 
 /**
  * How long a townChange may go on working the town over, in milliseconds: another working is begun only while the time since the
- * request's work began plus the time of the last working stays within it. The first working of a request is always made.
+ * request's work began plus the time of the last working stays within it. The first working of a request is always made. At 1,000 the
+ * heaviest request of a fresh worker, its module's loading in it, was measured at 1,209 ms of processor time (2026-12-23); the host allows 2,000.
  */
-export const WORK_BUDGET_MS = 1200;
+export const WORK_BUDGET_MS = 1000;
 /**
  * The most workings a townChange may bring. The door makes up to five for one change and three more for each smaller institution an
  * added one takes in: twenty for the longest ladder of the catalogue (tests/domain/townEdit/bookOfWorkings.test.js).
