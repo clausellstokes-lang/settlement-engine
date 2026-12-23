@@ -673,7 +673,8 @@ function isWordReadAsNumber(hit) {
 // DIAL 4 (2026-12-23): 151 -> 148, floatInterpolation 105 -> 102: three rows of TownPersonPage.jsx left with their lines
 // (`{standing}`, `{engine.standing}`, the constraint's section). Two sentences were respelt ("per cent"), and the walk reads that
 // spelling too now (proseNumericsWalk.js), so their share rows stay; two rows only moved (PowerTab.jsx, TownBacksPage.jsx).
-// BOTH TOGETHER on the joined copy (2026-12-23): 151 - 3 - 6 = 142, floatInterpolation 105 - 3 - 3 = 99.
+// JOINED (the one join, 2026-12-23): 148 -> 142 as the scanner measures the whole: the telemetry's six rows left with the old panels of the
+// developer page (floatInterpolation 102 -> 99, percentToken 33 -> 31, multiplier 5 -> 4) beside DIAL 4's three. No new row.
 const REVIEWED_TOTAL_CEILING = 142;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
   floatInterpolation: 99,
