@@ -111,6 +111,7 @@ describe('row 7 of W3: the event composer says "hamper" where it said "impair"',
 
   // RE-AIMED 2026-12-22 (RUN 2, a6b46bd66f): the two bundles were made anew by their own door (npm run build:edge-shared) with every joined
   // lane in, so their sums are that make's; the registry stands byte for byte as it did, and its label in both bundles.
+  // RE-AIMED 2026-12-23 (RUN 9, 97552ced9c, the bundles built again from the merged source): the two sums are that make's; the registry's stands.
   test('the registry and the two edge bundles that carry its label stay byte for byte as at the base', () => {
     for (const p of ['supabase/functions/_shared/aiCharterBundle.js', 'supabase/functions/_shared/aiOutputSchemaBundle.js']) expect(readFileSync(resolve(process.cwd(), p), 'utf8'), p).toContain('label: "Impair institution"');
     const sha = (p) => createHash('sha256').update(readFileSync(resolve(process.cwd(), p))).digest('hex');
@@ -118,6 +119,6 @@ describe('row 7 of W3: the event composer says "hamper" where it said "impair"',
       registry: sha('src/domain/events/registry.js'),
       charter: sha('supabase/functions/_shared/aiCharterBundle.js'),
       schema: sha('supabase/functions/_shared/aiOutputSchemaBundle.js'),
-    }).toEqual({ registry: 'a35b4128544a9f10e8376549a3eb0d5c5d2c66a30b061dbed9aad6fd38469b63', charter: '70e0ec5ef1ca8422134d5bd2e406a04e2748d852e7281d84f9469cf450a75180', schema: '2d0aafdbf96589cc113ba7d20dd31ecd8c7361c5bfbbfbe4274821808ae63189' });
+    }).toEqual({ registry: 'a35b4128544a9f10e8376549a3eb0d5c5d2c66a30b061dbed9aad6fd38469b63', charter: '197fa0bebfd4f6324cca1117fcb2aed62f6d19e3a8a61dfa5eb1bbe8f4613d54', schema: '26cdd7271b856e5bedb941951b06689f0514ca0a3dfc5b2fd09a221631ccd445' });
   });
 });
