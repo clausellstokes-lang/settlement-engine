@@ -2273,7 +2273,7 @@ begin
   if jsonb_typeof(j) = 'array' then
     return (select coalesce(jsonb_agg(public._closed_kinds_cut(x.v, gone, quarter, open_crime) order by x.n), '[]'::jsonb)
               from jsonb_array_elements(j) with ordinality as x(v, n)
-             where not (guild and jsonb_typeof(x.v) = 'object' and (x.v ->> 'type') = 'Organized guild crime')
+             where not (guild and jsonb_typeof(x.v) = 'object' and coalesce(x.v ->> 'type', '') = 'Organized guild crime')
                and not (smug and jsonb_typeof(x.v) = 'string' and (x.v #>> '{}') in (
                  'The smuggling network is moving something unusual this week, not the normal contraband. Someone wants to know what it is before it arrives.',
                  'A smuggler wants one crate moved quietly and will pay well, but will not say what is in it.',
