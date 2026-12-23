@@ -79,21 +79,18 @@ const FIRED_10 = Object.freeze([
   'r2s-wartime-metropolis-1', 'r2s-wartime-metropolis-3',
 ]);
 /** the census's towns (and the fresh 300's) in which 6d-members fired at afa46d644 (runC.mjs): one member, "its members" */
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): seven seats hold two members now (bar0-hamlet-calm-rand-106, r2r-hamlet-29, r2r-hamlet-39,
-// r2s-politically_fractured-hamlet-3, r2s-politically_fractured-village-3, r2s-religious_conversion-hamlet-1, r2s-under_siege-thorp-0);
-// each is the lowest of its family whose seat holds one (a village of another crisis: no politically fractured one of 0 to 199 does)
 const FIRED_MEMBERS = Object.freeze([
-  'bar0-hamlet-calm-rand-105', 'bar0-hamlet-calm-rand-1', 'bar0-hamlet-calm-rand-108', 'bar0-hamlet-calm-rand-125',
+  'bar0-hamlet-calm-rand-105', 'bar0-hamlet-calm-rand-106', 'bar0-hamlet-calm-rand-108', 'bar0-hamlet-calm-rand-125',
   'bar0-hamlet-under_siege-rand-107', 'bar0-hamlet-under_siege-rand-112', 'bar0-hamlet-under_siege-rand-119', 'bar0-thorp-calm-rand-103',
   'bar0-thorp-calm-rand-114', 'bar0-thorp-calm-rand-126', 'bar0-thorp-calm-rand-127', 'bar0-thorp-calm-rand-128',
-  'r2r-hamlet-28', 'r2r-hamlet-0', 'r2r-hamlet-35', 'r2r-hamlet-37',
-  'r2r-hamlet-13', 'r2r-thorp-10', 'r2r-thorp-12', 'r2r-thorp-15',
+  'r2r-hamlet-28', 'r2r-hamlet-29', 'r2r-hamlet-35', 'r2r-hamlet-37',
+  'r2r-hamlet-39', 'r2r-thorp-10', 'r2r-thorp-12', 'r2r-thorp-15',
   'r2r-thorp-20', 'r2r-thorp-23', 'r2r-thorp-27', 'r2r-thorp-3',
   'r2r-thorp-37', 'r2r-thorp-56', 'r2r-thorp-59', 'r2r-thorp-7',
   'r2r-thorp-9', 'r2s-famine-thorp-1', 'r2s-infiltrated-thorp-0', 'r2s-mass_migration-thorp-2',
-  'r2s-monster_pressure-thorp-1', 'r2s-occupied-hamlet-0', 'r2s-plague_onset-thorp-1', 'r2s-politically_fractured-hamlet-4',
-  'r2s-occupied-village-3', 'r2s-recently_betrayed-thorp-2', 'r2s-recently_betrayed-thorp-3', 'r2s-religious_conversion-hamlet-4',
-  'r2s-religious_conversion-thorp-1', 'r2s-religious_conversion-thorp-2', 'r2s-succession_void-thorp-1', 'r2s-under_siege-thorp-1',
+  'r2s-monster_pressure-thorp-1', 'r2s-occupied-hamlet-0', 'r2s-plague_onset-thorp-1', 'r2s-politically_fractured-hamlet-3',
+  'r2s-politically_fractured-village-3', 'r2s-recently_betrayed-thorp-2', 'r2s-recently_betrayed-thorp-3', 'r2s-religious_conversion-hamlet-1',
+  'r2s-religious_conversion-thorp-1', 'r2s-religious_conversion-thorp-2', 'r2s-succession_void-thorp-1', 'r2s-under_siege-thorp-0',
   'r2s-wartime-thorp-0',
 ]);
 
@@ -101,9 +98,7 @@ const FIRED_MEMBERS = Object.freeze([
 // RE-ANCHORED (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal -28's quarrels (its seat's house still
 // backs the Merchants, but the ruler's quarrel with them is now moderate); bar0-metropolis-calm-rand-8 is the lowest of its family
 // of 200 whose seat's house backs a power the ruler holds at a HIGH quarrel (the Merchants beside the Grand Merchant Oligarchy)
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was -8, whose seat's house backs the ruler alone now; -22 is the lowest that backs the Merchants
-// beside the ruler
-const SEAT_TOWN = 'bar0-metropolis-calm-rand-22';
+const SEAT_TOWN = 'bar0-metropolis-calm-rand-8';
 /** @type {Record<string, any>} */
 const towns = {};
 beforeAll(async () => {

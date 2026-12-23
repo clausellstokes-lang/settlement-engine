@@ -13,7 +13,7 @@
  *       written, every leaf equals the same rename to a neutral name with that name's printed forms swapped for the new
  *       one's (the oracle), and the rename back is byte for byte (the stored kind of 124b set aside; the earlier names of
  *       SERVER-VEIL 18 hold exactly the name it went through, and are then set aside);
- *   (b) READER 124d's witnesses, word for word (C dp-hamlet-97's goal; C dp-town-14's party roster on the way back);
+ *   (b) READER 124d's witnesses, word for word (C dp-hamlet-0's goal; C dp-town-14's party roster on the way back);
  *   (c) a power born with its article ("The Highborn Circle", C dp-thorp-14): its head form is written once.
  *
  * THE OLD LABEL ON A TOWN STORED BEFORE (the chair's ruling of 2026-12-21, O labels): a birth now writes the simpler name
@@ -102,7 +102,7 @@ const born = {};
 let storedTown14;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-hamlet-97', 'hamlet'], ['dp-thorp-14', 'thorp'], ['dp-town-14', 'town']]) {
+  for (const [seed, settType] of [['dp-hamlet-0', 'hamlet'], ['dp-thorp-14', 'thorp'], ['dp-town-14', 'town']]) {
     born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} }); // its rule belongs to the seat law before the grid's
   }
   storedTown14 = asStoredBefore(born['dp-town-14']);
@@ -150,21 +150,20 @@ describe('(a) the four containing shapes, every power of three corpus births, th
 });
 
 describe('(b) READER 124d\'s witnesses, word for word', () => {
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-hamlet-0 holds no Elder Council; dp-hamlet-97 does, with the same goal
-  test('C dp-hamlet-97: "Elder Council" in a goal, under each shape', async () => {
-    const rec = born['dp-hamlet-97'];
+  test('C dp-hamlet-0: "Elder Council" in a goal, under each shape', async () => {
+    const rec = born['dp-hamlet-0'];
     const index = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
     expect(index).toBeGreaterThanOrEqual(0);
     const goalOf = (/** @type {any} */ r) => r.npcs.map((/** @type {any} */ n) => n.goal?.short).find((/** @type {any} */ g) => typeof g === 'string' && g.startsWith('Win two more people in the '));
     // RE-AIMED (NAMES 2, the twenty-fifth chair's naming of 02:09 UTC on 2026-12-21, the owner's signing of 19:28:49 UTC on
     // 2026-12-20): the same card the goal names (`npc_dairy_farmer`), its name now drawn by the Slavic-inspired row's block (was
     // Hristina Lebedev)
-    expect(goalOf(rec)).toBe('Win two more people in the Elder Council over to their side before Jagoda notices.');
+    expect(goalOf(rec)).toBe('Win two more people in the Elder Council over to their side before Ulita Alexeyeva notices.');
     const want = {
-      'Old Elder Council': 'Win two more people in the Old Elder Council over to their side before Jagoda notices.',
-      'Elder Council II': 'Win two more people in the Elder Council II over to their side before Jagoda notices.',
-      [`Elder Council of ${rec.name}`]: `Win two more people in the Elder Council of ${rec.name} over to their side before Jagoda notices.`,
-      'The Elder Council': 'Win two more people in the Elder Council over to their side before Jagoda notices.',
+      'Old Elder Council': 'Win two more people in the Old Elder Council over to their side before Ulita Alexeyeva notices.',
+      'Elder Council II': 'Win two more people in the Elder Council II over to their side before Ulita Alexeyeva notices.',
+      [`Elder Council of ${rec.name}`]: `Win two more people in the Elder Council of ${rec.name} over to their side before Ulita Alexeyeva notices.`,
+      'The Elder Council': 'Win two more people in the Elder Council over to their side before Ulita Alexeyeva notices.',
     };
     for (const [to, sentence] of Object.entries(want)) expect(goalOf(await rename(storeWith(rec), index, to)), to).toBe(sentence);
   }, HEAVY);

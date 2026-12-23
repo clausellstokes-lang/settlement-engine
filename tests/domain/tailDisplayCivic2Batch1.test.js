@@ -30,12 +30,11 @@ const rowsOf = (seed) => Object.fromEntries(buildThreatAssessment(generateSettle
 const CURED = [
   ['r2s-plague_onset-thorp-0', 'Disasters & Famine', 'a plague would run until it burned out', 'The outbreak has come, and no house here is kept to treat the sick.'],
   ['r2s-plague_onset-town-1', 'Disasters & Famine', 'keep an outbreak from spreading', 'The outbreak has come; the hospital is where the sick can be isolated.'],
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-plague_onset-city-0, which keeps a hospital now, and r2s-famine-town-0 below, which holds no court now; the lowest of each family that prints the row
-  ['r2s-plague_onset-city-10', 'Disasters & Famine', 'an outbreak would outrun it', 'The outbreak has come, and the monastic infirmary treats the sick one at a time.'],
+  ['r2s-plague_onset-city-0', 'Disasters & Famine', 'an outbreak would outrun it', 'The outbreak has come, and the monastic infirmary treats the sick one at a time.'],
   // RE-KEYED BY IDENTITY 2026-11-18 (FAULTS-WATCH FR19 item 6): the internal line reads the Legal row's court (`courtHoldersOf`);
   // r2s-famine-town-2's Legal row reads "None" (its town hall holds no court), so the court-without-gaol claim stands on
   // r2s-famine-town-0 ("Court only"), the same shape and crisis
-  ['r2s-famine-town-1', 'Internal Security', 'There is a court', 'Cases are heard here, but there is almost nowhere to hold anyone.'],
+  ['r2s-famine-town-0', 'Internal Security', 'There is a court', 'Cases are heard here, but there is almost nowhere to hold anyone.'],
   // AR-6 (2026-12-04): the line's lead-in moves with its declared wording, "Internal security: " -> "Safety: "
   ['r2s-plague_onset-thorp-0', 'Internal Security', 'organized crime', 'Safety: Dangerous. No court and no gaol'],
   ['r2s-occupied-thorp-1', 'Beasts & Monsters', 'Quiet country', 'Few creatures trouble this country; the danger here now is not from beasts.'],

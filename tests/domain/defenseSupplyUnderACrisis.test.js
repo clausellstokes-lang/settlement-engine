@@ -16,10 +16,8 @@ const birth = (seed) => {
   const m = seed.match(/^rr3-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-rand-(\d+)$/);
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
 };
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the besieged and starving rand-0's Invasion row is silent now, and the calm rand-2's; rand-6 and
-// rand-23 are the same two shapes, each with its line.
-const IN_CRISIS = ['rr3-town-under_siege+famine-rand-6', 'rr3-city-under_siege-rand-1', 'rr3-city-famine-rand-0'];
-const AT_PEACE = 'rr3-town-calm-rand-23';
+const IN_CRISIS = ['rr3-town-under_siege+famine-rand-0', 'rr3-city-under_siege-rand-1', 'rr3-city-famine-rand-0'];
+const AT_PEACE = 'rr3-town-calm-rand-2';
 // TAIL-CORPUS-DEF-4 (U2, 2026-11-15): re-keyed by identity: DS-DEF-2 CHAIN defence supplied v1-v3 were reworded as what
 // their key reads by 30895bb67 (W2-WRITE-4 round 3); the pool and its claim are the same, the words are new
 const SUPPLIED = /counts in its defence's favour|better off for the trades behind them|do it more good than harm|will not go short/;

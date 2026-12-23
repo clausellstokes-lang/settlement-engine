@@ -21,8 +21,7 @@ const birth = (seed) => {
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[2], selectedStresses: m[1] === 'calm' ? [] : m[1].split('+'), selectedStressesRandom: false }), null, { seed, customContent: {} });
 };
 // RE-AIMED 2026-12-22 (the grid's law renamed the seeds): was rv2-famine-thorp-0, -12, rv2-famine-village-0, -6, -18, rv2-succession_void-hamlet-33
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was rv2-famine-thorp-58; the next of its family that shows the same
-const SIX = ['rv2-famine-thorp-185', 'rv2-famine-thorp-134', 'rv2-famine-village-33', 'rv2-famine-village-38', 'rv2-famine-village-78', 'rv2-succession_void-hamlet-65'];
+const SIX = ['rv2-famine-thorp-58', 'rv2-famine-thorp-134', 'rv2-famine-village-33', 'rv2-famine-village-38', 'rv2-famine-village-78', 'rv2-succession_void-hamlet-65'];
 const TOWNS = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();

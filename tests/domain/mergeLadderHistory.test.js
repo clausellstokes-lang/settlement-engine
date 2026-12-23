@@ -164,11 +164,8 @@ function mergeWithReceipt(bend) {
   // X-46 car 3 90dc22f18 (record 12, the institution budget) on takes nothing (R1 repairs 0). Re-hunted at the landed
   // tip by the same three conditions: three rows qualify (metropolis riverside river, town plains frontier, town plains
   // plagued); this is the one of the same tier, and one of the four the 2026-10-01 hunt found.
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the metropolis's R1 meets the three conditions no longer.
-  // Re-hunted over the 63 rows by the same conditions: two qualify (town coastal port, town plains port), no metropolis; this
-  // is the first of them, one of the four the 2026-10-01 hunt found.
   const row = sample63().find((candidate) => keyOf(candidate)
-    === 'town|germanic|coastal|port|civilized|golden-master-v3');
+    === 'metropolis|germanic|riverside|river|civilized|golden-master-v3');
   const { _seed: seed, ...config } = row;
   const base = generateSettlementPipeline(config, null, { seed, customContent: {} });
   const R0 = rederive(base, config, EMPTY, ENGINE, DECLARATIONS).record;

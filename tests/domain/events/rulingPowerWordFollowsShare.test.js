@@ -123,7 +123,7 @@ beforeAll(async () => {
 
 describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band of the share', () => {
   it('the reader\'s ten targets, under both causes, are all walked', () => {
-    expect(walks.filter((w) => w.seed === SEED).length).toBe(22); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was 24; eleven targets stand today (the lists of powers moved with the houses and the rule)
+    expect(walks.filter((w) => w.seed === SEED).length).toBe(24); // RE-AIMED 2026-12-22: was 20; twelve targets stand today
   });
   it('every power\'s stored word is the band of its stored share, the one-Dominant rule after', () => {
     const off = walks.flatMap((w) => {
@@ -212,7 +212,7 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
     expect(wayBack).toBeGreaterThan(0);
   });
   it('undo, in canon, restores the roster whole (every target)', () => {
-    expect(undone.filter((u) => u.seed === SEED).length).toBe(11); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was 12, the same eleven targets
+    expect(undone.filter((u) => u.seed === SEED).length).toBe(12); // RE-AIMED 2026-12-22: was 10
     const off = undone.filter((u) => JSON.stringify(u.back?.powerStructure?.factions) !== JSON.stringify(u.before.powerStructure.factions)).map((u) => `${u.size} ${u.target}`);
     expect(off).toEqual([]);
   });

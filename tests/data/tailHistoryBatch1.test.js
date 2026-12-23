@@ -54,8 +54,7 @@ describe('TAIL-HISTORY batch 1: the rows cured at the history group\'s tables', 
     // `war: peace`). r2r-hamlet-413 and r2r-metropolis-136 are the first of r2r-<hamlet|metropolis>-0..599 that print one
     // (hamlet 3 of 600: 413, 525, 527; metropolis 4 of 600: 136, 232, 366, 591).
     // 2026-12-22: today's births keep one at 242, 525 and 527 of the first 528 hamlets; the metropolis stands.
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-242
-    expectNoSeedFailures(collectSeedFailures(['r2r-hamlet-525', 'r2r-metropolis-136'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-hamlet-242', 'r2r-metropolis-136'], (seed) => {
       const town = bornCensus(seed);
       expect(WAR_HOOKS.test(historyText(town)), `${seed} keeps a war hook`).toBe(true);
     }), 'the war hooks at war');

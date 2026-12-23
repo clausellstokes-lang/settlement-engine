@@ -80,7 +80,7 @@ describe('town editor: a person\'s name, another option', () => {
         named += 1;
       }
     }
-    expect([named, described]).toEqual([491, 4]); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the fourteen towns' people, by the houses they hold now; was [487, 5]
+    expect([named, described]).toEqual([487, 5]);
   }, 600_000);
 
   test('listed drawing nothing; a chosen option, an ask and a typed name rename the person and every present line', () => {

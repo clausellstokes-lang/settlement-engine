@@ -96,9 +96,7 @@ const CONFIG = Object.freeze({
 });
 /** Measured: this seed bears a Town Council whose Merchant Guilds hold the seat by R2 (the law's read), with a Craft
  *  Guilds the dark kind read calls merchant and the lit one craft: the lit contest reads it apart from the dark one. */
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was saved-seat-12, a Feudal Appointee's town now; this seed
-// bears the Town Council held by R2 by the Merchants, with the Artisans (the Craft Guilds' name now) in the field
-const SEED = 'saved-seat-24';
+const SEED = 'saved-seat-12';
 const FORM = 'Town Council';
 const TAKER = 'Merchants';
 

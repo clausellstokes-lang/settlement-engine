@@ -5,8 +5,7 @@
  * `merits` row; the arithmetic of `meritedLegitimacy` stays on the score less `merits` alone. The pair (the merits'
  * tail, then the pass) laid twice equals the pair laid once.
  *
- * The town (RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was visitor-village-13, whose merit is
- * not laid on a birth of 50 now; the lowest that shows it with an open power beside its ruler): visitor-village-1 under the fortune law (version 2), a lasting place born at 50 and merited to 60. An open
+ * The town: visitor-village-13 under the fortune law (version 2), a lasting place born at 50 and merited to 60. An open
  * power is raised above its ruler and a second added beside it, by hand, so the ruler stands third and the pass cuts 6: the birth with the cut stands
  * at 44, under the Tolerated cut, while the birth's own score (50) stays above it.
  */
@@ -29,7 +28,7 @@ const pair = (/** @type {any} */ s) => withRulerPlaceCut(settleMeritsOfRule(s, S
 /** @type {any} */ let town;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  const seed = 'visitor-village-1';
+  const seed = 'visitor-village-13';
   // its rule belongs to the seat law before the grid's: one open power stands beside the ruling council
   const config = { ...birthConfig({ ...DEFAULT_CONFIG, settType: 'village', _randomizePriorities: true }), [FORTUNE_LAW_CONFIG_KEY]: SIZE_RELATIVE_FORTUNE_LAW_VERSION, _seatLawVersion: 2 };
   town = generateSettlementPipeline(config, null, { seed, customContent: {} });

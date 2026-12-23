@@ -106,10 +106,7 @@ describe('BAR4-SAFETY: the three kinds read one settled fact each', () => {
       expect(siegeMotionOf(town(seed)), `${seed}: the siege advances`).toBe('advancing');
       expect(linesOf(town(seed)).tonight.join(' '), `${seed}: the advancing twin prints`).toContain(`The besiegers around ${name} tighten their lines each week`);
     }
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same seed under the seat law before (2): under today's, a village with this revenue
-    // and a fence always has a criminal power (none of 0 to 299 is without), so the diffuse rung is an older town's
-    const famine = generateSettlementPipeline({ ...cfgFor('bar0-village-famine-rand-21'), _seatLawVersion: 2 }, null, { seed: 'bar0-village-famine-rand-21', customContent: {} });
-    expect(famine.economicState.incomeSources.some((/** @type {any} */ x) => x.source === 'Black Market Revenue'), 'C46446: the revenue stands').toBe(true);
+    const famine = town('bar0-village-famine-rand-21');
     expect(criminalStructureKeyOf(famine), 'C46446: Black Market Revenue and a covert fence are a diffuse presence').toBe('diffuse');
     expect(linesOf(famine).crime.join(' '), 'C46446: the survival line names the theft, not "no infrastructure"').toContain('Hunger-driven theft of food');
   }, 600_000);

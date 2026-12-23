@@ -28,7 +28,6 @@
  *         besieged towns of the 720 and the 150, no house of a material prints bare beside a critical dependency card of
  *         that material ("Needs Timber. Supply route severed."); the positive anchor, bar0-city-under_siege+famine-rand-28
  *         and -35 (the carpenters, the cooper, the sawmill bare at the base), alike on the three views (N4).
- *         (The towns named here are those of the round; the rows below name today's.)
  * POSITIVE CONTROL: at the base (e0242a12a) the two houses print bare, the apothecary of r2r-village-13 is marked, the
  * four maltsters print bare and the head line prints over the ten towns' ventures: the file is red there.
  */
@@ -88,9 +87,7 @@ const markOf = (s, name) => {
 
 describe('L25 · SEAM-ECON\'s houses: short where the page says their good is not had, and the reader\'s two mends', () => {
   const ROWS = /** @type {Array<[string, string, string | null, string]>} */ ([
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-54, whose butchers have their stock now; the one city of the census's
-    // wider births whose butchers go short, outside the 720 (so the 720 hold the apothecary alone, below)
-    ['r2s-religious_conversion-city-14', 'Butchers (3-8)', 'Short of livestock.', 'the need list names livestock; no import brings it'],
+    ['r2r-town-54', 'Butchers (3-8)', 'Short of livestock.', 'the need list names livestock; no import brings it (a town on no road)'],
     ['r2s-religious_conversion-town-2', 'Apothecary (established)', 'Short of medicinal herbs.', 'the need list names medicinal herbs; no import brings them'],
     ['r2r-village-13', 'Apothecary', null, '"Herbs and forage" on the imports brings the herbs (the mend)'],
     ['r2r-metropolis-19', 'Butchers (3-8)', null, '"Game and hides" on the imports is the butchers\' stock (the mend)'],
@@ -111,16 +108,14 @@ describe('L25 · SEAM-ECON\'s houses: short where the page says their good is no
         if (want && String(rowMarkText(s, 'house', h) ?? '').includes(want)) marked.push(`${seed} · ${h.name}`);
       }
     }), 'every census town is born and read');
-    expect(marked.sort(), 'the houses of the table marked short of their good').toEqual(['r2s-religious_conversion-town-2 · Apothecary (established)']);
+    expect(marked.sort(), 'the houses of the table marked short of their good').toEqual(['r2r-town-54 · Butchers (3-8)', 'r2s-religious_conversion-town-2 · Apothecary (established)']);
   }, 1_800_000);
 });
 
 describe('L16 · the house that works only a surplus is short where the page\'s food line is short', () => {
   const SHORT = ['r2r-hamlet-27', 'r2s-under_siege-hamlet-1', 'r2s-under_siege-hamlet-3', 'r2s-wartime-village-3'];
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-village-42 and r2s-politically_fractured-village-0 hold no maltster now;
-  // r2s-infiltrated-hamlet-0 and r2s-recently_betrayed-village-4 hold a fed one
-  const FED = ['r2r-hamlet-31', 'r2r-hamlet-44', 'r2r-hamlet-56', 'r2r-village-22', 'r2s-infiltrated-hamlet-0', 'r2s-monster_pressure-hamlet-2',
-    'r2s-recently_betrayed-village-4', 'r2s-politically_fractured-village-1', 'r2s-slave_revolt-hamlet-2', 'r2s-succession_void-hamlet-1'];
+  const FED = ['r2r-hamlet-31', 'r2r-hamlet-44', 'r2r-hamlet-56', 'r2r-village-22', 'r2r-village-42', 'r2s-monster_pressure-hamlet-2',
+    'r2s-politically_fractured-village-0', 'r2s-politically_fractured-village-1', 'r2s-slave_revolt-hamlet-2', 'r2s-succession_void-hamlet-1'];
   test('the four maltsters on a short food line read "Short of grain."; the ten on a food line that is not short do not (every row, the three views)', () => {
     expectNoSeedFailures(collectSeedFailures([...SHORT, ...FED], (seed) => {
       const mark = String(markOf(town(seed), 'Maltster'));
@@ -191,8 +186,7 @@ describe('M7 · ruling BR11: under a siege, a house beside a critical dependency
     }), 'every town is born and read');
     expect(besieged, 'the besieged towns read (the anchor)').toBeGreaterThan(40);
     expect(found, 'a house of a material bare beside a critical dependency card of it').toEqual([]);
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was -28, whose three houses have their stuff now; the next of its family, all three curtailed
-    expectNoSeedFailures(collectSeedFailures(['bar0-city-under_siege+famine-rand-30', 'bar0-city-under_siege+famine-rand-35'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['bar0-city-under_siege+famine-rand-28', 'bar0-city-under_siege+famine-rand-35'], (seed) => {
       for (const house of ['Carpenters (5-15)', 'Cooper', 'Sawmill (commercial)']) expect(markOf(town(seed), house), `${seed} · ${house}`).toBe('Curtailed by the siege.');
     }), 'the positive anchor');
   }, 1_800_000);

@@ -150,10 +150,8 @@ describe('LEFT-LINES · the desk lines (L32, L8, L9): absent where the premise i
 // ---------------------------------------------------------------------------------------------------------------- L33
 // The four brewers of the census's 720 that stand with no tavern-kind house (measured at the base e0242a12a: three print
 // the welcoming line, r2s-insurgency-village-0 the transactional one), and three that stand beside a tavern and welcome.
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-village-16 and r2s-wartime-village-1, which hold a tavern-kind house now, are
-// r2r-village-24 and r2s-under_siege-village-5, two brewers with none; r2r-village-48 is r2r-village-4, a welcoming brewer beside a tavern
-const BREWER_FALSE = ['r2r-village-24', 'r2s-monster_pressure-village-1', 'r2s-under_siege-village-5', 'r2s-insurgency-village-0'];
-const BREWER_TRUE = ['r2r-village-15', 'r2r-village-4', 'r2r-town-0'];
+const BREWER_FALSE = ['r2r-village-16', 'r2s-monster_pressure-village-1', 'r2s-wartime-village-1', 'r2s-insurgency-village-0'];
+const BREWER_TRUE = ['r2r-village-15', 'r2r-village-48', 'r2r-town-0'];
 
 const WELCOMING = 'Smells of malt and hops, round and good-humoured. Offers you a taste before anything else.';
 const TRANSACTIONAL = 'Practical, with the red hands of someone who works hot vats all day.';

@@ -51,18 +51,15 @@ const birthCensus = (seed) => {
  * beside an exported good that house does not make (at f9db28270): "Smelter … quality tools and weapons" (r2s-under_siege-
  * city-3, SIEGE), "Fish market … fish oil" (r2r-village-2), "Caravanserai … camel leather" (r2r-town-9), "Mages' district …
  * mineral salts" (r2r-metropolis-43), "Mill … beer" (r2r-village-32), "Fish market … fish oil" (rr3-metropolis-infiltrated-rand-5). */
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2s-under_siege-city-3, r2s-famine-metropolis-2 and r2r-city-8 file no full card, or lead with
-// another grade, now; under_siege-city-0, r2s-religious_conversion-metropolis-9 (no famine birth holds a full lead) and r2r-city-75
-// hold what each held
 const FULL_SILENT = ['r2r-village-5', 'r2r-thorp-36', 'r2r-thorp-13', 'r2s-under_siege-hamlet-0', 'r2r-metropolis-3',
-  'r2s-under_siege-city-0', 'r2r-village-2', 'r2r-town-9', 'r2r-metropolis-43', 'r2r-village-32', 'rr3-metropolis-infiltrated-rand-5'];
+  'r2s-under_siege-city-3', 'r2r-village-2', 'r2r-town-9', 'r2r-metropolis-43', 'r2r-village-32', 'rr3-metropolis-infiltrated-rand-5'];
 /** …and towns where the roster holds the house, the house makes the good and an export holds it: the sentence stands, filled
  * from the record (a Potter and roof tiles in a famine metropolis; a Tannery and leather goods; a Potter in a town). */
 // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): r2r-village-52's full livestock card (Butcher, Tannery, Dairy farmer) stands, but
 // the town no longer exports leather goods, cheese or preserved meat (its exports: flour, wool, livestock, ...), so the desk is
 // rightly silent. The same claim (house on the roster, good exported, the line stands) in r2r-city-8 (a Potter and roof
 // tiles); no r2r town of 300 (hamlet to metropolis, 0..59) keeps the Tannery's leather line now.
-const FULL_KEPT = ['r2s-religious_conversion-metropolis-9', 'r2r-city-75', 'r2r-town-15'];
+const FULL_KEPT = ['r2s-famine-metropolis-2', 'r2r-city-8', 'r2r-town-15'];
 
 const BUCKET = /** @type {const} */ ({ unexploited: 'unexploited', partiallyExploited: 'partial', fullyExploited: 'full' });
 
@@ -125,9 +122,8 @@ describe('DS-ECO-11\'s exploitation line reads the grade the cards print (P1-c)'
     }), 'a full line names what the town lacks');
   }, 240000);
 
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): rand-1's filing leads with no hides now; rand-2 is the next occupied city of the shape that does
-  test('the reader\'s town: the hides a Tanner (established) works are not "unexploited" to the desk (rr2s-city-occupied-rand-2)', () => {
-    const town = birthApp('rr2s-city-occupied-rand-2');
+  test('the reader\'s town: the hides a Tanner (established) works are not "unexploited" to the desk (rr2s-city-occupied-rand-1)', () => {
+    const town = birthApp('rr2s-city-occupied-rand-1');
     expect(leadingExploitation(town.resourceAnalysis)?.bucket, 'anchored: the filing leads with the hides').toBe('unexploited');
     const lead = leadingExploitation(exploitationForDesk(town));
     expect(lead?.row.rawResource === 'animal hides' && lead.bucket === 'unexploited').toBe(false);

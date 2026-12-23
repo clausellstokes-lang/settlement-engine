@@ -52,11 +52,9 @@ const c = (seed) => generateSettlementPipeline(birthConfig({ settType: seed.spli
 beforeAll(async () => { await loadGenerationLawPayloads(); await ensureLaws(); }, 120000);
 
 describe('V1: no line says the place pays its way or owes no one beside a debt the page prints', () => {
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): none of the six prints a debt now (soak1k-361; C dp-thorp-17, -99, -106, -113, -145); soak1k-64 and the first five of
-  // C's thorps and hamlets that owe by the tension alone, with no indebted crisis, stand for them
   const NAMED = /** @type {Array<[string, () => any]>} */ ([
-    ['soak1k-64', () => soakBirth(64).settlement],
-    ...['dp-thorp-6', 'dp-thorp-23', 'dp-thorp-41', 'dp-hamlet-11', 'dp-hamlet-14'].map((seed) => /** @type {[string, () => any]} */ ([`C ${seed}`, () => c(seed)])),
+    ['soak1k-361', () => soakBirth(361).settlement],
+    ...['dp-thorp-17', 'dp-thorp-99', 'dp-thorp-106', 'dp-thorp-113', 'dp-thorp-145'].map((seed) => /** @type {[string, () => any]} */ ([`C ${seed}`, () => c(seed)])),
   ]);
   for (const [name, born] of NAMED) {
     test(`${name}: the page prints the debt (the tension's line), and the viability line does not say it pays its way`, () => {

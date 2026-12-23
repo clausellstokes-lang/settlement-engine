@@ -59,8 +59,7 @@ function bornCensus(/** @type {string} */ seed) {
   return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
 }
 /** the brewers of the census's 720 that held the tavern secret with no tavern-kind house at the base (measured at f1ca75555) */
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-village-16
-const BREWER_NO_TAVERN = Object.freeze(['r2r-village-24', 'r2s-insurgency-village-0']);
+const BREWER_NO_TAVERN = Object.freeze(['r2r-village-16', 'r2s-insurgency-village-0']);
 /** a brewer beside a tavern that holds it (the thirty, at the base and the tip) */
 const BREWER_TAVERN = 'bar0-metropolis-calm-rand-47';
 
@@ -71,16 +70,14 @@ const NOT_BROUGHT = Object.freeze([
   // Council" -> "Council of Aldermen"), and its lens good moved from clay, not brought in, to grain, brought in. No other town of the
   // thirty holds a good that is not brought in (city-wartime-47 is the row above), so it is re-picked in its own shape's series:
   // the first bar0-town-calm-rand-N past the thirty whose lens good is clay and is not brought in (a judgement: the thirty hold none).
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-town-calm-rand-136
-  ['bar0-town-calm-rand-184', 'clay'], // the potter is failing: no clay lies near and none is brought in (11c.venture)
+  ['bar0-town-calm-rand-136', 'clay'], // the potter is failing: no clay lies near and none is brought in (11c.venture)
 ]);
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-metropolis-calm-rand-45
-const BROUGHT = Object.freeze([['bar0-metropolis-calm-rand-21', 'iron ore']]); // "Iron ore (local iron mines exhausted)"
+const BROUGHT = Object.freeze([['bar0-metropolis-calm-rand-45', 'iron ore']]); // "Iron ore (local iron mines exhausted)"
 /** the births the leaf is held equal to the page's reading on (the thirty's ten shapes, one seed each, and the three above) */
 const EQUAL_SEEDS = Object.freeze([
   'bar0-thorp-calm-rand-45', 'bar0-hamlet-calm-rand-45', 'bar0-hamlet-under_siege-rand-45', 'bar0-village-calm-rand-45',
   'bar0-village-famine-rand-45', 'bar0-town-calm-rand-45', 'bar0-town-occupied-rand-45', 'bar0-city-wartime-rand-45',
-  'bar0-city-under_siege+famine-rand-45', 'bar0-metropolis-calm-rand-45', 'bar0-metropolis-calm-rand-21', 'bar0-city-wartime-rand-47', 'bar0-town-calm-rand-136', 'bar0-town-calm-rand-184',
+  'bar0-city-under_siege+famine-rand-45', 'bar0-metropolis-calm-rand-45', 'bar0-city-wartime-rand-47', 'bar0-town-calm-rand-136',
   'bar0-town-occupied-rand-47', 'bar0-metropolis-calm-rand-46', 'bar0-village-calm-rand-47', 'bar0-town-calm-rand-47',
 ]);
 
@@ -249,8 +246,7 @@ describe('BAR8-DESKS-2 · 15e: `trade at work: building`, read the same on every
     expect(v3?.marks).toContain('no trade at work: building');
     // `over` calls a function with the base facts, so the keyed reader is handed as a function that returns it
     expect([admits(v3, over({ tradeAtWork: () => () => false })), admits(v3, over({ tradeAtWork: () => (/** @type {string} */ k) => k === 'building' }))]).toEqual([true, false]);
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-town-occupied-rand-45; was bar0-town-calm-rand-31
-    const CASES = /** @type {Array<[string, boolean]>} */ ([['bar0-city-wartime-rand-38', true], ['bar0-town-occupied-rand-47', true], ['bar0-town-occupied-rand-11', false], ['bar0-town-calm-rand-10', false]]);
+    const CASES = /** @type {Array<[string, boolean]>} */ ([['bar0-city-wartime-rand-38', true], ['bar0-town-occupied-rand-47', true], ['bar0-town-occupied-rand-45', false], ['bar0-town-calm-rand-31', false]]);
     expectNoSeedFailures(collectSeedFailures(CASES, ([seed, building]) => {
       const s = bornBar(seed);
       for (const [form, r] of /** @type {Array<[string, any]>} */ ([['record', s], ['public', toPublicSafe(structuredClone(s))], ['the share veil', projectShareVeil(toPublicSafe(structuredClone(s)), null)]])) {
@@ -268,8 +264,7 @@ describe('BAR8-DESKS-2 · 15e: `trade at work: building`, read the same on every
 // beside "Precious metals"), measured at the base 4446aecb5 over the 180 births (41 more of the 720). The leaf's family table is
 // a COPY of the need list's (`tradeListDisplay.js :: NEED_FAMILY_WORDS`), so it is held equal here IMPORT BY IMPORT to the page's
 // own `needMetBy`, and the counterfactual (the family imports struck) turns the atom false.
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-city-wartime-rand-32, no other bar0-city-wartime of 0 to 199 holds it
-const FAMILY_ONLY = Object.freeze(['bar0-town-occupied-rand-27', 'bar0-town-occupied-rand-49', 'bar0-city-wartime-rand-34', 'bar0-town-occupied-rand-35', 'bar0-city-wartime-rand-37']);
+const FAMILY_ONLY = Object.freeze(['bar0-town-occupied-rand-27', 'bar0-city-wartime-rand-32', 'bar0-city-wartime-rand-34', 'bar0-town-occupied-rand-35', 'bar0-city-wartime-rand-37']);
 describe('BAR8-DESKS-2 · 11c: the import leaf\'s family match, held to the need list\'s', () => {
   it('the five towns hold the atom by the family alone, the leaf agrees with `needMetBy` on every import, and striking the family imports turns it false', () => {
     expectNoSeedFailures(collectSeedFailures(FAMILY_ONLY, (seed) => {

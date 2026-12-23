@@ -54,9 +54,7 @@ const RED = /** @type {const} */ ([
   // the lowest dp-city in debt whose list does not
   ['C', 'dp-city-42', 'indebted'], ['V', 'dp-thorp-147', 'religious_conversion'], ['V', 'dp-hamlet-78', 'indebted'],
 ]);
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-town-60's list holds no creditor under the law before the grid's now, nor does any C town of 200
-// with a naming line; dp-town-23 of V is the lowest town that holds it and names it under both laws
-const KEPT = /** @type {const} */ ([['C', 'dp-city-93', 'indebted'], ['V', 'dp-town-23', 'indebted'], ['C', 'dp-town-142', 'religious_conversion'], ['V', 'dp-city-86', 'indebted']]);
+const KEPT = /** @type {const} */ ([['C', 'dp-city-93', 'indebted'], ['C', 'dp-town-60', 'indebted'], ['C', 'dp-town-142', 'religious_conversion'], ['V', 'dp-city-86', 'indebted']]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
 

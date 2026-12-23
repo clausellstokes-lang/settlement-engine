@@ -43,7 +43,7 @@ beforeAll(async () => {
 const hooks = (s) => [].concat(s.stress || []).filter(Boolean).flatMap((e) => crisisHooksOf(s, e).map((h) => h.text)).join(' ');
 
 /** Rows whose rule belongs to the seat law before the grid's (a crisis's own body under its old name): each is born under it. */
-const OLDER_LAW = new Set(['r2r-hamlet-4']);
+const OLDER_LAW = new Set(['r2r-hamlet-35']);
 
 /** [seed, words that must NOT print, what prints in their place] (READ-ALL row ids) */
 const FALSE = [
@@ -57,13 +57,10 @@ const FALSE = [
   ['r2s-slave_revolt-thorp-4', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11671
   ['r2s-religious_conversion-thorp-0', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11569
   ['r2s-slave_revolt-thorp-2', 'Elders: holds the seat', 'of the Elders, who holds the seat, and the right to it is already in dispute.'], // 11668
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-indebted-city-2, whose hook is another now; the lowest of its family that prints the sentence
-  ['r2s-indebted-city-30', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
+  ['r2s-indebted-city-2', 'come to terms: holds the seat.', 'of the Officials, who holds the seat, is the one who would come to terms.'], // B11049
   // the same card by id (`npc_fishing_community`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Akna Balam)
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-thorp-22 (Ah Dzulub Kutz), whose hook is another now; the lowest r2r-thorp that prints the sentence
-  ['r2r-thorp-25', 'Elders: holds the seat', 'it is aimed at Tlacoton of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-35; the lowest r2r-hamlet of the older law that prints the sentence
-  ['r2r-hamlet-4', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, whose power already carries more weight than whoever holds the seat, and gains as the seat weakens, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's
+  ['r2r-thorp-22', 'Elders: holds the seat', 'it is aimed at Ah Dzulub Kutz of the Elders, who holds the seat, and the right to it is already in dispute.'], // B11090
+  ['r2r-hamlet-35', 'of The Independent Bloc, who already carries more weight', 'of the Independent Bloc, whose power already carries more weight than whoever holds the seat, and gains as the seat weakens, is stirring it.'], // batch 3's inheritor read: the power's standing, not the person's
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-insurgency-town-0 lit turns its insurgency on the town hall
   // ("whoever wins it over decides how the insurgency goes"); the lowest r2s-insurgency-town whose hook names the Guard as the loser is
   // town-33 (33 75 102 103 104 124 of 200), the row's own line restored
@@ -80,7 +77,7 @@ const KEEP = [
   // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same line, its holder named by the
   // Latin-inspired row (was Lepidus Brutus)
   // RE-AIMED 2026-12-22 (the grid's law): the occupier's power is "The Occupiers" (were r2r-thorp-1 and the Occupation Authority)
-  ['r2s-occupied-thorp-0', "the occupier's orders come through Gozfrid of the Occupiers."], // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same seed, was Swanahilt; a clause that says its reason
+  ['r2s-occupied-thorp-0', "the occupier's orders come through Swanahilt of the Occupiers."], // a clause that says its reason
 ];
 
 describe('TAIL-CRISIS batch 3: the cast hook says its reason of the holder', () => {

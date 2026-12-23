@@ -46,17 +46,14 @@ const birthApp = (seed) => {
 };
 
 /** The reader's 36 towns where the key was false (W2-C-LEAVES-11, measured at 92d36e5f9), and round three's governed town. */
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): in six of them no criminal power governs or dominates and no guild runs the trade now
-// (r2r-metropolis-0, r2s-religious_conversion-city-3, r2s-slave_revolt-metropolis-3, r2s-wartime-city-2,
-// rr3-metropolis-slave_revolt-rand-3, rr3-metropolis-under_siege+famine-rand-2); each is the first other of its own shape that holds it
-const ONE_ORGANISATION = ['r2r-city-16', 'r2r-city-50', 'r2r-city-56', 'r2r-metropolis-4', 'r2r-metropolis-5', 'r2r-metropolis-7',
+const ONE_ORGANISATION = ['r2r-city-16', 'r2r-city-50', 'r2r-city-56', 'r2r-metropolis-0', 'r2r-metropolis-5', 'r2r-metropolis-7',
   'r2r-metropolis-21', 'r2r-metropolis-25', 'r2s-politically_fractured-metropolis-1', 'r2s-recently_betrayed-metropolis-3',
-  'r2s-plague_onset-city-3', 'r2s-religious_conversion-city-4', 'r2s-religious_conversion-metropolis-0', 'r2s-slave_revolt-metropolis-4',
-  'r2s-wartime-city-6', 'rr3-city-calm-port-0', 'rr3-city-under_siege-port-0', 'rr3-city-famine-rand-0', 'rr3-city-famine-rand-4',
+  'r2s-plague_onset-city-3', 'r2s-religious_conversion-city-3', 'r2s-religious_conversion-metropolis-0', 'r2s-slave_revolt-metropolis-3',
+  'r2s-wartime-city-2', 'rr3-city-calm-port-0', 'rr3-city-under_siege-port-0', 'rr3-city-famine-rand-0', 'rr3-city-famine-rand-4',
   'rr3-city-famine-rand-5', 'rr3-city-occupied-rand-5', 'rr3-city-indebted-rand-4', 'rr3-city-recently_betrayed-rand-0',
   'rr3-city-mass_migration-rand-3', 'rr3-metropolis-famine-port-0', 'rr3-metropolis-occupied-rand-4', 'rr3-metropolis-indebted-rand-0',
   'rr3-metropolis-recently_betrayed-rand-0', 'rr3-metropolis-succession_void-rand-4', 'rr3-metropolis-insurgency-port-1',
-  'rr3-metropolis-slave_revolt-rand-1', 'rr3-metropolis-slave_revolt-rand-4', 'rr3-metropolis-under_siege+famine-rand-3',
+  'rr3-metropolis-slave_revolt-rand-3', 'rr3-metropolis-slave_revolt-rand-4', 'rr3-metropolis-under_siege+famine-rand-2',
   'rr3w-metropolis-famine-isolated-0', 'rr3w-metropolis-famine-river-1', 'rr3w-metropolis-calm-river-0',
   'rr2s-city-calm-rand-1'];
 /** The guard towns: rival rings the ruling keeps (the roster's rival gangs alone; two minor rings; a minor guild seat beside them). */

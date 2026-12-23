@@ -11,7 +11,7 @@
  *       and the Defense card's join from the label to its house (`criminalOpMark`) still finds the house;
  *   (c) THE CROSS TEST (the ledger-leak ruling LL-7 (5), as ruled in 124e-3): the criminal power renamed and its card hidden
  *       on the share: its born name stands in the served record ONLY inside a shown house's own label (counted).
- * Every rename is the store's own action, on corpus births (C dp-hamlet-6, C dp-metropolis-59).
+ * Every rename is the store's own action, on corpus births (C dp-hamlet-0, C dp-metropolis-59).
  */
 import { describe, test, expect, beforeAll } from 'vitest';
 import { create } from 'zustand';
@@ -61,8 +61,7 @@ const W = '[\\p{L}\\p{N}\\p{M}_]';
 /** @type {any} */ let hamlet; /** @type {any} */ let metro;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-hamlet-6, was dp-hamlet-0, which holds no Elder Council now
-  hamlet = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-6', customContent: {} }); // its rule belongs to the seat law before the grid's
+  hamlet = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-0', customContent: {} }); // its rule belongs to the seat law before the grid's
   metro = generateSettlementPipeline({ ...birthConfig({ settType: 'metropolis' }), _seatLawVersion: 2 }, null, { seed: 'dp-metropolis-59', customContent: {} });
 }, HEAVY);
 

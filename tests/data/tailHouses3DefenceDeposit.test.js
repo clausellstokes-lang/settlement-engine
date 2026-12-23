@@ -58,8 +58,7 @@ const RED = [
   ['r2r-town-2', 'Parish burial grounds', 'gate', 'burial beyond the gate', 'and burial out beyond the houses'],
   ['r2r-metropolis-14', 'Stone quarry', 'quarry', "Half the region's building stone was cut here.", 'worked whenever good stone can be had'],
   ['r2r-city-18', 'Stone quarry', 'quarry', 'has gone to every part of the region', 'at work whenever good stone can be had'],
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-27
-  ['r2r-city-1', 'Stone quarry', 'stone', "Much of the region's building stone was cut here.", 'A stone quarry and its dressing yards, worked whenever good stone can be had.'],
+  ['r2r-city-27', 'Stone quarry', 'stone', "Much of the region's building stone was cut here.", 'A stone quarry and its dressing yards, worked whenever good stone can be had.'],
   ['r2r-town-38', 'Mine', 'founding', 'the settlement grew around the mine', 'at the pithead, worked whenever ore can be had'],
   ['r2r-town-12', 'Mine', 'founding', 'the mine is the reason the settlement grew', 'with its winding gear and ore carts, worked whenever ore can be had'],
   ['r2r-town-45', 'Mine', 'founding', 'the mine is why the place grew at all', 'at the head, worked whenever ore can be had'],
@@ -71,8 +70,7 @@ const RED = [
 const KEEP = [
   ['r2r-metropolis-3', 'Citadel', 'fortress'],
   ['r2r-metropolis-3', WALLS, 'wall'],
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-11
-  ['r2r-city-24', 'Stone quarry', 'yards beside it for dressing the stone'],
+  ['r2r-city-11', 'Stone quarry', 'yards beside it for dressing the stone'],
   ['r2r-town-11', 'Mine', 'winding gear and ore carts'],
   ['r2r-city-4', 'Garrison', 'arms'],
   ['r2r-thorp-30', 'Fishing community', 'drying racks'],

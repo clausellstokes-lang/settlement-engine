@@ -57,13 +57,11 @@ describe('an apothecary works the medicinal herbs of the town\'s own ground (P1-
     expect(chainWorksResource(town(['Apothecary'], { nearby: ['hot_springs'] }), ['hot_springs'], 'medicinal herbs'), 'D34: the springs give no herbs').toBe(false);
   });
 
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-village-47's herbs are filed Full now, and r2r-village-8's; r2r-village-20 (an apothecary on its
-  // grove, filed Partial) and r2r-village-125 (springs and a grove, no house the model knows, filed Partial) hold what each held
-  test('the census: an apothecary on its grove\'s herbs is worked (r2r-village-20; D34: the springs give none); r2r-town-17 has no herb card (the springs gave it); the model silent on r2r-village-125\'s herbs (D34)', () => {
-    const v20 = birthCensus('r2r-village-20');
-    expect(chainWorksResource(v20, ['ancient_grove'], 'medicinal herbs'), 'its grove (its foraging areas are spent)').toBe(true);
-    expect(chainWorksResource(v20, ['hot_springs'], 'medicinal herbs'), 'D34: the springs give none').toBe(false);
-    expect(gradeOf(v20, 'medicinal herbs'), 'filed Partial, stands').toBe('partial');
+  test('the census: an apothecary on its grove\'s herbs is worked (r2r-village-47; D34: the springs give none); r2r-town-17 has no herb card (the springs gave it); the model silent on r2r-village-8\'s herbs (D34)', () => {
+    const v47 = birthCensus('r2r-village-47');
+    expect(chainWorksResource(v47, ['ancient_grove'], 'medicinal herbs'), 'its grove (its foraging areas are spent)').toBe(true);
+    expect(chainWorksResource(v47, ['hot_springs'], 'medicinal herbs'), 'D34: the springs give none').toBe(false);
+    expect(gradeOf(v47, 'medicinal herbs'), 'filed Partial, stands').toBe('partial');
     const t17 = birthCensus('r2r-town-17');
     expect(t17.economicState.primaryImports, 'anchored: herbs come in by trade').toEqual(expect.arrayContaining(['Medicinal herbs']));
     expect(chainWorksResource(t17, ['hot_springs'], 'medicinal herbs')).toBe(false);
@@ -73,13 +71,13 @@ describe('an apothecary works the medicinal herbs of the town\'s own ground (P1-
     const local = localProductionAsPrinted(t17);
     expect(local.length, 'anchored: the row prints').toBeGreaterThan(0);
     expectAbsentWithAnchor(local, 'medicinal herbs', local[0], 'not "produced locally" beside a herb import');
-    const v125 = birthCensus('r2r-village-125');
-    expect((v125.resourceAnalysis.exploitation.partiallyExploited || []).map((/** @type {any} */ c) => c.rawResource), 'anchored: filed Partial').toContain('medicinal herbs');
+    const v8 = birthCensus('r2r-village-8');
+    expect((v8.resourceAnalysis.exploitation.partiallyExploited || []).map((/** @type {any} */ c) => c.rawResource), 'anchored: filed Partial').toContain('medicinal herbs');
     // RE-KEYED (D34): the herbs here were the springs' modelled chain; the springs give none now, and its grove's herbs
     // are not modelled, so the model is silent and the filed grade stands (the reader's law: "not known", never "not
     // worked"). NAMED FOR THE PAGE READER'S SEAT (`validationOnPage.js` / the record's `resourceGenerator.js`): the
     // filed Partial rests on a divine Healer alone (R3: divine healing works no herbs): one town, false, not this lane's.
-    expect(resourceWorkReading(v125, 'medicinal herbs').modelled, 'D34: the model is silent on its herbs').toBe(false);
-    expect(gradeOf(v125, 'medicinal herbs'), 'the filed grade stands (NAMED above)').toBe('partial');
+    expect(resourceWorkReading(v8, 'medicinal herbs').modelled, 'D34: the model is silent on its herbs').toBe(false);
+    expect(gradeOf(v8, 'medicinal herbs'), 'the filed grade stands (NAMED above)').toBe('partial');
   }, 60000);
 });

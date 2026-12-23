@@ -63,9 +63,7 @@ describe('powerSentenceName / powerPossessive', () => {
 describe('on a real run, no power-move line prints a slashed label or a plural "\'s"', () => {
   // lf-001/-009/-010 carried a plural "'s" at the base, lf-004/-006 a slashed label; lf-003/-007/-014 carry a
   // plural-named SUPPRESSED INSTITUTION in a body ("market squares", "merchant guilds", "mills") — the item-8 target.
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): lf-001 runs no power move now; lf-026 does, with a plural name's
-  // possessive in a body ("the Artisans' people are moving in")
-  const SEEDS = ['lf-026', 'lf-003', 'lf-004', 'lf-006', 'lf-007', 'lf-009', 'lf-010', 'lf-014'];
+  const SEEDS = ['lf-001', 'lf-003', 'lf-004', 'lf-006', 'lf-007', 'lf-009', 'lf-010', 'lf-014'];
   it('every power-move headline and body, on every seed', async () => {
     const { analyze } = await import('../../scripts/generate-landing-fixture.mjs');
     const failures = collectSeedFailures(SEEDS, (seed) => {

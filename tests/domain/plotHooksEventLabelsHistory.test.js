@@ -17,9 +17,7 @@ const birth = (seed) => {
   const m = seed.match(/^rr3-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-rand-(\d+)$/);
   return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true }), null, { seed, customContent: {} });
 };
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): were rr3-thorp-calm-rand-4 and rr3-thorp-under_siege-rand-1, whose Purge
-// (an occupation's infiltration) they no longer hold; -22 holds an occupation, and -15 the Purge, as the old one did
-const SEEDS = ['rr3-thorp-calm-rand-1', 'rr3-thorp-politically_fractured-rand-2', 'rr3-thorp-calm-rand-22', 'rr3-thorp-under_siege-rand-15'];
+const SEEDS = ['rr3-thorp-calm-rand-1', 'rr3-thorp-politically_fractured-rand-2', 'rr3-thorp-calm-rand-4', 'rr3-thorp-under_siege-rand-1'];
 const HISTORY_NAME = { exile_return: 'Occupation', occupation_infiltration: 'Infiltration' };
 const TOWNS = {};
 beforeAll(async () => {

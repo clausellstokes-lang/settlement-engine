@@ -141,8 +141,7 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     expect(v28.economicState.safetyProfile.guardEffectivenessDesc, 'C200637: the draw is not moved').toMatch(PAPER);
     expect(deriveGuardAssessment(v28, { audience: 'owner' })).toMatch(/^The local watch is thinly kept\b/);
     // C199950 (9a.militia): the Safe line beside a militia alone
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-village-calm-rand-27, now bar0-village-calm-rand-24, a militia alone
-    const v27 = town('bar0-village-calm-rand-24');
+    const v27 = town('bar0-village-calm-rand-27');
     expect(v27.economicState.safetyProfile.safetyDesc).toMatch(MILITIA_PRESENT);
     expect(deriveSafetyLine(v27, { audience: 'owner' })).toContain(MILITIA_TURNS_OUT);
     // C51048 (9a.pay, 10e-pay): "well paid" beside the commander's own pay cut
@@ -169,8 +168,7 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     expect(criminalOpMark(s30, 'Smuggling Network')).toBe(null);
     // C43177 (9a.wave): the ring's "keeps the streets quiet" is refused beside a crime wave; the next vantage in rank
     // prints (point 121: w28's rank heads with the streets vantage, RING-2 > RING-4 > RING-1 > RING-3)
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-city-wartime-rand-28, now bar0-city-wartime-rand-14, one ring beside a crime wave
-    const w28 = town('bar0-city-wartime-rand-14');
+    const w28 = town('bar0-city-wartime-rand-28');
     expect([crimeWaveStands(w28), criminalStructureKeyOf(w28)]).toEqual([true, 'organized']);
     expect(deriveCriminalStructure(w28)?.note).toMatch(/^Ask who runs crime here and the answer is one ring\./);
   }, 600_000);

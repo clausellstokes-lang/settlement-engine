@@ -98,8 +98,7 @@ describe('the half-way line names only the houses the roster lacks by kind (item
   }, 60000);
 
   test('H23: on the census\'s towns, no gap row and no half-way line names as missing a house the roster holds by family or by ladder', () => {
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-49 holds no half-way line now; r2r-town-115 does, the same hides line, so the arm reads a live one
-    const seeds = ['r2r-town-31', 'r2r-town-39', 'r2r-town-115', 'r2r-city-27', 'r2r-city-32', 'r2r-city-55', 'r2s-insurgency-city-2'];
+    const seeds = ['r2r-town-31', 'r2r-town-39', 'r2r-town-49', 'r2r-city-27', 'r2r-city-32', 'r2r-city-55', 'r2s-insurgency-city-2'];
     /** The live roster holds a house of the named one's kind: the catalogue's family, or the ladder either way. @param {any} town @param {string} name */
     const heldByKind = (town, name) => {
       const want = familyOfInstitution({ name })?.key;
@@ -118,7 +117,7 @@ describe('the half-way line names only the houses the roster lacks by kind (item
       expect(everyMissing.filter((n) => heldByKind(town, n) && text.includes(n.toLowerCase())), `${seed}: a half-way line names a house the roster holds by kind`).toEqual([]);
     }), 'a gap row or a half-way line names a house the roster holds by kind');
     // ANCHORED: the arm read live gap rows and a live half-way line (at this tip 13 missing houses across six of the towns, and
-    // r2r-town-115's hides line), so its silences are the record's, not an empty read.
+    // r2r-town-49's hides line), so its silences are the record's, not an empty read.
     expect(read.gapNames, 'anchored: the towns hold gap rows naming missing houses').toBeGreaterThan(0);
     expect(read.halfWayLines, 'anchored: the towns hold a half-way line').toBeGreaterThan(0);
   }, 240000);
@@ -151,10 +150,8 @@ describe('R1: a house of the missing house\'s trade finishes the work, and one f
     }), 'a half-way line prints beside its finisher');
   }, 240000);
 
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-49 and r2s-mass_migration-town-0 print no hides line now; r2r-town-115 is the next town of the
-  // census's draw that does, and r2s-occupied-city-0 the first crisis birth of any size (no crisis town of the draw holds it)
-  test('the four true lines still print (Tanners alone): r2r-town-115, r2s-occupied-city-0', () => {
-    for (const seed of ['r2r-town-115', 'r2s-occupied-city-0']) {
+  test('the four true lines still print (Tanners alone): r2r-town-49, r2s-mass_migration-town-0', () => {
+    for (const seed of ['r2r-town-49', 'r2s-mass_migration-town-0']) {
       expect(halfWay(birthCensus(seed)), seed).toEqual(["Work on the animal hides here stops half-way: no leatherworkers' guild finishes it."]);
     }
   }, 120000);

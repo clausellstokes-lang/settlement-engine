@@ -122,19 +122,15 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
     });
     expectNoSeedFailures(failures);
     // WORDS-2 G9 (1): the own-crime cap lowers 7 of the 720 (measured at 0ec96f13d8 with the cap)
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 7 to 28 (d2c40b09df, safe or dangerous: more places' own crime reads a plain
-    // Unsafe or Dangerous, so the same cap, word for word, reaches more of them)
-    expect(lowered.length, 'G9 (1): the own-crime places the cap lowers in the 720').toBe(28);
+    expect(lowered.length, 'G9 (1): the own-crime places the cap lowers in the 720').toBe(7);
     // re-measured lit (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): the floor lifts 21 of the 720 lit (45 before the flip)
     // RE-AIMED 2026-12-23 (04556a41c8: the defence's crime part is a share cut of order, so fewer quiet places fall under strained): 21 to 7, the
     // same 7 under the seat law before
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 7 to 6 (d2c40b09df, safe or dangerous: one fewer quiet place falls under strained)
-    expect(lifted.length, 'BAR5-BAND LB1: the quiet places the floor lifts in the 720').toBe(6);
+    expect(lifted.length, 'BAR5-BAND LB1: the quiet places the floor lifts in the 720').toBe(7);
   }, 900_000);
 
   test('(c) the positive control: C42116, its stored line fires beside its row; the printed line is its twin', () => {
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-village-famine-rand-24
-    const t = town('bar0-village-famine-rand-0');
+    const t = town('bar0-village-famine-rand-24');
     const stored = t.economicState.safetyProfile.guardEffectivenessDesc;
     expect(rowPrinted(t), 'C42116: the page prints the law collapsed').toBe('Law & order · Collapsed');
     expect(stored, 'C42116: the draw is not moved').toBe(NO_WATCH_SMALL[3]);

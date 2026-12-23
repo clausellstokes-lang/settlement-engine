@@ -250,9 +250,7 @@ describe('force_unpaid_or_cut holds on its served arms alone (CAUSES-PARITY B)',
     // r2r-town-15 (A JUDGEMENT, AT ANOTHER SIZE; lit, the plan holds it, hamlet-17, village-23, town-19, town-22 and the two r2s cities).
     // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-15, r2s-religious_conversion-city-0 and r2s-recently_betrayed-city-1; the plan's
     // lowest r2r town with payCut and a crime wave is town-18, and its only r2s cities or metropolises with them are these two
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-18 and r2s-infiltrated-metropolis-3 hold no crime wave beside a cut pay now; r2r-town-0 is the
-    // plan's lowest r2r town with both, and r2s-plague_onset-metropolis-3 another crisis metropolis of the plan with them
-    const WANT = ['r2r-town-0', 'r2s-recently_betrayed-metropolis-3', 'r2s-plague_onset-metropolis-3'];
+    const WANT = ['r2r-town-18', 'r2s-recently_betrayed-metropolis-3', 'r2s-infiltrated-metropolis-3'];
     /** @type {Array<[string, any]>} */ let faults = [];
     beforeAll(async () => {
       const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
@@ -275,13 +273,13 @@ describe('force_unpaid_or_cut holds on its served arms alone (CAUSES-PARITY B)',
   });
 });
 
-// CAUSES-PARITY-2 F (PAGE-12; the first brief's F, the chair's (3)): THE LAW ON A BORN PLACE. hxd-city-48 (born as
+// CAUSES-PARITY-2 F (PAGE-12; the first brief's F, the chair's (3)): THE LAW ON A BORN PLACE. hxd-city-138 (born as
 // measures/page-7/sim.mjs births it) holds crime_wave by its black market alone, and the black market is its one hideable
 // house. On the gallery's hiding read (toPublicSafe, then the veil's default set) the house is gone and the served page prints
 // what the same place born WITHOUT the house (its twin: the record with the black market removed) prints; the owner's page
 // keeps the black market's own wording.
 describe('a hidden house prints what the place without it prints (CAUSES-PARITY-2 F)', () => {
-  it('hxd-city-48: served == the house-free twin; the owner keeps the black market\'s wording', async () => {
+  it('hxd-city-138: served == the house-free twin; the owner keeps the black market\'s wording', async () => {
     const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
     const { birthConfig, loadGenerationLawPayloads } = await import('../../../src/domain/density/densityCreateBoundary.js');
     const { DEFAULT_CONFIG } = await import('../../../src/store/configSlice.js');
@@ -292,8 +290,7 @@ describe('a hidden house prints what the place without it prints (CAUSES-PARITY-
     await loadGenerationLawPayloads();
     // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): today a criminal power is counted in the city and is named before
     // the black market, so the case's city, whose crime wave stands by its black market alone, is born under the seat law before
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): hxd-city-138 holds no crime wave now; hxd-city-48 is the lowest city that stands as it did
-    const doc = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), _seatLawVersion: 2 }, null, { seed: 'hxd-city-48', customContent: {} }));
+    const doc = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), _seatLawVersion: 2 }, null, { seed: 'hxd-city-138', customContent: {} }));
     const hide = (/** @type {any} */ r) => { const pub = toPublicSafe(r); return applyVeil(pub, resolveVeil(defaultVeilFor(pub), null)); };
     const isBlackMarket = (/** @type {any} */ i) => CAUSE_HOUSES.blackMarket.has(String(i?.name ?? '').trim().toLowerCase());
     const row = /** @type {any} */ (TENSION_CAUSES.crime_wave.causes.find((c) => c.id === 'black_market'));

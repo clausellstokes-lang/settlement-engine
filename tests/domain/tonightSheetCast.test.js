@@ -17,7 +17,7 @@ import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { CrisisSections } from '../../src/pdf/sections/CrisisSections.jsx';
 import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
-import { institutionHouseLabelShownIn } from '../../src/domain/display/institutionDisplayNameShown.js';
+import { institutionHouseLabel } from '../../src/domain/display/institutionDisplayName.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const KINDS = Object.keys(STRESS_TYPE_MAP);
@@ -113,8 +113,7 @@ describe('the print block and the journal page print the Crisis tab\'s cast', ()
           // never did — a HOUSE row "Inns and taverns (district)" and a person "Nessa O'Dwyer" — whose parentheses and
           // apostrophes the page escapes; the comparison reads the page with its escapes removed, the claim unchanged.
           // RE-KEYED (R2-CODE-B round 3, ruling (a)): the journal names a HOUSE row by its label too (moved up).
-          // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): seeds 7 and 13 are steppe places now, whose wayside shrine prints as their people's cairn on both; the house's label is read for the town, as the tab's door reads it
-          const shown = r.kind === 'institution' ? institutionHouseLabelShownIn(r.name, s) : r.name;
+          const shown = r.kind === 'institution' ? institutionHouseLabel(r.name) : r.name;
           if (!crisisPage.markdown.includes(esc(shown))) throw new Error(`journal misses ${r.name}`);
           // re-keyed by identity (SW-9b-B A13): the print reads as the tab does, "{role}: {name} · {reason}" (the reason a
           // fragment, never a sentence after a full stop).

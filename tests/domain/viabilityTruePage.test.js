@@ -140,12 +140,10 @@ describe('G72 (6): no feeds-itself line beside an arriving "Preserved provisions
   const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
   /** The lines that say the place feeds itself (the reader's L1, L2, L4, L5). */
   const FEEDS_ITSELF = /feeds itself|eats it grows|grows what it eats/;
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): neither buys preserved provisions in now; C dp-town-5 and r7x-town-145 are the first of their families that do and
-  // that say they feed themselves where the provisions are taken off the list (measured)
-  test('r7x-town-145 and C dp-town-5 print a viability line, and not one that says the place feeds itself', () => {
+  test('r7x-town-68 and C dp-town-101 print a viability line, and not one that says the place feeds itself', () => {
     const towns = [
-      generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'town' }), null, { seed: 'r7x-town-145', customContent: {} }),
-      c('dp-town-5'),
+      generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'town' }), null, { seed: 'r7x-town-68', customContent: {} }),
+      c('dp-town-101'),
     ];
     for (const s of towns) {
       expect(tradeListsAsPrinted(s).imports.map(String), 'the premise: Preserved provisions arrive').toContain('Preserved provisions');
@@ -184,16 +182,13 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
     // RE-POINTED by RULING 122-B-5: its timeline's outside_debt event is the town's past, not a debt in force, so only its
     // Weak Economic Survival row stands the savings line down; its pays-its-way line may print again
     ['dp-thorp-42', 'Economic Survival Weak (a past Debt Crisis is not owing)', [['DS-ECO-8', 'COMFORTABLE', 2]]],
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-thorp-99 and dp-village-141 owe no one now; dp-town-52 and dp-village-67 owe by the tension alone, and
-    // each draws the row's line where its `no place debt` is taken off (measured)
-    ['dp-town-52', 'the outside_debt tension', [['DS-ECO-1', 'COMBINATION C3: the middle rungs', 2]]],
-    ['dp-village-67', 'the outside_debt tension', [['DS-ECO-8', 'COMFORTABLE', 1]]],
+    ['dp-thorp-99', 'the outside_debt tension', [['DS-ECO-1', 'COMBINATION C3: the middle rungs', 2]]],
+    ['dp-village-141', 'the outside_debt tension', [['DS-ECO-8', 'COMFORTABLE', 1]]],
     // RULING 122-B-2 (F6, UNIT 2 (c)): the MODERATE row and the CRITICAL band, each held by a town its removal moves (the
     // measure at this tip: without the MODERATE row these print v3, "pays its own way and has a little in hand"; with
     // CRITICAL not counted as nothing laid by, dp-thorp-107 prints COMFORTABLE v2, "put things by")
     ['dp-hamlet-14', 'Economic Survival Weak (the MODERATE row)', [['DS-ECO-8', 'MODERATE', 3]]],
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-village-45 owes no one now; dp-hamlet-11 owes, and draws v3 where the row's marks are taken off (measured)
-    ['dp-hamlet-11', 'a place debt in force (the MODERATE row)', [['DS-ECO-8', 'MODERATE', 3]]],
+    ['dp-village-45', 'a place debt in force (the MODERATE row)', [['DS-ECO-8', 'MODERATE', 3]]],
     ['dp-thorp-107', 'Economic Survival Critical', [['DS-ECO-8', 'COMFORTABLE', 1], ['DS-ECO-8', 'COMFORTABLE', 2]]],
   ]);
   for (const [seed, side, lines] of NAMED) {
@@ -219,11 +214,10 @@ describe('RULING-R B2: no savings or pays-its-way line beside a present place de
     expect(String(deriveViability(s).summary)).toMatch(/^VIABLE/);
     expect(String(deriveViability(s).summary)).toBe(String(deriveViability(withoutDebtHooks(s)).summary));
   }, 120000);
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-thorp-105's past holds no Debt Crisis now; dp-thorp-8 is the family's first that does, its hook printed
-  test('C dp-thorp-8 (a Debt Crisis 73 years back whose hook prints): not owing; its solvent header line prints again', () => {
-    const s = c('dp-thorp-8');
+  test('C dp-thorp-105 (a Debt Crisis 64 years back whose hook prints): not owing; its solvent header line prints again', () => {
+    const s = c('dp-thorp-105');
     const ev = (s.history.historicalEvents || []).filter((/** @type {any} */ e) => e.templateType === 'outside_debt');
-    expect(ev.map((/** @type {any} */ e) => e.yearsAgo)).toContain(73);
+    expect(ev.map((/** @type {any} */ e) => e.yearsAgo)).toContain(64);
     expect(collectPlotHooks(s).some((h) => h.category === 'history' && (h.parties || []).some((p) => p.kind === 'history' && ev.some((e) => e.name === String(/** @type {any} */ (p).eventId)))), 'the premise: its hook prints').toBe(true);
     expect(owesDebtShown(s)).toBe(false);
     const header = economyDeskRead(s).prosperityHeader;
@@ -342,8 +336,7 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
     // Debt Crisis hook alone, which is no debt in force; they leave the list (the line's 122-B-4 block pins that C's two owe for no
     // one; V dp-village-6 now prints C3 v1, a margin line beside no debt).
     // RE-AIMED 2026-12-22 (the grid's law): C dp-town-133 owes no one now; the family's first town that owes, dp-town-13
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): C dp-town-83 and V dp-city-2 owe no one now; C dp-town-52 and V dp-city-92 owe
-    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-52', 'C:dp-town-13', 'V:dp-city-92'];
+    const OWE = ['C:dp-thorp-0', 'C:dp-thorp-29', 'C:dp-town-83', 'C:dp-town-13', 'V:dp-city-2'];
     const got = OWE.map((key) => { const s = born(key); const r = slots(s); return [key, owesDebtShown(s), Object.values(r).filter((v) => SOLVENT.has(v) || v === 'EMPTY')]; });
     expect(got).toEqual(OWE.map((key) => [key, true, []]));
   }, 240000);
@@ -352,9 +345,7 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
     expect(got.map(([key, debt, rung]) => [key, debt, rung === 'MODERATE#4'])).toEqual([['C:dp-thorp-0', true, false], ['C:dp-thorp-34', true, false]]);
   }, 120000);
   test('the comfortable towns whose standing tile was EMPTY now speak (their rung is drawn)', () => {
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): C dp-village-5 and -13 are comfortable no longer and V dp-city-2 owes no one; C dp-village-9 and -67 and V dp-city-142
-    // are comfortable places that owe
-    const EMPTIED = ['C:dp-village-9', 'C:dp-village-67', 'V:dp-thorp-107', 'V:dp-thorp-129', 'V:dp-village-6', 'V:dp-city-142'];
+    const EMPTIED = ['C:dp-village-5', 'C:dp-village-13', 'V:dp-thorp-107', 'V:dp-thorp-129', 'V:dp-village-6', 'V:dp-city-2'];
     expect(EMPTIED.map((key) => { const r = slots(born(key)).rung; return [key, /^COMFORTABLE#/.test(r)]; })).toEqual(EMPTIED.map((key) => [key, true]));
   }, 240000);
   // THE SURVEY'S JOIN (the twelfth chair's ruling of 2026-11-30 00:00 UTC): RE-POINTED under point 124's id key (52d8d175a, the line's
@@ -363,7 +354,7 @@ describe('SURVEY S-B2: the solvency slots beside a place debt, and beside nothin
   // alone that prints MODERATE v1, the line's own pick for RULING 122-B-2's edge (K2-7). dp-hamlet-84's Economic Survival row moves
   // ADEQUATE v2 -> v3 by the same key; its header and tile hold.
   test('THE EDGE: nothing laid by ALONE may still print the margin line (MODERATE v1); a town with neither prints what it printed', () => {
-    const edge = born('C:dp-thorp-24'); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was dp-thorp-13, comfortable now; dp-thorp-24 is the family's first that shows the edge
+    const edge = born('C:dp-thorp-13');
     expect([owesDebtShown(edge), nothingLaidByShown(edge), slots(edge).rung]).toEqual([false, true, 'MODERATE#1']);
     const innocent = born('C:dp-hamlet-84');
     expect([owesDebtShown(innocent), nothingLaidByShown(innocent), slots(innocent)]).toEqual([false, false,
@@ -410,11 +401,9 @@ describe('RULING 122-B-2: no yearly-surplus line beside a place debt in force', 
   };
   // [seed, the slot's pool at the tip, the slot]: each printed a refused vid beside a place debt at 003fd3b07
   const OWES = /** @type {Array<[string, 'header'|'rung']>} */ ([
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-metropolis-138 and dp-town-83 owe no one now; dp-city-9 and dp-town-52 owe, and each draws C3 v2 where its
-    // `no place debt` is taken off (measured)
-    ['dp-thorp-0', 'header'], ['dp-thorp-0', 'rung'], ['dp-thorp-29', 'rung'], ['dp-city-9', 'header'], ['dp-town-52', 'header'],
+    ['dp-thorp-0', 'header'], ['dp-thorp-0', 'rung'], ['dp-thorp-29', 'rung'], ['dp-metropolis-138', 'header'], ['dp-town-83', 'header'],
   ]);
-  test('C dp-thorp-0, dp-thorp-29, dp-city-9, dp-town-52 (a place debt in force): no C3 v1/v2 header, no MODERATE v1/v3 tile', () => {
+  test('C dp-thorp-0, dp-thorp-29, dp-metropolis-138, dp-town-83 (a place debt in force): no C3 v1/v2 header, no MODERATE v1/v3 tile', () => {
     /** @type {Array<[string, string, boolean, boolean]>} */ const got = [];
     for (const [seed, slot] of OWES) {
       const s = c(seed);
@@ -430,14 +419,12 @@ describe('RULING 122-B-2: no yearly-surplus line beside a place debt in force', 
   // then hamlets, from 0) that under the id key holds "nothing laid by" alone (no place debt) and prints MODERATE v1: the
   // same meaning, that the cure still lets v1 print beside "nothing laid by" alone. A mutant (the v1 refusal widened to
   // `nothingLaidBy`) reds it.
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-thorp-13 is comfortable now; dp-thorp-24 is the family's first that shows the edge
-  test('the edge: C dp-thorp-24 (nothing laid by alone) still prints MODERATE v1', () => {
-    const s = c('dp-thorp-24');
+  test('the edge: C dp-thorp-13 (nothing laid by alone) still prints MODERATE v1', () => {
+    const s = c('dp-thorp-13');
     expect([owesDebtShown(s), nothingLaidByShown(s), slots(s).rung]).toEqual([false, true, ['MODERATE', 1]]);
   }, 120000);
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-village-19 has nothing laid by now; dp-village-82 is the family's first village with neither fact that prints the two
-  test('a place with neither fact: C dp-village-82 prints C3 v1 and MODERATE v1', () => {
-    const s = c('dp-village-82');
+  test('a place with neither fact: C dp-village-19 prints C3 v1 and MODERATE v1, as it printed', () => {
+    const s = c('dp-village-19');
     expect([owesDebtShown(s), nothingLaidByShown(s), slots(s)]).toEqual([false, false, { header: [C3, 1], rung: ['MODERATE', 1] }]);
   }, 120000);
 });
@@ -496,13 +483,11 @@ describe('SURVEY S-B-4: each of S-B2\'s five debt lines prints where the place o
   // `pickKeyOf`: the desks' draws key on the town's id, not `_seed`; probed: with the old key this case passes on the join unchanged):
   // STRONG v14 dp-town-83 -> dp-town-16, COMFORTABLE v5 dp-village-39 -> dp-village-141, C3 v4 dp-thorp-106 -> dp-thorp-0, each the first
   // C town of the old town's size (0..149) that owes and prints the line on the join (scanned); the three others hold.
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-town-16, dp-village-141 and dp-thorp-99 owe no one now; dp-town-52, dp-village-9 and dp-thorp-6 are the first of
-  // their sizes that owe and print the line
   const FIVE = /** @type {const} */ ([
-    ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-52', 'dp-town-2'],
-    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-village-9', 'dp-thorp-2'],
+    ['DS-DEF-2', 'Economic Survival: STRONG', 14, /^DS-DEF-2::Economic Survival: /, 'dp-town-16', 'dp-town-2'],
+    ['DS-ECO-8', 'COMFORTABLE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-village-141', 'dp-thorp-2'],
     ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 4, /^DS-ECO-1::/, 'dp-thorp-0', 'dp-thorp-2'],
-    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-6', 'dp-thorp-2'],
+    ['DS-ECO-1', 'COMBINATION C3: the middle rungs', 5, /^DS-ECO-1::/, 'dp-thorp-99', 'dp-thorp-2'],
     ['DS-ECO-8', 'MODERATE', 5, /^DS-ECO-8::(SUBSISTENCE|STRUGGLING|POOR|MODERATE|COMFORTABLE|PROSPEROUS|WEALTHY)$/, 'dp-thorp-29', 'dp-thorp-19'],
   ]);
   for (const [block, key, vid, slot, owes, clean] of FIVE) {
@@ -558,16 +543,14 @@ describe('S-D U2: the money lines of the high rungs stand down beside a place de
   // dp-thorp-5; v3 dp-thorp-14 -> dp-thorp-17 (v3 at dp-village-94 already bites); v5 dp-thorp-113 -> dp-village-94; v7 dp-village-27
   // -> dp-village-94; WEALTHY v1 V dp-city-126 -> V dp-metropolis-121; v3 V dp-hamlet-130 -> V dp-hamlet-118, V dp-village-133 ->
   // V dp-village-138.
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): C dp-village-94, dp-thorp-17 and V dp-metropolis-121 owe no one now; each row on a town that owes and draws the line
-  // where its two marks are taken off (measured, the same mutant)
   const MOVED = /** @type {const} */ ([
-    [/^DS-ECO-1::/, `${C1}#2`, 'V:dp-village-94'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-hamlet-19'],
+    [/^DS-ECO-1::/, `${C1}#2`, 'C:dp-village-94'], [/^DS-ECO-1::/, `${C1}#7`, 'C:dp-thorp-17'],
     [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#1', 'C:dp-thorp-5'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-thorp-17'],
-    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-thorp-23'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-town-141'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#5', 'C:dp-village-94'], [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#7', 'C:dp-village-94'],
     // S-E-6 (the chair's ruling of 19:55 UTC on the reader's ruling-check): PROSPEROUS v3 and WEALTHY v1 beside a debt in force (C 2,
     // V 1). Built in U2 (4ff4979d7) before the ruling, so this case lands GREEN: the place-debt side of PROSPEROUS v3 at C dp-village-94.
-    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-hamlet-36'],
-    [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-metropolis-85'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-118'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-138'],
+    [/^DS-ECO-8::PROSPEROUS$/, 'PROSPEROUS#3', 'C:dp-village-94'],
+    [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#1', 'V:dp-metropolis-121'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-hamlet-118'], [/^DS-ECO-8::WEALTHY$/, 'WEALTHY#3', 'V:dp-village-138'],
   ]);
   for (const [slot, line, key] of MOVED) {
     test(`${key}: ${line} no longer prints beside the fact that rules it out, and the tile is not empty`, () => {

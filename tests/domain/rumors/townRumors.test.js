@@ -19,9 +19,6 @@ import { CRIMINAL_KINDS } from '../../../src/domain/voices/houseFamily.js';
 
 const TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const PER_TIER = 3;
-/** RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the thorps are 0, 1 and 7 (were 0 to 2): none of the eighteen
- * told a true rumor of a secret any more, and rm-thorp-7 does, so the lead's case reads one */
-const AT = /** @type {Record<string, number[]>} */ ({ thorp: [0, 1, 7] });
 /** @type {Array<{ seed: string, tier: string, s: Record<string, any> }>} */ const born = [];
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
@@ -29,7 +26,7 @@ beforeAll(async () => {
   await dens.loadGenerationLawPayloads();
   for (const tier of TIERS) {
     for (let i = 0; i < PER_TIER; i += 1) {
-      const seed = `rm-${tier}-${AT[tier]?.[i] ?? i}`;
+      const seed = `rm-${tier}-${i}`;
       born.push({ seed, tier, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier }), null, { seed, customContent: {} }) });
     }
   }

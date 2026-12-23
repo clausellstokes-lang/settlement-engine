@@ -75,33 +75,28 @@ function cfgFor(seed) {
   return birthConfig({ ...DEFAULT_CONFIG, ...(m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] }), settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true });
 }
 
-/** R7's towns that admitted ONE line at the base (each pool's hardest), and one that admitted two, by the pool they draw.
- * RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): each town here draws the label it stands under, and over
- * its facts the pool's base lines (the first BASE_COUNTS of them) admit one or two; the towns before no longer drew their label */
+/** R7's towns that admitted ONE line at the base (each pool's hardest), and one that admitted two, by the pool they draw */
 const SHORT = {
-  Moderate: ['r2r-thorp-8', 'r2r-hamlet-20', 'r2r-hamlet-48', 'r2r-thorp-0'],
-  Safe: ['r2r-thorp-2', 'r2r-thorp-3', 'r2r-thorp-4'],
-  'Very Safe': ['r2r-thorp-12', 'r2r-hamlet-11'],
-  Unsafe: ['r2r-hamlet-54', 'r2r-village-10', 'r2r-village-15', 'r2r-village-32'],
+  Moderate: ['bar0-hamlet-calm-rand-45', 'bar0-thorp-calm-rand-31', 'r2r-hamlet-17', 'r2r-thorp-0'],
+  Safe: ['bar0-thorp-calm-rand-28', 'r2s-infiltrated-village-2', 'r2r-town-4'],
+  'Very Safe': ['bar0-village-calm-rand-36', 'r2r-hamlet-11'],
+  Unsafe: ['bar0-hamlet-calm-rand-27', 'bar0-hamlet-calm-rand-29', 'r2r-thorp-30', 'r2r-thorp-5005'], // LR6 (4): a household levy, no watch
 };
-/** a town of the 900 where each new line is the one the slot prints (measured at the tip over the 900).
- * RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the seeds before printed another line after the births
- * were dealt again; each below is a town where the same line is the one the slot prints, on all three forms */
+/** a town of the 900 where each new line is the one the slot prints (measured at the tip over the 900) */
 const PRINTS = [
-  { pool: 'Very Safe', vid: 6, seed: 'r2r-hamlet-11' },
-  { pool: 'Very Safe', vid: 7, seed: 'r2r-thorp-12' },
-  { pool: 'Safe', vid: 6, seed: 'r2r-thorp-2' },
-  { pool: 'Safe', vid: 7, seed: 'r2r-thorp-15' },
+  { pool: 'Very Safe', vid: 6, seed: 'bar0-village-calm-rand-36' },
+  { pool: 'Very Safe', vid: 7, seed: 'r2r-village-8' },
+  { pool: 'Safe', vid: 6, seed: 'r2r-town-10' }, // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-4
+  { pool: 'Safe', vid: 7, seed: 'r2r-thorp-28' },
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): bar0-thorp-calm-rand-28 lit holds no crime
   // wave (Safe v8 presumes one); no bar0 calm thorp, hamlet or village 0..149 and no small town of the census prints v8
   // lit; of the second reader's fresh 5000..5099 (this file's own cfgFor) r2r-village-5004 prints it on all three forms.
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-hamlet-5020, was r2r-village-5004
-  { pool: 'Safe', vid: 8, seed: 'r2r-hamlet-5020' },
-  { pool: 'Moderate', vid: 9, seed: 'r2r-thorp-14' },
-  { pool: 'Moderate', vid: 10, seed: 'r2r-thorp-0' },
-  { pool: 'Unsafe', vid: 5, seed: 'r2r-hamlet-54' },
-  { pool: 'Unsafe', vid: 6, seed: 'r2r-village-32' },
-  { pool: 'Unsafe', vid: 7, seed: 'bar0-village-calm-rand-190' },
+  { pool: 'Safe', vid: 8, seed: 'r2r-village-5004' },
+  { pool: 'Moderate', vid: 9, seed: 'bar0-village-calm-rand-46' },
+  { pool: 'Moderate', vid: 10, seed: 'bar0-thorp-calm-rand-45' },
+  { pool: 'Unsafe', vid: 5, seed: 'bar0-hamlet-calm-rand-29' },
+  { pool: 'Unsafe', vid: 6, seed: 'bar0-hamlet-calm-rand-27' },
+  { pool: 'Unsafe', vid: 7, seed: 'r2r-thorp-5005' },
 ];
 
 /** item 2: cards whose SUPPLY family held only refused dependency lines at the base (measured over the 900), two under a siege */

@@ -1,7 +1,7 @@
 /**
  * governmentNameDoors127.test.js — CULTURE-TRUE 127, U6b (the thirteenth chair's rulings 127-5 (2) and 127-11 (3) of
  * 2026-11-30): AT EVERY DOOR A TOWN COMES IN BY, AN OLD GOVERNMENT NAME RESOLVES TO THE SAME GOVERNMENT AS THE NEW ONE.
- * Three V births whose governing power is renamed (dp-town-13 "Temple Council", dp-city-20 "High Temple Council",
+ * Three V births whose governing power is renamed (dp-town-26 "Temple Council", dp-city-20 "High Temple Council",
  * dp-town-7 "Council of Notables"), each with its OLD twin (the same record with the old name written in, as a town saved
  * before the rename holds it). Through each door, each way, the governing power resolves alike in every reader that keys on
  * its name (the seat table's kind, the office family and title, the fixer's title, the word matchers' "church" test), and
@@ -29,8 +29,7 @@ import { governmentMatchName } from '../../src/data/governmentNameAliases.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json'; // the census's V corpus (the plan rows U6b measured)
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was dp-town-26, ruled by its mages now; the lowest plan-V town a Temple Council governs
-const CASES = /** @type {const} */ ([['dp-town-13', 'Temple Council', 'Church Council'], ['dp-city-20', 'High Temple Council', 'Ecclesiastical Council'],
+const CASES = /** @type {const} */ ([['dp-town-26', 'Temple Council', 'Church Council'], ['dp-city-20', 'High Temple Council', 'Ecclesiastical Council'],
   ['dp-town-7', 'Council of Notables', 'Council of Aldermen']]);
 
 /** @param {any} t @returns {string} the governing power's stored name */

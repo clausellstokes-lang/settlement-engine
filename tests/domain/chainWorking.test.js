@@ -53,11 +53,8 @@ describe('the leaf on generated towns', () => {
     const village1 = birth('r2read-village-1');
     expect(village1.config.nearbyResources).toContain('coal_deposits'); // anchored: the coal is live
     expect(chainWorksResource(village1, 'coal_deposits')).toBe(false);
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was agree-village-1; no agree-village and no r2read-village of 0 to 199 holds
-    // live iron that no chain works now; the lowest agree-hamlet that does, its forest worked
-    const agree1 = birth('agree-hamlet-34');
+    const agree1 = birth('agree-village-1');
     expect(agree1.config.nearbyResources).toContain('iron_deposits'); // anchored: the iron is live
-    expect(agree1.config.nearbyResourcesDepleted).not.toContain('iron_deposits'); // anchored: listed above, and not spent
     expect(chainWorksResource(agree1, 'iron_deposits')).toBe(false);
     expect(chainWorksResource(agree1, 'managed_forest')).toBe(true);
     expect(chainWorksResource(birth('agree-village-5'), 'iron_deposits')).toBe(true);

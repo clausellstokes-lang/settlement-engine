@@ -54,8 +54,7 @@ const LIVING_KEY = '_livingContentLawVersion';
 
 /** K0's visitor pool: a city whose tensions the trouble law WOULD move. */
 const SIZE = 'city';
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): visitor-city-3's troubles are the same under both laws now; -0 is the family's first city the law moves
-const SEED = 'visitor-city-0';
+const SEED = 'visitor-city-3';
 const NOW = '2026-11-20T23:00:00.000Z';
 const TICK_REF = 'world_pulse.trouble-saved-town.1';
 const LONG = 180_000;

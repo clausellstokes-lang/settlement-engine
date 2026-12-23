@@ -45,11 +45,9 @@ const stakeOf = (s, power) => ([].concat(s.stress || []).find((/** @type {any} *
   .find((/** @type {any} */ k) => k.factionId === power);
 
 /** [seed] where the leadership was stored as untouched (the 8 of the census). */
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was town-0, town-3, city-2, metropolis-0 and -5, whose leadership outweighs the seat now;
-// the lowest four pairs whose leadership does not
-const FALSE = ['r2s-slave_revolt-town-1', 'r2s-slave_revolt-town-2', 'r2s-slave_revolt-city-1', 'r2s-slave_revolt-city-3', // RE-PICKED 2026-12-22 (the grid's law): were town-2 and city-3, whose leadership outweighs the seat now
+const FALSE = ['r2s-slave_revolt-town-0', 'r2s-slave_revolt-town-3', 'r2s-slave_revolt-city-1', 'r2s-slave_revolt-city-2', // RE-PICKED 2026-12-22 (the grid's law): were town-2 and city-3, whose leadership outweighs the seat now
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): metropolis-1 and -2, whose leadership outweighs the seat now, to -4 and -5
-  'r2s-slave_revolt-metropolis-3', 'r2s-slave_revolt-metropolis-4', 'r2s-slave_revolt-metropolis-6', 'r2s-slave_revolt-metropolis-7'];
+  'r2s-slave_revolt-metropolis-0', 'r2s-slave_revolt-metropolis-3', 'r2s-slave_revolt-metropolis-4', 'r2s-slave_revolt-metropolis-5'];
 
 describe('the revolt\'s own leadership is never untouched by the revolt', () => {
   /** The name the revolt's own power prints under since the grid's law (`data/blocNames.js`; was "Revolt Leadership"). */
@@ -72,8 +70,7 @@ describe('the revolt\'s own leadership is never untouched by the revolt', () => 
     // Revolt Leadership is hamlet-10 (10 32 72 138 159 of 200)
     // RE-PICKED 2026-12-22 (the grid's law): the lowest village and town whose leadership outweighs the seat (were hamlet-10, village-2)
     // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the lowest village and town of today (were village-6, town-2)
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the lowest of today again (were village-9, town-7)
-    expectNoSeedFailures(collectSeedFailures(['r2s-slave_revolt-village-0', 'r2s-slave_revolt-town-0'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2s-slave_revolt-village-9', 'r2s-slave_revolt-town-7'], (seed) => {
       expect(stakeOf(birth(seed), LEADERS), `${seed} KEEPS its earlier rule: the leadership outweighs the seat (gains)`).toEqual({ factionId: LEADERS, stake: 'gains', reason: STAKE_REASONS.gainsRival });
     }), 'KEEP rows: the leadership outweighs the seat');
   });

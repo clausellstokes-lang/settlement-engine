@@ -60,8 +60,7 @@ describe('the gap reader reads what trade brings; a need is not an import (patte
   // three towns printed (the check below read 0 there); each is replaced by the nearest town of its own shape (size, crisis)
   // whose page still prints a gap the lists name and none that arrives: r2r-city-48, r2s-plague_onset-town-19,
   // r2s-politically_fractured-city-27 (each on no road).
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2s-plague_onset-town-19 prints no gap its lists name now; -38 is the lowest town of the shape that does
-  for (const seed of ['r2r-city-48', 'r2s-plague_onset-town-38', 'r2s-politically_fractured-city-27']) {
+  for (const seed of ['r2r-city-48', 'r2s-plague_onset-town-19', 'r2s-politically_fractured-city-27']) {
     test(`${seed}: no gap names a good that arrives by trade; every gap good the lists name is a need`, () => {
       const town = birth(seed);
       const { arriving, needed } = importsAsPrinted(town);

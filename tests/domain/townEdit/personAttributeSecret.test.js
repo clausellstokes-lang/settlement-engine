@@ -31,9 +31,7 @@ describe('town editor: a person\'s secret, another option', () => {
       const save = frozenSave(town.settlement);
       const s = save.settlement;
       s.npcs.forEach((/** @type {any} */ card, /** @type {number} */ k) => {
-        // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): another fifth of each town's people (the fourth of each five was the first): on the first fifth no want is refused
-        // beside a new secret now, on this one the metropolis/riverside/port's is
-        if (k % 5 !== 4) return;
+        if (k % 5) return;
         const label = `${town.label} ${card.id}`;
         const first = personAttributeOptions(s, card.id, 'secret');
         expect(first.ok, `${label}: ${first.code}`).toBe(true);

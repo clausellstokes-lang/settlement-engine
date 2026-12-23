@@ -386,8 +386,7 @@ describe('(h) EVERY NAME A LINK: a link to a service lands on that service\'s ow
   test('each service\'s address on its own entry, the link landing there once, its category opened if shut', () => {
     // RE-AIMED 2026-12-22 (RUN 2, a sample that moved, the law of the seat): the city of this seed offers 125 services today, was 121
     // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): 121 again, was 125
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 120, was 121, by the houses the city holds now
-    expect(now['look-city / owner'].rows).toBe(120);
+    expect(now['look-city / owner'].rows).toBe(121);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
   });
 });

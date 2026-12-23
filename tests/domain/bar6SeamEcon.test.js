@@ -107,9 +107,8 @@ describe('SEAM-ECON item 8 (L3.outputs): a running card lists no output every ma
 });
 
 describe('SEAM-ECON item 4 (6c-arms): the Exports and the made list read the card\'s half-way iron', () => {
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-57, now r2r-town-63
-  test('r2r-town-63: ore worked half-way for want of a smelter: no tools or blades exported or made; its remedies stay; r2r-town-58 keeps its fine arms', () => {
-    const s = town('r2r-town-63');
+  test('r2r-town-57: ore worked half-way for want of a smelter: no tools or blades exported or made; its remedies stay; r2r-town-58 keeps its fine arms', () => {
+    const s = town('r2r-town-57');
     expect(s.economicState.primaryExports, 'anchored: the record exports the fine arms').toContain('Advanced weapons and armor');
     expect((s.resourceAnalysis?.gaps || []).some((/** @type {any} */ g) => g.chain === 'iron ore' && (g.missing || []).includes('Smelter')), 'anchored: the half-way gap').toBe(true);
     const ex = exportsAsPrinted(s), made = localProductionAsPrinted(s);

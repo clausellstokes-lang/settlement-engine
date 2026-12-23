@@ -61,7 +61,7 @@ describe('town editor: the political overlay, for the newcomer alone', () => {
     }
     expect(framed, 'some newcomer carries the overlay\'s secret').toBeGreaterThan(0);
     expect(presented, 'some newcomer carries the overlay\'s presentation').toBeGreaterThan(0);
-    expect(listedRepeats, 'secrets repeated and listed, pinned').toBe(0); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the fourteen towns' people hold other secrets, and no newcomer's repeats one; was 1
+    expect(listedRepeats, 'secrets repeated and listed, pinned').toBe(1);
   }, 180_000);
 
   test('chained adds: the merge\'s secret lines and the misfit settle, asked again, move no newcomer\'s secret', () => {

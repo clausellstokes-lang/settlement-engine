@@ -94,9 +94,7 @@ const CONFIG = Object.freeze({
   tradeRouteAccess: 'crossroads',
   monsterThreat: 'civilized',
 });
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was 'saved-place-town-7', whose standing and fortune no longer part under the fortune law;
-// of 1 to 8 the lowest where every step of the walk moves the place and every law's stamp reads apart (all nine cases)
-const SEED = 'saved-place-town-8';
+const SEED = 'saved-place-town-7';
 
 /** The register's rows, in its own order (the order `birthConfig` spreads the mints). */
 const ROWS = Object.freeze(Object.entries(TREE_LAWS));

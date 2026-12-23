@@ -4,7 +4,7 @@
  *
  * `defenseDisplay.js :: deriveCriminalStructure` read institution NAMES against a keyword ladder
  * that knows neither "Street gang" nor "Underground network", and never the power roster, so
- * soak1k-45 (a town with a street gang; was soak1k-759) and soak1k-393 (a Thieves' Guild faction holding power
+ * soak1k-759 (a town with a street gang) and soak1k-393 (a Thieves' Guild faction holding power
  * with no premises) both read null, and the Defense desk printed DS-DEF-4's
  * "structure null (nothing organized recognized)" pool: "No criminal infrastructure has been
  * identified at {settlement}." The fact now also reads the roster's criminal factions and the
@@ -28,11 +28,10 @@ describe('the criminal structure reads the roster and the one detector', () => {
     expect(criminalStructurePoolKey(deriveCriminalStructure(settlement)?.key)).not.toBe(NULL_POOL);
   });
 
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): soak1k-759 holds front businesses beside its gang now and reads organized; soak1k-45's gang stands alone
-  it('soak1k-45: a street gang is a semi-organized structure', () => {
+  it('soak1k-759: a street gang is a semi-organized structure', () => {
     // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): Organized Crime counts among the town's powers today, so the
     // town whose street gang stands alone is born under the seat law before
-    const { settlement } = birth(45, { _seatLawVersion: 2 });
+    const { settlement } = birth(759, { _seatLawVersion: 2 });
     expect(deriveCriminalStructure(settlement)?.key).toBe('semi-organized');
   });
 

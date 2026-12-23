@@ -588,8 +588,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
       expect(folded(container), JSON.stringify(store)).toEqual(want);
       expect(calls.filter(([op, key]) => op === 'get' && key === KEY).length, `${JSON.stringify(store)}: one read at mount`).toBe(1);
       expect(writes(calls), `${JSON.stringify(store)}: no write at mount`).toEqual([]);
-      // RE-AIMED 2026-12-23 (RUN 13, d276726373, not the tuning): the counter's queue, written a second after a case before this one, is set apart here too, by `isQueue`
-      expect([...new Set(calls.filter((c) => !isQueue(c)).map(([, key]) => key))], 'one key, never the old').toEqual([KEY]);
+      expect([...new Set(calls.map(([, key]) => key))], 'one key, never the old').toEqual([KEY]);
       cleanup();
       vi.restoreAllMocks();
     }

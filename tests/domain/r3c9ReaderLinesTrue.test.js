@@ -109,9 +109,7 @@ const BREWER_TOWNS = ['r2r-town-39', 'r2r-city-1', 'r2r-metropolis-3'];
 // r2r-town-58 is now also at odds with the Merchants, a second tie; the lowest r2r town whose only tie with the hall is that rung is -0
 // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): r2r-town-0 hunts no rival; the lowest r2r town whose only tie with
 // the hall is that rung is -38 (38 83 105 113 of 0..113)
-// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-38 and r2r-metropolis-11 hunt no rival; the lowest
-// r2r town and metropolis whose only competitive tie with the hall is that rung are -8 and -2 (8 24 51; 2 6 21)
-const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-8', 'r2r-city-16', 'r2r-metropolis-2'];
+const HUNTED_TOWNS = ['bar0-metropolis-calm-rand-4', 'r2r-town-38', 'r2r-city-16', 'r2r-metropolis-11'];
 const HOLD_ALONE = /make its orders hold alone|can no longer make them hold alone/;
 /** @param {any} s */
 const brewerStands = (s) => (s.institutions || []).some((/** @type {any} */ i) => /^brew/i.test(String(i?.name || '')));

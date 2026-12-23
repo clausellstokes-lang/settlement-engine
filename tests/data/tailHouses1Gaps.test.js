@@ -18,9 +18,6 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
-/** A house the maker refuses. RE-AIMED 2026-12-23 (the tuning, 3d53e4737e): a cobbler is an everyday trade and buys hides in, so no r2r-village of 0 to 3999 has a
- * tannery without them; the same village with its cobbler refused still does, with the same two texts. @type {Record<string, any>} */
-const REFUSED = { 'r2r-village-1472': { _institutionToggles: { 'village::Crafts::Cobbler': { allow: false } } } };
 /** A census town, as its births script makes it. */
 const bornCensus = (/** @type {string} */ seed) => {
   // LEFT-KEYS K2 (2026-11-18): a town of the 150 (`bar0-`), as CENSUS-3 seedcfg.mjs's bar0- arm births it
@@ -32,7 +29,7 @@ const bornCensus = (/** @type {string} */ seed) => {
   const forced = /^r2s-(.+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const calm = /^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const tier = forced ? forced[2] : /** @type {RegExpExecArray} */ (calm)[1];
-  const cfg = forced ? { ...DEFAULT_CONFIG, ...dials, settType: tier, selectedStressesRandom: false, selectedStresses: [forced[1]] } : { ...DEFAULT_CONFIG, ...dials, settType: tier, ...REFUSED[seed] };
+  const cfg = forced ? { ...DEFAULT_CONFIG, ...dials, settType: tier, selectedStressesRandom: false, selectedStresses: [forced[1]] } : { ...DEFAULT_CONFIG, ...dials, settType: tier };
   return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */ const born = new Map();
@@ -66,21 +63,17 @@ const RED = [
   ['r2r-city-48', 'Potter', 'Throws pottery at the wheel for the household', 'Pottery for the household'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-17 (its clay bought in now)
   ['r2r-village-34', 'Potter', 'Domestic ware thrown on the wheel', 'A wheel and a modest kiln for domestic ware'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-27 (its clay bought in now)
   ['r2r-city-48', 'Brickmaker', 'Moulds and fires clay bricks for construction.', 'Moulds and fires clay bricks for construction whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-10 (its clay bought in now)
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-49, whose house has its input now; the lowest r2r-metropolis with the gap and the same two texts
-  ['r2r-metropolis-125', 'Brickmaker', 'Shapes and fires clay into bricks for building.', 'Shapes and fires clay into bricks for building, whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-45 (its clay bought in now)
+  ['r2r-city-49', 'Brickmaker', 'Shapes and fires clay into bricks for building.', 'Shapes and fires clay into bricks for building, whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-45 (its clay bought in now)
   ['r2r-town-54', 'Brickmaker', 'Clay is moulded and fired into building brick here', 'Moulds and a kiln for building brick'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-28 (its clay bought in now)
   ['r2r-city-48', 'Vintner', 'Produces and ages wine', 'Presses and ages wine'],
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-metropolis-9, whose Vintner has its input now; no r2r town, city or metropolis of 0 to 199 lacks it with this text, the lowest crisis metropolis does
-  ['r2s-politically_fractured-metropolis-18', 'Vintner', 'Makes and ages wine', 'A cellar of presses and casks for wine'],
+  ['r2r-metropolis-9', 'Vintner', 'Makes and ages wine', 'A cellar of presses and casks for wine'],
   ['r2r-metropolis-54', 'Vintner', 'Wine pressed and matured, from local fruit or imported must, sold in bulk to the taverns', 'Wine pressed and matured from local fruit or imported must, when either comes to the cellar'],
   ['r2r-hamlet-1944', 'Dairy farmer', 'Keeps cattle or goats for milk, butter, and cheese.', 'A dairy for milk, butter, and cheese from cattle or goats'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-hamlet-12 (its gap gone); RE-KEYED 2026-11-18 (LASTCLOSE-DOORS): from r2r-hamlet-56 (its Common grazing land proves the pasture now: point 68, FR23)
   ['r2r-hamlet-714', 'Dairy farmer', 'Keeps a herd of cattle or goats for milk', 'A dairy for milk, butter, and cheese, from a herd'], // RE-KEYED 2026-11-18 (LASTCLOSE-DOORS): from r2r-hamlet-27 (its Common grazing land proves the pasture now: point 68, FR23)
   ['r2r-metropolis-58', 'Salt works', 'Evaporation pans or brine processing along the coast or riverbank.', 'Evaporation pans and brine-works, at work whenever brine can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-city-22 (its salt bought in now)
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-26, whose house has its input now; the lowest r2r-hamlet with the gap and the same two texts
-  ['r2r-hamlet-128', 'Charcoal burner', 'Turf-covered kilns burn wood slowly down to charcoal', 'Turf-covered kilns for burning wood slowly down to charcoal whenever wood can be had'],
+  ['r2r-hamlet-26', 'Charcoal burner', 'Turf-covered kilns burn wood slowly down to charcoal', 'Turf-covered kilns for burning wood slowly down to charcoal whenever wood can be had'],
   ['r2s-occupied-metropolis-3', 'Charcoal burner', 'What they make feeds the hottest fires in the settlement.', 'whenever wood can be had'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-17 (its gap gone); the same text, word for word
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-village-calm-rand-40, whose house has its logs now; the lowest r2r-village with the gap and the same two texts
-  ['r2r-village-221', 'Sawmill', 'It lifts what building and furniture-making the village can do.', 'whenever logs can be had, for building and furniture-making'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-14 (its logs bought in now); no town of the 720 bears it, this one of the 150 does
+  ['bar0-village-calm-rand-40', 'Sawmill', 'It lifts what building and furniture-making the village can do.', 'whenever logs can be had, for building and furniture-making'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-14 (its logs bought in now); no town of the 720 bears it, this one of the 150 does
   ['r2r-village-1472', 'Tannery', 'Converts hides into leather using oak bark. Foul', 'Converts hides into leather using oak bark, whenever hides can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-9 (its hides bought in now); RE-KEYED 2026-11-18 (LASTCLOSE-DOORS): from r2s-plague_onset-village-2 (its Common grazing land proves the pasture its hides come from now: point 68, FR21/FR23)
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's word of 16:44): re-keyed by identity from r2r-village-36, whose Fishmonger the record
   // now answers (BAR4-RECORD b7d3da983, R1, declared: the gap's writer reads the page's one reading; the town's food record names fish,
@@ -89,8 +82,7 @@ const RED = [
   // r2s-monster_pressure-village-2), none drawing this row's "Buys the catch" variant; this one draws the third variant, so its own
   // pair (the old text of a2550c0ef, its rewording) is the anchor. The "Buys the catch" twin stays in the data (a reachable state).
   // (That pair is RETIRED 2026-11-18, LEFT-KEYS K2: below the table.)
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-293, whose house has its input now or is gone; the lowest crisis town with the gap and the same two texts
-  ['r2s-religious_conversion-town-15', 'Glassblower', 'Small-scale glasswork: bottles', 'Small-scale glasswork, when sand can be had'],
+  ['r2r-town-293', 'Glassblower', 'Small-scale glasswork: bottles', 'Small-scale glasswork, when sand can be had'],
   ['r2r-town-406', 'Glassblower', 'Glass worked on a small scale: bottles', 'Glass worked on a small scale, whenever sand reaches the furnace'],
   ['r2r-town-9', 'Glassblower', 'A modest glassworks making bottles', 'A modest glassworks for bottles'],
 ];
@@ -118,9 +110,8 @@ const KEEP = [
   ['r2r-hamlet-2', 'Dairy farmer', /milk, butter, and (?:soft )?cheese/],
   ['r2r-hamlet-3', 'Salt works', /salt/],
   ['r2r-village-36', 'Charcoal burner', /charcoal/i],
-  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-village-11 and r2r-village-52, which hold no sawmill and no tannery now; the lowest r2r-villages that do, fed
-  ['r2r-village-0', 'Sawmill', /planks and beams/],
-  ['r2r-village-9', 'Tannery', /leather/],
+  ['r2r-village-11', 'Sawmill', /planks and beams/],
+  ['r2r-village-52', 'Tannery', /leather/],
   ['r2r-village-13', 'Fishmonger', /salt/],
 ];
 

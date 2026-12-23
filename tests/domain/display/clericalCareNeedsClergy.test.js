@@ -71,9 +71,7 @@ describe('clerical care is said only where clergy live (item 3)', () => {
     }), 'clerical care said where no clergy live, or lost where they do');
     // ruling (H) on the births: the 18 of the reader's 1,824 whose note printed "Major monasteries (5-10)." at f9db28270
     // (the census's two, a siege-and-famine metropolis, an occupied one): the healer's name with no count band
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the census's -32 and the siege-and-famine rand-0 keep no monastery named by a count now; -35 and
-    // rand-8 are the same two shapes that do
-    expectNoSeedFailures(collectSeedFailures(['r2r-metropolis-35', 'r2r-metropolis-51', 'rr3w-metropolis-under_siege+famine-rand-8', 'rr3w-metropolis-occupied-rand-1'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-metropolis-32', 'r2r-metropolis-51', 'rr3w-metropolis-under_siege+famine-rand-0', 'rr3w-metropolis-occupied-rand-1'], (seed) => {
       const town = seed.startsWith('rr3w-') ? birthReader(seed) : birthCensus(seed);
       expect(town.institutions.some((/** @type {{ name?: string }} */ i) => /\(\d+-\d+\)/.test(String(i.name)) && /monaster/i.test(String(i.name))), `anchored: ${seed} keeps a counted house`).toBe(true);
       expect(medical(town).note, seed).toMatch(/^Major monasteries\. Wounds/);

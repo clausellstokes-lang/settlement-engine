@@ -44,7 +44,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     const houses = town.institutions.filter((/** @type {any} */ i) => /^River (boatyard|ferry)$/.test(i.name));
     expect(houses.length, 'the village keeps both houses').toBe(2);
     const rows = servicesOf(town).filter((v) => /^River (boatyard|ferry)$/.test(v.institution));
-    expect(rows.map((v) => v.name).sort(), 'no service leaves the list').toEqual(['Barge construction', 'Boat repair', 'River crossing']); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same seed, its boatyard mends boats too
+    expect(rows.map((v) => v.name).sort(), 'no service leaves the list').toEqual(['Barge construction', 'River crossing']);
     const printed = [...houses.map((/** @type {any} */ i) => String(i.desc)), ...rows.map((v) => String(v.desc))];
     expect(printed.filter((t) => /\briver\b/i.test(t))).toEqual([]);
     expect(printed.join('\n')).toContain('across the water');
@@ -67,8 +67,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     ])];
     expect(texts.length, 'three catalogue texts and the six variants').toBe(9);
     expect(texts.filter((t) => STATE.test(String(t)))).toEqual([]);
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was rw3-metropolis-under_siege-1, whose quarry is not worked out now; the lowest of its family whose quarry is
-    expectNoSeedFailures(collectSeedFailures(['rw3-metropolis-calm-1', 'rw3-metropolis-under_siege-0'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['rw3-metropolis-calm-1', 'rw3-metropolis-under_siege-1'], (seed) => {
       const town = bornRw3(seed);
       expect(town.config.nearbyResourcesDepleted, seed).toContain('stone_quarry');
       const quarry = town.institutions.find((/** @type {any} */ i) => i.name === 'Stone quarry');
@@ -104,8 +103,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     const failures = collectSeedFailures([
       ['rr2s-thorp-calm-port-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
       ['rr2s-hamlet-calm-rand-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
-      // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was rw3-hamlet-calm-1, of another people now; the lowest of its family with that detail
-      ['rw3-hamlet-calm-14', 'A communal green, bathhouse, and well', 'A communal green, bathhouse, and well'],
+      ['rw3-hamlet-calm-1', 'A communal green, bathhouse, and well', 'A communal green, bathhouse, and well'],
     ], ([seed, gone, materialized]) => {
       const town = seed.startsWith('rr2s-') ? bornRr2s(seed) : bornRw3(seed);
       expect(String(town.culturalIdentity?.architecturalDetail).toLowerCase(), `${seed}: the materialized detail`).toContain(materialized.toLowerCase());
@@ -120,8 +118,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     expect(String(thorp.arrivalScene), 'the thorp\'s arrival scene names its town').toContain(thorp.name);
     // anchored: the same arrival scene is shown directly above to name its town (the scene's own hook)
     expect(String(thorp.arrivalScene)).not.toMatch(/answer one another across the roofs/);
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was rr2s-town-indebted-port-1, which has a smith now (an everyday trade); the one town of its family, 0 to 199, with none
-    const town = bornRr2s('rr2s-town-indebted-port-151');
+    const town = bornRr2s('rr2s-town-indebted-port-1');
     expect(town.institutions.some((/** @type {any} */ i) => /smith|forge/i.test(i.name)), 'no smith').toBe(false);
     expect(String(town.arrivalScene), 'the indebted town\'s arrival prints its crisis hook').toContain('outside creditor');
     // anchored: the same arrival scene is shown directly above to print its indebted hook
@@ -129,8 +126,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): Plaviets (rw3-hamlet-calm-1) keeps its smith, and its sense beat now draws
     // another true smith line ("A few finished spearheads lie on a workshop bench"); the same claim in a hamlet whose draw
     // is the smith's blade: rw3-hamlet-calm-57
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was rw3-hamlet-calm-57, whose scene draws another line now; the one hamlet of its family, 0 to 199, that draws the smith's blade
-    const hamlet = bornRw3('rw3-hamlet-calm-141');
+    const hamlet = bornRw3('rw3-hamlet-calm-57');
     expect(String(hamlet.arrivalScene)).toContain('A smith tests a new blade against a post');
     // anchored: the same arrival scene is shown directly above to print the smith's line
     expect(String(hamlet.arrivalScene)).not.toMatch(/most of it is the sound of blades being made/);

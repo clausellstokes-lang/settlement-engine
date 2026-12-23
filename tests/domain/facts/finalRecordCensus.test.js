@@ -77,9 +77,7 @@ describe('S-A census: the final record refuses no stored line the page prints (a
 
   it('NOT VACUOUS: over the STORED lines (what the base printed) the replay finds the measure\'s refusals', () => {
     const stored = towns.flatMap(({ id, town }) => findings(town, (i) => (typeof i.desc === 'string' ? i.desc.trim() : ''), collectPlotHooks(town).map((h) => h.text)).map((x) => `${id} ${x}`));
-    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was V:dp-metropolis-4, whose customs house is stored "by road or harbour" now; dp-metropolis-19 of the same
-    // sample stores the refused "by road" line
-    expect(stored.some((x) => x.startsWith('V:dp-metropolis-19 desc Customs house'))).toBe(true);
+    expect(stored.some((x) => x.startsWith('V:dp-metropolis-4 desc Customs house'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-12 desc Charcoal burner'))).toBe(true);
     expect(stored.some((x) => x.startsWith('C:dp-hamlet-26 hook: Someone is sabotaging both guilds'))).toBe(true);
     expect(stored.some((x) => x.startsWith('V:dp-hamlet-106 hook: A journeyman denied mastership'))).toBe(true); // HOOKS 3 (2026-12-21, the chair's ruling (a)): re-aimed from 'V:dp-town-107 hook: Three guards have gone missing' (the town no longer draws it since the hook stores grew); a stored person's hook is witnessed in finalRecordCensusPlanted.test.js
