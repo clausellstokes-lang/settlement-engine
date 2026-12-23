@@ -91,10 +91,11 @@ describe('each class holds under the hosted default (migration 212 part A)', () 
     // SERVER-VEIL 7: the save's checker joins the staff three (217 revokes it from anon and public; the guard calls it as the writing user)
     // EDIT MODE 10 (225): the five functions of Edit mode's maker join, each revoked from anon and public by 225
     // CHAIN 3 (228, the chair's ruling of 2026-12-21): the press of several eyes joins, revoked from anon and public by 228
-    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'save_dossier_part(uuid,text,jsonb)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'set_founder_chair_bio(text)', 'shared_page_status(uuid)', 'update_shared_page(uuid)']);
+    // 263 (2026-12-23): the thirteen calls of a person's private messages and the staff's reading of a reported one
+    expect(listed).toEqual(['_gallery_world_snapshot_is_safe(jsonb)', 'block_person_in_mail(uuid)', 'find_person_to_write(text)', 'get_my_mail_counts()', 'get_my_mail_export()', 'get_my_mail_settings()', 'get_my_mail_thread(uuid)', 'list_my_mail(text,text,integer,timestamp with time zone,text)', 'list_my_mail_blocks()', 'press_dossier_eyes(uuid,text[],boolean)', 'preview_shared_page(uuid,text)', 'read_reported_message(uuid)', 'report_private_message(uuid,text,text)', 'save_dossier_part(uuid,text,jsonb)', 'send_private_message(uuid,text,text,uuid,text,text,uuid)', 'set_curated(uuid,boolean,integer)', 'set_dossier_eye(uuid,text,boolean)', 'set_featured(uuid,boolean,integer)', 'set_featured_map(uuid,boolean,integer)', 'set_founder_chair_bio(text)', 'set_my_mail_state(text,uuid[],text)', 'set_my_mail_switch(boolean)', 'shared_page_status(uuid)', 'unblock_person_in_mail(uuid)', 'update_shared_page(uuid)']);
     expect(listed.filter((k) => FUNCTION_CLASSES[k] !== 'USER')).toEqual([]);
     expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY && !(f.authd && !f.anon)).map((f) => f.sig)).toEqual([]);
-    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(11);
+    expect(fns.filter((f) => f.sig in SIGNED_IN_ONLY).length).toBe(25);
   });
   it('the classes are populated (no vacuous pass)', () => {
     const n = (c) => fns.filter((f) => cls(f) === c).length;
