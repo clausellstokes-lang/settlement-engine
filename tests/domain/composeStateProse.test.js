@@ -355,7 +355,9 @@ describe('⭐ THE BASE-SIDE SYNTHESIS — every recorded cell, against the compo
       // THE FORGE STANDS (2026-12-23, c603fdb687; the owner's signing of 2026-12-20, 19:28:49 UTC), re-declared BY IDENTITY: 60 -> 85. MEASURED by
       // this arm: the same coordinate; 12 of the 25 are the two African-inspired cultures' cells (six a culture); the other 13 are one cell more in
       // each of eleven older cultures and two in the Germanic, where the forge deals the government fractured once more.
-      'DS-POW-1 :: governanceFractured true': { cells: 85, coordinates: ['vid 4 / index 3'] },
+      // 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a), re-declared BY IDENTITY: 85 -> 66, MEASURED by this arm: the same coordinate; the run's towns are
+      // governed otherwise (3d544685b9) and stand better with their people (d2c40b09df), so fewer read a government fractured.
+      'DS-POW-1 :: governanceFractured true': { cells: 66, coordinates: ['vid 4 / index 3'] },
       // W2-WRITE round 1, the cold list's corpus variants (2026-11-13), declared BY IDENTITY: the pool's player face, which
       // was one canonical line, gains two lines for a town with organised crime (v4, v5 `organised crime`, appended
       // after the three dm-only lines), so the cells where the run reaches such a town and draws v4 read vid 4 at
@@ -369,7 +371,9 @@ describe('⭐ THE BASE-SIDE SYNTHESIS — every recorded cell, against the compo
       // at player index 2. The same 172 cells, one coordinate more. MEASURED by this arm at the frozen tree (70e557d5b).
       // THE FORGE STANDS (2026-12-23), re-declared BY IDENTITY: 172 -> 200, the same two coordinates. MEASURED by this arm: the 28 more are the two
       // African-inspired cultures' own cells (14 a culture); no other culture's count moves.
-      'DS-ECO-6 :: TIER: minor shadow activity (≥3)': { cells: 200, coordinates: ['vid 4 / index 1', 'vid 5 / index 2'] },
+      // 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a), re-declared BY IDENTITY: 200 -> 283, the same two coordinates, MEASURED by this arm: more of the run's towns
+      // read a minor shadow activity since the houses and the safety moved (3d53e4737e, d2c40b09df).
+      'DS-ECO-6 :: TIER: minor shadow activity (≥3)': { cells: 283, coordinates: ['vid 4 / index 1', 'vid 5 / index 2'] },
     };
     /** @type {Record<string, { cells: number, coordinates: string[] }>} */
     const measuredApart = {};
