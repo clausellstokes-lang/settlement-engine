@@ -63,7 +63,8 @@ const KEEP = [
   // RE-KEYED BY IDENTITY (BAR7-DESKS, 2026-11-17; BRIEF-BAR7 R8): the same claim on a town that still bears it. r2r-town-54's
   // record is Secure but the page prints its food word as Pressured (`foodWordShown.js`, a daily gap), the state the sixth
   // read's C41011 stood on: the line now declares `food: ≥ secure · no hunger` and is refused there, as it should be.
-  { batch: 2, seed: 'r2s-politically_fractured-town-2', pool: 'DS-DEF-12::CAPACITY: ample', vid: 3, why: 'an isolated town with ample paths and a secure food record: more than enough for a hard year' },
+  // RE-AIMED 2026-12-23 (d55ba39def: a new settlement is born under the grid of governments): r2s-politically_fractured-town-2 reads Pressured now; -22 is the lowest isolated one that reads Secure
+  { batch: 2, seed: 'r2s-politically_fractured-town-22', pool: 'DS-DEF-12::CAPACITY: ample', vid: 3, why: 'an isolated town with ample paths and a secure food record: more than enough for a hard year' },
   { batch: 2, seed: 'r2r-town-17', pool: 'DS-POW-5::autocrat', vid: 1, why: 'a Feudal Appointee at peace, its seat settled: one person decides' },
   { batch: 3, seed: 'r2r-village-23', pool: 'DS-POW-4::riskLabel: Contested', vid: 4, why: 'a contested seat, no siege: visitors are warned to stay polite to the challenger' },
   { batch: 3, seed: 'r2r-city-44', pool: 'DS-POW-4::riskLabel: Critical. The seat could fall', vid: 3, why: 'an ungated seat, no occupation: no move on the hall yet' }, // title reworded (TAIL-CLOSE-TESTS-C): it quoted DS-POW-4's own words
@@ -74,7 +75,8 @@ const KEEP = [
   { batch: 5, seed: 'r2r-city-34', pool: 'DS-DEF-2::Beasts & Monsters: plagued, perimeter AND organized force', vid: 2, why: 'a plagued walled city at peace: the defence is the week\'s work' },
   { batch: 5, seed: 'r2r-town-16', pool: 'DS-DEF-2::Economic Survival: STRONG', vid: 8, why: 'a secure food record, no crisis: a lean year would not frighten it' },
   { batch: 6, seed: 'r2r-hamlet-1', pool: 'DS-DEF-11::UNWALLED-SMALL', vid: 4, why: 'an unwalled hamlet at peace, no threat and no war' },
-  { batch: 6, seed: 'r2r-town-10', pool: 'DS-DEF-3::Safe', vid: 2, why: 'a Safe town with a watch: enforcement keeps crime down' },
+  // RE-AIMED 2026-12-23 (d55ba39def: a new settlement is born under the grid of governments): was r2r-town-10; the lowest r2r Safe town the line is admitted in is -4
+  { batch: 6, seed: 'r2r-town-4', pool: 'DS-DEF-3::Safe', vid: 2, why: 'a Safe town with a watch: enforcement keeps crime down' },
   { batch: 6, seed: 'r2r-town-6', pool: 'DS-DEF-3::Very Safe', vid: 3, why: 'a Very Safe town with its defenders: enforcement outweighs the criminals' },
 ];
 /**

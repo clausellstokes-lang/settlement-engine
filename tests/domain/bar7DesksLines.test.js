@@ -118,7 +118,8 @@ describe('items 1 and 2 · the plenty lines declare the band that denies them, o
   });
   // THE STATES NO TOWN OF THE THREE POPULATIONS HOLDS (the second reader, 2026-11-17): planted on a real town's facts.
   test('planted: Pressured with no stores, and Secure under a hunger with stores and without', () => {
-    const calm = factsOf(town('bar0-town-occupied-rand-44')); // Pressured, 5.4 months of stores
+    // RE-AIMED 2026-12-23 (d55ba39def: a new settlement is born under the grid of governments): was rand-44, which depends on imports now
+    const calm = factsOf(town('bar0-town-occupied-rand-43')); // Pressured, 5.6 months of stores
     const siege = factsOf(town('bar0-hamlet-under_siege-rand-42')).crisis;
     const secure = { band: 'secure', shownBand: 'secure' };
     const ample = DEF.filter((x) => x.block === 'DS-DEF-12' && x.pool === 'CAPACITY: ample');
