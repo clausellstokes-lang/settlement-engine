@@ -1,4 +1,4 @@
-# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 08:45 UTC)
+# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 08:43 UTC)
 
 AT WORK. Points 1, 2, 3, 5 and 7 of the order are built. Point 4 (Back) waits for lane/rulings-2026-12-23, not on GitHub yet.
 The seat's context began once with a summary; the common page, the order and this file were read again.
@@ -13,7 +13,7 @@ The seat's context began once with a summary; the common page, the order and thi
 - 84c3958f6a: counted by `usedTool('messages', ...)`: sent, answered, forwarded, switched_on, switched_off, blocked, reported.
 - ad7ff0fff8: e2e/private-messages.spec.js, the whole road at 390 and 1280, the calls answered by the spec.
 - acb8547cbe: the plain merge of lane/messages-1-2026-12-23 at 9333cfd517, nothing met. Its later tip 33b162350c changes its STATE alone.
-- 51718755be: the forward's words. c6cac69581, 703ccc1a95: two figures.
+- 51718755be: the forward's words. 091daab6c7: six pins. c6cac69581, 703ccc1a95, 0b90af394b: figures.
 
 ## SEEN (my own pictures, 17 states at 390 and at 1280)
 - list, ticked, the delete question, a conversation, one that cannot be answered, an answer, a report, the block question, a forward, a
@@ -26,6 +26,8 @@ The seat's context began once with a summary; the common page, the order and thi
 - tests/components/phoneChromeFloor.census.test.js: /admin 68 -> 69, the staff's reading of a reported message (a043818ea0).
 - Red on the base cbce81d610 as here: tests/lint/ oneSpelling (2), presumedThings (3), presumptionClasses (1), siteCoherenceRatchet (1),
   sourceCitationIntegrity (2). None names a file of this lane.
+- Red on lane/join-all-2026-12-23 at 2b62c7e01f as here: tests/ui/dossierRailLive.test.jsx (3: the two folds, the running line),
+  tests/components/launchLock.libraryHeaderLanding.test.jsx (1: LandingBelowFold).
 
 ## NOT BUILT
 - Point 4, Back: see the top.
@@ -36,7 +38,7 @@ The seat's context began once with a summary; the common page, the order and thi
   gives no new words for it.
 - Deleted: src/components/account/GalleryCommentNoticeList.jsx; its rows are rows of the one list. Its "Clear" is the list's "Delete".
 - The clients of 194's list and count and of 221's list, count and clear are read by no page now; they stay, with their tests.
-- When DOMPurify cannot run, a message shows as plain words.
+- Where the cleaner cannot run, a message shows as plain words.
 
 ## FOR STRIKING (gap: what was put there)
 - An act that fails: none -> "This was not changed. Try again."; a message that does not load -> "This message did not load."
@@ -56,6 +58,7 @@ The seat's context began once with a summary; the common page, the order and thi
 - tests/lint/oneList.register.json: a row more, "That's a lot in one hour. Try again later.", the order's own sentence (as the comments' row has it).
 - tests/components/phoneChromeFloor.census.test.js: /account 4 -> 6 (the site's editor is reached from Messages); the shell 108 -> 107 (the red circle is gone).
 - tests/lint/styleShorthandLonghand.walker.test.js: 78 -> 77 (the old rows of Messages).
+- tests/design/deepCraftKillList.test.js: 85 -> 84 and 92 -> 90 (the red circle, the old Messages page).
 
 ## TESTS RE-AIMED (every guard kept, on the new calls)
 - tests/ui/accountMessages.test.jsx: 194's list and count -> the contract's calls; page of 100 -> page of 50 with the server's cursor;
@@ -63,6 +66,7 @@ The seat's context began once with a summary; the common page, the order and thi
 - tests/ui/galleryCommentNotices.test.jsx: a list of its own under "Replies and mentions" -> rows of the one list; "Clear" -> "Delete", asked first.
 - tests/components/accountMenuMessages.test.jsx: "9+" -> "(9+)"; the number leaves the plate with the menu open -> it stays.
 - tests/ui/accountPage.smoke.test.jsx: the message a ticket answers found in the list -> read by its own id.
+- tests/copy/wordsBuildC.pins.test.js: six rows (MS2 to MS8) -> the files that print the sentences now; no word moved.
 
 ## CHOICES NOT BUILT
 - A search of the messages; a link from a person's page to "Write a message".
