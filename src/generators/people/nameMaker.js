@@ -512,6 +512,9 @@ export function mesoamericanBlockOf(birth, rows = NAME_FORM_ROWS) {
   return roll < day ? 'day' : roll < day + maya ? 'maya' : 'nahua';
 }
 
+/** Whether a second part repeats the last word of the given name before it ("Ix Kauil", "Kauil"). @param {string} given @param {string} second @returns {boolean} */
+const saysTwice = (given, second) => given.split(/[ -]/).pop() === second;
+
 /**
  * THE MAYA-INSPIRED BLOCK'S NAME (NAMES 5; ROWS-1 (i) and the chair's ruling 1): a birth name and the lineage name after it, "Ah Kom
  * Pech", "Ix Kukil Xiu"; a lord, his kin and a quarter of the high (the row's own share of its `lord` form) a lord's name of the
@@ -528,8 +531,8 @@ function mayaName(maya, sex, weights, at, free) {
   const givens = lord ? maya.lords : sex === 'female' ? maya.women : maya.men;
   const given = pickAt(givens, at('maya-given'));
   const start = Math.floor(at('maya-lineage') * maya.lineages.length) % maya.lineages.length;
-  let name = `${given} ${maya.lineages[start]}`;
-  for (let k = 0; k < maya.lineages.length; k += 1) { const n = `${given} ${maya.lineages[(start + k) % maya.lineages.length]}`; if (free(n)) { name = n; break; } }
+  const line = [...maya.lineages.slice(start), ...maya.lineages.slice(0, start)].filter((l) => !saysTwice(given, l));
+  const name = `${given} ${line.find((l) => free(`${given} ${l}`)) || line[0]}`;
   return { name, form: lord ? 'lord' : 'lineage' };
 }
 
@@ -722,7 +725,7 @@ function steppeName(row, input, standing, tier, rows) {
     else if (form === 'clan') name = `${given} of the ${pick(clans, 'clan')}`;
     else if (form === 'lordClan') name = `${given} of the ${lord}`;
     else if (form === 'father') { const father = pick(p.fathers, 'father'); if (father === given) continue; name = `${given} ${female ? 'daughter of' : 'son of'} ${father}`; }
-    else if (form === 'trait') name = `${given} ${pick(p.traits, 'trait')}`;
+    else if (form === 'trait') { const trait = pick(p.traits, 'trait'); if (saysTwice(given, trait)) continue; name = `${given} ${trait}`; }
     else if (form === 'town') name = `${given} of ${pick(places, 'town')}`;
     else if (form === 'sovereign') name = `${given} ${p.goldenKin}`;
     else {
@@ -1086,7 +1089,7 @@ function offerMesoamerican(row, sex, forms, block, out) {
   const p = row.pools; const n = p.nahua;
   if (block === 'day') { for (const number of p.zapotec.dayNumbers) for (const sign of p.zapotec.daySigns) out.add(`${number} ${sign}`); return; }
   if (block === 'maya') { // NAMES 5: the Maya-inspired block's birth names, and a lord's, each with every lineage name
-    for (const g of [...(sex === 'female' ? p.maya.women : p.maya.men), ...(sex === 'male' && forms.has('lord') ? p.maya.lords : [])]) for (const l of p.maya.lineages) out.add(`${g} ${l}`);
+    for (const g of [...(sex === 'female' ? p.maya.women : p.maya.men), ...(sex === 'male' && forms.has('lord') ? p.maya.lords : [])]) for (const l of p.maya.lineages) if (!saysTwice(g, l)) out.add(`${g} ${l}`);
     return;
   }
   for (const number of p.dayNumbers) for (const sign of p.daySigns) out.add(`${number} ${sign}`);
@@ -1128,7 +1131,7 @@ function offerSteppe(row, sex, forms, out, near) {
     if (forms.has('alone')) add(g);
     for (const c of clans) add(`${g} of the ${c}`);
     if (forms.has('father')) for (const f of fathers) if (f !== g) add(`${g} ${sex === 'female' ? 'daughter of' : 'son of'} ${f}`);
-    if (forms.has('trait')) for (const t of p.traits) add(`${g} ${t}`);
+    if (forms.has('trait')) for (const t of p.traits) if (!saysTwice(g, t)) add(`${g} ${t}`);
     for (const w of places) add(`${g} of ${w}`);
     if (forms.has('sovereign')) add(`${g} ${p.goldenKin}`);
   }
