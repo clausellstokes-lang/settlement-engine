@@ -247,8 +247,9 @@ const ownerConstant = (name, value, tag) => constant(name, value, tag)
   || (name === 'aria-label' && tag === 'SPAN' && /^Rename ./.test(value)) // RE-AIMED (row 467): the name's press says the settlement's own name
   || (name === 'role' && value === 'group') || (name === 'aria-label' && value === 'Text shown') // its one group, named "Text shown" (RE-AIMED, WORDS 2, group A row 2)
   // RE-AIMED (FIX 1): the app's button carries its own blot's shape once the late sheet has measured it (BLOT EACH 1, (B1);
-  // lib/blotLate.js): one `--blot-own-calm` or `--blot-own-tight` of a drawn mask, read from no record. Was: no style at all.
-  || (name === 'style' && tag === 'BUTTON' && /^--blot-own-(calm|tight): url\("data:image\/svg\+xml,[^"]*"\);?$/.test(value));
+  // lib/blotLate.js): one `--blot-own-calm` or `--blot-own-tight` of a drawn mask, or a choice's own faint blot (`--blot-own-faint`, the owner, 2026-12-23),
+  // read from no record. Was: no style at all.
+  || (name === 'style' && tag === 'BUTTON' && /^--blot-own-(calm|tight|faint): url\("data:image\/svg\+xml,[^"]*"\);?$/.test(value));
 /** A copy of a page with the elements matched taken out, in order: the words left are read from it. */
 const less = (c, sels) => { const copy = c.cloneNode(true); for (const sel of sels) copy.querySelectorAll(sel).forEach((e) => e.remove()); return copy; };
 const flat = (els) => els.flatMap((e) => wordsOf(e));
@@ -375,7 +376,9 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       // the maker's preview: its one word (EDIT PAGE 6, unit (V3); signed by the seat, N-96)
       'word',
       // the maker's own saved page: the day of "Last updated", handed as words (FIXES 6, (BB); signed by the seat, N-96)
-      'updated']);
+      'updated',
+      // the day it was created, the line above it (the owner's order of 2026-12-23, "above the last updated line have a created on line")
+      'created']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
     expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, chip = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);

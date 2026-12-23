@@ -11,6 +11,7 @@ import { rumourEditsOf, EDIT_RUMOURS, OWN_RUMOUR_PREFIX, RUMOUR_WORDS_MAX, RUMOU
 import { liveInstitutions } from '../../domain/institutions/institutionRoster.js';
 import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
 import { curly } from '../../domain/display/townText.js';
+import SaveLine from './SaveLine.jsx';
 import DeleteChoice from './DeleteChoice.jsx';
 import NameField from './NameField.jsx';
 import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js';
@@ -244,6 +245,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
       <div className="ek-page__top">
         {!fresh && stands && !blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
         <h2 className="ek-page__heading">{heading}</h2>
+        <SaveLine inRail={inRail} acts={acts} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (

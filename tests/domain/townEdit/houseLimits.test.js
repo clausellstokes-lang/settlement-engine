@@ -27,6 +27,20 @@ describe('the limit on quarrels', () => {
     expect(units.map((u) => [u.path.join('.'), u.op])).toEqual([['powerStructure.conflicts', 'change'], ['conflicts', 'change']]);
   });
 
+  it('a conflict its maker changed stays, though a power of it leaves; it goes for the reader\'s face, and where the crisis that raised that power ends', () => {
+    const made = quarrel('Temple', 'Council', 'a jest that went too far');
+    const rows = (...names) => names.map((faction) => ({ faction }));
+    const record = (conflicts, factions, types = []) => ({ conflicts, powerStructure: { conflicts, factions }, config: { stressTypes: types } });
+    const first = record([quarrel('Temple', 'Council', 'land')], rows('Temple', 'Council', 'Guild'), ['revolt']);
+    const other = quarrel('Temple', 'Guild', 'tithes');
+    const take = (factions, second) => takeUnits(record([made], factions, ['revolt']), first, second).parts.conflicts;
+    const all = rows('Temple', 'Council', 'Guild');
+    expect(take(all, record([quarrel('Council', 'Temple', 'tithes'), other], all, ['revolt']))).toEqual([other, made]);
+    expect(take(all, record([other], rows('Temple', 'Guild'), ['revolt']))).toEqual([other, made]);
+    expect(take(all.map((f) => (f.faction === 'Council' ? { ...f, hidden: true } : f)), record([other], rows('Temple', 'Guild'), ['revolt']))).toEqual([other]);
+    expect(take(all, record([other], rows('Temple', 'Guild')))).toEqual([other]);
+  });
+
   it('town-house-h0-sample-19: an add that moves the powers leaves the stored quarrel letter for letter, no line for it', () => {
     const s = generateSettlementPipeline({ settType: 'hamlet' }, null, { seed: 'town-house-h0-sample-19', customContent: {} });
     expect(s.conflicts.length).toBeGreaterThan(0);

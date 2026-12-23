@@ -50,10 +50,12 @@
  *
  * The header is now the owner's arrow painting (2026-09-16), and its controls are
  * transparent regions laid over painted wood and brass
- * (components/nav/ArrowControl.jsx). The house bronze is 1.26:1 on the median
+ * (components/nav/ArrowControl.jsx). The house bronze is 1.14:1 on the median
  * wood, so each region sets --sf-focus to INK and, while it has keyboard focus,
- * adds a PARCH_100 band just inside this ring: a two-tone ring, one tone of which
- * contrasts with the painting at every row (measured on the shipped pixels by
+ * adds a PARCH_100 band just inside this ring: a two-tone ring. The two tones are
+ * 15:1 against each other, so at every opaque pixel of the band one of them is at
+ * least 3.9:1 against the painting, though neither alone holds 3:1 across rows 32
+ * and 38 to 51 (the rows are measured on the shipped pixels by
  * tests/build/arrowHeaderAssets.test.js).
  *
  * ⚠️ THE VALUE IS THE RING'S OWN WIDTH, negated. It is spelled longhand because

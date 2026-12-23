@@ -115,6 +115,7 @@ export function runTownChange(kinds, save, change) {
   if (!result.settlement || typeof result.settlement !== 'object' || Array.isArray(result.settlement)) {
     return { ok: false, code: 'bad_delta' };
   }
+  if (WORKING_KINDS.has(word)) result.settlement = wordedQuarrelsStay(row, /** @type {Record<string, unknown>} */ (settlement), result.settlement);
   const fault = deltaFault(result.delta);
   if (fault) return { ok: false, code: 'bad_delta', detail: fault };
   let left = result.left === undefined ? [] : result.left;
@@ -163,3 +164,4 @@ export function applyTownChange(save, change) {
 import { stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
 import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
+import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves

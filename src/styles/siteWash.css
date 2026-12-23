@@ -123,8 +123,8 @@
   border-image-width: calc(var(--sheet-dark-h, calc(0px - var(--wash-dark-room))) + var(--wash-dark-below)) var(--wash-paper-sides);
 }
 /* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
-   before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture. The
-   page grows at its foot; nothing above it moves. */
+   before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture (at the desk
+   it now runs on under the footer: A PAGE'S END, below). The page grows at its foot; nothing above it moves. */
 .page-wash[data-sheet="dossier"] main#main-content::after {
   content: '';
   display: block;
@@ -589,3 +589,53 @@
   .page-wash:not([data-sheet="dossier"]) main#main-content [data-notices-home] > .sf-notices:not(:empty) { padding-left: var(--space-4); padding-right: var(--space-4); }
 }
 @media print { .page-wash .sf-notices { display: none; } }
+
+/* ── THE PICTURE AT THE TOP OF A PAGE (the owner's order of 2026-12-23: "you have to scroll up at the top of a page and it snaps
+   back, rather than all the way at the bottom") ─────────────────────────────────────────────────────────────────────────
+   While a person pulls at the top of a page, src/lib/topPicture.js slides the sheet and lays this layer under it: the ground's own
+   painting (1 above: the same size, place and attachment) without the veil, its opacity in step with the slide. What the sheet
+   would add below the page is cut, so the page's length does not change while it slides. */
+.page-wash[data-top-pull] { overflow-y: clip; }
+.page-wash > .wash-clear {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+  background: var(--page-bg, none) center top / cover no-repeat fixed;
+}
+/* a Gallery settlement's own picture (gallery/galleryVisit.css): its copy without its veil */
+.page-wash .gv-ground.wash-clear { will-change: opacity; }
+.page-wash .gv-ground.wash-clear::after { content: none; }
+@media (max-width: 600px) {
+  /* the painting lies whole across the page's head (56vw tall and more), which the slide uncovers to its foot: there it dissolves
+     into the page's tone, so it ends on no line */
+  .page-wash > .wash-clear {
+    background: linear-gradient(to bottom, transparent 30vw, var(--sem-page-bg) 55vw), var(--page-bg, none) var(--wash-phone-pos, center top) / 100% auto no-repeat scroll, var(--sem-page-bg);
+  }
+  .page-wash .gv-ground.wash-clear::after { content: ''; background: linear-gradient(to bottom, transparent 45vw, var(--sem-page-bg) 75vw); }
+}
+@media print { .page-wash .wash-clear { display: none; } }
+
+/* ── A PAGE'S END (the same order: the bottom shows the picture no more) ───────────────────────────────────────────────────
+   At the desk a page taller than the window ended with a strip of the painting between its paper and the footer. Now the paper runs
+   on under the footer, whose own head dissolves over it (THE FOOTER'S STRIP, above); at the sides the veiled picture stands as along
+   the whole page. A page that does not fill the window keeps its paper ending under its last line (CURES LOOK B 3's (65)). WHICH OF
+   THE TWO, WITHOUT A SCRIPT: the box the paper is laid in is compared with main's own floor (index.css `.app-route-main`), and the
+   clamp turns the least excess into the whole reach. The reach is short of the footer's height, so it adds no scroll. No box moves. */
+@media (min-width: 601px) {
+  .page-wash:not([data-sheet="dossier"]) main#main-content {
+    --page-floor: calc(100svh - var(--sf-header-h, 0px) + 1px);
+    --page-end: calc(var(--wash-fband) - clamp(0px, (100% - var(--page-floor)) * 1000, var(--wash-fband) + 96px));
+  }
+  .page-wash:not([data-sheet="dossier"]) main#main-content::before,
+  .page-wash:not([data-sheet="dossier"]) main#main-content .sg:not(.sg .sg)::before { bottom: var(--page-end); }
+  /* A SETTLEMENT'S PAGE: its paper stands in the card's place, 60 to 108 px of its own foot band's end above main's foot on the four
+     faces, so it reaches 120 px further; and its foot's tear (129 px, longer than the footer) goes past the paper's end with it. */
+  .page-wash[data-sheet="dossier"][data-paper] .dossier-ground::after {
+    --card-floor: calc(100svh - var(--sf-header-h, 0px) - var(--sf-page-room, 0px) - var(--wash-db) - 84px);
+    bottom: calc(0px - var(--wash-db) - clamp(0px, (100% - var(--card-floor)) * 1000, 120px));
+    mask-position: 0 0, left 0 top calc(0px - var(--paper-ol)), right 0 top calc(0px - var(--paper-or)),
+      left calc(0px - var(--paper-ot)) top 0,
+      left calc(0px - var(--paper-ob)) top calc(100% + clamp(0px, (100% - var(--card-floor) - 72px) * 1000, var(--wash-db)));
+  }
+}

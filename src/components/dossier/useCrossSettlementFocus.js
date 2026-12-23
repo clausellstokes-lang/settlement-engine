@@ -44,12 +44,13 @@ const TAB_TARGET = /^tab:(.+)$/;
  * @param {string|number|null|undefined} args.saveId  the open save id (guard key).
  * @param {string} args.activeTab  the currently-active tab id.
  * @param {(id: string, via?: string) => void} args.setActiveTab  the tab setter.
+ * @param {object|null} [args.held]  a target the page does not open: it came back to the tab it was left on.
  */
-export function useCrossSettlementFocus({ focusedEntity, index, allTabs, saveId, activeTab, setActiveTab }) {
+export function useCrossSettlementFocus({ focusedEntity, index, allTabs, saveId, activeTab, setActiveTab, held = null }) {
   const handledRef = useRef('');
   useEffect(() => {
     const fe = focusedEntity;
-    if (!fe?.id) return;
+    if (!fe?.id || fe === held) return;
     const guard = `${saveId ?? ''}:${fe.ts}`;
     if (handledRef.current === guard) return;
     const asTab = TAB_TARGET.exec(fe.id);
@@ -64,5 +65,5 @@ export function useCrossSettlementFocus({ focusedEntity, index, allTabs, saveId,
       }, 160);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- activeTab intentionally read, not depended, to avoid re-firing on unrelated tab clicks; setActiveTab is a stable-enough local.
-  }, [focusedEntity, index, allTabs, saveId]);
+  }, [focusedEntity, index, allTabs, saveId, held]);
 }

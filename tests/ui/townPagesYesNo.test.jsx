@@ -282,7 +282,11 @@ describe('G7: no page that adds or changes says how Undo works', () => {
       await waitFor(() => expect(c.querySelector('[data-town-page] .tp-body')).toBeTruthy());
       const head = c.querySelector('.ek-page__heading');
       expect(head.textContent, kind).toMatch(/^(?:Change|Add) /);
-      expect(head.nextElementSibling, kind).toBeNull();
+      // RE-AIMED (the owner's order of 2026-12-23): was nothing under the heading; the one line that says where Save stands is there now
+      const under = head.nextElementSibling;
+      expect(under.matches('[data-save-line]'), kind).toBe(true);
+      expect(under.textContent, kind).toMatch(/When you\u2019re done, press Save in the bookmark\.$/);
+      expect(under.nextElementSibling, kind).toBeNull();
       expect(head.parentElement.nextElementSibling.className, kind).toMatch(/^tp-body/);
       expectAbsentWithAnchor(c.querySelector('[data-town-page]').textContent, 'Undo', head.textContent, kind);
       cleanup();

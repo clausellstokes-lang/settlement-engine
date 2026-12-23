@@ -442,7 +442,7 @@ export function InstitutionsTab({ _config, search }) {
       </p>
     </div>
     {shown.length > 0 && <SectionIndex items={classes.map((k) => ({ id: k.id, word: printedGroupingOf(k.word), count: k.rows.length }))} />}
-    <div className="cx-filters" data-filter-keep="">
+    <div data-blot-set className="cx-filters" data-filter-keep="">
       {[null, ...FILTER_SIZES].map((id) => (
         <Button key={id || 'all'} onClick={() => setSize(id)} variant={size === id ? 'primary' : 'ghost'} size="sm" aria-pressed={size === id} style={SIZE_OPTION_SIDES}>{id ? tierLabel(id) : ALL_SIZES}</Button>))}
     </div>

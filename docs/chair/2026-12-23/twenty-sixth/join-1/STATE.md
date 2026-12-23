@@ -1,8 +1,8 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: the forge, RUN 6 to RUN 12, DIAL 2 to DIAL 4, the held lines, the telemetry, MESSAGES 1, USAGE 1 and USAGE 2 are in. Awaited: the rulings (with the
-  samples), the second end of DIAL 2, RUN 13, MESSAGES 2, the legal lines. The closing steps are not begun.
+- Under way: the forge, RUN 6 to RUN 12, DIAL 2 to DIAL 4, the held lines, the telemetry, MESSAGES 1, USAGE 1, USAGE 2 and
+  the chair's rulings (with the samples) are in. Awaited: the second end of DIAL 2, RUN 13, MESSAGES 2, the legal lines. The closing steps are not begun.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -26,6 +26,11 @@
 - lane/dial-3-2026-12-23 at cf50d7940f: no conflict. The shapes' register still counts the older news corpus (421 lines, now 404): first closing step.
 - lane/run-11-2026-12-23 again at 98f8b251b9 (the chair's six rulings): no conflict. It moves stored towns by the chair's order; DIAL 2 records them.
 - lane/usage-2-2026-12-23 at 8b707c3eaa: no conflict.
+- lane/rulings-2026-12-23 at 9157060118, the samples in it: three conflicts. src/components/OutputContainer.jsx: Back's screens and the usage totals'
+  count of a press and of an opened page both stand (one put back by Back or Forward is no press). e2e/dossier-bar-one-row: RUN 7's calm
+  town beside the rulings' two days. e2e/edit-mode-verbs-in-the-box: no "Saved" in the bar, by the owner's order. Those two 5 of 5, Back, the
+  bar and the screens 51 of 51.
+- lane/messages-1-2026-12-23 again at 381589d623: no conflict.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
@@ -34,6 +39,8 @@
   and holds 631 on Chromium in 94 files. A build with an address and a key was read: both reach the client.
 - src/data/readyLines/crimePatterns.js, 75a16b787f (asked by the chair): two tables, one export, the same letters in the same order;
   validate:data ends 0.
+- docs/implementation/PACKET_MANIFEST.json: WEB-3's three places name src/components/admin/usage/OtherTabs.jsx, which prints the report today
+  (UsagePage.jsx only holds the frame and does not name it). validate:packets ends 0.
 
 ## CHECKED ON THE WAY
 - The golden masters, plain and lit, goldenFreeze.walker and worldFactRederive on the copy with DIAL 2 in it: 103 of 103. No merge moved a letter.

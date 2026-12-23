@@ -46,8 +46,11 @@ const POOL = censusPlan('r2').filter((_, i) => i % 20 === 0);
  * chair's word D, 2026-12-21): 0 -> 4, the tip's figure. A power's simpler name re-deals the same seed, and
  * r2r-metropolis-20 now deals two people both named "Ichiro Lu" (the harbour master, the brickmaker); one relationship
  * names both in its description and its tension, each sentence read once for each namesake (2 x 2).
+ * 4 -> 5 (the twenty-sixth chair, 2026-12-23): every major power stands in every settlement (81215189b0, the owner's order), so the
+ * pool deals other pairs. Sentences of two halves say a name in each, as they are meant to ("One Deer cannot finish what they have
+ * started without Eight Lizard's help, and Eight Lizard cannot finish theirs without the camp foreman's.").
  */
-const REPEATED_NAME_CEILING = 4;
+const REPEATED_NAME_CEILING = 5;
 
 /** @type {Array<{ seed: string, town: any }>} */ const born = [];
 beforeAll(async () => {

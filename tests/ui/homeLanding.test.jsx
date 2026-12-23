@@ -913,7 +913,8 @@ describe('the exact forge, on the landing and on the Guide: the frozen artifact 
     name: town?.name, tier: town?.tier, population: town?.population,
     people: names.map((n) => {
       const npc = (town?.npcs || []).find((p) => p?.name === n);
-      return npc ? `${n} · goal: ${npc.goal.short.replace(/\.$/, '').toLowerCase()}.` : `${n}: not among the forged town's people`;
+      // RE-AIMED (2026-12-23): the card's line lowers the goal's first letter alone, so a name in it keeps its capitals.
+      return npc ? `${n} · goal: ${npc.goal.short.replace(/\.$/, '').replace(/^./, (ch) => ch.toLowerCase())}.` : `${n}: not among the forged town's people`;
     }),
   });
   // The landing's button names the sample's size (the strict pass, ruled line 14); the Guide's demo prints the same (the long pages, 2026-12-21).

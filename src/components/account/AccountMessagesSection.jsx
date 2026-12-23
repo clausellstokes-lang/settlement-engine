@@ -4,6 +4,7 @@
  * HTML. Opening a detail, not merely visiting this section, marks it read.
  */
 import { useEffect, useMemo, useState } from 'react';
+import { useScreenSteps } from '../../hooks/useScreenSteps.js';
 import { BODY, BORDER, CARD_HDR, GOLD_SOFT, GOLD_TXT, INK, SECOND, SP, FS, swatch } from '../theme.js';
 import { BLOT_CLEAR, GHOST_LINE } from './accountTheme.js';
 import Button from '../primitives/Button.jsx';
@@ -22,6 +23,8 @@ function classLabel(messageClass) {
 export default function AccountMessagesSection({ onReply }) {
   const { messages, notices, loading, loadingMore, hasMore, error, refresh, loadMore, markRead } = useOperatorMessages();
   const [selectedId, setSelectedId] = useState(null);
+  // an open message is a screen of its own for the browser's Back (hooks/useScreenSteps.js)
+  const screens = useScreenSteps('messages', { at: selectedId || '', show: (id) => setSelectedId(id || null) });
   const selected = useMemo(
     () => messages.find(message => message.id === selectedId) || null,
     [messages, selectedId],
@@ -32,7 +35,7 @@ export default function AccountMessagesSection({ onReply }) {
   }, [refresh]);
 
   const openMessage = (message) => {
-    setSelectedId(message.id);
+    screens.go(message.id);
     if (!message.readAt) markRead(message.id).catch(() => {});
   };
 
@@ -48,7 +51,7 @@ export default function AccountMessagesSection({ onReply }) {
 
         {selected ? (
           <article aria-labelledby={`operator-message-${selected.id}`} style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-            <Button variant="ghost" size="sm" onClick={() => setSelectedId(null)} style={{ alignSelf: 'flex-start', ...GHOST_LINE.sm }}>
+            <Button variant="ghost" size="sm" onClick={() => screens.back('')} style={{ alignSelf: 'flex-start', ...GHOST_LINE.sm }}>
               Back to messages
             </Button>
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.md }}>

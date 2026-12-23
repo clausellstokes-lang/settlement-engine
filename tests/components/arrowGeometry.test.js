@@ -65,7 +65,7 @@ const CATCH_UP = 1379.9;
  * Every cut that lacks its own `fe` (FE when it names none) columns of plain wood on either
  * side, as readable strings. A cut that DROPS columns shows [x, x + fe) from the left and
  * [x + drop - fe, x + drop) from the right (the plate's drop, 2026-11-09), so both must be in
- * one run; the plate's FIXED fill alone joins the painting in the measured SHADED_GAP instead.
+ * one run; the plate's FIXED fill alone joins the painting in the measured gap after it (SHADED_GAP) instead.
  * @param {ReadonlyArray<{ x: number, fe?: number, drop?: number, fixed?: number }>} cuts
  */
 function cutViolations(cuts) {
@@ -135,11 +135,11 @@ describe('(b) the measured tables agree with each other', () => {
 
   it('CONTROL: the cut check convicts a cut inside a word, a cut against the first binding, and a Compendium cut at the full FE', () => {
     // 1100 is inside the word Compendium; 511 is the old compact join, against binding 1;
-    // 1032 is Compendium's left cut, whose 10-column gap holds 5 columns a side, not 10.
-    expect(cutViolations([{ x: 1100 }, { x: 511 }, { x: 558 }, { x: 1032, fe: FE }, { x: 1032, fe: COMPENDIUM_FE }])).toEqual([
+    // 1041 is Compendium's left cut, whose 10-column gap holds 5 columns a side, not 10.
+    expect(cutViolations([{ x: 1100 }, { x: 511 }, { x: 558 }, { x: 1041, fe: FE }, { x: 1041, fe: COMPENDIUM_FE }])).toEqual([
       'cut 1100 has no 10-column margin of plain wood on both sides',
       'cut 511 has no 10-column margin of plain wood on both sides',
-      'cut 1032 has no 10-column margin of plain wood on both sides',
+      'cut 1041 has no 10-column margin of plain wood on both sides',
     ]);
   });
 
@@ -148,17 +148,17 @@ describe('(b) the measured tables agree with each other', () => {
     expect([...xs].sort((a, b) => a - b)).toEqual(xs);
     expect(PARTS).toBe(7);
     expect(CUTS.filter((c) => c.fe !== FE)).toEqual([
-      { x: 1032, fe: COMPENDIUM_FE }, { x: 1181, fe: COMPENDIUM_FE }, { x: 1881, fe: PLATE_FILL_FE, fixed: PLATE_SHIFT },
+      { x: 1041, fe: COMPENDIUM_FE }, { x: 1190, fe: COMPENDIUM_FE }, { x: 1881, fe: PLATE_FILL_FE, fixed: PLATE_SHIFT },
     ]);
     const perWord = Object.fromEntries(Object.entries(NAV_HIT).map(([id, hit]) => [
       id, xs.filter((x) => x >= hit.x0 && x < hit.x1),
     ]));
     expect(perWord).toEqual({
       generate: [558, 657],
-      settlements: [713, 825],
-      realm: [881, 982],
-      compendium: [1032, 1181],
-      gallery: [1234, 1350],
+      settlements: [724, 834],
+      realm: [892, 993],
+      compendium: [1041, 1190],
+      gallery: [1249, 1358],
       'about-what-this-is': [1413, 1516],
     });
     // Every word cut is outside the word's own lettering.
@@ -171,8 +171,8 @@ describe('(b) the measured tables agree with each other', () => {
     }
     // The plate's one cut was { x: 1596, fe: FE } until the plate was centred by composition
     // (2026-11-09): now a drop before it, clear of its tip by its crossfade, and a fixed fill in
-    // the shaded gap after it, clear of its right tip's outline (1876) and of the arrowhead's
-    // binding's shadow (from 1885).
+    // the gap after it, clear of its right tip's outline (1876) and of the arrowhead's binding
+    // (lit wood since 2026-12-23; its edge starts at 1887).
     expect(CUTS.slice(-2)).toEqual([{ x: 1586, fe: FE, drop: PLATE_SHIFT }, { x: 1881, fe: PLATE_FILL_FE, fixed: PLATE_SHIFT }]);
     expect(1586 + PLATE_SHIFT + FE).toBeLessThanOrEqual(PLATE.x0);
     expect([1881 - PLATE_FILL_FE, 1881 + PLATE_FILL_FE]).toEqual([SHADED_GAP.x0, SHADED_GAP.x1]);
@@ -187,11 +187,11 @@ describe('(b) the measured tables agree with each other', () => {
     expect(gaps.map((r) => r.x1 - r.x0)).toEqual([10, 11]);
     expect(gaps.filter((r) => r.x1 - r.x0 >= 2 * FE)).toEqual([]);
     expect(gaps.every((r) => r.x1 - r.x0 >= 2 * COMPENDIUM_FE)).toBe(true);
-    expect(gaps.map((r) => CUTS.filter((c) => c.x >= r.x0 && c.x < r.x1).map((c) => c.x))).toEqual([[1032], [1181]]);
+    expect(gaps.map((r) => CUTS.filter((c) => c.x >= r.x0 && c.x < r.x1).map((c) => c.x))).toEqual([[1041], [1190]]);
   });
 
   it('the sections are the painting\'s six, binding to binding, and Compendium is the widest', () => {
-    expect(SECTION_W).toEqual([121, 134, 124, 160, 145, 133]);
+    expect(SECTION_W).toEqual([131, 131, 132, 160, 131, 132]);
     expect(SECTION_W_MAX).toBe(160);
     expect(SECTION_W).toEqual(BINDINGS.slice(0, 6).map((b, i) => BINDINGS[i + 1].x0 - b.x1));
     expect(SECTION_W).toEqual(Object.values(NAV_HIT).map((hit) => hit.x1 - hit.x0));
@@ -202,6 +202,20 @@ describe('(b) the measured tables agree with each other', () => {
     expect(PARTS).toBe(SECTION_W.length + 1);
     // Seven parts lift all six to 160 at S_MAX: 7 / 6 x (6 x 160 - 817) strip px.
     expect(EQUAL_EXTRA).toBeCloseTo(166.8333, 4);
+  });
+
+  it('each binding has a thickness of its own, and they stand evenly (the owner, 2026-12-23)', () => {
+    const wide = BINDINGS.slice(0, 7).map((b) => b.x1 - b.x0);
+    expect(wide).toEqual([30, 40, 33, 27, 42, 29, 36]);
+    expect(new Set(wide).size).toBe(7);
+    // They were 32 to 36 columns, all alike to the eye; the fullest is now half as wide again as the finest.
+    expect(Math.max(...wide) / Math.min(...wide)).toBeGreaterThan(1.5);
+    // Five gaps are one width to a column; the sixth holds the longest word.
+    const gaps = SECTION_W.filter((w) => w !== SECTION_W_MAX);
+    expect(gaps).toHaveLength(5);
+    expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThanOrEqual(1);
+    // Each word stands in the middle of its gap, to a column.
+    for (const [id, hit] of Object.entries(NAV_HIT)) expect(Math.abs((NAV_WORD[id].x0 - hit.x0) - (hit.x1 - NAV_WORD[id].x1)), id).toBeLessThanOrEqual(1);
   });
 
   it('the bindings separate home, the six regions and the plate', () => {
@@ -385,13 +399,13 @@ describe('(c2) the six sections are equal between their red bindings, and grow t
       prev = w;
     }
     expect(failures.slice(0, 3)).toEqual([]);
-    expect(waterLevel(0)).toBe(121);
+    expect(waterLevel(0)).toBe(131);
     expect(waterLevel(EQUAL_EXTRA * 6 / PARTS)).toBeCloseTo(SECTION_W_MAX, 9);
   });
 
-  it('pins the water-fill at named widths: 1300 lifts Forge, Library, Realm and About to 81.1; 1340 leaves only Compendium above, 89.2', () => {
+  it('pins the water-fill at named widths: 1300 lifts all but Compendium to 82.3, 1340 to 89.2', () => {
     const at = (cw) => sectionWidths(layoutArrow({ clientWidth: cw, full: true })).map((v) => Number(v.toFixed(1)));
-    expect(at(1300)).toEqual([81.1, 81.1, 81.1, 96.0, 87.0, 81.1]);
+    expect(at(1300)).toEqual([82.3, 82.3, 82.3, 96.0, 82.3, 82.3]);
     expect(at(1340)).toEqual([89.2, 89.2, 89.2, 96.0, 89.2, 89.2]);
     expect(at(1380)).toEqual([96.0, 96.0, 96.0, 96.0, 96.0, 96.0]);
   });
@@ -414,7 +428,8 @@ describe('(c2) the six sections are equal between their red bindings, and grow t
 
   it('CONTROL: the equality check convicts the painting\'s own unequal sections, uncut below S_MAX', () => {
     const w = sectionWidths(layoutArrow({ clientWidth: 1279, full: true }));
-    expect(Math.max(...w) - Math.min(...w)).toBeGreaterThan(20);
+    // Compendium's 160 columns against 131 since 2026-12-23 (they ran from 121 before): 17.4 px.
+    expect(Math.max(...w) - Math.min(...w)).toBeGreaterThan(15);
   });
 });
 
@@ -509,9 +524,9 @@ describe('(e) the hit rectangles', () => {
     expect(failures).toEqual([]);
   });
 
-  it('pins the floor widths at 1009: Forge about 57 px, home about 242 px', () => {
+  it('pins the floor widths at 1009: Forge about 62 px, home about 242 px', () => {
     const { hits } = layoutArrow({ clientWidth: 1009, full: true });
-    expect(hits.nav.generate.w).toBeCloseTo(121 * (1009 / 2133), 9);
+    expect(hits.nav.generate.w).toBeCloseTo(131 * (1009 / 2133), 9);
     expect(hits.home.w).toBeCloseTo(512 * (1009 / 2133), 9);
   });
 
@@ -608,7 +623,7 @@ describe('(h) each slot is toned to the wood beside its cut', () => {
     expect(fillers.map((f) => [f.toneL, f.toneR])).toEqual(CUTS.map((c) => [SLOT_TONE[c.x], SLOT_TONE[c.x + (c.drop ?? 0)]]));
     expect(Object.values(SLOT_TONE).every((k) => k > 0.7 && k < 1.2)).toBe(true);
     // The plate's fixed fill continues the plate's band of lit wood: the tone of the run its
-    // drop sits in, not the binding's shade it joins (2026-11-09).
+    // drop sits in (2026-11-09; since 2026-12-23 the gap it joins has that light too).
     expect(SLOT_TONE[1881]).toBe(SLOT_TONE[1586]);
   });
 
@@ -682,7 +697,7 @@ describe('(j) the hover glow boxes', () => {
     // The clipped glow ends before the slot: Compendium's glow is exactly its middle segment.
     const l = layoutArrow({ clientWidth: 1920, full: true });
     const g = l.hits.glow.nav.compendium;
-    const mid = l.segments[CUTS.findIndex((c) => c.x === 1032) + 1];
+    const mid = l.segments[CUTS.findIndex((c) => c.x === 1041) + 1];
     expect(g.x).toBeCloseTo(mid.coreX, 9);
     expect(g.x + g.w).toBeCloseTo(mid.coreX + mid.coreW, 9);
     expect(LOGO_PLATE.x0).toBeGreaterThan(HOME.x0);
