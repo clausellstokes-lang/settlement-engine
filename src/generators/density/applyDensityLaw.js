@@ -70,6 +70,7 @@ import { renormalizeFactionPower } from '../power/rulingStructure.js';
 import { keepOneDominant, powerLabelOf } from '../../domain/factions/powerBands.js'; // ENGINE-CURE 18: the one band table
 import { settleClaimsToFinalLabel } from '../power/claimStanding.js'; import { isMaterializedCustomContent, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js'; // ENGINE-CURE 19: the claims read again
 import { settleHouselessPowers } from '../power/rulerKin.js';
+import { lackingPowers, raiseLacking } from '../../domain/seat/majorPowers.js'; // every major power for every settlement
 import { nameBlocs } from '../../domain/seat/blocRows.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
 import { isPowerOfACrisis } from '../../data/governmentGrid.js';
@@ -259,11 +260,24 @@ export function resizePoliticalRoster(input) {
   }
   const plan = planFor(input, { massOverride: input.massOverride ?? null });
   return {
-    powerStructure: reeveToRoster(foldKin(resizeSeats(
+    powerStructure: reeveToRoster(raiseSupported(foldKin(resizeSeats(
       input.powerStructure, plan, input.rng.fork('density-law').fork('niche-mint'), input.config,
-    ), input.institutions), input.institutions),
+    ), input.institutions), input), input.institutions),
     plan,
   };
+}
+
+/**
+ * EVERY MAJOR POWER SOMETHING HERE SUPPORTS STANDS (the owner, 2026-12-23; `domain/seat/majorPowers.js`), under the grid's law alone: the
+ * list the forge raised, sized and folded gets a row for each kind of power a house backs, by nature or in the crisis that stands, and the
+ * list lacks. No draw. Where nothing is lacking the structure is returned by reference.
+ * @param {any} powerStructure @param {{ tier?: string, institutions?: unknown, stress?: unknown, config?: unknown }} input
+ */
+function raiseSupported(powerStructure, input) {
+  if (!powerStructure?.seat || !Array.isArray(powerStructure.factions) || !Array.isArray(input.institutions)) return powerStructure;
+  const raised = lackingPowers({ tier: tierKey(input.tier), institutions: input.institutions, stress: input.stress, config: input.config, powerStructure });
+  if (!raised.length) return powerStructure;
+  return { ...powerStructure, factions: renormalizeFactionPower(raiseLacking(powerStructure.factions, raised)) };
 }
 
 /**
@@ -279,7 +293,7 @@ export function resizePoliticalRoster(input) {
 function foldKin(powerStructure, institutions) {
   if (!powerStructure || !Array.isArray(powerStructure.factions) || !Array.isArray(institutions)) return powerStructure;
   const factions = powerStructure.factions.map(seat => ({ ...seat }));
-  const { folded, dropped } = settleHouselessPowers(factions, institutions);
+  const { folded, dropped } = settleHouselessPowers(factions, institutions, { backed: Boolean(/** @type {{ seat?: unknown }} */ (powerStructure).seat) });
   if (!folded.length && !dropped.length) return powerStructure;
   const settled = { ...powerStructure, factions };
   return pruneToRoster(settled, new Set([...folded, ...dropped]));

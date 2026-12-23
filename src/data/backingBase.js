@@ -45,7 +45,8 @@ export const PART_OWED = Object.freeze({
 });
 
 /**
- * THE CRISIS LEANS, each only while its crisis stands: the kinds of power a house leans toward, with the weight of the
+ * THE CRISIS LEANS OF A PLACE BORN BEFORE THE LAW OF THE GOVERNMENTS (in one born under it each house decides for itself:
+ * `crisisMoves.js`), each only while its crisis stands: the kinds of power a house leans toward, with the weight of the
  * lean over the whole house. Read from what the making does to influence in each crisis
  * (`generators/power/stressFactions.js`), the rise of each kind's share among the open powers, made with the crisis
  * against the same seed made without it (POWER LAW 1's measure, M-LAW (f)). The government kind is never leaned to (its
@@ -69,16 +70,4 @@ export const CRISIS_LEANS = Object.freeze({
   succession_void: Object.freeze({ noble: 0.373 }),
   under_siege: Object.freeze({ military: 0.306 }),
   wartime: Object.freeze({ military: 0.271, other: 0.093 }),
-});
-
-/**
- * THE SAME LEANS WHERE A CRISIS RAISES A POWER OF ITS OWN (R123: a place born under the law of the governments). What rose with the
- * merchant kind in a famine was the Grain Holders, and with the religious kind in a conversion the rival faith. There such a power is of
- * no standing power's kind (`blocNames.js :: raisedByCrisis`), as the rebels are of none, so the lean follows it and not the Merchants
- * or the established faith. A crisis with no row here keeps its row above.
- * @type {Readonly<Record<string, Readonly<Record<string, number>>>>}
- */
-export const RAISED_LEANS = Object.freeze({
-  famine: Object.freeze({ other: CRISIS_LEANS.famine.merchant, religious: CRISIS_LEANS.famine.religious }),
-  religious_conversion: Object.freeze({ other: CRISIS_LEANS.religious_conversion.religious }),
 });

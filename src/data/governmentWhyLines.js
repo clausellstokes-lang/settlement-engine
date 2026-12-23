@@ -40,6 +40,26 @@ export const CRISIS_WHY_LINES = Object.freeze({
 });
 
 /**
+ * What whoever rules cannot decide alone while a crisis lasts (R131), by the crisis: said where the power it calls for does not hold the seat and
+ * can stand up to the one that does (`domain/seat/crisisCurb.js`). `{rival}` is that power with its article.
+ * @type {Readonly<Record<string, string>>}
+ */
+export const CRISIS_CURB_LINES = Object.freeze({
+  under_siege: 'Until the siege ends, nothing about the walls or the watch is decided without {rival}.',
+  wartime: 'Until the war ends, nothing about soldiers or supplies is decided without {rival}.',
+  monster_pressure: 'Until the attacks stop, nothing about the watch or the roads is decided without {rival}.',
+  plague_onset: 'Until the sickness passes, nothing about the sick or the dead is decided without {rival}.',
+  famine: 'Until the famine ends, nothing about food is decided without {rival}.',
+  indebted: 'Until the debt is paid, nothing is spent without {rival}.',
+  slave_revolt: 'Until the revolt ends, no order reaches the ground {rival} {hold}.',
+  insurgency: 'Until the unrest ends, no new tax or rule stands unless {rival} {accept} it.',
+  religious_conversion: 'While the faiths are divided, nothing about worship is decided without {rival}.',
+  mass_migration: 'While people keep arriving, nothing about homes or work is decided without {rival}.',
+  succession_void: 'Until there is an heir, nothing about the seat is decided without {rival}.',
+  recently_betrayed: 'Until trust returns, nobody is given an office without {rival}.',
+});
+
+/**
  * How they rule, by the power in the seat (its kind) and the way: the plain statement, without its full stop.
  * A power whose name is one (the Nobility, Religion, the Military) names its people for the council and the open vote: "They"
  * would have nobody to stand for. The plural names keep the common words below.

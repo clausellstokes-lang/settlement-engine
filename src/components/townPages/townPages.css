@@ -125,7 +125,7 @@
 .tp-sheet .tp-class__head { font-family: var(--_sans); font-size: var(--lk-t4); line-height: 1.5; margin: 0; padding-top: 0.25rem; }
 .tp-sheet .tp-line-edit, .tp-page .tp-sheet .tp-current { font-size: var(--lk-t4); line-height: 1.5; margin: 0; }
 .tp-page .tp-sheet .tp-current { padding: 0.25rem 0; }
-.tp-sheet .tp-namerow > .ek-mark--die { margin-block: -0.5rem; margin-inline-end: -0.8rem; } /* the drawing, not its press, stands at the line's end */
+.tp-sheet .tp-namerow > .ek-mark--die { flex: none; margin-block: -0.5rem; margin-inline-end: -0.8rem; } /* the drawing, not its press, stands at the line's end */
 .tp-page .tp-sheet .ek-hint { margin-top: 0.375rem; }
 .tp-page .tp-sheet .tp-half { margin: 0.375rem 0 0; }
 .tp-page[data-town-page] .tp-list > :is(.tp-sheet, .ek-ready) + :is(.tp-class, .tp-act) { margin-top: 2.25rem; }
@@ -138,13 +138,12 @@
 .tp-find__input::placeholder { color: var(--oc-ink-secondary); opacity: 1; }
 
 /* THE SLIDERS on the page of who a house backs (TOWN SECOND 5, unit 3; the chair's ruling of 14:57 UTC on 2026-12-20, point 5): the
-   Create page's own slider rows (src/components/generate/PrioritySliders.jsx), their four rules repeated from
+   Create page's own slider rows (src/components/generate/PrioritySliders.jsx), their three rules repeated from
    src/styles/createForms.css (`.sg .cr-slider`), which this page does not load: no new look. The columns are the chair's (16:19 UTC):
    11rem for a power's name, which still wraps where longer, the slider, 3rem for the share. */
 .tp-page .cr-slider { display: grid; grid-template-columns: 11rem 1fr 3rem; align-items: center; gap: var(--space-4); min-height: 32px; }
 .tp-page .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .tp-page .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
-.tp-page .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
 
 /* THE COLUMN AT THE RIGHT KEEPS ITS PLACE FROM THE START on the sliders' page, so nothing moves at the first move (row 445) */
 @container lkpage (min-width: 40.0625rem) {

@@ -212,6 +212,13 @@ export const FLOOR_LIFT_CHANCE = 0.5;
 export const DOUBLED_NICHE_SHARE = 0.55;
 
 /**
+ * WHAT PART OF ITS HOUSES' SUPPORT A POWER HOLDS THAT ONLY ITS HOUSES RAISE (the owner, 2026-12-23: every settlement has every major
+ * power, and lists the ones something there supports; `domain/seat/majorPowers.js`). Half: it has houses behind it and no word at the
+ * table yet, so it stands below the powers the place raised by itself.
+ */
+export const HOUSES_ALONE_SHARE = 0.5;
+
+/**
  * How the settlement's PARTICULARS tilt the rolls within the band (§810 R1:
  * "a poor town may roll like a village, a rich crossroads village like a
  * town"). Each entry is the maximum fraction of the band's WIDTH a particular

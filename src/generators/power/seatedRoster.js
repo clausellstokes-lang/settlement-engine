@@ -14,29 +14,18 @@
  * Draw-free. Mutates the roster it is handed, as the power step's other writers do.
  */
 import { houselessPowersOf } from './rulerKin.js';
-import { BASE_POWER_WORDS, bornNameOf } from '../../data/basePowerNames.js';
-import { CRISIS_GOVERNMENTS, CRISIS_ROWS } from '../../data/governmentGrid.js';
-import { FOLK_WEIGHT, OCCUPIER_ABOVE_FOLK, OFFICE_WEIGHT, seatOf, strongMagicWeight } from '../../domain/seat/seatContest.js';
+import { bornNameOf } from '../../data/basePowerNames.js';
+import { CRISIS_GOVERNMENTS, CRISIS_ROWS, KIND_OF_POWER } from '../../data/governmentGrid.js';
+import { RULER_KIND, hasItsFloor, powerOfCrisis, risingKinds, writtenMoves } from '../../domain/institutions/crisisMoves.js';
+import { crisisFigures } from './crisisFigures.js';
+import { FOLK_WEIGHT, OCCUPIER_ABOVE_FOLK, OFFICE_WEIGHT, oldOrderOf, seatOf, strongMagicWeight } from '../../domain/seat/seatContest.js';
 import { nativeSemanticName } from '../../domain/content/customContentSemanticAuthority.js';
+import { GRID_POWER_OF_ROW, rowNameOf } from '../../domain/seat/majorPowers.js';
+
+export { rowNameOf };
 
 /** @typedef {import('../../data/governmentGrid.js').GridPower} GridPower */
 /** @typedef {Record<string, any> & { faction: string, power: number, isGoverning?: boolean }} Row */
-
-/** The power's row name -> its row of the grid. @type {Readonly<Record<string, GridPower>>} */
-const GRID_POWER_OF_ROW = Object.freeze({
-  Merchants: 'merchants', Nobility: 'nobility', Gentry: 'nobility', Manor: 'nobility', Military: 'military', Religion: 'religion',
-  Artisans: 'artisans', Arcane: 'mages', 'Organized Crime': 'crime', Elders: 'folk', Officials: 'folk', 'The Occupiers': 'occupiers',
-});
-const SMALL = Object.freeze(['thorp', 'hamlet', 'village']);
-
-/** The name a power's row wears at a size. @param {GridPower} power @param {string} tier @returns {string} */
-export function rowNameOf(power, tier) {
-  if (power === 'folk') return SMALL.includes(tier) ? 'Elders' : 'Officials';
-  if (power === 'nobility') return tier === 'town' ? 'Gentry' : SMALL.includes(tier) ? 'Manor' : 'Nobility';
-  if (power === 'crime') return 'Organized Crime';
-  if (power === 'occupiers') return 'The Occupiers';
-  return Object.keys(BASE_POWER_WORDS).find((name) => GRID_POWER_OF_ROW[name] === power) ?? 'Officials';
-}
 
 /** The category a made row takes. @type {Readonly<Partial<Record<GridPower, string>>>} */
 const CATEGORY = Object.freeze({ folk: 'government', occupiers: 'military', nobility: 'noble', crime: 'criminal' });
@@ -60,6 +49,8 @@ export const HOLDER_LINES = Object.freeze({
 
 /** What the office is weighed at while the crisis is reckoned, so that its factor reads to the thousandth. */
 const OFFICE_SCALE = 1000;
+/** The most an office counts for while a crisis raises another power: orders go out by it, and people look elsewhere too. A crisis that strikes at the rule itself leaves it less. */
+const OFFICE_IN_A_CRISIS = 0.75;
 /** The office as the marked row, while the crisis is reckoned. @param {string} tier @returns {Row} */
 export const officeRowOf = (tier) => ({ faction: rowNameOf('folk', tier), modifier: null, power: OFFICE_SCALE, desc: '', category: 'government', isGoverning: true });
 
@@ -76,6 +67,7 @@ export const officeRowOf = (tier) => ({ faction: rowNameOf('folk', tier), modifi
  * @property {import('../../domain/seat/seatContest.js').SeatAnswer | null} answer  null in a replay of a held seat
  * @property {Partial<Record<GridPower, number>>} own  each power's own weight, only those that count and stand
  * @property {{ modifiers: string[], tail: string }} said  what the crisis says of whoever governs: the government's words
+ * @property {import('../../domain/institutions/crisisMoves.js').WrittenMove[]} moves  what every house decided in the crises that stand
  */
 
 /**
@@ -93,33 +85,89 @@ export function settleCrisisRows(factions, brought) {
 }
 
 /**
+ * WHAT THE HOUSES MOVED (R128): every standing power goes back to the figure it has without the crisis, then gives up what its own houses
+ * turned away and gains what others brought it; a power the crisis raised of its own stands by what it was given, one point at least.
+ * Organized Crime keeps the crisis's own rule, and a power that works in secret its own figure.
+ * THE RISE IS CERTAIN, THE SEAT IS NOT (R131, R132; the owner, 2026-12-23: "within the top three powers ... could be weaker than the ruler, could be
+ * stronger, could temporarily rule"): the call goes out again until the power the crisis calls for has its floor (`hasItsFloor`) or holds the seat.
+ * What houses bring to whoever ruled when the crisis came is theirs in the contest.
+ * @param {Row[]} factions the list, the office off it @param {ReadonlyMap<Row, number>} calm each standing row's figure without the crisis
+ * @param {number} folk the Elders' or the Officials' weight without the crisis
+ * @param {{ institutions: Array<any>, entries: ReadonlyArray<{ type: string }>, seed: unknown, place: { trust: number, unity: number }, old: GridPower, contest: (own: Partial<Record<GridPower, number>>) => import('../../domain/seat/seatContest.js').SeatAnswer, counts: (row: Row) => boolean }} at
+ *   old: whose seat it was; contest: who would hold it on these weights; counts: the row is a contender
+ * @returns {{ figures: Map<Row, number>, folk: number, occupier: number, moves: import('../../domain/institutions/crisisMoves.js').WrittenMove[] }} each row's figure and the folk's weight now, what houses gave to an occupier, and every house's answer
+ */
+function houseMovesOf(factions, calm, folk, { institutions, entries, seed, place, old, contest, counts }) {
+  const standing = factions.filter((f) => calm.has(f) && GRID_POWER_OF_ROW[f.faction] !== 'crime');
+  const all = folk + standing.reduce((sum, f) => sum + f.power, 0);
+  const kindOf = (/** @type {Row} */ f) => KIND_OF_POWER[GRID_POWER_OF_ROW[f.faction]];
+  const raised = (/** @type {string} */ type) => Boolean(powerOfCrisis(factions, type));
+  /** What houses bring to a power's own weight. @param {import('./crisisFigures.js').Figures} at @param {GridPower} power @param {string} kind */
+  const brought = (at, power, kind) => ((kind === RULER_KIND ? 0 : at.given(kind)) + (power === old ? at.given(RULER_KIND) : 0)) * all;
+  /** @param {import('./crisisFigures.js').Figures} at @returns {Map<Row, number>} */
+  const lay = (at) => {
+    const now = new Map(standing.map((f) => [f, Math.round(f.power * at.left(kindOf(f)) + brought(at, GRID_POWER_OF_ROW[f.faction], kindOf(f)))]));
+    for (const { type } of entries) {
+      const row = type === 'occupied' ? undefined : powerOfCrisis(factions, type);
+      if (row) now.set(row, Math.max(1, Math.round(at.given('own', type) * all)));
+    }
+    return now;
+  };
+  const folkOf = (/** @type {import('./crisisFigures.js').Figures} */ at) => Math.round(folk * at.left(RULER_KIND) + brought(at, 'folk', RULER_KIND));
+  const figures = crisisFigures(institutions, entries, {
+    seed, place, raised,
+    enough: (type, at) => {
+      const rising = risingKinds(type, raised(type));
+      if (!rising.length) return true;
+      const now = lay(at);
+      const figureOf = (/** @type {Row} */ f) => now.get(f) ?? f.power;
+      /** @type {Partial<Record<GridPower, number>>} */
+      const own = { folk: folkOf(at) };
+      for (const f of factions) if (counts(f)) own[GRID_POWER_OF_ROW[f.faction]] = figureOf(f);
+      const holder = contest(own).standing;
+      if (rising.includes(KIND_OF_POWER[holder])) return true;
+      if (holder !== 'folk') delete own.folk; // the folk stand on the list while they hold the seat
+      const strongest = Math.max(...rising.map((kind) => standing.filter((f) => kindOf(f) === kind).map(figureOf)[0] ?? at.given(kind, type) * all));
+      return hasItsFloor(strongest, own[holder] ?? 0, Object.values(own));
+    },
+  });
+  return { figures: lay(figures), folk: folkOf(figures), occupier: Math.round(figures.given('own', 'occupied') * all), moves: writtenMoves(figures.moves).crisisMoves };
+}
+
+/**
  * @param {Row[]} factions the roster, the office's row marked, the crisis reckoned
- * @param {{ tier: string, seat: SeatHeld | null, settled: boolean, brought: ReadonlyArray<Row>, institutions: Array<any>, governmentHouse: boolean, legitimacy: number, crisis: string[], magic: number }} at
- *   brought: the rows the crisis pushed; settled: the density law settles the list at the birth's end; institutions: the native roster; governmentHouse: one stands; legitimacy: the band's factor; crisis: the types that stand;
+ * @param {{ tier: string, seat: SeatHeld | null, settled: boolean, calm: ReadonlyMap<Row, number>, entries: ReadonlyArray<{ type: string }>, seed: unknown, place: { trust: number, unity: number }, institutions: Array<any>, governmentHouse: boolean, legitimacy: number, trusted?: boolean, crisis: string[], magic: number }} at
+ *   calm: the rows that stood before the crisis step, each with its figure then; entries: the crises that stand; place: how it stands when the crisis comes; settled: the density law settles the list at the birth's end; institutions: the native roster; governmentHouse: one stands; legitimacy: the band's factor; crisis: the types that stand;
  *   magic: 0 to 100
  * @returns {SeatedRoster}
  */
-export function seatTheRoster(factions, { tier, seat, settled, brought, institutions, governmentHouse, legitimacy, crisis, magic }) {
+export function seatTheRoster(factions, { tier, seat, settled, calm, entries, seed, place, institutions, governmentHouse, legitimacy, trusted, crisis, magic }) {
   const councils = CRISIS_GOVERNMENTS.map((c) => c.name);
-  settleCrisisRows(factions, brought);
+  settleCrisisRows(factions, factions.filter((f) => !calm.has(f)));
   const office = /** @type {Row} */ (factions.find((f) => f.isGoverning));
   const said = { modifiers: /** @type {string[]} */ (office.modifiers || []), tail: String(office.desc || '').trim() };
-  const eased = office.power / OFFICE_SCALE;
+  const rises = entries.some(({ type }) => risingKinds(type, Boolean(powerOfCrisis(factions, type))).length > 0);
+  const eased = Math.min(rises ? OFFICE_IN_A_CRISIS : Infinity, office.power / OFFICE_SCALE);
   for (let i = factions.length - 1; i >= 0; i -= 1) if (factions[i] === office || councils.includes(factions[i].faction)) factions.splice(i, 1);
+  if (entries.length) for (const f of factions) if (calm.has(f) && GRID_POWER_OF_ROW[f.faction] !== 'crime') f.power = /** @type {number} */ (calm.get(f));
   for (const f of factions) if (f.faction === 'Arcane') f.power = Math.round(f.power + strongMagicWeight(magic, tier));
-
-  /** @type {Partial<Record<GridPower, number>>} */
-  const own = { folk: Math.round((FOLK_WEIGHT[tier] ?? FOLK_WEIGHT.town) * eased) };
+  const folk = FOLK_WEIGHT[tier] ?? FOLK_WEIGHT.town;
   // a power no house stands behind is taken off the finished list by the density law: it is no contender where that law runs
   const houseless = settled ? houselessPowersOf(factions, institutions) : new Set();
-  for (const f of factions) if (Object.hasOwn(GRID_POWER_OF_ROW, f.faction) && !houseless.has(f.faction)) own[GRID_POWER_OF_ROW[f.faction]] = f.power;
+  const counts = (/** @type {Row} */ f) => Object.hasOwn(GRID_POWER_OF_ROW, f.faction) && !houseless.has(f.faction);
+  const houses = institutions.map((i) => String(nativeSemanticName(i)));
+  const contest = (/** @type {Partial<Record<GridPower, number>>} */ weights) => seatOf({ own: weights, office: (governmentHouse ? OFFICE_WEIGHT.housed : OFFICE_WEIGHT.bare) * eased, houses, legitimacy, trusted, crisis });
+  const moved = entries.length ? houseMovesOf(factions, calm, folk, { institutions, entries, seed, place, old: oldOrderOf(houses), contest, counts }) : { figures: new Map(), folk, occupier: 0, moves: [] };
+  for (const [f, power] of moved.figures) f.power = power;
+
+  /** @type {Partial<Record<GridPower, number>>} */
+  const own = { folk: moved.folk };
+  for (const f of factions) if (counts(f)) own[GRID_POWER_OF_ROW[f.faction]] = f.power;
   for (const f of factions) if (f.faction === 'Occupation Authority') Object.assign(f, {
     faction: 'The Occupiers', category: 'military',
-    power: Math.max((FOLK_WEIGHT[tier] ?? FOLK_WEIGHT.town) + OCCUPIER_ABOVE_FOLK, ...factions.filter((x) => x !== f).map((x) => x.power)),
+    power: Math.max(folk + OCCUPIER_ABOVE_FOLK, ...factions.filter((x) => x !== f).map((x) => x.power)) + moved.occupier, // its own soldiers, and what houses give it
   });
-  const answer = seat ? null : seatOf({
-    own, office: (governmentHouse ? OFFICE_WEIGHT.housed : OFFICE_WEIGHT.bare) * eased, houses: institutions.map((i) => String(nativeSemanticName(i))), legitimacy, crisis,
-  });
+  const answer = seat ? null : contest(own);
   const holder = /** @type {GridPower} */ (answer ? answer.power : GRID_POWER_OF_ROW[/** @type {SeatHeld} */ (seat).power] ?? 'folk');
   const name = seat ? seat.power : rowNameOf(holder, tier);
   let row = factions.find((f) => f.faction === name);
@@ -127,5 +175,5 @@ export function seatTheRoster(factions, { tier, seat, settled, brought, institut
   row.isGoverning = true;
   if (holder !== 'occupiers') row.desc = HOLDER_LINES[holder];
   if ((answer?.standing ?? holder) !== 'folk') delete own.folk; // the folk stand on the list while they hold the seat
-  return { holder, answer, own, said };
+  return { holder, answer, own, said, moves: moved.moves };
 }

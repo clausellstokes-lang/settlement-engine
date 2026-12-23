@@ -81,17 +81,24 @@ export const BASE_ROSTER_NAMES = Object.freeze(['Merchant Guilds', 'Craft Guilds
  * "No house" is the people seam's own test: no face-bearing house (people/representatives.js ::
  * faceBearingHouseNames) lands a share on the power after the doubled-niche deal (powerSupport.js ::
  * dealDoubledNiches, the ruler first among its kind). Mutates `factions` in place.
+ *
+ * UNDER THE GRID'S LAW A POWER STANDS ON ANY SUPPORT (`backed`; the owner, 2026-12-23: a power is listed where something contributes to
+ * it): a base power that any house's own row gives weight stays, whether or not that house has a face; one with none is not built. A
+ * doubled niche's rival is judged by the faces as before.
  * @param {Array<any>} factions the roster, the governing row marked @param {Array<any>} institutions
+ * @param {{ backed?: boolean }} [law] backed: the grid's law
  * @returns {{ folded: string[], dropped: string[] }} the powers folded into the ruler, and those not built
  */
-export function settleHouselessPowers(factions, institutions) {
+export function settleHouselessPowers(factions, institutions, { backed = false } = {}) {
   const view = { institutions, powerStructure: { factions: factions.map((f) => ({ ...f, category: f.category || inferFactionCategory(f.faction || '') })) } };
   const governing = view.powerStructure.factions.find((f) => f.isGoverning);
   if (!governing) return { folded: [], dropped: [] };
   const rulerKind = backingArchetypeOf(governing);
   /** @type {string[]} */ const folded = [];
   /** @type {string[]} */ const dropped = [];
+  const supported = new Set(backed ? [...houseOwnBacksOf(view).values()].flat().filter((b) => b.share * b.weight > 0).map((b) => b.faction) : []);
   for (const { row, kind } of houselessIn(view, institutions)) {
+    if (!row.contestsNiche && supported.has(row.faction)) continue;
     if (!row.isGoverning) (RULER_KINDS.includes(rulerKind) && kind === rulerKind ? folded : dropped).push(row.faction);
   }
   const ruler = factions.find((f) => f.isGoverning);

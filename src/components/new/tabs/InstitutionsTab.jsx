@@ -165,7 +165,7 @@ export function House({ entry, ctx, kind, runAddress }) {
   const lines = [];
   if (!fabric && (backs.length > 0 || authored || mayEditBacks)) {
     const said = [
-      ...backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} /></span>),
+      ...backs.map((back) => <span key={back.faction} className="lk-houses-name"><EntityLink id={factionIdFromName(back.faction) || back.faction} type="faction" fallback={powerSentenceName(back.faction)} verbatim={powerSentenceName(back.faction) !== back.faction} style={LOOK_LINK_STYLE} />{back.basis === 'crisis' && ` (${back.why.charAt(0).toLowerCase()}${back.why.slice(1)})`}</span>), // R128: how long it stands there
       ...(backs.length === 0 ? [<em key="nobody">nobody</em>] : []),
       ...(authored && !shared ? [<span key="yours" className="lk-houses-mark">Chosen by you</span>] : []),
     ];

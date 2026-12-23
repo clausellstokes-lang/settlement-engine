@@ -312,7 +312,6 @@ function AddingPage({ kind, saveId, onClose }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
-        {!blocked && <p className="tp-lead" data-town-stays="">{W.changeStays}</p>}
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, town)}</p> : (

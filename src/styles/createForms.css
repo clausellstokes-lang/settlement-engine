@@ -72,7 +72,6 @@
 .sg .cr-slider span { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-strong); }
 .sg .cr-slider .cr-val { text-align: right; color: var(--oc-ink-body); font-variant-numeric: tabular-nums lining-nums; }
 .sg .cr-slider .cr-val span { color: var(--oc-ink-body); }
-.sg .cr-slider input[type="range"] { width: 100%; margin: 0; accent-color: var(--oc-ink-strong); }
 .sg .cr-sliders[data-muted] .cr-slider input[type="range"] { opacity: 0.45; }
 
 /* FINE-TUNE'S INSIDES (SITE-PAGE CREATE H, 2026-12-09): the nearby resources and the stresses, each under the

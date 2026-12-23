@@ -11,7 +11,8 @@
  * seat"): its weight goes to the powers it backs, split by the backing's shares (a share whose kind the town lacks goes
  * to the row's fallback kind, and where that is lacking too, to a power of its own). Two sizes or more otherwise: a
  * power of its own, named for it, under its own person. Every share is then worked out again to 100 by the largest
- * remainder.
+ * remainder. UNDER THE GOVERNMENTS' OWN LAW (a record that names its seat) no institution is a power: every major power it backs stands
+ * (`seat/majorPowers.js`; the owner, 2026-12-23), so its weight goes to them whatever its size, and Barracks strengthen the Military.
  * INCOME. Each line the simulator makes for a kind of house (`weightIncomeLines.js`, by catalogue id) follows how far
  * the best-working house of that kind in the town works. An institution too big for the town adds its size weight
  * times the share of its backing that trades (merchant, craft, criminal, arcane) times how far it works: to the line
@@ -186,10 +187,11 @@ export function weighTown(town, given = {}, options = {}) {
   }
   /** @type {Map<string, number>} */
   const own = new Map();
+  const everyPower = Boolean(town?.powerStructure?.seat);
   for (const r of weighing) {
     const civic = settings.civicToSeat && Object.keys(backingRowFor(r.name)?.shares || {}).join() === 'government';
     /** @type {Array<[string, number]>} */
-    const parts = r.sizesAbove === 1 || civic
+    const parts = r.sizesAbove === 1 || civic || everyPower
       ? Object.entries(backingRowFor(r.name)?.shares || {}).map(([kind, share]) => [kind, Number(share) * r.powerWeight])
       : [];
     if (!parts.length) { own.set(r.name, (own.get(r.name) || 0) + r.powerWeight); continue; }

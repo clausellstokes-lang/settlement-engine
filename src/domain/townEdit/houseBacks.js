@@ -25,6 +25,7 @@ import { formatBacksPush, formatBacksValue } from '../userEditLines.js';
 import { nameOf } from '../rulingPower.js';
 import { backsLineHoldsHidden, houseBackPointsOf } from '../dossier/powerSupport.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { withPowersNamed } from './pushedPowers.js';
 
 export const SET_BACKS = 'set-backs';
 const NO_TIME = '1970-01-01T00:00:00.000Z';
@@ -69,6 +70,8 @@ function apply(settlement, change) {
  * THE SPLIT THE SLIDERS SET (TOWN SECOND 5, unit 2): `split` is each listed power with its whole share, `[name, share]`, adding up to
  * one hundred (a listed power left out is at nought). The push stored is that split less the base points as the base stands at this
  * save (`houseBackPointsOf`); the base is never stored, and a split equal to it stores no push (a line the house held is let go).
+ * A major power that does not stand may be named too (`pushedPowers.js`): the push is reckoned over the list as the step's end will have
+ * it, with that power's row in it.
  * @param {Record<string, any>} settlement @param {Record<string, any>} house @param {Record<string, any>} change
  * @param {(cause: string) => unknown[]} delta
  */
@@ -79,10 +82,11 @@ function applySplit(settlement, house, change, delta) {
   if (new Set(pairs.map((p) => p[0].toLowerCase())).size !== pairs.length) return { ok: false, code: 'bad_change' };
   if (pairs.reduce((acc, p) => acc + p[1], 0) !== 100) return { ok: false, code: 'bad_change' };
   if (backsLineHoldsHidden(settlement, formatBacksValue(pairs.map((p) => p[0])))) return { ok: false, code: 'hidden_power' };
-  const points = houseBackPointsOf(settlement, house.name);
-  if (!points) return { ok: false, code: 'unknown_house' };
   const shares = new Map(pairs.map((p) => [p[0], p[1]]));
-  for (const name of shares.keys()) if (!points.listed.includes(name)) return { ok: false, code: 'unknown_power' };
+  const points = houseBackPointsOf(withPowersNamed(settlement, new Set(pairs.filter((p) => p[1] > 0).map((p) => p[0].toLowerCase()))), house.name);
+  if (!points) return { ok: false, code: 'unknown_house' };
+  const every = houseBackPointsOf(withPowersNamed(settlement, new Set(pairs.map((p) => p[0].toLowerCase()))), house.name)?.listed || [];
+  for (const name of shares.keys()) if (!every.includes(name)) return { ok: false, code: 'unknown_power' };
   const push = points.listed.map((n, i) => /** @type {[string, number]} */ ([n, (shares.get(n) || 0) - points.base[i]]));
   const value = formatBacksPush(push);
   const now = getEditRecord(house, 'backs');

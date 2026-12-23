@@ -21,7 +21,7 @@ const SAMPLE = [];
 
 beforeAll(async () => {
   vi.resetModules();
-  vi.doMock('../../../src/domain/institutions/backingBase.js', () => ({ baseRowOf: (/** @type {any} */ row) => row }));
+  vi.doMock('../../../src/domain/institutions/backingBase.js', () => ({ baseRowOf: (/** @type {any} */ row) => row, baseReaderOf: () => (/** @type {any} */ row) => row, baseContextOf: () => ({}) }));
   ledgerWithout = (await import('../../../src/domain/dossier/powerSupport.js')).backingLedger;
   vi.doUnmock('../../../src/domain/institutions/backingBase.js');
   const make = (/** @type {string} */ tier, /** @type {string} */ seed, /** @type {any} */ extra) => generateSettlementPipeline({ settType: tier, ...extra }, null, { seed, customContent: {} });

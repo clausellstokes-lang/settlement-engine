@@ -1,0 +1,13 @@
+/* THE SLIDER IN THE LOOK'S OWN INK (the twenty-fifth chair, 2026-12-22): a hairline, thicker and in ink up to the thumb, in place of the browser's own
+   track, whose empty part is a bluish grey whatever the page's colours are. One rule for the two pages that hold sliders: the Forge form's priorities and
+   who an institution backs. `--at` is where the thumb stands, from 0 to 1; the thumb is the browser's own round one, in ink. */
+.ink-slider { --_thumb: 0.875rem; -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; width: 100%; height: 2rem; margin: 0; padding: 0; border: 0; cursor: pointer;
+  background:
+    linear-gradient(var(--oc-ink-strong), var(--oc-ink-strong)) 0 50% / calc(var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--at, 0)) 3px no-repeat,
+    linear-gradient(var(--oc-ink-hairline), var(--oc-ink-hairline)) 0 50% / 100% 2px no-repeat; }
+/* the track is as high as the thumb and the browser stands it in the middle, so the thumb stands on the line */
+.ink-slider::-webkit-slider-runnable-track { -webkit-appearance: none; appearance: none; height: var(--_thumb); background: none; border: 0; }
+.ink-slider::-moz-range-track { height: var(--_thumb); background: none; border: 0; }
+.ink-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: var(--_thumb); height: var(--_thumb); border: 0; border-radius: 50%; background: var(--oc-ink-strong); }
+.ink-slider::-moz-range-thumb { width: var(--_thumb); height: var(--_thumb); border: 0; border-radius: 50%; background: var(--oc-ink-strong); }
+.ink-slider:disabled { cursor: default; opacity: 0.45; }

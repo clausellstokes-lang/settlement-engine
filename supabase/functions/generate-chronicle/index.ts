@@ -23,6 +23,7 @@ import { logError } from '../_shared/logError.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
+import { HOUSE_SPELLING } from '../_shared/houseSpelling.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
 import { aiIpRateGuard } from '../_shared/rateLimit.ts';
 import { creditsNotReturned, OWN_DAY_FULL } from '../_shared/promptEfficiency.ts';
@@ -37,7 +38,7 @@ const CHRONICLE_COST = 2; // credits; pinned to src/config/pricing.js CHRONICLE_
 // paths run (mirrors generate-narrative's per-call timeout).
 const ANTHROPIC_TIMEOUT_MS = 60_000;
 
-const HOUSE_STYLE = `Voice: a measured court chronicler. Concrete, specific, a little wry. No "nestled", no "bustling", no "tapestry of". Name the settlements. Do NOT invent events, NPCs, or facts — narrate ONLY what the grounding provides.`;
+const HOUSE_STYLE = `Voice: a measured court chronicler. Concrete, specific, a little wry. No "nestled", no "bustling", no "tapestry of". Name the settlements. Do NOT invent events, NPCs, or facts — narrate ONLY what the grounding provides. ${HOUSE_SPELLING}`;
 
 // Reject an oversized body up front (mirrors ingest-events' 64KB cap). The
 // grounding is client-supplied and the credit charged is fixed at 2 regardless

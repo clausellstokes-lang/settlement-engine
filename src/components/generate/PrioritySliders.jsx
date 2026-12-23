@@ -31,6 +31,7 @@
 
 import { priorityBandLabel } from '../../domain/priorityBands.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
+import '../../styles/inkSlider.css';
 
 // The magnitude is carried by the number text, so colour is never the sole channel (P7); on the sheet the five
 // tracks share the one ink of the instruments (the sample's decision 7), so no accent is kept here.
@@ -58,6 +59,8 @@ export default function PrioritySliders({ config, updateConfig, muted = false, m
             <span>{label}</span>
             <input
               type="range"
+              className="ink-slider"
+              style={{ '--at': (shown - 5) / 90 }}
               aria-label={label}
               aria-valuetext={`${label} priority: ${band}, setting ${val}`}
               min={5}

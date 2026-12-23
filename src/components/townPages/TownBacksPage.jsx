@@ -6,7 +6,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
-import { houseBackPointsOf } from '../../domain/dossier/powerSupport.js';
+import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
 import { moveShare } from './backsSliders.js';
 import { backsProjection } from './backsProjection.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
@@ -18,6 +18,7 @@ import { nameMarkPrinted } from '../../domain/display/institutionDisplayName.js'
 import { TOWN_PAGE_WORDS as W, refusalLine } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
+import '../../styles/inkSlider.css';
 import './townPages.css';
 
 /**
@@ -27,12 +28,13 @@ import './townPages.css';
  * desk's and a tablet's width.
  *
  * THE ROSTER'S POWERS, A TO Z, EACH ON ONE LINE WITH ONE SLIDER AND ITS SHARE (TOWN SECOND 5, unit 3; the owner's words of 13:14 UTC
- * on 2026-12-20: sliders that add up to one hundred, every power listed, above nought backs and nought does not), a power stamped
+ * on 2026-12-20: sliders that add up to one hundred, every power listed, above nought backs and nought does not), and every major power
+ * beside them, standing or not (the owner, 2026-12-23: a slider above nought raises it), a power stamped
  * hidden never offered (guard (a), the page's half; the door refuses one too). The page opens with the split as it is read now
- * (`houseBackPointsOf`); a move follows the sliders' rule (backsSliders.js); nothing is written until Save, which is one step through
+ * (`offeredPointsOf`); a move follows the sliders' rule (backsSliders.js); nothing is written until Save, which is one step through
  * the working copy's door (`set-backs` with the split, stored as the maker's push) and the save. "As recorded" lets the maker's word
  * go, back to the town's own reckoning, where the house holds one. Cancel throws it all away; with a change waiting, leaving asks
- * once. The slider is the Create page's own (`PrioritySliders.jsx`, its look repeated in townPages.css). Nothing is typed.
+ * once. The slider is the Create page's own (`PrioritySliders.jsx`; both are drawn by styles/inkSlider.css). Nothing is typed.
  */
 
 const get = () => useStore.getState();
@@ -59,8 +61,8 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
   const town = count ? steps[count - 1].town?.settlement || base : base;
   const townName = town?.name || '';
   const house = (town ? liveInstitutions(town) : []).find((i) => i.name === name) || null; // the live roster, as the door reads it
-  // THE POWERS OFFERED (the roster's, a power stamped hidden left out, A to Z) AND THE SPLIT AS IT IS READ NOW
-  const read = useMemo(() => (house && town ? houseBackPointsOf(town, name) : null), [town, house, name]);
+  // THE POWERS OFFERED (the roster's, a power stamped hidden left out, and every major power beside them, A to Z) AND THE SPLIT AS IT IS READ NOW
+  const read = useMemo(() => (house && town ? offeredPointsOf(town, name) : null), [town, house, name]);
   const offered = read ? read.listed : [];
   // the maker's moves, held on the page until Save; a step through the door (As recorded) reads the town afresh
   const shown = draft && draft.at === town ? draft.points : read ? read.split : [];
@@ -162,7 +164,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
                 {offered.map((who, i) => (
                   <div key={who} className="cr-slider" data-town-choice={who}>
                     <span>{powerNameListed(town, who)}</span>
-                    <input type="range" aria-label={powerNameListed(town, who)} aria-valuetext={`${shown[i]}%`} min={0} max={100} step={1} value={shown[i]}
+                    <input type="range" className="ink-slider" style={{ '--at': shown[i] / 100 }} aria-label={powerNameListed(town, who)} aria-valuetext={`${shown[i]}%`} min={0} max={100} step={1} value={shown[i]}
                       disabled={working} onChange={(e) => move(i, Number(e.target.value))} />
                     <span className="cr-val">{shown[i]}%</span>
                   </div>

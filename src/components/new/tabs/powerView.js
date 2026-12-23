@@ -122,7 +122,7 @@ export const titleAfter = (face) => (face?.title && !carriesTitle(face.name, Str
 // (src/design/organic/lookOrder.js), each name as the register prints it; an order stays only where the page shows what it
 // follows. Content is not order: each function returns the things it is handed, every one, and adds or drops nothing. ──
 /** A house's name as the page prints it: the door over the record the page is handed (InstitutionLink's own reading). */
-const houseNameShownOf = (/** @type {unknown} */ name, /** @type {any} */ record) => institutionHouseLabelShownIn(name, record) || 'Institution';
+export const houseNameShownOf = (/** @type {unknown} */ name, /** @type {any} */ record) => institutionHouseLabelShownIn(name, record) || 'Institution';
 
 /** P3, the seat's list: the ruler first (its word says so), then the contenders A to Z by name whatever their word. */
 export function seatShownOf(powers) {
