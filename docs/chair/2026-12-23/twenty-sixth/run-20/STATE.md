@@ -14,3 +14,13 @@ F1. The food line forgets the herds that still feed the town.
 - Smallest cure: where readOwnSentence over all sources gives nothing, read once more over the sources less the failed ones, and keep the phrases against that list.
 - Not cured here: the identity record is written through the same reader when a town is forged.
 - Red stays: tests/domain/r3c9ReaderLinesTrue.test.js, "every surface's line ... names only what still feeds the town".
+
+F2. A mill that does not stand is counted among a town's food sources.
+- Seed: r2r-metropolis-6 (Citlalco, 216,641): the river is fished out, no grain mill on the roster (a sawmill alone).
+- Line: "Citlalco eats from more than one source, but the grounds its fishing came from are worked out, and the others now carry more of the load."
+- Untrue because: there are no others. Beside it the food line says "Meals follow the season and what the household has put by."
+- Writer: src/generators/foodGenerator.js: the record's foodSources is ["fish","mill"], read from the roster as drawn, with the mill the staple withheld; only the food line leaves the withheld house out. The page's line is DS-ECO-9 (src/domain/display/stateProse/economyStateProse.js, foodSourcesPoolKey).
+- 1 of 300 births read (r2r hamlet, village, town, city, metropolis, 0 to 59).
+- Smallest cure: write the record's foodSources over the live sources the food line is already handed, or withhold the word "mill" there where the withheld mill was its only ground.
+- Not cured here: it is the forge's own record.
+- Red stays: tests/domain/r3c10FoodLinesTrue.test.js, "where every fish water is depleted ...".
