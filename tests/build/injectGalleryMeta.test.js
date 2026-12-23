@@ -6,7 +6,7 @@
  * index.html fetch) is intentionally out of scope here; this proves the transforms
  * a scraper actually consumes.
  */
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,7 +57,9 @@ describe('buildGalleryMeta', () => {
     expect(meta.description).toBe('Oakmere, a town of 8,200 people. Forged and shared on SettlementForge.');
     expect(meta.description).toContain('8,200');
     expect(meta.url).toBe(`${ORIGIN}/gallery/oakmere`);
-    expect(meta.image).toBe(`${SUPA}/functions/v1/og-image?slug=oakmere`);
+    // RE-AIMED (the owner, 2026-12-23: "it should send a picture of whatever image the user put in or the default we have set if they
+    // did not"): the drawn card stood here; the site's painting for a town stands now
+    expect(meta.image).toBe(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
     expect(meta.type).toBe('article');
   });
 
@@ -98,6 +100,37 @@ describe('buildGalleryMeta', () => {
     const own = 'https://cdn.example/oakmere.jpg';
     expect(galleryCardImage('slug', '', { tier: 'town', imageUrl: own }, ORIGIN)).toBe(own);
     expect(galleryCardImage('slug', '', { tier: 'town', image_url: own }, ORIGIN)).toBe(own);
+  });
+
+  // THE CARD OF A SHARED LINK (the owner, 2026-12-23): the picture uploaded for the settlement, else the painting for its size; the
+  // maker's own short description, else the line of size and people
+  test('with the server at hand too, the uploaded picture comes first, then the painting, and the drawn card only where the row is not known', () => {
+    const own = 'https://proj.supabase.co/storage/v1/object/public/gallery-images/u/cover.jpg';
+    expect(galleryCardImage('slug', SUPA, { tier: 'town', gallery_image_url: own }, ORIGIN)).toBe(own);
+    for (const tier of TIER_ORDER) expect(galleryCardImage('slug', SUPA, { tier, imageUrl: '' }, ORIGIN), tier).toBe(`${ORIGIN}${tierStockImage(tier)}`);
+    expect(galleryCardImage('slug', SUPA, null, ORIGIN)).toBe(`${SUPA}/functions/v1/og-image?slug=slug`);
+    expect(galleryCardImage('slug', SUPA, { tier: 'atlantis' }, ORIGIN)).toBe(`${SUPA}/functions/v1/og-image?slug=slug`);
+  });
+
+  test("the card says the maker's Summary, else the first words of their Description, else the line", () => {
+    const card = (said) => buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', settlement: { population: 640 }, ...said }, { origin: ORIGIN }).description;
+    expect(card({ summary: '  The last ferry before the falls. ', description: '<p>Long words.</p>' })).toBe('The last ferry before the falls.');
+    expect(card({ summary: '', description: '<h3>The ferry</h3><p>Nine families &amp; one <b>bell</b>.</p>' })).toBe('The ferry Nine families & one bell.');
+    expect(card({ summary: null, description: '<p> </p>' })).toBe('Oakmere, a town of 640 people. Forged and shared on SettlementForge.');
+    const long = card({ description: `<p>${'word '.repeat(90)}</p>` });
+    expect(long.length).toBeLessThanOrEqual(201);
+    expect(long.endsWith('word\u2026'), long).toBe(true);
+  });
+
+  test("a settlement's picture is never declared at the house card's size, and its words cannot leave their attribute", () => {
+    const shell = SAMPLE_HTML.replace('<meta name="twitter:card"', '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta name="twitter:card"');
+    const out = injectGalleryMeta(shell, buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', summary: '"><script>x</script>' }, { origin: ORIGIN }));
+    expect(out).toContain(`<meta property="og:image" content="${ORIGIN}${TIER_STOCK_IMAGES.village}" />`);
+    expect(out).not.toMatch(/og:image:(?:width|height)/);
+    expect(out).toContain('content="Oakmere: a settlement shared on SettlementForge"');
+    expect(out).not.toContain('<script>x');
+    // the house card keeps its own size
+    expect(injectGalleryMeta(shell, { image: `${ORIGIN}/og-craft.png` })).toMatch(/og:image:width" content="1200"/);
   });
 
   test('an unknown tier still degrades to the house card, never to a guess', () => {
@@ -180,6 +213,10 @@ describe('injectGalleryMeta', () => {
   test('rewrites og: + twitter: title/description/image and og:url/og:type', () => {
     const out = injectGalleryMeta(SAMPLE_HTML, meta);
     expect(out).toContain('<meta property="og:title" content="Oakmere · SettlementForge" />');
+    // a card's own title stands on the card alone, the page's in the browser's tab
+    const carded = injectGalleryMeta(SAMPLE_HTML, { ...meta, cardTitle: 'Oakmere by SaltwickSam' });
+    expect(carded).toContain('<meta name="twitter:title" content="Oakmere by SaltwickSam" />');
+    expect(carded).toContain('<title>Oakmere · SettlementForge</title>');
     expect(out).toContain('<meta name="twitter:title" content="Oakmere · SettlementForge" />');
     expect(out).toContain('<meta property="og:description" content="Oakmere, a town. Living settlement." />');
     expect(out).toContain('<meta name="twitter:description" content="Oakmere, a town. Living settlement." />');
@@ -387,5 +424,53 @@ describe('row 263: neither head names a terrain', () => {
       expect(code.includes(EXPRESSION), `${rel} no longer spells the shared sentence`).toBe(true);
       expect(/config\s*\??\.\s*terrain\b/.test(code), `${rel} re-grew the dead config.terrain leg`).toBe(false);
     }
+  });
+});
+
+// THE SERVER'S HEAD READS WHAT THE GALLERY READS (the owner, 2026-12-23): api/gallery-meta.js itself, its two reads and the shell stubbed
+describe('the served head of a shared settlement', () => {
+  const served = async (rows) => {
+    vi.resetModules();
+    vi.stubEnv('VITE_SUPABASE_URL', SUPA); vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'anon');
+    const asked = [];
+    vi.stubGlobal('fetch', vi.fn(async (url, init) => {
+      const rpc = String(url).split('/rpc/')[1];
+      if (!rpc) return new Response(SAMPLE_HTML, { status: 200 });
+      asked.push([rpc, JSON.parse(init.body)]);
+      if (rows[rpc] === undefined) return new Response('{}', { status: 500 });
+      return new Response(JSON.stringify(rows[rpc]), { status: 200 });
+    }));
+    try {
+      const { default: handler } = await import('../../api/gallery-meta.js');
+      const res = await handler(new Request(`${ORIGIN}/api/gallery-meta?slug=oakmere`));
+      return { html: await res.text(), asked };
+    } finally { vi.unstubAllGlobals(); vi.unstubAllEnvs(); }
+  };
+  const ROW = { name: 'Oakmere', tier: 'town', population: 640, gallery_description: '', gallery_image_url: null, author_name: 'not_this_one', maker_name: null, data: { seed: 'never-said' } };
+
+  test('size, people and the painting from the public row; nothing of the record itself', async () => {
+    const { html, asked } = await served({ get_gallery_dossier: [ROW], get_gallery_summaries: [] });
+    expect(html).toContain('content="Oakmere, a town of 640 people. Forged and shared on SettlementForge."');
+    expect(html).toContain(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
+    expect(html).not.toMatch(/never-said|not_this_one/);
+    expect(html).toContain('<meta property="og:title" content="Oakmere" />');
+    expect(asked).toEqual([['get_gallery_dossier', { dossier_slug: 'oakmere' }], ['get_gallery_summaries', { p_slugs: ['oakmere'] }]]);
+  });
+
+  // the owner, 2026-12-23: "the card should say by who as well in the title"
+  test("the title says whose it is, by the public name its page shows; the maker's picture and Summary where they gave them", async () => {
+    const { html } = await served({
+      get_gallery_dossier: [{ ...ROW, maker_name: 'SaltwickSam', gallery_image_url: 'https://proj.supabase.co/x/cover.jpg' }],
+      get_gallery_summaries: [{ public_slug: 'oakmere', gallery_summary: 'The last ferry before the falls.' }],
+    });
+    expect(html).toContain('<meta property="og:title" content="Oakmere by SaltwickSam" />');
+    expect(html).toContain('<title>Oakmere by SaltwickSam · SettlementForge</title>'); // a browser's tab names the site
+    expect(html).toContain('<meta property="og:image" content="https://proj.supabase.co/x/cover.jpg" />');
+    expect(html).toContain('<meta property="og:description" content="The last ferry before the falls." />');
+  });
+
+  test('a Summary that cannot be read leaves the rest of the card as it is; a row that cannot be read gives the drawn card', async () => {
+    expect((await served({ get_gallery_dossier: [ROW] })).html).toContain('Oakmere, a town of 640 people.');
+    expect((await served({})).html).toContain(`${SUPA}/functions/v1/og-image?slug=oakmere`);
   });
 });

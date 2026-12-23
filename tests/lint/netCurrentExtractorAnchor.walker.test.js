@@ -136,7 +136,8 @@ function scanForUnanchored() {
 const FROZEN_UNANCHORED = Object.freeze({
   // Rows may be re-frozen upward ONLY when a detector-family widening makes a
   // pre-existing DELIBERATE site newly visible (as the trigger/policy family
-  // did on 2026-07-27); fixing or adding a real extractor never raises a row.
+  // did on 2026-07-27), or for a NEW negative-presence guard on the chair's word
+  // (such a guard never anchors); fixing or adding a real extractor never raises a row.
   'tests/lint/founderSeatsMigration.test.js': 1, // DELIBERATE: negative-presence (policy family)
   'tests/security/adminLeastPrivilege.pglite.test.js': 4, // DELIBERATE: negative-presence (policy family)
   'tests/security/adminUserManagement.pglite.test.js': 2, // DELIBERATE: negative-presence (policy family)
@@ -144,6 +145,8 @@ const FROZEN_UNANCHORED = Object.freeze({
   'tests/security/customContentDeities.pglite.test.js': 1, // DELIBERATE: negative-presence (policy family)
   'tests/security/denyAllRlsCensus.pglite.test.js': 1, // DELIBERATE: negative-presence (policy family)
   'tests/security/dossierEntitlements.pglite.test.js': 3, // DELIBERATE: negative-presence guards
+  'tests/security/galleryCommentVotes.pglite.test.js': 1, // DELIBERATE: negative-presence (policy family): one rule and no second (the twenty-sixth chair, 2026-12-23)
+  'tests/security/galleryReactionPick.pglite.test.js': 1, // DELIBERATE: negative-presence (policy family): no rule at all (the twenty-sixth chair, 2026-12-23)
   'tests/security/gallery_privacy.contract.test.js': 3, // DELIBERATE: 2 function-family + 1 policy-family negative-presence
   'tests/security/moneyRpcNetCurrentGuards.test.js': 3, // DELIBERATE: negative controls
 });

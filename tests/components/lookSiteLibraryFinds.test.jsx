@@ -7,7 +7,7 @@
  * word (no ground and no edge, the words in the page's ink and underlined in the hairline, as the kit's verb draws
  * them), the first of the row's words the heavier (a size above "More" beside it). Its spoken name, its handler and its
  * place are unchanged. The status of a saved settlement not yet canon prints the lifecycle's own label for that stage,
- * "Saved" (`lifecycle.labels.saved`, as the saved page's dark bar prints it), never "Draft", on the desk's row and in
+ * "Saved" (`lifecycle.labels.saved`), never "Draft", on the desk's row and in
  * the phone's folded line; "Canon" as before. The Library's search field (`library/LibraryToolbar.jsx`) stands on the
  * paper's token, on its three faces, its hairline kept.
  */

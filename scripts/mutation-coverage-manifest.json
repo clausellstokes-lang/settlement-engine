@@ -5557,6 +5557,10 @@
       "kind": "rationale",
       "rationale": "THE BOOKMARK'S CURRENT SECTION LINK TURNS BLACK UNDER THE POINTER (CURES AFTER 15, item (9); the chair's word of 09:54 UTC on 2026-12-19). Introduced by commit 3ce4ae7e5c (2026-12-19: \"CURES AFTER 15: (9): the bookmark's current section link turns black under the pointer\"); the lane's record names it (docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md). WHY RATIONALE, NOT kind:'mutation': it reads the source or the tables as they stand, with its own controls; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
     },
+    "tests/design/blotFaint.test.js": {
+      "kind": "rationale",
+      "rationale": "THE FAINT BLOT's rule as written (the owner's order of 2026-12-23: behind every choice that is not chosen lies a wash that has dried). It pins by the late sheet's text that the rule stands outside every hover block, on the screen alone, never in forced colours, under the very head that turns black under the pointer, and that it is one still border image. WHY RATIONALE, NOT kind:'mutation': it reads the source as it stands, with its own controls, and was seen to fail without the rule; the tone itself is measured in the browser by e2e/blot-faint.spec.js."
+    },
     "tests/design/blotGrey.test.js": {
       "kind": "rationale",
       "rationale": "THE GREY BLOT's rules as written (BLOT 1; the owner's words of 2026-12-18, \"Black means chosen but let's add grey\"; the twenty-third chair's six points). Introduced by commit d21ccdef28 (2026-12-18: \"BLOT 1: the grey blot, black under the pointer (B1 to B4)\"); the lane's record names it (docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md). WHY RATIONALE, NOT kind:'mutation': it reads the source or the tables as they stand, with its own controls; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."

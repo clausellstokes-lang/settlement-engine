@@ -15,6 +15,7 @@ import { powerNameHeldBy } from '../../domain/powerNameHeld.js';
 import { saves } from '../../lib/saves.js';
 import { isCanonSave } from '../../domain/campaign/canon.js';
 import { retryOutboxPersist, saveWriteWaiting } from '../../store/campaignSliceShared.js';
+import SaveLine from './SaveLine.jsx';
 import { renameSaveCheck } from './renameHides.js';
 import { carryHides } from './carryHides.js';
 import { CHOOSE_GOVERNMENT, chosenGovernmentOf, governmentChoicesOf } from '../../domain/townEdit/governmentChoose.js';
@@ -312,6 +313,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="powers">
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
+        <SaveLine inRail={inRail} acts={acts} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (

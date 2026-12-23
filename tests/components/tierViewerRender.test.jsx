@@ -163,6 +163,7 @@ describe('the Faith tab is present for the free and the premium owner alike (V2)
     await screen.findAllByRole('tab', { name: /War/ });
     const ids = [...container.querySelectorAll('[role="tab"]')].map((t) => t.id);
     unmount();
+    window.history.replaceState(null, ''); // RE-AIMED (2026-12-23): the next page is opened new; one come back to stands on the tab it was left on
     return ids;
   }
   it('twelve towns: sf-tab-faith registers for both owners', async () => {

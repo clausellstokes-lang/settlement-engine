@@ -858,7 +858,7 @@
       "agent": "OpenAI",
       "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "the owner supplied the master on 2026-09-16; this tile (372x70, re-cut 2026-09-17) joins the eleven plain-wood gaps of the levelled strip cut from it, in painting order and then again in a different order, mirrored, leaves out the bright knot beside binding 7, matches each row's lighting and flattens the column brightness so it wraps seamlessly, no pixel synthesised, then one q90 WebP encode",
+      "mapped_by": "the owner supplied the master on 2026-09-16; this tile (372x70, re-cut 2026-09-17) joins the eleven plain-wood gaps of the levelled strip cut from it, in painting order and then again in a different order, mirrored, leaves out the bright knot beside binding 7, matches each row's lighting and flattens the column brightness so it wraps seamlessly, no pixel synthesised, then one q90 WebP encode; on 2026-12-23 at the owner's order its light was evened with the strip's, with no picture model used",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",
@@ -881,7 +881,7 @@
       "agent": "OpenAI",
       "generated": "2026-09-16",
       "credit": null,
-      "mapped_by": "the owner supplied the master on 2026-09-16; this strip is cut from it (a subject mask, integer column shifts at the cord bindings to level the shaft, a crop at the top of the wooden shaft), then one q90 WebP encode; its first word was repainted from the painting's own pixels on 2026-12-16 at the owner's order",
+      "mapped_by": "the owner supplied the master on 2026-09-16; this strip is cut from it (a subject mask, integer column shifts at the cord bindings to level the shaft, a crop at the top of the wooden shaft), then one q90 WebP encode; its first word was repainted from the painting's own pixels on 2026-12-16 at the owner's order; on 2026-12-23 at the owner's order its light was evened, its letters set near black, the wood beside the sign-in plate matched and each binding's threads varied from the painting's own, with no picture model used",
       "manifest_when": "2026-09-17T00:00:00Z in the master's C2PA manifest (UTC; 2026-09-16 about 20:15 EDT by the master's filename), signed by OpenAI OpCo, LLC for the OpenAI Media Service API",
       "require": [
         "<x:xmpmeta",

@@ -96,6 +96,7 @@ const SCAN_ROOTS = Object.freeze([
   'src/domain/spatial',
   'src/domain/traditions',
   'src/domain/region',
+  'src/domain/institutions', // 81215189b0: the houses' answers to a crisis (HBF-105, STAY)
   'src/domain',
 ]);
 

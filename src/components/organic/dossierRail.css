@@ -128,18 +128,8 @@
     .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
     .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
 
-    /* AT THE PAGE'S END (T-26 point 2 (e); the owner: "it also fades out if the users scroll all the way to the bottom to see the
-       picture"): over the window's last 9rem of scroll the box fades to nothing, and at the end it can be neither seen, pressed nor
-       reached; it returns on the way up. DRIVEN BY THE PAGE'S OWN SCROLL TIMELINE, no script: the browser runs the opacity on its
-       compositor and turns the visibility once, at the end. Never while the keyboard's focus is within it. Where a person asks for
-       reduced motion nothing fades: the box is there, or (at the very end) it is not. A browser without scroll timelines keeps
-       the box. */
-    @supports (animation-timeline: scroll()) {
-      .lk-dr { animation: lk-dr-away linear both; animation-timeline: scroll(root block); animation-range: calc(100% - 9rem) 100%; }
-      .lk-dr:has(:focus-visible) { animation: none; } /* the keyboard's focus alone (T-39 point 3 (d)): a pointer's press holds nothing */
-      .lk-dr-frame[data-page-acts] .lk-dr { animation: none; } /* a page that edits, adds or changes ends with "Delete", and its "Save" stands in the box: there the box stays */
-      @media (prefers-reduced-motion: reduce) { .lk-dr { animation-timing-function: steps(1, jump-end); } }
-    }
+    /* AT THE PAGE'S END THE BOX STAYS (the owner's order of 2026-12-23, in place of T-26 point 2 (e)'s fade over the last 9rem of
+       scroll): the picture is seen at the top of a page now, and there the box goes with the sheet and fades (lib/topPicture.js). */
 
     /* THE SIDE, A PREFERENCE (T-26 point 2 (j)): at the right the pin stands at the sheet's right edge and the box hangs beyond it,
        its free sides mirrored. The floating scroll buttons and the card of next steps stand at the window's lower
@@ -152,8 +142,6 @@
     }
   }
 }
-
-@keyframes lk-dr-away { to { opacity: 0; visibility: hidden; } }
 
 /* THE SHEET'S PLACE AND WIDTH ARE THE WINDOW'S ALONE (THE EQUAL BANDS, the owner's word in the chair's message of 04:15 UTC on
    2026-12-15, in place of T-35 point 2 (b) and T-36 point 1's standing aside), on every face that draws the dossier's card, with

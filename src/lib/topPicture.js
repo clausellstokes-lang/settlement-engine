@@ -1,0 +1,211 @@
+/**
+ * lib/topPicture.js: THE PICTURE BEHIND SHOWS AT THE TOP OF A PAGE (the owner's order of 2026-12-23: "you have to scroll up
+ * at the top of a page and it snaps back, rather than all the way at the bottom").
+ *
+ * On a page that stands on the painting (`.page-wash`) a person at scroll 0 who goes on scrolling up, or pulls down with a
+ * finger, slides the page's sheet down as a phone's list slides, with a phone's resistance; in step the painting loses its
+ * veil. When they stop, the sheet glides back to where it stood. The header and the footer do not move.
+ *
+ * NOTHING IS EVER PREVENTED: every listener is passive, so the browser's own pull to refresh, its scrolling and its zoom
+ * are as they were. THE CLEAR PICTURE is a layer of its own (`.wash-clear`, styles/siteWash.css: the ground's painting
+ * without the veil), made at the first pull and laid under the sheet; only its opacity and the sheet's `translate` change,
+ * so a frame costs no layout. At rest the layer is out of the page and the sheet carries no style of this file.
+ *
+ * Loaded by the lazy cluster components/FloatingAffordances.jsx, with styles/topPicture.css, never by the first paint.
+ * @enforced-by tests/lib/topPicture.test.js, e2e/top-picture.spec.js
+ */
+
+/** How far the sheet can ever go, as a part of the window's height; and the resistance (a phone's own list has both). */
+const REACH = 0.7;
+const GIVE = 0.55;
+/** The part of the way at which the picture is wholly clear; at a phone's width, where a finger pulls less, sooner. */
+const CLEAR_AT = 1 / 3;
+const CLEAR_AT_PHONE = 1 / 6;
+/** No wheel for this long: the person has stopped. */
+const QUIET_MS = 160;
+const BACK_MS = 380;
+/** The sheet is where the hand has it by the time the hand's next word is due (after the last pause again, and a little), so a
+    wheel's notches and Android's touch moves (one in 200 ms once its own gesture runs) make one even slide, not steps. */
+const SOONEST_MS = 24;
+const LATEST_MS = { wheel: 110, finger: 220 };
+/** A finger that has moved less than this has not chosen a way yet. */
+const SLOP = 10;
+
+/** THE LAW OF THE SLIDE: the sheet's offset for a pull of `pull` px where it can go `d` px. */
+export const slideFor = (pull, d) => (pull > 0 && d > 0 ? (1 - 1 / ((pull * GIVE) / d + 1)) * d : 0);
+/** Its inverse: the pull that holds the sheet at `offset`, so a new pull goes on from where the sheet is. */
+export const pullFor = (offset, d) => (offset > 0 && d > offset ? ((1 / (1 - offset / d) - 1) * d) / GIVE : 0);
+/** How clear the picture is (0 to 1) at an offset. */
+export const clearFor = (offset, d, at = CLEAR_AT) => (d > 0 ? Math.min(1, Math.max(0, offset / (d * at))) : 0);
+
+const OPEN = 'dialog[open],[role="dialog"],[role="alertdialog"],[aria-modal="true"],[role="menu"]';
+const shown = (/** @type {Element} */ e) => !e.closest('[hidden]') && (e.checkVisibility ? e.checkVisibility({ visibilityProperty: true }) : true);
+const ground = () => /** @type {HTMLElement|null} */ (document.querySelector('.parchment-bg.page-wash'));
+
+/** Whether something from `target` up lies fixed over the page (a Gallery settlement's own picture lies under it), or keeps the finger. */
+function covered(/** @type {Element|null} */ target, /** @type {Element} */ wash) {
+  for (let e = target; e && e !== wash; e = e.parentElement) {
+    const s = getComputedStyle(e);
+    if ((s.position === 'fixed' && !e.matches('.gv-ground')) || s.touchAction === 'none' || s.touchAction === 'pan-x') return true;
+  }
+  return false;
+}
+
+/** Whether a list, a text field or a map under the pointer can itself still go up; a number field in use counts with the wheel. */
+export function innerCanGoUp(/** @type {Element|null} */ target) {
+  if (target?.matches('input[type="number"]:focus')) return true;
+  for (let e = target; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+    if (e.scrollTop > 0 && /auto|scroll/.test(getComputedStyle(e).overflowY)) return true;
+  }
+  return false;
+}
+
+/** Whether a pull that begins over `target` may move the page at all. */
+export function mayPull(/** @type {Element|null} */ target) {
+  const wash = ground();
+  if (!wash || !target || !wash.contains(target)) return false;
+  if (window.scrollY > 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  if ((window.visualViewport?.scale || 1) > 1.01) return false; // pinched larger: the finger moves the view about
+  if ([...document.querySelectorAll(OPEN)].some(shown)) return false;
+  // a layer over the whole page (an editing session, the forging) counts wherever the pointer is
+  const middle = document.elementFromPoint?.(innerWidth / 2, innerHeight / 2);
+  return !covered(target, wash) && !(middle && wash.contains(middle) && covered(middle, wash));
+}
+
+/**
+ * The parts that move on the page as it stands: the sheet, and the clear layer in its place under it. A Gallery
+ * settlement's page keeps its own picture inside main (`.gv-ground`, pinned to the window): there the page's body slides
+ * and the clear layer is that picture's own copy.
+ */
+function partsOf(/** @type {HTMLElement} */ wash) {
+  const main = /** @type {HTMLElement|null} */ (wash.querySelector(':scope > main'));
+  if (!main) return null;
+  const own = /** @type {HTMLElement|null} */ (main.querySelector('.gv-ground'));
+  const sheet = own ? /** @type {HTMLElement|null} */ (own.nextElementSibling) : main;
+  if (!sheet) return null;
+  const clear = own ? /** @type {HTMLElement} */ (own.cloneNode(false)) : document.createElement('div');
+  clear.classList.add('wash-clear');
+  clear.setAttribute('aria-hidden', 'true');
+  clear.style.opacity = '0';
+  sheet.before(clear);
+  // the bookmark's box goes with the sheet and fades as the picture clears (the desk's box alone: under 80rem it is the page's own list)
+  const box = matchMedia('(min-width: 80rem)').matches ? /** @type {HTMLElement[]} */ ([...main.querySelectorAll('.lk-dr')]) : [];
+  wash.setAttribute('data-top-pull', '');
+  sheet.style.willChange = 'translate';
+  return { wash, sheet, clear, box };
+}
+
+/** Listen, for the life of the app. Returns the way to stop. */
+export function startTopPicture() {
+  /** @type {ReturnType<typeof partsOf>} */ let parts = null;
+  let d = 0; let at = CLEAR_AT;
+  let pull = 0; let offset = 0;
+  let held = false;                 // the hand is still pulling
+  let heard = 0; let due = 0;       // the hand's last word, and when its next one is due
+  let innerUntil = 0;
+  let from = 0; let backAt = 0;     // the glide back
+  let frame = 0; let before = 0;
+  /** @type {{ x: number, y: number, on: boolean, base: number }|null} */ let finger = null;
+
+  const draw = () => {
+    if (!parts) return;
+    const clear = clearFor(offset, d, at);
+    // on whole pixels of the screen: a fraction of one drew hairlines at the seams of the papers and of the dark band
+    const r = window.devicePixelRatio || 1;
+    parts.sheet.style.translate = `0 ${+(Math.round(offset * r) / r).toFixed(4)}px`;
+    parts.clear.style.opacity = clear.toFixed(3);
+    for (const b of parts.box) b.style.opacity = (1 - clear).toFixed(3);
+  };
+  const rest = () => {
+    cancelAnimationFrame(frame);
+    if (parts) {
+      parts.clear.remove();
+      parts.wash.removeAttribute('data-top-pull');
+      for (const p of ['translate', 'will-change']) parts.sheet.style.removeProperty(p);
+      for (const b of parts.box) b.style.removeProperty('opacity');
+    }
+    parts = null; frame = 0; pull = 0; offset = 0; held = false;
+  };
+  const hear = (/** @type {number} */ latest) => {
+    const now = performance.now();
+    due = now + Math.min(latest, Math.max(SOONEST_MS, (now - heard) * 1.1));
+    heard = now;
+  };
+  const letGo = () => { if (held) { held = false; from = offset; backAt = performance.now(); } };
+  const step = (/** @type {number} */ now) => {
+    if (!parts || !parts.sheet.isConnected) { rest(); return; }
+    if (held) {
+      // a page held up by other work still answers: the hand is followed first, then let go
+      const dt = Math.min(50, Math.max(1, now - before));
+      offset += (slideFor(pull, d) - offset) * Math.min(0.6, dt / (Math.max(0, due - now) + dt));
+      if (!finger && now - heard > QUIET_MS) letGo();
+    } else {
+      const t = Math.min(1, Math.max(0, (now - backAt) / BACK_MS));
+      offset = from * (1 - t) ** 3;
+      if (t === 1 || offset < 0.05) { rest(); return; }
+    }
+    before = now;
+    draw();
+    frame = requestAnimationFrame(step);
+  };
+  /** Take hold of the sheet where it is. False where the page has nothing to slide. */
+  const take = () => {
+    if (!parts) {
+      const wash = ground();
+      parts = wash && partsOf(wash);
+      if (!parts) return false;
+      d = innerHeight * REACH;
+      at = innerWidth <= 600 ? CLEAR_AT_PHONE : CLEAR_AT;
+      before = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+    if (!held) pull = pullFor(offset, d);
+    held = true;
+    return true;
+  };
+
+  const onWheel = (/** @type {WheelEvent} */ e) => {
+    if (e.deltaY > 0 && held && !finger) letGo();
+    if (e.defaultPrevented || e.deltaY >= 0 || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || finger) return;
+    if (scrollY > 0) return;
+    const now = performance.now();
+    const target = /** @type {Element|null} */ (e.target);
+    if (!parts) {
+      // a list that was going up under this same turn of the wheel keeps the rest of it
+      if (innerCanGoUp(target)) innerUntil = now + QUIET_MS;
+      if (now < innerUntil) { innerUntil = now + QUIET_MS; return; }
+      if (!mayPull(target)) return;
+    }
+    if (!take()) return;
+    hear(LATEST_MS.wheel);
+    pull -= e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  };
+
+  const onStart = (/** @type {TouchEvent} */ e) => {
+    if (e.touches.length !== 1 || scrollY > 0) { onEnd(); return; }
+    const t = e.touches[0];
+    finger = { x: t.clientX, y: t.clientY, on: false, base: 0 };
+  };
+  const onMove = (/** @type {TouchEvent} */ e) => {
+    if (!finger) return;
+    const t = e.touches[0];
+    const dy = t.clientY - finger.y;
+    hear(LATEST_MS.finger);
+    if (e.defaultPrevented || e.touches.length !== 1 || scrollY > 0) { onEnd(); return; }
+    if (!finger.on) {
+      const dx = Math.abs(t.clientX - finger.x);
+      if (Math.max(Math.abs(dy), dx) < SLOP) return;
+      const target = /** @type {Element|null} */ (e.target);
+      if (dy <= dx || innerCanGoUp(target) || !mayPull(target) || !take()) { finger = null; return; }
+      finger.on = true; finger.base = pull;
+    }
+    pull = Math.max(0, finger.base + dy - SLOP);
+  };
+  const onEnd = () => { const was = finger?.on; finger = null; if (was) letGo(); };
+
+  const passive = { passive: true };
+  /** @type {[string, (e: any) => void][]} */
+  const all = [['wheel', onWheel], ['touchstart', onStart], ['touchmove', onMove], ['touchend', onEnd], ['touchcancel', onEnd], ['beforeprint', rest]];
+  for (const [name, fn] of all) addEventListener(name, fn, passive);
+  return () => { for (const [name, fn] of all) removeEventListener(name, fn); rest(); };
+}

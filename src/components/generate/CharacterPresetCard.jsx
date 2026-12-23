@@ -162,7 +162,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
     </Button>
   );
   return (
-    <section className="cr-section" aria-labelledby="cr-character">
+    <section className="cr-section" aria-labelledby="cr-character" data-blot-set="">
       <h2 id="cr-character">Archetype</h2>
       {advanced && (
         <div className="cr-groupbox">

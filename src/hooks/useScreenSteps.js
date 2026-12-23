@@ -1,0 +1,140 @@
+/**
+ * hooks/useScreenSteps.js: BACK GOES BACK ONE SCREEN (the owner's order of 2026-12-23). Where a person moves to another tab or
+ * screen of a page whose address stays the same, the move adds one history entry of that same address, and the entry holds which
+ * screen it is. The browser's Back and Forward put that screen back and add nothing.
+ *
+ * An entry holds `history.state.screens[slot] = { of, at, n }`: `of` whose screens they are (a settlement, a draft), `at` the
+ * screen, `n` how many screens of this page stand behind it. Whatever else the state holds is kept.
+ *   a person's move           go(at)                    adds an entry; the screen one is on already adds nothing
+ *   the page's own move       go(at, {replace: true}),  writes over the entry it stands on
+ *                             or `at` changed by itself
+ *   a screen closed           back(at)                  leaves the entry the screen added (Save, Cancel, "Back to messages")
+ *   a link to a part          the browser's own entry, which holds nothing: the screen is written into it
+ */
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
+
+/** What marks ONE entry for its own keeper (NotesLeaveGuard.jsx, EditingPage.jsx): never carried into the next entry. */
+const ONE_ENTRY = ['notesUnsaved', 'editKitPage', 'depth'];
+
+const stateNow = () => (typeof window === 'undefined' ? null : window.history.state);
+const pathNow = () => (typeof window === 'undefined' ? '' : window.location.pathname);
+
+/** The state for a next entry of this address: what this one holds, without the marks of one entry, and `more`. */
+export function nextEntry(more = {}) {
+  const kept = { ...stateNow() };
+  for (const mark of ONE_ENTRY) delete kept[mark];
+  return { ...kept, ...more };
+}
+
+/** The screen this entry holds for a slot, or null. @param {string} slot @param {string} [of] */
+export function screenHere(slot, of) {
+  const here = stateNow()?.screens?.[slot];
+  return here && typeof here.at === 'string' && (of === undefined || here.of === of) ? here : null;
+}
+
+function write(how, slot, screen) {
+  const base = how === 'pushState' ? nextEntry() : stateNow();
+  try { window.history[how]({ ...base, screens: { ...base?.screens, [slot]: screen } }, ''); } catch { /* the browser's own limit on entries */ }
+}
+
+/** While the page itself walks back over its screens, no screen follows. */
+let walking = false;
+
+/**
+ * Go back over the screens of these slots to the entry the first of them stands on, then do `then` (at once where none was added).
+ * @param {string[]} slots @param {() => void} then
+ */
+export function backToFirstScreen(slots, then) {
+  const steps = slots.reduce((sum, slot) => sum + (screenHere(slot)?.n || 0), 0);
+  if (!steps) { then(); return; }
+  walking = true;
+  window.addEventListener('popstate', () => { walking = false; then(); }, { once: true });
+  window.history.go(-steps);
+}
+
+/**
+ * @param {string} slot  the page's own word for its screens
+ * @param {object} page
+ * @param {string} page.at  the screen shown
+ * @param {(at: string, fromHistory?: boolean) => unknown} page.show  shows a screen; answers false where it cannot
+ * @param {string} [page.of]  whose screens they are
+ * @param {boolean} [page.live]  false while something else stands in the page's place
+ * @param {boolean} [page.kept]  whether an entry come back to from another page, or loaded again, puts its screen back
+ * @param {boolean} [page.alone]  an entry of this address that holds no screen of this page is passed over
+ * @param {((go: () => void) => boolean) | null} [page.holds]  asked before Back leaves the screen: true where a question holds it
+ */
+export function useScreenSteps(slot, { at, show, of = '', live = true, kept = true, alone = false, holds = null }) {
+  const page = useRef({ at, show, of, live, alone, holds });
+  useLayoutEffect(() => { page.current = { at, show, of, live, alone, holds }; });
+  // n and path: the entry one stands on; want: a screen asked for and not drawn yet; closed: the screen `back` is leaving
+  const step = useRef(/** @type {{ n: number, path: string, of?: string, want?: string, closed?: string }} */ ({ n: 0, path: '' }));
+
+  const put = useCallback((next, fromHistory) => {
+    const s = step.current;
+    s.want = next;
+    if (page.current.show(next, fromHistory) === false) s.want = undefined;
+  }, []);
+  const stands = useCallback(() => step.current.want ?? page.current.at, []);
+
+  useEffect(() => {
+    const s = step.current;
+    const arrives = s.of !== of;
+    s.of = of;
+    if (s.want === at) s.want = undefined;
+    if (!live || s.want !== undefined || s.closed !== undefined) return;
+    s.path = pathNow();
+    const here = screenHere(slot, of);
+    s.n = here ? here.n : 0;
+    if (arrives && kept && here && here.at !== at) { put(here.at, true); if (s.want !== undefined) return; }
+    if (here?.at !== at) write('replaceState', slot, { of, at, n: s.n });
+  }, [slot, of, at, live, kept, put]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const s = step.current;
+      const p = page.current;
+      const { closed } = s;
+      s.closed = undefined;
+      if (walking || !p.live || pathNow() !== s.path) return;
+      const here = screenHere(slot, p.of);
+      if (!here) {
+        // a link to a part of the page has just made this entry, or it is an older one of something this page has replaced
+        if (!stateNow()?.screens) { s.n += 1; write('replaceState', slot, { of: p.of, at: stands(), n: s.n }); }
+        else if (p.alone) window.history.back();
+        return;
+      }
+      if (closed !== undefined && here.at === closed) { s.closed = closed; window.history.back(); return; }
+      const from = stands();
+      s.n = here.n;
+      if (here.at === from) return;
+      if (p.holds?.(() => window.history.back())) { s.n += 1; write('pushState', slot, { of: p.of, at: from, n: s.n }); return; }
+      put(here.at, true);
+    };
+    // before the page's other listeners, which then find the entry's screen written
+    window.addEventListener('popstate', onPop, true);
+    return () => window.removeEventListener('popstate', onPop, true);
+  }, [slot, put, stands]);
+
+  const go = useCallback((next, { replace = false } = {}) => {
+    const s = step.current;
+    const p = page.current;
+    if (next === stands()) return;
+    if (p.live) {
+      if (!replace) s.n += 1;
+      write(replace ? 'replaceState' : 'pushState', slot, { of: p.of, at: next, n: s.n });
+    }
+    put(next);
+  }, [slot, put, stands]);
+
+  const back = useCallback((to) => {
+    const s = step.current;
+    const from = stands();
+    if (from === to) return;
+    if (!page.current.live || s.n < 1) { go(to, { replace: true }); return; }
+    s.closed = from;
+    put(to);
+    window.history.back();
+  }, [go, put, stands]);
+
+  return { go, back };
+}

@@ -144,6 +144,7 @@ describe('(ii) and (iii) the maker\'s saved page, where the door stands', () => 
     expect(head.querySelectorAll('[data-town-add]').length).toBe(0);
     expect([...new Set(pluses().map((m) => m.textContent))]).toEqual(['Add NPC']);
     cleanup();
+    window.history.replaceState(null, ''); // RE-AIMED (2026-12-23): the next page is opened new; one come back to stands on the tab it was left on
     await draw(emptyTown(), { kit: await makerKit(), props: { readOnly: true, saveId: 's1' } });
     expect([...new Set(pluses().map((m) => m.getAttribute('data-town-add')))]).toEqual(['person']);
     expect(document.querySelector('[role="tabpanel"] [data-town-add]')).toBeNull();

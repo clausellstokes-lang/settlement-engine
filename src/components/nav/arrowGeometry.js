@@ -39,11 +39,11 @@
  * ..."; the chair's method ruling, 2026-11-09: the painting stays byte-identical and the plate moves
  * the way the slots already move wood). The painting set the blank plate [1623, 1877) between
  * binding 7's right edge (1566) and the arrowhead's binding (1889): 57 columns of plain wood on
- * its left, 12 of shaded wood on its right, its centre 22.5 columns toward the head. So the
+ * its left, 12 columns on its right, its centre 22.5 columns toward the head. So the
  * plate's band is re-composed at EVERY width, the uncut one included: PLATE_SHIFT columns of the
  * plain run before the plate are DROPPED at the stretch cut (the next range starts PLATE_SHIFT
  * columns on, joined by the cut's own crossfade over its filler), and PLATE_SHIFT columns of
- * filler are ADDED at a FIXED join in the shaded gap after it, toned to the plate's lit wood. The page width
+ * filler are ADDED at a FIXED join in the gap after it (SHADED_GAP), toned to the plate's lit wood. The page width
  * is unchanged (one drop, one fill of the same width), and the plate sits 35 columns from binding
  * 7 and 34 from the arrowhead's binding. Above S_MAX the plate's one part of the extra width is
  * split in two halves, one at each of its joins, so it stays centred as the band grows.
@@ -51,7 +51,8 @@
  * THE SIX SECTIONS ARE EQUAL (owner, 2026-11-08: "The spacing between the sections
  * ( represented by the banded thread red) are not equally spaced and scales as such can you
  * do that for me?"). A section is the shaft between two consecutive red bindings, 1 to 7,
- * each holding one painted word; the painting's own six run from 121 to 160 columns. From
+ * each holding one painted word; the painting's own six are 131 or 132 columns, Compendium's
+ * 160 (since 2026-12-23; they ran from 121 to 160 before). From
  * the width where the painting reaches S_MAX, the sections' share of every added page pixel
  * WATER-FILLS: it goes to the narrowest section(s) until they reach the next one, so the six
  * are as equal as the width allows (no section can shrink: the painting is never stretched or
@@ -174,15 +175,21 @@ export const COMPACT_MIN_SLOT = 40;
 /**
  * The red cord bindings, measured as the columns with four or more dark shaft pixels around
  * each crimson core. The last one is the arrowhead's binding.
+ *
+ * EACH HAS A THICKNESS OF ITS OWN, AND THEY STAND EVENLY (owner, 2026-12-23: "The threads in the
+ * arrow, please give them relatively different thicknesses (still evenly spaced out) to make it
+ * feel more handmade."). Bindings 1 to 7 are 27 to 42 columns wide (32 to 36 before): the same
+ * turns, wound of a finer or a fuller thread. The wood between two of them is 131 or 132
+ * columns; Compendium's, the longest word, 160.
  * @type {ReadonlyArray<Readonly<Span>>}
  */
 export const BINDINGS = /* @__PURE__ */ Object.freeze([
-  /* @__PURE__ */ Object.freeze({ x0: 512, x1: 547 }),
-  /* @__PURE__ */ Object.freeze({ x0: 668, x1: 702 }),
-  /* @__PURE__ */ Object.freeze({ x0: 836, x1: 870 }),
-  /* @__PURE__ */ Object.freeze({ x0: 994, x1: 1027 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1187, x1: 1219 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1364, x1: 1397 }),
+  /* @__PURE__ */ Object.freeze({ x0: 512, x1: 542 }),
+  /* @__PURE__ */ Object.freeze({ x0: 673, x1: 713 }),
+  /* @__PURE__ */ Object.freeze({ x0: 844, x1: 877 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1009, x1: 1036 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1196, x1: 1238 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1369, x1: 1398 }),
   /* @__PURE__ */ Object.freeze({ x0: 1530, x1: 1566 }),
   /* @__PURE__ */ Object.freeze({ x0: 1889, x1: 1958 }),
 ]);
@@ -194,25 +201,24 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze([
  * @type {ReadonlyArray<Readonly<Span>>}
  */
 export const WOOD_RUNS = /* @__PURE__ */ Object.freeze([
-  // Forge's two runs, re-measured on the owner's repaint of 2026-12-16 (Create painted as Forge).
-  /* @__PURE__ */ Object.freeze({ x0: 548, x1: 574 }),
-  /* @__PURE__ */ Object.freeze({ x0: 641, x1: 668 }),
-  /* @__PURE__ */ Object.freeze({ x0: 702, x1: 726 }),
-  /* @__PURE__ */ Object.freeze({ x0: 813, x1: 836 }),
-  /* @__PURE__ */ Object.freeze({ x0: 870, x1: 895 }),
-  /* @__PURE__ */ Object.freeze({ x0: 968, x1: 994 }),
+  // Read again on 2026-12-23, when the bindings got their own thicknesses (BINDINGS) and the wood
+  // between two of them moved whole, its word in the middle.
+  /* @__PURE__ */ Object.freeze({ x0: 543, x1: 576 }),
+  /* @__PURE__ */ Object.freeze({ x0: 640, x1: 673 }),
+  /* @__PURE__ */ Object.freeze({ x0: 713, x1: 736 }),
+  /* @__PURE__ */ Object.freeze({ x0: 821, x1: 844 }),
+  /* @__PURE__ */ Object.freeze({ x0: 877, x1: 907 }),
+  /* @__PURE__ */ Object.freeze({ x0: 979, x1: 1009 }),
   // Compendium's two gaps, 10 and 11 columns wide: narrower than 2 x FE, so each takes a cut
   // with a 5-column crossfade (COMPENDIUM_FE).
-  /* @__PURE__ */ Object.freeze({ x0: 1027, x1: 1037 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1176, x1: 1187 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1219, x1: 1250 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1337, x1: 1364 }),
-  // About's two runs, one column each re-read on 2026-12-22: the repaint's file was encoded again
-  // whole, which moved column 1431 to plain and column 1528 out of it. The painting is the same.
-  /* @__PURE__ */ Object.freeze({ x0: 1397, x1: 1432 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1503, x1: 1528 }),
-  // Binding 7 to the blank plate (the run's last five columns carry the plate's one-pixel tip).
-  /* @__PURE__ */ Object.freeze({ x0: 1566, x1: 1628 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1036, x1: 1046 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1185, x1: 1196 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1238, x1: 1260 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1346, x1: 1369 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1398, x1: 1429 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1499, x1: 1530 }),
+  // Binding 7 to the blank plate (the run's last six columns carry the plate's one-pixel tip).
+  /* @__PURE__ */ Object.freeze({ x0: 1566, x1: 1629 }),
 ]);
 
 /**
@@ -225,15 +231,17 @@ export const COMPENDIUM_FE = 5;
 export const PLATE_SHIFT = 22;
 
 /**
- * THE SHADED GAP between the plate's right tip (its outline ends at column 1876) and the
- * arrowhead's binding: columns [1877, 1885) are ink-free, cord-free wood in the binding's
- * shade (12 to 21 pixels per column under half the shaft's row median, so not "plain" by the
- * plain-wood test), and the binding's own shadow starts at 1885. The plate's fixed fill joins
- * the painting in its middle with a 4-column crossfade (PLATE_FILL_FE) on each side.
+ * THE GAP between the plate's right tip (its outline ends at column 1876) and the arrowhead's
+ * binding: columns [1877, 1885). The name is from the painting as it was first cut, when the
+ * binding's shade lay on this wood. Since 2026-12-23 (the owner: the off-colour band behind the
+ * sign-in plate goes) it is LIT wood: plain by the shaft's own light (at most one dark pixel a
+ * column, no cord), in the light of the wood before the plate (SLOT_TONE). The plain wood runs
+ * on to column 1886 and the binding's edge starts at 1887. The plate's fixed fill joins the
+ * painting in the gap's middle with a 4-column crossfade (PLATE_FILL_FE) on each side.
  */
 export const SHADED_GAP = /* @__PURE__ */ Object.freeze({ x0: 1877, x1: 1885 });
 
-/** The plate's fixed fill's crossfade width: half the shaded gap. */
+/** The plate's fixed fill's crossfade width: half the gap (SHADED_GAP). */
 export const PLATE_FILL_FE = 4;
 
 /**
@@ -244,15 +252,15 @@ export const PLATE_FILL_FE = 4;
  * kit's canvas prototype rendered seamlessly.
  *
  * THE PLATE'S TWO JOINS (2026-11-09; the plate's one cut was 1596 until then). 1586, in the
- * middle of the run [1566, 1628), DROPS PLATE_SHIFT columns: the next range starts at 1608, and
+ * middle of the run [1566, 1629), DROPS PLATE_SHIFT columns: the next range starts at 1608, and
  * the crossfade shows [1586, 1596) from the left and [1598, 1608) from the right, all plain wood,
  * fifteen columns clear of the plate's tip. 1881, in the middle of SHADED_GAP, adds a FIXED
  * PLATE_SHIFT columns of filler (times s) at every width. Each takes half the plate's part.
  * @type {ReadonlyArray<Readonly<{ x: number, fe: number, drop?: number, fixed?: number }>>}
  */
 export const CUTS = /* @__PURE__ */ Object.freeze([
-  ...[558, 657, 713, 825, 881, 982, 1032, 1181, 1234, 1350, 1413, 1516].map((x) => Object.freeze({
-    x, fe: x === 1032 || x === 1181 ? COMPENDIUM_FE : FE,
+  ...[558, 657, 724, 834, 892, 993, 1041, 1190, 1249, 1358, 1413, 1516].map((x) => Object.freeze({
+    x, fe: x === 1041 || x === 1190 ? COMPENDIUM_FE : FE,
   })),
   /* @__PURE__ */ Object.freeze({ x: 1586, fe: FE, drop: PLATE_SHIFT }),
   /* @__PURE__ */ Object.freeze({ x: 1881, fe: PLATE_FILL_FE, fixed: PLATE_SHIFT }),
@@ -273,16 +281,15 @@ const PLATE_CUTS = CUTS.slice(-2);
  * @type {Readonly<Record<number, number>>}
  */
 export const SLOT_TONE = /* @__PURE__ */ Object.freeze({
-  558: 1.047, 657: 1.027, 713: 1.044, 825: 1.014, 881: 1.035, 982: 1.019, 1032: 1.050,
-  1181: 0.975, 1234: 0.994, 1350: 0.955, 1413: 0.981, 1516: 0.923,
-  // The plate's joins (2026-11-09): both sides of the drop are the run [1566, 1628), the tone
-  // its old cut 1596 had. The fixed fill takes the SAME tone: it continues the plate's band of
-  // lit wood, while the gap's shade (0.526 over [1877, 1885)) belongs to the arrowhead's
-  // binding and stays painted beside it. At 0.526 the fill read as a flat dark patch that grew
-  // with the page (the seat's screenshots at 1024 and 1920, 2026-11-09).
-  1586: 0.802, 1608: 0.802, 1881: 0.802,
+  558: 1.034, 657: 1.033, 724: 1.035, 834: 1.016, 892: 1.022, 993: 1.020, 1041: 1.043,
+  1190: 0.954, 1249: 0.981, 1358: 0.964, 1413: 0.961, 1516: 0.909,
+  // The plate's joins: both sides of the drop are the run [1566, 1629), the fixed fill stands in
+  // the gap [1877, 1885). Since 2026-12-23 the wood round the plate has one light on both sides
+  // of it (the owner: "can you remove that off color band behind the sign in plaque"), so one
+  // tone serves them all; the painter's shade in the gap (0.526) had shown the fill as a band.
+  1586: 0.857, 1608: 0.857, 1881: 0.857,
   // The compact arrow's tail crop still starts at 1596, in the same run.
-  1596: 0.802,
+  1596: 0.857,
 });
 
 /**
@@ -346,12 +353,12 @@ export const featherShown = (scrollY) => !(scrollY >= 1);
  * @type {Readonly<Record<string, Readonly<Span>>>}
  */
 export const NAV_HIT = /* @__PURE__ */ Object.freeze({
-  generate: /* @__PURE__ */ Object.freeze({ x0: 547, x1: 668 }),
-  settlements: /* @__PURE__ */ Object.freeze({ x0: 702, x1: 836 }),
-  realm: /* @__PURE__ */ Object.freeze({ x0: 870, x1: 994 }),
-  compendium: /* @__PURE__ */ Object.freeze({ x0: 1027, x1: 1187 }),
-  gallery: /* @__PURE__ */ Object.freeze({ x0: 1219, x1: 1364 }),
-  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1397, x1: 1530 }),
+  generate: /* @__PURE__ */ Object.freeze({ x0: 542, x1: 673 }),
+  settlements: /* @__PURE__ */ Object.freeze({ x0: 713, x1: 844 }),
+  realm: /* @__PURE__ */ Object.freeze({ x0: 877, x1: 1009 }),
+  compendium: /* @__PURE__ */ Object.freeze({ x0: 1036, x1: 1196 }),
+  gallery: /* @__PURE__ */ Object.freeze({ x0: 1238, x1: 1369 }),
+  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1398, x1: 1530 }),
 });
 
 /**
@@ -361,10 +368,10 @@ export const NAV_HIT = /* @__PURE__ */ Object.freeze({
  * to NAV_HIT and BINDINGS.
  * @type {ReadonlyArray<number>}
  */
-export const SECTION_W = /* @__PURE__ */ Object.freeze([121, 134, 124, 160, 145, 133]);
+export const SECTION_W = /* @__PURE__ */ Object.freeze([131, 131, 132, 160, 131, 132]);
 
 /** The same widths, narrowest first: the order the water fills them in. */
-export const SECTION_W_SORTED = /* @__PURE__ */ Object.freeze([121, 124, 133, 134, 145, 160]);
+export const SECTION_W_SORTED = /* @__PURE__ */ Object.freeze([131, 131, 131, 132, 132, 160]);
 
 /** The widest painted section (Compendium): the six are equal once every one reaches it. */
 export const SECTION_W_MAX = 160;
@@ -417,16 +424,17 @@ export function fullSlots(part, s) {
 /**
  * NAV_WORD: the painted lettering inside each region (Forge, Library, Realm, Compendium,
  * Gallery, About), measured as the columns carrying three or more ink pixels. Forge's was
- * re-measured on the owner's repaint of 2026-12-16; the other five stand as first measured.
+ * re-measured on the owner's repaint of 2026-12-16; the other five moved whole with their wood on
+ * 2026-12-23, none by a column of its own.
  * @type {Readonly<Record<string, Readonly<Span>>>}
  */
 export const NAV_WORD = /* @__PURE__ */ Object.freeze({
   generate: /* @__PURE__ */ Object.freeze({ x0: 576, x1: 640 }),
-  settlements: /* @__PURE__ */ Object.freeze({ x0: 727, x1: 812 }),
-  realm: /* @__PURE__ */ Object.freeze({ x0: 896, x1: 968 }),
-  compendium: /* @__PURE__ */ Object.freeze({ x0: 1037, x1: 1176 }),
-  gallery: /* @__PURE__ */ Object.freeze({ x0: 1250, x1: 1336 }),
-  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1432, x1: 1502 }),
+  settlements: /* @__PURE__ */ Object.freeze({ x0: 736, x1: 821 }),
+  realm: /* @__PURE__ */ Object.freeze({ x0: 907, x1: 979 }),
+  compendium: /* @__PURE__ */ Object.freeze({ x0: 1046, x1: 1185 }),
+  gallery: /* @__PURE__ */ Object.freeze({ x0: 1260, x1: 1346 }),
+  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1429, x1: 1499 }),
 });
 
 /**
