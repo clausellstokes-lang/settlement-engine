@@ -31,8 +31,7 @@ import { VoicesAudience, loadVoices } from '../../src/components/primitives/Card
 import ResourcesLedger from '../../src/components/new/tabs/ResourcesTab.jsx';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-// RE-AIMED (RUN 13, 2026-12-23): the thorp was 'look-thorp' until d15d6ac2ec moved the devices' record to 'look-thorp-14' (81215189b0, R126).
-const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp-14' }];
+const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
 
 const saved = (s) => withPublicProse(s, composePublicProse(s));
 const playersAtRest = (s) => projectShareVeil(toPublicSafe(saved(s)), writeShareVeil({}, []));

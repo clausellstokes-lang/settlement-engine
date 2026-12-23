@@ -6,7 +6,7 @@
  * place). The roll (src/components/organic/proving/PeopleRoll.jsx) is built beside the live People tab
  * (src/components/new/tabs/NPCsTab.jsx, its cards from npcComponents.jsx), unrouted, drawn as the chair ruled each form
  * (E-70 point 7, as E-71 point 2, E-73 point 2 and E-83 amend it); these guards hold it to the live tab before any switch.
- * Towns: the two fixture towns (seeds look-city, look-thorp-14), the corpus (ten seeds on each of six sizes; THE TABLE'S
+ * Towns: the two fixture towns (seeds look-city, look-thorp), the corpus (ten seeds on each of six sizes; THE TABLE'S
  * BIRTHS three a size in every run, the whole corpus the long run), and HAND-BUILT CASES (P2) for each kind the live tab
  * treats apart that no town holds.
  *
@@ -69,8 +69,7 @@ vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGua
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
-// RE-AIMED (RUN 13, 2026-12-23): the thorp was 'look-thorp' until d15d6ac2ec moved the devices' record to 'look-thorp-14' (81215189b0, R126).
-const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp-14' }];
+const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
 const CORPUS_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CORPUS_PER_SIZE = 10;
 /**
