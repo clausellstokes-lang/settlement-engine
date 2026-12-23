@@ -1,10 +1,12 @@
-# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 08:43 UTC)
+# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 08:55 UTC)
 
 AT WORK. Points 1, 2, 3, 5 and 7 of the order are built. Point 4 (Back) waits for lane/rulings-2026-12-23, not on GitHub yet.
 The seat's context began once with a summary; the common page, the order and this file were read again.
 
 ## CONTRACT CHANGED
-- Nothing. Read at lane/messages-1-2026-12-23, 9333cfd517: a forward needs words of one's own too, so the page asks for them (51718755be).
+- By the chair's word of 08:47 UTC: a forwarded message of a person carries no subject (forward_subject is null); the page shows and
+  sends it so (e131f3962e). A copy without a subject draws no line for one, with a case. Not yet read against file 263's second end.
+- Otherwise nothing. Read at lane/messages-1-2026-12-23, 9333cfd517: a forward needs words of one's own too, so the page asks for them (51718755be).
 
 ## BUILT
 - aebf36a00b: the calls (src/lib/privateMessages.js), the cleaner (src/lib/messageHtml.js), the words (src/copy/privateMessages.js), the number in
@@ -34,13 +36,12 @@ The seat's context began once with a summary; the common page, the order and thi
 
 ## FOR THE CHAIR
 - File 263 must be applied before these pages go live: the counts and the lists have no other road, and the number stays away without it.
-- The Guide's line on "Messages" still reads "What SettlementForge writes to you, and the replies to your comments in the Gallery."; the order
-  gives no new words for it.
+- The Guide's line on "Messages" reads as the chair gave it at 08:47 UTC (e131f3962e); it stands in HowToUse.jsx alone.
 - Deleted: src/components/account/GalleryCommentNoticeList.jsx; its rows are rows of the one list. Its "Clear" is the list's "Delete".
 - The clients of 194's list and count and of 221's list, count and clear are read by no page now; they stay, with their tests.
 - Where the cleaner cannot run, a message shows as plain words.
 
-## FOR STRIKING (gap: what was put there)
+## FOR STRIKING (gap: what was put there; approved as it stands by the chair, 08:47 UTC)
 - An act that fails: none -> "This was not changed. Try again."; a message that does not load -> "This message did not load."
 - One thing of the site or a reply deleted: none -> "Delete this message? Only your copy goes."
 - The people blocked: none -> the heading "Blocked". One's own message in a conversation: none -> "You".
@@ -75,6 +76,7 @@ The seat's context began once with a summary; the common page, the order and thi
 - Nothing the order names is missing but lane/rulings-2026-12-23.
 
 ## RESUME PLAN
+0. When lane/messages-1-2026-12-23 begins "MESSAGES 1 ENDS AGAIN:", read its contract; it comes in with the joined copy.
 1. `git ls-remote origin refs/heads/lane/rulings-2026-12-23`; when its tip begins "THE RULINGS STAND:", merge it once, plainly.
 2. Its Messages section and src/hooks/useScreenSteps.js show the manner: make `screen` of AccountMessagesSection.jsx (folder, source, open,
    writing) its screens; the browser's Back goes back one. A draft half written still asks. Add cases to tests/ui/privateMessages.test.jsx
