@@ -9,8 +9,11 @@
  * tab and its "Sharing" chosen; the draft's "Share" is the one way in (the rail's next-action "Share" stays gone, the owner's word
  * of 2026-12-16). Every assertion kept.
  * THE PARAM DOES NO MORE THAN ONE PRESS OF THE PAGE'S OWN "Share" (the chair's ruling of 22:17 UTC): it is gone from the address once
- * read, so a reload opens no panel; the page's own "Share" then shuts and opens it as before; and on an address whose page offers no
- * "Share" control (no save of this reader) the param opens nothing.
+ * read; the page's own "Share" then shuts and opens it as before; and on an address whose page offers no "Share" control (no save of
+ * this reader) the param opens nothing.
+ * RE-AIMED (Back goes back one screen, the owner's order of 2026-12-23): a page loaded again stands on the screen one was on, as after
+ * a press of the page's own "Share". OLD "a reload opens no panel", read while one stood on the panel's own screen; NEW one goes to the
+ * Summary, loads the page again and finds the Summary, with no panel: the ask is spent.
  * The real app through the repository's own browser seam (a free maker by `settlement_mock_auth`), at 1,440 by 900.
  */
 import { test, expect } from '@playwright/test';
@@ -48,10 +51,14 @@ test('a just-saved draft draws "Share" after the save\'s line; pressed, the save
   await expect(panel, 'one panel').toHaveCount(1);
   await expect(page.getByRole('tab', { name: 'Community', exact: true }), 'the Community tab chosen').toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tab', { name: 'Sharing', exact: true }), 'its "Sharing" chosen').toHaveAttribute('aria-selected', 'true');
-  // ONE PRESS: the ask is gone from the address; a reload opens nothing
+  // ONE PRESS: the ask is gone from the address; once one has left the panel's screen, a page loaded again does not bring it back
   expect(new URL(page.url()).search, 'the param taken out of the address').toBe('');
+  const summary = page.getByRole('tab', { name: 'Summary', exact: true });
+  await summary.click();
+  await expect(panel, 'on the Summary: no panel').toHaveCount(0);
   await page.reload();
   await expect(page.locator('aside.lk-dr .lk-act').first()).toBeVisible({ timeout: 30_000 });
+  await expect(summary, 'the screen one was on').toHaveAttribute('aria-selected', 'true');
   await page.waitForTimeout(800);
   await expect(panel, 'after a reload: no panel').toHaveCount(0);
 });

@@ -13,6 +13,8 @@ import { test, expect } from '@playwright/test';
 const PAGES = ['/', '/create', '/pricing'];
 const WIDTHS = [1440, 390];
 const SEL = '.sf-blot, .sg .sg-btn--main, .sg .sg-btn--plain';
+/** The home page's parts below the fold come in a file of their own, and on a phone they are not drawn: both loads wait for the last. */
+const lastPart = (path, phone) => (path === '/' && !phone ? '#sf-closer-title' : null);
 
 async function boxes(browser, path, width, refuse) {
   const phone = width < 600;
@@ -22,6 +24,8 @@ async function boxes(browser, path, width, refuse) {
   await page.goto(path, { waitUntil: 'load', timeout: 45_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForSelector(SEL, { timeout: 30_000 });
+  const last = lastPart(path, phone);
+  if (last) await page.waitForSelector(last, { state: 'attached', timeout: 30_000 });
   if (!refuse) {
     await page.waitForFunction((sel) => getComputedStyle(document.querySelector(sel)).borderTopColor === 'rgba(0, 0, 0, 0)', SEL, { timeout: 30_000 });
   }
