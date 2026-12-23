@@ -288,6 +288,10 @@ describe('the facts the cure made', () => {
   'r2s-slave_revolt-metropolis-0 faith.dominant': 2,
   'r2s-under_siege-hamlet-0 livestock.lines': 2,
   'r2s-under_siege-city-1 market.lines': 2,
+  // RE-AIMED (RUN 13, 2026-12-23; 81215189b0, R126): this city reaches the faith's dominant pool since that commit (green on its parent). Under a
+  // threat the pool holds the bells' line alone, two of its three naming pilgrims, whom no siege lets in: the lines and their conditions stand
+  // unchanged since 2026-11-17, and the same pool stands at 1 above for the monsters' metropolis and the occupied town.
+  'r2s-under_siege-city-1 faith.dominant': 1,
   'r2s-wartime-village-0 smiths.dominant': 0,
   'r2s-wartime-metropolis-1 faith.dominant': 2,
   }));
