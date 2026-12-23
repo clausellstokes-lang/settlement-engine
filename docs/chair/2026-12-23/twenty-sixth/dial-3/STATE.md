@@ -1,8 +1,13 @@
 # DIAL 3, STATE
 
 REPORT
-- 1. A FAULT OF THE FORGE waits for the chair, entry 1 below: places ruled by one person whose ties speak of a council, about 9 in 100, since d55ba39def.
-- 2. Every list the named causes moved is recorded; the last plain runs are under way.
+- 1. A FAULT OF THE FORGE waits for the chair (entry 1): about 9 places in 100 are ruled by one person while their ties speak of a council, a vote or a majority.
+  It came with the switch of the seat law, d55ba39def (0 of 156 places before it, 15 of 156 at it). A cure moves the towns recorded today.
+- 2. Of the 29 files, 19 are green on this lane, the readers' faces among them: that proof ended green before anything was recorded.
+- 3. Six more are red here only until DIAL 2's golden master (1059533d09) joins; with it laid in a scratch tree all six are green.
+- 4. Four stay red for the chair: pageClashCensus (entries 1 and 2), poolDominance (one case, entry 3), factLayers (entry 4), siteCoherenceRatchet (entry 5).
+- 5. No ceiling was raised, no test weakened, no letter of the forge touched.
+- 6. The server's bundle of the intent atlas is stale since 3480e5c4d8: the chair's bundles must be built after this lane joins.
 
 RECORDED (surface; rows moved, old to new; cause; commit). Causes by the numbers of make-record.
 - data/criminalSecretsByHolder: the table's hash, six words respelt; (3) ea521f2beb; e940be121d. 4 of 4.
@@ -49,8 +54,12 @@ FOR THE CHAIR
 6. SEEN, not cured: two lines of the pulse's news read "Iron Vale's the Smithy" and "moving in on the the Smithy".
 
 LEFT and why
-- generators/{nameHeldThroughAssembly, pipelinePinnedMode, rosterFinalUnderHeldRoster}, pipelinePinnedChoosers A1, generationForkCensus A1:
-  red here until the golden master of DIAL 2 (1059533d09) joins. With that fixture laid in a scratch tree: 7 of 7, 15 of 15, 7 of 7, 7 of 7, 7 of 7;
-  powerEconomyFreshness 10 of 10.
+- generators/{nameHeldThroughAssembly, pipelinePinnedMode, rosterFinalUnderHeldRoster}, pipelinePinnedChoosers A1, generationForkCensus A1, powerEconomyFreshness A4:
+  red here until the golden master of DIAL 2 (1059533d09) joins. With that fixture laid in a scratch tree: 7 of 7, 15 of 15, 7 of 7, 7 of 7, 7 of 7, 10 of 10.
 - lint/{pageClashCensus, factLayers, siteCoherenceRatchet} and one case of poolDominance: entries 1 to 5.
-- DIAL 4: lint/observedShapeReaders names 421 news lines; the corpus holds 404 now.
+- DIAL 4: lint/observedShapeReaders pins the old news corpus (421 lines); it holds 404 now, and its regional log 68.
+- The chair's bundles: edgeFunctions/intentAtlasBundle.freshness is red in three cases since the atlas was distilled again (3480e5c4d8); `npm run build:edge-shared` cures it.
+- Red on the forge's own tip before this lane, not of my list: joins/supplyRecipes (institutions/houseTrade.js of 81215189b0 imports the recipes);
+  lint/sourceCitationIntegrity (its tree count, the last one of all, by the plan).
+- The page census was read on one page in six and on its fixed sample, not on the whole 1,800.
+- Neighbours run beside my files: supplyAccount 77 of 77, sectionListLive 21 of 21, organicPeopleRollColon 3 of 3, security/intentAtlasIdFree 83 of 83.
