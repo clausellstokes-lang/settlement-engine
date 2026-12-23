@@ -177,8 +177,9 @@ alter table public.gallery_comment_notices add column if not exists archived_at 
 -- The site's own messages stand under this name beside people's: no person takes it from here on.
 insert into public.reserved_external_names (name) values ('settlementforge'), ('settlement_forge') on conflict (name) do nothing;
 
--- Nor a name that reads as it, or as one of the reserved names with underscores or figures about it. Asked when a name changes alone:
--- whoever holds a name keeps it. The refusal is update_external_name's own (075).
+-- Nor a name that reads as it, or as one of the reserved names with underscores or figures about it, nor one made of nothing but the
+-- words of a site and its staff (Support_Team, Site_Admin): people can be written to by name, so such a one could ask for a password.
+-- Asked when a name changes alone: whoever holds a name keeps it. The refusal is update_external_name's own (075).
 -- And never a name in the form of an account ID (SF-, seven letters and figures; 075) or of a request's number, in any spelling a
 -- name allows (the owner, 2026-12-23: "We have to make sure that unique ids can never be confused with public ids as in a user can't
 -- have a unique id format."). The page asks the same first (src/lib/publicName.js :: readsAsAnId).
@@ -207,9 +208,16 @@ returns trigger
 language plpgsql
 set search_path = public, pg_temp
 as $$
+declare
+  v_bare text := regexp_replace(lower(new.external_name), '[_0-9]', '', 'g');
+  v_read text := replace(translate(lower(replace(new.external_name, '_', '')), '01i3457q', 'olleastg'), 'rn', 'm'); -- as the eye reads it, an i as an l
+  v_site constant text := '(the|our|s[il]te|web|sf|settlements?|forge|gallery|accounts?|users?|members?|customers?|serv[il]ces?|care|contact|desk|agents?|managers?)';
+  v_staff constant text := '(support|staff|adm[il]ns?|adm[il]n[il]strat(ors?|[il]on)|mods?|moderat(ors?|[il]on)|off[il]c[il]al|team|help|secur[il]ty|b[il]ll[il]ng|system|owners?|developers?)';
 begin
-  if position('settlementforge' in replace(translate(lower(replace(new.external_name, '_', '')), '01i3457', 'olleast'), 'rn', 'm')) > 0
-     or exists (select 1 from public.reserved_external_names r where r.name = regexp_replace(lower(new.external_name), '[_0-9]', '', 'g')) then
+  if position('settlementforge' in v_read) > 0
+     or exists (select 1 from public.reserved_external_names r where r.name = v_bare)
+     or v_bare ~ ('^(' || v_site || '|' || v_staff || ')*' || v_staff || '(' || v_site || '|' || v_staff || ')*$')
+     or v_read ~ ('^(' || v_site || '|' || v_staff || ')*' || v_staff || '(' || v_site || '|' || v_staff || ')*$') then
     raise exception 'That name is reserved';
   end if;
   if public._reads_as_an_id(new.external_name) then
@@ -325,7 +333,8 @@ $$;
 revoke all on function public._mail_plain(text, boolean) from public, anon, authenticated;
 
 -- True for what the site's editor gives: its bare tags and no attribute, no other < or >, of the character references only the six that
--- an editor writes, something to see, and no more than 5,000 seen characters or 20,000 with the tags.
+-- an editor writes, something to see, no more than 5,000 seen characters or 20,000 with the tags, and its lists and quotes each closed
+-- and no more than eight inside one another: the page draws every one of them further in.
 create or replace function public._mail_body_ok(p_body text)
 returns boolean
 language plpgsql
@@ -334,6 +343,7 @@ set search_path = public, pg_temp
 as $$
 declare
   v_bare text;
+  v_deep text;
 begin
   if p_body is null or char_length(p_body) > 20000 then
     return false;
@@ -344,6 +354,15 @@ begin
   end if;
   v_bare := regexp_replace(v_bare, '&(amp|lt|gt|quot|nbsp|#39);', '.', 'g');
   if v_bare ~ '&[#A-Za-z]' then
+    return false;
+  end if;
+  -- every list or quote as one < and one >, and the innermost pairs taken out eight times
+  v_deep := regexp_replace(p_body, '</?(b|strong|em|i|u|p|li|h3|h4)>|<br>', '', 'g');
+  v_deep := regexp_replace(regexp_replace(regexp_replace(v_deep, '</(ul|ol|blockquote)>', '>', 'g'), '<(ul|ol|blockquote)>', '<', 'g'), '[^<>]', '', 'g');
+  for i in 1..8 loop
+    v_deep := replace(v_deep, '<>', '');
+  end loop;
+  if v_deep <> '' then
     return false;
   end if;
   -- blank, no-break and unseen characters alone are no message

@@ -132,7 +132,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(printed).toContain('the report keeps a copy until your account or the writer’s is deleted');
     // from the day a deletion is asked for, the account neither writes nor is written to
     expect(/function public\._mail_open[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain('deletion_requests');
-    expect(printed).toContain('From the day you ask, private messages stop, both ways.');
+    expect(printed).toContain('Private messages stop, both ways, as soon as you ask on your Account page or Support has recorded your request.');
     // a reported message is read by staff by one call, and no other call of theirs returns one
     expect(mail).toContain("raise exception 'Only admins can read reported messages'");
     expect(printed).toContain('Staff read a private message in two cases only. The first is when someone reports it: staff can then read it, with any message forwarded in it');
@@ -142,7 +142,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(check).toContain('>= 3');
     expect(check).toContain('>= 5');
     expect(/function public\._counted_since[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain("interval '24 hours'");
-    expect(printed).toContain('the sender cannot send private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the sender’s account is deleted.');
+    expect(printed).toContain('with a copy of the message in it and of any message forwarded in it, and the sender cannot send private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the account of the person who wrote the words is deleted.');
     expect(purge).toContain('delete from public.sending_pauses');
     // anchored: the lines above find the page's sentences on private messages in this same text
     expect(printed).not.toContain('there is no private messaging');
