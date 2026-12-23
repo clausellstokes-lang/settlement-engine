@@ -1,6 +1,6 @@
 {
-  "total": 2783,
-  "totalAny": 2745,
+  "total": 2784,
+  "totalAny": 2746,
   "totalSuppress": 38,
   "files": {
     "src/domain/activeConditions.js": {
@@ -524,7 +524,7 @@
       "suppress": 0
     },
     "src/domain/seat/whyThisGovernment.js": {
-      "any": 12,
+      "any": 13,
       "suppress": 0
     },
     "src/domain/settlement.schema.js": {
