@@ -569,9 +569,8 @@ export async function fetchPartyLinkDossier(slug, { throwOnError = false, answer
 
 async function bumpPublicView(slug) {
   if (!isConfigured) return;
-  // Pass the anon device token so the server counts at most one view per
-  // device per day (§6 dedup). Signed-in viewers are deduped by their uid
-  // server-side regardless; the token covers signed-out readers.
+  // The server knows the reader by the account, else by the address the edge names (migration 257), and does not read
+  // the token; a database before 257 still counts a signed-out reader by it.
   const { error } = await supabase.rpc('bump_public_view', { slug, viewer_token: getDeviceToken() });
   if (error && import.meta?.env?.DEV) {
     console.warn('[gallery] bump_public_view failed:', error.message);

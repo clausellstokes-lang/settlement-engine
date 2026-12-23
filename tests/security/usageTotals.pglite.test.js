@@ -163,6 +163,20 @@ describe('262: the totals of a day and the reports that read them', () => {
     } finally { await db.exec('rollback'); }
   });
 
+  it('the night deletes the views of earlier days and the callers\' counts older than two days, and no other', async () => {
+    await db.exec('begin');
+    try {
+      await q("insert into auth.users (id, email) values ($1, 'keeper@example.test')", [person(26)]);
+      await q("insert into public.settlements (user_id, name, tier, data, is_public, public_slug) values ($1, 'town', 'village', '{}', true, 'old-rows')", [person(26)]);
+      await q(`insert into public.gallery_views (settlement_id, viewer_key, viewed_on)
+        select s.id, 'v' || d, (now() at time zone 'utc')::date - d from public.settlements s, generate_series(0, 2) d where s.public_slug = 'old-rows'`);
+      await q("insert into public.ingest_rate_buckets (bucket_key, window_start) select 'w' || h, now() - h * interval '1 hour' from unnest(array[1, 47, 49, 200]) h");
+      await q('select public.usage_nightly()');
+      expect(await q('select viewer_key from public.gallery_views order by 1')).toEqual([{ viewer_key: 'v0' }]);
+      expect(await q("select bucket_key from public.ingest_rate_buckets where bucket_key like 'w%' order by 1")).toEqual([{ bucket_key: 'w1' }, { bucket_key: 'w47' }]);
+    } finally { await db.exec('rollback'); }
+  });
+
   it('the month deletes whatever is older than 400 days, a day without totals as well', async () => {
     const left = async () => (await q("select props ->> 'mark' as mark from public.analytics_events where event = 'very_old_event' order by 1")).map((r) => r.mark);
     await db.exec('begin');
