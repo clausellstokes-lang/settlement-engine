@@ -44,7 +44,8 @@ describe('the two fixture towns are the ones §R c-22 names, taken as the genera
     // tests/fixtures/tasteTowns.js names the cause, the rule of choice and k of n (2 of 3).
     expect(INTERESTED_TOWNS[0].seed).toBe('rate-33-1');
     // rate-9-2 -> rate-15-0 (STYLE-2-MERGE point 47, the rule named in tests/fixtures/tasteTowns.js).
-    expect(INTERESTED_TOWNS[1].seed).toBe('rate-15-0');
+    // rate-15-0 -> rate-3-0 on 2026-12-23 (the tuning deals the towns again; the same rule).
+    expect(INTERESTED_TOWNS[1].seed).toBe('rate-3-0');
     expect(captured.powerStructure?.criminalCaptureState, 'the chair\'s own worked example').toBe('corrupted');
     expect(clean.powerStructure?.criminalCaptureState, 'and the control').toBe('none');
     // The tier matters: §R c-22 measured INTERESTED on town and above, and both are towns, so
