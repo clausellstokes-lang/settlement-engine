@@ -32,7 +32,7 @@ export const WIDENED_TIE_LINES = Object.freeze({
     ]),
     tension: Object.freeze([
       (r, s) => `${s.name} has been offered better terms by someone ${r.name} dislikes, and has not yet said no.`,
-      (r, s) => `${s.name} used ${r.name}'s name last month without asking. ${r.name} heard of it from a stranger.`,
+      (r, s) => `${s.name} used ${r.name}'s name last month without asking. ${r.name} heard of it from somebody else.`,
       (r, s) => `${r.name} has asked ${s.name} for something that would cost ${s.name} friends. ${s.name} has asked for a few days.`,
       (r, s) => `${r.name} has asked ${s.name} to do a thing that cannot be done quietly. ${s.name} has not yet answered.`,
       (r, s) => `${r.name}'s standing has slipped this year, and ${s.name} is working out how much of it ${s.name} still needs.`,

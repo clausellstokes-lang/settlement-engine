@@ -110,7 +110,7 @@ export const CRISIS_ROLE_LABEL = Object.freeze(/** @type {Record<CrisisRole, str
   treater: 'would come to terms',
   face: "the occupier's local face",
   profiteer: 'profits',
-  voice: 'has a voice in it', // R81, R123: a person the crisis itself brought: the first of the power it raised (RAISED_VOICES), or one it brought without a power (generators/people/crisisPeople.js)
+  voice: 'has a voice in it', // a person the crisis itself brought: the first of a power it raised (RAISED_VOICES), or one who is no power of their own, a member of a standing power or a temporary person (generators/people/crisisPeople.js)
 }));
 
 /** Every role the vocabulary holds, in the page's order. */

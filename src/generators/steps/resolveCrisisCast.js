@@ -31,10 +31,10 @@
  * house and no office-holder for the lever, so its `role` is what it DOES in the crisis it was minted for, in lay words
  * (`STAND_IN_ROLE`, domain/crisis/crisisCast.js: "Tends the sick", never "Healer" beside "No healer is kept here").
  *
- * THE PEOPLE A CRISIS BRINGS (R81 and R123, under the grid's law alone; `people/crisisPeople.js`): the first of a power the crisis
- * raised is on the roster already and is only named in the crisis's cast (`voice`); where the crisis adds no power, the people its
- * row would have faced are made here, each on a stream of its own forked from the record's seed, a member of the power it leans on
- * where that power is listed, and named there too. Under a held roster nobody is made, and whoever stands is named again.
+ * THE PEOPLE A CRISIS BRINGS (under the grid's law alone; `people/crisisPeople.js`): the first of a power the crisis raised is on the
+ * roster already and is only named in its cast (`voice`). Where there is none, the crisis's people are made here, each on a stream of
+ * its own: a member of a standing power where one is listed for them, a temporary person otherwise, no power of their own; no power's
+ * figure moves here (the houses move theirs: `power/crisisFigures.js`, `power/crisisBonds.js`). A held roster makes nobody and names whoever stands.
  *
  * `crisisResolve` (src/domain/crisisLifecycle.js) removes a resolved crisis's temporary person.
  *

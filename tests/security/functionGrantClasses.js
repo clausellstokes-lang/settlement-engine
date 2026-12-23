@@ -358,12 +358,16 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_face_word(text)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row(settlements,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_faced_row_as_laid(settlements,boolean)": 'NOBODY', // 259
+  "_closed_moves_cut(jsonb,jsonb,text[])": 'NOBODY', // 260
   "_reader_base_kind(jsonb)": 'NOBODY', // 260
+  "_reader_crisis_powers()": 'NOBODY', // 260
   "_reader_face_as_laid(jsonb,jsonb,boolean)": 'NOBODY', // 260
   "_reader_holder_house_names(jsonb)": 'NOBODY', // 260
   "_reader_holder_houses()": 'NOBODY', // 260
   "_reader_houses_unsaid(jsonb,text[])": 'NOBODY', // 260
   "_reader_lives_by(jsonb,text[])": 'NOBODY', // 260
+  "_reader_move_kinds()": 'NOBODY', // 260
+  "_reader_moves_unsaid(jsonb,jsonb,jsonb,text[],boolean)": 'NOBODY', // 260
   "_reader_people_kept(jsonb)": 'NOBODY', // 260
   "_reader_rival_notes()": 'NOBODY', // 260
   "_reader_rivals_unsaid(jsonb,jsonb)": 'NOBODY', // 260
