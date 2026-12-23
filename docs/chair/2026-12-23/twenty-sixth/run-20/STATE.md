@@ -24,3 +24,9 @@ F2. A mill that does not stand is counted among a town's food sources.
 - Smallest cure: write the record's foodSources over the live sources the food line is already handed, or withhold the word "mill" there where the withheld mill was its only ground.
 - Not cured here: it is the forge's own record.
 - Red stays: tests/domain/r3c10FoodLinesTrue.test.js, "where every fish water is depleted ...".
+
+F3. The guide's line on a West African or East African place says a market, a hillside, a ruler and a court the place does not hold.
+- Seeds: r2r-thorp-4 (East African, a desert thorp, no market, a headwoman rules): "built of round thatched houses on the hillside, around a weekly market and a court that travels". r2r-hamlet-12 (West African, no market, a Household Council): "built of earth around compounds and a market, under a ruler and a titled council". r2s-occupied-city-0: the occupier is not named, where every other culture's line names one.
+- Untrue: of the 105 such places among the census's 720, 47 have no market; 45 of the 53 East African ones stand on no hills; 89 of the 105 are ruled by no lord and no crown.
+- Writer: src/domain/summary/settlementQuickGuide.js, SCOPE_PHRASE west_african and east_african. The eleven older cultures' clauses are each read against the record (scopeAgainstRecord, scopeAtSize, scopeAgainstRoster, scopeAgainstRule); the two new ones are read by none.
+- Smallest cure: read the same four facts for them, by the file's own ways. Only pages print it: cured on this lane, see CURED ON THE SITE.
