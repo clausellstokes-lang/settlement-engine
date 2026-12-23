@@ -364,8 +364,8 @@ export const en = Object.freeze({
       // The check that a person is there (lib/humanCheck.js), read only where it is on: its token refused, and its
       // script kept out. `{ways}` is the other ways in that the form draws.
       humanCheck:       'The check that you are a person did not finish. Try again.',
-      humanCheckBlocked: 'Your browser or network blocks the check we use against bots (challenges.cloudflare.com). Allow it and press “Try again”.',
-      humanCheckBlockedWays: 'Your browser or network blocks the check we use against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with {ways}.',
+      humanCheckBlocked: 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”.',
+      humanCheckBlockedWays: 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with {ways}.',
     },
     // Under the press "Create account": the two slots are links, so the sentence stands in four parts.
     legal: {

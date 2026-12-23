@@ -16,8 +16,8 @@ import { t } from '../../src/copy/index.js';
 const EMAIL = 'gm@example.com';
 const RIGHT = 'the-right-one';
 const REFUSED = 'The check that you are a person did not finish. Try again.';
-const BLOCKED = 'Your browser or network blocks the check we use against bots (challenges.cloudflare.com). Allow it and press “Try again”.';
-const BLOCKED_WAYS = 'Your browser or network blocks the check we use against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with Google or Discord.';
+const BLOCKED = 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”.';
+const BLOCKED_WAYS = 'Your browser or network blocks the check against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with Google or Discord.';
 
 const service = vi.hoisted(() => ({ sent: [], used: new Set(), enforces: false, answer: null }));
 
