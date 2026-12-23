@@ -90,8 +90,9 @@ describe('the Backs line\'s quill and the house\'s page', () => {
     // RE-AIMED (TOWN SECOND 5, unit 3; the owner's words of 13:14 UTC on 2026-12-20): the blots became sliders, one per power the page
     // lists, and the press became a move that is one `set-backs` step at Save, carrying the split the maker set
     const offered = [...page.querySelectorAll('[data-town-choice] input[type="range"]')].map((s) => s.getAttribute('aria-label'));
-    expect(offered).toEqual(['Merchant Council', 'Town Council']);
-    expect(page.textContent).not.toContain('The Quiet Hand'); // anchored: the two open powers are asserted offered on the line above
+    // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement on this page): was the two powers of the list
+    expect(offered).toEqual(['Arcane', 'Artisans', 'Manor', 'Merchant Council', 'Military', 'Organized Crime', 'Religion', 'Town Council']);
+    expect(page.textContent).not.toContain('The Quiet Hand'); // anchored: the open powers are asserted offered on the line above
     const savedBefore = JSON.stringify(useStore.getState().savedSettlements[0].settlement);
     fireEvent.change(within(page).getByRole('slider', { name: 'Town Council' }), { target: { value: '40' } });
     // nothing is written until Save
@@ -103,11 +104,11 @@ describe('the Backs line\'s quill and the house\'s page', () => {
     for (const c of watch.calls) {
       expect(c.kind).toBe('set-backs');
       expect(c.house).toBe('Granary');
-      expect(c.split.map(([n]) => n)).toEqual(['Merchant Council', 'Town Council']);
+      expect(c.split.map(([n]) => n)).toEqual(offered); // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126): the split names every power the page offers
     }
     fireEvent.click([...container.querySelectorAll('.lk-dr__actions button')].find((b) => b.textContent === 'Save'));
     await waitFor(() => expect(container.querySelector('[data-town-page="backs"]')).toBeNull());
-    expect(watch.calls.filter((c) => 'at' in c)).toEqual([{ kind: 'set-backs', house: 'Granary', split: [['Merchant Council', 60], ['Town Council', 40]], at: expect.any(String) }]);
+    expect(watch.calls.filter((c) => 'at' in c)).toEqual([{ kind: 'set-backs', house: 'Granary', split: offered.map((n) => [n, { 'Merchant Council': 60, 'Town Council': 40 }[n] ?? 0]), at: expect.any(String) }]);
   });
 
   test('at a desk and a tablet the quill stands; at a phone\'s width it is not drawn', () => {
