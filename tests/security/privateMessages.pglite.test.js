@@ -3,7 +3,7 @@
  * PRIVATE MESSAGES: a third person reaches nothing by any function; a search answers one and the same for every reason it finds
  * nobody; no answer holds an account's uuid; the switch, the block, the closed account; the limits; the format; delete on one side and
  * on both; an account deleted; forwarding only what one can see; staff read a reported message alone.
- * Two sends at the same time need two sessions: privateMessagesTwoAtOnce.postgres.test.js.
+ * PGlite holds one session: two sends at the same time are guarded here by the locks a send holds to its transaction's end.
  */
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { bootHostedChain } from './hostedDefaultHarness.js';
@@ -106,6 +106,8 @@ describe('263: private messages', () => {
         await expect(as(ANN, `select * from public.${t}`), t).rejects.toThrow('permission denied');
       }
       await expect(as(ANN, 'update public.profiles set private_messages_on = false where id = $1', [ANN])).rejects.toThrow('permission denied');
+      // nor is another person's switch read from the profiles
+      expect(await as(ANN, 'select private_messages_on as s from public.profiles where id = any($1)', [[ANN, BEN]])).toEqual([{ s: true }]);
     });
 
     it('a signed-in person has the calls and none of the helpers, a visitor neither', async () => {
@@ -403,11 +405,39 @@ describe('263: private messages', () => {
       expect(await code(report(BEN, m))).toBe('mail_limit_report');
     });
 
+    it('a send holds one lock of its sender, and both accounts, until its transaction ends', async () => {
+      const t = (await send(ANN, { to: BEN })).thread;
+      const held = () => q("select classid::text || ':' || objid::text as k from pg_locks where locktype = 'advisory' and granted order by 1");
+      const sendIn = async (who) => {
+        await db.exec('begin');
+        try {
+          await db.exec(`set local test.uid = '${who}'; set local role authenticated;`);
+          await db.query('select * from public.send_private_message($1, $2, null, $3)', [id(9e6 + (key += 1)), '<p>Good day.</p>', t]);
+          await db.exec('reset role');
+          const locks = await held();
+          // xmax: a row somebody holds a share lock on carries that transaction there
+          const rows = await q("select count(*)::int as n from public.profiles where id = any($1) and xmax::text = (pg_current_xact_id()::xid)::text", [[ANN, BEN]]);
+          return { locks, rows: rows[0].n };
+        } finally {
+          await db.exec('rollback');
+        }
+      };
+      const [ann, again, ben] = [await sendIn(ANN), await sendIn(ANN), await sendIn(BEN)];
+      expect(ann.locks).toHaveLength(1);
+      expect(ann.rows).toBe(2);
+      expect(again.locks).toEqual(ann.locks);
+      expect(ben.locks).toHaveLength(1);
+      expect(ben.locks).not.toEqual(ann.locks);
+      expect(await held()).toEqual([]);
+    });
+
     it('a sender\'s lock is taken before anything is counted or checked', async () => {
       const [{ src }] = await q("select prosrc as src from pg_proc where proname = 'send_private_message'");
       const places = ["pg_advisory_xact_lock(hashtextextended('private_mail:' || v_me::text, 0))", 'm.sender_key = p_key', '_mail_open(v_me)', "'mail_limit'", "'mail_limit_new'", 'for share', '_mail_may_write(v_me, v_other)', 'insert into public.private_messages'].map((x) => src.indexOf(x));
       expect(places.every((p) => p > 0)).toBe(true);
       expect([...places].sort((a, b) => a - b)).toEqual(places);
+      // a person who closes while a send to their account ID is under way is not found, as before it
+      expect(src.slice(src.indexOf('for share'))).toMatch(/if p_to is not null then raise exception 'mail_not_found'; end if;\s+raise exception 'mail_closed'/);
     });
   });
 
@@ -486,8 +516,8 @@ describe('263: private messages', () => {
       await state(BEN, 'person', [t], 'deleted');
       const left = JSON.stringify(await q('select * from public.private_messages'));
       expect(left).toContain('Third words.');
-      expect(left).not.toContain('First words.'); // anchored by the line above
-      expect(left).not.toContain('Second words.');
+      expect(left).not.toContain('First words.'); // anchored: the row that stays was found above
+      expect(left).not.toContain('Second words.'); // anchored: the row that stays was found above
       await state(ANN, 'person', [t], 'deleted');
       expect(await q('select body, forward_body from public.private_messages where body is not null or forward_body is not null')).toEqual([]);
       expect(await q('select subject from public.private_threads')).toEqual([{ subject: null }]);
@@ -517,7 +547,7 @@ describe('263: private messages', () => {
       expect(await code(readReported(STAFF, m))).toBe('Report not found');
       const left = JSON.stringify(await all());
       expect(left).toContain('Look here.');
-      for (const gone of [ANN, 'Anns', 'Cats subject']) expect(left).not.toContain(gone); // anchored by the line above
+      for (const gone of [ANN, 'Anns', 'Cats subject']) expect(left).not.toContain(gone); // anchored: the words that stay were found above
     });
 
     it('an account taken out of auth.users does the same by the foreign keys', async () => {
@@ -532,8 +562,8 @@ describe('263: private messages', () => {
       expect((await thread(CAT, copy)).messages[0].forwarded).toEqual({ gone: true });
       const left = JSON.stringify(await all());
       expect(left).toContain('Look.');
-      expect(left).not.toContain('Eves words.'); // anchored by the line above
-      expect(left).not.toContain(EVE);
+      expect(left).not.toContain('Eves words.'); // anchored: the words that stay were found above
+      expect(left).not.toContain(EVE); // anchored: the words that stay were found above
     });
   });
 

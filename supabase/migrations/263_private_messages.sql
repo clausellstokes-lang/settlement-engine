@@ -261,11 +261,13 @@ $$;
 revoke all on function public._mail_body_ok(text) from public, anon, authenticated;
 
 -- -- 4. who may write to whom -----------------------------------------------------------------------------------------------
--- The switch on Yes, the account active and no request to delete it standing.
+-- The switch on Yes, the account active and no request to delete it standing. A definer, for account_is_active is read with no caller's
+-- own rights (232); granted to nobody.
 create or replace function public._mail_open(p_user uuid)
 returns boolean
 language sql
 stable
+security definer
 set search_path = public, pg_temp
 as $$
   select public.account_is_active(p_user)
