@@ -24,6 +24,8 @@ describe('a second group of one kind', () => {
 
   it('never says what its host says', () => {
     const first = (/** @type {any} */ f) => String(f.desc || '').split(/[.;]/)[0];
-    for (const list of powers) for (const f of list) if (f.contestsNiche && BLOC_LINES[f.of]) expect(list.filter((/** @type {any} */ o) => o !== f).map(first)).not.toContain(first(f));
+    for (const list of powers) {
+      for (const f of list) if (f.contestsNiche && BLOC_LINES[f.of]) expect(list.map(first).filter((/** @type {string} */ line) => line === first(f))).toHaveLength(1);
+    }
   });
 });

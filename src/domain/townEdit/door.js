@@ -137,7 +137,7 @@ export function runTownChange(kinds, save, change) {
   const settled = stepEnd(/** @type {import('./backsFeed.js').Rec} */ (settlement), /** @type {import('./backsFeed.js').Rec} */ (ruled), renamed);
   // R119 (the owner, 17:01 UTC on 2026-12-22): a name that moved is followed by every word that links to it, the maker's own and the history's
   const followed = wordsFollowInRecord(settlement, settled);
-  const goneLines = gonePowerLines(/** @type {any} */ (ruled), settled);
+  const goneLines = gonePowerLines(ruled, settled);
   const lineKey = (/** @type {{ op: unknown, thing: unknown, field?: unknown }} */ l) => JSON.stringify([l.op, l.thing, l.field ?? null]);
   const listedKeys = new Set(result.delta.map(lineKey));
   /** @type {import('./delta.js').DeltaLine[]} */
@@ -146,7 +146,7 @@ export function runTownChange(kinds, save, change) {
     .filter((l, i, all) => !listedKeys.has(lineKey(l)) && all.findIndex((x) => lineKey(x) === lineKey(l)) === i);
   for (const line of followLines(followed)) if (!listedKeys.has(lineKey(line)) && !more.some((l) => lineKey(l) === lineKey(line))) more.push(line);
   const told = new Set(followed.where);
-  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: powersThatStayed(/** @type {any} */ (settlement), settled, more.length ? [...result.delta, ...more] : result.delta), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
+  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: powersThatStayed(/** @type {import('./backsFeed.js').Rec} */ (settlement), settled, more.length ? [...result.delta, ...more] : result.delta), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */

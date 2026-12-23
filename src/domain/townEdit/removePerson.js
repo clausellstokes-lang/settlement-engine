@@ -107,12 +107,12 @@ function sameJson(a, b) {
 /** The stress container as a list of entries. @param {unknown} stress @returns {Rec[]} */
 const entriesOf = (stress) => (Array.isArray(stress) ? stress.filter((e) => e && typeof e === 'object') : stress && typeof stress === 'object' ? [rec(stress)] : []);
 
-/** Each crisis of the record cast as at its forging on the settlement as it stands, the gravest first. @param {Rec} settlement @returns {Map<string, any>} */
+/** Each crisis of the record cast as at its forging on the settlement as it stands, the gravest first. @param {Rec} settlement @returns {Map<string, Rec>} */
 export function castAsTheTownStands(settlement) {
   const ranked = entriesOf(settlement.stress).map((e, at) => ({ e, at }))
     .sort((a, b) => ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(b.e.type)] || 0) - ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(a.e.type)] || 0) || (a.at - b.at))
     .map(({ e }) => e);
-  return /** @type {Map<string, any>} */ (deriveCrisisCast(/** @type {never} */ (settlement), /** @type {never} */ (ranked), String(settlement._seed ?? settlement.id), {}));
+  return /** @type {Map<string, Rec>} */ (deriveCrisisCast(/** @type {never} */ (settlement), /** @type {never} */ (ranked), String(settlement._seed ?? settlement.id), {}));
 }
 
 /**

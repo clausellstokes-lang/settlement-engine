@@ -3,6 +3,7 @@
  * of it, a person's other shares close up to one, and no line of the record names it as a power of the place; a conflict alone keeps its name.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
+import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
@@ -52,7 +53,7 @@ describe('the Elders and the Officials leave with the seat', () => {
     expect(others.length).toBeGreaterThan(1);
     for (const { id: power } of others) {
       const after = change(s, { kind: 'choose-ruler', power }).town.settlement;
-      expect(rowsOf(after)).not.toContain(plain);
+      expectPresentThenAbsent(rowsOf(s), rowsOf(after), plain);
       expect([power, held(after, plain)]).toEqual([power, []]);
       expect(after.npcs.map((p) => p.id)).toEqual(s.npcs.map((p) => p.id));
       expect(after.powerStructure.factions.filter((f) => !f.desc).map((f) => f.faction)).toEqual(s.powerStructure.factions.filter((f) => !f.desc).map((f) => f.faction));
@@ -81,7 +82,7 @@ describe('the Elders and the Officials leave with the seat', () => {
     const s = plainRuled('hamlet', 'Elders', []);
     const taken = change(s, { kind: 'add-crisis', type: 'occupied' });
     const under = taken.town.settlement;
-    expect(rowsOf(under)).not.toContain('Elders');
+    expectPresentThenAbsent(rowsOf(s), rowsOf(under), 'Elders');
     expect(held(under, 'Elders')).toEqual([]);
     expect(unlistedDifferences(s, under, taken.delta)).toEqual([]);
     expect(under.powerStructure.seat.standing.power).toBe('Elders');

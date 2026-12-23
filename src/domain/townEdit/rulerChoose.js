@@ -46,7 +46,7 @@ export function rulerChoicesOf(settlement) {
   if (!settlement?.powerStructure?.seat || occupiersRule(settlement)) return [];
   const plain = plainHolderOf(settlement.tier);
   const listed = powersOf(settlement).map((row) => ({ id: nameOf(row), name: nameOf(row), line: String(row.desc || ''), on: row.isGoverning === true }));
-  return rowsOf(settlement).some((row) => isPlainHolder(/** @type {any} */ (row), plain)) ? listed : [...listed, { id: plain, name: plain, line: HOLDER_LINES.folk, on: false }];
+  return rowsOf(settlement).some((row) => isPlainHolder(row, plain)) ? listed : [...listed, { id: plain, name: plain, line: HOLDER_LINES.folk, on: false }];
 }
 
 /**
@@ -68,7 +68,7 @@ function whyFromTheFacts(s) {
 export function seatAFirst(s, power) {
   const people = Array.isArray(s.npcs) ? s.npcs : [];
   if (people.some((n) => Array.isArray(n?.memberships) && n.memberships.some((/** @type {Rec} */ m) => m?.power === power && m?.rank === 1))) return;
-  const row = rowsOf(s).find((f) => nameOf(/** @type {any} */ (f)) === power);
+  const row = rowsOf(s).find((f) => nameOf(f) === power);
   // made and not born (R90): under a crown too, the one a maker seats comes from a standing house of the town
   const office = row?.isGoverning ? seatOfficeOf(s.powerStructure) : null;
   const hat = dualHatHouseOf(liveInstitutions(s), row, office && { ...office, crown: false });

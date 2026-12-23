@@ -32,8 +32,8 @@ describe('a crisis added by hand', () => {
     // the hook and the note have each a second wording for a town where the first is not true
     expect([typeof added.crisisHook, typeof added.viabilityNote]).toEqual([typeof forged.crisisHook, typeof forged.viabilityNote]);
     expect(added.summary).toMatch(/\S.*\./);
-    expect(added.summary).not.toMatch(/^\s|undefined| {2}/);
-    expect(added).not.toHaveProperty('summaryRoll');
+    expect(added.summary).not.toMatch(/^\s|undefined| {2}/); // anchored: the line above reads the same summary as a sentence
+    expect(added).not.toHaveProperty('summaryRoll'); // anchored: the entry's keys are asserted above, a forged one's whole set
     if (type !== 'wartime') expect(added.summary.slice(0, 20)).toBe(forged.summary.slice(0, 20));
     expect(crisesOf(done.town.settlement.stressors)).toEqual(crisesOf(done.town.settlement.stress));
   });

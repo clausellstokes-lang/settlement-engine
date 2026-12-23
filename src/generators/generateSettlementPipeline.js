@@ -643,11 +643,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
     // RECORD's power structure, re-reading the writer's own birth seed (`rederive`) — draw-free, so it moves no draw.
     const hallStructure = withHallCapture({ ...settlement, config, npcs: goaledRoster }, goaledRoster, { rederive: true });
     const powerStructure = hallStructure ? withConflictRelations(hallStructure, drawnQuarrels) : hallStructure;
-    // SAMPLE CURES S6: the prominent tie is dealt anew among the people who stand, on a child stream of its own as at a birth;
-    // a phrase the maker wrote stays theirs
-    const dealtTie = onStream(getActiveRng().fork('prominent-relationship'), () => genRelNarrative({ ...settlement, config, npcs: goaledRoster, relationships: finalRelationships })) ?? null;
-    const ownPhrase = /** @type {any} */ (settlement)._userEdits?.['prominentRelationship.phrasing'];
-    const prominentRelationship = ownPhrase && 'value' in ownPhrase ? { ...dealtTie, phrasing: ownPhrase.value } : dealtTie;
+    /* SAMPLE CURES S6: the prominent tie is dealt anew among the people who stand, on a child stream of its own as at a birth; a phrase the maker wrote stays theirs */ const dealtTie = onStream(getActiveRng().fork('prominent-relationship'), () => genRelNarrative({ ...settlement, config, npcs: goaledRoster, relationships: finalRelationships })) ?? null; const ownPhrase = /** @type {any} */ (settlement)._userEdits?.['prominentRelationship.phrasing']; const prominentRelationship = ownPhrase && 'value' in ownPhrase ? { ...dealtTie, phrasing: ownPhrase.value } : dealtTie;
     // the record's trace keeps every other step's run; the subject's run is the regeneration's (re-stamped on the
     // trace's own clock, ts = position). Dormant: a record with no allegiance before or after carries no new key.
     const priorTrace = Array.isArray(/** @type {any} */ (settlement).simulationTrace) ? /** @type {any} */ (settlement).simulationTrace : [];
@@ -657,8 +653,7 @@ export function regenNPCsPipeline(settlement, handedConfig, options = {}) {
       : {};
     return {
       npcs: goaledRoster,
-      relationships: finalRelationships,
-      prominentRelationship,
+      relationships: finalRelationships, prominentRelationship,
       conflicts,
       // the derived hall, returned so the record holds what a full generation of this cast holds (absent on a record
       // with no power structure, so its parts keep the key set they always had). FIX-SECTION-REGEN cause 2: the

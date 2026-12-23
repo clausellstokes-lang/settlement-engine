@@ -346,8 +346,7 @@ function resizeSeats(powerStructure, plan, rng, config = null) {
   }
   // The trim drops the unseated powers' shares and the mint adds each rival's, so this
   // roster does NOT total 100; `conservePower` restores it after the dispersal (below).
-  nameBlocs(minted, config); // the governments, ONE 13: a rival's name and the power it leans on, for a place born under the law
-  for (const bloc of minted) if (typeof bloc.of === 'string' && Object.hasOwn(BLOC_LINES, bloc.of)) bloc.desc = BLOC_LINES[bloc.of]; // SAMPLE CURES S14: and the line of that kind, never its host's
+  nameBlocs(minted, config); for (const bloc of minted) if (typeof bloc.of === 'string' && Object.hasOwn(BLOC_LINES, bloc.of)) bloc.desc = BLOC_LINES[bloc.of]; // the governments, ONE 13: a rival's name and the power it leans on, for a place born under the law; and the line of that kind, never its host's (SAMPLE CURES S14)
   const factions = [...kept, ...minted];
   const keptNames = new Set(factions.flatMap(seatNamesOf));
   const removed = new Set(seats.filter(seat => !keep.has(seatKey(seat)))

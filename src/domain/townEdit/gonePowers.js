@@ -28,15 +28,15 @@ import { castAsTheTownStands } from './removePerson.js';
 import { seatAFirst } from './rulerChoose.js';
 import { wholeNameTest } from './wholeName.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {import('./heldSeat.js').Rec} Rec */
 
 /** @param {unknown} v @returns {Rec[]} */
 const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
 /** @param {Rec} s @returns {Rec[]} */
 const rowsOf = (s) => list(s?.powerStructure?.factions);
-const namesOf = (/** @type {Rec} */ s) => rowsOf(s).map((row) => nameOf(/** @type {any} */ (row))).filter(Boolean);
+const namesOf = (/** @type {Rec} */ s) => rowsOf(s).map((row) => nameOf(row)).filter(Boolean);
 /** @param {Rec} s @param {string} name @returns {Rec | undefined} */
-const rowOf = (s, name) => rowsOf(s).find((row) => nameOf(/** @type {any} */ (row)) === name);
+const rowOf = (s, name) => rowsOf(s).find((row) => nameOf(row) === name);
 
 /** The memberships that stay, their shares closed up to one again. @param {Rec[]} memberships @param {ReadonlySet<string>} gone @returns {Rec[]} */
 function withoutPowers(memberships, gone) {
@@ -54,11 +54,11 @@ function withoutPowers(memberships, gone) {
 /** A crisis without the powers that left: their stakes gone, their parts cast again. @param {Rec} settlement @param {ReadonlySet<string>} gone */
 function crisesWithout(settlement, gone) {
   const names = (/** @type {Rec} */ row) => gone.has(String(row.factionId ?? '')) || (row.kind !== 'npc' && gone.has(String(row.id ?? '')));
-  const holds = (/** @type {any} */ e) => [...list(e?.cast?.stakes), ...list(e?.cast?.roles)].some(names);
+  const holds = (/** @type {Rec} */ e) => [...list(e?.cast?.stakes), ...list(e?.cast?.roles)].some(names);
   const entries = list(Array.isArray(settlement.stress) ? settlement.stress : [settlement.stress]);
   if (!entries.some(holds)) return;
   const now = castAsTheTownStands(settlement);
-  const without = (/** @type {any} */ e) => {
+  const without = (/** @type {Rec} */ e) => {
     if (!holds(e)) return e;
     const fresh = list(now.get(String(e.type))?.roles);
     const roles = list(e.cast.roles).flatMap((r) => {
@@ -68,7 +68,7 @@ function crisesWithout(settlement, gone) {
     });
     return { ...e, cast: { ...e.cast, roles, ...(Array.isArray(e.cast.stakes) ? { stakes: list(e.cast.stakes).filter((k) => !names(k)) } : {}) } };
   };
-  const container = (/** @type {any} */ c) => (Array.isArray(c) ? c.map(without) : without(c));
+  const container = (/** @type {Rec} */ c) => (Array.isArray(c) ? c.map(without) : without(c));
   const aliased = settlement.stressors === settlement.stress;
   settlement.stress = container(settlement.stress);
   if (Object.hasOwn(settlement, 'stressors')) settlement.stressors = aliased ? settlement.stress : container(settlement.stressors);

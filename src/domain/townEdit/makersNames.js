@@ -10,7 +10,7 @@ import { BASE_POWER_RENAMES, basePowerWordsOf, bornNameOf } from '../../data/bas
 import { boxOfOldName, isPowerOfACrisis } from '../../data/governmentGrid.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js';
 
-/** @typedef {Record<string, any>} Rec */
+/** @typedef {import('./heldSeat.js').Rec} Rec */
 /** @typedef {import('../seat/governmentRecord.js').SeatDecision} SeatDecision */
 /** @typedef {{ forge: string, own: string, row: Rec }} MakersName */
 

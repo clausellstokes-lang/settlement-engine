@@ -42,6 +42,7 @@ describe('a service the DM forces', () => {
     const off = { magicExists: false, priorityMagic: 0, _institutionToggles: { 'metropolis::Crafts::Specialized metalworkers': { allow: true, require: true } }, _servicesToggles: { 'Specialized metalworkers_service_Specialty repairs': { allow: true, force: true } } };
     const s = forge('metropolis', 'forced-d', off);
     expect(s.institutions.map((/** @type {any} */ i) => i.name)).toContain('Specialized metalworkers');
-    expect(offeredBy(s)).not.toContain('Specialty repairs');
+    expect(offeredBy(s)).not.toContain('Specialty repairs'); // anchored: the house that would offer it stands, by the line above, and the next one reads other services of it
+    expect(offeredBy(s).length).toBeGreaterThan(0);
   });
 });

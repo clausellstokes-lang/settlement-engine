@@ -8,6 +8,7 @@ import { lackingPowers } from '../../../src/domain/seat/majorPowers.js';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { offeredPointsOf } from '../../../src/domain/townEdit/pushedPowers.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 const forge = (/** @type {string} */ settType, /** @type {string} */ seed, /** @type {Record<string, unknown>} */ more) => JSON.parse(JSON.stringify(generateSettlementPipeline({
   ...birthConfig({ settType, selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3, ...more,
@@ -22,11 +23,11 @@ beforeAll(loadGenerationLawPayloads);
 
 describe('a settlement without magic', () => {
   it.each(['town', 'city', 'metropolis'])('a %s has no power of the mages, a hundred in all, and nobody belongs to one', (size) => {
-    for (const seed of SEEDS) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const s = forge(size, seed, OFF);
       expect([seed, mages(s), of(s).length]).toEqual([seed, [], 0]);
       expect(powers(s).reduce((/** @type {number} */ a, /** @type {any} */ f) => a + f.power, 0)).toBe(100);
-    }
+    }), 'no power of the mages without magic');
   });
 
   it('the houses give what it would have had to the powers they also support', () => {
