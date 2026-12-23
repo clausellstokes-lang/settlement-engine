@@ -154,18 +154,40 @@ MERGE 3's closing tip.
 - `pageClashCensus` C:dp-village-141: CURED (12c018d093). A "Headwoman's Authority" was read as a council, a "Headman's Authority" as one ruler; both are one ruler now.
   Left there: V:dp-hamlet-84 lost its "guild" row (a win), to be taken out of the register after the merge.
 
+## FULL STOP BY THE OWNER'S WORD, 2026-12-23: WHERE THE ONE RECORDING STANDS (read this first; it stands over every older section)
+MADE FROM `lane/quills-3-2026-12-22` at 9e1e55b881, whole in this lane (merged twice, the second time with the spelling). Two small commits follow on that lane (an apostrophe after a
+linked name, five anchored tests): merge them first; no stored town should move by them. The tree is clean: nothing stands half recorded.
+RECORDED AND GREEN IN THE PLAIN RUN, each a commit of its own:
+- the tuning's names, draft rows and refreeze (22 new tables of what a crisis moves; 76 of 76 before the recording);
+- generator-golden-master, 609 of 609: 46 words respelt and nothing else, held word beside word;
+- generator-golden-master-lit, 609 of 609: the longer lists of powers, what a crisis moves, the spelling. `people/ties` and `crisisAddsNoPower` green after it.
+Looked at and not red: the map (cartography calibration), the print's snapshot, `goldenFreeze.walker` at that moment.
+NOT RECORDED YET, red, in this order, with the next command (R, S and T as in the RESUME PLAN; `$R/make-record.py.txt` holds the new causes already and writes records of 2026-12-23;
+`$R/record-surface.sh.txt` names them "the-powers-and-the-spelling"):
+1. demographics-lifecycle-golden, 4 rows, derived-artefact: read what moved first (names of steadings, words), then
+   `S=$S TRAILERS=$T bash $R/record-surface.sh.txt demographics-lifecycle-golden demographics-lifecycle-golden 4 derived-artefact "<prediction>" "<line>" tests/property/demographicsLifecycleGolden.test.js`
+2. herald-knowledge-desk-golden: `node scripts/audit/herald-stage.mjs . --out $S/herald.json` gives the rows and what moved; then the same script with its rows and
+   `tests/property/heraldKnowledgeDeskGolden.test.js` (the row count and the three misjudgment beats in that file may move with it).
+3. espionage-dormancy-fence: `node scripts/audit/refence.mjs . --produce $S/fence.js --header $S/block.txt`, then as step 5 of the RESUME PLAN says.
+4. preset-lighting-witness, 15 rows: `node scripts/audit/witness-stage.mjs . --out $S/witness.json`, what moved read, then door-write.
+5. dossier-prose-manifest (766 of 1,218 rows move): the line in MANIFEST_PROVENANCE committed, a record of 2 rows, `GOLDEN_SHIFT_SIGNED=<record> node scripts/prose-manifest-cells.mjs --record`.
+6. `npx vitest run tests/lint/goldenFreeze.walker.test.js`; then `domain/worldFactRederive`: the hash of the golden master begins 0b058127 now, and the prose manifest's own hash below it.
+7. The dormancy goldens and `dmLayerGoldenIsolation` were NOT run on this copy: `npx vitest run --maxWorkers=2 $(git ls-files 'tests/property/*DormancyGolden*') tests/domain/dmLayerGoldenIsolation.test.js`.
+8. RESUME PLAN 6 (every list without a signed door; all recorded lists of 2026-12-22 are old again but `modeSpeedsWy1`, `believedMarketsTr3`, `census2eTables`, to be run once), 7, 8, 9. The chair
+   adds: `criminalSecretsByHolder`'s hash, `samenessHideable.houseReadings.json`, `.prose-numerics-baseline.json`, the censuses `domainGeneratorsBoundary`, `entropyRootCensus`,
+   `ruinFilterRoster`; two new keys for the shapes (`powerStructure.crisisMoves`, `crisisHolds`). The server's bundles were built on the chair's lane from its merged source; this lane
+   changed `crisisAnswers.js` (names for numbers) and `narrativeGenerator.js` after or beside it, so build them once more: `npm run build:edge-shared`.
+A finding about one of the new keys was sent to the chair by message.
+
 ## MERGED (22:10 to 23:00 UTC on 2026-12-22)
 - gov-7 66967432c7, RUN 1 ed4d988b44, RUN 5 88b176a17c, RUN 2 43c8b0c20b, RUN 3 158cc8f3ab, RUN 4 3a2dde2a0b, quills-3 347236a0c2 (the NPC's page), then a19da4ece1 (the rumour's page). The chair says every HELD
   commit among them has been read and stands. `peopleOfTheCrises` keeps both sides: a power nobody speaks for brings no card, and each card has its dealing line.
 - A crisis's person holds one tie ("A crisis's person holds one tie" in the log): on a stream of their own, law 3 alone; also one who had none because they were alone. The
   temporary voices have none. `people/ties` is green. The default reader's view of 609 towns was held old beside new: the same.
 
-## RECORDED ONCE AFTER THE MERGES (23:14 to 23:45), AND TO BE RECORDED AGAIN
+## RECORDED ONCE AFTER THE MERGES (23:14 to 23:45 on 2026-12-22), MADE OLD BY THE SECTION ABOVE
 - 8f479a7bd4 golden master (233 of 609 rows), 75e49793c0 lit twin (602), 04153351fb the Herald's desk (one content hash), 26e92c053b the fence (96 of 360), 8bb1962610 the
   promise (60), 81dde573bf the band (5 of 60), 32cba2f421 four counts (no town), c3f6a41822 the sample pages' frozen towns. Prose, map, print, steadings, witness did not move.
-- HELD SINCE 00:23 UTC ON 2026-12-23 (the chair, 00:23 and 00:38): two orders of the owner move the forge first, both in ONE commit the chair sends: every power that something in the
-  place supports stands, the list no longer cut to a number (law 3 alone); and every pool in the British spelling, the -ize forms kept, some stored sentences with it (every law, so the
-  golden master moves too). NOTHING of a settlement is recorded before that commit is merged; nor the writer reach, the shapes and (D) begun.
 - Done meanwhile, no forged town in them: `modeSpeedsWy1` and `believedMarketsTr3` (words of the news alone, leaf beside leaf), `census2eTables`, five anchors.
 
 ## NOT DONE BY THIS SEAT, FOR THE OWNER'S OWN WORD OR HAND
