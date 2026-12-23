@@ -85,7 +85,9 @@ describe('a page that changes its kind', () => {
     const own = town.institutions.map((i) => i.name).sort();
     expect(page.q('h2').textContent).toBe('Change institutions');
     // no line under the heading says how Undo works (the owner's words of about 00:06 UTC on 2026-12-23)
-    expect(page.q('h2').nextElementSibling).toBeNull();
+    // RE-AIMED (the owner's order of 2026-12-23): was nothing under the heading; the one line that says where Save stands is there now
+    expect(page.q('h2').nextElementSibling.textContent).toBe('Press a name to add or remove it. When you\u2019re done, press Save in the bookmark.');
+    expect(page.q('h2').nextElementSibling.nextElementSibling).toBeNull();
     expect(page.q('[data-town-red-key]').textContent).toBe(`An ink blot marks what ${town.name} has. Names in red are not normally forged here.`);
     expect(black(page).sort()).toEqual(own);
     expect(page.names().length).toBeGreaterThan(own.length);
