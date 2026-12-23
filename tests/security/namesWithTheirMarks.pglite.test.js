@@ -8,7 +8,8 @@
  * its own capitals and as a whole word. Words that name nobody are served as they are written, to the byte.
  */
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
-import { bench, PGLITE_BOOT_TIMEOUT_MS, T, TOWN, RECORD_ROADS, own, has, rec, plain } from './makersOwnWordsBench.js';
+import { sharedMapLog } from './sharedMapLog.js';
+import { bench, PGLITE_BOOT_TIMEOUT_MS, OWNER, T, TOWN, RECORD_ROADS, own, has, rec, plain } from './makersOwnWordsBench.js';
 import { foldCase, maskText, HIDDEN_POWER_MASK as MASK } from '../../src/domain/display/publicSafe.js';
 import { ownWordsText } from '../../src/domain/editKit/ownWords.js';
 
@@ -114,7 +115,9 @@ describe('a withheld name with accents and its plain letters compare as one, on 
       eventLog: lines.map((narrativeSummary, i) => ({ id: `e${i}`, appliedAt: `2026-12-0${i + 1}T00:00:00.000Z`, narrativeSummary })) })]);
     await lay({ ...named('Gudr\u00fan Pact', 'Bj\u00f6rn Cellar'), publicProse: { v: '1', blocks: { 'town:rumors': rumours.map(([telling]) => ({ telling, heard: 'at the mill' })) } } });
     const all = await w.served([]);
-    for (const road of ['listed', 'previewGallery']) expect(all[road].chronicle.map((e) => e.narrativeSummary).sort(), road).toEqual([...told].sort());
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle; its lines are read on the shared map
+    for (const road of ['listed', 'previewGallery']) expect(all[road].chronicle, road).toEqual([]);
+    expect((await sharedMapLog(w.q, w.anon, OWNER, T)).map((e) => e.narrativeSummary).sort()).toEqual([...told].sort());
     for (const road of RECORD_ROADS) expect(rec(all[road]).publicProse.blocks['town:rumors'].map((r) => r.telling), road).toEqual(rumours.map(([, x]) => x));
   });
 

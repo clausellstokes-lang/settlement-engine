@@ -164,8 +164,9 @@ describe('the five words of the chair\'s 13:45 message', () => {
   test('the Gallery page; the rotate error; the curate heading and rows; the editor\'s limit line', async () => {
     const { readFileSync } = await import('node:fs');
     const src = (f) => readFileSync(`${process.cwd()}/${f}`, 'utf8');
-    expect(src('src/components/ShareToGallery.jsx')).toContain('is publicly visible on the Gallery page.');
-    expect(src('src/components/ShareToGallery.jsx')).not.toContain('on the gallery page'); // anchored: the same source is found to hold the Gallery page line on the line above
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): the sentence of the public chronicle is gone; the line that stays is read
+    expect(src('src/components/ShareToGallery.jsx')).toContain('Your email stays private.');
+    expect(src('src/components/ShareToGallery.jsx')).not.toMatch(/on the gallery page|event chronicle/i); // anchored: the same source is found to hold the line of privacy above
     const { SHARE_SETTINGS } = await import('../../src/copy/shareSettings.js');
     expect(SHARE_SETTINGS.newLinkFailed).toBe('The new link was not made. Try again.');
     const curate = src('src/components/gallery/CurateMode.jsx');

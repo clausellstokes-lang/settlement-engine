@@ -45,7 +45,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 import { supabase } from '../../src/lib/supabase.js';
 import {
-  fetchPublicDossier, fetchDossierForImport, fetchMyGallery, fetchGalleryReports,
+  fetchPublicDossier, atRestDossier, fetchDossierForImport, fetchMyGallery, fetchGalleryReports,
 } from '../../src/lib/gallery.js';
 import { buildWorldExport } from '../../src/lib/worldExport.js';
 import { toPublicSafe, veilPublicPayload } from '../../src/domain/display/publicSafe.js';
@@ -187,7 +187,9 @@ describe('the public-payload veil seam — totality', () => {
     // route through toPublicSafe — before the seam moved it was unveiled prose sitting
     // beside a veiled settlement body. The payload boundary covers it without the
     // chronicle needing its own rule.
-    expect(dossier.chronicle[0].narrativeSummary).toContain(VEIL_MARK);
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle; the shared map's member, which keeps it, is veiled there
+    expect(dossier.chronicle).toEqual([]);
+    expect(atRestDossier(row).chronicle[0].narrativeSummary).toContain(VEIL_MARK);
     // The nested more-by-creator tiles are veiled too (a tile is its own builder; the
     // outer seam re-walking them must be a no-op, never a double mask).
     expect(dossier.moreByCreator[0].name).toBe(`Port of ${VEIL_MARK}`);

@@ -8,7 +8,7 @@
  *
  * The town is written to the LOCAL PGlite chain and read as anon; the twin is read over the same log, uncut.
  */
-import { describe, it, beforeAll } from 'vitest';
+import { describe, expect, it, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
 import { servedRoads } from './servedRecordPglite.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
@@ -54,9 +54,14 @@ beforeAll(async () => {
 }, PGLITE_BOOT_TIMEOUT_MS * 2);
 
 describe('a hidden house with no name and a label: its label\'s slug as words is withheld on the chain as on the twin', () => {
-  for (const road of ['gallery', 'member', 'twin']) {
+  for (const road of ['member', 'twin']) {
     it(`on the ${road}: the line withheld; a line naming an open house served`, () => {
       expectAbsentWithAnchor(lines[road], SLUG_LINE, OPEN, `the label's slug on the ${road}`);
     });
   }
+  // RE-AIMED (CHRONICLE 1, D (the owner's word of 2026-12-23): no shared page serves a chronicle)
+  it('on the Gallery: no line at all is served; the map\'s member serves the log', () => {
+    expect(lines.gallery).toEqual([]);
+    expect(lines.member).toContain(OPEN);
+  });
 });

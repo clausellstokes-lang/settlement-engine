@@ -13,7 +13,7 @@
  * change back and brings it back is `components/lastChange/pressLastChange.js`, whose writers load at the first press.
  *
  * @typedef {'before' | 'after'} Side
- * @typedef {{ road: 'record', before: any, after: any, steps: Array<{ change: any, town: any }>, hides?: string[] }} RecordHalf the whole record of the settlement;
+ * @typedef {{ road: 'record', before: any, after: any, steps: Array<{ change: any, town: any, delta?: any[], left?: any[] }>, hides?: string[] }} RecordHalf the whole record of the settlement;
  *   `hides`: the cards whose eyes were closed and that the change took off with their cards
  * @typedef {{ road: 'part', address: string, addressBefore?: string, before: any[], after: any[] }} PartHalf the maker's words of one part;
  *   `addressBefore`: where the change gave the part another address with its new name, the one it had
@@ -25,6 +25,8 @@
  */
 import { isCanonSave } from '../domain/campaign/canon.js';
 import { readEdits } from '../domain/editKit/editEntry.js';
+import { addressAt, rowOfSave, viewerOf } from './lastChangeReads.js';
+export { addressAt, rowOfSave, viewerOf };
 
 export const LAST_CHANGE_KEY = 'lastChange';
 /** The key of the working copy (`townEditSession.js :: TOWN_EDIT_KEY`, held equal by its case): that module is not loaded with the page. */
@@ -54,8 +56,6 @@ export const partEntriesOf = (edits, address) => readEdits(edits).filter((e) => 
 /** The pair of notes of a row. @param {any} notes @returns {Notes} */
 export const notesPairOf = (notes) => ({ dmNotes: String(notes?.dmNotes || ''), aiGuidance: String(notes?.aiGuidance || '') });
 
-/** A part's address on one side of its change. @param {PartHalf} half @param {Side} side */
-export const addressAt = (half, side) => (side === 'before' ? half.addressBefore ?? half.address : half.address);
 
 /**
  * Does the row hold this side of a half? A half of the record is held by no settlement in play.
@@ -73,11 +73,6 @@ export function holdsSide(half, side, row) {
 /** Does the row still hold the change: every half of it on one of its two sides? @param {LastChange} change @param {any} row */
 export const stillHeld = (change, row) => change.halves.every((h) => holdsSide(h, 'after', row) || holdsSide(h, 'before', row));
 
-/** @param {any} state @param {unknown} saveId */
-export const rowOfSave = (state, saveId) => (Array.isArray(state?.savedSettlements) ? state.savedSettlements : [])
-  .find((/** @type {any} */ r) => r && String(r.id) === String(saveId)) || null;
-/** @param {any} state @returns {string | null} */
-export const viewerOf = (state) => (state?.auth?.user?.id != null ? String(state.auth.user.id) : null);
 /** @param {any} state @returns {LastChange | null} */
 export const lastChangeOf = (state) => state?.[LAST_CHANGE_KEY] ?? null;
 
@@ -98,7 +93,22 @@ export function rememberChange(get, set, saveId, half) {
   /** @type {LastChange} */
   const change = { saveId: String(saveId), ownerId: viewerOf(get()), page: pageNow, halves: together ? [...together] : [half], undone: false, working: false, failed: false };
   set((draft) => { draft[LAST_CHANGE_KEY] = change; });
+  if (together) toLog = () => writeLine(get, change.saveId, change.halves); else writeLine(get, change.saveId, change.halves);
 }
+
+/**
+ * ONE LINE OF THE MAKER'S CHANGE LOG (CHRONICLE 1; components/changeLog/changeLogWriter.js, asked for by the first change): after the change has landed and
+ * beside it, waited for by nobody. A log that cannot be loaded or written says nothing, and the change stands as it is.
+ * @param {() => any} get @param {string} saveId @param {ReadonlyArray<Half>} halves @param {'undo' | 'redo'} [by] @returns {void}
+ */
+export function writeLine(get, saveId, halves, by) {
+  const at = new Date().toISOString();
+  import('../components/changeLog/changeLogWriter.js').then((m) => m.logChange(get, saveId, halves, { at, by })).catch(() => {});
+}
+/** The line of the press that is being written as one change, told when the press has ended. @type {(() => void) | null} */
+let toLog = null;
+/** The press that is being written was laid back whole: it is no change, and leaves no line. */
+export function layBackPress() { if (together) together.length = 0; toLog = null; }
 
 /**
  * ONE PRESS THAT WRITES TWO THINGS IS ONE CHANGE: every write remembered while `write` runs is a half of the same change.
@@ -107,7 +117,7 @@ export function rememberChange(get, set, saveId, half) {
 export async function asOneChange(write) {
   if (together) return write();
   together = [];
-  try { return await write(); } finally { together = null; }
+  try { return await write(); } finally { const line = toLog; together = null; toLog = null; line?.(); }
 }
 
 /** The held change forgotten. @param {(fn: (draft: any) => void) => void} set */

@@ -1,4 +1,4 @@
-import { LAST_CHANGE_KEY, lastChangeOf } from '../../store/lastChange.js'; import { usedTool } from '../../lib/usage.js';
+import { LAST_CHANGE_KEY, lastChangeOf, writeLine } from '../../store/lastChange.js'; import { usedTool } from '../../lib/usage.js';
 
 /**
  * THE PRESS: "Undo", then "Redo". The line is not pressable while it is written; a press that could not be written leaves the change
@@ -25,4 +25,5 @@ export async function pressLastChange(get, set) {
     held.failed = told === 'failed';
     if (told === 'done') held.undone = !held.undone;
   });
+  if (told === 'done') writeLine(get, change.saveId, change.halves, change.undone ? 'redo' : 'undo');
 }

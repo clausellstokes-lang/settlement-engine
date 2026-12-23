@@ -171,6 +171,7 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, cl
     s.editedAt = new Date().toISOString();
   });
   const persisted = Boolean(targetSaveId && persistedSettlement);
+  /** @type {unknown} */ let landed = null;
   if (persisted) {
     // For the ACTIVE save, fold the re-derived systemState (and the rest of the
     // live lifecycle) into the persisted campaignState so the stored row + a reload
@@ -189,6 +190,7 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, cl
       ...(afterCampaignState ? { campaignState: afterCampaignState } : {}),
     });
     if (closed) closed.record = record;
+    landed = record;
   }
   // Track K §C1 — ActionResult envelope on the SUCCESS path. The failure
   // fast-paths above deliberately keep returning bare `false`: VersionsTab
@@ -198,6 +200,8 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, cl
   // component change outside this store-only fence). Success returning a
   // truthy envelope keeps `if (!ok)` correct.
   const timeline = targetSaveId ? 'saved' : 'draft'; usedTool('versions', 'restored');
+  // CHRONICLE 1: a line of the maker's change log, once the restore itself has landed; beside it, waited for by nobody
+  if (persisted) { const at = new Date().toISOString(); Promise.resolve(landed).then((ok) => (ok === false ? null : import('../components/changeLog/changeLogWriter.js').then((m) => m.logRestore(get, String(targetSaveId), target.label, at)))).catch(() => {}); }
   return makeActionResult('revertToSnapshot', {
     before: { targetSaveId: targetSaveId ?? null, snapshotId, timeline },
     after:  { restoredSnapshotId: snapshotId, restoredLabel: target.label ?? null, timeline },
