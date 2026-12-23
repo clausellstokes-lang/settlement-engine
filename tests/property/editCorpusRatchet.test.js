@@ -795,7 +795,7 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // editor's three doors, each importing a rename cascade and no NON_CASCADED surface: src/domain/townEdit/personAttribute.js
     // (`applyPersonRename`, 12cd8b0fd8, town editor P3), src/domain/townEdit/powerRename.js (`applyFactionRenameToSettlement`,
     // 9899eb4f0a, TOWN SECOND 7 unit 6), src/domain/townEdit/backsFeed.js (`applyFactionRenameToSettlement`, 58226d5cde, TOWN SECOND 7).
-    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(11); // 2026-12-22, THE WHOLE COPY (DIAL 1, measured by this file's own census): 8 -> 11, the three doors of the governments (seat/foldSeat.js, townEdit/governmentRename.js, townEdit/governmentChoose.js).
+    expect(importers.length, 'the scan is not vacuous: factionRename.js HAS src/ importers').toBe(12); // 2026-12-22, THE WHOLE COPY (DIAL 1, measured by this file's own census): 8 -> 11, the three doors of the governments (seat/foldSeat.js, townEdit/governmentRename.js, townEdit/governmentChoose.js). 2026-12-23 (SAMPLE CURES S1): 11 -> 12, townEdit/makersNames.js, the rename cascade alone.
     // THE POSITIVE CONTROL. `importers.length` proves the importer SCAN is live; nothing proved the
     // CLAUSE READER would fire on a real violation — a renamed ledger export, a dropped `NPC_`
     // alternation or a lost `\b` leaves a reader that matches NOTHING, and the empty filter below
