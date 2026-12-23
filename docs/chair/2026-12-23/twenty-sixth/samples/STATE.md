@@ -86,7 +86,7 @@ Looked up and standing:
 Struck: the count beside "The powers" leaves the blocs out by design (src/pdf/sections/PowerStructure.jsx)
 
 ## BUILT, BY SHA
-- 6c7a0eaf6 the tool and the 100; 69b0f65ce the 1,000, the comparison, the sweep, the workflow file; 90c0f2d27 the tool offers only what the page offers; the commit of the 10,000 after it
+- 6c7a0eaf6 the tool and the 100; 69b0f65ce the 1,000, the comparison, the sweep, the workflow file; 90c0f2d27 the tool offers only what the page offers; f432c546e the 10,000 and its comparison
 - Tests re-aimed: none. Red: none known; the hook of each push passed. Nothing under src, supabase, tests or public is touched
 
 ## NOT FOUND
