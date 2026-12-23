@@ -1,11 +1,15 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: the forge and RUN 6 are in; the other lanes are awaited.
+- Under way: the forge, RUN 6, RUN 8 and the held lines are in; the other lanes are awaited.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
 - lane/run-6-2026-12-23 at 5d4a2a9cab: no conflict.
+- lane/held-lines-2026-12-23 at 9965b1b684: one conflict, e2e/signin-escape-and-new-password.spec.js. RUN 6's two refusals stay, the
+  second reads the held line's sentence. 11 of 11 green.
+- lane/run-8-2026-12-23 at 5d6737da13: one conflict, tests/design/legalLinkInk.test.jsx. The held lines' pin of the Privacy page stays; it
+  holds RUN 8's one word too ("lean towards"). legalLinkInk and wordsBuildC.pins green, 249 of 249.
 
 ## MEASURED
 
