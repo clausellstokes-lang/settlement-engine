@@ -10,7 +10,7 @@
  * tension party roster (the line's sibling, base and tip alike) took the same head form.
  *   (a) C dp-hamlet-66 and C dp-city-39, narrated, through the store's `renameFaction`: every leaf of the AI copy that was the
  *       old name is the typed new name, and the Power tab rendered from the copy prints the typed name;
- *   (b) C dp-hamlet-56: the record's tension roster takes the typed name;
+ *   (b) C dp-hamlet-2: the record's tension roster takes the typed name;
  *   (c) a typed name with a slash ("Military/Guard", "Zyx/Quorum") is written as typed in a name field, never its prose form.
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
@@ -45,7 +45,7 @@ const leaves = (v, p = '', out = []) => {
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-hamlet-66', 'hamlet'], ['dp-city-39', 'city'], ['dp-hamlet-56', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
+  for (const [seed, settType] of [['dp-hamlet-66', 'hamlet'], ['dp-city-39', 'city'], ['dp-hamlet-2', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }, HEAVY);
 
 /** a narrated save whose AI copy is the record itself (the refinement starts as a deep clone of the source) @param {any} rec */
@@ -94,9 +94,8 @@ describe('(a) the narrated page prints the typed name', () => {
 });
 
 describe('(b) the record\'s tension roster takes the typed name', () => {
-  // Re-aimed dp-hamlet-2 to dp-hamlet-56 on 2026-12-23 (the tuning deals the hamlets again): the lowest dp-hamlet whose tension names this power.
-  it('C dp-hamlet-56: "The Highborn Circle" renamed "Ashen Hand"', async () => {
-    const rec = born['dp-hamlet-56'];
+  it('C dp-hamlet-2: "The Highborn Circle" renamed "Ashen Hand"', async () => {
+    const rec = born['dp-hamlet-2'];
     const roster = (/** @type {any} */ r) => (r.history?.currentTensions || []).flatMap((/** @type {any} */ t) => t.factions || []);
     expect(roster(rec)).toContain('The Highborn Circle');
     const { record } = await renameNarrated(rec, 'The Highborn Circle', 'Ashen Hand');

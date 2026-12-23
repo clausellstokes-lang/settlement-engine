@@ -18,7 +18,7 @@
  *       powers resolve in the dossier's index (no degraded collision) and the copy's tokens of the other power still resolve.
  * A birth now writes the simpler names ("Merchants", no base name of two words) (the chair's ruling of 2026-12-21, O labels):
  * the variant cases of (2) and (3), whose witness is the two-word "Merchant Guilds", read a town as stored before the
- * simpler names (`asStoredBefore`): C dp-town-14 for (2), C dp-town-3 for (3).
+ * simpler names (`asStoredBefore`): C dp-town-14 for (2), C dp-town-2 for (3).
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { create } from 'zustand';
@@ -70,12 +70,12 @@ const asStoredBefore = (rec) => {
 };
 /** @type {any} */ let town;
 /** @type {any} C dp-town-14 as stored before the simpler names */ let storedTown;
-/** @type {any} C dp-town-3 as stored before the simpler names ((3)'s witness: a goal writes "the merchant guilds") */ let storedTown2;
+/** @type {any} C dp-town-2 as stored before the simpler names ((3)'s witness: a goal writes "the merchant guilds") */ let storedTown2;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   town = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-14', customContent: {} });
   storedTown = asStoredBefore(town);
-  storedTown2 = asStoredBefore(generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-3', customContent: {} }));
+  storedTown2 = asStoredBefore(generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-2', customContent: {} }));
 }, HEAVY);
 /** @param {any} rec */
 function storeWith(rec) {
@@ -138,7 +138,6 @@ describe('(3) the power\'s own variants are allowed, where they are new to the t
   it('"Merchant Guilds" to "Merchant  Guilds" and to "MERCHANT GUILDS", and back; "merchant guilds" is already written here', async () => {
     // RE-ANCHORED 2026-12-21 (the births re-deal the same seed's goals): C dp-town-2 as stored before the simpler names, the
     // lowest dp-town whose goal writes "the merchant guilds" (C dp-town-14's no longer does)
-    // RE-ANCHORED dp-town-2 to dp-town-3 on 2026-12-23 by the same rule (the tuning deals the towns again)
     const i = storedTown2.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === OTHER);
     for (const v of ['Merchant  Guilds', 'MERCHANT GUILDS']) expect(powerNameHeldBy(storedTown2, OTHER, v), v).toBe(null);
     // re-stated by 124e-19 (1): a person's goal reads "Bring the work at the merchant guilds back ...", which the lower-case

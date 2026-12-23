@@ -233,9 +233,8 @@ describe('(3) the carried sentence, in the rename\'s own place', () => {
 });
 
 describe('124e-14 (2), (3): a power born under its house\'s name cannot type that name back once renamed (the named limit)', () => {
-  // Re-aimed dp-town-10 to dp-town-31 on 2026-12-23 (the tuning deals the towns again): the lowest dp-town with a power of its house's name.
-  it('C dp-town-31 "Merchant oligarchy": renamed "Zyx Quorum", the born name typed back is refused, as printed', async () => {
-    const born = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-31', customContent: {} });
+  it('C dp-town-10 "Merchant oligarchy" (one of the 116): renamed "Zyx Quorum", the born name typed back is refused, as printed', async () => {
+    const born = generateSettlementPipeline({ ...birthConfig({ settType: 'town' }), _seatLawVersion: 2 }, null, { seed: 'dp-town-10', customContent: {} });
     const i = born.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Merchant oligarchy');
     expect(born.institutions.map((/** @type {any} */ h) => h.name)).toContain('Merchant oligarchy');
     const st = storeWith(born);

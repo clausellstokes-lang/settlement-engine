@@ -201,7 +201,7 @@ describe('a conflict between two powers: its address is its powers and its cause
 
 describe('a conflict its maker changed, or wrote words on, and an institution that comes afterwards', () => {
   it('stays as they made it, in both its homes, where the forged one would have moved', async () => {
-    const forged = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'village', selectedStressesRandom: false, selectedStresses: [] }), _seatLawVersion: 3 }, null, { seed: 'pool-89', customContent: {} })); // re-aimed pool-0 to pool-89 on 2026-12-23 (the tuning deals the villages again): the lowest whose forged conflicts the militia moves
+    const forged = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'village', selectedStressesRandom: false, selectedStresses: [] }), _seatLawVersion: 3 }, null, { seed: 'pool-0', customContent: {} }));
     const [quarrel] = forged.conflicts;
     const from = cardPartAddress('conflict', quarrel);
     const entry = { field: ['stakes'], html: 'More than either will say.', font: 'lora', size: 'body', ink: 'ink' };

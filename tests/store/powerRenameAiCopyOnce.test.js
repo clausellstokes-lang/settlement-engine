@@ -32,11 +32,10 @@ const stub = () => ({
 });
 const settle = () => new Promise((r) => setTimeout(r, 300));
 
-// Re-aimed dp-hamlet-0 to dp-hamlet-65 on 2026-12-23 (the tuning deals the hamlets again): the lowest that holds "Elder Council" and a second power beside it.
 /** @type {any} */ let born;
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  born = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-65', customContent: {} });
+  born = generateSettlementPipeline({ ...birthConfig({ settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'dp-hamlet-0', customContent: {} });
 }, HEAVY);
 
 /** the AI copy a narrated save holds for a power P: its article form inside a sentence, at a sentence's head, and bare @param {string} town @param {string} p */
@@ -60,7 +59,7 @@ function storeWith(rec, aiData) {
 /** @param {any} st */ const sessionCopy = (st) => ({ aiSettlement: st.getState().aiSettlement, aiDailyLife: st.getState().aiDailyLife });
 
 describe('(a) the four containing shapes reach the AI copy once', () => {
-  it('every power of C dp-hamlet-65: each form written once, in the saved and the session copy; the rename back byte for byte', async () => {
+  it('every power of C dp-hamlet-0: each form written once, in the saved and the session copy; the rename back byte for byte', async () => {
     /** @type {string[]} */ const failures = [];
     const town = String(born.name);
     const powers = born.powerStructure.factions.map((/** @type {any} */ f) => String(f.faction));
