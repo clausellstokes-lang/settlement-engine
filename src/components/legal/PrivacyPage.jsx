@@ -68,11 +68,18 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           An event carries an ID for the visit and a country code. It also says whether you are signed in and on
-          which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, save,
-          narrate or export a settlement, the event also carries a summary of it: its size, culture, terrain,
-          trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its
-          priorities lean towards, and counts, such as the number of its people. It holds no name, and nothing
-          you wrote.
+          which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, change,
+          save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its
+          size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main
+          measures stand, what its priorities lean towards, and counts, such as the number of its people. The
+          summary names no place and no person, and holds nothing you wrote.
+        </LegalP>
+        <LegalP>
+          When you forge, an event also says which settings you chose yourself and which you left to the forge.
+          When you change a settlement, it says which of our suggested lines you were shown, which you tried and
+          which you kept, and which names from our own lists, such as an institution or a trade good, you added
+          or removed. Each is sent as a short code. If you used words of your own, the event says only that you
+          did.
         </LegalP>
         <LegalP>
           Usage events are deleted after 90 days. The totals made from them are kept: they count actions and
@@ -118,8 +125,8 @@ export default function PrivacyPage() {
 
       <LegalSection heading="What usage and research leave out, and what we do not sell" id="privacy-never">
         <LegalP>
-          Usage events and research never include your private campaign text, your NPCs’ secrets or your
-          personal notes. We do not sell your personal data.
+          Usage events and research never include your private campaign text, your NPCs’ secrets, your personal
+          notes or your private messages. We do not sell your personal data.
         </LegalP>
       </LegalSection>
 
@@ -148,9 +155,10 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Messages and email" id="privacy-messages">
         <LegalP>
-          “Messages”, in your account, holds our service messages, such as notices about security, policy, your
-          account or moderation, and every announcement. A few emails do not appear there, such as the welcome
-          and the one that tells you Support has answered.
+          “Messages”, in your account, holds what SettlementForge writes to you, your private messages, the
+          replies to your comments and the comments that name you. From us come service messages, such as notices
+          about security, policy, your account or moderation, and every announcement. A few emails do not appear
+          there, such as the welcome and the one that tells you Support has answered.
         </LegalP>
         <LegalP>
           Announcements are emailed only after you have turned on “Product updates” yourself, and every such
@@ -163,17 +171,49 @@ export default function PrivacyPage() {
           record whether they were opened.
         </LegalP>
         <LegalP>
-          We keep each message, and whether you opened or dismissed it in your account. It counts as read only
-          when you open it there. We may also note when a message reaches your account or our email provider:
-          that note is its receipt.
+          We keep each message we send you, even after you delete it there, and whether you opened, archived or
+          deleted it. It counts as read when you open it there, mark it read or delete it. We may also note when
+          a message reaches your account or our email provider: that note is its receipt.
         </LegalP>
         <LegalP>
           A notice to you alone is kept with your account; one to everyone is kept once, as a shared record. All
           of these are service records, not product analytics, and what a message says never enters analytics.
         </LegalP>
         <LegalP>
-          Messages go one way, and there is no private messaging beside them. If you reply, your reply opens a
-          ticket with Support, linked to the message.
+          Our messages go one way. If you reply to one, your reply opens a ticket with Support, linked to the
+          message.
+        </LegalP>
+      </LegalSection>
+
+      <LegalSection heading="Private messages" id="privacy-private-messages">
+        <LegalP>
+          With an account you can write to other people here, and they can write to you, under “Messages” in your
+          account. “Private messages”, on the same page, is set to “Yes” until you change it.
+        </LegalP>
+        <LegalP>
+          While it is set to “Yes”, someone who has your account ID can find you by it, and sees your public
+          name. While it is set to “No”, nobody can find you or write to you there, and you cannot write to
+          anyone. SettlementForge can still write to you.
+        </LegalP>
+        <LegalP>
+          We keep each private message, who wrote it, who received it, and when. We also note which ones you have
+          read, and do not tell the other person. If you delete a conversation, your copy goes and the other
+          person keeps theirs. Once you have both deleted it, its words are removed, and only who wrote to whom,
+          and when, is kept.
+        </LegalP>
+        <LegalP>
+          Whoever receives a message can forward it, with the public name of the person who wrote it. That copy
+          stays when the first one is deleted.
+        </LegalP>
+        <LegalP>
+          We do not read private messages, and none of them goes to an AI. They are stored on our server and are
+          not end-to-end encrypted. An automatic check refuses a message with certain abusive words before it is
+          sent. If you report a message, staff can read it, with any message forwarded in it, and the report
+          keeps a copy until your account or the writer’s is deleted.
+        </LegalP>
+        <LegalP>
+          You can block a person. Neither of you can then write to the other, and they are not told that you
+          blocked them.
         </LegalP>
       </LegalSection>
 
@@ -202,8 +242,8 @@ export default function PrivacyPage() {
       <LegalSection heading="Exporting and deleting your data" id="privacy-export">
         <LegalP>
           You can export your saved work on your <LegalLink href="/account">Account page</LegalLink>, under
-          “Data and privacy”. The export also holds the messages you received, their receipts and your consent
-          history.
+          “Data and privacy”. The export also holds our messages to you with their receipts, your private
+          messages, the people you have blocked and your consent history.
         </LegalP>
         <LegalP>
           At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing”
@@ -211,10 +251,10 @@ export default function PrivacyPage() {
           down closes at once.
         </LegalP>
         <LegalP>
-          The preview that other sites and apps show under its link, with its name and main facts, may stay for
-          up to two days more, and longer where an app keeps a copy of its own. A copy you let others import
-          stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support
-          to remove it.
+          The preview that other sites and apps show under its link, with its name, your public name, its picture
+          and a few words about it, may stay for up to two days more, and longer where an app keeps a copy of its
+          own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our
+          storage until you ask Support to remove it.
         </LegalP>
       </LegalSection>
 
@@ -225,7 +265,8 @@ export default function PrivacyPage() {
           public name and picture to stay as they are, change them too, under “Profile”.
         </LegalP>
         <LegalP>
-          Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support.
+          Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. From
+          the day you ask, private messages stop, both ways.
         </LegalP>
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are
@@ -234,11 +275,15 @@ export default function PrivacyPage() {
           can never be signed in to or changed again.
         </LegalP>
         <LegalP>
+          Every private conversation you had is deleted as well, for the other person too, and so is each copy of
+          your messages that someone forwarded.
+        </LegalP>
+        <LegalP>
           Some things stay, among them:
         </LegalP>
         <LegalList items={[
           'On the locked profile, the other names and the picture you entered or your sign-in provider passed on, and your account ID.',
-          'Your comments, under your public name, and your likes, reactions and reports.',
+          'Your comments, under your public name, your likes and reactions, and your reports of what others shared or commented.',
           'Your tickets to Support, with the email address they came from.',
           'The record of your purchases and credits, and the codes made from your recovery answers.',
           'The notices sent to everyone, as shared records with no receipt tied to you.',

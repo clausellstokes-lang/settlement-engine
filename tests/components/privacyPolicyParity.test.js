@@ -13,6 +13,7 @@
  *   • the deletion promise matches 054's anonymise+lock soft-delete
  *   • the days a usage event and a crash report's record are kept ⟷ the prunes of 262 and 081
  *   • the three-month lapsed-plan retention window ⟷ 024's interval '3 months'
+ *   • private messages: on until turned off, what is kept, what a closed account takes with it ⟷ 263
  *
  * CANNOT-CATCH: semantic drift that keeps the bound tokens; consent BEHAVIOR
  * changes (consent.js defaults) — tests/ui + lib consent suites own those;
@@ -107,10 +108,34 @@ describe('privacy policy ↔ shipped consent model parity', () => {
   });
 
   it('discloses operator-message records without claiming email-open tracking', () => {
-    expect(printed).toContain('holds our service messages');
+    expect(printed).toContain('holds what SettlementForge writes to you, your private messages, the replies to your comments and the comments that name you. From us come service messages');
     expect(printed).toContain('as your consent history');
     expect(printed).toContain('We put no tracking pixels in the notices and announcements we email you');
     expect(printed).toContain('what a message says never enters analytics');
     expect(printed).toContain('The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too.');
+  });
+
+  it('what it says of private messages is what 263 does (the owner\'s orders of 2026-12-23)', () => {
+    const mail = read('supabase/migrations/263_private_messages.sql');
+    // on for every account until its person changes it, in both directions
+    expect(mail).toContain('add column if not exists private_messages_on boolean not null default true');
+    expect(printed).toContain('“Private messages”, on the same page, is set to “Yes” until you change it.');
+    expect(printed).toContain('nobody can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you.');
+    // the words go once both have deleted them; a closed account takes its conversations, its forwarded words and the reports with it
+    expect(mail).toContain('body              text, -- null once both have deleted it');
+    expect(printed).toContain('Once you have both deleted it, its words are removed');
+    const purge = /function public\._purge_private_mail[\s\S]*?\n\$\$;/.exec(mail)?.[0] || '';
+    expect(purge).toContain('delete from public.private_threads');
+    expect(purge).toContain('update public.private_messages set forward_writer_id = null where forward_writer_id = p_user');
+    expect(purge).toContain('delete from public.private_message_reports where reporter_id = p_user or reported_id = p_user');
+    expect(printed).toContain('Every private conversation you had is deleted as well, for the other person too, and so is each copy of your messages that someone forwarded.');
+    expect(printed).toContain('the report keeps a copy until your account or the writer’s is deleted');
+    // from the day a deletion is asked for, the account neither writes nor is written to
+    expect(/function public\._mail_open[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain('deletion_requests');
+    expect(printed).toContain('From the day you ask, private messages stop, both ways.');
+    // staff read a reported message by one call, and no other call of theirs returns one
+    expect(mail).toContain("raise exception 'Only admins can read reported messages'");
+    expect(printed).toContain('We do not read private messages');
+    expect(printed).not.toContain('there is no private messaging');
   });
 });
