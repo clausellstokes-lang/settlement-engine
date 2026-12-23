@@ -2,7 +2,7 @@ import { withConflictRelations } from './factionDynamics.js'; import { wordsAtFi
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
 import { settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from './power/rosterText.js'; import { settleCrisisMoves } from './power/crisisBonds.js';
-import { weighFinalRecord, withoutForcedToggles } from './weightPass.js'; import { weighTown } from '../domain/townEdit/townWeight.js'; // TOWN WEIGHT 2: the rule of weight on the final record
+import { weighedProsperityOf, weighFinalRecord, withoutForcedToggles } from './weightPass.js'; // TOWN WEIGHT 2: the rule of weight on the final record
 /**
  * generateSettlementPipeline.js — Pipeline-based settlement generation.
  *
@@ -158,8 +158,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
     : run();
 
   if (prosperityAlone) { // every step after `generateNarratives` leaves the prosperity and what the rule weighs it by (the houses, the road, the crises, the resources) as they stand; the rule is laid as on a final record
-    const { tier, institutions, economicState, powerStructure, stress, resourceAnalysis, effectiveConfig: laidConfig } = finalCtx;
-    return { economicState: { prosperity: weighTown({ tier, institutions, economicState, powerStructure, stress, resourceAnalysis, config: laidConfig }).prosperity.after } };
+    return { economicState: { prosperity: weighedProsperityOf(finalCtx) } };
   }
 
   // Attach seed to settlement for replay
