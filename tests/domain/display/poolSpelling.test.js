@@ -61,7 +61,7 @@ describe('a line stored in the older spelling is found as the line of today', ()
     for (const word of ['honors', 'honours']) {
       const said = readerSummary(/** @type {any} */ ({ targetSaveId: 'a1', affectedSettlementIds: ['a1', 'b2'], summary: `Apply to disavow the oath to b2; dismissing or leaving it unanswered ${word} the oath.` }), new Map([['a1', 'Ash'], ['b2', 'Birch']]));
       expect(said).toContain('Birch');
-      expect(said).not.toContain('b2');
+      expect(said).not.toContain('b2'); // anchored: the same sentence is found to hold the name in its place, one line above
     }
   });
 });

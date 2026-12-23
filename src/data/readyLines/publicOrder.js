@@ -31,12 +31,12 @@ export const ORDER_LINES = Object.freeze({
   Moderate: Object.freeze([
     'People carry what they need and leave the rest at home. A good cloak draws looks, and a good horse draws questions about its price.',
     'A bolt and a dog are thought enough for most houses. Those with more than that to guard sleep badly.',
-    'A stranger who buys a drink is told whom to be careful of. A stranger who shows a full purse is told too late.',
+    'A newcomer who buys a drink is told whom to be careful of. One who shows a full purse is told too late.',
     'By day a quarrel is loud and ends in words. At night it is quieter, and people listen from indoors.',
     { text: 'Somebody is robbed often enough for people to be careful, and seldom enough for it still to be news.', needs: ['tier: >= village'] },
     'Those with goods to carry home wait for company before they set out, and nobody thinks it worth remarking on.',
     'A theft is looked into if the loser makes enough noise about it. Quiet people tend to lose things for good.',
-    'The troublemakers are mostly known by name, so a wrong done by a stranger puzzles everyone and is seldom put right.',
+    'The troublemakers are mostly known by name, so a wrong done by an outsider puzzles everyone and is seldom put right.',
   ]),
   Unsafe: Object.freeze([
     'Shutters go up well before dark, and a late knock is answered with something heavy in the hand.',

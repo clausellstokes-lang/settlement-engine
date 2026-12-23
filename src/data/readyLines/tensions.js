@@ -643,7 +643,7 @@ export const TENSION_HOOK_LINES = Object.freeze({
     'A mark of office has been taken from where it is kept, and left on the doorstep of someone who does not want it',
     'A doubter has been invited to talk with those in charge tonight, alone, and wants somebody waiting outside',
     'A family asked by both sides to send a son has told each of them that he is with the other',
-    "Those in charge want a stranger's opinion of their claim read out in public, and have already written it",
+    'Those in charge want an impartial opinion of their claim read out in public, and have already written it',
     'An old man can recite everyone who has led the place, and each side wants the recital to stop at a different name',
     'An order has been openly disobeyed, and those in charge must decide by evening whether they noticed',
   ]),

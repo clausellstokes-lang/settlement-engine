@@ -59,7 +59,9 @@ const KINDS = {
     if (name === shown(e.name) && linesOf(EVENT_TELLING_LINES).includes(r.lay[1].words)) return expect(r.lay).toHaveLength(2); // the same event told another way
     const type = EVENT_KINDS.find((t) => shown(template(t)?.name || EVENT_TYPE_NAMES[t]) === name);
     expect([template(type).severity || 'major'].flat()).toContain(e.severity);
-    if (name !== shown(e.name)) expectAbsentWithAnchor(s.history.historicalEvents.map((x) => shown(x.name)), name, shown(e.name));
+    const told = s.history.historicalEvents.map((x) => shown(x.name));
+    expect(told).toContain(shown(e.name));
+    if (name !== shown(e.name)) expect(told).not.toContain(name); // anchored: the same list is found to hold the event's own name, one line above
     expect(r.lay.filter((l) => l.field[0] === 'lastingEffects')).toHaveLength(e.lastingEffects.length);
     expect(r.lay.filter((l) => l.field[0] === 'plotHooks')).toHaveLength(e.plotHooks.length);
   }]),

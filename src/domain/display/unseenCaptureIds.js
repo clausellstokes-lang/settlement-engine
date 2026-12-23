@@ -17,8 +17,8 @@
 import { stablePart } from '../worldPulse/stablePart.js';
 import { slugify } from '../../kernel/slugify.js';
 import { deepClone } from '../clone.js';
-import { doorSpeltNames, foldCase, hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
-import { CARD_KINDS, isHideableTie } from './galleryVeil.js';
+import { foldCase } from './caseFold.js'; import { doorSpeltNames, hiddenPowerNamesOf, longestFirst, maskText } from './hiddenPowerNames.js';
+import { CARD_KINDS, isHideableTie } from './cardKinds.js';
 import { keptEntityIdsOf, unwrapUnkeptRefs } from './keptEntityRefs.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
 

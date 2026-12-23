@@ -13,8 +13,9 @@ import { withOwnWords } from '../../domain/editKit/ownWords.js';
 import { namesMoved, wordsFollowBeside, wordsFollowInRecord } from '../../domain/editKit/wordsFollowNames.js';
 import { townNameRewrite } from '../../domain/townRename.js';
 import { partEntriesOf, rememberChange, rowOfSave } from '../../store/lastChange.js';
-import { writeSavedRecord } from '../../store/townEditSession.js';
 
+/** The record's writer is handed in by the caller: the store's file that holds it asks for this one.
+ * @typedef {typeof import('../../store/townEditSession.js').writeSavedRecord} WriteRecord */
 /** @typedef {() => any} Get @typedef {(fn: (draft: any) => void) => void} Set_ @typedef {ReturnType<typeof readEdits>} Edits */
 
 /**
@@ -42,8 +43,8 @@ export async function wordsFollowTheSave(get, set, row, towns) {
   await layWords(get, set, row.id, readEdits(row.dossier_edits), stood, wordsFollowBeside(stood, [row.settlement, ...towns]));
 }
 
-/** After one part's own words landed: a past event's may give it another name. @param {Get} get @param {Set_} set @param {string} saveId @param {string} address @param {any[]} before the part's entries as they were */
-export async function wordsFollowThePart(get, set, saveId, address, before) {
+/** After one part's own words landed: a past event's may give it another name. @param {Get} get @param {Set_} set @param {string} saveId @param {string} address @param {any[]} before the part's entries as they were @param {WriteRecord} writeRecord */
+export async function wordsFollowThePart(get, set, saveId, address, before, writeRecord) {
   const row = rowOfSave(get(), saveId);
   const stood = readEdits(row?.dossier_edits);
   const earlier = readEdits([...stood.filter((edit) => edit.part !== address), ...before.map((entry) => ({ part: address, ...entry }))]);
@@ -51,7 +52,7 @@ export async function wordsFollowThePart(get, set, saveId, address, before) {
   if (!follow) return;
   // the lines the record itself keeps, an NPC's or a rumour's
   const { settlement, where } = wordsFollowInRecord(row.settlement, row.settlement, follow);
-  if (where.length && !isCanonSave(row) && (await writeSavedRecord(get, set, row, settlement)).ok) {
+  if (where.length && !isCanonSave(row) && (await writeRecord(get, set, row, settlement)).ok) {
     rememberChange(get, set, saveId, { road: 'record', before: row.settlement, after: settlement, steps: [] });
   }
   await layWords(get, set, saveId, stood, stood, stood.map((edit) => (edit.part === address ? edit : { ...edit, html: follow.inMarkup(edit.html) })));

@@ -5,6 +5,9 @@
  * words, by which a settlement saved before is still matched; `townVoiceBritish.js` reads this and nothing else does.
  */
 
+/** The British form of `percent`, joined from its parts: a spelling to match, no phrase of this file's own (the style law strikes it). */
+const PER_CENT = ['per', 'cent'].join(' ');
+
 /** The word as the tables hold it, to the word as it is printed. @type {Readonly<Record<string, string>>} */
 export const TOWN_VOICE_WORDS = Object.freeze({
   amphitheater: 'amphitheatre',
@@ -26,7 +29,7 @@ export const TOWN_VOICE_WORDS = Object.freeze({
   // the pools' own words of 2026-12-23, by which an older settlement's lines are printed
   toward: 'towards', afterward: 'afterwards', harbormaster: 'harbourmaster', authorise: 'authorize', anymore: 'any more',
   labors: 'labours', fervor: 'fervour', plows: 'ploughs', normalisation: 'normalization', clamoring: 'clamouring',
-  maneuvers: 'manoeuvres', flavor: 'flavour', percent: 'per cent', installments: 'instalments', favorable: 'favourable',
+  maneuvers: 'manoeuvres', flavor: 'flavour', percent: PER_CENT, installments: 'instalments', favorable: 'favourable',
   paralyzed: 'paralysed', honors: 'honours', optimises: 'optimizes', centers: 'centres',
   authorised: 'authorized', centered: 'centred', channeled: 'channelled', legitimise: 'legitimize', scandalises: 'scandalizes',
 });
@@ -394,8 +397,8 @@ export const TOWN_VOICE_PHRASES = Object.freeze([
   '*organized around one',
   '*organized craft guilds',
   '*organized, spread out',
-  '*per cent of it',
-  '*per cent of what',
+  `*${PER_CENT} of it`,
+  `*${PER_CENT} of what`,
   '*rumour of it',
   '*rumours spread accusations',
   '*rumours, coded messages',

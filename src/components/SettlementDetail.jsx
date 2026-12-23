@@ -272,7 +272,9 @@ export default function SettlementDetail({
   // R119: a past event's own words may give it another name, which every text that links to it takes in the same change
   const rememberPart = React.useCallback((half) => asOneChange(async () => {
     remember(half);
-    if (half.address?.startsWith('card:event:')) await (await import('./editKit/namesFollow.js')).wordsFollowThePart(useStore.getState, fn => useStore.setState(fn), saveId, half.address, half.before);
+    if (!half.address?.startsWith('card:event:')) return;
+    const [follow, session] = await Promise.all([import('./editKit/namesFollow.js'), import('../store/townEditSession.js')]);
+    await follow.wordsFollowThePart(useStore.getState, fn => useStore.setState(fn), saveId, half.address, half.before, session.writeSavedRecord);
   }), [remember, saveId]);
   const savedName = liveSaveEntry?.settlement?.name; const detailName = detail?.settlement?.name;
   useEffect(() => { if (savedName && detailName && savedName !== detailName) setDetail(d => renameDetailSettlement(d, savedName)); }, [savedName, detailName, setDetail]);

@@ -4,8 +4,8 @@
  * stored words, so each of these is called after a match and never before one.
  */
 
-/** Words cut at the front, whose mark stands for the letters left out and never opens a quotation. */
-const CUT_AT_FRONT = /^(?:tis|twas|til|em)\b/i;
+/** What a mark stands before without opening a quotation: a word cut at the front, and the "'s" that follows a name printed as a link, where the text begins anew. */
+const CUT_AT_FRONT = /^(?:tis|twas|til|em|s)\b/i;
 
 /**
  * THE CURLY MARK (rows 468, 471, 534): the typewriter's apostrophe as the site's own sentences print it. A mark that opens a

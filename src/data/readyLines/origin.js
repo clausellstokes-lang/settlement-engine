@@ -88,7 +88,7 @@ export const ORIGIN_PLACE_LINES = Object.freeze({
     { text: 'It lies {ground}, and what it buys and sells goes by water: a calm week is talked of here as money in the hand.', excludes: SIEGE },
   ]),
   isolated: Object.freeze([
-    'No trade road comes near it, and a stranger at the door is taken to be lost, hiding or selling something.',
+    'No trade road comes near it, and an unknown caller is taken to be lost, hiding or selling something.',
     'It lies well off the trade roads, so what breaks here is mended, and what cannot be mended is put by in case one day it can.',
     'The nearest trade road is far enough away that people describe it differently, and few of them have checked.',
     'News reaches it late and in pieces, and is argued into shape by people who were not there.',
@@ -162,7 +162,7 @@ export const ORIGIN_LAND_LINES = Object.freeze({
   ]),
   desert: Object.freeze([
     'It stands in the desert, and a guest is offered water before being asked for a name.',
-    'Work is done early and late here, and anyone abroad at noon is either a stranger or in trouble.',
+    'Work is done early and late here, and anyone abroad at noon is either a newcomer or in trouble.',
     'Sand has to be swept from the same doors every morning, and nobody remembers a day when it was finished.',
     'Water is never poured away here. It is used several times over, and a household is judged by the last of them.',
   ]),
