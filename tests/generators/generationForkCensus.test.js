@@ -221,7 +221,9 @@ const GOLDEN_CONTROL_KEY = 'town|germanic|plains|road|civilized|golden-master-v3
 // one text leaf, and no later point moves it; the golden re-recorded 222 of 525 at a7a25bd39, this row its control).
 // 2026-12-22 (THE WHOLE COPY, DIAL 1; docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master.json): 71ea4d5f.. -> a28f8810..,
 // and seven rows of the register re-executed (GENERATION_TIER1, from this file's own fresh literal).
-const GOLDEN_CONTROL_HASH = 'a28f881063f879427abd1dad3f47499a469b0b2a299fa8dc907238613f46b022';
+// 2026-12-23 (THE FORGE STANDS, c603fdb687; the owner's signing of 2026-12-20, 19:28:49 UTC): a28f8810.. -> 91943b57.., the row's hash in the golden
+// as it is recorded again at 1059533d09.
+const GOLDEN_CONTROL_HASH = '91943b57f84b912cd16bc7c92934134c257e1b7311901c85e115b53b343cdb62';
 /** EM-P0's own pinned-mode row and its chooser keys, re-measured here under the mocks. */
 const PIN_ROW = {
   settType: 'town', culture: 'germanic', terrainOverride: 'riverside',

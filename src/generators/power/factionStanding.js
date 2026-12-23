@@ -15,7 +15,6 @@ import { coupContenders, coupRiskLabel } from '../../domain/rulingPowerCoup.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { isCriminalPower } from '../../domain/people/allegiance.js';
 import { ruledByTheGrid, seatsByHolder } from '../../domain/seat/seatLaw.js';
-import { whyOnTheList } from '../../domain/seat/seatContest.js';
 import { whyTheRecordBears } from '../../domain/seat/whyThisGovernment.js'; // SEAT-10 U6 (E65): the final-record pass reads the record's own law
 import { membersByRank } from '../../domain/people/membership.js'; // FAITH-CURE AR-13b: and the form's roster (its own line: F31, no packed lines)
 
@@ -423,10 +422,7 @@ export function settleSeatHolderToRecord(record) {
   // THE GRID'S LAW: the holder is the marked row, so no line sets the two apart; the last share stands here, and a reason of the
   // government that the record as printed denies is struck (the government does not change for it)
   if (ruledByTheGrid(record)) {
-    if (ps.seat?.why) {
-      const why = whyTheRecordBears(record, ps.seat.why);
-      ps.seat = { ...ps.seat, why: { ...why, seat: whyOnTheList(why.seat, ps.factions.some((f) => f && !f.isGoverning && !f.of)) } };
-    }
+    if (ps.seat?.why) ps.seat = { ...ps.seat, why: whyTheRecordBears(record, ps.seat.why) };
     return;
   }
   const apart = seatHolderApartOf(ps.factions, record, record);

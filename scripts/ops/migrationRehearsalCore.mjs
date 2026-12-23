@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 262;
+export const MIGRATION_TRAIN_REPO_HEAD = 263;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1202,6 +1202,31 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.usage_lost_daily' }),
       Object.freeze({ kind: 'function', name: 'roll_up_usage' }),
       Object.freeze({ kind: 'function', name: 'report_usage' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'private-messages',
+    from: 263,
+    to: 263,
+    purpose: '263: private messages between the site\'s people (five tables behind row security, the switch on profiles, the calls of a '
+      + 'signed-in person), the archive of 194\'s receipts and 221\'s notices, and the kind \'message\' in the staff\'s queue of reports. '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: three functions are restated from 194, 253 and 256 and the new tables and '
+        + 'functions dropped; every private message, block and report of one goes with them.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.private_threads' }),
+      Object.freeze({ kind: 'table', name: 'public.private_thread_people' }),
+      Object.freeze({ kind: 'table', name: 'public.private_messages' }),
+      Object.freeze({ kind: 'table', name: 'public.private_blocks' }),
+      Object.freeze({ kind: 'table', name: 'public.private_message_reports' }),
+      Object.freeze({ kind: 'function', name: 'send_private_message' }),
+      Object.freeze({ kind: 'function', name: 'read_reported_message' }),
     ]),
   }),
 ]);

@@ -62,7 +62,7 @@ const ACCOUNT_EXPORT_PREFLIGHT_SCHEMA_VERSION = 1;
  *   settlements:any[],
  *   campaigns:any[],
  *   customContentArchive:Record<string, any>|null,
- *   serviceRecords:{schemaVersion:number,importable:false,operatorMessages:any[],consentChanges:any[]},
+ *   serviceRecords:{schemaVersion:number,importable:false,operatorMessages:any[],consentChanges:any[],privateMessages?:Record<string, any>},
  *   preflight:Record<string, any>,
  * }} AccountExportPayload
  */
@@ -371,6 +371,10 @@ export function preflightAccountExport(state = {}) {
         consentChanges: Array.isArray(parsedServiceRecords.consentChanges)
           ? parsedServiceRecords.consentChanges
           : [],
+        // the person's private messages as they see them (263), where the server has them
+        ...(parsedServiceRecords.privateMessages && typeof parsedServiceRecords.privateMessages === 'object'
+          ? { privateMessages: parsedServiceRecords.privateMessages }
+          : {}),
       }
     : {
         schemaVersion: 1,

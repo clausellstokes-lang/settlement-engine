@@ -67,6 +67,43 @@ describe('GalleryModerationPanel — unified report queue (173)', () => {
   });
 });
 
+// ── 263: a reported private message. Its words are not in the list; one press reads them, by the call that writes the audit. ──
+describe('GalleryModerationPanel: a reported private message (263)', () => {
+  beforeEach(() => { rpc.mockReset(); });
+  const queue = [{ kind: 'message', target_id: 'pm1', label: 'Private message', is_public: false, report_count: 1, reasons: ['spam'], latest_at: '2026-12-23' }];
+  const answer = {
+    id: 'pm1', subject: 'An offer', words: 'Bad words.\n<b>And more.</b>', at: '2026-12-22T10:00:00Z', writer: { name: 'Ann_Writes', account_id: 'SF-2345678' },
+    forwarded: { from: 'Cat_Watches', at: '2026-12-21T10:00:00Z', subject: 'First', body: 'Older words.' },
+    reports: [{ name: 'BenOfTheHill', account_id: 'SF-8765432', reason: 'spam', note: 'Please look.', status: 'open', at: '2026-12-23T10:00:00Z' }],
+  };
+
+  test('nothing is read before the press; after it the words stand as plain words with both people', async () => {
+    rpc.mockImplementation((fn) => Promise.resolve({ data: fn === 'list_open_report_targets' ? queue : answer, error: null }));
+    const Panel = await importPanel();
+    render(<Panel />);
+    const card = (await screen.findByText('Private message')).closest('article');
+    expect(rpc).toHaveBeenCalledTimes(1);
+    expect(within(card).queryByText('not public')).toBeNull();
+    fireEvent.click(within(card).getByRole('button', { name: 'Read' }));
+    await within(card).findByText('An offer');
+    expect(rpc).toHaveBeenLastCalledWith('read_reported_message', { p_message: 'pm1' });
+    for (const line of [/From Ann_Writes \(SF-2345678\)/, /<b>And more\.<\/b>/, /Forwarded message, from Cat_Watches/, 'Older words.', /Reported by BenOfTheHill \(SF-8765432\).*Please look\./]) {
+      expect(within(card).getByText(line)).toBeTruthy();
+    }
+    expect(within(card).queryByRole('button', { name: 'Read' })).toBeNull();
+    fireEvent.click(within(card).getByRole('button', { name: /^resolve$/i }));
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('resolve_report_target', expect.objectContaining({ p_kind: 'message', p_target_id: 'pm1', p_status: 'resolved' })));
+  });
+
+  test('a refused read is said, and shows nothing', async () => {
+    rpc.mockImplementation((fn) => Promise.resolve(fn === 'list_open_report_targets' ? { data: queue, error: null } : { data: null, error: { message: 'Only admins can read reported messages' } }));
+    const Panel = await importPanel();
+    render(<Panel />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Read' }));
+    expect((await screen.findByRole('alert')).textContent).toBe('The message did not load. Try again.');
+  });
+});
+
 // ── T7 survey (2026-10-30): a refusal is not an empty queue. Dormant-safety is
 //    kept for the one error that means "not deployed" (the function is missing);
 //    any other failure (a permission refusal, a network drop) is shown. ──

@@ -110,7 +110,9 @@ const BASE_SHA = Object.freeze({
   // moved, 0 keys added; no id, tick, severity or number moved.
   // 2026-12-22, THE WHOLE COPY (DIAL 1): 0fb27c5d... -> 6f89fd45..., TEXT ONLY, leaf-diffed at the last close e74a9cce6d (which reproduces
   // 0fb27c5d...) -> here, dark: 51 string leaves moved, each by the article before a power's name; no id, tick, severity, number or key moved.
-  pulse: '6f89fd451247ccbe703d2c099a61d6e17fbb5fc76502c3337a17cf1ccf6cc0aa',
+  // 2026-12-23, THE ONE RECORDING (DIAL 3): 6f89fd45... -> 109a00ac..., TEXT ONLY, the spelling of every pool at its source (ea521f2beb):
+  // leaf-diffed at e74a9cce6d -> here, 65 string leaves of 12,249, the articles named above and "neighbour"; no id, tick, number or key moved.
+  pulse: '109a00ac91c3bbd4cbf4f704f18acabb0cf728749960c575eb8ca2bfcba13d3d',
 });
 
 const sha = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');

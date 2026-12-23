@@ -13,7 +13,7 @@ import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js';
 import { curly } from '../../domain/display/townText.js';
 import DeleteChoice from './DeleteChoice.jsx';
 import NameField from './NameField.jsx';
-import ReadyTexts from '../editKit/ReadyTexts.jsx';
+import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js';
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { handNow, otherHand, keepHand } from './readyHand.js';
 import { takeBackRemoved, owedOf, oweTakeBack, noLongerHeld } from './rumourTakeBack.js';
@@ -151,6 +151,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const five = handNow(all, inUse, dealt);
   const others = otherHand(all, inUse, dealt);
   const texts = five.map((w) => ({ words: curly(w), note: curly(ready.find((r) => r.words === w)?.truth ?? '') }));
+  const tally = useSuggestionTally(townPageCode(kind), () => ({ was: words, now: words, given: plain?.telling }), base);
   const use = (/** @type {number} */ at) => {
     const r = ready.find((x) => x.words === five[at]);
     if (!r) return;
@@ -181,7 +182,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
   const saveLive = (moved || recordOwed || !!owed) && (gone || !moved || !!str(words));
   const onSave = async () => {
     if (working || !saveLive || hash.unfinished()) return;
-    setWorking(true); setSaveFault(null); setRefused(null);
+    setWorking(true); setSaveFault(null); setRefused(null); const counted = tally.saving();
     let due = !!owed;
     if (moved || recordOwed) {
       // what is written is always what the page shows now, whatever an earlier refused Save had taken
@@ -191,7 +192,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
       // from the moment the library's row holds the rumour no more, its showing is owed; a refused Save laid back leaves the row holding it
       if (gone && noLongerHeld(rowNow()?.settlement, id)) { oweTakeBack(saveId); setOwed('take_back_failed'); due = true; }
       if (!result.ok) { setRecordOwed(result.code === 'save_failed'); setWorking(false); setSaveFault(result.code); return; }
-      setRecordOwed(false);
+      setRecordOwed(false); counted(!gone);
     }
     // A REMOVED RUMOUR'S SHOWING TAKEN OUT IN THE SAME SAVE (the chair's ruling Q2), or what an earlier save left owed (F2)
     if (due) {
@@ -262,7 +263,7 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
                   ))}
                   {lineOf('truth', W.rumourTruth, writing('truth', truth, RUMOUR_TRUTH_MAX, layTruth), { 'data-town-rumour-truth': '' })}
                 </div>
-                <ReadyTexts id="tp-rumour-ready" texts={texts} inUse={five.indexOf(inUse ?? '')} disabled={off} onUse={use} onOthers={others ? () => setDealt(others) : null} />
+                <ReadyTexts id="tp-rumour-ready" texts={texts} inUse={five.indexOf(inUse ?? '')} disabled={off} onUse={use} onOthers={others ? () => setDealt(others) : null} tally={tally.of('words', 'rumour_words', words)} />
                 {!fresh && (
                   <section id="tp-rumour-delete" data-lk-mark={W.deleteHead} className="tp-class ek-delete">
                     <h3 className="tp-class__head" id="tp-rumour-delete-head">{W.deleteHead}</h3>

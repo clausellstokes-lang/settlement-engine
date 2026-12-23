@@ -5,7 +5,7 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FORGED_VALUES, withKnownValues } from '../../src/lib/forgedValues.js';
+import { CHOSEN_FIELDS, FORGED_VALUES, ageBand, chosenFields, saidOfChoices, withKnownValues } from '../../src/lib/forgedValues.js';
 import { populationBand } from '../../src/lib/structuralFingerprint.js';
 import { configArchetype } from '../../src/lib/constructionUsage.js';
 import { USAGE_CODES } from '../../src/lib/usageCodes.js';
@@ -15,13 +15,15 @@ import { TERRAINS } from '../../src/data/worldFactOptions.js';
 import { MONSTER_THREAT_TIERS } from '../../src/data/monsterThreat.js';
 import { CRISIS_KINDS } from '../../src/domain/facts/crisisKind.js';
 import { RELATIONSHIP_TYPES } from '../../src/store/neighbourSlice.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { GENERATION_CONTENT_PROFILES } from '../../src/domain/generationContentProfile.js';
 
 const read = (/** @type {string} */ file) => readFileSync(join(process.cwd(), file), 'utf8');
 const SQL = read('supabase/migrations/262_usage_totals.sql');
 const slug = (/** @type {string} */ v) => v.toLowerCase().replace(/[^a-z0-9]+/g, '_');
 const sorted = (/** @type {Iterable<string>} */ list) => [...new Set(list)].sort();
 /** The closed list the totals hold for one field. @param {string} field */
-const held = (field) => sorted((new RegExp(`^ +\\('${field}', r\\.props ->> '[A-Za-z_]+', '([a-z0-9_ ]+)'\\)`, 'm').exec(SQL)?.[1] ?? '').split(' '));
+const held = (field) => sorted((new RegExp(`^ +when '${field}' then '([a-z0-9_ ]+)'$`, 'm').exec(SQL)?.[1] ?? '').split(' '));
 
 describe('the values a new settlement may be counted under', () => {
   test('the lists are the site\'s own', () => {
@@ -35,17 +37,32 @@ describe('the values a new settlement may be counted under', () => {
     expect(FORGED_VALUES.neighbour_tier).toBe(FORGED_VALUES.tier);
     expect(sorted(FORGED_VALUES.magicLevel)).toEqual(sorted(Array.from({ length: 101 }, (_, n) => getMagicLevel(n))));
     const routes = /const ROUTE_CHOICES=list\((\[.*\])\);/.exec(read('src/components/ConfigurationPanel.jsx'))?.[1] ?? '';
+    expect(sorted(FORGED_VALUES.age)).toEqual(sorted([0, 1, 50, 200, 500].map(ageBand)));
+    expect(sorted(FORGED_VALUES.content)).toEqual(sorted([...Object.keys(GENERATION_CONTENT_PROFILES), 'custom']));
     expect(sorted(['random_trade', ...FORGED_VALUES.tradeRouteAccess])).toEqual(sorted([...routes.matchAll(/\['([a-z_]+)','/g)].map((m) => m[1])));
   });
 
   test('the totals hold the same lists', () => {
     /** @type {Record<string, string>} */
-    const fields = { size: 'tier', culture: 'culture', terrain: 'terrainType', trade_route: 'tradeRouteAccess', magic: 'magicLevel', monsters: 'monsterThreat', prosperity: 'prosperity' };
+    const fields = { size: 'tier', culture: 'culture', terrain: 'terrainType', trade_route: 'tradeRouteAccess', magic: 'magicLevel', monsters: 'monsterThreat', prosperity: 'prosperity',
+      age: 'age', content: 'content', neighbour: 'neighbour', resources: 'resources' };
     for (const [field, prop] of Object.entries(fields)) expect(held(field), field).toEqual(sorted(FORGED_VALUES[prop].map(slug)));
     expect(held('population')).toEqual(sorted([1, 100, 500, 2000, 10000].map(populationBand)));
     const axes = ['Military', 'Economy', 'Religion', 'Magic', 'Criminal'];
     expect(held('priorities')).toEqual(sorted([configArchetype({}), ...axes.map((axis) => configArchetype(Object.fromEntries(axes.map((a) => [`priority${a}`, a === axis ? 95 : 10]))))].map(slug)));
-    expect(sorted((/'crisis', '([a-z_ ]+)'/.exec(SQL)?.[1] ?? '').split(' '))).toEqual(sorted(['none', ...CRISIS_KINDS]));
+    expect(held('crisis')).toEqual(sorted(['none', ...CRISIS_KINDS]));
+    // a combination is written and read in one order, the one of CHOSEN_FIELDS
+    const order = [...SQL.matchAll(/unnest\(array\[((?:'[a-z_]+'(?:, )?){12})\]\)/g)].map((m) => m[1].match(/[a-z_]+/g));
+    expect(order).toEqual([[...CHOSEN_FIELDS], [...CHOSEN_FIELDS]]);
+    expect([...SQL.matchAll(/\((\d+), '([a-z_]+)', p(?:\.|ublic\.usage_value\()/g)].map((m) => [Number(m[1]), m[2]])).toEqual(CHOSEN_FIELDS.map((field, i) => [i + 1, field]));
+  });
+
+  test('the admin call lets through the same fields, sizes and cultures, and no other', () => {
+    const edge = read('supabase/functions/admin-actions/index.ts');
+    const names = (/** @type {string} */ list) => new RegExp(`const ${list}[^[]*\\[([^\\]]*)\\]`).exec(edge)?.[1].match(/[a-z_]+/g);
+    expect(names('USAGE_FIELDS')).toEqual([...CHOSEN_FIELDS]);
+    expect(names('USAGE_SIZES')).toEqual([...FORGED_VALUES.tier]);
+    expect(names('USAGE_CULTURES')).toEqual([...FORGED_VALUES.culture]);
   });
 
   test('every code of the five events passes for a code in the totals', () => {
@@ -60,5 +77,43 @@ describe('the values a new settlement may be counted under', () => {
     const said = { tier: 'town', culture: 'norse', terrainType: 'Lady Mirelle Wood', tradeRouteAccess: 'Mirelles Way', monsterThreat: 'Lord Vane', magicLevel: undefined, prosperity: 'Moderate', npc_count: 12 };
     expect(withKnownValues(said)).toEqual({ ...said, terrainType: 'other', tradeRouteAccess: 'other', monsterThreat: 'other' });
     expect(said.terrainType).toBe('Lady Mirelle Wood');
+  });
+
+  describe('which fields were chosen', () => {
+    const sent = (/** @type {Record<string, any>} */ more = {}) => ({ ...DEFAULT_CONFIG, ...more });
+
+    test('the form as it first stands has none, also with no settings at all', () => {
+      expect(chosenFields(sent(), { size: 'random', rolledSliders: null })).toEqual([]);
+      expect(chosenFields(sent({ _randomizePriorities: true, priorityMagic: 80 }), { size: 'random', rolledSliders: true })).toEqual([]);
+      expect(chosenFields(null)).toEqual([]);
+    });
+
+    test('each field by itself, set by hand', () => {
+      /** @type {Record<string, [Record<string, any>, Record<string, any>]>} */
+      const by = {
+        size: [{}, { size: 'custom' }], culture: [{ culture: 'norse' }, {}], terrain: [{ terrainOverride: 'hills' }, {}], trade_route: [{ tradeRouteAccess: 'port' }, {}],
+        crisis: [{ selectedStressesRandom: false }, {}], monsters: [{ monsterThreat: 'plagued' }, {}], magic: [{ magicExists: false, priorityMagic: 0 }, {}],
+        priorities: [{}, { rolledSliders: false }], age: [{ settlementAgeMode: 'new' }, {}], content: [{ contentProfile: 'grim' }, {}],
+        neighbour: [{ _importedNeighbor: { name: 'Harrow' } }, {}], resources: [{ nearbyResourcesRandom: false }, {}],
+      };
+      expect(Object.keys(by)).toEqual([...CHOSEN_FIELDS]);
+      for (const [field, [more, asked]] of Object.entries(by)) expect(chosenFields(sent(more), { size: 'random', rolledSliders: null, ...asked }), field).toEqual([field]);
+      expect(chosenFields(sent(Object.assign({}, ...Object.values(by).map(([more]) => more))), { size: 'village', rolledSliders: false })).toEqual([...CHOSEN_FIELDS]);
+    });
+
+    test('a moved slider is a choice of priorities; the word of the form for chance is none', () => {
+      expect(chosenFields(sent({ priorityMilitary: 90 }), { size: 'random', rolledSliders: null })).toEqual(['priorities']);
+      expect(chosenFields(sent({ terrainOverride: 'auto', settlementAgeMode: 'auto', culture: 'random_culture' }), { size: 'random' })).toEqual([]);
+    });
+
+    test('a signed-out visitor chose nothing, a sample says that it is one, and rolled traits are nobody\'s choice', () => {
+      const settings = sent({ settType: 'town', culture: 'norse' });
+      const asked = { size: 'town', rolledSliders: null, free: true, sample: false };
+      expect(saidOfChoices({ history: { age: 120 } }, settings, asked)).toEqual({ age: '50_to_199', content: 'grounded', neighbour: 'no', resources: 'left', chosen: ['size', 'culture'] });
+      expect(saidOfChoices({}, settings, { ...asked, free: false }).chosen).toEqual([]);
+      expect(saidOfChoices({}, settings, { ...asked, sample: true })).toEqual({ sample: true });
+      expect(saidOfChoices({}, { ...settings, tradeRouteAccess: 'port' }, { ...asked, traits: true }).chosen).toEqual(['trade_route']);
+      expect(saidOfChoices({}, sent({ contentProfile: 'Lady Mirelle' }), asked).content).toBe('other');
+    });
   });
 });

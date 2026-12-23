@@ -44,7 +44,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // is town-95 (95 125 129 144 151 171 of 200)
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-13 on the ties lane)
-  ['r2r-town-53', 'Every client Qulan Bayan wins is one Shirindari of the Ildurgin lost'], // the pair shares a trade
+  // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-town of 700 that prints it now (was r2r-town-53, Qulan Bayan and Shirindari of the Ildurgin)
+  ['r2r-town-54', 'Every client Sevdi of the Burchogli wins is one Bekech of the Kayi lost'], // the pair shares a trade
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-33 on the ties lane)
   ['r2r-hamlet-27', 'Umm Zakariyā Fathia and Baraka bint Fahd trained together and have competed ever since.'], // a shared past: any pair
   ['r2r-hamlet-40', "Two Rabbit has hired away Nine Lizard's best assistant."], // the draw is not moved: the same index's tension

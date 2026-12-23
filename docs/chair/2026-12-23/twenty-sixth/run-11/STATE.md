@@ -1,6 +1,34 @@
 # RUN 11 on lane/run-11-2026-12-23: STATE
 
-## REPORT
+## REPORT (second round, the six rulings A to F)
+- All six are laid, a commit each. The 39 files are green: 437 cases, none left red.
+- A: under one ruler no tie names a council or a vote (89 of 462 one-ruler towns did, now none, on 1,020 births).
+- B, C: the insurgency's summary and the seat's reason are read on the finished record. D: the new line stands. E, F: re-aimed.
+- THE BOUND HOLDS: 1,140 births and the 144: only what a tie carries, the insurgency's summary and the seat's reason moved. Nothing moved under the older law.
+- The home page's village: --check is STALE, and was before A to F. My six move no word of it (HOME PAGE below).
+- For DIAL 2: record once after this commit. The fixture of the home page is not written by me.
+
+## THE SIX, LAID
+- A, f94cb1dc0d: people/ties.js hands the seat's stored verdicts beside the name; facts/rulingBody.js answers. Re-aimed: rr3-town-under_siege-port-3 -> 4, r2r-town-53 -> 54, r2r-hamlet-139 -> 143.
+- B, 3c5bd57426: settleInsurgencyToRecord after wordsAtFinalShares; a maker's own summary stays. r2s-insurgency-metropolis-5 goes from NEVER to RIVAL, metropolis-2 takes its place.
+- C, 95cd93dc9c: the contest's own rule asked after the last share and the last cut of trust. seatAloneOnTheList: no place born today lists one power, so that arm counts the places that list others; the arm without the density law still finds its alone.
+- D, 5b4ce9f352: "No one person speaks for it here." in leaderlessLineOf; houseCrisis.js asks ownLeaderlessLineOf, so a maker is told there what they were told before. Test: tests/domain/nobodySpeaksLine.test.js. The commit after 8b6fe5d216 keeps the line from a power that has somebody, in the reader itself.
+- E, 2fa0bf2c66: 27,051 unmarked goals on 600 births, none astray; a planted repeat, a planted refusal and a planted swap are each named. Retired with the reference: goalHashes.mjs, rosterSets.mjs and their two stored files.
+- F, 8b6fe5d216: both find the thing again (r2r-town-24 prints the lead once; law 9's rule finds its pair once). Two more old spellings in law9.mjs cured with it.
+
+## THE BOUND, COUNTED (1,140 births, 452 moved)
+- Ties: 146 births, by description, tension and variant; what a tie carries: the notable pair in 22, the pressure sentence in 9.
+- The insurgency's summary: 29. The seat's stored reason: 309 (alone -> strongest 229, good_name -> old_order_over 32, strongest -> old_order 12, others 36).
+- The 144: 37 births moved, in the same fields; no birth under the older law.
+
+## MY READINGS (each may be struck)
+- C: "its trust" is the finished one, after the cut for the ruler's place, since the page prints that one. So good_name becomes old_order_over where the finished trust is gone.
+- D: the line is not said of a bloc or a movement, of the Elders or the Officials, of an old save whose people carry no powers at all, nor of the power in the seat where one person rules (it would deny the page).
+
+## HOME PAGE (lf-033, not written)
+- The stored village is Cnocby of 0.10.0; today's derivation is Cruach Sionnach of 0.11.0: another name, other people, other news. The derivation is letter for letter the same at 5f2bfe72c0 and after A to F.
+
+## THE FIRST ROUND
 - The list: 81 red cases in 39 files. 75 are green, 6 stay red, all named under LEFT.
 - Causes: 81215189b0 (every major power for every settlement) for most; 59e25f41d9 (a crisis raises a power of its own); 12c018d093, 51275a65a2 and ea521f2beb for a few.
 - No letter of a forged settlement is changed: 144 births under two laws are byte for byte the same.
@@ -41,22 +69,17 @@ A leaf and two test files, no town moved:
 ## CURED ON THE SITE
 - (none)
 
-## FOR THE CHAIR (faults of the forge, nothing changed)
-1. A council's tie under one ruler. src/generators/people/ties.js:149 hands the tie draw the government's name alone, so "High Guildmaster", "Warrior King" or "Merchant Governor" is read as a council though the stored seat says one person rules. 183 of 1,020 one-ruler towns print a council or a vote. Older than R126. Smallest cure: hand the seat's stored verdicts beside the name.
-2. The insurgency's summary is written before the last move of the powers' shares, so "a strong power" stands where none is left, or the other way about (5 of 12 insurgency metropolises; r2r-metropolis-108, 174, 200). Smallest cure: read the stress entries once more after wordsAtFinalShares in generateSettlementPipeline.js.
-3. The seat's stored reason says "alone" where other powers stand (60 of 150 small places): applyDensityLaw.js adds the raised powers after the reason is decided. The page already hides it. Smallest cure: ask the reason again after the raise.
-4. A power with nobody in it and no line to say so: 80 in the small towns of stressPowersFaced, mostly Religion in thorps and hamlets, one hamlet with ten people. The Power page shows the row with no word about its people. Smallest cure: a declared line for a power without a speaker (a page's line, the words are the owner's), or one membership dealt from the nearest house.
-5. The reference of goalSentencesOnceInTown (goal hashes of d3937c3f8) is read on 126 towns of 300, under its floor of 264. Three merges moved births under every law: births (d0a27cabb5), ties (9af6cb786e) and the names by people (3d8c3ae687). An earlier chair ruled that the file is never recorded again, so I did not. Smallest cure: retire the reference and ask the same rule of the birth itself: a goal with no mark of a repeat or a refusal is the line its card drew.
-6. Not my files: tests/domain/bar3DefeconLines.test.js and tests/helpers/pageLaws/law9.mjs still look for "organisation" where the pool writes "organization" (ea521f2beb).
+## FOR THE CHAIR
+- The six points of the first round are ruled and laid (above). No new fault of the forge.
+- tests/domain/seat/rulerBornChosenSent.test.js, one case (the besieged city of a born queen), is red on the base too and is on no list I hold.
 
-## LEFT AND WHY (6 cases)
-- tailTiesBatch1, the NOT case: one row, r2s-famine-town-1. Fault 1.
-- stressLateReRead, the guard: one row, r2s-insurgency-metropolis-5. Fault 2.
-- seatAloneOnTheList, 150 small places. Fault 3.
-- people/stressPowersFaced, the first case. Fault 4.
-- people/goalSentencesOnceInTown, the two cases of the reference. Point 5.
+## LEFT AND WHY
+- Of the 39 files: none.
 
 ## CHECKED
-- The 39 files by name: 6 red cases, those under LEFT. lane/quills-3-2026-12-22 had not moved from f829cd2ad8.
+- Second round: the 39 files, all green. tests/lint, tests/architecture, labelJoins and the 139 test files that read a tie, a power, the seat or the insurgency: nothing is red that was not red at 5f2bfe72c0, and each of those says the same words as there.
+- Red there before and after, on no list I hold (files): layerBoundaries, powerKindNameReads, dossierDeviceCeilings, organicHousesTowns, institutionLinkBlockContainer, powerStrata, generationForkCensus, pipelinePinnedChoosers, pipelinePinnedMode, rosterFinalUnderHeldRoster, bar3CorpusGuards, bar4PeopleKinds, generalStateProseDesk, tailCrisisBatch1, worldFactRederive, dossierWordsHold, powerRegisterProves, removeEntry, voicePlan.
+- tests/security was not run and not written.
+- First round: the 39 files by name, 6 red cases, all cured since. lane/quills-3-2026-12-22 had not moved from f829cd2ad8.
 - All of tests/lint, with labelJoins and pipelinePinnedChoosers: 86 red cases, the same 86 as on the base. The walkers that read src/generators/power ran again after 3b8bc4e740: none new.
 - powerEconomyFreshness (2 cases) is red on the base too and is on no list I hold.

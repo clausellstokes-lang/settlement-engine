@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "corpus": {
     "pulseRoots": 12,
-    "introductions": 421,
-    "retirements": 2,
-    "finalEntries": 419,
-    "homes": 42
+    "introductions": 404,
+    "retirements": 0,
+    "finalEntries": 404,
+    "homes": 44
   },
   "addressTotality": {
     "rows": [
@@ -13,29 +13,15 @@
         "home": "applied|army_deployed",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 6
+        "distinctValues": 1,
+        "occurrences": 5
       },
       {
         "home": "applied|army_deployed",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 6
-      },
-      {
-        "home": "applied|army_homecoming",
-        "field": "headline",
-        "voiceClass": "indicative",
         "distinctValues": 1,
-        "occurrences": 1
-      },
-      {
-        "home": "applied|army_homecoming",
-        "field": "summary",
-        "voiceClass": "indicative",
-        "distinctValues": 1,
-        "occurrences": 1
+        "occurrences": 5
       },
       {
         "home": "applied|boom",
@@ -97,15 +83,15 @@
         "home": "applied|conflict_pressure",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 5
+        "distinctValues": 3,
+        "occurrences": 6
       },
       {
         "home": "applied|conflict_pressure",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 5
+        "distinctValues": 3,
+        "occurrences": 6
       },
       {
         "home": "applied|flourishing",
@@ -120,30 +106,86 @@
         "voiceClass": "indicative",
         "distinctValues": 3,
         "occurrences": 3
+      },
+      {
+        "home": "applied|legitimacy_pressure",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
+      },
+      {
+        "home": "applied|legitimacy_pressure",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
+      },
+      {
+        "home": "applied|npc_bargain",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
+      },
+      {
+        "home": "applied|npc_bargain",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
       },
       {
         "home": "applied|npc_contest",
         "field": "headline",
         "voiceClass": "indicative",
         "distinctValues": 42,
-        "occurrences": 79
+        "occurrences": 84
       },
       {
         "home": "applied|npc_contest",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 54,
-        "occurrences": 79
+        "distinctValues": 52,
+        "occurrences": 84
+      },
+      {
+        "home": "applied|npc_exploit",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 3,
+        "occurrences": 3
+      },
+      {
+        "home": "applied|npc_exploit",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 3,
+        "occurrences": 3
       },
       {
         "home": "applied|npc_expose",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 3,
+        "occurrences": 3
+      },
+      {
+        "home": "applied|npc_expose",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 3,
+        "occurrences": 3
+      },
+      {
+        "home": "applied|npc_ladder",
         "field": "headline",
         "voiceClass": "indicative",
         "distinctValues": 1,
         "occurrences": 1
       },
       {
-        "home": "applied|npc_expose",
+        "home": "applied|npc_ladder",
         "field": "summary",
         "voiceClass": "indicative",
         "distinctValues": 1,
@@ -181,29 +223,29 @@
         "home": "applied|npc_reform",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 25,
-        "occurrences": 25
+        "distinctValues": 20,
+        "occurrences": 20
       },
       {
         "home": "applied|npc_reform",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 25,
-        "occurrences": 25
+        "distinctValues": 20,
+        "occurrences": 20
       },
       {
         "home": "applied|npc_suppress",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 11,
-        "occurrences": 14
+        "distinctValues": 6,
+        "occurrences": 8
       },
       {
         "home": "applied|npc_suppress",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 13,
-        "occurrences": 14
+        "distinctValues": 8,
+        "occurrences": 8
       },
       {
         "home": "applied|npc_verdict",
@@ -224,34 +266,34 @@
         "field": "headline",
         "voiceClass": "indicative",
         "distinctValues": 1,
-        "occurrences": 2
+        "occurrences": 4
       },
       {
         "home": "applied|rival_sabotage",
         "field": "summary",
         "voiceClass": "indicative",
         "distinctValues": 1,
-        "occurrences": 2
+        "occurrences": 4
       },
       {
         "home": "applied|roads",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 112,
-        "occurrences": 112
+        "distinctValues": 101,
+        "occurrences": 101
       },
       {
         "home": "applied|roads",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 112,
-        "occurrences": 112
+        "distinctValues": 101,
+        "occurrences": 101
       },
       {
         "home": "applied|strategy_deploy",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 4,
+        "distinctValues": 3,
         "occurrences": 6
       },
       {
@@ -262,60 +304,46 @@
         "occurrences": 6
       },
       {
-        "home": "applied|strategy_return_home",
-        "field": "headline",
-        "voiceClass": "indicative",
-        "distinctValues": 1,
-        "occurrences": 1
-      },
-      {
-        "home": "applied|strategy_return_home",
-        "field": "summary",
-        "voiceClass": "indicative",
-        "distinctValues": 1,
-        "occurrences": 1
-      },
-      {
         "home": "applied|stressor_aftermath",
-        "field": "headline",
-        "voiceClass": "indicative",
-        "distinctValues": 5,
-        "occurrences": 6
-      },
-      {
-        "home": "applied|stressor_aftermath",
-        "field": "summary",
-        "voiceClass": "indicative",
-        "distinctValues": 3,
-        "occurrences": 6
-      },
-      {
-        "home": "applied|stressor_birth_insurgency",
         "field": "headline",
         "voiceClass": "indicative",
         "distinctValues": 3,
         "occurrences": 3
       },
       {
+        "home": "applied|stressor_aftermath",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 2,
+        "occurrences": 3
+      },
+      {
+        "home": "applied|stressor_birth_insurgency",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 4,
+        "occurrences": 4
+      },
+      {
         "home": "applied|stressor_birth_insurgency",
         "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 4,
+        "occurrences": 4
+      },
+      {
+        "home": "applied|stressor_birth_mass_migration",
+        "field": "headline",
         "voiceClass": "indicative",
         "distinctValues": 3,
         "occurrences": 3
       },
       {
         "home": "applied|stressor_birth_mass_migration",
-        "field": "headline",
-        "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
-      },
-      {
-        "home": "applied|stressor_birth_mass_migration",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
+        "distinctValues": 3,
+        "occurrences": 3
       },
       {
         "home": "applied|stressor_birth_monster_raider_pressure",
@@ -330,20 +358,6 @@
         "voiceClass": "indicative",
         "distinctValues": 2,
         "occurrences": 3
-      },
-      {
-        "home": "applied|stressor_birth_rebellion",
-        "field": "headline",
-        "voiceClass": "indicative",
-        "distinctValues": 1,
-        "occurrences": 2
-      },
-      {
-        "home": "applied|stressor_birth_rebellion",
-        "field": "summary",
-        "voiceClass": "indicative",
-        "distinctValues": 1,
-        "occurrences": 2
       },
       {
         "home": "applied|stressor_escalate_insurgency",
@@ -363,29 +377,43 @@
         "home": "applied|stressor_residual",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 6,
-        "occurrences": 6
+        "distinctValues": 3,
+        "occurrences": 3
       },
       {
         "home": "applied|stressor_residual",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 6,
-        "occurrences": 6
+        "distinctValues": 3,
+        "occurrences": 3
+      },
+      {
+        "home": "applied|trade_pressure",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
+      },
+      {
+        "home": "applied|trade_pressure",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
       },
       {
         "home": "applied|tradition",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 23,
-        "occurrences": 23
+        "distinctValues": 24,
+        "occurrences": 24
       },
       {
         "home": "applied|tradition",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 23,
-        "occurrences": 23
+        "distinctValues": 24,
+        "occurrences": 24
       },
       {
         "home": "applied|urban_fabric",
@@ -405,57 +433,57 @@
         "home": "applied|war_conscription",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
+        "distinctValues": 1,
+        "occurrences": 1
       },
       {
         "home": "applied|war_conscription",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
+        "distinctValues": 1,
+        "occurrences": 1
       },
       {
         "home": "applied|war_drain",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 6
+        "distinctValues": 1,
+        "occurrences": 5
       },
       {
         "home": "applied|war_drain",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 6
+        "distinctValues": 1,
+        "occurrences": 5
       },
       {
         "home": "applied|war_exhaustion",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 3,
-        "occurrences": 5
+        "distinctValues": 1,
+        "occurrences": 4
       },
       {
         "home": "applied|war_exhaustion",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 3,
-        "occurrences": 5
+        "distinctValues": 1,
+        "occurrences": 4
       },
       {
         "home": "applied|war_mobilization",
         "field": "headline",
         "voiceClass": "indicative",
         "distinctValues": 5,
-        "occurrences": 32
+        "occurrences": 33
       },
       {
         "home": "applied|war_mobilization",
         "field": "summary",
         "voiceClass": "indicative",
         "distinctValues": 5,
-        "occurrences": 32
+        "occurrences": 33
       },
       {
         "home": "home_front_hands|home_front_hands",
@@ -475,15 +503,15 @@
         "home": "queued|conflict_pressure",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
+        "distinctValues": 1,
+        "occurrences": 1
       },
       {
         "home": "queued|conflict_pressure",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
+        "distinctValues": 1,
+        "occurrences": 1
       },
       {
         "home": "queued|neutral_to_rival",
@@ -503,57 +531,57 @@
         "home": "queued|npc_reform",
         "field": "headline",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
+        "distinctValues": 3,
+        "occurrences": 3
       },
       {
         "home": "queued|npc_reform",
         "field": "summary",
         "voiceClass": "indicative",
-        "distinctValues": 2,
-        "occurrences": 2
-      },
-      {
-        "home": "queued|npc_sabotage",
-        "field": "headline",
-        "voiceClass": "indicative",
-        "distinctValues": 1,
-        "occurrences": 1
-      },
-      {
-        "home": "queued|npc_sabotage",
-        "field": "summary",
-        "voiceClass": "indicative",
-        "distinctValues": 1,
-        "occurrences": 1
-      },
-      {
-        "home": "queued|npc_seek_promotion",
-        "field": "headline",
-        "voiceClass": "indicative",
         "distinctValues": 3,
         "occurrences": 3
       },
       {
         "home": "queued|npc_seek_promotion",
-        "field": "summary",
-        "voiceClass": "indicative",
-        "distinctValues": 3,
-        "occurrences": 3
-      },
-      {
-        "home": "queued|strategy_sue_for_peace",
         "field": "headline",
         "voiceClass": "indicative",
         "distinctValues": 4,
         "occurrences": 4
       },
       {
-        "home": "queued|strategy_sue_for_peace",
+        "home": "queued|npc_seek_promotion",
         "field": "summary",
         "voiceClass": "indicative",
         "distinctValues": 4,
         "occurrences": 4
+      },
+      {
+        "home": "queued|strategy_sue_for_peace",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
+      },
+      {
+        "home": "queued|strategy_sue_for_peace",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
+      },
+      {
+        "home": "queued|stressor_birth_magic_deadzone",
+        "field": "headline",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
+      },
+      {
+        "home": "queued|stressor_birth_magic_deadzone",
+        "field": "summary",
+        "voiceClass": "indicative",
+        "distinctValues": 1,
+        "occurrences": 1
       },
       {
         "home": "realm|realm_insurgency",
@@ -598,15 +626,15 @@
         "occurrences": 1
       }
     ],
-    "rowsSha256": "ce0bb732102c408ed79bab2398a721112275856513f8a88a31dfd2b96f53f1df",
+    "rowsSha256": "8c10c85a55fe3728de376e5a119ece4958f4fa1203eba8c5cba67aa543378f90",
     "totals": {
-      "homes": 42,
+      "homes": 44,
       "fields": 2,
-      "identities": 84,
+      "identities": 88,
       "prospectiveIdentities": 0,
-      "indicativeIdentities": 84,
-      "distinctValues": 676,
-      "occurrences": 842
+      "indicativeIdentities": 88,
+      "distinctValues": 628,
+      "occurrences": 808
     }
   },
   "rewriteLiveness": {
@@ -616,31 +644,31 @@
         {
           "field": "mechanicalOutcomes",
           "capPerPulse": 8,
-          "headlineOccurrences": 53,
-          "distinctValues": 26,
+          "headlineOccurrences": 60,
+          "distinctValues": 27,
           "prospectiveOccurrences": 0,
           "prospectiveDistinctValues": 0,
-          "indicativeOccurrences": 53,
-          "indicativeDistinctValues": 26
+          "indicativeOccurrences": 60,
+          "indicativeDistinctValues": 27
         },
         {
           "field": "selectedOutcomes",
           "capPerPulse": 24,
-          "headlineOccurrences": 163,
-          "distinctValues": 111,
+          "headlineOccurrences": 153,
+          "distinctValues": 98,
           "prospectiveOccurrences": 0,
           "prospectiveDistinctValues": 0,
-          "indicativeOccurrences": 163,
-          "indicativeDistinctValues": 111
+          "indicativeOccurrences": 153,
+          "indicativeDistinctValues": 98
         }
       ],
       "union": {
-        "headlineOccurrences": 216,
-        "distinctValues": 111,
+        "headlineOccurrences": 213,
+        "distinctValues": 98,
         "prospectiveOccurrences": 0,
         "prospectiveDistinctValues": 0,
-        "indicativeOccurrences": 216,
-        "indicativeDistinctValues": 111
+        "indicativeOccurrences": 213,
+        "indicativeDistinctValues": 98
       }
     },
     "rows": [

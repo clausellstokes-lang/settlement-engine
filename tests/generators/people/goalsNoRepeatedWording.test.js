@@ -41,35 +41,7 @@ import { generateSettlementPipeline } from '../../../src/generators/generateSett
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { createPRNG } from '../../../src/kernel/prng.js';
-
-/** The name slots: a person, a power, a house (the rule masks them); every other slot is its fill. */
-const NAME_SLOTS = new Set(['above', 'below', 'other', 'handler', 'agent', 'target', 'priest', 'power', 'rival', 'guild',
-  'house', 'otherHouse', 'front', 'targetHouse', 'shrine', 'arcaneHouse']);
-
-/** Every line of every cell (the main cells and the reserve lines, if any). */
-const LINES = [];
-for (const table of [goalFamilies.GOAL_FAMILY_LINES, /** @type {any} */ (goalFamilies).GOAL_RESERVE_LINES || {}]) {
-  for (const kinds of Object.values(table)) for (const vantages of Object.values(kinds)) for (const cell of Object.values(vantages)) {
-    for (const l of cell) LINES.push(typeof l === 'string' ? l : l.line);
-  }
-}
-const esc = (/** @type {string} */ s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-/** Each template as a matcher: its fixed text, its regex (a slot is any fill; a name's "'s" may have become a pronoun). */
-const TEMPLATES = [...new Set(LINES)].map((line) => {
-  const tokens = [...line.matchAll(/\{([^}]+)\}(?:'s)?/g)];
-  const fixed = line.split(/\{[^}]+\}(?:'s)?/);
-  const source = fixed.map((p, i) => esc(p) + (i < tokens.length ? (NAME_SLOTS.has(tokens[i][1]) || tokens[i][1].includes('|') ? '.+?' : '(.+?)') : '')).join('');
-  return { line, fixedLength: fixed.join('').length, re: new RegExp(`^${source}$`, 'u') };
-});
-
-/** The wording of a printed goal: its template, names masked, other fills kept; else the text itself. @param {string} text */
-function wordingOf(text) {
-  let best = null; let match = null;
-  for (const t of TEMPLATES) { const m = t.re.exec(text); if (m && (!best || t.fixedLength > best.fixedLength)) { best = t; match = m; } }
-  if (!best || !match) return text;
-  let g = 0;
-  return best.line.replace(/\{([^}]+)\}/g, (whole, slot) => (NAME_SLOTS.has(slot) ? '§' : slot.includes('|') ? whole : match[++g]));
-}
+import { NAME_SLOTS, TEMPLATES, wordingOf } from '../../helpers/goalWording.mjs';
 
 /** The holdings of a dealt cast, in roster order, short then long, with each card's receipt. @param {any[]} cast */
 function holdingsOf(cast) {

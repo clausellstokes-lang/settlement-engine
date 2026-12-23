@@ -578,7 +578,8 @@ describe('THE RECEIPT — every term named, in prose, and portable', () => {
     expect(line.includes('12,0')).toBe(true);
     expect(line.includes('born')).toBe(true);
     expect(line.includes('buried')).toBe(true);
-    expect(line.includes('percent of it')).toBe(true);
+    // RE-AIMED (DIAL 3, 2026-12-23): the site's one spelling writes "per cent" (ea521f2beb); was 'percent of it'
+    expect(line.includes('per cent of it')).toBe(true);
     // anchored: the five positive assertions directly above prove this same `line` is present, non-empty and fully composed, so an emptied or renamed field cannot make the negative vacuous.
     expect(line).not.toMatch(/pressure01|birth01|death01|K_food|D_tier|undefined|NaN/);
   });

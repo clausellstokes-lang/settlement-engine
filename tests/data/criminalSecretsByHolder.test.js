@@ -24,7 +24,9 @@ import { classOfRole } from '../../src/domain/roles/roleClass.js';
 // for it"); the table's shape and order unchanged. Was 4b3d62d6455f7f1958caf0807b615479d0b3795a002aaebb0ef68f23f7f845c0.
 // TAIL-TIES-4 batch 3, re-keyed by identity with its cause (economic_betrayal#0's secret reworded; 17103): was ba46807b…bedd
 // 2026-12-22, re-keyed by its cause: one letter, "delegitimize" (c871de1a22, one spelling); was 0ac68575...03b0
-const BASE_SHA = 'e33308e51349793619b61d0cf45558e58f048bae00770e624b37ca05db242c94';
+// 2026-12-23, THE ONE RECORDING (DIAL 3), re-keyed by its cause, the spelling of every pool at its source with the -ize forms kept (ea521f2beb):
+// six words of six rows (organization twice, dependants, destabilizes, delegitimize, rationalizing), read row by row; was e33308e5...2c94
+const BASE_SHA = '24843e659c960ae48fdbf419652199da3ec02e7538a67bd82e9026aca173a236';
 const secretsOf = (/** @type {Array<{secret: string}>} */ rows) => rows.map((r) => r.secret);
 
 describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
