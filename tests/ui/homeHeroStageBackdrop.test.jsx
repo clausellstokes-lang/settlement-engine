@@ -73,4 +73,18 @@ describe('HomeHero — the stage backdrop is interaction-gated (LCP safety)', ()
     expect(img.getAttribute('alt')).toBe('');
     expect(img.getAttribute('aria-hidden')).toBe('true');
   });
+
+  // A size that is left once kept the browser's own grey box: `background` in one state and `backgroundColor` in the other.
+  it('a size that is left has no ground of its own again', () => {
+    storeState.auth = { tier: 'free', displayName: null };
+    const { container } = render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
+    const size = (name) => container.querySelector(`[data-settlement-size="${name}"]`);
+    const plain = size('village').style.backgroundColor;
+    fireEvent.click(size('village'));
+    expect(size('village').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(size('city'));
+    expect(size('village').getAttribute('aria-pressed')).toBe('false');
+    expect(plain).toBe('transparent');
+    expect(size('village').style.backgroundColor).toBe('transparent');
+  });
 });
