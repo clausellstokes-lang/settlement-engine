@@ -39,7 +39,7 @@ comment on column public.profiles.private_messages_on is
 
 create table if not exists public.private_threads (
   id         uuid primary key default gen_random_uuid(),
-  subject    text check (char_length(subject) between 1 and 120), -- null once both have deleted the whole conversation
+  subject    text check (char_length(subject) between 1 and 80), -- null once both have deleted the whole conversation
   created_at timestamptz not null, -- the time of its first message
   last_at    timestamptz not null  -- the time of its newest message
 );
@@ -590,7 +590,7 @@ begin
 
   if not public._mail_open(v_me) then raise exception 'mail_off'; end if;
   if not public._mail_body_ok(p_body) then raise exception 'mail_body'; end if;
-  if p_to is not null and char_length(v_subject) not between 1 and 120 then raise exception 'mail_subject'; end if;
+  if p_to is not null and char_length(v_subject) not between 1 and 80 then raise exception 'mail_subject'; end if;
   if (select count(*) from public.private_messages m where m.sender_id = v_me and m.created_at > v_at - interval '1 hour') >= 60 then
     raise exception 'mail_limit';
   end if;

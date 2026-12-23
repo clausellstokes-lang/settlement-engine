@@ -43,7 +43,7 @@ const REFUSED = Object.freeze({
   mail_limit_new: "You've written to 10 new people in a day. Try again tomorrow.",
   mail_limit: HOUR, mail_limit_find: HOUR, mail_limit_report: HOUR,
   mail_body: 'Write a message of 5,000 characters or fewer.',
-  mail_subject: 'Write a subject of 120 characters or fewer.',
+  mail_subject: 'Write a subject of 80 characters or fewer.',
   mail_words: "This message can't be sent. If this is wrong, write to Support.",
 });
 

@@ -498,10 +498,10 @@ describe('263: private messages', () => {
       expect(await ok(`<b></b>${'<i></i>'.repeat(2855)}abcdefghi`.slice(0, 20000))).toBe('sent');
     });
 
-    it('the subject: 1 to 120 characters', async () => {
+    it('the subject: 1 to 80 characters', async () => {
       const subject = (s) => send(ANN, { to: BEN, subject: s }).then(() => 'sent', (e) => e.message);
-      for (const s of [null, '', '  \n ', 'x'.repeat(121)]) expect(await subject(s)).toBe('mail_subject');
-      for (const s of ['x', 'x'.repeat(120), ` ${'x'.repeat(120)} `]) expect(await subject(s)).toBe('sent');
+      for (const s of [null, '', '  \n ', 'x'.repeat(81)]) expect(await subject(s)).toBe('mail_subject');
+      for (const s of ['x', 'x'.repeat(80), ` ${'x'.repeat(80)} `]) expect(await subject(s)).toBe('sent');
     });
 
     it('the civility guard of comments reads the subject and the words, through the tags', async () => {
