@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 /**
- * cultureTrueGrid.players.test.jsx — POINT 127, ARM B (the players' page): the 24 towns of cultureTrueGrid.shared.mjs,
+ * cultureTrueGrid.players.test.jsx — POINT 127, ARM B (the players' page): the 25 towns of cultureTrueGrid.shared.mjs,
  * born as the census births them, stamped as the save stamps them, served through the product's own party-link read
  * (lib/gallery.js :: fetchPublicDossier over a mocked unlisted row) into PartyLinkView, walked and judged exactly as the
  * owner's twin (cultureTrueGrid.owner.test.jsx). The ruling: the thirteenth chair's 127-2 (2026-11-30).
