@@ -13,15 +13,14 @@ import { supportMailto } from '../../copy/support.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { ANON_DRAFT_TTL_MS } from '../../store/persistMerge.js';
-import { flag } from '../../lib/flags.js';
+import { humanCheckOn } from '../../lib/humanCheck.js';
+import { engineRemoteOpen } from '../../lib/engineRemote.js';
 
 /** The unsaved draft's life, printed in hours; the number is the store's own. */
 const ANON_DRAFT_HOURS = ANON_DRAFT_TTL_MS / (60 * 60 * 1000);
 /** The days before a deletion asked for is carried out: the default of the server's own setting of this name
  *  (supabase/functions/account-actions), held to it by tests/components/privacyPolicyParity.test.js. */
 const DELETION_GRACE_DAYS = 7;
-/** The check of sign-ups runs only with its switch and its key (components/perimeter/); without both nobody is sent to it. */
-const signUpsAreChecked = () => flag('perimeterCaptcha') && !!import.meta.env?.VITE_TURNSTILE_SITE_KEY;
 
 export default function PrivacyPage() {
   return (
@@ -51,6 +50,14 @@ export default function PrivacyPage() {
           The first hundred accounts are also shown to every visitor, by public name and picture, on the page
           called “The First Hundred”.
         </LegalP>
+        {/* Only where the server forges (lib/engineRemote.js); its record of each forging stands with the crash reports below. */}
+        {engineRemoteOpen() && (
+          <LegalP>
+            Settlements are forged on our server. When you forge, your choices go there, with the seed and any name
+            you typed. When you regenerate the people or the history of a draft, the whole draft goes there. The
+            server sends the result back and keeps no copy.
+          </LegalP>
+        )}
         <LegalP>
           What you save to your account is stored so that you can open it again. What you share leaves out a
           settlement’s seed, the code it was forged from, and its private settings.
@@ -89,6 +96,11 @@ export default function PrivacyPage() {
           Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not
           stored with the events.
         </LegalP>
+        <LegalP>
+          Separately, we count the views of each shared settlement, one a day for each visitor. To tell a second
+          look from a new visitor, we keep a note for that day: your account or, without one, a one-way code made
+          from your IP address. It is deleted the next day.
+        </LegalP>
       </LegalSection>
 
       <LegalSection heading="What you can turn on and off" id="privacy-consent">
@@ -121,6 +133,14 @@ export default function PrivacyPage() {
           analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept
           with the report for 30 days.
         </LegalP>
+        {engineRemoteOpen() && (
+          <LegalP>
+            Our server’s own record of each forging is separate as well, and nothing here stops it. It holds the
+            time, how long the forging took, whether it worked, and a one-way code made from your account or,
+            without one, from your IP address. We use it to see what the forge costs and to look into abuse. It
+            holds nothing of the settlement, and is deleted after 90 days.
+          </LegalP>
+        )}
       </LegalSection>
 
       <LegalSection heading="What usage and research leave out, and what we do not sell" id="privacy-never">
@@ -148,7 +168,8 @@ export default function PrivacyPage() {
         <LegalList items={[
           'Our hosting and database providers run the site and store your account.',
           'Stripe processes purchases and subscriptions.',
-          ...(signUpsAreChecked() ? ['Cloudflare checks sign-ups for automated abuse.'] : []),
+          // Only where the check is on (lib/humanCheck.js). It stands in these forms and nowhere else.
+          ...(humanCheckOn() ? ['Cloudflare checks that a person, not a program, is signing up, signing in, asking for a sign-in or reset link, or confirming a password. When such a form opens, your browser contacts Cloudflare, which receives your IP address and technical details about your browser.'] : []),
           'Our email provider sends our email.',
         ]} />
       </LegalSection>

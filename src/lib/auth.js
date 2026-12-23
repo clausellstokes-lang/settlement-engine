@@ -121,11 +121,10 @@ function authPayload(user, session, profile, extra = {}) {
 // ── Supabase auth methods ───────────────────────────────────────────────────
 
 async function supabaseSignUp(email, password, captchaToken) {
-  // captchaToken is ADDITIVE (Wave-D perimeter): passed to Supabase Auth's native
-  // captcha support ONLY when present, so with the perimeterCaptcha flag off (no
-  // widget, no token) this call is byte-identical to before. Server-side
-  // enforcement is the owner's Supabase dashboard "Enable Captcha protection"
-  // toggle — see docs/PERIMETER_RUNBOOK.md.
+  // captchaToken is ADDITIVE (lib/humanCheck.js): passed to Supabase Auth's native
+  // captcha support ONLY when present, so with the check off (no widget, no token)
+  // the call carries none. Server-side enforcement is the Supabase dashboard's
+  // "Enable Captcha protection" toggle — see docs/PERIMETER_RUNBOOK.md.
   const { data, error } = await supabase.auth.signUp({
     email, password,
     ...(captchaToken ? { options: { captchaToken } } : {}),
@@ -152,7 +151,7 @@ async function supabaseSignIn(email, password, rememberMe = true, captchaToken) 
   setSessionPersistence(rememberMe);
 
   // captchaToken is ADDITIVE (see supabaseSignUp): included only when present, so
-  // the flag-off path is byte-identical.
+  // with the check off the call carries none.
   const { data, error } = await supabase.auth.signInWithPassword({
     email, password,
     ...(captchaToken ? { options: { captchaToken } } : {}),
@@ -313,8 +312,9 @@ async function supabaseRecoveryVerify({ email, slot, answer }) {
  * Same `auth.signInWithOtp` call as the standard Supabase pattern;
  * we constrain the redirect to our own origin to satisfy the
  * Supabase redirect-allowlist requirement.
+ * captchaToken is ADDITIVE (see supabaseSignUp): included only when present.
  */
-async function supabaseSignInWithMagicLink(email) {
+async function supabaseSignInWithMagicLink(email, captchaToken) {
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: {
@@ -322,6 +322,7 @@ async function supabaseSignInWithMagicLink(email) {
       // a user into an attacker-controlled callback.
       emailRedirectTo: `${window.location.origin}`,
       shouldCreateUser: true,  // sign up + sign in are unified
+      ...(captchaToken ? { captchaToken } : {}),
     },
   });
   if (error) throw error;
@@ -642,7 +643,7 @@ export const auth = {
   // entry closure (they are only ever called from the lazy Account page). Each
   // is exposed via a thin dynamic-import wrapper, so callers still route through
   // the auth service + real supabase-js exactly as before.
-  reauthenticateWithPassword: (p) => loadAuthSecurity().then(m => m.reauthenticateWithPassword(p)),
+  reauthenticateWithPassword: (p, token) => loadAuthSecurity().then(m => m.reauthenticateWithPassword(p, token)),
   changePassword:     (args) => loadAuthSecurity().then(m => m.changePassword(args)),
   getIdentities:      () => loadAuthSecurity().then(m => m.getIdentities()),
   linkIdentity:       (provider) => loadAuthSecurity().then(m => m.linkIdentity(provider)),

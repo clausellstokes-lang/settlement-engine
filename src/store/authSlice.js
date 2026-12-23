@@ -675,8 +675,8 @@ export const createAuthSlice = (set, get) => ({
   authSignUp: async (email, password, captchaToken) => {
     set(state => { state.auth.loading = true; state.auth.error = null; });
     try {
-      // captchaToken is ADDITIVE (Wave-D perimeter): undefined unless the
-      // perimeterCaptcha flag is on and the widget produced a token.
+      // captchaToken is ADDITIVE: undefined unless the check of a person is on
+      // (lib/humanCheck.js) and gave the form a token.
       const began = Date.now(); const result = /** @type {any} */ (await authService.signUp(email, password, captchaToken));
       if (result.session) {
         // Auto-confirmed (dev mode or mock)
@@ -858,9 +858,9 @@ export const createAuthSlice = (set, get) => ({
    * Resolution happens via the auth-state listener on link click — no
    * follow-up call needed here.
    */
-  authMagicLink: async (email) => {
+  authMagicLink: async (email, captchaToken) => {
     try {
-      usedTool('sign_in_way', 'link'); const result = await authService.signInWithMagicLink(email);
+      usedTool('sign_in_way', 'link'); const result = await authService.signInWithMagicLink(email, captchaToken);
       return result;  // { sentTo: email }
     } catch (e) {
       set(state => { state.auth.error = e.message; });

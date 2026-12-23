@@ -9,6 +9,10 @@
 import { useEffect, useId, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import { INK, MUTED, RED, BORDER, sans, SP, FS, swatch } from '../theme.js';
+import Button from '../primitives/Button.jsx';
+import CaptchaGate from '../perimeter/CaptchaGate.jsx';
+import useHumanCheck, { humanCheckLine } from '../perimeter/useHumanCheck.js';
+import { t } from '../../copy/index.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
@@ -19,6 +23,7 @@ export default function AdminTwoKeyDialog({ config, onCancel, onConfirmed }) {
   const [value, setValue] = useState('');
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
+  const check = useHumanCheck(); // the check that a person is there (lib/humanCheck.js), for the password's own call
   const valueId = useId();
   const textId = useId();
   const passwordId = useId();
@@ -50,14 +55,14 @@ export default function AdminTwoKeyDialog({ config, onCancel, onConfirmed }) {
     setError(null);
     try {
       const { reauthenticateWithPassword } = await import('../../lib/authSecurity.js');
-      await reauthenticateWithPassword(password);
+      await check.run((...token) => reauthenticateWithPassword(password, ...token));
       await onConfirmed?.({
         typedText: typedText.trim(),
         parsedValue,
         config,
       });
     } catch (err) {
-      setError(err?.message || 'Re-authentication failed. Please check your password.');
+      setError(humanCheckLine(err, err?.message || 'Re-authentication failed. Please check your password.'));
       setBusy(false);
     }
   };
@@ -111,6 +116,13 @@ export default function AdminTwoKeyDialog({ config, onCancel, onConfirmed }) {
               style={{ padding: `${SP.sm}px ${SP.md}px`, border: `1px solid ${BORDER}`, fontSize: FS.sm, fontFamily: sans, background: swatch.white, color: INK }}
             />
           </label>
+          <CaptchaGate action="staff" check={check} />
+          {check.blocked && (
+            <>
+              <p role="alert" style={{ margin: 0, fontSize: FS.sm, color: RED, fontFamily: sans }}>{t('auth.error.humanCheckBlocked')}</p>
+              <div><Button variant="secondary" size="md" onClick={check.retry}>{t('auth.button.tryAgain')}</Button></div>
+            </>
+          )}
           {error && <p role="alert" style={{ margin: 0, fontSize: FS.sm, color: RED, fontFamily: sans }}>{error}</p>}
         </div>
       )}

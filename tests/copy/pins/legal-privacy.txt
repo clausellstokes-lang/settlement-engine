@@ -19,6 +19,7 @@ An event carries an ID for the visit and a country code. It also says whether yo
 When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a settlement, it says which of our suggested lines you were shown, which you tried and which you kept, and which names from our own lists, such as an institution or a trade good, you added or removed. Each is sent as a short code. If you used words of your own, the event says only that you did.
 Usage events are deleted after 90 days. The totals made from them are kept: they count actions and point to nobody.
 Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not stored with the events.
+Separately, we count the views of each shared settlement, one a day for each visitor. To tell a second look from a new visitor, we keep a note for that day: your account or, without one, a one-way code made from your IP address. It is deleted the next day.
 What you can turn on and off
 Three switches on your Account page, under “Data and privacy”, control these events and our research. You can change them whenever you like, once you are signed in. Without an account, your browser’s Do Not Track signal turns the events off.
 “Product analytics” is on until you turn it off. It records the usage events above.

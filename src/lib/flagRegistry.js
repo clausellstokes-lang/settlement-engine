@@ -32,7 +32,6 @@ export const FLAG_DEFAULTS = Object.freeze({
   discordOauth: true,
   googleOauth: true,
   copyGuard: false,
-  perimeterCaptcha: false,
   imFellDisplayFace: false,
   dossierFiveTabs: true,
   inlineEdit: true,

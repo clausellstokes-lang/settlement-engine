@@ -32,6 +32,8 @@ import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import ForgotPasswordFlow from './ForgotPasswordFlow.jsx';
 import CaptchaGate from '../perimeter/CaptchaGate.jsx';
+import useHumanCheck, { humanCheckLine } from '../perimeter/useHumanCheck.js';
+import { humanCheckOn } from '../../lib/humanCheck.js';
 import {
   // `Button` here is the auth-page full-width CTA (its own prop API: always
   // width:100%, variants primary/success/danger/ghost) — kept under an alias so
@@ -118,13 +120,9 @@ export default function AuthPanel({
   const [message, setMessage] = useState(null);
   const [loading, setLoading] = useState(false);
   const [magicSent, setMagicSent] = useState(false); // email sign-in link dispatched
-  // Wave-D perimeter (INERT until the perimeterCaptcha flag + Turnstile keys are
-  // set): the human-verification token for the Supabase-native captcha on
-  // signInWithPassword / signUp. Stays null while the flag is off (CaptchaGate
-  // renders nothing), and the token rides as an ADDITIVE arg — so the flag-off
-  // path is byte-identical. Server enforcement is the owner's Supabase dashboard
-  // "Enable Captcha protection" toggle. See docs/PERIMETER_RUNBOOK.md.
-  const [captchaToken, setCaptchaToken] = useState(null);
+  // The check that a person is there (lib/humanCheck.js): every call below that the sign-in service checks goes
+  // through `check.run`, which gives it a token of its own. Off, the call is made as it stands, with no token.
+  const check = useHumanCheck();
   // The segmented Sign In / Create Account toggle is a RAW <button> (it can't be
   // the Button primitive without breaking the seamless borderless segments), so
   // it misses the primitive's mobile 44px tap floor — apply it inline on mobile.
@@ -179,12 +177,10 @@ export default function AuthPanel({
     setError(null);
     setLoading(true);
     try {
-      // captchaToken is undefined-safe: null while the perimeterCaptcha flag is
-      // off, so this call is byte-identical to before until the owner activates it.
-      await authSignIn(email.trim(), password, rememberMe, captchaToken || undefined);
+      await check.run((token) => authSignIn(email.trim(), password, rememberMe, token));
       onAuthed?.();
     } catch (e) {
-      setError(signInErrorLine(e, 'auth.error.signInFailed'));
+      setError(humanCheckLine(e, signInErrorLine(e, 'auth.error.signInFailed')));
     } finally {
       setLoading(false);
     }
@@ -199,7 +195,7 @@ export default function AuthPanel({
     setError(null);
     setLoading(true);
     try {
-      const { needsVerification, existingAccount } = await authSignUp(email.trim(), password, captchaToken || undefined);
+      const { needsVerification, existingAccount } = await check.run((token) => authSignUp(email.trim(), password, token));
       if (existingAccount) {
         // Supabase reports a signup for an already-registered email with empty
         // identities and no error / no email — the verify screen would never
@@ -212,7 +208,7 @@ export default function AuthPanel({
       }
     } catch (e) {
       console.error('Sign up failed:', e);
-      setError(t('auth.error.signUpFailed'));
+      setError(humanCheckLine(e, t('auth.error.signUpFailed')));
     } finally {
       setLoading(false);
     }
@@ -223,10 +219,10 @@ export default function AuthPanel({
     setError(null);
     setLoading(true);
     try {
-      await authMagicLink(email.trim());
+      await check.run((...token) => authMagicLink(email.trim(), ...token));
       setMagicSent(true);
     } catch (e) {
-      setError(signInErrorLine(e, 'auth.error.magicLinkFailed'));
+      setError(humanCheckLine(e, signInErrorLine(e, 'auth.error.magicLinkFailed')));
     } finally {
       setLoading(false);
     }
@@ -238,6 +234,20 @@ export default function AuthPanel({
   // While a request waits, Enter sends nothing more, as the disabled button does (SIGNIN 18).
   const onEnter = (e) => { if (e.key === 'Enter' && !loading) submit(); };
 
+  // The check's place, and its words when the browser or the network keeps it out. The other ways in are named where
+  // the form draws them.
+  const personCheck = (action, ways = '') => (
+    <>
+      <CaptchaGate action={action} check={check} />
+      {check.blocked && (
+        <>
+          <Alert type="error">{ways ? t('auth.error.humanCheckBlockedWays', { ways }) : t('auth.error.humanCheckBlocked')}</Alert>
+          <PlainButton full onClick={check.retry}>{t('auth.button.tryAgain')}</PlainButton>
+        </>
+      )}
+    </>
+  );
+
   // ── Magic-link sent ("check your inbox") ──────────────────────────────────
   // The email sign-in link's close. An actionable note instead of a flat green
   // strip: resend for a lost/expired link, or step back to fix a typo'd email.
@@ -247,6 +257,8 @@ export default function AuthPanel({
         <Alert type="success">
           {t('auth.magic.sent', { email: email.trim() })}
         </Alert>
+        {humanCheckOn() && error && <Alert type="error">{error}</Alert>}
+        {personCheck('link')}
         <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.xs }, 'sg-signin-ways')}>
           <PlainButton full onClick={handleMagicLink} disabled={loading}>
             {loading ? t('auth.button.sending') : t('auth.button.resend')}
@@ -341,10 +353,7 @@ export default function AuthPanel({
         <Checkbox checked={rememberMe} onChange={setRememberMe} label={t('auth.rememberMe')} />
       )}
 
-      {/* Wave-D human verification (INERT until the perimeterCaptcha flag + keys
-          are set). Managed/invisible mode: silent for humans, so it does not add
-          a visible step to the form. Renders nothing while the flag is off. */}
-      <CaptchaGate action={mode === 'signup' ? 'signup' : 'signin'} onToken={setCaptchaToken} />
+      {personCheck(mode === 'signup' ? 'signup' : 'signin', [showGoogle && 'Google', showDiscord && 'Discord'].filter(Boolean).join(' or '))}
 
       <AuthCTAButton onClick={submit} disabled={loading}>
         {loading
