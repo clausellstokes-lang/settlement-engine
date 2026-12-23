@@ -421,7 +421,7 @@ export const POLITICAL_FLAVOR = {
       const s = r.find((o) => o.severity === "catastrophic") || r[0];
       return s.type === "economic"
         ? `The ${s.name} is why this settlement has no patience for debt, no tolerance for speculation, and a merchant class that keeps more coin in hand than any comparable settlement. Prosperity here is treated as temporary until proven otherwise`
-        : `The ${s.name} left the buildings standing and changed everything else; the place was rebuilt afterwards, down to what people believe about it`;
+        : `The ${s.name} changed everything here; the place was rebuilt afterwards, down to what people believe about it`;
     },
     (r) =>
       `Older residents still distinguish between 'the original settlement' and 'what we have now'. The ${(r.find((o) => o.severity === "catastrophic") || r[0]).name} is where that line falls, not a clean line, but a real one`,
