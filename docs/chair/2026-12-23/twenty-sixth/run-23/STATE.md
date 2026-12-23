@@ -12,7 +12,8 @@
    a name is read whole (partyPageSeatHolderAgrees), and two crises are read as the sheet joins them (tonightSheetOnce).
 8. One measured count was read again in a commit of its own: magicAudience, 63 to 66.
 9. No fault of the forge itself was met. Nothing the forge reads was changed.
-10. Three files outside this list are red at this lane's tip with and without these cures (LEFT names them).
+10. The 87 other test files that read the guard line or the save's stamp were run with F2 and F3 and without: the same 79 cases are red both
+   ways, 24 of them under tests/security. None is of this list, none was touched: LEFT names the files.
 
 ## FINDINGS
 F1 (cured, a page's line only). hl-1204-hamlet-slavic-11 and hl-1204-hamlet-south_asian-2: the PDF's Defence head says "palisade or
@@ -84,3 +85,30 @@ pdf:
 - The pageCensus row: red on purpose, named above.
 - Not of this list, red at this lane's tip before the two last cures and after them, the same seven cases: domain/leftMarks (4),
   domain/supplyStoryLaw (2), ui/servicesBillProves (1).
+- Not of this list, red with and without the two last cures, found by the run beside the lane before them (file, red cases):
+  - components/cultureTrueGrid.owner.test.jsx: 5
+  - components/cultureTrueGrid.players.test.jsx: 5
+  - components/defenseNoWatchNoGuards.test.jsx: 1
+  - components/dossierPhoneFloorAllViews.test.jsx: 2
+  - components/groveCircleSixSurfaces.test.jsx: 3
+  - components/historyTab.test.jsx: 1
+  - components/pageCensus.walker.test.jsx: 1
+  - domain/bar5SafetyLawBand.test.js: 2
+  - domain/bar6CrimeOneReading.test.js: 1
+  - domain/bar7OrderUnderTheLaw.test.js: 3
+  - domain/powerKindKeepsOnRename.test.js: 5
+  - domain/viabilityTruePage.test.js: 18
+  - generators/bar8Watch.test.js: 3
+  - generators/faultsWatch.test.js: 5
+  - security/dmEditDefenseCopyByName.test.jsx: 2
+  - security/figurelessRosterReadsEmpty.test.js: 1
+  - security/finalGatesHeld.test.jsx: 3
+  - security/institutionDescSharedPage.test.js: 1
+  - security/ownWordsStamp.test.jsx: 1
+  - security/playerBookFeedAtRest.test.js: 1
+  - security/playerExportFeedAtRest.test.js: 1
+  - security/rumourEditsServed.pglite.test.jsx: 1
+  - security/showingKeepsToItsOwn.pglite.test.jsx: 3
+  - security/tieTextNamesNoWithheldTitle.test.jsx: 1
+  - security/traditionDescriptionSharedPage.test.js: 1
+  - security/verySafeLineFloor.test.jsx: 8
