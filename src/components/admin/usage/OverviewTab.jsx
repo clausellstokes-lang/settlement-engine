@@ -1,6 +1,6 @@
 /** OverviewTab.jsx - the headline figures, what stands out, and a line for each day. */
 import Button from '../../primitives/Button.jsx';
-import { BORDER, FS, INK, MUTED, SECOND, SP, sans } from '../../theme.js';
+import { BORDER, FS, INK, SECOND, SP, sans } from '../../theme.js';
 import { useReport, useUsage } from './UsageData.jsx';
 import UsageTable, { StateLine } from './UsageTable.jsx';
 import { FEW_NAME, changeOf, fmtInt, fmtShare, isFew, num, share, standsOut } from './usageMath.js';
@@ -11,7 +11,7 @@ const FIGURES = [
   ['shared', 'Shared'], ['narrated', 'Narrated'], ['errors', 'Errors'], ['error_visits', 'Visits with an error'],
 ];
 const LINES = [['visits', 'Visits'], ['forged', 'Forged'], ['failures', 'Failures'], ['errors', 'Errors']];
-const small = { fontFamily: sans, fontSize: FS.sm, color: MUTED };
+const small = { fontFamily: sans, fontSize: FS.sm, color: SECOND };
 
 /** @param {{ name: string, figure: string, change: string, was: string }} props */
 function Figure({ name, figure, change, was }) {
@@ -19,7 +19,7 @@ function Figure({ name, figure, change, was }) {
     <div data-testid={`figure-${name}`} style={{ borderTop: `1px solid ${BORDER}`, padding: `${SP.xs}px 0` }}>
       <div style={small}>{name}</div>
       <div style={{ fontFamily: sans, fontSize: FS.xl, fontWeight: 700, color: INK }}>{figure}</div>
-      {change && <div style={{ ...small, color: SECOND }}>{change} ({was} before)</div>}
+      {change && <div style={small}>{change} ({was} before)</div>}
     </div>
   );
 }
@@ -63,7 +63,7 @@ export default function OverviewTab({ onOpen }) {
         <StateLine loading={headline.loading} error={headline.error} empty={!now} />
         {isFew(now?.code) && <p style={small}>{FEW_NAME} are behind these figures, so they are not shown.</p>}
         {now && !isFew(now.code) && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: SP.md }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: SP.md }}>
             {FIGURES.map(([key, name]) => (
               <Figure key={key} name={name} figure={fmtInt(now[key])} change={before ? changeOf(now[key], before[key]) : ''} was={fmtInt(before?.[key])} />
             ))}
@@ -75,7 +75,7 @@ export default function OverviewTab({ onOpen }) {
       </section>
 
       <section aria-label="What stands out" style={{ marginBottom: SP.lg }}>
-        <h3 style={{ margin: 0, fontFamily: sans, fontSize: FS.md, fontWeight: 700, color: INK }}>What stands out</h3>
+        <h3 style={{ margin: 0, fontFamily: sans, fontSize: FS.lg, fontWeight: 700, color: INK }}>What stands out</h3>
         {waiting && <StateLine loading />}
         {!waiting && unread.length > 0 && <p style={small}>Without these reports, which could not be loaded: {unread.join(', ')}.</p>}
         {!waiting && said.length === 0 && <p style={small}>Nothing stands out in this time.</p>}

@@ -6,7 +6,7 @@
 import { callAdmin } from '../../../lib/usageReports.js';
 import { FS, SECOND, SP, sans } from '../../theme.js';
 import { useAsked } from './UsageData.jsx';
-import { num } from './usageMath.js';
+import { fmtInt, num } from './usageMath.js';
 
 /** @typedef {{ op: string, outcome: string, generations_today: number|string, generations_month: number|string }} EngineGenerationRow */
 
@@ -24,10 +24,10 @@ export default function EngineGenerationsLine({ read = readEngineGenerations } =
   if (!rows) return <p data-testid="engine-generations-line" style={style}>Engine generations: loading…</p>;
   const today = rows.reduce((sum, r) => sum + num(r.generations_today), 0);
   const month = rows.reduce((sum, r) => sum + num(r.generations_month), 0);
-  const parts = rows.map((r) => `${r.op} ${r.outcome} ${num(r.generations_today)} / ${num(r.generations_month)}`);
+  const parts = rows.map((r) => `${r.op} ${r.outcome} ${fmtInt(r.generations_today)} / ${fmtInt(r.generations_month)}`);
   return (
     <p data-testid="engine-generations-line" style={style}>
-      Engine generations (today / this month): {today} / {month}{parts.length ? `; ${parts.join(' · ')}` : ''}
+      Engine generations (today / this month): {fmtInt(today)} / {fmtInt(month)}{parts.length ? `; ${parts.join(' · ')}` : ''}
     </p>
   );
 }
