@@ -62,6 +62,7 @@ describe('263: private messages', () => {
   const find = (who, accountId) => as(who, 'select * from public.find_person_to_write($1)', [accountId]);
   const turn = async (who, on) => (await as(who, 'select public.set_my_mail_switch($1) as s', [on]))[0].s;
   const block = (who, t) => as(who, 'select public.block_person_in_mail($1)', [t]);
+  const unblock = (who, b) => as(who, 'select public.unblock_person_in_mail($1)', [b]);
   const blocks = (who) => as(who, 'select * from public.list_my_mail_blocks()');
   const report = (who, m, reason = 'spam', note = null) => as(who, 'select public.report_private_message($1, $2, $3)', [m, reason, note]);
   const exported = async (who) => (await as(who, 'select public.get_my_mail_export() as e'))[0].e;
@@ -431,13 +432,42 @@ describe('263: private messages', () => {
       expect(await held()).toEqual([]);
     });
 
+    it('a forward and a report hold the accounts whose words they copy until their transaction ends', async () => {
+      const { message: first } = await send(ANN, { to: BEN });
+      const { thread: t } = await send(BEN, { to: CAT, source: 'person', of: first });
+      const copy = (await thread(CAT, t)).messages[0].id;
+      const holds = async (sql, params) => {
+        await db.exec('begin');
+        try {
+          await db.exec(`set local test.uid = '${CAT}'; set local role authenticated;`);
+          await db.query(sql, params);
+          await db.exec('reset role');
+          return (await q('select external_name as n from public.profiles where xmax::text = (pg_current_xact_id()::xid)::text order by 1')).map((r) => r.n);
+        } finally {
+          await db.exec('rollback');
+        }
+      };
+      // Cat reads what Ben sent, with Ann's words in it
+      expect(await holds('select * from public.send_private_message($1, $2, $3, null, $4, $5, $6)', [id(9e6 + (key += 1)), '<p>See.</p>', account[DAN], 'See', 'person', copy]))
+        .toEqual(['Ann_Writes', 'BenOfTheHill', 'Cat_Watches', 'DanTheThird']);
+      expect(await holds('select public.report_private_message($1, $2, $3)', [copy, 'spam', null])).toEqual(['Ann_Writes', 'BenOfTheHill', 'Cat_Watches']);
+    });
+
+    it('the switch and a block take their person\'s row before they read it, so that a closing under way is seen', async () => {
+      for (const [name, then] of [['set_my_mail_switch', 'update public.profiles'], ['block_person_in_mail', 'insert into public.private_blocks']]) {
+        const [{ src }] = await q('select prosrc as src from pg_proc where proname = $1', [name]);
+        expect(src.indexOf('for no key update'), name).toBeGreaterThan(0);
+        expect(src.indexOf('for no key update'), name).toBeLessThan(src.indexOf(then));
+      }
+    });
+
     it('a sender\'s lock is taken before anything is counted or checked', async () => {
       const [{ src }] = await q("select prosrc as src from pg_proc where proname = 'send_private_message'");
-      const places = ["pg_advisory_xact_lock(hashtextextended('private_mail:' || v_me::text, 0))", 'm.sender_key = p_key', '_mail_open(v_me)', "'mail_limit'", "'mail_limit_new'", 'for share', '_mail_may_write(v_me, v_other)', 'insert into public.private_messages'].map((x) => src.indexOf(x));
+      const places = ["pg_advisory_xact_lock(hashtextextended('private_mail:' || v_me::text, 0))", 'm.sender_key = p_key', '_mail_open(v_me)', "'mail_limit'", "'mail_limit_new'", 'p.id in (v_me, v_other)', '_mail_may_write(v_me, v_other)', 'insert into public.private_messages'].map((x) => src.indexOf(x));
       expect(places.every((p) => p > 0)).toBe(true);
       expect([...places].sort((a, b) => a - b)).toEqual(places);
       // a person who closes while a send to their account ID is under way is not found, as before it
-      expect(src.slice(src.indexOf('for share'))).toMatch(/if p_to is not null then raise exception 'mail_not_found'; end if;\s+raise exception 'mail_closed'/);
+      expect(src.slice(src.indexOf('p.id in (v_me, v_other)'))).toMatch(/if p_to is not null then raise exception 'mail_not_found'; end if;\s+raise exception 'mail_closed'/);
     });
   });
 
@@ -579,6 +609,22 @@ describe('263: private messages', () => {
       expect((await exported(DAN)).conversations[0].messages[0].forwarded).toEqual(inThread.forwarded);
     });
 
+    it('the subject is its opener\'s: a forwarded or reported answer does not carry it over the other person\'s name', async () => {
+      const { thread: t, message: opened } = await send(ANN, { to: BEN, subject: 'Words of Ann' });
+      const { message: answer } = await send(BEN, { thread: t, body: '<p>An answer.</p>' });
+      const { message: later } = await send(ANN, { thread: t, body: '<p>Once more.</p>' });
+      const subjectOf = async (from, of) => (await thread(DAN, (await send(from, { to: DAN, source: 'person', of })).thread)).messages[0].forwarded;
+      for (const from of [ANN, BEN]) {
+        expect(await subjectOf(from, opened)).toMatchObject({ from: 'Ann_Writes', subject: 'Words of Ann' });
+        expect(await subjectOf(from, later)).toMatchObject({ from: 'Ann_Writes', subject: 'Words of Ann' });
+        expect(await subjectOf(from, answer)).toMatchObject({ from: 'BenOfTheHill', subject: null, body: '<p>An answer.</p>' });
+      }
+      await report(ANN, answer);
+      await report(BEN, later);
+      expect(await readReported(STAFF, answer)).toMatchObject({ subject: null, words: 'An answer.', writer: { name: 'BenOfTheHill' } });
+      expect(await readReported(STAFF, later)).toMatchObject({ subject: 'Words of Ann', words: 'Once more.', writer: { name: 'Ann_Writes' } });
+    });
+
     it('a message of the site to me, its words made safe; none that was to another, dismissed, or of no named source', async () => {
       const mine = await siteMessage(ANN);
       const { thread: t } = await send(ANN, { to: BEN, source: 'site', of: mine });
@@ -631,6 +677,73 @@ describe('263: private messages', () => {
       expect([(await counts(ANN)).replies, await list(ANN)]).toEqual([0, []]);
       expect(await state(ANN, 'reply', [notice.id], 'deleted')).toBe(1);
       expect(await q('select 1 from public.gallery_comment_notices')).toEqual([]);
+    });
+  });
+
+  it('a reply by a person I blocked is neither listed nor counted for me; it is there again after an unblock', async () => {
+    const [{ id: town }] = await q(`insert into public.settlements (id, user_id, name, tier, is_public, public_slug, data) values (gen_random_uuid(), $1, 'Harrowmere', 'town', false, 'harrowmere-x2', '{}') returning id`, [CAT]);
+    await db.exec('alter table public.settlements disable trigger user;');
+    await q('update public.settlements set is_public = true where id = $1', [town]);
+    await db.exec('alter table public.settlements enable trigger user;');
+    const [{ id: comment }] = await as(ANN, 'select public.add_gallery_comment($1, $2) as id', [town, 'A fair town.']);
+    const [{ id: bens }] = await as(BEN, 'select public.reply_gallery_comment($1, $2) as id', [comment, 'So it is.']);
+    await as(DAN, 'select public.reply_gallery_comment($1, $2) as id', [comment, 'I think so too.']);
+    const { thread: t } = await send(BEN, { to: ANN });
+    const repliesOf = async () => (await list(ANN, 'inbox', 'reply')).map((r) => r.excerpt).sort();
+    expect([await repliesOf(), (await counts(ANN)).replies]).toEqual([['I think so too.', 'So it is.'], 2]);
+    await block(ANN, t);
+    expect([await repliesOf(), (await counts(ANN)).replies]).toEqual([['I think so too.'], 1]);
+    expect(await q('select hidden_at, deleted_at from public.gallery_comments where id = $1', [bens])).toEqual([{ hidden_at: null, deleted_at: null }]);
+    await unblock(ANN, (await blocks(ANN))[0].id);
+    expect([await repliesOf(), (await counts(ANN)).replies]).toEqual([['I think so too.', 'So it is.'], 2]);
+  });
+
+  describe('a public name', () => {
+    const wants = async (who, name) => code(as(who, 'select public.update_external_name($1) as n', [name]));
+    const nameOf = async (who) => (await q('select external_name as n from public.profiles where id = $1', [who]))[0].n;
+
+    it('nobody takes a name that passes for the site or its staff', async () => {
+      for (const name of ['SettIementForge', 'Sett1ementForge', 'SettlernentForge', 'S3ttl3m3ntF0rg3', 'Settlement_Forge', 'SettlementForge_', 'SettlementForgeStaff', 'The_SettlementForge',
+        'Staff_', 'Support1', '_Admin_', 'Moderator99', 'Settlement_7']) {
+        expect(await wants(DAN, name), name).toBe('That name is reserved');
+      }
+      expect(await nameOf(DAN)).toBe('DanTheThird');
+    });
+
+    it('other names stand, and every name the site itself gives', async () => {
+      for (const name of ['QuietForge12', 'SettlementFox', 'StaffordGreen', 'Forge_Master', 'DanTheThird']) expect(await wants(DAN, name), name).toBe('no refusal');
+      const [{ src }] = await q("select prosrc as src from pg_proc where proname = 'gen_external_name'");
+      const [adjectives, nouns] = [...src.matchAll(/array\[([^\]]+)\]/g)].map((m) => [...m[1].matchAll(/'([^']+)'/g)].map((w) => w[1]));
+      expect([adjectives.length, nouns.length]).toEqual([24, 24]);
+      await db.exec('begin');
+      try {
+        const given = adjectives.flatMap((a) => nouns.map((n) => `${a}${n}`));
+        for (const number of [100, 517, 999]) {
+          await db.query(`do $do$ declare v text; begin
+            foreach v in array '{${given.join(',')}}'::text[] loop update public.profiles set external_name = v || '${number}' where id = '${DAN}'; end loop; end $do$`);
+        }
+        expect(await nameOf(DAN)).toBe(`${given.at(-1)}999`);
+      } finally {
+        await db.exec('rollback');
+      }
+    });
+
+    it('whoever holds a name keeps it, and the server\'s own role is asked the same', async () => {
+      await db.exec('alter table public.profiles disable trigger user;');
+      await q("update public.profiles set external_name = 'Support_1' where id = $1", [DAN]);
+      await db.exec('alter table public.profiles enable trigger user;');
+      try {
+        await q('update public.profiles set external_name = external_name, avatar_url = null, updated_at = now() where id = $1', [DAN]);
+        expect(await wants(DAN, 'Support_1')).toBe('no refusal');
+        expect(await wants(DAN, 'Support_2')).toBe('That name is reserved');
+        await db.exec('set role service_role;');
+        const byServer = (name) => code(db.query('update public.profiles set external_name = $2 where id = $1', [DAN, name]));
+        expect(await byServer('Support_2')).toBe('That name is reserved');
+        expect(await byServer('DanTheThird')).toBe('no refusal');
+      } finally {
+        await db.exec('reset role;');
+        await q("update public.profiles set external_name = 'DanTheThird' where id = $1", [DAN]);
+      }
     });
   });
 
