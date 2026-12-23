@@ -112,20 +112,21 @@ export function addablePersonRoles() {
 }
 
 /**
- * The town-wide lines already taken, as the forge's registry holds them (npcGenerator.js :: generateSingleNPC).
+ * The town-wide lines already taken, as the forge's registry holds them (npcGenerator.js :: generateSingleNPC): in the HELD form
+ * (personMention.js :: heldCardLine), as a drawn line reads, so one stored as "himself" is not dealt a second time.
  * @param {Rec[]} people
  */
 export function heldLinesOf(people) {
   const reg = { titles: new Set(), themes: new Set(), tells: new Set(), speech: new Set(), features: new Set(), goals: new Set(), secrets: new Set() };
   for (const p of people) {
     const personality = rec(p.personality);
-    if (text(personality.tell)) reg.tells.add(text(personality.tell));
+    if (text(personality.tell)) reg.tells.add(heldCardLine(text(personality.tell)));
     if (text(personality.speech)) reg.speech.add(text(personality.speech));
     if (text(rec(p.physical).feature)) reg.features.add(text(rec(p.physical).feature));
-    const secret = text(rec(p.secret).what);
+    const secret = heldCardLine(text(rec(p.secret).what));
     if (secret) reg.secrets.add(secret);
     const goal = rec(p.goal);
-    for (const g of [goal.short, goal.long]) if (text(g)) reg.goals.add(text(g));
+    for (const g of [goal.short, goal.long]) if (text(g)) reg.goals.add(heldCardLine(text(g)));
     for (const hook of Array.isArray(p.plotHooks) ? p.plotHooks : []) {
       if (!text(hook)) continue;
       reg.titles.add(text(hook));
@@ -233,7 +234,7 @@ export function addDrawnPerson(settlement, change) {
   // 2b. THE MERGE'S SECRET LINES (npcGenerator.js :: mergeNPCLists, the enrichment's next step): a secret naming a
   // thieves' guild the town lacks, or merchants where it holds no market, rewritten draw-free; the merge's one roll
   // writes nothing now, and is taken on the newcomer's own stream; the newcomer's secret alone is kept
-  const heldSecrets = new Set(people.map((p) => text(rec(p.secret).what)).filter(Boolean));
+  const heldSecrets = new Set(people.map((p) => heldCardLine(text(rec(p.secret).what))).filter(Boolean));
   const enrich = (/** @type {Rec} */ c, /** @type {number} */ attempt) => {
     const at = attempt ? `-${attempt}` : '';
     onStream(stream.fork(`overlay${at}`), () => {
