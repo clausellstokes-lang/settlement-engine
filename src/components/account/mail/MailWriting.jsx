@@ -6,6 +6,7 @@ import '../../gallery/makerSharing.css';
 import { MAIL_WORDS as W, refusalWords } from '../../../copy/privateMessages.js';
 import { MESSAGE_LIMIT, SUBJECT_LIMIT, cleanMessage, cleanMessageWriting } from '../../../lib/messageHtml.js';
 import { visibleText } from '../../GalleryDescriptionEditor.jsx';
+import { usedTool } from '../../../lib/usage.js';
 import { setLeaveGuard } from '../../../hooks/useRoute.js';
 import { LINE_FIELD, PART_NAME } from '../accountTheme.js';
 import { Forwarded, Said, TALL } from './MailParts.jsx';
@@ -76,7 +77,9 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
     if (sentKey.current.print !== print) sentKey.current = { print, key: crypto.randomUUID() };
     setBusy(true);
     try {
-      onSent(await mail.sendPrivateMessage({ ...message, key: sentKey.current.key }));
+      const sent = await mail.sendPrivateMessage({ ...message, key: sentKey.current.key });
+      usedTool('messages', thread ? 'answered' : forward ? 'forwarded' : 'sent');
+      onSent(sent);
     } catch (caught) {
       console.error('A message was not sent:', caught);
       setFault(refusalWords(/** @type {any} */ (caught)?.code));

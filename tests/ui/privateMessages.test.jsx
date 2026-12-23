@@ -13,6 +13,8 @@ vi.mock('../../src/store/index.js', () => {
   useStore.subscribe = () => () => {};
   return { useStore };
 });
+const usedTool = vi.hoisted(() => vi.fn());
+vi.mock('../../src/lib/usage.js', async (importOriginal) => ({ ...(await importOriginal()), usedTool }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
 
 import { REPLY_ROW, SITE_MESSAGE, SITE_ROW, THREAD, counts, mailBox, mailRow } from '../helpers/mailBox.js';
@@ -27,7 +29,7 @@ const OTHER = mailRow({ id: 't2', who: 'MarrowQuill', subject: 'Thank you', exce
 const ALL = [PERSON, OTHER, REPLY_ROW, SITE_ROW];
 /** @type {any} */
 let log;
-beforeEach(() => { log = vi.spyOn(console, 'error').mockImplementation(() => {}); });
+beforeEach(() => { usedTool.mockReset(); log = vi.spyOn(console, 'error').mockImplementation(() => {}); });
 afterEach(() => { cleanup(); vi.useRealTimers(); log.mockRestore(); });
 
 const button = (name) => screen.getByRole('button', { name });
@@ -475,5 +477,43 @@ describe('keyboard and labels', () => {
   it('one thing of the site is a message, not a conversation', () => {
     expect(deleteWords(1, false).title).toBe('Delete this message?');
     expect(deleteWords(1).title).toBe('Delete this conversation?');
+  });
+});
+
+describe('what is counted', () => {
+  const counted = () => usedTool.mock.calls;
+  it('an answer, a forward, a new message, a block, a report and the switch: a code each, never a word, a name or an ID', async () => {
+    await open(mailBox(ALL, { findPersonToWrite: vi.fn().mockResolvedValue('MarrowQuill') }));
+    await press(/^BenOfTheHill: Your crisis/);
+    await press('Report');
+    await press('Send report');
+    await press('Reply');
+    await type('<p>Of course.</p>');
+    await press('Send');
+    await press('Block');
+    await press(within(screen.getByRole('group', { name: 'Block BenOfTheHill?' })).getByRole('button', { name: 'Block' }));
+    await press(screen.getAllByRole('button', { name: 'Forward' })[0]);
+    fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });
+    await press('Find');
+    await press('Send');
+    await press('Write a message');
+    fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });
+    await press('Find');
+    fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'A' } });
+    await type('<p>B</p>');
+    await press('Send');
+    await press('No');
+    await press('Yes');
+    expect(counted()).toEqual(['reported', 'answered', 'blocked', 'forwarded', 'sent', 'switched_off', 'switched_on'].map((act_) => ['messages', act_]));
+  });
+  it('a refusal is not counted, nor is reading, marking or deleting', async () => {
+    await open(mailBox(ALL, { setMyMailSwitch: refuse('other') }));
+    await press('No');
+    tick('Select all');
+    await press('Mark read');
+    await press(/^MarrowQuill: Thank you$/);
+    await press('Delete');
+    await press('Delete');
+    expect(counted()).toEqual([]);
   });
 });

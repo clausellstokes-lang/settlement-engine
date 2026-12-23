@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Button from '../../primitives/Button.jsx';
 import Section from '../AccountSection.jsx';
 import { MAIL_WORDS as W } from '../../../copy/privateMessages.js';
+import { usedTool } from '../../../lib/usage.js';
 import { Choice, Said, TALL } from './MailParts.jsx';
 
 /**
@@ -24,6 +25,7 @@ export default function MailSettings({ settings, failed, retry, onSwitch, blocks
       setBad(what);
     } finally { setBusy(false); }
   };
+  const turn = async (/** @type {boolean} */ on) => { await onSwitch(on); usedTool('messages', on ? 'switched_on' : 'switched_off'); };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(settings?.accountId || '');
@@ -39,8 +41,8 @@ export default function MailSettings({ settings, failed, retry, onSwitch, blocks
         {settings ? (
           <>
             <div role="group" aria-label={W.switchName} className="mail-choices">
-              <Choice on={settings.messagesOn} onClick={() => { if (!settings.messagesOn) run('switch', () => onSwitch(true)); }}>{W.yes}</Choice>
-              <Choice on={!settings.messagesOn} onClick={() => { if (settings.messagesOn) run('switch', () => onSwitch(false)); }}>{W.no}</Choice>
+              <Choice on={settings.messagesOn} onClick={() => { if (!settings.messagesOn) run('switch', () => turn(true)); }}>{W.yes}</Choice>
+              <Choice on={!settings.messagesOn} onClick={() => { if (settings.messagesOn) run('switch', () => turn(false)); }}>{W.no}</Choice>
             </div>
             <p className="mail-line" aria-live="polite">{settings.messagesOn ? W.switchOn : W.switchOff}</p>
             {bad === 'switch' && fault}

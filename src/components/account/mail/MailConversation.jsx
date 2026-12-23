@@ -6,6 +6,7 @@ import { ActionLine } from '../../organic/ActionLine.jsx';
 import { BODY, CARD_HDR, GOLD_SOFT, GOLD_TXT } from '../../theme.js';
 import { MAIL_WORDS as W, blockWords, deleteWords, refusalWords } from '../../../copy/privateMessages.js';
 import { accountDate } from '../../../lib/accountDates.js';
+import { usedTool } from '../../../lib/usage.js';
 import { GHOST_LINE } from '../accountTheme.js';
 import MailWriting from './MailWriting.jsx';
 import { Forwarded, MailWords, ReportMessage, Said, TALL } from './MailParts.jsx';
@@ -79,6 +80,7 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
     setSaid(null);
     try {
       await mail.blockPersonInMail(open.id);
+      usedTool('messages', 'blocked');
       setShown((/** @type {any} */ now) => ({ ...now, blocked: true, canWrite: false }));
       setAnswering(false);
       setSaid({ words: W.blockedSaid });
@@ -162,6 +164,7 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
             {reporting === m.id ? (
               <ReportMessage onCancel={() => setReporting(null)} send={async (reason, note) => {
                 await mail.reportPrivateMessage(m.id, reason, note);
+                usedTool('messages', 'reported');
                 setReporting(null);
                 setShown((/** @type {any} */ now) => ({ ...now, messages: now.messages.map((/** @type {any} */ x) => (x.id === m.id ? { ...x, reported: true } : x)) }));
               }} />

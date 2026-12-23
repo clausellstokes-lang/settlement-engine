@@ -65,6 +65,13 @@ export const USAGE_CODES = Object.freeze({
     },
     backing: { name: 'Backs', acts: { moved: 'Moved a slider', saved: 'Saved' } },
     powers: { name: 'Change powers', acts: { ruler_chosen: 'Chose who rules', government_chosen: 'Chose the government', names_changed: 'Renamed a power', government_renamed: 'Renamed the government' } },
+    messages: {
+      name: 'Private messages',
+      acts: {
+        sent: 'Message sent', answered: 'Message answered', forwarded: 'Message forwarded', switched_on: 'Turned on', switched_off: 'Turned off',
+        blocked: 'Person blocked', reported: 'Message reported',
+      },
+    },
     last_change: { name: 'Undo and Redo', acts: { undo: 'Undo', redo: 'Redo', failed: 'Was not carried out' } },
     dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Opened the best result', nothing_found: 'Nothing found' } },
     notes: { name: 'Notes', acts: { saved: 'Saved', failed: 'Not saved' } },
