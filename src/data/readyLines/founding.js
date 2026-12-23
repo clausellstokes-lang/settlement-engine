@@ -81,7 +81,7 @@ export const FOUNDING_REASON_LINES = Object.freeze({
   forest: Object.freeze([
     'grew in a clearing that was there before anyone came, and that nobody has ever explained',
     'was cut out of the trees a little at a time, with the forest taking some of it back every year',
-    'grew where the tracks through the trees came together, since a stranger could be lost anywhere else',
+    'grew where the tracks through the trees came together, since a newcomer could be lost anywhere else',
     'took hold beside an old tree that had served as a meeting place long before anyone built there',
     { text: 'grew where the trees were thin enough to clear and thick enough to hide in', refuses: ['crown', 'noble', 'accretion'] },
     { text: 'began as a stack of felled timber too large to move before the rains, and the people set to watch it', refuses: ['crown', 'religious', 'healer', 'accretion'] },
@@ -361,7 +361,7 @@ export const FOUNDING_NOTE_LINES = Object.freeze({
     'Newcomers have always been asked their business here. The right answers, it seems, can be learned.',
     'The settlement knows its own history well, and so does somebody who had no good reason to learn it.',
     'Every place has a few people whose past nobody has asked about. Here, one of them was counting on it.',
-    'Old residents say they can tell a stranger by the boots. Somebody here took care to wear out a local pair first.',
+    'Old residents say they can tell an outsider by the boots. Somebody here took care to wear out a local pair first.',
     'What people here tell each other in passing has begun to be known a long way off.',
   ]),
   plague_onset: Object.freeze([
@@ -425,6 +425,6 @@ export const FOUNDING_NOTE_LINES = Object.freeze({
     'The masters always said that the place would stop without its slaves. They said it as a reason for keeping them.',
     'Those who have risen know every door, store and short cut here. They were the ones sent to fetch things.',
     'Households that always said they were kind to their slaves are waiting to hear whether anyone agrees.',
-    'Among the first things the risen slaves burned was the record of who had bought whom.',
+    'Among the first things the risen slaves burned was the register of who had bought whom.',
   ]),
 });

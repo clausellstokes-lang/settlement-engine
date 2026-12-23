@@ -21,7 +21,7 @@ export const POWER_DESCRIPTION_LINES = Object.freeze({
     'Skill passes from master to apprentice, and loyalty with it; cross one of them and the rest will find themselves too busy to serve you.',
     "They argue over who may practise a trade and what a day's work is worth, and most people wait to hear how it comes out before they order anything.",
     'A broken tool or a leaking roof puts anyone in their hands sooner or later, so their complaints are listened to.',
-    'Plain dealers, by their own account. Others find them quick to agree among themselves and slow to let a stranger set up beside them.',
+    'Plain dealers, by their own account. Others find them quick to agree among themselves and slow to let anyone new set up beside them.',
   ]),
   Elders: Object.freeze([
     'Long memory is their claim to be heard; they can say who agreed to what, and who was standing there when it was agreed.',
