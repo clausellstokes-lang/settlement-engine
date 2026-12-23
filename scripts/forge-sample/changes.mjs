@@ -15,6 +15,9 @@ let houses = null;
 /** Every institution the adding page lists: the whole catalogue, each name once. */
 const housesListed = () => { houses ??= [...new Set(Object.values(site.lookups.getFullCatalogWithTierMeta()).flatMap((rows) => Object.keys(/** @type {any} */ (rows))))]; return houses; };
 
+/** The stored rumours as the page's Save leaves them (TownRumoursPage.jsx `laid`): one about a rumour the town no longer makes goes. @param {any} t */
+const rumoursLeft = (t) => { const now = site.rumourEdits.rumourEditsOf(t); const made = new Set(site.townRumours.townRumorsOf(t).map((/** @type {any} */ r) => r.id)); const removed = list(now.removed).filter((id) => made.has(id)); return { edits: Object.fromEntries(Object.entries(now.edits ?? {}).filter(([id]) => made.has(id))), added: list(now.added), ...(removed.length ? { removed } : {}) }; };
+
 /**
  * One of the names a page lists: half the time any of them, red or not, half the time one the page says would fit.
  * @param {string[]} names @param {any} s @param {(name: string) => { fits: boolean, reasons?: any[] }} fitOf
@@ -60,13 +63,14 @@ export const OFFERS = {
       return { change: { kind: 'add-crisis', type: row.type }, red: !row.fit?.fits, page: 'crisis' };
     },
     'add-person': (t, s) => {
-      const typed = s.chance(0.25);
-      const role = typed ? s.pick(TYPED_LINES.role) : s.pick(site.addPerson.addablePersonRoles());
-      const live = site.roster.liveInstitutions(t);
-      return { change: { kind: 'add-person', role: typeof role === 'string' ? role : role.role ?? role.name, ...(typed ? { roleTyped: true } : {}), institution: live.length && s.chance(0.6) ? s.pick(live).name : null, ...(s.chance(0.3) ? { name: s.pick(TYPED_NAMES) } : {}) }, red: false, page: 'person' };
+      // the page asks for the house first; a house with a face of its own offers that role alone, or a typed one (TownPersonPage.jsx `roles`)
+      const live = site.roster.liveInstitutions(t); const house = live.length && s.chance(0.6) ? s.pick(live) : null;
+      const own = house ? site.catalog.faceOfInstitution(house) : null; const face = own && own !== site.catalog.FACE_SEAT ? own : null;
+      const typed = s.chance(0.25); const role = typed ? s.pick(TYPED_LINES.role) : face ?? s.pick(site.addPerson.addablePersonRoles());
+      return { change: { kind: 'add-person', role: typeof role === 'string' ? role : role.role ?? role.name, ...(typed ? { roleTyped: true } : {}), institution: house?.name ?? null, ...(s.chance(0.3) ? { name: s.pick(TYPED_NAMES) } : {}) }, red: false, page: 'person' };
     },
     'add-rumour': (t, s) => {
-      const now = site.rumourEdits.rumourEditsOf(t); const id = `${site.rumourEdits.OWN_RUMOUR_PREFIX}${s.int(1e9).toString(36)}`;
+      const now = rumoursLeft(t); const id = `${site.rumourEdits.OWN_RUMOUR_PREFIX}${s.int(1e9).toString(36)}`;
       const ready = s.chance(0.5) ? site.rumourWords.readyRumoursOf(t) : [];
       const live = site.roster.liveInstitutions(t);
       const one = ready.length ? s.pick(ready) : { words: s.pick(TYPED_LINES.rumour), truth: s.pick(TYPED_LINES.truth) };
@@ -89,7 +93,7 @@ export const OFFERS = {
       return { change, red: false, page: `person:${id}`, field, shown: options.slice(0, 5), was: told.current };
     },
     'set-backs': (t, s) => {
-      const live = site.roster.liveInstitutions(t); if (!live.length) return null;
+      const live = site.roster.liveInstitutions(t).filter((/** @type {any} */ i) => !site.catalog.isFabricInstitution(i)); if (!live.length) return null; // no quill stands on the fabric of the place (InstitutionsTab.jsx `mayEditBacks`)
       const house = s.pick(live).name; const at = site.pushed.offeredPointsOf(t, house);
       if (!at?.listed?.length) return null;
       const n = s.int(at.listed.length); const split = site.sliders.moveShare(at.split, n, s.int(21) * 5);
@@ -99,7 +103,7 @@ export const OFFERS = {
     'choose-ruler': (t, s) => { const rows = list(site.rulers.rulerChoicesOf(t)).filter((r) => !r.on); return rows.length ? { change: { kind: 'choose-ruler', power: s.pick(rows).id }, red: false, page: 'powers' } : null; },
     'choose-government': (t, s) => { const rows = list(site.governments.governmentChoicesOf(t)).filter((r) => !r.on); return rows.length ? { change: { kind: 'choose-government', name: s.pick(rows).id }, red: false, page: 'powers' } : null; },
     'rename-powers': (t, s) => { const rows = list(t.powerStructure?.factions).filter((f) => f?.faction && f.hidden !== true); return rows.length ? { change: { kind: 'rename-powers', renames: [[s.pick(rows).faction, s.pick(TYPED_LINES.power)]] }, red: false, page: 'powers' } : null; },
-    'rename-government': (_t, s) => ({ change: { kind: 'rename-government', to: s.pick(TYPED_LINES.government) }, red: false, page: 'powers' }),
+    'rename-government': (t, s) => (t.powerStructure?.seat && site.record.governmentNameOf(t) ? { change: { kind: 'rename-government', to: s.pick(TYPED_LINES.government.filter((/** @type {string} */ n) => n !== site.record.governmentNameOf(t))) }, red: false, page: 'powers' } : null),
     'set-tie': (t, s) => {
       const rows = s.some(list(t.relationships), 6);
       for (const row of rows) {
@@ -109,7 +113,7 @@ export const OFFERS = {
         if (one === 'to' && now.second.length > 1) now = site.ties.tieChoices(t, id, { to: s.pick(now.second) });
         const fits = now.kinds.filter((/** @type {any} */ k) => k.fits); if (!fits.length) continue;
         const tie = one === 'tie' || !fits.some((/** @type {any} */ k) => k.key === now.tie) ? s.pick(fits).key : now.tie;
-        if (now.from === String(row.from) && now.to === String(row.to) && tie === row.archetypeKey) continue;
+        if (now.from === now.to || (now.from === String(row.from) && now.to === String(row.to) && tie === row.archetypeKey)) continue;
         return { change: { kind: 'set-tie', id, from: now.from, to: now.to, tie }, red: false, page: 'part:relationship' };
       }
       return null;
@@ -127,7 +131,7 @@ export const OFFERS = {
     },
     'edit-rumour': (t, s) => {
       const made = site.townRumours.townRumorsOf(t); if (!made.length) return null;
-      const now = site.rumourEdits.rumourEditsOf(t); const id = s.pick(made).id;
+      const now = rumoursLeft(t); const id = s.pick(made).id;
       const ready = s.chance(0.6) ? site.rumourWords.readyRumoursOf(t, id) : [];
       const one = ready.length ? s.pick(ready) : { words: s.pick(TYPED_LINES.rumour), truth: s.pick(TYPED_LINES.truth) };
       return { change: { kind: 'edit-rumours', rumours: { ...now, edits: { ...now.edits, [id]: one.line !== undefined ? { line: one.line } : { words: one.words, truth: one.truth } } } }, red: false, page: `rumours:${id}`, ready: !!ready.length };
@@ -137,7 +141,7 @@ export const OFFERS = {
     'remove-institution': (t, s) => held('institution', t, s), 'remove-export': (t, s) => held('trade', t, s, 'export'), 'remove-import': (t, s) => held('trade', t, s, 'import'), 'remove-crisis': (t, s) => held('crisis', t, s),
     'remove-person': (t, s) => gone('npc', people(t), s), 'remove-event': (t, s) => gone('event', list(t.history?.historicalEvents), s), 'remove-tension': (t, s) => gone('tension', list(t.history?.currentTensions), s),
     'remove-tie': (t, s) => gone('relationship', list(t.relationships), s), 'remove-quarrel': (t, s) => gone('conflict', list(t.conflicts), s),
-    'remove-rumour': (t, s) => { const made = site.townRumours.townRumorsOf(t); if (!made.length) return null; const now = site.rumourEdits.rumourEditsOf(t); const id = s.pick(made).id; const { [id]: _gone, ...edits } = now.edits; return { change: { kind: 'edit-rumours', rumours: { ...now, edits, removed: [...new Set([...list(now.removed), id])] } }, red: false, page: `rumours:${id}` }; },
+    'remove-rumour': (t, s) => { const made = site.townRumours.townRumorsOf(t); if (!made.length) return null; const now = rumoursLeft(t); const id = s.pick(made).id; const edits = Object.fromEntries(Object.entries(now.edits).filter(([k]) => k !== id)); return { change: { kind: 'edit-rumours', rumours: { ...now, edits, removed: [...new Set([...list(now.removed), id])] } }, red: false, page: `rumours:${id}` }; },
   },
 };
 /** @param {string} of @param {any} t @param {any} s @param {string} [side] */

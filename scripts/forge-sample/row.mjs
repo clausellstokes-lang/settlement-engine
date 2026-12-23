@@ -106,6 +106,7 @@ export async function runRow(number, count, how = {}) {
           count.add(`change|${name}|refused|${done.code ?? 'no code'}${offer.field ? `|${offer.field}` : ''}`);
           if (!done.code) say(step, [[`change: ${name} is refused without a code`, '']]);
           if (['kind_failed', 'bad_delta', 'bad_left'].includes(done.code)) say(step, [[`change: ${name} fails inside (${done.code})`, String(typeof done.detail === 'string' ? done.detail : JSON.stringify(done.detail))]]);
+          if (change.kind === 'edit-rumours') say(step, [[`change: the rumours cannot be saved for what an earlier one names (${done.code})`, String(JSON.stringify(done.detail ?? ''))]]);
           if (JSON.stringify(get().savedSettlements[0].settlement) !== held) say(step, [[`change: ${name} was refused and yet moved something`, '']]);
           continue;
         }
