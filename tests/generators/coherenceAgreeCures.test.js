@@ -14,6 +14,7 @@ import { institutionsPoolKey } from '../../src/domain/display/stateProse/general
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): the lowest of the same family that holds each row's own rule: agree-town-3 (it grows all it needs now, and buys none) -> 13; road holders at the bottom of their range agree-city-20 -> 26, agree-metropolis-1 -> 23; a good only refused chains make r2r-city-42 -> 1; an impaired bank r2r-metropolis-14 -> 69, l2-under_siege-city-7 -> 2; coal and no forge house r2r-village-6 -> 9; a crossroads refused on a road whose slot's own draw reads depleted (read at `resolveResources.js`'s refill) agree-city-20 -> 51, r2r-metropolis-27 -> 30, l2-wartime-metropolis-8 -> 24; a pass refused off the mountains agree-metropolis-16 -> 12; a wild stand with no wood house r2r-town-12, -30 -> r2r-thorp-28, -61, the next two of the file's own thorps (no r2r-town of 400 stands on one without a wood house)
 
 describe('cure 1: the critical imports never deny a live local resource', () => {
   test('"metals" is not a critical import beside live iron; it is with no metal at all', () => {
@@ -58,7 +59,7 @@ const birth = (seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONF
 
 describe('cure 4: the import list tells the food record\'s story', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  test('agree-town-0 and agree-town-3 grow nine tenths of their need or more and say how little grain they bring in', () => expectNoSeedFailures(collectSeedFailures(['agree-town-0', 'agree-town-3'], (seed) => {
+  test('agree-town-0 and agree-town-13 grow nine tenths of their need or more and say how little grain they bring in', () => expectNoSeedFailures(collectSeedFailures(['agree-town-0', 'agree-town-13'], (seed) => {
     const eco = birth(seed).economicState;
     expect(eco.foodSecurity.foodRecord.grownPct).toBeGreaterThanOrEqual(90);
     expect(eco.primaryImports.filter((label) => /^(?:bulk )?grain(?: and foodstuffs)?$/i.test(label))).toEqual([]);
@@ -297,7 +298,7 @@ describe('A′ refilled: a refused winner does not leave a holder below its size
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const MIN = { village: 3, town: 4, city: 5, metropolis: 6 };
   test('road holders at the bottom of their range keep a full roll, with no crossroads position', () => {
-    const seeds = ['agree-village-2', 'agree-village-27', 'agree-village-39', 'agree-town-16', 'agree-town-48', 'agree-city-12', 'agree-city-20', 'agree-metropolis-1', 'agree-metropolis-10'];
+    const seeds = ['agree-village-2', 'agree-village-27', 'agree-village-39', 'agree-town-16', 'agree-town-48', 'agree-city-12', 'agree-city-26', 'agree-metropolis-23', 'agree-metropolis-10'];
     expectNoSeedFailures(collectSeedFailures(seeds, (seed) => {
       const settlement = birth(seed);
       const roster = settlement.config.nearbyResources;
@@ -366,9 +367,9 @@ describe('F2: a good only refused chains make is neither sold nor produced local
   });
   const SUFFIX = / \((?:transit|naval route only|taxed by occupation)\)$/;
   // agree-village-32: the entrepôt branch sent a depleted salt chain's "Preserved foods (transit)"
-  test('r2read-city-4, r2r-city-42, r2r-city-6 and agree-village-32 sell and list no good only refused chains make', async () => {
+  test('r2read-city-4, r2r-city-1, r2r-city-6 and agree-village-32 sell and list no good only refused chains make', async () => {
     const { goodsOnlyRefusedChainsMake } = await import('../../src/domain/chainYield.js');
-    expectNoSeedFailures(collectSeedFailures(['r2read-city-4', 'r2r-city-42', 'r2r-city-6', 'agree-village-32'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2read-city-4', 'r2r-city-1', 'r2r-city-6', 'agree-village-32'], (seed) => {
       const eco = birth(seed).economicState;
       const only = goodsOnlyRefusedChainsMake(eco.activeChains);
       expect(only.size, `${seed}: anchored — the seed holds a good only a refused chain makes`).toBeGreaterThan(0);
@@ -395,9 +396,9 @@ describe('F2\'s fifth writer: a service only a refused chain yields is not expor
     const forced = m ? { selectedStresses: [m[1]], selectedStressesRandom: false } : {};
     return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType, ...forced }), null, { seed, customContent: {} });
   };
-  test('r2r-metropolis-14, r2s-under_siege-metropolis-1, l2-under_siege-city-7 and rvw12-city-97 export no letters of credit beside an impaired bank', async () => {
+  test('r2r-metropolis-69, r2s-under_siege-metropolis-1, l2-under_siege-city-2 and rvw12-city-97 export no letters of credit beside an impaired bank', async () => {
     const { goodsOnlyRefusedChainsMake } = await import('../../src/domain/chainYield.js');
-    expectNoSeedFailures(collectSeedFailures(['r2r-metropolis-14', 'r2s-under_siege-metropolis-1', 'l2-under_siege-city-7', 'rvw12-city-97'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-metropolis-69', 'r2s-under_siege-metropolis-1', 'l2-under_siege-city-2', 'rvw12-city-97'], (seed) => {
       const eco = born(seed).economicState;
       // anchored: the bank's chain is refused here and its good is one only a refused chain makes
       expect(goodsOnlyRefusedChainsMake(eco.activeChains).has('financial services'), `${seed}: anchored`).toBe(true);
@@ -417,9 +418,9 @@ describe('the coal line: coal fires the forges only where a forge house stands',
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const FORGE = /smith|forge|foundr|smelt|metal|armou?r|weapon/i;
   const born = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: seed.split('-')[1] }), null, { seed, customContent: {} });
-  test('r2r-thorp-2, r2r-village-6 and r2r-thorp-16 hold coal and no forge house, and no line says coal fires the forges', async () => {
+  test('r2r-thorp-2, r2r-village-9 and r2r-thorp-16 hold coal and no forge house, and no line says coal fires the forges', async () => {
     const { LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE } = await import('../../src/generators/economy/incomeLineSiblings.js');
-    expectNoSeedFailures(collectSeedFailures(['r2r-thorp-2', 'r2r-village-6', 'r2r-thorp-16'], (seed) => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-thorp-2', 'r2r-village-9', 'r2r-thorp-16'], (seed) => {
       const s = born(seed);
       expect(s.institutions.filter((i) => FORGE.test(String(i.name))), `${seed}: anchored, no forge house`).toEqual([]);
       // UPKEEP-16 (the chair's ruling (o) re-ruled, candidate D): re-keyed BY IDENTITY, the same three towns, the cured row:
@@ -534,8 +535,8 @@ describe('the felling line: a wild stand is felled and sawn only where a wood ho
     const m = /^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
     return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m ? m[2] : seed.split('-')[1], ...(m ? { selectedStresses: [m[1]], selectedStressesRandom: false } : {}) }), null, { seed, customContent: {} });
   };
-  test('r2r-thorp-32, -47, r2r-town-12, -30, r2r-city-46 and r2s-religious_conversion-thorp-1: mountain timber, no wood house, no felling line', () => {
-    expectNoSeedFailures(collectSeedFailures(['r2r-thorp-32', 'r2r-thorp-47', 'r2r-town-12', 'r2r-town-30', 'r2r-city-46', 'r2s-religious_conversion-thorp-1'], (seed) => {
+  test('r2r-thorp-28, -32, -47, -61, r2r-city-46 and r2s-religious_conversion-thorp-1: mountain timber, no wood house, no felling line', () => {
+    expectNoSeedFailures(collectSeedFailures(['r2r-thorp-28', 'r2r-thorp-32', 'r2r-thorp-47', 'r2r-thorp-61', 'r2r-city-46', 'r2s-religious_conversion-thorp-1'], (seed) => {
       const s = born(seed);
       expect(s.config.nearbyResources.filter((r) => /timber|forest/.test(r)), `${seed}: anchored, a wild stand only`).toEqual(['mountain_timber']);
       expect(s.institutions.filter((i) => /sawmill|lumber|timber|carpent|wood|forest/i.test(String(i.name))), `${seed}: anchored, no wood house`).toEqual([]);
@@ -629,8 +630,8 @@ describe('F5 (d): the wizard offers the mountain pass on the mountains only', ()
  */
 describe('P2\'s rule: a refilled slot arrives as live as the refused winner would have been', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  const FREED = { 'agree-town-100': 'ancient_grove', 'agree-city-20': 'ancient_grove', 'r2r-village-50': 'ancient_grove',
-    'r2r-town-47': 'grazing_land', 'r2r-metropolis-27': 'hunting_grounds', 'l2-wartime-metropolis-8': 'grain_fields' };
+  const FREED = { 'agree-town-100': 'ancient_grove', 'agree-city-51': 'ancient_grove', 'r2r-village-50': 'ancient_grove',
+    'r2r-town-47': 'grazing_land', 'r2r-metropolis-30': 'managed_forest', 'l2-wartime-metropolis-24': 'ancient_grove' };
   test('each replacement is held and not depleted', () => {
     expectNoSeedFailures(collectSeedFailures(Object.keys(FREED), (seed) => {
       const [, stress, tier] = seed.match(/^l2-(\w+)-(\w+)-\d+$/) ?? [];
@@ -693,7 +694,7 @@ describe('F5 (b): a refilled slot never takes a member the terrain refuses', () 
 describe('P2 / F5 (c): the roll keeps no mountain pass off the mountains', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   const CAME = { 'agree-thorp-0': 'ancient_grove', 'r2r-hamlet-14': 'ancient_grove', 'agree-village-25': 'ancient_grove',
-    'agree-town-4': 'iron_deposits', 'agree-city-12': 'precious_metals', 'agree-metropolis-16': 'gemstone_deposits',
+    'agree-town-4': 'iron_deposits', 'agree-city-12': 'precious_metals', 'agree-metropolis-12': 'precious_metals',
     'agree-metropolis-33': 'coal_deposits', 'rvw12-town-133': 'ancient_grove' };
   test('each holder holds no pass, and its slot is refilled live', () => {
     expectNoSeedFailures(collectSeedFailures(Object.keys(CAME), (seed) => {
