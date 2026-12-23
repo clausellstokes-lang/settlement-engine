@@ -58,13 +58,15 @@ describe('AR-25a: the reader', () => {
   });
 });
 
-describe('AR-25a: Palaiopetra\'s motivation, on the PDF and in the Foundry journal', () => {
+describe('AR-25a: a person\'s motivation, on the PDF and in the Foundry journal', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('Palaiopetra (ACCEPT A w1-town-5): the stored goal holds the key; no printed surface does', () => {
-    const town = birth('mx99sgwy004dptbsaf4uyc7o', 'town');
+  test('Golemiposad (pdfcure-town-249): the stored goal holds the key; no printed surface does', () => {
+    // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): nobody at Palaiopetra (ACCEPT A w1-town-5) wants a raw good brought in now;
+    // pdfcure-town-249 is the lowest pdfcure-town whose one such goal names a key of the table
+    const town = birth('pdfcure-town-249', 'town');
     const stored = (town.npcs || []).map((n) => n?.goal?.long || '').filter((g) => [...g.matchAll(KEY)].some((m) => known(m[0])));
-    expect(stored).toEqual(['Win those who govern here over to bringing mountain_timber in for the work at the docks and wharves.']); // the same seed's town of today (81215189b0, R126)
+    expect(stored).toEqual(['Open a lasting way to bring mountain_timber in for the work at the carpenters.']);
     const vm = buildViewModel({ settlement: town, dmView: true });
     const pdf = leaves(NotableNPCs({ settlement: town, narrativeMode: false, vm })).join('\n');
     // The journal prints its three first people's wants (`journalPages.js :: notableNpcs`); the bearer of the goal need
@@ -73,7 +75,7 @@ describe('AR-25a: Palaiopetra\'s motivation, on the PDF and in the Foundry journ
     const journal = buildJournalPages(buildViewModel({ settlement: first, dmView: true }), { settlement: first }).map((p) => p.markdown).join('\n');
     for (const [where, text] of [['pdf', pdf], ['journal', journal]]) {
       expect([...text.matchAll(KEY)].map((m) => m[0]).filter(known), where).toEqual([]);
-      expect(text, where).toContain('bringing mountain timber in for the work at the docks and wharves.');
+      expect(text, where).toContain('Open a lasting way to bring mountain timber in for the work at the carpenters.');
     }
   });
 });

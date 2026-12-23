@@ -49,6 +49,20 @@ function partyPageOf(owner) {
 /** @param {any} page @returns {string} */
 const shippedParagraph = (page) => String(publicProseOf(page, 'power:governance')?.text || '');
 
+/**
+ * Does the paragraph name this person? A name is read as a whole name, never as letters inside a longer one: "Teicuh" is no
+ * word of "Teicuhton", and the father in "Seble Maryam daughter of Anorewos" is part of the holder's own name.
+ * RE-KEYED BY IDENTITY 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pagecure-law-create-town-5 and
+ * pagecure-law-crim-metropolis-2 seat a holder whose name holds another person's; the paragraph names the holder alone.
+ * @param {string} paragraph @param {string} name @param {string | undefined} holder the seat row's holder
+ */
+function namesPerson(paragraph, name, holder) {
+  const text = holder && name !== holder ? paragraph.split(holder).join('\n') : paragraph;
+  const at = (/** @type {number} */ i) => /[\p{L}\p{M}]/u.test(text[i] || '');
+  for (let i = text.indexOf(name); i >= 0; i = text.indexOf(name, i + 1)) if (!at(i - 1) && !at(i + name.length)) return true;
+  return false;
+}
+
 /** The births of arm 1: each its seed and its dials (the size and the criminal slider). */
 const NAMED = Object.freeze([
   { seed: 'pagecure-crim-3', dials: { settType: 'town', priorityCriminal: 81 } },
@@ -91,7 +105,7 @@ describe('2. the law over births: every person the shipped paragraph names is th
           const seatRow = rulingChainOf(page);
           if (!seatRow.npc) unnamedRows += 1;
           const paragraph = shippedParagraph(page);
-          const people = (Array.isArray(owner.npcs) ? owner.npcs : []).map((n) => String(n?.name || '')).filter((n) => n && paragraph.includes(n));
+          const people = (Array.isArray(owner.npcs) ? owner.npcs : []).map((n) => String(n?.name || '')).filter((n) => n && namesPerson(paragraph, n, seatRow.npc?.name));
           for (const person of people) {
             if (person === seatRow.npc?.name) named += 1;
             else broken.push(`${seed}: ${person} | seat row: ${seatRow.npc?.name ?? seatRow.absence?.kind ?? 'none'}`);

@@ -144,8 +144,10 @@ describe('MS-1, the rule: a magical good is named only where the town offers it'
     expectNoSeedFailures(failures, 'a class of trade stands where any part of it is offered');
   }, 120000);
 
-  test('RULING 4, A NAMED LIMIT: a card the rule would empty prints as it did (Qingyuan, Collecastra, Weiba)', () => {
-    const cases = /** @type {Array<[string, string, string]>} */ ([['pdfcure-village-48', 'village', 'herbalism'], ['pdfcure-town-7', 'town', 'alchemy'], ['pdfcure-town-72', 'town', 'magical_goods']]);
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): pdfcure-town-7's alchemy card is empty before the rule reads it; town-53 is the lowest pdfcure-town whose
+  // alchemy card the rule would empty (was pdfcure-town-7, Collecastra)
+  test('RULING 4, A NAMED LIMIT: a card the rule would empty prints as it did (Qingyuan, Caputium, Weiba)', () => {
+    const cases = /** @type {Array<[string, string, string]>} */ ([['pdfcure-village-48', 'village', 'herbalism'], ['pdfcure-town-53', 'town', 'alchemy'], ['pdfcure-town-72', 'town', 'magical_goods']]);
     const failures = collectSeedFailures(cases, ([seed, size, id]) => {
       const t = birth(seed, size);
       const card = chainOutputsOnCard(chainOf(t, id), t);
@@ -154,7 +156,7 @@ describe('MS-1, the rule: a magical good is named only where the town offers it'
     });
     expectNoSeedFailures(failures, 'the rule never empties a card');
     // the rule's own guard, on the lists beneath the card: a chain list it would empty, and an export list
-    for (const [seed, size, id] of /** @type {Array<[string, string, string]>} */ ([['pdfcure-town-7', 'town', 'alchemy'], ['pdfcure-town-72', 'town', 'magical_goods']])) {
+    for (const [seed, size, id] of /** @type {Array<[string, string, string]>} */ ([['pdfcure-town-53', 'town', 'alchemy'], ['pdfcure-town-72', 'town', 'magical_goods']])) {
       const t = birth(seed, size);
       expect(chainOutputsShown(chainOf(t, id), t), `${seed} ${id}: the list as it was`).toEqual(chainOutputsShown(chainOf(t, id), t, { magicRule: false }));
     }

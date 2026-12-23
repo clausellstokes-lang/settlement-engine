@@ -54,9 +54,11 @@ const TOWNS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
  * R7 (RULING-R, the eleventh chair, 2026-11-27): the viability site (DS-GEN-11's contradiction line) prints only beside a
  * contradiction the Outlook tab lists by title, and none of the twelve holds one; soak1k-24, the first of the corpus that
  * does (probed 0..24), joins that site's rows, so its arms stay live.
+ * RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the services site (the line beside a town's service rows) prints
+ * on none of the twelve any more; soak1k-18, the first of the corpus that prints it (18 and 38 of 0..39), joins that site's rows.
  * @type {Record<string, number[]>}
  */
-const SITE_TOWNS = { viability: [...TOWNS, 24] };
+const SITE_TOWNS = { viability: [...TOWNS, 24], services: [...TOWNS, 18] };
 
 /**
  * The lit tabs, each as the router mounts it (OutputContainer.jsx's cases).

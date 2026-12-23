@@ -3,7 +3,7 @@
  * searchCardAudience.test.jsx — SURVEY S-A-4 (1), the chair's ruling on the independent reader's finding: the dossier
  * search's house card on a SHARED page re-answered a description by the OWNER's rule (roster sets included) while the
  * Institutions tab beside it printed the stored line, and that was a TELL of a hidden house.
- *   V:dp-metropolis-105, a fresh shared page: the search card must print the line the tab prints (S-E-2: the reader's
+ *   V:dp-metropolis-1, a fresh shared page: the search card must print the line the tab prints (S-E-2: the reader's
  *   line is re-answered on the floor, where the docks stand, so both read "...through the port or the main roads...").
  *   C:dp-village-0, its only tavern (the ale house) re-classed Criminal (hidden whole by the default veil): the search card for the
  *   maltster must print one line, hidden or shown.
@@ -23,9 +23,12 @@ import DossierSearchResults from '../../src/components/dossier/DossierSearchResu
 import { institutionDescription } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 
 const partyLink = (record) => projectShareVeil(toPublicSafe(record), writeShareVeil(null, []));
-const born = (plan, seed) => {
-  const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
-  const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): dp-metropolis-105's floor holds no docks now; dp-metropolis-1 (Ariin) is the lowest
+// dp-metropolis, born at the same row's dials, whose customs house line names the port.
+/** A town born at a stored row's dials, under the row's own seed or another of its family. */
+const born = (plan, rowSeed, seed = rowSeed) => {
+  const row = TOWNS.find((t) => t.plan === plan && t.seed === rowSeed);
+  const town = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
   return withPublicProse(town, composePublicProse(town));
 };
 /** The text of every search card the shared page draws for a query. */
@@ -42,9 +45,9 @@ afterEach(() => cleanup());
 
 describe('S-A-4 (1): the search card on a reader\'s page prints the tab\'s line', () => {
   /** @type {any} */ let metro; /** @type {any} */ let village;
-  beforeAll(async () => { await loadGenerationLawPayloads(); metro = born('V', 'dp-metropolis-105'); village = born('C', 'dp-village-0'); }, 120000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); metro = born('V', 'dp-metropolis-105', 'dp-metropolis-1'); village = born('C', 'dp-village-0'); }, 120000);
 
-  it('V:dp-metropolis-105, a fresh shared page: the customs house card prints the line the tab prints', () => {
+  it('V:dp-metropolis-1, a fresh shared page: the customs house card prints the line the tab prints', () => {
     const served = partyLink(metro);
     const house = served.institutions.find((i) => i.name === 'Customs house');
     const tab = institutionDescription(house, served, { audience: 'reader' });
