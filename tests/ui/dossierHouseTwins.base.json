@@ -1,6 +1,28 @@
 {
  "look-twins-hamlet-1": {
-  "name": "Makropetra",
+  "name": "Elaioikos",
+  "stamped": {
+   "hidden": 1,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 1,
+   "tabs": {}
+  }
+ },
+ "look-twins-hamlet-11": {
+  "name": "Tümentuuri",
+  "stamped": {
+   "hidden": 1,
+   "tabs": {}
+  },
+  "unstamped": {
+   "hidden": 1,
+   "tabs": {}
+  }
+ },
+ "look-twins-village-8": {
+  "name": "Askbol",
   "stamped": {
    "hidden": 1,
    "tabs": {}
@@ -11,34 +33,7 @@
   }
  },
  "look-twins-village-23": {
-  "name": "Xiaxian",
-  "stamped": {
-   "hidden": 1,
-   "tabs": {
-    "economics": {
-     "gate": [],
-     "debt": [],
-     "arithmetic": [
-      "abs: income shares sum 85"
-     ]
-    }
-   }
-  },
-  "unstamped": {
-   "hidden": 1,
-   "tabs": {
-    "economics": {
-     "gate": [],
-     "debt": [],
-     "arithmetic": [
-      "abs: income shares sum 85"
-     ]
-    }
-   }
-  }
- },
- "look-twins-village-31": {
-  "name": "Dzibitza",
+  "name": "Matsutsu",
   "stamped": {
    "hidden": 1,
    "tabs": {}
@@ -49,29 +44,29 @@
   }
  },
  "look-twins-town-1": {
-  "name": "Umapuram",
+  "name": "Endagebeya",
   "stamped": {
-   "hidden": 1,
+   "hidden": 2,
    "tabs": {}
   },
   "unstamped": {
-   "hidden": 1,
+   "hidden": 2,
    "tabs": {}
   }
  },
- "look-twins-town-4": {
-  "name": "Plavitsy",
+ "look-twins-town-2": {
+  "name": "Jayaeshwor",
   "stamped": {
-   "hidden": 2,
+   "hidden": 1,
    "tabs": {}
   },
   "unstamped": {
-   "hidden": 2,
+   "hidden": 1,
    "tabs": {}
   }
  },
  "look-twins-city-0": {
-  "name": "Anhu",
+  "name": "Shimokyō",
   "stamped": {
    "hidden": 7,
    "tabs": {}
@@ -82,7 +77,7 @@
   }
  },
  "look-twins-city-1": {
-  "name": "Zuuörtöö",
+  "name": "Amkhaalga",
   "stamped": {
    "hidden": 2,
    "tabs": {}
@@ -93,34 +88,18 @@
   }
  },
  "look-twins-metropolis-0": {
-  "name": "Treleigh",
+  "name": "Ceathrú Fada",
   "stamped": {
-   "hidden": 6,
-   "tabs": {
-    "economics": {
-     "gate": [],
-     "debt": [],
-     "arithmetic": [
-      "abs: income shares sum 89"
-     ]
-    }
-   }
+   "hidden": 4,
+   "tabs": {}
   },
   "unstamped": {
-   "hidden": 6,
-   "tabs": {
-    "economics": {
-     "gate": [],
-     "debt": [],
-     "arithmetic": [
-      "abs: income shares sum 89"
-     ]
-    }
-   }
+   "hidden": 4,
+   "tabs": {}
   }
  },
  "look-twins-metropolis-1": {
-  "name": "Capofossae",
+  "name": "Calcariametallum",
   "stamped": {
    "hidden": 5,
    "tabs": {}
