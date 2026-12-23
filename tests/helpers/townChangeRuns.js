@@ -38,6 +38,7 @@ export function changesOf(settlement) {
   const oversized = rows.find((/** @type {any} */ r) => r.fit.reasons.some((/** @type {any} */ x) => x.code === 'size-above')) ?? rows[0];
   const held = settlement.institutions.find((/** @type {any} */ i) => !i.required) ?? settlement.institutions[0];
   const { primaryExports, primaryImports } = settlement.economicState;
+  if (!labels(primaryExports).length || !labels(primaryImports).length) throw new Error('a settlement with no export or no import: choose another seed');
   const changes = [
     { kind: 'add-institution', name: oversized.name },
     { kind: 'remove-institution', name: held.name },
