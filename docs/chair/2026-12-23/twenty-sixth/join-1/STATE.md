@@ -1,8 +1,9 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way. Still to come in: SAMPLE CURES, and what EDIT SERVICE's second reader asks. The bundles, the limits and the lists come once more
-  after the tuning and its recording (AC-6, 9; AC-8, 8). The one list left open till then: sourceCitationIntegrity, one signed record more (213 to 214).
+- EVERY LANE IS IN (17:55 UTC). THE COPY STANDS FOR THE TUNING AND THE ONE RECORDING (AC-6, 9; AC-8, 8). I wait for them on this branch.
+- After them, once: the lists, the bundles, the build with its limits, the validations, the wide runs.
+- The shapes' list waits for that too: twelve new reads of SAMPLE CURES (each with its writer) and four rows gone; the tuning may move them again.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -45,6 +46,9 @@
 - lane/forge-speed-2026-12-23 at efd596073f: no conflict; one cure laid nearer its pool, 0fcfe045fe. Both golden masters and the fence stand.
 - lane/gate-2026-12-23 again at 9c929c6fca, lane/last-cures-2026-12-23 again at 65446c8327: no conflict.
 - lane/edit-service-2026-12-23 at c543264d70 and lane/privacy-changes-2026-12-23 at 1b4abad7b2: no conflict. Its bundle-bound cases wait for the final bundles.
+- lane/edit-service-2026-12-23 again at a89a4b5ff0: no conflict.
+- lane/sample-cures-2026-12-23 at 8855b665c3 (SAMPLE CURES ENDS): three conflicts, both sides kept (houseWorking.js, houseCrisis.js, rosterText.js): a working under
+  its maker's names is ONE working of the server's book; the second try of a crisis put back names what it reads. townEdit, seat, power, the server's road: green.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
