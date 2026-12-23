@@ -2686,3 +2686,11 @@ otherwise.
 - 19. STILL TRUE: no pull request; never master; nothing forced; deploying, applying the database files and the
   release's merge are the owner's; no test deleted, skipped or weakened; only current pictures, never old beside new;
   the finish line of AB-21 point 2.
+- 20. ADDED AT 04:33 UTC, when the owner asked for the chair's advice on point 16. THE FIGURES HAVE MOVED since they
+  were first counted; on f829cd2ad8 they are: loose types 2195 to 2814 (in 272 files, 168 before); in
+  `samenessHideable` TEN tables not yet registered, not nine (the tenth is `src/data/crisisMoves.js ::
+  NOT_THE_RULERS_DOING`), nineteen new rows for its bank, and the rows whose text only changed its spelling. THE
+  CHAIR'S ADVICE TO THE OWNER: all three, ONCE, as the last step on the joined copy, when nothing moves any more; a
+  second reader reads the nineteen lines before that (the reader's face). The row of `labelJoins` is right as it
+  stands: the file asks the sentence's own writer (`governanceNarrative.js`) in that writer's own words, so there is
+  no id to join by. THE OWNER'S YES IS STILL OWED.
