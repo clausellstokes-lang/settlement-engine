@@ -53,7 +53,8 @@ const KEEP = [
   ['r2s-succession_void-city-3', 'Walled desert city of pale stone, caravanserai outside the east gate, citadel above the wells'],
   ['r2r-town-13', 'Stone-walled hill town, the keep visible above the market quarter'],
   ['r2r-town-52', 'Port town climbing from the harbour, warehouses and chandlers at the waterfront'],
-  ['r2s-politically_fractured-town-1', 'Walled port town climbing from the harbour, warehouses and chandlers at the waterfront'],
+  // RE-AIMED 2026-12-23 (DIAL 5): r2s-politically_fractured-town-1 -> -11, by 3d53e4737e (the old town's warehouses stand no more)
+  ['r2s-politically_fractured-town-11', 'Walled port town climbing from the harbour, warehouses and chandlers at the waterfront'],
 ];
 
 /** @param {any} s @param {RegExp} re */
