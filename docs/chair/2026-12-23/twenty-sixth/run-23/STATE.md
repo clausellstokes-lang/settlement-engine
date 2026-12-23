@@ -13,7 +13,8 @@
 8. One measured count was read again in a commit of its own: magicAudience, 63 to 66.
 9. No fault of the forge itself was met. Nothing the forge reads was changed.
 10. The 87 other test files that read the guard line or the save's stamp were run with F2 and F3 and without: the same 79 cases are red both
-   ways, 24 of them under tests/security. None is of this list, none was touched: LEFT names the files.
+   ways, 24 of them under tests/security. But for the pageCensus row, none is of this list; none was
+   touched, and LEFT names the files.
 
 ## FINDINGS
 F1 (cured, a page's line only). hl-1204-hamlet-slavic-11 and hl-1204-hamlet-south_asian-2: the PDF's Defence head says "palisade or
@@ -92,7 +93,6 @@ pdf:
   - components/dossierPhoneFloorAllViews.test.jsx: 2
   - components/groveCircleSixSurfaces.test.jsx: 3
   - components/historyTab.test.jsx: 1
-  - components/pageCensus.walker.test.jsx: 1
   - domain/bar5SafetyLawBand.test.js: 2
   - domain/bar6CrimeOneReading.test.js: 1
   - domain/bar7OrderUnderTheLaw.test.js: 3
