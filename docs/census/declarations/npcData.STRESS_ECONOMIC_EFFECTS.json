@@ -2387,7 +2387,7 @@
     },
     {
       "id": "genuine_respect.tension#6",
-      "text": "The council has asked {A} and {B} to audit each other's accounts. Both agreed, and neither is comfortable.",
+      "text": "{A} and {B} have been asked to audit each other's accounts. Both agreed, and neither is comfortable.",
       "needs": [
         "ruling body"
       ],
