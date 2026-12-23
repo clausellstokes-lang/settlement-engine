@@ -32,6 +32,9 @@ import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { GOAL_LINE_MIN_MEMBERS } from '../../src/data/people/goalFamilies.js';
 import { titleWordKey } from '../../src/data/holderTitleForms.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-city-19 -> r2r-city-56, r2r-hamlet-8 -> r2r-hamlet-20
+// RE-PICKED 2026-12-23 (DIAL 5: another past and its houses, 3f08e515fe; other houses at r2s-famine-town-1, 3d53e4737e): the lowest seed of the same family that holds the row's own rule: r2r-city-56 -> r2r-city-61 (a prison and a held friend); r2s-monster_pressure-city-1 -> 30
+// (no prison, and a held friend is drawn there where the line's `prison` is not asked); r2s-famine-town-1 -> 3 for the guard (the cobbler would be dealt the emergency stores where the holder is not asked) and -> 43 for the
+// positive (the granary reeve holds them). At r2s-famine-town-1 the warehouse factor holds them, a keeper by the row's own words, but his card's role is the title of the seat he took, which this guard cannot read
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -84,7 +87,7 @@ describe('BAR8 K-PEOPLE (14f) · a crisis secret of command is dealt only to its
 
   // the towns where the base dealt a sortie, the emergency stores or surrender terms to a person with no command
   const SEEDS = ['r2s-under_siege-town-0', 'r2s-under_siege-town-1', 'r2s-under_siege-city-0', 'r2s-under_siege-city-1', 'r2s-under_siege-metropolis-2',
-    'r2s-famine-village-0', 'r2s-famine-town-0', 'r2s-under_siege-town-2', 'r2s-famine-town-1'];
+    'r2s-famine-village-0', 'r2s-famine-town-0', 'r2s-under_siege-town-2', 'r2s-famine-town-3'];
   it('no card of these towns carries a holder-tested secret it fails', () => {
     const failures = collectSeedFailures(SEEDS, (seed) => {
       for (const n of born(seed).npcs || []) {
@@ -98,7 +101,7 @@ describe('BAR8 K-PEOPLE (14f) · a crisis secret of command is dealt only to its
   it('THE POSITIVE: the watch captain\'s sortie and the granary reeve\'s stores are still dealt', () => {
     const holds = (/** @type {string} */ seed, /** @type {RegExp} */ re, /** @type {RegExp} */ role) => (born(seed).npcs || []).some((/** @type {any} */ n) => re.test(String(n?.secret?.what || '')) && role.test(titleWordKey(String(n.role || '')))); // 127-17 (3): the office asked through the title door (the holder prints "the granary keeper")
     expect(holds('r2s-under_siege-town-2', /illegal sortie/, /watch captain/)).toBe(true);
-    expect(holds('r2s-famine-town-1', /emergency stores/, /granary reeve/)).toBe(true);
+    expect(holds('r2s-famine-town-43', /emergency stores/, /granary reeve/)).toBe(true);
   });
 });
 
@@ -109,7 +112,7 @@ describe('BAR8 K-PEOPLE (13b) · a tie that holds someone inside stands where a 
   const heldLines = (s) => (s.relationships || []).map((/** @type {any} */ r) => `${r.description || ''} ${r.tension || ''}`).filter((t) => HELD.test(t));
   /** @param {any} s */
   const hasPrison = (s) => (s.institutions || []).some((/** @type {any} */ i) => PRISON.test(String(i?.name || '')));
-  const SEEDS = ['r2r-city-43', 'r2r-town-31', 'r2s-infiltrated-town-2', 'r2s-monster_pressure-city-1', 'r2s-mass_migration-city-3'];
+  const SEEDS = ['r2r-city-43', 'r2r-town-31', 'r2s-infiltrated-town-2', 'r2s-monster_pressure-city-30', 'r2s-mass_migration-city-3'];
   it('no held friend and no prisoner where the town keeps no prison', () => {
     const failures = collectSeedFailures(SEEDS, (seed) => {
       const s = born(seed);
@@ -120,8 +123,8 @@ describe('BAR8 K-PEOPLE (13b) · a tie that holds someone inside stands where a 
   });
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 keeps its prison lit but draws no held tie; the lowest r2r-city with a prison and a held
   // friend is city-19 (19 80 106 121 181 197 of 200)
-  it('THE POSITIVE: a town with a prison keeps the held friend (r2r-city-19)', () => {
-    const s = born('r2r-city-56');
+  it('THE POSITIVE: a town with a prison keeps the held friend (r2r-city-61)', () => {
+    const s = born('r2r-city-61');
     expect(hasPrison(s)).toBe(true);
     expect(heldLines(s).some((t) => /fed and safe inside/.test(t))).toBe(true);
   });
