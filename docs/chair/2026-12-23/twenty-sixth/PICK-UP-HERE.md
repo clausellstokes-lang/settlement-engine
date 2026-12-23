@@ -1,6 +1,6 @@
-# Pick up here: the twenty-sixth chair's page (13:10 UTC on 2026-12-23)
+# Pick up here: the twenty-sixth chair's page (13:49 UTC on 2026-12-23)
 
-Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-6) first, then AC-5. The
+Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-7) first, then AC-6 and AC-5. The
 older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds the lists of what is left.
 
 | What | Branch | Ends with |
@@ -11,10 +11,10 @@ older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds th
 | The recording: the forge's tip, then its three parts | `lane/dial-2026-12-22`; `lane/dial-2-2026-12-23`, `lane/dial-3-2026-12-23`, `lane/dial-4-2026-12-23` | all done, joined |
 | The page clash census, counted whole once | `lane/census-1-2026-12-23` (page `seats/SEAT-CENSUS-1.txt`) | done |
 | Private messages: the server (file 263), the pages | `lane/messages-1-2026-12-23`, `lane/messages-2-2026-12-23` (page `seats/SEATS-MESSAGES.txt`) | both done, joined |
-| Writing by public name, who can write to you, the pause with its ticket | `lane/messages-3-2026-12-23` (page `seats/SEAT-MESSAGES-3.txt`) | "MESSAGES 3 ENDS:" |
+| Writing by public name, who can write to you, the pause with its ticket | `lane/messages-3-2026-12-23` (page `seats/SEAT-MESSAGES-3.txt`) | done (0108855587), read by the chair and one second reader; to be joined |
 | The human check at sign-in; the server's doors | `lane/human-2026-12-23`, `lane/gate-2026-12-23` (two seats on the chair's own machine; pages private) | done, read by the chair and one second reader; to be joined |
-| The heaviest forging made faster, no settlement moved | `lane/forge-speed-2026-12-23` (page `seats/SEAT-FORGE-SPEED.txt`) | "FORGE SPEED ENDS:" |
-| What the first hundred samples found, cured | `lane/sample-cures-2026-12-23` (page `seats/SEAT-SAMPLE-CURES.txt`) | "SAMPLE CURES ENDS:" |
+| The heaviest forging made faster, no settlement moved | `lane/forge-speed-2026-12-23` (page `seats/SEAT-FORGE-SPEED.txt`) | done (efd596073f); to be joined |
+| What the first thousand samples found, cured | `lane/sample-cures-2026-12-23` (page `seats/SEAT-SAMPLE-CURES.txt`) | "SAMPLE CURES ENDS:" |
 | Sample settlements, a hundred to a million (never joined into the release) | `lane/samples-2026-12-23` (page `seats/SEAT-SAMPLES.txt`) | "SAMPLES READY FOR THE LARGE RUNS:", then "SAMPLES ENDS:" |
 | The finer usage totals | `lane/usage-1-2026-12-23`, `lane/usage-2-2026-12-23` (page `seats/SEATS-USAGE.txt`) | both done, joined |
 | The red tests' cures | `lane/run-6-2026-12-23` to `lane/run-12-2026-12-23` done, joined; `lane/run-13-2026-12-23` (page `seats/SEAT-RUN-13.txt`) | done |

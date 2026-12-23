@@ -256,3 +256,23 @@
 - 8. A line from the chair to a seat at work goes with `priority: "next"`: without it the line waits until that seat's turn ends.
 - 9. THE ORDER OF THE END: last-cures, human, gate, forge-speed, messages-3 and sample-cures into the one join; the tuning; one recording;
   only then the bundles, the first load's limits and the samples stored by their text; then the chair's signatures and the day's commit.
+
+## AC-7 (13:49 UTC, 2026-12-23). Two seats end; the first thousand samples are read; the messages have had their second reader
+
+- 1. FORGE SPEED IS DONE (lane/forge-speed-2026-12-23 at efd596073f): with every institution forced on, a town, a city or a metropolis takes about
+  half the processor time it took, an ordinary metropolis about two thirds, and no settlement changed by a letter (210 hashed after every
+  cure). No stored town was recorded again. The day's check of the live forge stays as it is, those heavy calls with it.
+- 2. MESSAGES 3 IS DONE AND READ (lane/messages-3-2026-12-23 at 0108855587): writing by public name, who can write to you, the pause with its
+  ticket, for messages and for comments. One second reader tried it on a real database with several people at once: nobody reaches
+  another's things, nobody ends their own pause, nobody is locked out. The chair laid three small points of theirs: two sentences of the
+  Privacy page say all that happens; a public name made of nothing but the words of a site and its staff is refused; a message's lists
+  and quotes stand no more than eight deep. File 263 was changed in place: 205 to 263, 59 files, as before.
+- 3. THE FIRST THOUSAND SAMPLES ARE READ, and the kinds the tool named are ruled one by one. What is cured stands in
+  `seats/SEAT-SAMPLE-CURES.txt`, S1 to S18, with its rows. What stays, and why, is told to the seat of the samples: a second person of one
+  house is meant; a good can be made and brought in as well; a house forced where its route forbids it is the DM's own wish.
+- 4. THE TARGETS ARE FINAL: set by somebody who had seen no result, each tried by a second reader, every one of whose verdicts the chair took. The
+  count against them runs. RULED BEFORE THE RESULT IS READ: only what lies outside its range by more than chance is touched, by the
+  smallest change of a chance or a weight that already stands in the code, and nothing is moved to hit the middle of a range.
+- 5. THE JOIN'S THREE POINTS FOR THE CHAIR, ruled: the lines with the site's own verb are banked under the reason that says so; the staff page's own
+  sentences too, with a reason of their own; the quote signs go out of the one comment that makes the scan read the next comment as a
+  line. The shapes' two reads stay as they are laid.
