@@ -24,6 +24,7 @@
  */
 
 import { describe, test, expect } from 'vitest';
+import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import {
   deriveFactionSupport, institutionBackers, houseBacksOf, backingLedger,
@@ -408,11 +409,16 @@ describe('a crisis\'s lean alone puts no house behind a power (the chair, 2026-1
     expect(names(town('under_siege'), 'Military')).toContain('Garrison');
     expect(names(town('under_siege'), 'Military')).not.toContain('Almshouse'); // anchored: the same list is found to hold "Garrison" on the line above
   });
-  test('nor for the power in the seat, whom every house owes a part: the lean and that part together put no house there', () => {
-    const s = generateSettlementPipeline({ settType: 'city', _seatLawVersion: 3, selectedStresses: ['under_siege'], selectedStressesRandom: false, stressTypes: ['under_siege'] }, null, { seed: 'siege-0', customContent: {} });
-    expect(s.powerStructure.governingName).toBe('Military');
-    const calm = names({ ...s, stress: null }, 'Military');
-    expect(names(s, 'Military')).toEqual(calm);
+  test('nor for the power in the seat, whom every house owes a part: under the governments\' law those that moved to it in the siege stand there beside its own, and no other', async () => {
+    await loadGenerationLawPayloads();
+    const city = (/** @type {number} */ n) => generateSettlementPipeline({ ...birthConfig({ settType: 'city', selectedStresses: ['under_siege'], selectedStressesRandom: false, stressTypes: ['under_siege'] }), _seatLawVersion: 3 }, null, { seed: `siege-${n}`, customContent: {} });
+    const s = Array.from({ length: 24 }, (_, n) => n).reduce((/** @type {any} */ found, n) => found || [city(n)].find((c) => c.powerStructure.governingName === 'Military'), null);
+    expect(s?.powerStructure.governingName).toBe('Military');
+    const calm = names({ ...s, stress: null, powerStructure: { ...s.powerStructure, crisisMoves: undefined } }, 'Military');
+    const moved = s.powerStructure.crisisMoves.filter((/** @type {any} */ m) => ['military', 'government'].includes(m.to)).map((/** @type {any} */ m) => m.house); // R128, R132
+    const now = names(s, 'Military');
+    expect(now.filter((house) => !calm.includes(house) && !moved.includes(house))).toEqual([]);
+    expect(now.length).toBeGreaterThan(calm.length); // anchored: houses did move
     expect(calm.length).toBeGreaterThan(3);
     expect(calm.length).toBeLessThan(s.institutions.length / 2);
   }, 60_000);
