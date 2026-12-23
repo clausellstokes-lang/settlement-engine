@@ -60,7 +60,8 @@ const MUST_NOT = [
   ['r2s-occupied-hamlet-2', /When the occupiers left/, /When the last occupiers left, they left behind a hamlet of former collaborators and former resisters, and none of it was settled before the new occupation came/],
   ['r2s-occupied-metropolis-1', /When the occupiers left/, /When the last occupiers left, they left behind a metropolis/],
   ['r2r-village-21', /Racks of drying fish line the way in/, /The drying racks along the way in stand nearly bare, and only the smell of salt and old catch is left\./],
-  ['r2r-city-44', /Racks of drying fish line the way in/, /The drying racks along the way in stand nearly bare/],
+  // RE-AIMED 2026-12-23 (66967432c7: a famine lifts no standing power, which re-dealt the city): was r2r-city-44; no r2r-city of 0..160 draws the twin now, and the lowest r2r-town that does is -3
+  ['r2r-town-3', /Racks of drying fish line the way in/, /The drying racks along the way in stand nearly bare/],
   // RE-KEYED BY IDENTITY 2026-11-20 (L2, the chair's word of 15:35; the arrival pools APPENDED, so the draw moved): r2r-hamlet-16 -> r2s-famine-hamlet-2, a hamlet
   // whose fish failed in the famine, the slot taking the twin
   ['r2s-famine-hamlet-2', /seems to be gutting, salting or selling fish/, /has worked fish all its life, and there is almost no fish to work\./],
