@@ -4,6 +4,7 @@
  */
 import { adminDouble, loadEngineFunction } from '../../e2e/support/engineFunction.js';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
+import { TOWN_CHANGE_REQUESTS } from '../../src/lib/engineRemote.js';
 
 /** @typedef {Record<string, any>} Rec */
 /** @type {(req: Request, deps?: object) => Promise<Response>} */
@@ -34,7 +35,7 @@ export async function askServer(body, deps = {}) {
 export async function serverAnswer(save, change, { cut = false } = {}) {
   /** @type {any[] | undefined} */
   let workings;
-  for (let requests = 1; requests <= 6; requests += 1) {
+  for (let requests = 1; requests <= TOWN_CHANGE_REQUESTS; requests += 1) {
     let at = 0;
     const clock = () => (cut ? (at += 60_000) : 0);
     const { status, reply } = await askServer({ op: 'townChange', save, change, ...(workings ? { workings } : {}) }, { clock });
@@ -44,5 +45,5 @@ export async function serverAnswer(save, change, { cut = false } = {}) {
     if (typeof engineVersion !== 'string') throw new Error('no engine version');
     return { answer, requests };
   }
-  throw new Error(`${change.kind}: no answer after six requests`);
+  throw new Error(`${change.kind}: no answer after ${TOWN_CHANGE_REQUESTS} requests`);
 }

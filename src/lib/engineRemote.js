@@ -383,8 +383,11 @@ export async function runRemoteRegenSection({ section, settlement, config, locks
 
 /** How long one request of a change of a settlement is waited for, in milliseconds. */
 export const TOWN_CHANGE_WAIT_MS = 30_000;
-/** The most requests one change is asked by: the door works a settlement over at most five times. */
-const TOWN_CHANGE_REQUESTS = 6;
+/**
+ * The most requests one change is asked by: each makes one working at the least, and the server takes a book of 24. The door makes up to
+ * five, and three more for each smaller institution an added one takes in.
+ */
+export const TOWN_CHANGE_REQUESTS = 25;
 
 /**
  * One request that is ended when no whole answer has come in time, and then counts as a service not reached.

@@ -5,13 +5,13 @@
  * repository's own loader, e2e/support/engineFunction.js): for each kind of change that works a settlement over, its answer to a
  * `townChange` is `applyTownChange`'s own (`src/domain/townEdit/door.js`, run here) after a JSON round trip of the record: the same
  * record, the same lines, the same refusal. It is held at every size and with everything forced on (engineTownChangeForced.test.js), with
- * no book of workings and with a book that is cut after every single working. No change takes more than five workings, which is the
- * most a request may bring.
+ * no book of workings and with a book that is cut after every single working. A change takes up to five workings, and three more for each
+ * smaller institution an added one takes in.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
-import { bornAs, changesOf, everyKind, savedRow, underAnotherRuler } from '../helpers/townChangeRuns.js';
+import { ADDS_THAT_TAKE_IN, bornAs, changesOf, everyKind, savedRow, takesIn, underAnotherRuler } from '../helpers/townChangeRuns.js';
 import { doorAnswer, serverAnswer, wakeTheServer } from '../helpers/townChangeServer.js';
 
 beforeAll(async () => { await loadGenerationLawPayloads(); await wakeTheServer(); }, 120_000);
@@ -35,12 +35,24 @@ describe('the server\'s answer to a change is the browser\'s door\'s own', () =>
     expect(failures).toEqual([]);
   }, 240_000);
 
-  it('the longest change, an oversized institution under a ruler of the maker\'s own choice: five workings', async () => {
+  it('an oversized institution that takes in none, under a ruler of the maker\'s own choice: five workings', async () => {
     const save = savedRow(underAnotherRuler(bornAs({ settType: 'village' }, 'town-change-ruler')));
     const change = changesOf(save.settlement)[0];
     const cut = await serverAnswer(save, change, { cut: true });
     expect([cut.answer.ok, cut.requests, JSON.stringify(cut.answer) === doorAnswer(save, change)]).toEqual([true, 5, true]);
   }, 60_000);
+
+  it('an institution that takes in smaller ones, one or more: three more workings for each, whole and cut after every working', async () => {
+    for (const [settType, seed, name, forms, , workings] of ADDS_THAT_TAKE_IN) {
+      const settlement = underAnotherRuler(bornAs({ settType }, seed));
+      const [save, change] = [savedRow(settlement), { kind: 'add-institution', name }];
+      const own = doorAnswer(save, change);
+      const whole = await serverAnswer(save, change);
+      const cut = await serverAnswer(save, change, { cut: true });
+      expect([name, takesIn(settlement, name), whole.answer.ok, whole.requests, cut.requests]).toEqual([name, forms, true, 1, workings]);
+      expect([name, JSON.stringify(whole.answer) === own, JSON.stringify(cut.answer) === own]).toEqual([name, true, true]);
+    }
+  }, 120_000);
 
   it('a refusal of the door comes back as the door gives it, with its detail', async () => {
     const save = savedRow(bornAs({ settType: 'thorp' }, 'town-change-thorp'));

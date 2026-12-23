@@ -43,7 +43,7 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
 });
 
-const { handleEngineGenerate, newSignedOutDoor, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS, TOWN_CHANGE_RATE_LIMITS, WORK_BUDGET_MS, SIGNED_OUT_BUCKET } = await import('./index.ts');
+const { handleEngineGenerate, newSignedOutDoor, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS, TOWN_CHANGE_RATE_LIMITS, WORK_BUDGET_MS, MAX_WORKINGS, SIGNED_OUT_BUCKET } = await import('./index.ts');
 const A_MINUTE = ENGINE_GENERATE_RATE_LIMITS.perMinute.max;
 const REFUSED_AT_THE_LIMIT = [...Array(A_MINUTE).fill(200), 429];
 const ALL_SERVED = Array(A_MINUTE + 1).fill(200);
@@ -850,13 +850,16 @@ scopedEnv.test('TOWN CHANGE: any other kind and any other shape is 400, before a
     [{ change: { kind: 'remove-person', id: '1' } }, 'invalid_change'], [{ change: { kind: 'rename-powers' } }, 'invalid_change'],
     [{ change: { kind: 'toString' } }, 'invalid_change'], [{ change: undefined }, 'invalid_change'], [{ change: [REFUSED] }, 'invalid_change'],
     [{ save: undefined }, 'invalid_settlement'], [{ save: { settlement: [1] } }, 'invalid_settlement'],
-    [{ workings: {} }, 'invalid_workings'], [{ workings: [1] }, 'invalid_workings'], [{ workings: [{}, {}, {}, {}, {}, {}] }, 'invalid_workings'],
+    [{ workings: {} }, 'invalid_workings'], [{ workings: [1] }, 'invalid_workings'], [{ workings: Array(MAX_WORKINGS + 1).fill({}) }, 'invalid_workings'],
     [{ engineVersion: 7 }, 'invalid_engine_version'],
   ] as Array<[Record<string, unknown>, string]>) {
     const res = await handleEngineGenerate(post(townChange(over), OWN), { adminClient: admin.adminClient });
     assertEquals([res.status, (await res.json()).error], [400, error], JSON.stringify(over));
   }
   assertEquals([admin.rpcCalls.length, admin.inserts.length], [0, 0]);
+  // the longest book is read: twenty for the longest ladder of the catalogue
+  const most = await handleEngineGenerate(post(townChange({ workings: Array(MAX_WORKINGS).fill({}) }), OWN), { adminClient: admin.adminClient });
+  assertEquals([MAX_WORKINGS, most.status], [24, 200]);
   assertEquals([...WORKING_KINDS].sort(), ['add-crisis', 'add-export', 'add-import', 'add-institution', 'remove-crisis', 'remove-export', 'remove-import', 'remove-institution']);
 });
 

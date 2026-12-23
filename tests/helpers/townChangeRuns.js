@@ -8,6 +8,7 @@ import { getFullCatalogWithTierMeta } from '../../src/data/institutionLookups.js
 import { applyTownChange } from '../../src/domain/townEdit/door.js';
 import { WORKING_KINDS } from '../../src/domain/townEdit/crimeRule.js';
 import { institutionChoices } from '../../src/domain/townEdit/institutionChoices.js';
+import { institutionAbsorbs } from '../../src/domain/townEdit/institutionAbsorbs.js';
 import { crisisChoices } from '../../src/domain/townEdit/crisisChoices.js';
 import { goodChoices } from '../../src/domain/townEdit/goodFit.js';
 import { importChoices } from '../../src/domain/townEdit/houseGoods.js';
@@ -66,6 +67,18 @@ export function everyKind(settlement) {
   if (JSON.stringify(kinds) !== JSON.stringify([...WORKING_KINDS].sort())) throw new Error(`the runs hold ${kinds.join(', ')}`);
   return runs;
 }
+
+/**
+ * An institution that takes in smaller ones the forge does not protect: each leaves first, as a removal, and is worked three times.
+ * [the size, the seed, the institution, how many it takes in, the workings of the change, those under another ruler]
+ */
+export const ADDS_THAT_TAKE_IN = /** @type {const} */ ([
+  ['town', 'putback-4', "Furrier's district", 1, 7, 8],
+  ['village', 'smaller-42', "Caravan masters' exchange", 2, 10, 11],
+  ['city', 'smaller-77', "Mages' district", 2, 10, 11],
+]);
+/** How many smaller institutions an added one takes in here. @param {Rec} settlement @param {string} name @returns {number} */
+export const takesIn = (settlement, name) => institutionAbsorbs(settlement, name).takesIn.filter((s) => !s.protected).length;
 
 /** The settlement under another ruler of the maker's choice: a seat the working would not have given. @param {Rec} settlement @returns {Rec} */
 export function underAnotherRuler(settlement) {

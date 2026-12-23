@@ -19,7 +19,8 @@
  * fields that the door reads (the settlement; what `isCanonSave` reads; `dossier_edits`;
  * `gallery_member_overrides`), and it answers the changed settlement, the difference and what is left, or the
  * door's own refusal. No seed and no config: the door works from the record. It keeps nothing of the settlement.
- * NO REQUEST COSTS MORE THAN A FORGING. One change works the town over one to five times. The first working of
+ * NO REQUEST COSTS MORE THAN A FORGING. One change works the town over up to five times, and three more for each
+ * smaller institution an added one takes in. The first working of
  * a request is always made; another is begun only while the time since the request's work began plus the time of
  * the last working stays within WORK_BUDGET_MS. A request that stops there answers `more`, the workings made
  * so far (`src/domain/townEdit/houseWorking.js :: withWorkings`), and the client sends the same body with them as
@@ -195,8 +196,11 @@ export const TOWN_CHANGE_RATE_LIMITS = Object.freeze({
  * request's work began plus the time of the last working stays within it. The first working of a request is always made.
  */
 export const WORK_BUDGET_MS = 1200;
-/** The most workings a townChange may bring: the door makes no more than these for one change (tests/build/engineTownChange.test.js). */
-const MAX_WORKINGS = 5;
+/**
+ * The most workings a townChange may bring. The door makes up to five for one change and three more for each smaller institution an
+ * added one takes in: twenty for the longest ladder of the catalogue (tests/domain/townEdit/bookOfWorkings.test.js).
+ */
+export const MAX_WORKINGS = 24;
 
 /** The one bucket of every caller with no account, when its `system_config` row can't be read. */
 export const SIGNED_OUT_BUCKET = Object.freeze({ capacity: 1200, refillPerSec: 20 });
