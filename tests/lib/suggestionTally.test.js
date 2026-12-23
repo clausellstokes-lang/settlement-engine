@@ -9,6 +9,8 @@ vi.mock('../../src/lib/analytics.js', async (importOriginal) => ({ ...(await imp
 
 import { EVENTS } from '../../src/lib/analytics.js';
 import { asCode, nameCode, namesOf, pickedNames, suggestionCode, suggestionTally } from '../../src/lib/suggestionTally.js';
+import { goodsUniverse } from '../../src/domain/townEdit/goodFit.js';
+import { importChoices } from '../../src/domain/townEdit/houseGoods.js';
 import { PICKED_CODE, countPicked } from '../../src/components/townPages/pickedNames.js';
 
 const TOWN = { name: 'Orderby', tier: 'village', config: { culture: 'norse', terrainType: 'coastal', tradeRouteAccess: 'road', _seed: 'a-secret-seed' },
@@ -114,8 +116,11 @@ describe('the names a Save adds and removes', () => {
     expect(counted([{ kind: 'add-institution', name: 'Town watch' }, { kind: 'add-institution', name: 'Mira’s Own Tavern' }, { kind: 'remove-institution', name: 'Garrison' }, { kind: 'add-crisis', type: 'famine' }, { kind: 'add-crisis', type: 'my_doom' }]))
       .toEqual([['institution', ['town_watch', 'other'], ['garrison']], ['crisis', ['famine', 'other'], []]]);
   });
-  test('goods sold and bought alike; one of custom content is "other"', () => {
-    expect(counted([{ kind: 'add-export', label: 'Iron ore' }, { kind: 'remove-import', label: 'Mira’s jam' }]).map(([kind, , removed]) => [kind, removed])).toEqual([['good', ['other']]]);
+  test('goods sold and bought alike; every good the page lists has its own code, one of custom content is "other"', () => {
+    const listed = [...goodsUniverse().map((g) => g.label), ...importChoices()];
+    expect(listed.length).toBeGreaterThan(100);
+    expect(listed.filter((label) => PICKED_CODE.good(label) !== nameCode(label.replace(/ \((?:transit|naval route only|taxed by occupation)\)$/, '')))).toEqual([]);
+    expect(counted([{ kind: 'add-export', label: listed[0] }, { kind: 'remove-import', label: 'Mira’s jam' }])).toEqual([['good', [PICKED_CODE.good(listed[0])], ['other']]]);
   });
   test('of several rulers chosen the last one stands; a government named by hand is "other"; names of powers are not counted; no change, no event', () => {
     expect(counted([{ kind: 'choose-ruler', power: 'Mira’s Friends' }, { kind: 'choose-ruler', power: 'Merchant Guilds' }, { kind: 'rename-government', name: 'Mira’s Rule' }, { kind: 'rename-powers', names: {} }]).map(([kind, added]) => [kind, added]))
