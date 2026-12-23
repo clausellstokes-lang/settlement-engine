@@ -73,15 +73,17 @@ function wordsKeyOf(s, kind) {
 
 /**
  * The powers and their printed shares: the seat's own (the crisis's part aside), and the others, strongest first.
- * Blocs and movements lean on a power and are not counted.
- * @param {any} s @returns {{ seat: { name: string, share: number }|null, others: Array<{ name: string, share: number }> }}
+ * Blocs and movements lean on a power and are not counted. `held` is the stored seat itself, read here and handed on.
+ * @param {any} s @returns {{ held: any, seat: { name: string, share: number }|null, others: Array<{ name: string, share: number }> }}
  */
 function sharesOf(s) {
   const rows = /** @type {PowerRow[]} */ (Array.isArray(s?.powerStructure?.factions) ? s.powerStructure.factions : []);
   const nameOf = (/** @type {PowerRow} */ r) => String(r.faction ?? r.name ?? '').trim();
   const row = rows.find((r) => r?.isGoverning);
-  const part = Number(s?.powerStructure?.seat?.crisis?.part) || 0;
+  const held = s?.powerStructure?.seat;
+  const part = Number(held?.crisis?.part) || 0;
   return {
+    held,
     seat: row && nameOf(row) ? { name: nameOf(row), share: (Number(row.power) || 0) * (1 - part) } : null,
     others: rows.filter((r) => r && !r.isGoverning && !r.of && nameOf(r))
       .map((r) => ({ name: nameOf(r), share: Number(r.power) || 0 }))
@@ -237,8 +239,7 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
  * @param {any} settlement
  */
 export function settleSeatWhyToRecord(settlement) {
-  const held = settlement?.powerStructure?.seat;
-  const { seat, others } = sharesOf(settlement);
+  const { held, seat, others } = sharesOf(settlement);
   if (!held?.why?.seat || !seat) return;
   const why = whyOnTheList(held.why.seat, {
     own: seat.share, others: others.map((o) => o.share),
