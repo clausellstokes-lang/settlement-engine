@@ -70,7 +70,7 @@ describe('the government renamed', () => {
     expect(changes.powerStructure).toMatchObject({ governingName: 'Military', government: 'The Quorum', seat: { name: 'The Quorum', way: 'council' } });
   });
   test('refused, the record untouched: a power\'s name, a person\'s, its own, and a record with no seat', () => {
-    for (const [to, code] of [['Merchants', 'name_held_power'], ['Hild', 'name_held_person'], ['Military Council', 'not_an_option'], ['  ', 'not_an_option']]) {
+    for (const [to, code] of [['Merchants', 'name_held_power'], ['Hild', 'name_held_person'], ['Military Council', 'not_an_option'], ['  ', 'name_empty']]) {
       const s = town();
       expect(governmentRename.apply(s, { kind: 'rename-government', to }), to).toMatchObject({ ok: false, code });
       expect(s).toEqual(town());
