@@ -1208,15 +1208,16 @@ export const MIGRATION_WAVES = Object.freeze([
     id: 'private-messages',
     from: 263,
     to: 263,
-    purpose: '263: private messages between the site\'s people (five tables behind row security, the switch on profiles, the calls of a '
+    purpose: '263: private messages between the site\'s people (five tables behind row security, who can write to a person on profiles, the calls of a '
       + 'signed-in person), the archive of 194\'s receipts and 221\'s notices, the kind \'message\' in the staff\'s queue of reports, '
+      + 'the automatic flag of the same message sent many times, whether a person takes messages on their page in the Gallery, '
       + 'and a trigger on profiles that refuses a public name that passes for the site or its staff. '
       + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
     rollback: Object.freeze({
       mode: 'forward-only',
       reason: [
         FORWARD_ONLY_REASON,
-        'The file carries its own @rollback annotation: three functions are restated from 194, 253 and 256, the trigger on profiles '
+        'The file carries its own @rollback annotation: four functions are restated from 194, 231, 253 and 256, the trigger on profiles '
         + 'and the new tables and functions dropped; every private message, block and report of one goes with them.',
       ].join(' '),
     }),
@@ -1228,6 +1229,7 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'table', name: 'public.private_message_reports' }),
       Object.freeze({ kind: 'function', name: 'send_private_message' }),
       Object.freeze({ kind: 'function', name: 'read_reported_message' }),
+      Object.freeze({ kind: 'function', name: '_flag_same_message' }),
       Object.freeze({ kind: 'function', name: '_refuse_site_like_name' }),
     ]),
   }),

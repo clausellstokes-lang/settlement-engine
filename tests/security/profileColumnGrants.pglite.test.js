@@ -50,7 +50,7 @@ const PROFILE_COLUMN_CLASSES = Object.freeze({
   founder_credit_listed: 'SERVER', // through set_founder_credit_listed only (170)
   founder_bio: 'SERVER', // through set_founder_chair_bio only (255)
   public_identity_opt_in: 'USER',
-  private_messages_on: 'SERVER', // through set_my_mail_switch only (263)
+  private_messages_from: 'SERVER', // through set_my_mail_from only (263)
   avatar_key: 'SERVER', // 223: the database's own default alone, when handle_new_user (075) makes the account's own profile row; nothing writes it after
 });
 

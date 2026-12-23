@@ -7,7 +7,7 @@ afterEach(() => {
 });
 
 /** The private messages' own call (263) answers by itself; `rpc` answers the other. */
-const NO_MAIL = { messages_on: true, blocked: [], conversations: [] };
+const NO_MAIL = { who_can_write: 'anyone', blocked: [], conversations: [] };
 
 async function load({ configured = false, rpc, mail = { data: NO_MAIL, error: null } } = {}) {
   vi.resetModules();
@@ -110,7 +110,7 @@ describe('operator message service-record export', () => {
 
   it('carries the private messages as the person sees them, by a closed list of fields (263)', async () => {
     const mail = { error: null, data: {
-      messages_on: false,
+      who_can_write: 'id',
       blocked: [{ name: 'BenOfTheHill', at: '2026-12-23T00:00:00Z', blocked_id: 'private-user-id' }],
       conversations: [{ id: 't1', subject: 'Kept', name: 'Ann_Writes', archived: true, other_id: 'private-user-id', messages: [
         { id: 'm1', mine: true, body: '<p>Look.</p>', at: '2026-12-23T00:00:01Z', reported: false, sender_id: 'private-user-id', forwarded: { from: 'Cat', at: '2026-12-22T00:00:00Z', subject: 'First', body: '<p>x</p>', writer: 'private-user-id' } },
@@ -120,7 +120,7 @@ describe('operator message service-record export', () => {
     const { getMyOperatorServiceExport } = await load({ configured: true, rpc: records(), mail });
     const out = await getMyOperatorServiceExport();
     expect(out.privateMessages).toEqual({
-      messagesOn: false,
+      whoCanWrite: 'id',
       blocked: [{ name: 'BenOfTheHill', at: '2026-12-23T00:00:00Z' }],
       conversations: [{ id: 't1', subject: 'Kept', name: 'Ann_Writes', archived: true, messages: [
         { id: 'm1', mine: true, body: '<p>Look.</p>', at: '2026-12-23T00:00:01Z', forwarded: { from: 'Cat', at: '2026-12-22T00:00:00Z', subject: 'First', body: '<p>x</p>' } },
@@ -132,7 +132,7 @@ describe('operator message service-record export', () => {
   });
 
   it('private messages that did not load stop the export; a server without them has none to give (263)', async () => {
-    for (const mail of [{ data: null, error: { message: 'down' } }, { data: null, error: null }, { data: { conversations: [] }, error: null }]) {
+    for (const mail of [{ data: null, error: { message: 'down' } }, { data: null, error: null }, { data: { conversations: [] }, error: null }, { data: { who_can_write: 'some', blocked: [], conversations: [] }, error: null }]) {
       const { getMyOperatorServiceExport } = await load({ configured: true, rpc: records(), mail });
       await expect(getMyOperatorServiceExport()).rejects.toMatchObject({ code: 'account_export_messages' });
     }

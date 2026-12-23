@@ -6,40 +6,49 @@
 -- WRITTEN 2026-12-23, APPLIED NOWHERE: the owner applies it by hand, in its place in the chain.
 --
 -- -- WHAT THIS DOES
---   1. profiles.private_messages_on, one switch for both directions, on for every account. Five tables: private_threads,
---      private_thread_people, private_messages, private_blocks, private_message_reports. archived_at on 194's receipts and 221's notices.
+--   1. profiles.private_messages_from, who can write to a person: 'anyone' (as every account begins), 'id' (only who has the account ID)
+--      or 'nobody' (closed in both directions). Five tables: private_threads, private_thread_people, private_messages, private_blocks,
+--      private_message_reports. archived_at on 194's receipts and 221's notices.
 --   2. The calls of a signed-in person: get_my_mail_counts, list_my_mail, get_my_mail_thread, find_person_to_write, send_private_message,
 --      set_my_mail_state, block_person_in_mail, unblock_person_in_mail, list_my_mail_blocks, report_private_message, get_my_mail_settings,
---      set_my_mail_switch, get_my_mail_export.
+--      set_my_mail_from, get_my_mail_export.
 --   3. The staff's: read_reported_message, and the kind 'message' in list_open_report_targets (253) and resolve_report_target (256).
 --   4. A closed account takes its conversations with it (194's purge, restated).
 --   5. A public name that passes for the site or its staff is refused when a name changes (a trigger on profiles.external_name).
+--   6. list_gallery_by_maker_name (231) says of a person whether they take messages by their public name (takes_messages).
+--   7. The same message sent three times to one person, or to five people who never answered, within a day puts one automatic row on the
+--      staff's list of reports. Nothing is refused and nobody is blocked by it.
 --
 -- -- WHAT HOLDS
 --   Every table has row security on, no policy and no grant to a client role: the functions below are the only road, and each asks
 --   auth.uid() alone who is calling. No answer holds an account's uuid. An error's message is a code of the contract.
---   Who may write to whom is asked in one place, _mail_may_write; a person is found by one query, with one answer for all who are not.
+--   Who may write to whom is asked in one place, _mail_may_write; a person is found by one query, by account ID or by public name, with
+--   one answer for all who are not. Who was written to by their public name gets one message until they answer; the one who waits hears the
+--   same whatever the other person does.
 --   A conversation's rows are changed under the lock of its private_threads row, and its times are taken under that lock, so that a
 --   message is always later than what was read or deleted before it. A person's sends stand in one line (an advisory lock a sender).
 --
 -- @rollback: Forward-fix first. Reversal (DESTRUCTIVE: every private message, block and report of one goes): restate
---   purge_operator_records_on_profile_deletion from 194, list_open_report_targets from 253 and resolve_report_target from 256; drop the
+--   purge_operator_records_on_profile_deletion from 194, list_gallery_by_maker_name from 231, list_open_report_targets from 253 and
+--   resolve_report_target from 256; drop the
 --   trigger refuse_site_like_name on public.profiles and the functions this file makes; take 'settlementforge' and 'settlement_forge' out
 --   of public.reserved_external_names; drop table public.private_message_reports, public.private_blocks, public.private_messages,
---   public.private_thread_people, public.private_threads; alter table public.profiles drop column private_messages_on. The two archived_at
+--   public.private_thread_people, public.private_threads; alter table public.profiles drop column private_messages_from. The two archived_at
 --   columns may stay.
 -- -----------------------------------------------------------------------------
 
 set local lock_timeout = '5s';
 
--- -- 1. the switch, the tables, the two archives ---------------------------------------------------------------------------
-alter table public.profiles add column if not exists private_messages_on boolean not null default true;
-comment on column public.profiles.private_messages_on is
-  '263: private messages, both directions. Off: nobody finds or writes to this person and they write to nobody; the staff''s messages (194) still come. Written by set_my_mail_switch alone.';
+-- -- 1. who can write, the tables, the two archives ---------------------------------------------------------------------------
+alter table public.profiles add column if not exists private_messages_from text not null default 'anyone'
+  constraint profiles_private_messages_from_check check (private_messages_from in ('anyone', 'id', 'nobody'));
+comment on column public.profiles.private_messages_from is
+  '263: who can write to this person. anyone: found by public name or account ID. id: found by account ID alone. nobody: nobody finds or writes to them and they write to nobody; the staff''s messages (194) still come. Written by set_my_mail_from alone.';
 
 create table if not exists public.private_threads (
   id         uuid primary key default gen_random_uuid(),
   subject    text check (char_length(subject) between 1 and 80), -- null once both have deleted the whole conversation
+  by_name    boolean not null default false, -- opened by the other person's public name (the opener has seat 1)
   created_at timestamptz not null, -- the time of its first message
   last_at    timestamptz not null  -- the time of its newest message
 );
@@ -69,6 +78,7 @@ create table if not exists public.private_messages (
   forward_at        timestamptz,
   forward_subject   text,
   forward_body      text,
+  same_key          uuid, -- the same for the same words (_mail_same_key); goes when they go
   unique (sender_id, sender_key),
   unique (thread_id, created_at),
   constraint private_messages_forward_shape check (
@@ -91,16 +101,21 @@ create table if not exists public.private_blocks (
 );
 create index if not exists private_blocks_blocked_idx on public.private_blocks (blocked_id);
 
--- A report keeps a copy of the words reported, so that it stands when both have deleted the message.
+-- A report keeps a copy of the words reported, so that it stands when both have deleted the message. A row without a reporter is the
+-- automatic flag of the same message sent many times: one for a sender and a same_key until staff resolve it. Once they dismiss it, of the
+-- message nothing stays in it but the key, the count and the times.
 create table if not exists public.private_message_reports (
   id                uuid primary key default gen_random_uuid(),
-  message_id        uuid not null,
-  reporter_id       uuid not null references auth.users(id) on delete cascade,
+  message_id        uuid,
+  reporter_id       uuid references auth.users(id) on delete cascade,
   reported_id       uuid not null references auth.users(id) on delete cascade,
-  reason            text not null check (reason in ('unsafe_content', 'private_information', 'spam', 'copyright', 'other')),
+  automatic         text check (automatic in ('one_person', 'many_people')),
+  automatic_count   integer, -- how many times to the one person, or to how many people
+  same_key          uuid,
+  reason            text not null check (reason in ('unsafe_content', 'private_information', 'spam', 'copyright', 'other', 'repeated_message')),
   note              text not null default '' check (char_length(note) <= 2000),
   subject           text,
-  body              text not null,
+  body              text,
   sent_at           timestamptz not null,
   forward_kind      text check (forward_kind in ('person', 'site')),
   forward_writer_id uuid references auth.users(id) on delete set null,
@@ -110,8 +125,16 @@ create table if not exists public.private_message_reports (
   status            text not null default 'open' check (status in ('open', 'resolved', 'dismissed')),
   created_at        timestamptz not null default now(),
   updated_at        timestamptz not null default now(),
-  unique (message_id, reporter_id)
+  unique (message_id, reporter_id),
+  constraint private_message_reports_shape check (
+    case when automatic is null
+         then reporter_id is not null and message_id is not null and body is not null and automatic_count is null and same_key is null
+              and reason <> 'repeated_message'
+         else reporter_id is null and automatic_count is not null and same_key is not null and reason = 'repeated_message'
+              and (status = 'dismissed' or (message_id is not null and body is not null)) end)
 );
+create unique index if not exists private_message_reports_automatic_idx on public.private_message_reports (reported_id, same_key)
+  where automatic is not null and status <> 'resolved';
 create index if not exists private_message_reports_open_idx on public.private_message_reports (created_at) where status = 'open';
 create index if not exists private_message_reports_forward_writer_idx on public.private_message_reports (forward_writer_id) where forward_writer_id is not null;
 
@@ -128,8 +151,8 @@ revoke all on table public.private_blocks from public, anon, authenticated;
 revoke all on table public.private_message_reports from public, anon, authenticated;
 
 comment on table public.private_threads is 'A conversation of exactly two people (263). Row security on, no policy; read through the mail functions alone.';
-comment on table public.private_messages is 'Private messages (263). Staff read none of them; a reported one is read from private_message_reports. Row security on, no policy.';
-comment on table public.private_message_reports is 'Reported private messages with a copy of the words (263). Read by read_reported_message() alone, which writes the audit.';
+comment on table public.private_messages is 'Private messages (263). Staff read none of them; a reported or automatically flagged one is read from private_message_reports. Row security on, no policy.';
+comment on table public.private_message_reports is 'Reported private messages, and the automatic flags of the same message sent many times, with a copy of the words (263). Read by read_reported_message() alone, which writes the audit.';
 
 alter table public.operator_message_receipts add column if not exists archived_at timestamptz;
 alter table public.gallery_comment_notices add column if not exists archived_at timestamptz;
@@ -195,6 +218,9 @@ begin
     new.forward_at := null;
     new.forward_subject := null;
     new.forward_body := null;
+    if tg_table_name = 'private_messages' then
+      new.same_key := null; -- it was made of those words too
+    end if;
   end if;
   return new;
 end;
@@ -308,8 +334,36 @@ end;
 $$;
 revoke all on function public._mail_body_ok(text) from public, anon, authenticated;
 
+-- Words in small letters without spaces, punctuation, signs and unseen characters. The ranges stand beside the classes, for what a class
+-- holds outside the plain letters is the database's own setting.
+create or replace function public._mail_bare(p_words text)
+returns text
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select regexp_replace(lower(coalesce(p_words, '')),
+    '[[:space:][:punct:][:cntrl:]\u0001-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u00A9\u00AB-\u00B4\u00B6-\u00B9\u00BB-\u00BF\u00D7\u00F7'
+    || '\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u2000-\u206F\u2E00-\u2E7F\u2800\u3000-\u3003\u3008-\u3020\u3030\u3164'
+    || '\uFE00-\uFE19\uFE30-\uFE6F\uFEFF\uFF01-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65\uFFA0\uFFF0-\uFFFB\U000E0000-\U000E0FFF]', '', 'g');
+$$;
+revoke all on function public._mail_bare(text) from public, anon, authenticated;
+
+-- One key for the same message: its own words, then the forwarded ones, bare, without the public name of the person it goes to. None for a
+-- short message: fewer than 20 signs left.
+create or replace function public._mail_same_key(p_body text, p_forward_body text, p_name text)
+returns uuid
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select case when char_length(w.t) >= 20 then md5(w.t)::uuid end
+    from (select replace(public._mail_bare(public._mail_plain(p_body) || public._mail_plain(p_forward_body)), public._mail_bare(p_name), '') as t) w;
+$$;
+revoke all on function public._mail_same_key(text, text, text) from public, anon, authenticated;
+
 -- -- 4. who may write to whom -----------------------------------------------------------------------------------------------
--- The switch on Yes, the account active and no request to delete it standing. A definer, for account_is_active is read with no caller's
+-- The choice is not 'nobody', the account active and no request to delete it standing. A definer, for account_is_active is read with no caller's
 -- own rights (232); granted to nobody.
 create or replace function public._mail_open(p_user uuid)
 returns boolean
@@ -319,7 +373,7 @@ security definer
 set search_path = public, pg_temp
 as $$
   select public.account_is_active(p_user)
-     and exists (select 1 from public.profiles p where p.id = p_user and p.private_messages_on)
+     and exists (select 1 from public.profiles p where p.id = p_user and p.private_messages_from <> 'nobody')
      and not exists (select 1 from public.deletion_requests d where d.user_id = p_user and d.status in ('requested', 'processing'));
 $$;
 revoke all on function public._mail_open(uuid) from public, anon, authenticated;
@@ -339,8 +393,9 @@ as $$
 $$;
 revoke all on function public._mail_may_write(uuid, uuid) from public, anon, authenticated;
 
--- The one lookup, for the search and for a send.
-create or replace function public._mail_find(p_from uuid, p_account_id text)
+-- The one lookup, for the search and for a send: by the account ID, or by the public name of a person whose choice is 'anyone', in any case
+-- of letters and with spaces around it. An ID always holds a hyphen and a name never does.
+create or replace function public._mail_find(p_from uuid, p_to text)
 returns uuid
 language sql
 stable
@@ -348,10 +403,39 @@ set search_path = public, pg_temp
 as $$
   select p.id
     from public.profiles p
-   where p.account_number = upper(regexp_replace(p_account_id, '^\s+|\s+$', '', 'g'))
+   where (p.account_number = upper(regexp_replace(p_to, '^\s+|\s+$', '', 'g'))
+          or (lower(p.external_name) = lower(regexp_replace(p_to, '^\s+|\s+$', '', 'g')) and p.private_messages_from = 'anyone'))
      and public._mail_may_write(p_from, p.id);
 $$;
 revoke all on function public._mail_find(uuid, text) from public, anon, authenticated;
+
+-- Whether the one has ever written to the other, in any conversation; a deleted message counts.
+create or replace function public._mail_wrote(p_from uuid, p_to uuid)
+returns boolean
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select exists (select 1 from public.private_thread_people r join public.private_messages m on m.thread_id = r.thread_id
+                  where r.user_id = p_to and m.sender_id = p_from);
+$$;
+revoke all on function public._mail_wrote(uuid, uuid) from public, anon, authenticated;
+
+-- The wait: a conversation (this one, or any) that the one opened by the other's public name, while the other has never written to them.
+-- Nothing else is asked: no choice, no block, no deletion.
+create or replace function public._mail_waits(p_from uuid, p_to uuid, p_thread uuid default null)
+returns boolean
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select exists (select 1 from public.private_threads t
+                   join public.private_thread_people f on f.thread_id = t.id and f.user_id = p_from and f.seat = 1
+                   join public.private_thread_people o on o.thread_id = t.id and o.user_id = p_to
+                  where t.by_name and (p_thread is null or t.id = p_thread))
+     and not public._mail_wrote(p_to, p_from);
+$$;
+revoke all on function public._mail_waits(uuid, uuid, uuid) from public, anon, authenticated;
 
 create or replace function public._mail_name(p_user uuid)
 returns text
@@ -363,7 +447,7 @@ as $$
 $$;
 revoke all on function public._mail_name(uuid) from public, anon, authenticated;
 
-create or replace function public.find_person_to_write(p_account_id text)
+create or replace function public.find_person_to_write(p_to text)
 returns table (name text)
 language plpgsql
 security definer
@@ -376,7 +460,7 @@ begin
   if public._consume_action_rate_limit(v_me, 'private_message_find', 3600) > 30 then
     raise exception 'mail_limit_find';
   end if;
-  return query select public._mail_name(f.id) from public._mail_find(v_me, p_account_id) as f(id) where f.id is not null;
+  return query select public._mail_name(f.id) from public._mail_find(v_me, p_to) as f(id) where f.id is not null;
 end;
 $$;
 revoke all on function public.find_person_to_write(text) from public, anon;
@@ -566,15 +650,59 @@ security definer
 set search_path = public, pg_temp
 as $$
   select jsonb_build_object('id', c.thread_id, 'subject', c.subject, 'name', public._mail_name(c.other_id),
-           'can_write', public._mail_may_write(auth.uid(), c.other_id), 'blocked', c.blocked, 'archived', c.archived,
+           -- while I wait, can_write is false and waits true, whatever the other person has done since
+           'can_write', not w.i_wait and public._mail_may_write(auth.uid(), c.other_id), 'blocked', c.blocked, 'archived', c.archived,
+           'waits', w.i_wait, 'by_name', public._mail_waits(c.other_id, auth.uid(), c.thread_id),
            'messages', public._mail_messages(auth.uid(), c.thread_id))
     from public._mail_conversations(auth.uid()) c
+   cross join lateral (select public._mail_waits(auth.uid(), c.other_id, c.thread_id) as i_wait) w
    where c.thread_id = p_thread;
 $$;
 revoke all on function public.get_my_mail_thread(uuid) from public, anon;
 grant execute on function public.get_my_mail_thread(uuid) to authenticated;
 
 -- -- 6. writing -------------------------------------------------------------------------------------------------------------
+-- The same message, counted after a send over its sender's last 24 hours: three times to this person, or to five people who have never
+-- written to the sender, puts one automatic row on the staff's list. While that row is open the latest count and time stand in it; a
+-- dismissed one stays as it is; a resolved one is left and a new one opened. Nothing is refused and the sender is told nothing.
+create or replace function public._flag_same_message(p_message uuid)
+returns void
+language plpgsql
+set search_path = public, pg_temp
+as $$
+declare
+  v_sender uuid;
+  v_other  uuid;
+  v_key    uuid;
+  v_at     timestamptz;
+  v_times  integer;
+  v_people integer;
+begin
+  select m.sender_id, o.user_id, m.same_key, m.created_at into v_sender, v_other, v_key, v_at
+    from public.private_messages m join public.private_thread_people o on o.thread_id = m.thread_id and o.user_id <> m.sender_id
+   where m.id = p_message;
+  select count(*) filter (where o.user_id = v_other),
+         count(distinct o.user_id) filter (where not public._mail_wrote(o.user_id, v_sender))
+    into v_times, v_people
+    from public.private_messages m join public.private_thread_people o on o.thread_id = m.thread_id and o.user_id <> m.sender_id
+   where m.sender_id = v_sender and m.same_key = v_key and m.created_at > v_at - interval '24 hours';
+  if v_people < 5 and v_times < 3 then return; end if;
+  insert into public.private_message_reports as r (message_id, reported_id, automatic, automatic_count, same_key, reason, subject, body, sent_at,
+                                                   forward_kind, forward_writer_id, forward_at, forward_subject, forward_body)
+    select m.id, m.sender_id, case when v_people >= 5 then 'many_people' else 'one_person' end, case when v_people >= 5 then v_people else v_times end,
+           m.same_key, 'repeated_message', case when s.seat = 1 then t.subject end, m.body, m.created_at, -- the subject as in a report
+           m.forward_kind, m.forward_writer_id, m.forward_at, m.forward_subject, m.forward_body
+      from public.private_messages m
+      join public.private_threads t on t.id = m.thread_id
+      join public.private_thread_people s on s.thread_id = m.thread_id and s.user_id = m.sender_id
+     where m.id = p_message
+    on conflict (reported_id, same_key) where automatic is not null and status <> 'resolved' do update
+      set automatic = excluded.automatic, automatic_count = excluded.automatic_count, updated_at = now()
+      where r.status = 'open';
+end;
+$$;
+revoke all on function public._flag_same_message(uuid) from public, anon, authenticated;
+
 create or replace function public.send_private_message(
   p_key uuid,
   p_body text,
@@ -603,6 +731,8 @@ declare
   v_f_at    timestamptz;
   v_f_subj  text;
   v_f_body  text;
+  v_by_name boolean := position('-' in coalesce(p_to, '-')) = 0; -- an account ID always holds a hyphen, a public name never
+  v_same    uuid;
 begin
   if v_me is null then raise exception 'mail_off'; end if;
   if p_key is null or (p_to is null) = (p_thread is null) then raise exception 'mail_state'; end if;
@@ -655,10 +785,15 @@ begin
   if p_thread is not null then
     select c.thread_id, c.other_id into v_thread, v_other from public._mail_conversations(v_me) c where c.thread_id = p_thread;
     if v_thread is null then raise exception 'mail_gone'; end if;
+    if public._mail_waits(v_me, v_other, v_thread) then raise exception 'mail_wait'; end if;
   else
+    -- before the lookup, so that the one who waits hears the same whatever the other person has done since
+    if v_by_name and exists (select 1 from public.profiles p
+                              where lower(p.external_name) = lower(regexp_replace(p_to, '^\s+|\s+$', '', 'g')) and public._mail_waits(v_me, p.id)) then
+      raise exception 'mail_wait';
+    end if;
     v_other := public._mail_find(v_me, p_to);
-    if v_other is null or not exists (select 1 from public.private_messages m join public.private_thread_people o on o.thread_id = m.thread_id
-                                       where m.sender_id = v_me and o.user_id = v_other) then
+    if v_other is null or not public._mail_wrote(v_me, v_other) then
       -- the people of the last 24 hours to whom this sender opened the first conversation, never having written to them before
       select count(distinct o.user_id) >= 10 into v_full
         from public.private_messages m
@@ -685,15 +820,17 @@ begin
     if v_at is null then raise exception 'mail_gone'; end if;
   else
     v_at := clock_timestamp();
-    insert into public.private_threads (subject, created_at, last_at) values (v_subject, v_at, v_at) returning id into v_thread;
+    insert into public.private_threads (subject, by_name, created_at, last_at) values (v_subject, v_by_name, v_at, v_at) returning id into v_thread;
     insert into public.private_thread_people (thread_id, user_id, seat) values (v_thread, v_me, 1), (v_thread, v_other, 2);
   end if;
+  v_same := public._mail_same_key(p_body, v_f_body, (select p.external_name from public.profiles p where p.id = v_other));
   insert into public.private_messages (id, thread_id, sender_id, sender_key, body, created_at,
-                                       forward_kind, forward_writer_id, forward_at, forward_subject, forward_body)
-    values (v_message, v_thread, v_me, p_key, p_body, v_at, v_f_kind, v_f_who, v_f_at, v_f_subj, v_f_body);
+                                       forward_kind, forward_writer_id, forward_at, forward_subject, forward_body, same_key)
+    values (v_message, v_thread, v_me, p_key, p_body, v_at, v_f_kind, v_f_who, v_f_at, v_f_subj, v_f_body, v_same);
   -- back to the inbox of the person it reaches
   update public.private_thread_people p set archived_at = null
    where p.thread_id = v_thread and p.user_id = v_other and p.archived_at is not null;
+  if v_same is not null then perform public._flag_same_message(v_message); end if;
   return query select v_thread, v_message, v_at;
 end;
 $$;
@@ -744,7 +881,7 @@ begin
     if p_state = 'deleted' and v_n > 0 then
       -- what both have deleted loses its words, and a conversation both have deleted whole its subject
       update public.private_messages m
-         set body = null, forward_kind = null, forward_writer_id = null, forward_at = null, forward_subject = null, forward_body = null
+         set body = null, same_key = null, forward_kind = null, forward_writer_id = null, forward_at = null, forward_subject = null, forward_body = null
        where m.thread_id = any(v_ids) and m.body is not null
          and m.created_at <= (select min(p.deleted_before) from public.private_thread_people p where p.thread_id = m.thread_id);
       update public.private_threads t set subject = null
@@ -782,36 +919,36 @@ $$;
 revoke all on function public.set_my_mail_state(text, uuid[], text) from public, anon;
 grant execute on function public.set_my_mail_state(text, uuid[], text) to authenticated;
 
--- -- 8. the switch, the blocks, a report --------------------------------------------------------------------------------------
+-- -- 8. who can write, the blocks, a report --------------------------------------------------------------------------------------
 create or replace function public.get_my_mail_settings()
-returns table (messages_on boolean, account_id text)
+returns table (messages_from text, account_id text, public_name text)
 language sql
 stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select p.private_messages_on, p.account_number from public.profiles p where p.id = auth.uid();
+  select p.private_messages_from, p.account_number, p.external_name from public.profiles p where p.id = auth.uid();
 $$;
 revoke all on function public.get_my_mail_settings() from public, anon;
 grant execute on function public.get_my_mail_settings() to authenticated;
 
--- Answers the switch as it stands after the call. An account that is not active changes nothing.
-create or replace function public.set_my_mail_switch(p_on boolean)
-returns boolean
+-- Answers the choice as it stands after the call. An account that is not active changes nothing.
+create or replace function public.set_my_mail_from(p_from text)
+returns text
 language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
 begin
-  if p_on is null then raise exception 'mail_state'; end if;
+  if p_from is null or p_from not in ('anyone', 'id', 'nobody') then raise exception 'mail_state'; end if;
   perform 1 from public.profiles p where p.id = auth.uid() for no key update; -- a closing that is under way ends first, and is seen
-  update public.profiles p set private_messages_on = p_on
-   where p.id = auth.uid() and p.private_messages_on <> p_on and public.account_is_active(p.id);
-  return coalesce((select p.private_messages_on from public.profiles p where p.id = auth.uid()), false);
+  update public.profiles p set private_messages_from = p_from
+   where p.id = auth.uid() and p.private_messages_from <> p_from and public.account_is_active(p.id);
+  return coalesce((select p.private_messages_from from public.profiles p where p.id = auth.uid()), 'nobody');
 end;
 $$;
-revoke all on function public.set_my_mail_switch(boolean) from public, anon;
-grant execute on function public.set_my_mail_switch(boolean) to authenticated;
+revoke all on function public.set_my_mail_from(text) from public, anon;
+grant execute on function public.set_my_mail_from(text) to authenticated;
 
 create or replace function public.block_person_in_mail(p_thread uuid)
 returns void
@@ -901,7 +1038,7 @@ security definer
 set search_path = public, pg_temp
 as $$
   select jsonb_build_object(
-    'messages_on', (select p.private_messages_on from public.profiles p where p.id = auth.uid()),
+    'who_can_write', (select p.private_messages_from from public.profiles p where p.id = auth.uid()),
     'blocked', coalesce((select jsonb_agg(jsonb_build_object('name', b.name, 'at', b.at) order by b.at, b.id) from public.list_my_mail_blocks() b), '[]'::jsonb),
     'conversations', coalesce((
       select jsonb_agg(jsonb_build_object('id', c.thread_id, 'subject', c.subject, 'name', public._mail_name(c.other_id), 'archived', c.archived,
@@ -912,7 +1049,8 @@ revoke all on function public.get_my_mail_export() from public, anon;
 grant execute on function public.get_my_mail_export() to authenticated;
 
 -- -- 10. the staff -------------------------------------------------------------------------------------------------------------
--- A reported message, by its own id: the one road by which staff read one, and each reading leaves its line in the audit log.
+-- A reported or automatically flagged message, by its own id: the one road by which staff read one, and each reading leaves its line in the
+-- audit log. Of an automatic row they see that it is one, its count and its time, and never to whom the others went.
 create or replace function public.read_reported_message(p_message uuid)
 returns jsonb
 language plpgsql
@@ -931,8 +1069,10 @@ begin
            'writer', jsonb_build_object('name', public._mail_name(r.reported_id),
                                         'account_id', (select p.account_number from public.profiles p where p.id = r.reported_id)),
            'forwarded', f.said || case when f.said ? 'body' then jsonb_build_object('body', public._mail_plain(f.said ->> 'body', true)) else '{}'::jsonb end,
-           'reports', (select jsonb_agg(jsonb_build_object('name', public._mail_name(x.reporter_id), 'account_id', p.account_number,
-                                                           'reason', x.reason, 'note', x.note, 'status', x.status, 'at', x.updated_at)
+           'reports', (select jsonb_agg(case when x.automatic is not null
+                                             then jsonb_build_object('automatic', x.automatic, 'count', x.automatic_count, 'at', x.updated_at)
+                                             else jsonb_build_object('name', public._mail_name(x.reporter_id), 'account_id', p.account_number,
+                                                                     'reason', x.reason, 'note', x.note, 'status', x.status, 'at', x.updated_at) end
                                         order by x.updated_at, x.id)
                          from public.private_message_reports x left join public.profiles p on p.id = x.reporter_id
                         where x.message_id = r.message_id))
@@ -977,9 +1117,10 @@ as $$
     union all
     select 'comment', cr.comment_id, cr.id, cr.user_id, cr.reason, cr.created_at from public.gallery_comment_reports cr where cr.status = 'open'
     union all -- 263
-    select 'message', pr.message_id, pr.id, pr.reporter_id, pr.reason, pr.created_at from public.private_message_reports pr where pr.status = 'open'
+    select 'message', pr.message_id, pr.id, coalesce(pr.reporter_id, pr.reported_id), pr.reason, pr.created_at from public.private_message_reports pr where pr.status = 'open'
   ), nth as (
-    select one.*, row_number() over (partition by one.user_id order by one.created_at, one.id) as n
+    select one.*, row_number() over (partition by one.user_id, one.kind = 'message' and one.reason = 'repeated_message' /* 263: a sender's automatic rows, a line of their own */
+                                     order by one.created_at, one.id) as n
       from one where public.current_user_is_privileged()
   ), g as (
     select nth.kind, nth.target_id, min(nth.n) as n, count(*)::integer as c, array_agg(distinct nth.reason) as reasons, max(nth.created_at) as latest
@@ -1046,6 +1187,11 @@ begin
       set status = clean_status, updated_at = now()
       where message_id = p_target_id and status = 'open';
     get diagnostics moved = row_count;
+    -- an automatic row dismissed keeps of the message its key, its count and its times alone
+    update public.private_message_reports
+      set message_id = null, subject = null, body = null,
+          forward_kind = null, forward_writer_id = null, forward_at = null, forward_subject = null, forward_body = null
+      where message_id = p_target_id and automatic is not null and status = 'dismissed';
   else
     raise exception 'Invalid report kind: %', p_kind;
   end if;
@@ -1067,3 +1213,66 @@ begin
   return moved;
 end;
 $$;
+
+-- -- 11. a person's page in the Gallery --------------------------------------------------------------------------------------
+-- 231's body, with the two lines marked 263: whether this person takes messages by their public name. It says what the person chose, and
+-- nothing of any block.
+create or replace function public.list_gallery_by_maker_name(
+  maker_name text,
+  after_score bigint default null,
+  after_published timestamptz default null,
+  after_id uuid default null
+)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  with person as (
+    select p.id, p.external_name, p.private_messages_from = 'anyone' and public._mail_open(p.id) as takes_messages -- 263
+      from public.profiles p
+     where maker_name ~ '^[A-Za-z0-9_]{3,24}$'
+       and lower(p.external_name) = lower(maker_name)
+       and p.banned_at is null
+       and p.disabled_at is null
+       and p.deleted_at is null
+     limit 1
+  ),
+  ranked as (
+    select r.*,
+           coalesce(r.net_votes, 0)::bigint * 20 + coalesce(r.view_count, 0)::bigint as score,
+           coalesce(r.published_at, '-infinity'::timestamptz) as published_key
+      from public._gallery_public_tile_rows() r
+      join person on r.owner_id = person.id
+      join public.settlements s on s.id = r.id
+     where s.is_public = true
+       and s.moderation_banned_at is null
+       and s.admin_deleted_at is null
+  ),
+  paged as (
+    select k.id, k.public_slug, k.name, k.tier, k.published_at, k.updated_at, k.view_count, k.is_curated,
+           k.gallery_description, k.gallery_image_url, k.gallery_image_alt, k.gallery_tags, k.population, k.terrain,
+           k.government_type, k.magic_level, k.stability, k.primary_resource, k.threat_level, k.culture, k.prosperity,
+           k.primary_deity, k.at_war, k.net_votes, k.comment_count, k.aliveness, k.reactions,
+           k.score, k.published_key
+      from ranked k
+     where after_score is null
+        or (k.score, k.published_key, k.id) < (after_score, coalesce(after_published, '-infinity'::timestamptz), after_id)
+     order by k.score desc, k.published_key desc, k.id desc
+     limit 20
+  )
+  select case when exists (select 1 from person) then
+    jsonb_build_object(
+      'maker_name', (select person.external_name from person),
+      'settlement_count', (select count(*) from ranked),
+      'takes_messages', (select person.takes_messages from person), -- 263
+      'settlements', coalesce(
+        (select jsonb_agg(to_jsonb(g) - 'score' - 'published_key' order by g.score desc, g.published_key desc, g.id desc)
+           from paged g),
+        '[]'::jsonb)
+    )
+  end;
+$$;
+revoke execute on function public.list_gallery_by_maker_name(text, bigint, timestamptz, uuid) from public;
+grant execute on function public.list_gallery_by_maker_name(text, bigint, timestamptz, uuid) to authenticated, anon;

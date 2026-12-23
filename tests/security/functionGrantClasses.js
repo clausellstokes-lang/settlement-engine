@@ -132,6 +132,9 @@
  * NOBODY and three trigger functions TRIGGER (revoked from public, anon and authenticated). The three functions 263 re-states keep their rows.
  * + 1 NOBODY, by hand: 263 creates _reads_as_an_id(text), revoked likewise (the owner, 2026-12-23: a public name never has an account ID's form).
  * USER +14, NOBODY +11, TRIGGER +2.
+ * MESSAGES 3 (2026-12-23), by hand, by the grants the same file states: set_my_mail_from(text) in the place of set_my_mail_switch(boolean);
+ * the wait, the key of the same message and its flag, five helpers, NOBODY (revoked from public, anon and authenticated).
+ * list_gallery_by_maker_name keeps its row. NOBODY +5.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -158,8 +161,8 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_founder_chair_bio(text)": "a holder's own line: a chair's holder alone, signed in; 255 revokes it from anon and public",
+  "set_my_mail_from(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_my_mail_state(text,uuid[],text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
-  "set_my_mail_switch(boolean)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
   "unblock_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
@@ -242,6 +245,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_edit_parts()": 'NOBODY', // 259
   "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_eye_press(uuid,text[],boolean)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
+  "_flag_same_message(uuid)": 'NOBODY', // 263
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
   "_founder_transfer_dial(text,integer)": 'SERVER',
   "_gallery_apply_member_overrides(jsonb,jsonb,jsonb,boolean,boolean,boolean)": 'NOBODY',
@@ -320,6 +324,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_import_campaign_shape(jsonb)": 'NOBODY',
   "_import_patch_campaign_members(jsonb,uuid,boolean,timestamp with time zone)": 'NOBODY',
   "_log_founder_transfer_event(uuid,text,text,jsonb)": 'SERVER',
+  "_mail_bare(text)": 'NOBODY', // 263
   "_mail_body_ok(text)": 'NOBODY', // 263
   "_mail_conversations(uuid)": 'NOBODY', // 263
   "_mail_find(uuid,text)": 'NOBODY', // 263
@@ -330,6 +335,9 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_mail_notices(uuid)": 'NOBODY', // 263
   "_mail_open(uuid)": 'NOBODY', // 263
   "_mail_plain(text,boolean)": 'NOBODY', // 263
+  "_mail_same_key(text,text,text)": 'NOBODY', // 263
+  "_mail_waits(uuid,uuid,uuid)": 'NOBODY', // 263
+  "_mail_wrote(uuid,uuid)": 'NOBODY', // 263
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
@@ -785,8 +793,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_founder_display_optin(text,text)": 'USER',
   "set_gallery_comment_hidden(uuid,boolean,text,uuid)": 'SERVER',
   "set_my_email_preference(uuid,text,boolean)": 'USER',
+  "set_my_mail_from(text)": 'USER', // 263
   "set_my_mail_state(text,uuid[],text)": 'USER', // 263
-  "set_my_mail_switch(boolean)": 'USER', // 263
   "set_my_security_answers(text,text,text,text)": 'USER',
   "set_my_telemetry_consent(uuid,jsonb,text)": 'USER',
   "set_ticket_status(uuid,uuid,text,text)": 'SERVER',

@@ -127,7 +127,10 @@ describe('the lists print what they printed, and the settlements shared before t
     expect((await triggers()).filter((t) => t.tgname !== 'trg_gallery_tile_kept')).toEqual(on);
     expect((await q('select name from public.settlements where gallery_tile is null order by name')).map((r) => r.name)).toEqual(['Kept', 'Linked']);
     expect(await lists(old), 'after 234').toEqual(printed);
-    expect(await lists(db), 'the whole chain').toEqual(JSON.parse(JSON.stringify(printed)));
+    // 263 adds one field to a person's settlements by name: whether they take messages
+    const whole = JSON.parse(JSON.stringify(printed));
+    whole.byName[0].r.takes_messages = true;
+    expect(await lists(db), 'the whole chain').toEqual(whole);
     expect(printed.newest).toHaveLength(TOWNS.length);
     const bracken = printed.newest.map((x) => x.r).find((r) => r.name === 'Bracken');
     expect([bracken.government_type, bracken.primary_deity]).toEqual([`government of ${PHRASE} and ${PHRASE}`, `deity of ${PHRASE} and ${PHRASE}`]);

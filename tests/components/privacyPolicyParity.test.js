@@ -118,7 +118,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
   it('what it says of private messages is what 263 does (the owner\'s orders of 2026-12-23)', () => {
     const mail = read('supabase/migrations/263_private_messages.sql');
     // on for every account until its person changes it, in both directions
-    expect(mail).toContain('add column if not exists private_messages_on boolean not null default true');
+    expect(mail).toContain("add column if not exists private_messages_from text not null default 'anyone'");
     expect(printed).toContain('“Private messages”, on the same page, is set to “Yes” until you change it.');
     expect(printed).toContain('nobody can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you.');
     // the words go once both have deleted them; a closed account takes its conversations, its forwarded words and the reports with it

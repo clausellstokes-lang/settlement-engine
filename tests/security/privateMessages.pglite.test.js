@@ -1,8 +1,9 @@
 /**
  * tests/security/privateMessages.pglite.test.js: migration 263 on the whole chain, called as the browser calls it (role authenticated).
  * PRIVATE MESSAGES: a third person reaches nothing by any function; a search answers one and the same for every reason it finds
- * nobody; no answer holds an account's uuid; the switch, the block, the closed account; the limits; the format; delete on one side and
- * on both; an account deleted; forwarding only what one can see; staff read a reported message alone.
+ * nobody; no answer holds an account's uuid; who can write to a person, the block, the closed account; the wait of who found somebody by
+ * their public name; the limits; the format; delete on one side and on both; an account deleted; forwarding only what one can see; staff
+ * read a reported message alone, and the one copy of a message sent many times.
  * PGlite holds one session: two sends at the same time are guarded here by the locks a send holds to its transaction's end.
  */
 import { readFileSync } from 'node:fs';
@@ -23,10 +24,11 @@ const TABLES = ['private_threads', 'private_thread_people', 'private_messages', 
 const CALLS = ['get_my_mail_counts()', 'list_my_mail(text,text,integer,timestamp with time zone,text)', 'get_my_mail_thread(uuid)',
   'find_person_to_write(text)', 'send_private_message(uuid,text,text,uuid,text,text,uuid)', 'set_my_mail_state(text,uuid[],text)',
   'block_person_in_mail(uuid)', 'unblock_person_in_mail(uuid)', 'list_my_mail_blocks()', 'report_private_message(uuid,text,text)',
-  'get_my_mail_settings()', 'set_my_mail_switch(boolean)', 'get_my_mail_export()', 'read_reported_message(uuid)'];
+  'get_my_mail_settings()', 'set_my_mail_from(text)', 'get_my_mail_export()', 'read_reported_message(uuid)'];
 const HELPERS = ['_private_forward_gone()', '_private_thread_unpaired()', '_purge_private_mail(uuid)', '_mail_plain(text,boolean)',
   '_mail_body_ok(text)', '_mail_open(uuid)', '_mail_may_write(uuid,uuid)', '_mail_find(uuid,text)', '_mail_name(uuid)',
-  '_mail_conversations(uuid)', '_mail_notices(uuid)', '_mail_forwarded(text,uuid,timestamp with time zone,text,text)', '_mail_messages(uuid,uuid)'];
+  '_mail_conversations(uuid)', '_mail_notices(uuid)', '_mail_forwarded(text,uuid,timestamp with time zone,text,text)', '_mail_messages(uuid,uuid)',
+  '_mail_wrote(uuid,uuid)', '_mail_waits(uuid,uuid,uuid)', '_mail_bare(text)', '_mail_same_key(text,text,text)', '_flag_same_message(uuid)'];
 
 describe('263: private messages', () => {
   let db;
@@ -63,7 +65,11 @@ describe('263: private messages', () => {
   const counts = async (who) => (await as(who, 'select * from public.get_my_mail_counts()'))[0];
   const state = async (who, source, ids, to) => (await as(who, 'select public.set_my_mail_state($1, $2, $3) as n', [source, ids, to]))[0].n;
   const find = (who, accountId) => as(who, 'select * from public.find_person_to_write($1)', [accountId]);
-  const turn = async (who, on) => (await as(who, 'select public.set_my_mail_switch($1) as s', [on]))[0].s;
+  const from = async (who, choice) => (await as(who, 'select public.set_my_mail_from($1) as s', [choice]))[0].s;
+  /** Closed to private messages, and open to everyone again. */
+  const turn = (who, on) => from(who, on ? 'anyone' : 'nobody');
+  const NAME = Object.fromEntries(Object.entries(PEOPLE).map(([name, u]) => [u, name]));
+  const sendByName = (who, to, more = {}) => send(who, { to: NAME[to] ?? to, subject: 'By your name', ...more });
   const block = (who, t) => as(who, 'select public.block_person_in_mail($1)', [t]);
   const unblock = (who, b) => as(who, 'select public.unblock_person_in_mail($1)', [b]);
   const blocks = (who) => as(who, 'select * from public.list_my_mail_blocks()');
@@ -90,7 +96,7 @@ describe('263: private messages', () => {
   beforeEach(async () => {
     await db.exec(`truncate ${TABLES.map((t) => `public.${t}`).join(', ')}, public.user_action_rate_limits, public.deletion_requests, public.operator_messages,
       public.gallery_comment_notices, public.gallery_comments cascade;
-      update public.profiles set private_messages_on = true, banned_at = null, disabled_at = null, deleted_at = null;`);
+      update public.profiles set private_messages_from = 'anyone', banned_at = null, disabled_at = null, deleted_at = null;`);
   });
 
   it('the file applies whole, and a second time', async () => {
@@ -109,9 +115,9 @@ describe('263: private messages', () => {
         expect(r, t).toEqual({ on: true, policies: 0, anon: false, signed_in: false });
         await expect(as(ANN, `select * from public.${t}`), t).rejects.toThrow('permission denied');
       }
-      await expect(as(ANN, 'update public.profiles set private_messages_on = false where id = $1', [ANN])).rejects.toThrow('permission denied');
-      // nor is another person's switch read from the profiles
-      expect(await as(ANN, 'select private_messages_on as s from public.profiles where id = any($1)', [[ANN, BEN]])).toEqual([{ s: true }]);
+      await expect(as(ANN, "update public.profiles set private_messages_from = 'nobody' where id = $1", [ANN])).rejects.toThrow('permission denied');
+      // nor is another person's choice read from the profiles
+      expect(await as(ANN, 'select private_messages_from as s from public.profiles where id = any($1)', [[ANN, BEN]])).toEqual([{ s: 'anyone' }]);
     });
 
     it('a signed-in person has the calls and none of the helpers, a visitor neither', async () => {
@@ -140,8 +146,9 @@ describe('263: private messages', () => {
       expect(await blocks(null)).toEqual([]);
       expect(await code(report(null, m))).toBe('mail_gone');
       expect(await as(null, 'select * from public.get_my_mail_settings()')).toEqual([]);
-      expect(await turn(null, false)).toBe(false);
-      expect(await exported(null)).toEqual({ messages_on: null, blocked: [], conversations: [] });
+      expect(await turn(null, false)).toBe('nobody');
+      expect(await turn(null, true)).toBe('nobody');
+      expect(await exported(null)).toEqual({ who_can_write: null, blocked: [], conversations: [] });
       expect(await all()).toEqual(before);
     });
 
@@ -170,7 +177,7 @@ describe('263: private messages', () => {
       expect(await code(block(CAT, t))).toBe('mail_gone');
       await as(CAT, 'select public.unblock_person_in_mail($1)', [bensBlock]);
       expect(await blocks(CAT)).toEqual([]);
-      expect(await exported(CAT)).toEqual({ messages_on: true, blocked: [], conversations: [] });
+      expect(await exported(CAT)).toEqual({ who_can_write: 'anyone', blocked: [], conversations: [] });
       expect(await code(readReported(CAT, m))).toBe('Only admins can read reported messages');
       // the same answer as for a conversation that never was
       expect(await refusal(send(CAT, { thread: t }))).toEqual(await refusal(send(CAT, { thread: id(777) })));
@@ -186,26 +193,48 @@ describe('263: private messages', () => {
   describe('the search', () => {
     it('finds by the exact account ID, without regard to case and to spaces around it, and says the public name alone', async () => {
       for (const written of [account[BEN], account[BEN].toLowerCase(), `  ${account[BEN]} \n`]) expect(await find(ANN, written)).toEqual([{ name: 'BenOfTheHill' }]);
-      for (const near of [account[BEN].slice(0, -1), `${account[BEN]}2`, `%`, 'BenOfTheHill', 'benofthehill@example.test', BEN]) expect(await find(ANN, near)).toEqual([]);
+      for (const near of [account[BEN].slice(0, -1), `${account[BEN]}2`, `%`, 'BenOfTheHil', 'BenOfTheHill_', 'Ben Of The Hill', 'B%', '_enOfTheHill', '', 'benofthehill@example.test', BEN]) expect(await find(ANN, near)).toEqual([]);
+    });
+
+    it('finds by the public name in any case of letters and with spaces around it, and says it in its true spelling', async () => {
+      for (const written of ['BenOfTheHill', 'benofthehill', 'BENOFTHEHILL', ' \t benOfTheHill \n']) expect(await find(ANN, written)).toEqual([{ name: 'BenOfTheHill' }]);
+      expect(await code(sendByName(ANN, '  BENofthehill '))).toBe('no refusal');
+      expect(await list(ANN, 'sent')).toMatchObject([{ who: 'BenOfTheHill' }]);
+    });
+
+    it('each of the three choices, from both sides', async () => {
+      const seen = async () => [(await find(ANN, 'BenOfTheHill')).length, (await find(ANN, account[BEN])).length, (await find(BEN, 'Ann_Writes')).length, (await find(BEN, account[ANN])).length];
+      expect(await seen(), 'as every account begins').toEqual([1, 1, 1, 1]);
+      expect(await from(BEN, 'id')).toBe('id');
+      expect(await seen()).toEqual([0, 1, 1, 1]);
+      expect([await code(sendByName(ANN, BEN)), await code(send(ANN, { to: BEN })), await code(sendByName(BEN, ANN))]).toEqual(['mail_not_found', 'no refusal', 'no refusal']);
+      expect(await from(BEN, 'nobody')).toBe('nobody');
+      expect(await seen()).toEqual([0, 0, 0, 0]);
+      expect([await code(sendByName(CAT, BEN)), await code(send(CAT, { to: BEN })), await code(sendByName(BEN, CAT)), await code(send(BEN, { to: CAT }))])
+        .toEqual(['mail_not_found', 'mail_not_found', 'mail_off', 'mail_off']);
+      expect(await from(BEN, 'anyone')).toBe('anyone');
+      expect(await seen()).toEqual([1, 1, 1, 1]);
+      for (const wrong of [null, '', 'Anyone', 'true', 'none']) expect(await code(from(BEN, wrong))).toBe('mail_state');
     });
 
     it('answers letter for letter the same for every reason it finds nobody, and so does a send', async () => {
       const annToCat = (await send(ANN, { to: CAT })).thread;
       const danToAnn = (await send(DAN, { to: ANN })).thread;
       const nobody = 'SF-0000000';
-      const asked = async (accountId) => {
+      const asked = async (written) => {
         // the whole answer, its columns too, and the whole refusal
         await db.exec(`set test.uid = '${ANN}'; set role authenticated;`);
-        const found = await db.query('select * from public.find_person_to_write($1)', [accountId]);
+        const found = await db.query('select * from public.find_person_to_write($1)', [written]);
         await db.exec('reset role;');
-        return JSON.stringify([found, await refusal(send(ANN, { to: accountId, subject: 'A question' }))]);
+        return JSON.stringify([found, await refusal(send(ANN, { to: written, subject: 'A question' }))]);
       };
       const none = await asked(nobody);
       expect(none).toContain('mail_not_found');
+      expect(await asked('No_Such_Name')).toBe(none);
       const reasons = {
         'no ID at all': [null, async () => {}, ''],
         'my own': [ANN, async () => {}],
-        'switch on No': [BEN, () => turn(BEN, false)],
+        'nobody may write': [BEN, () => turn(BEN, false)],
         'I blocked them': [DAN, () => block(ANN, danToAnn)],
         'they blocked me': [CAT, () => block(CAT, annToCat)],
         barred: [CROWD[0], () => q('update public.profiles set banned_at = now() where id = $1', [CROWD[0]])],
@@ -216,16 +245,22 @@ describe('263: private messages', () => {
       };
       for (const [reason, [who, make, written]] of Object.entries(reasons)) {
         await q("delete from public.user_action_rate_limits");
-        if (who && who !== ANN) expect(await find(ANN, account[who]), `${reason}: found before`).toHaveLength(1);
+        for (const by of who && who !== ANN ? [account[who], NAME[who]] : []) expect(await find(ANN, by), `${reason}: found before`).toHaveLength(1);
         await make();
-        expect(await asked(written ?? account[who]), reason).toBe(none);
+        for (const by of written === undefined ? [account[who], NAME[who], NAME[who].toUpperCase()] : [written]) expect(await asked(by), reason).toBe(none);
       }
-      // while my own switch is on No I find nobody, there or not
+      // and where only the account ID is taken, the name is no one's
+      expect(await find(ANN, NAME[HELPER])).toHaveLength(1);
+      await from(HELPER, 'id');
+      expect(await asked(NAME[HELPER])).toBe(none);
+      expect(await find(ANN, account[HELPER])).toHaveLength(1);
+      // while my own choice is 'nobody' I find nobody, there or not
       await q("delete from public.user_action_rate_limits");
       expect(await find(ANN, account[CROWD[5]])).toHaveLength(1);
       await turn(ANN, false);
       const off = await asked(account[CROWD[5]]);
       expect(off).toBe(await asked(nobody));
+      expect(off).toBe(await asked(NAME[CROWD[5]]));
       expect(JSON.parse(off)[0]).toEqual(JSON.parse(none)[0]);
     });
 
@@ -307,11 +342,11 @@ describe('263: private messages', () => {
       expect(got.slice(1).sort()).toEqual(made.map((t) => `person:${t}`).sort());
     });
 
-    it('the switch on No: what stands stays readable, nobody writes to them and they write to nobody', async () => {
+    it('closed to everyone: what stands stays readable, nobody writes to them and they write to nobody', async () => {
       const { thread: t } = await send(ANN, { to: BEN });
-      expect(await as(BEN, 'select * from public.get_my_mail_settings()')).toEqual([{ messages_on: true, account_id: account[BEN] }]);
-      expect(await turn(BEN, false)).toBe(false);
-      expect(await as(BEN, 'select * from public.get_my_mail_settings()')).toEqual([{ messages_on: false, account_id: account[BEN] }]);
+      expect(await as(BEN, 'select * from public.get_my_mail_settings()')).toEqual([{ messages_from: 'anyone', account_id: account[BEN], public_name: 'BenOfTheHill' }]);
+      expect(await turn(BEN, false)).toBe('nobody');
+      expect(await as(BEN, 'select * from public.get_my_mail_settings()')).toEqual([{ messages_from: 'nobody', account_id: account[BEN], public_name: 'BenOfTheHill' }]);
       expect((await thread(BEN, t))).toMatchObject({ can_write: false, messages: [{ mine: false }] });
       expect((await counts(BEN)).people).toBe(1);
       expect(await code(send(BEN, { thread: t }))).toBe('mail_off');
@@ -320,9 +355,18 @@ describe('263: private messages', () => {
       expect((await thread(ANN, t)).can_write).toBe(false);
       await siteMessage(BEN); // the staff's still comes
       expect((await counts(BEN)).site).toBe(1);
-      expect(await turn(BEN, true)).toBe(true);
+      expect(await turn(BEN, true)).toBe('anyone');
       await send(ANN, { thread: t });
-      expect(await code(turn(BEN, null))).toBe('mail_state');
+    });
+
+    it('a conversation that stands goes on where only the account ID is taken, both ways', async () => {
+      const { thread: t } = await sendByName(ANN, BEN);
+      await from(BEN, 'id');
+      await send(BEN, { thread: t });
+      await from(ANN, 'id');
+      await send(ANN, { thread: t });
+      expect(await thread(ANN, t)).toMatchObject({ can_write: true });
+      expect((await thread(BEN, t)).messages).toHaveLength(3);
     });
 
     it('a block closes both ways, never counts, is told to nobody, and is taken off by who set it alone', async () => {
@@ -353,7 +397,7 @@ describe('263: private messages', () => {
         await db.exec(`update public.profiles set ${column} = now() where id = '${BEN}'`);
         expect(await refusal(send(ANN, { thread: t })), column).toEqual(shut);
         expect(await code(send(BEN, { thread: t })), column).toBe('mail_off');
-        expect(await turn(BEN, false), column).toBe(true); // an account that is not active changes nothing
+        expect(await turn(BEN, false), column).toBe('anyone'); // an account that is not active changes nothing
         await db.exec(`update public.profiles set ${column} = null where id = '${BEN}'`);
       }
       await q("insert into public.deletion_requests (user_id, status) values ($1, 'requested')", [BEN]);
@@ -456,8 +500,8 @@ describe('263: private messages', () => {
       expect(await holds('select public.report_private_message($1, $2, $3)', [copy, 'spam', null])).toEqual(['Ann_Writes', 'BenOfTheHill', 'Cat_Watches']);
     });
 
-    it('the switch and a block take their person\'s row before they read it, so that a closing under way is seen', async () => {
-      for (const [name, then] of [['set_my_mail_switch', 'update public.profiles'], ['block_person_in_mail', 'insert into public.private_blocks']]) {
+    it('the choice and a block take their person\'s row before they read it, so that a closing under way is seen', async () => {
+      for (const [name, then] of [['set_my_mail_from', 'update public.profiles'], ['block_person_in_mail', 'insert into public.private_blocks']]) {
         const [{ src }] = await q('select prosrc as src from pg_proc where proname = $1', [name]);
         expect(src.indexOf('for no key update'), name).toBeGreaterThan(0);
         expect(src.indexOf('for no key update'), name).toBeLessThan(src.indexOf(then));
@@ -783,6 +827,316 @@ describe('263: private messages', () => {
     });
   });
 
+  describe('the wait of who found somebody by their public name', () => {
+    const waits = async (who, t) => { const c = await thread(who, t); return [c.can_write, c.waits, c.by_name]; };
+
+    it('takes one message, no second one and no second conversation, until the other person answers', async () => {
+      const { thread: t } = await sendByName(ANN, BEN);
+      expect([await waits(ANN, t), await waits(BEN, t)]).toEqual([[false, true, false], [true, false, true]]);
+      expect(await code(send(ANN, { thread: t }))).toBe('mail_wait');
+      expect(await code(sendByName(ANN, BEN))).toBe('mail_wait');
+      expect(await code(sendByName(ANN, ' BENOFTHEHILL '))).toBe('mail_wait');
+      expect(await q('select 1 from public.private_messages')).toHaveLength(1);
+      await sendByName(ANN, CAT); // each person has their own
+      await send(BEN, { thread: t, body: '<p>Yes.</p>' });
+      expect([await waits(ANN, t), await waits(BEN, t)]).toEqual([[true, false, false], [true, false, false]]);
+      for (let i = 0; i < 3; i += 1) await send(ANN, { thread: t });
+      await sendByName(ANN, BEN);
+      await sendByName(ANN, BEN);
+    });
+
+    it('writing by the account ID waits for nothing, before, beside and after it', async () => {
+      const byId = (await send(ANN, { to: BEN })).thread;
+      await send(ANN, { thread: byId });
+      expect(await waits(ANN, byId)).toEqual([true, false, false]);
+      expect(await waits(BEN, byId)).toEqual([true, false, false]);
+      const byName = (await sendByName(ANN, BEN)).thread;
+      expect(await code(send(ANN, { thread: byName }))).toBe('mail_wait');
+      await send(ANN, { thread: byId });
+      await send(ANN, { to: BEN });
+      expect(await waits(ANN, byId)).toEqual([true, false, false]);
+      expect(await waits(ANN, byName)).toEqual([false, true, false]);
+    });
+
+    it('an answer in another conversation ends it for good, and one that came first leaves none to begin', async () => {
+      const { thread: t } = await sendByName(ANN, BEN);
+      const other = (await send(BEN, { to: ANN })).thread;
+      expect([await waits(ANN, t), await waits(BEN, t)]).toEqual([[true, false, false], [true, false, false]]);
+      await send(ANN, { thread: t });
+      for (const who of [ANN, BEN]) for (const x of [t, other]) await state(who, 'person', [x], 'deleted');
+      await sendByName(ANN, BEN); // for good: also once what they wrote is deleted
+      await sendByName(ANN, BEN);
+      await sendByName(CAT, DAN);
+      expect(await code(sendByName(CAT, DAN))).toBe('mail_wait');
+      const back = (await sendByName(DAN, CAT)).thread; // who answers by a name does not wait either
+      await send(DAN, { thread: back });
+      await sendByName(CAT, DAN);
+    });
+
+    it('two sends at once: the second waits for the first by the lock of their sender, and is asked the wait after it', async () => {
+      const [{ src }] = await q("select prosrc as src from pg_proc where proname = 'send_private_message'");
+      const at = (words) => { const i = src.indexOf(words); expect(i, words).toBeGreaterThan(0); return i; };
+      for (const asked of ['_mail_waits(v_me, v_other, v_thread)', '_mail_waits(v_me, p.id)']) expect(at(asked)).toBeGreaterThan(at('pg_advisory_xact_lock'));
+      const first = await sendByName(ANN, BEN, { k: id(77) });
+      expect(await sendByName(ANN, BEN, { k: id(77) }), 'the same key again is no second message').toEqual(first);
+    });
+
+    it('a deletion on either side, a block, a choice changed and an account barred change nothing of it, and the one who waits is told nothing', async () => {
+      const { thread: t } = await sendByName(ANN, BEN);
+      const told = async () => JSON.stringify([await thread(ANN, t), await list(ANN, 'sent'), await refusal(send(ANN, { thread: t })), await refusal(sendByName(ANN, BEN))]);
+      const before = await told();
+      expect(before).toContain('mail_wait');
+      let theirs;
+      for (const [what, change, back] of [
+        ['a deletion', () => state(BEN, 'person', [t], 'deleted')],
+        ['only by ID', () => from(BEN, 'id'), () => from(BEN, 'anyone')],
+        ['no one', () => from(BEN, 'nobody'), () => from(BEN, 'anyone')],
+        ['barred', () => q('update public.profiles set banned_at = now() where id = $1', [BEN]), () => q('update public.profiles set banned_at = null where id = $1', [BEN])],
+        ['on its way out', () => q("insert into public.deletion_requests (user_id, status) values ($1, 'requested')", [BEN]), () => q('delete from public.deletion_requests')],
+        ['a block', async () => { theirs = (await send(ANN, { to: BEN })).thread; await block(BEN, theirs); }, async () => unblock(BEN, (await blocks(BEN))[0].id)],
+      ]) {
+        await change();
+        const now = await told();
+        if (theirs) expect(JSON.parse(now).filter((_, i) => i !== 1), what).toEqual(JSON.parse(before).filter((_, i) => i !== 1)); // the sent folder holds the second one
+        else expect(now, what).toBe(before);
+        await back?.();
+        expect(await code(send(ANN, { thread: t })), `${what}, taken back`).toBe('mail_wait');
+      }
+      await state(ANN, 'person', [t], 'deleted');
+      expect(await thread(ANN, t)).toBeNull();
+      expect(await code(sendByName(ANN, BEN)), 'also once both have deleted it').toBe('mail_wait');
+    });
+
+    it('10 new people a day counts both ways together', async () => {
+      for (const [i, u] of CROWD.slice(0, 10).entries()) await (i % 2 ? send(ANN, { to: u }) : sendByName(ANN, u));
+      expect([await code(sendByName(ANN, CROWD[10])), await code(send(ANN, { to: CROWD[10] })), await code(sendByName(ANN, 'No_Such_Name'))]).toEqual(Array(3).fill('mail_limit_new'));
+      expect(await code(sendByName(ANN, CROWD[0])), 'who waits hears the wait').toBe('mail_wait');
+    });
+
+    it('it goes with a closed account, and nothing of it is left', async () => {
+      await sendByName(ANN, BEN);
+      await close(BEN);
+      expect(await q('select 1 from public.private_threads')).toEqual([]);
+      expect(await code(sendByName(ANN, BEN))).toBe('mail_not_found');
+    });
+  });
+
+  describe('a person\'s page in the Gallery says whether they take messages', () => {
+    const takes = async (who, name = 'BenOfTheHill') => {
+      await db.exec(`set test.uid = '${who ?? ''}'; set role ${who ? 'authenticated' : 'anon'};`);
+      try { return (await db.query('select public.list_gallery_by_maker_name($1) as r', [name])).rows[0].r; } finally { await db.exec("reset role; set test.uid = '';"); }
+    };
+    it('for each choice, an account on its way out and a closed one; and nothing of a block', async () => {
+      for (const who of [ANN, null]) {
+        for (const [choice, says] of [['anyone', true], ['id', false], ['nobody', false]]) {
+          await from(BEN, choice);
+          expect(await takes(who), choice).toEqual({ maker_name: 'BenOfTheHill', settlement_count: 0, takes_messages: says, settlements: [] });
+        }
+        await from(BEN, 'anyone');
+        await q("insert into public.deletion_requests (user_id, status) values ($1, 'requested')", [BEN]);
+        expect((await takes(who)).takes_messages).toBe(false);
+        await q('delete from public.deletion_requests');
+        await q('update public.profiles set banned_at = now() where id = $1', [BEN]);
+        expect(await takes(who)).toBeNull();
+        await q('update public.profiles set banned_at = null where id = $1', [BEN]);
+      }
+      const { thread: t } = await send(ANN, { to: BEN });
+      const before = await takes(ANN);
+      expect(before.takes_messages).toBe(true);
+      await block(BEN, t);
+      expect(await takes(ANN)).toEqual(before);
+    });
+  });
+
+  describe('the same message sent many times', () => {
+    const WORDS = '<p>Come and see my new shop, it opens on Friday.</p>';
+    const flags = () => q('select automatic, automatic_count as n, status, reporter_id, reported_id, reason, body, subject, message_id, same_key from public.private_message_reports where automatic is not null order by created_at, id');
+    const times = async (n, more = {}, from_ = ANN, to = BEN) => { let last; for (let i = 0; i < n; i += 1) last = await send(from_, { to, body: WORDS, ...more }); return last; };
+    const toCrowd = async (n, body = () => WORDS, more = {}) => { let last; for (const u of CROWD.slice(0, n)) last = await sendByName(ANN, u, { body: body(u), ...more }); return last; };
+    const age = (hours) => db.exec(`update public.private_messages set created_at = created_at - interval '${hours} hours'; update public.private_threads set created_at = created_at - interval '${hours} hours', last_at = last_at - interval '${hours} hours';`);
+    const settle = async (m, to) => (await as(STAFF, 'select public.resolve_report_target($1, $2, $3) as n', ['message', m, to]))[0].n;
+    const queue = () => as(STAFF, 'select * from public.list_open_report_targets()');
+
+    it('to one person: none at two, a flag at three, and the count goes on', async () => {
+      await times(2);
+      expect(await flags()).toEqual([]);
+      const third = await times(1, { subject: 'The third' });
+      expect(await flags()).toMatchObject([{ automatic: 'one_person', n: 3, status: 'open', reporter_id: null, reported_id: ANN, reason: 'repeated_message', body: WORDS, subject: 'The third', message_id: third.message }]);
+      await times(1);
+      expect(await flags()).toMatchObject([{ n: 4, message_id: third.message }]);
+    });
+
+    it('to people who never answered: none at four, a flag at five, whichever way they were found', async () => {
+      await toCrowd(3);
+      await send(ANN, { to: CROWD[3], body: WORDS });
+      expect(await flags()).toEqual([]);
+      await send(ANN, { to: CROWD[4], body: WORDS });
+      expect(await flags()).toMatchObject([{ automatic: 'many_people', n: 5 }]);
+      await send(ANN, { to: CROWD[5], body: WORDS });
+      expect(await flags()).toMatchObject([{ automatic: 'many_people', n: 6 }]);
+    });
+
+    it('people who have written to the sender, in any conversation, do not count', async () => {
+      await send(CROWD[0], { to: ANN });
+      await toCrowd(5);
+      expect(await flags()).toEqual([]);
+      const t = (await list(CROWD[1]))[0].id;
+      await send(CROWD[1], { thread: t });
+      await send(ANN, { to: CROWD[5], body: WORDS });
+      expect(await flags(), 'six written to, two of them have answered').toEqual([]);
+      await send(ANN, { to: CROWD[6], body: WORDS });
+      expect(await flags()).toMatchObject([{ automatic: 'many_people', n: 5 }]);
+    });
+
+    it('capitals, spaces, punctuation, unseen signs, tags and the person\'s own name do not get around it', async () => {
+      for (const body of ['<p>COME and see my new shop; it opens on Friday!!!</p>', '<h3>Come and see</h3><ul><li>my n\u200bew <b>sh</b>op...</li></ul>i t opens on fri\u00adday',
+        '<p>Come and see my new shop, it\u00a0opens \u2014 on Friday \u2026</p>']) await send(ANN, { to: BEN, body });
+      expect(await flags()).toMatchObject([{ automatic: 'one_person', n: 3 }]);
+      await db.exec('truncate public.private_message_reports; truncate public.private_threads cascade;');
+      await toCrowd(5, (u) => `<p>Dear ${CROWD.indexOf(u) % 2 ? NAME[u] : NAME[u].toLowerCase()}, come and see my new shop.</p>`);
+      expect(await flags()).toMatchObject([{ automatic: 'many_people', n: 5 }]);
+    });
+
+    it('other words are other words, in every alphabet', async () => {
+      for (const body of ['<p>Come and see my new shop, it opens on Monday.</p>', WORDS, '<p>Приходите посмотреть мою новую лавку в пятницу.</p>', '<p>Приходите посмотреть мою новую лавку в субботу.</p>']) await send(ANN, { to: BEN, body });
+      expect(new Set((await q('select same_key from public.private_messages')).map((m) => m.same_key)).size).toBe(4);
+      expect(await flags()).toEqual([]);
+      await times(2, { body: '<p>ПРИХОДИТЕ посмотреть мою новую лавку: в пятницу!</p>' });
+      expect(await flags()).toMatchObject([{ n: 3 }]);
+    });
+
+    it('a very short message does not count: 19 signs, and 20 do', async () => {
+      await times(4, { body: '<p>Thanks!</p>' });
+      await times(4, { body: '<p>abcde fghij, klmno pqrs!</p>' });
+      await times(4, { body: `<p>abcde fghij klmno, ${NAME[BEN]}</p>` });
+      expect(await flags()).toEqual([]);
+      expect(await q('select 1 from public.private_messages where same_key is not null')).toEqual([]);
+      await times(3, { body: '<p>abcde fghij, klmno pqrst!</p>' });
+      expect(await flags()).toMatchObject([{ n: 3 }]);
+    });
+
+    it('a forwarded message counts with the words written over it', async () => {
+      const { message: m } = await send(CAT, { to: ANN, body: '<p>A long tale of the river and its ferries.</p>' });
+      for (let i = 0; i < 2; i += 1) await send(ANN, { to: BEN, body: '<p>See!</p>', source: 'person', of: m });
+      await send(ANN, { to: BEN, body: '<p>Look!</p>', source: 'person', of: m });
+      expect(await flags()).toEqual([]);
+      await send(ANN, { to: BEN, body: '<p>See.</p>', source: 'person', of: m });
+      expect(await flags()).toMatchObject([{ automatic: 'one_person', n: 3, body: '<p>See.</p>' }]);
+      expect((await readReported(STAFF, (await flags())[0].message_id)).forwarded).toMatchObject({ from: 'Cat_Watches', body: 'A long tale of the river and its ferries.' });
+      // the first writer's account closes: their words, and the key made of them, go from the messages
+      await close(CAT);
+      expect(await q('select 1 from public.private_messages where same_key is not null or forward_body is not null')).toEqual([]);
+      expect((await readReported(STAFF, (await flags())[0].message_id)).forwarded).toEqual({ gone: true });
+    });
+
+    it('only the last 24 hours count, and each sender alone', async () => {
+      await times(2);
+      await age(24);
+      await times(2);
+      await times(2, {}, CAT);
+      expect(await flags()).toEqual([]);
+      await times(1);
+      expect(await flags()).toMatchObject([{ n: 3, reported_id: ANN }]);
+      await toCrowd(4);
+      await age(24);
+      await db.exec('truncate public.private_message_reports');
+      await sendByName(ANN, CROWD[4], { body: WORDS });
+      expect(await flags()).toEqual([]);
+    });
+
+    it('nothing is refused, nobody is blocked, and the sender is told nothing', async () => {
+      const { thread: t } = await times(5);
+      expect(await flags()).toHaveLength(1);
+      const own = JSON.stringify([await thread(ANN, t), await list(ANN, 'sent'), await exported(ANN), await as(ANN, 'select * from public.get_my_mail_settings()')]);
+      expect(own).toContain('Come and see');
+      expect(own).not.toMatch(/automatic|repeated|same_key|"reported":true/); // anchored: the answers hold the words above
+      expect((await thread(BEN, t)).messages[0].reported, 'nor is who it went to').toBe(false);
+      expect(await q('select 1 from public.private_blocks')).toEqual([]);
+      expect(await code(as(ANN, 'select public._flag_same_message($1)', [id(1)]))).toContain('permission denied');
+      await report(BEN, (await thread(BEN, t)).messages[0].id, 'repeated_message');
+      expect(await q('select reason from public.private_message_reports where automatic is null'), 'the reason is the automatic rows\' own').toEqual([{ reason: 'other' }]);
+    });
+
+    it('staff see the one copy, that it is automatic, its count and its time, and never to whom the others went', async () => {
+      await toCrowd(5);
+      const [{ message_id: m }] = await flags();
+      expect(await queue()).toMatchObject([{ kind: 'message', target_id: m, label: 'Private message', report_count: 1, reasons: ['repeated_message'] }]);
+      await db.exec('truncate public.audit_log cascade');
+      const read = await readReported(STAFF, m);
+      expect(read).toMatchObject({ id: m, subject: 'By your name', words: 'Come and see my new shop, it opens on Friday.', writer: { name: 'Ann_Writes', account_id: account[ANN] } });
+      expect(read.reports).toEqual([{ automatic: 'many_people', count: 5, at: expect.any(String) }]);
+      const said_ = JSON.stringify(read);
+      for (const u of CROWD) expect(said_.includes(NAME[u]) || said_.includes(account[u])).toBe(false);
+      expect(await q('select actor_id, target_user_id, action from public.audit_log')).toEqual([{ actor_id: STAFF, target_user_id: ANN, action: 'read_reported_message' }]);
+      for (const who of [ANN, CROWD[0], HELPER, null]) expect(await code(readReported(who, m))).toBe('Only admins can read reported messages');
+      // a person's report of the same message stands beside it, each as what it is
+      await report(CROWD[4], m, 'spam', 'Again.');
+      expect((await readReported(STAFF, m)).reports).toEqual([{ automatic: 'many_people', count: 5, at: expect.any(String) },
+        expect.objectContaining({ name: 'Crowd_4', reason: 'spam', note: 'Again.', status: 'open' })]);
+      expect(await queue()).toMatchObject([{ target_id: m, report_count: 2, reasons: ['repeated_message', 'spam'] }]);
+    });
+
+    it('a sender\'s automatic rows stand in a line of their own in the queue, not in the line of what they reported', async () => {
+      const mine = [];
+      for (let i = 0; i < 3; i += 1) mine.push((await send(BEN, { to: ANN, body: `<p>Note ${i}</p>` })).message);
+      for (const m of mine) await report(ANN, m);
+      await times(3);
+      const [{ message_id: flagged }] = await flags();
+      await db.exec("update public.private_message_reports set created_at = '2026-01-01'::timestamptz + (case when automatic is null then interval '0' else interval '1 day' end)");
+      const order = (await queue()).map((x) => x.target_id);
+      expect(order).toHaveLength(4);
+      expect(order.indexOf(flagged), 'the first of its line, so before anyone\'s second').toBeLessThan(2);
+    });
+
+    it('dismissed: the copy goes, the key, the count and the times stay, and the same words are not flagged again', async () => {
+      await times(3);
+      const [{ message_id: m, same_key: k }] = await flags();
+      await report(BEN, m, 'spam');
+      expect(await settle(m, 'dismissed')).toBe(2);
+      const [row] = await q('select * from public.private_message_reports where automatic is not null');
+      expect(row).toMatchObject({ message_id: null, subject: null, body: null, forward_kind: null, forward_body: null, note: '', same_key: k, automatic: 'one_person', automatic_count: 3, status: 'dismissed' });
+      expect(row.sent_at && row.created_at && row.updated_at).toBeTruthy();
+      expect(await q('select body, status from public.private_message_reports where automatic is null'), 'a person\'s report keeps its copy').toEqual([{ body: WORDS, status: 'dismissed' }]);
+      await times(2);
+      await toCrowd(5);
+      expect(await flags()).toMatchObject([{ status: 'dismissed', n: 3 }]);
+      expect(await queue()).toEqual([]);
+      await times(3, { body: '<p>Other words, of which there are enough to count.</p>' });
+      expect((await flags()).map((f) => f.status)).toEqual(['dismissed', 'open']);
+    });
+
+    it('resolved: the row stays as it is, and the next hit opens a new one', async () => {
+      await times(3);
+      const [{ message_id: m }] = await flags();
+      expect(await settle(m, 'resolved')).toBe(1);
+      expect(await flags()).toMatchObject([{ status: 'resolved', message_id: m, body: WORDS }]);
+      const next = await times(1);
+      expect(await flags()).toMatchObject([{ status: 'resolved', n: 3 }, { status: 'open', n: 4, message_id: next.message }]);
+      await times(1);
+      expect((await flags()).map((f) => f.n)).toEqual([3, 5]);
+    });
+
+    it('the key goes with the words when both have deleted them, and what is gone counts no more', async () => {
+      const { thread: t } = await times(1);
+      await state(ANN, 'person', [t], 'deleted');
+      expect(await q('select same_key is null as gone from public.private_messages')).toEqual([{ gone: false }]);
+      await state(BEN, 'person', [t], 'deleted');
+      expect(await q('select same_key, body from public.private_messages')).toEqual([{ same_key: null, body: null }]);
+      await times(2);
+      expect(await flags()).toEqual([]);
+    });
+
+    it('a closed account takes its flags with it, and a table holds no row that is half a report and half a flag', async () => {
+      await times(3);
+      await times(3, {}, CAT);
+      await close(ANN);
+      expect((await flags()).map((f) => f.reported_id)).toEqual([CAT]);
+      for (const set of ['automatic = null', `reporter_id = '${BEN}'`, "reason = 'spam'", 'automatic_count = null', 'same_key = null', 'body = null', 'message_id = null']) {
+        await expect(q(`update public.private_message_reports set ${set}`), set).rejects.toThrow('private_message_reports_shape');
+      }
+    });
+  });
+
   describe('the staff', () => {
     it('a report: of a message to me, once a person and message, with the reasons of a comment\'s report', async () => {
       const { thread: t, message: m } = await send(ANN, { to: BEN });
@@ -827,12 +1181,12 @@ describe('263: private messages', () => {
     });
   });
 
-  it('one\'s own data: the switch, the names blocked, the conversations as one sees them', async () => {
+  it('one\'s own data: who can write, the names blocked, the conversations as one sees them', async () => {
     const { thread: t } = await send(ANN, { to: BEN, subject: 'Kept' });
     await send(BEN, { thread: t, body: '<p>Yes.</p>' });
     await block(ANN, t);
     const e = await exported(ANN);
-    expect(e).toMatchObject({ messages_on: true, blocked: [{ name: 'BenOfTheHill' }], conversations: [{ id: t, subject: 'Kept', name: 'BenOfTheHill', archived: false, messages: [{ mine: true }, { mine: false, body: '<p>Yes.</p>' }] }] });
+    expect(e).toMatchObject({ who_can_write: 'anyone', blocked: [{ name: 'BenOfTheHill' }], conversations: [{ id: t, subject: 'Kept', name: 'BenOfTheHill', archived: false, messages: [{ mine: true }, { mine: false, body: '<p>Yes.</p>' }] }] });
     expect(Object.keys(e.blocked[0]).sort()).toEqual(['at', 'name']);
   });
 
