@@ -269,6 +269,16 @@ function isSubject(sentence, start, end) {
   return opensClause(sentence, start, end);
 }
 
+const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
+/** whether the character at `at` (its first half, for a pair) is a letter or a digit; false past either end @param {string} text @param {number} at @returns {boolean} */
+function letterAt(text, at) {
+  const c = text.charCodeAt(at);
+  if (c < 128) return (c > 96 && c < 123) || (c > 64 && c < 91) || (c > 47 && c < 58);
+  return c >= 128 && LETTER_OR_DIGIT.test(String.fromCodePoint(/** @type {number} */ (text.codePointAt(at))));
+}
+/** whether a letter or a digit ends right before `at` (a pair read whole) @param {string} text @param {number} at @returns {boolean} */
+const letterBefore = (text, at) => at > 0 && letterAt(text, at > 1 && /** @type {number} */ (text.codePointAt(at - 2)) > 0xffff ? at - 2 : at - 1);
+
 /**
  * One sentence, its later mentions changed.
  * @param {string} sentence @param {Array<{ name: string, gender: string, role: string, shared: boolean }>} people @returns {string}
@@ -276,11 +286,11 @@ function isSubject(sentence, start, end) {
 function oneSentence(sentence, people) {
   /** @type {Array<{ p: { name: string, gender: string, role: string, shared: boolean }, start: number, end: number }>} */
   const hits = [];
-  // a name the sentence does not hold builds no pattern: the most of them, and the pattern was a tenth of a birth's time
+  // a name is searched as text and its two ends are read by `letterAt` (the rule of `NOT_AFTER_LETTER` and `NOT_BEFORE_LETTER`): a pattern built for each name in each sentence was a tenth of a birth's time
   for (const p of people.filter((x) => sentence.includes(x.name)).sort((a, b) => b.name.length - a.name.length)) {
-    const re = new RegExp(`${NOT_AFTER_LETTER}${esc(p.name)}${NOT_BEFORE_LETTER}`, 'gu');
-    for (let m = re.exec(sentence); m; m = re.exec(sentence)) {
-      const start = m.index; const end = start + p.name.length;
+    for (let start = sentence.indexOf(p.name), end = 0; start >= 0; start = sentence.indexOf(p.name, end)) {
+      end = start + p.name.length;
+      if (letterBefore(sentence, start) || letterAt(sentence, end)) { end = start + 1; continue; }
       if (!hits.some((h) => start < h.end && end > h.start)) hits.push({ p, start, end });
     }
   }

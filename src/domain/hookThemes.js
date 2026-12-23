@@ -573,6 +573,8 @@ export const THEME_OF_REL_ARCHETYPE = Object.freeze({
 
 /** Built once at module init: folded key → theme. @type {Map<string, string>} */
 const THEME_BY_KEY = new Map(AUTHORED_HOOK_THEMES.map(([template, theme]) => [hookThemeKey(template), theme]));
+/** The pools' own lines as they are written, each with the answer the fold gives it: a draw asks this of a whole pool. @type {Map<unknown, string>} */
+const THEME_AS_WRITTEN = new Map(AUTHORED_HOOK_THEMES.map(([template]) => [template, THEME_BY_KEY.get(hookThemeKey(asThePoolsSpell(template))) || UNTYPED]));
 
 /**
  * The templates this module claims to tag, verbatim. Exported for the totality
@@ -598,7 +600,7 @@ export function taggedTemplates() {
  * @returns {string} a HOOK_THEMES member, or UNTYPED
  */
 export function themeOfText(text) {
-  return THEME_BY_KEY.get(hookThemeKey(asThePoolsSpell(/** @type {string} */ (text)))) || UNTYPED;
+  return THEME_AS_WRITTEN.get(text) ?? (THEME_BY_KEY.get(hookThemeKey(asThePoolsSpell(/** @type {string} */ (text)))) || UNTYPED);
 }
 
 /**

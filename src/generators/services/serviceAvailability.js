@@ -1,10 +1,10 @@
-import { getInstFlags, getPriorities, priorityToMultiplier } from '../helpers.js';
+import { priorityToMultiplier } from '../helpers.js';
 
 // serviceDomainOf(serviceName, institutionName)
 // -> the institutional domain a service's demand is keyed to: 'military',
 // 'religion', 'magic', 'criminal', 'commercial', or 'other'.
 //
-// getServiceTierInfo(serviceName, institutionName, settlement, institutions)
+// getServiceTierInfo(serviceName, institutionName, flags)
 // -> demand/availability multiplier for a service, keyed to that domain.
 // Used to probabilistically thin low-demand services.
 //
@@ -101,9 +101,12 @@ export const serviceDomainOf = (serviceName, institutionName) => {
             : 'other';
 };
 
-export const getServiceTierInfo = (serviceName, institutionName, settlement = {}, institutions = []) => {
-  getPriorities(settlement);
-  const flags = getInstFlags(settlement, institutions);
+/**
+ * The demand multiplier of one service. `flags` is the place's `getInstFlags(config, institutions)`, read ONCE by the caller for its
+ * whole pass (FORGE SPEED): nothing it reads changes between two services, and it was read anew for each of several hundred.
+ * @param {any} serviceName @param {any} institutionName @param {ReturnType<typeof import('../helpers.js').getInstFlags>} flags
+ */
+export const getServiceTierInfo = (serviceName, institutionName, flags) => {
   const domain = serviceDomainOf(serviceName, institutionName);
   return domain === 'military' ? priorityToMultiplier(flags.militaryEffective)
     : domain === 'religion' ? priorityToMultiplier(flags.religionInfluence)

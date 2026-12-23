@@ -248,8 +248,8 @@ export function materializeInstitutionServiceRolls(input) {
     config,
     worldLaw,
   } = input;
-  const criminalEffective =
-    getInstFlags(config, institutions).criminalEffective;
+  const flags = getInstFlags(config, institutions); // one reading for the pass: the config, the roster and its houses stand still in it
+  const { criminalEffective } = flags;
   const seen = new Set();
   const materializedByIdentity = new Map();
   const ambiguousDefinitionKeys = new Set();
@@ -354,8 +354,7 @@ export function materializeInstitutionServiceRolls(input) {
         : getServiceTierInfo(
             service.name,
             institution.name,
-            config,
-            institutions,
+            flags,
           );
       const category = customService
         ? (

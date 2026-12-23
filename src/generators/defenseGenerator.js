@@ -37,7 +37,7 @@
  */
 
 import { getInstFlags, getPriorities } from './helpers.js';
-import { computeEffectiveMagicPresence, neighbourMilitaryFactorOf } from './priorityHelpers.js';
+import { computeEffectiveMagicPresence, getInstitutionNames, neighbourMilitaryFactorOf } from './priorityHelpers.js';
 import { hasTradeRouteConnection } from '../domain/tradeRouteSemantics.js';
 import { partitionDefenseInstitutions, defenseTraditionNamesOf, defenseWallOf, defenceHeldOf } from '../domain/institutions/defenseInstitutionBuckets.js';
 import { resolveGenerationWorldLaw } from './generationContext.js';
@@ -99,8 +99,8 @@ const SCALED_PARTS = Object.freeze({
 const housedOf = (list) => list.filter((i) => !isFabricInstitution(/** @type {any} */ (i)));
 /** The scaled parts one house opens, alone (the one `jobsOf` the house-scale reader is handed). @param {unknown} house */
 const scaledPartsOfHouse = (house) => {
-  const one = [house];
-  const { inst } = getInstFlags({}, one);
+  const one = /** @type {any[]} */ ([house]);
+  const inst = getInstitutionNames(one); // the names' answers alone: no dial and no magic reading is asked of one house
   const names = defenseTraditionNamesOf(housedOf(one));
   return Object.keys(SCALED_PARTS).filter((id) => SCALED_PARTS[id](inst, names));
 };
@@ -218,10 +218,10 @@ const tenths = (v) => Math.round(v * 10) / 10;
  * THE PARTS, and what they sum to (the reference's `itemise`, V4, with R2's hired-only rule run on
  * the product's own parts). Pure in the record and `keep`. `instead` replaces the roster's flags:
  * the counterfactual of R2 is THIS place, run through this same code, with a watch in its hired
- * force's stead.
- * @param {any} settlement @param {{ bought: number, funded: number }} keep @param {any} [instead]
+ * force's stead. `orderAlone`: the caller reads `orderBefore` and nothing else, so the crime laid on it is not read.
+ * @param {any} settlement @param {{ bought: number, funded: number }} keep @param {any} [instead] @param {boolean} [orderAlone] @returns {any}
  */
-const computeDefenseScores = (settlement, keep, instead = null) => {
+const computeDefenseScores = (settlement, keep, instead = null, orderAlone = false) => {
   const config = settlement.config || {};
   const institutions = settlement.institutions || [];
   const stressTypes = settlement.stress
@@ -538,6 +538,7 @@ const computeDefenseScores = (settlement, keep, instead = null) => {
   let orderBefore = 0;
   if (crimePart) {
     orderBefore = Math.min(100, Math.max(0, parts.reduce((a, q) => a + (q === crimePart ? 0 : (q.dims.int || 0)), 0)));
+    if (orderAlone) return { orderBefore };
     const reading = crimeReadingAt(settlement, orderBefore, { part: CRIME_READER_FROM_OWN_PART ? 'own' : 'all' });
     const cut = orderBefore - orderAfterCrimeOf(orderBefore, reading.crime, CRIMINAL_POWER_TUNING);
     if (cut > 0) {
@@ -749,7 +750,7 @@ export function defenceWillHoldOf(settlement, upkeep) {
  */
 export function defenceOrderBeforeCrimeOf(settlement, upkeep) {
   const s = /** @type {any} */ (settlement);
-  return computeDefenseScores(s, upkeep ?? keepOfRecord(s.economicState)).orderBefore;
+  return computeDefenseScores(s, upkeep ?? keepOfRecord(s.economicState), null, true).orderBefore;
 }
 
 /**

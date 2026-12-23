@@ -92,6 +92,13 @@ function _customProducedServices(institution, tier, opts = {}) {
   return out;
 }
 
+/** A name's words of more than two letters, lower-cased. @param {string} name @returns {string[]} */
+const tokensOf = (name) => name.toLowerCase().split(/[\s'(),/-]+/).filter((token) => token.length > 2);
+/** The menu's keys, each with its words; and by its lower-cased name, the first of two that read alike. */
+const SERVICE_KEY_TOKENS = Object.keys(INSTITUTION_SERVICES).map((key) => /** @type {const} */ ([key, tokensOf(key)]));
+/** @type {Map<string, string>} */
+const SERVICE_KEY_LOWERED = new Map(SERVICE_KEY_TOKENS.map(([key]) => /** @type {const} */ ([key.toLowerCase(), key])).reverse());
+
 /**
  * The catalog key an institution NAME resolves to — the one resolver (RS-20, chair grant
  * 2026-10-30). Precedence: a dedicated INSTITUTION_SERVICES entry (exact name,
@@ -103,22 +110,14 @@ function _customProducedServices(institution, tier, opts = {}) {
  * @returns {string|null}
  */
 export function resolveServiceCatalogKey(instName) {
-  const serviceCatalogKeys = Object.keys(INSTITUTION_SERVICES),
-    localeKey = LOCALE_SERVICE_OVERRIDES[instName.toLowerCase()];
-  const _exactKey = serviceCatalogKeys.find((k) => k.toLowerCase() === instName.toLowerCase());
+  const localeKey = LOCALE_SERVICE_OVERRIDES[instName.toLowerCase()];
+  const _exactKey = SERVICE_KEY_LOWERED.get(instName.toLowerCase());
   let resolvedKey = _exactKey || (localeKey && INSTITUTION_SERVICES[localeKey] ? localeKey : null);
   if (!resolvedKey) {
-    const queryTokens = instName
-      .toLowerCase()
-      .split(/[\s'(),/-]+/)
-      .filter((token) => token.length > 2);
+    const queryTokens = tokensOf(instName);
     let bestKey = null,
       bestScore = 0;
-    for (const candidateKey of serviceCatalogKeys) {
-      const candidateTokens = candidateKey
-        .toLowerCase()
-        .split(/[\s'(),/-]+/)
-        .filter((token) => token.length > 2);
+    for (const [candidateKey, candidateTokens] of SERVICE_KEY_TOKENS) {
       let score = 0;
       for (const candidateToken of candidateTokens)
         for (const queryToken of queryTokens)
@@ -128,12 +127,7 @@ export function resolveServiceCatalogKey(instName) {
                 (queryToken.length > 4 && candidateToken.startsWith(queryToken))) &&
               (score += 1);
       const candidateCoverage = score / (candidateTokens.length * 2),
-        bestKeyTokenCount = bestKey
-          ? bestKey
-              .toLowerCase()
-              .split(/[\s'(),/-]+/)
-              .filter((token) => token.length > 2).length
-          : 1,
+        bestKeyTokenCount = bestKey ? tokensOf(bestKey).length : 1,
         bestCoverage = bestScore / (bestKeyTokenCount * 2);
       (score > bestScore || (score === bestScore && score > 0 && candidateCoverage > bestCoverage)) &&
         ((bestScore = score), (bestKey = candidateKey));

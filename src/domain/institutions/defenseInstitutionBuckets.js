@@ -137,7 +137,7 @@ export const DEFENSE_BUCKET_KEYS = Object.freeze(Object.keys(DEFENSE_BUCKET_KEYW
  * EXACT: `nativeSemanticName` is a pure read of the member's own fields, and nothing runs between
  * the reading and the last bucket's test but `String.prototype.includes` on that reading, so the
  * string each keyword is tested against is the string it was tested against before. Members are
- * still kept by identity and in roster order (`filter` by index over the same list).
+ * still kept by identity and in roster order (one walk of the list, each member put in its buckets).
  * `tests/domain/defenseInstitutionBucketsWork.test.js` counts the reads.
  *
  * @param {unknown} institutions the roster to classify
@@ -146,10 +146,10 @@ export const DEFENSE_BUCKET_KEYS = Object.freeze(Object.keys(DEFENSE_BUCKET_KEYW
 export function partitionDefenseInstitutions(institutions) {
   /** @type {ReadonlyArray<unknown>} */
   const list = Array.isArray(institutions) ? institutions : [];
-  const holds = list.map((inst) => bucketsOfName(nativeSemanticName(inst).toLowerCase()));
   /** @type {Record<string, unknown[]>} */
   const buckets = {};
-  for (const bucket of DEFENSE_BUCKET_KEYS) buckets[bucket] = list.filter((_, i) => holds[i].includes(bucket));
+  for (const bucket of DEFENSE_BUCKET_KEYS) buckets[bucket] = [];
+  for (const inst of list) for (const bucket of bucketsOfName(nativeSemanticName(inst).toLowerCase())) buckets[bucket].push(inst);
   return buckets;
 }
 
@@ -258,11 +258,11 @@ export const DEFENSE_TRADITION_KEYWORDS = Object.freeze({
 export function defenseTraditionNamesOf(institutions) {
   /** @type {ReadonlyArray<unknown>} */
   const list = Array.isArray(institutions) ? institutions : [];
-  const lowered = list.map((inst) => nativeSemanticName(inst).toLowerCase());
+  const text = list.map((inst) => nativeSemanticName(inst).toLowerCase()).join('\n'); // one name to a line: no keyword holds a line break
   /** @type {Record<string, boolean>} */
   const out = {};
   for (const [key, keywords] of Object.entries(DEFENSE_TRADITION_KEYWORDS)) {
-    out[key] = lowered.some((name) => keywords.some((kw) => name.includes(kw)));
+    out[key] = keywords.some((kw) => text.includes(kw));
   }
   return Object.freeze(out);
 }

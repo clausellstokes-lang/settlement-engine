@@ -671,10 +671,12 @@ export function birthPicksOn(record, seed) {
   const staged = { ...record, [BIRTH_PICKS]: { grounds, venture: null, bought } };
   const live = liveInstitutions(/** @type {any} */ (staged)).filter((i) => !!i && typeof i.name === 'string' && i.name && !isMaterializedCustomContent(i));
   // FAULTS-BIRTH (FR8 (b)): a house that keeps or yields the material counts as one of its houses (`KEEPS_OR_YIELDS`)
+  /** each house's families, read once a call (`usersOf` asks every house of every family) @type {Map<any, Set<string>>} */
+  const inputFamilies = new Map(live.map((i) => [i, new Set(inputKeysOf(i).map(familyOfKey))]));
   /** @param {any} inst @param {string} family */
   const usesFamily = (inst, family) => { const id = idOfInst(inst);
     return MATERIAL_OF[id] === family || ALSO_USES[id] === family || (Object.prototype.hasOwnProperty.call(KEEPS_OR_YIELDS, id) && KEEPS_OR_YIELDS[id].includes(family))
-      || inputKeysOf(inst).some((key) => familyOfKey(key) === family); };
+      || !!inputFamilies.get(inst)?.has(family); };
   const venture = ventureAtBirth(/** @type {any} */ (staged), k, {
     inputMissing: (inst, family) => inputMissingBeforeStory(/** @type {any} */ (staged), inst, family),
     usersOf: (family) => live.filter((i) => usesFamily(i, family)).length,

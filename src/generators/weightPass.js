@@ -55,6 +55,16 @@ export function withoutForcedToggles(config) {
 }
 
 /**
+ * The prosperity a run of the pipeline holds after the rule of weight, from what its steps have made: the one figure
+ * the second forge is asked for (FORGE SPEED; `weighFinalRecord`, `forgeWithoutForced`). Pure in the context.
+ * @param {any} ctx the pipeline's context, its town not yet assembled @returns {any}
+ */
+export function weighedProsperityOf(ctx) {
+  const { tier, institutions, economicState, powerStructure, stress, resourceAnalysis, effectiveConfig: config } = ctx;
+  return weighTown({ tier, institutions, economicState, powerStructure, stress, resourceAnalysis, config }).prosperity.after;
+}
+
+/**
  * Lays the rule of weight onto the final record, in place.
  * @param {any} settlement the final record
  * @param {() => any} forgeWithoutForced the second run: the same town forged without its forced institutions

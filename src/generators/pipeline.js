@@ -206,6 +206,7 @@ export function chooseOrPin(pins, key, draw) {
  * @param {Function} [options.onStep]  - Called after each step: (name, ctx, patch) => void
  * @param {boolean}  [options.strict]  - A+ P1.7: throw if any step writes a ctx key it didn't declare (provides/mutates/scratch)
  * @param {Function} [options.onStrictViolation] - Collect undeclared writes instead of throwing: ({step, keys}) => void
+ * @param {string} [options.until] - The run ends after this step (FORGE SPEED: the second run of the rule of weight reads one figure, final by then); each step's stream is forked by name, so what ran before is what a whole run makes
  * @param {Pins} [options.pins] - ABSENT or `{}` ⇒ today's behaviour EXACTLY. Otherwise the
  *   pins seed the context and are handed to every step under `_PINS_KEY`, and each step's
  *   registered choosers consult them. ⛔ EVERY STEP STILL RUNS: there is no skip, because a
@@ -318,6 +319,7 @@ export function runPipeline(initialContext, rng, options = {}) {
     } finally {
       clearActiveRng(prevRng);
     }
+    if (name === options.until) break;
   }
 
   // The pins channel is transient: nothing is persisted and the key never leaves the runner.

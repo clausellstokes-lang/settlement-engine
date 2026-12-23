@@ -577,9 +577,13 @@ const RUNG_HEADS = Object.freeze(['sawmill']);
  * @param {{ processingInstitutions?: ReadonlyArray<string> } | null | undefined} chain @param {unknown} name
  */
 export const houseRunsChain = (chain, name) => {
-  const houses = arr(chain?.processingInstitutions).map(str);
   const head = houseHead(name);
-  return houses.includes(str(name)) || (RUNG_HEADS.includes(head) && houses.some((h) => houseHead(h) === head));
+  return runsBy(chain, str(name), RUNG_HEADS.includes(head) ? head : '');
+};
+/** `houseRunsChain` with the house's name and its admitted head ('' where its kind's rungs are not admitted) already read. @param {{ processingInstitutions?: ReadonlyArray<string> } | null | undefined} chain @param {string} said @param {string} head */
+const runsBy = (chain, said, head) => {
+  const houses = arr(chain?.processingInstitutions);
+  return houses.some((h) => str(h) === said) || (!!head && houses.some((h) => houseHead(str(h)) === head));
 };
 
 /**
@@ -589,7 +593,10 @@ export const houseRunsChain = (chain, name) => {
  * @template {{ processingInstitutions?: ReadonlyArray<string> } | null | undefined} C
  * @returns {Array<[string, C]>}
  */
-export const chainsOfHouse = (name, chains) => Object.entries(chains).filter(([, c]) => houseRunsChain(c, name));
+export const chainsOfHouse = (name, chains) => {
+  const said = str(name); const own = houseHead(name); const head = RUNG_HEADS.includes(own) ? own : ''; // the house is read once, not once a chain
+  return Object.entries(chains).filter(([, c]) => runsBy(c, said, head));
+};
 
 /**
  * THE TRADES THAT FINISH WHAT A CHAIN'S HOUSE FINISHES (W2-C-LEAVES R1, the chair's ruling on REVIEW-R2-STAGES finding
