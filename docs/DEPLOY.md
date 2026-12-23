@@ -660,22 +660,22 @@ EXPORT_SHARED_SECRET         # ⛔ analytics-export's x-export-secret. Unset => 
                              #   private research export cannot authenticate its caller.
 ```
 
-**Human verification (Cloudflare Turnstile) — ships INERT, and this release does
-not arm it.** Listed here because the code reads it, not because the cutover
-sets it. Setting it is a security-posture change on a paid surface and is the
-owner's call, not the operator's.
+**Human verification (Cloudflare Turnstile) — this secret stays UNSET.** Listed here
+because the code reads it, not because the cutover sets it. The check on the sign-in roads
+does not use it: that one is switched by `VITE_TURNSTILE_SITE_KEY` in the site's build and
+by the protection at the sign-in service (docs/PERIMETER_RUNBOOK.md, "Turnstile human
+verification"). Setting the secret below is a security-posture change on a paid surface and
+is the owner's call, not the operator's.
 
 ```
-TURNSTILE_SECRET_KEY         # ⚠ INERT UNTIL SET, and leaving it unset is the shipped
-                             #   posture: verifyTurnstile returns { ok:true, enforced:false }
-                             #   and every legitimate flow is byte-identical. It gates two
+TURNSTILE_SECRET_KEY         # ⚠ LEAVE UNSET: the payment pages send no token yet. Unset,
+                             #   verifyTurnstile returns { ok:true, enforced:false } and
+                             #   every legitimate flow is byte-identical. It gates two
                              #   doors — the checkout-session door (create-checkout) and the
                              #   single-dossier verification door (verify-single-dossier).
-                             #   SETTING IT ENFORCES human verification on both and FAILS
-                             #   CLOSED on a missing or unverified token, so the client widget
-                             #   and its script-src/frame-src CSP allowance must ship FIRST or
-                             #   every checkout is rejected for a missing token.
-                             #   Key-pair setup: docs/PERIMETER_RUNBOOK.md, step 5.
+                             #   SETTING IT ENFORCES human verification: the first FAILS
+                             #   CLOSED on a missing or unverified token, so the payment
+                             #   pages must send one FIRST.
 ```
 
 **Cron and durable-worker shared secrets.** Each is a high-entropy value shared
