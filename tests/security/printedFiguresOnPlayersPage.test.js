@@ -376,7 +376,12 @@ describe('every players\' record of the corpus', () => {
   test('one law: the standing word is the same function of the printed share on a page that withholds a power and on one that withholds none', () => {
     const kinds = { withholds: 0, withholdsNoneAndStoredDiffers: 0 };
     const bad = [];
-    for (const { seed, s } of TOWNS) { // seed-loop: collected
+    // RE-AIMED 2026-12-23 (51275a65a2: a birth stores the band of its stored share, so no town of the corpus stores a word that differs from its page's):
+    // a page saved before that day may hold another word, so one is laid by hand, the first town that withholds no power with its first power's word changed.
+    const whole = TOWNS.find(({ seed, s }) => powersOf(s).length > 1 && powersOf(atRestDossier(row(seed, s, s)).settlement).length === powersOf(s).length);
+    const older = structuredClone(whole.s);
+    powersOf(older)[0].powerLabel = powersOf(older)[0].powerLabel === 'Suppressed' ? 'Dominant' : 'Suppressed';
+    for (const { seed, s } of [...TOWNS, { seed: `${whole.seed}-saved-before`, s: older }]) { // seed-loop: collected
       const page = atRestDossier(row(seed, s, s)).settlement;
       const ladder = powersOf(page).map((f) => ({ power: f.power, powerLabel: powerLabelOf(f.power) }));
       keepOneDominant(ladder);
@@ -411,7 +416,7 @@ describe('the stamp\'s sentences about these families read the rows the page pri
       if (governingSharePoolKey(powersOf(veiled)) !== governingSharePoolKey(powersOf(page))) bad.push(`${seed}: governing share`);
     }
     expect(bad).toEqual([]);
-  });
+  }, 600000); // the limit its siblings over the whole corpus hold
 });
 
 describe('a stamp of an older law', () => {
