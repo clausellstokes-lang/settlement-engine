@@ -323,8 +323,8 @@ function applyCrisis(add, settlement, change) {
   writeCrisisSettings(changed, type, add);
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
   // a removal holds the seat, less what the crisis brought to it (heldSeat.js); an add asks who rules under the crisis
-  const first = workTown(settlement, roster, add ? {} : { holdSeat: heldSeatOf(settlement) });
-  const second = workTown(changed, roster, add ? { crisisAdd: type } : { crisisDrop: type, holdSeat: heldSeatOf(settlement, type) });
+  const first = workTown(settlement, roster, { reads: CRISIS_READS, ...(add ? {} : { holdSeat: heldSeatOf(settlement) }) });
+  const second = workTown(changed, roster, { reads: CRISIS_READS, ...(add ? { crisisAdd: type } : { crisisDrop: type, holdSeat: heldSeatOf(settlement, type) }) });
   const { parts, units } = takeUnits(settlement, first, second, first, CRISIS_PARTS);
 
   const before = structuredClone(settlement);
@@ -488,3 +488,6 @@ function applyCrisis(add, settlement, change) {
 
 export const addCrisis = { kind: ADD_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c) => applyCrisis(true, s, c) };
 export const removeCrisis = { kind: REMOVE_CRISIS, apply: (/** @type {Rec} */ s, /** @type {Rec} */ c) => applyCrisis(false, s, c) };
+
+/** What a crisis change reads of a working beyond WORKED_PARTS: the parts it may move, the crises, each institution's words, the history and the notes. */
+const CRISIS_READS = Object.freeze([...CRISIS_PARTS, 'stress', 'institutions', 'history', 'coherenceNotes']);
