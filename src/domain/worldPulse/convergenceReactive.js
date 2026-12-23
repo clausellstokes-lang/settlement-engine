@@ -77,7 +77,7 @@ export function reactiveResponse({ believed = null, relation = REACTIVE_RELATION
   } else {
     move = 'intercept';
     ev = clamp01(fieldBattleWinProbability(mine * 100, bel * 100) * (1 - 0.3 * ex));
-    receipt = 'Word came of banners on the north road: the muster answered a rumor, true or not, and moved to intercept.';
+    receipt = 'Word came of banners on the north road: the muster answered a rumour, true or not, and moved to intercept.';
   }
   // PRICED regardless of truth (the phantom-column law): real force commits to a believed fact.
   return { move, ev: round4(ev), priced: true, believedReal, receipt };

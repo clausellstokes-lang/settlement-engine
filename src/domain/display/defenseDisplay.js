@@ -101,7 +101,7 @@ export const crisisNameShown = (type) => /** @type {Record<string, { label?: str
  * @property {unknown} [_seed] the record's seed — the ring note's vantage picker reads it (`withRingVantage`, SW-B5)
  */
 
-const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defense|guard|structural|survival/i;
+const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|structural|survival/i;
 
 /**
  * The guard assessment is authored by the safety-profile generator and is the
@@ -249,7 +249,7 @@ export function blockListsCrime(settlement) {
  * Every other pattern (a crisis's fraud, networks, black markets; lawlessness; smuggling) is crime
  * the denial would contradict.
  */
-export const PATTERN_DENIES_ORGANISATION = /No single dominant organisation|No criminal infrastructure:/;
+export const PATTERN_DENIES_ORGANISATION = /No single dominant organi[sz]ation|No criminal infrastructure:/;
 
 /**
  * @param {unknown} pattern one `safetyProfile.crimeTypes` entry, `{ type, desc }`

@@ -81,7 +81,7 @@ describe('THE CURLY MARK', () => {
   it('every phrase of the table turns its one word, and nothing round it', () => {
     let turned = 0;
     for (const phrase of TOWN_VOICE_PHRASES) {
-      const is = phrase.replace('*', ''); const word = /\*([a-z]+)/.exec(phrase)[1];
+      const is = phrase.replace('*', ''); const word = /\*(any more|per cent|[a-z]+)/.exec(phrase)[1];
       const was = Object.entries(TOWN_VOICE_WORDS).find(([, b]) => b === word)[0];
       expect(townVoiceBritish(phrase.replace(`*${word}`, was)), phrase).toBe(is); turned += 1;
     }

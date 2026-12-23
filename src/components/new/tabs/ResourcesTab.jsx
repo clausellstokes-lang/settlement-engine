@@ -20,7 +20,7 @@ import { resourceDisplayName } from '../../../domain/display/resourceDisplayName
 import { institutionDisplayNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { resourceGapLines, housesStillNeeded } from '../../../domain/display/validationOnPage.js';
 import { fullCardWordUnderSiege } from '../../../domain/display/economicsCrisisMarks.js';
-import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
+import { plainGoodName } from '../../../domain/display/tradeListDisplay.js'; import { goodNamePrinted } from '../../../domain/display/goodNamesPrinted.js';
 import { printedName, terrainPrinted } from '../../../domain/display/printedNames.js';
 import { commoditiesListed, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
 // The economics' view file stands where it stands on this lane; the joiner brings the view files together (T-29).
@@ -90,7 +90,7 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
         {(chain.finalProducts||[]).slice(0,moved?0:2).map((g,j)=>(
           <React.Fragment key={j}>
             <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>→</span>
-            <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,background:swatch['#F0EAD8'],padding:'1px 6px',fontWeight:600}}>{g}</span>
+            <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,background:swatch['#F0EAD8'],padding:'1px 6px',fontWeight:600}}>{goodNamePrinted(g)}</span>
           </React.Fragment>
         ))}
       </div>
@@ -203,7 +203,7 @@ export function LedgerCard({ chain, stage, settlement = null, moved = false }) {
   const value = stage === 'failed' ? null : upperFirst(`${chain.exportValue} value`);
   if (stage === 'unexploited') {
     const needs = housesStillNeeded(settlement, chain?.processingInstitutions);
-    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), (chain.finalProducts || []).slice(0, moved ? 0 : 2)];
+    const steps = [[name], (moved ? [] : (chain.intermediateGoods || [])).map((g) => plainGoodName(g)), (chain.finalProducts || []).slice(0, moved ? 0 : 2).map((g) => goodNamePrinted(g))];
     return (
       <Entry name={name} word="Unexploited" kind={value} todayStripe={cardStripeOf(stage)}
         lines={[...(needs.length > 0 ? [{ label: 'Needs', value: orderByName(needs.map((n) => printedName(institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n)), (n) => n).join(', ') }] : []), ...(moved ? [] : drawsOnOf(chain.dependsOn))]}>

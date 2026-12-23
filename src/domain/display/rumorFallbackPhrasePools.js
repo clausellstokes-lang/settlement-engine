@@ -479,7 +479,7 @@ const TRADE_FALLBACK_POOLS = Object.freeze({
   // anchor and is NOT stored here. CADENCE chronic → floor 8 · live 1 · +7.
   diplomacy_trade: Object.freeze([
     'terms settled and the roads opened with them',
-    'a trade normalisation entered beside the accord',
+    'a trade normalization entered beside the accord',
     'commerce that follows a signature',
     'carts moving because clerks agreed',
     'an agreement whose first proof is at market',
@@ -588,7 +588,7 @@ const TRADE_FALLBACK_POOLS = Object.freeze({
   military_supplier: Object.freeze([
     "the house that arms a neighbour's soldiers",
     "a supply entered against a war's account",
-    "iron and grain moving toward somebody else's front",
+    "iron and grain moving towards somebody else's front",
     'a trade that prospers when the fighting does',
     'a workshop with a standing order it cannot refuse',
     'carters running weapons on an ordinary road',
@@ -794,7 +794,7 @@ const DIVINATION_FALLBACK_POOLS = Object.freeze({
   // anchor and is NOT stored here. CADENCE chronic → floor 8 · live 1 · +7.
   crime_pressure: Object.freeze([
     'what the watch expects before it happens',
-    'a drift toward lawlessness the record keeps confirming',
+    'a drift towards lawlessness the record keeps confirming',
     'conditions that usually end in a crime wave',
     'a town that feels less safe than the tally says',
     'more locks bought than incidents reported',

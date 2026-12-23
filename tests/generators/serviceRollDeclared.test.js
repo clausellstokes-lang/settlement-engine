@@ -17,7 +17,7 @@ const OPEN = factsOf({ institutions: [], tier: 'village', config: {} });
 /** A watch, no walls. */
 const WATCHED = factsOf({ institutions: [{ name: 'Town watch', category: 'Defense' }], tier: 'town', config: {} });
 
-const GATE_DUTY = { name: 'Gate duty', desc: 'Check travelers entering and leaving. Note unusual visitors.', needs: ['gate'], svcKey: 'Town watch' };
+const GATE_DUTY = { name: 'Gate duty', desc: 'Check travellers entering and leaving. Note unusual visitors.', needs: ['gate'], svcKey: 'Town watch' };
 const PUBLIC_WORKS = { name: 'Public works', desc: 'Walls, wells, roads, and the watch', needs: ['walls', 'watch'], svcKey: 'Town council' };
 
 describe('the service roll resolves through drawDeclared (CENSUS-1f, site 15)', () => {

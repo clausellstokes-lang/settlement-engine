@@ -96,7 +96,7 @@ const NPC_TEMPLATES = Object.freeze({
     vulnerabilities: ['guild infighting', 'a single rogue practitioner undercutting prices'],
   },
   criminal: {
-    leverage:        ['routes through the watch', 'fear', 'corrupt favors in pocket'],
+    leverage:        ['routes through the watch', 'fear', 'corrupt favours in pocket'],
     vulnerabilities: ['informants', 'a rival gang ready to move'],
   },
   arcane: {
@@ -211,11 +211,11 @@ const REMOVAL_CONSEQUENCES = Object.freeze({
     dominant: [
       'The territory opens up; rival gangs move in within days.',
       'Smuggling routes get rerouted, then locked down by whoever wins.',
-      'A corruption network collapses; protected favors become vulnerable.',
+      'A corruption network collapses; protected favours become vulnerable.',
       'The watch claims a public victory whether or not it caused this.',
     ],
     secondary: [
-      'A lieutenant takes over; old favors get reaccounted.',
+      'A lieutenant takes over; old favours get reaccounted.',
     ],
     minor: [
       'A few jobs go to the next-tier hand.',

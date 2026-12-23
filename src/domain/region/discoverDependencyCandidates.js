@@ -463,7 +463,7 @@ export function discoverDependencyCandidates(sourceSave, targetSave, options = {
             : { source: 'population', reason: `${larger.name} holds roughly ${Math.round(populationRatio)}x the population of ${smaller.name}.` },
           { source: 'route_state', reason: `The trade link between them gives migrants a path.` },
         ],
-        explanation: `People under pressure in ${smaller.name} are likely to drift toward ${larger.name}.`,
+        explanation: `People under pressure in ${smaller.name} are likely to drift towards ${larger.name}.`,
       }, options.now));
     }
   }

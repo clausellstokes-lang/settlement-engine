@@ -2061,8 +2061,8 @@ describe('DS-DEF-7 and DS-DEF-10 — dark by measurement, and the pin on both de
     // every one fails `bare-common` on a leading capital and a terminal period at least.
     // The desk's own `{good}` fill is the reader used, because it applies the same shape.
     const REAL_REASONS = [
-      'Defense readiness score: 21.', 'Defensive walls in place.',
-      'Wartime pressure taxes defense readiness.',
+      'Defence readiness score: 21.', 'Defensive walls in place.',
+      'Wartime pressure taxes defence readiness.',
     ];
     for (const reason of REAL_REASONS) {
       expect(namedMagicChainGood([{ magicNote: 'n', outputs: [reason] }]), reason).toBeUndefined();

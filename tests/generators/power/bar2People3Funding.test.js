@@ -1,10 +1,10 @@
 /**
  * bar2People3Funding.test.js — BAR2-PEOPLE-3 (REVIEW-BAR-2, the POWERS worklist's row named by the labels seat; the
  * chair's grant PP11 of 2026-11-15, vetoable by the owner), on births:
- *   THE STABILITY LINE SAYS "UNDERFUNDED" ONLY WHERE THE FORCES ARE: "Tense (militarised, chronically underfunded)"
+ *   THE STABILITY LINE SAYS "UNDERFUNDED" ONLY WHERE THE FORCES ARE: "Tense (militarized, chronically underfunded)"
  *   (`governanceNarrative.js :: deriveBaselineStability`) prints only where the record's funding gate
  *   (`defenseProfile.economicGates.military`) reads under 1; where it reads 1 (funded in full) the same slot takes the
- *   twin "Tense (militarised)". The gate is handed in by the readiness-label replay at assembly (the power step runs
+ *   twin "Tense (militarized)". The gate is handed in by the readiness-label replay at assembly (the power step runs
  *   before the gate exists). DRAW-FREE: the same branch of the ladder, its text only.
  * RED AT THE BASE (e2cb710ea): every funded town; the KEEP (a town whose gate is under 1) green before and after.
  */
@@ -25,8 +25,8 @@ function born(seed) {
   throw new Error(`no shape for ${seed}`);
 }
 
-const UNDERFUNDED = 'Tense (militarised, chronically underfunded)';
-const TWIN = 'Tense (militarised)';
+const UNDERFUNDED = 'Tense (militarized, chronically underfunded)';
+const TWIN = 'Tense (militarized)';
 /** the funded towns (gate 1) that printed UNDERFUNDED at the base: each takes the twin */
 // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): the gates of r2r-city-6 and r2s-monster_pressure-city-0 lit read 0.88 (fortune moves the funding); the
 // lowest r2r-city and r2s-monster_pressure-city whose gate is 1 and whose stability takes the militarised branch are city-135

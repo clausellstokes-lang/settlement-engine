@@ -46,7 +46,7 @@ const RED = [
   ['r2r-village-14', 'Village musician', 'Through his songs', 'Through those songs'],
   ['r2r-village-34', 'Blacksmith', 'depend on him', 'depend on this work'],
   ['r2r-town-3', 'Jeweller', 'He works to commission', 'The work is to commission'],
-  ['r2r-town-4', 'Blacksmiths (3-10)', 'each to his specialty', 'Several ironworkers, each to a specialty.'],
+  ['r2r-town-4', 'Blacksmiths (3-10)', 'each to his specialty', 'Several ironworkers, each to a speciality.'],
   ['r2r-town-9', 'Cooper', 'all his making', 'all made here'],
   ['r2r-town-54', 'Woodcarver', 'he shapes sacred images', 'Sacred images and reliquaries are carved here too.'],
 ];

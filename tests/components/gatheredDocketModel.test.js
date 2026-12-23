@@ -162,9 +162,9 @@ describe('the pointer states the number the screen shows', () => {
   });
 
   test('the sentences are in world words, singular and plural', () => {
-    expect(judgmentPointerSentence(1)).toBe('One matter awaits the realm’s judgment.');
-    expect(judgmentPointerSentence(3)).toBe('Three matters await the realm’s judgment.');
-    expect(judgmentPointerSentence(0)).toBe('No matter awaits the realm’s judgment.');
+    expect(judgmentPointerSentence(1)).toBe('One matter awaits the realm’s judgement.');
+    expect(judgmentPointerSentence(3)).toBe('Three matters await the realm’s judgement.');
+    expect(judgmentPointerSentence(0)).toBe('No matter awaits the realm’s judgement.');
   });
 
   test('the exit promise names what stays on the docket', () => {

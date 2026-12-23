@@ -115,7 +115,7 @@ export const EVENT_PROSE = {
     targetPrompt: 'Optional: threat name (e.g. "bandit captain", "blight fey")',
   },
   BROKERED_ALLIANCE: {
-    description: 'Formalize an alliance with a neighbouring settlement. Relations become Allied; volatility settles and mutual defense improves.',
+    description: 'Formalize an alliance with a neighbouring settlement. Relations become Allied; volatility settles and mutual defence improves.',
     targetPrompt: 'Neighbouring settlement',
   },
   STARTED_RIOT: {
@@ -131,8 +131,8 @@ export const EVENT_PROSE = {
     targetPrompt: 'Resource name (e.g. "iron vein", "river fish")',
   },
   APPLY_STRESSOR: {
-    description: 'An active crisis grips the settlement. Pick any stressor from the full catalog, including your custom ones. Logged as an in-world onset; the matching condition feeds the causal substrate, and in a canon campaign it also becomes a roaming world-pulse stressor.',
-    targetPrompt: 'Stressor (from the catalog)',
+    description: 'An active crisis grips the settlement. Pick any stressor from the full catalogue, including your custom ones. Logged as an in-world onset; the matching condition feeds the causal substrate, and in a canon campaign it also becomes a roaming world-pulse stressor.',
+    targetPrompt: 'Stressor (from the catalogue)',
   },
   CHANGE_RULING_POWER: {
     description: "Hand the government to a different authoritative power: coup, election, succession, conquest, or appointment. The governing body persists; who commands it changes, and the government type reshapes to the new power's preference.",
@@ -152,7 +152,7 @@ export const EVENT_PROSE = {
   },
   ADD_RESOURCE: {
     description: 'A new resource node is discovered or opened nearby. A vein struck, fields cleared, grounds claimed. Supply chains can activate on the next rederivation.',
-    targetPrompt: 'Resource (from the catalog, or a custom name)',
+    targetPrompt: 'Resource (from the catalogue, or a custom name)',
   },
   SET_PRIMARY_DEITY: {
     description: 'A settlement adopts (or sheds) its patron deity: the leading creed of the pantheon. The resolved deity snapshot is embedded on the settlement record so the religion substrate reads it without ever touching the custom-content store. No deity ⇒ the religion layer stays dormant.',

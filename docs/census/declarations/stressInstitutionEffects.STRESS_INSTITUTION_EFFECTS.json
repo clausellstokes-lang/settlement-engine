@@ -185,7 +185,7 @@
     },
     {
       "id": "under_siege#7.secret",
-      "text": "Authorised an illegal sortie that failed. Five people died and no record was kept",
+      "text": "Authorized an illegal sortie that failed. Five people died and no record was kept",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -415,7 +415,7 @@
     },
     {
       "id": "occupied#4.secret",
-      "text": "Their position under the occupation exists because they helped legitimise the takeover (a public statement they made in the first week)",
+      "text": "Their position under the occupation exists because they helped legitimize the takeover (a public statement they made in the first week)",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -568,7 +568,7 @@
     },
     {
       "id": "indebted#0.secret",
-      "text": "The debt was not authorised by the council. They signed alone under pressure and have been hiding it for two years",
+      "text": "The debt was not authorized by the council. They signed alone under pressure and have been hiding it for two years",
       "needs": [],
       "excludes": [
         "ruler: lord",
@@ -1141,7 +1141,7 @@
     },
     {
       "id": "insurgency#1.stakes",
-      "text": "{npc} recognised the phrasing. They have said nothing, but they read the condemnation with a strange expression",
+      "text": "{npc} recognized the phrasing. They have said nothing, but they read the condemnation with a strange expression",
       "needs": [
         "other npc"
       ],
@@ -1422,7 +1422,7 @@
     },
     {
       "id": "wartime#4.secret",
-      "text": "Authorised the seizure of a rival's property as a 'war measure', on evidence they invented",
+      "text": "Authorized the seizure of a rival's property as a 'war measure', on evidence they invented",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1488,7 +1488,7 @@
     },
     {
       "id": "religious_conversion#2.secret",
-      "text": "Engineered the 'miracle' that tipped the settlement toward the new faith, and knows exactly how it was done",
+      "text": "Engineered the 'miracle' that tipped the settlement towards the new faith, and knows exactly how it was done",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1554,7 +1554,7 @@
     },
     {
       "id": "slave_revolt#0.secret",
-      "text": "Has been in secret contact with the revolt's leadership, brokering terms the governing power has refused to authorise",
+      "text": "Has been in secret contact with the revolt's leadership, brokering terms the governing power has refused to authorize",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1622,7 +1622,7 @@
     },
     {
       "id": "slave_revolt#4.secret",
-      "text": "Has already arranged to flee with their wealth the moment the revolt breaks through, abandoning the defence they are publicly organising",
+      "text": "Has already arranged to flee with their wealth the moment the revolt breaks through, abandoning the defence they are publicly organizing",
       "needs": [],
       "excludes": [],
       "crisis": [],

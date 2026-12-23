@@ -22,7 +22,7 @@ vi.mock('../../src/store/index.js', () => {
   return { useStore };
 });
 
-const STORED = 'Meeting place and administrative center.';
+const STORED = 'Meeting place and administrative centre.';
 // RE-AIMED 2026-12-22 (RUN 2, row 1312, a3be0182a9): the stored line prints in plain words (display/institutionDescPlain.js)
 const PRINTED = 'Where the town meets, and where its affairs are run.';
 const town = () => ({ id: 'save-1', name: 'Stoneford', tier: 'town', npcs: [], factions: [], neighbourNetwork: [], institutions: [{ name: 'Town hall', category: 'Government', desc: STORED }] });

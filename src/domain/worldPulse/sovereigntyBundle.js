@@ -268,7 +268,7 @@ export function valueBundleThroughNeeds(input) {
   const total01 = round4(clamp01(offered.reduce((sum, line) => sum + line.value01, 0)));
   const valueBand = sovereigntyValueBand(total01);
   const dropped = unknownFamilies.length
-    ? ` It could not weigh ${unknownFamilies.length} offered component(s) whose family the catalog does not carry.`
+    ? ` It could not weigh ${unknownFamilies.length} offered component(s) whose family the catalogue does not carry.`
     : '';
   // THE RECEIPT SPEAKS BANDS, THE FIELDS CARRY THE SCALARS (addendum A-1). The count of
   // dropped components stays a WHOLE COUNT — that is a thing a court can hold up on its
@@ -412,6 +412,6 @@ export function clearSovereigntyTrade(input) {
     componentsHad,
     componentsAvailable,
     receipt: `${assetId}: ${reason}. The table carried ${had}`
-      + ` of ${componentsAvailable.length} component families the catalog can offer.`,
+      + ` of ${componentsAvailable.length} component families the catalogue can offer.`,
   };
 }

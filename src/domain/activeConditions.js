@@ -74,7 +74,7 @@ export const CONDITION_ARCHETYPE_TEMPLATES = Object.freeze({
   },
   war_pressure: {
     label: 'Wartime pressure',
-    description: 'Conflict is reshaping defenses, trade, and public expectations.',
+    description: 'Conflict is reshaping defences, trade, and public expectations.',
     affectedSystems: ['defense_readiness', 'trade_connectivity', 'public_legitimacy', 'labor_capacity'],
     defaultExpiresAtTicks: 9,
     defaultStatus: 'worsening',
@@ -265,7 +265,7 @@ export const CONDITION_ARCHETYPE_TEMPLATES = Object.freeze({
   },
   regional_information_shock: {
     label: 'Regional information shock',
-    description: 'News, rumor, or panic from a connected settlement is shaping local politics.',
+    description: 'News, rumour, or panic from a connected settlement is shaping local politics.',
     affectedSystems: ['public_legitimacy', 'social_trust', 'faction_power'],
     defaultExpiresAtTicks: 5,
     defaultStatus: 'stable',

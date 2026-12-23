@@ -251,7 +251,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "Authority here is divided past the point of use. Repairs, judgments and appointments all wait on a consensus that does not arrive.",
+          "text": "Authority here is divided past the point of use. Repairs, judgements and appointments all wait on a consensus that does not arrive.",
           "slots": [],
           "vid": 2
         },
@@ -545,7 +545,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
       "BEAST & RAIDER THREAT": [
         {
           "angle": "visitor",
-          "text": "The roads outside are not safe. Trade arrives thinner and later, and what the town does not spend on defense it does not have.",
+          "text": "The roads outside are not safe. Trade arrives thinner and later, and what the town does not spend on defence it does not have.",
           "slots": [],
           "vid": 1
         },
@@ -714,7 +714,7 @@ export const DOSSIER_STATE_PROSE_STRESSORS = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "The work is not being done, and the refusal is organised: whole gangs have downed tools together.",
+          "text": "The work is not being done, and the refusal is organized: whole gangs have downed tools together.",
           "slots": [],
           "vid": 2
         },

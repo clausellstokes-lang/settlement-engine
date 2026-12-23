@@ -1327,7 +1327,7 @@
       "lines": [
         {
           "lineId": "PRESSURE_SENTENCES.slave_revolt[0]",
-          "text": "The revolt in ${name} is too big to put down by force alone: the enslaved hold whole districts and are organised, and the governing power has not committed what crushing them would take. The slave trade has stopped. What is left to settle is what ${name} becomes afterwards, and who decides.",
+          "text": "The revolt in ${name} is too big to put down by force alone: the enslaved hold whole districts and are organized, and the governing power has not committed what crushing them would take. The slave trade has stopped. What is left to settle is what ${name} becomes afterwards, and who decides.",
           "needs": [
             "population: ≥ middling"
           ],

@@ -460,14 +460,14 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.7,
       requiredInstitution: CRAFT_GUILDS_30_80,
       on: !0,
-      desc: "Silk, velvet, high-quality woolens",
+      desc: "Silk, velvet, high-quality woollens",
     },
     "Dyed cloth": {
       category: GOODS_CATEGORIES.MANUFACTURED,
       p: 0.8,
       requiredInstitution: CRAFT_GUILDS_30_80,
       on: !0,
-      desc: "Colored fabrics, specialty dyes",
+      desc: "Coloured fabrics, speciality dyes",
     },
     Glassware: {
       category: GOODS_CATEGORIES.MANUFACTURED,
@@ -495,7 +495,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       category: GOODS_CATEGORIES.SERVICES,
       p: 0.7,
       on: !0,
-      desc: "Theater, music, commissioned art",
+      desc: "Theatre, music, commissioned art",
     },
     "Educational services": {
       category: GOODS_CATEGORIES.SERVICES,
@@ -516,7 +516,7 @@ export const GOODS_MODIFIERS_BY_TIER = {
       p: 0.6,
       requiredInstitution: SPECIALIZED_METALWORKERS,
       on: !0,
-      desc: "Legendary quality arms and armor",
+      desc: "Legendary quality arms and armour",
     },
     "Architectural services": {
       category: GOODS_CATEGORIES.SERVICES,

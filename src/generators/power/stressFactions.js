@@ -253,7 +253,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           faction: he,
           power: ye ? 18 : 22,
           desc: ye
-            ? "Organised common-population movement challenging the governing authority's legitimacy. Growing quickly. No unified leadership yet, which makes negotiation impossible."
+            ? "Organized common-population movement challenging the governing authority's legitimacy. Growing quickly. No unified leadership yet, which makes negotiation impossible."
             : 'A group of the well-off who have concluded the current governing arrangement is no longer viable. Pursuing institutional change through strategic non-cooperation, coalition-building, and selective pressure.',
         });
       })(),
@@ -267,7 +267,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           ? (factions.push({
               faction: "Newcomers' Settlement",
               power: 12,
-              desc: 'The incoming population has begun self-organising. Informal leadership, mutual aid networks, collective negotiation with landlords and employers. Not yet a formal political force, but cohesive enough to matter.',
+              desc: 'The incoming population has begun self-organizing. Informal leadership, mutual aid networks, collective negotiation with landlords and employers. Not yet a formal political force, but cohesive enough to matter.',
             }),
             factions.forEach(function (he) {
               ((bornNameOf(he.faction).toLowerCase().includes('religious') ||
@@ -392,7 +392,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
             ? factions.push({
                 faction: 'New Faith Community',
                 power: 14,
-                desc: 'Growing movement without formal institutions. Meeting in homes, sharing resources, organising mutual aid. Politically naive but numerically significant and increasingly confident.',
+                desc: 'Growing movement without formal institutions. Meeting in homes, sharing resources, organizing mutual aid. Politically naive but numerically significant and increasingly confident.',
               })
             : ye === 1
               ? factions.push({
@@ -446,7 +446,7 @@ export const applyStressEventFactions = (factions, ke, P, S, config, institution
           factions.push({
             faction: 'Revolt Leadership',
             power: 18,
-            desc: anew ? 'The enslaved people who have risen: organised, spread out, and holding ground of their own. They have demands, and have not yet said whether any of them can be negotiated.' : 'Organised leadership of the enslaved population: distributed, resilient, and holding territory. Has demands. Has not yet committed to whether those demands are negotiable.',
+            desc: anew ? 'The enslaved people who have risen: organized, spread out, and holding ground of their own. They have demands, and have not yet said whether any of them can be negotiated.' : 'Organized leadership of the enslaved population: distributed, resilient, and holding territory. Has demands. Has not yet committed to whether those demands are negotiable.',
           }),
           factions.push({
             faction: 'Abolitionist Network',

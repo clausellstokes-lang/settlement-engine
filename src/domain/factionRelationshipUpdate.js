@@ -104,7 +104,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
     ],
     merchant: [
       { field: 'wealth',     delta: -5,  reason: 'Implicated merchants face boycotts or seizures.' },
-      { field: 'legitimacy', delta: -4,  reason: 'Hoarding rumors become hoarding evidence.' },
+      { field: 'legitimacy', delta: -4,  reason: 'Hoarding rumours become hoarding evidence.' },
     ],
     religious: [
       { field: 'publicTrust', delta: +4, reason: 'Temple seen as moral counterweight; relief rolls grow.' },
@@ -131,7 +131,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
       { field: 'publicTrust', delta: -5, reason: 'Speculation suspicions sharpen.' },
     ],
     criminal: [
-      { field: 'power',      delta: +5, reason: 'Black-market grain becomes a profitable specialty.' },
+      { field: 'power',      delta: +5, reason: 'Black-market grain becomes a profitable speciality.' },
     ],
   },
 
@@ -275,7 +275,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
       { field: 'legitimacy',  delta: -3, reason: 'A war fought for someone else\'s cause is a resented burden.' },
     ],
     military: [
-      { field: 'manpower',    delta: -4, reason: 'Troops sent to honor the alliance thin the home garrison.' },
+      { field: 'manpower',    delta: -4, reason: 'Troops sent to honour the alliance thin the home garrison.' },
     ],
     merchant: [
       { field: 'wealth',      delta: -3, reason: 'Requisitioned supplies and diverted trade cut margins.' },
@@ -315,7 +315,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
       { field: 'power',       delta: -5, reason: 'A council that cannot hold its own streets cannot act.' },
     ],
     military: [
-      { field: 'power',       delta: +3, reason: 'Suppression puts the sword at the center of every decision.' },
+      { field: 'power',       delta: +3, reason: 'Suppression puts the sword at the centre of every decision.' },
       { field: 'manpower',    delta: -4, reason: 'Street fighting bleeds the ranks and splits loyalties.' },
     ],
     criminal: [
@@ -437,7 +437,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
     ],
     religious: [
       { field: 'publicTrust', delta: +5, reason: 'The temple offers a safer authority when the arcane turns dangerous.' },
-      { field: 'legitimacy',  delta: +4, reason: 'Fear of wild magic drives the faithful toward the older order.' },
+      { field: 'legitimacy',  delta: +4, reason: 'Fear of wild magic drives the faithful towards the older order.' },
     ],
     government: [
       { field: 'legitimacy',  delta: -3, reason: 'Failure to regulate the arcane is charged to the council.' },
@@ -639,7 +639,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
       { field: 'publicTrust', delta: +5, reason: 'Feeding and sheltering the displaced is charity anyone can see.' },
     ],
     merchant: [
-      { field: 'wealth',      delta: +3, reason: 'A wave of cheap labor and new demand widens margins.' },
+      { field: 'wealth',      delta: +3, reason: 'A wave of cheap labour and new demand widens margins.' },
       { field: 'publicTrust', delta: -3, reason: 'Gouging on rents and bread against the newcomers draws anger.' },
     ],
     criminal: [
@@ -653,17 +653,17 @@ const ARCHETYPE_IMPACTS = Object.freeze({
   // settlement shapes local politics. Confidence, not goods, is the stake.
   regional_information_shock: {
     government: [
-      { field: 'legitimacy',  delta: -4, reason: 'Rumor and panic undermine an authority faster than any army.' },
+      { field: 'legitimacy',  delta: -4, reason: 'Rumour and panic undermine an authority faster than any army.' },
     ],
     religious: [
       { field: 'publicTrust', delta: +4, reason: 'A trusted voice amid the panic gathers the frightened.' },
     ],
     merchant: [
-      { field: 'wealth',      delta: -3, reason: 'Panic markets and rumor-driven runs eat into the ledgers.' },
+      { field: 'wealth',      delta: -3, reason: 'Panic markets and rumour-driven runs eat into the ledgers.' },
       { field: 'publicTrust', delta: -2, reason: 'Whoever seems to profit from the panic is blamed for it.' },
     ],
     criminal: [
-      { field: 'power',       delta: +3, reason: 'Rumor is a tool; fraud and manufactured panic move coin.' },
+      { field: 'power',       delta: +3, reason: 'Rumour is a tool; fraud and manufactured panic move coin.' },
     ],
   },
 
@@ -692,7 +692,7 @@ const ARCHETYPE_IMPACTS = Object.freeze({
   // through connected institutions. Faith is stirred; a schism divides.
   regional_religious_pressure: {
     religious: [
-      { field: 'power',       delta: +4, reason: 'A regional religious surge draws the faithful and the funds toward the temple.' },
+      { field: 'power',       delta: +4, reason: 'A regional religious surge draws the faithful and the funds towards the temple.' },
       { field: 'publicTrust', delta: -4, reason: 'Schism and controversy split a congregation against itself.' },
     ],
     government: [

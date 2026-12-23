@@ -116,7 +116,7 @@ export const ARRIVAL_SENSES = Object.freeze([
     ],
     dominant: [
       { text: (n) => `The smell of bread hits you as you walk into ${n}, and it never really leaves.`, excludes: ['crisis: hunger'], crisis: ['any'] },
-      { text: () => 'Carts of grain rattle toward the mills while the ovens send the smell of bread down every lane.', needs: ['institution: mill'], excludes: ['crisis: hunger'], crisis: ['any'] },
+      { text: () => 'Carts of grain rattle towards the mills while the ovens send the smell of bread down every lane.', needs: ['institution: mill'], excludes: ['crisis: hunger'], crisis: ['any'] },
       { text: () => 'Flour dust lies pale on the doorsteps, and the whole place smells of the ovens.', excludes: ['crisis: hunger'], crisis: ['any'] },
       { text: () => 'Sacks of flour are stacked shoulder high by the roadside, waiting to be carted out.', needs: ['exported: flour'], excludes: ['crisis: hunger', 'crisis: under_siege'], crisis: ['any'] }, // BAR6-SCENES (LAW 6 rule 6b, 2026-11-16) "out": flour carted out is an export of the town's, and no cart leaves under a siege
       { text: () => 'Sacks of flour are stacked against a wall, all of it for the ovens here.', twinOf: 'Sacks of flour are stacked shoulder high by the roadside, waiting to be carted out.', excludes: ['crisis: hunger'], crisis: ['any'] }, // BAR6-SCENES (LAW 6 rule 6b, 2026-11-16): its twin
@@ -334,8 +334,8 @@ export const ARRIVAL_SENSES = Object.freeze([
       // BAR4-SCENES-2 (HW1; kind A1's `house at work`) (c): the traffic of a road the siege has cut: none of it under a siege
       { text: () => 'A team stands in harness, stamping, while the carters argue over the load.', excludes: ['crisis: under_siege'] },
       { text: () => 'A team stands unharnessed in the yard; no carter has a load to take out.', twinOf: 'A team stands in harness, stamping, while the carters argue over the load.', needs: ['crisis: under_siege'] }, // BAR4-SCENES-2 (HW1): its twin; a twin keeps the slot and spends no redraw, so no other beat of the scene moves
-      { text: () => 'An ostler leads a tired horse past you toward the trough.', excludes: ['crisis: under_siege'] },
-      { text: () => 'An ostler walks a horse up and down the yard; no rider has come in for days.', twinOf: 'An ostler leads a tired horse past you toward the trough.', needs: ['crisis: under_siege'] }, // BAR4-SCENES-2 (HW1): its twin under the siege; a twin keeps the slot
+      { text: () => 'An ostler leads a tired horse past you towards the trough.', excludes: ['crisis: under_siege'] },
+      { text: () => 'An ostler walks a horse up and down the yard; no rider has come in for days.', twinOf: 'An ostler leads a tired horse past you towards the trough.', needs: ['crisis: under_siege'] }, // BAR4-SCENES-2 (HW1): its twin under the siege; a twin keeps the slot
       { text: () => 'Harness jingles somewhere behind you as a cart pulls out.', excludes: ['crisis: under_siege'] },
       { text: () => 'Harness hangs on its pegs by the yard gate, and no cart pulls out.', twinOf: 'Harness jingles somewhere behind you as a cart pulls out.', needs: ['crisis: under_siege'] }, // BAR4-SCENES-2 (HW1): its twin; a twin keeps the slot and spends no redraw, so no other beat of the scene moves
     ],
@@ -517,7 +517,7 @@ export const ARRIVAL_PEOPLE = Object.freeze({
     // L2 (PAGE-2's lines, 2026-11-20): APPENDED; the custom each shows, in its profile's words, is cited in L2-LINES.md
     { text: () => 'A rider comes in from the open country with news, and a knot of people gathers before he has dismounted.', excludes: ['crisis: under_siege'], crisis: ['any'] },
     { text: () => 'A family loads its belongings for the season\'s move, and the neighbours who are staying help tie the load.', excludes: ['crisis: under_siege'], crisis: ['any'] },
-    { text: () => 'An old woman flicks a few drops from her cup toward the sky before she drinks.', excludes: ['crisis: hunger'], crisis: ['any'] },
+    { text: () => 'An old woman flicks a few drops from her cup towards the sky before she drinks.', excludes: ['crisis: hunger'], crisis: ['any'] },
   ],
   greek: [
     { text: () => 'Two citizens argue a point of law loudly enough for the neighbours to stop and listen.', excludes: ['crisis: occupied'], crisis: ['any'] }, // BAR2-PLACES (PL1): no crowd (a hamlet of twenty-nine printed it)

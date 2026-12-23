@@ -310,7 +310,7 @@ function deriveLabor(s, ctx) {
   // SUPPLY: population scaling (sub-linear)
   const pop = populationOf(s);
   if (pop >= TIER_STAMP_CUTS.city) {
-    supply += 15; push(supplyContributors, 'population', 'broad', +15, `Population ${pop} sustains a deep labor pool.`);
+    supply += 15; push(supplyContributors, 'population', 'broad', +15, `Population ${pop} sustains a deep labour pool.`);
   } else if (pop >= TIER_STAMP_CUTS.town) {
     supply += 8; push(supplyContributors, 'population', 'adequate', +8, `Population ${pop} carries enough hands.`);
   } else if (pop > 0 && pop < TIER_STAMP_CUTS.village) {
@@ -332,7 +332,7 @@ function deriveLabor(s, ctx) {
       demand += m; push(demandContributors, cond.id, 'plague_load', +m, `${cond.label} demands extra hands for care and burial.`);
       // Plague also reduces SUPPLY (the sick can't work)
       const drop = Math.round(cond.severity * 15);
-      supply -= drop; push(supplyContributors, cond.id, 'incapacitates', -drop, `${cond.label} sickens part of the labor force.`);
+      supply -= drop; push(supplyContributors, cond.id, 'incapacitates', -drop, `${cond.label} sickens part of the labour force.`);
     }
     if (cond.archetype === 'food_anchor_lost') {
       demand += 5; push(demandContributors, cond.id, 'relief_load', +5, `${cond.label} drives relief work.`);
@@ -483,7 +483,7 @@ function deriveDefense(s, ctx) {
   for (const threat of ctx.demandThreats) {
     if (['siege', 'bandit_raids', 'rival_neighbor', 'monster_pressure'].includes(threat.type)) {
       const m = Math.round(threat.severity * 15);
-      demand += m; push(demandContributors, threat.id, threat.type, +m, `${threat.label} drives defense need.`);
+      demand += m; push(demandContributors, threat.id, threat.type, +m, `${threat.label} drives defence need.`);
     }
   }
 

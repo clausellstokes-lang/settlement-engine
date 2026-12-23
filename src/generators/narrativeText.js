@@ -298,7 +298,7 @@ const PRESSURE_ROWS = {
     `The conversion in ${r.name} is being managed as a property question as much as a spiritual one: which endowments, which burial rights, which festival days transfer with the congregation. The theology was settled quickly. The estate is where the fighting is.`,
   ],
   slave_revolt: (r) => [
-    { text: `The revolt in ${r.name} is too big to put down by force alone: the enslaved hold whole districts and are organised, and the governing power has not committed what crushing them would take. The slave trade has stopped. What is left to settle is what ${r.name} becomes afterwards, and who decides.`, needs: ['population: ≥ middling'] }, // R2-CODE-A-6 (CENSUS-2 c/districts; the chair's ruling (f)): districts not below the middling band
+    { text: `The revolt in ${r.name} is too big to put down by force alone: the enslaved hold whole districts and are organized, and the governing power has not committed what crushing them would take. The slave trade has stopped. What is left to settle is what ${r.name} becomes afterwards, and who decides.`, needs: ['population: ≥ middling'] }, // R2-CODE-A-6 (CENSUS-2 c/districts; the chair's ruling (f)): districts not below the middling band
     `${r.name} has stopped functioning as the thing it was. The labour it was built on has withdrawn itself, by force, and every calculation the settlement made about its own wealth turns out to have rested on people who are no longer willing to be a line in the ledger.`,
     `The rising in ${r.name} did not come from nowhere, though ${r.govFaction || "the governing power"} ${agree(r.govFaction || "the governing power", "is", "are")} speaking of it as though it did. Everyone who is honest knows the grievances were real, old, and ignored, which makes the question of how to end it far harder than the question of how it began.`,
     `In ${r.name} the two sides have discovered they cannot simply win: the enslaved cannot hold the whole settlement, and ${r.govFaction || "the governing power"} cannot retake it without destroying what made it worth holding. What comes next will be a bargain neither wanted, struck between people who no longer pretend to be anything but enemies.`,
@@ -385,7 +385,7 @@ export const POLITICAL_FLAVOR = {
     (r) =>
       `The ${pickRandom2(r.filter((s) => s.type === "economic"))?.name || "this event"} gave this place its current shape: the physical one as much as the social one`,
     (r) =>
-      `Money is discussed openly here in a way that scandalises visitors from more genteel places. The ${pickRandom2(r.filter((s) => s.type === "economic"))?.name || "this event"} taught everyone that pretending not to care about it is a luxury for people who already have it`,
+      `Money is discussed openly here in a way that scandalizes visitors from more genteel places. The ${pickRandom2(r.filter((s) => s.type === "economic"))?.name || "this event"} taught everyone that pretending not to care about it is a luxury for people who already have it`,
     (r) =>
       `A family's standing here is its wealth, and no one pretends otherwise. The ${pickRandom2(r.filter((s) => s.type === "economic"))?.name || "this event"} decided who held the money, and those families have held everything else ever since`,
     (r) =>

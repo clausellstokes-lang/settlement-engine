@@ -72,7 +72,7 @@ const REASON = Object.freeze({
 });
 
 const SOURCE_REASON = Object.freeze({
-  decay: 'A generation without reinforcing outcomes drew this learned temper back toward balance.',
+  decay: 'A generation without reinforcing outcomes drew this learned temper back towards balance.',
   resolved_outcome: 'A resolved undertaking changed what this court expects the next attempt to accomplish.',
   war_resolution: 'A resolved campaign changed what this court expects force to accomplish.',
   trade_contest: 'A resolved supplier contest changed what this court expects commerce to accomplish.',
@@ -86,22 +86,22 @@ const SOURCE_REASON = Object.freeze({
 const CHANNEL_SURFACE = Object.freeze({
   martial: Object.freeze({
     aspect: 'martial', practice: 'the use of force',
-    up: Object.freeze({ lean: 'toward force', answer: 'bolder', weight: 'more', welcome: 'more readily' }),
+    up: Object.freeze({ lean: 'towards force', answer: 'bolder', weight: 'more', welcome: 'more readily' }),
     down: Object.freeze({ lean: 'away from force', answer: 'more cautious', weight: 'less', welcome: 'more warily' }),
   }),
   mercantile: Object.freeze({
     aspect: 'mercantile', practice: 'commercial ventures',
-    up: Object.freeze({ lean: 'toward commerce', answer: 'more eager', weight: 'more', welcome: 'more readily' }),
+    up: Object.freeze({ lean: 'towards commerce', answer: 'more eager', weight: 'more', welcome: 'more readily' }),
     down: Object.freeze({ lean: 'away from commerce', answer: 'more cautious', weight: 'less', welcome: 'more warily' }),
   }),
   diplomatic: Object.freeze({
     aspect: 'diplomatic', practice: 'agreements and parley',
-    up: Object.freeze({ lean: 'toward parley', answer: 'more willing', weight: 'more', welcome: 'more readily' }),
+    up: Object.freeze({ lean: 'towards parley', answer: 'more willing', weight: 'more', welcome: 'more readily' }),
     down: Object.freeze({ lean: 'away from parley', answer: 'more guarded', weight: 'less', welcome: 'more warily' }),
   }),
   insular: Object.freeze({
     aspect: 'inward', practice: 'outside ties',
-    up: Object.freeze({ lean: 'toward its own walls', answer: 'more guarded', weight: 'less', welcome: 'more warily' }),
+    up: Object.freeze({ lean: 'towards its own walls', answer: 'more guarded', weight: 'less', welcome: 'more warily' }),
     down: Object.freeze({ lean: 'beyond its own walls', answer: 'more open', weight: 'more', welcome: 'more readily' }),
   }),
 });

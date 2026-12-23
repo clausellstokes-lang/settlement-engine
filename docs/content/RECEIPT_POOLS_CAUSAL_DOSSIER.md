@@ -409,7 +409,7 @@ offered by default; the second is where a section composer may also draw.
 2. `[street · pressed]` The talk in {settlement} is that the realm has run out of room and {counterpart}'s fields are the answer; nobody has counted either the fields or the mouths.
 3. `[visitor · pressed]` {settlement} wants a war it cannot pay for: the same lean years that made the appetite took the muster with them, and the seat holds a grievance with nothing behind it.
 4. `[elder · pressed]` {settlement} has held its grudge against {counterpart} {timeband_since} and never acted on it, and an unspent grudge is remembered longer than a spent one.
-5. `[unfolding · pressed]` The lean years turned {settlement}'s court toward {counterpart}'s valley, and it still talks of the plenty there; the valley is not as rich as the court believes.
+5. `[unfolding · pressed]` The lean years turned {settlement}'s court towards {counterpart}'s valley, and it still talks of the plenty there; the valley is not as rich as the court believes.
 6. `[counterforce · pressed]` {settlement} is as hungry as it has ever been and blames nobody for it; the court gives {reason} and names no enemy.
 
 ---
@@ -831,7 +831,7 @@ the reader.
 3. `[visitor · learning]` A traveller at {settlement}'s gate is asked for news before being asked for a name; the town sits far enough down the {route} that arrivals are its only fast channel, and everybody here knows it.
 4. `[elder · learning]` {settlement}'s old hands discount by habit: a {band} departure from {counterpart} was told here as an exodus, and they halve whatever comes in on foot.
 5. `[counterforce · learning]` Nothing has come up the {route} from {counterpart} in {timeband_span} (not people, and therefore not word), and {settlement}'s picture of its neighbour is exactly as old as the silence.
-6. `[unfolding · learning]` The column that passed {settlement} {timeband_since} left a story behind it that has grown at every hand since, and the town is still repeating a version nobody who walked it would recognise.
+6. `[unfolding · learning]` The column that passed {settlement} {timeband_since} left a story behind it that has grown at every hand since, and the town is still repeating a version nobody who walked it would recognize.
 
 ---
 
@@ -1061,7 +1061,7 @@ the reader.
 2. `[street · recognised]` {settlement} got a trade and a war out of the same week. One signature did both, and nobody in the town thought the second half was part of the bargain.
 3. `[visitor · recogniser]` {settlement}'s treaty with {counterpart} hangs where everyone sees it: being signed as an equal is the town's whole claim to be one.
 4. `[counterforce · recogniser]` {settlement} trades with {counterpart} steadily and has never signed anything, so {third_party} has nothing to take offence at.
-5. `[elder · recognised]` The old hands at {settlement} defend the signature and will not defend what came of it. The town recognised a neighbour it believed had a right to be recognised, and has been in the resulting quarrel since.
+5. `[elder · recognised]` The old hands at {settlement} defend the signature and will not defend what came of it. The town recognized a neighbour it believed had a right to be recognized, and has been in the resulting quarrel since.
 6. `[unfolding · recognised]` {third_party} still holds its grievance against {settlement} and has not acted on it; the hall takes the quiet as a decision not yet made.
 
 ---
@@ -1173,7 +1173,7 @@ the reader.
 
 1. `[ledger · called]` {settlement} is at war with {counterpart}, and so is every town that shares its altar; nobody called them out, the claims simply came due together.
 2. `[street · called]` {settlement} says it was called. What stands on the record is that a sacred claim was pressed in the same season by several places that pray alike, and that this town was one of them.
-3. `[visitor · called]` A stranger meets men on {settlement}'s {route} travelling toward a war that is theirs by no border; they give the same reason at every crossing, and they are not lying about believing it.
+3. `[visitor · called]` A stranger meets men on {settlement}'s {route} travelling towards a war that is theirs by no border; they give the same reason at every crossing, and they are not lying about believing it.
 4. `[counterforce · called]` {settlement} shares the holy claim but has not marched: the road runs through a town it cannot afford to cross.
 5. `[elder · called]` The old hands at {settlement} remember the last one and describe the coming back rather than the going; the town sent {band} of its young down that road {timeband_span} ago and has been a smaller place since.
 6. `[unfolding · called]` The alliance is holding and the season is turning, and {settlement} is learning what a war chosen with others costs: it cannot end it alone.

@@ -643,7 +643,7 @@ describe('MF-CH2a — the magic licence is declared, single-vocabulary and inert
     for (const custom of [
       'Legal protection on holy ground',
       'Blessings for crops, livestock, safe journeys.',
-      'A brief blessing for travelers on the road. Costs nothing; donations welcomed.',
+      'A brief blessing for travellers on the road. Costs nothing; donations welcomed.',
       'Daily prayers, blessings, and religious counsel.',
       'Accommodate and process pilgrims. Relics, blessings, and indulgences.',
       'Church legal proceedings for matters within clerical jurisdiction.',

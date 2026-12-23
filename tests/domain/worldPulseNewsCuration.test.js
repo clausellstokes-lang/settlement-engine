@@ -89,7 +89,7 @@ function popOutcome(tick, overrides = {}) {
     summary: 'Alphaville gains about 12 people from favorable conditions.',
     reasons: ['Food 0.29, defense pressure 0.29, trade pressure 0.17.', 'Interval one month with standard intensity.'],
     targetSaveId: 'alpha',
-    populationDeltas: [{ saveId: 'alpha', delta: 12, reason: 'Organic growth from favorable conditions.' }],
+    populationDeltas: [{ saveId: 'alpha', delta: 12, reason: 'Organic growth from favourable conditions.' }],
     ...overrides,
   };
 }

@@ -216,7 +216,7 @@ export function WorldMapOverlays({
         <Suspense
           fallback={
             <div role="status" aria-live="polite" style={{ position: 'fixed', inset: 0, display: 'grid', placeItems: 'center', zIndex: 60 }}>
-              Gathering the matters for your judgment…
+              Gathering the matters for your judgement…
             </div>
           }
         >

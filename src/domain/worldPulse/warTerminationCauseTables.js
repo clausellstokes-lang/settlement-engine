@@ -132,13 +132,13 @@ export function dissolvedClauseFor(type, fallCause = null) {
 
 /** Closed, number-free peace clauses for the WR-1 reader surface. */
 export const TERMINATION_PEACE_PROSE = Object.freeze({
-  exhaustion: 'War-weariness is drawing the court toward a settlement.',
+  exhaustion: 'War-weariness is drawing the court towards a settlement.',
   belief_convergence: 'The rival courts are beginning to read the conflict through the same account.',
   economic_strangulation: 'The war is choking the roads and stores that sustain it.',
   coalition_fracture: 'The coalition is thinning as allies leave the field.',
   mediation: 'A neighbouring court is carrying terms both sides may hear.',
-  harvest_pressure: 'The needs of the coming harvest are drawing soldiers back toward their fields.',
-  realignment: 'A common danger is turning former enemies toward the same horizon.',
+  harvest_pressure: 'The needs of the coming harvest are drawing soldiers back towards their fields.',
+  realignment: 'A common danger is turning former enemies towards the same horizon.',
   spheres_understanding: 'The rival sponsors are finding room to step back from the same quarrel.',
   balance_restored: 'The feared imbalance has eased, taking urgency out of the war.',
   debt_forgiven: 'An old debt of aid is being remembered as a gift again.',

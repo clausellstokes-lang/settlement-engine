@@ -243,7 +243,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { name: 'Mine', face: 'the mine captain', desc: 'A mine of shafts and adits, with its winding gear and ore carts, worked whenever ore can be had.', tags: ['trade'], priorityCategory: 'economy' },
       at: {
         hamlet: { name: 'Mine (open cast)', baseChance: 0.2, desc: 'A shallow excavation or shaft dug to extract iron ore, coal, or stone. Employs the poorest labourers. Dangerous, dirty, and essential.' },
-        village: { baseChance: 0.12, desc: 'A shaft or excavation to extract iron ore, coal, or stone. Requires capital and organisation a thorp cannot sustain, but a village near deposits can. Employs the poorest labourers.' },
+        village: { baseChance: 0.12, desc: 'A shaft or excavation to extract iron ore, coal, or stone. Requires capital and organization a thorp cannot sustain, but a village near deposits can. Employs the poorest labourers.' },
         town: { baseChance: 0.12 },
         city: { baseChance: 0.08 },
         metropolis: { baseChance: 0.08 },
@@ -270,7 +270,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { name: "Hunter's lodge", face: 'the master of the hunt', livesOn: 'game', desc: "Organises hunting parties across the surrounding territory. Sells venison, pelts, and game to market. Doubles as a source of local wilderness knowledge: which trails are safe, which aren't.", tags: ['trade', 'military'], priorityCategory: 'economy' },
+      shared: { name: "Hunter's lodge", face: 'the master of the hunt', livesOn: 'game', desc: "Organizes hunting parties across the surrounding territory. Sells venison, pelts, and game to market. Doubles as a source of local wilderness knowledge: which trails are safe, which aren't.", tags: ['trade', 'military'], priorityCategory: 'economy' },
       at: {
         hamlet: { baseChance: 0.25, desc: 'Hunters pool knowledge, prepare game, and sell pelts. Tracks routes, seasons, and dangerous animals.' },
         village: { baseChance: 0.18 },
@@ -349,11 +349,11 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { front: 'prime', name: 'Inns and taverns (district)', face: 'the innkeeper', desc: 'Multiple inn districts catering to merchants, travelers, and long-term visitors.', tags: ['trade', 'lodging'], priorityCategory: 'economy' },
+      shared: { front: 'prime', name: 'Inns and taverns (district)', face: 'the innkeeper', desc: 'Multiple inn districts catering to merchants, travellers, and long-term visitors.', tags: ['trade', 'lodging'], priorityCategory: 'economy' },
       at: {
-        hamlet: { name: 'Wayside inn', baseChance: 0.2, desc: 'A room above a stable and a common meal for travelers passing through. Exists because the road does.' },
-        village: { name: "Travelers' inn", baseChance: 0.6, desc: 'A single inn serving traders, pilgrims, and travelers passing through. Rooms, stabling, and a common meal.' },
-        town: { name: 'Inn (multiple)', required: true, desc: 'Lodging for traveling merchants.', tags: ['trade'] },
+        hamlet: { name: 'Wayside inn', baseChance: 0.2, desc: 'A room above a stable and a common meal for travellers passing through. Exists because the road does.' },
+        village: { name: "Travelers' inn", baseChance: 0.6, desc: 'A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.' },
+        town: { name: 'Inn (multiple)', required: true, desc: 'Lodging for travelling merchants.', tags: ['trade'] },
         city: { required: true },
         metropolis: { required: true },
       },
@@ -407,7 +407,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       successor: "Caravan masters' exchange",
     },
     {
-      shared: { name: 'Pack animal trader', face: 'the horse-coper', desc: 'Buys and sells mules, donkeys, and draft horses. Rents animals to travellers and merchants who need load-carrying capacity for the road.', tags: ['trade', 'transport'], priorityCategory: 'economy' },
+      shared: { name: 'Pack animal trader', face: 'the horse-coper', desc: 'Buys and sells mules, donkeys, and draught horses. Rents animals to travellers and merchants who need load-carrying capacity for the road.', tags: ['trade', 'transport'], priorityCategory: 'economy' },
       at: {
         hamlet: { baseChance: 0.2 },
         village: { baseChance: 0.25 },
@@ -416,10 +416,10 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       successor: "Caravaneer's post",
     },
     {
-      shared: { front: 'prime', name: 'Stable district', face: 'the stable master', desc: 'Concentrated stabling, horse trading, and farriery. Serves merchants, military, and travelers needing fresh mounts.', tags: ['trade'], priorityCategory: 'government' },
+      shared: { front: 'prime', name: 'Stable district', face: 'the stable master', desc: 'Concentrated stabling, horse trading, and farriery. Serves merchants, military, and travellers needing fresh mounts.', tags: ['trade'], priorityCategory: 'government' },
       at: {
-        hamlet: { face: 'the stable keeper', name: 'Stable yard', baseChance: 0.25, desc: 'Communal stable where travelers can leave horses. Stableman provides basic farriery and fodder.', priorityCategory: 'economy' },
-        village: { face: 'the stable keeper', name: 'Stable master', baseChance: 0.4, desc: 'Maintains stabling, trains horses for riding and draft work. Essential for any settlement on a road.', priorityCategory: 'economy' },
+        hamlet: { face: 'the stable keeper', name: 'Stable yard', baseChance: 0.25, desc: 'Communal stable where travellers can leave horses. Stableman provides basic farriery and fodder.', priorityCategory: 'economy' },
+        village: { face: 'the stable keeper', name: 'Stable master', baseChance: 0.4, desc: 'Maintains stabling, trains horses for riding and draught work. Essential for any settlement on a road.', priorityCategory: 'economy' },
         town: { baseChance: 0.4 },
         city: { baseChance: 0.5 },
         metropolis: { baseChance: 0.5 },
@@ -453,7 +453,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { name: 'River boatyard', face: 'the boatwright', tradeRouteRequired: ['river', 'port'], terrainAccess: ['riverside'], desc: 'Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draft, flexible hull, replaceable parts.', tags: ['transport', 'shipbuilding'], priorityCategory: 'crafts' },
+      shared: { name: 'River boatyard', face: 'the boatwright', tradeRouteRequired: ['river', 'port'], terrainAccess: ['riverside'], desc: 'Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draught, flexible hull, replaceable parts.', tags: ['transport', 'shipbuilding'], priorityCategory: 'crafts' },
       at: {
         village: { baseChance: 0.3 },
         town: { baseChance: 0.4 },
@@ -568,9 +568,9 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     },
     // The town Mint was filed on Crafts and the city's Mint (official) on Economy until 2026-09-30.
     {
-      shared: { name: 'Mint (official)', face: 'the mint master', desc: 'State or noble-chartered coin production. Standardises currency across the region. Its seigniorage is revenue while precious metal reaches the dies.', tags: ['banking'], priorityCategory: 'economy' },
+      shared: { name: 'Mint (official)', face: 'the mint master', desc: 'State or noble-chartered coin production. Standardizes currency across the region. Its seigniorage is revenue while precious metal reaches the dies.', tags: ['banking'], priorityCategory: 'economy' },
       at: {
-        town: { name: 'Mint', baseChance: 0.15, desc: 'Converts refined precious metal into standardised coinage, under the charter of whoever rules. Revenue for the granting authority while metal comes in.', // BAR3-PLACES (H4/H2, 2026-11-15): no royal charter claimed (a sovereign city grants its own), no revenue claimed where no metal comes
+        town: { name: 'Mint', baseChance: 0.15, desc: 'Converts refined precious metal into standardized coinage, under the charter of whoever rules. Revenue for the granting authority while metal comes in.', // BAR3-PLACES (H4/H2, 2026-11-15): no royal charter claimed (a sovereign city grants its own), no revenue claimed where no metal comes
         priorityCategory: 'government' },
         city: { baseChance: 0.4 },
         metropolis: { baseChance: 0.4 },
@@ -635,7 +635,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { front: 'front', name: 'Specialized metalworkers', face: 'the master metalworker', baseChance: 0.9, desc: 'Armorers, swordsmiths, jewelers. Separate guilds.', tags: ['metalwork', 'luxury'], priorityCategory: 'crafts' },
+      shared: { front: 'front', name: 'Specialized metalworkers', face: 'the master metalworker', baseChance: 0.9, desc: 'Armourers, swordsmiths, jewellers. Separate guilds.', tags: ['metalwork', 'luxury'], priorityCategory: 'crafts' },
       at: {
         city: {},
         metropolis: {},
@@ -657,7 +657,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { front: 'front', name: 'Carpenters (5-15)', face: 'the master carpenter', desc: 'Construction carpenters, joiners, and furniture makers, organised by guild.', tags: [], priorityCategory: 'crafts' },
+      shared: { front: 'front', name: 'Carpenters (5-15)', face: 'the master carpenter', desc: 'Construction carpenters, joiners, and furniture makers, organized by guild.', tags: [], priorityCategory: 'crafts' },
       at: {
         hamlet: { face: 'the carpenter', name: 'Carpenter (part-time)', baseChance: 0.5, desc: 'Builds/repairs buildings and tools.' },
         village: { face: 'the carpenter', name: 'Carpenter', baseChance: 0.7, desc: 'Builds houses, carts, furniture.' },
@@ -692,10 +692,10 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { name: 'Bowyers & fletchers (guild)', face: 'the bowyer', desc: 'Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.', tags: ['military', 'trade'], priorityCategory: 'crafts' },
+      shared: { name: 'Bowyers & fletchers (guild)', face: 'the bowyer', desc: 'Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.', tags: ['military', 'trade'], priorityCategory: 'crafts' },
       at: {
         village: { name: 'Bowyer & fletcher', baseChance: 0.6, desc: 'Makes bows, crossbows, and arrows. Sells finished ammunition and takes custom bow commissions. The first stop for any adventurer whose quiver is empty.' },
-        town: { baseChance: 0.75, desc: 'Multiple craftsmen organized under a guild. Standard arrows by the sheaf, specialty broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.' },
+        town: { baseChance: 0.75, desc: 'Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.' },
         city: { baseChance: 0.6 },
         metropolis: { baseChance: 0.6 },
       },
@@ -727,7 +727,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { front: 'front', name: 'Tanners', face: 'the tanner', desc: 'Leather production. Foul-smelling; sited by water and toward the settlement edge where the ground allows.', tags: ['leather'], priorityCategory: 'crafts' },
+      shared: { front: 'front', name: 'Tanners', face: 'the tanner', desc: 'Leather production. Foul-smelling; sited by water and towards the settlement edge where the ground allows.', tags: ['leather'], priorityCategory: 'crafts' },
       at: {
         village: { name: 'Tannery', baseChance: 0.3, desc: 'Converts hides into leather using oak bark, whenever hides can be had. Foul-smelling. Placed downstream. Essential for shoes, harness, and straps.', tags: ['trade'] },
         town: { baseChance: 0.7, exclusiveGroup: 'tanneryScale' },
@@ -788,7 +788,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { front: 'front', name: "Cobbler's guild", face: 'the cobbler', desc: 'Organised shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.', tags: ['guild', 'trade'], priorityCategory: 'crafts' },
+      shared: { front: 'front', name: "Cobbler's guild", face: 'the cobbler', desc: 'Organized shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.', tags: ['guild', 'trade'], priorityCategory: 'crafts' },
       at: {
         village: { name: 'Cobbler', baseChance: 0.45, desc: 'Makes and repairs shoes and boots. Every person needs footwear. One of the most reliable and consistent trades.', tags: ['trade'] },
         town: { baseChance: 0.5 },
@@ -822,7 +822,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { front: 'front', name: 'Smelter', face: 'the smelt master', baseChance: 0.35, desc: 'Converts raw ore to refined metal using charcoal-fueled furnaces, whenever ore can be had.', tags: ['trade'], priorityCategory: 'crafts' }, // W2-FIX-DATA-13 (the chair's 11:31 ruling, DATA-SMELTER): the default names neither the mine nor the smithy the roster may lack; the two variants keep them where both stand
+      shared: { front: 'front', name: 'Smelter', face: 'the smelt master', baseChance: 0.35, desc: 'Converts raw ore to refined metal using charcoal-fuelled furnaces, whenever ore can be had.', tags: ['trade'], priorityCategory: 'crafts' }, // W2-FIX-DATA-13 (the chair's 11:31 ruling, DATA-SMELTER): the default names neither the mine nor the smithy the roster may lack; the two variants keep them where both stand
       at: {
         town: {},
         city: {},
@@ -854,7 +854,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { name: 'Midwife', face: 'the midwife', desc: 'Assists with births, manages difficult labours, and provides basic gynecological care. The most-used medical service in any settlement.', tags: ['healing'], priorityCategory: 'crafts' },
+      shared: { name: 'Midwife', face: 'the midwife', desc: 'Assists with births, manages difficult labours, and provides basic gynaecological care. The most-used medical service in any settlement.', tags: ['healing'], priorityCategory: 'crafts' },
       at: {
         village: { baseChance: 0.5 },
         town: { baseChance: 0.5 },
@@ -891,7 +891,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { name: "Cartographer's workshop", face: 'the cartographer', desc: "A guild of professional cartographers producing regional maps, sea charts, property surveys, and military reconnaissance maps. Sells off-the-shelf maps and takes commissions. The city's maps are the most accurate in the region.", tags: ['education', 'trade'], priorityCategory: 'crafts' },
       at: {
         // `rare` (the chair's ruling, 2026-11-04, rung-1 pins unit 6): the row's own text calls it rare.
-        village: { baseChance: 0.15, rare: true, desc: "A craftsman who draws and sells maps: regional road maps, property surveys, and rough wilderness sketches from traveler accounts. Rare enough that most villages don't have one." },
+        village: { baseChance: 0.15, rare: true, desc: "A craftsman who draws and sells maps: regional road maps, property surveys, and rough wilderness sketches from traveller accounts. Rare enough that most villages don't have one." },
         town: { baseChance: 0.4, desc: 'Sells road maps, regional surveys, and coastal charts. Takes commissions for estate surveys and dungeon sketching. Maintains a reference collection of older maps for consultation. Standard stop for adventurers, merchants, and military scouts.' },
         city: { name: "Cartographer's guild", baseChance: 0.65, priorityCategory: 'economy' },
         metropolis: { name: "Cartographer's guild", baseChance: 0.65, priorityCategory: 'economy' },
@@ -936,9 +936,9 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       at: {
         thorp: { baseChance: 0.78, fabric: true, desc: 'A walk of a few miles to the village house of worship for services.' },
         hamlet: { required: true, fabric: true, desc: 'Services mean the walk to the village house of worship, usually a few miles off.' },
-        village: { face: 'the priest', name: 'Parish church', required: true, exclusiveGroup: 'religiousCenter', desc: 'Center of village life. Stone construction. Mandatory tithes.' },
+        village: { face: 'the priest', name: 'Parish church', required: true, exclusiveGroup: 'religiousCenter', desc: 'Centre of village life. Stone construction. Mandatory tithes.' },
         town: { name: 'Parish churches (2-5)', required: true, desc: 'Several houses of worship within town.' },
-        city: { name: 'Parish churches (10-30)', required: true, desc: 'One per neighborhood.' },
+        city: { name: 'Parish churches (10-30)', required: true, desc: 'One per neighbourhood.' },
         metropolis: { name: 'Parish churches (50-100+)', required: true, desc: 'Scores of parishes, from fifty to a hundred and more. The faith reaches every street of the city.', tags: ['religious', 'church'], priorityCategory: 'infrastructure' },
       },
     },
@@ -1075,7 +1075,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: 'City administration', face: 'the chief administrator', exclusiveGroup: 'government', desc: 'An administrative apparatus of officials, clerks, and ward officers carries out the city\'s business, whoever sits above it. Functional, and moved by bureaucratic inertia.', tags: ['civic'], priorityCategory: 'government' },
       at: {
-        village: { face: 'the reeve', name: 'Village reeve', baseChance: 0.92, desc: 'Elected from the peasantry. Organises labour obligations, mediates disputes, and represents the village to outside authority.' },
+        village: { face: 'the reeve', name: 'Village reeve', baseChance: 0.92, desc: 'Elected from the peasantry. Organizes labour obligations, mediates disputes, and represents the village to outside authority.' },
         town: { face: 'the first councillor', name: 'Town council', baseChance: 0.9, desc: 'A council of prominent citizens sees to the town\'s common affairs. Less accountable than an elected council, but steady.' },
         city: { baseChance: 0.92 },
         metropolis: { baseChance: 0.92 },
@@ -1153,9 +1153,9 @@ export const INSTITUTION_FAMILIES = Object.freeze([
         thorp: { name: 'Dwellings (1-8)', desc: 'Wattle-and-daub or timber. 1-2 rooms per household.' },
         hamlet: { name: 'Dwellings (5-25)', desc: 'Timber-frame with thatched roofs.' },
         village: { name: 'Dwellings (15-100)', desc: 'Timber construction with stone foundations.' },
-        town: { name: 'Housing (75-650 households)', desc: 'Multi-story timber and stone buildings.' },
-        city: { name: 'Housing (500-4000 households)', desc: 'Multi-story buildings. Tenements for poor.' },
-        metropolis: { name: 'Housing (3500+ households)', desc: 'Dense multi-story blocks, tenement courts, and suburbs spilling past the walls.' },
+        town: { name: 'Housing (75-650 households)', desc: 'Multi-storey timber and stone buildings.' },
+        city: { name: 'Housing (500-4000 households)', desc: 'Multi-storey buildings. Tenements for poor.' },
+        metropolis: { name: 'Housing (3500+ households)', desc: 'Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls.' },
       },
     },
     {
@@ -1172,7 +1172,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: 'City hall', face: 'seat', required: true, desc: 'Impressive civic building.', tags: ['civic'], priorityCategory: 'infrastructure' },
       at: {
-        town: { name: 'Town hall', desc: 'Meeting place and administrative center.' },
+        town: { name: 'Town hall', desc: 'Meeting place and administrative centre.' },
         city: {},
         metropolis: {},
       },
@@ -1259,7 +1259,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       at: {
         thorp: { face: null, name: 'Household levy', baseChance: 0.18, desc: 'One able-bodied adult from each household musters with hunting bows, spears, and farm tools when danger reaches the fields.' },
         hamlet: { baseChance: 0.15, desc: 'Able-bodied residents drill and muster against local threats. Part-time service.' },
-        village: { baseChance: 0.22, desc: 'Organised community defense. Musters for raids and monster incursions. More reliable than hamlet levies.' },
+        village: { baseChance: 0.22, desc: 'Organized community defence. Musters for raids and monster incursions. More reliable than hamlet levies.' },
         town: { face: 'the watch captain', name: 'Town watch', required: true, exclusiveGroup: 'civilianDefense', desc: 'Part-time guards. Night patrol and gate duty.', tags: ['law_enforcement', 'defense'] },
         city: { face: 'the watch commander', name: 'Professional city watch', required: true, tags: ['law_enforcement', 'defense'] },
         metropolis: { face: 'the watch commander', name: 'Professional city watch', required: true, tags: ['law_enforcement', 'defense'] },
@@ -1398,7 +1398,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: "Adventurers' charter hall", face: 'the charter master', desc: 'Competing organizations.', tags: ['military', 'adventuring'], priorityCategory: 'military' },
       at: {
-        hamlet: { baseChance: 0.12, desc: "A rough hall operating under a regional adventurers' charter. Posts bounties, shelters monster hunters, and coordinates local defense where no garrison stands. Common on dangerous frontiers.", magicLicense: 'none' },
+        hamlet: { baseChance: 0.12, desc: "A rough hall operating under a regional adventurers' charter. Posts bounties, shelters monster hunters, and coordinates local defence where no garrison stands. Common on dangerous frontiers.", magicLicense: 'none' },
         village: { baseChance: 0.2, desc: 'A licensed charter hall providing bounties, monster-hunting coordination, and emergency armed response for the surrounding territory. More common in frontier regions.', magicLicense: 'none' },
         town: { baseChance: 0.3, desc: 'A chartered hall serving as the primary adventuring hub for the region. Posts contracts, grades monster threats, maintains gear, and coordinates large-scale operations that militia cannot handle.' },
         city: { face: 'the senior charter master', name: "Multiple adventurers' guilds", baseChance: 0.7, tags: [], priorityCategory: 'adventuring' },
@@ -1587,7 +1587,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
         village: { name: 'Village musician', baseChance: 0.25, desc: 'A resident singer, fiddler, or piper. Plays at festivals and weddings. Also a keeper of local history through song.' },
         town: { face: 'the troupe leader', name: 'Traveling performers', baseChance: 0.8, desc: 'Bards, jugglers, acrobats visit at festival time.' },
       },
-      ceiling: { tier: 'town', reason: 'Cities keep permanent theaters.' },
+      ceiling: { tier: 'town', reason: 'Cities keep permanent theatres.' },
       successor: 'Theaters',
     },
     {
@@ -1605,7 +1605,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       },
     },
     {
-      shared: { name: 'Bardic college', face: 'the college master', desc: 'Formal musical education. Amphitheater, dormitories.', thresholdNote: '10,000+ for small campus.', tags: ['education'], priorityCategory: 'entertainment' },
+      shared: { name: 'Bardic college', face: 'the college master', desc: 'Formal musical education. Amphitheatre, dormitories.', thresholdNote: '10,000+ for small campus.', tags: ['education'], priorityCategory: 'entertainment' },
       at: {
         city: { baseChance: 0.4, minPopulation: 10000 },
         metropolis: { baseChance: 0.45 },

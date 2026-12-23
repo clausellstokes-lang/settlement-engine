@@ -59,7 +59,7 @@ const RED = [
   ['r2s-plague_onset-town-0', 'Economics', '- **Caravan & overland trade** *(trade dependent)*', '- **Caravan & overland trade** *(trade dependent)*: Curtailed by the outbreak.'],
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   // (then at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule: the town's lodging house prints as "Hostels", the same description and the same mark; re-keyed by FIX 1)
-  ['r2s-under_siege-town-3', 'Institutions', '- **Hostels**: Lodging for traveling merchants.', '- **Hostels**: Curtailed by the siege. Lodging for traveling merchants.'],
+  ['r2s-under_siege-town-3', 'Institutions', '- **Hostels**: Lodging for travelling merchants.', '- **Hostels**: Curtailed by the siege. Lodging for travelling merchants.'],
   ['r2s-famine-town-1', 'Institutions', "- **Mills**: The town's grain is ground at a handful of sites.", "- **Mills**: Scarce in the famine. The town's grain is ground at a handful of sites."],
 ];
 /** HEAD: [seed, page, the crisis's noun]: the page's one head line prints where a row is marked. */
@@ -74,7 +74,7 @@ const KEEP = [
   ['r2s-famine-town-1', 'Economics', '- Toll revenue: 15%'], // re-keyed with the shares above (5f67f382d); 15% -> 13% (INCOME SHARES 3)
   ['r2s-under_siege-town-3', 'Economics', '- Property rents: 14%'], // re-keyed 8% -> 7% (9cc8c6821, above); 7% -> 10% (join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; FIX 1)
   ['r2s-under_siege-town-3', 'Institutions', '- **Taverns**: Drinking establishments. Social hubs.'],
-  ['r2s-famine-town-1', 'Institutions', '- **Inns**: Lodging for traveling merchants.'],
+  ['r2s-famine-town-1', 'Institutions', '- **Inns**: Lodging for travelling merchants.'],
 ];
 const CALM = ['r2r-town-0'];
 

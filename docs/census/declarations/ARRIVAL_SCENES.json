@@ -167,7 +167,7 @@
         },
         {
           "lineId": "ARRIVAL_SCENES.port[3]",
-          "text": "The road into {name} descends toward a forest of masts. Tar, salt, fish, and woodsmoke mark the boundary between the coast and the working port.",
+          "text": "The road into {name} descends towards a forest of masts. Tar, salt, fish, and woodsmoke mark the boundary between the coast and the working port.",
           "needs": [],
           "excludes": [],
           "crisis": null,

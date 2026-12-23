@@ -348,7 +348,7 @@ export const COMPENDIUM_DATA = Object.freeze({
       {"id":"bind_external_patron","label":"Find a foreign patron","reading":"Win the backing of a power from outside."},
       {"id":"survive_crisis","label":"Survive a crisis","reading":"Come through the danger of the moment."}
     ],
-    "note": "Each NPC works toward two goals, one near and one distant. Reaching the distant one raises their standing."
+    "note": "Each NPC works towards two goals, one near and one distant. Reaching the distant one raises their standing."
   },
   "powerStructure": {
     "transferCauses": [

@@ -322,7 +322,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const lawLine = inst.hasGarrison ? 'The garrison is present and responsive.' : inst.hasWatch ? 'The watch is present and responsive.'
       : inst.hasMilitia ? 'The militia is present and responsive.' : 'Neighbours notice trouble and deal with it themselves.';
     const wallNote = inst.hasWalls && inst.hasGates ? ' The walls keep most trouble outside.' : ''; // AR-5: F5's gate home (defence.gate), as the Very-safe band reads it
-    const courtNote = inst.hasCourtSystem && courthouse ? ' With a working court, organised crime treads carefully.' : ''; // UPKEEP-8: a court named only where a courthouse stands
+    const courtNote = inst.hasCourtSystem && courthouse ? ' With a working court, organized crime treads carefully.' : ''; // UPKEEP-8: a court named only where a courthouse stands
     safetyDesc = `Crime exists but is well-managed. ${lawLine} Petty theft is the primary risk; ` +
       `organized crime has ${footholdWord(hasCriminalOrg || flags.inst.hasCriminalInst || institutions.some((i) => /gambl/i.test(String(i?.name ?? ''))))}.${courtNote}${wallNote}`; // TAIL-DISPLAY-CIVIC-4 (V10): safetyLineTruth.js
   } else if (effectiveSafety >= 1.2) {
@@ -385,8 +385,8 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
         : lineText({ text: ` The walls leave few ways in, so smugglers have to get past the ${lawRef}.`, needs: ['walls'], excludes: ['gate'] });
 
     if (stress.stateCrime) {
-      guardEffectivenessDesc = (many ? `The ${lawRef} are well organised and work for the rulers' purses, not for the public; they are loyal to whoever pays them.`
-        : `The ${lawRef} is well organised and works for the rulers' purses, not for the public; it is loyal to whoever pays it.`) + prisonNote;
+      guardEffectivenessDesc = (many ? `The ${lawRef} are well organized and work for the rulers' purses, not for the public; they are loyal to whoever pays them.`
+        : `The ${lawRef} is well organized and works for the rulers' purses, not for the public; it is loyal to whoever pays it.`) + prisonNote;
     } else if (flags.militaryEffective < 30 && pri.economy < 35 && lawRef !== "adventurers' charter hall") { // TAIL-DEFECON (#18786): a charter hall is no enforcer; its own branch below
       const militiaNote = inst.hasMilitia ? ': these are volunteers with day jobs, not soldiers' : '';
       guardEffectivenessDesc = `The ${lawRef} ${many ? 'exist' : 'exists'} on paper. Chronically underpaid and poorly equipped${militiaNote}. ` +
@@ -398,7 +398,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
         `real protection exists, but only for those with the right associations.${prisonNote}`;
     } else if (inst.hasMilitia && !inst.hasGarrison && !inst.hasWatch) {
       if (flags.militaryEffective >= 55) {
-        guardEffectivenessDesc = `The citizen militia is well organised and willing: these are people defending their own homes. ` +
+        guardEffectivenessDesc = `The citizen militia is well organized and willing: these are people defending their own homes. ` +
           `They do not patrol like professionals, but they know every lane.${prisonNote}${wallNote}`;
       } else {
         guardEffectivenessDesc = `The citizen militia musters when needed but cannot maintain consistent patrol. ` +
@@ -570,13 +570,13 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
       });
     } else {
       const courtNote = inst.hasCourtSystem && inst.hasPrison
-        ? ' Consequences exist (offenders risk real prosecution) which keeps serious organised crime from taking root.'
+        ? ' Consequences exist (offenders risk real prosecution) which keeps serious organized crime from taking root.'
         : inst.hasCourtSystem // COHERENCE-AGREE: a court and no prison is not "no court"
         ? lineText({ text: ' With nowhere to hold the guilty, most offenders face no meaningful consequences.', needs: ['court'], excludes: ['prison'] })
         : ' The lack of reliable courts and detention means most offenders face no meaningful consequences.';
       crimeTypes.push({
         type: 'Background crime',
-        desc: `Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organisation: just the steady pressure of too many people with too little, and too few consequences for taking.${courtNote}`,
+        desc: `Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization: just the steady pressure of too many people with too little, and too few consequences for taking.${courtNote}`,
       });
     }
   }
@@ -613,7 +613,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     const insurgentDriven = (flags.criminalEffective || 0) > (flags.militaryEffective || 0);
     addCrimeIfMissing('political violence',
       insurgentDriven
-        ? said(said('Street-level confrontations between insurgent supporters and the watch. Officially categorised as riot and disorder.')) // TAIL-DEFECON (#18708): its twin through its own set
+        ? said(said('Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.')) // TAIL-DEFECON (#18708): its twin through its own set
         : 'Targeted intimidation and occasional violence against officials loyal to the current authority. Professionally executed.');
     addCrimeIfMissing('loyalty testing',
       'Both the governing power and the insurgency pressure individuals to declare allegiance. Refusal is dangerous. False declarations are common.');
@@ -624,7 +624,7 @@ export const generateSafetyProfile = (config = {}, tier = 'town', institutions =
     addCrimeIfMissing('revolt violence', small ? 'Armed fighting between the rebels and those set against them. People keep to their homes.' :
       said('Active armed conflict between revolt participants and security forces in contested districts. Civilians are avoiding specific streets. The watch has abandoned normal patrol patterns.'));
     addCrimeIfMissing('escape networks',
-      'Organised infrastructure helping enslaved persons escape. Safe houses, forged papers, passage out of the settlement. The same network that was small and cautious is now large and urgent.');
+      'Organized infrastructure helping enslaved persons escape. Safe houses, forged papers, passage out of the settlement. The same network that was small and cautious is now large and urgent.');
     addCrimeIfMissing('informant pressure',
       'Both the authorities and the revolt leadership are pressing people for information. Silence is being interpreted as allegiance. Some residents have already left, so they will not be forced to choose.');
     addCrimeIfMissing('weapons trade',
@@ -888,13 +888,13 @@ export const SAFETY_LINE_SIBLINGS = Object.freeze({
   'Rebels and guards are fighting in the contested districts. People keep off certain streets, and the regular patrols have stopped.': declaredSet(
     'Rebels and guards are fighting in the contested districts. People keep off certain streets, and the regular patrols have stopped.', ['guardPresence'],
     'The rebels hold some districts. People keep off those streets, and nobody walks them after dark.'),
-  'Street-level confrontations between insurgent supporters and the watch. Officially categorised as riot and disorder.': declaredSet(
-    'Street-level confrontations between insurgent supporters and the watch. Officially categorised as riot and disorder.', ['watch'],
-    'Street-level confrontations between insurgent supporters and those who keep order. Officially categorised as riot and disorder.'),
+  'Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.': declaredSet(
+    'Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.', ['watch'],
+    'Street-level confrontations between insurgent supporters and those who keep order. Officially categorized as riot and disorder.'),
   // TAIL-DEFECON (#18708): the twin above names those who keep order, so it needs a force of any kind; its own twin names none.
-  'Street-level confrontations between insurgent supporters and those who keep order. Officially categorised as riot and disorder.': declaredSet(
-    'Street-level confrontations between insurgent supporters and those who keep order. Officially categorised as riot and disorder.', ['guardPresence'],
-    "Confrontations between the rebels' supporters and those loyal to the current authority. Officially categorised as riot and disorder."),
+  'Street-level confrontations between insurgent supporters and those who keep order. Officially categorized as riot and disorder.': declaredSet(
+    'Street-level confrontations between insurgent supporters and those who keep order. Officially categorized as riot and disorder.', ['guardPresence'],
+    "Confrontations between the rebels' supporters and those loyal to the current authority. Officially categorized as riot and disorder."),
   'Theft and petty fraud by new arrivals with no local ties and no established credit. The watch struggles to distinguish transients from residents.': declaredSet(
     'Theft and petty fraud by new arrivals with no local ties and no established credit. The watch struggles to distinguish transients from residents.', ['watch'],
     'Theft and petty fraud by new arrivals with no local ties and no established credit. Those who keep order struggle to distinguish transients from residents.'),

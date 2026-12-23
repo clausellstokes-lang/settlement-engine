@@ -157,7 +157,7 @@ function demographicLine(f) {
   const born = `${formatCount(f.births)} born`;
   const buried = `${formatCount(f.deaths)} buried`;
   return `${f.name} counts ${formatCount(f.after)} souls this week, ${born} and ${buried}. `
-    + `${wall}, and the place stands at ${share} percent of it.`;
+    + `${wall}, and the place stands at ${share} per cent of it.`;
 }
 
 /**

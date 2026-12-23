@@ -271,7 +271,7 @@ const deriveBaselineStability = ({
     institutionFlags.militaryEffective > 70 &&
     institutionFlags.economyOutput < 32
   ) {
-    return Number(militaryGate) >= 1 ? 'Tense (militarised)' : 'Tense (militarised, chronically underfunded)'; // PP11: funded in full, the forces are not underfunded; absent or under 1, as before
+    return Number(militaryGate) >= 1 ? 'Tense (militarized)' : 'Tense (militarized, chronically underfunded)'; // PP11: funded in full, the forces are not underfunded; absent or under 1, as before
   }
   if (stressFlags.theocraticEconomy && theocraticSeat) return 'Stable (theocratic governance)'; // TAIL-POWERS-3 P16 (G3)
   if (ADVERSARIAL_RELATIONSHIP_TYPES.has(neighbourRelationship?.relationshipType)) {
@@ -571,7 +571,7 @@ const buildSlaveRevoltNarrative = (institutionNames) => {
     : 'among the bonded labourers';
   return (
     `The revolt began ${revoltOrigin} and has not been put down. ` +
-    'Those in charge were slow to act, because nobody wanted to admit how organised the rebels were. ' +
+    'Those in charge were slow to act, because nobody wanted to admit how organized the rebels were. ' +
     "The rebels' buildings are marked, and parts of the settlement are contested. " + // TAIL-POWERS-4 (21621): a thorp has no streets
     'In public, those in charge say it is being handled; in private, they are scrambling.'
   );

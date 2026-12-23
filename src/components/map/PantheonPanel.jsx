@@ -229,7 +229,7 @@ function DeityRow({ deity, tierColor, name, snapshot }) {
               the status word carries the same signal in text (P7). */}
           <div
             role="img"
-            aria-label={`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`}
+            aria-label={`Faith strength ${Math.round(strength * 100)} per cent (${statusWord})`}
             title={`Base faith strength: ${Math.round(strength * 100)}%`}
             style={{ marginTop: 5, height: 4, background: BORDER2, overflow: 'hidden' }}
           >

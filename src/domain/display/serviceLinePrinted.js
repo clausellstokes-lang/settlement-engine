@@ -6,7 +6,7 @@
  */
 import { INSTITUTION_SERVICES, SERVICE_DESC_SIBLINGS } from '../../data/institutionServices.js';
 import { descPrintedBritish } from './descWordsBritish.js';
-import { withStop } from './townText.js';
+import { withStop } from './townText.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @type {Readonly<Record<string, string>>} */
 const PLAIN = Object.freeze({
@@ -30,6 +30,7 @@ function knownLines() {
 
 /** @param {string} line the line as the record or the catalogue holds it @returns {string} */
 export function serviceLinePrinted(line) {
-  if (typeof line !== 'string' || !knownLines().has(line)) return line;
-  return withStop(PLAIN[line] || descPrintedBritish(line));
+  const is = asThePoolsSpell(line); // a line stored in the older spelling is the same line
+  if (typeof line !== 'string' || !knownLines().has(is)) return line;
+  return withStop(PLAIN[is] || descPrintedBritish(is));
 }

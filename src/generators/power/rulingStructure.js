@@ -359,7 +359,7 @@ export const generatePowerStructure = (
       'Grand Guild Consortium':
         "A formal consortium of the metropolis's most powerful guild masters holds civic authority; membership in the consortium is itself a prize.",
       'Guild Authority':
-        "The guilds have formalised their political control; the city's elected bodies are largely ceremonial.",
+        "The guilds have formalized their political control; the city's elected bodies are largely ceremonial.",
       'Military Council':
         'Military commanders and their officers carry the most weight; ordinary business waits on the needs of defence.',
       'Temple Council':
@@ -524,7 +524,7 @@ export const generatePowerStructure = (
                     ? 'Hereditary landowners whose cooperation the crown depends on for levies, taxes, and regional order. Not powerful enough to dictate, but essential enough to court.'
                     : 'Noble families nominally loyal to the crown, but watching which way the political wind is blowing before committing resources.'
                 : priorityToCategory(priorities.military) === 'very_high'
-                  ? "Militarised noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return."
+                  ? "Militarized noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return."
                   : noblePower > 20
                     // COHERENCE-POWERS-8 (the lane's row #295, rw3-metropolis-under_siege-1): "the elected council" only where a
                     // council sits in the seat; under a duke, a guild consortium or a military council, the seat itself
@@ -554,7 +554,7 @@ export const generatePowerStructure = (
             : 'Significant military presence; officers hold political influence disproportionate to formal civic rank.'
           : priorityToCategory(priorities.military) === 'low'
             ? ['hamlet', 'village', 'thorp'].includes(tier)
-              ? 'Part-time armed volunteers with limited organisation; authority is moral rather than institutional.'
+              ? 'Part-time armed volunteers with limited organization; authority is moral rather than institutional.'
               : (Array.isArray(projection.stressEntries) ? projection.stressEntries.map((e) => e?.type) : config?.stressTypes || (config?.stressType ? [config.stressType] : [])).includes('wartime') ? 'Kept small before the war, and the war has put more on it than it was built to carry.' : Number(projection.militaryGate) >= 1 ? 'Small for a place of this size; it cannot enforce the law everywhere at once, and it knows it.' : 'Undermanned and underfunded; unable to enforce law consistently and aware of it.' // BAR3-POWERS (C11669): no "undermanned" under a war (the stress entries line 672 reads), no "underfunded" where PP11's gate (on the replay) reads 1; the draw not moved
             : ['thorp', 'hamlet', 'village'].includes(tier)
               ? "Armed patrol of able-bodied residents; the settlement's primary recourse when disputes turn physical."
@@ -591,7 +591,7 @@ export const generatePowerStructure = (
   if (religiousPower > 5 && religiousGate) {
     const religiousDesc =
       priorities.criminal > 70 && priorities.religion < 35 && instFlags.criminalEffective > 60 && ['organized', 'semi-organized'].includes(factsOf({ institutions: nativeInstitutions, economicState }).crime) // BAR4-SAFETY (F3, SF1 d): organised crime only where the crime key reads an organisation
-        ? 'Clergy operate here but the church holds little civic authority; organised crime has crowded out most formal moral influence.'
+        ? 'Clergy operate here but the church holds little civic authority; organized crime has crowded out most formal moral influence.'
         : governingFaction && governingFaction.includes('Theocratic Council')
           ? 'Religious law governs directly; clergy are administrators as much as priests, and doctrine shapes civic ordinance.'
           : governingFaction && governmentMatchName(governingFaction).includes('Church Council') // CULTURE-TRUE 127 (127-19): the name through the one door ("Temple Council" reads as "Church Council"; the High one does not)
@@ -626,7 +626,7 @@ export const generatePowerStructure = (
         desc:
           craftPower > 16
             ? ['city', 'metropolis'].includes(tier)
-              ? 'Well-organised craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negotiate with, not ignore.'
+              ? 'Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negotiate with, not ignore.'
               : 'Craft masters controlling production standards and apprenticeships; present in every civic dispute over prices and supply.'
             : craftPower > 10
               ? 'Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life.'
@@ -638,9 +638,9 @@ export const generatePowerStructure = (
       criminalPower > 22
         ? 'Underworld effectively controls vice, smuggling, and key officials; the nominal government tolerates this because it cannot currently change it.'
         : criminalPower > 16
-          ? 'Criminal organisations have captured significant influence; corruption is systemic, not exceptional.'
+          ? 'Criminal organizations have captured significant influence; corruption is systemic, not exceptional.'
           : criminalPower > 10
-            ? 'Organised criminal network controls the black market and several informal revenue streams; present in council discussions through intermediaries.'
+            ? 'Organized criminal network controls the black market and several informal revenue streams; present in council discussions through intermediaries.'
             : ['hamlet', 'village', 'thorp'].includes(tier)
               ? 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.'
               : 'Criminal network operating in shadows; controls illicit trade and profits from the gap between law and enforcement.';

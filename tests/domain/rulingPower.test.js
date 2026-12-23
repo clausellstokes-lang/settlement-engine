@@ -391,7 +391,7 @@ describe('coupVerdictOutcomes', () => {
     });
     expect(held[0].type).toBe('condition');
     expect(held[0].condition.archetype).toBe('coup_suppressed');
-    expect(held[0].reasons).toContain("The contest broke in the ruling seat's favor.");
+    expect(held[0].reasons).toContain("The contest broke in the ruling seat's favour.");
     // anchored: the exact held-seat result above proves the suppression reasons are live.
     expect(held[0].reasons.join(' ')).not.toMatch(/\b\d+(?:\.\d+)?\b|×|\b(?:weight|multiplier|score|roll|chance)\b/i);
 

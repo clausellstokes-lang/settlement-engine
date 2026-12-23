@@ -677,7 +677,7 @@
     },
     {
       "id": "hamlet|Economy|Pack animal trader#0",
-      "text": "Deals in mules, donkeys, and draft horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road.",
+      "text": "Deals in mules, donkeys, and draught horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -685,7 +685,7 @@
     },
     {
       "id": "hamlet|Economy|Pack animal trader#1",
-      "text": "Buys and sells mules, donkeys, and draft horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
+      "text": "Buys and sells mules, donkeys, and draught horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -988,7 +988,7 @@
     },
     {
       "id": "hamlet|Criminal|Fence (word of mouth)#1",
-      "text": "Lifted goods change hands here discreetly. The contact has a face people recognise and a name they don't use.",
+      "text": "Lifted goods change hands here discreetly. The contact has a face people recognize and a name they don't use.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1183,7 +1183,7 @@
     },
     {
       "id": "village|Economy|Mine#1",
-      "text": "Ore, coal, or stone is won from a shaft or open cut here. The capital and organisation are more than a thorp could carry, but a village near the seams manages it, working its poorest hands.",
+      "text": "Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams manages it, working its poorest hands.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1376,7 +1376,7 @@
     },
     {
       "id": "village|Economy|River boatyard#0",
-      "text": "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draft, a hull that flexes, parts made to be replaced.",
+      "text": "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.",
       "needs": [
         "river"
       ],
@@ -1386,7 +1386,7 @@
     },
     {
       "id": "village|Economy|River boatyard#1",
-      "text": "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draft, supple in the hull, and built so parts can be swapped out.",
+      "text": "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.",
       "needs": [
         "river"
       ],
@@ -1956,7 +1956,7 @@
     },
     {
       "id": "village|Defense|Citizen militia#1",
-      "text": "Organised local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
+      "text": "Organized local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2020,7 +2020,7 @@
     },
     {
       "id": "village|Adventuring|Adventurers' charter hall#1",
-      "text": "Chartered under licence, the hall sets bounties, organises monster-hunts, and answers armed emergencies for the territory about it. Found more often in frontier country.",
+      "text": "Chartered under licence, the hall sets bounties, organizes monster-hunts, and answers armed emergencies for the territory about it. Found more often in frontier country.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2328,7 +2328,7 @@
     },
     {
       "id": "town|Economy|Carriers' guild#1",
-      "text": "Professional carters and teamsters, organised, moving cargo across country for hire. Every route, levy, and winter closure is known to them, and billed for.",
+      "text": "Professional carters and teamsters, organized, moving cargo across country for hire. Every route, levy, and winter closure is known to them, and billed for.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2556,7 +2556,7 @@
     },
     {
       "id": "town|Economy|Auction house#1",
-      "text": "The recognised venue for high-value lots, be they estates, ships, livestock, art, or on occasion a debtor's whole house. Both buyer and seller pay its premium.",
+      "text": "The recognized venue for high-value lots, be they estates, ships, livestock, art, or on occasion a debtor's whole house. Both buyer and seller pay its premium.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2630,7 +2630,7 @@
     },
     {
       "id": "town|Crafts|Blacksmiths (3-10)#0",
-      "text": "Several ironworkers, each to a specialty.",
+      "text": "Several ironworkers, each to a speciality.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2694,7 +2694,7 @@
     },
     {
       "id": "town|Crafts|Bowyers & fletchers (guild)#0",
-      "text": "Several craftsmen banded into a guild. Standard arrows by the sheaf, specialty broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.",
+      "text": "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2702,7 +2702,7 @@
     },
     {
       "id": "town|Crafts|Bowyers & fletchers (guild)#1",
-      "text": "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to specialty, and composite bows on commission. Enough to resupply the caravans and outfit their guards.",
+      "text": "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2825,7 +2825,7 @@
     },
     {
       "id": "town|Crafts|Cobbler's guild#1",
-      "text": "Organised cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
+      "text": "Organized cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3202,7 +3202,7 @@
     },
     {
       "id": "town|Government|Merchant oligarchy#1",
-      "text": "A handful of rich merchant houses monopolise power here; a political post is, in practice, something one purchases.",
+      "text": "A handful of rich merchant houses monopolize power here; a political post is, in practice, something one purchases.",
       "needs": [],
       "excludes": [],
       "crisis": []
@@ -3463,7 +3463,7 @@
     },
     {
       "id": "town|Magic|Mages' guild#0",
-      "text": "A body of spellcasters organised together.",
+      "text": "A body of spellcasters organized together.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3587,7 +3587,7 @@
     },
     {
       "id": "town|Criminal|Street gang#1",
-      "text": "An organised crew of cutpurses and toughs, some 10 to 30 of them.",
+      "text": "An organized crew of cutpurses and toughs, some 10 to 30 of them.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4032,7 +4032,7 @@
     },
     {
       "id": "city|Economy|Mint (official)#1",
-      "text": "Chartered by state or noble to make coin, it standardises the region's currency and yields significant ongoing revenue by seigniorage.",
+      "text": "Chartered by state or noble to make coin, it standardizes the region's currency and yields significant ongoing revenue by seigniorage.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4128,7 +4128,7 @@
     },
     {
       "id": "city|Crafts|Carpenters (5-15)#0",
-      "text": "Guild-organised carpenters, joiners, and furniture makers for building and fitting out.",
+      "text": "Guild-organized carpenters, joiners, and furniture makers for building and fitting out.",
       "needs": [
         "guild"
       ],
@@ -4138,7 +4138,7 @@
     },
     {
       "id": "city|Crafts|Carpenters (5-15)#1",
-      "text": "Builders' carpenters, joiners, and furniture makers, each trade organised under its guild.",
+      "text": "Builders' carpenters, joiners, and furniture makers, each trade organized under its guild.",
       "needs": [
         "guild"
       ],
@@ -4148,7 +4148,7 @@
     },
     {
       "id": "city|Crafts|Apothecary district#0",
-      "text": "Apothecary shops crowded into one quarter, where competition forces each to specialise. One leans to chirurgery, another to herbal preparations, a third to imported medicines. Between them they carry herbalism kits, medicinal herbs, surgical supplies, and basic antidotes.",
+      "text": "Apothecary shops crowded into one quarter, where competition forces each to specialize. One leans to chirurgery, another to herbal preparations, a third to imported medicines. Between them they carry herbalism kits, medicinal herbs, surgical supplies, and basic antidotes.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4175,7 +4175,7 @@
     },
     {
       "id": "city|Crafts|Bowyers & fletchers (guild)#1",
-      "text": "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.",
+      "text": "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.",
       "needs": [
         "watch",
         "garrison"
@@ -4281,7 +4281,7 @@
     },
     {
       "id": "city|Crafts|Cartographer's guild#1",
-      "text": "Professional cartographers, guild-organised, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.",
+      "text": "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4290,7 +4290,7 @@
     },
     {
       "id": "city|Crafts|Craft guilds (30-80)#0",
-      "text": "Specialisation carried to an extreme, down to gold-beaters and mirror-makers.",
+      "text": "Specialization carried to an extreme, down to gold-beaters and mirror-makers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4316,7 +4316,7 @@
     },
     {
       "id": "city|Crafts|Alchemist quarter#1",
-      "text": "A cluster of alchemists' workshops, organised into a guild.",
+      "text": "A cluster of alchemists' workshops, organized into a guild.",
       "needs": [
         "guild"
       ],
@@ -4691,7 +4691,7 @@
     },
     {
       "id": "city|Defense|Mercenary quarter#0",
-      "text": "Sellsword companies under proper organisation, mustering hundreds to thousands.",
+      "text": "Sellsword companies under proper organization, mustering hundreds to thousands.",
       "needs": [
         "tier: = metropolis",
         "mercenary"
@@ -4703,7 +4703,7 @@
     },
     {
       "id": "city|Defense|Mercenary quarter#1",
-      "text": "Organised bands of hired blades. Major forces, hundreds to thousands strong.",
+      "text": "Organized bands of hired blades. Major forces, hundreds to thousands strong.",
       "needs": [
         "tier: = metropolis",
         "mercenary"
@@ -4765,7 +4765,7 @@
     },
     {
       "id": "city|Adventuring|Multiple adventurers' guilds#0",
-      "text": "Rival organisations.",
+      "text": "Rival organizations.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4781,7 +4781,7 @@
     },
     {
       "id": "city|Adventuring|Dungeon delving supply district#0",
-      "text": "Specialised kit for the delving trade. Warded weapons, silver weapons, and the like.",
+      "text": "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4813,7 +4813,7 @@
     },
     {
       "id": "city|Criminal|Smuggling network#0",
-      "text": "An organised trade in contraband.",
+      "text": "An organized trade in contraband.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4821,7 +4821,7 @@
     },
     {
       "id": "city|Criminal|Smuggling network#1",
-      "text": "Contraband, moved by an organised hand.",
+      "text": "Contraband, moved by an organized hand.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4845,7 +4845,7 @@
     },
     {
       "id": "city|Criminal|Thieves' guild chapter#0",
-      "text": "A chapter of organised crime. Thirty to a hundred members.",
+      "text": "A chapter of organized crime. Thirty to a hundred members.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5033,7 +5033,7 @@
     },
     {
       "id": "city|Entertainment|Red light district#0",
-      "text": "A large prostitution quarter, and an organised one.",
+      "text": "A large prostitution quarter, and an organized one.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5041,7 +5041,7 @@
     },
     {
       "id": "city|Entertainment|Red light district#1",
-      "text": "Prostitution on a large and organised scale, held to one quarter.",
+      "text": "Prostitution on a large and organized scale, held to one quarter.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5163,7 +5163,7 @@
     },
     {
       "id": "metropolis|Crafts|Craft guilds (100-150+)#0",
-      "text": "More than a hundred separate craft specialisations, each with a guild. No trade goes unrepresented.",
+      "text": "More than a hundred separate craft specializations, each with a guild. No trade goes unrepresented.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5248,7 +5248,7 @@
     },
     {
       "id": "metropolis|Religious|Hospital network#0",
-      "text": "Hospitals and infirmaries across the districts, medical care organised for a city's numbers.",
+      "text": "Hospitals and infirmaries across the districts, medical care organized for a city's numbers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5274,7 +5274,7 @@
     },
     {
       "id": "metropolis|Infrastructure|Housing (3500+ households)#1",
-      "text": "Multi-story blocks packed around tenement courts, and suburbs that have outgrown the walls.",
+      "text": "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.",
       "needs": [
         "walls"
       ],

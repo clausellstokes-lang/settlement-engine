@@ -2,7 +2,7 @@
  * roadsPlaceNamesCureP1.test.js — CURE LANE FP-P1, unit U1 (FPQ-21; FP EXPERIENCE READ 1,
  * worst sentence 1 and fault P1):
  *
- *   'An envoy of Langenmark, Tobias Lehmann, is abroad toward soak-a on ladder business.'
+ *   'An envoy of Langenmark, Tobias Lehmann, is abroad towards soak-a on ladder business.'
  *
  * The roads composer (roadsKernel.js :: advanceLitRoads) filled the {dest} and {captor}
  * tokens with settlement IDS, while the header of data/roadsProse.js promises that those

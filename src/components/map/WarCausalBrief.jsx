@@ -80,7 +80,7 @@ export default function WarCausalBrief({ worldState, partyId, foeId, compact = f
       {warReasons.length > 0 && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800, borderBottom: `1px solid ${BORDER}`, paddingBottom: 3, marginBottom: 4 }}>
-            <Swords size={11} color={RED} aria-hidden /> Toward war
+            <Swords size={11} color={RED} aria-hidden /> Towards war
           </div>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
             {warReasons.map((r) => <ReasonRow key={`w-${r.type}`} receipt={r.receipt} tone="war" />)}
@@ -90,7 +90,7 @@ export default function WarCausalBrief({ worldState, partyId, foeId, compact = f
       {peaceReasons.length > 0 && (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 5, color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 800, borderBottom: `1px solid ${BORDER}`, paddingBottom: 3, marginBottom: 4 }}>
-            <HeartHandshake size={11} color={INK} aria-hidden /> Toward peace
+            <HeartHandshake size={11} color={INK} aria-hidden /> Towards peace
           </div>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
             {peaceReasons.map((r) => <ReasonRow key={`p-${r.type}`} receipt={r.receipt} tone="peace" />)}

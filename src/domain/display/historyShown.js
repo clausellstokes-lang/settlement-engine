@@ -17,7 +17,7 @@
 import { HISTORICAL_EVENTS_DATA } from '../../data/historyData.js';
 import { HISTORY_DESC_VARIANTS, SMALL_PLACE_CRIME_WAVE } from '../../data/historyDescVariants.js';
 import { eventIdFor } from '../dossier/entityLinks.js';
-import { isEdited } from '../userEdits.js';
+import { isEdited } from '../userEdits.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @typedef {Record<string, unknown>} Row */
 
@@ -117,7 +117,7 @@ function toldToday(tension) {
   const line = String(tension.description);
   const kind = kindOf(String(tension.type || ''));
   for (const { re, slots } of kind?.past || []) {
-    const m = re.exec(line) || re.exec(spelled(line)); // a settlement born before 2026-12-22 holds two lines in the other spelling
+    const m = re.exec(line) || re.exec(spelled(line)) || re.exec(asThePoolsSpell(spelled(line))); // a settlement born before 2026-12-22 holds two lines in the other spelling
     if (!m) continue;
     const said = slots.reduce((out, slot, i) => out.replace(slot, m[i + 1]), kind?.live || '');
     return /\{\w+\}/.test(said) ? line : said; // a name the old sentence does not hold: the line stays as it stands

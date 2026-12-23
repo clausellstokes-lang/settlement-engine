@@ -568,7 +568,7 @@ export function forceCalamityEntry() {
     targetsFrom: null, entityKind: 'settlement', coversVetoCodes: [],
     dials: [
       { key: 'severity', kind: 'band', bandWords: { minor: 0.35, moderate: 0.6, severe: 0.85 }, default: DEFAULT_CALAMITY_SEVERITY, min: 0, max: 1, clampAtCommit: true, label: 'Severity' },
-      { key: 'flavor', kind: 'text', default: '', clampAtCommit: false, label: 'Flavor (optional, cosmetic)' },
+      { key: 'flavor', kind: 'text', default: '', clampAtCommit: false, label: 'Flavour (optional, cosmetic)' },
     ],
     // A settlement can always suffer a calamity (the strike path is total over any roster).
     predicate: () => ({ available: true, reasons: [], unlocks: [] }),

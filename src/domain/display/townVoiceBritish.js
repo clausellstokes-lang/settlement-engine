@@ -20,7 +20,7 @@ function phrases() {
     // a second word of the phrase may stand in either spelling, turned before this one or after it
     .replace(/\b[a-z]+\b/g, (w) => (Object.hasOwn(STORED, w) ? `(?:${w}|${STORED[w]})` : w));
   for (const phrase of TOWN_VOICE_PHRASES) {
-    const [, before, word, after] = /** @type {RegExpExecArray} */ (/^([^*]*)\*([a-z]+)(.*)$/.exec(phrase));
+    const [, before, word, after] = /** @type {RegExpExecArray} */ (/^([^*]*)\*(any more|per cent|[a-z]+)(.*)$/.exec(phrase));
     const was = STORED[word];
     if (!by.has(was)) by.set(was, []);
     /** @type {RegExp[]} */ (by.get(was)).push(new RegExp(`(^|[^A-Za-z])(${spoken(before)})(${was})(?=${spoken(after)}(?![A-Za-z]))`, 'gi'));

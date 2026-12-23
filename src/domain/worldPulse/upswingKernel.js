@@ -628,7 +628,7 @@ export function advanceUpswing({ snapshot, worldState, settlementUpdates, graph,
             {
               id: `condition.bust.${tick}`, archetype: 'custom_crisis', label: 'Trade Bust',
               severity: 0.55, affectedSystems: ['trade_connectivity', 'public_legitimacy', 'labor_capacity'],
-              description: 'The trade that fed the boom has failed; markets retreat and the town empties toward richer roads.',
+              description: 'The trade that fed the boom has failed; markets retreat and the town empties towards richer roads.',
             },
           ));
           // Clear any lingering boom condition.

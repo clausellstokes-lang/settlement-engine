@@ -287,7 +287,7 @@ function misjudgmentReason(mis, name, targetName) {
   const parts = [];
   if (mis.kinds.includes('strength')) parts.push("a stale read of its rival’s strength");
   if (mis.kinds.includes('relationship')) parts.push('a hostility the world has already left behind');
-  return `${name} marches on ${targetName} through ${parts.join(' and ')}: a misjudgment.`;
+  return `${name} marches on ${targetName} through ${parts.join(' and ')}: a misjudgement.`;
 }
 
 /**

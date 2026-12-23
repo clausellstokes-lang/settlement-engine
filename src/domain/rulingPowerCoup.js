@@ -272,7 +272,7 @@ export function resolveCoupVerdict({ settlement, rng, severity = 0.6, rulingAuth
     holds: false, pHold: round2(pHold), roll: round2(roll),
     winner: { name: risen, archetype: winner.archetype }, challengers, incumbent,
     reason: incumbent.gated
-      ? `${risen} united the strongest opposition and out-maneuvered both the seat and its rivals.`
+      ? `${risen} united the strongest opposition and out-manoeuvred both the seat and its rivals.`
       : `${incumbent.name || 'The ruling power'}'s case never re-entered the field. ${risen} took the seat near-unopposed.`,
   };
 }

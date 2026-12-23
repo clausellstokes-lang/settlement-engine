@@ -53,7 +53,7 @@ export const CONTENT_GROUPS = Object.freeze([
   { key: 'government',     label: 'Government & Law' },
   { key: 'infrastructure', label: 'Infrastructure' },
   { key: 'economic',       label: 'Economy & Trade' },
-  { key: 'military',       label: 'Military & Defense' },
+  { key: 'military',       label: 'Military & Defence' },
   { key: 'religious',      label: 'Religion' },
   { key: 'arcane',         label: 'Arcane & Magic' },
   { key: 'criminal',       label: 'Crime & Underworld' },
@@ -84,7 +84,7 @@ export const ECONOMIC_WEIGHT_KEYS = /*#__PURE__*/ Object.freeze(/*#__PURE__*/ EC
 // Reserved defense-role vocabulary. Custom-content records currently display
 // this authorial classification; no defense-readiness mechanic consumes it.
 export const DEFENSE_ROLES = Object.freeze([
-  { key: 'none',          label: 'Does not contribute to defense' },
+  { key: 'none',          label: 'Does not contribute to defence' },
   { key: 'fortification', label: 'Fortification — walls, towers' },
   { key: 'garrison',      label: 'Garrison — standing troops' },
   { key: 'militia',       label: 'Militia — muster of locals' },

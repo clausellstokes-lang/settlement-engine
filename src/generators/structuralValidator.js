@@ -736,7 +736,7 @@ export const checkStructuralValidity = (institutions, config = {}, stapleWithhel
   if ((inExp('International trade center') || inExp('Major port')) && !inExp('Warehouse')) {
     suggestions.push({
       type:      'suggestion',
-      reason:    'Major trade centers need warehouse facilities for bulk goods storage.',
+      reason:    'Major trade centres need warehouse facilities for bulk goods storage.',
       suggested: ['Warehouse district'],
     });
   }

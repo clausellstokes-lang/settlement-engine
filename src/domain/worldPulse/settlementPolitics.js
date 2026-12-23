@@ -978,7 +978,7 @@ export function advanceSettlementPolitics({ snapshot, worldState, rng = null, ti
           blocs.push(formed);
           committed.add(best.a.key);
           committed.add(best.b.key);
-          receipts.push({ cid, kind: 'formed', blocId: id, detail: conspiracy ? `${memberNames.join(' + ')} conspire covertly against the autarch toward ${end}` : `${memberNames.join(' + ')} coalesce on ${glue.type} toward ${end}` });
+          receipts.push({ cid, kind: 'formed', blocId: id, detail: conspiracy ? `${memberNames.join(' + ')} conspire covertly against the autarch towards ${end}` : `${memberNames.join(' + ')} coalesce on ${glue.type} toward ${end}` });
         } else {
           receipts.push({ cid, kind: 'deferred', blocId: blocId([best.a.name, best.b.name]), detail: 'the alignment is there; the moment has not come' });
         }

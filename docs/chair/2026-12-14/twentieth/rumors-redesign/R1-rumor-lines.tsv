@@ -18,7 +18,7 @@ true.crime.theft	Whatever goes missing near {where} turns up again for sale, som
 true.crime.theft	They say at {where} the thieving here is well run.	dm-only
 true.crime.theft	Purses go missing around {where} too neatly for it to be chance.	dm-only
 true.crime.theft	Ask at {where} who buys stolen goods and asks no questions.	dm-only
-true.crime.theft	Lock your door; ask at {where} and they will tell you the thieving here is organised.	dm-only
+true.crime.theft	Lock your door; ask at {where} and they will tell you the thieving here is organized.	dm-only
 true.crime.secrets	Secrets are bought and sold here like grain; mind what you say at {where}.	dm-only
 true.crime.secrets	What is said at {where} finds a buyer every time.	dm-only
 true.crime.secrets	What you whisper at {where} can be sold by morning.	dm-only

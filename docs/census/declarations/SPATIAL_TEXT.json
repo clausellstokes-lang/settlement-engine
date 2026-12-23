@@ -21,7 +21,7 @@
       "lines": [
         {
           "lineId": "quarters.Market Quarter.desc",
-          "text": "Bustling center with merchant stalls, hawkers, and crowds",
+          "text": "Bustling centre with merchant stalls, hawkers, and crowds",
           "needs": [],
           "excludes": [
             "crisis: threat",

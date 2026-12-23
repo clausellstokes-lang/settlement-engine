@@ -28,7 +28,7 @@ const MARGINS = 'Clergy are present but operate at the margins of civic life; th
 const SAME_PEOPLE = 'The ruling class and the merchant class are the same people; commercial decisions are political decisions and civic access is purchased.';
 const LOCAL = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
 const GREAT = 'Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.';
-const MILITARISED = "Militarised noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return.";
+const MILITARISED = "Militarized noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return.";
 const LESSER = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
 const ARMY = 'Standing army with genuine political weight; command appointments are patronage, and the council knows it.';
 // BAR2-PEOPLE (PP6, 2026-11-15; the chair's ruling PT3): RE-KEYED BY IDENTITY, the same line reworded to claim neither funding

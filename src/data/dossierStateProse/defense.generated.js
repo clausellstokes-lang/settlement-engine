@@ -338,7 +338,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "{settlement} is sited where the terrain carries part of the defense; what the town has built is worth more here than the same works would be on flat ground.",
+          "text": "{settlement} is sited where the terrain carries part of the defence; what the town has built is worth more here than the same works would be on flat ground.",
           "slots": [
             "settlement"
           ],
@@ -444,7 +444,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crisis: under_siege, occupied"
           ],
-          "text": "Nothing at {settlement} was worth an army's season by any sensible reckoning, and somebody has come for it anyway; the town's plainness is no defense now.",
+          "text": "Nothing at {settlement} was worth an army's season by any sensible reckoning, and somebody has come for it anyway; the town's plainness is no defence now.",
           "slots": [
             "settlement"
           ],
@@ -650,7 +650,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: monster_pressure",
             "no crisis: wartime"
           ],
-          "text": "Defense at {settlement} is not an emergency arrangement, it is the week's work: the rotations run, the gates close on time, and nobody treats any of it as unusual.",
+          "text": "Defence at {settlement} is not an emergency arrangement, it is the week's work: the rotations run, the gates close on time, and nobody treats any of it as unusual.",
           "slots": [
             "settlement"
           ],
@@ -731,7 +731,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "Visitors to {settlement} sense the danger before anyone mentions it: there is no wall, no organised defence, and nothing arranged to meet what comes out of the country.",
+          "text": "Visitors to {settlement} sense the danger before anyone mentions it: there is no wall, no organized defence, and nothing arranged to meet what comes out of the country.",
           "slots": [
             "settlement"
           ],
@@ -790,7 +790,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "Beasts & Monsters: frontier, force without a perimeter": [
         {
           "angle": "ledger",
-          "text": "{settlement} keeps armed people on an open frontier, which means the defense is reactive: whatever comes chooses where the fighting happens, and the town arrives afterwards.",
+          "text": "{settlement} keeps armed people on an open frontier, which means the defence is reactive: whatever comes chooses where the fighting happens, and the town arrives afterwards.",
           "slots": [
             "settlement"
           ],
@@ -966,7 +966,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: occupied",
             "no guardPresence"
           ],
-          "text": "You find {settlement} with nothing organised against what has come out of the country, and people arming themselves with whatever is at hand.",
+          "text": "You find {settlement} with nothing organized against what has come out of the country, and people arming themselves with whatever is at hand.",
           "slots": [
             "settlement"
           ],
@@ -1158,7 +1158,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "The town's defense is people rather than works, and people can be gone around.",
+          "text": "The town's defence is people rather than works, and people can be gone around.",
           "slots": [],
           "vid": 2
         },
@@ -4583,7 +4583,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no rival rings",
             "crime: = organized"
           ],
-          "text": "Whatever crime is organised at {settlement} has no rival, and no crew is contesting the streets with it.",
+          "text": "Whatever crime is organized at {settlement} has no rival, and no crew is contesting the streets with it.",
           "slots": [
             "settlement"
           ],
@@ -5407,7 +5407,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} keeps a standing force: people whose work is the defense of this town and who are answerable for it as work.",
+          "text": "{settlement} keeps a standing force: people whose work is the defence of this town and who are answerable for it as work.",
           "slots": [
             "settlement"
           ],
@@ -5484,7 +5484,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "militia PRESENT (no garrison)": [
         {
           "angle": "ledger",
-          "text": "{settlement}'s defense is its own people under arms. They know the ground, they can be raised, and raising them stops everything else the town was doing.",
+          "text": "{settlement}'s defence is its own people under arms. They know the ground, they can be raised, and raising them stops everything else the town was doing.",
           "slots": [
             "settlement"
           ],
@@ -5558,7 +5558,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
             "no crisis: wartime",
             "no crisis: occupied"
           ],
-          "text": "{settlement} has no organized force. Defense here is individual armed citizens, with no command, no training and no way to coordinate a response.",
+          "text": "{settlement} has no organized force. Defence here is individual armed citizens, with no command, no training and no way to coordinate a response.",
           "slots": [
             "settlement"
           ],
@@ -5742,7 +5742,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "arcane defense ABSENT": [
         {
           "angle": "ledger",
-          "text": "{settlement} has no arcane defense: what arrives unseen here goes undetected and therefore unanswered.",
+          "text": "{settlement} has no arcane defence: what arrives unseen here goes undetected and therefore unanswered.",
           "slots": [
             "settlement"
           ],
@@ -6488,7 +6488,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} pays its defense in full and on time, keeps the equipment maintained and holds something in reserve; every other arrangement in the town's defense is worth more for it.",
+          "text": "{settlement} pays its defence in full and on time, keeps the equipment maintained and holds something in reserve; every other arrangement in the town's defence is worth more for it.",
           "slots": [
             "settlement"
           ],
@@ -6612,7 +6612,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "{settlement} has arcane provision behind its defenses: detection, warding and the ability to answer a spell with something other than a shield.",
+          "text": "{settlement} has arcane provision behind its defences: detection, warding and the ability to answer a spell with something other than a shield.",
           "slots": [
             "settlement"
           ],
@@ -6653,7 +6653,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "Arcane Support: None": [
         {
           "angle": "ledger",
-          "text": "{settlement}'s defense is entirely conventional. Anything that arrives invisible arrives unopposed, because there is nothing here that would know.",
+          "text": "{settlement}'s defence is entirely conventional. Anything that arrives invisible arrives unopposed, because there is nothing here that would know.",
           "slots": [
             "settlement"
           ],
@@ -7583,7 +7583,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
       "band strained": [
         {
           "angle": "ledger",
-          "text": "{settlement} can still field a defense and it is costing the town elsewhere; what is standing in the line is standing because something else was set down.",
+          "text": "{settlement} can still field a defence and it is costing the town elsewhere; what is standing in the line is standing because something else was set down.",
           "slots": [
             "settlement"
           ],
@@ -9782,7 +9782,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "There is more than one authority at {settlement} that believes it commands the town's defense, and the arrangements are being duplicated and contradicted in equal measure.",
+          "text": "There is more than one authority at {settlement} that believes it commands the town's defence, and the arrangements are being duplicated and contradicted in equal measure.",
           "slots": [
             "settlement"
           ],
@@ -9817,7 +9817,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "garrison"
           ],
-          "text": "What {settlement} would spend on its own defense goes elsewhere first; the tribute is met and the garrison is met afterwards, out of what remains.",
+          "text": "What {settlement} would spend on its own defence goes elsewhere first; the tribute is met and the garrison is met afterwards, out of what remains.",
           "slots": [
             "settlement"
           ],
@@ -9957,7 +9957,7 @@ export const DOSSIER_STATE_PROSE_DEFENSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "colour"
           ],
-          "text": "There is no settled authority to order {settlement}'s defense, and the arrangements are being kept by people acting on what the last authority wanted.",
+          "text": "There is no settled authority to order {settlement}'s defence, and the arrangements are being kept by people acting on what the last authority wanted.",
           "slots": [
             "settlement"
           ],

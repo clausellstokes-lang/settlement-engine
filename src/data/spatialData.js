@@ -74,7 +74,7 @@ export const GATE_FEATURES = {
     // 'Town walls' added 2026-09-30: a castle town's citadel stands inside town walls, and
     // without it every town citadel the registry now rolls was deleted as unsupported.
     requires: ["Town walls", CITY_WALLS_AND_GATES, MASSIVE_WALLS_AND_FORTIFICATIONS],
-    reason: "Inner fortress requires outer defenses."
+    reason: "Inner fortress requires outer defences."
   },
   Garrison: {
     reason: "A garrison provides its own quarters and replaces the citizen militia."
@@ -279,7 +279,7 @@ export const GATE_FEATURES = {
   Courthouse: {
     minTier: "town",
     requires: ["Town hall", "Mayor and council", "Village reeve"],
-    reason: "Formal courts require civic authority to enforce judgments."
+    reason: "Formal courts require civic authority to enforce judgements."
   },
   [MULTIPLE_COURT_BUILDINGS]: {
     minTier: "city",
@@ -451,7 +451,7 @@ export const GATE_FEATURES = {
   },
   "Traveling hedge wizard": {
     minTier: "thorp",
-    reason: "A traveling practitioner needs only a large enough community to offer services."
+    reason: "A travelling practitioner needs only a large enough community to offer services."
   },
   "Hedge wizard": {
     minTier: "village",
@@ -505,7 +505,7 @@ export const GATE_FEATURES = {
   "Undead labor": {
     minTier: "city",
     requires: ["Mages' guild", "Academy of magic"],
-    reason: "Necromantic labor requires organized magical community for control and containment."
+    reason: "Necromantic labour requires organized magical community for control and containment."
   },
   "Dream parlors (high magic)": {
     minTier: "metropolis",

@@ -468,7 +468,7 @@ const CLOCK_TEMPLATES = Object.freeze({
     stages: [
       'Citizens grumble openly in markets.',
       'A rival power publicly questions {governing}.',
-      'Pamphlets / rumors spread accusations.',
+      'Pamphlets / rumours spread accusations.',
       'Tax collection slows; watch loses authority.',
       'A successor positions themselves.',
       'Public assembly forces a confrontation.',

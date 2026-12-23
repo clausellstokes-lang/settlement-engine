@@ -69,7 +69,7 @@ export function thresholdFactorOf(dispositionEntry, channel) {
       ? 'Kept agreements have taught this court confidence in parley.'
       : 'Broken agreements have taught this court caution about parley.',
     insular: rising
-      ? 'Outward outcomes have turned this court toward its own walls.'
+      ? 'Outward outcomes have turned this court towards its own walls.'
       : 'Outward outcomes have taught this court to look beyond its walls.',
   }[channel];
   return {

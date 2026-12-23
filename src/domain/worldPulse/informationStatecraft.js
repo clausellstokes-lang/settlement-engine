@@ -616,7 +616,7 @@ export function processLies({
         summary: `A telling ${name(rec.liarId)} planted in ${name(rec.audienceId)} ${lieClaimClause(rec, name, lureLit)} has met independent word and collapsed. The lie traces to ${name(rec.liarId)}'s own court.`,
         reasons: [
           contradicted
-            ? `${name(rec.audienceId)}'s reckoning re-anchored toward the truth; the exaggeration no longer holds.`
+            ? `${name(rec.audienceId)}'s reckoning re-anchored towards the truth; the exaggeration no longer holds.`
             : `The bluff outlived its shelf life; a lie meets contradiction in the end.`,
           `The court that lies to neighbours lies to its own people. A legitimacy wound and a people-held grievance ride with the credibility charge.`,
           // IN-0a: a BOUGHT lie names its seller here, and its buyer where the lineage
@@ -1451,7 +1451,7 @@ export function advanceInformationStatecraft({
           : `${nameFn(receiverId)} buys ${nameFn(String(rec.sellerId))}'s read of ${nameFn(subjectId)}`,
         summary: gift
           ? `${nameFn(String(rec.sellerId))} shared what it knew of ${nameFn(subjectId)}: a gift of intelligence that binds like aid given in need.`
-          : `${nameFn(receiverId)} paid ${nameFn(String(rec.sellerId))} for its read of ${nameFn(subjectId)}. Intelligence changing hands as a favor owed.`,
+          : `${nameFn(receiverId)} paid ${nameFn(String(rec.sellerId))} for its read of ${nameFn(subjectId)}. Intelligence changing hands as a favour owed.`,
         reasons: [`The report carries ${nameFn(String(rec.sellerId))}'s own certainty, no better. A courier's word is only as sure as its source.`],
         settlementIds: [String(rec.sellerId), receiverId, subjectId],
         significance: 'notable',

@@ -424,7 +424,11 @@ function readBacks(settlement, withPush, withBase = true) {
     /** What the house moved in a crisis (R128), landed after its own shares: a power it backs anyway keeps its own phrase. @param {number} share */
     const addMoved = (share) => {
       const to = moved && (moved.to === 'own' ? nameOf(/** @type {never} */ (powerOfCrisis(factions, moved.crisis))) : openLeaderOf(moved.to));
-      if (moved && to) add(to, 'crisis', CRISIS_BASIS[moved.crisis], share);
+      if (!moved || !to) return;
+      // the tenth every house owes whoever rules is no reason of its own: a house that turned to them says so
+      const owes = list.find((b) => b.faction === roster.get(to.toLowerCase()) && b.why === alignedWhy('government') && b.share <= OFFICE_TENTH);
+      if (owes) Object.assign(owes, { basis: 'crisis', why: CRISIS_BASIS[moved.crisis], share: owes.share + share });
+      else add(to, 'crisis', CRISIS_BASIS[moved.crisis], share);
     };
     // A MAKER'S PUSH (TOWN SECOND 5) is laid on the house's base; with the pushes set aside the house reads as one no maker touched
     const push = authoredBacks.has(index) ? parseBacksPush(authoredBacks.get(index), (n) => roster.has(n.toLowerCase())) : null;

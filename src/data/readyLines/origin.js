@@ -67,7 +67,7 @@ export const ORIGIN_PLACE_LINES = Object.freeze({
     { text: 'This river port keeps no secrets from the next one down: the barges carry the talk along with the cargo.', excludes: SIEGE },
   ]),
   'port.coastal': Object.freeze([
-    'A seaport: people here are early or late by the tide, and nobody thinks to apologise for it.',
+    'A seaport: people here are early or late by the tide, and nobody thinks to apologize for it.',
     'A coastal settlement, where the houses turn their backs to the sea and the people do not.',
     'The wind is the first thing spoken of here in the morning, and half the day\'s plans are undone by it.',
     'Ships are known here by their debts as much as by their names.',

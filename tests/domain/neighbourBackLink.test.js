@@ -152,7 +152,7 @@ describe('buildNeighbourBackLink', () => {
     expect(partnerLink.description).toContain('overlord');       // the M15 fix
     // …and the partner-side description must NOT mislabel the overlord as a vassal.
     expect(partnerLink.description).not.toContain('vassal');
-    expect(partnerLink.description).toBe('Westford has overlord standing toward this settlement.');
+    expect(partnerLink.description).toBe('Westford has overlord standing towards this settlement.');
   });
 
   test('throws a clear invariant error when the partner save carries no id anywhere', () => {

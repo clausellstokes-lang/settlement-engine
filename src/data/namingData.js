@@ -3743,7 +3743,7 @@ export const NAMING_DATA = {
       captain: "Warlord",
       archmage: "Archdruid",
       templar: "Knight",
-      harbor_master: "Harbormaster",
+      harbor_master: "Harbourmaster",
       overseer: "Steward",
       magistrate: "Judge",
       clerk: "Scribe",

@@ -1724,7 +1724,7 @@
     },
     {
       "id": "mentor_legacy.desc#6",
-      "text": "{B} still uses {A}'s methods and {A}'s ledger format. Everyone who sees {B}'s work recognises the teacher.",
+      "text": "{B} still uses {A}'s methods and {A}'s ledger format. Everyone who sees {B}'s work recognizes the teacher.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2270,7 +2270,7 @@
     },
     {
       "id": "genuine_respect.desc#0",
-      "text": "{A} and {B} have each watched the other do good work. They argue, but each trusts the other's judgment in their own field.",
+      "text": "{A} and {B} have each watched the other do good work. They argue, but each trusts the other's judgement in their own field.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2714,7 +2714,7 @@
     },
     {
       "id": "family_complication.tension#7",
-      "text": "The family has asked {A} and {B} to end their quarrel before the next feast. Neither will apologise first.",
+      "text": "The family has asked {A} and {B} to end their quarrel before the next feast. Neither will apologize first.",
       "needs": [],
       "excludes": [],
       "crisis": [

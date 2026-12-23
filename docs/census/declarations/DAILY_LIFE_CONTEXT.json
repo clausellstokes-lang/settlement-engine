@@ -18,7 +18,7 @@
    "lines": [
     {
      "lineId": "DAILY_LIFE_CONTEXT.TERRAIN_CONTEXT['plains']",
-     "text": "Flat agricultural land. Daily life organised around the farming calendar: planting, harvest, and the market cycle. Weather is the primary topic of conversation. Little natural shelter means the settlement is exposed to the road and to anyone who travels it.",
+     "text": "Flat agricultural land. Daily life organized around the farming calendar: planting, harvest, and the market cycle. Weather is the primary topic of conversation. Little natural shelter means the settlement is exposed to the road and to anyone who travels it.",
      "needs": [
       "market"
      ],
@@ -753,7 +753,7 @@
    "rendered": false,
    "droppedTwins": [
     {
-     "text": "The settlement has minimal defenses. A determined raiding party could take it. People are aware of this and it shapes how they live: they know where to run, they keep their valuables hidden, they have arrangements with neighbours for emergencies.",
+     "text": "The settlement has minimal defences. A determined raiding party could take it. People are aware of this and it shapes how they live: they know where to run, they keep their valuables hidden, they have arrangements with neighbours for emergencies.",
      "needs": [],
      "excludes": [],
      "crisis": "any",

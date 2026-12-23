@@ -2292,7 +2292,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "no crisis: under_siege"
           ],
-          "text": "Ask how to bring goods into {settlement} cheaply and somebody will tell you, with a nod toward the quieter way in.",
+          "text": "Ask how to bring goods into {settlement} cheaply and somebody will tell you, with a nod towards the quieter way in.",
           "slots": [
             "settlement"
           ],
@@ -2339,7 +2339,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "no organised crime"
           ],
-          "text": "Some of {settlement}'s trade is done out of sight, and nobody has organised it into anything more.",
+          "text": "Some of {settlement}'s trade is done out of sight, and nobody has organized it into anything more.",
           "slots": [
             "settlement"
           ],
@@ -2361,7 +2361,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
             "dm-only",
             "no organised crime"
           ],
-          "text": "What passes for a shadow economy here has never grown into one. There is unlicensed trade and nothing organised behind it.",
+          "text": "What passes for a shadow economy here has never grown into one. There is unlicensed trade and nothing organized behind it.",
           "slots": [],
           "vid": 3
         },
@@ -2370,7 +2370,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "crime: ≥ organized"
           ],
-          "text": "Little of {settlement}'s trade goes unrecorded, but what does goes through the same organised hands each time.",
+          "text": "Little of {settlement}'s trade goes unrecorded, but what does goes through the same organized hands each time.",
           "slots": [
             "settlement"
           ],
@@ -2381,7 +2381,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
           "marks": [
             "organised crime"
           ],
-          "text": "The shadow trade at {settlement} is small, but it is not casual: somebody organises it.",
+          "text": "The shadow trade at {settlement} is small, but it is not casual: somebody organizes it.",
           "slots": [
             "settlement"
           ],
@@ -8134,7 +8134,7 @@ export const DOSSIER_STATE_PROSE_ECONOMY = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "There is nothing this town has to send away for, which the people here mention to visitors more often than they realise.",
+          "text": "There is nothing this town has to send away for, which the people here mention to visitors more often than they realize.",
           "slots": [],
           "vid": 3
         }

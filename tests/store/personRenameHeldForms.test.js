@@ -56,7 +56,7 @@ function savedBeforeArabicT297(t) {
   /** @param {string} id @param {Record<string, string>} lines */
   const tie = (id, lines) => Object.assign(t.relationships.find((/** @type {any} */ r) => r.id === id), lines);
   tie('tie_npc_inn_multiple', {
-    description: "Hilal al-Andalusi still keeps Dalila al-Wahabi the innkeeper's hours and her ledger format. Everyone who deals with Hilal al-Andalusi recognises the teacher.",
+    description: "Hilal al-Andalusi still keeps Dalila al-Wahabi the innkeeper's hours and her ledger format. Everyone who deals with Hilal al-Andalusi recognizes the teacher.",
     tension: 'Dalila al-Wahabi (the innkeeper) has asked Hilal al-Andalusi for a loan. It is the first time a debt between teacher and student has run that way.',
     npc1Name: 'Dalila al-Wahabi (the innkeeper)', npc2Name: 'Hilal al-Andalusi',
   });

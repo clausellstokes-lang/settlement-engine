@@ -158,7 +158,7 @@ function inferInstitutionCategory(name) {
 const CATEGORY_TEMPLATES = Object.freeze({
   food: {
     provides:     ['food_security', 'food_production capacity'],
-    requires:     ['grain or harvest', 'mill labor'],
+    requires:     ['grain or harvest', 'mill labour'],
     controlledBy: 'merchant',
     risks:        [],
     effects: {
@@ -198,7 +198,7 @@ const CATEGORY_TEMPLATES = Object.freeze({
   },
   craft: {
     provides:     ['craft capacity', 'exports'],
-    requires:     ['raw materials', 'skilled labor'],
+    requires:     ['raw materials', 'skilled labour'],
     controlledBy: 'craft',
     risks:        [],
     effects: {
@@ -247,7 +247,7 @@ const CATEGORY_TEMPLATES = Object.freeze({
     },
   },
   occupation: {
-    provides:     ['nominal defense', 'control of population'],
+    provides:     ['nominal defence', 'control of population'],
     requires:     ['occupying force', 'collaborator class'],
     controlledBy: 'military',
     risks:        ['unrest'],

@@ -66,7 +66,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.germanic.civicPattern[1]",
-     "text": "A lordly court shares practical administration with guild officers and sworn neighborhood representatives.",
+     "text": "A lordly court shares practical administration with guild officers and sworn neighbourhood representatives.",
      "needs": [
       "ruler: lord"
      ],
@@ -219,7 +219,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.germanic.defensePattern[0]",
-     "text": "Defense starts with earthworks and timber palisades and turns to gated stone only as wealth and threat increase.",
+     "text": "Defence starts with earthworks and timber palisades and turns to gated stone only as wealth and threat increase.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -494,7 +494,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.latin.defensePattern[0]",
-     "text": "Where a place can pay for them, masonry defenses, watch posts, and road gates are kept as civic infrastructure.",
+     "text": "Where a place can pay for them, masonry defences, watch posts, and road gates are kept as civic infrastructure.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -611,7 +611,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.celtic.civicPattern[1]",
-     "text": "Leadership depends on hospitality, judgment, and alliance maintenance as much as coercive office.",
+     "text": "Leadership depends on hospitality, judgement, and alliance maintenance as much as coercive office.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -795,7 +795,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.celtic.socialTexture[0]",
-     "text": "Kinship and neighborhood obligations carry legal force, while poets, judges, and mediators preserve public memory.",
+     "text": "Kinship and neighbourhood obligations carry legal force, while poets, judges, and mediators preserve public memory.",
      "needs": [
       "court",
       "court sits"
@@ -892,7 +892,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.civicPattern[1]",
-     "text": "Formal law and charitable endowment sit beside neighborhood mediation and courtly patronage.",
+     "text": "Formal law and charitable endowment sit beside neighbourhood mediation and courtly patronage.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -993,7 +993,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.sacredLife[0]",
-     "text": "Daily observance, schools, charitable endowments, pilgrimage traffic, and neighborhood shrines organize sacred life.",
+     "text": "Daily observance, schools, charitable endowments, pilgrimage traffic, and neighbourhood shrines organize sacred life.",
      "needs": [
       "institution: school"
      ],
@@ -1008,7 +1008,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.arabic.sacredLife[1]",
-     "text": "Religious institutions also support law, education, hospitality, water, and relief for travelers.",
+     "text": "Religious institutions also support law, education, hospitality, water, and relief for travellers.",
      "needs": [
       "institution: temple"
      ],
@@ -1046,7 +1046,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.defensePattern[0]",
-     "text": "Controlled gates, towers, citadels, and protected water infrastructure define strategic defense.",
+     "text": "Controlled gates, towers, citadels, and protected water infrastructure define strategic defence.",
      "needs": [
       "gate"
      ],
@@ -1097,7 +1097,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.arabic.socialTexture[0]",
-     "text": "Neighborhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.",
+     "text": "Neighbourhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1141,7 +1141,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.builtForm[1]",
-     "text": "A compact hall-centered settlement stretches along the best shoreline, roadstead, or defensible ridge.",
+     "text": "A compact hall-centred settlement stretches along the best shoreline, roadstead, or defensible ridge.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1177,7 +1177,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.norse.civicPattern[1]",
-     "text": "Authority depends on followings, ships, land, judgments, and the public distribution of wealth.",
+     "text": "Authority depends on followings, ships, land, judgements, and the public distribution of wealth.",
      "needs": [
       "navigable"
      ],
@@ -1439,7 +1439,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.civicPattern[1]",
-     "text": "Collective land and labor customs coexist with tribute, estate, and court obligations.",
+     "text": "Collective land and labour customs coexist with tribute, estate, and court obligations.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1575,7 +1575,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.defensePattern[0]",
-     "text": "Palisades, ditches, river barriers, and fortified compounds provide layered defense.",
+     "text": "Palisades, ditches, river barriers, and fortified compounds provide layered defence.",
      "needs": [
       "palisade",
       "river"
@@ -1588,7 +1588,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.slavic.defensePattern[1]",
-     "text": "A household levy is the common defense; a retinue stands beside it only where a lord can keep one.",
+     "text": "A household levy is the common defence; a retinue stands beside it only where a lord can keep one.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1613,7 +1613,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.slavic.socialTexture[0]",
-     "text": "Household and communal labor obligations are enforced through reputation, assembly, and local office.",
+     "text": "Household and communal labour obligations are enforced through reputation, assembly, and local office.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1684,7 +1684,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.civicPattern[0]",
-     "text": "Administrative officers, lineage organizations, neighborhood heads, guilds, and landed patrons overlap.",
+     "text": "Administrative officers, lineage organizations, neighbourhood heads, guilds, and landed patrons overlap.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1791,7 +1791,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.sacredLife[0]",
-     "text": "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional center.",
+     "text": "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional centre.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1799,7 +1799,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.east_asian.sacredLife[1]",
-     "text": "Ritual calendars connect family memorials, neighborhood festivals, pilgrimage, and civic legitimacy.",
+     "text": "Ritual calendars connect family memorials, neighbourhood festivals, pilgrimage, and civic legitimacy.",
      "needs": [],
      "excludes": [
       "crisis: threat"
@@ -1827,7 +1827,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.defensePattern[0]",
-     "text": "Where the state can pay for it, defense runs in depth: enclosed wards, controlled gates, stored grain, and drilled troops.",
+     "text": "Where the state can pay for it, defence runs in depth: enclosed wards, controlled gates, stored grain, and drilled troops.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1862,7 +1862,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.east_asian.socialTexture[0]",
-     "text": "Office, household seniority, lineage, guild membership, education, and neighborhood duty create intersecting hierarchies.",
+     "text": "Office, household seniority, lineage, guild membership, education, and neighbourhood duty create intersecting hierarchies.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -1908,7 +1908,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.builtForm[1]",
-     "text": "Causeways, terraces, canals or reservoirs connect dense neighborhoods to monumental public space.",
+     "text": "Causeways, terraces, canals or reservoirs connect dense neighbourhoods to monumental public space.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -1946,7 +1946,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.civicPattern[1]",
-     "text": "Markets and neighborhood organizations operate inside a wider system of civic labor and tribute.",
+     "text": "Markets and neighbourhood organizations operate inside a wider system of civic labour and tribute.",
      "needs": [
       "market"
      ],
@@ -2042,7 +2042,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.sacredLife[0]",
-     "text": "Calendar rites, neighborhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.",
+     "text": "Calendar rites, neighbourhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.",
      "needs": [
       "institution: temple"
      ],
@@ -2082,7 +2082,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.defensePattern[0]",
-     "text": "Terraces, causeways, controlled approaches, fortified heights, and organized military orders shape defense.",
+     "text": "Terraces, causeways, controlled approaches, fortified heights, and organized military orders shape defence.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2131,7 +2131,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.mesoamerican.socialTexture[1]",
-     "text": "Civic labor and festival obligations make the settlement a visibly collective project.",
+     "text": "Civic labour and festival obligations make the settlement a visibly collective project.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2167,7 +2167,7 @@
     },
     {
      "lineId": "CULTURE_PROFILES.south_asian.builtForm[1]",
-     "text": "A large central compound anchors neighborhoods organized around wells and workshops.",
+     "text": "A large central compound anchors neighbourhoods organized around wells and workshops.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2203,7 +2203,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.civicPattern[0]",
-     "text": "Court officers, councils, merchant and craft corporations, religious endowments, and neighborhood leaders overlap.",
+     "text": "Court officers, councils, merchant and craft corporations, religious endowments, and neighbourhood leaders overlap.",
      "needs": [],
      "excludes": [],
      "colour": false,
@@ -2367,7 +2367,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.defensePattern[0]",
-     "text": "Fortified precincts, gates, watch towers, protected tanks, and elephant or cavalry yards support strategic defense.",
+     "text": "Fortified precincts, gates, watch towers, protected tanks, and elephant or cavalry yards support strategic defence.",
      "needs": [
       "gate"
      ],
@@ -2419,7 +2419,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.south_asian.socialTexture[0]",
-     "text": "Occupation, neighborhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.",
+     "text": "Occupation, neighbourhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.",
      "needs": [],
      "excludes": [],
      "colour": true,
@@ -2937,7 +2937,7 @@
    "lines": [
     {
      "lineId": "CULTURE_PROFILES.greek.defensePattern[0]",
-     "text": "Citizen or district levies provide defense; stone enclosures, towers, fortified heights, and naval assets where relevant follow as a place grows.",
+     "text": "Citizen or district levies provide defence; stone enclosures, towers, fortified heights, and naval assets where relevant follow as a place grows.",
      "needs": [],
      "excludes": [],
      "colour": true,

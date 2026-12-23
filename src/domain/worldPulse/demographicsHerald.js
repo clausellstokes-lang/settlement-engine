@@ -404,7 +404,7 @@ export function demographicNewsEntries(input) {
         : `${origin} offered less than the road promised.`,
     ];
     if (unplaced >= HERALD_TUNING.REFUSED_FLOOR) {
-      reasons.push(`The realm had room for fewer than asked, and ${quantityWords(unplaced)} were turned back toward ${origin}.`);
+      reasons.push(`The realm had room for fewer than asked, and ${quantityWords(unplaced)} were turned back towards ${origin}.`);
     }
     if (destNames.length) reasons.push(`They were taken in at ${destNames.join(', ')}.`);
 

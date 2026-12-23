@@ -29,7 +29,7 @@ import AboutManifesto from '../../src/components/howto/AboutManifesto.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
 
 const section = (c) => c.querySelector('#when-time-passes');
-const WORDS = 'A war drains the economy, which weakens the settlement, which pushes it back toward peace.';
+const WORDS = 'A war drains the economy, which weakens the settlement, which pushes it back towards peace.';
 const marks = (root) => [...root.querySelectorAll('[data-under-development-mark]')];
 
 beforeEach(() => { H.open = null; });

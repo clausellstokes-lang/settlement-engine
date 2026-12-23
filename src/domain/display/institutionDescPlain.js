@@ -8,7 +8,7 @@
  *
  * Pure: no randomness, no clock, no write.
  */
-import { speakTierNoun } from './stateProse/stateProseKernel.js';
+import { speakTierNoun } from './stateProse/stateProseKernel.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** The stored line and the line printed for it, wherever a house's description prints. @type {ReadonlyArray<readonly [string, string]>} */
 export const DESC_PLAIN = Object.freeze([
@@ -19,7 +19,7 @@ export const DESC_PLAIN = Object.freeze([
   ['Manages sheep flocks for wool and meat. Seasonal transhumance. Moves flocks between lowland winter pasture and upland summer grazing. Key supplier to the textile trade.', 'Keeps sheep for wool and meat, in the lowlands in winter and on upland grazing in summer. The cloth trade depends on the wool.'],
   ['Operates kilns in nearby woodland. Supplies fuel for smithing and baking. Essential intermediate step between forest and forge.', 'Burns charcoal at kilns in the woods nearby, and supplies the fuel for smithing and baking. It is the step between forest and forge.'],
   ['Hunters pool knowledge, prepare game, and sell pelts. Tracks routes, seasons, and dangerous animals.', 'Hunters pool their knowledge, prepare game, and sell pelts. They keep track of routes, seasons, and dangerous animals.'],
-  ['Communal stable where travelers can leave horses. Stableman provides basic farriery and fodder.', 'A common stable where travellers can leave their horses. Stableman provides basic farriery and fodder.'],
+  ['Communal stable where travellers can leave horses. Stableman provides basic farriery and fodder.', 'A common stable where travellers can leave their horses. Stableman provides basic farriery and fodder.'],
   ['Home-based. Ale brewed in the house and sold from it.', 'Ale brewed in the house and sold from it.'],
   ['A yard where carters, teamsters, and pack-animal drivers can be hired for the road. Returning drivers share road conditions and bandit reports over a cup of ale. Transactional, not institutional.', 'A yard where carters, teamsters, and pack-animal drivers can be hired for the road. Returning drivers share road conditions and bandit reports over a cup of ale. It is a place of hire, not a guild.'],
   ['Regional merchants. Luxury goods available.', 'Merchants come from all over the region, and bring luxuries with them.'],
@@ -27,7 +27,7 @@ export const DESC_PLAIN = Object.freeze([
   ['Exchange foreign currency. Early banking.', 'They change foreign coin, and will keep or lend a little money besides.'],
   ['Drinking establishments. Social hubs.', 'Houses where people drink, meet, and hear the news.'],
   ['Coordinates regional caravan assembly, departure schedules, and route intelligence. Merchants register goods, hire guards, and arrange joint ventures here.', 'Caravans gather here, agree when to leave, and hear the state of the roads. Merchants register their goods, hire guards, and join in one another’s ventures.'],
-  ['Concentrated stabling, horse trading, and farriery. Serves merchants, military, and travelers needing fresh mounts.', 'A quarter of stables, horse dealers, and farriers, where merchants, soldiers, and travellers find fresh mounts.'],
+  ['Concentrated stabling, horse trading, and farriery. Serves merchants, military, and travellers needing fresh mounts.', 'A quarter of stables, horse dealers, and farriers, where merchants, soldiers, and travellers find fresh mounts.'],
   ['Constructs and repairs ocean-going merchant vessels. Requires steady timber supply, iron fittings, and specialist shipwright labour. A major employer and a significant capital investment.', 'Builds and repairs ocean-going merchant ships. It needs a steady supply of timber, iron fittings, and skilled shipwrights. It gives work to many, and costs a great deal to set up.'],
   ['Operates a fleet of river barges on scheduled and commissioned runs. Carries bulk cargo, passengers, and military supply along the river network.', 'A fleet of river barges, some on fixed runs and some for hire. They carry heavy goods, passengers, and supplies for the army.'],
   ['River or coastal dock. Essential for bulk water trade and river transport.', 'Landing places on a river or the coast. The trade in heavy goods depends on them.'],
@@ -41,11 +41,11 @@ export const DESC_PLAIN = Object.freeze([
   ['Multiple permanent market squares serve different districts.', 'Several market squares, open all year, each serving its own part of the city.'],
   ['International merchants. Letters of credit accepted.', 'Merchants come from other lands, and letters of credit are taken.'],
   ['Loans, currency exchange, letters of credit. Basic banking.', 'They lend money, change coin, and write letters of credit.'],
-  ['Multiple inn districts catering to merchants, travelers, and long-term visitors.', 'Whole streets of inns, for merchants, travellers, and those who stay for months.'],
+  ['Multiple inn districts catering to merchants, travellers, and long-term visitors.', 'Whole streets of inns, for merchants, travellers, and those who stay for months.'],
   ['Permanent offices where caravan masters, merchants, and armed escorts transact. Bonded freight, route intelligence, armed convoy assembly, and commercial dispute resolution.', 'Standing offices where caravan masters, merchants, and armed escorts do business. Goods go out under bond, convoys are made up, disputes are settled, and news of the roads is shared.'],
   ['Multiple large grain stores distribute food across the city. State managed.', 'Several great stores of grain, kept by the state, from which the city is fed.'],
   ['A permanent, licensed district for commerce in persons: auction halls, holding compounds, broker offices, and associated legal and financial infrastructure. Operates at a scale beyond a single market block.', 'A permanent, licensed quarter for the trade in people: auction halls, holding compounds, brokers’ offices, and the clerks and lenders who serve them.'],
-  ['State or noble-chartered coin production. Standardises currency across the region. Its seigniorage is revenue while precious metal reaches the dies.', 'Strikes coin under the charter of the state or a noble house, and gives the region one currency. Whoever grants the charter takes a profit on every coin while precious metal reaches the dies.'],
+  ['State or noble-chartered coin production. Standardizes currency across the region. Its seigniorage is revenue while precious metal reaches the dies.', 'Strikes coin under the charter of the state or a noble house, and gives the region one currency. Whoever grants the charter takes a profit on every coin while precious metal reaches the dies.'],
   ['Five to ten permanent specialized market districts: grain, livestock, cloth, metals, exotica.', 'Five to ten lasting markets, each with a trade of its own: grain, livestock, cloth, metals, or rare goods.'],
   ['Hub for international merchant representatives, trade arbitration, and commodity exchange.', 'Where merchants from other lands keep their agents, settle their disputes, and trade in bulk.'],
   ['Consolidated financial quarter: international banking, letters of credit, currency speculation at scale.', 'The quarter of the great banks, which lend across borders, write letters of credit, and deal in foreign coin on a great scale.'],
@@ -57,14 +57,14 @@ export const DESC_PLAIN = Object.freeze([
   ['Multiple smiths with specializations.', 'Several smiths, each with a skill of their own.'],
   ['Construction and furniture makers.', 'They build houses and make furniture.'],
   ['Commercial-scale ale and beer production. Supplies the town\'s taverns and regional distribution. Major grain consumer and employer.', 'Brews ale and beer for the town’s taverns and for sale across the region. It takes a great deal of grain, and gives work to many.'],
-  ['Leather production. Foul-smelling; sited by water and toward the settlement edge where the ground allows.', 'They make leather. It is foul-smelling work, done by water and towards the edge of the settlement where the ground allows.'],
+  ['Leather production. Foul-smelling; sited by water and towards the settlement edge where the ground allows.', 'They make leather. It is foul-smelling work, done by water and towards the edge of the settlement where the ground allows.'],
   ['Cloth production. Often guild-organized.', 'They weave cloth, often under a guild.'],
-  ['Organised shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.', 'The town’s shoemakers, who make boots, shoes, and sandals to a standard the guild enforces.'],
+  ['Organized shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.', 'The town’s shoemakers, who make boots, shoes, and sandals to a standard the guild enforces.'],
   ['Master clothiers producing garments from finished cloth. Produces everything from working clothes to livery.', 'Master clothiers, who make finished cloth into everything from working clothes to livery.'],
   ['Meat processing. Strictly regulated.', 'They slaughter animals and sell the meat, under strict rules.'],
   ['Bread production. Guild-regulated prices.', 'They bake the town’s bread, at prices the guild sets.'],
   ['Regulate quality, prices, and apprenticeships.', 'They regulate quality, prices, and apprenticeships.'],
-  ['Armorers, swordsmiths, jewelers. Separate guilds.', 'Armourers, swordsmiths, and jewellers, each with a guild of their own.'],
+  ['Armourers, swordsmiths, jewellers. Separate guilds.', 'Armourers, swordsmiths, and jewellers, each with a guild of their own.'],
   ['Silks, spices, precious goods.', 'Where silks, spices, and precious goods are sold.'],
   ['Windows, vessels, mirrors. Requires expertise.', 'They make windows, vessels, and mirrors. It is work for experts.'],
   ['Extreme specialization (gold-beaters, mirror-makers).', 'The crafts have split into ever finer parts: there are guilds of gold-beaters and of mirror-makers.'],
@@ -76,7 +76,7 @@ export const DESC_PLAIN = Object.freeze([
   ['Five to ten major monastic houses: scholarly, contemplative, and charitable functions at scale.', 'Five to ten great houses, given to learning, prayer, and charity.'],
   ['Multiple hospitals and infirmaries across districts. Organized medical care at population scale.', 'Hospitals and infirmaries in several quarters, enough for the whole city.'],
   ['Elected or appointed town leadership.', 'The town’s leaders, elected or appointed.'],
-  ['Meeting place and administrative center.', 'Where the town meets, and where its affairs are run.'],
+  ['Meeting place and administrative centre.', 'Where the town meets, and where its affairs are run.'],
   ['Engineered water supply. Conduits, cisterns, fountains.', 'Water brought from a distance, through conduits, to cisterns and fountains.'],
   ['Impressive civic building.', 'A grand building, where the city’s affairs are run.'],
   ['Debtors, criminals, political prisoners.', 'It holds debtors, criminals, and political prisoners.'],
@@ -132,7 +132,7 @@ export const DESC_PLAIN = Object.freeze([
   ['Large facility for sick poor. 50-100 beds.', 'A large house for the sick poor, with 50 to 100 beds.'],
   ['Care for sick poor. Usually religious-run.', 'Care for the sick poor. Usually kept by the faith.'],
   ['Housing for guards or small garrison.', 'Housing for the guards or a small garrison.'],
-  ['Multi-story buildings. Tenements for poor.', 'Buildings of several storeys, let by the room to the poor.'],
+  ['Multi-storey buildings. Tenements for poor.', 'Buildings of several storeys, let by the room to the poor.'],
   ['Ancient wyrm living in city.', 'An ancient wyrm that lives in the city.'],
   ['High-level spellcaster residence. Multiple towers possible.', 'The home of a great spellcaster. A city may have several.'],
   ['Charter required. Major economic driver.', 'It needs a charter, and much of the town\'s trade depends on it.'],
@@ -163,7 +163,7 @@ const BY_NOUN = new Map();
 export function descPlain(line, noun = '') {
   let table = BY_NOUN.get(noun);
   if (!table) BY_NOUN.set(noun, (table = new Map(DESC_PLAIN.map(([stored, printed]) => [speakTierNoun(stored, noun).trim(), speakTierNoun(printed, noun)]))));
-  return table.get(line.trim()) ?? line;
+  return table.get(asThePoolsSpell(line.trim())) ?? line;
 }
 
 const EVERY_CULTURE = new Map(DESC_EVERY_CULTURE);

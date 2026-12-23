@@ -151,7 +151,7 @@ describe('BAR5-POWERS · 1c and 1d (detector: law1c, law1d over the record\'s pr
       config: { stressTypes: ['occupied'] },
       defenseProfile: { institutions: { garrison: [], militia: [], watch: [], mercenary: [] } },
       powerStructure: {
-        stability: 'Tense (militarised, chronically underfunded)',
+        stability: 'Tense (militarized, chronically underfunded)',
         factions: [
           { faction: 'Church Council', powerLabel: 'Significant', isGoverning: true, desc: 'The church governs.' },
           { faction: 'Religious Authorities', powerLabel: 'Suppressed', desc: 'Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular trust.' },

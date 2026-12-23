@@ -385,7 +385,7 @@ const generatePowerDynamics = (population, institutions, economicState, config =
           : 'Magic runs strong here, but no arcane house stands.',
         impact: smallSettlement
           ? 'The setting choice is present, but reliable commercial magical services remain scarce.'
-          : 'Magical potential is unrealised. Adventurers will find no magical services.',
+          : 'Magical potential is unrealized. Adventurers will find no magical services.',
         suggestedFixes: smallSettlement
           ? (hedge.length > 0 ? [`Add ${hedge.map(institutionDisplayName).join(' or ')}`] : [])
           : ["Add Hedge Wizard, Alchemist Shop, or Wizard's Tower"],
@@ -404,7 +404,7 @@ const generatePowerDynamics = (population, institutions, economicState, config =
         severity: SEVERITY.DEPENDENCY,
         category: 'Criminal Activity',
         title: 'Given to Crime: No Criminal or Guard Houses',
-        description: 'The place is given to crime, but neither criminal organisations nor guard houses stand here.',
+        description: 'The place is given to crime, but neither criminal organizations nor guard houses stand here.',
         impact: 'High crime without institutions creates ungoverned chaos rather than structured underworld.',
         suggestedFixes: ["Add Thieves' Guild, Black Market, or City Watch"],
       });

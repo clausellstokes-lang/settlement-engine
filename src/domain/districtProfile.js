@@ -440,7 +440,7 @@ function inferServices(category) {
     criminal:    ['fencing', 'protection', 'illicit markets'],
     noble:       ['private salons', 'gardens', 'kept guards'],
     foreign:     ['translation', 'consular services', 'exotic goods'],
-    industrial:  ['warehousing', 'haulage', 'rough labor'],
+    industrial:  ['warehousing', 'haulage', 'rough labour'],
     residential: ['informal trade', 'baked goods', 'water sellers'],
     other:       [],
   };

@@ -254,7 +254,7 @@ export const RULER_ROLE_CONTENT = {
   },
   secularization: {
     attributed: [
-      'The oath of office was sworn before a god no one fears anymore, and the ruler governs accordingly; what the oath forbade is now merely impolite.',
+      'The oath of office was sworn before a god no one fears any more, and the ruler governs accordingly; what the oath forbade is now merely impolite.',
       'With the faith gone cold, nothing holds the ruler to the oath of office but habit, and the ruler has been seeing how far that goes.',
     ],
     're-caused': [

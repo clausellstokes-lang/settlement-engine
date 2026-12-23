@@ -293,7 +293,7 @@ export function TheFactions({ settlement, roster, expandedFaction, setExpandedFa
           const pct = Math.max(0, Math.min(100, Math.round(r.power || 0)));
           const c = FACTION_COLORS[i % FACTION_COLORS.length];
           return (
-            <div key={i} role="img" aria-label={`${r.name}: ${pct} percent (power ${r.power})`}
+            <div key={i} role="img" aria-label={`${r.name}: ${pct} per cent (power ${r.power})`}
               {...(shareKnown(r) ? {} : { 'aria-label': r.name })} style={{ flex: Math.max(pct, 1), background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
               {pct > 9 && <span style={{ fontSize: chromeFontSize(FS.micro, mobile), fontWeight: 800, color: swatch.white, userSelect: 'none' }}>{pct}</span>}
             </div>

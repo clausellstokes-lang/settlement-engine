@@ -256,7 +256,7 @@ export function draftReceipt(type, asset, years, magnitude) {
   switch (type) {
     case 'tribute': return `A tribute stream: ${shareWord} of the treasury for ${years} year${years === 1 ? '' : 's'}; it was always the coin they wanted.`;
     case 'resource_share': return `${asset.good || 'The staple export'} shall flow to the victor: ${shareWord} of it for ${years} year${years === 1 ? '' : 's'}.`;
-    case 'reparations': return `Reparations in ${years} year${years === 1 ? '' : 's'} of installments: the price of the war laid on the loser.`;
+    case 'reparations': return `Reparations in ${years} year${years === 1 ? '' : 's'} of instalments: the price of the war laid on the loser.`;
     case 'restitution': return `Restitution for a debt long unpaid: ${shareWord} for ${years} year${years === 1 ? '' : 's'}; the old grain-years, called in at last.`;
     case 'compelled_alliance': return `Forced allyship for ${years} year${years === 1 ? '' : 's'}. A banner compelled, and compelled loyalty rots.`;
     case 'demilitarization': return `A mobilization cap for ${years} year${years === 1 ? '' : 's'}: the beaten foe may not rearm.`;
