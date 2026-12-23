@@ -29,7 +29,8 @@ const PAGES = [
   // note under the head (legal-terms.txt lines 2 and 4); no sentence of the legal text moved. Before: 18e0c1b4…ba00.
   // Re-pinned (LONG PAGES 3, 2026-12-22) for the whole page's new text, sent to the owner with every changed promise
   // named. Before: 643c8b90…9abd.
-  ['Terms', TermsPage, '2991b765b43661b8cde20461243293602fbbe4feff86117bc095de9ab33f6f52'],
+  // Re-pinned (the twenty-sixth chair, 2026-12-23) with Privacy's private messages, below. Before: 2991b765…6f52.
+  ['Terms', TermsPage, 'a35a816f6a62c611e145474ac3f30f46e88a84d1a1686b83c49785aeadd32bdd'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
@@ -41,7 +42,10 @@ const PAGES = [
   // named. Before: 30744ac7…8675.
   // Re-pinned (the twenty-sixth chair, 2026-12-23): the sentences the code did not bear out are put right on both pages
   // (the pins in tests/copy/pins/ show each, old beside new). Before: 5215a684…2a70 and, for the Terms, 16a9e5b5…9a10.
-  ['Privacy', PrivacyPage, '425793aeb6baf1e84cb0bf7b06d6e5171fe85941853222e15c27ac161e6fa5d9'],
+  // Re-pinned (the twenty-sixth chair, 2026-12-23) for private messages and the finer usage counts, both ordered by the owner
+  // that day: what each keeps and does is said on the page; and for the card of a shared link, which shows the maker's public name,
+  // picture and words. Before: 425793ae…a5d9.
+  ['Privacy', PrivacyPage, '04bc128ff35f87bfe4be7d2e93b9586b167dac1f886a2d2700a100ef997b77b1'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

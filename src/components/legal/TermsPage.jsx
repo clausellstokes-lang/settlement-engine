@@ -118,11 +118,16 @@ export default function TermsPage({ scrollToId = null } = {}) {
           You may not:
         </LegalP>
         <LegalList items={[
-          'Put anything in the Gallery that is illegal or hateful, or that you do not have the right to share.',
+          'Put anything in the Gallery, or in a message to another person, that is illegal or hateful, or that you do not have the right to share.',
+          'Harass other people here, or send them advertising or the same message in bulk.',
           'Use the service to break the law or infringe someone else’s rights.',
           'Attempt to scrape, overload, reverse-engineer or bypass the service’s access controls or rate limits.',
           'Resell or redistribute access to the service as your own.',
         ]} />
+        <LegalP>
+          If someone sends you a message like that, you can block them and report it, under “Messages” in your
+          account.
+        </LegalP>
       </LegalSection>
 
       <LegalSection heading="Plans and purchases" id="terms-billing">
