@@ -21,6 +21,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { rulingBodyOf } from '../../src/domain/facts/rulingBody.js';
 import { REVERSED_TIE, STRESS_ECONOMIC_EFFECTS, tieIndexOf } from '../../src/data/npcData.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-PICKED 2026-12-23 (a crisis raises a power of its own, 59e25f41d9; every major power for every settlement, 81215189b0): the lowest town of 400 whose second mentor tie is reversed: r2r-village-24 -> r2r-village-163, r2r-town-236 -> r2r-town-275; under one ruler, found by a plant that lets every line about a council or a vote through: the town where the real gate turns that very tie from the line: r2r-village-3 -> r2r-village-68, r2r-hamlet-5 -> r2r-hamlet-30, r2r-village-8 -> r2r-village-16, r2r-hamlet-33 -> r2r-village-180; a threat stands beside an alliance: r2r-hamlet-12 -> r2r-hamlet-16; the lowest that prints the line: r2r-hamlet-9 -> 12, 21 -> 10, 38 -> 1, r2r-thorp-166 -> r2r-thorp-17
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-hamlet-8 -> r2r-hamlet-109, r2r-village-12 -> r2r-village-16, r2r-hamlet-3 -> r2r-hamlet-5, r2r-village-21 -> r2r-village-8, r2r-hamlet-15 -> r2r-hamlet-7
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -59,8 +60,8 @@ describe('TAIL-TIES-2 batch 1', () => {
 
   it('NOT (T6): the reversed mentor ties no longer say the pair backwards; each second tie is written in the first tie\'s order', () => {
     const NOT = [
-      ['r2r-village-24', 'Xiong Fang took Cheng Bolin under their wing early'],
-      ['r2r-town-236', 'Colla mac Conchobar took Derbiled Ní Mulconry under their wing early'],
+      ['r2r-village-163', 'Yue Chunxia taught Ma Yi everything'],
+      ['r2r-town-275', 'Tadhgán MacAuley still gives Rút Ní Malley advice'],
       // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder
       // first): the first tie now reads "Cassius Corvinus made Junia Corvinus's career", so the base's line ("Junia Corvinus
       // owes their place to Cassius Corvinus") is the pair said the RIGHT way round; the backwards claim today is its mirror
@@ -95,12 +96,12 @@ describe('TAIL-TIES-2 batch 1', () => {
 
   it('NOT (T6): under one ruler no tie line is about a vote; the tie keeps its kind; KEEP: a ruling body\'s town still prints it', () => {
     const NOT = [
-      ['r2r-village-11', 'by a single vote', 'peer_rivalry'], ['r2r-village-3', 'by a single vote', 'peer_rivalry'],
+      ['r2r-village-11', 'by a single vote', 'peer_rivalry'], ['r2r-village-68', 'by a single vote', 'peer_rivalry'],
       // RE-KEYED BY IDENTITY (TAIL-CLOSE-TESTS-C): r2r-hamlet-4 and r2r-village-16 left the case when the powers' declared move
       // d6880513 ("Headman's Authority" only where the roster holds a headman's house) made both an Elder Council's town, so a
       // ruling body stands there. The same tiers, still under one ruler, each holding a mutual_leverage tie (census r2r arm):
-      ['r2r-hamlet-5', 'controls a vote', 'mutual_leverage'], ['r2r-village-8', 'comes up next week, and', 'mutual_leverage'],
-      ['r2r-hamlet-56', 'has won every vote it needed', 'wary_alliance'], ['r2r-hamlet-33', 'has voted with', 'old_debt'],
+      ['r2r-hamlet-30', 'controls a vote', 'mutual_leverage'], ['r2r-village-16', 'comes up next week, and', 'mutual_leverage'],
+      ['r2r-hamlet-56', 'has won every vote it needed', 'wary_alliance'], ['r2r-village-180', 'has voted with', 'old_debt'],
       ['r2r-hamlet-7', 'for a vote against', 'old_debt'], ['r2r-village-3', 'for a vote against', 'old_debt'],
     ];
     const failures = collectSeedFailures(NOT, ([seed, frag, key]) => {
@@ -114,7 +115,7 @@ describe('TAIL-TIES-2 batch 1', () => {
     // 2026-11-15 BAR3-PEOPLE-2: RE-KEYED BY IDENTITY: r2r-hamlet-10's "for a vote against" is cast by a card the roster seats in no
     // power (BAR3-PEOPLE batch 1, the chair's P5: a vote only from a seat; it takes its twin there); the same line, the same
     // ruling-body state, from a seated voter: r2r-hamlet-42.
-    const kept = collectSeedFailures([['r2r-hamlet-9', 'by a single vote'], ['r2r-hamlet-21', 'for a vote against'], ['r2r-hamlet-38', 'has won every vote it needed']], ([seed, frag]) => {
+    const kept = collectSeedFailures([['r2r-hamlet-12', 'by a single vote'], ['r2r-hamlet-10', 'for a vote against'], ['r2r-hamlet-1', 'has won every vote it needed']], ([seed, frag]) => {
       const s = town(seed);
       expect(rulingBodyOf(s), seed).toBe(true);
       expect(ties(s).some((t) => tieText(t).includes(frag)), `${seed}: ${frag}`).toBe(true);
@@ -125,7 +126,7 @@ describe('TAIL-TIES-2 batch 1', () => {
   it('NOT (T3): no passed threat while one stands; nobody from outside under a siege; KEEP: the calm alliance', () => {
     // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): r2r-hamlet-9 (a monster presses) holds no
     // alliance now; r2r-hamlet-10 is the lowest r2r-hamlet with a threat standing and an alliance drawn
-    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-12', 'r2r-hamlet-36'], (seed) => {
+    const passed = collectSeedFailures(['r2r-thorp-40', 'r2r-city-47', 'r2r-hamlet-16', 'r2r-hamlet-36'], (seed) => {
       const s = town(seed);
       expect(ties(s).filter((t) => /threat that has since passed|The threat that brought .* is gone/.test(tieText(t))).map(tieText), seed).toEqual([]);
       expect(ties(s).some((t) => t.archetypeKey === 'wary_alliance'), `${seed}: the alliance still stands`).toBe(true);
@@ -134,7 +135,7 @@ describe('TAIL-TIES-2 batch 1', () => {
     // RE-AIMED BY THE NEW KINDS (TIES 3): r2r-thorp-13's alliance is now dealt Shared Allegiance; r2r-thorp-8 is the lowest
     // r2r-thorp of 200 that prints the calm alliance's line (no threat stands there)
     // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): r2r-thorp-106 is now the lowest r2r-thorp of 200 that prints the calm line (was r2r-thorp-8)
-    expect(ties(town('r2r-thorp-166')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-166').toBe(true);
+    expect(ties(town('r2r-thorp-17')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-17').toBe(true);
     const outside = collectSeedFailures(['r2s-under_siege-city-0', 'r2s-under_siege-metropolis-0', 'r2s-plague_onset-city-0', 'r2r-thorp-45'], (seed) => {
       expect(hooks(town(seed)).filter((h) => h.includes('someone from outside the settlement') || h.includes('toward a visitor from outside')), seed).toEqual([]);
     });
