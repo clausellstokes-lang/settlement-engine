@@ -123,11 +123,13 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
     });
     expectNoSeedFailures(failures);
     // WORDS-2 G9 (1): the own-crime cap lowers 7 of the 720 (measured at 0ec96f13d8 with the cap)
-    expect(lowered.length, 'G9 (1): the own-crime places the cap lowers in the 720').toBe(7);
+    // RE-MEASURED 2026-12-23: 7 to 28 (7 to 6 at 3d53e4737e, what stands where; 6 to 25 at d2c40b09df, safe or dangerous; 25 to 28 at 3f08e515fe, the past)
+    expect(lowered.length, 'G9 (1): the own-crime places the cap lowers in the 720').toBe(28);
     // re-measured lit (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): the floor lifts 21 of the 720 lit (45 before the flip)
     // RE-AIMED 2026-12-23 (04556a41c8: the defence's crime part is a share cut of order, so fewer quiet places fall under strained): 21 to 7, the
     // same 7 under the seat law before
-    expect(lifted.length, 'BAR5-BAND LB1: the quiet places the floor lifts in the 720').toBe(7);
+    // RE-MEASURED 2026-12-23: 7 to 6 (3d53e4737e: what stands where)
+    expect(lifted.length, 'BAR5-BAND LB1: the quiet places the floor lifts in the 720').toBe(6);
   }, 900_000);
 
   test('(c) the positive control: C42116, its stored line fires beside its row; the printed line is its twin', () => {
