@@ -1,4 +1,58 @@
-# Pick up here: the twenty-fifth chair (first written 01:46 UTC on 2026-12-21)
+# Pick up here: for the TWENTY-SIXTH chair (written 04:23 UTC on 2026-12-23, at the owner's pause)
+
+This part stands over everything below it; the older points are history, in the order they were written.
+
+THE OWNER PAUSED EVERYTHING at 04:07:55 UTC on 2026-12-23 for a new account. No builder is at work, nothing is half
+pushed. Read in this order: `docs/OPERATING_STANDARD.md` on master; AB-24, the last entry of
+`CHAIR-HANDOFF-TWENTY-FIFTH.md` beside this file, whole (it holds the owner's newest words letter for letter, the
+rulings and the measures); then this list. The private files of the owner's zip stand over this file wherever they say
+more.
+
+## The branches to stand on
+| What | Branch | Tip |
+|---|---|---|
+| The whole site with everything built | `lane/quills-3-2026-12-22` | f829cd2ad8 |
+| The telemetry, unfinished, not joined | `lane/telemetry-2026-12-23` | d276726373 |
+| The one recording, half done, holds quills-3 up to 9e1e55b881 | `lane/dial-2026-12-22` | 9ecfa1293a |
+| The last copy that was built and started | `lane/whole-2026-12-22` | c9cd959862 |
+| The published combined copy, to move forward plainly at the end | `lane/fifth-join-2026-12-13` | 9dfdb81e17 |
+| The release's head (merge request 75, open, a draft) | `lane/join-2026-11-14` | f4d5d3e1f3 |
+
+## What is left, in this order
+1. THE TELEMETRY, the owner's newest building order: `telemetry/STATE.md` beside this file, its list from 1 to 7. One
+   builder on its own branch; a second reader for the server's file 262 and the admin case; then into quills-3.
+2. THE STRIKES of the owner by number (AB-24 point 17), if any came: laid at once, before the recording goes on,
+   because a strike can move a settlement.
+3. THE NAMED TESTS of this night's building (AB-24 point 15): the counts of powers a size, the rule of weight, the
+   page on whom an institution backs and its feed, the bundles, settlements without a crisis compared; the small fault
+   that `tests/domain/editKit/readyTexts.test.js` shows in its case "a power" (AB-24 point 10: a cure in the forge,
+   before the recording); the import ring of `src/components/editKit/namesFollow.js` and
+   `src/store/townEditSession.js`.
+4. THE ONE RECORDING, from `dial/STATE.md` on its lane (FULL STOP, then RESUME PLAN; exact commands): quills-3 with
+   the telemetry merged in first, then five signed sets, the lists, the registers, the bundles, the home page's sample
+   with two pictures.
+5. SMALL RESTS of the owner's orders: the pictures of the editing pages not yet shown (the founding, whom an
+   institution backs, "Add rumour", "Add NPC", the three "Change" pages), after the head of the editing page has lost
+   its pale ground (`src/styles/editKitPage.css:19`; the town pages show how); the page of the new ready lines from
+   L55 on, with the 29 phrases `styleLaw` strikes reworded first; the ready texts counted under the four crises of
+   R123; the Guide's sentences on crises and powers.
+6. THREE STEPS THAT WIDEN A CHECK wait for the owner's own yes (AB-24 point 16). Nobody does them before it.
+7. THE JOIN'S END: quills-3, the telemetry and the recording in one copy; the size limits take the measured figures
+   once; build and `node scripts/boot-smoke.mjs`; the packets; the bundles; one security run; ONE FULL RUN on GitHub's
+   machines (AB-23 point 7), its reds read and cured with the 150 browser cases; the chair's own reading of every line
+   on money, sign-in, consent and legal text; then `lane/whole-2026-12-22`, `lane/fifth-join-2026-12-13` and
+   `lane/join-2026-11-14` move forward plainly.
+8. THE OPENING DAY is the owner's: the database files 205 to 261 and then 262, in the order of their numbers, the
+   functions, the pages. The owner's own page for the day is made again on the finished copy and sent before the day
+   (private).
+
+## What binds
+The finish line of AB-21 point 2: no new faults looked for, no second reader but for money, sign-in, secrets and what
+a reader sees, one full test run after joining, no old-beside-new pictures. The owner interrupts: answer first, in
+plain short words, then carry on. `COMMON-TWENTY-FIFTH.md` is the page of rules for a builder; `seats/` holds every
+seating page as a pattern.
+
+# HISTORY: what this file said before 04:07 UTC on 2026-12-23 (the twenty-fifth chair (first written 01:46 UTC on 2026-12-21))
 
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.

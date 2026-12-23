@@ -2478,3 +2478,211 @@ otherwise.
   powers (L). A strike goes to the last builder's list.
 - 11. STILL TRUE: no pull request; never master; nothing forced; no test deleted, skipped or weakened; the one stop is
   at 97 of the account's allowance.
+
+## AB-24 (04:23 UTC, 2026-12-23). THE OWNER PAUSES EVERYTHING FOR A NEW ACCOUNT: what stands, what is left, and in which order
+
+- 1. THE FULL STOP, by the owner's word of 04:07:55 UTC on 2026-12-23: "Actually pause everything and get everything
+  ready for a new account". It stands over the older stop at a figure of the allowance (97, then 99 by the word of
+  22:22:35 on 2026-12-22). Every builder is stopped and closed, everything built is committed and pushed, nothing runs
+  any more. The new account carries on with the TWENTY-SIXTH chair. Its first page is `PICK-UP-HERE.md` beside this
+  file, from its top.
+- 2. THE OWNER'S WORDS SINCE AB-23, letter for letter (UTC; accents and curly marks written plain). ON 2026-12-22:
+  13:56:00: "I'm awake now. Rather than these long lists I was thinking of some sort of trigger where if you are
+  typing you start a word off with # followed by a letter and in the right column it does a search filter if
+  institutions and people or powers from the settlement that you can click to insert. Then below that you can have
+  toggles of of topics or pools (choosing up to five per topic or group of topics) that the user can choose to already
+  preselected and filtered for the settlement. Only up to five per topic if they want to see more, they can click a
+  die for it to roll new ones from those pools. What are your thoughts?" 13:58:55: "Then scratch the multiple, just
+  five below drawn from all available pools: I've counted the rumours: 19 topics, and all but one hold exactly five
+  texts, so a die there has nothing new to roll until I write more. Now I'm counting the other pages on real
+  settlements. Or we need to massively expand rumor pools" 14:05:57: "Make sure the bookmark scrolls with the user in
+  every dossier, editing, and adding page please" 14:07:34: "The quil in all cases should always be all the way to the
+  right and grouped next to the eye if an eye exists." 14:18:15: "What are your thoughts to these suggestions?"
+  14:20:01: "And the shortcut for names I meant to replace all the long list of instututuins powers trade goods...
+  objects in every edit mode" 14:20:36: "Quill right next to ( but appropriately spaced for the ink blots) the quill.
+  Don't be shy." 14:22:24: "No just the quil next to the eye: The Quill at the right edge looks like it edits
+  Institutions, though it only opens whom it backs, so I'd check that page or move the option into 'Change
+  institutions'." 14:45:24: "Oh I'm so sorry the eye abd quill don't do ink blots. The eye closes and the quil takes
+  it to the edit page. No ink blots my bad" 14:49:20: "Okay rebuild and show me screenshots of the edit pages with the
+  suggestions I made" 14:49:33: "An example of every type of edit page" 15:06:06: "The eye abd quil should still be in
+  line with the text at the top row" 15:18:00: "New action in bookmark show/hide marks which shows or hides the marks
+  for the DMs view." 15:19:46: "What are your thoughts on the free version/features of the product now?" 15:32:18: "Oh
+  no no no no, the undo and redo are for the dossier pages after any add, remove, or edit. Not for any of those latter
+  pages" 15:34:48: "So here move the ready texts to above the delete word. You would pick at most up to 5 ready text
+  that have been preselected as qualifying for this (and not duplicated elsewhere in the dossier. If people want more,
+  you add the dice outline to the right and it rerolls ready text. What do you think of this?" 15:50:46: "How would
+  you refine it and do you agree with this direction of the edit pages?" 15:55:47: "And taking this as an example the
+  founded by early trials and other individual editable places should have their own corresponding selection of 5
+  ready texts. Right? Either we list them all out per section or one central ready text that changes when clicked into
+  one of those fields. What are your thoughts abd how would you refine?" 15:57:07: "Also here and other fields. May s
+  they want to edit which NPCs have what kind of relationship with who." 15:58:36: "Here when they click the name on
+  the right side, it doesn't bold it simply inserts the text (with link and formatting) into the field where #
+  started." 16:00:58: "Yes: I'd like your go-ahead before cutting the tool rows to one." 16:09:28: "So what is your
+  comprehensive objective and holistic take on all of the design intents around user experience and user interface as
+  we s been designing it?" 16:29:11: "Last thing, can you update and modernize the telemetry to all of this new
+  machinery that we are building and have built? Overhaul it if you need to but as both a general diagnostic tool and
+  a tool to help me granularity (in aggregate) track user behavior for future updates and improvements? It's connected
+  to the developer pages and this page does not need to be completely in theme. It simply needs to be comprehensively
+  and exhaustively practical and pragmatic." 17:01:53: "And you have it that if we change the name of something, all
+  of its links' names change as well?" 17:21:42: "Oh and do a final wording apple pass on the edit, addition, and
+  change pages of the dossiers." 18:09:52: "Can you apply that tie design to active conflicts between powers where
+  appropriate?" 19:51:41: "For ties and relationships have it make a requirement that a name must be chosen for the
+  list before being able to save? You know what I mean as in they can't leave it half typed, they must click it to
+  fill it in. Your thoughts and refinements" 20:12:02: "I take something back. Very specific powers can rise out of a
+  crisis like Grain Holders or rebels if you believe they are significantly different to current powers and are
+  relevant. Having a war council and a military power made no such sense." 20:15:57: "Quarantine council should be
+  religion" 20:40:12: "So what are we working on right now in detail?" 20:46:33: "No" to ten saved settlements for
+  free accounts (three stay), and the tool that made the hot-wax seal, now in the register of made pictures. 20:50:49:
+  "Did you do the final apple wording pass on the adding, change and edit pages? All of them comprehensively?"
+  21:43:15: "Are the nov abd rumor pages rebuilt yet?" 22:22:35: the stop moves to 99 of the allowance. 23:06:16: "Now
+  do the apple wording pass over NPC and rumor pages" ON 2026-12-23: 00:03:54, on what the telemetry keeps: "We mean
+  their personal. Anything that gets compiled into an aggregate is free for us to keep. This is legal." 00:05:29:
+  "Remove the undo explanation here. And from any counterparts in the dossier." 00:16:00: "To clarify all of the
+  powers should be available to every power but only the ones that actually have any contributions show up in the
+  power page. For example a hired blade would contribute to military in hafhorn wouldn't it? Why was it not included?"
+  00:21:02: the same words again with this line added: "I meant to every settlement all major powers should be
+  available." 00:25:22: "Oh for all of our pools can you make sure it has British spelling?" 00:41:43: "No look up our
+  backend pools for all text in the document and look at that for British spelling conversion." 00:53:16: "You checked
+  every single pool that could ever appear in the dossier?" 01:24:35: "During a crises, let's refine how the powers
+  are bolstered. Because at the end of the day, with the exception of criminal, all powers come from contributions by
+  institutions. For example, when we say that during a siege military gets bolstered, what we are actually saying is
+  that temporarily some or all of the institutions, or the relevant institutions, take their contributions from
+  someplace else and give it to the military. During a plague, same thing with contributions to religion. Tve new
+  powers as well that conditionally come with things like a famine, it means some of the current institutions decided
+  to give more weight to the grain holders. So I want you to refine this idea and decide which institutions under
+  these scenarios are more likely to do this, who they take from, who they give to, how much to keep it balanced,
+  whether all should, or some select should, how much of any of these decisions should be given to rng of who from who
+  to who and how much, based on historical precedence and statistics, logical inference and intuition, etc. What are
+  your thoughts and how would you refine?" 01:26:09: "This helps to solve edges where a Thorpe base no institution
+  that naturally supports military, so then how does a military power even get risen from this example without it
+  being hand wavy" 02:11:00: "I would also add supply chains relationship and relationship in aggregate or some
+  combination of individuals between the powers receiving and not. Like a business partner up or down is likely to get
+  more from partners in a situation or give more to said partners (some of these has to be forged temporarily like
+  grain holders who intuitively do more business with institutions involving food or the head power to curry favor or
+  what not). But in another side, an institution with a person that has a negative tie to a person in that power
+  receiving from the crises (foiled if more in that institution balance it out or flips) might give none or less than
+  we thought. Or powers with current tension of that power. How would you expand and refine?" 02:22:35: "Do you
+  agree?" 02:38:45: "Abd I wasn't saying it determines who rules. I was saying that it factors in amongst others
+  unless you think it's the best solution. Because in some scenarios it may make sense for during a surge everyone
+  supports the military vs a select few. I want you to think about it holistically and comprehensively and consider
+  the best formulas" 02:58:49: "And not necessarily that they take the seat? Though they could. But define it a jump
+  in power enough to compete and curb rules at least" 03:20:22: "Not necessarily is stronger but is within the top
+  three powers weaker than the seat, could be weaker than the ruler, could be stronger, could temporarily rule, etc.
+  they need to be at least as strong as to throw political weight in the crises but that's the floor. What are your
+  thoughts abd how would you refine?" 03:22:02: "They also could be the top seat. But that's only one option of all
+  the many I just shared with you" 03:47:30: "Did you already update telemetry?" 03:49:35: "Start building it now"
+  03:51:26: "Check this for me: Fix the reversed apostrophe (Freydis's). It appears in 82 of the 96 settlements and
+  should be a one-line fix." 03:54:53: "And the data analytics of how users actually use the tools in aggregate if you
+  haven't already" 04:07:55: "Actually pause everything and get everything ready for a new account"
+- 3. THE RULINGS THEY MADE ON THE EDITING PAGES, all built and pushed on `lane/quills-3-2026-12-22`. R102, R103, R106:
+  no long list of names on any editing or adding page; "#" and a letter in the text finds the settlement's people,
+  institutions, powers and goods in the right column, and a press puts the name in. R113, R114: the suggestions stand
+  under the words and above "Delete", at most five that fit this settlement, none that stands elsewhere in it, a die
+  at the right deals others; each field has its own five and the heading names the field (c30c984ba4; the new ready
+  lines count on from L55 and still wait for a page the owner can strike from). R115: a tie's page chooses both people
+  and the kind of tie above the words (823a4d303a). R121: the same for a conflict between two powers (e59118fc65).
+  R116: a press on a found name only inserts it. R117: one row of tools. R119: a new name is taken by every link to
+  it, in the maker's own sentences too (bb5ba13db2). R122: a name is chosen from the list before "Save" (8b13e36f01).
+  R104: the bookmark follows on every page. R105, R107, R110: every quill stands at the right edge next to the eye,
+  level with the first row; R108: neither takes an ink blot. R111: "Hide marks" and "Show marks" in the Actions
+  (6cc78bf585). R112: "Undo" and "Redo" stand on a settlement's own pages alone, never on an editing, adding or
+  changing page; R125: and no such page explains them (6d38590b2b; four test files named in its message). The NPC's
+  page is 347236a0c2, the rumour's d50eaba603.
+- 4. R120, THE LAST WORDING PASS over the editing, adding and changing pages: rows 1830 to 1879, and its second
+  reading of the NPC's and the rumour's pages: rows 1880 to 1898, all built, sent to the owner, filed as
+  `second-pass/sheet-14.json`. Row 1887 was overtaken by R125. The next free row is 1899.
+- 5. R123: GRAIN HOLDERS (a famine), CREDITORS (debt), THE RIVAL FAITH (a conversion) and NEWCOMERS (a mass migration)
+  stand as powers of their own while their crisis lasts, beside the rebels and the Occupiers. A siege, a war or
+  monsters strengthen the Military, a plague Religion, a missing heir the Nobility: no second power for any of these
+  (59e25f41d9, d7f0e4faa8, 66967432c7). Left: the ready texts counted under the four crises, the Guide's sentence, two
+  old comments in the code.
+- 6. R126, EVERY MAJOR POWER FOR EVERY SETTLEMENT (81215189b0). Every power that something in the place supports
+  stands on the Power page; the page on whom an institution backs has a slider for every major power, and one that is
+  raised there joins the list. Measured on 340 settlements: outside a crisis no ruler and no government moved; the
+  middle count of powers is 4 in a thorp (it was 1), 6 in a village (1), 7 in a town (3), 9 in a city (5); most places
+  have one NPC more.
+- 7. R128 TO R132, IN A CRISIS EVERY INSTITUTION DECIDES FOR ITSELF (81215189b0, 0ad76e87db, 9e1e55b881; the law of
+  the governments alone, saved settlements keep what they have). A crisis adds nothing from nowhere: a power's own
+  figure no longer takes the crisis's factor, and what a rising power gains is what institutions move to it, from a
+  tenth to a half of their backing each. ONE SCORE A HOUSE (`src/domain/institutions/crisisAnswers.js`): how near its
+  work is to the need (2, 1 or 0), how far the place pulls together (from one below nought to two above: need, unity,
+  one roll for the place), its trade, its people's ties and the powers' quarrels (one step at most, either way). The
+  better the score, the likelier it moves and the more. In a crisis that is not the ruler's doing (a siege, a war,
+  monsters, a plague, a famine, a mass migration, a conversion, a slave revolt) a house may turn to whoever rules
+  instead, more where the ruler is trusted. THE FLOOR: the rising power ends among the three strongest and with at
+  least half the ruler's strength; where the first round falls short, the call goes out again. THE SEAT is one outcome
+  of several: the contest reads how far the ruler was trusted before the crisis, and work, the place's pull and trade
+  may change who rules, while ties and quarrels change only how strong each power is. Where the rising power does not
+  take the seat, one sentence says what the ruler cannot decide alone (`src/domain/seat/crisisCurb.js`). The table of
+  who answers which call is `src/data/crisisMoves.js`; the owner holds it as K1 to K17, each to strike by number.
+- 8. WHAT IT GIVES, measured: the rising power weaker than the ruler / stronger without the seat / in the seat. A
+  siege: of 60 towns 22/26/12, of 20 cities 9/2/9, of 24 villages 7/10/7, of 24 hamlets 12/10/2, of 24 thorps 22/2/0.
+  A plague: of 40 towns 14/25/1, of 20 cities 12/8/0, of 24 villages 12/8/4, of 24 thorps 21/3/0. A famine: of 40
+  towns 10/30/0, of 20 cities 8/12/0, of 24 villages 18/6/0, of 24 thorps 21/3/0. The Grain Holders never take the
+  seat. The tools are in the owner's private zip.
+- 9. R127, EVERY POOL IN BRITISH SPELLING AT ITS SOURCE, the -ize forms kept: 621 strings in about 146 files, 46 lines
+  of generated tables, 42 of the state prose through their own guard's door (ea521f2beb, d1881ff57d, 7444095c73); the
+  server's writers are told the same one spelling (8e98798c6c); its bundles are built again (97552ced9c). Older
+  settlements stay matched: every look-up finds both spellings (`src/domain/display/poolSpelling.js`). Names that are
+  keys keep their letters and print British.
+- 10. THE APOSTROPHE after a name that stands as a link (861e03d7ed). The owner was right: the mark stood reversed in
+  91 of 96 settlements, 281 times, on the NPCs, Power and Overview pages; none is left. The cure of c24cdfe8d8 had
+  reached one road only; the turners of the mark themselves read it now, on the page and in the printed files. With it
+  five absences in tests are asked beside something found (f829cd2ad8); one of these files,
+  `tests/domain/editKit/readyTexts.test.js`, is red in its case "a power", and it is right: a power that the size's
+  cut dropped from a small place's list and R126 put back is stored without the sentence on its standing (the test's
+  village Cellaedracones, its Military). It looks as if `src/generators/power/rosterText.js :: settleStandingToRoster`
+  leaves it as it is because its fresh words do not end in the sentence it was given first. A small cure in the forge,
+  BEFORE the one recording goes on.
+- 11. THE TELEMETRY (R118, R124; the owner, 16:29:11, 00:03:54, 03:49:35 and 03:54:53): BEGUN, NOT FINISHED, on
+  `lane/telemetry-2026-12-23` at d276726373, cut from 9e1e55b881, NOT TO BE JOINED before its list is done. What
+  stands of each part, what is red and what is left, in order: `telemetry/STATE.md` beside this file. The owner's
+  bounds: totals only, never one person; a person's own records go with the account, the totals made from them are
+  kept; counting starts when it goes live; the developer pages need not wear the look, they have to be practical.
+- 12. THE ONE RECORDING, `lane/dial-2026-12-22` at 9ecfa1293a, made from 9e1e55b881, which lies inside it. Recorded:
+  the golden master and its lit twin, 609 rows each, and the tuning's names. NOT YET: five signed sets, the lists
+  without a signed door, the registers, the bundles once more, the home page's sample with its two pictures. The exact
+  commands stand in `dial/STATE.md` on that lane, in its section FULL STOP and its RESUME PLAN. 861e03d7ed and
+  f829cd2ad8 are merged first; no stored town should move by them. EVERYTHING IS RECORDED ONCE: what a strike of the
+  owner still changes in a settlement comes before the rest of it.
+- 13. THE WHOLE COPY. `lane/whole-2026-12-22` at c9cd959862 holds every lane of the join (gates, packets, build and
+  start of the built site all passed there); `lane/quills-3-2026-12-22` at f829cd2ad8 is that copy with everything
+  since. On 0ad76e87db the three gates and the packets passed; on f829cd2ad8, the tip, they passed again at the stop
+  (two type checks, the lint, the packets). NOT YET on any tip since c9cd959862: a build with `node
+  scripts/boot-smoke.mjs`. The published combined copy is still `lane/fifth-join-2026-12-13` at 9dfdb81e17 and moves
+  forward plainly at the join's end, then the head of merge request 75. Outside the whole copy and left out on
+  purpose: `lane/paper-2026-12-19`, the older edge lane set aside on 2026-12-22, the power law's lane at cab43a502c,
+  town-chair.
+- 14. THE FULL RUNS ON GITHUB'S MACHINES. The last one, on 1fb7070f36 (ended 19:07:55 on 2026-12-22): 51,952 cases in
+  4,717 files, 1,398 red in 615 files; browser cases 628: 466 as expected, 150 not, 4 unsteady, 8 skipped. Since then
+  five seats (RUN 1 to RUN 5) read and cured the reds of the pages, the words and the rules; their lanes lie in the
+  whole copy; what each left stands in `run-N/STATE.md` beside this file on its own lane: run-1 ed4d988b44, run-2
+  43c8b0c20b, run-3 158cc8f3ab, run-4 3a2dde2a0b, run-5 88b176a17c. Nobody has begun the 150 browser cases (54 files;
+  the list is in RUN 5's STATE). The next full run comes after the join and gives the new count.
+- 15. TESTS NOT YET RUN on what this night built: the named groups of R126 to R132 (the counts of powers a size, the
+  rule of weight, the page on whom an institution backs, its feed, the pin of what supports a power), the bundles'
+  freshness, and one comparison that settlements without a crisis have not moved by R128 to R132. Re-aimed since
+  AB-23, each named in its commit: `backingBase`, `backingBaseYardstick`, `powerSupport`, `contracts`, `curlyMark`,
+  `createFormFrame`, `townChangingPage`, `townPagesYesNo` G7, `townPagesChanged`,
+  `tests/components/editKitPageReady.test.jsx` and `tests/ui/townBacksProjection.test.js` (these two moved with
+  bb5ba13db2, whose message does not name them), the media register's count 71 (f52a5c3fe4: the hot-wax seal's maker
+  as the owner named it), `tests/security/ledgerLeak.test.js:582` (c9cd959862), the seven stamps of the shared page's
+  traditions (48f6b7cd20), and those of the telemetry in its STATE. New: `crisisMoves`, `crisisCurb`, `pushedPowers`.
+  No test was deleted, skipped or weakened.
+- 16. WAITS FOR THE OWNER'S OWN WORD, asked at 04:05 UTC and not answered; NOBODY DOES IT BEFORE THEIR YES: three
+  steps that widen a check once. The count of loose types grows from 2195 to 2752 (`node scripts/count-domain-any.mjs
+  --update`, the features ordered since the base); one row in the list of joined labels for
+  `src/domain/editKit/ready/recentConflict.js`; the signature of nine new tables in `samenessHideable`. The exact
+  steps are in RUN 4's STATE.
+- 17. TOLD AND STANDING FOR A STRIKE BY NUMBER: the sheets 1 to 14 (rows 1 to 1898), the governments (G), the rulers'
+  titles (T), the long pages (P1 to P15, D), four sentences on the Privacy page (P16 to P19), the chair's choices (C),
+  names with accents (N), the powers' ready texts (L1 to L54), who helps in a crisis (K1 to K17). Free accounts keep
+  three settlements. A strike is laid at once.
+- 18. DECIDED BY THE CHAIR: no further cut of the first load before the opening; at the very end the four limits of
+  the first load, the bound of the engine's file and the ceiling of the worker take the measured figures ONCE
+  (`tests/build/vendorPdfLazy.test.js`, `generationWorkerLazy.test.js`). The three censuses of new files
+  (`domainGeneratorsBoundary`, `entropyRootCensus`, `ruinFilterRoster`) are recorded once, with the one recording.
+  "Change powers" stays shut until server file 228 is applied.
+- 19. STILL TRUE: no pull request; never master; nothing forced; deploying, applying the database files and the
+  release's merge are the owner's; no test deleted, skipped or weakened; only current pictures, never old beside new;
+  the finish line of AB-21 point 2.

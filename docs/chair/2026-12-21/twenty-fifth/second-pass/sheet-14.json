@@ -1,0 +1,505 @@
+[
+ {
+  "n": 1830,
+  "page": "Every add, change and edit page",
+  "old": "Leave this edit?",
+  "new": "Leave this page?",
+  "why": "The question also stands on the pages that add and change."
+ },
+ {
+  "n": 1831,
+  "page": "Every add, change and edit page",
+  "old": "This edit is not saved and will be lost.",
+  "new": "Your changes are not saved and will be lost.",
+  "why": ""
+ },
+ {
+  "n": 1832,
+  "page": "Every add, change and edit page",
+  "old": "Discard edit",
+  "new": "Discard changes",
+  "why": ""
+ },
+ {
+  "n": 1833,
+  "page": "Change and Add pages",
+  "old": "Once this is saved, “Undo” takes back one change. To keep an older way back, take a snapshot under “Notes”, “Versions”.",
+  "new": "“Undo” takes back the last change you saved. To go back further, take a snapshot first, under “Notes”, “Versions”.",
+  "why": ""
+ },
+ {
+  "n": 1834,
+  "page": "Change and Add pages",
+  "old": "What {settlement} has stands in black. Names in red are not normally forged here.",
+  "new": "An ink blot marks what {settlement} has. Names in red are not normally forged here.",
+  "why": "All the names are black text. What marks them is the ink blot."
+ },
+ {
+  "n": 1835,
+  "page": "“What changes”",
+  "old": "Working…",
+  "new": "Working out what changes…",
+  "why": ""
+ },
+ {
+  "n": 1836,
+  "page": "“What changes”",
+  "old": "Nothing is chosen yet.",
+  "new": "Nothing changes yet.",
+  "why": ""
+ },
+ {
+  "n": 1837,
+  "page": "“What changes”",
+  "old": "Changed (over a list of pages)",
+  "new": "Pages that change",
+  "why": "Under it stood only page names, such as “Power, Economics”."
+ },
+ {
+  "n": 1838,
+  "page": "“What changes”",
+  "old": "Religion: influence 20 to 24",
+  "new": "Religion: influence from 20 to 24",
+  "why": ""
+ },
+ {
+  "n": 1839,
+  "page": "“What changes”",
+  "old": "Mara Vell, listed in a power that no longer stands",
+  "new": "Mara Vell, listed in a power that is gone",
+  "why": ""
+ },
+ {
+  "n": 1840,
+  "page": "“What changes”",
+  "old": "One part in the crisis stays empty.",
+  "new": "One role in the crisis stays empty.",
+  "why": ""
+ },
+ {
+  "n": 1841,
+  "page": "“What changes”",
+  "old": "The other people of {settlement} stay.",
+  "new": "The other NPCs of {settlement} stay.",
+  "why": ""
+ },
+ {
+  "n": 1842,
+  "page": "“What changes”",
+  "old": "Some words on Overview still speak of what left.",
+  "new": "Some words on Overview still mention what you removed.",
+  "why": "“What left” could be read as a person."
+ },
+ {
+  "n": 1843,
+  "page": "“What changes”",
+  "old": "Some words still name what was taken in.",
+  "new": "Some words still mention what was taken in.",
+  "why": ""
+ },
+ {
+  "n": 1844,
+  "page": "“What changes”",
+  "old": "Your own words on Overview leave too.",
+  "new": "Your own words on Overview are deleted too.",
+  "why": ""
+ },
+ {
+  "n": 1845,
+  "page": "Add NPC, the heading",
+  "old": "Add an NPC",
+  "new": "Add NPC",
+  "why": "The line in the bookmark says “Add NPC”."
+ },
+ {
+  "n": 1846,
+  "page": "An NPC’s page, over the list for a tie",
+  "old": "Search people",
+  "new": "Search NPCs",
+  "why": "The site says NPC everywhere else."
+ },
+ {
+  "n": 1847,
+  "page": "When something cannot be saved",
+  "old": "Someone in {settlement} already has this name. Choose another. (for an NPC)",
+  "new": "An NPC in {settlement} already has this name. Choose another.",
+  "why": "The site says NPC everywhere else."
+ },
+ {
+  "n": 1848,
+  "page": "When something cannot be saved",
+  "old": "Someone in {settlement} already has this name. Choose another. (for a power)",
+  "new": "An NPC in {settlement} already has this name. Choose another.",
+  "why": ""
+ },
+ {
+  "n": 1849,
+  "page": "When something cannot be saved",
+  "old": "This person is no longer in {settlement}.",
+  "new": "This NPC is no longer in {settlement}.",
+  "why": ""
+ },
+ {
+  "n": 1850,
+  "page": "When something cannot be saved",
+  "old": "This name has a character that does not show. Type the name again.",
+  "new": "This name contains an invisible character. Type it again.",
+  "why": ""
+ },
+ {
+  "n": 1851,
+  "page": "When something cannot be saved",
+  "old": "This has a character that does not show. Type it again.",
+  "new": "These words contain an invisible character. Type them again.",
+  "why": ""
+ },
+ {
+  "n": 1852,
+  "page": "When something cannot be saved",
+  "old": "This can be at most 30 characters.",
+  "new": "These words can be at most 30 characters.",
+  "why": ""
+ },
+ {
+  "n": 1853,
+  "page": "When something cannot be saved",
+  "old": "This page could not be shown. Reload the page.",
+  "new": "This page could not be shown. Reload it.",
+  "why": ""
+ },
+ {
+  "n": 1854,
+  "page": "When something cannot be saved",
+  "old": "{settlement} was changed somewhere else. Cancel and open it again.",
+  "new": "{settlement} was changed somewhere else. Press “Cancel”, then open this page again.",
+  "why": ""
+ },
+ {
+  "n": 1855,
+  "page": "When something cannot be saved",
+  "old": "Another edit is open. Save or cancel it first.",
+  "new": "Another page is open with changes you have not saved. Save or cancel it first.",
+  "why": ""
+ },
+ {
+  "n": 1856,
+  "page": "When something cannot be saved",
+  "old": "Saved. A hidden power is not yet hidden under its new name. Press Save again to finish.",
+  "new": "Saved. A hidden power is not yet hidden under its new name. Press “Save” again to finish.",
+  "why": ""
+ },
+ {
+  "n": 1857,
+  "page": "Change institutions, trade goods and crises: why a name is in red",
+  "old": "Needs a crossroads or road route, or none.",
+  "new": "Needs a crossroads or road route, or no route at all.",
+  "why": ""
+ },
+ {
+  "n": 1858,
+  "page": "Change institutions, trade goods and crises: why a name is in red",
+  "old": "Needs riverside. / Needs coastal or desert.",
+  "new": "Needs a riverside. / Needs the coast or desert.",
+  "why": "The old lines were not sentences."
+ },
+ {
+  "n": 1859,
+  "page": "Change institutions, trade goods and crises: why a name is in red",
+  "old": "Needs a port or river route, or coastal or riverside land.",
+  "new": "Needs a port or river route, or a riverside or the coast.",
+  "why": ""
+ },
+ {
+  "n": 1860,
+  "page": "Change institutions, trade goods and crises: why a name is in red",
+  "old": "The land nearby rules it out: marshlands.",
+  "new": "Not forged near marshlands.",
+  "why": "Shorter, and it follows the site’s own “not normally forged here”."
+ },
+ {
+  "n": 1861,
+  "page": "Change institutions, trade goods and crises: why a name is in red",
+  "old": "Chosen in {settlement}'s settings. (a straight apostrophe)",
+  "new": "Chosen in {settlement}’s settings.",
+  "why": ""
+ },
+ {
+  "n": 1862,
+  "page": "Change institutions, trade goods and crises: why a name is in red",
+  "old": "{settlement} imports salt, so it cannot export this.",
+  "new": "{settlement} imports salt, so it cannot export it.",
+  "why": ""
+ },
+ {
+  "n": 1863,
+  "page": "Editing a text, after “Yes” under “Delete”",
+  "old": "These words go when you save.",
+  "new": "These words are deleted when you save.",
+  "why": ""
+ },
+ {
+  "n": 1864,
+  "page": "Editing a past event",
+  "old": "Lasting Effects",
+  "new": "Lasting effects",
+  "why": ""
+ },
+ {
+  "n": 1865,
+  "page": "Institutions, the spoken name of the quill beside “Backs”",
+  "old": "Edit who Inns backs",
+  "new": "Edit who is backed by Inns",
+  "why": "So that a name such as “Inns” or “Mills” reads rightly."
+ },
+ {
+  "n": 1866,
+  "page": "When something cannot be saved",
+  "old": "The rumour is removed, but readers may still see it. Try again.",
+  "new": "The rumour is deleted, but readers may still see it. Try again.",
+  "why": ""
+ },
+ {
+  "n": 1867,
+  "page": "The Guide, “Change a settlement”",
+  "old": "To keep an older way back, take a snapshot.",
+  "new": "To go back further, take a snapshot first.",
+  "why": ""
+ },
+ {
+  "n": 1868,
+  "page": "The Guide, “Change a settlement”",
+  "old": "Write your own words, or press one of the texts under “Ready texts”.",
+  "new": "Write your own words, or press one of the “Ready texts” for the field you are in.",
+  "why": "The list now follows the field you are in."
+ },
+ {
+  "n": 1869,
+  "page": "The Guide, “Change a settlement”",
+  "old": "To name a person, an institution or a power, type # …",
+  "new": "To name an NPC, an institution or a power, type # …",
+  "why": ""
+ },
+ {
+  "n": 1870,
+  "page": "The Guide, “Change a settlement”",
+  "old": "(nothing)",
+  "new": "On the page of a tie or a conflict you also choose who stands in it and its kind: type a letter, then press the name you want.",
+  "why": "New: the tie’s and the conflict’s pages can do this since today."
+ },
+ {
+  "n": 1871,
+  "page": "The Guide, “Change a settlement”",
+  "old": "To take a text out, go to “Delete” at the foot of its page … A past event, a tension, a tie or a conflict goes whole.",
+  "new": "To delete a text, go to “Delete” at the foot of its page … A past event, a tension, a tie or a conflict is deleted whole.",
+  "why": "One word for one thing: the control says “Delete”."
+ },
+ {
+  "n": 1872,
+  "page": "The Guide, “Change a settlement”",
+  "old": "Change a person, or a name",
+  "new": "Change an NPC or a name",
+  "why": ""
+ },
+ {
+  "n": 1873,
+  "page": "The Guide, “Change a settlement”",
+  "old": "On “NPCs”, press the quill beside the person.",
+  "new": "On “NPCs”, press the quill beside the NPC.",
+  "why": ""
+ },
+ {
+  "n": 1874,
+  "page": "The Guide, “Change a settlement”",
+  "old": "To take someone out, go to “Delete” at the foot of their page …",
+  "new": "To delete an NPC, go to “Delete” at the foot of their page …",
+  "why": ""
+ },
+ {
+  "n": 1875,
+  "page": "The Guide, “Change a settlement”",
+  "old": "To rename the settlement, press its name at the top of its page, type, and press Enter.",
+  "new": "To rename the settlement, press its name at the top of its page, type, and press Enter. A new name reaches every text that says the old one, your own words included.",
+  "why": "New: names now follow a rename."
+ },
+ {
+  "n": 1876,
+  "page": "The Guide, “Change a settlement”",
+  "old": "Add a person or a rumour",
+  "new": "Add an NPC or a rumour",
+  "why": ""
+ },
+ {
+  "n": 1877,
+  "page": "The Guide, “Change a settlement”",
+  "old": "Give a person a name and a role, and press “Add”.",
+  "new": "Give an NPC a name and a role, and press “Add”.",
+  "why": ""
+ },
+ {
+  "n": 1878,
+  "page": "The Guide, “Change a settlement”",
+  "old": "What the settlement has stands in black. Press a name to take it out, or any other to add it.",
+  "new": "An ink blot marks what the settlement has. Press a marked name to remove it, or any other to add it.",
+  "why": ""
+ },
+ {
+  "n": 1879,
+  "page": "The Guide, “Change a settlement”",
+  "old": "What you take out and add again comes back new.",
+  "new": "What you remove and add again comes back new.",
+  "why": ""
+ },
+ {
+  "n": 1880,
+  "page": "Every edit page",
+  "where": "Heading of the five texts under your words",
+  "old": "Ready texts",
+  "new": "Suggestions",
+  "why": "The list also holds roles, single words and whole rumours. One ordinary word fits them all. With a field named, it reads “Suggestions: Founded by”."
+ },
+ {
+  "n": 1881,
+  "page": "Every edit page",
+  "where": "The dice beside that heading (its spoken name and tooltip)",
+  "old": "Other texts",
+  "new": "Show other suggestions",
+  "why": "It says what the press does."
+ },
+ {
+  "n": 1882,
+  "page": "An NPC’s and a rumour’s page",
+  "where": "The hint under a line that finds names",
+  "old": "Type a letter to find an NPC, or leave it empty.",
+  "new": "Type a letter to find an NPC, or leave this empty.",
+  "why": "“It” could be read as the NPC."
+ },
+ {
+  "n": 1883,
+  "page": "A rumour’s page",
+  "where": "The first line",
+  "old": "Words",
+  "new": "What people say",
+  "why": "It stands beside “DM truth”, so it says whose words these are."
+ },
+ {
+  "n": 1884,
+  "page": "A rumour’s page",
+  "where": "“Heard at” with nothing chosen",
+  "old": "None",
+  "new": "Nowhere in particular",
+  "why": ""
+ },
+ {
+  "n": 1885,
+  "page": "A rumour’s page",
+  "where": "Under “Delete”, after “Yes”",
+  "old": "",
+  "new": "This rumour is deleted when you save.",
+  "why": "Nothing is gone until “Save”, and the page now says so."
+ },
+ {
+  "n": 1886,
+  "page": "An NPC’s, a rumour’s and an institution’s backing page",
+  "where": "Above the title",
+  "old": "",
+  "new": "Editing",
+  "why": "The other edit pages already have this line."
+ },
+ {
+  "n": 1887,
+  "page": "The “Add” and “Change” pages",
+  "where": "The line at the top",
+  "old": "To go back further, take a snapshot first, under “Notes”, “Versions”.",
+  "new": "To go back further, take a snapshot first: open “Notes”, then “Versions”.",
+  "why": "It reads as the two steps it is.",
+  "held": "Overtaken by the owner's word of 00:05:29 UTC on 2026-12-23 (R125): no editing, adding or changing page explains Undo."
+ },
+ {
+  "n": 1888,
+  "page": "The settlement’s own pages",
+  "where": "The quill beside a rumour (its spoken name and tooltip)",
+  "old": "Edit, then the whole rumour over again",
+  "new": "Edit this rumour",
+  "why": ""
+ },
+ {
+  "n": 1889,
+  "page": "An NPC’s page",
+  "where": "What they are after at present",
+  "old": "Goal, this season",
+  "new": "Wants now",
+  "why": "Their entry says “Wants”, so the page that edits it does too. The bookmark reads “Wants” as well."
+ },
+ {
+  "n": 1890,
+  "page": "An NPC’s page",
+  "where": "What they are after in the long run",
+  "old": "Goal, in life",
+  "new": "Wants in life",
+  "why": ""
+ },
+ {
+  "n": 1891,
+  "page": "An NPC’s page",
+  "where": "Whom the NPC is tied to",
+  "old": "Tie; with nobody chosen, “None”",
+  "new": "Tie to; with nobody chosen, “Nobody”",
+  "why": "Label and name now read as one: “Tie to Valentin Säger”."
+ },
+ {
+  "n": 1892,
+  "page": "A rumour’s page",
+  "where": "A rumour that is no longer there",
+  "old": "",
+  "new": "This rumour is no longer in Brandbruck.",
+  "why": "The page used to stand empty."
+ },
+ {
+  "n": 1893,
+  "page": "The settlement’s own pages",
+  "where": "NPCs: a secret",
+  "old": "Without a full stop, with straight apostrophes, and its names not links",
+  "new": "With a full stop, curly apostrophes, and its names as links",
+  "why": "It now prints like every other line. A click on a secret no longer opens the older gold box: the quill edits it with the rest of the NPC."
+ },
+ {
+  "n": 1894,
+  "page": "The settlement’s own pages",
+  "where": "NPCs: the eye beside a secret (its tooltip)",
+  "old": "Show Ada's secret",
+  "new": "Show Ada’s secret",
+  "why": ""
+ },
+ {
+  "n": 1895,
+  "page": "The Guide, “Change a settlement”",
+  "where": "Change an NPC or a name",
+  "old": "Write over a line, choose from its list, or press its die for another.",
+  "new": "Write over a line, or press one of the “Suggestions” under it. The die beside that heading brings others.",
+  "why": "The page changed, so its description does too."
+ },
+ {
+  "n": 1896,
+  "page": "The Guide, “Change a settlement”",
+  "where": "Add an NPC or a rumour",
+  "old": "Give an NPC a name and a role, and press “Add”. Give a rumour its words.",
+  "new": "For an NPC, choose a role, or write your own, and press “Add”. For a rumour, write what people say, or press one of the “Suggestions”.",
+  "why": ""
+ },
+ {
+  "n": 1897,
+  "page": "The Guide, “Change a settlement”",
+  "where": "What one change brings",
+  "old": "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
+  "new": "One change may bring others: a famine brings the Grain Holders, a power of its own, and the granary’s reeve goes with the granary.",
+  "why": "The new rule for crises."
+ },
+ {
+  "n": 1898,
+  "page": "The Guide, “Change a settlement”",
+  "where": "Change a text",
+  "old": "Ready texts",
+  "new": "Suggestions",
+  "why": "It follows 1880."
+ }
+]
