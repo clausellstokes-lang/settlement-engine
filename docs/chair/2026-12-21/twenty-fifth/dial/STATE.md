@@ -172,7 +172,7 @@ NOT RECORDED YET, red, in this order, with the next command (R, S and T as in th
 4. preset-lighting-witness, 15 rows: `node scripts/audit/witness-stage.mjs . --out $S/witness.json`, what moved read, then door-write.
 5. dossier-prose-manifest (766 of 1,218 rows move): the line in MANIFEST_PROVENANCE committed, a record of 2 rows, `GOLDEN_SHIFT_SIGNED=<record> node scripts/prose-manifest-cells.mjs --record`.
 6. `npx vitest run tests/lint/goldenFreeze.walker.test.js`; then `domain/worldFactRederive`: the hash of the golden master begins 0b058127 now, and the prose manifest's own hash below it.
-7. The dormancy goldens and `dmLayerGoldenIsolation` were NOT run on this copy: `npx vitest run --maxWorkers=2 $(git ls-files 'tests/property/*DormancyGolden*') tests/domain/dmLayerGoldenIsolation.test.js`.
+7. The dormancy goldens and `dmLayerGoldenIsolation` were NOT run on this copy: `npx vitest run --maxWorkers=2 $(git ls-files 'tests/property/*DormancyGolden*') tests/property/dmLayerGoldenIsolation.test.js`.
 8. RESUME PLAN 6 (every list without a signed door; all recorded lists of 2026-12-22 are old again but `modeSpeedsWy1`, `believedMarketsTr3`, `census2eTables`, to be run once), 7, 8, 9. The chair
    adds: `criminalSecretsByHolder`'s hash, `samenessHideable.houseReadings.json`, `.prose-numerics-baseline.json`, the censuses `domainGeneratorsBoundary`, `entropyRootCensus`,
    `ruinFilterRoster`; two new keys for the shapes (`powerStructure.crisisMoves`, `crisisHolds`). The server's bundles were built on the chair's lane from its merged source; this lane
