@@ -13,16 +13,21 @@
 --   Where the hidden power holds the seat, the house its own kind of government sits in (public._reader_holder_houses) leaves with it: the
 --   houses' lists, the services it offers, the lists of names, a quarter's landmarks. A ruler who lives by it is told for the power, and
 --   every other person of it as one of a house kept back.
+--   What each house gave in a crisis (powerStructure.crisisMoves) is told of nobody closed: a move of a house whose card is closed, and one
+--   to or from a power that is hidden or whose card is closed, leaves the list, by the page's rule (crisisMovesUnsaid.js).
 --
 -- -- WHAT THIS DOES NOT DO
 --   Every other sentence stands as it stood, byte for byte; a settlement that hides no power is read as before. The maker's own page and
 --   the whole share are untouched. No table, column or stored row is touched, and no reader's grant.
 --
--- @rollback: re-run 259's _reader_faced_row and 254's _reader_face_record and _reader_face_told; then drop function
+-- @rollback: re-run 259's _closed_cards_cut(jsonb, text[], boolean); drop function public._closed_moves_cut(jsonb, jsonb, text[]); re-run
+--   259's _reader_faced_row and 254's _reader_face_record and _reader_face_told; then drop function
 --   public._reader_face(jsonb, jsonb, boolean); alter function public._reader_face_as_laid(jsonb, jsonb, boolean) rename to _reader_face; re-run
 --   254's _reader_face_ids; then drop function public._reader_houses_unsaid(jsonb, text[]), public._reader_people_kept(jsonb),
 --   public._reader_lives_by(jsonb, text[]), public._reader_holder_house_names(jsonb), public._reader_holder_houses(),
---   public._reader_rivals_unsaid(jsonb, jsonb), public._reader_base_kind(jsonb), public._reader_row_kinds(jsonb), public._reader_rival_notes().
+--   public._reader_rivals_unsaid(jsonb, jsonb), public._reader_moves_unsaid(jsonb, jsonb, jsonb, text[], boolean),
+--   public._reader_crisis_powers(), public._reader_move_kinds(), public._reader_base_kind(jsonb), public._reader_row_kinds(jsonb),
+--   public._reader_rival_notes().
 -- -----------------------------------------------------------------------------
 
 set local lock_timeout = '5s';
@@ -111,6 +116,114 @@ as $$
 $$;
 revoke all on function public._reader_base_kind(jsonb) from public, anon, authenticated;
 
+-- -- 1b. what each house gave in a crisis, told of nobody closed ---------------------------------------------------------------
+-- The kinds a move names a power by, as the rows here are read (the page's MOVE_KINDS), and the powers a crisis raises of its own, by every
+-- name one is written with (its CRISIS_POWERS).
+create or replace function public._reader_move_kinds()
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select '{"merchant": ["merchant"], "craft": ["craft"], "religious": ["religion"], "arcane": ["arcane"], "military": ["military"], "criminal": ["crime"], "noble": ["nobility", "steward"]}'::jsonb;
+$$;
+revoke all on function public._reader_move_kinds() from public, anon, authenticated;
+
+create or replace function public._reader_crisis_powers()
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select '{"famine": ["Grain Holders", "The Grain Holders"],
+    "indebted": ["Creditor''s Representative", "The Creditors"],
+    "religious_conversion": ["New Faith Community", "The New Faith", "Reform Congregation", "The Breakaway Faith"],
+    "mass_migration": ["Newcomers'' Settlement", "The Newcomers"],
+    "slave_revolt": ["Revolt Leadership", "The Rebels"],
+    "insurgency": ["People''s Council", "The People''s Cause", "Reform Movement", "Commons'' Reform Assembly", "The Commons for Reform", "Journeymen''s League", "Loyalist Noble Opposition", "Reform Stewards'' Coalition", "The Reforming Landholders"],
+    "occupied": ["Occupation Authority", "The Occupiers"]}'::jsonb;
+$$;
+revoke all on function public._reader_crisis_powers() from public, anon, authenticated;
+
+-- A move of a closed house (`houses`), and one to or from a closed power (`gone`: the rows), leaves; where another power of its kind is shown
+-- (`shown`), the line is that power's. `seat`: a closed power that rules is one of them.
+create or replace function public._reader_moves_unsaid(rec jsonb, gone jsonb, shown jsonb, houses text[], seat boolean)
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  moves jsonb := rec #> '{powerStructure,crisisMoves}';
+  kept jsonb;
+  shut text[];
+  rules boolean;
+begin
+  if jsonb_typeof(moves) is distinct from 'array' or (jsonb_array_length(gone) = 0 and cardinality(houses) = 0) then return rec; end if;
+  shut := array(select distinct u.k from jsonb_array_elements(gone) as f(v) cross join lateral unnest(public._reader_row_kinds(f.v) || public._reader_base_kind(f.v)) as u(k)
+                 where u.k is not null
+                   and not exists (select 1 from jsonb_array_elements(shown) as o(v) cross join lateral (select public._reader_row_kinds(o.v) as l) as l
+                                    where public._reader_base_kind(o.v) = u.k or (cardinality(l.l) = 1 and l.l[1] = u.k)));
+  rules := seat and exists (select 1 from jsonb_array_elements(gone) as f(v) where (f.v -> 'isGoverning') = 'true'::jsonb);
+  with named as (
+    select x.is_gone, n.t from (select true as is_gone, g.v from jsonb_array_elements(gone) as g(v) union all select false, o.v from jsonb_array_elements(shown) as o(v)) as x
+     cross join lateral (select public._gallery_power_name(x.v) as t
+                         union all select e.v #>> '{}' from jsonb_array_elements(case when jsonb_typeof(x.v -> 'formerNames') = 'array' then x.v -> 'formerNames' else '[]'::jsonb end) as e(v)
+                                    where jsonb_typeof(e.v) = 'string') as n
+  ), other as ( -- a closed power that is no base power
+    select exists (select 1 from jsonb_array_elements(gone) as g(v) where public._reader_base_kind(g.v) is null) as is_one
+  )
+  select coalesce(jsonb_agg(m.v order by m.n), '[]'::jsonb) into kept
+    from jsonb_array_elements(moves) with ordinality as m(v, n)
+   where jsonb_typeof(m.v) is distinct from 'object'
+      or not (jsonb_typeof(m.v -> 'house') is distinct from 'string' or (m.v ->> 'house') = any(houses)
+              or exists (select 1 from (values (m.v ->> 'to'), (m.v ->> 'from')) as s(k)
+                          where case s.k when 'government' then rules
+                                  -- a power a crisis raised may bear a name of its maker's: where no row has the crisis's own, a closed one that is no base power may be it
+                                  when 'own' then exists (select 1 from named as p where p.is_gone and (public._reader_crisis_powers() -> (m.v ->> 'crisis')) ? p.t)
+                                              or ((select o.is_one from other as o) and not exists (select 1 from named as p where not p.is_gone and (public._reader_crisis_powers() -> (m.v ->> 'crisis')) ? p.t))
+                                  else exists (select 1 from jsonb_array_elements_text(coalesce(public._reader_move_kinds() -> s.k, '[]'::jsonb)) as w(k) where w.k = any(shut)) end));
+  if kept = moves then return rec; end if;
+  return case when kept = '[]'::jsonb then rec #- '{powerStructure,crisisMoves}' else jsonb_set(rec, '{powerStructure,crisisMoves}', kept) end;
+end;
+$$;
+revoke all on function public._reader_moves_unsaid(jsonb, jsonb, jsonb, text[], boolean) from public, anon, authenticated;
+
+-- What a closed card takes from the list. `was`: the record before its cards were cut; `closed`: the closed cards.
+create or replace function public._closed_moves_cut(j jsonb, was jsonb, closed text[])
+returns jsonb
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  powers jsonb;
+  names text[];
+begin
+  if cardinality(closed) = 0 or jsonb_typeof(j #> '{powerStructure,crisisMoves}') is distinct from 'array' then return j; end if;
+  names := array(select i.v ->> 'name' from jsonb_array_elements(case when jsonb_typeof(was -> 'institutions') = 'array' then was -> 'institutions' else '[]'::jsonb end) as i(v)
+                  where jsonb_typeof(i.v) = 'object' and jsonb_typeof(i.v -> 'name') = 'string'
+                 except select i.v ->> 'name' from jsonb_array_elements(case when jsonb_typeof(j -> 'institutions') = 'array' then j -> 'institutions' else '[]'::jsonb end) as i(v)
+                  where jsonb_typeof(i.v) = 'object' and jsonb_typeof(i.v -> 'name') = 'string'
+                    and not (('institution:' || coalesce(public._gallery_veil_card_id('institution', i.v), '')) = any(closed)));
+  powers := case when jsonb_typeof(was #> '{powerStructure,factions}') = 'array' then was #> '{powerStructure,factions}' else '[]'::jsonb end;
+  return (select public._reader_moves_unsaid(j, coalesce(jsonb_agg(f.v) filter (where f.shut), '[]'::jsonb), coalesce(jsonb_agg(f.v) filter (where not f.shut), '[]'::jsonb), names, true)
+            from (select x.v, ('faction:' || coalesce(public._gallery_veil_card_id('faction', x.v), '')) = any(closed) as shut from jsonb_array_elements(powers) as x(v) where jsonb_typeof(x.v) = 'object') as f);
+end;
+$$;
+revoke all on function public._closed_moves_cut(jsonb, jsonb, text[]) from public, anon, authenticated;
+
+-- the cut every road runs (259's body), and after it the houses' moves
+create or replace function public._closed_cards_cut(served jsonb, closed text[], placed boolean)
+returns jsonb
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select public._closed_moves_cut(public._closed_texts_cut(public._closed_cards_cut_as_laid(served, closed, placed), served, closed), served, closed); -- 260
+$$;
+revoke all on function public._closed_cards_cut(jsonb, text[], boolean) from public, anon, authenticated;
+
 -- -- 2. a record whose powers' lines speak of no hidden one (`held`: the settlement an older copy was told from) ---------------
 create or replace function public._reader_rivals_unsaid(rec jsonb, held jsonb default null)
 returns jsonb
@@ -133,6 +246,9 @@ begin
                   cross join lateral jsonb_array_elements(case when jsonb_typeof(l.v) = 'array' then l.v else '[]'::jsonb end) as x(v)
                   where jsonb_typeof(x.v) = 'object' and (x.v -> 'hidden') = 'true'::jsonb);
   if cardinality(names) = 0 then return rec; end if;
+  -- nor by a house's move in a crisis
+  rec := (select public._reader_moves_unsaid(rec, coalesce(jsonb_agg(f.v) filter (where f.shut), '[]'::jsonb), coalesce(jsonb_agg(f.v) filter (where not f.shut), '[]'::jsonb), '{}'::text[], false)
+            from (select x.v, coalesce((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names), false) as shut from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object') as f);
   kinds := array(select distinct u.k from jsonb_array_elements(list) as x(v) cross join lateral unnest(public._reader_row_kinds(x.v) || public._reader_base_kind(x.v)) as u(k)
                   where u.k is not null and jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names)));
   -- where the base power of the kind is itself shown, the line is that power's
@@ -245,14 +361,15 @@ begin
   for p in select array['institutions'] union all select array['goneInstitutions']
            union all select array['defenseProfile', 'institutions', b.key] from jsonb_object_keys(case when jsonb_typeof(rec #> '{defenseProfile,institutions}') = 'object' then rec #> '{defenseProfile,institutions}' else '{}'::jsonb end) as b(key)
            union all select array['availableServices', b.key] from jsonb_object_keys(case when jsonb_typeof(rec -> 'availableServices') = 'object' then rec -> 'availableServices' else '{}'::jsonb end) as b(key)
+           union all select array['powerStructure', 'crisisMoves']
            union all select array['economicState', 'compound', 'inst', 'names'] union all select array['economicState', 'safetyProfile', 'compound', 'inst', 'names']
            union all select array['spatialLayout', 'quarters', (q.n - 1)::text, 'landmarks']
              from jsonb_array_elements(case when jsonb_typeof(rec #> '{spatialLayout,quarters}') = 'array' then rec #> '{spatialLayout,quarters}' else '[]'::jsonb end) with ordinality as q(v, n) loop
     continue when jsonb_typeof(rec #> p) is distinct from 'array';
     l := (select coalesce(jsonb_agg(i.v order by i.n), '[]'::jsonb) from jsonb_array_elements(rec #> p) with ordinality as i(v, n)
-           cross join lateral (select case when jsonb_typeof(i.v) = 'object' then i.v -> case when p[1] = 'availableServices' then 'institution' else 'name' end else i.v end as said) as s
+           cross join lateral (select case when jsonb_typeof(i.v) = 'object' then i.v -> case p[1] when 'availableServices' then 'institution' when 'powerStructure' then 'house' else 'name' end else i.v end as said) as s
            where not (jsonb_typeof(s.said) = 'string' and public._gallery_fold_case(s.said #>> '{}') = any(names)) or s.said is null);
-    if l is distinct from (rec #> p) then rec := jsonb_set(rec, p, l); end if;
+    if l is distinct from (rec #> p) then rec := case when p[1] = 'powerStructure' and l = '[]'::jsonb then rec #- p else jsonb_set(rec, p, l) end; end if;
   end loop;
   return rec;
 end;

@@ -13,7 +13,7 @@ export const GUARD_LINES = Object.freeze({
     'A quarrel goes to the watch first. When the garrison is sent for, people nearby take their children indoors.',
     'The watch will listen to a story and the garrison will not, so sensible culprits look for the watch and give themselves up.',
     'The garrison and the watch both keep careful records. Theft after theft is written down, and few of the entries end with a name.',
-    'A stranger with a weapon is stopped by the watch and asked about it, then by the garrison and asked again.',
+    'A new arrival with a weapon is stopped by the watch and asked about it, then by the garrison and asked again.',
     'The watch has its favourites and the garrison has its orders. A person in trouble does well to know which of the two is coming.',
     'Off duty, the garrison and the watch drink in different company, and some of the fights that need breaking up are between them.',
     'Thieves always know where the garrison is, because it moves together. They take more trouble to find out about the watch.',
@@ -34,7 +34,7 @@ export const GUARD_LINES = Object.freeze({
     'The watch listens to every tale of theft with real sympathy. Whether the thing comes back depends on who took it.',
     'The watch is quick with the quarrels it can see and slow with the ones it has to think about.',
     'People bring the watch their lost goats and their noisy neighbours, and it deals with the goats first.',
-    'The watch walks a drunk home, questions a stranger and wishes a person of standing good night, whatever any of them has done.',
+    'The watch walks a drunk home, questions a newcomer and wishes a person of standing good night, whatever any of them has done.',
     'The watch turns out for a fire, a fight or a lost child. Shown a forged paper, it has to go and find somebody who can read.',
     'One of the watch can be found by asking, a second by shouting, and the rest only if there is something to see.',
   ]),
@@ -87,7 +87,7 @@ export const GUARD_LINES = Object.freeze({
     'There is no watch to call. People call a neighbour instead, and they keep on good terms with the large ones.',
     'With no watch to hold a wrongdoer, people sit on him in turns until it is agreed what to do.',
     'Nobody stands guard here. A light in the wrong place at night is looked into by whoever cannot sleep.',
-    'There is no watch, and a stranger with a quick hand may get away with it once. After that everyone has heard about his face.',
+    'There is no watch, and a passing thief with a quick hand may get away with it once. After that everyone has heard about his face.',
   ]),
   /** A force stands, and the place is besieged. */
   'a force, besieged': Object.freeze([

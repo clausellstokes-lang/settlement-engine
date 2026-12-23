@@ -15,8 +15,8 @@
   .ek-page { animation: none; }
 }
 
-/* THE TOP ROW, THE HEADING AND THE TOOLS stay in view under the site's top bar while the fields scroll. */
-.ek-page__top { position: sticky; top: var(--sf-header-h, 0px); z-index: 2; background-color: var(--_ground); padding-bottom: 0.2rem; }
+/* THE TOP ROW, THE HEADING AND THE TOOLS stand on the page's own paper, as every page's title does: no ground of their own, so not held at the top. */
+.ek-page__top { position: static; background-color: transparent; padding-bottom: 0.2rem; }
 .ek-page__row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.125rem; }
 .ek-page__state { font-family: var(--_sans); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_rubric); }
 .ek-page__acts { display: inline-flex; align-items: center; gap: 0.75rem; }

@@ -22,6 +22,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
+import { standingToday } from '../../../src/generators/power/rosterText.js';
+import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 import { isSimplerName, longerNamesOf, wholeNameStands } from '../../helpers/namesInSentences.mjs';
 
@@ -127,5 +129,29 @@ describe('COHERENCE-POWERS-3 F2 — every text that names a power reads the fina
       }
     }
     expect(misses).toEqual([]);
+  });
+});
+
+describe('under the governments\' own law, each power ends its description with the sentence the final list gives it, once', () => {
+  beforeAll(loadGenerationLawPayloads);
+  const born = (config, seed) => generateSettlementPipeline({ ...newBirth(config), _seatLawVersion: 3 }, null, { seed, customContent: {} });
+  /** The power's description, and the sentence it ends with. */
+  const read = (s, power) => {
+    const said = standingToday(s.powerStructure, s.institutions, power);
+    expect(said.length).toBeGreaterThan(0);
+    return [s.powerStructure.factions.find((f) => f.faction === power).desc, said];
+  };
+
+  it('a power that left the list and was raised again by its houses', () => {
+    for (const n of [4, 5]) {
+      const [desc, said] = read(born({ settType: 'hamlet', selectedStresses: ['under_siege'], selectedStressesRandom: false }, `raised-again-${n}`), 'Military');
+      expect(desc).toBe(`Those who carry arms here, paid or sworn; they are listened to when trouble comes and seldom before. ${said}`);
+    }
+  });
+
+  it('a power whose sentence an earlier settle had taken off, once its last figure gives it one', () => {
+    const [desc, said] = read(born({ ...DEFAULT_CONFIG, settType: 'metropolis', culture: 'steppe' }, 'q1-142'), 'Organized Crime');
+    expect(desc.endsWith(` ${said}`)).toBe(true);
+    expect(desc.split(said)).toHaveLength(2);
   });
 });

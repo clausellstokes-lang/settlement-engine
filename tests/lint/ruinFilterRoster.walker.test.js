@@ -94,6 +94,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // THE ONE GROUND (2026-12-22): each reader opened, its one roster read read in full; none counts a provider.
   'src/domain/addedSinceNarration.js': 'name-lookup: asks whether an institution the maker required stands on the record or on the narrated copy, by NAME, both sides alike; a page notice, no count',
   'src/domain/seat/foldSeat.js': 'mutation: an old record comes in folded: every house as stored, ruined or not, has its power\'s old name re-keyed to the new one; nothing is counted',
+  'src/domain/seat/crisisMovesUnsaid.js': 'withholding lookup: every house of the record whose move must be kept back on the reader\'s face, ruined or standing, beside readerFace.js; nothing is counted',
   'src/domain/seat/readerFace.js': 'withholding lookup: every house of the record whose name must be kept back on the reader\'s face, ruined or standing; filtering here would keep back less',
   'src/domain/townEdit/goneWords.js': 'mutation: gives each house\'s description its line without the crisis taken off and writes the whole roster back; counts nothing',
   'src/domain/townEdit/namesStanding.js': 'name-lookup: the longer names on the record, as shields, so that "Mill" removed is not found in "Water mill"; a ruined house keeps its name in the words too',

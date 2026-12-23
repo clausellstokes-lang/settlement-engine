@@ -51,7 +51,11 @@ describe('a government named for a person', () => {
     const said = (/** @type {string} */ text) => withRulerPronouns({ text }, { name: 'Town Mayor', person: their, ofPerson: true })?.text;
     expect(said('Weide puts up with the Town Mayor. Nothing it asks is refused, and nothing it asks arrives on time.')).toBe('Weide puts up with the Town Mayor. Nothing they ask is refused, and nothing they ask arrives on time.');
     expect(said('The Town Mayor has the town on its side; what it asks for it generally gets.')).toBe('The Town Mayor has the town on its side; what they ask for they generally get.');
-    for (const seam of RULER_SEAMS) expect(seamSaid(seam, /** @type {any} */ (their))).not.toMatch(/\bthey (generally )?[a-z]+s\b/); // anchored: the two seams said whole above hold "they ask", so the reader does turn them
+    for (const seam of RULER_SEAMS) {
+      const line = seamSaid(seam, /** @type {any} */ (their));
+      expect(line).toMatch(/\b(they|them|their)\b/i);
+      expect(line).not.toMatch(/\bthey (generally )?[a-z]+s\b/); // anchored: the same line is found to speak of them, one line above
+    }
   });
 
   test('a ruler nobody sees: the banked line speaks of the office', () => {

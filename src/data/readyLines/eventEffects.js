@@ -131,7 +131,7 @@ export const EVENT_EFFECT_LINES = Object.freeze({
     'Newcomers are asked the same question by several people in one day, and the answers are compared',
     'Families that denounced one another still exchange greetings, with great care',
     'Letters are read out to a neighbour, so that nobody can say they were hidden',
-    'People dislike being seen alone with a stranger, and will call a friend over to make a third',
+    'People dislike being seen alone with an outsider, and will call a friend over to make a third',
     'Calling someone a spy, even in fun, ends an evening',
     'Nobody here asks the same question twice, because of what was thought of people who did',
   ]),

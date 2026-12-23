@@ -10,5 +10,5 @@ export const SMALL_PLACE_PRESSURES = Object.freeze([
   { text: "The question of who tends the shared fields when the miller's household falls ill has never been properly settled.", needs: ['institution: mill'] },
   'Two families have been in a quiet feud over a boundary marker for longer than anyone can clearly remember.',
   { text: 'The last frost came late and damaged the seedstock. Recovery is possible but the margin is narrow.', excludes: ['food: ≥ secure'] }, // WORDS-2 E3 (G13 (3))
-  'A stranger passed through a month ago and asked questions nobody found comfortable.',
+  'Someone passed through a month ago and asked questions nobody found comfortable.',
 ]);
