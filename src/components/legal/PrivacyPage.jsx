@@ -54,8 +54,9 @@ export default function PrivacyPage() {
         {engineRemoteOpen() && (
           <LegalP>
             Settlements are forged on our server. When you forge, your choices go there, with the seed and any name
-            you typed. When you regenerate the people or the history of a draft, the whole draft goes there. The
-            server sends the result back and keeps no copy.
+            you typed. When you regenerate the people or the history of a draft, the whole draft goes there. When
+            you add or remove an institution, a crisis or a trade good, the whole settlement goes there, with the
+            words you have written on it. The server sends the result back and keeps no copy.
           </LegalP>
         )}
         <LegalP>
@@ -135,10 +136,10 @@ export default function PrivacyPage() {
         </LegalP>
         {engineRemoteOpen() && (
           <LegalP>
-            Our server’s own record of each forging is separate as well, and nothing here stops it. It holds the
-            time, how long the forging took, whether it worked, and a one-way code made from your account or,
-            without one, from your IP address. We use it to see what the forge costs and to look into abuse. It
-            holds nothing of the settlement, and is deleted after 90 days.
+            Our server’s own record of each forging, and of each such change, is separate as well, and nothing here
+            stops it. It holds the time, how long the server took, whether it worked, and a one-way code made from
+            your account or, without one, from your IP address. We use it to see what the forge costs and to look
+            into abuse. It holds nothing of the settlement, and is deleted after 90 days.
           </LegalP>
         )}
       </LegalSection>
