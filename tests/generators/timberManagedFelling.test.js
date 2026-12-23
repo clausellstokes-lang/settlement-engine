@@ -23,7 +23,8 @@ const timber = (/** @type {any} */ s) => s.economicState.incomeSources.find((/**
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
 describe('(b) "managed felling" only where the felling is managed', () => {
-  for (const seed of ['r2r-hamlet-27', 'r2r-town-25', 'r2r-city-38', 'r2s-wartime-city-1']) {
+  // RE-AIMED 2026-12-23 (DIAL 5: the routes of cities and the goods, 3f08e515fe, 3d53e4737e): r2r-city-38 holds no shipbuilding stand now -> r2r-city-9, whose stand no house works
+  for (const seed of ['r2r-hamlet-27', 'r2r-town-25', 'r2r-city-9', 'r2s-wartime-city-1']) {
     it(`${seed}: a shipbuilding stand nobody works takes the plain line`, () => {
       const s = born(seed);
       const names = s.institutions.map((/** @type {any} */ i) => String(i.name).toLowerCase());
