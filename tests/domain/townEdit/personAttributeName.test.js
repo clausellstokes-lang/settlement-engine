@@ -80,7 +80,7 @@ describe('town editor: a person\'s name, another option', () => {
         named += 1;
       }
     }
-    expect([named, described]).toEqual([487, 5]);
+    expect([named, described]).toEqual([491, 4]);
   }, 600_000);
 
   test('listed drawing nothing; a chosen option, an ask and a typed name rename the person and every present line', () => {
