@@ -26,10 +26,13 @@ export default function PeopleTab() {
   const tools = useReport('tools');
   const pages = useReport('pages');
   const returns = useReport('returns');
+  const weeks = weekRows(returns.rows);
+  // A later day that is over for nobody would be an empty column.
+  const later = [back('day1', 'After a day'), back('day7', 'After 7 days'), back('day30', 'After 30 days')].filter((c) => weeks.some((w) => w[c.key] != null));
   return (
     <div>
       <UsageTable id="road" heading="From a visit to coming back" {...road} rows={roadRows(road.rows)} sort={{ key: 'step', down: false }} rowKey={(r) => String(r.step)}
-        note={`Visits that reached each step. “Go on” is the share of the step before, “of all” the share of all visits. ${span(choice)} ${BY_VISITS}`}
+        note={`Visits that reached each step. “Go on” is the share of the step before, “of all” the share of all visits; “came back” are the visits of people first seen on an earlier day. ${span(choice)} ${BY_VISITS}`}
         columns={[
           { key: 'step', head: 'Step', value: (r) => r.order, show: (r) => plain(STEP_NAMES, r.step) }, { key: 'visits', head: 'Visits', num: true },
           { key: 'goesOn', head: 'Go on', num: true, show: (r) => fmtShare(r.goesOn) }, { key: 'ofAll', head: 'Of all', num: true, show: (r) => fmtShare(r.ofAll) },
@@ -46,17 +49,17 @@ export default function PeopleTab() {
           { key: 'tool', head: 'Tool', value: (r) => toolName(r.tool), show: (r) => toolName(r.tool) }, { key: 'act', head: 'What was never done', value: (r) => actName(r.tool, r.act), show: (r) => actName(r.tool, r.act) },
         ]} />
       <UsageTable id="pages" heading="Pages" {...pages} sort={{ key: 'views', down: true }} rowKey={(r) => String(r.page)}
-        note={`Openings of each page, the median time it was in sight, and the visits whose last page it was. ${span(choice)} ${BY_VISITS}`}
+        note={`Openings of each page, the median time it was in sight, the visits whose last page it was, and their share of the visits that saw it. ${span(choice)} ${BY_VISITS}`}
         columns={[
           { key: 'page', head: 'Page', value: (r) => pageName(r.page), show: (r) => pageName(r.page) }, { key: 'views', head: 'Views', num: true }, { key: 'visits', head: 'Visits', num: true },
           { key: 'p50_s', head: 'Median time', num: true, show: (r) => fmtSeconds(r.p50_s) }, { key: 'ended_here', head: 'Visits that ended here', num: true },
           { key: 'ends', head: 'Share that ended', num: true, value: (r) => share(r.ended_here, r.visits), show: (r) => fmtShare(share(r.ended_here, r.visits)) },
         ]} />
-      <UsageTable id="returns" heading="Who comes back, by week" {...returns} rows={weekRows(returns.rows)} sort={{ key: 'cohort', down: true }} rowKey={(r) => String(r.cohort)}
-        note={`People by the week (from Monday) of their first visit, and how many were seen again exactly 1, 7 and 30 days after it. Each share is of the people for whom that day is over. The last 90 days alone. ${span(choice)} ${BY_VISITS}`}
+      <UsageTable id="returns" heading="Who comes back, by week" {...returns} rows={weeks} sort={{ key: 'cohort', down: true }} rowKey={(r) => String(r.cohort)}
+        note={`People by the week (from Monday) of their first visit, and how many were seen again exactly 1, 7 and 30 days after it. Each share is of the people for whom that day is over; a day that is over for nobody yet has no column. The last 90 days alone. ${span(choice)} ${BY_VISITS}`}
         columns={[
           { key: 'cohort', head: 'Week of the first visit' }, { key: 'people', head: 'People', num: true },
-          back('day1', 'After a day'), back('day7', 'After 7 days'), back('day30', 'After 30 days'),
+          ...later,
         ]} />
       {!doorClosed(DOOR.REALM) && <WorldTables />}
     </div>

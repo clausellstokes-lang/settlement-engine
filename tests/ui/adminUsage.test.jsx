@@ -13,7 +13,7 @@ vi.mock('../../src/store/index.js', () => ({ useStore: Object.assign((pick) => p
 vi.mock('../../src/lib/usageCodes.js', () => ({
   USAGE_CODES: {
     tools: {
-      bookmark: { name: 'The bookmark', acts: { open: 'Opened', undo: 'Undo', marks: 'Marks' } },
+      bookmark: { name: 'The bookmark', acts: { open: 'Opened', undo: 'Undo', marks: 'Marks', other: 'Another line' } },
       dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Found' }, closedActs: ['found'] },
       editing_page: { name: 'Editing page', acts: { open: 'Opened', save: 'Saved' }, parts: { power: 'Power' } },
       realm: { name: 'The Realm', closed: true, acts: { open: 'Opened' } },
@@ -53,6 +53,24 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.useRealTimers(); delete window.__USAGE_FIXTURE__; });
 
 describe('each tab draws from the fixture', () => {
+  test('the figures of the fixture agree with each other', () => {
+    const sum = (rows, key) => rows.reduce((n, r) => n + r[key], 0);
+    const [head] = FIXTURE.headline.rows;
+    for (const key of ['visits', 'forged', 'saved', 'shared', 'failures', 'errors']) expect(sum(FIXTURE.days.rows, key), key).toBe(head[key]);
+    for (const [when, h] of [['rows', head], ['before', FIXTURE.headline.before[0]]]) {
+      expect(sum(FIXTURE.actions[when], 'tries'), when).toBe(h.tries);
+      expect(sum(FIXTURE.actions[when], 'failed'), when).toBe(h.failures);
+      expect(sum(FIXTURE.errors[when], 'n'), when).toBe(h.errors);
+      for (const [action, key] of [['forge', 'forged'], ['save', 'saved'], ['share', 'shared'], ['narration', 'narrated']]) {
+        expect(FIXTURE.actions[when].find((r) => r.action === action).done, `${when} ${key}`).toBe(h[key]);
+      }
+    }
+    for (const field of new Set(FIXTURE.forged.rows.map((r) => r.field))) expect(sum(FIXTURE.forged.rows.filter((r) => r.field === field), 'n'), field).toBe(head.forged);
+    expect(sum(FIXTURE.pages.rows, 'ended_here')).toBe(head.visits);
+    expect(sum(FIXTURE.versions.rows, 'visits')).toBe(head.visits);
+    expect(FIXTURE.road.rows[0].visits).toBe(head.visits);
+  });
+
   test('the fixture holds rows for all fourteen reports', () => {
     for (const r of REPORTS) expect(FIXTURE[r].rows.length, r).toBeGreaterThan(0);
   });
@@ -64,24 +82,24 @@ describe('each tab draws from the fixture', () => {
     const said = within(region('What stands out')).getAllByRole('button').map((b) => b.textContent);
     expect(said.length).toBeLessThanOrEqual(6);
     expect(said[0]).toBe('Saving: 13% of tries failed or were refused, against 4.4% before.');
-    expect(said).toContain('A new error: “Cannot read properties of undefined (reading \'seats\')” (38 times).');
-    expect(said).toContain('Pricing: 65% of the visits that saw it ended there.');
+    expect(said).toContain('2 new errors, the most frequent: “Cannot read properties of undefined (reading \'seats\')” (38 times).');
+    expect(said).toContain('Pricing: 62% of the visits that saw it ended there.');
     expect(region('Day by day').textContent).toContain('Before this version most visits carried no ID.');
   });
 
   test('a sentence of what stands out opens its table', async () => {
     await open();
-    await press(/^Pricing: 65%/);
+    await press(/^Pricing: 62%/);
     expect(document.activeElement).toBe(region('Pages'));
   });
 
   test('What’s wrong: errors, reasons with their share, speed, events lost', async () => {
     await open('What’s wrong');
     expect(screen.getByText(/2 kinds of error \(5 in all\) in the last 60 minutes, under the alert threshold of 8/)).toBeTruthy();
-    const reason = within(region('Reasons')).getByText('The limit of saves was reached').closest('tr');
-    expect(reason.textContent).toBe('SavingThe limit of saves was reached448.1%');
+    const reason = within(region('Reasons and kinds')).getByText('The limit of saves was reached').closest('tr');
+    expect(reason.textContent).toBe('SavingThe limit of saves was reached628.5%');
     expect(within(region('Speed')).getByText('Opening a settlement').closest('tr').textContent).toContain('5.6 s');
-    expect(firstCells('Events lost')).toEqual(['2026-12-23', '2026-12-22']);
+    expect(firstCells('Events lost').slice(0, 2)).toEqual(['2026-12-23', '2026-12-22']);
   });
 
   test('a press on an error opens its stack, seeds, versions, pages and browsers, and Copy takes the stack', async () => {
@@ -91,7 +109,7 @@ describe('each tab draws from the fixture', () => {
     expect(screen.queryByText(/at seatRows/)).toBeNull();
     await press(/reading 'seats'/);
     const errors = region('Errors').textContent;
-    for (const part of ['at seatRows', '48213377, 9120445', 'a19da4ece1', 'Power, editing_page', 'safari, chrome']) expect(errors).toContain(part);
+    for (const part of ['at seatRows', '48213377, 9120445', 'a19da4ece1', 'Settlement: Power', 'chrome, safari']) expect(errors).toContain(part);
     await press('Copy');
     expect(writeText).toHaveBeenCalledWith(FIXTURE.errors.rows[0].stack);
     expect(screen.getByRole('button', { name: 'Copied' })).toBeTruthy();
@@ -101,10 +119,11 @@ describe('each tab draws from the fixture', () => {
   test('What people do: the road’s shares, tools by name, pages, return by week', async () => {
     await open('What people do');
     expect(firstCells('From a visit to coming back')).toEqual(['Visited', 'Forged a settlement', 'Saved one', 'Shared one', 'Came back']);
-    expect(within(region('From a visit to coming back')).getByText('Saved one').closest('tr').textContent).toContain('28%');
+    expect(within(region('From a visit to coming back')).getByText('Saved one').closest('tr').textContent).toBe('Saved one48133%18%');
     // A code without a name in the registry prints as the code.
-    expect(new Set(firstCells('Tools'))).toEqual(new Set(['The bookmark', 'Editing page', 'Search in a dossier', 'forge_form']));
-    expect(within(region('Pages')).getByText('A settlement').closest('tr').textContent).toContain('2 min 32 s');
+    expect([...new Set(firstCells('Tools'))].slice(0, 3)).toEqual(['The bookmark', 'forge_form', 'Editing page']);
+    expect(firstCells('Tools')).toContain('Search in a dossier');
+    expect(within(region('Pages')).getByText('Settlement: A settlement').closest('tr').textContent).toContain('2 min 32 s');
     expect(firstCells('Who comes back, by week')).toEqual(['2026-12-21', '2026-12-14', '2026-12-07', '2026-11-30', '2026-11-23']);
     // anchored: the four tables above stand in this same tab
     expect(bodies().map((b) => b.action)).not.toContain('get_pulse_mutations');
@@ -112,20 +131,24 @@ describe('each tab draws from the fixture', () => {
 
   test('Forged: a table for each field, the size first', async () => {
     await open('Forged');
-    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Size', 'Culture', 'Crisis', 'Trade route', 'Terrain']);
+    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Size', 'Culture', 'Crisis', 'Trade route', 'Magic', 'Monster threat', 'Population', 'Priorities', 'Prosperity', 'Terrain']);
+    // A value prints under its plain name, never as its code.
+    expect(firstCells('Population')).toEqual(['500 to 1,999', '100 to 499', '2,000 to 9,999', '10,000 or more', 'Under 100']);
+    expect(firstCells('Trade route')).toContain('Mountain pass');
+    expect(firstCells('Crisis')).toEqual(['None', 'Famine', 'Under siege', 'Disease outbreak', 'Succession void']);
   });
 
   test('Money and AI: the calls and the engine’s line; no purchases while they are closed', async () => {
     await open('Money and AI');
     expect(region('AI').textContent).toContain('$9.41');
-    expect(screen.getByTestId('engine-generations-line').textContent).toMatch(/41 \/ 1204/);
+    expect(screen.getByTestId('engine-generations-line').textContent).toMatch(/63 \/ 1,542/);
     expect(region('Referrals').textContent).toContain('2026-12-14');
     expect(screen.queryByRole('region', { name: 'Purchases' })).toBeNull();
   });
 
   test('Server and the older panels', async () => {
     await open('Server');
-    expect(firstCells('Nightly and other jobs')).toEqual(['ai_pricing_resync', 'analytics_nightly']);
+    expect(firstCells('Nightly and other jobs')).toEqual(['AI prices read again', 'Messages delivered', 'Accounts due for deletion', 'Old usage records deleted (monthly)', 'Usage totals of the day', 'Old crash reports deleted', 'Credit balances checked', 'Warnings before saves are deleted']);
     await openTab('Accounts and support');
     expect(screen.getByText('the older panels')).toBeTruthy();
   });
@@ -175,16 +198,19 @@ describe('the tables', () => {
   test('a press on a head sorts, a second press turns it round', async () => {
     await open('What people do');
     const head = (name) => within(region('Pages')).getByRole('button', { name });
-    expect(firstCells('Pages')[0]).toBe('A settlement');
+    expect(firstCells('Pages').slice(0, 2)).toEqual(['generate', 'Settlement: A settlement']);
     await act(async () => { fireEvent.click(head('Visits')); });
-    expect(firstCells('Pages')[0]).toBe('generate');
+    expect(firstCells('Pages').slice(0, 3)).toEqual(['generate', 'home', 'Settlement: A settlement']);
     await act(async () => { fireEvent.click(head('Visits ↓')); });
-    expect(firstCells('Pages')[0]).toBe('Pricing');
+    expect(firstCells('Pages')[0]).toBe('not_found');
     expect(within(region('Pages')).getByRole('columnheader', { name: /^Visits ↑/ }).getAttribute('aria-sort')).toBe('ascending');
   });
 
   test('"Never used" names what has no row and leaves out what is closed', async () => {
     await open('What people do');
+    expect(region('Never used in this time').textContent).toContain('Nothing recorded in this time.');
+    invoke.mockImplementation(async (_fn, { body }) => ({ data: { success: true, before: null, rows: body.report === 'tools' ? FIXTURE.tools.rows.filter((r) => r.act !== 'marks') : [] }, error: null }));
+    await press('Read again');
     expect(within(region('Never used in this time')).getAllByRole('row').slice(1).map((r) => r.textContent)).toEqual(['The bookmarkMarks']);
     expect(neverUsed([]).map((x) => `${x.tool}/${x.act}`)).toEqual(['bookmark/open', 'bookmark/undo', 'bookmark/marks', 'dossier_search/open', 'editing_page/open', 'editing_page/save']);
   });
@@ -200,6 +226,20 @@ describe('the tables', () => {
       { cohort: '2026-12-14', people: 40, day1: 10, day1_of: 40, day7: 1, day7_of: 10 },
       { cohort: 'Fewer than three people', people: 2, day1: 0, day1_of: 2, day7: 0, day7_of: 2 },
     ]);
+  });
+
+  test('coming back follows on no step, so it leaves the share of all visits alone', () => {
+    const rows = roadRows([{ step: 'visit', visits: 10 }, { step: 'shared', visits: 2 }, { step: 'came_back', visits: 4 }]);
+    expect(rows.map((r) => [r.step, r.goesOn, r.ofAll])).toEqual([['visit', null, null], ['shared', null, 0.2], ['came_back', null, 0.4]]);
+  });
+
+  test('a later day that is over for nobody has no column', async () => {
+    await open('What people do');
+    const heads = () => within(region('Who comes back, by week')).getAllByRole('columnheader').map((h) => h.textContent);
+    expect(heads()).toEqual(['Week of the first visit ↓', 'People', 'After a day', 'After 7 days']);
+    invoke.mockImplementation(async (_fn, { body }) => ({ data: { success: true, before: null, rows: body.report === 'returns' ? [{ cohort: '2026-10-05', people: 9, day1: 2, day7: 1, day30: 1 }] : [] }, error: null }));
+    await press('Read again');
+    expect(heads()).toContain('After 30 days');
   });
 
   test('a step of the road that was folded away leaves no share to the next one', () => {

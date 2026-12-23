@@ -361,7 +361,8 @@ describe('title= ratchet — native OS tooltips are a shrink-only census', () =>
   // against 485 measured the same way at the packet's verified base acc466a6 — a per-file
   // delta computed in BOTH directions over every src/** .js/.jsx of exactly +1, in
   // src/components/admin/AdminTrendsPanel.jsx (15 → 16), and nothing else moved.
-  const TITLE_BASELINE = 486;
+  // 486 -> 466 (telemetry, 2026-12-23): the Trends panel and its charts are gone, and the twenty title= they held with them.
+  const TITLE_BASELINE = 466;
 
   function countTitles() {
     let n = 0;

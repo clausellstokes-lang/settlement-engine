@@ -19,7 +19,7 @@ export const fmtMs = (v) => (v == null ? NONE : num(v) >= 1000 ? `${(num(v) / 10
 /** @param {unknown} v */
 export const fmtSeconds = (v) => (v == null ? NONE : num(v) >= 60 ? `${Math.floor(num(v) / 60)} min ${Math.round(num(v) % 60)} s` : `${Math.round(num(v))} s`);
 /** @param {number|null} v a share from 0 to 1 */
-export const fmtShare = (v) => (v == null ? NONE : `${(v * 100).toFixed(v > 0 && v < 0.1 ? 1 : 0)}%`);
+export const fmtShare = (v) => (v == null ? NONE : `${(v * 100).toFixed(v > 0 && v < 0.0995 ? 1 : 0)}%`);
 /** @param {unknown} v a moment, printed in UTC to the minute */
 export function fmtWhen(v) {
   const at = v ? new Date(String(v)) : null;
@@ -62,8 +62,8 @@ export const actionName = (code) => own(CODES.actions, code)?.name || bare(code)
 export const partName = (tool, part) => own(own(CODES.tools, tool)?.parts, part) || String(part ?? NONE);
 /** @param {unknown} action @param {unknown} reason */
 export const reasonName = (action, reason) => own(own(CODES.actions, action)?.reasons, reason) || (reason == null ? 'no reason given' : bare(reason));
-/** @param {unknown} code */
-export const pageName = (code) => own(CODES.pages, code) || bare(code);
+/** The pages of a settlement share names with pages of the site, so they say which they are. @param {unknown} code */
+export const pageName = (code) => { const name = own(CODES.pages, code); return name && String(code).startsWith('dossier_') && code !== 'dossier_success' ? `Settlement: ${name}` : name || bare(code); };
 /** @param {unknown} code */
 export const speedName = (code) => own(CODES.speeds, code) || bare(code);
 
@@ -88,25 +88,26 @@ export const firstChoice = () => ({ ...lastDays(30), account: [], device: [], ve
 function closed(tool, act) {
   return tool.closed === true || list(tool.closedActs).includes(act);
 }
+const NO_USE = ['other', 'failed'];
 /**
- * Every tool and act of the registry without a row, less those marked closed.
+ * Every tool and act of the registry without a row, less those marked closed and those that name no use: "other" and "failed".
  * @param {UsageRow[]} rows the tools report
  * @returns {{ tool: string, act: string }[]}
  */
 export function neverUsed(rows) {
   const seen = new Set(rows.filter((r) => num(r.n) > 0).map((r) => `${r.tool}/${r.act}`));
   return Object.entries(CODES.tools || {}).flatMap(([tool, held]) => Object.keys(held.acts || {})
-    .filter((act) => !seen.has(`${tool}/${act}`) && !closed(held, act))
+    .filter((act) => !seen.has(`${tool}/${act}`) && !NO_USE.includes(act) && !closed(held, act))
     .map((act) => ({ tool, act })));
 }
 
-/** Each step with its share of the step before and of the first; a step that was folded away leaves no share. @param {UsageRow[]} rows */
+/** Each step with its share of the step before and of the first; a step that was folded away leaves no share, and coming back follows on no step. @param {UsageRow[]} rows */
 export function roadRows(rows) {
   const by = new Map(rows.map((r) => [r.step, r]));
   const steps = Object.keys(STEP_NAMES);
   const visits = (/** @type {number} */ i) => by.get(steps[i])?.visits;
   return steps.flatMap((step, i) => (by.has(step) ? [{
-    ...by.get(step), order: i, goesOn: i ? share(visits(i), visits(i - 1)) : null, ofAll: i ? share(visits(i), visits(0)) : null,
+    ...by.get(step), order: i, goesOn: i && step !== 'came_back' ? share(visits(i), visits(i - 1)) : null, ofAll: i ? share(visits(i), visits(0)) : null,
   }] : []));
 }
 

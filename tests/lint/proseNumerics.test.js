@@ -638,6 +638,8 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // (floatInterpolation 113 -> 111); no row moved, none added.
 // JOINED (MERGE 1): both sets of rows leave, different files: 165 -> 159 (floatInterpolation 113 -> 109,
 // percentToken 36 -> 34).
+// THE OLDER TRENDS PANEL LEFT (telemetry, 2026-12-23): its two files' six rows leave with them: 151 -> 145
+// (floatInterpolation 105 -> 102, percentToken 33 -> 31, multiplier 5 -> 4); no row moved, none added.
 const WORDS_READ_AS_NUMBERS = Object.freeze([
   Object.freeze({
     path: 'src/components/organic/Devices.jsx',
@@ -668,11 +670,11 @@ function isWordReadAsNumber(hit) {
 // JOINED (the one copy, 2026-12-22): 155 -> 151 as measured on the whole. floatInterpolation 109 -> 105, multiplier 6 -> 5,
 // twoDecimalScore 9 -> 8; percentToken 31 -> 33, two approved shares: TownBacksPage.jsx's (what a house backs) and
 // PowerStructure.jsx's (row 1505). The baseline is taken again by the scanner itself and holds every live row.
-const REVIEWED_TOTAL_CEILING = 151;
+const REVIEWED_TOTAL_CEILING = 145;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 105,
-  percentToken: 33,
-  multiplier: 5,
+  floatInterpolation: 102,
+  percentToken: 31,
+  multiplier: 4,
   twoDecimalScore: 8,
   pushIndirection: 0,
 });
@@ -1023,8 +1025,8 @@ describe('prose numerics live-tree ratchet (exact legacy identity, shrink-only)'
     const temporaryRegeneratedBaseline = JSON.parse(JSON.stringify(mutatedLive));
     expect(mutatedLive).toEqual(temporaryRegeneratedBaseline);
     expect(ceilingViolations(temporaryRegeneratedBaseline)).toEqual([
-      'total 152 exceeds reviewed ceiling 151',
-      'floatInterpolation 106 exceeds reviewed ceiling 105',
+      'total 146 exceeds reviewed ceiling 145',
+      'floatInterpolation 103 exceeds reviewed ceiling 102',
     ]);
   });
 

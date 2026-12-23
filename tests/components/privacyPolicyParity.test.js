@@ -11,6 +11,7 @@
  *   • the policy's settings COUNT ⟷ the actual PrivacySettings toggle roster
  *   • the market/licensing tier is disclosed in the policy
  *   • the deletion promise matches 054's anonymise+lock soft-delete
+ *   • the days a usage event and a crash report's record are kept ⟷ the prunes of 262 and 081
  *   • the three-month lapsed-plan retention window ⟷ 024's interval '3 months'
  *
  * CANNOT-CATCH: semantic drift that keeps the bound tokens; consent BEHAVIOR
@@ -19,7 +20,7 @@
  * page's own under-review banner) owns final wording.
  */
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { RETENTION_MONTHS } from '../../src/config/entitlementLadder.js';
 
@@ -84,6 +85,25 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(migration).toMatch(/interval '3 months'/);
     expect(RETENTION_MONTHS).toBe(3);
     expect(printed).toContain('The rest are kept for {RETENTION_MONTHS} months');
+  });
+
+  it('the days the usage events are kept are the days of the database file (262)', () => {
+    const said = /Usage events are deleted after (\d+) days\./.exec(printed)?.[1];
+    const prune = /function public\.prune_rolled_up_events\(\)[\s\S]*?\$\$;/.exec(read('supabase/migrations/262_usage_totals.sql'))?.[0] || '';
+    expect(prune, 'the prune was not found').toMatch(/delete from public\.analytics_events/);
+    const kept = /created_at < \(\(now\(\) at time zone 'utc'\)::date - (\d+)\)/.exec(prune)?.[1];
+    expect(kept, 'the prune names no days').toBeTruthy();
+    expect(said).toBe(kept);
+  });
+
+  it('the days a crash report is kept are the days of the last file that prunes them', () => {
+    const said = /is kept with the report for (\d+) days\./.exec(printed)?.[1];
+    const dir = resolve(process.cwd(), 'supabase/migrations');
+    const prunes = readdirSync(dir).filter((f) => f.endsWith('.sql')).sort((a, b) => parseInt(a, 10) - parseInt(b, 10))
+      .flatMap((f) => [...readFileSync(resolve(dir, f), 'utf-8')
+        .matchAll(/delete from public\.client_error_events where created_at < now\(\) - interval '(\d+) days'/g)].map((m) => m[1]));
+    expect(prunes.length, 'no file prunes the crash reports').toBeGreaterThan(0);
+    expect(said).toBe(prunes.at(-1));
   });
 
   it('discloses operator-message records without claiming email-open tracking', () => {
