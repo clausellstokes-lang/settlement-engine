@@ -194,6 +194,9 @@ const FROZEN_DEFERRED = {
     'DESK-1 census table: renders heraldRegister\'s own banded prosperity WORD as a sortable column — the same one-word band the register sentence carries, never a tally or a count. The note leaf is per-settlement (it walks one settlement\'s trail) and this is a realm-wide roster; every row entity-links into the settlement dossier where the COVERED surfaces own the note. Same standing as heraldRegister.js above.',
   'src/components/map/RealmComparisons.jsx':
     'DESK-3 authored comparisons: counts of settlements grouped BY heraldRegister\'s own banded prosperity word (prosperityRank orders the bars) — denominator facts over the register rows, never an economicState read of its own and never a per-settlement freshness claim. Same realm-roster standing as HeraldGazetteer.jsx above.',
+  // 2026-12-23 (RUN 13; ee73527b65): the developer page's words.
+  'src/components/admin/usage/usageMath.js':
+    'The label of one field in a table of names (`prosperity: \'Prosperity\'`): the staff\'s page counts how often each choice of the forge was taken, over all settlements; it opens no settlement and prints no settlement\'s economy, so nothing in it can have aged.',
   // 2026-12-22, FIVE FILES NEWER THAN THIS LIST, each read opened.
   'src/components/contentStudio/ContentSampleReceipt.jsx':
     'The label of one figure in a table of names (`prosperity: \'Prosperity\'`): the receipt prints the before and the after of a SAMPLE forged a moment ago to test custom content, never a saved settlement\'s economy, so nothing in it can have aged.',
