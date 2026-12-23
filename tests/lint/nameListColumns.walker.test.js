@@ -104,6 +104,8 @@ const RULED = Object.freeze({
   'src/components/new/tabs/PowerTab.jsx :: g.edges':
     'card - the web\'s ties of one kind, each an entry; the same expression hands the institutions behind a power to the '
     + 'kit\'s Roll, which lays its own three, two or one columns by width under a basis caption said once (the switch, T-19).',
+  'src/components/new/tabs/PowerTab.jsx :: houses': // 81215189b0 (R129): the houses that hold back from a power a crisis lifts
+    'inline-run - the houses with one reason run inline before the reason itself, a short run of names in one sentence.',
   'src/components/new/tabs/PowerTab.jsx :: ranked':
     'prose - a power\'s first three members, each a link inside its members line (the switch, T-19).',
   'src/components/new/tabs/PowerTab.jsx :: rungs':
@@ -329,6 +331,16 @@ function inRecordOrder(src) {
   return out;
 }
 
+/** Whether a matched head (`{rows.slice(0, 3).map(`) closes every bracket it opens but the last, and no other. @param {string} head */
+function wholeCall(head) {
+  let depth = 0;
+  for (const ch of head) {
+    if (ch === '(') depth += 1;
+    else if (ch === ')') { depth -= 1; if (depth < 0) return false; }
+  }
+  return depth === 1;
+}
+
 /**
  * Every list site in one source, judged. A site is `{subject, line, delegate}`;
  * anything the rules above exclude never becomes one.
@@ -338,7 +350,9 @@ function inRecordOrder(src) {
 export function listSitesOf(src, rel) {
   const out = [];
   const pattern = /\{\s*(?:\(\s*)?([A-Za-z_$][\w$.?[\]'"]*)\s*(?:\|\|\s*\[\])?\s*\)?\s*(?:\.(?:filter|slice|sort)\([^]*?\))?\.map\s*\(/g;
-  for (const m of src.matchAll(pattern)) {
+  for (let m = pattern.exec(src); m; m = pattern.exec(src)) {
+    // a `.slice(` whose own bracket closed before the `.map(` is no list: read on from it, so the lists after it are seen
+    if (!wholeCall(m[0])) { pattern.lastIndex = m.index + 1; continue; }
     const open = m.index + m[0].length - 1;
     let depth = 0;
     let i = open;
