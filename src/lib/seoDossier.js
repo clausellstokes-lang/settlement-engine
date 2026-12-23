@@ -12,7 +12,8 @@
  * already renders reach the head. No seed, DM note, or raw settlement blob.
  */
 import { ORIGIN, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
-import { sharedDossierLine } from './sharedDossierLine.js';
+import { makersWords, sharedDossierLine } from './sharedDossierLine.js';
+import { settlementCardImage } from '../domain/display/tierStockImage.js';
 
 /**
  * Enrich the head for a specific shared dossier. Upgrades the title + OG/Twitter
@@ -32,15 +33,19 @@ export function setSharedDossierMeta(dossier) {
 
   const pageTitle = `${name} · ${SITE_NAME}`;
   const canonical = slug ? `${ORIGIN}/gallery/${encodeURIComponent(slug)}` : `${ORIGIN}/gallery`;
-  const image = galleryCardImage(slug);
+  // the picture on the card: the one uploaded for the settlement, else the painting for its size (api/_galleryMeta.js, the crawler's head)
+  const own = settlementCardImage(dossier.imageUrl, dossier.tier);
+  const image = own ? (own.startsWith('/') ? `${ORIGIN}${own}` : own) : galleryCardImage(slug);
+  const words = makersWords(dossier) || description;
 
   document.title = pageTitle;
   upsertMeta('property', 'og:title', pageTitle);
   upsertMeta('name', 'twitter:title', pageTitle);
-  upsertMeta('property', 'og:description', description);
-  upsertMeta('name', 'twitter:description', description);
-  upsertMeta('name', 'description', description);
+  upsertMeta('property', 'og:description', words);
+  upsertMeta('name', 'twitter:description', words);
+  upsertMeta('name', 'description', words);
   setSocialImage(image, `${name}: a settlement shared on SettlementForge`);
+  if (own) for (const part of ['width', 'height', 'type']) document.querySelector(`meta[property="og:image:${part}"]`)?.remove(); // the house card's figures; the next page's head writes them again
 
   upsertJsonLd('ld-gallery-item', {
     '@context': 'https://schema.org',
@@ -49,7 +54,7 @@ export function setSharedDossierMeta(dossier) {
     headline: name,
     url: canonical,
     image,
-    description,
+    description: words,
     genre: 'Tabletop RPG settlement',
     isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${ORIGIN}/` },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: `${ORIGIN}/` },

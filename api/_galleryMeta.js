@@ -24,7 +24,7 @@
  * (still per-slug URL + image) card rather than leaking anything.
  */
 
-import { sharedDossierLine } from '../src/lib/sharedDossierLine.js';
+import { makersWords, sharedDossierLine } from '../src/lib/sharedDossierLine.js';
 import { settlementCardImage } from '../src/domain/display/tierStockImage.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -48,41 +48,38 @@ export function isValidGallerySlug(slug) {
 }
 
 /**
- * The dynamic per-settlement OG card (Supabase `og-image` edge function), keyed
- * on the slug alone — so a valid card exists even without the DB row. Without a
- * Supabase origin it falls back to the owner's own image, then the tier's stock
- * painting (ODQ §934.32), and only then to the static house card.
+ * The picture on the card of a shared settlement (the owner, 2026-12-23: "it should send a picture of whatever image the user put in
+ * or the default we have set if they did not"): the picture its maker uploaded for the settlement, else the site's painting for its
+ * size. Where the row is not known (the read failed, or the size is none of ours) the card drawn from the link alone stands in (the
+ * Supabase `og-image` function), and without that the house card.
  * @param {string} slug
  * @param {string} [supabaseUrl]
  * @param {{ tier?: string, imageUrl?: string, image_url?: string, gallery_image_url?: string } | null} [dossier]
- * @param {string} [origin]  the site origin, for absolutising a stock path
+ * @param {string} [origin]  the site origin, for absolutising a painting's path
  * @returns {string}
  */
 export function galleryCardImage(slug, supabaseUrl, dossier, origin = ORIGIN) {
-  if (supabaseUrl && isValidGallerySlug(slug)) {
-    // encodeURIComponent is a no-op over the bounded charset — kept as
-    // defense in depth so the bound is the only thing that has to hold.
-    return `${supabaseUrl}/functions/v1/og-image?slug=${encodeURIComponent(slug)}`;
-  }
-  // ⛔ NO SETTLEMENT UNFURLS AS THE HOUSE LOGO ANY MORE (owner order ODQ §934.32:
-  // the stock tier images are "the default image when they are shared"). Without
-  // a Supabase origin every shared town fell back to og-craft.png — the same
-  // plaque for a thorp and a metropolis — so a link to a real generated place
-  // previewed as an advertisement for the site.
-  //
-  // ⚠ AND THE DYNAMIC CARD IS DELIBERATELY STILL FIRST, which is a JUDGMENT the
-  // chair may overrule. The og-image edge function renders THIS settlement's own
-  // name and facts; the tier painting is a portrait of a KIND of place. Reading
-  // the owner's line as "the tier image outranks the rendered card" would demote
-  // a per-settlement artifact to a generic one on every production share, which
-  // is a loss of information and not what the order is trying to buy. So the
-  // tier painting replaces the GENERIC fallback and nothing else.
   const own = dossier && (dossier.imageUrl || dossier.image_url || dossier.gallery_image_url);
-  const card = settlementCardImage(own, dossier && dossier.tier);
-  // A relative stock path must be absolutised: an OG consumer is a crawler on
-  // another host, and a root-relative og:image is simply dropped.
+  const card = isValidGallerySlug(slug) ? settlementCardImage(own, dossier && dossier.tier) : null;
+  // A crawler stands on another host: a root-relative og:image is simply dropped.
   if (card) return card.startsWith('/') ? `${origin}${card}` : card;
+  // encodeURIComponent is a no-op over the bounded charset: kept as defense in depth, so the bound is the only thing that has to hold.
+  if (supabaseUrl && isValidGallerySlug(slug)) return `${supabaseUrl}/functions/v1/og-image?slug=${encodeURIComponent(slug)}`;
   return OG_IMAGE_DEFAULT;
+}
+
+/**
+ * What a card says of a shared settlement, from the row its page is served by: the Gallery's (`get_gallery_dossier`, with the maker's
+ * Summary read beside it) or a private link's (`get_unlisted_dossier`, whose maker gives no picture and no words: they are asked for on
+ * a public page alone). Only these few fields are taken out of a row.
+ * @param {Record<string, any> | null} row
+ * @param {{ gallery_summary?: string } | null} [said]
+ */
+export function cardFactsOf(row, said) {
+  return row && {
+    name: row.name, tier: row.tier, settlement: { population: row.population ?? row.dossier?.population },
+    summary: said?.gallery_summary, description: row.gallery_description, imageUrl: row.gallery_image_url,
+  };
 }
 
 /**
@@ -93,10 +90,10 @@ export function galleryCardImage(slug, supabaseUrl, dossier, origin = ORIGIN) {
  * when the row is present.
  *
  * @param {string} slug
- * @param {{ name?: string, tier?: string, publishedAt?: string,
+ * @param {{ name?: string, tier?: string, publishedAt?: string, summary?: string, description?: string, imageUrl?: string,
  *           settlement?: { name?: string, population?: number } } | null} dossier
  * @param {{ origin?: string, supabaseUrl?: string }} [opts]
- * @returns {{ title: string, description: string, image: string, url: string, type: string }}
+ * @returns {{ title: string, description: string, image: string, imageAlt?: string, url: string, type: string }}
  */
 export function buildGalleryMeta(slug, dossier, opts = {}) {
   const origin = opts.origin || ORIGIN;
@@ -119,8 +116,9 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
 
   return {
     title: `${name} · ${SITE_NAME}`,
-    description,
+    description: makersWords(dossier) || description,
     image,
+    imageAlt: `${name}: a settlement shared on ${SITE_NAME}`,
     url,
     type: 'article',
   };
@@ -189,8 +187,11 @@ function upsertCanonical(html, href) {
  * is still built) yet never enters a search index. Backward compatible — omitted
  * for the public gallery path, which stays indexable.
  *
+ * The shell declares the house card's width and height; a page with a picture of its own takes both lines out, so no crawler
+ * cuts a settlement's picture to another picture's size.
+ *
  * @param {string} html — the built index.html
- * @param {{ title?: string, description?: string, image?: string, url?: string, type?: string, noindex?: boolean }} meta
+ * @param {{ title?: string, description?: string, image?: string, imageAlt?: string, url?: string, type?: string, noindex?: boolean }} meta
  * @returns {string}
  */
 export function injectGalleryMeta(html, meta) {
@@ -210,6 +211,8 @@ export function injectGalleryMeta(html, meta) {
   if (meta.image) {
     out = upsertMeta(out, 'property', 'og:image', meta.image);
     out = upsertMeta(out, 'name', 'twitter:image', meta.image);
+    if (meta.image !== OG_IMAGE_DEFAULT) out = out.replace(/[ \t]*<meta\s+property=["']og:image:(?:width|height|type)["'][^>]*>\r?\n?/gi, '');
+    if (meta.imageAlt) out = upsertMeta(out, 'property', 'og:image:alt', meta.imageAlt);
   }
   // canonical rides og:url in lockstep — a served page is its OWN canonical.
   if (meta.url) {
