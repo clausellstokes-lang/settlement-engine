@@ -54,7 +54,8 @@ const RED = /** @type {const} */ ([
   // the lowest dp-city in debt whose list does not
   ['C', 'dp-city-42', 'indebted'], ['V', 'dp-thorp-147', 'religious_conversion'], ['V', 'dp-hamlet-78', 'indebted'],
 ]);
-const KEPT = /** @type {const} */ ([['C', 'dp-city-93', 'indebted'], ['C', 'dp-town-60', 'indebted'], ['C', 'dp-town-142', 'religious_conversion'], ['V', 'dp-city-86', 'indebted']]);
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): C dp-town-60 is in no debt now; C dp-town-213 is the lowest dp-town in debt whose creditor stands under both laws
+const KEPT = /** @type {const} */ ([['C', 'dp-city-93', 'indebted'], ['C', 'dp-town-213', 'indebted'], ['C', 'dp-town-142', 'religious_conversion'], ['V', 'dp-city-86', 'indebted']]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120000);
 
