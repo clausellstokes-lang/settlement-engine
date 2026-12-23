@@ -5,9 +5,12 @@
  * on both; an account deleted; forwarding only what one can see; staff read a reported message alone.
  * PGlite holds one session: two sends at the same time are guarded here by the locks a send holds to its transaction's end.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 import { bootHostedChain } from './hostedDefaultHarness.js';
 import { FUNCTION_CLASSES, SIGNED_IN_ONLY } from './functionGrantClasses.js';
+import { ID_LIKE_NAMES, OTHER_NAMES } from '../helpers/idLikeNames.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 
@@ -711,6 +714,36 @@ describe('263: private messages', () => {
         expect(await wants(DAN, name), name).toBe('That name is reserved');
       }
       expect(await nameOf(DAN)).toBe('DanTheThird');
+    });
+
+    it('nobody takes a name in the form of an account ID, by any road; names that only hold the letters stand', async () => {
+      const byServer = async (name) => {
+        await db.exec('set role service_role;');
+        try { return await code(db.query('update public.profiles set external_name = $2 where id = $1', [DAN, name])); } finally { await db.exec('reset role;'); }
+      };
+      for (const name of ID_LIKE_NAMES) expect([await wants(DAN, name), await byServer(name)], name).toEqual(['That name reads as an account ID', 'That name reads as an account ID']);
+      expect(await nameOf(DAN)).toBe('DanTheThird');
+      for (const name of [...OTHER_NAMES, 'DanTheThird']) expect(await wants(DAN, name), name).toBe('no refusal');
+      const ids = await q('select public.gen_account_number() as n from generate_series(1, 200)'); // every ID the site gives reads as one
+      expect((await q('select count(*)::int as c from unnest($1::text[]) as n where not public._reads_as_an_id(n)', [ids.map((r) => r.n.replace('-', '_'))]))[0].c).toBe(0);
+    });
+
+    it('a name that had the form before gets one the site gives, and no other name moves', async () => {
+      const sql = readFileSync(join(process.cwd(), 'supabase/migrations/263_private_messages.sql'), 'utf8');
+      const from = sql.indexOf('do $$', sql.indexOf('_reads_as_an_id(text) from public')); const mend = sql.slice(from, sql.indexOf('$$;', from) + 3);
+      expect(mend).toMatch(/gen_external_name\(\)/); // anchored: the block is the file's own
+      const others = () => q('select id, external_name from public.profiles where id <> $1 order by id', [DAN]);
+      const before = await others();
+      await db.exec('alter table public.profiles disable trigger user;');
+      await q("update public.profiles set external_name = 'SF_7K2MQ9X' where id = $1", [DAN]);
+      await db.exec('alter table public.profiles enable trigger user;');
+      try {
+        await db.exec(mend);
+        expect(await nameOf(DAN)).toMatch(/^[A-Z][a-z]+[A-Z][a-z]+\d{3}$/);
+        expect(await others()).toEqual(before);
+      } finally {
+        await q("update public.profiles set external_name = 'DanTheThird' where id = $1", [DAN]);
+      }
     });
 
     it('other names stand, and every name the site itself gives', async () => {
