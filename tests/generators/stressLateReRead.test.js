@@ -28,7 +28,7 @@ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 
 /** @type {Map<string, any>} */
 const born = new Map();
-/** @type {(seed: string) => any} */
+/** @type {(seed: string, laws?: Record<string, number>) => any} */
 let birth;
 
 beforeAll(async () => {
@@ -36,8 +36,9 @@ beforeAll(async () => {
   const { DEFAULT_CONFIG } = await import('../../src/store/configSlice.js');
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   await loadGenerationLawPayloads();
-  birth = (seed) => {
-    if (born.has(seed)) return born.get(seed);
+  birth = (seed, laws = {}) => {
+    const key = `${seed}${JSON.stringify(laws)}`;
+    if (born.has(key)) return born.get(key);
     let m = seed.match(new RegExp(`^r2r-${SIZE}-(\\d+)$`));
     let cfg;
     if (m) cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] });
@@ -46,8 +47,8 @@ beforeAll(async () => {
       if (!m) throw new Error(`no configuration for ${seed}`);
       cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
     }
-    const s = generateSettlementPipeline(cfg, null, { seed, customContent: {} });
-    born.set(seed, s);
+    const s = generateSettlementPipeline({ ...cfg, ...laws }, null, { seed, customContent: {} });
+    born.set(key, s);
     return s;
   };
 }, 120000);
@@ -61,12 +62,14 @@ const PLAIN = 'Some in {name} have stopped obeying the government. They stall, t
 /** A rival of standing at the end: the strong line (the smallest, the largest, a crisis arm). */
 // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-thorp-25 lit holds no rival of standing at the end; the lowest
 // r2r-thorp under an insurgency that holds one at the end is thorp-60 (60 75 of 200)
-const RIVAL = ['r2r-thorp-60','r2s-insurgency-village-1', 'r2s-insurgency-city-2', 'r2r-metropolis-26'];
+// RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest metropolis of the family that holds each list's own
+// rule: RIVAL r2r-metropolis-26 -> r2r-metropolis-51, NEVER r2r-metropolis-51 -> r2r-metropolis-26
+const RIVAL = ['r2r-thorp-60','r2s-insurgency-village-1', 'r2s-insurgency-city-2', 'r2r-metropolis-51'];
 /** No rival of standing at the end, though the roster held one when the summary was first rendered (lost in the resize). */
 const LOST_IN_RESIZE = ['r2r-thorp-142', 'r2r-thorp-29', 'r2r-thorp-52', 'r2s-insurgency-thorp-0', 'r2s-insurgency-thorp-1', 'r2s-insurgency-thorp-2', 'r2s-insurgency-hamlet-0', 'r2s-insurgency-hamlet-1', 'r2s-insurgency-hamlet-2', 'r2s-insurgency-hamlet-3'];
 /** No rival of standing at any point. */
 // ENGINE-CURE 19 (the chair's ruling of 00:52 UTC, 2026-12-14): was r2s-insurgency-metropolis-1, whose premise was the stale word; the first r2s-insurgency-metropolis to hold it now
-const NEVER = ['r2r-metropolis-51', 'r2s-insurgency-metropolis-5'];
+const NEVER = ['r2r-metropolis-26', 'r2s-insurgency-metropolis-5'];
 /** monster_pressure: a defence that exists keeps "built for quieter times"; none takes the twin. */
 const DEFENDED = ['r2r-hamlet-10', 'r2s-monster_pressure-thorp-2', 'r2s-monster_pressure-metropolis-3'];
 const UNDEFENDED = ['r2r-thorp-5', 'r2s-monster_pressure-village-3'];
@@ -80,8 +83,10 @@ describe('the insurgency summary: the strong line needs a rival of standing ON T
     }), 'every RIVAL seed holds a rival of standing at the end and prints the strong line');
   });
   it('each LOST_IN_RESIZE seed lost its rival in the resize and prints the plain line (red where the first render is stored) (every row)', () => {
+    // 2026-12-23: a crisis raises a power of its own (59e25f41d9), so no small place under an insurgency is without a rival today (0 of 80 thorps,
+    // hamlets and villages); the resize that takes the last one away is the law before the grid of governments, handed here
     expectNoSeedFailures(collectSeedFailures(LOST_IN_RESIZE, (seed) => {
-      const s = birth(seed);
+      const s = birth(seed, { _seatLawVersion: 2 });
       expect(rivalPowerOf(s), `${seed} lost its rival in the resize`).toBe(false);
       expect(summaryOf(s, 'insurgency'), `${seed} prints the plain line`).toBe(PLAIN);
     }), 'every LOST_IN_RESIZE seed lost its rival in the resize and prints the plain line');

@@ -51,17 +51,18 @@ describe('the famine pool: a common store, a failed source, the powers counted',
 
 describe("the reader's two thorps, born as the app births them", () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  /** @param {string} seed @param {string} settType @param {string[]} stresses */
-  const born = (seed, settType, stresses) => /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, selectedStressesRandom: false, selectedStresses: stresses, _randomizePriorities: true }), null, { seed, customContent: {} }));
+  /** @param {string} seed @param {string} settType @param {string[]} stresses @param {Record<string, number>} [laws] */
+  const born = (seed, settType, stresses, laws = {}) => /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType, selectedStressesRandom: false, selectedStresses: stresses, _randomizePriorities: true }), ...laws }, null, { seed, customContent: {} }));
 
   it('Batn al-Tahtānī (#40, Sahlfort in the older names): no granary, so no reserves are promised', () => {
     const s = born('rr2s-thorp-calm-rand-1', 'thorp', []);
     expect(s.economicState.foodSecurity.foodRecord.hasGranary).toBe(false);
-    for (const refused of ['reserves', 'stores']) expectAbsentWithAnchor(s.pressureSentence, refused, 'food is power in Batn al-Tahtānī');
+    for (const refused of ['reserves', 'stores']) expectAbsentWithAnchor(s.pressureSentence, refused, 'whoever holds the food in Batn al-Tahtānī'); // 2026-12-23: a crisis raises a power of its own (59e25f41d9), so the thorp's line is the one that counts its powers
   });
 
   it('Archodion (#48): one power and a failed fishing, so no harvest and no three powers', () => {
-    const s = born('rr2s-thorp-famine-rand-1', 'thorp', ['famine']);
+    // one power alone in a famine is the law before the grid of governments: today the crisis raises its own (59e25f41d9) and every power a house backs is listed (81215189b0)
+    const s = born('rr2s-thorp-famine-rand-1', 'thorp', ['famine'], { _seatLawVersion: 2 });
     expect(s.powerStructure.factions.length).toBe(1);
     for (const refused of ['harvest', 'three powers', 'the stores']) expectAbsentWithAnchor(s.pressureSentence, refused, 'Since the fishing failed');
   });
