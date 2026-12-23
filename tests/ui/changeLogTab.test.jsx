@@ -19,6 +19,7 @@ import ChangeLogTab from '../../src/components/changeLog/ChangeLogTab.jsx';
 import { sentenceText } from '../../src/components/changeLog/changeLogWords.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { buildDossierEntityIndex } from '../../src/domain/dossier/entityLinks.js';
+import ChronicleTab from '../../src/components/new/tabs/ChronicleTab.jsx';
 import { kindsOf, LOG_MOST } from '../../src/domain/changeLog/changeLog.js';
 
 afterEach(cleanup);
@@ -116,10 +117,10 @@ describe('links, and what opens under a line', () => {
     expect(document.querySelector('.lk-changes-more')).toBeNull(); // anchored: it stood above
   });
   it('the old list of play stands beneath only where it holds something', async () => {
-    draw({ save: save(), played: [] });
+    draw({ save: save() });
     expect(document.querySelectorAll('.lk-chronicle-page')).toHaveLength(0); // anchored: the same page with an event, below
     cleanup();
-    draw({ save: save(), played: [{ id: 'p', title: 'mine_cleared', summary: 'The party cleared the flooded mine.', source: 'party' }] });
+    draw({ save: save(), played: <ChronicleTab entries={[{ id: 'p', title: 'mine_cleared', summary: 'The party cleared the flooded mine.', source: 'party' }]} /> });
     expect(await screen.findByText('The party cleared the flooded mine.')).toBeTruthy();
   });
 });

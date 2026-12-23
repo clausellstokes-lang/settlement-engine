@@ -8,9 +8,9 @@
  * A NAME LINKS ONLY WHILE THAT THING STANDS: EntityLink prints the plain word where the settlement's own index no longer knows the id. Nothing else here
  * links, so the kept card is drawn as plain words, not through the kit's linking devices.
  *
- * THE OLD LIST OF PLAY, where an older settlement still holds such events, is printed beneath as it always was (new/tabs/ChronicleTab.jsx).
+ * THE OLD LIST OF PLAY, where an older settlement still holds such events, is handed drawn and printed beneath as it always was (new/tabs/ChronicleTab.jsx).
  */
-import { Suspense, useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChangeLog.css';
 import { KINDS, olderGone, readChangeLog } from '../../domain/changeLog/changeLog.js';
@@ -22,7 +22,6 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { labelWords, Verb } from '../organic/Devices.jsx';
 import FilterChoice from '../organic/FilterChoice.jsx';
 import EntityLink from '../primitives/EntityLink.jsx';
-import { ChronicleTab } from '../dossier/dossierLazyTabs.js';
 import { ALONG_WORDS, CHRONICLE_WORDS as W, KIND_WORDS, sentenceOf } from './changeLogWords.js';
 import { createdAt, dayOf, daysOf, linesOfLog, timeOf } from './changeLogView.js';
 
@@ -76,8 +75,8 @@ function Change({ line }) {
   );
 }
 
-/** @param {{ save: any, played?: any[] }} props `played`: the events of play an older settlement still holds */
-export default function ChangeLogTab({ save, played = [] }) {
+/** @param {{ save: any, played?: import('react').ReactNode }} props `played`: the old list of play, drawn, where an older settlement still holds one */
+export default function ChangeLogTab({ save, played = null }) {
   const stored = save?.campaignState?.changeLog;
   const log = useMemo(() => readChangeLog(stored), [stored]);
   const created = createdAt(save);
@@ -112,7 +111,7 @@ export default function ChangeLogTab({ save, played = [] }) {
         ))}
         {olderGone(log) && <p className="lk-changes-none">{W.older}</p>}
       </Surface>
-      {played.length > 0 && <Suspense fallback={null}><ChronicleTab entries={played} /></Suspense>}
+      {played}
     </>
   );
 }

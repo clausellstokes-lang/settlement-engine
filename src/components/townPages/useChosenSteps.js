@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { applyTownEditChange, layBackTownEdit, selectTownEdit, stepBackTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { isUnanswered } from '../../lib/townChangeRefusal.js';
+export { tellTogether } from './tellTogether.js';
 
 /**
  * townPages/useChosenSteps.js: SEVERAL CHOICES IN ONE WORKING COPY (NO FOLDS, unit G; the owner's words of 2026-12-22, "Add anyway
@@ -52,7 +53,7 @@ export function useChosenSteps(get, set, onSettled) {
     /** One change through the door; whether it was answered. @param {Choice} c */
     const lay = async (c) => {
       const change = c.anew ? c.anew(selectTownEdit(get())?.town?.settlement) : c.change;
-      const result = /** @type {any} */ (await applyTownEditChange(get, set, change));
+      const result = await applyTownEditChange(get, set, change);
       if (!open.current) return true;
       if (result.ok) { laid.current = [...laid.current, { ...c, delta: result.delta, left: result.left }]; return true; }
       const refusal = { name: c.name, code: result.code, detail: result.detail };
@@ -93,35 +94,4 @@ export function useChosenSteps(get, set, onSettled) {
   }, [work]);
 
   return { chosen, refused, working, press };
-}
-
-/** The causes the seam of weight tells of the whole town: the last change's word stands for all. */
-const OF_THE_WHOLE = ['not_fit', 'larger_hold_most'];
-
-/**
- * WHAT SEVERAL CHANGES DO TOGETHER, against the saved town: a thing one adds and a later one removes is told as neither, a thing
- * removed and then added as changed; each line once.
- * @param {ReadonlyArray<{ delta: any[], left: any[] }>} steps
- * @returns {{ delta: any[], left: any[] }}
- */
-export function tellTogether(steps) {
-  /** @type {Map<string, any>} */
-  const delta = new Map();
-  /** @type {Map<string, any>} */
-  const left = new Map();
-  steps.forEach((step, i) => {
-    for (const told of step.delta) {
-      if (told.op === 'change') { delta.set(JSON.stringify([told.thing, told.field ?? null, 'change']), told); continue; }
-      const thing = JSON.stringify([told.thing, null, 'whole']);
-      const was = delta.get(thing);
-      if (was && was.op === 'add' && told.op === 'remove') delta.delete(thing);
-      else if (was && was.op === 'remove' && told.op === 'add') delta.set(thing, { ...told, op: 'change' });
-      else delta.set(thing, was || told);
-    }
-    for (const told of step.left) {
-      if (OF_THE_WHOLE.includes(told.cause) && i < steps.length - 1) continue;
-      left.set(JSON.stringify([told.thing, told.cause, told.where ?? null]), told);
-    }
-  });
-  return { delta: [...delta.values()], left: [...left.values()] };
 }

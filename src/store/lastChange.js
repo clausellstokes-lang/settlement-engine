@@ -25,6 +25,8 @@
  */
 import { isCanonSave } from '../domain/campaign/canon.js';
 import { readEdits } from '../domain/editKit/editEntry.js';
+import { addressAt, rowOfSave, viewerOf } from './lastChangeReads.js';
+export { addressAt, rowOfSave, viewerOf };
 
 export const LAST_CHANGE_KEY = 'lastChange';
 /** The key of the working copy (`townEditSession.js :: TOWN_EDIT_KEY`, held equal by its case): that module is not loaded with the page. */
@@ -54,8 +56,6 @@ export const partEntriesOf = (edits, address) => readEdits(edits).filter((e) => 
 /** The pair of notes of a row. @param {any} notes @returns {Notes} */
 export const notesPairOf = (notes) => ({ dmNotes: String(notes?.dmNotes || ''), aiGuidance: String(notes?.aiGuidance || '') });
 
-/** A part's address on one side of its change. @param {PartHalf} half @param {Side} side */
-export const addressAt = (half, side) => (side === 'before' ? half.addressBefore ?? half.address : half.address);
 
 /**
  * Does the row hold this side of a half? A half of the record is held by no settlement in play.
@@ -73,11 +73,6 @@ export function holdsSide(half, side, row) {
 /** Does the row still hold the change: every half of it on one of its two sides? @param {LastChange} change @param {any} row */
 export const stillHeld = (change, row) => change.halves.every((h) => holdsSide(h, 'after', row) || holdsSide(h, 'before', row));
 
-/** @param {any} state @param {unknown} saveId */
-export const rowOfSave = (state, saveId) => (Array.isArray(state?.savedSettlements) ? state.savedSettlements : [])
-  .find((/** @type {any} */ r) => r && String(r.id) === String(saveId)) || null;
-/** @param {any} state @returns {string | null} */
-export const viewerOf = (state) => (state?.auth?.user?.id != null ? String(state.auth.user.id) : null);
 /** @param {any} state @returns {LastChange | null} */
 export const lastChangeOf = (state) => state?.[LAST_CHANGE_KEY] ?? null;
 

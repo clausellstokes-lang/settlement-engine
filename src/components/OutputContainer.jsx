@@ -85,7 +85,7 @@ import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 // effective lines the viewerCanAuthor alignment below costs — this file sits
 // EXACTLY at the 600-line components ceiling, so additions must be net-zero.
 import {
-  ChangeLogTab, DMCompassTab, DailyLifeTab, DefenseTab, DeityAssignmentPanel, EconomicsTab, FaithTab, HistoryTab,
+  ChangeLogTab, ChronicleTab, DMCompassTab, DailyLifeTab, DefenseTab, DeityAssignmentPanel, EconomicsTab, FaithTab, HistoryTab,
   MagicTab, NPCsTab, NotesTab, OverviewTab, PlotHooksTab, PowerTab, RelationshipsTab, ResourcesTab, RumorsTab,
   ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab,
 } from './dossier/dossierLazyTabs.js';
@@ -691,7 +691,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     if (community) return community.node;
     switch (selectedTab) {
       case 'plot_hooks': return <PlotHooksTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
-      case 'chronicle':  return <ChangeLogTab save={liveSaveEntry} played={chronicle} />;
+      case 'chronicle':  return <ChangeLogTab save={liveSaveEntry} played={chronicle.length > 0 && <ChronicleTab entries={chronicle} />} />;
       case 'versions':   return <VersionsTab save={liveSaveEntry} />;
       case 'daily_life': return <DailyLifeTab settlement={s} aiSettlement={aiSettlement} publicDossier={publicDossier} playerView={playerView} />;
       // Traditions — the founding-traditions register (THE TRADITIONS wave, T-1).

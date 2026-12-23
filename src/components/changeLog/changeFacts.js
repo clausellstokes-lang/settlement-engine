@@ -12,14 +12,14 @@ import { printedGovernmentName } from '../../data/governmentGrid.js';
 import { withOwnWords } from '../../domain/editKit/ownWords.js';
 import { readEdits } from '../../domain/editKit/editEntry.js';
 import { partAt, partFrame } from '../../domain/editKit/partFields.js';
-import { addressAt } from '../../store/lastChange.js';
+import { addressAt } from '../../store/lastChangeReads.js';
 import { eventOf, tensionOf } from '../new/tabs/historyView.js';
 import { upperFirst } from '../new/tabs/economicsView.js';
 import { headIn } from '../../design/organic/deviceChoices.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
 import { crisisName, forItsSize, instName, summary } from '../townPages/changeSummary.js';
 import { rulersMoved } from '../townPages/heldNames.js';
-import { tellTogether } from '../townPages/useChosenSteps.js';
+import { tellTogether } from '../townPages/tellTogether.js';
 
 /**
  * changeLog/changeFacts.js: WHAT A SAVED CHANGE DID, AS FACTS (CHRONICLE 1). From the halves of the one change the bookmark's "Undo" knows

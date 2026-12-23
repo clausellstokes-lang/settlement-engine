@@ -12,7 +12,7 @@
  * @typedef {import('../../domain/changeLog/changeLog.js').Act} Act
  */
 import { joinLogs, kindsOf, readChangeLog, withEntry } from '../../domain/changeLog/changeLog.js';
-import { rowOfSave, viewerOf } from '../../store/lastChange.js';
+import { rowOfSave, viewerOf } from '../../store/lastChangeReads.js';
 import { writeChangeLog } from '../../lib/changeLogRow.js';
 import { cardMaker } from './cardMaker.js';
 

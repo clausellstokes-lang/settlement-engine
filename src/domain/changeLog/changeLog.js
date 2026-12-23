@@ -44,7 +44,7 @@ const ACTS = Object.freeze(['add', 'remove', 'change', 'rename', 'choose', 'rest
 /** The most a stored thing may hold: letters of a name, of a label, of a line; acts, names and lines in one. */
 const MOST = Object.freeze({ id: 160, name: 300, label: 80, text: 4000, acts: 60, names: 120, lines: 60, cards: 40 });
 
-/** @param {unknown} v @returns {v is Record<string, any>} */
+/** @param {unknown} v @returns {v is Record<string, unknown>} */
 const isRecord = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 /** @param {unknown} v @param {number} most @returns {string} */
 const text = (v, most) => (typeof v === 'string' ? v.slice(0, most).trim() : '');
@@ -52,7 +52,7 @@ const text = (v, most) => (typeof v === 'string' ? v.slice(0, most).trim() : '')
 const names = (v) => (Array.isArray(v) ? v.slice(0, MOST.names).map((n) => text(n, MOST.name)).filter(Boolean) : []);
 /** @param {unknown} v @returns {Pair | null} */
 const pair = (v) => (isRecord(v) && text(v.now, MOST.name) ? { was: text(v.was, MOST.name), now: text(v.now, MOST.name) } : null);
-/** Only what holds something. @template {Record<string, any>} T @param {T} o @returns {Partial<T>} */
+/** Only what holds something. @template {Record<string, unknown>} T @param {T} o @returns {Partial<T>} */
 const filled = (o) => /** @type {Partial<T>} */ (Object.fromEntries(Object.entries(o).filter(([, v]) => (Array.isArray(v) || typeof v === 'string' ? v.length > 0 : v != null))));
 
 /** The kinds a list of acts stands under, in the choice's order. @param {ReadonlyArray<Act>} acts @returns {Kind[]} */
@@ -60,11 +60,11 @@ export const kindsOf = (acts) => KINDS.filter((kind) => acts.some((a) => KIND_OF
 
 /** @param {unknown} raw @returns {Act | null} */
 function readAct(raw) {
-  if (!isRecord(raw) || !ACTS.includes(raw.act) || typeof raw.of !== 'string' || !Object.hasOwn(KIND_OF, raw.of)) return null;
-  const n = Number.isInteger(raw.n) && raw.n > 0 && raw.n < 1000 ? raw.n : null;
+  if (!isRecord(raw) || !ACTS.includes(text(raw.act, MOST.id)) || typeof raw.of !== 'string' || !Object.hasOwn(KIND_OF, raw.of)) return null;
+  const n = typeof raw.n === 'number' && Number.isInteger(raw.n) && raw.n > 0 && raw.n < 1000 ? raw.n : null;
   const act = /** @type {Act} */ ({ act: raw.act, of: raw.of, ...filled({ id: text(raw.id, MOST.id), name: text(raw.name, MOST.name), was: text(raw.was, MOST.name),
     other: text(raw.other, MOST.name), otherId: text(raw.otherId, MOST.id), fields: names(raw.fields).slice(0, 20), n, part: text(raw.part, MOST.id),
-    on: ['card', 'place', 'tie', 'quarrel'].includes(raw.on) ? raw.on : '' }) });
+    on: ['card', 'place', 'tie', 'quarrel'].find((on) => on === raw.on) || '' }) });
   // what a sentence cannot be made without
   if (act.of === 'notes') return act.fields ? act : null;
   if (act.of === 'rumour') return act;
