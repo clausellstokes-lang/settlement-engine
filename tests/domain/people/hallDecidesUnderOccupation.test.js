@@ -38,7 +38,8 @@ const FIRST = /^Nobody at the head of .+ answers to a criminal house, and no cri
 /** seed -> [what the page says beside the hall line at 0ea65f574, the town's crime structure (factsOf(record).crime)] */
 const OUTSIDE = {
   // RE-AIMED 2026-12-22 (the grid's law): were the reader's r2s-occupied-town-1 and -city-1 (the guard r2r-city-0 below likewise)
-  'r2s-occupied-town-0': ['occupied', 'organized'], // the smallest size the second line reaches under an occupation
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-occupied-town-0, whose hall reads adversarial now
+  'r2s-occupied-village-2': ['occupied', 'organized'], // the smallest size the second line reaches under an occupation
   // RE-AIMED 2026-12-23 (81215189b0, R126: Organized Crime stands with a share wherever something supports it, so more halls read "adversarial"):
   // were city-0 and metropolis-0 (the guard r2r-town-44 below likewise); each is the first of its family whose hall stands at none beside a syndicate
   'r2s-occupied-city-3': ['occupied', 'organized'],
@@ -53,7 +54,8 @@ const OUTSIDE = {
   // (semi-organized), is metropolis-6 (6 9 10 13 19 of 200; 15 holds a syndicate)
   'r2s-infiltrated-metropolis-6': ['Vulnerable (decisions shaped from outside)', 'semi-organized'],
 };
-const GUARD = ['r2r-city-1', 'r2r-town-3']; // calm syndicate towns: the line still clears the three
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-16 was r2r-town-3, whose hall is corrupted now
+const GUARD = ['r2r-city-1', 'r2r-town-16']; // calm syndicate towns: the line still clears the three
 
 /** @type {Record<string, any>} */
 const births = {};

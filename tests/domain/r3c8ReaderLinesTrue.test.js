@@ -32,7 +32,9 @@ const cfgFor = (seed) => {
   const c = /** @type {RegExpMatchArray} */ (seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-(\d+)$/));
   return birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [c[1]], selectedStressesRandom: false, settType: c[2] });
 };
-const READER_TOWNS = ['r2r-city-44', 'r2r-thorp-41', 'r2r-town-19', 'r2s-under_siege-village-2', 'r2s-under_siege-metropolis-0'];
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2s-under_siege-metropolis-0 prints no line of the sixty-to-
+// ninety years now; the next besieged metropolis that does is -3 (Kynopegai, a siege 63 years gone)
+const READER_TOWNS = ['r2r-city-44', 'r2r-thorp-41', 'r2r-town-19', 'r2s-under_siege-village-2', 'r2s-under_siege-metropolis-3'];
 /** L05's: the famine thorp, the reader's four other livestock towns, and towns whose rows keep the claim. */
 const CHAIN_TOWNS = ['r2s-famine-thorp-1', 'r2r-thorp-37', 'r2r-thorp-14', 'r2r-town-29', 'r2r-city-11', 'r2s-famine-village-0', 'r2r-metropolis-0', 'r2r-city-0', 'r2r-metropolis-3', 'r2s-famine-city-3', 'r2s-infiltrated-thorp-3'];
 /** The record's elder age words at their oldest year (npcData.js, the elder band). */
@@ -150,7 +152,9 @@ describe('L14: the noble subordinate line is not drawn of a body the record give
   const SUBORDINATE = /still (?:has its|have their) titles, but/;
   /** @type {Array<any>} */ let nobleTowns = [];
   beforeAll(() => {
-    nobleTowns = ['r2r-metropolis-33', 'r2r-village-27', 'r2r-town-13', 'r2r-city-21']
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): r2r-town-13 and r2r-city-21 draw the line no longer; the
+    // lowest r2r town and city that do are -15 (the Gentry) and -1 (the Nobility)
+    nobleTowns = ['r2r-metropolis-33', 'r2r-village-27', 'r2r-town-15', 'r2r-city-1']
       // its rule belongs to the seat law before the grid's: a crisis's creditor body beside the noble powers
       .map((seed) => generateSettlementPipeline({ ...cfgFor(seed), _seatLawVersion: 2 }, null, { seed, customContent: {} }));
   }, 120000);

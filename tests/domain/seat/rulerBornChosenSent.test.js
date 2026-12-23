@@ -162,7 +162,9 @@ describe('a crisis\'s council is one power\'s', () => {
     const calm = { selectedStressesRandom: false, selectedStresses: [] };
     const council = (/** @type {any} */ step) => step.delta.filter((/** @type {any} */ l) => l.thing.kind === 'government').map((/** @type {any} */ l) => [l.op, l.thing.name]);
     /** @type {string[]} */ const kinds = [];
-    expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, string, any]>} */ ([['town', 'add-0', {}], ...Array.from({ length: 10 }, (_, i) => ['city', `add-m-${i}`, { priorityMilitary: 95, priorityEconomy: 20 }])]), ([tier, seed, more]) => {
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): none of add-m-0 to -9 is born under a military seat any more;
+    // of 0 to 199 the first two that are, -97 (a council) and -116 (an office), are read beside them
+    expectNoSeedFailures(collectSeedFailures(/** @type {Array<[string, string, any]>} */ ([['town', 'add-0', {}], ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 97, 116].map((i) => ['city', `add-m-${i}`, { priorityMilitary: 95, priorityEconomy: 20 }])]), ([tier, seed, more]) => {
       const s = forge(tier, seed, { ...calm, ...more });
       const { kind, way } = s.powerStructure.seat;
       const military = kind === 'military' && way !== 'crown';

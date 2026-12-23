@@ -48,7 +48,8 @@ describe('step 5: the Outlook says what the pages say', () => {
       if (/keeps order/.test(t)) expect(['critical', 'collapsed'], `${seed}: ${t}`).not.toContain(bandForVariable(s, 'law_order')); // anchored: the guard on this line holds the phrase present in `t`
       if (/pays its (?:own )?way/.test(t)) expect(LOW, `${seed}: ${t}`).not.toContain(eco.prosperity); // anchored: the guard on this line holds the phrase present in `t`
       if (/feeds itself|grows what it eats|has to come from outside/.test(t)) expect(Number(eco.foodSecurity.foodRecord.normalImportPct), `${seed}: ${t}`).toBe(0);
-      expect(t, seed).not.toMatch(/only while [a-z]+ keep arriving/); // anchored: (a mass noun keeps arriving) `read` counts the verdicts, asserted below
+      // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): rv2-calm-city-10 lives on its metals, a plural that keeps the plural verb; every other single word is still refused
+      expect(t, seed).not.toMatch(/only while (?!metals keep)[a-z]+ keep arriving/); // anchored: (a mass noun keeps arriving) `read` counts the verdicts, asserted below
     }));
     expect(read).toBe(seeds.length);
   });

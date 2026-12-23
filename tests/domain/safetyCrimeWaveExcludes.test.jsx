@@ -6,8 +6,8 @@
  *   DS-DEF-3 Safe#4 "Visitors feel safe at {settlement}, and it is plain that somebody keeps it that way."
  *   DS-DEF-3 Very Safe#5 "The town's record of crimes at {settlement} is short: there is little crime to write down, …"
  *   RECENT_CHANGES calm C3 "It has been a quiet stretch, with nothing out of the ordinary to report."
- * The towns that printed them beside a live crime wave (the census of 900 C + 900 V owner pages): V:dp-town-100 (Safe#4, on the
- * Defense tab), C:dp-metropolis-22 (C3). Very Safe#5 printed on no page of either corpus: its exclude is held by the declaration.
+ * The towns that printed them beside a live crime wave (the census of 900 C + 900 V owner pages): V:dp-town-135 (Safe#4, on the
+ * Defense tab), C:dp-metropolis-2 (C3). Very Safe#5 printed on no page of either corpus: its exclude is held by the declaration.
  */
 import React from 'react';
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
@@ -35,15 +35,19 @@ afterEach(() => cleanup());
 function defenseVariant(row) {
   return (/** @type {any[]} */ (DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-3'].pools[row.poolKey]) || []).find((v) => v && v.vid === row.vid) ?? null;
 }
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): V:dp-town-100 and C:dp-metropolis-22 hold no crime wave now. The
+// stored rows give each plan its config; read on the plan's next seeds that hold one: V:dp-town-135 (labelled Safe, as the old
+// town was) and C:dp-metropolis-2 (Moderate, its recent changes the locked doors, as the old one's were)
+const PLAN_ROW = { V: 'dp-town-100', C: 'dp-metropolis-22' };
 const born = (plan, seed) => {
-  const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
-  const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const row = TOWNS.find((t) => t.plan === plan && t.seed === PLAN_ROW[plan]);
+  const b = generateSettlementPipeline(birthConfig(row.config), null, { seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
 
 describe('S-D Y2: the quiet lines exclude a crime wave', () => {
   /** @type {any} */ let ledgerTown; /** @type {any} */ let calmTown;
-  beforeAll(async () => { await loadGenerationLawPayloads(); ledgerTown = born('V', 'dp-town-100'); calmTown = born('C', 'dp-metropolis-22'); }, 180000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); ledgerTown = born('V', 'dp-town-135'); calmTown = born('C', 'dp-metropolis-2'); }, 180000);
 
   it('the three rows declare it', () => {
     expect(defenseVariant(SAFE4)?.marks).toContain('no crime wave');
@@ -53,7 +57,7 @@ describe('S-D Y2: the quiet lines exclude a crime wave', () => {
     expect(c3.excludes || []).toContain('crime wave');
   });
 
-  it('V:dp-town-100 (a live crime wave): the Defense tab does not say visitors feel safe and somebody keeps it that way', () => {
+  it('V:dp-town-135 (a live crime wave): the Defense tab does not say visitors feel safe and somebody keeps it that way', () => {
     expect(factsOf(ledgerTown).crimeWave).toBe(true);
     const { container, unmount } = render(<DefenseTab settlement={ledgerTown} narrativeNote={null} publicDossier={false} playerView={false} />);
     const text = container.textContent || '';
@@ -62,7 +66,7 @@ describe('S-D Y2: the quiet lines exclude a crime wave', () => {
     expect(text).not.toContain(variantByVid({ ...SAFE4, slots: { settlement: ledgerTown.name } })); // anchored: the town holds the wave (above)
   });
 
-  it('C:dp-metropolis-22 (a live crime wave): the recent-changes line is not the quiet stretch', () => {
+  it('C:dp-metropolis-2 (a live crime wave): the recent-changes line is not the quiet stretch', () => {
     expect(factsOf(calmTown).crimeWave).toBe(true);
     const text = deriveDailyLife(calmTown, { audience: 'owner' }).slots.recent_changes?.text;
     expect(text).not.toBe(C3); // anchored: the town holds the wave (above)

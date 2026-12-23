@@ -6,7 +6,7 @@
  * the office's own slot and the town held TWO holders of one office on 2 of 5 reroll seeds. Now her `role` and the tie rows that
  * copy it hold the office's BASE word, as the line writes them, so every rule that reads a role reads what it read at the line
  * by construction; her form ("Elder Priestess") is printed by the one print door (`officeHolderForms.js :: officeAsHeld`).
- * Here: (1) on V dp-village-127 and -126, no stored role leaf (`role`, `npc1Role`, `npc2Role`) holds an office's holder form, and
+ * Here: (1) on V dp-village-16 and -126, no stored role leaf (`role`, `npc1Role`, `npc2Role`) holds an office's holder form, and
  * her card prints her form through the door; (2) the reader's case: her card, edited (so kept), over five people rerolls: ONE
  * holder of the office each time, and she keeps its slot. RED (2) at 61c58ed56 (the stored "Elder Priestess").
  */
@@ -24,10 +24,12 @@ const FORMS = new Set(Object.values(OFFICE_HOLDER_FORMS).flatMap((f) => Object.v
 /** an office or any of its holder forms -> the office */
 const OFFICE_OF = (/** @type {unknown} */ w) => { for (const [office, f] of Object.entries(OFFICE_HOLDER_FORMS)) if (w === office || Object.values(f).includes(w)) return office; return null; };
 /** @type {Record<string, any>} */ const born = {};
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-village-16 was dp-village-127, which holds no woman in a holder's office now;
+// the lowest plan-V village with one, an Elder Priestess
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
-  for (const seed of ['dp-village-127', 'dp-village-126']) {
+  for (const seed of ['dp-village-16', 'dp-village-126']) {
     const row = rows.find((/** @type {any} */ r) => r.seed === seed);
     // its rule belongs to the seat law before the grid's
     born[seed] = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
@@ -35,7 +37,7 @@ beforeAll(async () => {
 }, 600_000);
 
 describe('127-33: STORED, the base word; PRINTED, her form through the one door', () => {
-  for (const seed of ['dp-village-127', 'dp-village-126']) {
+  for (const seed of ['dp-village-16', 'dp-village-126']) {
     test(`V ${seed}: no stored role leaf holds a holder form; the woman holder prints hers`, () => {
       const t = born[seed];
       // 127-40 N3: and the identity an envoy road writes into the realm's ledger (`envoyCasting.js :: rosterIdentity`,

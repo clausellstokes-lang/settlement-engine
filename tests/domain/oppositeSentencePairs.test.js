@@ -14,10 +14,10 @@
  *          births; its matcher matches its own leaf text, and its variant's head prints: found by the side's matcher, or,
  *          where the printed head is a cut under the FLOOR (below), drawn by the ledger with the site mount's cut of its text
  *          (`generalDeskRead.js :: siteClause`) on the page.
- *   ARM 4 (no cell left empty): on ARM 1's births and dz-city-101, wherever the key of DS-DEF-2 `CHAIN: food trades failing`,
+ *   ARM 4 (no cell left empty): on ARM 1's births and dz-town-176, wherever the key of DS-DEF-2 `CHAIN: food trades failing`,
  *          DS-DEF-2 `Economic Survival: WEAK` or DS-GEN-17 `GARRISONED` holds (the desks' own key functions), the eligible set
  *          (`stateProseKernel.js :: eligibleVariants`, the desks' own entry answers) is not empty, but for the ONE NAMED
- *          exception, keyed by seed and cause: dz-city-101, GEN-17 GARRISONED, crisis `occupied` (`no crisis: occupied`
+ *          exception, keyed by seed and cause: dz-town-176, GEN-17 GARRISONED, crisis `occupied` (`no crisis: occupied`
  *          refuses v1 and v2; empty at 244fa84ef by the same marks). The arm reds too if that exception stops being empty.
  *   ARM 5 (the chair, 2026-11-23 03:45 and 03:55): DS-DEF-2 Economic Survival: WEAK v1's and v2's OLD words
  *          (`PINNED_OLD_WORDS`; each re-worded in place through its WORD_CORRECTIONS row) print on 0 pages of ARM 1's births
@@ -108,9 +108,11 @@ const CELLS = Object.freeze([
   ['DS-DEF-2 Economic Survival: WEAK', DOSSIER_STATE_PROSE_DEFENSE['DS-DEF-2'], 'Economic Survival: WEAK', (/** @type {any} */ s) => economicRowPoolKey(s?.defenseProfile?.scores?.economic)],
   ['DS-GEN-17 GARRISONED', DOSSIER_STATE_PROSE_GENERAL['DS-GEN-17'], 'GARRISONED', (/** @type {any} */ s) => institutionsPoolKey(s?.economicState?.compound?.inst, s)],
 ]);
-/** THE ONE NAMED EXCEPTION, keyed by seed and cause; never a widened rule. */
+/** THE ONE NAMED EXCEPTION, keyed by seed and cause; never a widened rule.
+ * RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was dz-city-101, whose compound is administered now, no
+ * garrison; of the cities, towns and metropolises 0 to 199 dz-town-176 is the one occupied place whose garrisoned cell is empty */
 const EMPTY_EXCEPTIONS = Object.freeze([
-  Object.freeze({ seed: 'dz-city-101', cell: 'DS-GEN-17 GARRISONED', crisisKind: 'occupied', cause: '`no crisis: occupied` refuses v1 and v2' }),
+  Object.freeze({ seed: 'dz-town-176', cell: 'DS-GEN-17 GARRISONED', crisisKind: 'occupied', cause: '`no crisis: occupied` refuses v1 and v2' }),
 ]);
 
 describe('DISAGREE: no page prints both sides of an opposite pair', () => {
@@ -186,7 +188,7 @@ describe('DISAGREE: no page prints both sides of an opposite pair', () => {
       }
     }
     expect(empty).toEqual(EMPTY_EXCEPTIONS.map((e) => `${e.seed}: ${e.cell} (NAMED: crisis ${e.crisisKind}, ${e.cause})`));
-  }, 120_000); // its own budget: the births of ARM 1, reused, and dz-city-101
+  }, 120_000); // its own budget: the births of ARM 1, reused, and dz-town-176
 
   it('ARM 5: a re-worded line\'s old words print on 0 pages, and the matcher reads them', async () => {
     const printed = [];

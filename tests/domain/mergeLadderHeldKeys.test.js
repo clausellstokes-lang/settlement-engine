@@ -314,7 +314,7 @@ describe('EM-R8 — the escalation ladder never overwrites a HELD key, and the r
       // JOINED E7: town|germanic|plains|crossroads|civilized|golden-master-v3. LEFT E8: metropolis|germanic|desert|road|civilized|
       // golden-master-v3. Every escalation still EXHAUSTS and the layer channel is still silent (this arm green at the tip).
       // 2026-12-22, THE WHOLE COPY (DIAL 1; record docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master.json), measured by this file's census: E7 23 -> 21, E8 4 held.
-      .toEqual([['E7 terrain to desert', 21], ['E8 culture to norse', 4]]);
+      .toEqual([['E7 terrain to desert', 12], ['E8 culture to norse', 5]]); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): E7 21 -> 12, E8 4 -> 5, measured by this file's census
     // 2026-10-31, the GS-2 merge (lane G2, ODQ §934.101) then chair ruling X-29 (cure lane T13), each measured:
     // GS-2 re-dealt the world-fact re-derivations, E7 30 -> 31 and E8 10 -> 9, and its derived conflicts put TWO
     // power-card trials on the layer channel, exhausting on V-EVIDENCE-CONFLICT; the X-29 restatement of the receipt's
@@ -331,7 +331,7 @@ describe('EM-R8 — the escalation ladder never overwrites a HELD key, and the r
     expect(Object.entries(liveById).sort(), 'what the cure LEAVES on the world-fact channel: ONE '
       + 'REFERENTIAL cross-key check, and no prose-count or citation check at all. EM-B2b owns this seam '
       + '(EM-R7 §6 declares it dark)')
-      .toEqual([['V-DEFENSE-INST', 25]]); // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): the same escalation counts as A2 (E7 22 + E8 5): 24 -> 27, measured by this file's own census at the golden's tree 8c11f73ea; STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d): the same escalation counts as A2 (E7 21 + E8 3): 21 -> 24; // 2026-11-05 (LANDING-5, by stage): 35 -> 37 -> 36 -> 16 -> 17 -> 23 -> 26 -> 21 at the same seven steps as E7/E8 above
+      .toEqual([['V-DEFENSE-INST', 17]]); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 25 -> 17, one a noisy trial as before; 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): the same escalation counts as A2 (E7 22 + E8 5): 24 -> 27, measured by this file's own census at the golden's tree 8c11f73ea; STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d): the same escalation counts as A2 (E7 21 + E8 3): 21 -> 24; // 2026-11-05 (LANDING-5, by stage): 35 -> 37 -> 36 -> 16 -> 17 -> 23 -> 26 -> 21 at the same seven steps as E7/E8 above
     // 2026-10-31, the GS-2 merge then chair ruling X-29 (cure lane T13): V-EVIDENCE-CONFLICT 8 -> 9 at the GS-2 re-deal,
     // then 9 -> 0, because the post-pass now restates the conflict citations from the merged record; V-DEFENSE-INST
     // unmoved at 35. The roster of what the cure leaves shrinks to one id.
@@ -405,7 +405,7 @@ describe('EM-R8 — the escalation ladder never overwrites a HELD key, and the r
     // (BAR7-LINES, 870e80030; point 25's d94dbdcba reads 61): a pair's second tie in the first's sense re-deals the rival ties a conflict rides on
     // (its declared conflicts, 29 of the 525), so one more trial's conflict citations are rebuilt by the post-pass. `foreign` stays empty.
     // RE-KEYED at THE WHOLE COPY (2026-12-22, DIAL 1, BY MEASUREMENT; the record named at A2): 62 -> 47: the ties and quarrels are dealt anew. `foreign` stays empty.
-    expect(all.filter((trial) => trial.conflictsRestated).length, 'trials whose conflict citations the post-pass rebuilt').toBe(47);
+    expect(all.filter((trial) => trial.conflictsRestated).length, 'trials whose conflict citations the post-pass rebuilt').toBe(40); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 47 -> 40, measured
     const foreign = all.filter((trial) => trial.citesOwn === false).map((trial) => `${trial.label} ${trial.key}`);
     // anchored: the line above proves the restatement fires on twelve live trials, so silence here is a cure.
     expect(foreign, `the receipt cites a conflict list that is not the merged record's own:\n${foreign.join('\n')}`).toEqual([]);
@@ -514,7 +514,7 @@ describe('EM-R8 — the escalation ladder never overwrites a HELD key, and the r
     // 2026-11-05 (LANDING-5, by stage): 463 -> 461 -> 462 -> 482 -> 481 -> 475 -> 472 -> 477 at the seven steps A2 names (noisy 35 -> 21).
     // STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d; the draft names it for the merge seat): measured at the signed tree EQUAL to the lane's own tip 69b53decd: 477 -> 474.
     // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): 474 -> 471, measured by this file's census at the golden's tree 8c11f73ea (A2's same cause: three more escalating trials).
-    expect(quiet.length, 'the trials in which no rung fires at all').toBe(473);
+    expect(quiet.length, 'the trials in which no rung fires at all').toBe(481); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 473 -> 481 (noisy 25 -> 17)
     // anchored: 463 of 498 trials are quiet by the expectation above, so this list is drawn from a live set.
     expect(noisyRepairs, `repairs moved with no rung firing at all:\n${noisyRepairs.join('\n')}`).toEqual([]);
     // anchored: the same census carries 35 noisy trials (A2), so the explanation below is exercised.
@@ -532,13 +532,13 @@ describe('EM-R8 — the escalation ladder never overwrites a HELD key, and the r
     // 2026-11-05 (LANDING-5, by stage, as A5): 463 -> 477.
     // STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d; the draft names it for the merge seat): measured at the signed tree EQUAL to the lane's own tip 69b53decd: 477 -> 474.
     // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): 474 -> 471, as A5.
-    expect(quiet.length, 'the quiet trials, which are 473 of 498 once the ladder stops repairing held facts').toBe(473);
+    expect(quiet.length, 'the quiet trials, which are 481 of 498 once the ladder stops repairing held facts').toBe(481); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 473 -> 481
     const drifted = quiet.filter((trial) => !trial.mergedIsPipeline).map((trial) => `${trial.label} ${trial.key}`);
     // anchored: `quiet` is 463 rows by the expectation above.
     expect(drifted, 'a quiet trial whose merged record is not mergeTree + '
       + `recomputeReceipts of its own inputs — the guard changed something while doing nothing:\n${drifted.join('\n')}`).toEqual([]);
     const noisy = all.filter((trial) => trial.escalations.length > 0);
-    expect(noisy.length, 'and the blast radius of the ladder is exactly the config channel A2 measures').toBe(25); // 2026-12-22, THE WHOLE COPY: 27 -> 25; // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): as A2 (498 - 471): 24 -> 27; // STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d): the same escalation counts as A2 (498 - 474): 21 -> 24; // X-29: 40 -> 35; 2026-11-05 (LANDING-5, by stage): 35 -> 21
+    expect(noisy.length, 'and the blast radius of the ladder is exactly the config channel A2 measures').toBe(17); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 25 -> 17; // 2026-12-22, THE WHOLE COPY: 27 -> 25; // 2026-11-15, the close of the tail round (TAIL-CLOSE-DOORS-4; the owner's word, 2026-11-15 06:00 UTC, in the chair's chat; record docs/shift-records/2026-11-15-the-close-of-the-tail-round.json): as A2 (498 - 471): 24 -> 27; // STYLE-2-MERGE point 47 (2026-11-13, the COHERENCE-AGREE merge 22cc9ef7d): the same escalation counts as A2 (498 - 474): 21 -> 24; // X-29: 40 -> 35; 2026-11-05 (LANDING-5, by stage): 35 -> 21
   }, SLOW);
 
   it('A7 · the chain: determinism and undo hold, and the power card stops making history it did not make', () => {

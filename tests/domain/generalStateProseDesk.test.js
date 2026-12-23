@@ -1311,7 +1311,9 @@ describe('the history chapter', () => {
     // beyond a generation — while generated history is mostly centuries old. Both halves are
     // counted here: the day either the ladder or the generator moves, this arm moves with it.
     let events = 0; let beyond = 0; let anchoredReligious = 0;
-    for (const seed of ['sf-test-2026-04', 'gen2-a', 'gen2-b']) {
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was 'sf-test-2026-04', 'gen2-a' and 'gen2-b', none of which draws an
+    // anchored religious event now; 'gen2-2' is the lowest of gen2-0 to -199 that does, and takes the first one's place
+    for (const seed of ['gen2-2', 'gen2-a', 'gen2-b']) {
       for (const settType of ['hamlet', 'town', 'city', 'metropolis']) {
         const s = generateSettlementPipeline(
           { settType, culture: 'germanic', tradeRouteAccess: 'road' }, null, { seed, customContent: {} },
@@ -1854,7 +1856,9 @@ describe('DS-GEN-8 — the remnant, the fallen city and the steadings (a lawful 
     // same-seed shift none of the twelve wrote a ruin; ruin-9 and ruin-10 are the first that do.
     const SEEDS = ['sf-test-2026-04', 'gen3-a', 'gen3-b', 'gen3-c', 'gen3-e', 'gen3-f',
       'gen3-g', 'gen3-h', 'ruin-1', 'ruin-2', 'ruin-3', 'ruin-4', 'ruin-5', 'ruin-6', 'ruin-7',
-      'ruin-8', 'ruin-9', 'ruin-10'];
+      'ruin-8', 'ruin-9', 'ruin-10',
+      // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): none of the above writes a ruin now; ruin-11 and ruin-13 are the first that do
+      'ruin-11', 'ruin-12', 'ruin-13'];
     const site = { settType: 'city', culture: 'celtic', terrainOverride: 'hills', tradeRouteAccess: 'river' };
     /** @param {object} config @param {string} seed */
     const ruinOf = (config, seed) => generateSettlementPipeline(config, null, { seed, customContent: {} })
