@@ -207,7 +207,10 @@ function g6World(kind) {
         // the lower metropolis curve between 15,000 and 60,000 seats fewer druid rows, and the five
         // seeds a cell (-0..-4) read exactly 40 magic-free druid rows against the arms' "> 40";
         // the same family's next seed (-5) is added in every cell.
-        for (let i = 0; i < 6; i++) {
+        // Eight seeds a cell from 2026-12-23 (DIAL 5: the trades' own chance and the budget of houses, 3d53e4737e): six read
+        // exactly 40 magic-free druid rows and 19 magic ones against the arms' "> 40" and "> 20"; seven read
+        // exactly 20 magic ones, so the next two seeds (-6, -7) are added in every cell, and the arms' figures stand.
+        for (let i = 0; i < 8; i++) {
           out.push(generateSettlementPipeline(
             { settType, culture, terrainOverride: 'forest', tradeRouteAccess: i % 2 ? 'isolated' : 'road',
               priorityReligion: 90, ...G6_WORLDS[kind] },
