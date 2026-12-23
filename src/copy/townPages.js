@@ -372,6 +372,15 @@ export function refusalLine(code, town, detail) {
     // A REMOVED RUMOUR STILL SHOWN (RUMOURS EDIT 2; the chair's words of 2026-12-21): its showing not taken back; the press refused
     case 'take_back_failed': return 'The rumour is deleted, but readers may still see it. Try again.';
     case 'press_failed': return SHARING.updateFailed;
+    // A CHANGE THE SERVER DID NOT ANSWER (EDIT SERVICE; the chair's words of 2026-12-23): the codes of lib/townChangeRefusal.js
+    case 'server_busy': return 'Too many changes were made from here. Wait a while, then press it again.';
+    case 'server_unreached': return 'This was not changed. Check your connection, then try again.';
+    // `detail`: whether anything is chosen that "Save" would keep
+    case 'server_version': return `SettlementForge was updated. ${detail ? 'Press \u201cSave\u201d to keep what you have, then reload the page.' : 'Reload the page.'}`;
+    case 'signed_out':
+    case 'session_superseded': return 'You are signed out. Sign in, then try again.';
+    case 'account_inactive': return 'Account not active. The settlement is unchanged. If this is wrong, write to Support.';
+    case 'settlement_too_large': return 'This settlement is too large to change here. Trying again meets the same limit.';
     default: return 'This was not changed. Try again.';
   }
 }

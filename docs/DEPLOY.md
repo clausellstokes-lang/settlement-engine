@@ -121,6 +121,10 @@ The owner's steps (docs/DESIGN_ENGINE_SERVICE.md "What the owner does"), once:
    together besides, in `system_config` under `engine_signed_out_rate_limit`
    (`{"capacity": 1200, "refill_per_sec": 20}`): a change holds within a minute without a deploy,
    and a capacity of 0 closes forging without an account. An account is never counted there.
+   The changes of a saved settlement have a count of their own, `TOWN_CHANGE_RATE_LIMITS` in the
+   same file (90 a minute and 1,000 a day per account; staff unlimited): it never touches the count
+   of forgings, and one change may take more than one request (`WORK_BUDGET_MS`, 1,200 ms of
+   working a request).
 
 The order, every time it is turned on:
 
@@ -148,8 +152,10 @@ The order, every time it is turned on:
    restart from zero on rotation: harmless by design, expect it.
 
 **What the engine service serves with the flag on:** a fresh generation, the DM
-re-derivation and the surveyor's settlement preview (`engine-generate`'s `derive` op), and
-section regeneration of NPCs and history (its `regenSection` op). **What still does not, by
+re-derivation and the surveyor's settlement preview (`engine-generate`'s `derive` op),
+section regeneration of NPCs and history (its `regenSection` op), and the changes of a saved
+settlement that work it over: an institution, a crisis, an export and an import, added or removed
+(its `townChange` op; every other change of the town editor is worked in the browser). **What still does not, by
 design, and what each says instead of crashing** (`src/lib/engineAbsentPaths.js`): the
 surveyor's REALM preview says "Realm previews are not available in this build. Settlement
 previews still are."; and three paths are launch-gated — the campaign content-binding review,
