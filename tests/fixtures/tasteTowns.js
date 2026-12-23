@@ -103,9 +103,12 @@ export const INTERESTED_TOWNS = Object.freeze([
     // OF CHOICE: the first rateGrid town cell, in the grid's own order, uncaptured, a town, interested on nothing, its Town hall
     // keeping the treasury: rate-15-0 (index 60; river/random_threat/norse/hills). 66 of the grid's 112 uncaptured towns meet the
     // rule; the first passes every other assertion of both tests unchanged. PAIRED_TOWN keeps rate-9-2 (its own arm, unmoved).
-    seed: 'rate-15-0',
+    // rate-15-0 -> rate-3-0 on 2026-12-23 (DIAL 7, the tuning deals the towns again): rate-15-0's treasury is kept by its Weekly
+    // market now, and rate-3-0's by its Town hall. THE RULE OF CHOICE, unchanged: the first rateGrid town cell, uncaptured, a town,
+    // interested on nothing, its Town hall keeping the treasury: rate-3-0 (index 12; random_trade/random_threat/arabic/riverside).
+    seed: 'rate-3-0',
     config: Object.freeze({
-      settType: 'town', tradeRouteAccess: 'river', monsterThreat: 'random_threat', culture: 'norse', terrainOverride: 'hills',
+      settType: 'town', tradeRouteAccess: 'random_trade', monsterThreat: 'random_threat', culture: 'arabic', terrainOverride: 'riverside',
     }),
   }),
 ]);

@@ -2152,7 +2152,7 @@ describe('SEAM car 5b — THE HOLDER CENSUS: the source of each construction (SI
     // own one row ('Lodging (rooms to let)'), so those five leave, and the forked service stream
     // costs the Town hall its 'Tax payment', so the treasury rows (DS-DEF-8 ×2, DS-ECO-12 ×5,
     // DS-GEN-11 ×5, DS-GEN-3 ×2) are held by the Weekly market instead — same count. No row gained.
-    expect(held.length, 'and it really does keep the records').toBe(60); // STYLE-2-MERGE at the SW-B2 merge (2026-11-09): DS-GEN-11's vouching zero pool leaves (3e9de356e, B·#28): 61 -> 60
+    expect(held.length, 'and it really does keep the records').toBe(58); // 2026-12-23 (DIAL 7), 60 -> 58, one cause, 3d53e4737e (the everyday trades stand by their own chance, the rest gives way): this town has no Listening post and no almshouse now, and has gates; nine rows leave (seven of the ground's, two of the unaffiliated), seven of the gates' come // STYLE-2-MERGE at the SW-B2 merge (2026-11-09): DS-GEN-11's vouching zero pool leaves (3e9de356e, B·#28): 61 -> 60
     expect(licensed.filter((row) => sourceOfForTown(row, clean).standing === 'INTERESTED')).toEqual([]);
   });
 

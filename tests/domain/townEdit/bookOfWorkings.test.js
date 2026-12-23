@@ -12,6 +12,7 @@ import { CARD_KINDS } from '../../../src/domain/display/galleryVeil.js';
 import { loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { getFullCatalogWithTierMeta } from '../../../src/data/institutionLookups.js';
 import { TOWN_CHANGE_REQUESTS } from '../../../src/lib/engineRemote.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { ADDS_THAT_TAKE_IN, bornAs, everyKind, savedRow, takesIn, underAnotherRuler, wire } from '../../helpers/townChangeRuns.js';
 
 /** @type {any} */
@@ -45,7 +46,7 @@ describe('the book of workings', () => {
   }, 60_000);
 
   it('an institution that takes in smaller ones, one or more: three more workings for each, and the answer is the door\'s own', () => {
-    for (const [settType, seed, name, forms, plain, ruled] of ADDS_THAT_TAKE_IN) {
+    const failures = collectSeedFailures(ADDS_THAT_TAKE_IN, ([settType, seed, name, forms, plain, ruled]) => {
       const born = bornAs({ settType }, seed);
       expect([name, takesIn(born, name)]).toEqual([name, forms]);
       for (const [settlement, count] of /** @type {Array<[any, number]>} */ ([[born, plain], [underAnotherRuler(born), ruled]])) {
@@ -56,7 +57,8 @@ describe('the book of workings', () => {
         expect([name, own.ok, whole.workings.length, cut.turns]).toEqual([name, true, count, count]);
         expect([name, JSON.stringify(whole.answer) === JSON.stringify(own), JSON.stringify(cut.answer) === JSON.stringify(own)]).toEqual([name, true, true]);
       }
-    }
+    });
+    expectNoSeedFailures(failures, 'an add that takes in smaller institutions is worked to its end');
   }, 120_000);
 
   it('a conflict its maker changed stays while its crisis goes on, whatever power leaves with the institution', () => {
