@@ -90,9 +90,11 @@ describe('W2-FIX-DATA-7: the census writers in the data lane\'s files (the seven
 describe('W2-FIX-DATA-8: the census writers in the data lane\'s files (the eighth seat)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
-  test('HANDBACK-6 row 3 (ww-1415): the village brewer names alehouses only where one stands; where none does, it supplies the households (r2r-village-16, r2s-monster_pressure-village-1, r2s-insurgency-village-0, r2s-wartime-village-1); a village with an alehouse at the draw keeps the line (r2r-village-15)', async () => {
+  test('HANDBACK-6 row 3 (ww-1415): the village brewer names alehouses only where one stands; where none does, it supplies the households (r2r-village-24, r2s-monster_pressure-village-1, r2s-insurgency-village-0, r2s-wartime-village-60); a village with an alehouse at the draw keeps the line (r2r-village-15)', async () => {
     const { hasInstitution } = await import('../../src/domain/facts/institutions.js');
-    expectNoSeedFailures(collectSeedFailures(['r2r-village-16', 'r2s-monster_pressure-village-1', 'r2s-insurgency-village-0', 'r2s-wartime-village-1'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-village-16 -> -24 and
+    // r2s-wartime-village-1 -> -60, the lowest of each family whose Brewer stands with no house to drink in
+    expectNoSeedFailures(collectSeedFailures(['r2r-village-24', 'r2s-monster_pressure-village-1', 'r2s-insurgency-village-0', 'r2s-wartime-village-60'], (seed) => {
       const town = bornCensus(seed);
       expect(hasInstitution(town, 'tavern'), seed).toBe(false);
       const brewer = (town.institutions || []).find((/** @type {any} */ i) => i.name === 'Brewer');
@@ -103,8 +105,10 @@ describe('W2-FIX-DATA-8: the census writers in the data lane\'s files (the eight
     const kept = bornCensus('r2r-village-15');
     expect(hasInstitution(kept, 'tavern')).toBe(true);
     expect((kept.institutions || []).find((/** @type {any} */ i) => i.name === 'Brewer').desc).toBe('Converts malted grain to ale in quantity. The largest consumer of grain after bread. Supplies alehouses and households.');
-    // the order, measured: the cascade adds r2r-village-24's Ale house after the draw, so it prints the twin, which is true there too
-    const late = bornCensus('r2r-village-24');
+    // the order, measured: the cascade adds r2s-wartime-village-1's Ale house after the draw, so it prints the twin, which is true there too
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-village-24 holds no
+    // Ale house at all now, and no r2r-village of 0 to 399 shows the order with this line; the lowest r2s-wartime-village does, -1
+    const late = bornCensus('r2s-wartime-village-1');
     expect((late.institutions || []).find((/** @type {any} */ i) => i.name === 'Ale house').cascadeAdded).toBe(true);
     expect((late.institutions || []).find((/** @type {any} */ i) => i.name === 'Brewer').desc).toBe('Makes ale in bulk from malted grain. The second-greatest draw on the grain supply after bread. The households are stocked from here.');
   }, 240_000);
@@ -113,9 +117,11 @@ describe('W2-FIX-DATA-8: the census writers in the data lane\'s files (the eight
   // can pay"; landed at JOIN-1 · 9, 33b12cbef) keeps none of r2s-monster_pressure-village-1's barrel trade (a Struggling village):
   // the row is gone, not false. No census town of the 720 keeps a brewer's barrel row where no alehouse stands now; r2r-village-138
   // (the census's plan at four times its scale) does, and prints the twin: the row's identity.
-  test('HANDBACK-6 row 3 (ww-1416): the brewer sells barrels to alehouses only where one stands; where none does, to the households (r2r-village-138); a village with an alehouse keeps the line (r2r-village-15)', async () => {
+  test('HANDBACK-6 row 3 (ww-1416): the brewer sells barrels to alehouses only where one stands; where none does, to the households (r2r-village-118); a village with an alehouse keeps the line (r2r-village-15)', async () => {
     const { hasInstitution } = await import('../../src/domain/facts/institutions.js');
-    expectNoSeedFailures(collectSeedFailures(['r2r-village-138'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-village-138 -> -118, the lowest
+    // r2r-village whose Brewer sells the barrel with no house to drink in
+    expectNoSeedFailures(collectSeedFailures(['r2r-village-118'], (seed) => {
       expect(hasInstitution(bornCensus(seed), 'tavern'), seed).toBe(false);
       const barrel = servicesOf(bornCensus(seed), 'Brewer').filter((/** @type {any} */ v) => v.name === 'Ale (barrel)').map((/** @type {any} */ v) => String(v.desc));
       expect(barrel, seed).toEqual(['Ale by the barrel, for households laying in a stock. Priced by barrel.']);
