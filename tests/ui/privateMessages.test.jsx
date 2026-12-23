@@ -258,6 +258,14 @@ describe('a conversation', () => {
     expect(screen.queryByRole('button', { name: 'Reply' })).toBeNull();
   });
 
+  it('a forwarded message that has no subject draws no line for one', async () => {
+    await thread({ messages: [
+      { ...THREAD.messages[1], forwarded: { gone: false, from: 'Ann_Writes', at: '2026-12-20T08:00:00Z', subject: null, body: '<p>She is yours.</p>' } }] });
+    const copy = screen.getByRole('region', { name: 'Forwarded message' });
+    expect(copy.textContent).toMatch(/^Forwarded messageFrom Ann_Writes, 20 Dec 2026, \d\d:\d\dShe is yours\.$/);
+    expect(copy.querySelector('.mail-forwarded__subject')).toBeNull();
+  });
+
   it('a message forwarded shows who first wrote it; a copy gone says so', async () => {
     await thread({ messages: [
       { ...THREAD.messages[1], forwarded: { gone: false, from: 'Ann_Writes', at: '2026-12-20T08:00:00Z', subject: 'The reeve', body: '<p>She is yours.</p>' } },
@@ -391,7 +399,8 @@ describe('writing', () => {
     const mail = await open(mailBox(ALL, { findPersonToWrite: vi.fn().mockResolvedValue('MarrowQuill') }));
     await press(/^BenOfTheHill: Your crisis/);
     await press(screen.getAllByRole('button', { name: 'Forward' })[1]);
-    expect(screen.getByRole('region', { name: 'Forwarded message' }).textContent).toMatch(/From BenOfTheHill, 22 Dec 2026, \d\d:\d\dYour crisisI ran it last night\.$/);
+    expect(screen.getByRole('region', { name: 'Forwarded message' }).textContent).toMatch(/From BenOfTheHill, 22 Dec 2026, \d\d:\d\dI ran it last night\.$/); // a person's message goes without its subject
+    expect(document.querySelector('.mail-forwarded__subject')).toBeNull();
     expect(screen.getByLabelText('Subject').value).toBe('Your crisis');
     fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });
     await press('Find');

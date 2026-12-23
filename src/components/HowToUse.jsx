@@ -648,7 +648,7 @@ function Account() {
         ['Recovery questions', <>Set two now, under <Q>Security</Q>. If you forget your password, a right answer brings a reset link to your email; without them <Q>Reset password</Q> cannot help.</>],
         ['Subscription', <>Your plan, your credits and your receipts. On a paid plan, <Q>Manage subscription</Q> opens the billing page, where you change your card or cancel. <a href="/pricing">Pricing</a> answers the common questions.</>],
         ...(purchasesOpen() ? [['Redeem code', <>Before you buy, enter your code under <Q>Subscription</Q> and press <Q>Apply</Q>. It goes with the purchase you choose.</>]] : []),
-        ['Messages', 'What SettlementForge writes to you, and the replies to your comments in the Gallery.'],
+        ['Messages', 'What other people and SettlementForge write to you, and the replies to your comments in the Gallery.'],
         ['Send a private message', 'Open Account, then Messages. Press Write a message, type the person’s account ID and press Find.'],
         ['Support', <>Press <Q>New ticket</Q>. The answer comes here, and an email tells you when it has. Signed out, the <a href="/feedback">Support</a> page gives the address to write to.</>],
         ['Data and privacy', <><Q>AI model</Q> sets which AI narrates your settlements; press <Q>Save</Q> to keep your choice. The switches there, on usage and research, are explained in the <a href="/privacy#privacy-consent">Privacy policy</a>.</>],

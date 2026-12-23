@@ -172,8 +172,9 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
               <div className="mail-message__acts">
                 <ActionLine words={W.forward} onClick={() => leave(() => forwardOn({
                   source: 'person', id: m.id, subject: shown.subject,
-                  // the copy of a copy keeps the first writer; where that copy is gone, the message's own words go, as the server sends them
-                  shown: m.forwarded && !m.forwarded.gone ? m.forwarded :  { from: m.mine ? W.you : shown.name, at: m.at, subject: shown.subject, body: m.body },
+                  // the copy of a copy keeps the first writer; where that copy is gone, the message's own words go, as the server sends them.
+                  // A person's message goes without its subject (it is the opener's of the conversation), as the server keeps it.
+                  shown: m.forwarded && !m.forwarded.gone ? m.forwarded : { from: m.mine ? W.you : shown.name, at: m.at, subject: '', body: m.body },
                 }))} />
                 {!m.mine && !m.reported && <ActionLine words={W.report} onClick={() => setReporting(m.id)} />}
               </div>
