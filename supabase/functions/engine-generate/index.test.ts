@@ -10,7 +10,7 @@
  *   - the step list (ENGINE-2 unit 1): the reply carries the core's `pipelineHistory`;
  *   - the version pin: a version the server does not serve is 409 engine_version_retired
  *     carrying the served version, and generates nothing;
- *   - the rate guard: anonymous per IP and signed-in per account, 6 a minute, the 7th 429;
+ *   - the rate guard: anonymous per IP and signed-in per account, 20 a minute, the 21st 429;
  *     an anonymous caller's key is `ip:` and the keyed hash of the edge-set `cf-connecting-ip`
  *     alone (a well-formed address); absent or malformed, the one shared `ip:0.0.0.0`;
  *     staff unlimited and never metered; a limiter error fails CLOSED;
@@ -41,6 +41,9 @@ const scopedEnv = installScopedTestEnv({
 });
 
 const { handleEngineGenerate, newSignedOutDoor, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS, SIGNED_OUT_BUCKET } = await import('./index.ts');
+const A_MINUTE = ENGINE_GENERATE_RATE_LIMITS.perMinute.max;
+const REFUSED_AT_THE_LIMIT = [...Array(A_MINUTE).fill(200), 429];
+const ALL_SERVED = Array(A_MINUTE + 1).fill(200);
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
@@ -210,17 +213,17 @@ scopedEnv.test('409: a pinned engineVersion the server does not serve is engine_
   assertEquals(admin.rpcCalls.length, 0); // refused before the meter
 });
 
-scopedEnv.test('rate: an anonymous IP gets 6 a minute, the 7th is 429 rate_limited', async () => {
-  assertEquals(ENGINE_GENERATE_RATE_LIMITS.perMinute.max, 6);
+scopedEnv.test('rate: an anonymous IP gets 20 a minute, the 21st is 429 rate_limited', async () => {
+  assertEquals(ENGINE_GENERATE_RATE_LIMITS.perMinute.max, 20);
   assertEquals(ENGINE_GENERATE_RATE_LIMITS.perDay.max, 200);
   const admin = makeAdmin();
   const statuses: number[] = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i <= A_MINUTE; i++) {
     const res = await handleEngineGenerate(post({ seed: `anon-${i}`, config: { settType: 'thorp' } }), { adminClient: admin.adminClient });
     statuses.push(res.status);
     await res.body?.cancel();
   }
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(statuses, REFUSED_AT_THE_LIMIT);
   const limiterKeys = admin.rpcCalls.map((c) => String(c.p_key)).filter((k) => !REFUSAL_GATE_KEY.test(k));
   assert(limiterKeys.every((k) => HASHED_IP_KEY.test(k)), 'anonymous traffic is keyed by the hash of the address');
   // The one refusal asked the cost-log gate once, under the same hashed identity.
@@ -274,7 +277,7 @@ scopedEnv.test('account: an inactive signed-in account is 403 and never metered;
 
 scopedEnv.test('rate: staff are unlimited and never metered', async () => {
   const admin = makeAdmin({ users: { 'jwt-staff': 'staff-1' }, roles: { 'staff-1': 'developer' } });
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i <= A_MINUTE + 1; i++) {
     const res = await handleEngineGenerate(
       post({ seed: `staff-${i}`, config: { settType: 'thorp' } }, { Authorization: 'Bearer jwt-staff' }),
       { adminClient: admin.adminClient },
@@ -296,11 +299,11 @@ scopedEnv.test('rate: a limiter error fails CLOSED (429), and a bad JWT is simpl
   assert(/^engm:u:ip:[0-9a-f]{16}$/.test(String(admin.rpcCalls[0]?.p_key)), 'the unresolved JWT fell back to the address key');
 });
 
-/** Seven anonymous calls, each with its own headers over post()'s; the statuses and the per-minute keys. */
-async function sevenCalls(headersFor: (i: number) => Record<string, string>) {
+/** One anonymous call more than a minute's number, each with its own headers over post()'s; the statuses and the per-minute keys. */
+async function callsPastTheLimit(headersFor: (i: number) => Record<string, string>) {
   const admin = makeAdmin();
   const statuses: number[] = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i <= A_MINUTE; i++) {
     const res = await handleEngineGenerate(post({ seed: `bucket-${i}`, config: { settType: 'thorp' } }, headersFor(i)), { adminClient: admin.adminClient });
     statuses.push(res.status);
     await res.body?.cancel();
@@ -310,21 +313,21 @@ async function sevenCalls(headersFor: (i: number) => Record<string, string>) {
 }
 
 scopedEnv.test('rate: the same cf-connecting-ip with a different x-forwarded-for and x-real-ip on every call is refused at the limit', async () => {
-  const { statuses, keys } = await sevenCalls((i) => ({ 'x-forwarded-for': `198.51.100.${i + 1}`, 'x-real-ip': `192.0.2.${i + 1}` }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  const { statuses, keys } = await callsPastTheLimit((i) => ({ 'x-forwarded-for': `198.51.100.${i + 1}`, 'x-real-ip': `192.0.2.${i + 1}` }));
+  assertEquals(statuses, REFUSED_AT_THE_LIMIT);
   assertEquals(keys, [`engm:u:ip:${ADDR_CALLER_HASH}`]);
 });
 
 scopedEnv.test('rate: no cf-connecting-ip, x-forwarded-for and x-real-ip varied on every call, is ONE bucket and is refused at the limit', async () => {
-  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': '', 'x-forwarded-for': `198.51.100.${i + 1}, 10.0.0.1`, 'x-real-ip': `192.0.2.${i + 1}` }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  const { statuses, keys } = await callsPastTheLimit((i) => ({ 'cf-connecting-ip': '', 'x-forwarded-for': `198.51.100.${i + 1}, 10.0.0.1`, 'x-real-ip': `192.0.2.${i + 1}` }));
+  assertEquals(statuses, REFUSED_AT_THE_LIMIT);
   assertEquals(keys, ['engm:u:ip:0.0.0.0']);
 });
 
 scopedEnv.test('rate: a malformed cf-connecting-ip falls to the shared bucket, and the cost log counts it there', async () => {
   const malformed = ['203.0.113.300', 'not-an-address', '203.0.113.7, 198.51.100.1', '2001:db8::g', '1.2.3', '2001:db8:::7', '203.0.113.7x'];
-  const { admin, statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': malformed[i], 'x-forwarded-for': `198.51.100.${i + 1}` }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  const { admin, statuses, keys } = await callsPastTheLimit((i) => ({ 'cf-connecting-ip': malformed[i % malformed.length], 'x-forwarded-for': `198.51.100.${i + 1}` }));
+  assertEquals(statuses, REFUSED_AT_THE_LIMIT);
   assertEquals(keys, ['engm:u:ip:0.0.0.0']);
   assertEquals(new Set(admin.inserts.map((x) => (x.row.props as Record<string, unknown>).caller_hash)).size, 1);
 });
@@ -349,11 +352,11 @@ scopedEnv.test('rate: no limiter key holds the address (IPv4 and IPv6); two addr
 // A CALLER WITH NO ACCOUNT IS COUNTED ONCE (ENGINE-CURE 4, unit C): an IPv4 caller by its address, as
 // before; an IPv6 caller by its network, the first 64 bits, whatever form the address is written in;
 // an IPv4 address written inside an IPv6 one by that IPv4 address. An absent or malformed value as before.
-scopedEnv.test('rate: seven addresses of one IPv6 network, in any written form, share one bucket; the seventh is refused', async () => {
+scopedEnv.test('rate: seven addresses of one IPv6 network, in any written form, share one bucket; together they are refused at the limit', async () => {
   const network = ['2001:db8:1:2::1', '2001:db8:1:2::2', '2001:0db8:0001:0002:0000:0000:0000:0003', '2001:DB8:1:2::4',
     '2001:db8:1:2:ffff:ffff:ffff:fffe', '2001:db8:1:2:0:0:0:6', '2001:db8:1:2::7'];
-  const { admin, statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': network[i] }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  const { admin, statuses, keys } = await callsPastTheLimit((i) => ({ 'cf-connecting-ip': network[i % network.length] }));
+  assertEquals(statuses, REFUSED_AT_THE_LIMIT);
   assertEquals(keys.length, 1);
   assert(HASHED_IP_KEY.test(keys[0]), keys[0]);
   // The cost log counts the same caller, by the limiter key's own 16 hex.
@@ -361,29 +364,29 @@ scopedEnv.test('rate: seven addresses of one IPv6 network, in any written form, 
 });
 
 scopedEnv.test('rate: two IPv6 networks hold two buckets', async () => {
-  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': i % 2 ? `2001:db8:1:3::${i + 1}` : `2001:db8:1:2::${i + 1}` }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 200]);
+  const { statuses, keys } = await callsPastTheLimit((i) => ({ 'cf-connecting-ip': i % 2 ? `2001:db8:1:3::${i + 1}` : `2001:db8:1:2::${i + 1}` }));
+  assertEquals(statuses, ALL_SERVED);
   assertEquals(keys.length, 2);
 });
 
 scopedEnv.test('rate: an IPv4 caller is counted as before, by its own address', async () => {
-  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': i % 2 ? '203.0.113.8' : '203.0.113.7' }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 200]);
+  const { statuses, keys } = await callsPastTheLimit((i) => ({ 'cf-connecting-ip': i % 2 ? '203.0.113.8' : '203.0.113.7' }));
+  assertEquals(statuses, ALL_SERVED);
   assertEquals(keys.length, 2);
   assert(keys.includes(`engm:u:ip:${ADDR_CALLER_HASH}`));
 });
 
 scopedEnv.test('rate: an IPv4 address written inside an IPv6 one is counted with its IPv4 form', async () => {
   const forms = ['203.0.113.7', '::ffff:203.0.113.7', '::FFFF:cb00:7107', '0:0:0:0:0:ffff:203.0.113.7', '203.0.113.7', '::ffff:cb00:7107', '203.0.113.7'];
-  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': forms[i] }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  const { statuses, keys } = await callsPastTheLimit((i) => ({ 'cf-connecting-ip': forms[i % forms.length] }));
+  assertEquals(statuses, REFUSED_AT_THE_LIMIT);
   assertEquals(keys, [`engm:u:ip:${ADDR_CALLER_HASH}`]);
 });
 
 scopedEnv.test('rate: an absent or malformed value answers as before (a zone, brackets, a port among them)', async () => {
   const malformed = ['fe80::1%eth0', '[2001:db8:1:2::1]', '203.0.113.7:443', '[2001:db8:1:2::1]:443', '', '', '2001:db8:1:2::1/64'];
-  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': malformed[i] }));
-  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  const { statuses, keys } = await callsPastTheLimit((i) => ({ 'cf-connecting-ip': malformed[i % malformed.length] }));
+  assertEquals(statuses, REFUSED_AT_THE_LIMIT);
   assertEquals(keys, ['engm:u:ip:0.0.0.0']);
 });
 
@@ -634,9 +637,9 @@ scopedEnv.test('COST LOG: one engine_generate row per metered call — op, outco
 
 scopedEnv.test('COST LOG: rate_limited, refused (inactive) and failed are logged; stepMeta and shape refusals are not; a log failure never changes the reply', async () => {
   const limited = makeAdmin();
-  for (let i = 0; i < 7; i++) await handleEngineGenerate(post({ op: 'derive', seed: 's', config: {} }, OWN), { adminClient: limited.adminClient });
+  for (let i = 0; i <= A_MINUTE; i++) await handleEngineGenerate(post({ op: 'derive', seed: 's', config: {} }, OWN), { adminClient: limited.adminClient });
   assertEquals(limited.inserts.at(-1)?.row.props && (limited.inserts.at(-1)!.row.props as Record<string, unknown>).outcome, 'rate_limited');
-  assertEquals(limited.inserts.length, 7);
+  assertEquals(limited.inserts.length, A_MINUTE + 1);
   const inactive = makeAdmin({ users: { jwtX: 'user-x' }, inactive: { 'user-x': true } });
   const r403 = await handleEngineGenerate(post({ seed: 's', config: {} }, { Authorization: 'Bearer jwtX' }), { adminClient: inactive.adminClient });
   assertEquals(r403.status, 403);
@@ -673,14 +676,14 @@ const outcomesOf = (admin: ReturnType<typeof makeAdmin>) => admin.inserts.map((x
 
 scopedEnv.test('COST LOG: a refused call writes at most one row per limiter key per limiter window; a second key its own; allowed calls as before', async () => {
   const admin = makeAdmin();
-  const statuses = await generateCalls(admin, '203.0.113.7', 26);
-  assertEquals(statuses, [...Array(6).fill(200), ...Array(20).fill(429)]);
-  assertEquals(outcomesOf(admin), [...Array(6).fill('ok'), 'rate_limited']);
-  await generateCalls(admin, '198.51.100.23', 10);
+  const statuses = await generateCalls(admin, '203.0.113.7', A_MINUTE + 20);
+  assertEquals(statuses, [...Array(A_MINUTE).fill(200), ...Array(20).fill(429)]);
+  assertEquals(outcomesOf(admin), [...Array(A_MINUTE).fill('ok'), 'rate_limited']);
+  await generateCalls(admin, '198.51.100.23', A_MINUTE + 4);
   const limited = admin.inserts.filter((x) => (x.row.props as Record<string, unknown>).outcome === 'rate_limited');
   assertEquals(limited.length, 2);
   assertEquals(new Set(limited.map((x) => (x.row.props as Record<string, unknown>).caller_hash)).size, 2);
-  assertEquals(outcomesOf(admin).filter((o) => o === 'ok').length, 12);
+  assertEquals(outcomesOf(admin).filter((o) => o === 'ok').length, 2 * A_MINUTE);
 });
 
 scopedEnv.test('COST LOG: a limiter that errors answers 429 every time and writes no row', async () => {

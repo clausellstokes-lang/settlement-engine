@@ -19,11 +19,13 @@ const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
 
 /** @type {(req: Request, deps?: object) => Promise<Response>} */
 let handleEngineGenerate;
+/** The function's own number of calls a minute. @type {number} */
+let aMinute;
 
 beforeAll(async () => {
   globalThis.Deno = /** @type {any} */ ({ env: { get: (k) => ENV[k] ?? '' } });
   const { loadEngineFunction } = await import('../../e2e/support/engineFunction.js');
-  ({ handleEngineGenerate } = await loadEngineFunction());
+  ({ handleEngineGenerate, ENGINE_GENERATE_RATE_LIMITS: { perMinute: { max: aMinute } } } = await loadEngineFunction());
 }, 120_000);
 
 /**
@@ -80,21 +82,21 @@ const outcomes = (admin) => admin.inserts.map((row) => row.props.outcome);
 const limitedRows = (admin) => admin.inserts.filter((row) => row.props.outcome === 'rate_limited');
 
 describe('a refused call writes at most one cost-log row per limiter key per limiter window', () => {
-  it('twenty refused calls from one key in one window write one rate_limited row; the six allowed are logged as before', async () => {
+  it('twenty refused calls from one key in one window write one rate_limited row; the allowed ones are logged as before', async () => {
     const admin = makeAdmin();
-    const statuses = await calls(admin, '203.0.113.7', 26);
-    expect(statuses).toEqual([...Array(6).fill(200), ...Array(20).fill(429)]);
-    expect(outcomes(admin)).toEqual([...Array(6).fill('ok'), 'rate_limited']);
+    const statuses = await calls(admin, '203.0.113.7', aMinute + 20);
+    expect(statuses).toEqual([...Array(aMinute).fill(200), ...Array(20).fill(429)]);
+    expect(outcomes(admin)).toEqual([...Array(aMinute).fill('ok'), 'rate_limited']);
   }, 240_000);
 
   it('a second key writes its own one row', async () => {
     const admin = makeAdmin();
-    await calls(admin, '203.0.113.7', 10);
-    await calls(admin, '198.51.100.23', 10);
+    await calls(admin, '203.0.113.7', aMinute + 4);
+    await calls(admin, '198.51.100.23', aMinute + 4);
     const limited = limitedRows(admin);
     expect(limited).toHaveLength(2);
     expect(new Set(limited.map((row) => row.props.caller_hash)).size).toBe(2);
-    expect(outcomes(admin).filter((o) => o === 'ok')).toHaveLength(12);
+    expect(outcomes(admin).filter((o) => o === 'ok')).toHaveLength(2 * aMinute);
   }, 240_000);
 
   it('refusals by the day window write one row in that window', async () => {

@@ -38,12 +38,16 @@ const ADDR_CALLER_HASH_AT_BASE = '75a92710625508ca';
 let handleEngineGenerate;
 /** @type {() => { bucket: object|null, readAt: number, shutUntil: number }} */
 let newSignedOutDoor;
+/** The function's own number of calls a minute. @type {number} */
+let aMinute;
+const refusedAtTheLimit = () => [...Array(aMinute).fill(200), 429];
+const allServed = () => Array(aMinute + 1).fill(200);
 
 beforeAll(async () => {
   // Set before the bundle is imported: the module reads its environment at load.
   globalThis.Deno = /** @type {any} */ ({ env: { get: (k) => ENV[k] ?? '' } });
   const { loadEngineFunction } = await import('../../e2e/support/engineFunction.js');
-  ({ handleEngineGenerate, newSignedOutDoor } = await loadEngineFunction());
+  ({ handleEngineGenerate, newSignedOutDoor, ENGINE_GENERATE_RATE_LIMITS: { perMinute: { max: aMinute } } } = await loadEngineFunction());
 }, 120_000);
 
 /**
@@ -101,10 +105,10 @@ function post(headers = {}, body = { seed: 'bucket', config: { settType: 'thorp'
   });
 }
 
-/** Seven calls, each with its own headers; the statuses answered. */
-async function sevenCalls(admin, headersFor) {
+/** One call more than a minute's number, each with its own headers; the statuses answered. */
+async function callsPastTheLimit(admin, headersFor) {
   const statuses = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i <= aMinute; i++) {
     const res = await handleEngineGenerate(post(headersFor(i), { seed: `bucket-${i}`, config: { settType: 'thorp' } }),
       { adminClient: admin.adminClient });
     statuses.push(res.status);
@@ -120,29 +124,29 @@ const perMinuteKeys = (admin) => [...new Set(admin.rpcCalls.filter((c) => String
 describe('engine-generate counts a caller with no account by the edge-set address alone', () => {
   it('the same cf-connecting-ip with a different x-forwarded-for and x-real-ip on every call is refused at the limit', async () => {
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => ({
+    const statuses = await callsPastTheLimit(admin, (i) => ({
       'cf-connecting-ip': ADDR, 'x-forwarded-for': `198.51.100.${i + 1}`, 'x-real-ip': `192.0.2.${i + 1}`,
     }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    expect(statuses).toEqual(refusedAtTheLimit());
     expect(perMinuteKeys(admin)).toEqual([`engm:u:ip:${keyedHash(`ip:${ADDR}`)}`]);
   }, 240_000);
 
   it('no cf-connecting-ip, x-forwarded-for and x-real-ip varied on every call, is ONE bucket and is refused at the limit', async () => {
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => ({
+    const statuses = await callsPastTheLimit(admin, (i) => ({
       'x-forwarded-for': `198.51.100.${i + 1}, 10.0.0.1`, 'x-real-ip': `192.0.2.${i + 1}`,
     }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    expect(statuses).toEqual(refusedAtTheLimit());
     expect(perMinuteKeys(admin)).toEqual(['engm:u:ip:0.0.0.0']);
   }, 240_000);
 
   it('a malformed cf-connecting-ip falls to the shared bucket', async () => {
     const malformed = ['203.0.113.300', 'not-an-address', `${ADDR}, 198.51.100.1`, '2001:db8::g', '1.2.3', '2001:db8:::7', `${ADDR}x`];
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => ({
-      'cf-connecting-ip': malformed[i], 'x-forwarded-for': `198.51.100.${i + 1}`, 'x-real-ip': `192.0.2.${i + 1}`,
+    const statuses = await callsPastTheLimit(admin, (i) => ({
+      'cf-connecting-ip': malformed[i % malformed.length], 'x-forwarded-for': `198.51.100.${i + 1}`, 'x-real-ip': `192.0.2.${i + 1}`,
     }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    expect(statuses).toEqual(refusedAtTheLimit());
     expect(perMinuteKeys(admin)).toEqual(['engm:u:ip:0.0.0.0']);
     // The cost log counts the same caller: the sentinel's hash, never a forged header's.
     expect(new Set(admin.inserts.map((row) => row.props.caller_hash))).toEqual(new Set([keyedHash('ip:0.0.0.0')]));
@@ -212,14 +216,14 @@ describe('engine-generate counts a caller with no account by the edge-set addres
   // its address, whatever form the address is written in; an IPv4 address written inside an IPv6
   // one by that IPv4 address. The key is made from that as before (`ip:` and the keyed hash), and
   // the cost log's caller_hash is the same 16 hex. An absent or malformed value answers as before.
-  it('seven addresses of one IPv6 network, in any written form, share one bucket: the seventh in a minute is refused', async () => {
+  it('seven addresses of one IPv6 network, in any written form, share one bucket: together they are refused at the limit', async () => {
     const network = [
       '2001:db8:1:2::1', '2001:db8:1:2::2', '2001:0db8:0001:0002:0000:0000:0000:0003', '2001:DB8:1:2::4',
       '2001:db8:1:2:ffff:ffff:ffff:fffe', '2001:db8:1:2:0:0:0:6', '2001:db8:1:2::7',
     ];
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': network[i] }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    const statuses = await callsPastTheLimit(admin, (i) => ({ 'cf-connecting-ip': network[i % network.length] }));
+    expect(statuses).toEqual(refusedAtTheLimit());
     expect(perMinuteKeys(admin)).toEqual([`engm:u:ip:${keyedHash('ip:2001:db8:1:2::/64')}`]);
     // The cost log counts the same caller: one caller_hash, the limiter key's own 16 hex.
     expect(new Set(admin.inserts.map((row) => row.props.caller_hash))).toEqual(new Set([keyedHash('ip:2001:db8:1:2::/64')]));
@@ -227,8 +231,8 @@ describe('engine-generate counts a caller with no account by the edge-set addres
 
   it('two IPv6 networks hold two buckets', async () => {
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': i % 2 ? `2001:db8:1:3::${i + 1}` : `2001:db8:1:2::${i + 1}` }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 200]);
+    const statuses = await callsPastTheLimit(admin, (i) => ({ 'cf-connecting-ip': i % 2 ? `2001:db8:1:3::${i + 1}` : `2001:db8:1:2::${i + 1}` }));
+    expect(statuses).toEqual(allServed());
     expect(new Set(perMinuteKeys(admin))).toEqual(new Set([
       `engm:u:ip:${keyedHash('ip:2001:db8:1:2::/64')}`, `engm:u:ip:${keyedHash('ip:2001:db8:1:3::/64')}`,
     ]));
@@ -236,8 +240,8 @@ describe('engine-generate counts a caller with no account by the edge-set addres
 
   it('an IPv4 caller is counted as before: by its own address, two addresses two buckets', async () => {
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': i % 2 ? '203.0.113.8' : ADDR }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 200]);
+    const statuses = await callsPastTheLimit(admin, (i) => ({ 'cf-connecting-ip': i % 2 ? '203.0.113.8' : ADDR }));
+    expect(statuses).toEqual(allServed());
     expect(new Set(perMinuteKeys(admin))).toEqual(new Set([
       `engm:u:ip:${ADDR_CALLER_HASH_AT_BASE}`, `engm:u:ip:${keyedHash('ip:203.0.113.8')}`,
     ]));
@@ -246,16 +250,16 @@ describe('engine-generate counts a caller with no account by the edge-set addres
   it('an IPv4 address written inside an IPv6 one is counted with its IPv4 form', async () => {
     const forms = [ADDR, '::ffff:203.0.113.7', '::FFFF:cb00:7107', '0:0:0:0:0:ffff:203.0.113.7', ADDR, '::ffff:cb00:7107', ADDR];
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => ({ 'cf-connecting-ip': forms[i] }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    const statuses = await callsPastTheLimit(admin, (i) => ({ 'cf-connecting-ip': forms[i % forms.length] }));
+    expect(statuses).toEqual(refusedAtTheLimit());
     expect(perMinuteKeys(admin)).toEqual([`engm:u:ip:${ADDR_CALLER_HASH_AT_BASE}`]);
   }, 240_000);
 
   it('an absent or malformed value answers as before: one shared bucket (a zone, brackets, a port among them)', async () => {
     const malformed = ['fe80::1%eth0', '[2001:db8:1:2::1]', `${ADDR}:443`, '[2001:db8:1:2::1]:443', '', null, '2001:db8:1:2::1/64'];
     const admin = makeAdmin();
-    const statuses = await sevenCalls(admin, (i) => (malformed[i] === null ? {} : { 'cf-connecting-ip': malformed[i] }));
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 200, 429]);
+    const statuses = await callsPastTheLimit(admin, (i) => (malformed[i % malformed.length] === null ? {} : { 'cf-connecting-ip': malformed[i % malformed.length] }));
+    expect(statuses).toEqual(refusedAtTheLimit());
     expect(perMinuteKeys(admin)).toEqual(['engm:u:ip:0.0.0.0']);
   }, 240_000);
 });

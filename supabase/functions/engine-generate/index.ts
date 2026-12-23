@@ -150,7 +150,8 @@ import { EVENTS as ANALYTICS_EVENTS, EVENTS_REV as ANALYTICS_EVENTS_REV } from '
 // Per account when signed in, per IP when anonymous; staff skip both. Fixed windows on
 // the existing `ingest_check_rate` limiter, so a burst can straddle a boundary (~2x).
 export const ENGINE_GENERATE_RATE_LIMITS = Object.freeze({
-  perMinute: { max: 6, windowSeconds: 60, prefix: 'engm' },
+  // "Forge again" stands beside every draft: a person who presses it again and again is not held, and the day's number holds a program.
+  perMinute: { max: 20, windowSeconds: 60, prefix: 'engm' },
   perDay: { max: 200, windowSeconds: 86_400, prefix: 'engd' },
 });
 
