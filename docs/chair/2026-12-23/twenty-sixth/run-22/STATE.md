@@ -4,7 +4,16 @@ Lane: lane/run-22-2026-12-23, cut at f86e58faee.
 
 ## REPORT
 
-- At the last runs. The report is written at the end.
+- 33 files, 70 red cases mine: all 33 green by name at the end (244 cases, none skipped). typecheck:ratchet and lint pass.
+- No case deleted, skipped or weakened; no seed list shortened; no share, bar or ceiling raised. No letter of a forged settlement changed.
+- Two places where the site is wrong. F1 is cured on the page; F2 is left for the chair.
+- F1: a famine takes the herds, and the exports still listed Live sheep, Livestock and Raw wool (rr3-hamlet-famine-rand-0).
+- F2: a village makes medicinal herbs and its apothecary is short of herbs (bar0-village-calm-isolated-93).
+- The cure of F1 turns no other file: 55 files read the export list, 46 cases of theirs are red with it and the same 46, word for word, at the base.
+- With it on lane/dial-5, the composed prose's 1,218 rows and the print's recording stand (24 cases green).
+- One allowance left the culture grid by the file's own law (church-charities), its ceiling 9 to 8, and one town joined the grid.
+- One recording taken again: the phone walk's two baselines, three views, a commit of its own.
+- FOR THE CHAIR: four lines, the first the table a forge reads that F1 comes from.
 
 ## FINDINGS
 
@@ -67,4 +76,4 @@ F2. A village makes medicinal herbs and its apothecary is short of herbs. NOT cu
 
 ## LEFT
 
-- Nothing of the 33 files. No file of mine is named under RE-AIMED by the lanes dial-5, dial-6 or dial-7 (read at 19:12 UTC; dial-7 has no page of state yet, and dial-6 no branch).
+- Nothing of the 33 files. No file of mine is named under RE-AIMED by the lanes dial-5, dial-6 or dial-7 (read at 19:37 UTC; dial-7 has no page of state yet, and dial-6 no branch).
