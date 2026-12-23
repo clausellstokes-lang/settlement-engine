@@ -16,7 +16,11 @@ CAUSE=("THE ONE RECORDING UNDER THE OWNER'S TWO ORDERS OF 2026-12-23 (lane/quill
 "(b) A RUINED HOUSE HOLDS NOTHING BACK in a crisis (9a21c1eb28); "
 "(c) AN EMPTY ROLE IN A CRISIS SAYS \"no one is named for it\" where a power gains, and \"no power gains\" only where none does (c62db01406): a word of the cast's own reasons; "
 "(d) TWO ARRIVAL LINES HAVE A TWIN UNDER A SIEGE (e7a434fc8f); "
-"(e) the rule that reads the word theatre, which no forge reads. (a) and (c) move stored settlements; (b), (d) and (e) move none. ")
+"(e) the rule that reads the word theatre, which no forge reads. (a) and (c) move stored settlements; (b), (d) and (e) move none. "
+"and, over the recording with those five, the three cures of the forge that RUN 11 laid by the chair's rulings, merged at 98f8b251b9: "
+"(8) A TOWN ONE PERSON RULES DRAWS NO COUNCIL'S TIE (f94cb1dc0d), which moves none of the stored towns; "
+"(9) THE INSURGENCY'S SUMMARY IS READ ONCE MORE after the powers' last shares (3c5bd57426): the one of its two lines that is true then; "
+"(10) WHY THE SEAT IS HELD IS ASKED AGAIN on the finished list of powers, on their last shares and the last trust (95cd93dc9c): one stored key, under the governments' own law alone. ")
 surface,action,rows,form,extra,name=sys.argv[1:7]
 r={"_doc":f"ONE SURFACE, ONE RECORD: {surface}. "+extra+f" Written at {SHA}.","ownerWords":OWNER,"ownerDate":"2026-12-20","odqRow":ODQ,"cause":CAUSE+extra,"seat":"DIAL 2 under the twenty-sixth chair, on branch lane/dial-2-2026-12-23","surfaces":[{"surface":surface,"action":action,"predictedRows":int(rows),"proofForm":form}]}
 p=f"docs/shift-records/2026-12-23-{name}.json"; open(p,'w',encoding='utf8').write(json.dumps(r,indent=2,ensure_ascii=False)+'\n'); print(p)
