@@ -20,6 +20,8 @@
  *    RE-RECORDED 2026-12-22 (RUN 2), old beside new token by token; only these moved: the plate's line on forking left, and each card's verb
  *    is "Forge your own <name>" (the plain rows of the Forge page, 21b4b8658d; rows 4 and 9); the notice of a refused size (row 1034) and
  *    its red edge; a word is never under 12 px, a button's never under 14 (the words' floor); the button wears the blot (BLOT EACH 1, B1).
+ *    RE-RECORDED 2026-12-23 (the owner's order of that day: Cnocby, Mossgate and Black Crag forged again), old beside new token by token;
+ *    four places moved in each file, words alone: Mossgate's line and its tags (two became three), Black Crag's line and its three tags.
  */
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, test, vi } from 'vitest';
