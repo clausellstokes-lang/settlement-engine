@@ -883,10 +883,10 @@ export const createAuthSlice = (set, get) => ({
    *
    * @param {'google' | 'discord' | 'github'} provider
    */
-  authOAuth: async (provider) => {
+  authOAuth: async (provider, rememberMe = true) => {
     set(state => { state.auth.loading = true; state.auth.error = null; });
     try {
-      usedTool('sign_in_way', wayCode(provider)); const result = /** @type {any} */ (await authService.signInWithOAuth(provider));
+      usedTool('sign_in_way', wayCode(provider)); const result = /** @type {any} */ (await authService.signInWithOAuth(provider, rememberMe));
       // Mock-mode short-circuit: there's no real redirect, so report
       // back to the caller instead of leaving the UI in a loading state.
       if (result?.mock) {

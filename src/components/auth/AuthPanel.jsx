@@ -152,7 +152,7 @@ export default function AuthPanel({
     setError(null);
     setLoading(true);
     try {
-      const result = await authOAuth(provider);
+      const result = await authOAuth(provider, rememberMe);
       if (result?.mock) {
         setMessage(`Sign-in with ${provider} is off here.`);
       }

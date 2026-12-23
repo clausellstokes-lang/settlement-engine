@@ -236,12 +236,12 @@ export const en = Object.freeze({
       lookupCta:     'Continue',
       noAccount:     'No account was found for that email. Check the spelling, or create an account.',
       intro:         'You answer one of your recovery questions, and a reset link is sent to your email.',
-      noQuestion:    'This account has no recovery questions, so its password cannot be reset here. Press “Sign in”, then “Email me a sign-in link”.',
+      noQuestion:    'This account’s password cannot be reset here now. Press “Sign in”, then “Email me a sign-in link”.',
       questionProse: 'Answer your recovery question to confirm this account is yours.',
       answerLabel:   'Answer',
       verifyCta:     'Check answer',
       sent:          'Check {email} for a reset link. It works for one hour.',
-      wrongAnswer:   'That answer did not match. Check it and try again.',
+      wrongAnswer:   'That answer did not match. Check it and try again. After several wrong answers, wait a while, or press “Sign in”, then “Email me a sign-in link”.',
       tooMany:       'Too many attempts. Try again in a few minutes.',
       // The answers are counted by the hour on the server, so a few minutes would meet the same refusal.
       tooManyAnswers: 'Too many attempts. Try again in an hour.',
@@ -260,14 +260,14 @@ export const en = Object.freeze({
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
       success:      'Password set.',
       signInNotice: 'Password set. Sign in with the new one.',
-      failed:       'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.',
+      failed:       'Your password was not set. Try again, or choose another password. If the reset link has expired, press “Sign in”, then “Reset password”.',
       requestLink:  'Reset password',
       checking:     'Checking the reset link…',
     },
     // Magic-link "check your inbox" close. {email} is interpolated; the link
     // window is a scannable spec, so a digit is acceptable there.
     magic: {
-      sent: 'Check {email} for a sign-in link. It works for one hour.',
+      sent: 'Check {email} for a sign-in link. It works for one hour, and keeps you signed in on the device where you open it.',
     },
     // Post sign-up email verification close. {email} is interpolated.
     // These power the /verify-email link-landing page, a thin status surface
@@ -948,7 +948,7 @@ export const en = Object.freeze({
     // Referral card (107). The founder variant swaps the reward: a free month
     // is worthless against a lifetime seat, so founders earn credits instead.
     referralLabel:         'Refer a friend',
-    referralBody:          'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer.',
+    referralBody:          'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer. Only one free month can wait on your account at a time.',
     referralBodyFounder:   'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, they get a free month of Cartographer and you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
@@ -1081,7 +1081,7 @@ export const en = Object.freeze({
     referredByPlaceholder: 'SF-XXXXXXX',
     referredByRecord:      'Record referral',
     referredByRecording:   'Recording…',
-    referralRecorded:      'Referral recorded. The reward follows your first paid month of Cartographer.',
+    referralRecorded:      'Referral recorded. The reward follows when you pay for your first month. If a code makes that month free, there is no reward.',
     referralSelf:          'That is your own account ID. The referral was not recorded.',
     referralUnknown:       'No account has that ID. The referral was not recorded.',
     referralAlready:       'A referral is already recorded on this account.',
@@ -1755,7 +1755,7 @@ export const en = Object.freeze({
   accountFaq: {
     creditGrant: {
       q: 'What do credits pay for?',
-      a: 'The Surveyor’s tasks: each spends credits and shows its price before you run it. Credits come with Cartographer each month, and packs are sold on the Pricing page.',
+      a: 'Narrations and the Surveyor’s tasks. Each shows its price before you run it. Credits come with Cartographer each month, and packs are sold on the Pricing page.',
     },
     cancelAnytime: {
       q: 'Can I cancel my subscription?',

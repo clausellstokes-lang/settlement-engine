@@ -257,7 +257,8 @@ export default function AccountIdentitySection() {
       {/* ID7 (ruled by message): the switch and its sentence are cut; the column and every stored value stay. */}
       <span style={{ fontSize: FS['14'], color: swatch['#6B5340'], marginTop: SP.xs }}>
         Anyone can see your public name: on your page in the Gallery, on what you share and on your comments. Your
-        image stands beside it on the settlements you share in the Gallery.
+        image stands beside it on the settlements you share in the Gallery. If yours is one of the first
+        hundred accounts, both also stand on the page “The First Hundred”.
       </span>
     </div>
   );

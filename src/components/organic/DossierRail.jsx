@@ -303,7 +303,7 @@ const NARRATE_IDS = new Set(['polish', 'edit-generate']);
 /** Every line that asks for a narration: the first, and the narration again. */
 const NARRATION_IDS = new Set([...NARRATE_IDS, 'regenerate', 'edit-regenerate']);
 /** What leaving costs, under the running narration's own line in the quiet ink (MEND 2 (Q); refundPolicy.ts, rule 2). */
-const NARRATION_RUNS = 'If you leave this page before it is done, its credits are spent.';
+const NARRATION_RUNS = 'If you leave this page, or your connection is lost, before it is done, its credits are spent.';
 
 /**
  * WHAT CANNOT BE USED YET IS HIDDEN, NOT SHOWN WITH A HINT (CURES LOOK 4, unit (k); the owner's word of about 17:43 UTC on
