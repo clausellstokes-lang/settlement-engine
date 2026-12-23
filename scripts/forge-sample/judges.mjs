@@ -11,6 +11,8 @@ const short = (/** @type {any} */ v) => String(v ?? '').replace(/\s+/g, ' ').sli
 /** A path without its places in a list. */
 export const plainPath = (/** @type {any} */ p) => String(p ?? '').replace(/\[[^\]]*\]/g, '[]').replace(/\.\d+(?=\.|$)/g, '.[]').replace(/npcs\.npc_.*/, 'npcs.[]').replace(/_(institution|goods|services)Toggles\..*/i, '_$1Toggles').replace(/stressTypes\..*/, 'stressTypes');
 /** A good without the site's own marks on it. */
+/** Whether the maker forced this good on the Create page. @param {any} t @param {string} good */
+const forcedGood = (t, good) => Object.entries(t.config?._goodsToggles || {}).some(([k, v]) => /** @type {any} */ (v)?.force && bare(k.replace(/^[a-z]+_good_/, '')) === good);
 const bare = (/** @type {any} */ g) => String(g ?? '').toLowerCase().replace(/(?:\s*\((?:transit|naval route only|taxed by occupation)\))+\s*$/, '').trim();
 
 // ── WORDS ──
@@ -134,7 +136,7 @@ export function sense(t, born = false) {
   const made = new Set(list(eco.localProduction).map(bare)); for (const g of new Set(list(eco.primaryImports).map(bare))) if (made.has(g)) say('trade: a good both brought in and made here', g);
   for (const p of list(t.npcs)) if (p.gender === 'male' && /\bthe madam\b/i.test(JSON.stringify(p.secret ?? ''))) say('people: a man is the madam in his own secret', p.role);
   { const lead = new Map(); for (const f of list(t.powerStructure?.factions)) { const first = String(f.desc ?? '').split(/(?<=[.!?])\s/)[0]; if (first.length < 30) continue; if (lead.has(first)) say('powers: two of them are described by one sentence', `${lead.get(first)} and ${f.faction}`); else lead.set(first, f.faction); } }
-  const sold = new Set(sales); for (const g of list(eco.primaryImports)) if (sold.has(bare(g))) say('trade: a good both sold and bought', g);
+  const sold = new Set(sales); for (const g of list(eco.primaryImports)) if (sold.has(bare(g))) say('trade: a good both sold and bought', `${g}${forcedGood(t, bare(g)) ? ', forced' : ''}`);
   const off = t.config?.magicExists === false || t.config?.priorityMagic === 0;
   if (off) {
     for (const n of roster) if (isMagical(n)) say('magic off: an institution of magic stands', n);
@@ -260,7 +262,7 @@ export function stillKept(held, change, t) {
 
 /** What the chair has ruled no fault: counted apart, under "let be", so that a kind which grows is still seen. */
 const LET_BE = /** @type {Array<[RegExp, string]>} */ ([
-  [/^graph: A house carries more than one face/, 'a second person of a house is offered on purpose'], [/^trade: a good both/, 'a place may need more than it makes, or trade both ways'],
+  [/^trade: a good both brought in/, 'a place may need more than it makes'],
   [/^population: more people named/, 'a tiny place'], [/^graph: Conflict references a missing power/, 'a conflict keeps the power by its name'],
   [/^asked: a forced institution does not stand|Explicitly required institution is absent/, 'the page says beforehand what it can'],
 ]);
@@ -268,6 +270,6 @@ const LET_BE = /** @type {Array<[RegExp, string]>} */ ([
 const BY_HAND = /world_law_magic|content_boundaries|receipt: structural|receipt: resource_truth, A (chain|trade list)|^magic off: an institution/;
 /** @param {string} kind @param {string} words @param {string} step @returns {string} the kind, or the kind as one let be */
 export function asRuled(kind, words, step) {
-  const why = LET_BE.find(([at]) => at.test(kind))?.[1] ?? (/whose row refuses/.test(kind) && /crossroads/.test(words) ? 'a crossroads on a road' : /^change \d/.test(step) && BY_HAND.test(kind) && !/powerStructure\.factions/.test(kind) ? 'by the maker\'s own hand' : /^change: set-backs did not/.test(kind) && !/a power is gone/.test(words) ? 'a slider may change which power leads its kind' : '');
+  const why = LET_BE.find(([at]) => at.test(kind))?.[1] ?? (/more than one face/.test(kind) && /add-person$/.test(step) ? 'a second person of a house is offered on purpose' : /^trade: a good both sold/.test(kind) && (/, forced$/.test(words) || /add-(import|export)$/.test(step)) ? 'the maker forced the good' : /whose row refuses/.test(kind) && /crossroads/.test(words) ? 'a crossroads on a road' : /^change \d/.test(step) && BY_HAND.test(kind) && !/powerStructure\.factions/.test(kind) ? 'by the maker\'s own hand' : /^change: set-backs did not/.test(kind) && !/a power is gone/.test(words) ? 'a slider may change which power leads its kind' : '');
   return why ? `let be (${why}): ${kind}` : kind;
 }
