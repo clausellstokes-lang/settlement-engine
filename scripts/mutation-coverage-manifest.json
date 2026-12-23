@@ -6545,6 +6545,10 @@
       "kind": "rationale",
       "rationale": "migration 262 on the WHOLE chain as the hosted platform runs it (tests/security/hostedDefaultHarness.js): the totals of a day and the reports, their closed lists, the fold of fewer than three people, and the server's role alone may call any of it. Introduced by commit 13f459a726 (2026-12-23: 'Telemetry (R118), part 2: file 262, the totals and the reports'). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
     },
+    "tests/security/privateMessages.pglite.test.js": {
+      "kind": "rationale",
+      "rationale": "migration 263 on the WHOLE chain, called in the browser's own role: a third person reaches nothing by any function, a search answers one and the same whoever is not found, the limits, the block, the closed account, and staff read a reported message alone. Introduced by commit 973a55ff54 (PRIVATE MESSAGES, 2026-12-23). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
+    },
     "tests/ui/compendiumEntryCensus.test.jsx": {
       "kind": "rationale",
       "rationale": "THE COMPENDIUM'S ENTRY CENSUS (SITE-PAGE COMPENDIUM, part 0; the roadmap's 4.E2 guard: \"all 289 reachable from their section before and after\"). Introduced by commit 895f9809ab (2026-12-08: \"SITE-PAGE COMPENDIUM STOP <hub, part 1>: part 0 measured (census of 556 entries and every anchor, by execution, red-planted); no product file changed \"); the lane's record names it (docs/chair/2026-12-08/seventeenth/site-pages/compendium/STATE.md). WHY RATIONALE, NOT kind:'mutation': it draws the real page and reads what is drawn; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
