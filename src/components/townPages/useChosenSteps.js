@@ -52,7 +52,7 @@ export function useChosenSteps(get, set, onSettled) {
     /** One change through the door; whether it was answered. @param {Choice} c */
     const lay = async (c) => {
       const change = c.anew ? c.anew(selectTownEdit(get())?.town?.settlement) : c.change;
-      const result = await applyTownEditChange(get, set, change);
+      const result = /** @type {any} */ (await applyTownEditChange(get, set, change));
       if (!open.current) return true;
       if (result.ok) { laid.current = [...laid.current, { ...c, delta: result.delta, left: result.left }]; return true; }
       const refusal = { name: c.name, code: result.code, detail: result.detail };

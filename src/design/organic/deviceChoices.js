@@ -67,6 +67,7 @@ export const headIn = (head, headCase = DEVICE_CHOICES.headCase) => (headCase ==
 /**
  * The sheet head's particulars in the chosen order. `parts` = { kind, population, government, rest: [] }; 'today' keeps the
  * government out of the formula (the page prints it on its own line), 'book' sets it second.
+ * @param {any} parts @param {string} [headOrder]
  */
 export function orderParticulars(parts, headOrder = DEVICE_CHOICES.headOrder) {
   const { kind, population, government = null, rest = [] } = parts;

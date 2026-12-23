@@ -11,7 +11,7 @@
  */
 import { saves } from '../../lib/saves.js';
 import { saveTownEdit, TOWN_EDIT_KEY, writeSavedRecord } from '../../store/townEditSession.js';
-import { asOneChange, LAST_CHANGE_KEY, lastChangeOf, ordered, partEntriesOf, rememberChange, rowOfSave } from '../../store/lastChange.js';
+import { asOneChange, LAST_CHANGE_KEY, lastChangeOf, layBackPress, ordered, partEntriesOf, rememberChange, rowOfSave } from '../../store/lastChange.js';
 import { rowHalfOf } from '../../domain/townEdit/removalStep.js';
 import { cardEyeAddresses, cardEyeState, closeCardEyes, moveRowHalf } from '../editKit/editKitState.js';
 
@@ -38,7 +38,7 @@ export async function savePairChoice(get, set, { from, to, closed, entries, save
   const onRow = (/** @type {any} */ partial) => { get().updateSavedSettlement?.(saveId, partial); };
   const layBack = async () => {
     if (moves) await moveRowHalf(saveId, { words: [{ part: to, entries: stood }], hides: [] }, { ...doors, back: true, onRow });
-    set((draft) => { draft[LAST_CHANGE_KEY] = remembered; });
+    set((draft) => { draft[LAST_CHANGE_KEY] = remembered; }); layBackPress();
   };
   return asOneChange(async () => {
     if (moves) {

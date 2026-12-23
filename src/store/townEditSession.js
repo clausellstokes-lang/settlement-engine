@@ -441,7 +441,7 @@ async function writeTownEdit(get, set, also = {}) {
   });
   if (result.ok === false) return { ok: false, code: result.code };
   await asOneChange(async () => {
-    rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town })), ...(also.hides?.length ? { hides: also.hides } : {}) });
+    rememberChange(get, set, edit.saveId, { road: 'record', before: row.settlement, after: settlement, steps: edit.steps.map((s) => ({ change: s.change, town: s.town, delta: s.delta, left: s.left })), ...(also.hides?.length ? { hides: also.hides } : {}) });
     // R119: the maker's words beside the record take the names this Save moved, as halves of the same change
     if (Array.isArray(row.dossier_edits) && row.dossier_edits.length) {
       await (await import('../components/editKit/namesFollow.js')).wordsFollowTheSave(get, set, row, edit.steps.map((s) => s.town.settlement));

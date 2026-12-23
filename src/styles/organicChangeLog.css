@@ -1,0 +1,31 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicChangeLog.css: THE CHRONICLE'S OWN CLASSES (CHRONICLE 1, 2026-12-23):
+   src/components/changeLog/ChangeLogTab.jsx, beside the devices' sheet (organicDevices.css).
+   New selectors only, every one under the prefix .lk-changes-; the five sizes of writing
+   only (--lk-t1..t5); no colour of its own (the page's inks and the kit's rubric alone).
+   No box and no rule between lines. Not eager: the tab's own lazy chunk imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.lk-changes-page .lk-changes-lead { font-size: var(--lk-t3); color: var(--_ink-body); max-width: var(--lk-measure); margin: 0.4rem 0 0.5rem; }
+
+/* The two dates stand in their line: no box, the ruled slip of the site's own field. */
+.lk-changes-page .lk-changes-range { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.5rem; font-size: var(--lk-t3); color: var(--_ink-body); margin: 0 0 0.3rem; }
+.lk-changes-page .lk-changes-date { display: inline-flex; align-items: baseline; gap: 0.5rem; }
+.lk-changes-page .lk-changes-field { display: inline-block; width: auto; min-height: 2.75rem; padding: 0.2rem 0; font-size: var(--lk-t3); font-style: normal; color: var(--_ink); }
+
+/* The day, in the kit's red small capitals, without the group label's rules. */
+.lk-changes-page .lk-changes-day { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--_rubric); margin: 1.1rem 0 0.2rem; }
+.lk-changes-page .lk-changes-list { list-style: none; margin: 0; padding: 0; }
+.lk-changes-page .lk-changes-line { margin: 0; padding: 0.2rem 0; }
+.lk-changes-page .lk-changes-said { display: flex; align-items: baseline; gap: 0.9rem; font-size: var(--lk-t3); line-height: 1.45; color: var(--_ink-body); margin: 0; }
+.lk-changes-page .lk-changes-said--more { cursor: pointer; }
+.lk-changes-page .lk-changes-time { flex: 0 0 auto; font-size: var(--lk-t4); color: var(--_ink-secondary); font-variant-numeric: tabular-nums; }
+.lk-changes-page .lk-changes-words { max-width: var(--lk-measure); min-width: 0; overflow-wrap: anywhere; }
+
+/* What a line opens to, right under its words. */
+.lk-changes-page .lk-changes-more { margin: 0.1rem 0 0.8rem; padding-left: 1.2rem; max-width: var(--lk-measure); overflow-wrap: anywhere; }
+.lk-changes-page .lk-changes-card .lk-changes-day { margin-top: 0.5rem; }
+.lk-changes-page .lk-changes-name { font-size: var(--lk-t3); font-weight: 700; color: var(--_ink); margin: 0 0 0.1rem; }
+.lk-changes-page .lk-changes-card + .lk-changes-card, .lk-changes-page .lk-changes-card + .lk-changes-along { margin-top: 0.8rem; }
+
+.lk-changes-page .lk-changes-none { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-body); margin: 0.9rem 0 0.4rem; }
