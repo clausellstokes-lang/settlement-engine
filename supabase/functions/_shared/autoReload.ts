@@ -10,6 +10,8 @@
  * (the referralEmails discipline): a reload failure can never fail a paid
  * generation. Every path is wrapped; the outer try swallows anything.
  *
+ * While purchases are closed (_shared/purchases.ts) no reload is claimed and no card is charged.
+ *
  * FLOW (all money-authoritative decisions live in the DB, atomically):
  *   1. Read the starter-pack Stripe price (STRIPE_PRICE_CREDITS_25, cached 10 min).
  *      Missing key/price leaves the optional feature dark.
@@ -30,6 +32,7 @@
 import Stripe from 'https://esm.sh/stripe@14.14.0?target=deno';
 import { runDetached } from './edgeLifetime.ts';
 import { logError } from './logError.ts';
+import { purchasesOpen } from './purchases.ts';
 
 // Must match create-checkout's CREDIT_AMOUNTS['credits_25'] (the rate denominator).
 const CREDITS_25 = 25;
@@ -313,7 +316,7 @@ export async function maybeAutoReload(
 ): Promise<void> {
   const now = deps.now ? deps.now() : Date.now();
   try {
-    if (!userId) return;
+    if (!userId || !purchasesOpen()) return;
     const stripeApi = deps.stripe ?? defaultStripe();
     if (!stripeApi) return;
     const price = await starterPrice(stripeApi, now);

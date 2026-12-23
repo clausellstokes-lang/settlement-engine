@@ -16,7 +16,7 @@ import { supabase, isConfigured } from './supabase.js'; import { sendReason } fr
 import { getActivePacks, findPackByKey, SINGLE_DOSSIER, TIERS } from '../config/pricing.js';
 import { fetchCreditBalanceFromLedger, readBalanceOwner } from './creditLedger.js';
 import { track, EVENTS, Funnel } from './analytics.js';
-import { purchasesClosedError, purchasesOpen } from './launchGate.js';
+import { PURCHASES_CLOSED_CODE, purchasesClosedError, purchasesOpen } from './launchGate.js';
 
 // PRODUCTS preserves the historical shape (object keyed by product id)
 // so existing imports (PurchaseModal, AccountPage) keep working. The
@@ -197,6 +197,8 @@ export async function startCheckout(product, options = {}) {
     // instead of the generic "non-2xx" wrapper, so the buyer learns WHY before
     // paying rather than after.
     const classified = await classifyInvokeError(error, 'Checkout failed');
+    // The server's own switch (functions/_shared/purchases.ts) is closed: the page's own refusal says it.
+    if (classified.message === PURCHASES_CLOSED_CODE) { endedAction('checkout', 'refused', { reason: 'closed' }); throw purchasesClosedError(); }
     endedAction('checkout', 'failed', { reason: sendReason(classified) }); throw classified;
   }
   if (!data?.url) { endedAction('checkout', 'failed', { reason: 'server' }); throw new Error('No checkout URL returned'); }

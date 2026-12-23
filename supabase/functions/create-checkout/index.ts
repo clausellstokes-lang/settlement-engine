@@ -26,6 +26,7 @@
  * Environment variables (set in Supabase dashboard):
  *   STRIPE_SECRET_KEY                 — Stripe secret key
  *   CLIENT_URL                        — Frontend origin (e.g. https://yourapp.com)
+ *   PURCHASES_OPEN                    — exactly `true` opens this door; anything else keeps it closed
  *
  *   New schedule (active):
  *     STRIPE_PRICE_CREDITS_25         — 25-credit pack  ($4.99)
@@ -52,6 +53,7 @@ import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
 // The account's own count of payment pages (ingest_check_rate, migration 036).
 import { checkUserIpRate } from '../_shared/rateLimit.ts';
+import { PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 // Wave-D human verification (INERT until TURNSTILE_SECRET_KEY is set): gates the
@@ -405,6 +407,15 @@ export async function handleCreateCheckout(
   // keeps the function logs readable. Real users are never blocked.
   const guard = botGuard(req, 'create-checkout');
   if (guard.reject) return guard.reject;
+
+  // PURCHASES CLOSED (_shared/purchases.ts): answered before the body is read, so nothing is stored or counted and the
+  // payment company is not called.
+  if (!purchasesOpen()) {
+    return new Response(
+      JSON.stringify({ error: PURCHASES_CLOSED_CODE }),
+      { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+    );
+  }
 
   // Hoisted above the try so the catch can attribute a failure to the acting user
   // (when one was resolved) in the structured error log.

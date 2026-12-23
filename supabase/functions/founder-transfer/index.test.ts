@@ -7,6 +7,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 
 const scopedEnv = installScopedTestEnv({
+  PURCHASES_OPEN: 'true',
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_SERVICE_ROLE_KEY: 'svc',
   SUPABASE_ANON_KEY: 'anon',

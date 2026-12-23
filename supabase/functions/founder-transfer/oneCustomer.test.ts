@@ -8,6 +8,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 
 const scopedEnv = installScopedTestEnv({
+  PURCHASES_OPEN: 'true',
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
@@ -127,4 +128,16 @@ scopedEnv.test('where no customer stands in the end, no page is opened', async (
   seat.hold.removing = () => { seat.me.stripe_customer_id = null; };
   assertEquals(await seat.press(), [500, 'transfer_request_failed']);
   assertEquals([seat.made, seat.removed, seat.pages], [['cus_new_1'], ['cus_new_1'], []]);
+});
+
+scopedEnv.test('while purchases are closed no payment page is opened and no customer is made', async () => {
+  const seat = makeSeat({ stripe_customer_id: null });
+  Deno.env.delete('PURCHASES_OPEN');
+  try {
+    assertEquals(await seat.press(), [403, 'purchases_not_open']);
+    assertEquals([seat.made, seat.pages], [[], []]);
+  } finally {
+    Deno.env.set('PURCHASES_OPEN', 'true');
+  }
+  assertEquals((await seat.press())[0], 200);
 });

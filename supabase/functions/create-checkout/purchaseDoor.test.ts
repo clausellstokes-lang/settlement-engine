@@ -7,6 +7,7 @@ import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 
 const scopedEnv = installScopedTestEnv({
+  PURCHASES_OPEN: 'true',
   STRIPE_SECRET_KEY: 'sk_test_dummy',
   SUPABASE_URL: 'https://stub.supabase.co',
   SUPABASE_ANON_KEY: 'anon_dummy',
@@ -428,4 +429,22 @@ scopedEnv.test('led to another press\'s page, a buyer whose code rode the one th
   assertEquals(res, { url: 'https://pay.test/0', redeemNotice: 'That code could not be applied, so this purchase continues at the regular price.' });
   // Its own page tells nothing: the code rides it.
   assertEquals('redeemNotice' in await (await withACode(0).d.press({ product: 'premium', redeemCode: 'SFC-MONTH0000000' })).json(), false);
+});
+
+scopedEnv.test('purchases are closed unless PURCHASES_OPEN is exactly true: nothing is asked, stored or opened', async () => {
+  const opened = Deno.env.get('PURCHASES_OPEN');
+  try {
+    for (const value of [null, '', 'True', '1', 'yes', ' true']) {
+      if (value === null) Deno.env.delete('PURCHASES_OPEN'); else Deno.env.set('PURCHASES_OPEN', value);
+      const d = makeDoor();
+      for (const buy of [{ product: 'credits_25' }, { product: 'premium' }, { product: 'single_dossier', checkoutToken: 't'.repeat(40), settlement: { name: 'Vale' } }]) {
+        const res = await d.press(buy);
+        assertEquals([res.status, await res.json()], [403, { error: 'purchases_not_open' }]);
+      }
+      assertEquals([d.pages, d.made, d.asked, d.me.stripe_customer_id ?? null], [[], [], [], null]);
+    }
+  } finally {
+    Deno.env.set('PURCHASES_OPEN', opened ?? 'true');
+  }
+  assertEquals((await makeDoor().press({ product: 'credits_25' })).status, 200);
 });

@@ -89,6 +89,7 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 VITE_STRIPE_PUBLISHABLE_KEY=...     # for Stripe.js
 VITE_GENERATE_NARRATIVE_URL=...      # the edge function URL
+VITE_PURCHASES_OPEN=true             # opens purchases on the page; set it and the functions' secret PURCHASES_OPEN on the same day
 ```
 
 **The engine service's client switch (docs/DESIGN_ENGINE_SERVICE.md, ENGINE-2):**
@@ -577,6 +578,9 @@ run without. <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
 
 ```
 STRIPE_SECRET_KEY            # webhook, checkout, portal, and dossier verification
+PURCHASES_OPEN               # exactly `true` lets a purchase start; anything else keeps every
+                             #   checkout closed on the server, whatever the page says. Set it
+                             #   on the day purchases open, with the page's VITE_PURCHASES_OPEN.
 STRIPE_WEBHOOK_SECRET        # stripe-webhook signature verification
 STRIPE_PRICE_PREMIUM         # per the PRICE_MAP in create-checkout
 STRIPE_PRICE_SINGLE_DOSSIER
