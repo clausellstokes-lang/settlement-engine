@@ -54,7 +54,7 @@ import '../../styles/editKitPage.css';
 
 /** The page's own words (the drawing's, and the chair's drafts FOR THE OWNER). */
 export const PAGE_WORDS = Object.freeze({
-  editing: 'Editing',
+  editing: W.editing,
   save: 'Save',
   saving: 'Saving\u2026',
   cancel: 'Cancel',
@@ -450,8 +450,8 @@ export default function EditingPage({ address, saveId = null }) {
       <div className="ek-page__body">
         <div className="ek-page__words">
           {tie && <PairChoices tie={tie} record={record} hash={hash} disabled={saving || !!whole?.yes} quiet={!!whole?.yes} />}
-          <section id="ek-words" data-lk-mark={W.rumourWords} aria-labelledby="ek-words-head">
-            <h3 className="ek-page__sub" id="ek-words-head">{W.rumourWords}</h3>
+          <section id="ek-words" data-lk-mark={W.wordsHead} aria-labelledby="ek-words-head">
+            <h3 className="ek-page__sub" id="ek-words-head">{W.wordsHead}</h3>
             {frame.fixed.map((f) => <p key={f.key} className="ek-page__fixed">{f.words}</p>)}
             {fields.map((f) => {
               const k = f.field.join('.');

@@ -3,7 +3,7 @@
  * THE DIE ON A PERSON'S PAGE (TOWN SECOND 2, STEP 4; the owner's order of 03:29 UTC on 2026-12-20: "Change the refill button to the
  * outline of a dice that stands in the sand row as the name and in all other counterparts on the dossier where currently present").
  * On a person's page the NAME has its die, standing in the same row as the name's line, an outline with no fill, spoken "Regenerate name"; its press
- * draws another, one step through the door. The other parts share the one at "Ready texts" (the owner's words of 2026-12-22, about 15:35 and 16:00
+ * draws another, one step through the door. The other parts share the one at "Suggestions" (the owner's words of 2026-12-22, about 15:35 and 16:00
  * UTC), which brings five others and chooses nothing. "Reroll" is printed nowhere on the page.
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -37,7 +37,7 @@ afterEach(cleanup);
 import { personAttributeOptions } from '../../src/domain/townEdit/personAttribute.js';
 import { compareNames } from '../../src/design/organic/lookOrder.js';
 import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
-import { curly } from '../../src/domain/display/townText.js';
+import { curly, withStop } from '../../src/domain/display/townText.js';
 import { comeTo, lineOf, readyOf } from '../helpers/personSheet.js';
 
 const forge = () => generateSettlementPipeline({ settType: 'town' }, null, { seed: 'people-page-1', customContent: {} });
@@ -66,7 +66,7 @@ describe('the dice on a person\'s page', () => {
     const before = said(await comeTo(container, 'hook'));
     expect(container.textContent).not.toMatch(/Reroll/); // anchored: this container is found to hold its ready hooks above
     const dice = [...container.querySelectorAll('button')].filter((b) => b.querySelector('svg[data-mark="die"]'));
-    expect(dice.map((d) => d.getAttribute('aria-label'))).toEqual(['Regenerate name', 'Other texts']);
+    expect(dice.map((d) => d.getAttribute('aria-label'))).toEqual(['Regenerate name', 'Show other suggestions']);
     for (const die of dice) expect([die.querySelector('svg[data-mark="die"]').getAttribute('fill'), die.textContent]).toEqual(['none', '']);
     expect(dice[0].parentElement.classList.contains('tp-namerow'), 'in the name\'s own row').toBe(true);
     expect(dice[1].closest('[data-town-part]').getAttribute('data-town-part')).toBe('hook');
@@ -89,7 +89,8 @@ describe('the dice on a person\'s page', () => {
     const { container } = draw(s, `person:${galleryMemberKey(person)}`);
     for (const [key, attribute, part] of WITH_TEXTS) {
       const listed = personAttributeOptions(s, person.id, attribute, part ? { part } : {});
-      const words = (o) => curly(key === 'presentation' ? listed.rows[listed.options.indexOf(o)].behaviour : o);
+      // RE-AIMED (the owner's words of about 23:10 UTC the same day, the wording pass): a secret stands with its full stop, as every other line here does
+      const words = (o) => curly(key === 'presentation' ? listed.rows[listed.options.indexOf(o)].behaviour : key === 'secret' ? withStop(o) : o);
       const others = listed.options.filter((o) => o !== listed.current).map(words);
       const drawn = await comeTo(container, key);
       expect(container.querySelectorAll('.ek-ready'), 'one list on the page').toHaveLength(1);

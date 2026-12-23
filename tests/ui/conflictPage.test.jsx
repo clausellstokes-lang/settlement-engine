@@ -94,7 +94,7 @@ test('both powers and the twelve kinds stand over the words; the page opens at i
   await open();
   await waitFor(() => expect(ready()).toHaveLength(5), { timeout: 30_000 });
   expect([line('First power').value, line('Second power').value, heading()]).toEqual([may.from, may.to, `${may.from} against ${may.to}`]);
-  expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((x) => x.getAttribute('data-lk-mark'))).toEqual(['Powers', 'Kind of conflict', 'Words', 'Ready texts', 'Delete']);
+  expect([...document.querySelectorAll('[data-edit-kit-page] [id][data-lk-mark]')].map((x) => x.getAttribute('data-lk-mark'))).toEqual(['Powers', 'Kind of conflict', 'Words', 'Suggestions', 'Delete']);
   expect(kinds().map(shown)).toEqual(orderByName(Object.values(QUARREL_KINDS).map((k) => k.label), (label) => label));
   expect(chosen()).toEqual([QUARREL_KINDS[may.about].label]);
   expect(words()).toEqual([quarrel.issue, quarrel.stakes, quarrel.plotHooks[0]].map((w) => String(w)));

@@ -5,14 +5,14 @@
  * ITS QUILL BESIDE IT (REMOVING 1, (m); the owner's words of 2026-12-22: "Clicking that quil brings you to an edit page that focuses
  * specifically on that section of the page"): the kit's quill, the eye first as on a card, opening the page of this one rumour. A rumour
  * the share can never show has no eye and keeps its quill.
- * @param {{ telling: string, shown?: boolean, onPress?: (() => void) | null, onEdit?: (() => void) | null }} props
+ * @param {{ shown?: boolean, onPress?: (() => void) | null, onEdit?: (() => void) | null }} props
  */
 import Button from '../../primitives/Button.jsx';
 import { OpenEye, ClosedLid, Quill } from '../../editKit/editMarks.jsx';
 import { MARK_DRAWN } from '../../editKit/PartMarks.jsx';
 import '../../../styles/editKit.css';
 
-export default function RumourEye({ telling, shown = false, onPress = null, onEdit = null }) {
+export default function RumourEye({ shown = false, onPress = null, onEdit = null }) {
   if (!onPress && !onEdit) return null;
   const name = shown ? 'Hide this rumour' : 'Show this rumour';
   const press = (/** @type {() => void} */ act) => (/** @type {React.MouseEvent} */ e) => { e.preventDefault(); e.stopPropagation(); act(); };
@@ -25,7 +25,7 @@ export default function RumourEye({ telling, shown = false, onPress = null, onEd
         </Button>
       )}
       {onEdit && (
-        <Button variant="ghost" style={MARK_DRAWN} className="ek-mark ek-mark--quill" data-town-rumour-quill="" aria-label={`Edit ${telling}`} title={`Edit ${telling}`} onClick={press(onEdit)}>
+        <Button variant="ghost" style={MARK_DRAWN} className="ek-mark ek-mark--quill" data-town-rumour-quill="" aria-label="Edit this rumour" title="Edit this rumour" onClick={press(onEdit)}>
           <Quill />
         </Button>
       )}

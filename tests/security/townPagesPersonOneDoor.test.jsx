@@ -47,7 +47,7 @@ import { galleryMemberKey } from '../../src/domain/display/publicSafe.js';
 import { cardPartAddress } from '../../src/domain/editKit/partFields.js';
 import { TYPED_NAME_MAX } from '../../src/domain/townEdit/addPerson.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
-import { curly } from '../../src/domain/display/townText.js';
+import { curly, withStop } from '../../src/domain/display/townText.js';
 import { chooseName, comeTo, lineOf, readyOf } from '../helpers/personSheet.js';
 
 beforeAll(() => {
@@ -103,7 +103,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     // and below: a part's ready texts stand under its line once one is in it; "Standing" and "Title" stand under the name at the head of the page
     const hooks = await comeTo(container, 'hook');
     expect(container.querySelector('[data-town-part="name"] textarea').maxLength, 'the name\'s line keeps the door\'s limit').toBe(TYPED_NAME_MAX); // RE-AIMED ((PT), the owner's word of about 17:39 UTC on 2026-12-19, the twenty-third chair's ruling): every part is one line on paper and its options are the house's own picks
-    expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Constraint', 'Tie', 'Delete']);
+    expect(sectionsOf(container)).toEqual(['Name', 'Temperament', 'Wants', 'Secret', 'How they deal', 'Hook', 'Constraint', 'Tie', 'Delete']);
     expect(container.querySelector('[data-town-standing]').textContent.length, 'the title and the standing, read only').toBeGreaterThan(3);
     expect([...container.querySelectorAll('.lk-dr__actions button')].map((b) => b.textContent)).toEqual(['Save', 'Cancel']);
     const inPlace = () => { expect(container.querySelector('[data-town-constraint]'), 'no link').toBeNull(); expect(container.querySelector('[data-town-part="constraint"] textarea'), 'the constraint is a line of this page').not.toBeNull(); };
@@ -134,7 +134,7 @@ describe('a person\'s one page: several steps through the door, one Save', () =>
     expect(curly(goal)).toBe(goalSaid);
     const changes = container.querySelector('.tp-changes');
     const items = [...changes.querySelectorAll('li')].map((li) => li.textContent);
-    expect(items).toEqual(expect.arrayContaining([`${person.name}: Hook`, `${person.name}: Flaw`, `${person.name}: Goal, in life`]));
+    expect(items).toEqual(expect.arrayContaining([`${person.name}: Hook`, `${person.name}: Flaw`, `${person.name}: Wants in life`]));
     expect(items).not.toContain('NPCs'); // anchored: the same list is found to hold the three parts on the line above
     for (const words of [hook, flaw, goal]) expect(changes.textContent).not.toContain(words); // anchored: the same list is found to hold the three parts above
     expect(watch.writes, 'nothing is written before Save').toHaveLength(0);
@@ -191,7 +191,7 @@ describe('a new person is the same page', () => {
     expect(role.value, 'the option chosen is written into the role\'s line').toBe('Innkeeper');
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
     const hooks = await comeTo(container, 'hook');
-    expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Tie']);
+    expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Wants', 'Secret', 'How they deal', 'Hook', 'Tie']);
     expect(watch.calls[0].change).toEqual({ kind: 'add-person', role: 'the innkeeper', institution: null, name: 'Wenna Hartley' });
     const hookSaid = hooks[0].textContent;
     fireEvent.click(hooks[0]);
@@ -288,7 +288,7 @@ describe('the secret\'s line (THE CHAIR\'s yes of 17:47 UTC on 2026-12-19, SECUR
     const { container } = drawPage(settlement, `person:${galleryMemberKey(person)}`, { ...INERT_KIT, owner: true, editing: true });
     await comeTo(container, 'hook');
     const line = () => lineOf(container, 'secret');
-    expect(line().value).toBe(curly(person.secret.what));
+    expect(line().value).toBe(curly(withStop(person.secret.what))); // RE-AIMED (2026-12-22, the wording pass): with its full stop, as every line here stands
     fireEvent.change(line(), { target: { value: 'Sold the weir twice over' } });
     fireEvent.keyDown(line(), { key: 'Enter' });
     await waitFor(() => expect(watch.store.getState().townEdit?.steps?.length).toBe(1), { timeout: 60_000 });

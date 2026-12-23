@@ -115,7 +115,9 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   // layer writes the store's record, so its index is resolved there; nothing of it prints.
   const editSettlement = useStore((s) => s.settlement);
   const editIndex = () => uniqueIndexOf(editSettlement?.npcs, c.npcId);
-  const canEditSecret = c.authorEditMode && editIndex() >= 0;
+  // WHERE THE NPC'S OWN PAGE STANDS, their quill edits the secret with the rest of them, and the entry prints it as it prints every other line
+  const pageStands = !!useTownPagesOpen();
+  const canEditSecret = !pageStands && c.authorEditMode && editIndex() >= 0;
   const onSaveSecret = (value) => { const idx = editIndex(); if (idx >= 0) applyUserEditAction('npc', idx, 'secret.what', value); };
   const onRevertSecret = () => { const idx = editIndex(); if (idx >= 0) revertUserEditAction('npc', idx, 'secret.what'); };
   const anchor = entityAnchor('npc', npc);
@@ -125,7 +127,7 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
   // lead's line, which always stands: they never leave with its words.
   const address = cardPartAddress('npc', npc);
   const stands = useFieldStands();
-  const editable = !!useTownPagesOpen() || (typeof npc.activeConstraint === 'string' && !!npc.activeConstraint); // TOWN PAGES 4: where the door stands every card asks the quill
+  const editable = pageStands || (typeof npc.activeConstraint === 'string' && !!npc.activeConstraint); // TOWN PAGES 4: where the door stands every card asks the quill
   const constrained = npc.activeConstraint && stands(address, ['activeConstraint']);
   const summary = (
     <>
@@ -190,13 +192,12 @@ export function Person({ npc, settlement, town, reader, placeNames, canAuthorNpc
           {c.standingWords && <Line label="Standing"><PeopleMentions text={c.standingWords} selfId={selfId} /></Line>}
           {c.dispositionShown && <Line label="Disposition"><PeopleMentions text={c.dispositionShown} selfId={selfId} /></Line>}
           {c.dealing && <Line label="How they deal"><PeopleMentions text={c.dealing} selfId={selfId} /></Line>}
-          {(npc.secret || c.authorEditMode) && (
+          {(npc.secret || (c.authorEditMode && !pageStands)) && (
             <Line label="Secret">
-              {canAuthorNpc ? (
-                <EditableText value={c.secretText} originalValue={c.secretOriginal} isEdited={c.secretIsEdited} editMode={canEditSecret}
-                  onSave={canEditSecret ? onSaveSecret : undefined} onRevert={canEditSecret ? onRevertSecret : undefined}
-                  placeholder="Add a secret…" ariaLabel={`Secret for ${npc.name}`} />
-              ) : <span><PeopleMentions text={c.secretText} selfId={selfId} /></span>}
+              {canEditSecret ? (
+                <EditableText value={c.secretText} originalValue={c.secretOriginal} isEdited={c.secretIsEdited} editMode
+                  onSave={onSaveSecret} onRevert={onRevertSecret} placeholder="Add a secret…" ariaLabel={`Secret for ${npc.name}`} />
+              ) : <span><PeopleMentions text={withStop(c.secretText)} selfId={selfId} /></span>}
               {/* A SECRET'S OWN EYE (the kit's contract 6a, the chair's order of 21:16 UTC point 6): right after the secret's words,
                   by the person's own key; only in Edit mode on the maker's own page; the way and the switch are the page's */}
               {npc.secret && <SecretEye address={`field:npc:${galleryMemberKey(npc)}:secret`} name={npc.name} />}
@@ -285,5 +286,5 @@ import AddMark, { useTownPagesOpen } from '../../townPages/AddMark.jsx'; import 
 import DieMark from '../../townPages/DieMark.jsx'; // TOWN SECOND 3, STEP 4 (ii): the die in the head row; at the end of the file, so no cited line moves
 import { orderByName } from '../../../design/organic/lookOrder.js'; import { nameOnlyCardsOf, nameOnlyOf } from '../../../domain/display/nameOnlyCard.js'; // LISTS 2, Part 6; at the end of the file, so no cited line moves
 import { townPrinted } from '../../../domain/display/townPrinted.js'; // the mark turns as it is printed; at the end of the file, so no cited line moves
-import { curlyNode } from '../../organic/curlyNode.js';
+import { curlyNode } from '../../organic/curlyNode.js'; import { withStop } from '../../../domain/display/townText.js';
 import { thorpePrinted } from '../../../domain/display/thorpePrinted.js'; // row 1463: the smallest size's word as printed

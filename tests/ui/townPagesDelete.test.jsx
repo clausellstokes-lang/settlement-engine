@@ -2,7 +2,7 @@
 /**
  * "DELETE" ON THE PAGE WHERE A THING IS EDITED (REMOVING 1; the owner's words of about 07:56 UTC on 2026-12-22): the last section of a
  * person's page and the end of every rumour ask "Are you sure you want to delete ...?" with "No" chosen, and only Save deletes; a tie's first
- * choice is "None".
+ * choice is "Nobody".
  */
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
@@ -113,14 +113,14 @@ describe('"Delete" on the page where the thing is edited', () => {
     expect(page.q('.lk-dr-frame').hasAttribute('data-page-acts')).toBe(true);
   }, 60_000);
 
-  test('a tie\'s line emptied is "None": the person\'s own tie goes, and nothing else of the ties', async () => {
+  test('a tie\'s line emptied is "Nobody": the person\'s own tie goes, and nothing else of the ties', async () => {
     const { personAttributeOptions } = await import('../../src/domain/townEdit/personAttribute.js');
     const who = town.npcs.find((p) => { const o = personAttributeOptions(town, p.id, 'tie'); return o.none && o.current; });
     const page = open(`person:${galleryMemberKey(who)}`);
     // RE-AIMED (the owner's words of 2026-12-22, about 14:20 and 19:49 UTC): whom a tie joins is found by typing; the line left empty is no tie
     await comeTo(page.container, 'hook');
-    expect([lineOf(page.container, 'tie').value, lineOf(page.container, 'tie').placeholder]).toEqual([town.npcs.find((p) => String(p.id) === String(personAttributeOptions(town, who.id, 'tie').current)).name, 'None']);
-    expect(page.q('#tp-person-tie .ek-hint').textContent).toBe('Type a letter to find an NPC, or leave it empty.');
+    expect([lineOf(page.container, 'tie').value, lineOf(page.container, 'tie').placeholder]).toEqual([town.npcs.find((p) => String(p.id) === String(personAttributeOptions(town, who.id, 'tie').current)).name, 'Nobody']);
+    expect(page.q('#tp-person-tie .ek-hint').textContent).toBe('Type a letter to find an NPC, or leave this empty.');
     chooseName(page.container, 'tie', '');
     await waitFor(() => expect(watch.store.getState().townEdit.steps).toHaveLength(1), { timeout: 30_000 });
     expect(watch.store.getState().townEdit.steps[0].town.settlement.relationships).toEqual(town.relationships.filter((t) => t.id !== `tie_${who.id}`));
@@ -130,14 +130,15 @@ describe('"Delete" on the page where the thing is edited', () => {
   test('a rumour the town made: "Yes" keeps it on the page until Save; after it, it is told nowhere', async () => {
     const id = townRumorWordsOf(town)[0].id;
     const page = open(`rumour:${id}`);
+    // RE-AIMED (the owner's words of 2026-12-22, about 15:35 UTC): "Delete" stands last, under the suggestions, no more among the rumour's lines
     const at = `[data-town-rumour="${id}"]`;
     expect(page.container.querySelectorAll('[data-town-delete]')).toHaveLength(1);
-    expect(page.q(`${at} [data-town-delete] p`).textContent).toBe('Are you sure you want to delete this rumour?');
-    fireEvent.click(choice(page, at).yes());
+    expect(page.q('[data-town-delete] p').textContent).toBe('Are you sure you want to delete this rumour?');
+    fireEvent.click(choice(page).yes());
     expect(page.q(at)).toBeTruthy();
-    fireEvent.click(choice(page, at).no());
+    fireEvent.click(choice(page).no());
     expect(page.act('Save').disabled).toBe(true);
-    fireEvent.click(choice(page, at).yes());
+    fireEvent.click(choice(page).yes());
     fireEvent.click(page.act('Save'));
     await waitFor(() => expect(page.onClose).toHaveBeenCalled(), { timeout: 30_000 });
     expect(saved().dmNotes.rumours).toEqual({ edits: {}, added: [], removed: [id] });

@@ -147,8 +147,9 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
 
   const heading = house ? nameMarkPrinted(houseNameShownIn(house, town)) : name;
   return (
-    <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page="backs">
+    <Surface as="section" className="lk-page ek-page tp-page" aria-label={`${W.editing} ${heading}`} data-town-page="backs">
       <div className="ek-page__top">
+        {!blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
         <h2 className="ek-page__heading">{heading}</h2>
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>

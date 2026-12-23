@@ -50,7 +50,7 @@ describe('a secret\'s own eye on the NPCs tab', () => {
       const key = e.getAttribute('data-edit-kit-part').slice('field:npc:'.length, -':secret'.length);
       expect(person.querySelector('[data-edit-kit-part^="card:npc:"]').getAttribute('data-edit-kit-part')).toBe(`card:npc:${key}`);
     }
-    expect(container.querySelector('[aria-label="Hide Alda Reeve\'s secret"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Hide Alda Reeve\u2019s secret"]')).not.toBeNull();
   });
   it('none out of Edit mode, none with no provider, none on a reader\'s page, none for anyone but the maker', () => {
     for (const r of [draw(kitOf()), draw(null), draw(null, { publicDossier: true }), draw({ ...kitOf({ editing: true }), owner: false })]) {

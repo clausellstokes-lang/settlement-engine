@@ -59,15 +59,15 @@ describe('a press on a secret\'s eye', () => {
   it('asks the state it wants and writes exactly that one address', async () => {
     const setEye = vi.fn(async (_id, address, closed) => writeShareVeil(written(true), [{ address, hidden: closed }]));
     render(<Page overrides={written(true)} setEye={setEye} />);
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: "Show Mira's secret" })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Show Mira\u2019s secret' })); });
     expect(setEye).toHaveBeenCalledTimes(1);
     expect(setEye).toHaveBeenCalledWith('s1', SECRET, false);
-    expect(screen.getByRole('button', { name: "Hide Mira's secret" })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Hide Mira\u2019s secret' })).toBeTruthy();
   });
   it('the switch\'s Yes draws it closed; pressed, it asks open', async () => {
     const setEye = vi.fn(async () => written(false));
     render(<Page hideAll setEye={setEye} />);
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: "Show Mira's secret" })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Show Mira\u2019s secret' })); });
     expect(setEye).toHaveBeenCalledWith('s1', SECRET, false);
   });
   it('on a private link it is inert: drawn closed, its name says why, a press makes no call', async () => {

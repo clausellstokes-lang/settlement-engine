@@ -105,7 +105,7 @@ describe('a new person in the owner\'s order', () => {
     const line = lineOf(container, 'affiliation');
     expect([line.value, line.placeholder]).toEqual(['', 'Unaffiliated']);
     expect(container.querySelector('[data-town-choice], [data-town-page] select'), 'no list of the houses, no drop-down list').toBeNull();
-    expect(container.querySelector('#tp-person-affiliation .ek-hint').textContent).toBe('Type a letter to find an institution, or leave it empty.');
+    expect(container.querySelector('#tp-person-affiliation .ek-hint').textContent).toBe('Type a letter to find an institution, or leave this empty.');
     const standing = s.institutions.filter((i) => i && i.name && i !== ruined && !['ruined', 'removed', 'destroyed', 'remnant'].includes(String(i.status || '').toLowerCase()));
     expect(standing.length).toBeGreaterThan(5);
     // all but its last letter typed finds a house by the name its own page prints; the whole of it is a choice
@@ -143,7 +143,7 @@ describe('a new person in the owner\'s order', () => {
     chooseName(container, 'affiliation', nameOn(s, house));
     const face = faceOfInstitution(house).replace(/^the /, '').replace(/^./, (c) => c.toUpperCase());
     expect(role.value).toBe(face);
-    expect(container.querySelector('.ek-ready button[aria-label="Other texts"]'), 'the one role of the house').toBeNull();
+    expect(container.querySelector('.ek-ready button[aria-label="Show other suggestions"]'), 'the one role of the house').toBeNull();
     expect(container.textContent).not.toMatch(/takes its rank|Held by/); // anchored: this container's role line is found to hold the house's own role above
     chooseName(container, 'affiliation', '');
     expect([lineOf(container, 'affiliation').value, role.value]).toEqual(['', '']);
@@ -157,7 +157,7 @@ describe('a new person in the owner\'s order', () => {
     fireEvent.change(container.querySelector('[data-town-part="name"] textarea'), { target: { value: 'Wenna Hartley' } });
     chooseName(container, 'role', 'Innkeeper');
     fireEvent.click([...container.querySelectorAll('[data-town-page] button')].find((b) => b.textContent === 'Add'));
-    await waitFor(() => expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Goal', 'Secret', 'How they deal', 'Hook', 'Tie']), { timeout: 60_000 }); // the title is the role that stands two lines above
+    await waitFor(() => expect(sectionsOf(container)).toEqual(['Name', 'Affiliation', 'Role', 'Temperament', 'Wants', 'Secret', 'How they deal', 'Hook', 'Tie']), { timeout: 60_000 }); // the title is the role that stands two lines above
     expect(container.querySelector('#tp-person-affiliation').textContent).toContain('Unaffiliated');
   }, 120_000);
 });
