@@ -46,7 +46,8 @@ describe('the hire service needs a company for hire (row 03905)', () => {
     expectNoSeedFailures(collectSeedFailures([
       ['r2r-city-2', 'Legal services (contracts, notarial)'],
       ['r2r-city-3', 'Financial services (letters of credit)'],
-      ['r2r-city-7', 'Legal services (contracts, notarial)'],
+      // RE-AIMED 2026-12-23 (DIAL 5: the houses, 3d53e4737e): r2r-city-7 -> r2r-city-9, a city watch and no company for hire; it sells the hire when the test is lifted (a scratch plant)
+      ['r2r-city-9', 'Legal services (contracts, notarial)'],
     ], ([seed, keep]) => {
       const town = birth(seed);
       expectAbsentWithAnchor(serviceOutputs(town), 'Armed escort & mercenary hire', 'Legal services', 'GONE');
