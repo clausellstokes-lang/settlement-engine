@@ -26,8 +26,9 @@ afterEach(() => cleanup());
  * open thread, its rubric rule; it was the card's ground in its kind's colour, the closed card's ground '#faf8f4'). */
 const OPEN = '[data-open-thread="true"]';
 // V:dp-hamlet-106 is BORN UNDER LAW 2 (RUN 2, 2026-12-22; the law of the seat): the Guild War hook the gate drops there is the older law's;
-// under today's its events lose none. C:dp-hamlet-26 is a birth of today and loses one as before.
-const LAW_TWO = new Set(['V:dp-hamlet-106']);
+// under today's its events lose none. RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): C:dp-hamlet-26 loses none under today's law either, nor does any
+// other of the fixture's 38 towns, so it is born under law 2 too, where it loses one as before.
+const LAW_TWO = new Set(['C:dp-hamlet-26', 'V:dp-hamlet-106']);
 const born = (plan, seed) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
   const law = LAW_TWO.has(`${plan}:${seed}`) ? { _seatLawVersion: 2 } : {};
