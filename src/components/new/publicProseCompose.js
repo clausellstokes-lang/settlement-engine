@@ -162,7 +162,7 @@ export function composePublicProse(settlement, { publicDossier = false, memberOv
   // from it, so the save stamps nothing and its persisted shape stays the mint's.
   if (isPhantomRecord(settlement)) return null;
   // ONE 4: what is composed here is served, so every block is drawn from the reader's face of the town, the maker's hides with it
-  const faced = readerFaceOf(settlement);
+  const faced = withoutStandingless(readerFaceOf(settlement));
   const facedOverrides = readerFaceOverridesOf(memberOverrides, settlement);
   /** @type {Record<string, unknown>} */
   const blocks = {};
@@ -224,4 +224,15 @@ function liftedRumorRowsOf(settlement, memberOverrides) {
     .filter((w) => lifted.has(w.id) && rumorLiftable(settlement, w.id) && shown(w.id))
     .map((w) => ({ telling: String(w.telling), heard: String(w.heard) }));
   return rows.length ? rows : null;
+}
+
+/**
+ * A ROSTER IN WHICH NO POWER CARRIES A STANDING, no figure and no word of the old save's shape, prints no power (`printedFigures.js`), so what
+ * is composed for its page is composed as for a town of no powers. One standing in the roster, a figure or a word, and it is read as it stands.
+ * @param {any} town the reader's face of the town @returns {any}
+ */
+function withoutStandingless(town) {
+  const rows = town?.powerStructure?.factions;
+  if (!Array.isArray(rows) || !rows.length || rows.some((row) => ['number', 'string'].includes(typeof row?.power))) return town;
+  return { ...town, powerStructure: { ...town.powerStructure, factions: [] } };
 }
