@@ -61,8 +61,10 @@ describe('the absorbing (H3)', () => {
   });
 
   it('a larger form added takes in every smaller form it would, each by its own line', () => {
-    const t = town('metropolis/riverside/port');
-    const name = "Thieves' guild (powerful)";
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the metropolis/riverside/port stands with the powerful guild itself now, nothing to take in; of the
+    // fourteen, the city/plains/crossroads is the first that holds two smaller forms of one larger, none protected
+    const t = town('city/plains/crossroads');
+    const name = "Mages' district";
     const smaller = institutionAbsorbs(t.settlement, name).takesIn;
     expect(smaller.length).toBeGreaterThan(1);
     expect(smaller.every((n) => !n.protected)).toBe(true);

@@ -12,8 +12,10 @@ import { expectPresentThenAbsent } from '../../helpers/anchoredNegatives.js';
 
 beforeAll(loadGenerationLawPayloads);
 
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): rm-words-1 to rm-words-2: the first city's citadel keeps a secret of its own house ("In a siege, the stores
+// would come up short"), a line of no crisis, which stays; the second holds the siege's goals and note and no such line
 test('a siege removed takes its words along', () => {
-  const s = JSON.parse(JSON.stringify(generateSettlementPipeline({ ...birthConfig({ settType: 'city', selectedStresses: ['under_siege'], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'rm-words-1', customContent: {} })));
+  const s = JSON.parse(JSON.stringify(generateSettlementPipeline({ ...birthConfig({ settType: 'city', selectedStresses: ['under_siege'], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'rm-words-2', customContent: {} })));
   expect(s.npcs.some((p) => [p.goal?.intent?.short, p.goal?.intent?.long].some((i) => i?.family === 'CRISIS'))).toBe(true);
   const known = new Set(recordBatteryFindings(s).map((f) => JSON.stringify(f)));
   const done = applyTownChange({ id: 'w', settlement: s }, { kind: 'remove-crisis', type: 'under_siege' });

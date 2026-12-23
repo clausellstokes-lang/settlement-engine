@@ -16,7 +16,8 @@ import { rulerRiskOf } from '../../src/components/new/tabs/power/PowerStrata.jsx
 import { moveShare } from '../../src/components/townPages/backsSliders.js';
 
 const make = (settType, i) => generateSettlementPipeline({ settType, culture: 'germanic', monsterThreat: 'moderate' }, null, { seed: `ts5-${settType}-${i}`, customContent: {} });
-const TOWNS = [['village', 0], ['town', 0], ['city', 0]].map(([s, i]) => make(s, i));
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): village 0 and town 0 show fewer lines now; village 8 and town 5 are the first of their sizes that show the lines the two cases name
+const TOWNS = [['village', 8], ['town', 5], ['city', 0]].map(([s, i]) => make(s, i));
 const ROW = (settlement) => ({ id: 's1', name: settlement.name, settlement });
 
 function pushRulerHouse(town) {
@@ -49,8 +50,8 @@ describe('the projection', () => {
     const [village] = TOWNS;
     const { after } = pushRulerHouse(village);
     expect(backsProjection(village, after)).toEqual([
-      'Elder Council: influence from 47 to 41, now strong',
-      'Religion: influence from 40 to 46, now dominant',
+      'Elder Council: influence from 47 to 30, now strong',
+      'Religion: influence from 40 to 57, now dominant',
       'Most influence: Religion',
       'The seat: now contested',
       'Religion: now above the ruler',
@@ -58,8 +59,8 @@ describe('the projection', () => {
     ]);
     // taken back: the shares and words return, the most influence returns, the risk returns, legitimacy rises
     expect(backsProjection(after, village)).toEqual([
-      'Elder Council: influence from 41 to 47, now dominant',
-      'Religion: influence from 46 to 40, now strong',
+      'Elder Council: influence from 30 to 47, now dominant',
+      'Religion: influence from 57 to 40, now strong',
       'Most influence: Elder Council',
       'The seat: now holding',
       'Legitimacy rises',
@@ -69,14 +70,15 @@ describe('the projection', () => {
   test('the town and the city: only what changes is printed', () => {
     const [, town, city] = TOWNS;
     expect(backsProjection(town, pushRulerHouse(town).after)).toEqual([
+      'Guild Council: influence from 31 to 24, now significant',
       'Merchants: influence from 18 to 25, now strong',
-      'Town Mayor: influence from 31 to 24, now significant',
       'Most influence: Merchants',
       'Merchants: now above the ruler',
     ]);
     expect(backsProjection(city, pushRulerHouse(city).after)).toEqual([
       // MEASURED ON THE WORDS BASE (the births lane and the crime lane both moved these lines): the merged tree's own figures
-      'Merchant Guild Council: influence from 24 to 21',
+      // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same city's own figures now (the council's 24 to 21 before, with no change of word)
+      'Merchant Guild Council: influence from 27 to 24, now significant',
       'Merchants: influence from 17 to 20, now significant',
     ]);
   });

@@ -22,6 +22,7 @@ import { render, cleanup } from '@testing-library/react';
 import TOWNS from '../fixtures/surveyFinalTowns.json';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { DOSSIER_STATE_PROSE_DEFENSE } from '../../src/data/dossierStateProse/defense.generated.js';
@@ -38,14 +39,18 @@ const filled = (vid, name) => { const r = row(vid); if (!r) throw new Error(`DS-
 const printedRe = (vid, name) => { const r = row(vid); if (!r) throw new Error(`DS-DEF-3 Very Safe holds no vid ${vid}`); return new RegExp(String(r.text).split('{settlement}').map((part) => part.split(/\btown\b/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[a-z]+')).join(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))); };
 const born = (seed) => {
   const r = TOWNS.find((t) => t.plan === 'V' && t.seed === seed);
-  const b = generateSettlementPipeline(birthConfig(r.config), null, { seed: r.seed, customContent: {} });
+  // a town the fixture does not carry is born by the plan's own rule: the site's defaults, its size, its priorities rolled
+  const config = r?.config ?? { ...DEFAULT_CONFIG, settType: seed.split('-')[1], _randomizePriorities: true };
+  const b = generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
 const stampText = (v) => (typeof v === 'string' ? v : Array.isArray(v) ? v.map(stampText).join('\n') : v && typeof v === 'object' ? Object.values(v).map(stampText).join('\n') : '');
 const ownerDefense = (s) => { const { container, unmount } = render(<DefenseTab settlement={s} narrativeNote={null} publicDossier={false} playerView={false} />); const t = container.textContent || ''; unmount(); return t; };
 
 describe('S-D-Y2-b: the Very Safe pool beside a crime wave', () => {
-  const WAVE_TOWNS = ['dp-city-8', 'dp-city-104', 'dp-city-143', 'dp-metropolis-8', 'dp-metropolis-89'];
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): none of the five (dp-city-8, -104, -143, dp-metropolis-8, -89) is Very Safe with a wave now; these are the first
+  // three cities and the first two metropolises of V that are
+  const WAVE_TOWNS = ['dp-city-26', 'dp-city-82', 'dp-city-90', 'dp-metropolis-88', 'dp-metropolis-98'];
   /** @type {Record<string, any>} */ const t = {};
   beforeAll(async () => { await loadGenerationLawPayloads(); for (const s of WAVE_TOWNS) t[s] = born(s); }, 600000);
 

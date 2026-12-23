@@ -64,8 +64,8 @@ describe('town editor: remove a person', () => {
         removals += 1;
       }
     }
-    expect(removals).toBe(492);
-    // T4 MADE STRICT (the chair, 22:42 UTC): over the 492, no line still names a removed person, listed or not
+    expect(removals).toBe(495); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the fourteen towns' people, by the houses they hold now; was 492
+    // T4 MADE STRICT (the chair, 22:42 UTC): over them all, no line still names a removed person, listed or not
     expect(stillListed).toBe(0);
   }, 300_000);
 

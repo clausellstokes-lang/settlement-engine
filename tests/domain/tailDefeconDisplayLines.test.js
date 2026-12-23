@@ -17,7 +17,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): Organized Crime stands among the powers of every occupied town
 // of today (0..263) that keeps organized crime, and its rank heads another line, so B00162's town is born under the seat law before
-const OLDER_LAW = new Set(['r2s-occupied-town-15']);
+const OLDER_LAW = new Set(['r2s-occupied-town-16']); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was town-15 (B00162), whose crime is scattered now; the next of its family that prints the row
 function censusBirth(seed) {
   const birthConfig = (/** @type {any} */ cfg) => ({ ...birthConfigToday(cfg), ...(OLDER_LAW.has(seed) ? { _seatLawVersion: 2 } : {}) });
   let m = seed.match(/^r2r-(\w+)-(\d+)$/);
@@ -46,7 +46,7 @@ const GONE = [
   ['01134', 'r2s-slave_revolt-town-5', 'keeps order and pays its way', 'eats is brought in by road; its own land does not produce enough.'],
   ['B13779', 'r2s-plague_onset-thorp-0', 'the sick are tended by their own families', "No healer's house stands here; the sick are tended by one of the place's own."],
   ['B02441', 'r2r-city-2', 'A criminal operation with a hold on part of the place or its trade.', 'A quarter given over to pleasure: a trade that runs at the edge of the law.'],
-  ['B00162', 'r2s-occupied-town-15', 'criminal ring decides what crime is allowed', 'Crime here is run as a business: its money passes through shops that look honest, and whoever runs it keeps out of sight.'],
+  ['B00162', 'r2s-occupied-town-16', 'criminal ring decides what crime is allowed', 'Crime here is run as a business: its money passes through shops that look honest, and whoever runs it keeps out of sight.'],
   ['B11428', 'r2s-plague_onset-town-65', 'It keeps the streets quiet', 'One criminal ring decides what crime is allowed here.'], // point 121: the next vantage in rank (RING-2 > RING-4 > …) // point 124: under the id RING-2 still heads the rank (refused: streets not quiet) and the next is RING-1 (it was RING-4)
   ['09264', 'r2s-plague_onset-thorp-0', 'for about two months at full rations', 'household stores would carry the thorp for about a month and a half at full rations'],
 ];
@@ -58,7 +58,8 @@ const KEEP = [
   ['B13779', 'r2r-thorp-0', 'No healer is kept here; the sick are tended by their own families.'],
   ['B02441', 'r2r-city-2', 'Gambling without a licence.'],
   ['B00162', 'r2r-town-14', 'One criminal ring decides what crime is allowed here.'], // point 121: re-seated from r2r-town-7 (its rank now heads RING-4) to a town whose rank heads RING-1 // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-40, probed
-  ['B11428', 'r2r-town-58', 'It keeps the streets quiet because trouble brings the law'], // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-0, probed
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-town-58, whose ring prints its protection line now; the lowest r2r-town that prints this one
+  ['B11428', 'r2r-town-17', 'It keeps the streets quiet because trouble brings the law'], // point 124 (the keys stand on the town's id): re-keyed by identity from r2r-town-0, probed
   // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the granary's months moved (was "about five months")
   ['09264', 'r2r-town-0', 'the granary would carry the town for about six months at full rations'],
 ];

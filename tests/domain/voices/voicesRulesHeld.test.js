@@ -39,7 +39,7 @@ const TOWNS = /** @type {const} */ ([
   ['dp-thorp-31', 'thorp'], ['dp-hamlet-32', 'hamlet'], ['dp-hamlet-62', 'hamlet'], ['dp-hamlet-68', 'hamlet'], ['dp-hamlet-80', 'hamlet'],
   ['dp-thorp-103', 'thorp'], ['dp-thorp-109', 'thorp'], ['dp-hamlet-134', 'hamlet'],
   ['dp-city-5', 'city'], ['dp-city-17', 'city'], ['dp-thorp-19', 'thorp'], ['dp-village-3', 'village'], ['dp-town-40', 'town'],
-  ['dp-village-5', 'village'], ['dp-city-59', 'city'], ['dp-thorp-81', 'thorp'], ['dp-village-67', 'village'],
+  ['dp-village-5', 'village'], ['dp-city-59', 'city'], ['dp-thorp-81', 'thorp'], ['dp-village-116', 'village'], // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): dp-village-67 is held by no one now; dp-village-116 is the first occupied village
   // where the liar would be drawn again if their mouth were not spent (the builder's probe of 300 C towns under the mutant)
   ['dp-town-79', 'town'], ['dp-city-70', 'city'], ['dp-town-97', 'town'],
 ]);

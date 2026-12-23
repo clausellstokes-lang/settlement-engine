@@ -34,18 +34,20 @@ const textOf = (seed) => {
 // [seed, what must not print, what prints instead]
 const CURED = [
   // RE-AIMED 2026-12-23 (51275a65a2 and 59e25f41d9: Organized Crime is held down there, beside the power a crisis raised): was r2r-city-3; the lowest r2r-city that draws it is -33
-  ['r2r-city-33', 'but nobody rules them all', "Organized Crime answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-33, which holds no Organized Crime now, and r2r-thorp-12 below, whose militia's line prints; the lowest of each family that draws the row
+  ['r2r-city-74', 'but nobody rules them all', "Organized Crime answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
   // the siege's twin LEFT with SIEGE 1 (the owner's word of 02:36 UTC on 2026-12-22, a siege does not stop smuggling): the same town's line is held under KEPT
-  ['r2r-thorp-12', 'organized crime has a limited foothold', 'Petty theft is the primary risk; organized crime has found no foothold.'],
+  ['r2r-thorp-2', 'organized crime has a limited foothold', 'Petty theft is the primary risk; organized crime has found no foothold.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [
-  ['r2r-city-15', 'but nobody rules them all'], // two criminal powers; RE-AIMED 2026-12-22 (the grid's law): were city-15 above and city-5 here
-  ['r2r-town-18', 'Someone wants to know what it is before it arrives.'], // no siege
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-15 (one criminal power now), r2r-town-18 and r2r-city-58 (they draw other lines); the lowest of each family that shows the same
+  ['r2r-city-5', 'but nobody rules them all'], // two criminal powers; RE-AIMED 2026-12-22 (the grid's law): were city-15 above and city-5 here
+  ['r2r-town-38', 'Someone wants to know what it is before it arrives.'], // no siege
   // RE-AIMED (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): a siege does not stop smuggling, so the line stands as drawn
   ['r2s-under_siege-metropolis-0', 'Someone wants to know what it is before it arrives.'],
   ['r2r-town-33', 'Petty theft is the primary risk; organized crime has a limited foothold.'], // a criminal house stands
-  ['r2r-city-58', 'Petty theft is the primary risk; organized crime has a limited foothold.'], // gambling halls (the Defense tab: semi-organized)
+  ['r2r-city-54', 'Petty theft is the primary risk; organized crime has a limited foothold.'], // gambling halls (the Defense tab: semi-organized)
 ];
 
 beforeAll(async () => {

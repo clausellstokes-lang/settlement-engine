@@ -43,12 +43,16 @@ beforeAll(async () => {
   // with the one named, and 131 the next; they stand for hxd-town-34 and wd-town-1303
   // RE-AIMED 2026-12-23 (81215189b0, R126: most places have one NPC more, so the rumours are dealt among others): of hxd-town-0 on, 163 is the
   // first to quote one, a true bond, and 348 the first dead wrong debt whose maker's line opens with the one named; they stand for 131 and 112
-  born.push({ seed: 'hxd-town-163', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-163', customContent: {} }) });
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): neither quotes a whisper now, and of hxd-town-0 to -806 none quotes a true bond or a wrong debt; of the
+  // twelve hundred dp births of a village and up, dp-town-120 (the site's own defaults, its priorities rolled) quotes a true bond, and dp-city-88 is the first
+  // to quote a dead wrong debt whose maker's line opens with the one named; they stand for hxd-town-163 and -348
+  const { DEFAULT_CONFIG } = await import('../../../src/store/configSlice.js');
+  born.push({ seed: 'dp-town-120', s: pipe.generateSettlementPipeline(dens.birthConfig({ ...DEFAULT_CONFIG, settType: 'town', _randomizePriorities: true }), null, { seed: 'dp-town-120', customContent: {} }) });
   // a birth whose page quotes a whisper of a dead wrong debt, whose maker's line opens with the one named (RUMORS REDESIGN
   // 2: measured, the first of wd-<tier>-0 to -284 to quote one; RUMORS REDESIGN 3, the rumors dealt on the stored seed:
   // wd-town-936, the first of wd-town-0 to -1199; RUMORS REDESIGN 4, the rumors dealt through the one door: wd-town-1303,
   // the first of wd-town-0 on)
-  born.push({ seed: 'hxd-town-348', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-348', customContent: {} }) });
+  born.push({ seed: 'dp-city-88', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'city' }), null, { seed: 'dp-city-88', customContent: {} }) });
 }, 240_000);
 
 const COLD_TIES = ['rival', 'enemy', 'political'];

@@ -334,7 +334,8 @@ describe('(e) EVERY NAME A LINK: a link to a house lands on that house\'s own en
     }
   }, 600000);
   test('each house\'s address on its own entry, the link landing there once, each run on its own element', () => {
-    expect(now['look-city / owner'].houses).toBe(73);
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): which houses stand is dealt anew; the city of this seed holds 71 houses now, was 73
+    expect(now['look-city / owner'].houses).toBe(71);
     expect(now['look-city / owner'].runs).toBe(11);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
   });

@@ -522,7 +522,8 @@ describe('(f) NO PIN (the owner\'s words of 22:31 UTC on 2026-12-21, "Please rem
   }, 600000);
   test('on the owner\'s page no card carries a pin or a pin\'s title, and the head no tally', () => {
     const o = now['the owner\'s page'];
-    expect(o.cards).toBe(64); // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement; was 63)
+    expect(o.cards).toBe(62); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the people of this city, by the houses and powers it holds now; was 64
+    // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement; was 63)
     expect(o).toMatchObject({ words: [], titles: [], addresses: [] });
   });
   test('on a players\' page no pin and no tally', () => {
@@ -702,7 +703,8 @@ describe('(h) A LINK TO A PERSON LANDS ON THAT PERSON\'S CARD: its address held 
     }
   }, 600000);
   test('each person\'s card stands open and a link to them lands on it', () => {
-    expect(now['look-city / the owner\'s page'].people).toBe(64); // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement; was 63)
+    expect(now['look-city / the owner\'s page'].people).toBe(62); // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was 64
+    // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement; was 63)
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.slice(0, 5).map((m) => `${at}: ${m}`))).toEqual([]);
   });
 });

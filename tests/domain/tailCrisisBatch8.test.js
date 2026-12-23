@@ -68,12 +68,13 @@ const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   ["r2s-recently_betrayed-metropolis-1", "recently_betrayed", "The Inquiry", "leadsInquiry"],
   ["r2s-recently_betrayed-metropolis-2", "recently_betrayed", "The Inquiry", "leadsInquiry"],
   ["r2s-recently_betrayed-metropolis-3", "recently_betrayed", "The Inquiry", "leadsInquiry"],
-  ["r2s-plague_onset-town-1", "plague_onset", "Quarantine Council", "chargedWithSickness"],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): each row marked (T), and town-1 here, stood on a town whose crisis raises that power no longer, or whose power now outweighs or gains; the lowest of its family that stores the same
+  ["r2s-plague_onset-town-5", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-city-0", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-city-1", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-city-2", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-metropolis-0", "plague_onset", "Quarantine Council", "chargedWithSickness"],
-  ["r2s-plague_onset-metropolis-0", "plague_onset", "The Establishment", "chargedWithSickness"],
+  ["r2s-plague_onset-metropolis-9", "plague_onset", "The Governing Council", "chargedWithSickness"], // (T) metropolis-0, "The Establishment": a re-drawn name that keeps its stake
   ["r2s-plague_onset-metropolis-1", "plague_onset", "Quarantine Council", "chargedWithSickness"],
   ["r2s-plague_onset-metropolis-1", "plague_onset", "The Administrative Circle", "chargedWithSickness"],
   ["r2s-plague_onset-metropolis-2", "plague_onset", "Quarantine Council", "chargedWithSickness"],
@@ -84,11 +85,11 @@ const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   ["r2s-politically_fractured-town-0", "politically_fractured", "The Independent Bloc", "claimsToGovern"],
   ["r2s-politically_fractured-town-3", "politically_fractured", "Third Bloc (Neutrals)", "courted"],
   ["r2s-indebted-village-0", "indebted", "Creditor's Representative", "creditorAgent"],
-  ["r2s-indebted-metropolis-3", "indebted", "Nobility", "someHoldDebt"],
-  ["r2s-indebted-metropolis-3", "indebted", "Crown Creditors (Noble Coalition)", "holdsDebt"],
-  ["r2s-infiltrated-village-0", "infiltrated", "The Independent Bloc", "infiltrator"],
+  ["r2s-indebted-metropolis-8", "indebted", "Nobility", "someHoldDebt"], // (T) metropolis-3, and the row below
+  ["r2s-indebted-metropolis-8", "indebted", "Crown Creditors (Noble Coalition)", "holdsDebt"],
+  ["r2s-infiltrated-village-4", "infiltrated", "The Independent Bloc", "infiltrator"], // (T) village-0
   ["r2s-succession_void-village-0", "succession_void", "The Highborn Circle", "claimsSuccession"],
-  ["r2s-succession_void-town-3", "succession_void", "Gentry", "claimantsNeedIt"],
+  ["r2s-succession_void-town-4", "succession_void", "Gentry", "claimantsNeedIt"], // (T) town-3
   ["r2s-insurgency-town-0", "insurgency", "Reform Movement", "leadsChallenge"],
   ["r2s-slave_revolt-city-1", "slave_revolt", "Merchants", "revoltCutsLabour"],
   ["r2s-slave_revolt-metropolis-0", "slave_revolt", "Abolitionist Network", "aidsRevolt"],
@@ -97,10 +98,10 @@ const FALSE = /** @type {Array<[string, string, string, string]>} */ ([
   // struggles (gainsChurch: the seat is contested); the lowest r2s-slave_revolt-metropolis whose Religious Authorities store the
   // split is metropolis-69 (69 90 115 155 158 176 of 200)
   ["r2s-slave_revolt-metropolis-69", "slave_revolt", "Religion", "pressedToJudge"],
-  ["r2s-wartime-village-0", "wartime", "Merchants", "warCostsIt"],
+  ["r2s-wartime-village-30", "wartime", "Merchants", "warCostsIt"], // (T) village-0
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-wartime-city-0's church lit gains while the seat struggles; the
   // lowest r2s-wartime-city whose Religious Authorities store the split is city-6 (6 12 13 20 36 53 59 68 of 200)
-  ["r2s-wartime-city-6", "wartime", "Religion", "warNeedsIt"],
+  ["r2s-wartime-city-12", "wartime", "Religion", "warNeedsIt"], // (T) city-6
   ["r2s-wartime-city-1", "wartime", "Merchants", "warDivides"],
   ["r2s-mass_migration-hamlet-0", "mass_migration", "Newcomers' Settlement", "speaksForNewcomers"],
   ["r2s-mass_migration-town-1", "mass_migration", "Merchants", "guildsThreatened"],
@@ -158,10 +159,11 @@ describe('a power the crisis has not touched prints no stake row', () => {
     // quarrel with Merchant Guild Council" (the record still stores the untouched split): touched, the row's premise gone. Re-picked by this
     // row's own predicate (the record stores Merchant Guilds' untouched split; the famine section prints other rows and none for it), the
     // lowest r2s-famine-city after -1: city-9 (the first three: 9, 10, 15). Was r2s-famine-city-1 (the KEEP below still reads city-1's other rows).
-    ['r2s-famine-city-0', 'famine', 'The Landed Bloc'], ['r2s-famine-city-9', 'famine', 'Merchants'],
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-famine-city-0, which holds no Landed Bloc now, and no city of its family to 71 does; the lowest metropolis; r2s-indebted-city-1's Military prints a row of its own now, the lowest city not yet here is city-0
+    ['r2s-famine-metropolis-0', 'famine', 'The Landed Bloc'], ['r2s-famine-city-9', 'famine', 'Merchants'],
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-indebted-city-3's Military/Guard lit stores no stake; the lowest r2s-indebted-city after -1 whose
     // Military/Guard stores the untouched split and holds no quarrel of its own is city-7 (city-0's prints its quarrel with the seat)
-    ['r2s-indebted-city-1', 'indebted', 'Military'], ['r2s-indebted-city-7', 'indebted', 'Military'],
+    ['r2s-indebted-city-0', 'indebted', 'Military'], ['r2s-indebted-city-7', 'indebted', 'Military'],
   ];
   /** @param {string} seed @param {string} kind */
   const rowsOf = async (seed, kind) => {

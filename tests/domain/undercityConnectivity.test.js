@@ -93,7 +93,8 @@ const WALLED_HARBOUR = world('city', 'riverside', '1');
 // UC-2's own `withShare` idiom (undercityMonotoneComponents.test.js): tag 9 (the first walled
 // tunnel town, 0.5) with its stored criminal share set to 40, which reads 0.40.
 const withShare = (s, effective) => ({ ...s, economicState: { ...s.economicState, safetyProfile: { ...(s.economicState?.safetyProfile ?? {}), compound: { criminalEffective: effective } } } });
-const BAND_TOWN = withShare(world('town', 'plains', '9'), 40);
+// RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): tag 9 to 14, the first walled town of the family that digs one tunnel under the share of 40 (its own share 0.5).
+const BAND_TOWN = withShare(world('town', 'plains', '14'), 40);
 
 /** UC-4's own spelling of a razed wall (`undercityColonization.test.js`), the ONE stored change. */
 const razed = (s) => ({ ...s, defenseProfile: { ...(s.defenseProfile || {}), hasWalls: false, walls: [], institutions: {} } });
