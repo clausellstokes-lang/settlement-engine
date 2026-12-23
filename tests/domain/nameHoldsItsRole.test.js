@@ -40,10 +40,14 @@ const TOWNS = Object.freeze({
  * @param {any} born
  */
 function heldAsSaved(born) {
-  const t = JSON.parse(JSON.stringify(born).split('npc_power_nobility').join('npc_power_noble_families'));
-  for (const [from, to] of [['npc_merchant_guilds_15_40', 'npc_red_light_district'], ['npc_veiled_c253182cd2c83fa3', 'npc_cobbler_s_guild'], ['npc_cobbler_s_guild', 'npc_weavers_textile_workers']]) {
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same seed; the house of the red light district has its keeper under another id now, and the nobles' tie runs to other people
+  const t = JSON.parse(JSON.stringify(born).split('npc_power_nobility').join('npc_power_noble_families').split('npc_brothel_red_light_district').join('npc_red_light_district'));
+  for (const [from, to] of [['npc_merchant_guilds_15_40', 'npc_red_light_district'], ['npc_veiled_c253182cd2c83fa3', 'npc_cobbler_s_guild'], ['npc_cobbler_s_guild', 'npc_weavers_textile_workers'], ['npc_power_noble_families', 'npc_merchant_guilds_15_40']]) {
     t.relationships.find((/** @type {any} */ r) => r.id === `tie_${from}` && r.from === from).to = to;
   }
+  // the crafts' power rules it today (3d53e4737e, 3d544685b9); a town saved before is ruled by its merchants, as that birth held it
+  for (const f of t.powerStructure.factions) f.isGoverning = f.faction === 'Merchants';
+  Object.assign(t.powerStructure, { governingName: 'Merchants', government: 'Merchant Council' });
   return t;
 }
 /**

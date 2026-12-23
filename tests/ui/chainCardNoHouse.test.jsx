@@ -8,7 +8,8 @@
  * line exactly as before. The PDF's flow prints no label and is not touched.
  *
  * Births: `r2r-metropolis-6` (its grain chain read by a sawmill, the list emptied by K7; red on `49baf6563517` in both
- * hosts) and `r2r-hamlet-40` (its grain chain stands with no house once K3 is built).
+ * hosts) and `r2r-hamlet-14` (its grain chain stands with no house once K3 is built; RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was
+ * r2r-hamlet-40, whose grain chain has its house now; the lowest r2r-hamlet whose grain chain stands with none).
  */
 import React from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
@@ -63,13 +64,13 @@ function ledgerVias(s) {
 beforeAll(async () => { await loadGenerationLawPayloads(); });
 
 describe('a chain\'s card that names no house prints no "Via" line', () => {
-  it.each(['r2r-metropolis-6', 'r2r-hamlet-40'])('%s: on the Economics tab, no "Via" label over nothing', (seed) => {
+  it.each(['r2r-metropolis-6', 'r2r-hamlet-14'])('%s: on the Economics tab, no "Via" label over nothing', (seed) => {
     const cards = tabCards(birth(seed));
     expect(cards.length).toBeGreaterThan(0);
     expect(cards.filter((c) => c.via === '').map((c) => c.title)).toEqual([]);
   }, 60_000);
 
-  it.each(['r2r-metropolis-6', 'r2r-hamlet-40'])('%s: in the proving ledger, no "Via" line over nothing', (seed) => {
+  it.each(['r2r-metropolis-6', 'r2r-hamlet-14'])('%s: in the proving ledger, no "Via" line over nothing', (seed) => {
     const vias = ledgerVias(birth(seed));
     expect(vias.length).toBeGreaterThan(0);
     expect(vias.filter((v) => v === '')).toEqual([]);
@@ -84,8 +85,8 @@ describe('a chain\'s card that names no house prints no "Via" line', () => {
     expect(cards.find((c) => c.title === 'River fishing')?.via).toBe('Cooper, Merchant guilds'); // RE-AIMED 2026-12-22 (RUN 2, row 532): the names on one line are parted by commas
   }, 60_000);
 
-  it('r2r-hamlet-40 (K3, N-41 point 3 (b)): the grain card stands and prints no "Via"', () => {
-    const cards = tabCards(birth('r2r-hamlet-40'));
+  it('r2r-hamlet-14 (K3, N-41 point 3 (b)): the grain card stands and prints no "Via"', () => {
+    const cards = tabCards(birth('r2r-hamlet-14'));
     const grain = cards.find((c) => c.title === 'Grain & bread');
     expect(grain).toBeDefined();
     expect(grain.via).toBeNull();

@@ -120,6 +120,7 @@ export const PRICE_LIST_NAMES = Object.freeze({
   // PRICE-NAMES' own measure (in doubt: OWN).
   'fish oil': OWN, // guessed Fish
   'finished clothing': OWN, // guessed Textiles
+  'salt slabs': OWN, // the West African-inspired row's salt; met in the 600 since every people has its turn (2026-12-23)
 });
 
 /** The label's parenthetical(s) out, spaces closed: the printed text less its marks. Nothing else is eaten ("&",
