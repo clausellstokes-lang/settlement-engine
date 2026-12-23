@@ -20,6 +20,7 @@ import { backingArchetypeOf } from '../dossier/powerSupport.js';
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { membersByRank, membershipIn } from '../people/membership.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
+import { liveInstitutions } from './institutionRoster.js';
 
 /** What a tie counts for, by its kind. A kind that is not here is a secret one or none of ours. @type {Readonly<Record<string, number>>} */
 export const TIE_COUNTS = Object.freeze({ ally: 1, family: 1, mentor_student: 1, respect: 0.75, patron_client: 0.5, rival: -0.75, enemy: -1 });
@@ -63,7 +64,7 @@ export function houseBondsOf(settlement) {
   });
   const leader = openLeadersOf(settlement);
   const ruler = leader('government');
-  const backedByAHouse = (/** @type {string} */ power) => list(settlement?.institutions).some((i) => Object.entries(backingRowFor(String(i?.name || ''))?.shares || {}).some(([kind, v]) => v > 0 && leader(kind) === power));
+  const backedByAHouse = (/** @type {string} */ power) => liveInstitutions(settlement).some((i) => Object.entries(backingRowFor(String(i?.name || ''))?.shares || {}).some(([kind, v]) => v > 0 && leader(kind) === power));
   /** @type {Map<string, number>} */
   const between = new Map();
   const powersBond = (/** @type {string} */ p, /** @type {string} */ q) => {
@@ -104,7 +105,7 @@ export function houseBondsOf(settlement) {
 
 /**
  * THE HOUSES THAT HOLD BACK, power by power, each with the reason the record at hand can name: two people at odds, or two powers in conflict.
- * A house whose reason is not on this record is left out.
+ * A house whose reason is not on this record is left out, and so is a ruined one: it holds nothing back.
  * @param {any} settlement
  * @returns {Map<string, Array<{ house: string, tie: Bond['tie'], quarrel: Bond['quarrel'] }>>}
  */
@@ -113,7 +114,7 @@ export function heldBackOf(settlement) {
   const out = new Map();
   const written = list(settlement?.crisisHolds).filter((m) => m && m.house);
   if (!written.length) return out;
-  const live = new Set(list(settlement.institutions).map((i) => String(i?.name || '')));
+  const live = new Set(liveInstitutions(settlement).map((i) => String(i?.name || '')));
   const bondOf = houseBondsOf(settlement);
   for (const m of written) {
     const bond = live.has(m.house) ? bondOf(m.house, m.to, m.crisis) : null;
