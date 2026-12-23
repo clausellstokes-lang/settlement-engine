@@ -1,0 +1,105 @@
+SEATS USAGE 1 AND USAGE 2: THE USAGE TOTALS IN DETAIL, THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+HOW YOU REPORT (the owner's word, 2026-12-23, about 06:10 UTC: no builder's report may end up with them to carry over).
+Your report goes on GitHub ALONE: at the top of your STATE file, pushed on your own lane, your last commit's message beginning as this
+page says. Send NO message to the chair's session: it cannot receive any, and a refusal there is expected. NEVER ask the owner to paste
+or pass on anything. Your last words in your own session: one line that you are finished. The chair watches your lane and may write to
+you; read it and go on.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. Your own lane alone, by `git push origin HEAD:refs/heads/<your lane>`; NO
+PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; no edge bundle rebuilt (the join builds them once); the repository is public. The
+guarded paths of point 7 are open to you as far as this page names them.
+
+THE OWNER'S ORDER (2026-12-23, about 07:29 to 07:31 UTC), letter for letter:
+  "i'd also like to know in aggregrate the most common types and shapes (a generic word to describe the trends of all the combinations of
+  settlement combinations and pool choices (if not direclty edited by them) in aggregate that people choose so i can optimzie some future
+  choices. in teh telemtry."
+  "or which ones they pick from the suggested pool opotions"
+  "i want it as detailed as "aggregate" can reasonably demand because that data could be valuable later on"
+WHAT THE CHAIR ANSWERED AND THEY READ, which binds you as their order does: a table of the most common combinations (size, terrain,
+culture, trade route, crisis), what people chose themselves kept apart from what the forge rolled; for each suggested option how often
+it was shown and how often it was picked; own words count only as "own words", never the text; as fine as totals allow: every forge
+setting alone, in pairs and as full combinations, chosen or rolled, every suggestion shown, picked or passed over, by the kind of field
+and settlement it was offered for, all by day so that trends show; no names, no written text; a rare combination folds into "few".
+
+WHAT STANDS. The telemetry: supabase/migrations/262_usage_totals.sql (written, applied nowhere: you write in it, in its own manner),
+supabase/functions/admin-actions/index.ts (get_usage_report), supabase/functions/ingest-events/index.ts, src/lib/analyticsEvents.js,
+src/lib/forgedValues.js, src/lib/usage.js, usageCodes.js, usageReasons.js, usageReports.js, src/components/admin/usage/*, the walker
+tests/lint/usageCodes.walker.test.js. Read the head of 262 first: how a day, a kind of account, a visit and a person are counted, and
+what a total may hold.
+
+TWO SEATS, TWO LANES, AT WORK AT THE SAME TIME
+  USAGE 1, the forge's own event, the server and the developer page: lane/usage-1-2026-12-23. Its last commit begins "USAGE 1 ENDS:".
+  USAGE 2, what the edit, add and change pages send, and the words behind the codes: lane/usage-2-2026-12-23; "USAGE 2 ENDS:".
+  Both are cut from lane/join-all-2026-12-23 (the one joined copy). START: `npm ci`; `git fetch --deepen=3000 origin
+  lane/join-all-2026-12-23 lane/telemetry-2026-12-23`. The telemetry comes into the joined copy at 95ab3c5682: when a commit there says
+  so, cut from there; if it is not there when you start, merge 95ab3c5682 into your lane yourself (plain) and the joined copy later.
+  USAGE 1's FIRST commit, pushed within its first half hour, lays the names both need: the two events and their class in
+  analyticsEvents.js (EVENTS_REV up by one, with its note), and src/lib/suggestionWords.js with the signature below and an empty list.
+  USAGE 2 merges that commit and goes on. From there no file is written by both: USAGE 1 has the files named under WHAT STANDS;
+  USAGE 2 has the pages, ReadyTexts.jsx, src/lib/suggestionTally.js (new) and suggestionWords.js.
+  STATE: docs/chair/2026-12-23/twenty-sixth/<usage-1 or usage-2>/STATE.md, lists alone (built by sha, red and why, NOT BUILT, FOR THE
+  CHAIR, tests re-aimed, RESUME PLAN).
+
+THE CONTRACT
+A. generation_completed says more: `chosen`, the codes of the fields the person set by hand, out of: size, culture, terrain, trade_route,
+   crisis, monsters, magic, priorities, age, content, neighbour, resources; and the values not said yet: age, content, neighbour (yes or
+   no), resources (chosen or left). Chosen is read from the settings as they were sent to the forge: a setting left on its random word
+   or on its default is not chosen (settType, culture, tradeRouteAccess, monsterThreat, terrainOverride, magicExists, randomSliderMode,
+   selectedStressesRandom, nearbyResourcesRandom, settlementAgeMode, the content setting and its boundaries: DEFAULT_CONFIG in
+   src/store/configSlice.js; usedRandomSentinels in src/lib/structuralFingerprint.js; verify that the settings the event reads still hold
+   the random words). A population typed by hand is size chosen. A sample opened from its card is not a forge.
+B. `suggestions_seen`, one for each field visited, sent when its page is saved, cancelled or left: { field, page, shown: [codes, at most 60,
+   each once], tried: [codes], kept: [codes], end: kept | own | unchanged | cancelled, again: how often the die was pressed, size, culture,
+   terrain, trade_route, crises }. tried: put into the field by a press; kept: the one that stands there at Save; own: saved with words
+   that are none of those shown; unchanged: saved or left with the words it had; cancelled: left without saving after a change.
+C. `names_picked`, one at each Save of a page that adds, removes or changes by name: { kind: institution | good | crisis | government |
+   ruler, added: [codes], removed: [codes], size, culture, terrain, trade_route, crises }. A name of the catalogue is its code (small letters
+   and digits, everything else one underline); a name typed by hand or from custom content is the code `other`.
+   B and C are of the class of `tool_used` and obey the same switches. Nothing of them is sent on a page of somebody else's settlement.
+   A code of a suggestion is a short hash of its words, small letters and digits, 6 to 12 characters, made after the settlement's own names
+   in it are replaced by one sign (the comparison `bare` in src/domain/editKit/ready/handful.js does this today). No word, no name and no
+   seed is in any event, and a test says so over every page that sends one.
+   src/lib/suggestionTally.js: `suggestionCode(words, names)` and a small keeper that a page asks at show, at a press, at Save, Cancel and
+   leaving; it sends nothing for a field nobody opened. The limits of ingest-events stand (64 characters a string, 64 entries a list).
+   src/lib/suggestionWords.js: `export async function suggestionWords()` -> Map(code -> { words, field }), made in the browser from the
+   site's own tables of ready lines with their slots replaced by the same sign; loaded late, by the developer page alone, so that no page
+   of the site grows by it. A line composed by the forge at the moment has no entry: the page says so.
+
+USAGE 1
+1. A, with its values on the closed lists of forgedValues.js and of 262.
+2. In 262, new kinds of rows in usage_rows, so that every total has the one definition:
+   chosen (code = the field, detail = its value), the chosen fields alone;
+   combo (one row a settlement; code = a 0 or 1 for each field in a fixed order, detail = the values in that order joined by a colon, the
+   crises sorted and joined by a plus): every single, pair and full combination is made from it when it is read;
+   suggestion (code = the field, detail = the line's code and shown, tried or kept, with size and culture), suggestion_end (field; end, size,
+   culture, terrain, trade route, crisis), pick (kind; added or removed and the name's code, size, culture).
+   For combo, suggestion, suggestion_end and pick the device and the version stay empty, so that no stored row marks out one visit; the
+   kind of account stays, because staff are left out by it.
+3. Reports: `combos` (the fields to put together, out of the twelve; the way: as they came out, or what people chose), `chosen`,
+   `suggestions` (by field, size, culture: offered, kept, own words, unchanged, cancelled; and the lines of one field with shown, tried,
+   kept, so that a line nobody takes shows too), `picks` (by kind: added and removed). Each settlement counts once. A row with fewer than
+   three people behind it folds into "few", ALWAYS, also over older days (there: person-days). At most 200 rows. The new choices pass the
+   allow-list of admin-actions as today's do; nothing of them reaches SQL as text.
+4. The developer page: on "Forged" the table "Most common combinations" with a tick for each field (first: size, terrain, culture, trade
+   route, crisis) and the two ways, a field left alone printed as "Left to the forge"; the single tables with a column "Chosen by hand";
+   the size printed as the site's own word (src/copy/en.js: "Thorpe"; today the page prints "Thorp"), with its test. A tab "Suggestions":
+   by field the counts and shares, then its lines in words through suggestionWords(), an unknown code printed as "Composed by the forge";
+   then "Added and removed" by kind, a code the catalogue does not know printed as "Other". The page's own manner and words, no new
+   explaining line but one: "These tables know the kind of account, not the device or the version."
+5. Tests, by name: usageTotals.pglite (each new row and report, the fold into few, no double count of a settlement in two fields, a hostile
+   event that brings text instead of codes), forgedValues, the page's tests with its fixtures, usageCodes.walker, the security lists that
+   name a new function. Measure the new reports on the large made-up year of the telemetry's own measure and say the times in STATE.
+
+USAGE 2
+1. B on every page where the ready texts are drawn (src/components/editKit/ReadyTexts.jsx: EditingPage.jsx, TownPersonPage.jsx,
+   TownRumoursPage.jsx), C on TownAddingPage.jsx and TownPowersPage.jsx. The pages change by as few lines as can be: two lanes of the chair
+   write in EditingPage.jsx and the bookmark's pages at this moment. Counting never throws, never waits and never holds back a Save.
+2. suggestionWords.js: every table behind the ready texts (src/data/readyLines/* and the other tables that src/domain/editKit/ready/ reads),
+   its slots replaced as the names are; a test takes 60 forged settlements over sizes and cultures, opens every kind of ready text and says
+   how many codes of shown lines find their words (say the share in STATE; the rest must be composed lines by name of their kind).
+3. Tests, by name: each page sends what the contract says at Save, at Cancel and when it is left, once; own words are never in an event; a
+   settlement's names are never in a code's words; nothing on somebody else's page; nothing at a phone's width where nothing is edited.
+HELD, not yours: the sentences of the Privacy page. The chair writes them.

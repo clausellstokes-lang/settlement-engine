@@ -1,0 +1,167 @@
+SEATS MESSAGES 1 AND MESSAGES 2: PRIVATE MESSAGES, THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+HOW YOU REPORT (the owner's word, 2026-12-23, about 06:10 UTC: no builder's report may end up with them to carry over).
+Your report goes on GitHub ALONE: at the top of your STATE file, pushed on your own lane, your last commit's message beginning as this
+page says. Send NO message to the chair's session: it cannot receive any, and a refusal there is expected. NEVER ask the owner to paste
+or pass on anything. Your last words in your own session: one line that you are finished. The chair watches your lane and may write to
+you; read it and go on.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. Your own lane alone, by `git push origin HEAD:refs/heads/<your lane>`; NO
+PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; the repository is public. The guarded paths of point 7 are open to you as far as
+this page names them. No new faults are looked for outside your order.
+
+THE OWNER'S ORDER (2026-12-23, about 07:40 to 07:45 UTC), letter for letter:
+  "last thing i want ot add. a message system to other users through their unique id in the account page's message page. in that page,
+  there should be an exclusive yes or no (ink blot) toggle if users want to be allowed to send private messages with the caveat that to
+  send them, they have to have recieve on as well. If a user has it on no, that means that no one can send them a direct private message
+  outside of staff and what that means for the person trying to send it to them is that they simply can't look them up."
+  "have it start with yes."
+  "that also means that we have a new system or notification system. So in the sign in field at the top right in the arrow a simple
+  parenthises around a number to que interest and show how many messages both from other users and system wide notification or from
+  staff. when they go to the account page, that number shows next to the messages link tab and so on and so forth until split between
+  where they come from."
+  "and they can archive and delete messages, so add an archive in there as well, mark them read, unread, reply to those messages,
+  forward, have full format options, basically treat it almost like a mini email system but only on this website."
+WHAT THE CHAIR ANSWERED AND THEY READ, which binds you as their order does: one switch for both directions, starting on Yes for every
+account; who has it on No cannot send, cannot be found and gets nothing from anyone but staff; looking up somebody who has it off gives
+the same "No one found." as an account ID that does not exist, so nobody can tell that they were shut out; lookup by the exact account
+ID alone; a daily limit on writing to new people; Block and Report on every message; only unread things count, a conversation counts
+once however many messages are in it, nothing shows at zero, it stops at (9+) so the plate never grows; the number splits into three on
+the Messages page: from other people, from SettlementForge, and replies to your comments; it drops as soon as a message is opened;
+somebody you blocked never counts; Inbox, Sent and Archive, reply, forward, mark read or unread, archive, delete; deleting removes your
+own copy only; a forwarded message always shows who first wrote it; formatting is bold, italics, underline, headings, lists and quotes,
+no pictures and no links.
+
+TWO SEATS, TWO LANES, AT WORK AT THE SAME TIME
+  MESSAGES 1, the server: lane/messages-1-2026-12-23. Its last commit begins "MESSAGES 1 ENDS:".
+  MESSAGES 2, the pages: lane/messages-2-2026-12-23. Its last commit begins "MESSAGES 2 ENDS:".
+  Both are cut from lane/join-all-2026-12-23 (the one joined copy). START: `npm ci`; `git fetch --deepen=3000 origin
+  lane/join-all-2026-12-23`. When a commit there says that the telemetry is in, merge its tip into your lane once, by a plain merge.
+  The contract below is fixed for both; whoever must change a letter of it writes it at the top of STATE under CONTRACT CHANGED and
+  pushes at once, and the other seat looks there before it ends (`git fetch` the other lane, read its STATE). MESSAGES 2 builds against
+  the contract with the calls stubbed, and at its end merges lane/messages-1-2026-12-23 when its tip begins "MESSAGES 1 ENDS:".
+  STATE: docs/chair/2026-12-23/twenty-sixth/<messages-1 or messages-2>/STATE.md, lists alone (built by sha, red and why, NOT BUILT,
+  FOR THE CHAIR, tests re-aimed, RESUME PLAN).
+
+THE CONTRACT: every call is `supabase.rpc(name, args)` by a signed-in caller. No answer ever holds an account's uuid. An error's message
+is one of the codes named here and nothing else.
+  get_my_mail_counts() -> one row { people int, site int, replies int }: unread things of the inbox. people: conversations with an unread
+      message of the other person, or marked unread by hand, not archived, not deleted, and never one with a person I blocked. site: the
+      staff's and the site's messages (194), unread, not archived, not dismissed. replies: notices of replies and @names (221), unread,
+      not archived.
+  list_my_mail(p_folder text, p_source text default null, p_limit int default 50, p_before timestamptz default null,
+      p_before_key text default null) -> rows { key text, source text, id uuid, who text, subject text, excerpt text, at timestamptz,
+      unread boolean, archived boolean, kind text, message_class text, settlement_slug text, settlement_name text }, newest first.
+      p_folder: inbox, sent, archive. p_source: person, site, reply, or null for all. key = source || ':' || id, the second half of the
+      cursor. who: the other person's public name; 'SettlementForge'; the comment's author as 221 prints it. excerpt: plain words, no
+      tag, 140 characters at most. A conversation stands in the inbox once the other person has written in it; in sent once I have
+      written in it, with my last message's words and time, archived or not; in the archive when I archived it.
+  get_my_mail_thread(p_thread uuid) -> jsonb { id, subject, name, can_write, blocked, archived, messages: [ { id, mine, body, at, reported,
+      forwarded: null or { from, at, subject, body } or { gone: true } } ] }, oldest first, only what I have not deleted. null when I am
+      no part of it.
+  find_person_to_write(p_account_id text) -> rows { name text }: one row, or none. None for: an ID that does not exist, my own, a person
+      whose switch is on No, one who blocked me or whom I blocked, one whose account is closed, on its way out or barred, and always
+      while my own switch is on No. The same answer in every case, by one query. The ID is read without regard to case and to spaces
+      around it.
+  send_private_message(p_key uuid, p_body text, p_to text default null, p_thread uuid default null, p_subject text default null,
+      p_forward_source text default null, p_forward_id uuid default null) -> row { thread uuid, message uuid, at timestamptz }.
+      Exactly one of p_to (an account ID: a new conversation, with p_subject) and p_thread (an answer). p_forward_source: person (a
+      message I can see) or site (a message of 194 to me); the server makes the copy and its writer's name itself; the copy of a copy
+      keeps the first writer. p_key: the same key again gives the first answer again and sends nothing.
+  set_my_mail_state(p_source text, p_ids uuid[], p_state text) -> int, how many changed. person, site or reply; at most 100 ids; read,
+      unread, archived, inbox, deleted. deleted: my copy alone (site: dismissed as in 194; reply: cleared as in 221).
+  block_person_in_mail(p_thread uuid), unblock_person_in_mail(p_block uuid), list_my_mail_blocks() -> rows { id uuid, name text, at }.
+  report_private_message(p_message uuid, p_reason text, p_note text default null): the reasons of a comment's report today.
+  get_my_mail_settings() -> row { messages_on boolean, account_id text }; set_my_mail_switch(p_on boolean) -> boolean.
+  get_my_mail_export() -> jsonb: what I can see of my conversations, my switch, the names I blocked; for the download of one's data.
+  THE CODES: mail_off (my own switch is on No), mail_not_found (p_to finds nobody), mail_closed (one line for every reason why this person
+      gets nothing any more: switch, block, closed account), mail_limit_new, mail_limit, mail_limit_find, mail_limit_report, mail_words
+      (the civility guard), mail_body (empty, too long, or not of the format), mail_subject (empty or over 120), mail_forward (not mine
+      to forward), mail_state (a folder, source or state that is none of these), mail_gone (the conversation is not mine).
+
+MESSAGES 1, THE SERVER
+1. One file, supabase/migrations/263_private_messages.sql (262 is the usage totals'), written in the manner of 262 and 221, with its
+   `@rollback` line, applied nowhere. profiles.private_messages_on boolean not null default true. Tables: private_threads (subject, times),
+   private_thread_people (exactly two a conversation; read_at, marked_unread, archived_at, deleted_before), private_messages (sender, body,
+   forwarded, the sender's key unique per sender, time), private_blocks (one a pair and direction), private_message_reports (message,
+   reporter, reported, reason, note, a copy of the words reported, status). Also archived_at on 194's receipts and 221's notices.
+   Row security on, no policy, no grant to any client role: every road is a security definer function with a pinned search path, granted
+   to authenticated alone (the staff's to who has the staff's reads today).
+2. Writing needs: the sender's and the receiver's switch on Yes, both accounts active, no block either way. The checks and the limits
+   hold under two sends at the same time (one lock a sender). Limits: 10 people in 24 hours to whom the sender never wrote before, 60
+   messages an hour, 30 lookups an hour, 30 reports an hour. The civility guard of comments reads subject and words.
+3. The body is held as the site's editor gives it: the bare tags b strong i em u p br ul ol li h3 h4 blockquote, no attribute; when they
+   are taken out no < and no > may be left; 5,000 seen characters at most, 20,000 with its tags. Checked by the server whatever the page
+   does.
+4. A new message brings an archived conversation back to the inbox of the person it reaches. When both have deleted a message its words are
+   removed for good. When an account is deleted (194's purge trigger on profiles.deleted_at, beside the foreign keys) its conversations go
+   on both sides, and a copy of its words forwarded elsewhere becomes { gone: true }.
+5. The switch on No: what stands in the inbox stays readable; nobody finds or reaches this person; they cannot write. The staff's messages
+   (194) are untouched by the switch and by blocks. No mail is sent to an e-mail address.
+6. Staff: a reported message stands in the one queue of reports (list_open_report_targets and resolve_report_target, whose net bodies are
+   in 253 and 256) as the kind 'message', drawn by src/components/gallery/GalleryModerationPanel.jsx; its words, its subject and the public
+   names and account IDs of its writer and of who reported it are read by one staff function that writes the audit. Staff can read no
+   message that nobody reported, and of a conversation only the message reported.
+7. The download of one's data (AccountDataPrivacySection.jsx, src/lib/operatorMessageExport.js) carries get_my_mail_export() too.
+8. Tests: a pglite file of its own (patterns: operatorMessages.pglite.test.js, galleryCommentReplies.pglite.test.js) with, red first or
+   by a plant: a third person reaches no conversation, message, count or state by any function; the lookup's answer is letter for letter
+   the same for every reason it finds nobody; no uuid of an account in any answer; the switch, the block, the closed account; the limits
+   and two sends at once; the format; delete on one side and on both; an account deleted; forwarding only what one can see; the staff's
+   read of a reported message alone. And the lists that must learn the new tables and functions: tests/security/functionGrantClasses.js,
+   denyAllRlsCensus, consentPersonAdjacentDefault, tests/docs/migrationRollbackDiscipline, scripts/ops/migrationRehearsalCore.mjs with
+   tests/ops/migrationRehearsal.test.js, and whichever walker names them. A second reader and the chair read the file after you.
+
+MESSAGES 2, THE PAGES (the calls in src/lib/privateMessages.js, normalised as src/lib/operatorMessages.js does, failing closed)
+1. THE NUMBER, "(3)" in plain round brackets in the ink of the words beside it, never a red circle; "(9+)" above nine; nothing at zero.
+   It stands after the name in the arrow's sign-in plate (after the member's circle where that stands in the name's place; a long name is
+   shortened, the number never), in the account menu beside "Messages", in the account page's list beside "Messages", on "Inbox", and then
+   split on the three sources. Its spoken label stays `unreadMessagesLabel`. One provider is the one truth for the arrow and the page: at
+   a page's load it asks get_my_mail_counts alone, once, instead of today's four calls; the lists load when Messages is opened; again on
+   the window's focus, and every 60 seconds while Messages is open and in sight.
+2. THE PAGE, in Account under "Messages", on the paper and in the account page's own vocabulary (Section, Button's blots, hairlines, the
+   shared field and part styles): no box, no card, no rounded corner, no shadow. From the top:
+   a row of three choices, Inbox (3), Sent, Archive, and the page's chief action "Write a message";
+   in Inbox and Archive a second row, All, Other people (2), SettlementForge (1), Replies to your comments;
+   the list: one row a thing, a tick box, who, the subject, the first words, the date; unread rows bold with the word "Unread"; "Select all"
+   at its head; while something is ticked the line of actions: Mark read, Mark unread, Archive, Delete (in Archive: Move to inbox in
+   place of Archive; in Sent: Delete alone); "Show earlier messages" at its foot;
+   an opened conversation: "Back to messages", the subject, each message with name, date and words, oldest first; "Reply" the chief action,
+   which opens the writing area with Send and Cancel; Forward, Mark unread, Archive, Delete, Block, and Report on each message that is
+   not mine. A message of the site keeps today's look and "Reply in Support"; a reply to a comment keeps its link to the settlement.
+   Writing: "To", with the hint "Account ID", and "Find"; the name found; Subject; the site's own editor on the paper (the manner of
+   src/components/gallery/DescriptionOnPaper.jsx, without the link tool, with a quote tool), its count, Send, Cancel; in a forward the
+   message forwarded under it, headed "Forwarded message" and "From <name>, <date>". A draft half written asks before it is left.
+   At the page's foot: the switch, "Private messages", two blots Yes and No; one's own account ID with Copy; the people blocked, each with
+   Unblock.
+   The words shown pass a cleaner of their own when written and when shown: the tags of the contract, no attribute, no link.
+3. THE WORDS, letter for letter:
+   the switch, on Yes: "People who know your account ID can write to you, and you can write to them."
+   on No: "No one can find you or write to you, and you can't write to anyone. SettlementForge can still write to you."
+   over the ID: "Your account ID"; under it: "Give it to people who should be able to write to you."
+   lookup: "No one found. Check the account ID."
+   sent: "Sent."
+   mail_off: "Your private messages are off. Turn them on to write."
+   mail_closed: "This person can't receive messages right now."
+   mail_limit_new: "You've written to 10 new people in a day. Try again tomorrow."
+   mail_limit, mail_limit_find, mail_limit_report: "That's a lot in one hour. Try again later."
+   mail_words: the sentence a refused comment gives today. mail_body: "Write a message of 5,000 characters or fewer."
+   mail_subject: "Write a subject of 120 characters or fewer." anything else: "Your message wasn't sent. Try again."
+   delete: "Delete this conversation? Only your copy goes." / "Delete 3 messages? Only your copies go.", answers Delete and Cancel.
+   block: "Block <name>? They can't write to you any more, and they aren't told.", answers Block and Cancel; then "Blocked."
+   report: the reasons and the note of a comment's report, "Send report"; then "Reported. Staff can read this message."
+   empty: "No messages. What people and SettlementForge write to you, and replies to your comments, appear here." / "No sent messages." /
+   "Nothing archived." a copy gone: "The forwarded message is gone: its writer closed their account."
+   The Guide: where it has a part on the account, one short entry "Send a private message": "Open Account, then Messages. Press Write a
+   message, type the person's account ID and press Find." No other hint or explaining line is added.
+4. BACK. When the tip of lane/rulings-2026-12-23 begins "THE RULINGS STAND:", merge it into your lane once (plain), and make the folders,
+   the sources, an opened conversation and the writing page screens of src/hooks/useScreenSteps.js, as that lane's Messages section does:
+   the browser's Back goes back one of them.
+5. COUNTED, by `usedTool` of the telemetry with codes on its closed lists alone: a message sent, answered, forwarded; the switch turned on
+   or off; a block; a report. Never a word, a name or an ID.
+6. HELD, not yours: the sentences of the Privacy and Terms pages. The chair writes them. The switch's words above are given.
+7. Tests by name: the cleaner, the calls, the number at 0, 1, 9 and 10 in each place, the list and its actions, a conversation, writing,
+   the switch, the lookup's one sentence; keyboard and labels; one browser spec of the whole road at 390 and 1280 wide (e2e/, the manner of
+   e2e/support/pageProof.js, the calls answered by the spec). Look at your own pictures of every state at both widths before you end, and
+   say in STATE what you saw. Nothing may scroll sideways at 390; a press area is 44 px high.

@@ -63,3 +63,17 @@ were settled); MEASURED (the figures of 4); STILL RED and why; FOR THE CHAIR. Pl
 figure, no link, the owner is "they".
 THE END. Your last commit's message begins "JOIN 1 ENDS:". Push it, then end your turn with the REPORT as your last words. The chair's
 session cannot receive messages: send none.
+
+ADDED AT 08:00 UTC ON 2026-12-23. Where this part differs from the page above, this part governs.
+The owner ordered private messages and finer usage totals this morning. Four seats build them, cut from YOUR lane. So:
+1. NOW: take lane/telemetry-2026-12-23 at 95ab3c5682, as it stands (its tip carries no agreed words; what is still to come of it comes on
+   the usage lanes). A held line: the lane "held lines" governs, then the telemetry's for the Privacy page. Push with a message that
+   begins "STATE: the telemetry is in", so that the four seats can take your tip.
+2. Then, each ONCE, when its tip's message begins with its words, in any order: lane/run-11-2026-12-23 (its second end) "RUN 11 ENDS
+   AGAIN:"; lane/dial-2-2026-12-23 (its second end) "DIAL 2 ENDS AGAIN:"; lane/dial-3-2026-12-23 "DIAL 3 ENDS:"; lane/rulings-2026-12-23
+   "THE RULINGS STAND:"; lane/usage-1-2026-12-23 "USAGE 1 ENDS:"; lane/usage-2-2026-12-23 "USAGE 2 ENDS:"; lane/messages-1-2026-12-23
+   "MESSAGES 1 ENDS:"; lane/messages-2-2026-12-23 "MESSAGES 2 ENDS:"; and last lane/legal-2026-12-23 "THE LEGAL LINES STAND:", the
+   chair's own sentences on the Privacy and Terms pages.
+3. lane/samples-2026-12-23 comes to you inside the rulings lane: no tip of its own will come.
+4. WHEN ALL ARE IN, ONCE: the steps of this page as they stand. The database's head is then 263 (262 the usage totals, 263 the messages):
+   `npm run check`'s migration-head step and the lists that name the last file go with it.
