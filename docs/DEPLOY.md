@@ -16,7 +16,7 @@ After pushing to `origin/master`:
 
 2. **Vercel deployment**: the push-time build is deliberately skipped while CI
    is pending. The post-CI deploy/retrigger jobs proceed only after every required
-   check is green. `vercel.json` points at **`VITE_LAUNCHED_ON=2026-12-24 NODE_OPTIONS=--max-old-space-size=4096 npm run build`** → `dist/` — the npm
+   check is green. `vercel.json` points at **`VITE_LAUNCHED_ON=2026-12-24 VITE_ENGINE_REMOTE=${VITE_ENGINE_REMOTE:-true} NODE_OPTIONS=--max-old-space-size=4096 npm run build`** → `dist/` — the npm
    script, not a bare `npx vite build`. That matters: only the npm script runs
    `prebuild` (`generate-sitemap.mjs`) and `postbuild` (`prerender-routes.mjs`),
    and the sitemap/prerender section of this runbook depends on both.
@@ -113,7 +113,8 @@ The owner's steps (docs/DESIGN_ENGINE_SERVICE.md "What the owner does"), once:
    invocation allowance before launch (the plan page is the authority).
 2. **GitHub:** the Supabase access token as a repository secret for the deploy job, so the
    functions ship from CI at a green commit rather than by hand.
-3. **Vercel:** `VITE_ENGINE_REMOTE` — off until the service is proven, `true` at launch.
+3. **Vercel:** nothing to set. Since the opening day `vercel.json`'s build command carries the switch, on unless the
+   project's own setting `VITE_ENGINE_REMOTE` says otherwise.
 4. **The dials:** the rate limits in `supabase/functions/engine-generate/index.ts ::
    ENGINE_GENERATE_RATE_LIMITS` (6 a minute, 200 a day per account or IP; staff unlimited),
    and the veto on any rule in the design.
@@ -128,8 +129,8 @@ The order, every time it is turned on:
    will build (same engine on both sides; otherwise a pinned caller is answered 409
    `engine_version_retired`). `builtFromCommit` is the commit the bundle was BUILT from, not
    necessarily the one deployed; `deployedAt` is the bundle's build stamp.
-3. **Set `VITE_ENGINE_REMOTE=true`** in Vercel → Project → Settings → Environment Variables
-   (Production).
+3. **The switch** is on by `vercel.json`'s build command. Only where the service did not prove itself in step 2: set
+   `VITE_ENGINE_REMOTE=false` in Vercel → Project → Settings → Environment Variables (Production) before step 4.
 4. **Redeploy** (the value is baked in at build time). A build with the flag on also LEAVES
    THE GENERATOR OUT of the client (`vite.config.js :: engineAbsentWhenRemote`;
    `tests/build/engineAbsentWhenRemote.test.js`): no generation worker, no pipeline, no step
@@ -156,7 +157,7 @@ change reviews are not available in this build." · "Instant worlds are not avai
 build." · "Custom content samples are not available in this build."). Try them on a Preview
 deployment with the flag on before flipping Production.
 
-**Rollback:** set `VITE_ENGINE_REMOTE` to anything but `true` (or delete it) → **Redeploy**.
+**Rollback:** set `VITE_ENGINE_REMOTE=false` in Vercel (without a setting it is on) → **Redeploy**.
 The local engine is back in the next build; saved towns are unaffected either way.
 
 **What stays in the browser regardless of the flag:** the world pulse
