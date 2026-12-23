@@ -503,7 +503,7 @@ test('focusing footer controls mid-page never scrolls the document', async ({ pa
   await settleChrome(page);
   await scrollToY(page, 2000);
 
-  await page.locator('footer nav[aria-label="Footer"] a[href]', { hasText: 'Pricing' }).evaluate((el) => el.focus());
+  await page.locator('footer nav[aria-label="Footer"] a[href]', { hasText: 'Guide' }).evaluate((el) => el.focus());
   await raf(page);
   const seen = [];
   const record = async () => seen.push(await page.evaluate(() => ({
@@ -516,14 +516,11 @@ test('focusing footer controls mid-page never scrolls the document', async ({ pa
     await raf(page);
     await record();
   }
-  // ⚠ RE-DERIVED, AND THE OLD LIST WAS ALREADY STALE. It named About (which left the row
-  // under ODQ §934.26's addendum) and omitted Guide and Roadmap, which joined it on
-  // 2026-09-18 — so after five Tabs from Pricing the focus had not reached the home
-  // button for some time. The row today is Pricing · Feedback & support · Terms ·
-  // Privacy · Guide · Roadmap; five Tabs from the first therefore end on Roadmap, and
-  // what this arm measures — that focusing a band control never scrolls — is unchanged.
+  // RE-AIMED: the row stands A to Z (rows 151 to 160, afc52aedbd): Guide · Pricing · Privacy · Roadmap · Support · Terms; OLD Pricing first and
+  // Guide fifth. Five Tabs from its first link end on its last, and what this arm measures, that focusing a band control
+  // never scrolls, is unchanged.
   expect(seen.map((s) => s.active), 'presence control: focus walked the whole footer')
-    .toEqual(['Pricing', 'Support', 'Terms', 'Privacy', 'Guide', 'Roadmap']);
+    .toEqual(['Guide', 'Pricing', 'Privacy', 'Roadmap', 'Support', 'Terms']);
   expect(seen.map((s) => s.scrollY)).toEqual([2000, 2000, 2000, 2000, 2000, 2000]);
 });
 
