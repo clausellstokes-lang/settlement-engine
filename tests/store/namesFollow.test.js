@@ -35,7 +35,7 @@ vi.mock('../../src/lib/dossierEdits.js', () => ({
 }));
 
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
-import { applyTownEditChange, beginTownEdit, saveTownEdit } from '../../src/store/townEditSession.js';
+import { applyTownEditChange, beginTownEdit, saveTownEdit, writeSavedRecord } from '../../src/store/townEditSession.js';
 import { activateOutboxOwner, resetOutbox, setOutboxClock, setOutboxScheduler } from '../../src/store/outbox.js';
 import { asOneChange, lastChangeOf, partEntriesOf, rememberChange } from '../../src/store/lastChange.js';
 import { pressLastChange } from '../../src/components/lastChange/pressLastChange.js';
@@ -114,7 +114,7 @@ describe('a new name and the maker\'s own words, one change', () => {
     await asOneChange(async () => {
       get().updateSavedSettlement('save-1', { dossier_edits: await saveDossierPart('save-1', EVENT, [ENTRY('name', 'The Long Drought')]) });
       rememberChange(get, set, 'save-1', { road: 'part', address: EVENT, before: [], after: partEntriesOf(server.row.dossier_edits, EVENT) });
-      await wordsFollowThePart(get, set, 'save-1', EVENT, []);
+      await wordsFollowThePart(get, set, 'save-1', EVENT, [], writeSavedRecord);
     });
     const after = state(get);
     expect([after.hook, ...after.founding]).toEqual(['Fears Mara Vell since the Long Drought.', '<b>Mara Vell</b> and the Merchants came to Ashford before the Long Drought.']);
