@@ -102,6 +102,9 @@ const campaignOf = (t) => ({ settlementIds: [t.id], name: 'Realm' });
 const folderSaves = (t, extra = {}) => [{ id: t.id, name: t.sv.name, settlement: printRecordOf(t.sv, { audience: 'owner' }), ...extra }];
 const worldOf = (t, extra = {}) => ({ name: 'Realm', seed: t.seed, settlements: [{ id: t.id, name: t.sv.name, settlement: t.sv, ...extra }] });
 
+/** The three cases that write every town's files: 11 to 13 s on a quiet machine, over the suite's own 20 s on a busy one (no commit slowed them: the same seconds at 1fb7070f36). */
+const LONG = 180000;
+
 describe('a file made for players is made from the same record as the players\' page at rest', () => {
   test('the fixed set is not vacuous: every class the page withholds is held by some town', () => {
     const empty = Object.entries(CLASSES)
@@ -155,7 +158,7 @@ describe('a file made for players is made from the same record as the players\' 
     }
     expect(revealing).toBe(BORN.length);
     expect(moved).toEqual([]);
-  });
+  }, LONG);
 
   test('(c) the owner\'s book and export never read the players\' end', async () => {
     const run = async () => {
@@ -183,7 +186,7 @@ describe('a file made for players is made from the same record as the players\' 
     expect(BORN.filter((_, i) => before[i].player === after[i].player).map((t) => t.seed)).toEqual([]);
     // … and no owner's file.
     expect(BORN.filter((_, i) => before[i].owner !== after[i].owner).map((t) => t.seed)).toEqual([]);
-  });
+  }, LONG);
 
   test('(e) the screen\'s player face and the player-safe brief', () => {
     const apart = [];
@@ -244,7 +247,7 @@ describe('a file made for players is made from the same record as the players\' 
     expect(BORN.flatMap((t) => hiddenPowerNamesOf(t.sv)), 'the fixed set is of today: none holds a hidden power').toEqual([]);
     expect(unheld).toEqual([]);
     expect(found).toEqual([]);
-  });
+  }, LONG);
 
   test('(d) every producer of a file made for players passes through the one end', () => {
     /** The producers: the bound books, the exports, the Foundry builders, the screen's faces and the briefs. */

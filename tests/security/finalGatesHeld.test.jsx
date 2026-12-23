@@ -53,15 +53,19 @@ afterEach(() => cleanup());
 // unhandled rejections, the file's tests all green). Flush that same import before the file ends; no render reads it.
 afterAll(() => loadVoices());
 
-const born = (plan, seed) => {
+const born = (plan, seed, law = {}) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
-  const b = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  const b = generateSettlementPipeline({ ...birthConfig(row.config), ...law }, null, { seed: row.seed, customContent: {} });
   return withPublicProse(b, composePublicProse(b));
 };
 // HOOKS 3 (2026-12-21, THE CHAIR'S NAMED RE-AIM (b)): since the hook stores grew, the gate moves no Tonight line of any fixture town; V:dp-town-107 is
 // given, inside the test (no fixture changes), one stored person's hook the final record refuses, placed among the sheet's three hooks of highest priority.
 const PLANT = 'The person who settled every quarrel here has died, and two neighbours both expect to take their place.';
 const planted = (s) => { const p = structuredClone(s); const k = p.npcs.findIndex((n) => (n.plotHooks || []).length === 1); p.npcs[k].plotHooks = [PLANT]; p.npcs[k].power = 100; return p; };
+// RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands, so the hamlet's traders stand and its guild war's hook is admitted;
+// no birth of 2495 searched, dp-*-0 on in the six sizes, stores a hook the gate drops): C:dp-hamlet-26 is born under the seat law before it, as a
+// page saved before that day holds it, and the gate drops the same hook of the same event.
+const OLDER = { _seatLawVersion: 2 };
 const textOf = (el) => { const { container, unmount } = render(el); const t = container.textContent || ''; unmount(); return t; };
 /** The strings of a Tonight sheet (every leaf it composes). */
 const sheetStrings = (sheet) => { const out = []; const walk = (v) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; walk(sheet); return out; };
@@ -70,7 +74,7 @@ const movedOf = (s) => { const gated = new Set(sheetStrings(composeTonightSheet(
 
 describe('S-E-1: the four gates, each held by a behaviour its mutant breaks', () => {
   /** @type {Record<string, any>} */ const t = {};
-  beforeAll(async () => { await loadGenerationLawPayloads(); t.tonight = planted(born('V', 'dp-town-107')); t.hooks = born('C', 'dp-hamlet-26'); t.house = born('V', 'dp-metropolis-4'); }, 240000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); t.tonight = planted(born('V', 'dp-town-107')); t.hooks = born('C', 'dp-hamlet-26', OLDER); t.house = born('V', 'dp-metropolis-4'); }, 240000);
 
   it('NOT VACUOUS: the gate moves the planted line of V:dp-town-107\'s Tonight sheet and drops a hook of C:dp-hamlet-26', () => {
     expect(movedOf(t.tonight).length).toBeGreaterThan(0);

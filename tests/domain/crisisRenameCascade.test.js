@@ -37,6 +37,8 @@ import { applyInstitutionRemovalToSettlement } from '../../src/domain/institutio
 
 /** The first 48 soak records: every stress cell of the corpus's opening rotation, both container shapes. */
 const SAMPLE = 48;
+/** The first record past the sample where a criminal service names a roster house (81215189b0, R126: soak1k-5 no longer holds the two together). */
+const LABEL_WITNESS = 65;
 const NEW_FACTION = 'The Amber Concord';
 const NEW_PERSON = 'Ysolde Amberlane';
 const NEW_HOUSE = 'The Amber Concord Hall';
@@ -258,9 +260,7 @@ describe('the crisis cast follows a HOUSE rename', () => {
     expect(houseRows.has('availableServices.criminal[].name'), 'the label is ruled out, not cascaded').toBe(false);
     let named = 0;
     const sameHouse = [];
-    for (let index = 0; index < SAMPLE; index += 1) {
-      const save = crises.find((c) => c.index === index)?.save;
-      if (!save) continue;
+    for (const { index, save } of [...crises, { index: LABEL_WITNESS, save: reloaded(birth(LABEL_WITNESS).settlement) }]) {
       const houses = rosterHouses(save);
       for (const entry of save.availableServices?.criminal || []) {
         if (!houses.has(String(entry?.name || '').trim())) continue;

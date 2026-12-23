@@ -78,11 +78,13 @@ describe('who follows a ruler who is removed', () => {
 
 describe('a crisis removed takes along what it brought', () => {
   test('its council: the government that stood behind it rules, the same power in the seat', () => {
-    for (const [crisis, council] of [['under_siege', 'War Council'], ['plague_onset', 'Quarantine Council']]) {
+    // 2026-12-23 (81215189b0, R128 to R132): in a plague the houses decide whom they back, and Religion takes the seat of about 1 town in 140
+    // and of 1 village in 7, so the Quarantine Council is read in a village
+    for (const [crisis, council, size] of [['under_siege', 'War Council', 'town'], ['plague_onset', 'Quarantine Council', 'village']]) {
       // a council is one power's (R89), so the town is one whose holder raises it
       let s = null;
-      for (let n = 0; n < 60 && !s; n += 1) { const t = forge('town', n ? `rm-council-${crisis}-${n}` : `rm-council-${crisis}`, crisis); if (t.powerStructure.government === council) s = t; }
-      expect(s, `a town under a ${council}`).toBeTruthy();
+      for (let n = 0; n < 60 && !s; n += 1) { const t = forge(size, n ? `rm-council-${crisis}-${n}` : `rm-council-${crisis}`, crisis); if (t.powerStructure.government === council) s = t; }
+      expect(s, `a ${size} under a ${council}`).toBeTruthy();
       const after = change(s, { kind: 'remove-crisis', type: crisis }).town.settlement;
       expect([marked(after), after.powerStructure.governingName]).toEqual([marked(s), s.powerStructure.governingName]);
       expect(after.powerStructure.seat.crisis).toBeNull();

@@ -121,8 +121,10 @@ describe('R3-CODE-C-3: an empty cast and an empty lever list claim no zero the r
     expect(section.levers).toEqual([]);
     expect(CRISIS_PAGE_COPY.noLevers).toBe('No institution here holds it.');
   });
-  it('rww-metropolis-infiltrated-1: the cast is empty (the infiltrator is the roster\'s secret), and the page does not say nobody', () => {
-    const s = appShape('rww-metropolis-infiltrated-1');
+  // RE-AIMED 2026-12-23 (81215189b0, R126): was rww-metropolis-infiltrated-1, where a power now stands that gains and casts an instigator; no
+  // metropolis of 13 and no city of 28 has an empty cast, and this is the first town that has one.
+  it('rww-town-infiltrated-0: the cast is empty (the infiltrator is the roster\'s secret), and the page does not say nobody', () => {
+    const s = appShape('rww-town-infiltrated-0');
     const [section] = composeCrisisPage(s);
     expect(section.cast).toEqual([]);
     expect((s.npcs || []).some((n) => /infiltrat/i.test(String(n?.secret?.what ?? '')))).toBe(true);
@@ -135,13 +137,15 @@ describe('R3-CODE-C-3: an empty cast and an empty lever list claim no zero the r
 // the stored reason is not re-worded and no birth moves.
 describe('R1: the Crisis page never prints the next-in-line note of a stored cast reason', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  it('C dp-village-5: the brunt\'s row reads "one of a power that loses by the crisis", and the record keeps the note', () => {
-    const s = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-5', customContent: {} });
+  // RE-AIMED 2026-12-23 (81215189b0, R126): was dp-village-5, whose passed-over brunt is Religion itself now; dp-village-111 is the first
+  // village of the family whose one next-in-line row is a person who bears the brunt.
+  it('C dp-village-111: the brunt\'s row reads "one of a power that loses by the crisis", and the record keeps the note', () => {
+    const s = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-111', customContent: {} });
     const stored = entriesOf(s).flatMap((e) => e.cast.roles).filter((r) => r.reason.endsWith(`; ${CAST_REASONS.nextInLine}`));
-    expect(stored.map((r) => `${r.role} ${r.name}`)).toEqual(['brunt Ab\u016b Urayb Z\u0101fir']);
+    expect(stored.map((r) => `${r.role} ${r.name}`)).toEqual(['brunt Far\u012bha bint Fikr\u012b']);
     const rows = composeCrisisPage(s).flatMap((x) => x.cast);
     expect(rows.filter((r) => r.reason.includes(CAST_REASONS.nextInLine))).toEqual([]);
     // RE-AIMED 2026-12-22 (the grid's law): the brunt is a person of the losing power, was Religion and "its people tend the sick"
-    expect(rows.find((r) => r.role === 'brunt' && r.name === 'Ab\u016b Urayb Z\u0101fir')?.reason).toBe('one of a power that loses by the crisis');
+    expect(rows.find((r) => r.role === 'brunt' && r.name === 'Far\u012bha bint Fikr\u012b')?.reason).toBe('one of a power that loses by the crisis');
   });
 });

@@ -63,7 +63,7 @@ export function houseBondsOf(settlement) {
   });
   const leader = openLeadersOf(settlement);
   const ruler = leader('government');
-  const housesOf = (/** @type {string} */ power) => list(settlement?.institutions).some((i) => Object.entries(backingRowFor(String(i?.name || ''))?.shares || {}).some(([kind, v]) => v > 0 && leader(kind) === power));
+  const backedByAHouse = (/** @type {string} */ power) => list(settlement?.institutions).some((i) => Object.entries(backingRowFor(String(i?.name || ''))?.shares || {}).some(([kind, v]) => v > 0 && leader(kind) === power));
   /** @type {Map<string, number>} */
   const between = new Map();
   const powersBond = (/** @type {string} */ p, /** @type {string} */ q) => {
@@ -96,7 +96,7 @@ export function houseBondsOf(settlement) {
       + (to === 'own' && mostly === ruler ? RULER_FAVOUR : 0);
     const worst = own.filter((t) => t.value < 0).sort((x, y) => x.value - y.value)[0] || null;
     return {
-      house, power, value: Math.max(to === 'own' || !housesOf(power) ? NEVER_STOPS : -1, Math.min(1, sum)),
+      house, power, value: Math.max(to === 'own' || !backedByAHouse(power) ? NEVER_STOPS : -1, Math.min(1, sum)),
       tie: worst ? worst.tie : null, quarrel: quarrel && mostly ? [mostly, power] : null,
     };
   };

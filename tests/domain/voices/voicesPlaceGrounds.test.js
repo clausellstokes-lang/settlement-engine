@@ -141,18 +141,22 @@ describe('what a person likes and cannot stand of the place', () => {
         const g = placeOf(card)[0];
         if (!g) continue;
         add(`tier ${tier}`, g.ground);
-        // THE THORP'S ROW, EXCUSED BY NAME (the chair, 02:58 UTC): in a thorp every speaker the plan holds is the seat's head
-        // or one right under it, who hold only what they like
+        // THE THORP'S ROW, EXCUSED BY NAME (the chair, 02:58 UTC): in a thorp nearly every speaker the plan holds is the seat's head
+        // or one right under it, who hold only what they like. RE-AIMED 2026-12-23 (81215189b0, R126: a thorp lists every power something
+        // there supports): some speak for another power now and may dislike a thing of the place, so the excuse is asked of the circle itself
+        if (tier === 'thorp' && ofSeatCircle(s, card.npc)) add('the thorp\'s circle', g.ground);
         if (tier !== 'thorp') add(`prosperity ${s.economicState?.prosperity}`, g.ground);
       }
     }
     for (const [k, { likes, dislikes }] of by) {
-      if (k === 'tier thorp') { expect(dislikes, 'the thorp: likes alone').toBe(0); continue; }
+      if (k === 'the thorp\'s circle') { expect(dislikes, 'the thorp\'s head and those right under: likes alone').toBe(0); continue; }
+      if (k === 'tier thorp') { expect(likes / (likes + dislikes), `${k}: ${likes} likes, ${dislikes} dislikes`).toBeGreaterThanOrEqual(0.25); continue; }
       const n = likes + dislikes;
       expect(likes / n, `${k}: ${likes} likes of ${n}`).toBeGreaterThanOrEqual(0.25);
       expect(dislikes / n, `${k}: ${dislikes} dislikes of ${n}`).toBeGreaterThanOrEqual(0.25);
     }
-    expect(by.size, `rows: ${[...by.keys()]}`).toBeGreaterThanOrEqual(8);
+    expect(by.get('the thorp\'s circle')?.likes, 'the circle of the thorps holds likes').toBeGreaterThan(0);
+    expect(by.size, `rows: ${[...by.keys()]}`).toBeGreaterThanOrEqual(9);
   });
 
   it('every pool of the place is five lines deep, and at least three of each temper are admitted in every town that holds its state', () => {

@@ -10,6 +10,7 @@ import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { addressesGone, removalStepOf, rowHalfOf } from '../../../src/domain/townEdit/removalStep.js';
 import { cardPartAddress } from '../../../src/domain/editKit/partFields.js';
 import { eventOfReason } from '../../../src/domain/seat/pastReasons.js';
+import { tieIsOpen } from '../../../src/domain/townEdit/personAttribute.js';
 import { writeShareVeil } from '../../../src/domain/display/galleryVeil.js';
 import { withConflictRelations } from '../../../src/generators/factionDynamics.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
@@ -113,8 +114,12 @@ describe('each kind, on every size', () => {
         // "None" on the person's own page is the same: a sentence of the tie may name one of the two alone
         if (tie.id === `tie_${tie.from}` && said.includes(JSON.stringify(tie.tension).slice(1, -1))) {
           const none = applyTownChange({ id: 's', name: s.name, settlement: s }, { kind: 'set-person-attribute', id: tie.from, attribute: 'tie', value: 'none' });
-          expect(JSON.stringify([none.town.settlement.prominentRelationship, none.town.settlement.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1)); // anchored: the words are found said in these two fields by the if above
-          asNone += 1;
+          // the face of a power that a crisis brought (59e25f41d9, R123: the Grain Holders) chooses no tie of its own, as no power's face does
+          if (!tieIsOpen(s, s.npcs.find((p) => p.id === tie.from))) expect(none).toEqual({ ok: false, code: 'not_an_option' });
+          else {
+            expect(JSON.stringify([none.town.settlement.prominentRelationship, none.town.settlement.pressureSentence])).not.toContain(JSON.stringify(tie.tension).slice(1, -1)); // anchored: the words are found said in these two fields by the if above
+            asNone += 1;
+          }
         }
         expect(without(after, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence')).toBe(without(s, 'npcs', 'relationships', 'prominentRelationship', 'pressureSentence'));
         // a goal that rested on the tie, of the two it held, and no other person
@@ -127,14 +132,16 @@ describe('each kind, on every size', () => {
   }, 120_000);
 
   test('a quarrel goes from both its homes and from the note of its two powers alone, which reads as it did before the quarrel', () => {
-    const met = { quarrels: 0, notes: 0, told: 0 };
+    const met = { quarrels: 0, notes: 0, told: 0, places: 0 };
     for (const s of settlements) for (const quarrel of s.conflicts ?? []) {
       met.quarrels += 1;
       const { after, done } = removed(s, 'conflict', quarrel);
       expect([after.conflicts, after.powerStructure.conflicts]).toEqual([s.conflicts, s.powerStructure.conflicts].map((l) => l.filter((c) => JSON.stringify(c) !== JSON.stringify(quarrel))));
       const notes = (x) => x.powerStructure.factionRelationships;
-      expect(notes(after).length).toBeGreaterThan(0);
-      expect(JSON.stringify(notes(after)).toLowerCase()).not.toContain(JSON.stringify(quarrel.issue.toLowerCase()).slice(1, -1)); // anchored: the same notes are found on the line above
+      // a small place's powers stand on the list since 2026-12-23 (81215189b0, R126), and two that quarrel there may have no note between them
+      expect(notes(after).length).toBe(notes(s).length);
+      if (notes(s).length) met.places += 1;
+      expect(JSON.stringify(notes(after)).toLowerCase()).not.toContain(JSON.stringify(quarrel.issue.toLowerCase()).slice(1, -1)); // anchored: as many notes stand as before the removal on the line above, and places with some are counted
       notes(after).forEach((row, k) => {
         if (JSON.stringify(row) === JSON.stringify(notes(s)[k])) return;
         met.notes += 1;
@@ -145,7 +152,7 @@ describe('each kind, on every size', () => {
       met.told += done.left.filter((l) => l.cause === 'words_name_gone').length;
       expect(without(after, 'conflicts', 'powerStructure')).toBe(without(s, 'conflicts', 'powerStructure'));
     }
-    expect([met.quarrels > 3, met.notes > 0], `NOT VACUOUS: ${JSON.stringify(met)}`).toEqual([true, true]);
+    expect([met.quarrels > 3, met.notes > 0, met.places > 3], `NOT VACUOUS: ${JSON.stringify(met)}`).toEqual([true, true, true]);
   }, 60_000);
 
   test('an id that no entry has, or that two share, is refused by every kind', () => {
