@@ -137,9 +137,9 @@ function streamRoot(settlement) {
  * THE SEAT HELD (REMOVING 1): with `holdSeat`, the seat is not asked for anew: the decision handed (heldSeat.js) is laid on the
  * working's powers before the pass that would decide.
  * @param {{ holdTradeLists?: boolean, crisisAdd?: string, crisisDrop?: string, unweighed?: boolean, holdSeat?: import('../seat/governmentRecord.js').SeatDecision | null }} [opts]
- * @returns {Rec} the working: a whole record, of which only WORKED_PARTS are ever read
+ * @returns {Rec} the working: a whole record, of which only WORKED_PARTS and what the caller names in `reads` are read
  */
-export function workTown(settlement, roster, opts = {}) {
+function workedAnew(settlement, roster, opts = {}) {
   const config = rec(settlement.config);
   const receipt = rec(settlement.generationCoherenceReceipt);
   const pins = { npcs: copy(settlement.npcs ?? []), relationships: copy(settlement.relationships ?? []), name: settlement.name };
@@ -461,4 +461,58 @@ export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster)
   const second = weightSeam(workTown(settlement, secondRoster, { unweighed: true, holdSeat }));
   const lateRef = lateRoster ? weightSeam(workTown(settlement, lateRoster, { unweighed: true, holdSeat })) : first;
   return takeUnits(settlement, first, second, lateRef);
+}
+
+/**
+ * THE BOOK OF WORKINGS (EDIT SERVICE, 2026-12-23). One change works the town over one to five times, and the engine service keeps no
+ * request at that for longer than a forging takes. So the workings of one synchronous call of the door may be laid in a book: a
+ * request that must stop hands the book back, and the next one, handed the same change and that book, answers what is in it and goes on.
+ * The door asks for its workings in the same order every time (it is pure), so a working's number in the order of the calls names it.
+ * @typedef {{ answers: Rec[], mayWork: () => boolean, at: number, short: boolean }} Book
+ */
+/** @type {Book | null} */
+let book = null;
+
+/**
+ * The town worked over (`workedAnew`): with no book, exactly that. With a book: a working it holds is answered from it, as a copy; one it
+ * does not hold is made while `mayWork` says yes, kept with the parts its caller reads alone, put into the book as a copy, and answered
+ * from; else the book is short, and from then on every call throws, whatever the door makes of the throw.
+ * @param {Rec} settlement @param {unknown[]} roster
+ * @param {Parameters<typeof workedAnew>[2] & { reads?: readonly string[] }} [opts] `reads`: the parts the caller reads beside WORKED_PARTS
+ * @returns {Rec}
+ */
+export function workTown(settlement, roster, { reads = [], ...opts } = {}) {
+  if (!book) return workedAnew(settlement, roster, opts);
+  const held = book;
+  if (!held.short && held.at < held.answers.length) return copy(held.answers[held.at++]);
+  if (held.short || !held.mayWork()) {
+    held.short = true;
+    throw new Error('the book of workings is short');
+  }
+  const worked = workedAnew(settlement, roster, opts);
+  /** @type {Rec} */
+  const kept = {};
+  for (const part of new Set([...WORKED_PARTS, ...reads])) if (worked[part] !== undefined) kept[part] = worked[part];
+  held.answers.push(copy(kept));
+  held.at += 1;
+  return kept;
+}
+
+/**
+ * Lay a book of workings round one synchronous call of the door, and always take it away again.
+ * @template T
+ * @param {ReadonlyArray<Rec>} answers the workings already made, in the order of the calls (read, never changed)
+ * @param {() => boolean} mayWork whether one more may be made now, asked before each that the book does not hold
+ * @param {() => T} run the call
+ * @returns {{ answer: T, short: boolean, workings: Rec[] }} `short`: the answer is none, for a working was missing; `workings`: the book
+ */
+export function withWorkings(answers, mayWork, run) {
+  const was = book;
+  /** @type {Book} */
+  const mine = { answers: [...answers], mayWork, at: 0, short: false };
+  book = mine;
+  try {
+    const answer = run();
+    return { answer, short: mine.short, workings: mine.answers };
+  } finally { book = was; }
 }

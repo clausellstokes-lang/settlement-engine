@@ -79,7 +79,7 @@ export const ENGINE_REFUSAL_REASONS = Object.freeze([
  * @param {unknown} error the rejection
  * @returns {boolean}
  */
-function engineAccountInactive(error) {
+export function engineAccountInactive(error) {
   const err = /** @type {{ code?: unknown, serverError?: unknown }|null|undefined} */ (error);
   return err?.code === 'engine_refused' && err?.serverError === 'Account is not active';
 }
