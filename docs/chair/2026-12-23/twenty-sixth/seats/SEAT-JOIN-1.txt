@@ -17,7 +17,8 @@ below, and take each ONCE, when the message of its tip begins with its words. Th
 |---|---|
 | lane/dial-2026-12-22 (the forge; take it FIRST, before any other) | THE FORGE STANDS: |
 | lane/run-8-2026-12-23, run-9, run-10, run-11, run-12 | RUN <n> ENDS: |
-| lane/run-6-2026-12-23, lane/run-7-2026-12-23 (the browser's cases) | RUN <n> ENDS:, or its STATE carries a REPORT on top and the tip is twenty minutes old |
+| lane/run-6-2026-12-23 (the browser's cases) | DONE: take its tip 5d4a2a9cab as it stands |
+| lane/run-7-2026-12-23 (the browser's cases) | RUN 7 ENDS:, or its STATE says it is done and the tip is twenty minutes old |
 | lane/telemetry-2026-12-23 | THE TELEMETRY STANDS: |
 | lane/held-lines-2026-12-23 | THE HELD LINES STAND: |
 | lane/samples-2026-12-23 | THE SAMPLES STAND: |
