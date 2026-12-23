@@ -93,7 +93,7 @@ export const generateSpatialLayout = (tier, institutions, tradeRoute, terrainTyp
     quarters.push({
       name:      'Market Quarter',
       location:  'Central',
-      desc:      textOf({ text: 'Bustling center with merchant stalls, hawkers, and crowds', excludes: ['crisis: threat', 'crisis: plague_onset'], crisis: ['any'] }),
+      desc:      textOf({ text: 'Bustling centre with merchant stalls, hawkers, and crowds', excludes: ['crisis: threat', 'crisis: plague_onset'], crisis: ['any'] }),
       landmarks: instNames
         .filter(n => n.includes('Market') || n.includes('Guild') || n.includes('Bank'))
         .slice(0, 3),

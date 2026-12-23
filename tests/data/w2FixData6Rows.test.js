@@ -40,7 +40,7 @@ describe('W2-FIX-DATA-6: the census writers in the data lane\'s files', () => {
     expect(besieged).toContain('Beds, meals, and stabling, though with the roads held the rooms stand mostly empty.');
     expect(besieged).toContain('Relay horses kept for coaches and dispatch riders; while the siege holds the roads, none go out.');
     const calm = servicesOf(bornCensus('r2r-town-2'), 'Coaching inn').map((v) => String(v.desc));
-    expect(calm).toContain('Beds, meals, and stabling for travelers on the road. Priced by quality.');
+    expect(calm).toContain('Beds, meals, and stabling for travellers on the road. Priced by quality.');
   }, 120_000);
 
   test('#919: the mages\' guild\'s ley-line shortage names no licensing the guild does not offer (r2r-city-1, r2s-under_siege-city-0)', () => {

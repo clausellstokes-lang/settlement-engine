@@ -160,6 +160,6 @@ describe('slave_revolt: the summary presumes only slaves and a revolt (CENSUS-2d
     const text = renderStressSummary('slave_revolt', 'Avel', null, undefined, factsOf(recordOf(['slave_revolt'], 'secure')));
     // anchored: the next assertion pins the reworded paragraph whole
     expect(text).not.toMatch(/slave market/i);
-    expect(text).toBe('The enslaved population of Avel has organised. What began as work stoppages and passive resistance has moved into open defiance. Whole work gangs have downed tools and will not take them up again. The governing authority\'s first response was inadequate. Its second response is still being decided.');
+    expect(text).toBe('The enslaved population of Avel has organized. What began as work stoppages and passive resistance has moved into open defiance. Whole work gangs have downed tools and will not take them up again. The governing authority\'s first response was inadequate. Its second response is still being decided.');
   });
 });

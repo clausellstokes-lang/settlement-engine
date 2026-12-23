@@ -65,7 +65,7 @@ export const CULTURE_PROFILES = Object.freeze({
     ],
     civicPattern: [
       'Household heads, landed patrons, and craft associations negotiate authority through customary rights.',
-      { text: 'A lordly court shares practical administration with guild officers and sworn neighborhood representatives.', needs: ['ruler: lord'] },
+      { text: 'A lordly court shares practical administration with guild officers and sworn neighbourhood representatives.', needs: ['ruler: lord'] },
     ],
     exchangePattern: [
       'Guild-regulated craft production and overland fairs organize exchange.',
@@ -80,7 +80,7 @@ export const CULTURE_PROFILES = Object.freeze({
       { text: 'The sacred calendar is public and institutional, while wells, groves, and family memorials retain local weight.', needs: ['institution: temple'] },
     ],
     defensePattern: [
-      'Defense starts with earthworks and timber palisades and turns to gated stone only as wealth and threat increase.',
+      'Defence starts with earthworks and timber palisades and turns to gated stone only as wealth and threat increase.',
       'Households are expected to turn out when called; a standing force comes only as a place grows.',
     ],
     socialTexture: [
@@ -90,7 +90,7 @@ export const CULTURE_PROFILES = Object.freeze({
     architecturalDetails: [
       'half-timbered upper floors project above the busier lanes',
       { text: 'steep roofs, enclosed craft yards, and carved lintels mark the older wards', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-HISTORY item D: a size word of a larger place (its small-place twin in CULTURE_LINE_SIBLINGS)
-      'one broad street leading up to the hall organizes the settlement center',
+      'one broad street leading up to the hall organizes the settlement centre',
     ],
     institutionBias: {
       categories: { Crafts: 1.12, Economy: 1.05 },
@@ -123,7 +123,7 @@ export const CULTURE_PROFILES = Object.freeze({
       'Household devotion and civic cult practice overlap in festivals, memorials, and patronage.',
     ],
     defensePattern: [
-      'Where a place can pay for them, masonry defenses, watch posts, and road gates are kept as civic infrastructure.',
+      'Where a place can pay for them, masonry defences, watch posts, and road gates are kept as civic infrastructure.',
       { text: 'Professional guards supplement levy forces organized by district and patron.', needs: ['militia', 'guardPresence'] },
     ],
     socialTexture: [
@@ -151,7 +151,7 @@ export const CULTURE_PROFILES = Object.freeze({
     ],
     civicPattern: [
       'Kin groups, oath relationships, learned mediators, and an assembly divide political authority.',
-      'Leadership depends on hospitality, judgment, and alliance maintenance as much as coercive office.',
+      'Leadership depends on hospitality, judgement, and alliance maintenance as much as coercive office.',
     ],
     exchangePattern: [
       'Pastoral wealth, seasonal fairs, metalwork, and gift exchange connect dispersed households.',
@@ -170,7 +170,7 @@ export const CULTURE_PROFILES = Object.freeze({
       { text: 'War bands and kin levies assemble around a smaller retinue of experienced fighters.', needs: ['militia'] },
     ],
     socialTexture: [
-      { text: 'Kinship and neighborhood obligations carry legal force, while poets, judges, and mediators preserve public memory.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      { text: 'Kinship and neighbourhood obligations carry legal force, while poets, judges, and mediators preserve public memory.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
       'Status is made visible through generosity, oath keeping, and the ability to mobilize relatives and clients.',
     ],
     architecturalDetails: [
@@ -194,7 +194,7 @@ export const CULTURE_PROFILES = Object.freeze({
     ],
     civicPattern: [
       { text: 'Judges, endowed institutions, leading households, and merchant notables share administration.', needs: ['court', 'court sits'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      'Formal law and charitable endowment sit beside neighborhood mediation and courtly patronage.',
+      'Formal law and charitable endowment sit beside neighbourhood mediation and courtly patronage.',
     ],
     exchangePattern: [
       { text: 'Caravan organization, brokerage, credit, warehousing, and inspected weights sustain regional exchange.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
@@ -205,15 +205,15 @@ export const CULTURE_PROFILES = Object.freeze({
       'Water access and preservation skill determine the balance between local produce and caravan-borne staples.',
     ],
     sacredLife: [
-      { text: 'Daily observance, schools, charitable endowments, pilgrimage traffic, and neighborhood shrines organize sacred life.', needs: ['institution: school'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
-      { text: 'Religious institutions also support law, education, hospitality, water, and relief for travelers.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      { text: 'Daily observance, schools, charitable endowments, pilgrimage traffic, and neighbourhood shrines organize sacred life.', needs: ['institution: school'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      { text: 'Religious institutions also support law, education, hospitality, water, and relief for travellers.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
     ],
     defensePattern: [
-      { text: 'Controlled gates, towers, citadels, and protected water infrastructure define strategic defense.', needs: ['gate'] },
+      { text: 'Controlled gates, towers, citadels, and protected water infrastructure define strategic defence.', needs: ['gate'] },
       { text: 'Mounted patrols and household troops reinforce ward-based watches.', needs: ['watch'] },
     ],
     socialTexture: [
-      'Neighborhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.',
+      'Neighbourhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.',
       'Hospitality, reputation, contract, and access to mediation are practical forms of social capital.',
     ],
     architecturalDetails: [
@@ -233,11 +233,11 @@ export const CULTURE_PROFILES = Object.freeze({
     scope: 'Great halls and the sea, open assemblies, and a year planned around the hard season.',
     builtForm: [
       { text: 'Long halls, boat sheds, turf-roofed outbuildings, and timber yards face a landing or sheltered common.', needs: ['navigable'] },
-      'A compact hall-centered settlement stretches along the best shoreline, roadstead, or defensible ridge.',
+      'A compact hall-centred settlement stretches along the best shoreline, roadstead, or defensible ridge.',
     ],
     civicPattern: [
       'Household leaders and law speakers bargain in assembly beneath a chieftain or royal representative.',
-      { text: 'Authority depends on followings, ships, land, judgments, and the public distribution of wealth.', needs: ['navigable'] },
+      { text: 'Authority depends on followings, ships, land, judgements, and the public distribution of wealth.', needs: ['navigable'] },
     ],
     exchangePattern: [
       { text: 'Maritime trade, seasonal voyaging, fishing, pastoral production, and portable wealth drive exchange.', needs: ['coast'] },
@@ -280,7 +280,7 @@ export const CULTURE_PROFILES = Object.freeze({
     ],
     civicPattern: [
       'Communal assemblies, household elders, service elites, and princely or appointed officers share authority.',
-      'Collective land and labor customs coexist with tribute, estate, and court obligations.',
+      'Collective land and labour customs coexist with tribute, estate, and court obligations.',
     ],
     exchangePattern: [
       { text: 'River trade, forest products, grain, wax, furs, and seasonal fairs connect households to wider routes.', needs: ['river', 'exports'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
@@ -295,11 +295,11 @@ export const CULTURE_PROFILES = Object.freeze({
       'Sacred life follows both an institutional calendar and the agricultural year.',
     ],
     defensePattern: [
-      { text: 'Palisades, ditches, river barriers, and fortified compounds provide layered defense.', needs: ['palisade', 'river'] },
-      'A household levy is the common defense; a retinue stands beside it only where a lord can keep one.',
+      { text: 'Palisades, ditches, river barriers, and fortified compounds provide layered defence.', needs: ['palisade', 'river'] },
+      'A household levy is the common defence; a retinue stands beside it only where a lord can keep one.',
     ],
     socialTexture: [
-      'Household and communal labor obligations are enforced through reputation, assembly, and local office.',
+      'Household and communal labour obligations are enforced through reputation, assembly, and local office.',
       'Shared water and seasonal work make private life unusually communal.', // BAR2-PLACES-2 (PL1; the chair's grant PT3, vetoable by the owner): no oven house (the vocabulary names none), no bathhouse (its declaration could not be answered at the draw, where only the tier is known: the record held the line in 27 towns of the census's 720, 18 without a bathhouse; the exports' culture row refused it there and printed it in the 9 with one) and no wells (8 of 27 drink from an aqueduct); every town holds its water source (institutionalCatalog.js :: 'Water source', required). Was "Shared ovens, bathhouses, wells, and seasonal work …" with needs institution: bathhouse
     ],
     architecturalDetails: [
@@ -322,7 +322,7 @@ export const CULTURE_PROFILES = Object.freeze({
       'A planned civic axis runs straight to the administrative compound, with wards laid out on either side.',
     ],
     civicPattern: [
-      'Administrative officers, lineage organizations, neighborhood heads, guilds, and landed patrons overlap.',
+      'Administrative officers, lineage organizations, neighbourhood heads, guilds, and landed patrons overlap.',
       'Written office and examination or appointment coexist with household, temple, and merchant authority.',
     ],
     exchangePattern: [
@@ -334,15 +334,15 @@ export const CULTURE_PROFILES = Object.freeze({
       'Fermentation, careful use of water, and intensive garden plots shape the food supply.', // W2-FIX-DATA-HISTORY item B (CENSUS-2 kinds a and c): no waterworks and no town presumed; was "Shared waterworks, fermentation, and intensive garden production structure urban food supply."
     ],
     sacredLife: [
-      'Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional center.',
-      { text: 'Ritual calendars connect family memorials, neighborhood festivals, pilgrimage, and civic legitimacy.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
+      'Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional centre.',
+      { text: 'Ritual calendars connect family memorials, neighbourhood festivals, pilgrimage, and civic legitimacy.', excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
     ],
     defensePattern: [
-      'Where the state can pay for it, defense runs in depth: enclosed wards, controlled gates, stored grain, and drilled troops.',
+      'Where the state can pay for it, defence runs in depth: enclosed wards, controlled gates, stored grain, and drilled troops.',
       'Any armed service, levied or paid, is organized through districts and administrative chains.',
     ],
     socialTexture: [
-      'Office, household seniority, lineage, guild membership, education, and neighborhood duty create intersecting hierarchies.',
+      'Office, household seniority, lineage, guild membership, education, and neighbourhood duty create intersecting hierarchies.',
       'Disputes often move through family, guild, or official intermediaries before becoming public contests.',
     ],
     architecturalDetails: [
@@ -362,11 +362,11 @@ export const CULTURE_PROFILES = Object.freeze({
     scope: 'A ritual plaza at the centre, tribute coming in, and waterworks and gardens around it.',
     builtForm: [
       { text: 'Residential compounds and gardens radiate from a raised civic-ritual precinct and broad market plaza.', needs: ['market'] },
-      'Causeways, terraces, canals or reservoirs connect dense neighborhoods to monumental public space.',
+      'Causeways, terraces, canals or reservoirs connect dense neighbourhoods to monumental public space.',
     ],
     civicPattern: [
       'Ward leaders, tribute officers, priestly institutions, military societies, and dynastic households divide authority.',
-      { text: 'Markets and neighborhood organizations operate inside a wider system of civic labor and tribute.', needs: ['market'] },
+      { text: 'Markets and neighbourhood organizations operate inside a wider system of civic labour and tribute.', needs: ['market'] },
     ],
     exchangePattern: [
       'Professional merchants, tribute redistribution, and specialist craft production drive exchange.',
@@ -387,16 +387,16 @@ export const CULTURE_PROFILES = Object.freeze({
       { text: 'Maize and other grain, grown intensively and redistributed through tribute, support dense populations.', needs: ['population: ≥ middling'] },
     ],
     sacredLife: [
-      { text: 'Calendar rites, neighborhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
+      { text: 'Calendar rites, neighbourhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.', needs: ['institution: temple'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes
       'Ritual specialists track agricultural, dynastic, and communal obligations through a public festival cycle.',
     ],
     defensePattern: [
-      'Terraces, causeways, controlled approaches, fortified heights, and organized military orders shape defense.',
+      'Terraces, causeways, controlled approaches, fortified heights, and organized military orders shape defence.',
       { text: 'Ward levies reinforce trained warrior societies and palace guards.', needs: ['militia', 'guardPresence'] },
     ],
     socialTexture: [
       'Ward membership, craft specialization, craft standing, tribute duty, and ritual office structure public life.',
-      'Civic labor and festival obligations make the settlement a visibly collective project.',
+      'Civic labour and festival obligations make the settlement a visibly collective project.',
     ],
     architecturalDetails: [
       { text: 'a raised ceremonial precinct overlooks a broad and busy open plaza', needs: ['tier: ≥ town'] }, // W2-FIX-DATA-3 (REVIEW-W2A-3 #33): a precinct over a busy plaza is a town's (a thorp of twelve printed it)
@@ -415,10 +415,10 @@ export const CULTURE_PROFILES = Object.freeze({
     scope: 'Temple tanks and bazaars, with a quarter for each trade and guilds to run them.',
     builtForm: [
       { text: 'Dense bazaar streets, occupational quarters, courtyard homes, shrines, tanks, and shaded arcades interlock.', needs: ['market'] },
-      'A large central compound anchors neighborhoods organized around wells and workshops.',
+      'A large central compound anchors neighbourhoods organized around wells and workshops.',
     ],
     civicPattern: [
-      'Court officers, councils, merchant and craft corporations, religious endowments, and neighborhood leaders overlap.',
+      'Court officers, councils, merchant and craft corporations, religious endowments, and neighbourhood leaders overlap.',
       'Local assemblies and guild institutions negotiate tax, water, ritual, and occupational obligations with rulers.',
     ],
     exchangePattern: [
@@ -434,11 +434,11 @@ export const CULTURE_PROFILES = Object.freeze({
       { text: 'Festival patronage, feeding, waterworks, education, and ritual service make sacred institutions civic actors.', needs: ['institution: temple'] },
     ],
     defensePattern: [
-      { text: 'Fortified precincts, gates, watch towers, protected tanks, and elephant or cavalry yards support strategic defense.', needs: ['gate'] },
+      { text: 'Fortified precincts, gates, watch towers, protected tanks, and elephant or cavalry yards support strategic defence.', needs: ['gate'] },
       { text: 'Professional retainers and district levies answer through layered patrons and offices.', needs: ['militia'] },
     ],
     socialTexture: [
-      'Occupation, neighborhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.',
+      'Occupation, neighbourhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.',
       'Water access, trade standing, ritual service, and credit relationships are everyday political facts.',
     ],
     architecturalDetails: [
@@ -523,7 +523,7 @@ export const CULTURE_PROFILES = Object.freeze({
       'Sacred offices and festival funding are inseparable from civic status and public memory.',
     ],
     defensePattern: [
-      'Citizen or district levies provide defense; stone enclosures, towers, fortified heights, and naval assets where relevant follow as a place grows.',
+      'Citizen or district levies provide defence; stone enclosures, towers, fortified heights, and naval assets where relevant follow as a place grows.',
       'Civic musters come first; paid guards are added only when a threat lasts and the town can pay.',
     ],
     socialTexture: [

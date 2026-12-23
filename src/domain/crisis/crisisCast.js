@@ -43,7 +43,7 @@ import { firstRankMembershipOf, membersByRank, membershipsOf, powerOrderOf } fro
 import { allegianceOf } from '../people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
 import { isSeatVacant } from '../people/seatKeeper.js'; // ROUND THREE item 4: the empty seat's one home
 import { namesBlocsAnew } from '../seat/blocRows.js';
-import { bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
+import { asThePoolsSpell } from '../display/poolSpelling.js'; import { bornNameOf } from '../../data/basePowerNames.js'; import { raisedByCrisis } from '../../data/blocNames.js'; import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored occupier verdict
 
 // ── The tuning (the owner's dials; docs/DESIGN_CRISIS_TAB.md "Open for the owner's veto") ──
 
@@ -332,11 +332,11 @@ export const RAISED_BY_CRISIS = /** @type {ReadonlyArray<readonly [kind: string,
   ['succession_void', 'A noble house with a plausible hereditary claim', 'claimsSuccession', 'opens'],
   ['succession_void', 'A rival noble house backed by popular sentiment', 'claimsSuccession', 'opens'],
   ['insurgency', 'A group of the well-off who have concluded the current governing arrangement is no longer viable.', 'leadsChallenge', 'opens'],
-  ['insurgency', "Organised common-population movement challenging the governing authority's legitimacy.", 'leadsChallenge', 'opens'],
-  ['mass_migration', 'The incoming population has begun self-organising.', 'speaksForNewcomers', 'opens'],
+  ['insurgency', "Organized common-population movement challenging the governing authority's legitimacy.", 'leadsChallenge', 'opens'],
+  ['mass_migration', 'The incoming population has begun self-organizing.', 'speaksForNewcomers', 'opens'],
   ['religious_conversion', 'Growing movement without formal institutions.', 'drawsTheFaithful', 'opens'], ['religious_conversion', 'The breakaway side in the religious schism.', 'drawsTheFaithful', 'opens'],
   ['slave_revolt', 'Free citizens, ', 'aidsRevolt', 'opens'],
-  ['slave_revolt', 'Organised leadership of the enslaved population', 'leadsRevolt', 'opens'], ['slave_revolt', 'The enslaved people who have risen', 'leadsRevolt', 'opens'],
+  ['slave_revolt', 'Organized leadership of the enslaved population', 'leadsRevolt', 'opens'], ['slave_revolt', 'The enslaved people who have risen', 'leadsRevolt', 'opens'],
   ['mass_migration', 'The arrival of skilled workers outside guild structures', 'guildsThreatened', 'adds'],
   ['succession_void', 'latent noble power into active leverage.', 'claimantsNeedIt', 'adds'],
   ['wartime', 'The pastoral burden of', 'warNeedsIt', 'adds'],
@@ -350,7 +350,7 @@ export const RAISED_BY_CRISIS = /** @type {ReadonlyArray<readonly [kind: string,
 
 /** The stake reason the crisis's own record gives a power it raised or wrote into, or null. @param {string} kind @param {CastFaction} f @param {boolean} isGov @returns {string | null} */
 function raisedReasonOf(kind, f, isGov) {
-  const desc = typeof (/** @type {{ desc?: unknown }} */ (f)).desc === 'string' ? String((/** @type {{ desc?: unknown }} */ (f)).desc) : '';
+  const desc = typeof (/** @type {{ desc?: unknown }} */ (f)).desc === 'string' ? asThePoolsSpell(String((/** @type {{ desc?: unknown }} */ (f)).desc)) : '';
   const row = RAISED_BY_CRISIS.find(([k, text, , how]) => k === kind
     && (how === 'opens' ? desc.startsWith(text) : desc.includes(text) && !isGov && factionArchetype(f) !== A.CRIMINAL));
   if (row?.[2] === 'speaksForNewcomers' && raisedByCrisis(factionName(f))) return STAKE_REASONS.bargainsAsOne;

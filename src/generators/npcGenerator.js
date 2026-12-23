@@ -446,7 +446,7 @@ export const STRESS_GOAL_OVERRIDES = {
     gov: {
       short:
         'End the revolt without either full suppression or formal negotiation: both options set precedents the governing power cannot afford',
-      note: "The revolt's continued existence is itself a delegitimisation. Every day it continues is evidence that the authority is not in control.",
+      note: "The revolt's continued existence is itself a delegitimization. Every day it continues is evidence that the authority is not in control.",
     },
     mil: {
       short:
@@ -639,7 +639,7 @@ export const getStressHistory = (secret, held = null) => { // POINT 128 U4: `hel
     what.includes('cell') ||
     what.includes('surrendered') ||
     what.includes('names to avoid') ||
-    what.includes('legitimise') ||
+    /legitimi[sz]e/.test(what) ||
     what.includes('names to') ||
     what.includes('abandon') ||
     what.includes('leave before') ||

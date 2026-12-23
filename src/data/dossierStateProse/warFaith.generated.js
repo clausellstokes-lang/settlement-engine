@@ -242,7 +242,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "The town is being pushed toward suing for peace by its own weariness rather than by any defeat, and the pushing gets harder to resist each season.",
+          "text": "The town is being pushed towards suing for peace by its own weariness rather than by any defeat, and the pushing gets harder to resist each season.",
           "slots": [],
           "vid": 3
         },
@@ -282,7 +282,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
       "mobilization: climbing the ramp, still distant": [
         {
           "angle": "ledger",
-          "text": "{settlement} is turning toward war and is not near it; the muster has begun and the economy has barely started shifting behind it.",
+          "text": "{settlement} is turning towards war and is not near it; the muster has begun and the economy has barely started shifting behind it.",
           "slots": [
             "settlement"
           ],
@@ -722,7 +722,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "{settlement}'s defense against {counterpart} holds against everything except the arcane, which narrows the threat considerably and does not remove it.",
+          "text": "{settlement}'s defence against {counterpart} holds against everything except the arcane, which narrows the threat considerably and does not remove it.",
           "slots": [
             "settlement",
             "counterpart"
@@ -1294,7 +1294,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
       "security · honored": [
         {
           "angle": "ledger",
-          "text": "The cap on arms holds at {settlement}; no muster gathers where the terms forbid one, and the town has arranged its defense around what remains permitted.",
+          "text": "The cap on arms holds at {settlement}; no muster gathers where the terms forbid one, and the town has arranged its defence around what remains permitted.",
           "slots": [
             "settlement"
           ],
@@ -2815,7 +2815,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "unfolding",
-          "text": "{settlement} has gone far enough toward war that turning back would now be noticed.",
+          "text": "{settlement} has gone far enough towards war that turning back would now be noticed.",
           "slots": [
             "settlement"
           ],
@@ -3268,7 +3268,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{settlement} is neither quiet nor in revolt, and everyone can feel it moving toward revolt.",
+          "text": "{settlement} is neither quiet nor in revolt, and everyone can feel it moving towards revolt.",
           "slots": [
             "settlement"
           ],
@@ -5655,7 +5655,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "{creed} was found wanting here. What unseated it was a judgment about rightfulness, and the congregation did not argue.",
+          "text": "{creed} was found wanting here. What unseated it was a judgement about rightfulness, and the congregation did not argue.",
           "slots": [
             "creed"
           ],
@@ -5901,7 +5901,7 @@ export const DOSSIER_STATE_PROSE_WAR_FAITH = /* #__PURE__ */ Object.freeze({
       "PILGRIM SEASON: heavy": [
         {
           "angle": "visitor",
-          "text": "The pilgrim road is busy. {settlement} takes in more travellers in {season} than it houses in any other part of the year, and the town's whole trade bends toward them.",
+          "text": "The pilgrim road is busy. {settlement} takes in more travellers in {season} than it houses in any other part of the year, and the town's whole trade bends towards them.",
           "slots": [
             "settlement",
             "season"

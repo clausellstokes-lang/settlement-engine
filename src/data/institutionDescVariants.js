@@ -171,8 +171,8 @@ const PAIRS = [
     "Behind its walls, merchants shelter their animals and cargo overnight in security. Water, fodder, and guard are had here for payment, and it stands at the heart of the desert trade; lacking one, no caravan can safely make the surrounding passage.",
   ],
   [
-    "Deals in mules, donkeys, and draft horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road.",
-    "Buys and sells mules, donkeys, and draft horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
+    "Deals in mules, donkeys, and draught horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road.",
+    "Buys and sells mules, donkeys, and draught horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
   ],
   [
     "A shared stable where travellers may leave their horses, the stableman offering rough farriery and fodder.",
@@ -244,7 +244,7 @@ const PAIRS = [
   ],
   [
     "Stolen property passes through the hamlet without fuss. You would know the go-between by sight, never by name.",
-    "Lifted goods change hands here discreetly. The contact has a face people recognise and a name they don't use.",
+    "Lifted goods change hands here discreetly. The contact has a face people recognize and a name they don't use.",
   ],
   [
     "A household or two here keep quiet ties to the bandits who work the roads about. News, shelter, and goods pass in both directions.",
@@ -288,7 +288,7 @@ const PAIRS = [
   ],
   [
     "A shaft or working dug for iron ore, coal, or stone. It demands capital and order beyond a thorp's means, though a village on good deposits can bear it. The labour falls to the poorest.",
-    "Ore, coal, or stone is won from a shaft or open cut here. The capital and organisation are more than a thorp could carry, but a village near the seams manages it, working its poorest hands.",
+    "Ore, coal, or stone is won from a shaft or open cut here. The capital and organization are more than a thorp could carry, but a village near the seams manages it, working its poorest hands.",
   ],
   [
     "A building-stone quarry laid out in an ordered working. A village sitting on good quarry ground can furnish half a region's building, and the quarry master is well aware of the fact.",
@@ -335,8 +335,8 @@ const PAIRS = [
     "The river is crossed here by a flat-bottomed ferry, worked by the family that holds the right to it.",
   ],
   [
-    "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draft, a hull that flexes, parts made to be replaced.",
-    "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draft, supple in the hull, and built so parts can be swapped out.",
+    "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.",
+    "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.",
   ],
   [
     "A bridge with a toll house upon it. The keeper takes the passage fees and sees to simple upkeep. The income is small but never fails.",
@@ -472,7 +472,7 @@ const PAIRS = [
   ],
   [
     "A community drawn up for its own defence. It turns out for raids and monster attacks, and holds together better than any hamlet levy.",
-    "Organised local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
+    "Organized local defence, mustered against raiders and monsters alike. Steadier than the levies a hamlet can raise.",
   ],
   [
     "A drinking hall for old soldiers and mercenaries put out to pasture. It offers rough security, the odd brawl, and now and then work for a party in want of swords.",
@@ -488,7 +488,7 @@ const PAIRS = [
   ],
   [
     "A licensed hall that posts bounties, coordinates the hunting of monsters, and musters armed help in emergencies across the surrounding land. Commoner out on the frontier.",
-    "Chartered under licence, the hall sets bounties, organises monster-hunts, and answers armed emergencies for the territory about it. Found more often in frontier country.",
+    "Chartered under licence, the hall sets bounties, organizes monster-hunts, and answers armed emergencies for the territory about it. Found more often in frontier country.",
   ],
   [
     "The one to see when stolen goods need moving without noise. The dealing is done from behind a legitimate trade.",
@@ -560,7 +560,7 @@ const PAIRS = [
   ],
   [
     "A guild of carters, teamsters, and pack-drivers who haul goods overland for pay. They know every road, every toll, and every road shut by season, and price their work by it.",
-    "Professional carters and teamsters, organised, moving cargo across country for hire. Every route, levy, and winter closure is known to them, and billed for.",
+    "Professional carters and teamsters, organized, moving cargo across country for hire. Every route, levy, and winter closure is known to them, and billed for.",
   ],
   [
     "Stabling, horse-dealing, and farriery gathered in one quarter, serving merchants, soldiers, and travellers in want of a fresh mount.",
@@ -612,7 +612,7 @@ const PAIRS = [
   ],
   [
     "A formal house for the sale of costly goods: estates, ships, livestock, art, and now and then a whole household's goods. It takes a premium from buyer and seller both.",
-    "The recognised venue for high-value lots, be they estates, ships, livestock, art, or on occasion a debtor's whole house. Both buyer and seller pay its premium.",
+    "The recognized venue for high-value lots, be they estates, ships, livestock, art, or on occasion a debtor's whole house. Both buyer and seller pay its premium.",
   ],
   [
     "Tests the purity of precious metals brought in. Infrastructure without which banking and minting cannot work. It charges by the assay.",
@@ -631,7 +631,7 @@ const PAIRS = [
     "The town's grain is ground at a handful of sites.",
   ],
   [
-    "Several ironworkers, each to a specialty.",
+    "Several ironworkers, each to a speciality.",
     "A number of smiths, work divided by trade.",
   ],
   [
@@ -647,8 +647,8 @@ const PAIRS = [
     "An established herbalist's shop, well stocked, with a back room for private consultation. On offer are herbalism kit supplies, common antidotes, medicinal herbs, and simple surgical dressings, and some apothecaries here double as chirurgeons.",
   ],
   [
-    "Several craftsmen banded into a guild. Standard arrows by the sheaf, specialty broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.",
-    "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to specialty, and composite bows on commission. Enough to resupply the caravans and outfit their guards.",
+    "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.",
+    "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.",
   ],
   [
     "A mill driven by water or ox, cutting planks and beams for builders. Sited near timber, it can meet a whole region's building needs. The crew is permanent.",
@@ -678,7 +678,7 @@ const PAIRS = [
   ],
   [
     "A guild of shoemakers turning out boots, shoes, and sandals for the townsfolk. Its quality is strictly regulated.",
-    "Organised cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
+    "Organized cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
   ],
   [
     "Master clothiers cutting garments from finished cloth, working clothes and household livery alike.",
@@ -770,7 +770,7 @@ const PAIRS = [
   ],
   [
     "Civic power belongs solely to the wealthy merchant families, and office is bought in all but name.",
-    "A handful of rich merchant houses monopolise power here; a political post is, in practice, something one purchases.",
+    "A handful of rich merchant houses monopolize power here; a political post is, in practice, something one purchases.",
   ],
   [
     // BAR4-HOUSES (H1 (i), REVIEW-BAR-4 C37943, 2026-11-16): the crier is named by the office, never by a pronoun: a woman holds
@@ -836,7 +836,7 @@ const PAIRS = [
     "A single wizard's residence.",
   ],
   [
-    "A body of spellcasters organised together.",
+    "A body of spellcasters organized together.",
     "An association of magic-workers.",
   ],
   [
@@ -865,7 +865,7 @@ const PAIRS = [
   ],
   [
     "Pickpockets and bruisers working together. Ten to thirty strong.",
-    "An organised crew of cutpurses and toughs, some 10 to 30 of them.",
+    "An organized crew of cutpurses and toughs, some 10 to 30 of them.",
   ],
   [
     "Honest-looking trades that mask the dishonest kind.",
@@ -973,7 +973,7 @@ const PAIRS = [
   ],
   [
     "Coin struck under state or noble charter. It sets a single standard of currency across the region and returns a steady revenue through seigniorage.",
-    "Chartered by state or noble to make coin, it standardises the region's currency and yields significant ongoing revenue by seigniorage.",
+    "Chartered by state or noble to make coin, it standardizes the region's currency and yields significant ongoing revenue by seigniorage.",
   ],
   [
     "A guild house of the listening trade. Correspondents kept on several roads, an archive that sets one report against another, and a fixed price for an answer in writing. Costly, and the only counter that grades a claim before selling it.",
@@ -996,16 +996,16 @@ const PAIRS = [
     "The trade in silk, spice, and precious things.",
   ],
   [
-    "Guild-organised carpenters, joiners, and furniture makers for building and fitting out.",
-    "Builders' carpenters, joiners, and furniture makers, each trade organised under its guild.",
+    "Guild-organized carpenters, joiners, and furniture makers for building and fitting out.",
+    "Builders' carpenters, joiners, and furniture makers, each trade organized under its guild.",
   ],
   [
-    "Apothecary shops crowded into one quarter, where competition forces each to specialise. One leans to chirurgery, another to herbal preparations, a third to imported medicines. Between them they carry herbalism kits, medicinal herbs, surgical supplies, and basic antidotes.",
+    "Apothecary shops crowded into one quarter, where competition forces each to specialize. One leans to chirurgery, another to herbal preparations, a third to imported medicines. Between them they carry herbalism kits, medicinal herbs, surgical supplies, and basic antidotes.",
     "A cluster of apothecaries pressed close enough that competition drives them apart in trade, some to surgery, some to herb-work, some to medicines brought from abroad. Herbalism kits, medicinal herbs, surgical supplies, and basic antidotes are all to be had.",
   ],
   [
     "Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.",
-    "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.",
+    "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.",
   ],
   [
     "Planks and beams for the building trade, sawn by water or ox power at a mill with a permanent crew.",
@@ -1029,15 +1029,15 @@ const PAIRS = [
   ],
   [
     "A guild of professional cartographers turning out regional maps, sea charts, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.",
-    "Professional cartographers, guild-organised, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.",
+    "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.",
   ],
   [
-    "Specialisation carried to an extreme, down to gold-beaters and mirror-makers.",
+    "Specialization carried to an extreme, down to gold-beaters and mirror-makers.",
     "Trades split so finely they yield gold-beaters and mirror-makers.",
   ],
   [
     "Several alchemical workshops, run under a guild.",
-    "A cluster of alchemists' workshops, organised into a guild.",
+    "A cluster of alchemists' workshops, organized into a guild.",
   ],
   [
     "A house of worship to every quarter.",
@@ -1128,8 +1128,8 @@ const PAIRS = [
     "A standing force, paid to bear arms.",
   ],
   [
-    "Sellsword companies under proper organisation, mustering hundreds to thousands.",
-    "Organised bands of hired blades. Major forces, hundreds to thousands strong.",
+    "Sellsword companies under proper organization, mustering hundreds to thousands.",
+    "Organized bands of hired blades. Major forces, hundreds to thousands strong.",
   ],
   [
     "Home to a powerful spellcaster. A city may hold more than one.",
@@ -1144,11 +1144,11 @@ const PAIRS = [
     "A fixed teleportation circle, guarded in its access and costly to keep. For the rare settlement that has one, it changes everything.",
   ],
   [
-    "Rival organisations.",
+    "Rival organizations.",
     "Guilds set against one another.",
   ],
   [
-    "Specialised kit for the delving trade. Warded weapons, silver weapons, and the like.",
+    "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.",
     "Gear for those who go underground. Warded weapons, silver weapons, and such.",
   ],
   [
@@ -1156,15 +1156,15 @@ const PAIRS = [
     "A cluster of learned men and their researches.",
   ],
   [
-    "An organised trade in contraband.",
-    "Contraband, moved by an organised hand.",
+    "An organized trade in contraband.",
+    "Contraband, moved by an organized hand.",
   ],
   [
     "Rival gangs, forever disputing their turf.",
     "Several gangs at odds, quarrelling over ground.",
   ],
   [
-    "A chapter of organised crime. Thirty to a hundred members.",
+    "A chapter of organized crime. Thirty to a hundred members.",
     "An arm of the wider criminal order, 30 to 100 strong.",
   ],
   [
@@ -1208,8 +1208,8 @@ const PAIRS = [
     "A quarter given to prostitution, whether licensed or just tolerated.",
   ],
   [
-    "A large prostitution quarter, and an organised one.",
-    "Prostitution on a large and organised scale, held to one quarter.",
+    "A large prostitution quarter, and an organized one.",
+    "Prostitution on a large and organized scale, held to one quarter.",
   ],
   [
     "Constructed servants, put to the heavy work.",
@@ -1240,7 +1240,7 @@ const PAIRS = [
     "State-managed grain stores, kept as a strategic reserve.",
   ],
   [
-    "More than a hundred separate craft specialisations, each with a guild. No trade goes unrepresented.",
+    "More than a hundred separate craft specializations, each with a guild. No trade goes unrepresented.",
     "A guild for every trade imaginable, well past a hundred distinct crafts in all.",
   ],
   [
@@ -1260,12 +1260,12 @@ const PAIRS = [
     "The great church of the metropolis. The region's chief religious authority sits here, and the faithful travel to it.",
   ],
   [
-    "Hospitals and infirmaries across the districts, medical care organised for a city's numbers.",
+    "Hospitals and infirmaries across the districts, medical care organized for a city's numbers.",
     "A spread of hospitals and infirmaries throughout the quarters, ordered medical care at population scale.",
   ],
   [
     "Tall, crowded blocks and tenement courts, with suburbs spreading beyond the walls.",
-    "Multi-story blocks packed around tenement courts, and suburbs that have outgrown the walls.",
+    "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.",
   ],
   [
     "Aqueducts, cisterns, and fountains throughout. Water managed across the whole city at scale.",
@@ -2024,13 +2024,13 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Organized sellsword companies. Major forces (hundreds to thousands).", needs: Object.freeze(["tier: = metropolis","mercenary"]) }),
     Object.freeze({ text: "Organized sellsword companies. Real forces, a few score to a few hundred blades apiece.", twinOf: "Organized sellsword companies. Major forces (hundreds to thousands).", needs: Object.freeze(["mercenary"]) }),
   ]),
-  "Sellsword companies under proper organisation, mustering hundreds to thousands.": Object.freeze([
-    Object.freeze({ text: "Sellsword companies under proper organisation, mustering hundreds to thousands.", needs: Object.freeze(["tier: = metropolis","mercenary"]) }),
-    Object.freeze({ text: "Sellsword companies under proper organisation, each mustering a few score blades, the largest some hundreds.", twinOf: "Sellsword companies under proper organisation, mustering hundreds to thousands.", needs: Object.freeze(["mercenary"]) }),
+  "Sellsword companies under proper organization, mustering hundreds to thousands.": Object.freeze([
+    Object.freeze({ text: "Sellsword companies under proper organization, mustering hundreds to thousands.", needs: Object.freeze(["tier: = metropolis","mercenary"]) }),
+    Object.freeze({ text: "Sellsword companies under proper organization, each mustering a few score blades, the largest some hundreds.", twinOf: "Sellsword companies under proper organization, mustering hundreds to thousands.", needs: Object.freeze(["mercenary"]) }),
   ]),
-  "Organised bands of hired blades. Major forces, hundreds to thousands strong.": Object.freeze([
-    Object.freeze({ text: "Organised bands of hired blades. Major forces, hundreds to thousands strong.", needs: Object.freeze(["tier: = metropolis","mercenary"]) }),
-    Object.freeze({ text: "Organised bands of hired blades, a few score to a few hundred strong.", twinOf: "Organised bands of hired blades. Major forces, hundreds to thousands strong.", needs: Object.freeze(["mercenary"]) }),
+  "Organized bands of hired blades. Major forces, hundreds to thousands strong.": Object.freeze([
+    Object.freeze({ text: "Organized bands of hired blades. Major forces, hundreds to thousands strong.", needs: Object.freeze(["tier: = metropolis","mercenary"]) }),
+    Object.freeze({ text: "Organized bands of hired blades, a few score to a few hundred strong.", twinOf: "Organized bands of hired blades. Major forces, hundreds to thousands strong.", needs: Object.freeze(["mercenary"]) }),
   ]),
   "A covered fish market under the market wardens. Whenever fish can be had, the morning's catch or the week's salted barrels are sold by weight and inspected for rot.": Object.freeze([
     Object.freeze({ text: "A covered fish market under the market wardens. Whenever fish can be had, the morning's catch or the week's salted barrels are sold by weight and inspected for rot.", needs: Object.freeze(["navigable","market"]) }),
@@ -2045,17 +2045,17 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "The market wardens keep a roofed fish market where, whenever fish can be had, carted barrels of salt fish are weighed out and inspected before sale.", twinOf: "The market wardens keep a roofed fish market where, whenever fish can be had, fresh catch and salted barrels are weighed out and inspected before sale.", needs: Object.freeze(["market"]), excludes: Object.freeze(["navigable"]) }),
   ]),
   // W2-FIX-DATA-4 (2026-11-13; REVIEW-W2A-3 #502, #508): the river's boatyard and ferry stand in coastal ports with no river (the catalogue admits them by a port route); each text that names the river declares it, and its twin speaks of the water. VETOABLE wording (the owner's).
-  "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draft, flexible hull, replaceable parts.": Object.freeze([
-    Object.freeze({ text: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draft, flexible hull, replaceable parts.", needs: Object.freeze(["river"]) }),
-    Object.freeze({ text: "Builds and repairs flat-bottomed craft for shallow water: punts, ferries, fishing boats. Specialist knowledge: shallow draft, flexible hull, replaceable parts.", twinOf: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draft, flexible hull, replaceable parts.", excludes: Object.freeze(["river"]) }),
+  "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draught, flexible hull, replaceable parts.": Object.freeze([
+    Object.freeze({ text: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draught, flexible hull, replaceable parts.", needs: Object.freeze(["river"]) }),
+    Object.freeze({ text: "Builds and repairs flat-bottomed craft for shallow water: punts, ferries, fishing boats. Specialist knowledge: shallow draught, flexible hull, replaceable parts.", twinOf: "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river construction: shallow draught, flexible hull, replaceable parts.", excludes: Object.freeze(["river"]) }),
   ]),
-  "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draft, a hull that flexes, parts made to be replaced.": Object.freeze([
-    Object.freeze({ text: "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draft, a hull that flexes, parts made to be replaced.", needs: Object.freeze(["river"]) }),
-    Object.freeze({ text: "Builds and mends flat-bottomed boats for shallow water: punts, ferries, fishing craft. The work turns on a shallow draft, a hull that flexes, and parts made to be replaced.", twinOf: "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draft, a hull that flexes, parts made to be replaced.", excludes: Object.freeze(["river"]) }),
+  "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.": Object.freeze([
+    Object.freeze({ text: "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.", needs: Object.freeze(["river"]) }),
+    Object.freeze({ text: "Builds and mends flat-bottomed boats for shallow water: punts, ferries, fishing craft. The work turns on a shallow draught, a hull that flexes, and parts made to be replaced.", twinOf: "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.", excludes: Object.freeze(["river"]) }),
   ]),
-  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draft, supple in the hull, and built so parts can be swapped out.": Object.freeze([
-    Object.freeze({ text: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draft, supple in the hull, and built so parts can be swapped out.", needs: Object.freeze(["river"]) }),
-    Object.freeze({ text: "Shallow-water boats, all flat-bottomed, made and repaired here: punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draft, supple in the hull, and built so parts can be swapped out.", twinOf: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draft, supple in the hull, and built so parts can be swapped out.", excludes: Object.freeze(["river"]) }),
+  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.": Object.freeze([
+    Object.freeze({ text: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.", needs: Object.freeze(["river"]) }),
+    Object.freeze({ text: "Shallow-water boats, all flat-bottomed, made and repaired here: punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.", twinOf: "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.", excludes: Object.freeze(["river"]) }),
   ]),
   "A flat-bottomed ferry crossing the river. The ferryman's family holds the crossing rights, and every crossing pays the family its fare.": Object.freeze([
     Object.freeze({ text: "A flat-bottomed ferry crossing the river. The ferryman's family holds the crossing rights, and every crossing pays the family its fare.", needs: Object.freeze(["river"]) }),
@@ -2142,9 +2142,9 @@ export const DESC_VARIANT_SIBLINGS = Object.freeze({
     Object.freeze({ text: "A guild of professional cartographers turning out regional maps, sea charts, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.", needs: Object.freeze(["coast"]) }),
     Object.freeze({ text: "A guild of professional cartographers turning out regional maps, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.", twinOf: "A guild of professional cartographers turning out regional maps, sea charts, property surveys, and military reconnaissance. It sells ready-made maps and works to commission. No maps in the region are more accurate than the city's.", excludes: Object.freeze(["coast"]) }),
   ]),
-  "Professional cartographers, guild-organised, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.": Object.freeze([
-    Object.freeze({ text: "Professional cartographers, guild-organised, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", needs: Object.freeze(["coast"]) }),
-    Object.freeze({ text: "Professional cartographers, guild-organised, producing regional maps, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", twinOf: "Professional cartographers, guild-organised, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", excludes: Object.freeze(["coast"]) }),
+  "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.": Object.freeze([
+    Object.freeze({ text: "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", needs: Object.freeze(["coast"]) }),
+    Object.freeze({ text: "Professional cartographers, guild-organized, producing regional maps, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", twinOf: "Professional cartographers, guild-organized, producing regional maps, sea charts, property surveys, and reconnaissance maps for the army. Some sell off the shelf, others are drawn to order. The city's are the most accurate maps the region has.", excludes: Object.freeze(["coast"]) }),
   ]),
 });
 
@@ -2180,8 +2180,8 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "Tends charcoal kilns in the nearby woodland to feed the forge, the oven, and the fire. When timber is abundant, it is the settlement's surest supply of fuel.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "A flat-bottomed ferry over the river, the crossing rights held in one family. Carts, beasts and walkers wait their turn on the bank.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River ferry#0
   "The river is crossed here by a flat-bottomed ferry, worked by the family that holds the right to it.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River ferry#1
-  "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draft, a hull that flexes, parts made to be replaced.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River boatyard#0
-  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draft, supple in the hull, and built so parts can be swapped out.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River boatyard#1
+  "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledge: shallow draught, a hull that flexes, parts made to be replaced.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River boatyard#0
+  "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist's hand. Shallow in the draught, supple in the hull, and built so parts can be swapped out.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Economy|River boatyard#1
   "Turns hides to leather with oak bark, whenever hides can be had. The stink of it keeps it downstream. Without it there are no shoes, no harness, no straps.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Crafts|Tannery#0
   "Hides become leather here whenever hides can be had, cured with oak bark. It reeks, and so it sits downstream, but shoes, harness, and straps all depend on it.": Object.freeze({ needs: Object.freeze(["river"]) }), // village|Crafts|Tannery#1
   "Crews tend kilns out in the woods and sell charcoal to smelters, smiths, and bakers. The metal trades here use up a forest a generation.": Object.freeze({ needs: Object.freeze(["terrain: forest"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
@@ -2205,14 +2205,14 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "The festivals bring bards, jugglers, and acrobats through.": Object.freeze({ needs: Object.freeze(["market"]) }), // town|Entertainment|Traveling performers#1
   "Armourers, swordsmiths, and jewellers, each in its own guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Specialized metalworkers#0
   "Swordsmiths, armourers, jewellers. The trades kept to separate guilds.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Specialized metalworkers#1
-  "Guild-organised carpenters, joiners, and furniture makers for building and fitting out.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Carpenters (5-15)#0
-  "Builders' carpenters, joiners, and furniture makers, each trade organised under its guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Carpenters (5-15)#1
+  "Guild-organized carpenters, joiners, and furniture makers for building and fitting out.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Carpenters (5-15)#0
+  "Builders' carpenters, joiners, and furniture makers, each trade organized under its guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Carpenters (5-15)#1
   "Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.": Object.freeze({ needs: Object.freeze(["watch","garrison"]) }), // city|Crafts|Bowyers & fletchers (guild)#0
-  "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.": Object.freeze({ needs: Object.freeze(["watch","garrison"]) }), // city|Crafts|Bowyers & fletchers (guild)#1
+  "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.": Object.freeze({ needs: Object.freeze(["watch","garrison"]) }), // city|Crafts|Bowyers & fletchers (guild)#1
   "Every ward has its bakehouses, with weights and prices set by the guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Bakers (5-15)#0
   "Bakehouses throughout the wards, the loaf's weight and price fixed by guild rule.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Bakers (5-15)#1
   "Several alchemical workshops, run under a guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Alchemist quarter#0
-  "A cluster of alchemists' workshops, organised into a guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Alchemist quarter#1
+  "A cluster of alchemists' workshops, organized into a guild.": Object.freeze({ needs: Object.freeze(["guild"]) }), // city|Crafts|Alchemist quarter#1
   "The grounds inside the walls filled generations back, so the dead are lifted when their term is up and their bones stacked to make room. New ground lies outside the gates.": Object.freeze({ needs: Object.freeze(["walls","gate"]) }), // city|Religious|Burial grounds and charnel house#0
   "Carts go out at dusk to ground bought beyond the walls, and the charnel house holds what the old plots gave up. What a family endowed decides who is lifted and who is left.": Object.freeze({ needs: Object.freeze(["walls"]), excludes: Object.freeze(["crisis: under_siege"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "The official announcer, reading proclamations, market prices, and news in the market squares at set hours, paid by the city or a guild.": Object.freeze({ needs: Object.freeze(["market"]) }), // city|Government|Town crier#0
@@ -2220,7 +2220,7 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "Excavated ways running under walls and wards alike; whole shipments pass below the city without touching a street.": Object.freeze({ needs: Object.freeze(["walls"]) }), // city|Criminal|Underground network#1
   "Burial has left the walls: grounds beyond every gate, each with its road and its gatekeepers, and a trade in plots the revenue office keeps an eye on.": Object.freeze({ needs: Object.freeze(["walls","gate"]) }), // metropolis|Religious|Cemetery network#0
   "Tall, crowded blocks and tenement courts, with suburbs spreading beyond the walls.": Object.freeze({ needs: Object.freeze(["walls"]) }), // metropolis|Infrastructure|Housing (3500+ households)#0
-  "Multi-story blocks packed around tenement courts, and suburbs that have outgrown the walls.": Object.freeze({ needs: Object.freeze(["walls"]) }), // metropolis|Infrastructure|Housing (3500+ households)#1
+  "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.": Object.freeze({ needs: Object.freeze(["walls"]) }), // metropolis|Infrastructure|Housing (3500+ households)#1
   "Walls within walls: an outer line and an inner line, with gatehouses at every stage.": Object.freeze({ needs: Object.freeze(["garrison"]) }), // metropolis|Defense|Massive walls and fortifications#0
   "A defence built in layers, an outer wall and an inner wall, with gatehouses throughout.": Object.freeze({ needs: Object.freeze(["garrison"]) }), // metropolis|Defense|Massive walls and fortifications#1
   "Turns barley into malt for the brewers. A small concern feeding the local alehouses, and one that only runs when grain is in surplus.": Object.freeze({ needs: Object.freeze(["institution: tavern"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
@@ -2232,8 +2232,8 @@ export const DESC_VARIANT_DECLARATIONS = Object.freeze({
   "Takes pledges and lends at steep interest, no questions asked. It is the only credit for labourers, journeymen, and whoever the banks refuse.": Object.freeze({ needs: Object.freeze(["institution: bank"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "High-interest loans against pledged goods, with no questions. For labourers, journeymen, and anyone the banks will not serve, it is the only lender.": Object.freeze({ needs: Object.freeze(["institution: bank"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Shared grain stores that even out the harvests and hold off famine.": Object.freeze({ excludes: Object.freeze(["crisis: famine"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Sellsword companies under proper organisation, mustering hundreds to thousands.": Object.freeze({ needs: Object.freeze(["tier: = metropolis","mercenary"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
-  "Organised bands of hired blades. Major forces, hundreds to thousands strong.": Object.freeze({ needs: Object.freeze(["tier: = metropolis","mercenary"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Sellsword companies under proper organization, mustering hundreds to thousands.": Object.freeze({ needs: Object.freeze(["tier: = metropolis","mercenary"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
+  "Organized bands of hired blades. Major forces, hundreds to thousands strong.": Object.freeze({ needs: Object.freeze(["tier: = metropolis","mercenary"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "Covered stalls under the wardens' eye, selling the morning's catch or the week's salted barrels by weight whenever fish can be had, each checked for rot.": Object.freeze({ needs: Object.freeze(["navigable","market"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
   "The market wardens keep a roofed fish market where, whenever fish can be had, fresh catch and salted barrels are weighed out and inspected before sale.": Object.freeze({ needs: Object.freeze(["navigable","market"]) }), // W2-FIX-DATA (REVIEW-W2B cold list)
 });
@@ -2280,9 +2280,9 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Civic power belongs solely to the wealthy merchant families, and office is bought in all but name.", excludes: Object.freeze(['rival power']) }),
     Object.freeze({ text: "Civic power rests with the wealthy merchant families, and office is bought in all but name.", twinOf: "Civic power belongs solely to the wealthy merchant families, and office is bought in all but name." }),
   ]),
-  "A handful of rich merchant houses monopolise power here; a political post is, in practice, something one purchases.": Object.freeze([
-    Object.freeze({ text: "A handful of rich merchant houses monopolise power here; a political post is, in practice, something one purchases.", excludes: Object.freeze(['rival power']) }),
-    Object.freeze({ text: "A handful of rich merchant houses hold the seat of power here; a political post is, in practice, something one purchases.", twinOf: "A handful of rich merchant houses monopolise power here; a political post is, in practice, something one purchases." }),
+  "A handful of rich merchant houses monopolize power here; a political post is, in practice, something one purchases.": Object.freeze([
+    Object.freeze({ text: "A handful of rich merchant houses monopolize power here; a political post is, in practice, something one purchases.", excludes: Object.freeze(['rival power']) }),
+    Object.freeze({ text: "A handful of rich merchant houses hold the seat of power here; a political post is, in practice, something one purchases.", twinOf: "A handful of rich merchant houses monopolize power here; a political post is, in practice, something one purchases." }),
   ]),
   // TAIL-HOUSES-5 batch 11 (the three rows left; READ-ALL B11971, B06555): the customs house's no-docks twins name "the main
   // roads" where the town is isolated (6 of 71, 1 of 36). A twin's own twin is not read at the draw (it takes the first
@@ -2322,29 +2322,29 @@ export const DESC_LATE_SIBLINGS = Object.freeze({
   // BAR5-MARKS (LAW 2's `L2.siege.abroad`, 2026-11-16; vetoable by the owner): the bowyers' lines that sell to the caravans.
   // The house is not stopped or curtailed by a siege (the watch and the garrison buy more: the chair's S8), so each line
   // that names the caravans declares the siege it is false in, and its twin, in the same voice, says where the arrows go.
-  "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, specialty broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.": Object.freeze([
-    Object.freeze({ text: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, specialty broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, specialty broadheads, composite bows to commission. While the siege holds the roads no caravan comes, and the arrows go to the town's defence.", twinOf: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, specialty broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", crisis: Object.freeze(["under_siege"]) }),
+  "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.": Object.freeze([
+    Object.freeze({ text: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. While the siege holds the roads no caravan comes, and the arrows go to the town's defence.", twinOf: "Multiple craftsmen organized under a guild. Standard arrows by the sheaf, speciality broadheads, composite bows to commission. Restocks merchant caravans and outfits their guards.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "Several craftsmen banded into a guild. Standard arrows by the sheaf, specialty broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.": Object.freeze([
-    Object.freeze({ text: "Several craftsmen banded into a guild. Standard arrows by the sheaf, specialty broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Several craftsmen banded into a guild. Standard arrows by the sheaf, specialty broadheads, and composite bows made to order. With the roads held there are no caravans to restock, and the arrows go to the town's defence.", twinOf: "Several craftsmen banded into a guild. Standard arrows by the sheaf, specialty broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.", crisis: Object.freeze(["under_siege"]) }),
+  "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.": Object.freeze([
+    Object.freeze({ text: "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. With the roads held there are no caravans to restock, and the arrows go to the town's defence.", twinOf: "Several craftsmen banded into a guild. Standard arrows by the sheaf, speciality broadheads, and composite bows made to order. They restock the merchant caravans and arm their guards.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to specialty, and composite bows on commission. Enough to resupply the caravans and outfit their guards.": Object.freeze([
-    Object.freeze({ text: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to specialty, and composite bows on commission. Enough to resupply the caravans and outfit their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to specialty, and composite bows on commission. No caravan comes while the siege lasts, and every sheaf goes to the town's defence.", twinOf: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to specialty, and composite bows on commission. Enough to resupply the caravans and outfit their guards.", crisis: Object.freeze(["under_siege"]) }),
+  "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.": Object.freeze([
+    Object.freeze({ text: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. No caravan comes while the siege lasts, and every sheaf goes to the town's defence.", twinOf: "A guild of bowyers and fletchers. Arrows come by the sheaf, broadheads to speciality, and composite bows on commission. Enough to resupply the caravans and outfit their guards.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.": Object.freeze([
-    Object.freeze({ text: "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. While the siege lasts it supplies the town's defenders, and no caravan.", twinOf: "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.", needs: Object.freeze(["guardPresence"]), crisis: Object.freeze(["under_siege"]) }),
+  "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.": Object.freeze([
+    Object.freeze({ text: "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. While the siege lasts it supplies the town's defenders, and no caravan.", twinOf: "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies the watch, the garrison, and the caravans.", needs: Object.freeze(["guardPresence"]), crisis: Object.freeze(["under_siege"]) }),
   ]),
   "Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.": Object.freeze([
     Object.freeze({ text: "Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.", excludes: Object.freeze(["crisis: under_siege"]) }),
     Object.freeze({ text: "Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order. With the roads cut, all of it goes to the town's defence.", twinOf: "Guild bowyers and fletchers selling arrows by the sheaf, special broadheads, and composite bows to order, supplying the watch, the garrison, and the caravans.", crisis: Object.freeze(["under_siege"]) }),
   ]),
-  "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.": Object.freeze([
-    Object.freeze({ text: "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.", excludes: Object.freeze(["crisis: under_siege"]) }),
-    Object.freeze({ text: "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. With the caravans cut off by the siege, the town's defenders buy all of it.", twinOf: "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.", needs: Object.freeze(["guardPresence"]), crisis: Object.freeze(["under_siege"]) }),
+  "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.": Object.freeze([
+    Object.freeze({ text: "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.", excludes: Object.freeze(["crisis: under_siege"]) }),
+    Object.freeze({ text: "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. With the caravans cut off by the siege, the town's defenders buy all of it.", twinOf: "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The watch, the garrison, and the caravans buy here.", needs: Object.freeze(["guardPresence"]), crisis: Object.freeze(["under_siege"]) }),
   ]),
   // BAR5-MARKS (LAW 5, 2026-11-16; vetoable by the owner): the free company's caravan escort and the great cathedral's pilgrims,
   // false under a siege that closes the roads; neither house is stopped (the garrison work and the rites go on: the chair's

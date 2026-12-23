@@ -77,7 +77,7 @@ export const PRESSURE_LINES = Object.freeze({
   ]),
   recently_betrayed: Object.freeze([
     'Somebody has confessed to the betrayal who could not possibly have done it, and will not say who is being protected.',
-    'The price of the betrayal was paid in coin that can be recognised, and a piece of it has just been spent here.',
+    'The price of the betrayal was paid in coin that can be recognized, and a piece of it has just been spent here.',
     'People have agreed on who the traitor was, mostly because that person is not here to answer. A letter from them has just arrived.',
     'Nobody will deal with the household of the person who is blamed, and it is running short of everything except anger.',
     'The betrayal needed two people, and only one has been thought of. The other is helping with the search.',
@@ -134,7 +134,7 @@ export const PRESSURE_LINES = Object.freeze({
     'Old households and new ones draw water by turns. Somebody has stopped keeping to the turn.',
     'Work is being offered to newcomers for half the usual pay, and the people who used to do it are meeting tonight.',
     'Somebody among the newcomers is wanted in the place they came from, and the people who want them have followed.',
-    'A newcomer has recognised an old resident, who swears that they have never met.',
+    'A newcomer has recognized an old resident, who swears that they have never met.',
     'A blanket, a lamp and a sack of food have been stolen, and people who never spoke to the newcomers are now quite certain about them.',
     'More are on the way, by the account of the last who came, and people are already sleeping in barns, lofts and doorways.',
   ]),

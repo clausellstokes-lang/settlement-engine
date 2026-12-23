@@ -128,19 +128,19 @@ describe('WR-2 disposition transition news', () => {
   it('renders both directions truthfully for every channel and for non-martial reversals', () => {
     const channels = {
       martial: {
-        up: /toward force|more weight|bolder/i,
+        up: /towards force|more weight|bolder/i,
         down: /away from force|less weight|more cautious/i,
       },
       mercantile: {
-        up: /toward commerce|more weight|more eager/i,
+        up: /towards commerce|more weight|more eager/i,
         down: /away from commerce|less weight|more cautious/i,
       },
       diplomatic: {
-        up: /toward parley|more weight|more willing/i,
+        up: /towards parley|more weight|more willing/i,
         down: /away from parley|less weight|more guarded/i,
       },
       insular: {
-        up: /toward its own walls|less weight|more guarded|more warily/i,
+        up: /towards its own walls|less weight|more guarded|more warily/i,
         down: /beyond its own walls|more weight|more open|more readily/i,
       },
     };

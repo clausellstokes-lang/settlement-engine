@@ -597,7 +597,7 @@
     },
     {
       "id": "government__stable__subordinate.constraint.2",
-      "text": "Answers to the council for every coin and every choice; little is left to the post's own judgment.",
+      "text": "Answers to the council for every coin and every choice; little is left to the post's own judgement.",
       "needs": [
         "ruling body"
       ],

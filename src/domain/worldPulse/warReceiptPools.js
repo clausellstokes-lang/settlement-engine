@@ -178,7 +178,7 @@ export const WAR_RECEIPTS = Object.freeze({
     (x) => `The clerks went looking for a martial temper at ${x.settlement} and wrote down what they found instead, item by item.`,
     'A town that has lost its wars and prays for rain is not made warlike by being asked.',
     'The court could be pressed and would not move; the ledger explains why before anyone asks.',
-    'The contradiction is visible rather than silent: the warlike reading yields nothing, and every record behind that judgment is on the sheet.',
+    'The contradiction is visible rather than silent: the warlike reading yields nothing, and every record behind that judgement is on the sheet.',
     (x) => `The sheet names every input (the ${x.temple}'s calendar, the book of losses, the town's temper), and each of them argues the other way.`,
     (x) => `Press the town again next season and the read returns the same nothing, unless the ${x.temple} changes hands.`,
     (x) => `Somebody wanted a war out of ${x.settlement} and went looking for the temper to build it on; the sheet is what they found.`,
@@ -291,7 +291,7 @@ export const WAR_RECEIPTS = Object.freeze({
     (x) => `What ${x.settlement}'s hall knows and what is true have parted company, and the distance is on the record.`,
     'The belief is honest and wrong, which is the most expensive combination there is.',
     'The terms about to be drafted rest on a report the world has already overtaken.',
-    'Nobody in that hall is wrong on purpose, which will be no comfort to anyone afterward.',
+    'Nobody in that hall is wrong on purpose, which will be no comfort to anyone afterwards.',
     (x) => `The clerk at ${x.settlement} entered the report exactly as it came, correctly, and the entry has been wrong ever since.`,
     (x) => `Every offer ${x.settlement}'s hall prices this season is priced against a country that is no longer there.`,
     (x) => `One arrival from the field closes the gap at ${x.settlement}, and nothing else in the world will.`,
@@ -306,7 +306,7 @@ export const WAR_RECEIPTS = Object.freeze({
     (x) => `${x.npc} sued for peace.`,
     "The offer went out over the seat's name and not the town's, and the quays noticed the distinction.",
     'It was the seat that could not carry another season, whatever the granaries said.',
-    (x) => `${x.npc} sued, and the council was told afterward.`,
+    (x) => `${x.npc} sued, and the council was told afterwards.`,
     'The peace served the man before it served the walls, and the receipt names whose books it answered.',
   ],
   sued_for_peace_realm: [
@@ -352,7 +352,7 @@ export const WAR_RECEIPTS = Object.freeze({
     'The alliance held. It is thinner than it was, and both courts know it.',
   ],
   ruler_books_compromised: [
-    (x) => `${x.npc} optimises a third book: the terms answer ${x.faction}'s needs before ${x.settlement}'s.`,
+    (x) => `${x.npc} optimizes a third book: the terms answer ${x.faction}'s needs before ${x.settlement}'s.`,
     'Every concession refused is a concession the patron would have paid for.',
     "The seat's arithmetic is sound; it is being done for somebody else.",
     'The web already knows whose interest this is, and the receipt names it.',
@@ -360,7 +360,7 @@ export const WAR_RECEIPTS = Object.freeze({
   ],
   war_party_overturns_peacemaker: [
     (x) => `The peace ${x.npc} signed cost the seat: the war party took the hall and named the treaty as their grievance.`,
-    (x) => `${x.faction} organised around one decision and rode it into the council chamber.`,
+    (x) => `${x.faction} organized around one decision and rode it into the council chamber.`,
     'Men who were nobody in the spring hold the gate keys by the harvest.',
     'The town did not overturn a ruler; it overturned a signature.',
     'A peace made against the powers is a coup with a delay on it.',
@@ -463,7 +463,7 @@ export const WAR_RECEIPTS = Object.freeze({
   ],
   coalition_apportionment: [
     (x) => `The losers were assessed together and pay separately: ${x.band} in ${x.good} falls on ${x.settlement} by capacity, culpability, and who called whom.`,
-    'One aggregate judgment became separate bilateral shares under the same settlement identifier.',
+    'One aggregate judgement became separate bilateral shares under the same settlement identifier.',
     'Capacity, culpability, field loss, and the alliance call all bear on the share; none alone dictates it.',
     'Collective liability, pairwise payment: the wagons roll along the edges they always rolled along.',
     'The apportionment is archived as a durable relationship fact.',
@@ -473,7 +473,7 @@ export const WAR_RECEIPTS = Object.freeze({
     (x) => `${x.settlement} received ${x.band} of the ${x.good} under the coalition settlement.`,
     'What was won together was assigned along ordinary bilateral transfer edges.',
     'What was won together is held separately, with every share archived on the relationship record.',
-    "Every share is an explicit judgment on contribution under the same settlement identifier.",
+    "Every share is an explicit judgement on contribution under the same settlement identifier.",
   ],
   coalition_debt_paid: [
     'They paid what they owed.',
@@ -601,7 +601,7 @@ export const WAR_RECEIPTS = Object.freeze({
     'Carrying the sheet is a real military cost, and the court will not see it that way.',
     'The column can hold the field or carry home terms, and not both this season.',
     (x) => `The mission was to hold ${x.route}. The opportunity is on the table.`,
-    'There is no standing order for this, which is why it will be judged so confidently afterward.',
+    'There is no standing order for this, which is why it will be judged so confidently afterwards.',
   ],
   interceptor_parlays_own_edge: [
     (x) => `${x.settlement} opened a parley on its own edge with ${x.counterpart}; the rest of the war remained standing.`,
@@ -733,7 +733,7 @@ export const PEACE_RECEIPTS = Object.freeze({
       'Their rite is not ours, but it asks the same things of a person. Two honest faiths can share a table.', // canonical (keyword: share a table)
       'Their rite differs from ours, yet asks the same of a person. Honest faiths can share a table.',
       'A different altar, the same virtues taught beneath it. Such courts can sit at one table.',
-      'We do not share their god, but we recognise what it asks. That is enough to share a table.',
+      'We do not share their god, but we recognize what it asks. That is enough to share a table.',
     ],
   },
   // balance_restored — authored in hegemonyFear.js (see HEGEMONY_RECEIPTS below).

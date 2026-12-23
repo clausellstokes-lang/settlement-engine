@@ -315,7 +315,7 @@ export function getMirrorFactionLabel(factionType, relType, neighbourName) {
   const n = neighbourName || 'the neighbour';
   const labels = {
     allied: {
-      military:   `Joint Defense Compact (with ${n})`,
+      military:   `Joint Defence Compact (with ${n})`,
       economy:    `Merchants of the ${n} Alliance`,
       religious:  `Faithful of the Shared Covenant`,
       government: `Allied Administrative Council`,

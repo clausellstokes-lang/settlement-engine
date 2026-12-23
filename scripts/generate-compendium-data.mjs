@@ -268,7 +268,7 @@ const NPC_GOALS = [
   { id: 'bind_external_patron',  label: 'Find a foreign patron', reading: 'Win the backing of a power from outside.' },
   { id: 'survive_crisis',        label: 'Survive a crisis',        reading: 'Come through the danger of the moment.' },
 ];
-const NPC_GOAL_NOTE = 'Each NPC works toward two goals, one near and one distant. Reaching the distant one raises their standing.';
+const NPC_GOAL_NOTE = 'Each NPC works towards two goals, one near and one distant. Reaching the distant one raises their standing.';
 
 // Power-structure completions (Wave M): the ruling-power transfer causes (from
 // RULING_POWER_CAUSES, authored readings; drift-pinned) and the corruption machinery

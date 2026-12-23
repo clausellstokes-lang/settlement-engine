@@ -37,7 +37,7 @@ describe('COHERENCE-POWERS-8 · the claim read against the label', () => {
     const f = [
       { faction: 'Religious Authorities', powerLabel: 'Minor', desc: 'Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical. Behind the ruler.' },
       { faction: 'Arcane Orders', powerLabel: 'Suppressed', desc: 'Wizard towers and mage guilds hold genuine political weight; their services are structurally irreplaceable and they know it.' },
-      { faction: "Thieves' Guild", powerLabel: 'Suppressed', desc: 'Criminal organisations have captured significant influence; corruption is systemic, not exceptional.' },
+      { faction: "Thieves' Guild", powerLabel: 'Suppressed', desc: 'Criminal organizations have captured significant influence; corruption is systemic, not exceptional.' },
       { faction: 'Merchant Guilds', powerLabel: 'Strong', desc: 'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.' },
     ];
     settleClaimsToLabel(f, 'village');

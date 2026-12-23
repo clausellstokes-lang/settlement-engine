@@ -2447,7 +2447,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "ledger",
-          "text": "Nothing at {settlement} is organised against what lives outside the fields; each household answers for its own fences.",
+          "text": "Nothing at {settlement} is organized against what lives outside the fields; each household answers for its own fences.",
           "slots": [
             "settlement"
           ],
@@ -2886,7 +2886,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "Nobody in {settlement} is saving toward anything.",
+          "text": "Nobody in {settlement} is saving towards anything.",
           "slots": [
             "settlement"
           ],
@@ -5163,7 +5163,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "visitor",
-          "text": "{settlement} is so large that the roads, farms and villages around it all point toward it.",
+          "text": "{settlement} is so large that the roads, farms and villages around it all point towards it.",
           "slots": [
             "settlement"
           ],
@@ -5518,7 +5518,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "no crisis: threat",
             "crisis: any"
           ],
-          "text": "{settlement} is doing well, and doing well here includes arrangements the hall would rather not itemise.",
+          "text": "{settlement} is doing well, and doing well here includes arrangements the hall would rather not itemize.",
           "slots": [
             "settlement"
           ],
@@ -6836,7 +6836,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
         },
         {
           "angle": "street",
-          "text": "No tie between people in {settlement} was forced by the balance of its powers; each has a cause anyone would recognise.",
+          "text": "No tie between people in {settlement} was forced by the balance of its powers; each has a cause anyone would recognize.",
           "slots": [
             "settlement"
           ],
@@ -11571,7 +11571,7 @@ export const DOSSIER_STATE_PROSE_GENERAL = /* #__PURE__ */ Object.freeze({
             "walls",
             "no crisis: occupied"
           ],
-          "text": "{settlement} pays wages for its defense as well as keeping its walls.",
+          "text": "{settlement} pays wages for its defence as well as keeping its walls.",
           "slots": [
             "settlement"
           ],

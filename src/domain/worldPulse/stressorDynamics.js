@@ -512,7 +512,7 @@ export const STRESSOR_SYNERGIES = Object.freeze({
   },
   coup_detat: {
     succession_void: { decayMult: 0.7, resolutionDelta: -0.05, note: 'an empty line of succession invites the knives' },
-    political_fracture: { decayMult: 0.75, resolutionDelta: -0.04, note: 'a paralyzed council cannot rally a defense' },
+    political_fracture: { decayMult: 0.75, resolutionDelta: -0.04, note: 'a paralysed council cannot rally a defence' },
     rebellion: { decayMult: 0.8, note: 'the streets are already burning. The palace is distracted' },
   },
   political_fracture: {
@@ -750,7 +750,7 @@ function interpretOriginContext(/** @type {any} */ type, /** @type {any} */ sett
         attackerSettlementId: null,
         attackerLabel: null,
         interpretedAtTick: tick,
-        reason: `A ${hostiles[0].type.replace(/_/g, ' ')} neighbor has every motive to sponsor treachery.`,
+        reason: `A ${hostiles[0].type.replace(/_/g, ' ')} neighbour has every motive to sponsor treachery.`,
       };
     }
     const memory = recentHostileMemory(snapshot, settlementId, tick);
@@ -771,7 +771,7 @@ function interpretOriginContext(/** @type {any} */ type, /** @type {any} */ sett
       attackerSettlementId: null,
       attackerLabel: null,
       interpretedAtTick: tick,
-      reason: 'No hostile neighbor, no recent feud. The knife came from inside.',
+      reason: 'No hostile neighbour, no recent feud. The knife came from inside.',
     };
   }
 
@@ -784,7 +784,7 @@ function interpretOriginContext(/** @type {any} */ type, /** @type {any} */ sett
         attackerLabel: null,
         sponsorSettlementId: hostiles[0].otherId,
         interpretedAtTick: tick,
-        reason: 'An openly hostile neighbor explains the pressure.',
+        reason: 'An openly hostile neighbour explains the pressure.',
       };
     }
     // No settlement-shaped attacker: identity stays null until the DM names
@@ -795,7 +795,7 @@ function interpretOriginContext(/** @type {any} */ type, /** @type {any} */ sett
       attackerLabel: null,
       sponsorSettlementId: null,
       interpretedAtTick: tick,
-      reason: 'No hostile neighbor claims this. The attacker is unnamed until the DM says otherwise.',
+      reason: 'No hostile neighbour claims this. The attacker is unnamed until the DM says otherwise.',
     };
   }
 
@@ -836,7 +836,7 @@ function interpretOriginContext(/** @type {any} */ type, /** @type {any} */ sett
       return {
         ...base,
         variant: 'servile_uprising',
-        reason: 'Bound and broken labor rises against the masters who hold it.',
+        reason: 'Bound and broken labour rises against the masters who hold it.',
       };
     }
     if (activeHere('indebtedness') || activeHere('market_shock')) {
@@ -907,7 +907,7 @@ function interpretOriginContext(/** @type {any} */ type, /** @type {any} */ sett
         contest.incumbent.gated
           ? `${contest.incumbent.name || 'The seat'} can still present a case; what legitimacy it holds is what keeps it in the room.`
           : `${contest.incumbent.name || 'The seat'}'s amplified standing no longer ranks among the top three powers. Its case will not even be heard.`,
-        ...(sponsor ? ['Foreign coin moves beneath it. A hostile neighbor is bankrolling the plot.'] : []),
+        ...(sponsor ? ['Foreign coin moves beneath it. A hostile neighbour is bankrolling the plot.'] : []),
       ].join(' '),
     };
   }

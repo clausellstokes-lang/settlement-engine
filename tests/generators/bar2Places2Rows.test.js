@@ -101,7 +101,7 @@ describe('BAR2-PLACES-2: the rows read the town', () => {
     it('KEEP r2r-thorp-10: the pool\'s true sibling (row 0) still prints where it was drawn: the slot keeps its draw', () => {
       const s = born('r2r-thorp-10');
       expect(s.culturalIdentity?.key).toBe('slavic');
-      expect(s.culturalIdentity?.socialTexture).toBe('Household and communal labor obligations are enforced through reputation, assembly, and local office.');
+      expect(s.culturalIdentity?.socialTexture).toBe('Household and communal labour obligations are enforced through reputation, assembly, and local office.');
     });
   });
 });

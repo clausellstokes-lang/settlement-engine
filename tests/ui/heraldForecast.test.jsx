@@ -42,9 +42,9 @@ function renderForecast(item) {
 }
 
 describe('HeraldForecast — the weather page', () => {
-  test('reads present-progressive: the frozen "Pressure builds toward" lead', () => {
+  test('reads present-progressive: the frozen "Pressure builds towards" lead', () => {
     renderForecast(emerging);
-    expect(screen.getByText('Pressure builds toward')).toBeTruthy();
+    expect(screen.getByText('Pressure builds towards')).toBeTruthy();
   });
 
   test('carries the amendable chip on EVERY entry, even a canon-provenance record', () => {

@@ -136,7 +136,7 @@ describe('SP-6 phrased-kind registry — WR-2', () => {
     const withoutHouse = dispositionReceipt('disposition_insular_crossed', houseSeed, {
       settlement: 'Ashford',
       band: 'guarded',
-      lean: 'toward its own walls',
+      lean: 'towards its own walls',
       weight: 'less',
       answer: 'more guarded',
       welcome: 'more warily',

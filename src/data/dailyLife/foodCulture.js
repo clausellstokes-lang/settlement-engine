@@ -112,7 +112,7 @@ export const FOOD_CULTURE = Object.freeze({
     { id: 'K2', text: 'Every fish that comes in is counted, and the shares are measured out house by house.', needs: ['fish', 'food production: ≥ adequate'] },
   ]),
   collapsed: frozen([
-    { id: 'X0', text: 'Hunger is everywhere. People queue at temple kitchens; rumors fly about caravans that never arrived.', needs: ['sacredHouse', 'church', 'route open'] },
+    { id: 'X0', text: 'Hunger is everywhere. People queue at temple kitchens; rumours fly about caravans that never arrived.', needs: ['sacredHouse', 'church', 'route open'] },
     { id: 'X1', text: 'Hunger is everywhere, and every household is looking for its next meal.', needs: [] },
     { id: 'X2', text: 'There is almost nothing left to eat, and the whole place is hungry.', needs: [] },
     { id: 'X3', text: 'Food has all but run out, and people eat whatever they can find.', needs: [] },

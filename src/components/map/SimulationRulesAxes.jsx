@@ -82,8 +82,8 @@ export const AXES = [
     options: [
       ['omniscient', 'All-knowing', 'Everyone knows the true state of the world.', true],
       ['perfect_delayed', 'Accurate but slow', 'News is true but travels by road. A mapped realm learns of distant events late.', true],
-      ['unreliable', 'Unreliable', 'News travels and twists: distance breeds rumor, error, and echo. A mapped realm hears the world as its roads tell it.', true],
-      ['full', 'Rumor and lies', 'Each power believes its own version of events. It comes with the Full simulation preset.', false],
+      ['unreliable', 'Unreliable', 'News travels and twists: distance breeds rumour, error, and echo. A mapped realm hears the world as its roads tell it.', true],
+      ['full', 'Rumour and lies', 'Each power believes its own version of events. It comes with the Full simulation preset.', false],
     ],
   },
 ];

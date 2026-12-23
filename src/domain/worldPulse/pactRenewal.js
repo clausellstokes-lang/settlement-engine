@@ -823,7 +823,7 @@ function settleRenegotiation({ worldState, row, answer, tick, settlementOf, snap
         receipt: {
           kind: 'pact_renegotiated', ending: 'signed', ...heard,
           renegotiated: renegotiation.added.map(termIdOf).sort(), superseded: renegotiation.superseded.map(termIdOf).sort(),
-          receipt: `${answer.receipt} ${toId} has given ground to ${fromId}: the terms were reopened mid-term and cut toward the present balance.`,
+          receipt: `${answer.receipt} ${toId} has given ground to ${fromId}: the terms were reopened mid-term and cut towards the present balance.`,
         },
       };
     }

@@ -19,7 +19,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 /** The frozen present-progressive lead — a forecast reads as BUILDING, never past. */
-const FORECAST_LEAD = 'Pressure builds toward';
+const FORECAST_LEAD = 'Pressure builds towards';
 
 /**
  * @param {object} props

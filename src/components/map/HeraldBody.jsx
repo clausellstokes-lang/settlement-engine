@@ -75,7 +75,7 @@ const HeraldWanderers = lazy(() => import('./HeraldWanderers.jsx'));
 const DOOR_LENSES = Object.freeze({
   war: { layerKey: 'warFaith', label: 'war & faith lens' },
   events: { layerKey: 'regionalImpacts', label: 'events lens' },
-  wanderers: { layerKey: 'travelers', label: 'travelers lens' },
+  wanderers: { layerKey: 'travelers', label: 'travellers lens' },
 });
 function DoorLensChip({ section }) {
   const lens = DOOR_LENSES[section] || null;

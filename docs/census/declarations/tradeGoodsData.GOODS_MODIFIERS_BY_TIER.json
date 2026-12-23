@@ -488,7 +488,7 @@
     },
     {
       "id": "tradeGoodsData.GOODS_MODIFIERS_BY_TIER::city.Fine textiles",
-      "text": "Fine textiles: Silk, velvet, high-quality woolens",
+      "text": "Fine textiles: Silk, velvet, high-quality woollens",
       "needs": [
         "tier: >= village"
       ],
@@ -499,7 +499,7 @@
     },
     {
       "id": "tradeGoodsData.GOODS_MODIFIERS_BY_TIER::city.Dyed cloth",
-      "text": "Dyed cloth: Colored fabrics, specialty dyes",
+      "text": "Dyed cloth: Coloured fabrics, speciality dyes",
       "needs": [
         "tier: >= village"
       ],
@@ -539,7 +539,7 @@
     },
     {
       "id": "tradeGoodsData.GOODS_MODIFIERS_BY_TIER::metropolis.High art and culture",
-      "text": "High art and culture: Theater, music, commissioned art",
+      "text": "High art and culture: Theatre, music, commissioned art",
       "needs": [],
       "excludes": [],
       "colour": false,
@@ -580,7 +580,7 @@
     },
     {
       "id": "tradeGoodsData.GOODS_MODIFIERS_BY_TIER::metropolis.Master-crafted weapons",
-      "text": "Master-crafted weapons: Legendary quality arms and armor",
+      "text": "Master-crafted weapons: Legendary quality arms and armour",
       "needs": [],
       "excludes": [],
       "colour": false,

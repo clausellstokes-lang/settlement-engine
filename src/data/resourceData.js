@@ -366,7 +366,7 @@ export const RESOURCE_DATA = {
   hot_springs_mineral: {
     terrain: "mountain",
     label: "Mineral Hot Springs",
-    desc: "Medicinal thermal waters drawing pilgrims and wealthy travelers. Alum and sulfur deposits nearby.",
+    desc: "Medicinal thermal waters drawing pilgrims and wealthy travellers. Alum and sulphur deposits nearby.",
     commodities: [], // D34: as the hot springs above
     instBoosts: { alchemist: 1.8, apoth: 1.8, inn: 1.5 },
     tradeGoods: ["Mineral salts", "Alum", "Sulfur"],

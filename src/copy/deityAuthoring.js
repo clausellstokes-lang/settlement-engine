@@ -53,7 +53,7 @@ export const deityAuthoring = {
     heading:      'What worship changes',
     empty:        'Nothing yet. Choose its alignment, law or rank.',
     dormant:      'None of this begins until the god is a settlement’s patron.',
-    stanceHeading: 'Toward other gods',
+    stanceHeading: 'Towards other gods',
     synergyHeading: 'Under a ruler',
     stance: {
       goodConsolidated: 'Good faiths stand together and turn on evil rivals.',

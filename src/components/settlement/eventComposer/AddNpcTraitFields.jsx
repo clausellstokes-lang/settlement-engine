@@ -33,7 +33,7 @@ export function AddNpcTraitFields({
       <Field label="Temperament" hint="Their dominant manner">
         <input value={temperament} onChange={e => setTemperament(e.target.value)} placeholder="optional" aria-label="Temperament" style={inputStyle(mobile)} />
       </Field>
-      <Field label="Goals" hint="What they are working toward">
+      <Field label="Goals" hint="What they are working towards">
         <input value={goals} onChange={e => setGoals(e.target.value)} placeholder="optional" aria-label="Goals" style={inputStyle(mobile)} />
       </Field>
       <Field label="Constraint" hint="What holds them back">

@@ -1093,7 +1093,7 @@ export function explainDistrict(settlement, districtId) {
     downstreamEffects,
     ifRemoved: {
       consequences: [
-        `${district.name}'s population disperses to neighboring districts`,
+        `${district.name}'s population disperses to neighbouring districts`,
         `${(district.services || []).join(', ') || 'local services'} lose their primary venue`,
       ],
     },

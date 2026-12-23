@@ -20,7 +20,7 @@
  * @enforced-by tests/domain/display/institutionDescChurchTwins.test.js
  */
 import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../data/institutionDescVariants.js';
-import { institutionalCatalog } from '../../data/institutionalCatalog.js';
+import { institutionalCatalog } from '../../data/institutionalCatalog.js'; import { asThePoolsSpell } from './poolSpelling.js';
 
 /** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ text: string, twinOf?: string, needs?: ReadonlyArray<string>, excludes?: ReadonlyArray<string>, crisis?: ReadonlyArray<string> }>>>>} */
 export const DESC_CHURCH_TWIN_SETS = Object.freeze({
@@ -167,8 +167,8 @@ export const DESC_CHURCH_TWIN_SETS = Object.freeze({
     Object.freeze({ text: "Consecrated earth set apart for the dead.", twinOf: "Consecrated earth ringing the temple." }),
   ]),
   "catalog:village/Religious/Parish church": Object.freeze([
-    Object.freeze({ text: "Center of village life. Stone construction. Mandatory temple dues.", needs: Object.freeze(["church"]) }),
-    Object.freeze({ text: "Center of village life. Stone construction.", twinOf: "Center of village life. Stone construction. Mandatory temple dues." }),
+    Object.freeze({ text: "Centre of village life. Stone construction. Mandatory temple dues.", needs: Object.freeze(["church"]) }),
+    Object.freeze({ text: "Centre of village life. Stone construction.", twinOf: "Centre of village life. Stone construction. Mandatory temple dues." }),
   ]),
   "variant:village|Religious|Parish church#0": Object.freeze([
     Object.freeze({ text: "The hub of village life. Built in stone. Temple dues are compulsory.", needs: Object.freeze(["church"]) }),
@@ -210,7 +210,7 @@ let INDEX = null;
 export function twinIdentityOf(line) {
   INDEX ??= new Map(Object.keys(DESC_CHURCH_TWIN_SETS).map((id) => /** @type {[string | null, string]} */ ([poolLineOf(id), id]))
     .filter((/** @type {[string | null, string]} */ e) => e[0] !== null).map((e) => /** @type {[string, string]} */ (e)));
-  return INDEX.get(line) ?? null;
+  return INDEX.get(asThePoolsSpell(line)) ?? null;
 }
 
 /**

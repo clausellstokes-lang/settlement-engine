@@ -367,7 +367,7 @@ reg('religious','contested',
     constraint:'The longer it waits to bless the seat, the less the blessing will be worth.' },
   { position:  'Serves the faith under its leaders while many doubt the seat\'s right.',
     goal:      'Follow their superiors\' word on the seat, and be seen to have waited for it.',
-    constraint:'Following the leaders\' choice means setting aside one\'s own judgment, and paying for it whether they chose well or not.' }
+    constraint:'Following the leaders\' choice means setting aside one\'s own judgement, and paying for it whether they chose well or not.' }
 );
 reg('religious','stable',
   { tags: CALM_ONLY, position:  'Leads the faith in quiet times, whatever it thinks of the seat beside it.', // BAR2-PEOPLE (PP7): no peace with the seat the faith may contest (20 of 75 towns)

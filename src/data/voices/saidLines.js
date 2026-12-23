@@ -316,7 +316,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'Most quarrels brought here end with a handshake.' },
         transactional: { text: 'Fines here fall hardest on those with least.' },
-        cautious: { text: 'Judgments here depend on who\'s asking, some say.' },
+        cautious: { text: 'Judgements here depend on who\'s asking, some say.' },
         dismissive: { text: 'More fines.' },
       } },
     { id: 'SAID.inst.hall-ordinary.5', speaker: ['keeper', 'works-there'],
@@ -550,7 +550,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'People come here to forget their troubles for an evening.' },
         transactional: { text: 'People spend money here they should keep for food.' },
-        cautious: { text: 'Some who come here would rather not be recognised.' },
+        cautious: { text: 'Some who come here would rather not be recognized.' },
         dismissive: { text: 'Loud every night.' },
       } },
     { id: 'SAID.inst.show-ordinary.2', speaker: ['keeper', 'works-there'],
@@ -755,7 +755,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'Every apprentice spoils a few pieces. That\'s how they learn.' },
         transactional: { text: 'An apprentice eats for years before earning anything.' },
         cautious: { text: 'Not every trick of the trade gets taught.' },
-        dismissive: { text: 'Nobody wants to learn a trade anymore.' },
+        dismissive: { text: 'Nobody wants to learn a trade any more.' },
       } },
     { id: 'SAID.inst.workshop-ordinary.2', speaker: ['keeper', 'works-there'],
       versions: {
@@ -797,7 +797,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'People like to show off a piece with this house\'s mark.' },
         transactional: { text: 'One badly made piece and the regular customers go elsewhere.' },
         cautious: { text: 'Someone has been selling poor copies with this mark on them.' },
-        dismissive: { text: 'Nobody looks at the mark anymore.' },
+        dismissive: { text: 'Nobody looks at the mark any more.' },
       } },
     { id: 'SAID.inst.workshop-ordinary.8', speaker: ['keeper', 'works-there'],
       versions: {
@@ -1044,7 +1044,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'People still nod to them politely, out of habit.' },
         transactional: { text: 'They still take their share first, every time.' },
-        cautious: { text: 'They hardly show their faces in public anymore.' },
+        cautious: { text: 'They hardly show their faces in public any more.' },
         dismissive: { text: 'Their word counts for nothing now.' },
       } },
     { id: 'SAID.power.seat-doubted.5', speaker: ['not-member'],
@@ -1559,7 +1559,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'Sellers still give the old price to old friends.' },
         transactional: { text: 'The same goods cost more or less depending on who\'s buying.' },
         cautious: { text: 'Prices seem to change with who\'s watching.' },
-        dismissive: { text: 'No fixed prices anymore.' },
+        dismissive: { text: 'No fixed prices any more.' },
       } },
     { id: 'SAID.tension.trade.3', speaker: ['wronged', 'anyone'],
       versions: {
@@ -1714,7 +1714,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'Neighbours check that the old ones have eaten.' },
         transactional: { text: 'The children have stopped running about. Running costs food.' },
         cautious: { text: 'The children are quieter lately, and nobody says why.' },
-        dismissive: { text: 'The children don\'t play anymore.' },
+        dismissive: { text: 'The children don\'t play any more.' },
       } },
     { id: 'SAID.crisis.hunger.4', speaker: ['anyone'],
       versions: {
@@ -1891,8 +1891,8 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'Neighbours leave food on the step for the sick.' },
         transactional: { text: 'Nobody can afford to catch it, so the doors stay shut.' },
-        cautious: { text: 'Nobody admits to a cough anymore.' },
-        dismissive: { text: 'Nobody visits anymore.' },
+        cautious: { text: 'Nobody admits to a cough any more.' },
+        dismissive: { text: 'Nobody visits any more.' },
       } },
     { id: 'SAID.crisis.sickness.2', speaker: ['anyone'],
       versions: {
@@ -1973,7 +1973,7 @@ export const SAID_LINES = deepFreeze({
         welcoming: { text: 'Old friends who stayed loyal are closer than ever.', needs: ['crisis: recently_betrayed'] },
         transactional: { text: 'Trust used to cost nothing here. Now it\'s gone.', needs: ['crisis: recently_betrayed'] },
         cautious: { text: 'People choose their words carefully, even at home.', needs: ['crisis: recently_betrayed'] },
-        dismissive: { text: 'Nobody says anything straight anymore.', needs: ['crisis: recently_betrayed'] },
+        dismissive: { text: 'Nobody says anything straight any more.', needs: ['crisis: recently_betrayed'] },
       } },
     { id: 'SAID.crisis.trust.3', speaker: ['anyone'],
       versions: {

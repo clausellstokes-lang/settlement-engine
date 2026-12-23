@@ -1562,7 +1562,7 @@ export function beliefMisjudgmentNewsEntries(selected, nameFor = (id) => String(
     const target = nameFor(mis.subjectId);
     const strengthMis = mis.kinds.includes('strength');
     const relMis = mis.kinds.includes('relationship');
-    const headline = `${mover} marches on a misjudgment`;
+    const headline = `${mover} marches on a misjudgement`;
     const trustWord = mis.confidence01 >= 0.66 ? 'was sure of'
       : mis.confidence01 >= 0.33 ? 'half-trusted' : 'barely trusted';
     const believedWord = strengthWord(mis.believedStrengthBand);

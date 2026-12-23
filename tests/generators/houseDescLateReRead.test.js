@@ -60,8 +60,8 @@ const RED = [
   ['r2r-thorp-49', ELDER, 'acts as de facto voice for the', 'is the person everyone goes to first'],
   ['r2r-city-39', OLIGARCHY, 'belongs solely to the wealthy merchant families', 'Civic power rests with the wealthy merchant families'],
   ['r2s-occupied-town-1', OLIGARCHY, 'belongs solely to the wealthy merchant families', 'Civic power rests with the wealthy merchant families'],
-  ['r2r-town-10', OLIGARCHY, 'monopolise power here', 'hold the seat of power here'],
-  ['r2r-city-43', OLIGARCHY, 'monopolise power here', 'hold the seat of power here'],
+  ['r2r-town-10', OLIGARCHY, 'monopolize power here', 'hold the seat of power here'],
+  ['r2r-city-43', OLIGARCHY, 'monopolize power here', 'hold the seat of power here'],
   ['r2r-town-45', OLIGARCHY, 'hold exclusive civic power', 'hold the civic offices'],
   ['r2r-city-30', OLIGARCHY, 'hold exclusive civic power', 'hold the civic offices'],
 ];
@@ -69,7 +69,7 @@ const RED = [
 /** [seed, house, the original's words]: the settled record admits the original (no rival of standing): green before and after. */
 const KEEP = [
   ['r2r-city-23', OLIGARCHY, 'Civic power belongs solely to the wealthy merchant families'],
-  ['r2r-city-11', OLIGARCHY, 'monopolise power here'],
+  ['r2r-city-11', OLIGARCHY, 'monopolize power here'],
   // ENGINE-CURE 19 (the chair's ruling of 00:52 UTC, 2026-12-14): was r2r-city-29, whose premise was the stale word (a rival's word a band below its share); the first r2r-city to hold it now
   ['r2r-city-139', OLIGARCHY, 'hold exclusive civic power'],
 ];

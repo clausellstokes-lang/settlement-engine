@@ -510,7 +510,7 @@ export function razingGate(input) {
       road: 'vengeance',
       refusal: null,
       receipt: `${actorId} took ${victimId} and holds the right of vengeance against it. The`
-        + ' license legalizes what the quarrel had already reached: it does not create the quarrel.',
+        + ' licence legalizes what the quarrel had already reached: it does not create the quarrel.',
     };
   }
   return {
@@ -518,7 +518,7 @@ export function razingGate(input) {
     road: null,
     refusal: 'alignment_forbids_initiation',
     receipt: `${actorId} took ${victimId} and hates it, and still will not burn it: only the`
-      + ' wicked burn first, and no license names this court an avenger.',
+      + ' wicked burn first, and no licence names this court an avenger.',
   };
 }
 

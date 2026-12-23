@@ -82,7 +82,7 @@ function neutralRules(ctx) {
         severity: 0.25 + relState.trust * 0.28 + combinedTrade * 0.16,
         probability: 0.12 + relState.trust * 0.18 + combinedTrade * 0.08,
         reasons: [
-          "Neutral neighbors have enough trust and low conflict pressure for trade ties to formalize.",
+          "Neutral neighbours have enough trust and low conflict pressure for trade ties to formalize.",
           `Trust is ${relationLevelWordFor(relState.trust)}; resentment ${relationLevelWordFor(relState.resentment)}.`,
         ],
         relationshipPatch: {
@@ -101,7 +101,7 @@ function neutralRules(ctx) {
         severity: Math.max(0.34, combinedConflict, relState.resentment),
         probability: 0.1 + combinedConflict * 0.18 + relState.resentment * 0.14,
         reasons: [
-          "Neutral relations are being pushed toward rivalry by conflict pressure or accumulated resentment.",
+          "Neutral relations are being pushed towards rivalry by conflict pressure or accumulated resentment.",
           `Conflict pressure is ${relationLevelWordFor(combinedConflict)}; resentment ${relationLevelWordFor(relState.resentment)}.`,
         ],
         relationshipPatch: {
@@ -721,7 +721,7 @@ function vassalRules(ctx) {
           : clamp01(0.32 - Math.min(0.22, weaknessStreak * 0.05)),
         reasons: [
           overlordWeaknessActive
-            ? "The overlord's weak legitimacy, economy, military, or defenses are becoming a remembered vassalage risk."
+            ? "The overlord's weak legitimacy, economy, military, or defences are becoming a remembered vassalage risk."
             : "The overlord is recovering, so vassal independence pressure cools gradually.",
           ...(overlordWeaknessActive && nextStreak > 1
             ? [`${townName(ctx, vassalId)} has watched ${townName(ctx, overlordId)} look weak for some time.`] : []),
@@ -806,8 +806,8 @@ function vassalRules(ctx) {
         // clause is suppressed at zero (the base printed *looked weak 0 turns running*); above zero
         // the count reads in words. The Herald files this first reason under its war desk's Casus.
         weaknessStreak > 0
-          ? `The pull toward independence is ${relationLevelWordFor(independencePressure)}, and ${townName(ctx, overlordId)} ${weaknessStreak === 1 ? 'has begun to look weak' : 'has looked weak for some time'}.`
-          : `The pull toward independence is ${relationLevelWordFor(independencePressure)}.`,
+          ? `The pull towards independence is ${relationLevelWordFor(independencePressure)}, and ${townName(ctx, overlordId)} ${weaknessStreak === 1 ? 'has begun to look weak' : 'has looked weak for some time'}.`
+          : `The pull towards independence is ${relationLevelWordFor(independencePressure)}.`,
         `${itemFor(ctx.snapshot, vassalId)?.name || 'The vassal'} pays tribute to ${townName(ctx, overlordId)}, and the anger over it is ${relationLevelWordFor(relState.resentment)}.`,
         `If ${itemFor(ctx.snapshot, vassalId)?.name || 'the vassal'} wins, it is free of ${townName(ctx, overlordId)}, but what the tribute years took from it stays taken.`,
       ],

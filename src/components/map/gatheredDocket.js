@@ -120,11 +120,11 @@ export function gatheredDecisionRows(campaign, { sinceTick = null } = {}) {
  */
 export function judgmentPointerSentence(count) {
   const n = Math.max(0, Math.floor(Number(count) || 0));
-  if (n === 0) return 'No matter awaits the realm’s judgment.';
+  if (n === 0) return 'No matter awaits the realm’s judgement.';
   const word = COUNT_WORDS[n] || String(n);
   return n === 1
-    ? `${word} matter awaits the realm’s judgment.`
-    : `${word} matters await the realm’s judgment.`;
+    ? `${word} matter awaits the realm’s judgement.`
+    : `${word} matters await the realm’s judgement.`;
 }
 
 /**

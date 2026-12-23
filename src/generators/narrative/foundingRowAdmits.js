@@ -28,7 +28,7 @@
 import { birthFactsOf } from '../../domain/facts/factsOf.js';
 import { declarationAdmits } from '../../domain/facts/factVocabulary.js';
 import { TERRAIN_NARRATIVE_HOOKS } from '../../data/narrativeData.js';
-import { FOUNDER_KIND } from '../../domain/facts/founder.js';
+import { FOUNDER_KIND } from '../../domain/facts/founder.js'; import { asThePoolsSpell } from '../../domain/display/poolSpelling.js';
 /**
  * A FOUNDER AND AN ORIGIN ROW THAT CANNOT BOTH BE (TAIL-NARRATIVE, the chair's ruling (N3); FA as measured by
  * RECORD-MEASURE-1, class a: 154 of 720 towns at the joined line). The Origin rows that name WHO began the place by
@@ -39,7 +39,7 @@ import { FOUNDER_KIND } from '../../domain/facts/founder.js';
  */
 export const ORIGIN_AGENT_KINDS = Object.freeze({
   'began as a naval base protecting the coast': ['military', 'crown', 'noble'],
-  'was established as a defensive stronghold that attracted dependents': ['military', 'crown', 'noble'],
+  'was established as a defensive stronghold that attracted dependants': ['military', 'crown', 'noble'],
   'was established as a frontier outpost that outlasted its original purpose': ['military', 'crown', 'noble'],
   'developed at a defensible position on the road': ['military', 'crown', 'noble', 'community'],
   'began as a toll collection point that became a permanent post': ['crown', 'noble', 'military', 'trade'],
@@ -56,7 +56,7 @@ export const ORIGIN_AGENT_KINDS = Object.freeze({
   'developed from a hidden refuge community that emerged after a generation': ['community', 'religious', 'family'],
   'began as a hunting lodge settlement for a noble who died without heirs': ['noble'],
   'grew from a single household that others joined over decades until it became permanent': ['family'],
-  'began when a merchant realised the local sheep produced finer wool than anything available on the open market': ['trade'],
+  'began when a merchant realized the local sheep produced finer wool than anything available on the open market': ['trade'],
   'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield': ['military'],
   'grew from a fishing village into a maritime hub': ['family', 'community', 'trade'],
 });
@@ -65,8 +65,8 @@ export const ORIGIN_AGENT_KINDS = Object.freeze({
  * @param {unknown} reason the Origin row @param {unknown} foundedBy the "Founded by:" row @returns {boolean}
  */
 export const agentAgrees = (reason, foundedBy) => {
-  const kinds = ORIGIN_AGENT_KINDS[String(reason)];
-  return !kinds || kinds.includes(/** @type {Record<string, string>} */ (FOUNDER_KIND)[String(foundedBy || '').trim()] || 'other');
+  const kinds = ORIGIN_AGENT_KINDS[asThePoolsSpell(String(reason))];
+  return !kinds || kinds.includes(/** @type {Record<string, string>} */ (FOUNDER_KIND)[asThePoolsSpell(String(foundedBy || '').trim())] || 'other');
 };
 
 
@@ -116,7 +116,7 @@ const naming = (test, founders) => (NAMING.add(test), founders && AGREES_BY_TEST
 const A_FAMILY = ['a single extended family who came and never left', 'a household that settled first and found others following it in'];
 const A_NOBLE = ['a noble granted lands by the crown and obligated to populate them', 'a noble granted lands by the crown with the resources to develop them'];
 const VETERANS = ['military veterans given land grants who brought their skills with them'];
-const MERCHANTS = ['merchants recognising economic potential before anyone else did'];
+const MERCHANTS = ['merchants recognizing economic potential before anyone else did'];
 
 /**
  * The Origin rows' tests, keyed by the row as written (`TERRAIN_NARRATIVE_HOOKS` and the commodity hooks).
@@ -170,7 +170,7 @@ export const FOUNDING_REASON_ADMITS = Object.freeze({
   "was established because the local stone cuts cleanly and doesn't crack in frost: a property worth more than it sounds": (st) => near(st, ['stone_quarry']),
   "was founded the day a shepherd's child found a stone in a streambed that turned out to be worth more than the flock": (st) => near(st, GEMS),
   "grew from a prospectors' camp into something permanent when the gems didn't run out as quickly as expected": (st) => near(st, GEMS),
-  'began when a merchant realised the local sheep produced finer wool than anything available on the open market': naming((st) => near(st, PASTURE), MERCHANTS),
+  'began when a merchant realized the local sheep produced finer wool than anything available on the open market': naming((st) => near(st, PASTURE), MERCHANTS),
   'grew around a sheep run whose owner had the rare good sense to also build a mill and a market': naming((st) => near(st, PASTURE) && holds(st, 'institution: mill', 'market')),
   'began as a seasonal gathering point for cattle traders that became permanent when someone built an inn': (st) => holds(st, 'institution: tavern'),
   'was established to control a salt deposit that the local lord considered more valuable than the surrounding farmland combined': naming((st) => near(st, SALT), A_NOBLE),
@@ -263,7 +263,7 @@ export const oneFounderRow = (pool, reason, foundedBy, admits, state) => {
 export const FOUNDER_ADMITS = Object.freeze({
   // FB (TAIL-NARRATIVE-4, ruling N17): the founder that names THIS CROSSROADS is said only where the route is one
   'a dynastic decision that this crossroads would anchor the realm': (st) => holds(st, 'route: crossroads'),
-  'merchants recognising economic potential before anyone else did': (st) => holds(st, 'market'),
+  'merchants recognizing economic potential before anyone else did': (st) => holds(st, 'market'),
   'a merchant consortium that needed a waypoint and decided to own it': (st) => holds(st, 'market'),
   'religious authorities who wanted a centre for their regional operations': (st) => holds(st, 'sacredHouse'),
   'a powerful noble house that needed a commercial base independent of rivals': (st) => holds(st, 'market'),
@@ -348,7 +348,7 @@ export const ORIGIN_PURPOSE_ADMITS = Object.freeze({
   // TAIL-NARRATIVE-5 (N18 (5)): the rows founded or established at a stroke that no purpose above refuses: they refuse
   // the accretion alone (the rows keyed above with no 'accretion' refuse it already)
   'was founded where the river became navigable for laden vessels': ['refuge', 'religious', 'military'],
-  'was established as a defensive stronghold that attracted dependents': ['refuge', 'religious', 'military'],
+  'was established as a defensive stronghold that attracted dependants': ['refuge', 'religious', 'military'],
   'was established as a frontier outpost that outlasted its original purpose': ['refuge', 'religious', 'military'],
 });
 /**
@@ -356,7 +356,7 @@ export const ORIGIN_PURPOSE_ADMITS = Object.freeze({
  * @param {unknown} reason @param {unknown} foundedBy @returns {boolean}
  */
 export function purposeAgrees(reason, foundedBy) {
-  const purposes = ORIGIN_PURPOSE_ADMITS[String(reason)], purpose = FOUNDER_PURPOSE[String(foundedBy || '').trim()];
+  const purposes = ORIGIN_PURPOSE_ADMITS[asThePoolsSpell(String(reason))], purpose = FOUNDER_PURPOSE[asThePoolsSpell(String(foundedBy || '').trim())];
   return !purposes || !purpose || purposes.includes(purpose);
 }
 /**
@@ -366,7 +366,7 @@ export function purposeAgrees(reason, foundedBy) {
  */
 export const founderAgrees = (reason, foundedBy) => {
   if (reason == null) return true;
-  const row = String(reason), by = String(foundedBy || '').trim();
+  const row = asThePoolsSpell(String(reason)), by = asThePoolsSpell(String(foundedBy || '').trim());
   if (!agentAgrees(row, by) || !purposeAgrees(row, by)) return false;
   return !NAMES_A_FOUNDER.has(row) || Boolean(FOUNDER_AGREES.get(row)?.has(by));
 };

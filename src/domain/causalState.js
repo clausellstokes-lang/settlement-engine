@@ -604,7 +604,7 @@ function deriveLaborCapacity(s) {
   else if (pop > 0 && pop < TIER_STAMP_CUTS.village) { score -= 5; push(contributors, 'population', 'thin', -5, `Population ${pop} leaves little slack.`); }
 
   score += applyConditions(s, contributors, 'labor_capacity', {
-    scale: 20, mode: 'drain', effect: 'pressure', tail: 'reduces available labor.',
+    scale: 20, mode: 'drain', effect: 'pressure', tail: 'reduces available labour.',
   });
 
   return { score, contributors };
@@ -1070,7 +1070,7 @@ function deriveDefenseReadiness(s) {
     const c = Math.round((led.readinessScore - 50) * 0.6);
     score += c;
     push(contributors, 'defenseProfile.readiness.score', 'measured', c,
-      `Defense readiness score: ${Math.round(led.readinessScore)}.`); // whole points on the page; the record may carry tenths (COHERENCE-UPKEEP-5)
+      `Defence readiness score: ${Math.round(led.readinessScore)}.`); // whole points on the page; the record may carry tenths (COHERENCE-UPKEEP-5)
   }
   // Walls present — read the classified walls DATA, not a stringify regex
   // (the profile always contains the literal key "walls", so the old regex
@@ -1082,7 +1082,7 @@ function deriveDefenseReadiness(s) {
 
   // Active conditions (lift restores, pressure strains)
   score += applyConditions(s, contributors, 'defense_readiness', {
-    scale: 12, effect: ['recovering', 'strained'], tail: ['restores defense readiness.', 'taxes defense readiness.'],
+    scale: 12, effect: ['recovering', 'strained'], tail: ['restores defence readiness.', 'taxes defence readiness.'],
   });
 
   // W-FAITH F4c — the `war_readiness` channel.
@@ -1314,7 +1314,7 @@ function deriveSocialTrust(s) {
     const c = Math.round((gov.legitimacyScore - 50) * 0.4);
     score += c;
     push(contributors, 'powerStructure.publicLegitimacy', 'tracks_legitimacy', c,
-      `Public legitimacy ${gov.legitimacyScore} colors trust.`);
+      `Public legitimacy ${gov.legitimacyScore} colours trust.`);
   }
 
   // Conditions that affect social_trust

@@ -109,7 +109,7 @@ export const NPC_GOAL_NEWS = Object.freeze({
       (x) => `${x.name} set out long ago to ${x.aim}, and the others who hold sway must now reckon with it.`,
     ],
     progressReason: [
-      (x) => `${x.name} had been working toward this for a long while.`, // canonical
+      (x) => `${x.name} had been working towards this for a long while.`, // canonical
       (x) => `It came after a long stretch of patient work by ${x.name}.`,
       (x) => `${x.name} kept at it, move after move, until it came.`,
       (x) => `Many small moves by ${x.name} led here.`,
@@ -276,7 +276,7 @@ export const NPC_DRIVE_REASON = Object.freeze([
   (x) => `${x.hard ? `Hard times pushed ${x.name} to it` : `Hard times only just pushed ${x.name} to it`}, ${x.hungry ? `${x.hard ? 'and' : 'but'} they are hungry to rise` : 'and their ambition is steady'}.`,
   (x) => `${x.hard ? `The times pressed hard on ${x.name}` : `The times pressed only lightly on ${x.name}`}; ${x.hungry ? 'they want to rise' : 'their ambition holds steady'}.`,
   (x) => `${x.hard ? `With times this hard, ${x.name} had little choice` : `${x.name} was only just driven to it`}, ${x.hungry ? 'and they are hungry for more' : 'and their ambition is steady'}.`,
-  (x) => `${x.hard ? `Trouble crowded ${x.name} toward it` : `Trouble only nudged ${x.name} toward it`}; ${x.hungry ? 'a hungry ambition did the rest' : 'a steady ambition did the rest'}.`,
+  (x) => `${x.hard ? `Trouble crowded ${x.name} towards it` : `Trouble only nudged ${x.name} towards it`}; ${x.hungry ? 'a hungry ambition did the rest' : 'a steady ambition did the rest'}.`,
 ]);
 
 /**

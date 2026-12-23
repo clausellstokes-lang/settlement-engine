@@ -92,7 +92,7 @@ export function threatDefensePlan(input) {
       kind: 'force',
       names: preferences.force,
       type: 'threat_defense',
-      reason: "Plagued-region survival requires people assigned to hold the settlement's defenses.",
+      reason: "Plagued-region survival requires people assigned to hold the settlement's defences.",
     }));
   }
 

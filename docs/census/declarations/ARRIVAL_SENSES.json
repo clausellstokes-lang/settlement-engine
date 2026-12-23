@@ -247,7 +247,7 @@
     },
     {
      "lineId": "ARRIVAL_SENSES.bread.dominant[1]",
-     "text": "Carts of grain rattle toward the mills while the ovens send the smell of bread down every lane.",
+     "text": "Carts of grain rattle towards the mills while the ovens send the smell of bread down every lane.",
      "needs": [
       "institution: mill"
      ],
@@ -1236,7 +1236,7 @@
     },
     {
      "lineId": "ARRIVAL_SENSES.horses.lines[2]",
-     "text": "An ostler leads a tired horse past you toward the trough.",
+     "text": "An ostler leads a tired horse past you towards the trough.",
      "needs": [],
      "excludes": [],
      "crisis": null,

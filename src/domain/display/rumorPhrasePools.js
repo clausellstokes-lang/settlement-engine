@@ -622,7 +622,7 @@ export const WHAT_PHRASE_POOLS = Object.freeze({
   generosity_trade_overture: Object.freeze([
     'a factor sent with terms and no army',
     'an offer entered in the book before it is answered',
-    'a door held open toward a town that may not want it',
+    'a door held open towards a town that may not want it',
     'an offer, which is cheaper than a quarrel',
     "a legate's cart on the road carrying samples",
     'terms proposed at the turn of the trading season',

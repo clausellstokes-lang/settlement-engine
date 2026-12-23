@@ -950,7 +950,7 @@ export const generateResourceAnalysis = (
   if ((priorityToCategory(pri.economy) === 'low' || priorityToCategory(pri.economy) === 'very_low') &&
       (exploitation.partiallyExploited?.length || 0) > 0) {
     priorityNotes.push(
-      'Weak economic focus leaves several resource chains underdeveloped. Production capacity exists but is not being realised.'
+      'Weak economic focus leaves several resource chains underdeveloped. Production capacity exists but is not being realized.'
     );
   }
 

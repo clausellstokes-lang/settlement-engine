@@ -254,7 +254,7 @@ export const DISSIDENT_ROLE_CONTENT = {
   },
   secularization: {
     attributed: [
-      'The movement swears its members on a faith no one keeps anymore, and the agitator counts on it: the common purse leaks into the agitator\'s pocket, because the oath over it means nothing now.',
+      'The movement swears its members on a faith no one keeps any more, and the agitator counts on it: the common purse leaks into the agitator\'s pocket, because the oath over it means nothing now.',
       'With the faith gone cold, the movement\'s vows bind no one, least of all its leader. The agitator spends the common fund as a private one, and no one keeps count.',
     ],
     're-caused': [

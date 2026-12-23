@@ -476,7 +476,7 @@ AUDIENCE: dm-only
 2. What {settlement}'s hall knows and what is true have parted company, and the distance is on the record.
 3. The belief is honest and wrong, which is the most expensive combination there is.
 4. The terms about to be drafted rest on a report the world has already overtaken.
-5. Nobody in that hall is wrong on purpose, which will be no comfort to anyone afterward.
+5. Nobody in that hall is wrong on purpose, which will be no comfort to anyone afterwards.
 6. The clerk at {settlement} entered the report exactly as it came, correctly, and the entry has been wrong ever since.
 7. Every offer {settlement}'s hall prices this season is priced against a country that is no longer there.
 8. One arrival from the field closes the gap at {settlement}, and nothing else in the world will.
@@ -493,7 +493,7 @@ AUDIENCE: public
 1. {npc} sued for peace. *(§8)*
 2. The offer went out over the seat's name and not the town's, and the quays noticed the distinction.
 3. It was the seat that could not carry another season, whatever the granaries said.
-4. {npc} sued, and the council was told afterward.
+4. {npc} sued, and the council was told afterwards.
 5. The peace served the man before it served the walls, and the receipt names whose books it answered.
 
 ### sued_for_peace_realm (WR-5) — Herald, adjudication desk — significance: major
@@ -541,7 +541,7 @@ AUDIENCE: public
 ### ruler_books_compromised (WR-5) — the covert seam, adjudication desk — significance: major
 SLOTS: {settlement}, {npc}, {faction}
 AUDIENCE: dm-only
-1. {npc} optimises a third book: the terms answer {faction}'s needs before {settlement}'s.
+1. {npc} optimizes a third book: the terms answer {faction}'s needs before {settlement}'s.
 2. Every concession refused is a concession the patron would have paid for.
 3. The seat's arithmetic is sound; it is being done for somebody else.
 4. The web already knows whose interest this is, and the receipt names it.
@@ -551,7 +551,7 @@ AUDIENCE: dm-only
 SLOTS: {settlement}, {npc}, {faction}
 AUDIENCE: public
 1. The peace {npc} signed cost the seat: the war party took the hall and named the treaty as their grievance.
-2. {faction} organised around one decision and rode it into the council chamber.
+2. {faction} organized around one decision and rode it into the council chamber.
 3. Men who were nobody in the spring hold the gate keys by the harvest.
 4. The town did not overturn a ruler; it overturned a signature.
 5. A peace made against the powers is a coup with a delay on it.
@@ -652,7 +652,7 @@ AUDIENCE: public
 SLOTS: {settlement}, {counterpart}, {band}, {good}
 AUDIENCE: public
 1. The losers were assessed together and pay separately: {band} in {good} falls on {settlement} by capacity, culpability, and who called whom.
-2. One aggregate judgment became separate bilateral shares under the same settlement identifier.
+2. One aggregate judgement became separate bilateral shares under the same settlement identifier.
 3. Capacity, culpability, field loss, and the alliance call all bear on the share; none alone dictates it.
 4. Collective liability, pairwise payment: the wagons roll along the edges they always rolled along.
 5. The apportionment is archived as a durable relationship fact.
@@ -664,7 +664,7 @@ AUDIENCE: public
 2. {settlement} received {band} of the {good} under the coalition settlement.
 3. What was won together was assigned along ordinary bilateral transfer edges.
 4. What was won together is held separately, with every share archived on the relationship record.
-5. Every share is an explicit judgment on contribution under the same settlement identifier.
+5. Every share is an explicit judgement on contribution under the same settlement identifier.
 
 ### coalition_debt_paid (WR-6) — Herald, trade desk — significance: notable
 → pool lives in RECEIPT_POOLS_LEGACY.md — merged under the one-kind-one-pool ruling, 2026-08-03
@@ -822,7 +822,7 @@ AUDIENCE: public
 3. Carrying the sheet is a real military cost, and the court will not see it that way.
 4. He can win the war or end it, and not both this season.
 5. The mission was to hold {route}. The opportunity is on the table.
-6. There is no standing order for this, which is why it will be judged so confidently afterward.
+6. There is no standing order for this, which is why it will be judged so confidently afterwards.
 
 ### interceptor_parlays_own_edge (WR-7b) — Herald, adjudication desk — significance: major
 SLOTS: {npc}, {settlement}, {counterpart}, {third_party}, {route}
@@ -1506,7 +1506,7 @@ AUDIENCE: public
 2. {settlement} changed overlords for {good}, {route}, and a compact, and none of it moved a soul.
 3. Both halls valued the bundle through their own needs and the values overlapped, which is all a bargain is.
 4. It was signed in an afternoon and will be argued about for a generation.
-5. A town was sold. The town found out afterward.
+5. A town was sold. The town found out afterwards.
 
 ### sovereignty_no_trade (WR-10) — the named no-trade outcome, trade desk — significance: routine
 SLOTS: {settlement}, {counterpart}, {third_party}, {band}
@@ -1597,7 +1597,7 @@ AUDIENCE: public
 3. The {temple} spoke about it, which it does not do about ordinary contracts.
 4. The price was good and the standing was expensive.
 5. Some halls will not receive {counterpart}'s factors this season and have not said why.
-6. The judgment will outlive the compact, as judgments do, and the compact was not drafted to last.
+6. The judgement will outlive the compact, as judgements do, and the compact was not drafted to last.
 
 ### kinship_opposes_the_sale (WR-10) — the coherence read, adjudication desk — significance: notable
 SLOTS: {settlement}, {counterpart}, {house}

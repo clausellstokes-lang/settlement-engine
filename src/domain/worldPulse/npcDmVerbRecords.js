@@ -100,14 +100,14 @@ export function assignmentNewsItem({
       : `${who} takes up residence in ${where}.`,
     summary: inTransit
       ? (overrides.length > 0
-          ? `A ruling sends them toward ${where} and sets aside the order shutting them out.`
-          : `A ruling sends them toward a new place in ${where}.`)
+          ? `A ruling sends them towards ${where} and sets aside the order shutting them out.`
+          : `A ruling sends them towards a new place in ${where}.`)
       : (overrides.length > 0
           ? `They return by a ruling that sets aside the order shutting them out of ${where}.`
           : `${placeLead(where)} opens its gate to them.`),
     reasons: Object.freeze([
       inTransit
-        ? `${who} travels toward ${where} by the will of the realm.`
+        ? `${who} travels towards ${where} by the will of the realm.`
         : `${who} is settled at ${where} by the will of the realm.`,
       overrides.length > 0
         ? 'An order standing against them is set aside for this return.'

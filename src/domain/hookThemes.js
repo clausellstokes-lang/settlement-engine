@@ -58,6 +58,7 @@
  * variants of one archetype are the SAME beat retold (that is what makes them
  * variants), so one theme per archetype is the correct grain.
  */
+import { asThePoolsSpell } from './display/poolSpelling.js';
 
 /**
  * THE CLOSED SET. Closure is the law; membership is owner-tunable (J-HK-3 —
@@ -495,7 +496,7 @@ const AUTHORED_HOOK_THEMES = Object.freeze(/** @type {ReadonlyArray<readonly [st
   ['People have begun asking their advice on a matter they know nothing about, because of something a friend said of them.', 'secret_identity'],
   ['They took the blame for something small long ago, and it is now being counted as the first of several.', 'looming_threat'],
   // ── small_settlement (18) ──
-  ['Everyone in the settlement is behaving slightly differently toward a visitor from outside. Not unfriendly, careful.', 'outsider_suspicion'],
+  ['Everyone in the settlement is behaving slightly differently towards a visitor from outside. Not unfriendly, careful.', 'outsider_suspicion'],
   ['There is a building no one talks about, goes into, or mentions. It is clearly maintained. No one will say by whom.', 'forbidden_knowledge'],
   ['The oldest resident refuses to speak about a specific year. Others confirm the year exists. No one remembers what happened.', 'old_wound'],
   ['Something is left at the crossroads each new moon. No one admits to leaving it. It is always gone by morning.', 'faith_crisis'],
@@ -597,7 +598,7 @@ export function taggedTemplates() {
  * @returns {string} a HOOK_THEMES member, or UNTYPED
  */
 export function themeOfText(text) {
-  return THEME_BY_KEY.get(hookThemeKey(text)) || UNTYPED;
+  return THEME_BY_KEY.get(hookThemeKey(asThePoolsSpell(/** @type {string} */ (text)))) || UNTYPED;
 }
 
 /**

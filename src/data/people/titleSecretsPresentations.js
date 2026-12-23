@@ -115,7 +115,7 @@ const ROWS = [
     S("Has been buying cheap iron and selling the work as good steel, and the blades break where it matters",
       "The next blade that breaks under someone's weight would be traced back to the forge"),
     S("Makes weapons at night for buyers who give no names, and leaves the maker's mark off them",
-      "Those weapons have been used, and the smith's hand can be recognised on the work by anyone who knows it"),
+      "Those weapons have been used, and the smith's hand can be recognized on the work by anyone who knows it"),
     S("Took the forge from their old master by calling in a debt at the worst moment, and the old master died poor",
       "The old master's family still lives nearby and has never stopped telling people what happened"),
   ], [
@@ -881,7 +881,7 @@ const ROWS = [
   ]],
   ["the pawnbroker", 188, [
     S("Buys stolen goods across the counter and never asks how they were come by",
-      "The owners of those goods have started to recognise their things in the window"),
+      "The owners of those goods have started to recognize their things in the window"),
     S("Has been lending at rates far above what the law allows, and keeping the pledges of anyone who falls behind",
       "The families who lost their heirlooms would want them back, and the law would want the rest"),
     S("Holds the pledges of several respected people who would be shamed if it were known they needed money",
@@ -1391,7 +1391,7 @@ const ROWS = [
   ]],
   ["the smith", 64, [
     S("Has been making weapons at night for people who do not want to be seen buying them",
-      "Those weapons have been used, and the smith's work can be recognised by anyone who knows it"),
+      "Those weapons have been used, and the smith's work can be recognized by anyone who knows it"),
     S("Shoes horses with poor nails to bring their owners back for repairs",
       "A horse went lame on a long road and its owner has started to wonder why"),
     S("Owes so much to a lender that the forge already belongs to someone else on paper",
@@ -1513,7 +1513,7 @@ const ROWS = [
     S("Has been building ships with poor timber and short fastenings, and two have been lost at sea",
       "The owners of those ships would want their losses paid, and the families of the crews would want more"),
     S("Builds ships with hidden holds for buyers who carry goods no one is meant to see",
-      "When one of those holds is found, the yard's work will be recognised"),
+      "When one of those holds is found, the yard's work will be recognized"),
     S("Sells the timber meant for one ship to the yard of a rival, and delays the first ship for a season",
       "The ship's owner has learned where the timber went, and wants it paid for"),
   ], [
@@ -1782,7 +1782,7 @@ const ROWS = [
   ["the jeweller", 35, [
     S("Sells cheap stones as fine ones, set so the flaws do not show",
       "A buyer has had a stone tested and is asking where it came from"),
-    S("Buys stolen jewellery and resets the stones so they cannot be recognised",
+    S("Buys stolen jewellery and resets the stones so they cannot be recognized",
       "The owners have started looking for their stones in every shop"),
     S("Keeps back a little gold from every piece and sells the gathered scraps",
       "A customer has weighed a ring before and after repair"),
@@ -1826,7 +1826,7 @@ const ROWS = [
   ]],
   ["the necromancer-overseer", 35, [
     S("Has been raising the dead from graves whose families never agreed to it",
-      "When a family recognises one of the workers, the anger will be terrible"),
+      "When a family recognizes one of the workers, the anger will be terrible"),
     S("Lost hold of the dead for an hour last winter, and the damage they did was blamed on a storm",
       "Someone saw the dead walking where no one had sent them, and has not forgotten it"),
     S("Hires out dead labour to employers who use it to replace paid workers, and takes a share",

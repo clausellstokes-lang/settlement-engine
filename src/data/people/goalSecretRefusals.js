@@ -71,7 +71,7 @@ export const GOAL_SECRET_REFUSED_CLUSTERS = Object.freeze(['conviction', 'duty']
 
 /** The closed list (119 rows): key → the pool's text, exactly. */
 export const GOAL_SECRET_REFUSAL_ROWS = Object.freeze({
-  'criminal.any.criminal[0]': 'Has been embezzling from the organisation they oversee for three years',
+  'criminal.any.criminal[0]': 'Has been embezzling from the organization they oversee for three years',
   'criminal.any.criminal[3]': "On the payroll of the thieves' guild as a silent informant",
   'criminal.any.criminal[5]': "Runs a protection scheme targeting the very merchants they're supposed to serve",
   'criminal.any.criminal[6]': 'Has been falsifying inspection records for a fee',

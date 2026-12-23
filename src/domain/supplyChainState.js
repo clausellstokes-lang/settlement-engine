@@ -248,7 +248,7 @@ function chainIdFromShape(chain) {
 export const NEED_HEURISTICS = Object.freeze({
   food_security: {
     beneficiaries: ['common population', 'grain merchants', 'temple relief'],
-    victims:       ['the poor', 'casual labor', 'children'],
+    victims:       ['the poor', 'casual labour', 'children'],
     failureConsequence: 'bread prices climb; relief queues lengthen; legitimacy strains.',
   },
   raw_extraction: {
@@ -263,23 +263,23 @@ export const NEED_HEURISTICS = Object.freeze({
   },
   trade_entrepot: {
     beneficiaries: ['merchants', 'tax base', 'cosmopolitan residents'],
-    victims:       ['the isolated', 'specialty-good consumers'],
+    victims:       ['the isolated', 'speciality-good consumers'],
     failureConsequence: 'imports vanish; smuggling rises; merchant influence shifts.',
   },
   defense_security: {
     beneficiaries: ['the garrison', 'merchants under escort', 'property owners'],
-    victims:       ['outlying farmsteads', 'unescorted travelers', 'the undefended poor'],
+    victims:       ['outlying farmsteads', 'unescorted travellers', 'the undefended poor'],
     failureConsequence: 'patrols thin; raids go unanswered; protection money changes hands.',
   },
   healing_medicine: {
     beneficiaries: ['the sick and injured', 'midwives and healers', 'temple infirmaries'],
-    victims:       ['plague-struck households', 'the old and the very young', 'laborers who cannot afford lost days'],
+    victims:       ['plague-struck households', 'the old and the very young', 'labourers who cannot afford lost days'],
     failureConsequence: 'wounds fester; remedies run short; outbreaks spread unchecked.',
   },
   knowledge_information: {
     beneficiaries: ['scribes and clerks', 'merchant houses', 'scholars and students'],
     victims:       ['litigants without records', 'apprentices mid-training', 'anyone awaiting news'],
-    failureConsequence: 'records lapse; contracts go undrafted; rumor replaces news.',
+    failureConsequence: 'records lapse; contracts go undrafted; rumour replaces news.',
   },
   arcane_magical: {
     beneficiaries: ['arcane orders', 'wealthy clients'],
@@ -293,7 +293,7 @@ export const NEED_HEURISTICS = Object.freeze({
   },
   entertainment_culture: {
     beneficiaries: ['taverners and performers', 'festival traders', 'common morale'],
-    victims:       ['performers without patronage', 'inns reliant on travelers'],
+    victims:       ['performers without patronage', 'inns reliant on travellers'],
     failureConsequence: 'festivals lapse; taverns empty; tempers shorten without release.',
   },
   criminal_economy: {

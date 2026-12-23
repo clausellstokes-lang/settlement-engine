@@ -59,7 +59,7 @@ export const ARRIVAL_SCENES = {
     { text: (r) =>
       `You hear ${r}'s harbour before you see it: rigging knocking against masts, dock crews calling cargo tallies, and surf working against the outer wall.`, needs: ['docks'] },
     { text: (r) =>
-      `The road into ${r} descends toward a forest of masts. Tar, salt, fish, and woodsmoke mark the boundary between the coast and the working port.`, needs: ['docks'] },
+      `The road into ${r} descends towards a forest of masts. Tar, salt, fish, and woodsmoke mark the boundary between the coast and the working port.`, needs: ['docks'] },
     { text: (r) =>
       `The road into ${r} comes down to the sea, and the salt reaches you a mile before the first roof does.`, needs: ['coast'] },
     { text: (r) =>
@@ -82,7 +82,7 @@ export const ARRIVAL_SCENES = {
       `The smoke above ${r} stands straight up in the still air, a dozen thin columns that mark the settlement's shape on the sky like a map drawn in grey.`,
     // L2 (PAGE-2's lines, 2026-11-20): APPENDED; smoke seen and smelt on the way in, and no count of fires (the cookfire line declares its own)
     (r) => `Smoke on the skyline is all you see of ${r} for the last hour of the road, and then the roofs are suddenly there.`,
-    (r) => `The wind brings you the smoke of ${r} in gusts, now strong, now gone, as the road winds toward it.`,
+    (r) => `The wind brings you the smoke of ${r} in gusts, now strong, now gone, as the road winds towards it.`,
     (r) => `Woodsmoke hangs low over ${r} in the morning air, and the roofs show through it one at a time as you come closer.`,
   ],
   guild: [
@@ -178,7 +178,7 @@ export const TERRAIN_NARRATIVE_HOOKS = {
   mountain: [
     "was founded to exploit rich mineral deposits",
     "grew at a strategic mountain pass",
-    "was established as a defensive stronghold that attracted dependents",
+    "was established as a defensive stronghold that attracted dependants",
     "began as a mining camp that became permanent when families arrived",
     "was built where two rival mining operations agreed to share infrastructure",
     "grew because the pass could only be crossed safely with local guides",
@@ -230,7 +230,7 @@ export const STRESS_DESCS = {
     { text: r =>
       `${r} is functional. The market is open, the streets are swept, the guards are at their posts. Something is wrong anyway. It takes a moment to identify: there are no children playing in the street.`, needs: ['market', 'guardPresence'] },
     { text: r =>
-      `The queue at the granary gate is the first thing you see in ${r}. Not a market queue, not a water queue: the organised, patient, daily queue of people who are waiting to receive what they are owed and are not certain they will receive it.`, needs: ['institution: granary'] },
+      `The queue at the granary gate is the first thing you see in ${r}. Not a market queue, not a water queue: the organized, patient, daily queue of people who are waiting to receive what they are owed and are not certain they will receive it.`, needs: ['institution: granary'] },
     { text: r =>
       `${r} is orderly in the way that a settlement is orderly when order is being enforced. The streets are clear. The rationing markers are painted on the doors. A guard patrol passes and everyone steps aside.`, needs: ['tier: ≥ village', 'patrol'] }, // BAR2-PLACES (the chair's grant VW2; REVIEW-BAR-2 C34238, C34241): order enforced and a patrol passing need a force that keeps patrol (a watch or a garrison); a militia alone "cannot maintain consistent patrol" // BAR6-CULTURE (6a, B4): a size word declares its band
     r =>
@@ -413,13 +413,13 @@ export const STRESS_DESCS = {
   ],
   wartime: [
     { text: r =>
-      `The road to ${r} has been rutted deep by heavy wagons moving in one direction: toward the settlement loaded, away from it loaded differently. At the gate a clerk with an army seal records what comes and goes. This is a war's traffic, not trade's.`, needs: ['gate'] },
+      `The road to ${r} has been rutted deep by heavy wagons moving in one direction: towards the settlement loaded, away from it loaded differently. At the gate a clerk with an army seal records what comes and goes. This is a war's traffic, not trade's.`, needs: ['gate'] },
     { text: r =>
       `${r}'s young men are not in ${r}. You notice it at the gate and it holds true inside: the people working the stalls and the fields are the old, the very young, and the women. A recruiting notice is nailed to the gatepost, its edges soft with weather.`, needs: ['gate', 'market'] },
     { text: r =>
       `There are more soldiers than citizens visible on ${r}'s main street, and the citizens are the ones stepping aside. A requisition column is being loaded in the square: grain, cloth, iron, and the settlement's own carts to carry it away.`, needs: ['tier: ≥ village', 'market', 'soldiers'] }, // BAR6-CULTURE (6a, B4): a size word declares its band
     { text: r =>
-      `${r} is busy in a way that feels wrong. The forge fires burn past dark, the coin is moving, and all of it points one direction, toward a war that is not fought here but is paid for here.`, needs: ['institution: smith', 'prosperity: ≥ moderate'], excludes: ['crisis: hunger', 'crisis: under_siege', 'war: front'] }, // TAIL-NARRATIVE-5 (N18 (1)): the coin moves only where the record's prosperity is not below moderate
+      `${r} is busy in a way that feels wrong. The forge fires burn past dark, the coin is moving, and all of it points one direction, towards a war that is not fought here but is paid for here.`, needs: ['institution: smith', 'prosperity: ≥ moderate'], excludes: ['crisis: hunger', 'crisis: under_siege', 'war: front'] }, // TAIL-NARRATIVE-5 (N18 (1)): the coin moves only where the record's prosperity is not below moderate
     r =>
       `${r}'s noticeboard is a wall of requisition orders, each stamped, each superseding the last. At its foot, a smaller paper, hand-lettered: prayers offered nightly, all welcome.`,
     r =>
@@ -427,8 +427,8 @@ export const STRESS_DESCS = {
     // TAIL-NARRATIVE-5 (N18 (1)): THE SLOT IS KEPT: a poor town at war takes the twin that says what the war takes, reached
     // only by resolution where [3] is drawn and refused (arrivalScene.js :: drawAdmitted), so no draw moves.
     { text: r =>
-      `${r} is busy in a way that feels wrong for a place this poor. The forge fires burn past dark, but the coin they earn leaves with the carts, and all of it points one direction, toward a war that is not fought here but is paid for here.`,
-    twinOf: '{name} is busy in a way that feels wrong. The forge fires burn past dark, the coin is moving, and all of it points one direction, toward a war that is not fought here but is paid for here.',
+      `${r} is busy in a way that feels wrong for a place this poor. The forge fires burn past dark, but the coin they earn leaves with the carts, and all of it points one direction, towards a war that is not fought here but is paid for here.`,
+    twinOf: '{name} is busy in a way that feels wrong. The forge fires burn past dark, the coin is moving, and all of it points one direction, towards a war that is not fought here but is paid for here.',
     needs: ['institution: smith'], excludes: ['prosperity: ≥ moderate', 'crisis: hunger', 'crisis: under_siege', 'war: front'] },
   ],
   religious_conversion: [
@@ -447,7 +447,7 @@ export const STRESS_DESCS = {
   ],
   slave_revolt: [
     { text: r =>
-      `${r}'s gates are shut in daylight, which is wrong for a settlement of its size. There is smoke inside: not cookfire smoke, too much and too dark. On the wall, the guards face inward, toward their own streets, not out toward you.`, needs: ['tier: ≥ village', 'gate', 'walls', 'guardPresence'] }, // BAR6-CULTURE (6a, B4): a size word declares its band
+      `${r}'s gates are shut in daylight, which is wrong for a settlement of its size. There is smoke inside: not cookfire smoke, too much and too dark. On the wall, the guards face inward, towards their own streets, not out towards you.`, needs: ['tier: ≥ village', 'gate', 'walls', 'guardPresence'] }, // BAR6-CULTURE (6a, B4): a size word declares its band
     { text: r =>
       `The approach to ${r} is blocked by a hasty checkpoint: overturned carts, armed men who are not the regular watch, a hard question about your business before you are allowed within sight of the gate. Whatever is happening inside, they have decided strangers are a risk.`, needs: ['gate', 'watch'] },
     { text: r =>

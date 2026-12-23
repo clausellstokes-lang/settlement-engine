@@ -86,8 +86,8 @@ export const RECENT_CHANGES = Object.freeze({
     { id: 'K2', text: 'More of what the place earns now goes to the power above it.', needs: [] },
   ]),
   'condition.rebellion': frozen([
-    { id: 'K0', text: 'Resistance to an overlord has begun to organise here.', needs: ['sovereign'] },
-    { id: 'K1', text: 'Some here have begun to organise against those who hold power over them.', needs: [] },
+    { id: 'K0', text: 'Resistance to an overlord has begun to organize here.', needs: ['sovereign'] },
+    { id: 'K1', text: 'Some here have begun to organize against those who hold power over them.', needs: [] },
     { id: 'K2', text: 'Open talk of resistance has started, and people are choosing sides.', needs: [] },
   ]),
   'condition.faction_challenge': frozen([
@@ -186,7 +186,7 @@ export const RECENT_CHANGES = Object.freeze({
   ]),
   'condition.war_mobilization': frozen([
     { id: 'K0', text: 'The place has begun to put itself on a war footing.', needs: [] },
-    { id: 'K1', text: 'Work and money are being turned toward the coming campaign.', needs: [] },
+    { id: 'K1', text: 'Work and money are being turned towards the coming campaign.', needs: [] },
   ]),
   'condition.reinforcement_cost': frozen([
     { id: 'K0', text: 'More men, coin and supplies are being sent to keep the army in the field.', needs: [] },
@@ -194,7 +194,7 @@ export const RECENT_CHANGES = Object.freeze({
   ]),
   'condition.trade_realignment': frozen([
     { id: 'K0', text: 'A new main supplier is changing how goods come into the place.', needs: [] },
-    { id: 'K1', text: 'Trade has begun to shift toward a new supplier.', needs: [] },
+    { id: 'K1', text: 'Trade has begun to shift towards a new supplier.', needs: [] },
   ]),
   'condition.vassal_trade_coercion': frozen([
     { id: 'K0', text: 'The overlord now dictates what the place may trade, and the local economy feels it.', needs: ['sovereign'] },

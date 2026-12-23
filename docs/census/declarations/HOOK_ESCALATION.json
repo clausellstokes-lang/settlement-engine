@@ -775,7 +775,7 @@
     },
     {
      "lineId": "HOOK_ESCALATION.CLOCK_TEMPLATES.legitimacy_crisis.stages[2]",
-     "text": "Pamphlets / rumors spread accusations.",
+     "text": "Pamphlets / rumours spread accusations.",
      "needs": [],
      "excludes": [],
      "colour": false,

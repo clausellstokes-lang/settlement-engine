@@ -12,6 +12,8 @@
  * Layer 4 (it reads the history, stored at layer 3). Pure: no randomness, no clock, no write.
  */
 
+import { asThePoolsSpell } from '../display/poolSpelling.js';
+
 /** The founder kinds a reason may declare. */
 export const FOUNDER_KINDS = Object.freeze(['family', 'military', 'healer', 'trade', 'religious', 'noble', 'crown', 'community']);
 
@@ -26,14 +28,14 @@ export const FOUNDER_KIND = Object.freeze({
   'a healer who stopped to treat a traveller and found the location too useful to leave': 'healer',
   'three or four families who agreed to try wintering together and never stopped': 'family',
   'a household that settled first and found others following it in': 'family', // R2-CODE-A-10: the lane's hamlet line (R2-CODE-A-3, ww-53) in the miller's place, by the table's own rule
-  'a retired tradesperson whose skills attracted dependents': 'trade',
+  'a retired tradesperson whose skills attracted dependants': 'trade',
   'a small religious community whose members drifted into secular life over two generations': 'religious',
   'a group of settlers seeking new opportunities': 'community',
   'refugees fleeing war or persecution who found the location defensible': 'community',
   'a noble granted lands by the crown and obligated to populate them': 'noble',
   'escaped serfs seeking a place beyond the reach of their former masters': 'community',
   'a community of tradespeople who left a larger settlement under contested circumstances': 'trade',
-  'merchants recognising economic potential before anyone else did': 'trade',
+  'merchants recognizing economic potential before anyone else did': 'trade',
   'a noble granted lands by the crown with the resources to develop them': 'noble',
   'military veterans given land grants who brought their skills with them': 'military',
   'a merchant consortium that needed a waypoint and decided to own it': 'trade',
@@ -58,5 +60,5 @@ export function founderOf(record) {
   const founding = history && typeof history === 'object' ? /** @type {{ founding?: unknown }} */ (history).founding : null;
   const by = founding && typeof founding === 'object' ? /** @type {{ foundedBy?: unknown }} */ (founding).foundedBy : null;
   if (typeof by !== 'string' || !by.trim()) return null;
-  return { text: by, kind: FOUNDER_KIND[by.trim()] || 'other' };
+  return { text: by, kind: FOUNDER_KIND[asThePoolsSpell(by.trim())] || 'other' };
 }

@@ -128,7 +128,7 @@ export const EVENTS_FALLBACK_POOLS = Object.freeze({
   // criminal_network — doc variants 2..6; variant 1 ('criminal network') is the live
   // anchor and is NOT stored here. CADENCE notable → floor 6 · live 1 · +5.
   criminal_network: Object.freeze([
-    'an organisation the watch cannot name a head for',
+    'an organization the watch cannot name a head for',
     "a network entered across several towns' records",
     'arrangements that run underneath the ordinary ones',
     'a hand in every lane and no face to it',
@@ -316,7 +316,7 @@ export const EVENTS_FALLBACK_POOLS = Object.freeze({
   // insurgency — doc variants 2..6; variant 1 ('insurgency') is the live
   // anchor and is NOT stored here. CADENCE notable → floor 6 · live 1 · +5.
   insurgency: Object.freeze([
-    'an organised resistance the seat cannot reach',
+    'an organized resistance the seat cannot reach',
     'cells entered in the record without names',
     'authority contested in the lanes rather than the chamber',
     'a rising that has learned patience',
@@ -454,7 +454,7 @@ export const EVENTS_FALLBACK_POOLS = Object.freeze({
   // rebellion — doc variants 2..6; variant 1 ('rebellion') is the live
   // anchor and is NOT stored here. CADENCE notable → floor 6 · live 1 · +5.
   rebellion: Object.freeze([
-    'a town organising against its overlord',
+    'a town organizing against its overlord',
     'a rising entered against a coercive patron',
     'tribute withheld and men under arms',
     'an arrangement being refused rather than renegotiated',

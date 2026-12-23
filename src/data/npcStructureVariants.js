@@ -198,7 +198,7 @@ export const CONSTRAINT_VARIANTS = Object.freeze({
   ]),
   government__stable__subordinate: Object.freeze([
     Object.freeze({ text: 'Runs {house} on what the seat allots it, and must ask before spending more.', needs: ['own house'], excludes: ['crisis'] }),
-    Object.freeze({ text: 'Answers to the council for every coin and every choice; little is left to the post\'s own judgment.', needs: ['ruling body'], excludes: ['crisis'] }),
+    Object.freeze({ text: 'Answers to the council for every coin and every choice; little is left to the post\'s own judgement.', needs: ['ruling body'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Can do only what the seat has given the post to do; anything more must be asked for.', needs: [], excludes: ['crisis'] }),
     Object.freeze({ text: 'The purse is sound in good years, but every coin the post spends is counted by someone above it.', needs: ['prosperity: ≥ comfortable'], excludes: ['crisis'] }),
     Object.freeze({ text: 'Has enough to do the work and no more; there is nothing spare for doing it better.', needs: ['prosperity: moderate'], excludes: ['crisis'] }),

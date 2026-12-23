@@ -296,7 +296,7 @@ function deriveReligiousAcceptance(settlement, profiles, contributors) {
     // A benevolent major deity with no formal religious faction still makes the realm
     // wary of magic (the orthodoxy exists in the snapshot even without a power bloc).
     if (deity) {
-      contributors.push({ source: deity._deityRef || 'primaryDeity', effect: 'wary', reason: `${deity.name || 'The patron deity'} (major) lends the realm a wary orthodoxy toward arcane practice.` });
+      contributors.push({ source: deity._deityRef || 'primaryDeity', effect: 'wary', reason: `${deity.name || 'The patron deity'} (major) lends the realm a wary orthodoxy towards arcane practice.` });
       return 'wary';
     }
     contributors.push({ source: 'powerStructure', effect: 'no_religious', reason: 'No religious faction: acceptance defaults to indifferent.' });

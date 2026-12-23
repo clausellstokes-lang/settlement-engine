@@ -173,7 +173,7 @@ export function validateTableEvent(evt) {
       if (t.npcNames != null && !Array.isArray(t.npcNames)) errors.push('NPC targets must be a list.');
     }
   }
-  if (evt.flavor != null && typeof evt.flavor !== 'string') errors.push('Flavor must be text.');
+  if (evt.flavor != null && typeof evt.flavor !== 'string') errors.push('Flavour must be text.');
   return { ok: errors.length === 0, errors };
 }
 

@@ -316,10 +316,10 @@ function postureReasons(/** @type {any} */ type, /** @type {any} */ relState, /*
 
 function practicalEffects(/** @type {any} */ type, /** @type {any} */ posture) {
   if (type === 'trade_partner') return posture === 'strained_trade'
-    ? ['Merchants price risk into contracts.', 'Caravans delay departures or seek alternate routes.', 'Market gossip tracks shortages and favors.']
+    ? ['Merchants price risk into contracts.', 'Caravans delay departures or seek alternate routes.', 'Market gossip tracks shortages and favours.']
     : ['Caravans and market factors move with confidence.', 'Imported goods feel routine rather than exceptional.'];
   if (type === 'allied') return posture === 'strained_alliance'
-    ? ['Envoys ask what the alliance still costs.', 'Patrols share news but count supplies carefully.', 'Common folk hear rumors of obligation fatigue.']
+    ? ['Envoys ask what the alliance still costs.', 'Patrols share news but count supplies carefully.', 'Common folk hear rumours of obligation fatigue.']
     : ['Messengers and scouts move openly.', 'Militia talk assumes help can arrive.', 'Shared threats shape watch routines.'];
   if (type === 'patron' || type === 'client') return posture === 'coercive_patronage'
     ? ['Tax collectors, creditors, or inspectors are more visible.', 'Local elites measure speech around patron interests.', 'Protection feels mixed with pressure.']
@@ -328,15 +328,15 @@ function practicalEffects(/** @type {any} */ type, /** @type {any} */ posture) {
     ? ['Tribute and levy talk makes daily life tense.', 'Local leaders quietly test autonomy.', 'Overlord weakness becomes tavern arithmetic.']
     : ['Tribute schedules, legal obligations, and patrol expectations shape ordinary routines.', 'People distinguish local custom from overlord command.'];
   if (type === 'rival') return posture === 'escalating_rivalry'
-    ? ['Craftsmen and merchants compare prices like weapons.', 'Prestige contests spill into rumor and recruitment.', 'Border incidents feel possible.']
+    ? ['Craftsmen and merchants compare prices like weapons.', 'Prestige contests spill into rumour and recruitment.', 'Border incidents feel possible.']
     : ['Competition is sharp but not yet ruinous.', 'People watch the rival as a measuring stick.'];
   if (type === 'cold_war') return posture === 'sanctions_posture'
-    ? ['Sanctions, inspections, and quiet embargoes touch the market day.', 'Agents and informants matter more than soldiers.', 'Travelers get questioned twice.']
-    : ['Rumors, coded messages, and cautious patrols shape the mood.', 'The conflict is present even when no banners move.'];
+    ? ['Sanctions, inspections, and quiet embargoes touch the market day.', 'Agents and informants matter more than soldiers.', 'Travellers get questioned twice.']
+    : ['Rumours, coded messages, and cautious patrols shape the mood.', 'The conflict is present even when no banners move.'];
   if (type === 'hostile') return posture === 'war_exhaustion'
     ? ['People still fear raids, but exhaustion makes truce talk plausible.', 'Supply clerks and guards count losses before glory.']
-    : ['Watch patrols, road checks, and defensive routines dominate public life.', 'Households keep one ear turned toward the border.'];
-  if (type === 'criminal_network') return ['Smuggling, favors, and protection money distort ordinary commerce.', 'People know which doors are safer left unopened.'];
+    : ['Watch patrols, road checks, and defensive routines dominate public life.', 'Households keep one ear turned towards the border.'];
+  if (type === 'criminal_network') return ['Smuggling, favours, and protection money distort ordinary commerce.', 'People know which doors are safer left unopened.'];
   return ['Regional politics stays mostly background noise today.'];
 }
 

@@ -916,11 +916,11 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
 
     test('SENTENCE KEYS: a key that is a sentence is read by the free-text forms, not the key list', () => {
       const ref = 'src/data/institutionDescVariants.js :: DESC_VARIANT_SIBLINGS';
-      const blades = 'Organised bands of hired blades. Major forces, hundreds to thousands strong.';
+      const blades = 'Organized bands of hired blades. Major forces, hundreds to thousands strong.';
       expect(isSentenceKey(blades)).toBe(true);
       expect(isSentenceKey('city|Criminal|Thieves guild chapter')).toBe(false);
       expect(handReds([{ ref, value: { [blades]: ['Hired swords, by the hundred.'] } }])).toEqual([]);
-      expect(handReds([{ ref, value: { 'A chapter of organised crime. Thirty to a hundred members.': ['A cell of the wider order.'] } }]).map((r) => r.why)).toEqual(['crime pool']);
+      expect(handReds([{ ref, value: { 'A chapter of organized crime. Thirty to a hundred members.': ['A cell of the wider order.'] } }]).map((r) => r.why)).toEqual(['crime pool']);
       expect(handReds([{ ref: 'src/data/npcData.js :: NPC_WANTS', value: { organised: ['x'] } }]).map((r) => r.why)).toEqual(['crime pool']);
     });
 
@@ -936,7 +936,7 @@ describe(`the hideable-house walker of the sameness pools (base ${BASE})`, async
     test('THE FREE-TEXT FORMS (the chair, 19:29): each form takes its hit and leaves its non-hit (the report\'s examples)', () => {
       /** @type {Record<string, [string, string]>} word -> [a hit, a non-hit] */
       const cases = {
-        organised: ['A chapter of organised crime. Thirty to a hundred members.', 'Guild-organised carpenters, joiners and wrights.'],
+        organised: ['A chapter of organized crime. Thirty to a hundred members.', 'Guild-organised carpenters, joiners and wrights.'],
         underground: ['A standing underground market dealing contraband, forged papers, and services no law permits.', 'Drains laid underground.'],
         criminal: ['Miles of tunnel and catacomb turned to shelter for criminals and refugees alike.', 'Commercial, criminal, and ecclesiastical benches, each in its own house.'],
         gang: ['The criminal syndicate the city has never rooted out, for fear that open gang war would be worse.', 'A stone quarry, its blocks cut and dressed by a gang of quarrymen.'],

@@ -99,7 +99,7 @@ const CHAIN_WORDS = {
   'Gambling & Arena': 'Gambling & arena',
   'Criminal Economy': 'Underground economy',
   'Smuggling & Contraband': 'Smuggling & contraband',
-  'Organised Crime': 'Organised crime',
+  'Organised Crime': 'Organized crime',
   'Forced Labour Economy': 'Forced labour economy',
   'River Toll': 'River toll',
   'Harbour Dues': 'Harbour dues',

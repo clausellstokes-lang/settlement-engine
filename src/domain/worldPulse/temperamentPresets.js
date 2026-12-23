@@ -36,7 +36,7 @@ export const TEMPERAMENTS = Object.freeze([
   },
   {
     id: 'steady_realm', label: 'A steady realm', basePreset: 'realistic_regional', overrides: {},
-    description: 'The measured middle. Settlements rise and fall at a believable pace, trade and rumor cross the region, and no single hand tips the scales.',
+    description: 'The measured middle. Settlements rise and fall at a believable pace, trade and rumour cross the region, and no single hand tips the scales.',
   },
   {
     id: 'the_long_winter', label: 'The long winter', basePreset: 'realistic_regional', overrides: { seasonsEnabled: true },

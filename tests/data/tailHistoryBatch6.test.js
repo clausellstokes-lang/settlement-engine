@@ -120,7 +120,7 @@ const KEEP = [
   ['r2r-thorp-28', /creditor's agent is in town conducting a quiet assessment before enforcement/i],
   ['r2r-town-50', /Price ceilings on the affected goods still enforced in lean seasons/],
   ['r2r-town-40', /Council seats now formally split between the old guard and the young/],
-  ['r2r-city-18', /An oversight office was established to audit officials afterward/],
+  ['r2r-city-18', /An oversight office was established to audit officials afterwards/],
   ['r2r-town-21', /Rival charters over the land are both still lodged with the court/],
   ['r2r-town-11', /A regency council formed in the interim never fully dissolved/],
 ];

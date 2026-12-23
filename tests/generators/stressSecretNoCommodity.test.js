@@ -33,6 +33,6 @@ describe("the reader's towns, born as the app births them", () => {
   it('the monster village (#327): the work that disturbed the nest names no first word', () => {
     const s = born('rr2s-village-monster_pressure-rand-1', 'village', ['monster_pressure']);
     expect(secrets(s).filter((t) => /milled operation/.test(t))).toEqual([]);
-    expect(secrets(s)).toContain('The work they authorised six months ago disturbed a nesting site. The attacks started three weeks later');
+    expect(secrets(s)).toContain('The work they authorized six months ago disturbed a nesting site. The attacks started three weeks later');
   });
 });

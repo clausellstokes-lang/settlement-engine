@@ -13,7 +13,7 @@ import { TERRAIN_NARRATIVE_HOOKS } from '../../../data/narrativeData.js';
 import {
   FOUNDED_BY_LINES, FOUNDING_NOTE_LINES, FOUNDING_REASON_LINES, INITIAL_CHALLENGE_LINES, OVERCOMING_LINES,
 } from '../../../data/readyLines/founding.js';
-import { FOUNDER_KIND } from '../../facts/founder.js';
+import { FOUNDER_KIND } from '../../facts/founder.js'; import { asThePoolsSpell } from '../../display/poolSpelling.js';
 import { resolveTerrain } from '../../resolveTerrain.js';
 import { migrationDirectionOfConfig } from '../../migrationDirection.js';
 import { pastOf } from './past.js';
@@ -43,7 +43,7 @@ const TOLD_IN_ORIGIN = Object.freeze({
   [TERRAIN_NARRATIVE_HOOKS.crossroads[4]]: 'a merchant',
   'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them': 'a family',
   'began when a failed soldier received a land grant and discovered the soil was worth more than any battlefield': 'a soldier',
-  'began when a merchant realised the local sheep produced finer wool than anything available on the open market': 'a merchant',
+  'began when a merchant realized the local sheep produced finer wool than anything available on the open market': 'a merchant',
   'was established to control a salt deposit that the local lord considered more valuable than the surrounding farmland combined': 'a noble',
   'was founded when a group of skilled artisans pooled resources to build a permanent workshop district away from guild restrictions': 'artisans',
 });
@@ -55,11 +55,11 @@ const FOUNDERS = byText(FOUNDED_BY_LINES);
 
 /**
  * Can this origin and this founder both be? The forge's own rule for the forge's own pair; the tables' kinds where either is a line of theirs.
- * @param {string|null|undefined} reason @param {string|null|undefined} foundedBy @returns {boolean}
+ * @param {string|null|undefined} said @param {string|null|undefined} foundedBy @returns {boolean}
  */
-function bothCanBe(reason, foundedBy) {
-  if (!reason || !foundedBy) return true;
-  const by = foundedBy.trim();
+function bothCanBe(said, foundedBy) {
+  if (!said || !foundedBy) return true;
+  const reason = asThePoolsSpell(said), by = asThePoolsSpell(foundedBy.trim());
   const mine = REASONS.get(reason);
   const founder = FOUNDERS.get(by);
   if (!mine && !founder) return founderAgrees(reason, by);

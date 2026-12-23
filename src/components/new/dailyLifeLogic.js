@@ -184,7 +184,7 @@ export function extractSettlementContext(s) {
 
 // ── Terrain daily-life context ──────────────────────────────────────────────
 const TERRAIN_CONTEXT = {
-  plains:   'Flat agricultural land. Daily life organised around the farming calendar: planting, harvest, and the market cycle. Weather is the primary topic of conversation. Little natural shelter means the settlement is exposed to the road and to anyone who travels it.',
+  plains:   'Flat agricultural land. Daily life organized around the farming calendar: planting, harvest, and the market cycle. Weather is the primary topic of conversation. Little natural shelter means the settlement is exposed to the road and to anyone who travels it.',
   forest:   'Dense woodland presses close. Timber, charcoal, and game are the economic foundation. Movement beyond the settlement requires knowledge of tracks; strangers who appear unannounced are treated with suspicion. The forest provides and threatens in equal measure.',
   hills:    'Rolling terrain means walking uphill to fetch water, uphill to the market, uphill home. Livestock (sheep especially) dominate the economy more than grain. Isolated farmsteads are common; the settlement is a gathering point, not a continuous community.',
   riverside:'The river defines everything: the mill, the ferry crossing, the flood risk, the fish. The rhythm of the water sets the rhythm of the day. Seasonal floods are a shared memory and a shared threat. River traders bring news and goods; the landing is where things happen.',

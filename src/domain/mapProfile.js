@@ -275,7 +275,7 @@ function deriveSuggestedFeatures(settlement, causal, contributors) {
   // Walls suggested for fortified-ish defense bands
   const def = causal.scores?.defense_readiness ?? 50;
   if (def >= 60) {
-    out.push({ feature: 'walls', reason: 'High defense readiness suggests walls / fortifications worth rendering prominently.' });
+    out.push({ feature: 'walls', reason: 'High defence readiness suggests walls / fortifications worth rendering prominently.' });
   }
   // Trade roads
   const trade = causal.scores?.trade_connectivity ?? 50;
@@ -346,7 +346,7 @@ export function summarizeMap(settlement) {
   return [
     `Inputs. Terrain: ${m.inputs.terrain || 'unset'}; biome: ${m.inputs.biome || 'unset'}; trade access: ${m.inputs.tradeRouteAccess || 'unset'}; monster threat: ${m.inputs.monsterThreat || 'unset'}.`,
     `Roads: ${m.outputs.roadImportance} importance.`,
-    `Terrain defense: ${m.outputs.defensiveTerrain}.`,
+    `Terrain defence: ${m.outputs.defensiveTerrain}.`,
     `Regional authorities: ${m.outputs.regionalAuthority.length}.`,
     `Hazards pinned: ${m.outputs.hazardMarkers.length}.`,
     `Suggested features: ${m.outputs.suggestedFeatures.map(f => f.feature).join(', ') || 'none'}.`,

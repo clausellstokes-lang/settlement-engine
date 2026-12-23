@@ -138,7 +138,7 @@ const CLAIM_RUNGS = Object.freeze([
     .map((claim) => ({ claim, minor: () => null, suppressed: () => MERCHANTS_AT_MARGINS })),
   // TAIL-POWERS batch 2 (P1): the craft guilds' ladder (rulingStructure.js), read at the label; matched by pattern (the
   // house's word is the rulingStructure.js line's own, declared there), as the church claims are
-  ...[/^Well-organised craft guilds with established trade monopolies; a persistent civic voice [^.]*\./,
+  ...[/^Well-organi[sz]ed craft guilds with established trade monopolies; a persistent civic voice [^.]*\./,
     /^Craft masters controlling production standards and apprenticeships; present in every civic dispute [^.]*\./,
   ].map((claim) => ({ claim, minor: () => CRAFT_SECONDARY, suppressed: () => CRAFT_AT_MARGINS })),
   { claim: /^Craft guilds regulating production and apprenticeships; a reliable secondary presence in civic life\./, minor: () => null, suppressed: () => CRAFT_AT_MARGINS },
@@ -180,10 +180,10 @@ const CLAIM_RUNGS = Object.freeze([
     'Mages and arcane practitioners hold real influence through monopoly on magical services and the latent fear their capabilities inspire.',
   ].map((claim) => ({ claim, minor: () => ARCANE_ADVISORY, suppressed: () => ARCANE_ADVISORY })),
   ...[UNDERWORLD_CLAIM,
-    'Criminal organisations have captured significant influence; corruption is systemic, not exceptional.',
+    'Criminal organizations have captured significant influence; corruption is systemic, not exceptional.',
   ].map((claim) => ({ claim,
     minor: (/** @type {string} */ tier, /** @type {RungContext} */ ctx) => COUNCIL_SEAT.test(ctx.governing)
-      ? 'Organised criminal network controls the black market and several informal revenue streams; present in council discussions through intermediaries.'
+      ? 'Organized criminal network controls the black market and several informal revenue streams; present in council discussions through intermediaries.'
       : SMALL_TIERS.includes(tier)
         ? 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.'
         : CRIMINAL_IN_SHADOWS,
@@ -203,7 +203,7 @@ const CLAIM_RUNGS = Object.freeze([
   // power no house stands behind after it (r2s-occupied-metropolis-1: a Suppressed Merchant Guilds), which would leave
   // "competitive with merchant capital" naming a power the page does not show; the lowest rung reads nothing the fold moves.
   ...['Hereditary great families with land grants, court appointments, and dynastic marriage networks; structurally embedded in governance even when not formally in power.',
-    "Militarised noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return.",
+    "Militarized noble families whose landholdings double as fortified estates; they provide the settlement's heavy cavalry and expect political weight in return.",
   ].map((claim) => ({ claim, minor: () => LESSER_LANDED, suppressed: () => LESSER_LANDED })),
 ]);
 

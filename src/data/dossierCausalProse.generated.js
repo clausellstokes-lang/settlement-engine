@@ -540,7 +540,7 @@ export const DOSSIER_CAUSAL_PROSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "pressed"
           ],
-          "text": "The lean years turned {settlement}'s court toward {counterpart}'s valley, and it still talks of the plenty there; the valley is not as rich as the court believes.",
+          "text": "The lean years turned {settlement}'s court towards {counterpart}'s valley, and it still talks of the plenty there; the valley is not as rich as the court believes.",
           "slots": [
             "settlement",
             "counterpart"
@@ -2802,7 +2802,7 @@ export const DOSSIER_CAUSAL_PROSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "learning"
           ],
-          "text": "The column that passed {settlement} {timeband_since} left a story behind it that has grown at every hand since, and the town is still repeating a version nobody who walked it would recognise.",
+          "text": "The column that passed {settlement} {timeband_since} left a story behind it that has grown at every hand since, and the town is still repeating a version nobody who walked it would recognize.",
           "slots": [
             "settlement",
             "timeband_since"
@@ -3949,7 +3949,7 @@ export const DOSSIER_CAUSAL_PROSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "recognised"
           ],
-          "text": "The old hands at {settlement} defend the signature and will not defend what came of it. The town recognised a neighbour it believed had a right to be recognised, and has been in the resulting quarrel since.",
+          "text": "The old hands at {settlement} defend the signature and will not defend what came of it. The town recognized a neighbour it believed had a right to be recognized, and has been in the resulting quarrel since.",
           "slots": [
             "settlement"
           ]
@@ -4521,7 +4521,7 @@ export const DOSSIER_CAUSAL_PROSE = /* #__PURE__ */ Object.freeze({
           "marks": [
             "called"
           ],
-          "text": "A stranger meets men on {settlement}'s {route} travelling toward a war that is theirs by no border; they give the same reason at every crossing, and they are not lying about believing it.",
+          "text": "A stranger meets men on {settlement}'s {route} travelling towards a war that is theirs by no border; they give the same reason at every crossing, and they are not lying about believing it.",
           "slots": [
             "settlement",
             "route"

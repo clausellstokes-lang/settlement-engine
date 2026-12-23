@@ -133,7 +133,7 @@ const TODAY = Object.freeze({
   tiny: 'The neighbours keep an eye on one another, and what trouble there is, everyone soon hears of.',
   moderateWalls: ' The walls keep the trouble inside, off the roads beyond.',
   force: { garrison: 'The garrison patrols', watch: 'The watch covers', militia: 'Militia volunteers patrol', none: 'Locals watch over' },
-  unsafe: 'Crime is a persistent and visible problem. The garrison is overwhelmed or corrupt. Travelers are advised to move in groups and keep valuables hidden.',
+  unsafe: 'Crime is a persistent and visible problem. The garrison is overwhelmed or corrupt. Travellers are advised to move in groups and keep valuables hidden.',
   unsafeWalls: " Walls slow entry but don't solve what happens inside them.",
 });
 

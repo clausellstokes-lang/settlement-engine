@@ -171,7 +171,7 @@ export function purchaseNews({ giverName, receiverName, magnitude, receipt, tick
  * @returns {Record<string, unknown>}
  */
 export function tradeOvertureNews({ giverName, receiverName, warmth, tick, now }) {
-  const summary = `${giverName}'s sustained aid to ${receiverName} warms into a trade overture. The grain road turns toward a trade road.`;
+  const summary = `${giverName}'s sustained aid to ${receiverName} warms into a trade overture. The grain road turns towards a trade road.`;
   return {
     id: `wizard_news.${tick}.trade_overture.${stablePart(giverName)}.${stablePart(receiverName)}`,
     tick,

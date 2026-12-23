@@ -117,7 +117,7 @@ export const TIE_LINES = Object.freeze({
   ],
   handler_patron: [
     { desc: '{a} keeps a small gift from {b} where visitors can see it, and says that it came from an aunt.',
-      tension: 'A visitor has recognised the gift, and has seen another just like it.' },
+      tension: 'A visitor has recognized the gift, and has seen another just like it.' },
     { desc: '{b} chose {a} as a child, out of many, and has never told {a} why.',
       tension: '{b} has chosen another child, and has asked {a} to see to the schooling.' },
     { desc: 'Doors open for {a}, and {a} has long since stopped pretending not to know who opens them. {b} asks only to be told what is behind each one.',

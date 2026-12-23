@@ -12,7 +12,7 @@
 import { createPRNG } from '../../kernel/prng.js';
 import { STRESS_INSTITUTION_EFFECTS } from '../../data/stressInstitutionEffects.js';
 import { heldCardLine } from '../../data/people/personMention.js';
-import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js';
+import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js'; import { asThePoolsSpell } from '../display/poolSpelling.js';
 import { speakTierNoun } from '../display/stateProse/stateProseKernel.js';
 import { tierNounFor } from '../display/stateProse/weaveBlock.js';
 import { goalsAnew, secretsAnew } from './wordsAnew.js';
@@ -80,17 +80,17 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
   const stream = createPRNG(String(settlement._seed ?? settlement.id)).fork('town-edit').fork('remove-crisis').fork(type);
   const { lines, left } = peopleSpeakAnew(settlement,
     (p) => [p.goal?.intent?.short, p.goal?.intent?.long].some((i) => i?.family === 'CRISIS') || (!!gone && [p.goal?.short, p.goal?.long].some((w) => gone.test(String(w ?? '')))),
-    (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(heldCardLine(w))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis');
+    (secret) => [secret.what, secret.stakes].some((w) => table.some((re) => re.test(asThePoolsSpell(heldCardLine(w)))) || (!!gone && gone.test(String(w ?? '')))), stream, 'words_of_crisis');
 
   // the founding's one line about the crisis of today; the rest of the history is held
   const founding = settlement.history?.founding;
-  if (founding && same(founding.stressNote, first.history?.founding?.stressNote) && !same(founding.stressNote, second.history?.founding?.stressNote)) {
+  if (founding && same(asThePoolsSpell(founding.stressNote), first.history?.founding?.stressNote) && !same(asThePoolsSpell(founding.stressNote), second.history?.founding?.stressNote)) {
     settlement.history = { ...settlement.history, founding: { ...founding, stressNote: second.history?.founding?.stressNote ?? null } };
     lines.push({ op: 'change', thing: { kind: 'part', name: 'history' }, field: 'founding', cause: 'words_of_crisis' });
   }
   // a note of the Overview that only the crisis's working has
   if (Array.isArray(settlement.coherenceNotes)) {
-    const has = (/** @type {Rec} */ working, /** @type {Rec} */ note) => (Array.isArray(working.coherenceNotes) ? working.coherenceNotes : []).some((/** @type {Rec} */ n) => n?.note === note?.note);
+    const has = (/** @type {Rec} */ working, /** @type {Rec} */ note) => (Array.isArray(working.coherenceNotes) ? working.coherenceNotes : []).some((/** @type {Rec} */ n) => n?.note === asThePoolsSpell(note?.note));
     const notes = settlement.coherenceNotes.filter((/** @type {Rec} */ n) => !has(first, n) || has(second, n));
     if (notes.length !== settlement.coherenceNotes.length) {
       settlement.coherenceNotes = notes;
@@ -102,7 +102,7 @@ export function crisisWordsLeave(settlement, before, type, { first, second }) {
   const twins = new Map([DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS].flatMap((table) => Object.values(table).flat()).filter((/** @type {any} */ row) => row?.twinOf && Array.isArray(row.crisis) && row.crisis.includes(type))
     .map((/** @type {any} */ row) => [speakTierNoun(row.text, noun), speakTierNoun(row.twinOf, noun)]));
   settlement.institutions = (Array.isArray(settlement.institutions) ? settlement.institutions : []).map((/** @type {Rec} */ inst) => {
-    const desc = twins.get(inst?.desc);
+    const desc = twins.get(asThePoolsSpell(inst?.desc));
     if (!desc) return inst;
     lines.push({ op: 'change', thing: { kind: 'institution', name: String(inst.name) }, field: 'desc', cause: 'words_of_crisis' });
     return { ...inst, desc };
