@@ -63,9 +63,10 @@ async function draw(kind = 'crisis') {
     d.updateSavedSettlement = (/** @type {any} */ _id, /** @type {any} */ partial) => { watch.writes.push(partial); watch.store.setState((/** @type {any} */ x) => { Object.assign(x.savedSettlements[0], partial); }); return { ok: true }; };
   });
   const onClose = vi.fn();
-  const { container: c } = render(<DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId="s1" onClose={onClose} /></DossierRail>);
+  const page = (/** @type {string} */ saveId) => <DossierRail name="A page" settlement={town}><TownAddingPage kind={kind} saveId={saveId} onClose={onClose} /></DossierRail>;
+  const { container: c, rerender } = render(page('s1'));
   await waitFor(() => expect(c.querySelectorAll('[data-town-choice]').length).toBeGreaterThan(3));
-  return { c, onClose };
+  return { c, onClose, hand: (/** @type {string} */ saveId) => rerender(page(saveId)) };
 }
 const entry = (/** @type {any} */ c, /** @type {string} */ id) => [...c.querySelectorAll('[data-town-choice]')].find((b) => b.getAttribute('data-town-choice') === id);
 const isOn = (/** @type {any} */ b) => b.getAttribute('aria-pressed') === 'true';
@@ -149,6 +150,26 @@ describe('a press the server does not answer', () => {
     await idle(c);
     expect(act(c, 'Save').disabled).toBe(false);
   }, 60_000);
+
+  test('a page handed another settlement begins anew: what was still being worked for the first lands nowhere', async () => {
+    const { c, hand } = await draw();
+    const [a, b, d] = free(c);
+    for (const id of [a, b, d]) await press(c, id);
+    // the first is pressed off, and the later two wait for the server, as the page is handed the other settlement
+    /** @type {Array<() => void>} */
+    const answers = [];
+    watch.server = (/** @type {any} */ body) => new Promise((done) => { answers.push(() => done(DOOR(body))); });
+    await settle(async () => { fireEvent.click(entry(c, a)); });
+    await waitFor(() => expect(answers).toHaveLength(1));
+    watch.store.setState((/** @type {any} */ x) => { x.savedSettlements = [...x.savedSettlements, { ...x.savedSettlements[0], id: 's2' }]; x.activeSaveId = 's2'; });
+    await settle(async () => { hand('s2'); });
+    await waitFor(() => expect(copy()?.saveId).toBe('s2'));
+    await settle(async () => { for (const answer of answers) answer(); });
+    await settle(async () => { await new Promise((done) => { setTimeout(done, 50); }); });
+    expect([copy().saveId, copy().steps]).toEqual(['s2', []]);
+    expect([isOn(entry(c, a)), isOn(entry(c, b)), isOn(entry(c, d))]).toEqual([false, false, false]);
+    expect(act(c, 'Save').disabled).toBe(true);
+  }, 90_000);
 
   test('each other failure has its own line, and what is chosen stays', async () => {
     for (const [status, reply, line] of /** @type {Array<[number, any, string]>} */ ([

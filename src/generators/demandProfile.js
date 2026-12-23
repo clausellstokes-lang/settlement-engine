@@ -198,7 +198,7 @@ export function computeDemandImports(
   for (const faction of qualifying) {
     if (results.length >= budget) break;
 
-    const cat = (faction.category === 'government' && !faction.isGoverning) ? 'government' : faction.category || 'government';
+    const cat = (faction.category === 'noble' || (faction.category === 'government' && !faction.isGoverning)) ? 'government' : faction.category || 'government'; // a lord wants what the first list names for nobles
     const catDemand = FACTION_DEMAND[cat];
     if (!catDemand) continue;
 

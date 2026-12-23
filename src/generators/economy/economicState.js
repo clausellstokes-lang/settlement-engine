@@ -31,7 +31,7 @@ import { liveMaterialFor } from './localMaterials.js'; import { hasMarketInstitu
 import { GRAIN_OWN_FIELDS_LINE, GRAIN_SURPLUS_LINE, LOCAL_COAL_LINE, LOCAL_COAL_SOLD_LINE, FORGE_HOUSE_WORDS, ALCHEMY_TRADE_LINE, ALCHEMIST_SUPPLEMENTS_LINE, GRAIN_BOUGHT_LINE, WOOL_LOCAL_LINE, WOOL_BOUGHT_LINE, LOCAL_ORE_LINE, IRON_IMPORTED_LINE, FISH_EXPORT_LINE, QUARRY_LINE, MASONS_LINE, TIMBER_LINE, TIMBER_BOUGHT_LINE, trueIncomeDesc, houseOfWorkLine, keepRowsThePageBearsOut, shareIncomeRows, OWN_HARVEST_LINE, PILGRIM_HOUSE_WORDS } from './incomeLineSiblings.js'; import { offersFoodSurplus } from '../../domain/foodSurplus.js';
 
 
-export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}, cultureKeys = undefined, stapleWithheld = undefined) => { const drawnRoster = stapleWithheld?.length ? [...institutions, ...stapleWithheld] : institutions; // STAPLE BUILD 6: `stapleWithheld`, the rows the staple withheld as the draw gave them; the food writer and the standing read the roster as drawn (A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED) // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys, handed to the food writer whose record is stored (`_keptFoodSec`), for the staple's mix
+export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggles = {}, config = {}, cultureKeys = undefined, stapleWithheld = undefined, seed = undefined) => { const drawnRoster = stapleWithheld?.length ? [...institutions, ...stapleWithheld] : institutions; // STAPLE BUILD 6: `stapleWithheld`, the rows the staple withheld as the draw gave them; the food writer and the standing read the roster as drawn (A TOWN IS NOT POORER FOR A HOUSE ITS STAPLE DOES NOT NEED) // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys, handed to the food writer whose record is stored (`_keptFoodSec`), for the staple's mix
   // `tradeRoute` is this generator's own resolved-route argument and is the
   // authority for every route question asked below, world law included. The
   // pipeline's effective config repeats it, but a direct caller's config need
@@ -736,7 +736,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     institutions || [], // TAIL-DEFECON-C (C1-A): the made list asks this town's own houses
     config?.terrainType || null, // TAIL-DEFECON-C-3 (D30 (b)): a gathered good asks the record's own exploitation
   );
-  const instServices = deriveInstitutionalServices(institutions || []);
+  const instServices = keepServicesKnownAbroad(deriveInstitutionalServices(institutions || []), seed); // a place is known abroad for three of its services at most
   const serviceExports = deriveServiceExports(instServices, goodsOnlyRefusedChainsMake(activeChainsList)); // COHERENCE-AGREE-8 (F2's fifth writer): the services ask the leaf too
 
   // Depleted resources at town+ scale: settlement needs to import what it can no longer
@@ -831,7 +831,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeNormalized,
     _foodSec,
   );
-  const { prosperity, prosperityStanding } = deriveProsperityLabels(baseProsperity, standingBaseProsperity(tier, tradeRoute, drawnRoster, config, drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, incomeNormalized), config, drawnRoster); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
+  const { prosperity, prosperityStanding } = deriveProsperityLabels(baseProsperity, standingBaseProsperity(tier, tradeRoute, drawnRoster, config, drawnRoster === institutions ? instNames : resolveNativeEconomicInputs(config, drawnRoster).institutionNames, incomeNormalized), config, drawnRoster); dropLuxuryWhereNoCoin(primaryImports, prosperity, tier); // COHERENCE-UPKEEP-5 (R3): beside the printed label, the label with no crisis in force, the one draw replayed
   // TAIL-DEFECON-4 (03703, X9 03932): a trade that 'thrives' and 'draws customers from surrounding settlements' is not
   // said of a place whose own label is Subsistence, Struggling or Poor; it keeps the alchemist's existing plain line.
   // The label is derived AFTER trueIncomeDesc (above), and nothing between reads a desc. No draw.
@@ -882,7 +882,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     };
 };
 import { speakTierNoun } from '../../domain/display/stateProse/stateProseKernel.js'; import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js'; // at the END on purpose: this file's writes are cited by LINE; the Gate Tolls line speaks the tier noun (lane TIER-NOUN-POOLS, tests/generators/tierNounPoolDraws.test.js)
-import { buildPrimaryTradeLists, sayHowLittleGrain } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
+import { buildPrimaryTradeLists, dropLuxuryWhereNoCoin, keepServicesKnownAbroad, sayHowLittleGrain } from './primaryTradeLists.js'; // at the END for the same reason: the pre-chain trade lists, extracted for the cohesion ceiling (LANDING-3)
 import { excludedHere, seatForcedExports } from './forcedExports.js'; // at the END for the same reason
 import { keepOf, boughtShare } from '../../domain/facts/keep.js';
 import { goodsOnlyRefusedChainsMake } from '../../domain/chainYield.js'; // at the END for the same reason: COHERENCE-AGREE-6 (F2), the export bonus asks the one predicate

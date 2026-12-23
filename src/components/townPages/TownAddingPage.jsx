@@ -132,6 +132,12 @@ const isChoice = (thing, change) => {
  * @param {{ kind: string, saveId: string | number, onClose: () => void }} props
  */
 export default function TownAddingPage(props) {
+  // each page belongs to its settlement: handed another, it begins anew, and what was still being worked for the first lands nowhere
+  return <PageOfKind key={`${props.kind} ${props.saveId}`} {...props} />;
+}
+
+/** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
+function PageOfKind(props) {
   const kind = String(props.kind || '');
   if (kind === 'rumours:add' || kind.startsWith('rumour:')) return <TownRumoursPage {...props} />; // RUMOURS EDIT 1, REMOVING 1: a new rumour, and one rumour from its quill
   if (kind === 'powers') return <TownPowersPage {...props} />; // TOWN SECOND 7, unit 6: the town's powers by name, from the quill on the Power tab

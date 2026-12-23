@@ -68,8 +68,10 @@ function xMaxAuthored(tier) {
  *  Re-keyed by identity 2026-11-04 at the rung-1 landing (LANDING-2): F6 read 1.89 / 2.05 / 2.17 / 2.23 at its
  *  own lane tip; composed onto the window branch (6d84aa834) the same function reads 2.04 / 2.13 / 2.57 / 2.73,
  *  because the window carries exempt rows F6's base did not. Measured at 6d84aa834 and at the landed tip
- *  alike; no draw moved (the constant is the test's reading of the catalogue, not a dial). */
-const X_MAX_AUTHORED = Object.freeze({ thorp: 1.27, hamlet: 1, village: 2.04, town: 2.13, city: 2.57, metropolis: 2.73 });
+ *  alike; no draw moved (the constant is the test's reading of the catalogue, not a dial).
+ *  Read again 2026-12-23: the everyday trades (smith, carpenter, cobbler, alehouse, midwife, baker) and the houses a
+ *  village or a town has sometimes stand outside the factor now, so X grows from 1 / 2.04 / 2.13 / 2.57 at hamlet to city. */
+const X_MAX_AUTHORED = Object.freeze({ thorp: 1.27, hamlet: 1.3, village: 6.64, town: 8.18, city: 4.42, metropolis: 2.73 });
 
 // Re-keyed by identity 2026-11-04 (rung-1 pins, unit 1): the realised table was calibrated at
 // x46-3's own base, metropolis catalogue sum 59.27. Composed onto the window branch, one authored
@@ -79,10 +81,10 @@ const X_MAX_AUTHORED = Object.freeze({ thorp: 1.27, hamlet: 1, village: 2.04, to
 // catalogue PLUS the named moves, so any OTHER change still reds and still calls for --calibrate.
 // Re-keyed by identity 2026-11-04 (the rung-1 landing, LANDING-2): RUNG1B-F1 (5e9ffb220) added the
 // 'Village watch' row at village 0.2 after the calibration (absent before, so 0 -> 0.2), named the same way.
-const CATALOGUE_MOVES_SINCE_CALIBRATION = Object.freeze({
-  village: [['Village watch', 0, 0.2]],
-  metropolis: [['Dragon resident', 0.1, 0.06]],
-});
+// EMPTY AGAIN 2026-12-23: the curve was measured anew on the catalogue as it stands (the everyday trades, the lord's
+// houses, the village's militia and watch), so nothing has moved since. The next move is named here by row, or measured.
+/** @type {Readonly<Record<string, ReadonlyArray<readonly [string, number, number]>>>} */
+const CATALOGUE_MOVES_SINCE_CALIBRATION = Object.freeze({});
 
 describe('X-46 car 3 — the density factor', () => {
   it('the catalogue moves named since the calibration are the catalogue\'s current chances', () => {
@@ -135,7 +137,9 @@ describe('X-46 car 3 — the density factor', () => {
   // realised(d) is measured over the SCALABLE rows only, so realised(0) = 0 by construction, and the floor
   // is: d ≥ 0 everywhere, d > 0 wherever target_scalable > 0. (Before: "every target ≥ 1 house (U9) and
   // above realised(0)", red at thorp 5–6 and village 75–99 since PINS' exempt rows drew at d = 0.)
-  it('d(pop, X) is the inverse of realised_scalable(d) at expectedHousesAt(pop) − R − X; 0 exactly where nothing is left; clamped at 4', () => {
+  // Since 2026-12-23 the target is never less than ONE house, so d > 0 everywhere: where the musts and the everyday
+  // trades took all the room, one small village held the same houses as the next.
+  it('d(pop, X) is the inverse of realised_scalable(d) at expectedHousesAt(pop) − R − X, at one house where less is left; clamped at 4', () => {
     const realisedAt = (points, d) => {
       for (let i = 1; i < points.length; i += 1) {
         const [d0, r0] = points[i - 1]; const [d1, r1] = points[i];
@@ -151,14 +155,12 @@ describe('X-46 car 3 — the density factor', () => {
       for (const X of [0, X_MAX_AUTHORED[tier] / 2, X_MAX_AUTHORED[tier], 3]) {
         for (let k = 0; k <= 10; k += 1) {
           const P = Math.round(min * (max / min) ** (k / 10));
-          const target = expectedHousesAt(P) - R - X;
+          const target = Math.max(1, expectedHousesAt(P) - R - X);
           const d = densityFactor(tier, P, X);
-          expect(d, `${tier} @ ${P}, X ${X}`).toBeGreaterThanOrEqual(0);
+          expect(d, `${tier} @ ${P}, X ${X}: target ${target}`).toBeGreaterThan(0);
           expect(d).toBeLessThanOrEqual(4);
-          if (target <= 0) expect(d, `${tier} @ ${P}, X ${X}: nothing left to scale`).toBe(0);
-          else expect(d, `${tier} @ ${P}, X ${X}: target ${target}`).toBeGreaterThan(0);
           if (target >= points[points.length - 1][1]) expect(d).toBe(4); // the tier's ceiling
-          else if (target > 0) expect(realisedAt(points, d)).toBeCloseTo(target, 9);
+          else expect(realisedAt(points, d)).toBeCloseTo(target, 9);
         }
       }
       // With no exempt row standing (X = 0) every population of every band has room: d > 0 (U9 holds).
@@ -166,37 +168,53 @@ describe('X-46 car 3 — the density factor', () => {
     }
   });
 
-  // THE d = 0 POPULATIONS, PINNED (the chair's ruling (5)): the band bottoms where the anchor leaves no
-  // room above the required rows and the exempt rows' largest authored expectation (the route × terrain
-  // that admits the most exempt rows, authored chances, neutral sliders: X_MAX_AUTHORED). A future anchor,
-  // R or exempt-row change moves these and reds here. Read 2026-11-04 at the RUNG1B-F6 tip.
+  // THE POPULATIONS WITH ROOM FOR ONE HOUSE ALONE, PINNED (the chair's ruling (5), then d = 0): the band bottoms where the
+  // anchor leaves less than one house above the required rows and the exempt rows' largest authored expectation (the
+  // route × terrain that admits the most exempt rows, authored chances, neutral sliders: X_MAX_AUTHORED). A future anchor,
+  // R or exempt-row change moves these and reds here. Since 2026-12-23 the factor keeps room for one house more, so d is 0
+  // nowhere. Read 2026-11-04 at the RUNG1B-F6 tip.
   // X is read without a draw against the empty roster, which is the draw's own chance only while no
-  // exempt row can lose its roll to the roster: no exclusive group, exclusion condition or row guard.
-  it('no density-exempt row carries an exclusive group, an exclusion condition or a row guard (X is draw-free)', () => {
+  // exempt row can lose its roll to the roster: no exclusion condition, no row guard, and no exclusive group whose
+  // other rows of the same size are drawn BEFORE it (2026-12-23: a row alone in its group at its size loses nothing).
+  it('no density-exempt row carries an exclusion condition or a row guard, and no exclusive group it could lose its roll to (X is draw-free)', () => {
     const carrying = [];
+    /** Rows with an earlier rival of their group: how much of a house X counts too much, at the rival's scaled chance. @type {Record<string, number>} */
+    const lost = {};
     for (const tier of TIER_ORDER) {
-      for (const group of Object.values(institutionalCatalog[tier])) {
-        for (const [name, row] of Object.entries(group)) {
-          if (row.required || isFabricRow(tier, name) || !isDensityExempt(tier, name)) continue;
-          if (row.exclusiveGroup || row.exclusionConditions?.length || institutionRowGuards(tier, name)) carrying.push(`${tier}|${name}`);
-        }
+      const rows = Object.values(institutionalCatalog[tier]).flatMap((group) => Object.entries(group));
+      for (const [at, [name, row]] of rows.entries()) {
+        if (row.required || isFabricRow(tier, name) || !isDensityExempt(tier, name)) continue;
+        if (row.exclusionConditions?.length || institutionRowGuards(tier, name)) carrying.push(`${tier}|${name}`);
+        if (!row.exclusiveGroup) continue;
+        const earlier = rows.slice(0, at).filter(([, other]) => other.exclusiveGroup === row.exclusiveGroup);
+        if (!earlier.length) continue;
+        const d = densityFactor(tier, tierBudgetTerms(tier).midpoint, X_MAX_AUTHORED[tier]);
+        const open = earlier.reduce((left, [other, r]) => left * (1 - (isDensityExempt(tier, other) ? r.baseChance : scaleChance(r.baseChance, d))), 1);
+        lost[`${tier}|${name}`] = Number((row.baseChance * (1 - open)).toFixed(3));
       }
     }
     expect(carrying).toEqual([]);
+    // The one there is: a village's elders may have settled things among themselves before its lord's steward is asked.
+    expect(Object.keys(lost)).toEqual(["village|Lord's steward"]);
+    for (const [key, houses] of Object.entries(lost)) expect(houses, `${key}: X may count at most a twentieth of a house too much`).toBeLessThan(0.05);
   });
 
-  it('pins the d = 0 populations by tier at the largest authored X', () => {
+  it('pins, by tier, the populations with room for one house alone at the largest authored X, and d is 0 for none', () => {
     expect(TIER_ORDER.map((tier) => Number(xMaxAuthored(tier).toFixed(4)))).toEqual(TIER_ORDER.map((tier) => X_MAX_AUTHORED[tier]));
     /** @type {Record<string, [number, number, number] | null>} */
-    const zero = {};
+    const one = {};
     for (const tier of TIER_ORDER) {
       const { min, max } = POPULATION_RANGES[tier];
       const ps = [];
-      for (let P = min; P <= Math.min(max, 20000); P += 1) if (densityFactor(tier, P, X_MAX_AUTHORED[tier]) === 0) ps.push(P);
-      zero[tier] = ps.length ? [ps[0], ps[ps.length - 1], ps.length] : null;
+      const least = densityFactor(tier, min, 1000); // no room at all is still room for one house
+      expect(least, tier).toBeGreaterThan(0);
+      for (let P = min; P <= Math.min(max, 20000); P += 1) if (densityFactor(tier, P, X_MAX_AUTHORED[tier]) === least) ps.push(P);
+      one[tier] = ps.length ? [ps[0], ps[ps.length - 1], ps.length] : null;
     }
     // Re-keyed 2026-11-04 (LANDING-2) with X_MAX_AUTHORED above: village [75, 95, 21] -> [75, 100, 26] at X 2.04.
-    expect(zero).toEqual({ thorp: [5, 6, 2], hamlet: null, village: [75, 100, 26], town: null, city: null, metropolis: null });
+    // Re-keyed 2026-12-23: where a land admits every exempt row, the everyday trades leave a small village or a small town
+    // room for one house more: at X 6.64 a village, at X 8.18 a town; d = 0 stood at a thorp of 5 and 6 before.
+    expect(one).toEqual({ thorp: [5, 15, 11], hamlet: [20, 32, 13], village: [75, 165, 91], town: [300, 408, 109], city: null, metropolis: null });
   });
 
   it('is 1 where no population is known; scaleChance clamps the product to [0, 1]', () => {
@@ -207,10 +225,12 @@ describe('X-46 car 3 — the density factor', () => {
     expect(scaleChance(0.5, 0.5)).toBe(0.25);
   });
 
-  it('the step function is gone: a 2,500-person town draws more than twice the houses of a 300-person town', () => {
+  // Re-aimed 2026-12-23 with the anchors (300 people 14.3 -> 17.9 houses, 2,500 as before): against the curve's own step, not a
+  // fixed "twice", which stood at four fifths of the curve's step then as this does now.
+  it('the step function is gone: a 2,500-person town draws as many houses more than a 300-person town as the curve says', () => {
     const small = mean(housesAt('town', 300, 12));
     const large = mean(housesAt('town', 2500, 12));
-    expect(large).toBeGreaterThan(2 * small);
+    expect(large - small).toBeGreaterThan(0.8 * (expectedHousesAt(2500) - expectedHousesAt(300)));
   }, 120_000);
 
   // The design's promise is 10% (§4), measured by scripts/audit/institution-budget-measure.mjs at

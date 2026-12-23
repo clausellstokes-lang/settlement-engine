@@ -4,6 +4,8 @@
 No commit after 53284a43aa changes a file under src or supabase, and none is held back; the one after it (c015cbaf2) moves a test's count.
 All eighteen cures, S1 to S18, are laid, each with its test in its commit, red before and green after.
 S18: laid at e39c3aeb9 for every event that takes the line; its reader (shapingEvent.js) knows the new wording and the old.
+S18, does it hold for every event: it contradicts itself for none. "The place was rebuilt afterwards" is meant word for word after a fire or a
+flood; after an uprising, a plague, a scandal or a schism it holds only as a figure of speech. No line of the forge was changed for this.
 Rows 0 to 199 and every named row were run once more at c015cbaf2: no fault of these kinds is left but those under LEFT, and no new kind.
 S1 to S7, S12 and S17 move no freshly forged town (six sizes, 20 seeds, the same hashes).
 S8 to S11, S13 to S16 and S18 move letters: the stored towns that turn red are listed below. Nothing is recorded.
@@ -104,6 +106,10 @@ S17 A line of the pool saved as it was, with somebody gone: the choice is let go
 S18 The reader keeps the older wording beside the new one, for saved settlements.
 
 ## LEFT, AND WHY
+Rows 474, 610 and 690 (S5), looked at on the final code: the crisis put back stands.
+Row 216 (S2): a power the forge made at nought, given a small share by a slider, still leaves the list in that same step, so the slider does
+   not do what was asked. Its people are cleared with it; its conflict keeps it by name alone, as the page rules. Not cured: seen after
+   the chair's word that the forge changes no more. The place to look is pushedPowers.js :: settlePushed.
 The rows still tell: a conflict with a power that left, and a forced service the world's law holds back (both as the page rules); a seat that nobody
 is named to after its house was taken out, or a ruler was chosen in a tiny place (it prints "No one is named to the seat."); the Arcane
 raised by a DM's own slider where magic is off (adding it by hand stays as it is, S9).

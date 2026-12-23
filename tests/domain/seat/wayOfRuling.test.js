@@ -38,12 +38,13 @@ describe('a new holder rolls its way once', () => {
 });
 
 describe('the leanings', () => {
-  test('the makeup is one of three or none, and nothing where one power stands alone', () => {
+  test('the makeup is one of three or none, and a power with no other beside it is far ahead', () => {
     expect(makeupOf(50, [20, 5])).toBe('far_ahead');
     expect(makeupOf(50, [21])).toBe(null);
     expect(makeupOf(40, [30])).toBe('near_equal');
     expect(makeupOf(22, [21, 20, 19, 18])).toBe('many_small');
-    expect(makeupOf(100, [])).toBeNull();
+    expect(makeupOf(100, [])).toBe('far_ahead'); // no other power counts: nobody to share the rule with (2026-12-23)
+    expect(makeupOf(0, [])).toBeNull();
   });
 
   test('each is read where it stands: walls to a town, the citadel above; the tower only for the Mages, and only alone', () => {

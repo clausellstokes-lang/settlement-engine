@@ -123,7 +123,7 @@ The owner's steps (docs/DESIGN_ENGINE_SERVICE.md "What the owner does"), once:
    and a capacity of 0 closes forging without an account. An account is never counted there.
    The changes of a saved settlement have a count of their own, `TOWN_CHANGE_RATE_LIMITS` in the
    same file (90 a minute and 1,000 a day per account; staff unlimited): it never touches the count
-   of forgings, and one change may take more than one request (`WORK_BUDGET_MS`, 1,200 ms of
+   of forgings, and one change may take more than one request (`WORK_BUDGET_MS`, 1,000 ms of
    working a request).
 
 The order, every time it is turned on:

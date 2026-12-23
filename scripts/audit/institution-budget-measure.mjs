@@ -108,10 +108,16 @@ if (CALIBRATE !== null) {
     }
     const midpoint = Math.round(Math.sqrt(ORIGINAL[tier].min * ORIGINAL[tier].max));
     // realised_scalable(d): the mean SCALABLE house count (RUNG1B-F6; before it, all houses − R).
-    const points = CALIBRATION_DS.map((d) => {
+    const counted = CALIBRATION_DS.map((d) => {
       forced(d);
       return [d, mean(cell(tier, midpoint, CALIBRATE, 'cal', 'scalable'))];
     });
+    // What stands at d = 0 was not drawn at a scaled chance: the seat put its plain house (a Village reeve, a Town
+    // council) where an exempt lord's house denied it (`src/domain/seat/houseThatFits.js`). It is taken off the whole
+    // row, so realised_scalable(0) = 0 as defined. A run whose `--ds` leaves 0 out is counted with it.
+    const [d0, n0] = counted[0];
+    const seats = d0 === 0 ? n0 : (forced(0), mean(cell(tier, midpoint, CALIBRATE, 'cal', 'scalable')));
+    const points = counted.map(([d, n]) => [d, Math.round((n - seats) * 1000) / 1000]);
     calibration[tier] = { midpoint, seeds: CALIBRATE, R, points };
   }
   delete process.env.X46_FORCE_D;

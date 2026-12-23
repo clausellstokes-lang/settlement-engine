@@ -735,6 +735,9 @@ function writeStoryRows(record, gaps) {
   }
 }
 
+/** Whether the food record says the place grows all it eats. @param {{ economicState?: unknown }} record */
+const growsAllItEats = (record) => Number(/** @type {{ foodSecurity?: { foodRecord?: { grownPct?: unknown } | null } | null } | null | undefined} */ (record?.economicState)?.foodSecurity?.foodRecord?.grownPct) >= 100;
+
 /**
  * The words the birth brings in for the houses that buy and work their material (above), in order, none the list holds.
  * @param {{ config?: Record<string, unknown> | null, economicState?: { primaryImports?: unknown } | null,
@@ -780,6 +783,7 @@ export function importsBroughtAtBirth(record, seed) {
       // the good once: a ground whose yield the list already brings by name ("Grain (a little, beside its own harvest)") is
       // not bought in twice ("Bulk grain (local grain fields depleted)" beside it: the coherence receipt's doubled grain)
       const good = Object.prototype.hasOwnProperty.call(SPENT_GROUND_YIELD, String(c.resourceKey)) ? SPENT_GROUND_YIELD[String(c.resourceKey)] : '';
+      if (good === 'grain' && growsAllItEats(record)) continue; // a town that grows all it eats buys no grain for want of a field (COHERENCE-AGREE-3)
       if (good && [...have, ...add].some((imp) => bringsGood(imp, good, inst))) continue;
       const word = resourceShortageImport(String(c.resourceKey));
       if (!word) continue;
