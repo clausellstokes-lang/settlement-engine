@@ -323,7 +323,6 @@ describe('item 3′ (ii): every page that prints a chain\'s outputs reads the le
     const root = new URL('../..', import.meta.url).pathname;
     const EXEMPT = {
       'src/components/new/SupplyChainsPanel.jsx': 'the Compendium\'s ChainRow (mounted only by compendium/SupplyChainsManager.jsx): a discovered or custom chain in the abstract, no town and no status',
-      'src/components/admin/usage/pickedNames.js': 'the developer page\'s list of names (USAGE 1): the outputs of the catalogue\'s own chains, no settlement, no status, no chain printed',
       'src/pdf/lib/customSupplyChains.js': 'the custom chains\' view-model: user-confirmed chains outside the exporter, with their own activation state',
       'src/pdf/lib/viewModelBodySlices.js': 'a projection, not a page: its chain rows are printed by EconomicsTrade.jsx, which reads the leaf',
     };
