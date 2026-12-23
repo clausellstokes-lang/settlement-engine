@@ -14,6 +14,12 @@
  *   (Re-keyed by identity at the floor fix: the first fixture, Taidao, is floor-limited, a named limit.)
  * - Cnocham (ar28-create-16): Merchant oligarchy; the banker takes the third seat from the chief magistrate.
  * - Aryakudi (ar28-create-9): Military Council, already two soldiers of three; untouched.
+ * RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): the three towns
+ * are governed by others today or hold no seat the pass takes. Each arm stands on the lowest of its family that shows its case, read with the pass off and on:
+ * - Endagebeya (ar28-create-262): an Arcane Senate. As dealt its third seat was the customs collector's; the golem-master (category magic) takes it. Read by the
+ *   house table (the librarian counted as magic) the librarian takes it.
+ * - Castrumorium (ar28-create-1): Merchant oligarchy; the master of granaries takes the third seat from the potter.
+ * - Majdal al-Sukkar (ar28-create-139): Military Council, already two soldiers of three; untouched.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -56,13 +62,13 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
-    town.dagoy = born(527, 'metropolis');
-    town.cnocham = born(16, 'city');
-    town.aryahalli = born(9, 'town');
+    town.dagoy = born(262, 'metropolis');
+    town.cnocham = born(1, 'city');
+    town.aryahalli = born(139, 'town');
   }, 180000);
 
   it('the fixtures: each governing line claims one kind', () => {
-    expect([town.dagoy.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Bukkskaal', 'Ynys Golau', 'Piparbhāvi']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
+    expect([town.dagoy.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Endagebeya', 'Castrumorium', 'Majdal al-Sukkar']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
     const kinds = (/** @type {any} */ t) => claimedKindsOf(t.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).desc);
     expect(kinds(town.dagoy)).toEqual(['magic']);
     expect(kinds(town.cnocham)).toEqual(['economy']);
@@ -73,18 +79,21 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
     // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same three seats and the same
     // librarian anew, by card id (was Kolbeinn Amlethsson, Freya Gislason, Magnr Ubbason (the circle-keeper); Asdis Rognvaldsson)
     // RE-AIMED 2026-12-21 by NAMES 4 (the owner's order of 18:39 UTC on 2026-12-20): the third seat's same card, its byname in Old Norse (was Jokull the Watchful)
-    expect(seatsOf(town.dagoy)).toEqual({ 1: 'Dagvid', 2: 'Geirvé Erlendardóttir', 3: 'Stíg inn ósvífi' });
-    const librarian = town.dagoy.npcs.find((/** @type {any} */ c) => c.name === 'Thurid Gisladottir');
+    expect(seatsOf(town.dagoy)).toEqual({ 1: 'Tasfa Seyon son of Walda Giyorgis', 2: 'Samuel son of Samra Krestos', 3: 'Walatta Dengel daughter of Estifanos' });
+    const librarian = town.dagoy.npcs.find((/** @type {any} */ c) => c.name === 'Walatta Maryam daughter of Tasfa Seyon');
+    expect(librarian.title, 'premise: the librarian, unseated').toBe('the librarian');
     expect(ofClaimedKind(librarian, ['magic'])).toBe(false); // anchored: the librarian's house reads arcane; its card is category `other`
   });
 
   it('one seat changes where one is needed; a three already mostly of the kind is untouched', () => {
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Celtic-inspired row names the same three seats
     // anew, by card id (was Líadan O'Mahony, Scáthach Tobin, Blathnaid MacCulloch)
-    expect(seatsOf(town.cnocham)).toEqual({ 1: 'Caridwen ferch Vrien', 2: 'Penardun ferch Cynwrig', 3: 'Enrydreg Ddu' });
+    expect(seatsOf(town.cnocham)).toEqual({ 1: 'Visellia', 2: 'Anicius Romanus', 3: 'Manilia Campana' });
     // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same three seats anew, by card id
     // (npc_citadel, npc_town_granary, npc_town_watch; was Priya Basu, Manish Patil, Shanti Mukhopadhyay)
-    expect(seatsOf(town.aryahalli)).toEqual({ 1: 'Shāntidevī daughter of Nonaka', 2: 'Jayarāja son of Panchachandra', 3: 'Tejasvatīdevī daughter of Shringāra' });
+    expect(seatsOf(town.aryahalli)).toEqual({ 1: 'Shahib al-Ansī', 2: 'Badr al-Maāfirī', 3: 'Alā al-Tayyib' });
+    const seated = Object.values(seatsOf(town.aryahalli)).map((name) => town.aryahalli.npcs.find((/** @type {any} */ c) => c.name === name));
+    expect(seated.filter((c) => ofClaimedKind(c, ['military'])).length, 'premise: two soldiers of three').toBe(2);
   });
 
   it('each town is dealt once: importance reads the new seats, and the DM view\'s ruling three are the seats', () => {

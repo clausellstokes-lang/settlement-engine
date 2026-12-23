@@ -59,7 +59,9 @@ const RED = [
   ['r2r-thorp-28', ELDER, 'acts as de facto voice for the', 'is the person everyone goes to first'],
   ['r2r-thorp-49', ELDER, 'acts as de facto voice for the', 'is the person everyone goes to first'],
   ['r2r-city-39', OLIGARCHY, 'belongs solely to the wealthy merchant families', 'Civic power rests with the wealthy merchant families'],
-  ['r2s-occupied-town-1', OLIGARCHY, 'belongs solely to the wealthy merchant families', 'Civic power rests with the wealthy merchant families'],
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): occupied-town-1 -> -28,
+  // the lowest of its family that holds the oligarchy whose original the record refuses
+  ['r2s-occupied-town-28', OLIGARCHY, 'belongs solely to the wealthy merchant families', 'Civic power rests with the wealthy merchant families'],
   ['r2r-town-10', OLIGARCHY, 'monopolize power here', 'hold the seat of power here'],
   ['r2r-city-43', OLIGARCHY, 'monopolize power here', 'hold the seat of power here'],
   ['r2r-town-45', OLIGARCHY, 'hold exclusive civic power', 'hold the civic offices'],

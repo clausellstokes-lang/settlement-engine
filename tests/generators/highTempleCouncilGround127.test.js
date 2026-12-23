@@ -21,16 +21,20 @@ import { factsOf } from '../../src/domain/facts/factsOf.js';
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json'; // the census's V corpus
-const HTC_CITIES = ['dp-city-2', 'dp-city-20', 'dp-city-35', 'dp-city-46', 'dp-city-69', 'dp-city-128', 'dp-city-134', 'dp-city-136'];
+// RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+// dp-city-128 prints another name now and no other city of the plan (0 to 149) prints this one; the eighth is dp-city-171, the lowest past the plan, born by
+// the one config every city row of the plan carries.
+const HTC_CITIES = ['dp-city-2', 'dp-city-20', 'dp-city-35', 'dp-city-46', 'dp-city-69', 'dp-city-134', 'dp-city-136', 'dp-city-171'];
 
 describe('127-12: wherever "High Temple Council" prints, a church stands', () => {
   /** @type {any[]} */ const towns = [];
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
+    const cityConfigs = new Set(rows.filter((/** @type {any} */ r) => r.size === 'city').map((/** @type {any} */ r) => JSON.stringify(r.config)));
+    expect(cityConfigs.size, 'premise: every city of the plan is born by one config').toBe(1);
     for (const seed of HTC_CITIES) {
-      const row = rows.find((/** @type {any} */ r) => r.seed === seed);
-      towns.push(generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} }));
+      towns.push(generateSettlementPipeline(birthConfig(JSON.parse([...cityConfigs][0])), null, { seed, customContent: {} }));
     }
   });
 

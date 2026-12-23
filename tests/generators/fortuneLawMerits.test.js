@@ -28,7 +28,7 @@
  *       law atom of the political-flavour pool is a floor, so no stored line is contradicted.
  *   (5) THE RUNG IS NEVER READ (the chair's ruling of 19:33 UTC): a born place with a capture rung and the same place
  *       without one, equal in every served band, carry the same merits and the same score; and a place BORN captured
- *       (hxd-metropolis-73, rung `corrupted`, a weathered catastrophe) carries its merit.
+ *       (hxd-metropolis-73 until 2026-12-23, now -239: rung `corrupted`, a lasting place) carries its merit.
  *   (S) EVERY INPUT IS SERVED (the chair's ruling of 19:38 UTC): on every forced birth, the merits recomputed from the
  *       SHARED read (`toPublicSafe`, then the veil with every hideable grouping and every field class of every card
  *       kind hidden) equal the owner's, and so do the score and its terms the shared page carries.
@@ -89,6 +89,10 @@ const SEEDS = [
   ['hxd-metropolis-73'], ['hxd-city-15'], ['hxd-thorp-2'], ['hxd-town-0'], ['hxd-city-2'],
   ['hxr-metropolis-30', DIALS], ['hxr-town-42', DIALS], ['hxr-village-3', DIALS], ['hxr-hamlet-22', DIALS], ['hxr-town-30', DIALS],
   ['visitor-thorp-52', VISITOR], ['visitor-hamlet-139', VISITOR], ['visitor-village-8', VISITOR],
+  // THE FLOORS STAND, THE SAMPLE GROWS (2026-12-23, RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): no town above stands at Endorsed
+  // through its merits, is born captured with one, or holds both. The lowest of their families that do: hxd-thorp-0 (Endorsed), hxd-metropolis-239 (born
+  // corrupted, lasting), hxd-metropolis-130 (the pinned town), visitor-village-185 (both merits)
+  ['hxd-thorp-0'], ['hxd-metropolis-239'], ['hxd-metropolis-130'], ['visitor-village-185', VISITOR],
 ];
 const sizeOf = (/** @type {string} */ seed) => seed.split('-')[1];
 /** @param {string} seed @param {object|undefined} dials @param {unknown} [law] the marker forced AFTER birthConfig;
@@ -191,12 +195,14 @@ describe('U5a (f) — BORN under law 2: the stored band, the points, never below
     }), 'every merited town of the arm');
   });
 
-  it('hxd-metropolis-91, pinned from the fortune terms: born 46, merited to 56, its ruler second, cut 3, stored 53 (Tolerated)', () => {
-    // 2026-12-22: under the grid of governments this town's ruler stands first, so the arm takes the town as the law before it bears it
-    const town = /** @type {any} */ (generateSettlementPipeline({ ...configOf('hxd-metropolis-91', undefined, LIT), _seatLawVersion: 2 }, null, { seed: 'hxd-metropolis-91', customContent: {} }));
+  it('hxd-metropolis-130, pinned from the fortune terms: born 46, merited to 56, its ruler second, cut 3, stored 53 (Tolerated)', () => {
+    // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): hxd-metropolis-91
+    // is weathered no more (and no metropolis of its first four hundred shows the pin under the older law it was read by) -> -130, the lowest that does under the
+    // grid of governments itself: every figure of the pin is the same, but the four terms that make the 46
+    const town = LAW2.find((x) => x.seed === 'hxd-metropolis-130')?.town;
     const pl = town.powerStructure.publicLegitimacy;
     const { prosperity, safety, defense, food, merits, [PLACE_BREAKDOWN_KEY]: place } = pl.breakdown;
-    expect({ prosperity, safety, defense, food }).toEqual({ prosperity: 8, safety: -12, defense: 0, food: 0 });
+    expect({ prosperity, safety, defense, food }).toEqual({ prosperity: 0, safety: 0, defense: -4, food: 0 });
     const born = Math.max(0, Math.min(100, 50 + prosperity + safety + defense + food));
     expect(born).toBe(46);
     expect(meritsOf(town)).toEqual(['weathered']);
@@ -327,8 +333,8 @@ describe('U5a (5) — the capture rung is never read: one score on the owner\'s 
     return copy;
   };
 
-  it('a place BORN captured carries its merit (hxd-metropolis-73)', () => {
-    const town = LAW2.find((x) => x.seed === 'hxd-metropolis-73')?.town;
+  it('a place BORN captured carries its merit (hxd-metropolis-239)', () => {
+    const town = LAW2.find((x) => x.seed === 'hxd-metropolis-239')?.town;
     expect(['corrupted', 'capture'].filter((r) => CAPTURE_RUNGS.includes(r))).toContain(town.powerStructure.criminalCaptureState);
     expect(meritsOf(town).length).toBeGreaterThan(0);
     expect(town.powerStructure.publicLegitimacy.breakdown.merits).toBe(STANDING.meritPoints * meritsOf(town).length);

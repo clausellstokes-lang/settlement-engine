@@ -32,7 +32,11 @@ const CASES = Object.freeze([
   ['rvf-wartime-thorp-2', 'thorp', 'wartime', 'War Council'],
   ['rvf-famine-thorp-0', 'thorp', 'famine', 'Grain Holders'],
   ['rvw-thorp-86', 'thorp', null, 'The Highborn Circle'],
-  ['rvw-hamlet-66', 'hamlet', null, 'Monster Hunters / Adventurers'],
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement): no random hamlet of
+  // seven hundred lists the Monster Hunters, and in none of four hundred hamlets under monsters would the fold cut them. The hamlet's row stands on the next
+  // family this file uses, its lowest that meets the premise in both arms: the office's face folded, the power seated by the plan, and cut by the bare count
+  // (measured with `seatFacesFoldedByDualHat` returning nought: the Elder Council alone)
+  ['rvf-slave_revolt-hamlet-166', 'hamlet', 'slave_revolt', 'Revolt Leadership'],
   ['rvf-politically_fractured-hamlet-3', 'hamlet', 'politically_fractured', 'The Independent Bloc'],
 ]);
 
@@ -48,10 +52,10 @@ const CASES = Object.freeze([
  * thorps 8 (8), random-crisis thorps 1 (1). The other five meet the premise lit as they stand (folded, and seated by the
  * plan; the occupation's and the fractured realm's three by their crisis's seated mark, which the bare count does not
  * cut, as dark). Each expected power is the dark arm's own for its crisis.
- */
+ * RE-KEYED 2026-12-23 (RUN 15, the cause below), by the same premise: the lit wartime thorp -52 -> -63. */
 const LIT_CASES = Object.freeze(CASES.map(([seed, ...rest]) => [({
   'rvf-slave_revolt-thorp-5': 'rvf-slave_revolt-thorp-53',
-  'rvf-wartime-thorp-2': 'rvf-wartime-thorp-52',
+  'rvf-wartime-thorp-2': 'rvf-wartime-thorp-63',
   'rvw-thorp-86': 'rvw-thorp-148',
 })[seed] ?? seed, ...rest]));
 

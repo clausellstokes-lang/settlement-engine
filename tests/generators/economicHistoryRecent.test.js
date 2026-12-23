@@ -40,9 +40,12 @@ describe('the economic lines that call their event recent read its age', () => {
 
 describe('the cold list\'s town, born as the app births it', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
-  it('rw3-hamlet-calm-1 (#181): an 88-year-old event is not called recent', () => {
-    const seed = 'rw3-hamlet-calm-1';
-    const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet', selectedStressesRandom: false, selectedStresses: [], _randomizePriorities: true }), null, { seed, customContent: {} }));
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+  // rw3-hamlet-calm-1 -> rw3-village-calm-26 (an 84-year-old event). Of rw3-hamlet-calm-0 to -399 none opens on the line any more (a calm
+  // hamlet's past holds an economic event once in three hundred); the village is the next size of the same family, -26 its lowest.
+  it('rw3-village-calm-26 (#181, first rw3-hamlet-calm-1): an 84-year-old event is not called recent', () => {
+    const seed = 'rw3-village-calm-26';
+    const s = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'village', selectedStressesRandom: false, selectedStresses: [], _randomizePriorities: true }), null, { seed, customContent: {} }));
     // re-keyed by identity (TAIL-NARRATIVE-5, the chair's U2): the town's 88-year economic event was "the Economic Divide"
     // when this was written; the joined line's history now names it "the Shortage" (same type, same age): the pin reads the
     // economic event the line names, not a literal name

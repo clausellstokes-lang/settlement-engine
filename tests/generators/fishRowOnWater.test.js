@@ -16,8 +16,13 @@ import { waterAccessKind } from '../../src/domain/tradeRouteSemantics.js';
 
 describe('a fishing row on water is a fish source', () => {
   beforeAll(async () => { await ensureLaws(); });
-  it('soak1k-890: the port village\'s record holds fish, and the Fishmonger\'s line is licensed by it', () => {
-    const { settlement: s, config } = birth(890);
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+  // soak1k-890 (its Fishmonger is gone) -> soak1k-512, the lowest of the soak's order: a village on the sea with a Fisher's landing and a Fishmonger, no
+  // fishing ground rolled.
+  it('soak1k-512: the port village\'s record holds fish, and the Fishmonger\'s line is licensed by it', () => {
+    const { settlement: s, config } = birth(512);
+    expect(s.institutions.map((/** @type {any} */ x) => x.name), 'premise: a fishing row and a Fishmonger stand').toEqual(expect.arrayContaining(["Fisher's landing", 'Fishmonger']));
+    expect((s.config.nearbyResources || []).filter((/** @type {string} */ r) => /fish/.test(r)), 'premise: no fishing ground rolled').toEqual([]);
     expect(waterAccessKind(config.terrainType, config.tradeRouteAccess)).toBe('maritime');
     expect(s.economicState.foodSecurity.foodRecord.foodSources).toContain('fish');
     const fishmonger = s.institutions.find((/** @type {any} */ x) => x.name === 'Fishmonger');

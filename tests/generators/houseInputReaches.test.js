@@ -40,7 +40,9 @@ const rowOf = (g) => `${g.institution} | ${g.chain} | ${g.kind}`;
 const rowsOf = (t) => (t.s.resourceAnalysis?.gaps || []).filter((/** @type {any} */ g) => g.institution).map((/** @type {any} */ g) => `${t.seed}: ${rowOf(g)}`);
 
 /** M-S NOT: a smelter fed by another input (the smallest, a town of 319; a siege; a famine; the largest, 344,689). */
-const SMELTER_FED = ['r2s-infiltrated-town-1', 'r2s-under_siege-town-1', 'r2s-famine-city-0', 'r2s-under_siege-city-3', 'r2r-metropolis-8'];
+// RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+// infiltrated-town-1 -> -2, under_siege-town-1 -> -13 (its iron ore bought in), each the lowest of its family that holds a fed smelter
+const SMELTER_FED = ['r2s-infiltrated-town-2', 'r2s-under_siege-town-13', 'r2s-famine-city-0', 'r2s-under_siege-city-3', 'r2r-metropolis-8'];
 /** M-S KEEP: the smelter no input reaches (iron, copper and gold/silver all missing), and the imported rows.
  * HELD ON A CONSTRUCTED RECORD (BIRTH-1, 2026-11-17; the chair's ruling of 06:05 UTC: the claim is not retired and not
  * loosened): the four census smelters this arm stood on (r2r-city-5, r2r-city-17, r2r-city-36, r2r-metropolis-33) are now
@@ -54,7 +56,7 @@ const SMELTER_UNFED = ['constructed-isolated-smelter'];
 const constructedSmelter = () => ({ seed: SMELTER_UNFED[0], s: { resourceAnalysis: generateResourceAnalysis('hills', [], [], [{ name: 'Smelter' }],
   { tradeRouteAccess: 'isolated' }, { primaryImports: [], localProduction: [] }) } });
 /** [seed, the imported row that still prints]: a smelter that runs on bought ore says so. */
-const SMELTER_IMPORTS = [['r2s-under_siege-town-1', 'Smelter | iron ore | imported'], ['r2r-metropolis-8', 'Smelter | gold/silver ore | imported']];
+const SMELTER_IMPORTS = [['r2s-under_siege-town-13', 'Smelter | iron ore | imported'], ['r2r-metropolis-8', 'Smelter | gold/silver ore | imported']];
 
 /** M-V NOT: a vintner on a route (the smallest, a town of 540; a famine; an occupation; the largest, 344,689), a
  * glassblower on a route (511; a famine; 2,465). */
@@ -64,7 +66,8 @@ const SMELTER_IMPORTS = [['r2s-under_siege-town-1', 'Smelter | iron ore | import
 // r2r-metropolis-8; r2r-town-55, r2s-famine-town-1, r2r-town-51), their houses are short now, beside the page's "Needed, and not
 // brought in". Measured on the 720 at the tip: 36 of 184 vintner towns on a route hold a vintner short of nothing; 0 of 13 glassblower
 // towns hold such a glassblower (no glassblower row is left).
-const ROUTE_FED = [['r2r-town-16', 'Vintner'], ['r2r-town-32', 'Vintner'], ['r2r-city-1', 'Vintner'], ['r2r-city-3', 'Vintner']];
+// RE-KEYED 2026-12-23 (RUN 15, the cause above): r2r-town-16 -> -70, the next of its family with a vintner on a route, short of nothing
+const ROUTE_FED = [['r2r-town-70', 'Vintner'], ['r2r-town-32', 'Vintner'], ['r2r-city-1', 'Vintner'], ['r2r-city-3', 'Vintner']];
 /** M-V KEEP: an isolated vintner (6,341; 55,265), an isolated glassblower, a besieged vintner (11,745; 271,164). */
 // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the owner's supply rule, BR3 (c): a cause is of ordinary times, and a siege
 // reworks nothing): the two besieged towns' vintners (r2s-under_siege-city-2, r2r-metropolis-14) now have their must bought in
@@ -72,8 +75,9 @@ const ROUTE_FED = [['r2r-town-16', 'Vintner'], ['r2r-town-32', 'Vintner'], ['r2r
 // route is shut, stands on two more towns on no road even in ordinary times, whose vintners' rows stay `missing`. SO THIS ARM
 // NOW ASSERTS THE ISOLATED FORM ONLY (the chair's AMENDMENT 2 (D)): under a siege a buyer is not `missing`; the besieged form
 // (its word on the imports, the house curtailed by the siege, never `missing`) is held by tests/domain/supplyStoryLaw.test.js
-const ROUTE_SHUT = [['r2r-city-49', 'Vintner', 'grapes'], ['r2r-metropolis-54', 'Vintner', 'grapes'], ['r2r-town-9', 'Glassblower', 'glass sand'],
-  ['r2r-metropolis-9', 'Vintner', 'grapes'], ['r2r-metropolis-44', 'Vintner', 'grapes']];
+// RE-KEYED 2026-12-23 (RUN 15, the cause above): city-49 -> -48, metropolis-9 -> -93, metropolis-44 -> -238, each the lowest of its family not used here
+const ROUTE_SHUT = [['r2r-city-48', 'Vintner', 'grapes'], ['r2r-metropolis-54', 'Vintner', 'grapes'], ['r2r-town-9', 'Glassblower', 'glass sand'],
+  ['r2r-metropolis-93', 'Vintner', 'grapes'], ['r2r-metropolis-238', 'Vintner', 'grapes']];
 
 /** @type {Array<{ seed: string, s: any }>} */ let fed = [];
 /** @type {Array<{ seed: string, s: any }>} */ let routeFed = [];

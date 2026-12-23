@@ -22,18 +22,22 @@ const fenceLines = (s) => (s.availableServices?.criminal || []).map((row) => row
 describe('the fence names a tavern only where one stands', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  // THE GUARD TOWN: the census's own birth (the 720's dials), a village of 102 under a siege, no tavern.
-  it('r2r-village-55 (no inn, tavern or ale house): the twin, never the tavern', () => {
-    const seed = 'r2r-village-55';
+  // THE GUARD TOWN: the census's own birth (the 720's dials), a village with no tavern.
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+  // r2r-village-55 (a tavern stands there now) -> r2r-village-26, the lowest of its family with a fence and no inn, tavern or ale house.
+  it('r2r-village-26 (no inn, tavern or ale house): the twin, never the tavern', () => {
+    const seed = 'r2r-village-26';
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'village' }), null, { seed, customContent: {} });
-    expect((s.institutions || []).some((i) => /\btavern|\binns?\b|\bale ?house/i.test(String(i?.name)))).toBe(false);
+    expect((s.institutions || []).some((i) => /\btavern|\binns?\b|\bale ?house/i.test(String(i?.name))), 'premise: a fence, and no inn, tavern or ale house').toBe(false);
     expect(fenceLines(s)).toEqual([QUIET]);
   });
 
   // anchored: the reader's town with a tavern keeps the tavern line
-  it('rww-town-famine-1 (a tavern stands): the tavern line', () => {
-    const seed = 'rww-town-famine-1';
+  // RE-KEYED 2026-12-23 (RUN 15, the cause above): rww-town-famine-1 (no fence works there now) -> -6, the lowest of its family with a fence and a tavern
+  it('rww-town-famine-6 (a tavern stands): the tavern line', () => {
+    const seed = 'rww-town-famine-6';
     const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: ['famine'], _randomizePriorities: true }), null, { seed, customContent: {} });
+    expect((s.institutions || []).some((i) => /\btavern/i.test(String(i?.name))), 'premise: a tavern stands').toBe(true);
     expect(fenceLines(s)).toEqual([TAVERN]);
   });
 

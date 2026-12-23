@@ -104,8 +104,13 @@ describe("FAULTS-PEOPLE 14e · a trade's hook is not dealt to a card that keeps 
   it('NEGATIVE (C5328, C5358): a castellan and a watch commander on the merchant oligarchy keep their trade lines', () => {
     const s = born('bar0-city-under_siege+famine-rand-47');
     const hookOf = (/** @type {string} */ role) => plotHookText(s.npcs.find((n) => n.role === role)?.plotHooks?.[0]).trim();
-    expect(hookOf('the castellan')).toBe('They have made something flawed for someone important, and it has not failed yet.'); // HOOKS 1 (2026-12-21): re-aimed, the economy list doubled and the roll lands by its size; still a trade's line
-    expect(hookOf('the watch commander')).toBe('A sum is missing from their strongbox, and the only other key is held by the person they trust most.'); // HOOKS 1 (2026-12-21): re-aimed with the line above
+    // RE-KEYED BY IDENTITY 2026-12-23 (RUN 15; the forge's figures set for the opening, 3d53e4737e to d4c98b156a, draw another line of the same pool):
+    // the case reads the pool it means, the economy list's lines that presume a trade, and first that each card's seats keep it a trade
+    const trade = tradeLines();
+    for (const role of ['the castellan', 'the watch commander']) {
+      expect(keepsNoTrade(s, s.npcs.find((n) => n.role === role)), `premise: ${role} sits on a power of trade`).toBe(false);
+      expect(trade.has(hookOf(role)), `${role} keeps a trade line: "${hookOf(role)}"`).toBe(true);
+    }
     // C5296 beside them: the garrison commander (one seat, the Garrison Bloc) no longer holds the market's price-fixing
     expect(hookOf('the garrison commander'), 'the garrison commander keeps one hook').not.toBe('');
     expect(hookOf('the garrison commander')).not.toMatch(/price-fixing/); // anchored: the card's one hook is pinned non-empty on the line above, beside its two siblings printed in full
@@ -148,8 +153,10 @@ const twinOf = () => /** @type {any} */ (TITLE_LINES).TITLE_LINE_TWINS?.presenta
 // the towns of the seat's populations where the welcoming row was dealt: no catch landed (the fish bought in, or none) and
 // a catch landed (the town's own water)
 const FISH_TOWNS = [
-  'r2r-town-29', 'r2r-metropolis-28', 'r2r-metropolis-45', 'r2r-metropolis-58', 'r2s-recently_betrayed-city-2',
-  'r2s-monster_pressure-city-3', 'r2s-slave_revolt-town-0', 'bar0-town-occupied-rand-45', 'bar0-metropolis-calm-rand-45',
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement),
+  // the lowest of each family (born under law 2) with the welcoming row and no catch landed: r2r-town-29 -> -72, r2s-slave_revolt-town-0 -> -13
+  'r2r-town-72', 'r2r-metropolis-28', 'r2r-metropolis-45', 'r2r-metropolis-58', 'r2s-recently_betrayed-city-2',
+  'r2s-monster_pressure-city-3', 'r2s-slave_revolt-town-13', 'bar0-town-occupied-rand-45', 'bar0-metropolis-calm-rand-45',
   'bar0-village-calm-rand-47',
   'r2r-village-2', 'r2r-town-15', 'r2r-city-55', 'r2r-metropolis-8', 'bar0-city-under_siege+famine-rand-45', 'bar0-village-calm-rand-32',
 ];
