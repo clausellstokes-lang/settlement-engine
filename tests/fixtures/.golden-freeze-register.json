@@ -328,11 +328,11 @@
         "PRE_ESDA_DARK_TICK_HASHES"
       ],
       "frozenConstants": null,
-      "sha256": "26937295e3135fb356a092f717b60933f30d8256d2ca8fc1fc5e8cdc8a6f4f9b",
+      "sha256": "90b9df99cd8302563f111695b07a015fb8f02e62f3fe2ae7b70b6c50e677cacb",
       "rows": null,
       "seedSet": null,
       "distinctFloor": null,
-      "ownerRow": "§901",
+      "ownerRow": "§934.105 of docs/OWNER_DECISION_QUEUE.md (the owner's delegation to the cloud chair) and, for this signing, the owner's own word in the chair's chat on 2026-12-23 at 12:54:40 UTC, verbatim, \"You have my okay\", to the chair's question whether \"towards\" may be restored in the spies' test story. The general signing of 2026-12-20 is NOT used here: this row is the owner's own stop, it stays one, and any later move of these constants needs their word again. It never covers a merge to master, a deploy, a migration, or any touch of a hosted database or a production credential",
       "note": "FROZEN AT THE GENESIS 2026-09-16 at the bytes committed at d22ceff01 (the owner's signature 'sign the golden'; record docs/shift-records/2026-09-16-genesis-freeze-generator-golden-master.json); measured, not moved: sha256 = bytes of `path`, rows = the manifest's key count where it is JSON.",
       "governance": "OWNER STOP, NOT DOOR TRAFFIC. This suite's header reads, verbatim: '⛔ THIS NUMBER MOVING IS A STOP, NEVER A RE-RECORD — it is the owner's condition.' A register row is a re-recordable surface by construction, so enrolling this constant as ordinary door traffic would DOWNGRADE an owner STOP into a signed re-record. It is inventoried here so the freeze act cannot miss it; whether it is enrolled as door traffic, enrolled with a STOP flag the door honors, or excluded and left on its header seal is a GOVERNANCE RULING the freeze act must make explicitly."
     },

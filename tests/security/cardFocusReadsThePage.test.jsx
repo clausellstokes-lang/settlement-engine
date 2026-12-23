@@ -85,6 +85,8 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
     const index = buildDossierEntityIndex(atRestDossier({ id: SID, public_slug: 'p', name: town.name, tier: town.tier, data: town, gallery_share_dm: false }).settlement);
     person = index.npcs[0];
     power = index.factions[0];
+    // the first walk brings in every part that loads late (the search bar, the panels); its reading is thrown away, so no later one is read before them
+    await shown(<PublicDossierView dossier={dossierOf(true)} showHeader={false} />, {}, walked);
   }, 240000);
 
   /** @param {boolean} shareDm */
