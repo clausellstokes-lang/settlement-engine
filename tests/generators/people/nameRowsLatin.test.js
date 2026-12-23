@@ -180,7 +180,7 @@ describe('the Latin-inspired row, wired: the guarantee', () => {
             expect(form, name).not.toBe('house');
             expect(endsInPair(name.replace(/ Minor$/, '')), name).toBe(false);
           }
-          for (const pair of P.LATIN_PAIRS_OF_HISTORY) expect(` ${name} `.includes(` ${pair} `), name).toBe(false);
+          expect(P.LATIN_PAIRS_OF_HISTORY.filter((pair) => ` ${name} `.includes(` ${pair} `)), name).toEqual([]); // one check a name, 2026-12-23: a check a pair ran past the time limit
         }
       }
     }
