@@ -890,7 +890,11 @@
       "role": null,
       "status": "draft",
       "signedAt": null,
-      "unit": null,
+      "unit": {
+        "dragPerInstitution": "fraction01",
+        "maxDrag": "fraction01",
+        "proximityVisibilityBonus": "fraction01"
+      },
       "band": null,
       "note": ""
     },
