@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-23T03:44:11.679Z",
+  "generatedAt": "2026-12-23T12:06:22.310Z",
   "entry": "src/engine/serviceEntry.js",
-  "sourceHash": "ee83ddb3c8d92907",
-  "engineVersion": "6687a924117912f8",
-  "builtFromCommit": "97552ced9c4bbc756bd68a02077404bb550cc2bc",
+  "sourceHash": "80398c3c4fd0c001",
+  "engineVersion": "c39db60d21c97f36",
+  "builtFromCommit": "84abcdcb000fad227c012de85109e2495fdd93ca",
   "inputs": [
     "node_modules/seedrandom/seedrandom.js",
     "src/data/arrivalProse.js",
@@ -551,6 +551,7 @@
     "src/generators/power/seatDecision.js",
     "src/generators/power/seatedRoster.js",
     "src/generators/power/settlementNarrative.js",
+    "src/generators/power/stabilityUnderLegitimacy.js",
     "src/generators/power/stressFactions.js",
     "src/generators/powerGenerator.js",
     "src/generators/priorityHelpers.js",
