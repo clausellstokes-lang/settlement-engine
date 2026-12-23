@@ -46,9 +46,11 @@ export function houseFits(house, { name, way, kind }) {
  * What changes on the roster for the STANDING government, or null where nothing does.
  * @param {ReadonlyArray<{ name: string, forced?: boolean }>} houses the houses that stand
  * @param {{ name: string, way: string|null, kind: string }} government @param {string} tier
+ * @param {(house: string) => boolean} [excluded] whether the maker keeps a house out: another of the size that fits comes in its
+ *   place, and where none does the house that stands stays
  * @returns {{ leaves: string, comes: string|null } | null}
  */
-export function houseThatGivesWay(houses, government, tier) {
+export function houseThatGivesWay(houses, government, tier, excluded = () => false) {
   const { way } = government;
   if (!way) return null;
   const denied = houses.find((h) => !h.forced && !houseFits(h.name, { ...government, way }));
@@ -56,6 +58,9 @@ export function houseThatGivesWay(houses, government, tier) {
   const power = gridPowerOf(government.kind);
   const speaks = GOVERNMENT_BOXES.filter((b) => b.power === power && b.way === way && (b.name === government.name || b.femaleName === government.name))
     .flatMap((b) => b.houses ?? []).find((h) => GOVERNMENT_HOUSES[h]?.tiers.includes(tier));
-  const comes = speaks ?? PLAIN_HOUSE[tier] ?? null;
+  const first = speaks ?? PLAIN_HOUSE[tier] ?? null;
+  const comes = first === null || !excluded(first) ? first
+    : [PLAIN_HOUSE[tier], ...Object.keys(GOVERNMENT_HOUSES)].find((h) => h && GOVERNMENT_HOUSES[h].tiers.includes(tier) && !excluded(h) && houseFits(h, { ...government, way })) ?? null;
+  if (first !== null && comes === null && !excluded(denied.name)) return null;
   return { leaves: denied.name, comes: comes !== null && houses.some((h) => h.name === comes) ? null : comes };
 }
