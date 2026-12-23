@@ -19,7 +19,7 @@
 .lk-changes-page .lk-changes-line { margin: 0; padding: 0.2rem 0; }
 .lk-changes-page .lk-changes-said { display: flex; align-items: baseline; gap: 0.9rem; font-size: var(--lk-t3); line-height: 1.45; color: var(--_ink-body); margin: 0; }
 .lk-changes-page .lk-changes-said--more { cursor: pointer; }
-.lk-changes-page .lk-changes-time { flex: 0 0 auto; font-size: var(--lk-t4); color: var(--_ink-secondary); font-variant-numeric: tabular-nums; }
+.lk-changes-page .lk-changes-time { flex: 0 0 auto; min-width: 2.7em; font-size: var(--lk-t4); color: var(--_ink-secondary); font-variant-numeric: tabular-nums; }
 .lk-changes-page .lk-changes-words { max-width: var(--lk-measure); min-width: 0; overflow-wrap: anywhere; }
 
 /* What a line opens to, right under its words. */
