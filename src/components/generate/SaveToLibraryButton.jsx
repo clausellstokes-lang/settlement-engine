@@ -7,7 +7,7 @@
  * save intent and opens the auth flow.
  */
 
-import { useRef, useState } from 'react';
+import { useRef, useState } from 'react'; import { sendReason } from '../../lib/usageReasons.js'; import { endedAction, tookTime } from '../../lib/usage.js';
 import { saves as savesService } from '../../lib/saves.js';
 import { t } from '../../copy/index.js';
 import { writeDraft, clearDraft } from '../../lib/pendingSaveDraft.js';
@@ -77,7 +77,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       // Safety net: stash the dossier locally BEFORE the network call. If the
       // save stalls, the empty-state can restore it after a reload.
       writeDraft(payload);
-      const saveId = await savesService.save(payload);
+      const began = Date.now(); const saveId = await savesService.save(payload); endedAction('save', 'done', { ms: Date.now() - began }); tookTime('save', Date.now() - began);
       // Bind the returned id into the store BEFORE the success chrome so a
       // re-render sees the draft as saved (activeSaveId set).
       if (typeof setActiveSaveId === 'function') setActiveSaveId(saveId);
@@ -100,7 +100,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
       const max = typeof maxSaves === 'function' ? maxSaves() : Infinity;
       const full = (Number.isFinite(max) && activeSaveCount(savedSettlements) >= max)
         || /save limit reached/i.test(String(e?.message || ''));
-      setSaveError(t(full ? 'errors.libraryFull' : 'errors.saveFailed'));
+      setSaveError(t(full ? 'errors.libraryFull' : 'errors.saveFailed')); endedAction('save', full ? 'refused' : 'failed', { reason: full ? 'limit' : sendReason(e) });
     } finally {
       savingRef.current = false;
       setSaving(false);
@@ -143,7 +143,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         });
         if (typeof onSignIn === 'function') onSignIn();
         setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register);
-        // Analytics + auth flow open
+        endedAction('save', 'refused', { reason: useStore.getState().auth?.user ? 'limit' : 'signed_out' }); // Analytics + auth flow open
         import('../../lib/analytics.js').then(({ Funnel, EVENTS }) => {
           Funnel.track(EVENTS.SAVE_BUTTON_CLICKED, { tier: settlement.tier });
           Funnel.track(EVENTS.SAVE_SIGNUP_INTENT_OPENED, { tier: settlement.tier });

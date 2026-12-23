@@ -175,7 +175,7 @@ export default function PrivacySettings({ bare = false }) {
         </h3>
       )}
       <p style={{ fontSize: NOTE_SIZE, color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-        Whatever you choose here, your campaign text and notes are not collected. You can change these settings at any time.
+        Whatever you choose here, your campaign text and notes are never part of usage or research data. You can change these settings at any time.
       </p>
 
       {dnt && (

@@ -276,8 +276,12 @@ already covered by the existing `gallery_*` events and `world_pulse_advanced` fi
 
 ## Totals
 
+Since `EVENTS_REV` 15 the list also holds the five general events (`tool_used`, `action_ended`,
+`page_viewed`, `page_left`, `speed`; sent through `src/lib/usage.js`), and 34 names above that no code
+sent have left it. The generated [dictionary](./analytics-event-dictionary.md) says which names stand.
+
 - **58 new events** (+ 6 existing with extended props, + typed `edit_events` rows on the research plane).
-- Research-class events: exactly 4 — `generation_step_timings`, `world_stressor_transitions`,
+- Research-class events: exactly 3 — `world_stressor_transitions`,
   `regional_graph_snapshot`, `settlement_fingerprint_captured`. Each is gated client-side by
   `EVENT_CLASS` + consent, never mirrored to PostHog, and double-checked server-side by the
   consent clamp.

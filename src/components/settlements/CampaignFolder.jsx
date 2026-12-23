@@ -1,4 +1,4 @@
-import { t } from '../../copy/index.js';
+import { t } from '../../copy/index.js'; import { endedAction } from '../../lib/usage.js';
 import { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import {Check, X, FileText, FolderOpen, ScrollText, BookOpen} from 'lucide-react';
 
@@ -163,9 +163,9 @@ export function CampaignFolder({
       // an intent count with no completion count. Adding that counterpart is an
       // analytics-surface change, not this repair.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
-      await generateWorldBook(campaign, allSettlements, { mode, faithUnlocked });
+      await generateWorldBook(campaign, allSettlements, { mode, faithUnlocked }); endedAction('export', 'done', { reason: 'campaign_book' });
     } catch (err) {
-      setWbError(t('errors.worldBookFail'));
+      setWbError(t('errors.worldBookFail')); endedAction('export', 'failed', { reason: 'campaign_book' });
     } finally {
       setWbBusy(false);
     }
@@ -182,9 +182,9 @@ export function CampaignFolder({
       // HERE, before the exporter's dynamic import, so a chunk that never loads
       // still counts as an export the user asked for.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'campaign' });
-      await generateCampaignPDF(campaign, allSettlements, { faithUnlocked });
+      await generateCampaignPDF(campaign, allSettlements, { faithUnlocked }); endedAction('export', 'done', { reason: 'campaign_pdf' });
     } catch (err) {
-      setPdfError(t('errors.libraryPdfFail'));
+      setPdfError(t('errors.libraryPdfFail')); endedAction('export', 'failed', { reason: 'campaign_pdf' });
     } finally {
       setPdfBusy(false);
     }

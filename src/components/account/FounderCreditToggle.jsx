@@ -65,12 +65,12 @@ export default function FounderCreditToggle() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       <label htmlFor={cbId} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS['14'], color: SECOND, fontWeight: 700 }}>
         <input id={cbId} type="checkbox" checked={listed} disabled={saving}
-          aria-label="List your public name in the Founders’ credits"
+          aria-label="Show your public name as a founder"
           onChange={(e) => onChange(e.target.checked)} />
-        List your public name in the Founders’ credits
+        Show your public name as a founder
       </label>
       <span style={{ fontSize: FS['14'], color: MUTED, paddingLeft: 24 }}>
-        The credits stand on the About page.
+        It stands in the credits on the About page and on your chair in the Founders’ Hall.
       </span>
       {failed && (
         <span role="alert" style={{ fontSize: FS['14'], color: swatch.danger, paddingLeft: 24 }}>

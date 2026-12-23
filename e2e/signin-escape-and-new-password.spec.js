@@ -184,10 +184,10 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
   });
 
   // RE-AIMED (rows 886 to 906, 40ba4bb7a2): the page says which refusal it met. OLD one line for both, the link's; NEW a password the
-  // account already has says so, and any other refusal keeps the link's line.
+  // account already has says so, and any other refusal prints the line of the held lines (2026-12-23).
   for (const [put, says] of [
     ['refuse', 'That is already your password. Choose another.'],
-    ['expired', 'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.'],
+    ['expired', 'Your password was not set. Try again, or choose another password. If the reset link has expired, press “Sign in”, then “Reset password”.'],
   ]) {
     test(`refused (${put === 'refuse' ? 'the same password' : 'the link no longer works'}): the page says so and stays; never resting on "Working..."`, async ({ page }) => {
       await wire(page, { put: PLANT === 'accept' ? 'ok' : put });

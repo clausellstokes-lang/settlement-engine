@@ -36,6 +36,13 @@ scopedEnv.test("GET renders confirmation and never mutates", async () => {
   assertEquals(stub.calls.length, 0);
 });
 
+scopedEnv.test("the press posts to the address the page was opened at: the form names none of its own", async () => {
+  // Inside the deployed function the path lacks the platform's own prefix, so an address built from it went nowhere.
+  const stub = client();
+  const html = await (await handleUnsubscribe(request("GET"), { client: () => stub.value as never })).text();
+  assertEquals(html.includes('<form method="post"><button type="submit">Unsubscribe</button></form>'), true);
+});
+
 scopedEnv.test("the words stand on the paper: no box around them", async () => {
   const stub = client();
   const html = await (await handleUnsubscribe(request("GET"), { client: () => stub.value as never })).text();

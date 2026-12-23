@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -199,10 +199,10 @@ function RumourSitting({ kind, saveId, onClose, onAgain }) {
       // the record is saved: the page begins again from it, says what is owed (`owedOf`), and Save is live for it
       if (!back.ok) { onAgain(); return; }
     }
-    clearGuard.current();
+    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
     close();
   };
-  const onCancel = () => { if (moved) setAsking(() => close); else close(); };
+  const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (moved) setAsking(() => close); else close(); };
 
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every town page

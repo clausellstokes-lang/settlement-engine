@@ -10,7 +10,7 @@
  * ActionResult envelopes as before — including revertToSnapshot's deliberate
  * bare `false` on every failure fast-path, which VersionsTab reads as a boolean.
  */
-import { deriveSystemState } from '../domain/state/deriveSystemState.js';
+import { deriveSystemState } from '../domain/state/deriveSystemState.js'; import { usedTool } from '../lib/usage.js';
 import { makeReceipt } from '../domain/trace.js';
 import { makeActionResult } from './actionResult.js';
 import { saves as savesService } from '../lib/saves.js';
@@ -197,7 +197,7 @@ export function revertToSnapshotAction(set, get, { saveId, snapshotId } = {}, cl
   // failure must stay falsy until that call site migrates to `.ok` (a
   // component change outside this store-only fence). Success returning a
   // truthy envelope keeps `if (!ok)` correct.
-  const timeline = targetSaveId ? 'saved' : 'draft';
+  const timeline = targetSaveId ? 'saved' : 'draft'; usedTool('versions', 'restored');
   return makeActionResult('revertToSnapshot', {
     before: { targetSaveId: targetSaveId ?? null, snapshotId, timeline },
     after:  { restoredSnapshotId: snapshotId, restoredLabel: target.label ?? null, timeline },

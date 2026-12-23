@@ -21,7 +21,7 @@
  * acts are as they were.
  */
 
-import { useId } from 'react';
+import { useId } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { INK } from '../theme.js';
 import { crInkChip } from './crChip.js';
@@ -55,7 +55,7 @@ export function ChangeModeBar({ mode, onChangeMode }) {
           <Button
             key={o.id}
             aria-pressed={value === o.id}
-            onClick={() => { if (o.id !== value) onChangeMode(o.id); }}
+            onClick={() => { if (o.id !== value) { usedTool('forge_form', o.id === 'advanced' ? 'advanced' : 'basic'); onChangeMode(o.id); } }}
             {...crInkChip(value === o.id)}
           >
             {o.label}

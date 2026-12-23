@@ -350,6 +350,7 @@ async function mockSignInWithMagicLink(email) {
  *                 the UI until the Anthropic-Discord review completes.
  *
  * @param {'google' | 'discord' | 'github'} provider
+ * @param {boolean} [rememberMe] the box "Stay signed in on this device", as for the password (supabaseSignIn)
  */
 /**
  * Map a raw Supabase OAuth error to a safe, non-leaky display string. The
@@ -369,7 +370,8 @@ function describeOAuthError(error) {
   return 'Sign-in did not complete. Try again.';
 }
 
-async function supabaseSignInWithOAuth(provider) {
+async function supabaseSignInWithOAuth(provider, rememberMe = true) {
+  setSessionPersistence(rememberMe); // before leaving: the return comes to this same tab, where the choice still stands
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider,
     options: {

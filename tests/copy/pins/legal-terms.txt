@@ -27,16 +27,16 @@ Attempt to scrape, overload, reverse-engineer or bypass the service’s access c
 Resell or redistribute access to the service as your own.
 Plans and purchases
 The Pricing page describes the paid plans, the one-time purchases and the credits that narration spends. For what each of them includes and costs, that page is the one that counts. Payments are processed by Stripe.
-If you turn on “Auto-reload” in your account, your saved card is charged for more credits whenever your balance falls below the amount you set, within your monthly cap, until you turn it off.
+If you turn on “Auto-reload” in your account, the card of your Cartographer subscription is charged for more credits whenever an AI task leaves your balance below the amount you set, within your monthly cap, until you turn it off.
 Refunds and cancellation
-If you are charged for something you never received, we correct the charge. To ask about billing, or for a refund, email Support. For a refund, write from your account’s email address, include your Stripe receipt or the reference shown on the checkout confirmation, and tell us what happened.
+If you are charged for something you never received, we correct the charge. To ask about billing, or for a refund, email Support. For a refund, write from your account’s email address, include your Stripe receipt, and tell us what happened.
 When a payment is refunded, or your bank takes it back, the credits that came with it go back too. If you have already spent them, they come out of the next credits you get.
 Cancelling your plan
 The Cartographer plan is billed monthly, and you can cancel it at any time from your account, under “Subscription”. Your access then continues to the end of the billing period you have already paid for, and you are not charged again. We do not generally refund part of a month, except where consumer law in your jurisdiction requires it.
 The Privacy policy says what becomes of your saved work after that.
 Narration
-Your first narration is free; each one after it spends credits, and you are only charged for narrations you actually receive. If a narration fails, its credit is returned automatically, and you keep any text that had already arrived.
-There are two exceptions. The credit is spent if you leave the page while it runs, or if the narration reached its end with at least half of it written. If a credit that should come back does not, write to Support and we will correct the charge.
+Your first narration is free, unless you have chosen a fast model under “AI model” in your account. Every other narration spends credits, and you are only charged for narrations you actually receive. If a narration fails, its credit is returned automatically, and you keep any text that had already arrived.
+There are two exceptions. The credit is spent if you leave the page, or your connection is lost, after some of the text has arrived, or if the narration reached its end with at least half of it written. If a credit that should come back does not, write to Support and we will correct the charge.
 Dossier PDF
 One settlement’s dossier as a PDF is a one-time purchase. After payment you download it from the page you return to. If you are charged and the PDF never arrives, write to Support and we will make it right.
 The PDF stays yours to download again for as long as that settlement is saved. If you delete the settlement, your right to download its PDF goes with it.

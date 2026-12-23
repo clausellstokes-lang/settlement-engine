@@ -27,6 +27,8 @@ vi.mock('../../src/lib/supabase.js', () => ({
   },
 }));
 
+vi.mock('../../src/lib/usageCodes.js', () => ({ USAGE_CODES: { tools: {}, actions: {}, pages: {}, speeds: {} } }));
+
 describe('AdminTrendsPanel — decomposition smoke', () => {
   test('module loads and the default export is a function', async () => {
     const mod = await import('../../src/components/admin/AdminTrendsPanel.jsx');
@@ -100,27 +102,28 @@ describe('AdminTrendsPanel — reads and refusals (T7 survey)', () => {
   });
 });
 
-describe('AdminAnalyticsPanel — dashboard switch and refusal (T7 survey)', () => {
+describe('UsagePage in the place of the analytics dashboards: tab switch and refusal', () => {
   beforeEach(() => { trendInvoke().mockReset(); });
 
-  test('mount reads the funnel; each segment reads its own dashboard', async () => {
+  test('mount reads the headline; the other tabs read their own reports', async () => {
     routeTrends();
-    const Panel = (await import('../../src/components/admin/AdminAnalyticsPanel.jsx')).default;
-    await act(async () => { render(<Panel />); });
-    // The engine line (ENGINE-5 unit 4) reads its own dashboard on mount too; the first
-    // TABLE read is still the funnel.
+    const Page = (await import('../../src/components/admin/usage/UsagePage.jsx')).default;
+    await act(async () => { render(<Page />); });
+    const read = () => trendCalls().filter((c) => c.action === 'get_usage_report').map((c) => c.report);
+    expect(read()).toContain('headline');
+    // anchored: the line above found the open tab's report in the same list
+    expect(read()).not.toContain('returns');
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'What people do' })); });
+    expect(read()).toContain('returns');
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Money and AI' })); });
     expect(trendCalls()).toContainEqual({ action: 'get_analytics_dashboard', dashboard: 'engine_generations' });
-    expect(trendCalls().filter((c) => c.dashboard !== 'engine_generations')[0])
-      .toEqual({ action: 'get_analytics_dashboard', dashboard: 'funnel' });
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: /retention/i })); });
-    expect(trendCalls().at(-1)).toEqual({ action: 'get_analytics_dashboard', dashboard: 'retention' });
   });
 
-  test('a refused dashboard read is shown in place of the table', async () => {
-    routeTrends({ get_analytics_dashboard: 'Insufficient privileges' });
-    const Panel = (await import('../../src/components/admin/AdminAnalyticsPanel.jsx')).default;
-    await act(async () => { render(<Panel />); });
-    expect(await screen.findByText(/couldn.t load: insufficient privileges/i)).toBeTruthy();
-    expect(screen.queryByText(/no data yet for this dashboard/i)).toBeNull();
+  test('a refused report read is shown in place of the table', async () => {
+    routeTrends({ get_usage_report: 'Insufficient privileges' });
+    const Page = (await import('../../src/components/admin/usage/UsagePage.jsx')).default;
+    await act(async () => { render(<Page />); });
+    expect((await screen.findAllByText(/could not be loaded: insufficient privileges/i)).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/nothing recorded in this time/i)).toBeNull();
   });
 });

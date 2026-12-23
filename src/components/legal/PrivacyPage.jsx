@@ -13,12 +13,15 @@ import { supportMailto } from '../../copy/support.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { ANON_DRAFT_TTL_MS } from '../../store/persistMerge.js';
+import { flag } from '../../lib/flags.js';
 
 /** The unsaved draft's life, printed in hours; the number is the store's own. */
 const ANON_DRAFT_HOURS = ANON_DRAFT_TTL_MS / (60 * 60 * 1000);
 /** The days before a deletion asked for is carried out: the default of the server's own setting of this name
  *  (supabase/functions/account-actions), held to it by tests/components/privacyPolicyParity.test.js. */
 const DELETION_GRACE_DAYS = 7;
+/** The check of sign-ups runs only with its switch and its key (components/perimeter/); without both nobody is sent to it. */
+const signUpsAreChecked = () => flag('perimeterCaptcha') && !!import.meta.env?.VITE_TURNSTILE_SITE_KEY;
 
 export default function PrivacyPage() {
   return (
@@ -41,8 +44,8 @@ export default function PrivacyPage() {
         <LegalP>
           Your public name is seen by everyone: on what you share, on your comments, and on a page of your own
           in the Gallery. Every account has that page, even with nothing shared. A picture you upload stands
-          beside your name there and on the settlements you share in the Gallery. You can change both under
-          “Profile” in your account.
+          beside your name on the settlements you share in the Gallery. You can change both under “Profile” in
+          your account.
         </LegalP>
         <LegalP>
           The first hundred accounts are also shown to every visitor, by public name and picture, on the page
@@ -64,10 +67,16 @@ export default function PrivacyPage() {
           to an ID that is linked to your account without naming you.
         </LegalP>
         <LegalP>
-          An event carries an ID for the visit and a country code. When you forge, save, narrate or export a
-          settlement, the event also carries a summary of it: its size, culture, terrain, trade route, magic,
-          regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards,
-          and counts, such as the number of its people. It holds no name, and nothing you wrote.
+          An event carries an ID for the visit and a country code. It also says whether you are signed in and on
+          which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, save,
+          narrate or export a settlement, the event also carries a summary of it: its size, culture, terrain,
+          trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its
+          priorities lean towards, and counts, such as the number of its people. It holds no name, and nothing
+          you wrote.
+        </LegalP>
+        <LegalP>
+          Usage events are deleted after 90 days. The totals made from them are kept: they count actions and
+          point to nobody.
         </LegalP>
         <LegalP>
           Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not
@@ -78,7 +87,8 @@ export default function PrivacyPage() {
       <LegalSection heading="What you can turn on and off" id="privacy-consent">
         <LegalP>
           Three switches on your <LegalLink href="/account">Account page</LegalLink>, under “Data and privacy”,
-          control these events and our research. You can change them whenever you like.
+          control these events and our research. You can change them whenever you like, once you are signed in.
+          Without an account, your browser’s Do Not Track signal turns the events off.
         </LegalP>
         <LegalList items={[
           '“Product analytics” is on until you turn it off. It records the usage events above.',
@@ -96,13 +106,13 @@ export default function PrivacyPage() {
         <LegalP>
           Your account also keeps each change you make to these switches, as your consent history: which switch,
           its old and new setting, and the time. It is a lasting record, kept with your account, so that what
-          you chose can be shown and checked without relying on analytics. Each research record is marked with
-          the version of the consent rules it was made under, so that it can be checked too.
+          you chose can be shown and checked without relying on analytics.
         </LegalP>
         <LegalP>
           Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails,
-          it sends the error, the page’s address, your browser’s name and the settlement’s seed. A one-way code
-          made from your IP address is kept with the report for 30 days.
+          it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product
+          analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept
+          with the report for 30 days.
         </LegalP>
       </LegalSection>
 
@@ -131,7 +141,7 @@ export default function PrivacyPage() {
         <LegalList items={[
           'Our hosting and database providers run the site and store your account.',
           'Stripe processes purchases and subscriptions.',
-          'Cloudflare checks sign-ups for automated abuse.',
+          ...(signUpsAreChecked() ? ['Cloudflare checks sign-ups for automated abuse.'] : []),
           'Our email provider sends our email.',
         ]} />
       </LegalSection>
@@ -182,6 +192,7 @@ export default function PrivacyPage() {
           'Your sign-in, so that you stay signed in.',
           'Your settings, such as your choices on usage and research, and the notices you have already seen.',
           `Work you have not saved to an account, for up to ${ANON_DRAFT_HOURS} hours.`,
+          'Changes to your saved work that have not reached our server yet, until they do, even after you sign out.',
           'Your campaigns, which stay there after you sign out, until you clear this site’s data in your browser.',
           'A dossier you are buying without an account: for up to 24 hours before you pay, and once paid until you move on from the page you return to. The proof of purchase stays for 14 days.',
           'The random code, and the usage events waiting to be sent.',
@@ -197,8 +208,13 @@ export default function PrivacyPage() {
         <LegalP>
           At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing”
           on its own page. A shared map or campaign comes down on your Account page. What you delete or take
-          down leaves the site at once. The file of a picture you uploaded for a map stays in our storage until
-          you ask Support to remove it.
+          down closes at once.
+        </LegalP>
+        <LegalP>
+          The preview that other sites and apps show under its link, with its name and main facts, may stay for
+          up to two days more, and longer where an app keeps a copy of its own. A copy you let others import
+          stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support
+          to remove it.
         </LegalP>
       </LegalSection>
 
@@ -214,8 +230,8 @@ export default function PrivacyPage() {
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are
           removed. The notices sent to you alone, your message receipts, your consent history and the usage
-          events tied to your account go too. The profile is locked, and can never be signed in to or changed
-          again.
+          events tied to your account go too. The totals made from those events stay. The profile is locked, and
+          can never be signed in to or changed again.
         </LegalP>
         <LegalP>
           Some things stay, among them:

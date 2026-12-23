@@ -34,7 +34,7 @@
  * do, so consolidating the surfaces is byte-identical to generation.
  */
 
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { usedTool } from '../../lib/usage.js';
 import { ARCHETYPES, ARCHETYPE_GROUPS, archetypePatch } from './characterPresets.js';
 import Button from '../primitives/Button.jsx';
 import PrioritySliders from './PrioritySliders.jsx';
@@ -115,7 +115,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
 
   const apply = (key) => {
     const patch = archetypePatch(key);
-    if (!patch) return;
+    if (!patch) return; usedTool('forge_form', 'change', { part: 'archetype' });
     // Picking a character means explicit sliders — leave random mode if it was on,
     // so the chosen shape actually takes effect. An archetype pick also clears any
     // explicit-Custom intent, so the chosen chip (not Custom) lights up.

@@ -99,6 +99,7 @@ export const MODERATION_ACTION_SET: ReadonlySet<string> = new Set([
 export const UNGATED_ACTION_SET: ReadonlySet<string> = new Set([
   "get_analytics_dashboard",
   "get_client_error_dashboard",
+  "get_usage_report", // 262: totals, read only
   "get_operational_health",
   "get_analytics_trend",
   "get_analytics_distribution",

@@ -1,0 +1,757 @@
+-- -----------------------------------------------------------------------------
+-- 262_usage_totals.sql
+--
+-- WHAT PEOPLE DO, IN TOTALS, AND THE REPORTS THAT READ THEM. Joins after 261.
+--
+-- WRITTEN 2026-12-23, APPLIED NOWHERE: the owner applies it by hand, in its place in the chain.
+--
+-- -- WHAT THIS DOES
+--   1. Two tables: usage_daily (the totals of a day, kept for ever) and usage_lost_daily (events stored, refused and dropped).
+--   2. analytics_events says the kind of account, the device and the family of browser; client_error_events says the visit, the page,
+--      the browser and the seed. All are empty on the rows that stand.
+--   3. usage_visits, usage_errors and usage_rows: the one definition of every total.
+--   4. roll_up_usage(day): the totals of one finished day. The nightly job makes every earlier call, then rolls up each finished day
+--      that has no totals, then deletes raw events older than 90 days, a day at a time, and only of a day that has its totals.
+--   5. report_usage(report, from, to, filter): the fourteen reports of the developer page.
+--
+-- -- HOW THE TOTALS COUNT
+--   A day is a day in UTC. The kind of account, the device and the version of a visit are the last it said that day, so that the visits of
+--   the kinds add up. Events marked dogfood or synthetic count as staff. A total holds codes alone: a value that is not a code is
+--   counted as "other". Over several days visits are added up; people are counted from raw events alone (90 days).
+--   The p50 and p95 of several days are the days' own, weighted by their counts.
+--
+-- -- LOCKS
+--   The new columns have no default and their checks are added NOT VALID and validated after, so no table is rewritten.
+--
+-- @rollback: re-run 198's analytics_nightly_maintenance and analytics_monthly_prune, then drop the functions this file makes. The columns and
+--   the two tables may stay. Raw events that were deleted do not come back; their totals stand in usage_daily.
+-- -----------------------------------------------------------------------------
+
+set local lock_timeout = '5s';
+
+-- -- 1. the two tables ------------------------------------------------------------------------------------------------------
+create table if not exists public.usage_daily (
+  day     date    not null,
+  what    text    not null,
+  code    text    not null default '',
+  detail  text    not null default '',
+  account text    not null default '',
+  device  text    not null default '',
+  version text    not null default '',
+  n       integer not null default 0,
+  visits  integer not null default 0,
+  people  integer not null default 0,
+  p50_ms  integer,
+  p95_ms  integer,
+  primary key (day, what, code, detail, account, device, version)
+);
+alter table public.usage_daily enable row level security;
+revoke all on table public.usage_daily from public, anon, authenticated;
+grant select, insert, update, delete on table public.usage_daily to service_role;
+comment on table public.usage_daily is
+  'The totals of a day (262): counts by code, kind of account, device and version. No account ID and no visitor ID. Row security on, no policy; read through report_usage().';
+
+create table if not exists public.usage_lost_daily (
+  day     date   primary key,
+  stored  bigint not null default 0,
+  refused bigint not null default 0,
+  dropped bigint not null default 0
+);
+alter table public.usage_lost_daily enable row level security;
+revoke all on table public.usage_lost_daily from public, anon, authenticated;
+grant select, insert, update, delete on table public.usage_lost_daily to service_role;
+comment on table public.usage_lost_daily is
+  'Events of a day (262): stored, refused by the server, dropped by the browser. Counts alone. Row security on, no policy.';
+
+-- -- 2. the new columns -----------------------------------------------------------------------------------------------------
+alter table public.analytics_events
+  add column if not exists device  text,
+  add column if not exists account text,
+  add column if not exists browser text;
+alter table public.analytics_events
+  drop constraint if exists analytics_events_device_known,
+  drop constraint if exists analytics_events_account_known,
+  drop constraint if exists analytics_events_browser_known;
+alter table public.analytics_events
+  add constraint analytics_events_device_known
+    check (device is null or device in ('phone', 'tablet', 'desktop')) not valid,
+  add constraint analytics_events_account_known
+    check (account is null or account in ('signed_out', 'free', 'cartographer', 'founder', 'staff')) not valid,
+  add constraint analytics_events_browser_known
+    check (browser is null or browser in ('chrome', 'safari', 'firefox', 'edge', 'samsung', 'other')) not valid;
+alter table public.analytics_events validate constraint analytics_events_device_known;
+alter table public.analytics_events validate constraint analytics_events_account_known;
+alter table public.analytics_events validate constraint analytics_events_browser_known;
+
+alter table public.client_error_events
+  add column if not exists session_id uuid,
+  add column if not exists page       text,
+  add column if not exists browser    text,
+  add column if not exists seed       text;
+
+-- -- 3. the one definition of every total ------------------------------------------------------------------------------------
+-- One row for each visit of each day: what it last said of itself, the last page it opened, and how far it got.
+create or replace function public.usage_visits(p_from timestamptz, p_to timestamptz)
+returns table (day date, visit uuid, person uuid, account text, device text, version text, last_page text,
+               forged boolean, saved boolean, shared boolean)
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select (e.created_at at time zone 'utc')::date,
+         e.session_id,
+         (array_agg(e.actor_id order by e.id desc) filter (where e.actor_id is not null))[1],
+         case when bool_or(e.corpus in ('dogfood', 'synthetic')) then 'staff'
+              else coalesce((array_agg(e.account order by e.id desc) filter (where e.account is not null))[1], '') end,
+         coalesce((array_agg(e.device order by e.id desc) filter (where e.device is not null))[1], ''),
+         left(regexp_replace(coalesce((array_agg(e.app_version order by e.id desc) filter (where e.app_version is not null))[1], ''),
+                             '[^A-Za-z0-9._-]', '', 'g'), 40),
+         regexp_replace(coalesce((array_agg(e.props ->> 'page' order by e.id desc) filter (where e.event = 'page_viewed'))[1], ''),
+                        '^(?![a-z0-9][a-z0-9_]{0,39}$).+$', 'other'),
+         coalesce(bool_or(e.event = 'generation_completed'), false),
+         coalesce(bool_or(e.event = 'action_ended' and e.props ->> 'action' = 'save' and e.props ->> 'outcome' = 'done'), false),
+         coalesce(bool_or(e.event = 'action_ended' and e.props ->> 'action' = 'share' and e.props ->> 'outcome' = 'done'), false)
+    from public.analytics_events e
+   where e.created_at >= p_from and e.created_at < p_to and e.session_id is not null
+   group by 1, 2
+$$;
+revoke all on function public.usage_visits(timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function public.usage_visits(timestamptz, timestamptz) to service_role;
+
+-- One row for each error report, with what its visit said of itself that day (usage_rows reads the reports by the same rule).
+create or replace function public.usage_errors(p_from timestamptz, p_to timestamptz)
+returns table (id bigint, day date, visit uuid, person uuid, account text, device text, version text)
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select c.id, (c.created_at at time zone 'utc')::date, c.session_id, v.person, coalesce(v.account, ''), coalesce(v.device, ''),
+         coalesce(nullif(left(regexp_replace(c.release, '[^A-Za-z0-9._-]', '', 'g'), 40), ''), v.version, '')
+    from public.client_error_events c
+    left join public.usage_visits(p_from, p_to) v
+      on v.visit = c.session_id and v.day = (c.created_at at time zone 'utc')::date
+   where c.created_at >= p_from and c.created_at < p_to
+$$;
+revoke all on function public.usage_errors(timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function public.usage_errors(timestamptz, timestamptz) to service_role;
+
+-- Raw events as countable rows. Beside the five general events: 'event' (every other event by its name), 'page_from' (the page a page
+-- was opened from), 'forged' (a field of a new settlement and its value), 'client_error', 'visit' (one a visit a day) and 'visit_end'
+-- (the last page of that visit). The detail of a tool is act or act:part, of an action outcome or outcome:reason.
+create or replace function public.usage_rows(p_from timestamptz, p_to timestamptz)
+returns table (day date, what text, code text, detail text, account text, device text, version text, visit uuid, person uuid, ms integer)
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  with visits as materialized (
+    select * from public.usage_visits(p_from, p_to)
+  ), raw as materialized (
+    select (e.created_at at time zone 'utc')::date as day, e.event, e.props, e.session_id as visit,
+           coalesce(v.person, e.actor_id) as person,
+           coalesce(v.account, case when e.corpus in ('dogfood', 'synthetic') then 'staff' else e.account end, '') as account,
+           coalesce(v.device, e.device, '') as device,
+           coalesce(v.version, left(regexp_replace(e.app_version, '[^A-Za-z0-9._-]', '', 'g'), 40), '') as version,
+           case e.event when 'tool_used' then e.props ->> 'tool' when 'action_ended' then e.props ->> 'action' when 'speed' then e.props ->> 'what'
+                        when 'page_viewed' then e.props ->> 'page' when 'page_left' then e.props ->> 'page' end as code,
+           case e.event when 'tool_used' then e.props ->> 'act' when 'action_ended' then e.props ->> 'outcome'
+                        when 'page_viewed' then e.props ->> 'from' when 'page_left' then e.props ->> 'surface' end as first,
+           case e.event when 'tool_used' then e.props ->> 'part' when 'action_ended' then e.props ->> 'reason' end as second
+      from public.analytics_events e
+      left join visits v on v.visit = e.session_id and v.day = (e.created_at at time zone 'utc')::date
+     where e.created_at >= p_from and e.created_at < p_to
+  ), coded as materialized (
+    select r.day, r.event, r.props, r.visit, r.person, r.account, r.device, r.version,
+           case when coalesce(r.code, '') = '' then '' when r.code ~ '^[a-z0-9][a-z0-9_]{0,39}$' then r.code else 'other' end as code,
+           case when coalesce(r.first, '') = '' then '' when r.first ~ '^[a-z0-9][a-z0-9_]{0,39}$' then r.first else 'other' end as first,
+           case when coalesce(r.second, '') = '' then '' when r.second ~ '^[a-z0-9][a-z0-9_]{0,39}$' then ':' || r.second else ':other' end as second
+      from raw r
+  )
+  select r.day,
+         case when r.event in ('tool_used', 'action_ended', 'page_viewed', 'page_left', 'speed') then r.event else 'event' end,
+         case when r.event in ('tool_used', 'action_ended', 'page_viewed', 'page_left', 'speed') then r.code else r.event end,
+         case r.event when 'tool_used' then r.first || r.second
+                      when 'action_ended' then case when r.first in ('done', 'refused', 'failed', 'stopped') then r.first else 'other' end || r.second
+                      when 'page_left' then r.first
+                      else '' end,
+         r.account, r.device, r.version, r.visit, r.person,
+         case when r.event = 'page_left' then
+                case when r.props ->> 's' ~ '^[0-9]{1,6}(\.[0-9]+)?$' then round((r.props ->> 's')::numeric * 1000)::integer end
+              when coalesce(r.props ->> 'ms', r.props ->> 'duration_ms') ~ '^[0-9]{1,9}(\.[0-9]+)?$'
+                then round(coalesce(r.props ->> 'ms', r.props ->> 'duration_ms')::numeric)::integer end
+    from coded r
+  union all
+  select r.day, 'page_from', r.code, r.first, r.account, r.device, r.version, r.visit, r.person, null
+    from coded r where r.event = 'page_viewed' and r.first <> ''
+  union all
+  select r.day, 'forged', f.field, f.value, r.account, r.device, r.version, r.visit, r.person, null
+    from coded r
+   cross join lateral (
+     select g.field, left(btrim(regexp_replace(lower(g.value), '[^a-z0-9]+', '_', 'g'), '_'), 40) as value
+       from (values ('size', r.props ->> 'tier'), ('population', r.props ->> 'population_band'), ('culture', r.props ->> 'culture'),
+                    ('terrain', r.props ->> 'terrainType'), ('trade_route', r.props ->> 'tradeRouteAccess'),
+                    ('magic', r.props ->> 'magicLevel'), ('monsters', r.props ->> 'monsterThreat'),
+                    ('prosperity', r.props ->> 'prosperity'), ('priorities', r.props ->> 'config_archetype')) as g(field, value)
+   ) f
+   where r.event = 'generation_completed' and f.value <> ''
+  union all
+  select (c.created_at at time zone 'utc')::date, 'client_error', 'error', '', coalesce(v.account, ''), coalesce(v.device, ''),
+         coalesce(nullif(left(regexp_replace(c.release, '[^A-Za-z0-9._-]', '', 'g'), 40), ''), v.version, ''), c.session_id, v.person, null
+    from public.client_error_events c
+    left join visits v on v.visit = c.session_id and v.day = (c.created_at at time zone 'utc')::date
+   where c.created_at >= p_from and c.created_at < p_to
+  union all
+  select v.day, 'visit', '', '', v.account, v.device, v.version, v.visit, v.person, null from visits v
+  union all
+  select v.day, 'visit_end', v.last_page, '', v.account, v.device, v.version, v.visit, v.person, null from visits v where v.last_page <> ''
+$$;
+revoke all on function public.usage_rows(timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function public.usage_rows(timestamptz, timestamptz) to service_role;
+
+-- -- 4. a day's totals, the nightly job and the prune --------------------------------------------------------------------------
+create or replace function public.usage_day_totals(p_day date)
+returns setof public.usage_daily
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select r.day, r.what, r.code, r.detail, r.account, r.device, r.version,
+         count(*)::integer, count(distinct r.visit)::integer, count(distinct r.person)::integer,
+         (percentile_cont(0.5) within group (order by r.ms))::integer,
+         (percentile_cont(0.95) within group (order by r.ms))::integer
+    from public.usage_rows(p_day::timestamp at time zone 'utc', (p_day + 1)::timestamp at time zone 'utc') r
+   group by 1, 2, 3, 4, 5, 6, 7
+$$;
+revoke all on function public.usage_day_totals(date) from public, anon, authenticated;
+grant execute on function public.usage_day_totals(date) to service_role;
+
+-- Writes a finished day's totals and answers how many rows stand. A second run states the same. A day that has totals is left as it is
+-- once its raw rows are gone or its error reports (kept 30 days) are.
+create or replace function public.roll_up_usage(p_day date)
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_today date := (now() at time zone 'utc')::date;
+  v_from  timestamptz := p_day::timestamp at time zone 'utc';
+  v_to    timestamptz := (p_day + 1)::timestamp at time zone 'utc';
+  v_rows  integer := 0;
+begin
+  if p_day is null or p_day >= v_today then return 0; end if;
+  perform pg_advisory_xact_lock(hashtext('public.roll_up_usage'));
+  select count(*) into v_rows from public.usage_daily where day = p_day;
+  if v_rows > 0 and p_day < v_today - 29 then return v_rows; end if;
+  if not exists (select 1 from public.analytics_events where created_at >= v_from and created_at < v_to)
+     and not exists (select 1 from public.client_error_events where created_at >= v_from and created_at < v_to) then
+    return v_rows;
+  end if;
+  delete from public.usage_daily where day = p_day;
+  insert into public.usage_daily select * from public.usage_day_totals(p_day);
+  get diagnostics v_rows = row_count;
+  return v_rows;
+end;
+$$;
+revoke all on function public.roll_up_usage(date) from public, anon, authenticated;
+grant execute on function public.roll_up_usage(date) to service_role;
+
+-- Deletes raw events of whole days older than 90 days, only of a day that has its totals, and only while 198's cohort table is filled.
+create or replace function public.prune_rolled_up_events()
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare v_deleted integer := 0;
+begin
+  if not exists (select 1 from public.analytics_retention_cohorts) then return 0; end if;
+  delete from public.analytics_events e
+   where e.created_at < ((now() at time zone 'utc')::date - 90)::timestamp at time zone 'utc'
+     and (e.created_at at time zone 'utc')::date in (select d.day from public.usage_daily d);
+  get diagnostics v_deleted = row_count;
+  return v_deleted;
+end;
+$$;
+revoke all on function public.prune_rolled_up_events() from public, anon, authenticated;
+grant execute on function public.prune_rolled_up_events() to service_role;
+
+-- 198's nightly job, every call of it as it stood, then the two new steps. A step that fails leaves a warning and the rest stands.
+create or replace function public.analytics_nightly_maintenance()
+returns void
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare v_day date;
+begin
+  perform public.rollup_analytics_daily();
+  perform public.rollup_analytics_v2_daily();
+  perform public.rollup_intent_atlas_daily();
+  perform public.append_retention_cohorts();
+  begin
+    refresh materialized view concurrently public.mv_retention_cohorts;
+  exception when others then null; end;
+  begin
+    refresh materialized view concurrently research.mv_archetype_clusters;
+    refresh materialized view concurrently research.mv_edit_frequency;
+  exception when others then null; end;
+  -- 262: every finished day without totals, the oldest first, then the prune
+  for v_day in
+    select d::date
+      from generate_series((now() at time zone 'utc')::date - 400, (now() at time zone 'utc')::date - 1, interval '1 day') d
+     where not exists (select 1 from public.usage_daily u where u.day = d::date)
+     order by 1
+  loop
+    begin
+      perform public.roll_up_usage(v_day);
+    exception when others then raise warning 'roll_up_usage(%) failed: %', v_day, sqlerrm; end;
+  end loop;
+  begin
+    perform public.prune_rolled_up_events();
+  exception when others then raise warning 'prune_rolled_up_events failed: %', sqlerrm; end;
+end;
+$$;
+revoke all on function public.analytics_nightly_maintenance() from public, anon, authenticated;
+grant execute on function public.analytics_nightly_maintenance() to service_role;
+
+-- 198's monthly prune: its 90-day arm goes through the prune above, the rest as it stood.
+create or replace function public.analytics_monthly_prune()
+returns integer
+language plpgsql
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_deleted     integer := 0;
+  v_edit_cursor bigint;
+  v_snap_cursor bigint;
+begin
+  if exists (select 1 from public.analytics_retention_cohorts) then
+    v_deleted := public.prune_rolled_up_events(); -- 262
+  else
+    delete from public.analytics_events where created_at < now() - interval '400 days';
+    get diagnostics v_deleted = row_count;
+  end if;
+
+  delete from public.ingest_rate_buckets where window_start < now() - interval '2 days';
+
+  select last_id into v_edit_cursor from public.export_cursors where name = 'research_edits';
+  if v_edit_cursor is not null then
+    delete from public.edit_events
+     where id <= v_edit_cursor
+       and created_at < now() - interval '400 days';
+  end if;
+
+  select last_id into v_snap_cursor from public.export_cursors where name = 'research_snapshots';
+  if v_snap_cursor is not null then
+    delete from public.settlement_snapshots
+     where consent_tier = 'research'
+       and id <= v_snap_cursor
+       and created_at < now() - interval '400 days';
+  end if;
+
+  return v_deleted;
+end;
+$$;
+revoke all on function public.analytics_monthly_prune() from public, anon, authenticated;
+grant execute on function public.analytics_monthly_prune() to service_role;
+
+create or replace function public.count_usage_lost(p_stored integer, p_refused integer, p_dropped integer)
+returns void
+language sql
+security definer
+set search_path = public, pg_temp
+as $$
+  insert into public.usage_lost_daily as l (day, stored, refused, dropped)
+  values ((now() at time zone 'utc')::date, greatest(coalesce(p_stored, 0), 0), greatest(coalesce(p_refused, 0), 0),
+          greatest(coalesce(p_dropped, 0), 0))
+  on conflict (day) do update
+    set stored = l.stored + excluded.stored, refused = l.refused + excluded.refused, dropped = l.dropped + excluded.dropped
+$$;
+revoke all on function public.count_usage_lost(integer, integer, integer) from public, anon, authenticated;
+grant execute on function public.count_usage_lost(integer, integer, integer) to service_role;
+
+-- -- 5. the reports ----------------------------------------------------------------------------------------------------------
+-- The totals of a range under a filter: the stored days, and today (and yesterday until its totals are made) from raw events.
+create or replace function public.usage_totals(p_from date, p_to date, p_accounts text[], p_devices text[], p_version text, p_staff boolean)
+returns setof public.usage_daily
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select t.*
+    from (
+      select d.* from public.usage_daily d where d.day between p_from and p_to
+      union all
+      select r.*
+        from generate_series(greatest(p_from, (now() at time zone 'utc')::date - 1), least(p_to, (now() at time zone 'utc')::date), interval '1 day') g
+       cross join lateral public.usage_day_totals(g::date) r
+       where not exists (select 1 from public.usage_daily d where d.day = g::date)
+    ) t
+   where (p_staff or t.account <> 'staff')
+     and (p_accounts is null or t.account = any(p_accounts))
+     and (p_devices is null or t.device = any(p_devices))
+     and (p_version is null or t.version = p_version)
+$$;
+revoke all on function public.usage_totals(date, date, text[], text[], text, boolean) from public, anon, authenticated;
+grant execute on function public.usage_totals(date, date, text[], text[], text, boolean) to service_role;
+
+-- How many people at least stand behind each code (detail null) and each code with its detail: counted from raw events where they still
+-- stand, else the most that one stored total counted.
+create or replace function public.usage_people(p_what text[], p_from date, p_to date, p_accounts text[], p_devices text[], p_version text, p_staff boolean)
+returns table (what text, code text, detail text, people bigint)
+language sql
+stable
+set search_path = public, pg_temp
+as $$
+  select x.what, x.code, x.detail, max(x.people)
+    from (
+      select r.what, r.code, r.detail, count(distinct r.person) as people
+        from public.usage_rows(greatest(p_from, (now() at time zone 'utc')::date - 90)::timestamp at time zone 'utc',
+                               (p_to + 1)::timestamp at time zone 'utc') r
+       where r.what = any(p_what) and (p_staff or r.account <> 'staff')
+         and (p_accounts is null or r.account = any(p_accounts))
+         and (p_devices is null or r.device = any(p_devices))
+         and (p_version is null or r.version = p_version)
+       group by grouping sets ((r.what, r.code, r.detail), (r.what, r.code))
+      union all
+      select t.what, t.code, t.detail, max(t.people)::bigint
+        from public.usage_totals(p_from, p_to, p_accounts, p_devices, p_version, p_staff) t
+       where t.what = any(p_what)
+       group by grouping sets ((t.what, t.code, t.detail), (t.what, t.code))
+    ) x
+   group by 1, 2, 3
+$$;
+revoke all on function public.usage_people(text[], date, date, text[], text[], text, boolean) from public, anon, authenticated;
+grant execute on function public.usage_people(text[], date, date, text[], text[], text, boolean) to service_role;
+
+-- One report as a list of rows. The range is whole days in UTC, the last being the day that holds the instant before p_to. The filter is
+-- { account: [..], device: [..], version, staff }; staff's own use is left out unless staff is true. Under a filter of account, device or
+-- version, every row with fewer than three people behind it is folded into one row named 'few'.
+create or replace function public.report_usage(p_report text, p_from timestamptz, p_to timestamptz, p_filter jsonb default '{}'::jsonb)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+declare
+  v_today    date := (now() at time zone 'utc')::date;
+  v_from     date := (p_from at time zone 'utc')::date;
+  v_to       date := least(((p_to - interval '1 microsecond') at time zone 'utc')::date, (now() at time zone 'utc')::date);
+  v_f        jsonb := case when jsonb_typeof(p_filter) = 'object' then p_filter else '{}'::jsonb end;
+  v_accounts text[] := case when jsonb_typeof(v_f -> 'account') = 'array' and jsonb_array_length(v_f -> 'account') > 0
+                            then array(select jsonb_array_elements_text(v_f -> 'account')) end;
+  v_devices  text[] := case when jsonb_typeof(v_f -> 'device') = 'array' and jsonb_array_length(v_f -> 'device') > 0
+                            then array(select jsonb_array_elements_text(v_f -> 'device')) end;
+  v_version  text := nullif(v_f ->> 'version', '');
+  v_staff    boolean := coalesce(v_f ->> 'staff', '') = 'true';
+  v_narrow   boolean := v_accounts is not null or v_devices is not null or v_version is not null;
+  v_raw_from timestamptz := greatest(v_from, v_today - 90)::timestamp at time zone 'utc';
+  v_raw_to   timestamptz := (v_to + 1)::timestamp at time zone 'utc';
+  v_out      jsonb;
+begin
+  if p_from is null or p_to is null then raise exception 'report_usage: a range is needed' using errcode = '22023'; end if;
+
+  if p_report = 'headline' then
+    with t as (
+      select * from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff)
+    ), v as (
+      select r.day, r.person from public.usage_visits(v_raw_from, v_raw_to) r
+       where r.person is not null and (v_staff or r.account <> 'staff') and (v_accounts is null or r.account = any(v_accounts))
+         and (v_devices is null or r.device = any(v_devices)) and (v_version is null or r.version = v_version)
+    ), seen as (
+      select l.actor_id, min((l.created_at at time zone 'utc')::date) as first_day
+        from (select actor_id, created_at from public.analytics_device_links
+              union all select actor_id, created_at from public.analytics_identity_links) l
+       group by 1
+    ), p as (
+      select count(distinct v.person) as people, count(distinct v.person) filter (where v.day > s.first_day) as returning
+        from v left join seen s on s.actor_id = v.person
+    ), h as (
+      select coalesce(sum(t.visits) filter (where t.what = 'visit'), 0) as visits,
+             coalesce(sum(t.n) filter (where t.what = 'event' and t.code = 'generation_completed'), 0) as forged,
+             coalesce(sum(t.n) filter (where t.what = 'action_ended' and t.code = 'save' and t.detail like 'done%'), 0) as saved,
+             coalesce(sum(t.n) filter (where t.what = 'action_ended' and t.code = 'share' and t.detail like 'done%'), 0) as shared,
+             coalesce(sum(t.n) filter (where t.what = 'action_ended' and t.code = 'narration' and t.detail like 'done%'), 0) as narrated,
+             coalesce(sum(t.n) filter (where t.what = 'action_ended' and t.detail like 'failed%'), 0) as failures,
+             coalesce(sum(t.n) filter (where t.what = 'action_ended'), 0) as tries,
+             coalesce(sum(t.n) filter (where t.what = 'client_error'), 0) as errors,
+             coalesce(sum(t.visits) filter (where t.what = 'client_error'), 0) as error_visits,
+             coalesce(max(t.people), 0) as least_people
+        from t
+    )
+    select case when v_narrow and greatest(p.people, h.least_people) < 3 then
+             jsonb_build_array(jsonb_build_object('code', 'few', 'visits', null, 'people', null, 'returning', null, 'forged', null, 'saved', null,
+               'shared', null, 'narrated', null, 'failures', null, 'tries', null, 'errors', null, 'error_visits', null))
+           else
+             jsonb_build_array(jsonb_build_object('visits', h.visits,
+               'people', case when v_to >= v_today - 90 then p.people end, 'returning', case when v_to >= v_today - 90 then p.returning end,
+               'forged', h.forged, 'saved', h.saved, 'shared', h.shared, 'narrated', h.narrated, 'failures', h.failures, 'tries', h.tries,
+               'errors', h.errors, 'error_visits', h.error_visits))
+           end
+      into v_out from p cross join h
+     where exists (select 1 from t);
+
+  elsif p_report = 'days' then
+    with t as (
+      select t.day, sum(t.visits) filter (where t.what = 'visit') as visits,
+             sum(t.n) filter (where t.what = 'event' and t.code = 'generation_completed') as forged,
+             sum(t.n) filter (where t.what = 'action_ended' and t.code = 'save' and t.detail like 'done%') as saved,
+             sum(t.n) filter (where t.what = 'action_ended' and t.code = 'share' and t.detail like 'done%') as shared,
+             sum(t.n) filter (where t.what = 'action_ended' and t.detail like 'failed%') as failures,
+             sum(t.n) filter (where t.what = 'client_error') as errors, max(t.people) as people
+        from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff) t
+       group by 1
+    ), v as (
+      select r.day, count(distinct r.person) as people from public.usage_visits(v_raw_from, v_raw_to) r
+       where v_narrow and (v_staff or r.account <> 'staff') and (v_accounts is null or r.account = any(v_accounts))
+         and (v_devices is null or r.device = any(v_devices)) and (v_version is null or r.version = v_version)
+       group by 1
+    ), k as (
+      select case when v_narrow and greatest(t.people, v.people, 0) < 3 then 'few' else t.day::text end as day,
+             t.visits, t.forged, t.saved, t.shared, t.failures, t.errors
+        from t left join v on v.day = t.day
+    ), o as (
+      select k.day, coalesce(sum(k.visits), 0) as visits, coalesce(sum(k.forged), 0) as forged, coalesce(sum(k.saved), 0) as saved,
+             coalesce(sum(k.shared), 0) as shared, coalesce(sum(k.failures), 0) as failures, coalesce(sum(k.errors), 0) as errors
+        from k group by 1
+    )
+    select jsonb_agg(to_jsonb(o) order by o.day) into v_out from o;
+
+  elsif p_report = 'errors' then
+    with e as (
+      select x.visit, x.person, x.version, c.created_at, c.message, c.stack, c.page, c.browser, c.seed,
+             coalesce(c.kind, 'error') || ': ' || left(regexp_replace(coalesce(c.message, ''), '[0-9]+', '#', 'g'), 200) as signature
+        from public.usage_errors(v_from::timestamp at time zone 'utc', v_raw_to) x
+        join public.client_error_events c on c.id = x.id
+       where (v_staff or x.account <> 'staff') and (v_accounts is null or x.account = any(v_accounts))
+         and (v_devices is null or x.device = any(v_devices)) and (v_version is null or x.version = v_version)
+    ), k as (
+      select e.*, v_narrow and g.people < 3 as few
+        from e join (select f.signature, count(distinct f.person) as people from e f group by 1) g on g.signature = e.signature
+    ), o as (
+      select case when k.few then 'few' else k.signature end as signature,
+             case when not k.few then (array_agg(k.message order by k.created_at desc))[1] end as message,
+             case when not k.few then (array_agg(substring(k.stack from '([A-Za-z0-9_.~-]+[.][cm]?[jt]sx?:[0-9]+(:[0-9]+)?)')
+                                       order by k.created_at desc) filter (where k.stack is not null))[1] end as place,
+             count(*) as n, count(distinct k.visit) as visits, min(k.created_at) as first_seen, max(k.created_at) as last_seen,
+             case when k.few then array[]::text[] else coalesce((array_agg(distinct k.version) filter (where k.version <> ''))[1:10], '{}') end as versions,
+             case when k.few then array[]::text[] else coalesce((array_agg(distinct k.page) filter (where k.page <> ''))[1:10], '{}') end as pages,
+             case when k.few then array[]::text[] else coalesce((array_agg(distinct k.browser) filter (where k.browser <> ''))[1:10], '{}') end as browsers,
+             case when k.few then array[]::text[] else coalesce((array_agg(distinct k.seed) filter (where k.seed <> ''))[1:10], '{}') end as seeds,
+             case when not k.few then (array_agg(k.stack order by k.created_at desc) filter (where k.stack is not null))[1] end as stack
+        from k group by k.few, 1
+       order by count(*) desc, max(k.created_at) desc limit 200
+    )
+    select jsonb_agg(to_jsonb(o) order by o.n desc, o.last_seen desc) into v_out from o;
+
+  elsif p_report = 'actions' then
+    with u as (
+      select * from public.usage_people(array['action_ended'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
+    ), t as (
+      select case when v_narrow and coalesce(c.people, 0) < 3 then 'few' else t.code end as action,
+             split_part(t.detail, ':', 1) as outcome, nullif(split_part(t.detail, ':', 2), '') as reason,
+             v_narrow and coalesce(d.people, 0) < 3 as few_reason, t.n, t.p50_ms, t.p95_ms
+        from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff) t
+        left join u c on c.what = t.what and c.code = t.code and c.detail is null
+        left join u d on d.what = t.what and d.code = t.code and d.detail = t.detail
+       where t.what = 'action_ended'
+    ), why as (
+      select t.action, case when t.action = 'few' or t.few_reason then 'few' else t.reason end as reason, sum(t.n) as n
+        from t where t.reason is not null group by 1, 2
+    ), o as (
+      select t.action, sum(t.n) as tries, coalesce(sum(t.n) filter (where t.outcome = 'done'), 0) as done,
+             coalesce(sum(t.n) filter (where t.outcome = 'refused'), 0) as refused,
+             coalesce(sum(t.n) filter (where t.outcome = 'failed'), 0) as failed,
+             coalesce(sum(t.n) filter (where t.outcome = 'stopped'), 0) as stopped,
+             round(sum(t.p50_ms::numeric * t.n) filter (where t.outcome = 'done' and t.p50_ms is not null)
+               / nullif(sum(t.n) filter (where t.outcome = 'done' and t.p50_ms is not null), 0)) as p50_ms,
+             round(sum(t.p95_ms::numeric * t.n) filter (where t.outcome = 'done' and t.p95_ms is not null)
+               / nullif(sum(t.n) filter (where t.outcome = 'done' and t.p95_ms is not null), 0)) as p95_ms,
+             coalesce((select jsonb_agg(jsonb_build_object('reason', w.reason, 'n', w.n) order by w.n desc, w.reason)
+                         from why w where w.action = t.action), '[]'::jsonb) as reasons
+        from t group by t.action
+    )
+    select jsonb_agg(to_jsonb(o) order by o.tries desc, o.action) into v_out from o;
+
+  elsif p_report = 'speed' then
+    with u as (
+      select * from public.usage_people(array['speed'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
+    ), o as (
+      select case when v_narrow and coalesce(u.people, 0) < 3 then 'few' else t.code end as what, sum(t.n) as n,
+             round(sum(t.p50_ms::numeric * t.n) / nullif(sum(t.n) filter (where t.p50_ms is not null), 0)) as p50_ms,
+             round(sum(t.p95_ms::numeric * t.n) / nullif(sum(t.n) filter (where t.p95_ms is not null), 0)) as p95_ms
+        from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff) t
+        left join u on u.what = t.what and u.code = t.code and u.detail is null
+       where t.what = 'speed' group by 1
+    )
+    select jsonb_agg(to_jsonb(o) order by o.n desc, o.what) into v_out from o;
+
+  elsif p_report = 'tools' then
+    with u as (
+      select * from public.usage_people(array['tool_used'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
+    ), t as (
+      select v_narrow and coalesce(u.people, 0) < 3 as few, t.code, t.detail, t.n, t.visits
+        from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff) t
+        left join u on u.what = t.what and u.code = t.code and u.detail = t.detail
+       where t.what = 'tool_used'
+    ), o as (
+      select case when t.few then 'few' else t.code end as tool, case when not t.few then split_part(t.detail, ':', 1) end as act,
+             case when not t.few then nullif(split_part(t.detail, ':', 2), '') end as part, sum(t.n) as n, sum(t.visits) as visits
+        from t group by 1, 2, 3
+    )
+    select jsonb_agg(to_jsonb(o) order by o.n desc, o.tool, o.act, o.part) into v_out from o;
+
+  elsif p_report = 'pages' then
+    with u as (
+      select code, max(people) as people from public.usage_people(array['page_viewed', 'page_left', 'visit_end'], v_from, v_to, v_accounts, v_devices, v_version, v_staff)
+       where v_narrow and detail is null group by 1
+    ), o as (
+      select case when v_narrow and coalesce(u.people, 0) < 3 then 'few' else t.code end as page,
+             coalesce(sum(t.n) filter (where t.what = 'page_viewed'), 0) as views,
+             coalesce(sum(t.visits) filter (where t.what = 'page_viewed'), 0) as visits,
+             round(sum(t.p50_ms::numeric * t.n) filter (where t.what = 'page_left')
+               / nullif(sum(t.n) filter (where t.what = 'page_left' and t.p50_ms is not null), 0) / 1000, 1) as p50_s,
+             coalesce(sum(t.visits) filter (where t.what = 'visit_end'), 0) as ended_here
+        from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff) t
+        left join u on u.code = t.code
+       where t.what in ('page_viewed', 'page_left', 'visit_end') group by 1
+    )
+    select jsonb_agg(to_jsonb(o) order by o.views desc, o.page) into v_out from o;
+
+  elsif p_report = 'road' then
+    with seen as (
+      select l.actor_id, min((l.created_at at time zone 'utc')::date) as first_day
+        from (select actor_id, created_at from public.analytics_device_links
+              union all select actor_id, created_at from public.analytics_identity_links) l
+       group by 1
+    ), v as (
+      select r.visit, r.person, r.forged, r.saved, r.shared, coalesce(r.day > s.first_day, false) as came_back
+        from public.usage_visits(v_raw_from, v_raw_to) r left join seen s on s.actor_id = r.person
+       where (v_staff or r.account <> 'staff') and (v_accounts is null or r.account = any(v_accounts))
+         and (v_devices is null or r.device = any(v_devices)) and (v_version is null or r.version = v_version)
+    ), s as (
+      select x.at, x.step, count(distinct v.visit) filter (where x.reached) as visits, count(distinct v.person) filter (where x.reached) as people
+        from v cross join lateral (values (1, 'visit', true), (2, 'forged', v.forged), (3, 'saved', v.saved), (4, 'shared', v.shared),
+                                          (5, 'came_back', v.came_back)) as x(at, step, reached)
+       group by 1, 2
+    ), o as (
+      select min(case when v_narrow and s.people < 3 then 6 else s.at end) as at,
+             case when v_narrow and s.people < 3 then 'few' else s.step end as step, max(s.visits) as visits
+        from s group by 2
+    )
+    select jsonb_agg(jsonb_build_object('step', o.step, 'visits', o.visits) order by o.at) into v_out from o;
+
+  elsif p_report = 'forged' then
+    with u as (
+      select * from public.usage_people(array['forged'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
+    ), t as (
+      select v_narrow and coalesce(u.people, 0) < 3 as few, t.code, t.detail, t.n
+        from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff) t
+        left join u on u.what = t.what and u.code = t.code and u.detail = t.detail
+       where t.what = 'forged'
+    ), o as (
+      select case when t.few then 'few' else t.code end as field, case when t.few then 'few' else t.detail end as value, sum(t.n) as n
+        from t group by 1, 2
+    )
+    select jsonb_agg(to_jsonb(o) order by o.field, o.n desc, o.value) into v_out from o;
+
+  elsif p_report = 'returns' then
+    -- A cohort is the people first seen on a day. A later day that is not over yet is empty, not nought.
+    with v as (
+      select distinct r.person, r.day from public.usage_visits(v_raw_from, now()) r
+       where r.person is not null and (v_staff or r.account <> 'staff') and (v_accounts is null or r.account = any(v_accounts))
+         and (v_devices is null or r.device = any(v_devices)) and (v_version is null or r.version = v_version)
+    ), seen as (
+      select l.actor_id, min((l.created_at at time zone 'utc')::date) as first_day
+        from (select actor_id, created_at from public.analytics_device_links
+              union all select actor_id, created_at from public.analytics_identity_links) l
+       group by 1
+    ), c as (
+      select s.first_day as cohort, count(distinct v.person) as people,
+             count(distinct v.person) filter (where v.day = s.first_day + 1) as d1,
+             count(distinct v.person) filter (where v.day = s.first_day + 7) as d7,
+             count(distinct v.person) filter (where v.day = s.first_day + 30) as d30
+        from v join seen s on s.actor_id = v.person
+       where s.first_day between greatest(v_from, v_today - 90) and v_to
+       group by 1
+    ), o as (
+      select case when v_narrow and c.people < 3 then 'few' else c.cohort::text end as cohort, sum(c.people) as people,
+             sum(c.d1) filter (where c.cohort + 1 < v_today) as day1, sum(c.d7) filter (where c.cohort + 7 < v_today) as day7,
+             sum(c.d30) filter (where c.cohort + 30 < v_today) as day30
+        from c group by 1
+    )
+    select jsonb_agg(to_jsonb(o) order by o.cohort) into v_out from o;
+
+  elsif p_report = 'ai' then
+    -- The AI calls name an account but no device and no version, so under one of those two filters there is no row.
+    with a as (
+      select u.feature, u.ok, u.estimated_cost_usd, u.spend_id, u.user_id,
+             case when p.role <> 'user' then 'staff' when p.is_founder then 'founder' when p.tier = 'premium' then 'cartographer' else 'free' end as account
+        from public.ai_usage_events u left join public.profiles p on p.id = u.user_id
+       where v_devices is null and v_version is null
+         and u.created_at >= v_from::timestamp at time zone 'utc' and u.created_at < v_raw_to
+    ), b as (
+      select * from a where (v_staff or a.account <> 'staff') and (v_accounts is null or a.account = any(v_accounts))
+    ), k as (
+      select b.*, case when v_narrow and g.people < 3 then 'few' else b.feature end as task
+        from b join (select f.feature, count(distinct f.user_id) as people from b f group by 1) g on g.feature = b.feature
+    ), spent as (
+      select s.task, sum(l.amount) as credits
+        from (select distinct k.task, k.spend_id from k where k.spend_id is not null) s join public.credit_ledger l on l.id = s.spend_id
+       group by 1
+    ), o as (
+      select k.task, count(*) as calls, count(*) filter (where not k.ok) as failed,
+             coalesce((select s.credits from spent s where s.task = k.task), 0) as credits, round(sum(k.estimated_cost_usd), 4) as cost_usd
+        from k group by k.task
+    )
+    select jsonb_agg(to_jsonb(o) order by o.calls desc, o.task) into v_out from o;
+
+  elsif p_report = 'jobs' then
+    -- The timer's own log. Without the timer, or without leave to read its log, there is no row.
+    if to_regclass('cron.job') is not null and to_regclass('cron.job_run_details') is not null then
+      begin
+        execute $q$
+          select jsonb_agg(to_jsonb(o) order by o.job)
+            from (select j.jobname::text as job, max(d.start_time) as last_run, max(d.start_time) filter (where d.status = 'succeeded') as last_ok,
+                         count(*) filter (where d.status = 'failed' and d.start_time >= $1 and d.start_time < $2) as failures
+                    from cron.job j left join cron.job_run_details d on d.jobid = j.jobid
+                   where j.jobname is not null group by 1) o
+        $q$ into v_out using v_from::timestamp at time zone 'utc', v_raw_to;
+      exception when insufficient_privilege then v_out := null; end;
+    end if;
+
+  elsif p_report = 'versions' then
+    with t as (
+      select t.version, min(t.day) as first_seen, sum(t.visits) as visits, max(t.people) as people
+        from public.usage_totals(v_from, v_to, v_accounts, v_devices, v_version, v_staff) t
+       where t.what = 'visit' group by 1
+    ), v as (
+      select r.version, count(distinct r.person) as people from public.usage_visits(v_raw_from, v_raw_to) r
+       where v_narrow and (v_staff or r.account <> 'staff') and (v_accounts is null or r.account = any(v_accounts))
+         and (v_devices is null or r.device = any(v_devices)) and (v_version is null or r.version = v_version)
+       group by 1
+    ), old as (
+      select d.version, min(d.day) as first_seen from public.usage_daily d where d.what = 'visit' group by 1
+    ), o as (
+      select case when v_narrow and greatest(t.people, v.people, 0) < 3 then 'few' when t.version = '' then 'unknown' else t.version end as version,
+             min(least(t.first_seen, old.first_seen)) as first_seen, sum(t.visits) as visits
+        from t left join v on v.version = t.version left join old on old.version = t.version
+       group by 1
+    )
+    select jsonb_agg(to_jsonb(o) order by o.first_seen desc, o.version) into v_out from o;
+
+  elsif p_report = 'lost' then
+    select jsonb_agg(to_jsonb(l) order by l.day) into v_out from public.usage_lost_daily l where l.day between v_from and v_to;
+
+  else
+    raise exception 'report_usage: unknown report' using errcode = '22023';
+  end if;
+
+  return coalesce(v_out, '[]'::jsonb);
+end;
+$$;
+revoke all on function public.report_usage(text, timestamptz, timestamptz, jsonb) from public, anon, authenticated;
+grant execute on function public.report_usage(text, timestamptz, timestamptz, jsonb) to service_role;

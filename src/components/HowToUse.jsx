@@ -572,7 +572,7 @@ function AtTheTable() {
       <div className="guide-group">
         <SubHead>Narrate a settlement</SubHead>
         <p><Q>Narrate with AI</Q> stands under a saved settlement’s <Q>Actions</Q>, with its price in credits beside it. It writes the dossier as prose, and the text as forged is kept. The <a href="/privacy#privacy-ai">Privacy policy</a> says what is sent.</p>
-        <p>Stay on the settlement’s page until it is done: if you leave, it stops and the credits are spent.</p>
+        <p>Stay on the settlement’s page until it is done: if you leave, or your connection is lost, it stops and the credits are spent.</p>
         <p>At the top of the page, choose <Q>Narrated</Q> or <Q>Simulated</Q>, the text as forged. <Q>Share the AI-narrated dossier</Q>, on <Q>Sharing</Q>, sets which of the two your readers get. What you add later shows only under <Q>Simulated</Q> until you press <Q>Narrate again</Q>, and that spends credits again.</p>
         <p><Q>Remove narration</Q>, under <Q>Actions</Q>, deletes the narrated text for good.</p>
       </div>

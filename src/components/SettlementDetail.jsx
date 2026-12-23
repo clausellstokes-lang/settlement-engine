@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react'; import { endedAction } from '../lib/usage.js';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
@@ -415,7 +415,7 @@ export default function SettlementDetail({
       }
     } catch { /* a validator fault must never break export */ }
     try {
-      const liveStore = useStore.getState();
+      const began = Date.now(); const liveStore = useStore.getState();
       const { campaign, faithUnlocked } = resolveExportSeam(liveStore, saveId);
       const exportOpts = {
         aiSettlement, aiDailyLife, narrativeMode: useAi,
@@ -443,10 +443,10 @@ export default function SettlementDetail({
           customTraditions: shownCustomTraditions(liveStore) ?? null,
         });
       }
-      liveStore.markExported?.();
+      liveStore.markExported?.(); endedAction('export', 'done', { reason: kind === 'foundry' ? 'foundry' : 'pdf', ms: Date.now() - began });
       setExportSheetOpen(false);
     } catch (err) {
-      console.error(`[${kind} export] failed:`, err);
+      console.error(`[${kind} export] failed:`, err); endedAction('export', 'failed', { reason: kind === 'foundry' ? 'foundry' : 'pdf' });
       setPdfError(t('errors.exportFail', { kind: kind === 'foundry' ? 'Foundry module' : 'PDF' }));
     } finally {
       setExporting(false);
@@ -468,10 +468,10 @@ export default function SettlementDetail({
     setPdfError(null);
     try {
       const summary = settlementToShareSummary(currentSettlement);
-      await downloadShareCard(summary);
+      await downloadShareCard(summary); endedAction('export', 'done', { reason: 'image' });
       useStore.getState().markExported?.();
     } catch (err) {
-      console.error('[image export] failed:', err);
+      console.error('[image export] failed:', err); endedAction('export', 'failed', { reason: 'image' });
       setPdfError(t('export.imageError'));
     } finally {
       setImageExporting(false);

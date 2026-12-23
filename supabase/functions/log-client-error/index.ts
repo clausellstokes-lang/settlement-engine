@@ -60,6 +60,17 @@ function strBound(v: unknown, max: number): string | null {
   return s.length ? s : null;
 }
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// The pattern of a page's address ('/settlements/:id'): plain words and marks alone.
+const PAGE_RE = /^\/[a-z:/-]{0,79}$/;
+// The same closed list as BROWSER_FAMILIES in src/lib/batchFacts.js.
+const BROWSERS = new Set(['chrome', 'safari', 'firefox', 'edge', 'samsung', 'other']);
+
+/** The value when it passes, else null. */
+function textOrNull(v: unknown, passes: (s: string) => boolean): string | null {
+  return typeof v === 'string' && passes(v) ? v : null;
+}
+
 function defaultAdminClient() {
   return createClient(SUPABASE_URL!, SERVICE_KEY!);
 }
@@ -109,6 +120,7 @@ export async function handleLogClientError(
     if (!under) return json({ ok: true, throttled: true }, 202, cors);
   }
 
+  const forensics = (body.forensics && typeof body.forensics === 'object') ? body.forensics as Record<string, unknown> : {};
   const row = {
     kind: strBound(body.kind, 64) ?? 'error',
     message: strBound(body.message, 1000) ?? 'unknown error',
@@ -118,6 +130,10 @@ export async function handleLogClientError(
     ua: strBound(guard.meta.ua, 500),
     release: strBound(body.release, 100),
     ip_hash: ipHash,
+    session_id: textOrNull(body.sessionId, (s) => UUID_RE.test(s)),
+    page: textOrNull(body.page, (s) => PAGE_RE.test(s)),
+    browser: textOrNull(body.browser, (s) => BROWSERS.has(s)),
+    seed: strBound(forensics.seed, 200),
   };
 
   const { error } = await admin.from('client_error_events').insert(row);

@@ -115,6 +115,18 @@ const MAX_BODY_BYTES = 64 * 1024;
 // silently lose member snapshots. Overflow beyond this is COUNTED in `rejected`
 // (reason 'snapshot_cap_exceeded'), never dropped silently the way the old slice(0, 2) did.
 const SERVER_SNAPSHOT_CAP = 20;
+// The same for events: the client's MAX_EVENTS_PER_ENVELOPE is held to it by that test.
+const SERVER_EVENT_CAP = 50;
+
+// The closed lists of a batch's facts, the same as in src/lib/batchFacts.js (held equal
+// by tests/lib/snapshotCapContract). A value that is not on its list is stored as null.
+const DEVICE_KINDS = new Set(['phone', 'tablet', 'desktop']);
+const ACCOUNT_KINDS = new Set(['signed_out', 'free', 'cartographer', 'founder', 'staff']);
+const BROWSER_FAMILIES = new Set(['chrome', 'safari', 'firefox', 'edge', 'samsung', 'other']);
+const listed = (v: unknown, list: Set<string>) => (typeof v === 'string' && list.has(v) ? v : null);
+
+/** A count the client tells, held between 0 and 10,000. */
+const toldCount = (v: unknown) => Math.min(10_000, Math.max(0, Math.trunc(numOrNull(v) ?? 0)));
 
 // ── Bot-wave velocity telemetry (item 4 — cadence-anomaly detection) ─────────
 // A coarse cadence-anomaly signal derived HERE at the ingestion edge and STAMPED
@@ -283,6 +295,9 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   const CORPUS_VALUES = new Set(['production', 'dogfood', 'synthetic']);
   const corpus = typeof body.corpus === 'string' && CORPUS_VALUES.has(body.corpus) ? body.corpus : null;
   const marketOptIn = body.market === true;
+  const device = listed(body.device, DEVICE_KINDS);
+  const account = listed(body.account, ACCOUNT_KINDS);
+  const browser = listed(body.browser, BROWSER_FAMILIES);
   const accepted = { events: 0, edits: 0, snapshots: 0, pulseEffects: 0 };
   const rejected: Array<{ seq: unknown; reason: string }> = [];
   /** Store a list, and answer how many rows stood: when the list is refused its rows are sent
@@ -303,7 +318,9 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
 
   // ── Events ──────────────────────────────────────────────────────────────────
   const eventRows: Record<string, unknown>[] = [];
-  const events = Array.isArray(body.events) ? body.events.slice(0, 50) : [];
+  const allEvents = Array.isArray(body.events) ? body.events : [];
+  const events = allEvents.slice(0, SERVER_EVENT_CAP);
+  for (const over of allEvents.slice(SERVER_EVENT_CAP)) rejected.push({ seq: over?.seq, reason: 'event_cap_exceeded' });
   for (const e of events) {
     const name = typeof e?.event === 'string' ? e.event : '';
     if (!EVENT_NAME_RE.test(name) || !KNOWN_EVENTS.has(name)) { rejected.push({ seq: e?.seq, reason: 'unknown_event' }); continue; }
@@ -319,6 +336,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
       // Market plane + provenance (132): the sellable rollups read these; fail-closed
       // defaults (false / null) keep legacy + non-opted-in rows out of the market corpus.
       corpus, market_opt_in: marketOptIn,
+      device, account, browser,
     });
   }
   if (eventRows.length) {
@@ -422,6 +440,19 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
     if (peRows.length) {
       accepted.pulseEffects = await keep('world_pulse_effects', peRows, 'batch_id,seq');
     }
+  }
+
+  // The day's count of what was stored, refused and dropped. A failure here is written to
+  // the log and never fails the request.
+  try {
+    const { error } = await admin.rpc('count_usage_lost', {
+      p_stored: accepted.events + accepted.edits + accepted.snapshots + accepted.pulseEffects,
+      p_refused: rejected.length + toldCount(body.refusedCount),
+      p_dropped: toldCount(body.droppedCount),
+    });
+    if (error) logError('ingest-events', null, error.message, { rpc: 'count_usage_lost' });
+  } catch (e) {
+    logError('ingest-events', null, e instanceof Error ? e.message : String(e), { rpc: 'count_usage_lost' });
   }
 
   return json({ accepted, rejected }, 202, headers);

@@ -18,7 +18,7 @@
  * the rebuilt Services tab keeps its own; the clear control is the house Button with its box unset, its mark drawn by
  * the sheet (organicChrome.css), named "Clear search" as before.
  */
-import { useEditKit } from '../editKit/EditKitContext.jsx';
+import { useEditKit } from '../editKit/EditKitContext.jsx'; import { usedTool } from '../../lib/usage.js';
 import { useMemo } from 'react';
 import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
@@ -62,7 +62,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
     const { groups } = searchDossier(publicDossier ? settlement : printRecordOf(laid || settlement, { audience: 'owner' }), query, { publicDossier, playerView }, // SURVEY S-A-2
       { tabs: (tabs || []).map((t) => t.id), customTraditions });
     const best = groups[0]?.objects[0];
-    if (!best) return;
+    usedTool('dossier_search', best ? 'found' : 'nothing_found'); if (!best) return;
     const entry = best.id ? index?.resolve?.(best.id) : null;
     if (entry && entry.tab === best.tab && entry.identity?.interactive !== false) navigateToEntity(best.id);
     else onOpenTab(best.tab);
@@ -85,7 +85,7 @@ export default function DossierSearchBar({ query, onQueryChange, settlement, tab
         type="text"
         className="lk-search"
         value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
+        onChange={(e) => { if (!query && e.target.value) usedTool('dossier_search', 'open'); onQueryChange(e.target.value); }}
         onKeyDown={onKeyDown}
         role="searchbox"
         aria-label="Search this dossier"

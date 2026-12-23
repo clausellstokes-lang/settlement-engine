@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { sendReason } from '../lib/usageReasons.js'; import { usedTool, endedAction } from '../lib/usage.js';
 
 import {
   fetchPublicDossier,
@@ -232,7 +232,7 @@ export function useGalleryPageState(routeSlug = null) {
   const openDossier = useCallback(async (slug, options = {}) => {
     if (!slug) return;
     const requestGen = ++dossierRequestGenRef.current;
-    openSlugRef.current = slug;
+    if (openSlugRef.current !== slug) usedTool('gallery', 'open'); openSlugRef.current = slug;
     setActiveSlug(slug);
     setDossierLoading(true);
     setDossierError(null);
@@ -431,7 +431,7 @@ export function useGalleryPageState(routeSlug = null) {
     navigate('gallery');
   }, []);
 
-  const toggleArrayFilter = useCallback((key, option) => {
+  const toggleArrayFilter = useCallback((key, option) => { usedTool('gallery', 'filter');
     setFilters(current => {
       const set = new Set(current[key] || []);
       if (set.has(option)) set.delete(option);
@@ -440,7 +440,7 @@ export function useGalleryPageState(routeSlug = null) {
     });
   }, []);
 
-  const toggleBoolFilter = useCallback((key, value) => {
+  const toggleBoolFilter = useCallback((key, value) => { usedTool('gallery', 'filter');
     setFilters(current => ({ ...current, [key]: value }));
   }, []);
 
@@ -525,7 +525,7 @@ export function useGalleryPageState(routeSlug = null) {
   const importDossier = useCallback(async (item) => {
     if (!auth?.user) {
       setActionAt('import');
-      setActionError('Sign in to import settlements into your library.');
+      setActionError('Sign in to import settlements into your library.'); endedAction('import', 'refused', { reason: 'signed_out' });
       setActionNotice(null);
       return;
     }
@@ -538,9 +538,9 @@ export function useGalleryPageState(routeSlug = null) {
     try {
       await useStore.getState().importGallerySettlement(slug);
       setImportedSlugs(prev => new Set(prev).add(slug));
-      setActionNotice('Imported to your Library.');
+      setActionNotice('Imported to your Library.'); usedTool('gallery', 'import'); endedAction('import', 'done', { reason: 'gallery' });
     } catch (err) {
-      // a refusal keeps its own words; a failure is one line, never the machine's
+      endedAction('import', err?.refusal ? 'refused' : 'failed', { reason: sendReason(err) }); // a refusal keeps its own words; a failure is one line, never the machine's
       if (!err?.refusal) console.error('[gallery] import failed', err);
       setActionError(err?.refusal ? err.message : 'The settlement was not imported. Try again.');
     } finally {

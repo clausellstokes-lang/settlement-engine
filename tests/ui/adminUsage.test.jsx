@@ -1,0 +1,246 @@
+/** @vitest-environment jsdom */
+/**
+ * adminUsage.test.jsx - the developer page (src/components/admin/usage): each tab draws from
+ * the fixture, the filter reaches the call, sorting, the tools nobody used, and the plain lines.
+ */
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import FIXTURE from '../fixtures/usageReports.json';
+
+const { invoke, store } = vi.hoisted(() => ({ invoke: vi.fn(), store: { auth: { role: 'user' }, isElevated: () => false } }));
+vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: false, supabase: { functions: { invoke } } }));
+vi.mock('../../src/store/index.js', () => ({ useStore: Object.assign((pick) => pick(store), { getState: () => store }) }));
+vi.mock('../../src/lib/usageCodes.js', () => ({
+  USAGE_CODES: {
+    tools: {
+      bookmark: { name: 'The bookmark', acts: { open: 'Opened', undo: 'Undo', marks: 'Marks' } },
+      dossier_search: { name: 'Search in a dossier', acts: { open: 'Began a search', found: 'Found' }, closedActs: ['found'] },
+      editing_page: { name: 'Editing page', acts: { open: 'Opened', save: 'Saved' }, parts: { power: 'Power' } },
+      realm: { name: 'The Realm', closed: true, acts: { open: 'Opened' } },
+    },
+    actions: { save: { name: 'Saving', reasons: { limit: 'The limit of saves was reached' } } },
+    pages: { dossier_overview: 'A settlement', dossier_power: 'Power', pricing: 'Pricing' },
+    speeds: { dossier_page: 'Opening a settlement' },
+  },
+}));
+
+import UsagePage from '../../src/components/admin/usage/UsagePage.jsx';
+import AdminPanel from '../../src/components/AdminPanel.jsx';
+import { neverUsed, standsOut, toCsv, weekRows, roadRows } from '../../src/components/admin/usage/usageMath.js';
+
+const REPORTS = ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'ai', 'jobs', 'versions', 'lost'];
+const bodies = () => invoke.mock.calls.map(([, { body }]) => body);
+const asked = (report) => bodies().filter((b) => b.report === report);
+const press = (name) => act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
+const openTab = (name) => act(async () => { fireEvent.click(within(screen.getByRole('group', { name: 'Parts of the page' })).getByRole('button', { name })); });
+const region = (name) => screen.getByRole('region', { name });
+const firstCells = (name) => within(region(name)).getAllByRole('row').slice(1).map((r) => r.firstChild.textContent);
+async function open(tab) {
+  await act(async () => { render(<UsagePage accounts={<p>the older panels</p>} />); });
+  if (tab) await openTab(tab);
+}
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T12:00:00Z') });
+  invoke.mockReset();
+  invoke.mockImplementation(async (_fn, { body }) => ({
+    data: body.report
+      ? { success: true, rows: FIXTURE[body.report].rows, before: body.compare ? FIXTURE[body.report].before ?? null : null, refreshedAt: FIXTURE.refreshedAt }
+      : FIXTURE.admin[body.dashboard || body.action],
+    error: null,
+  }));
+});
+afterEach(() => { cleanup(); vi.useRealTimers(); delete window.__USAGE_FIXTURE__; });
+
+describe('each tab draws from the fixture', () => {
+  test('the fixture holds rows for all fourteen reports', () => {
+    for (const r of REPORTS) expect(FIXTURE[r].rows.length, r).toBeGreaterThan(0);
+  });
+
+  test('Overview: the figures with their change, what stands out, a row for each day', async () => {
+    await open();
+    expect(screen.getByTestId('figure-People').textContent).toBe('People1,604+21% (1,322 before)');
+    expect(within(region('Day by day')).getAllByRole('row')).toHaveLength(31);
+    const said = within(region('What stands out')).getAllByRole('button').map((b) => b.textContent);
+    expect(said.length).toBeLessThanOrEqual(6);
+    expect(said[0]).toBe('Saving: 13% of tries failed or were refused, against 4.4% before.');
+    expect(said).toContain('A new error: “Cannot read properties of undefined (reading \'seats\')” (38 times).');
+    expect(said).toContain('Pricing: 65% of the visits that saw it ended there.');
+    expect(region('Day by day').textContent).toContain('Before this version most visits carried no ID.');
+  });
+
+  test('a sentence of what stands out opens its table', async () => {
+    await open();
+    await press(/^Pricing: 65%/);
+    expect(document.activeElement).toBe(region('Pages'));
+  });
+
+  test('What’s wrong: errors, reasons with their share, speed, events lost', async () => {
+    await open('What’s wrong');
+    expect(screen.getByText(/2 kinds of error \(5 in all\) in the last 60 minutes, under the alert threshold of 8/)).toBeTruthy();
+    const reason = within(region('Reasons')).getByText('The limit of saves was reached').closest('tr');
+    expect(reason.textContent).toBe('SavingThe limit of saves was reached448.1%');
+    expect(within(region('Speed')).getByText('Opening a settlement').closest('tr').textContent).toContain('5.6 s');
+    expect(firstCells('Events lost')).toEqual(['2026-12-23', '2026-12-22']);
+  });
+
+  test('a press on an error opens its stack, seeds, versions, pages and browsers, and Copy takes the stack', async () => {
+    const writeText = vi.fn(async () => {});
+    vi.stubGlobal('navigator', Object.assign(Object.create(window.navigator), { clipboard: { writeText } }));
+    await open('What’s wrong');
+    expect(screen.queryByText(/at seatRows/)).toBeNull();
+    await press(/reading 'seats'/);
+    const errors = region('Errors').textContent;
+    for (const part of ['at seatRows', '48213377, 9120445', 'a19da4ece1', 'Power, editing_page', 'safari, chrome']) expect(errors).toContain(part);
+    await press('Copy');
+    expect(writeText).toHaveBeenCalledWith(FIXTURE.errors.rows[0].stack);
+    expect(screen.getByRole('button', { name: 'Copied' })).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+
+  test('What people do: the road’s shares, tools by name, pages, return by week', async () => {
+    await open('What people do');
+    expect(firstCells('From a visit to coming back')).toEqual(['Visited', 'Forged a settlement', 'Saved one', 'Shared one', 'Came back']);
+    expect(within(region('From a visit to coming back')).getByText('Saved one').closest('tr').textContent).toContain('28%');
+    // A code without a name in the registry prints as the code.
+    expect(new Set(firstCells('Tools'))).toEqual(new Set(['The bookmark', 'Editing page', 'Search in a dossier', 'forge_form']));
+    expect(within(region('Pages')).getByText('A settlement').closest('tr').textContent).toContain('2 min 32 s');
+    expect(firstCells('Who comes back, by week')).toEqual(['2026-12-21', '2026-12-14', '2026-12-07', '2026-11-30', '2026-11-23']);
+    // anchored: the four tables above stand in this same tab
+    expect(bodies().map((b) => b.action)).not.toContain('get_pulse_mutations');
+  });
+
+  test('Forged: a table for each field, the size first', async () => {
+    await open('Forged');
+    expect(screen.getAllByRole('table').map((t) => t.getAttribute('aria-label'))).toEqual(['Size', 'Culture', 'Crisis', 'Trade route', 'Terrain']);
+  });
+
+  test('Money and AI: the calls and the engine’s line; no purchases while they are closed', async () => {
+    await open('Money and AI');
+    expect(region('AI').textContent).toContain('$9.41');
+    expect(screen.getByTestId('engine-generations-line').textContent).toMatch(/41 \/ 1204/);
+    expect(region('Referrals').textContent).toContain('2026-12-14');
+    expect(screen.queryByRole('region', { name: 'Purchases' })).toBeNull();
+  });
+
+  test('Server and the older panels', async () => {
+    await open('Server');
+    expect(firstCells('Nightly and other jobs')).toEqual(['ai_pricing_resync', 'analytics_nightly']);
+    await openTab('Accounts and support');
+    expect(screen.getByText('the older panels')).toBeTruthy();
+  });
+
+  test('a development build reads window.__USAGE_FIXTURE__ and asks no server', async () => {
+    window.__USAGE_FIXTURE__ = FIXTURE;
+    await open('Money and AI');
+    expect(region('AI').textContent).toContain('$9.41');
+    expect(invoke).not.toHaveBeenCalled();
+  });
+});
+
+describe('the filter bar', () => {
+  test('a tab reads its own reports alone, and an answer in hand is not asked for again', async () => {
+    await open('Forged');
+    expect(asked('forged')).toHaveLength(1);
+    expect(asked('jobs')).toHaveLength(0);
+    await openTab('Server');
+    await openTab('Forged');
+    expect(asked('forged')).toHaveLength(1);
+    await press('Read again');
+    expect(asked('forged')).toHaveLength(2);
+  });
+
+  test('every choice reaches the call and stands while one changes tabs', async () => {
+    await open('Server');
+    expect(asked('jobs')[0]).toEqual({
+      action: 'get_usage_report', report: 'jobs', from: '2026-11-24T00:00:00.000Z', to: '2026-12-24T00:00:00.000Z',
+      filter: { account: null, device: null, version: null, staff: false }, compare: true,
+    });
+    for (const name of ['Free', 'Founder', 'Phone', 'Include staff', 'Compare with the period before']) {
+      await act(async () => { fireEvent.click(screen.getByRole('checkbox', { name })); });
+    }
+    await act(async () => { fireEvent.change(screen.getByLabelText(/^Version/), { target: { value: 'a19da4ece1' } }); });
+    await press('7 days');
+    await openTab('Forged');
+    expect(asked('forged').at(-1)).toEqual({
+      action: 'get_usage_report', report: 'forged', from: '2026-12-17T00:00:00.000Z', to: '2026-12-24T00:00:00.000Z',
+      filter: { account: ['free', 'founder'], device: ['phone'], version: 'a19da4ece1', staff: true }, compare: false,
+    });
+    await act(async () => { fireEvent.change(screen.getByLabelText(/^From/), { target: { value: '2026-12-01' } }); });
+    expect(asked('forged').at(-1).from).toBe('2026-12-01T00:00:00.000Z');
+  });
+});
+
+describe('the tables', () => {
+  test('a press on a head sorts, a second press turns it round', async () => {
+    await open('What people do');
+    const head = (name) => within(region('Pages')).getByRole('button', { name });
+    expect(firstCells('Pages')[0]).toBe('A settlement');
+    await act(async () => { fireEvent.click(head('Visits')); });
+    expect(firstCells('Pages')[0]).toBe('generate');
+    await act(async () => { fireEvent.click(head('Visits ↓')); });
+    expect(firstCells('Pages')[0]).toBe('Pricing');
+    expect(within(region('Pages')).getByRole('columnheader', { name: /^Visits ↑/ }).getAttribute('aria-sort')).toBe('ascending');
+  });
+
+  test('"Never used" names what has no row and leaves out what is closed', async () => {
+    await open('What people do');
+    expect(within(region('Never used in this time')).getAllByRole('row').slice(1).map((r) => r.textContent)).toEqual(['The bookmarkMarks']);
+    expect(neverUsed([]).map((x) => `${x.tool}/${x.act}`)).toEqual(['bookmark/open', 'bookmark/undo', 'bookmark/marks', 'dossier_search/open', 'editing_page/open', 'editing_page/save']);
+  });
+
+  test('the CSV quotes what needs it and keeps a formula a text', () => {
+    expect(toCsv(['a', 'b'], [['x,"y"', -2], ['=1+1', null]])).toBe('a,b\r\n"x,""y""",-2\r\n\'=1+1,');
+  });
+
+  test('return by week: a day that is not over yet stands in no share', () => {
+    expect(weekRows([
+      { cohort: '2026-12-14', people: 10, day1: 4, day7: 1, day30: null }, { cohort: '2026-12-20', people: 30, day1: 6, day7: null, day30: null }, { cohort: 'few', people: 2, day1: 0, day7: 0, day30: null },
+    ])).toEqual([
+      { cohort: '2026-12-14', people: 40, day1: 10, day1_of: 40, day7: 1, day7_of: 10 },
+      { cohort: 'Fewer than three people', people: 2, day1: 0, day1_of: 2, day7: 0, day7_of: 2 },
+    ]);
+  });
+
+  test('a step of the road that was folded away leaves no share to the next one', () => {
+    const rows = roadRows([{ step: 'visit', visits: 10 }, { step: 'forged', visits: 5 }, { step: 'shared', visits: 3 }, { step: 'few', visits: 2 }]);
+    expect(rows.map((r) => [r.step, r.goesOn, r.ofAll])).toEqual([['visit', null, null], ['forged', 0.5, 0.5], ['shared', null, 0.3]]);
+  });
+
+  test('rows of fewer than three people are named so, and nothing is made of them', async () => {
+    invoke.mockImplementation(async (_fn, { body }) => ({ data: { success: true, before: null, rows: {
+      headline: [{ code: 'few', visits: null }], tools: [{ tool: 'few', act: null, part: null, n: 4, visits: 2 }],
+    }[body.report] || [] }, error: null }));
+    await open();
+    expect(screen.getByText('Fewer than three people are behind these figures, so they are not shown.')).toBeTruthy();
+    expect(screen.getByText('Nothing stands out in this time.')).toBeTruthy();
+    await openTab('What people do');
+    expect(firstCells('Tools')).toEqual(['Fewer than three people']);
+    expect(region('Never used in this time').textContent).toContain('What fewer than three people used under these filters stands here too.');
+  });
+
+  test('nothing stands out of empty reports', () => {
+    expect(standsOut({})).toEqual([]);
+  });
+
+  test('loading, empty and failed are one plain line each', async () => {
+    let answer;
+    invoke.mockImplementation(() => new Promise((done) => { answer = done; }));
+    await open('Forged');
+    expect(screen.getByText('Loading.')).toBeTruthy();
+    await act(async () => { answer({ data: { success: true, rows: [] }, error: null }); });
+    expect(screen.getByText('Nothing recorded in this time.')).toBeTruthy();
+    cleanup();
+    invoke.mockImplementation(async () => ({ data: { error: 'Insufficient privileges' }, error: null }));
+    await open('Forged');
+    expect(screen.getByRole('alert').textContent).toBe('This could not be loaded: Insufficient privileges.');
+  });
+});
+
+describe('the staff gate', () => {
+  test('a reader without the role is refused, and no report is asked for', async () => {
+    await act(async () => { render(<AdminPanel />); });
+    expect(screen.getByText(/access denied/i)).toBeTruthy();
+    expect(asked('headline')).toHaveLength(0);
+  });
+});

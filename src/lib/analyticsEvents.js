@@ -71,8 +71,10 @@ export { EDIT_KINDS };
  *  rev 14: ENGINE-SERVICE — engine_generate, ONE server-side event emitted by the
  *  engine-generate edge function (op, engine_version, caller 'account'|'ip',
  *  caller_hash = 16 hex of a keyed HMAC, staff); the client emits nothing; no IP is
- *  ever stored (the table's contract). */
-export const EVENTS_REV = 14;
+ *  ever stored (the table's contract).
+ *  rev 15: five general events join (tool_used, action_ended, page_viewed, page_left,
+ *  speed), and 34 names that no code sent leave the list. */
+export const EVENTS_REV = 15;
 
 export const EVENTS = Object.freeze({
   // ── Minimum 4-event funnel ─────────────────────────────────────────────
@@ -82,24 +84,11 @@ export const EVENTS = Object.freeze({
   PAID_AFTER_ANON:                'paid_after_anon',
 
   // ── Full schema ────────────────────────────────────────────────────────
-  ANONYMOUS_GENERATION_STARTED:   'anonymous_generation_started',
   DOSSIER_PREVIEW_VIEWED:         'dossier_preview_viewed',
-  HOW_SIMULATED_OPENED:           'how_simulated_opened',
-  SIGNUP_GATE_SEEN:               'signup_gate_seen',
-  SIGNUP_STARTED:                 'signup_started',
   SIGNUP_COMPLETED:               'signup_completed',
-  SETTLEMENT_SAVED:               'settlement_saved',
   PDF_EXPORT_CLICKED:             'pdf_export_clicked',
-  SINGLE_DOSSIER_CHECKOUT_STARTED:'single_dossier_checkout_started',
   SINGLE_DOSSIER_PURCHASED:       'single_dossier_purchased',
-  PREMIUM_MODAL_SEEN:             'premium_modal_seen',
-  PREMIUM_CHECKOUT_STARTED:       'premium_checkout_started',
   PREMIUM_PURCHASED:              'premium_purchased',
-  AI_NARRATIVE_CLICKED:           'ai_narrative_clicked',
-  AI_NARRATIVE_COMPLETED:         'ai_narrative_completed',
-  CREDITS_EXHAUSTED:              'credits_exhausted',
-  NEIGHBOR_PREVIEW_CLICKED:       'neighbor_preview_clicked',
-  UPGRADE_AFTER_NEIGHBOR_CLICKED: 'upgrade_after_neighbor_clicked',
 
   // ── Critique-implementation expansion ──────────────────────────────────
   WOW_REVEAL_SHOWN:               'wow_reveal_shown',
@@ -112,18 +101,12 @@ export const EVENTS = Object.freeze({
   PRICING_MOMENT_DISMISSED:       'pricing_moment_dismissed',
   WELCOME_CREDIT_GRANTED:         'welcome_credit_granted',
   WELCOME_CREDIT_SPENT:           'welcome_credit_spent',
-  ANON_CAP_UNLOCK_SHOWN:          'anon_cap_unlock_shown',
-  ANON_CAP_UNLOCK_CLICKED:        'anon_cap_unlock_clicked',
-  LOCKED_DESTINATION_SHOWN:       'locked_destination_shown',
   DOSSIER_GROUP_TAB_CLICKED:      'dossier_group_tab_clicked',
   SIMULATION_DRAWER_OPENED:       'simulation_drawer_opened',
-  EDIT_MODE_TOGGLED:              'edit_mode_toggled',
   EDIT_PENDING_QUEUED:            'edit_pending_queued',
   EDIT_CASCADE_PREVIEWED:         'edit_cascade_previewed',
   EDIT_COMMITTED:                 'edit_committed',
   EDIT_REVERTED:                  'edit_reverted',
-  WORKSHOP_OPENED:                'workshop_opened',
-  WORKSHOP_LOCKED_SHOWN:          'workshop_locked_shown',
   MAP_ROUTES_MODE_ENTERED:        'map_routes_mode_entered',
   MAP_DROP_PREVIEW_SHOWN:         'map_drop_preview_shown',
   RETURN_VISIT_DETECTED:          'return_visit_detected',
@@ -137,7 +120,6 @@ export const EVENTS = Object.freeze({
   GENERATION_STARTED:             'generation_started',
   GENERATION_COMPLETED:           'generation_completed',
   GENERATION_FAILED:              'generation_failed',
-  GENERATION_STEP_TIMINGS:        'generation_step_timings',     // research
   WIZARD_STEP_VIEWED:             'wizard_step_viewed',
   WIZARD_ABANDONED:               'wizard_abandoned',
   REGENERATION_TRIGGERED:         'regeneration_triggered',
@@ -151,18 +133,9 @@ export const EVENTS = Object.freeze({
   DOSSIER_TAB_VIEWED:             'dossier_tab_viewed',
   DOSSIER_SECTION_DWELL:          'dossier_section_dwell',
   DOSSIER_READ_SESSION_SUMMARY:   'dossier_read_session_summary',
-  CAUSAL_EXPLANATION_OPENED:      'causal_explanation_opened',
-  PIPELINE_RAIL_STEP_INSPECTED:   'pipeline_rail_step_inspected',
-  COMPENDIUM_ENTRY_OPENED:        'compendium_entry_opened',
-  NPC_PINNED:                     'npc_pinned',
 
   // ── v2: editing ────────────────────────────────────────────────────────
-  EDIT_DROPPED:                   'edit_dropped',
   CANON_PHASE_CHANGED:            'canon_phase_changed',
-  CANON_EDIT_CHOICE_MADE:         'canon_edit_choice_made',
-  NARRATIVE_DRIFT_MODAL_SHOWN:    'narrative_drift_modal_shown',
-  NARRATIVE_DRIFT_DECISION:       'narrative_drift_decision',
-  VERSION_RESTORED:               'version_restored',
   // Revealed preference: which in-world event TYPE a DM actually applied
   // (fired at the applyEvent commit; carries the event-type enum only).
   EVENT_EDIT_APPLIED:             'event_edit_applied',
@@ -173,8 +146,6 @@ export const EVENTS = Object.freeze({
   AI_GENERATION_FAILED:           'ai_generation_failed',
   AI_VERIFIER_REPORT:             'ai_verifier_report',
   NARRATIVE_VIEW_TOGGLED:         'narrative_view_toggled',
-  AI_NARRATIVE_STALE_DETECTED:    'ai_narrative_stale_detected',
-  CREDITS_SPENT:                  'credits_spent',
 
   // ── v2: campaign / world pulse ─────────────────────────────────────────
   WORLD_PULSE_PREVIEWED:          'world_pulse_previewed',
@@ -191,13 +162,11 @@ export const EVENTS = Object.freeze({
 
   // ── v2: regional graph ─────────────────────────────────────────────────
   REGIONAL_CHANNEL_STATUS_CHANGED:'regional_channel_status_changed',
-  REGIONAL_IMPACT_QUEUED:         'regional_impact_queued',
   REGIONAL_IMPACT_STATUS_CHANGED: 'regional_impact_status_changed',
   REGIONAL_GRAPH_SNAPSHOT:        'regional_graph_snapshot',     // research
   REGIONAL_ARC_EMERGED:           'regional_arc_emerged',
   REGIONAL_PROPAGATION_APPLIED:   'regional_propagation_applied',
   NEIGHBOUR_GENERATED:            'neighbour_generated',
-  NEIGHBOUR_LINKED:               'neighbour_linked',
 
   // ── v2: map ────────────────────────────────────────────────────────────
   MAP_OPENED:                     'map_opened',
@@ -226,7 +195,6 @@ export const EVENTS = Object.freeze({
   FOUNDRY_EXPORT_COMPLETED:       'foundry_export_completed',
   GALLERY_PUBLISHED:              'gallery_published',
   GALLERY_UNPUBLISHED:            'gallery_unpublished',
-  GALLERY_DOSSIER_VIEWED:         'gallery_dossier_viewed',
   GALLERY_ENGAGEMENT:             'gallery_engagement',
   GALLERY_IMPORTED:               'gallery_imported',
 
@@ -331,16 +299,28 @@ export const EVENTS = Object.freeze({
   //    The admin dashboard line reads it through report_engine_generations
   //    (migration 204). A new name, so the contract revision moved (rev 14).
   ENGINE_GENERATE:                'engine_generate',
+
+  // ── The five general events (rev 15). Sent through src/lib/usage.js; every
+  //    value is a code listed in src/lib/usageCodes.js.
+  // Props: { tool, act, part?, surface? }.
+  TOOL_USED:                      'tool_used',
+  // Props: { action, outcome ∈ {done, refused, failed, stopped}, reason?, ms? }.
+  ACTION_ENDED:                   'action_ended',
+  // Props: { page, from? }.
+  PAGE_VIEWED:                    'page_viewed',
+  // Props: { page, s, surface? }; s counts the seconds the page was visible.
+  PAGE_LEFT:                      'page_left',
+  // Props: { what, ms }.
+  SPEED:                          'speed',
 });
 
 /**
- * The four research-class events (doc §8). Everything else is essential.
+ * The three research-class events (doc §8). Everything else is essential.
  * Research-class events require explicit `research` consent: they are never
  * built client-side without it, never mirrored to a third-party provider, and
  * clamped again server-side.
  */
 export const RESEARCH_EVENT_KEYS = Object.freeze([
-  'GENERATION_STEP_TIMINGS',
   'WORLD_STRESSOR_TRANSITIONS',
   'REGIONAL_GRAPH_SNAPSHOT',
   'SETTLEMENT_FINGERPRINT_CAPTURED',

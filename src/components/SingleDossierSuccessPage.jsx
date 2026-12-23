@@ -21,7 +21,7 @@
  *   - Encourage account creation to keep + edit the dossier.
  */
 
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react'; import { endedAction } from '../lib/usage.js';
 import { Check, Download, AlertCircle, LogIn, ArrowRight, RefreshCw } from 'lucide-react';
 import {
   readPendingDossier,
@@ -207,9 +207,9 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
       // bundle for users who land here but never trigger a download.
       track(EVENTS.PDF_EXPORT_CLICKED, { scope: 'settlement' });
       const { generateSettlementPDF } = await import('../utils/generateSettlementPDF.js');
-      await generateSettlementPDF(settlement, { isAnonymous: false });
+      await generateSettlementPDF(settlement, { isAnonymous: false }); endedAction('export', 'done', { reason: 'pdf' });
     } catch (e) {
-      console.error('[SingleDossierSuccess] PDF generation failed:', e);
+      console.error('[SingleDossierSuccess] PDF generation failed:', e); endedAction('export', 'failed', { reason: 'pdf' });
       setDownloadError(t('errors.libraryPdfFail'));
     } finally {
       setDownloading(false);
@@ -222,7 +222,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
     if (!settlement) return;
     if (verification.status !== 'verified') return;
     analyticsFiredRef.current = true;
-    track(EVENTS.SINGLE_DOSSIER_PURCHASED, { tier: settlement.tier });
+    track(EVENTS.SINGLE_DOSSIER_PURCHASED, { tier: settlement.tier }); endedAction('checkout', 'done');
     Funnel.paidAction({ kind: 'single_dossier' });
   }, [settlement, verification.status]);
 

@@ -93,6 +93,43 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value);
 }
 
+/** The names report_usage (migration 262) answers to. */
+const USAGE_REPORTS: ReadonlySet<string> = new Set([
+  "headline", "days", "errors", "actions", "speed", "tools", "pages", "road", "forged", "returns", "ai", "jobs", "versions", "lost",
+]);
+const USAGE_ACCOUNTS: ReadonlySet<string> = new Set(["signed_out", "free", "cartographer", "founder", "staff"]);
+const USAGE_DEVICES: ReadonlySet<string> = new Set(["phone", "tablet", "desktop"]);
+
+/** A range in milliseconds, its end left out: two days (the last one whole) or two instants. The last 30 days without one. */
+function usageRange(from: unknown, to: unknown): { from: number; to: number } | null {
+  const DAY_MS = 864e5;
+  const midnight = Math.floor(Date.now() / DAY_MS) * DAY_MS;
+  const read = (value: unknown, fallback: number, wholeDay: number) => {
+    if (value === undefined || value === null || value === "") return fallback;
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}(T[0-9:.]+(Z|[+-]\d{2}:\d{2}))?$/.test(value)) return NaN;
+    return Date.parse(value) + (value.length === 10 ? wholeDay : 0);
+  };
+  const start = read(from, midnight - 29 * DAY_MS, 0);
+  const end = read(to, midnight + DAY_MS, DAY_MS);
+  return start < end && end - start <= 800 * DAY_MS ? { from: start, to: end } : null;
+}
+
+/** The filter as report_usage takes it, each value of a closed list; null when one is not. */
+function usageReportFilter(value: unknown): Record<string, unknown> | null {
+  if (value === undefined || value === null) return { staff: false };
+  if (!isRecord(value)) return null;
+  const list = (asked: unknown, known: ReadonlySet<string>): string[] | null | undefined => {
+    if (asked === undefined || asked === null) return null;
+    return Array.isArray(asked) && asked.every((v) => typeof v === "string" && known.has(v)) ? asked : undefined;
+  };
+  const account = list(value.account, USAGE_ACCOUNTS);
+  const device = list(value.device, USAGE_DEVICES);
+  const version = value.version === undefined || value.version === "" ? null : value.version;
+  if (account === undefined || device === undefined) return null;
+  if (version !== null && (typeof version !== "string" || !/^[A-Za-z0-9._-]{1,40}$/.test(version))) return null;
+  return { account, device, version, staff: value.staff === true };
+}
+
 function hasOwn(record: Record<string, unknown>, key: string) {
   return Object.prototype.hasOwnProperty.call(record, key);
 }
@@ -413,6 +450,8 @@ export async function handleAdminActions(
     const {
       action, userId, metadata, credits, reason, dashboard,
       from: fromDate, to: toDate,
+      // Usage reports (migration 262 report_usage)
+      report: usageReport, filter: usageFilter, compare: usageCompare,
       // Trends-panel params (migration 040 report_* functions)
       metric, field, granularity, rowField, colField, limit,
       // System-mutation params (migration 041 report_* functions)
@@ -713,6 +752,29 @@ export async function handleAdminActions(
         const { data, error } = await adminClient.rpc(fn, args);
         if (error) return adminFail(error, 500);
         return json({ success: true, dashboard, rows: data || [], refreshedAt: new Date().toISOString() });
+      }
+
+      // The usage reports of the developer page (migration 262). One fixed function, a closed list of names; no SQL here. A range is
+      // two days, both counted, or two instants. With compare, the period of the same length before it comes in `before`.
+      case "get_usage_report": {
+        const report = typeof usageReport === "string" && USAGE_REPORTS.has(usageReport) ? usageReport : null;
+        if (!report) return json({ error: "Unknown report" }, 400);
+        const range = usageRange(fromDate, toDate);
+        if (!range) return json({ error: "Invalid range" }, 400);
+        const filter = usageReportFilter(usageFilter);
+        if (!filter) return json({ error: "Invalid filter" }, 400);
+        const read = (from: number, to: number) => adminClient.rpc("report_usage", {
+          p_report: report, p_from: new Date(from).toISOString(), p_to: new Date(to).toISOString(), p_filter: filter,
+        });
+        const { data, error } = await read(range.from, range.to);
+        if (error) return adminFail(error, 500);
+        let before: unknown[] | null = null;
+        if (usageCompare === true) {
+          const earlier = await read(2 * range.from - range.to, range.from);
+          if (earlier.error) return adminFail(earlier.error, 500);
+          before = Array.isArray(earlier.data) ? earlier.data : [];
+        }
+        return json({ success: true, report, rows: Array.isArray(data) ? data : [], before, refreshedAt: new Date().toISOString() });
       }
 
       // ── Client error reports (migration 156). Same posture as

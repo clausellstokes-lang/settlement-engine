@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
 import { Surface } from '../organic/Manuscript.jsx';
@@ -201,12 +201,12 @@ export default function TownPowersPage({ saveId, onClose }) {
       if (pickedRuler !== null) {
         const taken = await applyTownEditChange(get, set, { kind: CHOOSE_RULER, power: pickedRuler });
         if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-        setPickRuler(null);
+        setPickRuler(null); usedTool('powers', 'ruler_chosen');
       }
       if (picked !== null) {
         const taken = await applyTownEditChange(get, set, { kind: CHOOSE_GOVERNMENT, name: picked });
         if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-        setPick(null);
+        setPick(null); usedTool('powers', 'government_chosen');
       }
       if (renames.length) {
         const taken = await applyTownEditChange(get, set, { kind: 'rename-powers', renames });
@@ -216,12 +216,12 @@ export default function TownPowersPage({ saveId, onClose }) {
           const at = renames.find((pair) => { const one = applyTownChange({ ...row, settlement: stand }, { kind: 'rename-powers', renames: [pair] }); return !one.ok && one.code === taken.code; })?.[0];
           stop({ code: taken.code, detail: taken.detail, at }); return;
         }
-        setTyped({});
+        setTyped({}); usedTool('powers', 'names_changed');
       }
       if (ruleMoved) {
         const taken = await applyTownEditChange(get, set, { kind: 'rename-government', to: settled(String(typedRule)) });
         if (!taken.ok) { stop({ code: taken.code, detail: taken.detail }); return; }
-        setTypedRule(null);
+        setTypedRule(null); usedTool('powers', 'government_renamed');
       }
     }
     // THE SAVED ROW, READ FRESH AT EVERY PRESS (TOWN SECOND 8, unit 7 (c)): the one row as it stands now, before the check and before
@@ -285,9 +285,9 @@ export default function TownPowersPage({ saveId, onClose }) {
     setSaving(false);
     // THE RECORD HAS LANDED: told as saved with the hide still owed, unless the read found no row
     if (done !== true) { setOwed(true); setSaveFault(done === 'gone' ? 'save_failed' : 'hides_owed'); return; }
-    finish();
+    usedTool('town_page', 'save', { part: 'powers' }); finish();
   };
-  const onCancel = () => { if (moved || count || owed) setAsking(() => close); else close(); };
+  const onCancel = () => { usedTool('town_page', 'cancel', { part: 'powers' }); if (moved || count || owed) setAsking(() => close); else close(); };
 
   const blocked = openFault;
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone

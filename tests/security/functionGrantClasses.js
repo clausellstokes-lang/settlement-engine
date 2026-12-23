@@ -513,6 +513,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "consume_email_rate_limit(text,text,integer,integer,integer)": 'SERVER',
   "consume_recovery_rate_limit(text,text,integer,integer,integer)": 'SERVER',
   "consume_token_bucket(text,double precision,double precision,double precision)": 'SERVER',
+  "count_usage_lost(integer,integer,integer)": 'SERVER', // 262
   "create_operator_direct_message(uuid,uuid,text,text,text,text)": 'SERVER',
   "create_route_envelope_violation(jsonb,jsonb)": 'NOBODY',
   "create_ticket(uuid,text,text,text,text,text,jsonb,jsonb)": 'SERVER',
@@ -641,6 +642,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "process_account_deletions(uuid,integer,integer)": 'SERVER',
   "profile_has_premium_access(uuid)": 'NOBODY', // 232 (the chair's named change of 2026-12-21)
   "prune_client_error_events()": 'NOBODY',
+  "prune_rolled_up_events()": 'SERVER', // 262
   "publish_map(uuid,text,text,text[],boolean,text,text,boolean,jsonb,jsonb,text,jsonb)": 'USER',
   "publish_settlement(uuid)": 'ANYONE',
   "purge_analytics_for_user(uuid)": 'SERVER',
@@ -695,6 +697,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "report_stressor_genesis(date,date)": 'SERVER',
   "report_summary(date,date)": 'SERVER',
   "report_trend(text,text,date,date)": 'SERVER',
+  "report_usage(text,timestamp with time zone,timestamp with time zone,jsonb)": 'SERVER', // 262
   "requeue_account_deletion_cleanup_for_late_billing(uuid,text,text,text)": 'SERVER',
   "reserve_ai_spend(uuid,numeric)": 'SERVER',
   "reserve_redemption(text,uuid,text)": 'SERVER',
@@ -707,6 +710,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "revoke_settlement_unlisted(uuid)": 'ANYONE',
   "revoke_surveyor_entitlement(uuid,text)": 'SERVER',
   "revoke_surveyor_entitlement_by_subscription(text)": 'SERVER',
+  "roll_up_usage(date)": 'SERVER', // 262
   "rollup_analytics_daily(date)": 'SERVER',
   "rollup_analytics_v2_daily(date)": 'SERVER',
   "rollup_intent_atlas_daily(date)": 'SERVER',
@@ -783,6 +787,12 @@ export const FUNCTION_CLASSES = Object.freeze({
   "update_profile_names(text,text,text)": 'ANYONE',
   "update_shared_page(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "update_updated_at()": 'TRIGGER',
+  "usage_day_totals(date)": 'SERVER', // 262
+  "usage_errors(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
+  "usage_people(text[],date,date,text[],text[],text,boolean)": 'SERVER', // 262
+  "usage_rows(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
+  "usage_totals(date,date,text[],text[],text,boolean)": 'SERVER', // 262
+  "usage_visits(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
   "validate_redeem_code(text)": 'USER',
   "verify_buyback_challenge(uuid,text)": 'SERVER',
   "verify_recovery_answer(text,smallint,text)": 'SERVER',

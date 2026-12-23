@@ -118,7 +118,7 @@ export const ROWS = [
   ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Your words are kept as written; they do not change the effect.'],
   ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
   // The rows ruled by message: the privacy panel, Preferences, Profile, Support.
-  ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', "Whatever you choose here, your campaign text and notes are not collected."],
+  ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', "Whatever you choose here, your campaign text and notes are never part of usage or research data."],
   ['BY-MESSAGE', 'P6', 'src/components/PrivacySettings.jsx', 'deleting your account erases your data', "You can change these settings at any time."],
   ['BY-MESSAGE', 'P7', 'src/components/PrivacySettings.jsx', 'so all telemetry is off regardless of these toggles', 'so these switches are off and no usage or research data is sent.'],
   ['BY-MESSAGE', 'P11', 'src/components/PrivacySettings.jsx', 'studies the anonymous structure of settlements', 'desc="SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to make the forge better. It does not copy the names or text you write. It is off until you turn it on."'],
@@ -144,7 +144,7 @@ export const ROWS = [
   ['BY-MESSAGE', 'L11', 'src/lib/tableClerkOffered.js', 'export const TABLE_CLERK_OFFERED = true;', 'export const TABLE_CLERK_OFFERED = false;'],
   // RULED-8 (group 1): Profile, the founder's bio, Security, the recovery questions.
   ['RULED-8', 'PS5', 'src/copy/en.js', "civilityName:        'That name can’t be used here. Think this is wrong? Feedback & support.'", "'That name cannot be used. If this is wrong, write to Support.'"],
-  ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'under the same display consent\n          as your name.\n'],
+  ['RULED-8', 'FB2', 'src/components/account/FounderChairBio.jsx', 'Leave it empty and the chair speaks for itself.', 'It appears on your chair&rsquo;s plate while “Show your public name as a founder” is ticked.\n'],
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A little more, please', 'return `Write at least ${HALL_BIO_MIN} characters.`;'],
   ['RULED-8', 'FB3', 'src/components/account/FounderChairBio.jsx', 'A plate is not a blog', 'return `Keep this under ${HALL_BIO_MAX} characters.`;'],
   ['RULED-8', 'FB4', 'src/components/account/FounderChairBio.jsx', 'That wording can’t be used here. Think this is wrong?', "'That wording cannot be used. If this is wrong, write to Support.'"],
@@ -167,10 +167,10 @@ export const ROWS = [
   // "Remove this entirely"): the "Save my card" control left with the purchase part, so the sentence that named it is
   // cut. OLD NEW: the first sentence, then "To save or change a card, buy a credit pack with "Save my card" checked.";
   // NEW: the first sentence letter for letter, and the paragraph closes on it (the cut sentence cannot stand there).
-  ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', "When your balance falls below the amount you set, it is topped up and your saved card is\n            charged.\n          </p>"],
+  ['RULED-8', 'AR2', 'src/components/account/AccountAutoReloadPanel.jsx', 'or use the billing portal above', "When an AI task leaves your balance below the amount you set, it is topped up and the card of\n            your Cartographer subscription is charged. Buying a pack does not save a card, so without a\n            subscription nothing is reloaded.\n          </p>"],
   ['RULED-8', 'AR6', 'src/components/account/AccountAutoReloadPanel.jsx', 'if (alive) setForm({ ...AUTO_RELOAD_DEFAULTS', 'Your auto-reload settings did not load. Reload the page.'],
   ['RULED-8', 'RF1', 'src/copy/en.js', "'Refer a Friend'", "referralLabel:         'Refer a friend',"],
-  ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer.'"],
+  ['RULED-8', 'RF2', 'src/copy/en.js', 'you both get a month on us.', "'Give your account ID to a friend. When they enter it at their first subscription and pay for their first month, you each get a free month of Cartographer. Only one free month can wait on your account at a time.'"],
   ['RULED-8', 'RD1', 'src/copy/en.js', "'Redeem a Code'", "redeemLabel:           'Redeem code',"],
   ['RULED-8', 'RD2', 'src/copy/en.js', 'Enter a code and we will check it', null],
   ['RULED-8', 'RD4', 'src/copy/en.js', 'It will be applied at checkout.', "redeemValid:           'Code accepted.',"],

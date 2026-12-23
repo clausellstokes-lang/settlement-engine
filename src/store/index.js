@@ -32,7 +32,7 @@
  *   const updateConfig = useStore(s => s.updateConfig);
  */
 
-import { create } from 'zustand';
+import { create } from 'zustand'; import { sendReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
 import { immer } from 'zustand/middleware/immer';
 import { createJSONStorage, devtools, persist, subscribeWithSelector } from 'zustand/middleware';
 
@@ -260,7 +260,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
         .then(({ recordSaveMomentForActiveSave }) =>
           recordSaveMomentForActiveSave({ saveId: result, settlement: payload.settlement, store: useStore }))
         .catch(() => { /* never block the save */ });
-      // Fire analytics + a toast via the store so the user sees the result.
+      endedAction('save', 'done'); // Fire analytics + a toast via the store so the user sees the result.
       const { Funnel, EVENTS } = await import('../lib/analytics.js');
       // userId rides the hashed opts lane, never props — this essential-class
       // event mirrors props raw to the third-party provider (W-R2-TRUST: same
@@ -280,7 +280,7 @@ export function registerAuthIntentHandlers({ registerHandler, INTENTS }) {
       return result;
     } catch (e) {
       console.warn('[authIntent.save-settlement] failed:', e);
-      // Said under the Save line (row 1026): the reader signed in for this one thing.
+      endedAction('save', sendReason(e) === 'limit' ? 'refused' : 'failed', { reason: sendReason(e) }); // Said under the Save line (row 1026): the reader signed in for this one thing.
       useStore.setState({ signupSaveError: {
         name: payload.settlement.name, says: /save limit reached/i.test(String(e?.message || '')) ? 'libraryFull' : 'saveFailed',
       } });

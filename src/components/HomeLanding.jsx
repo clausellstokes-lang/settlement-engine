@@ -33,7 +33,7 @@
  * landing no longer forks on flag('landingV2') — see src/lib/flags.js.)
  */
 
-import '../styles/a11yLazy.css';
+import '../styles/a11yLazy.css'; import { Funnel } from '../lib/analytics.js';
 import '../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { lazy, Suspense, useEffect } from 'react';
 import Button from './primitives/Button.jsx';
@@ -63,7 +63,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
   // lazy helper (lib/landingFunnelAnalytics.js). This LANDS the previously
   // dormant Funnel.welcomeView seam.
   useEffect(() => {
-    trackLandingView();
+    trackLandingView(); Funnel.homepageView();
   }, []);
 
   // Full-bleed: cancel <main>'s padding so every section spans edge to edge. THE PAINTED

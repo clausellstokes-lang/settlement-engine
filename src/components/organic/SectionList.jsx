@@ -1,4 +1,4 @@
-import '../../styles/a11yLazy.css';
+import '../../styles/a11yLazy.css'; import { usedTool } from '../../lib/usage.js';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Surface } from './Manuscript.jsx';
 import './sectionList.css';
@@ -341,19 +341,19 @@ export default function SectionList({ name, names = null, rail = null, more = nu
   const onEntry = (id) => {
     const k = ids.indexOf(id);
     if (k < 0) return;
-    go(id, false);
+    go(id, false); usedTool('bookmark', 'section');
     picked(k);
     setTimeout(() => { go(id, true); setMarked(current()); }, 0);
   };
 
   const onChoose = (e) => {
     const value = e.target.value;
-    if (value === TOP_HREF) { onPages?.(); toTop(); return; }
-    if (tail && value === tail.href) { toTail(); return; }
+    if (value === TOP_HREF) { usedTool('bookmark', 'top'); onPages?.(); toTop(); return; }
+    if (tail && value === tail.href) { usedTool('bookmark', 'below'); toTail(); return; }
     const id = value.slice(1);
     const k = ids.indexOf(id);
     if (k < 0) return;
-    go(id, false);
+    go(id, false); usedTool('bookmark', 'section');
     picked(k);
     if (window.location.hash === value) headOf(pageRef.current, id).scrollIntoView();
     else window.location.assign(value); // the browser's own fragment navigation (the address changes; back returns)
@@ -374,7 +374,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     tab?.focus({ preventScroll: true });
   };
   // Row 460: while a search stands the pages are not drawn, so "Pages" ends the search and they stand there again.
-  const onTop = (e) => { e.preventDefault(); onPages?.(); toTop(); };
+  const onTop = (e) => { e.preventDefault(); usedTool('bookmark', 'top'); onPages?.(); toTop(); };
   /** The entry outside the page: its element brought into view, its focus taken where it can hold one. */
   const toTail = () => {
     st.current.pick = -1;
@@ -384,7 +384,7 @@ export default function SectionList({ name, names = null, rail = null, more = nu
     if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
     el.focus({ preventScroll: true });
   };
-  const onTail = (e) => { e.preventDefault(); toTail(); };
+  const onTail = (e) => { e.preventDefault(); usedTool('bookmark', 'below'); toTail(); };
 
   const at = Math.min(marked, Math.max(0, entries.length - 1));
   const list = listed ? (

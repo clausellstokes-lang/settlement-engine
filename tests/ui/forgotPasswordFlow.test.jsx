@@ -55,7 +55,7 @@ describe('ForgotPasswordFlow', () => {
     await renderFlow();
     typeEmail();
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /continue/i })); });
-    expect(await screen.findByText('This account has no recovery questions, so its password cannot be reset here. Press “Sign in”, then “Email me a sign-in link”.')).toBeTruthy();
+    expect(await screen.findByText('This account’s password cannot be reset here now. Press “Sign in”, then “Email me a sign-in link”.')).toBeTruthy();
   });
 
   it('renders the returned question text and mails the link on a correct answer', async () => {

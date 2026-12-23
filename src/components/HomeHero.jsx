@@ -246,15 +246,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
     </a>
   );
 
-  // Tier 8.8 — fire HOMEPAGE_VIEW once per session when the hero
-  // mounts. Funnel.homepageView() handles the once-per-session guard
-  // via sessionStorage so a re-render doesn't double-count. For the
-  // signed-in variant this fires too — it's still a homepage view,
-  // it just has a different surface.
-  useEffect(() => {
-    Funnel.homepageView();
-  }, []);
-
   const handleBegin = async () => {
     if (isAnon && atCap) return;
     if (generatingRef.current) return;

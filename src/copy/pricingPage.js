@@ -181,7 +181,7 @@ export const pricingPage = {
       },
       {
         q: 'What if an AI task fails?',
-        a: 'Its credits come back, and you keep any text that had already arrived. They are spent if you leave the page while it runs, or if it reached its end with at least half of it written.',
+        a: 'Its credits come back, and you keep any text that had already arrived. They are spent if you leave the page, or your connection is lost, while it runs, or if it reached its end with at least half of it written.',
       },
       {
         q: 'Do I need a card to try it?',
