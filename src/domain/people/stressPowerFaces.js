@@ -9,6 +9,9 @@ import { membersByRank } from './membership.js';
 import { dmFaceOf } from '../facts/powerKind.js';
 import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a base power's new name reads as its old name
 import { seatOfRecord } from '../seat/seatRead.js';
+import { gridPowerOf } from '../../data/governmentGrid.js';
+import { factionArchetype } from '../factionArchetypes.js';
+import { rulingBodyOf } from '../facts/rulingBody.js';
 
 /** The roster's own landed powers (stressFactions.js's succession_void arm lifts exactly these), never a claimant. */
 const LANDED_ROSTER = Object.freeze(['Noble Families', 'Noble Houses', 'Landed Gentry', 'Manor Household']);
@@ -71,6 +74,27 @@ export function faceRowsOfName(name) {
   return rows;
 }
 
+/** What the page says of a major power that has nobody on it and no line of its own: one line for all of them. */
+export const NOBODY_SPEAKS_LINE = 'No one person speaks for it here.';
+
+/**
+ * What the page prints in place of a power's people: its own declared line, else, for a major power (never a bloc or a movement, which
+ * lean on one), the one line for all of them. It is worked out from the record the page holds and from nothing else. A record whose
+ * cards carry no memberships (an old save) says nothing, and so does a seat whose government is one person's.
+ * @param {unknown} settlement @param {string} power the power's display name @returns {string}
+ */
+export function leaderlessLineOf(settlement, power) {
+  const own = ownLeaderlessLineOf(settlement, power);
+  if (own) return own;
+  const listed = rec(rec(settlement).powerStructure).factions;
+  const faction = rec((Array.isArray(listed) ? listed : []).find((f) => nameOfRow(rec(f)) === power));
+  if (faction.of || ['folk', 'occupiers'].includes(gridPowerOf(factionArchetype(/** @type {any} */ (faction))))) return '';
+  if (faction.isGoverning === true && rulingBodyOf(/** @type {any} */ (settlement)) === false) return '';
+  const listedNpcs = rec(settlement).npcs;
+  const npcs = Array.isArray(listedNpcs) ? listedNpcs : [];
+  return !npcs.length || npcs.some((card) => Array.isArray(rec(card).memberships)) ? NOBODY_SPEAKS_LINE : '';
+}
+
 /**
  * The declared line the page prints in place of a power's people, where the power by its nature has no single voice
  * (the rule's step (b)); '' where the power has none. Where two or more powers of one row with a `pointer` have no one
@@ -78,7 +102,7 @@ export function faceRowsOfName(name) {
  * @param {unknown} settlement @param {string} power the power's display name
  * @returns {string}
  */
-export function leaderlessLineOf(settlement, power) {
+export function ownLeaderlessLineOf(settlement, power) {
   const listed = rec(rec(settlement).powerStructure).factions;
   /** @type {unknown[]} */
   const factions = Array.isArray(listed) ? listed : [];
