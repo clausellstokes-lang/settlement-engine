@@ -47,6 +47,7 @@ function makeAdmin({ refuseDay = false, rateError = false } = {}) {
     },
     rpc: async (fn, args = {}) => {
       if (fn === 'account_is_active') return { data: true, error: null };
+      if (fn === 'consume_token_bucket') return { data: { allowed: true }, error: null };
       if (rateError) return { data: null, error: { message: 'limiter down' } };
       const key = String(args.p_key);
       const n = (counts.get(key) ?? 0) + 1;

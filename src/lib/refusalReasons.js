@@ -80,6 +80,12 @@ export const REFUSAL_REASONS = Object.freeze({
    */
   ENGINE_RATE_LIMITED: 'engineRateLimited',
   /**
+   * The engine service's one count for everybody without an account refused (the remote
+   * transport's typed `engine_signed_out_busy`). A signed-in reader is never counted there, so
+   * the sentence names signing in.
+   */
+  ENGINE_SIGNED_OUT_BUSY: 'engineSignedOutBusy',
+  /**
    * The engine service could not be reached (the remote transport's typed
    * `engine_unavailable`: a network failure, a 5xx, or a build with no service configured).
    * Nothing the reader made was lost, and the connection is the first thing to check

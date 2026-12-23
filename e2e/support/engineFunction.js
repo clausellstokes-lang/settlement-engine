@@ -76,7 +76,7 @@ export function loadEngineFunction() {
 /**
  * A service-role double (the shape of `index.test.ts :: makeAdmin`): no user resolves, so every
  * caller is anonymous and metered per IP; the cost log's insert succeeds; the rate limiter
- * answers `underRate`.
+ * answers `underRate`, and the one bucket of everybody without an account always has a token.
  * @param {{ underRate?: boolean }} [opts]
  */
 export function adminDouble({ underRate = true } = {}) {
@@ -92,9 +92,11 @@ export function adminDouble({ underRate = true } = {}) {
       };
       return q;
     },
-    rpc: async (fn) => (fn === 'account_is_active'
-      ? { data: true, error: null }
-      : { data: underRate, error: null }),
+    rpc: async (fn) => {
+      if (fn === 'account_is_active') return { data: true, error: null };
+      if (fn === 'consume_token_bucket') return { data: { allowed: true }, error: null };
+      return { data: underRate, error: null };
+    },
   };
   return () => client;
 }

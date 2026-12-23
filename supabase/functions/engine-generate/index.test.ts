@@ -14,6 +14,7 @@
  *     an anonymous caller's key is `ip:` and the keyed hash of the edge-set `cf-connecting-ip`
  *     alone (a well-formed address); absent or malformed, the one shared `ip:0.0.0.0`;
  *     staff unlimited and never metered; a limiter error fails CLOSED;
+ *   - after it, one token of the one bucket of everybody without an account; a signed-in caller takes none;
  *   - every metered op holds its body outside its record and toggle bags to 32 KB;
  *   - a call the rate guard refuses writes at most one cost-log row per limiter key per window;
  *   - a declared length past the whole-body cap is 413 before any byte is read; any other body
@@ -39,7 +40,7 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
 });
 
-const { handleEngineGenerate, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS } = await import('./index.ts');
+const { handleEngineGenerate, newSignedOutDoor, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS, SIGNED_OUT_BUCKET } = await import('./index.ts');
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
@@ -66,6 +67,7 @@ type StubOpts = {
   rateError?: boolean;
   inactive?: Record<string, boolean>; // user id -> account_is_active false
   insertError?: boolean; // analytics_events insert answers an error
+  bucketEmpty?: boolean; // the bucket of everybody without an account has no token
 };
 
 /** A service-role stub: auth.getUser, profiles.role, the session table, ingest_check_rate. */
@@ -73,6 +75,7 @@ function makeAdmin(opts: StubOpts = {}) {
   const counts = new Map<string, number>();
   const rpcCalls: Array<Record<string, unknown>> = []; // ingest_check_rate only
   const activeCalls: string[] = [];
+  const bucketCalls: Array<Record<string, unknown>> = []; // consume_token_bucket only
   const inserts: Array<{ table: string; row: Record<string, unknown> }> = []; // the cost log
   let made = 0;
   const client = {
@@ -104,6 +107,10 @@ function makeAdmin(opts: StubOpts = {}) {
         activeCalls.push(String(args.p_uid));
         return Promise.resolve({ data: !opts.inactive?.[String(args.p_uid)], error: null });
       }
+      if (fn === 'consume_token_bucket') {
+        bucketCalls.push(args);
+        return Promise.resolve({ data: { allowed: !opts.bucketEmpty }, error: null });
+      }
       rpcCalls.push({ fn, ...args });
       if (opts.rateError) return Promise.resolve({ data: null, error: { message: 'limiter down' } });
       const key = String(args.p_key);
@@ -112,7 +119,7 @@ function makeAdmin(opts: StubOpts = {}) {
       return Promise.resolve({ data: n <= Number(args.p_max), error: null });
     },
   };
-  return { rpcCalls, activeCalls, inserts, adminClient: () => { made++; return client; }, made: () => made };
+  return { rpcCalls, bucketCalls, activeCalls, inserts, adminClient: () => { made++; return client; }, made: () => made };
 }
 
 function post(body: unknown, headers: Record<string, string> = {}) {
@@ -230,6 +237,20 @@ scopedEnv.test('rate: a signed-in caller is metered per account, not per IP', as
   await res.body?.cancel();
   assertEquals(admin.rpcCalls.map((c) => c.p_key), ['engm:u:u:user-1', 'engd:u:u:user-1']);
   assertEquals(admin.activeCalls, ['user-1']);
+});
+
+scopedEnv.test('signed out: one bucket for everybody together; empty, it says so, and a signed-in caller is served all the same', async () => {
+  const admin = makeAdmin({ users: { 'jwt-u1': 'user-1' }, bucketEmpty: true });
+  const opts = { adminClient: admin.adminClient, signedOutDoor: newSignedOutDoor() };
+  for (let i = 0; i < 2; i++) {
+    const res = await handleEngineGenerate(post({ seed: `busy-${i}`, config: { settType: 'thorp' } }, { 'cf-connecting-ip': `203.0.113.${i + 1}` }), opts);
+    assertEquals(res.status, 429);
+    assertEquals(await res.json(), { error: 'signed_out_busy' });
+  }
+  const own = await handleEngineGenerate(post({ seed: 'own', config: { settType: 'thorp' } }, { Authorization: 'Bearer jwt-u1' }), opts);
+  assertEquals(own.status, 200);
+  await own.body?.cancel();
+  assertEquals(admin.bucketCalls, [{ p_key: 'engine:signed-out', p_capacity: SIGNED_OUT_BUCKET.capacity, p_refill_per_sec: SIGNED_OUT_BUCKET.refillPerSec, p_cost: 1 }]);
 });
 
 scopedEnv.test('account: an inactive signed-in account is 403 and never metered; anonymous callers skip the check', async () => {

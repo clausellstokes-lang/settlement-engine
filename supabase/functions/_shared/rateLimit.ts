@@ -194,6 +194,31 @@ export async function readBodyWithin(req: Request, cap: number): Promise<Uint8Ar
   return out;
 }
 
+/**
+ * ONE BUCKET FOR EVERYBODY TOGETHER, on the cross-instance token bucket (migration 156): `cost`
+ * tokens (one, unless said) from the bucket `key`. 'taken' only on a definite allowance, 'empty' on
+ * a definite refusal, 'error' for anything else; the caller decides what an error means at its door.
+ *
+ * @param admin a service-role client (consume_token_bucket is service_role-only)
+ */
+export async function takeFromSharedBucket(
+  admin: RateAdminBoundary,
+  bucket: { key: string; capacity: number; refillPerSec: number; cost?: number },
+): Promise<'taken' | 'empty' | 'error'> {
+  try {
+    const { data, error } = await (admin as RateAdmin).rpc('consume_token_bucket', {
+      p_key: bucket.key,
+      p_capacity: bucket.capacity,
+      p_refill_per_sec: bucket.refillPerSec,
+      p_cost: bucket.cost ?? 1,
+    });
+    const allowed = error ? undefined : (data as { allowed?: unknown } | null)?.allowed;
+    return allowed === true ? 'taken' : allowed === false ? 'empty' : 'error';
+  } catch {
+    return 'error';
+  }
+}
+
 // ── AI per-IP burst gate (Wave-D item 2) ─────────────────────────────────────
 // The CREDITED AI edge functions meter spend with the per-USER daily limiter
 // (consume_ai_generate_rate_limit, 079) which is deliberately FAIL-OPEN there — a

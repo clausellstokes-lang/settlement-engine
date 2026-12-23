@@ -55,7 +55,7 @@ describe('HomeHero: a generation the engine service refused', () => {
     consoleError.mockRestore();
   });
 
-  for (const [code, reason] of [['engine_rate_limited', 'engineRateLimited'], ['engine_unavailable', 'engineUnavailable']]) {
+  for (const [code, reason] of [['engine_rate_limited', 'engineRateLimited'], ['engine_signed_out_busy', 'engineSignedOutBusy'], ['engine_unavailable', 'engineUnavailable']]) {
     it(`${code}: the recorded reason is said, not "try once more"`, async () => {
       storeState.generateSettlement.mockImplementation(async () => {
         // What the lane does: record the reason where the reader clicked, then rethrow.

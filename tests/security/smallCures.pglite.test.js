@@ -39,6 +39,14 @@ describe('a view of a shared settlement', () => {
   });
 });
 
+it('the one count of everybody who forges without an account has its row, with the numbers of the function', async () => {
+  const [{ value }] = await q("select value from public.system_config where key = 'engine_signed_out_rate_limit'");
+  const own = readFileSync(join(MIGRATIONS_DIR, '../functions/engine-generate/index.ts'), 'utf8').match(/SIGNED_OUT_BUCKET = Object\.freeze\(\{ capacity: (\d+), refillPerSec: (\d+) \}\)/);
+  expect(value).toEqual({ capacity: Number(own[1]), refill_per_sec: Number(own[2]) });
+  await db.exec('set local role anon');
+  expect(await q("select 1 as r from public.system_config where key = 'engine_signed_out_rate_limit'")).toEqual([]);
+});
+
 describe("a picture's address", () => {
   it('that is no web address is emptied, and its settlement can be saved again; a web address stays', async () => {
     const emptying = readFileSync(join(MIGRATIONS_DIR, '257_small_cures.sql'), 'utf8').match(/^update public\.settlements[^;]*;/m)?.[0] ?? 'select 1';

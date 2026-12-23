@@ -1,14 +1,15 @@
 -- ----------------------------------------------------------------------------
 -- 257_small_cures.sql
 --
--- TWO SMALL CURES (the second chair's order of 2026-12-22, under the twenty-fifth chair). Joins after 256.
+-- SMALL CURES (the second chair's order of 2026-12-22, under the twenty-fifth chair). Joins after 256.
 --
 -- AUTHORED, NEVER APPLIED BY A BUILDER: the owner applies it by their own hands, after 226 to 256.
 --
 --   bump_public_view(text, text): 029's body, with one line more (marked 257).
 --   settlements: a picture's address that is no web address is emptied.
+--   system_config: the numbers of the one count of everybody who forges without an account.
 --
--- @rollback: restate bump_public_view from 029. The addresses emptied stay empty.
+-- @rollback: restate bump_public_view from 029; delete the row engine_signed_out_rate_limit. The addresses emptied stay empty.
 -- ----------------------------------------------------------------------------
 
 -- -- 1. every view is counted ------------------------------------------------------------------------------
@@ -69,3 +70,10 @@ $$;
 
 -- -- 2. a settlement whose picture's address is no web address can be saved again -----------------------------
 update public.settlements set gallery_image_url = null where gallery_image_url !~* '^https?://';
+
+-- -- 3. forging without an account has one count for everybody together ----------------------------------------
+-- Read by engine-generate, service role only: how many at once, and how many more a second. The same numbers stand in the
+-- function for the day this row can't be read. A capacity of 0 closes forging without an account within a minute.
+insert into public.system_config (key, value)
+values ('engine_signed_out_rate_limit', '{"capacity": 1200, "refill_per_sec": 20}'::jsonb)
+on conflict (key) do nothing;

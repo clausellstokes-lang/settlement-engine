@@ -53,14 +53,16 @@
  * config passes through `birthConfig` and the pipeline runs with `customContent: {}`.
  *
  * THE SPINE (the order is the contract):
- *   CORS preflight → method gate (POST) → bot guard (403) → body cap (413: a declared length
+ *   CORS preflight → method gate (POST) → bot guard (403) → the signed-out door's own short
+ *   closing (429 `signed_out_busy`; a caller with no Bearer token only) → body cap (413: a declared length
  *   past it before any read; any other body read only up to it) + parse (413/400)
  *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → the
  *   length of every list and name a metered body carries (413) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
- *   rate guard (429; staff skip it) → generate (422 on a generator throw) → 200.
+ *   rate guard (429; staff skip it) → for a caller with no account, the count of all of them
+ *   together (429 `signed_out_busy`) → generate (422 on a generator throw) → 200.
  *
  * Anonymous callers are served (verify_jwt = false in supabase/config.toml): generation
  * spends no credits and touches no account row, so the rate guard is its only ceiling,
@@ -71,6 +73,15 @@
  * `ip:0.0.0.0` bucket. The guard FAILS CLOSED (a limiter error is a 429), per
  * `_shared/rateLimit.ts`.
  *
+ * FORGING WITHOUT AN ACCOUNT HAS ONE COUNT FOR EVERYBODY TOGETHER, and says so. After the
+ * per-caller guard, a caller with no account takes one token from a single shared bucket
+ * (`_shared/rateLimit.ts :: takeFromSharedBucket`); its numbers stand in `system_config` under
+ * `engine_signed_out_rate_limit` { capacity, refill_per_sec }, are kept in memory for a minute, and
+ * are SIGNED_OUT_BUCKET when the row can't be read. A capacity of 0 closes the signed-out door
+ * within that minute, without a deploy. A signed-in caller never touches the bucket. When it is
+ * empty or closed, this running copy answers callers without a Bearer token at once for
+ * SIGNED_OUT_PAUSE_MS. A bucket that does not answer refuses, as the per-caller guard does.
+ *
  * THE COST LOG (ENGINE-5 unit 4). Every METERED call — generate, derive, regenSection, from
  * the identity step on — writes one `engine_generate` row to `analytics_events` (the registry's
  * own name, `src/lib/analyticsEvents.js`, through the edge bundle): props { op, outcome
@@ -80,7 +91,8 @@
  * that an IP is never stored, and `actor_id` is the pseudonymous actor spine, not an account,
  * so it stays null. A
  * stepMeta call and a shape refusal are not logged (no account, no generation). A call the rate
- * guard refuses writes at most one row per limiter key per limiter window (`firstRefusalInWindow`).
+ * guard refuses writes at most one row per limiter key per limiter window (`firstRefusalInWindow`);
+ * the refusals of the shared count write at most one row a minute for everybody together.
  * A log failure is
  * logged to logError and never changes the reply. The admin dashboard line reads these rows
  * through `report_engine_generations` (migration 205).
@@ -118,7 +130,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
 import { botGuard, edgeClientIp, UNKNOWN_CLIENT_IP } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
-import { checkUserIpRate, countedAddress, readBodyWithin } from '../_shared/rateLimit.ts';
+import { checkUserIpRate, countedAddress, readBodyWithin, takeFromSharedBucket } from '../_shared/rateLimit.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 import {
   birthConfig,
@@ -140,6 +152,14 @@ export const ENGINE_GENERATE_RATE_LIMITS = Object.freeze({
   perMinute: { max: 6, windowSeconds: 60, prefix: 'engm' },
   perDay: { max: 200, windowSeconds: 86_400, prefix: 'engd' },
 });
+
+/** The one bucket of every caller with no account, when its `system_config` row can't be read. */
+export const SIGNED_OUT_BUCKET = Object.freeze({ capacity: 1200, refillPerSec: 20 });
+const SIGNED_OUT_CONFIG_KEY = 'engine_signed_out_rate_limit';
+const SIGNED_OUT_CONFIG_MS = 60_000;
+const SIGNED_OUT_PAUSE_MS = 5_000;
+/** The shared count's refusals, for the cost log: one row a minute for everybody together. */
+const SIGNED_OUT_DIAL: RateDial = Object.freeze({ max: 1, windowSeconds: 60, prefix: 'engs' });
 
 /** profiles.role values that are staff (src/lib/staffEntitlements.js :: STAFF_ROLES). */
 const STAFF_ROLES: ReadonlyArray<string> = Object.freeze(['developer', 'admin']);
@@ -229,14 +249,29 @@ type EngineAdmin = {
   rpc: (fn: string, args?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }>;
 };
 
+/** What a running copy keeps of the signed-out door: its numbers, and until when it stays shut. */
+type SignedOutDoor = {
+  bucket: { capacity: number; refillPerSec: number } | null;
+  readAt: number;
+  shutUntil: number;
+};
+export const newSignedOutDoor = (): SignedOutDoor => ({ bucket: null, readAt: 0, shutUntil: 0 });
+const signedOutDoor = newSignedOutDoor();
+
 type Deps = {
   adminClient?: () => EngineAdmin;
   now?: () => Date;
+  signedOutDoor?: SignedOutDoor;
 };
+
+/** The token of a Bearer header, or ''. */
+function bearerToken(authHeader: string | null): string {
+  return authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+}
 
 /** A Bearer JWT that resolves to a user, or null (anonymous). Never throws. */
 async function resolveUserId(admin: EngineAdmin, authHeader: string | null): Promise<string | null> {
-  const jwt = authHeader && authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const jwt = bearerToken(authHeader);
   if (!jwt) return null;
   try {
     const { data, error } = await admin.auth.getUser(jwt);
@@ -290,6 +325,38 @@ async function firstRefusalInWindow(admin: EngineAdmin, dial: RateDial, identity
     userMax: 1,
     userWindowSeconds: dial.windowSeconds,
   });
+}
+
+/**
+ * The shared bucket's numbers, read at most once a minute. A row that can't be read leaves the
+ * numbers last read, else the code's own; a missing or malformed number is the code's own.
+ */
+async function signedOutBucket(admin: EngineAdmin, door: SignedOutDoor): Promise<{ capacity: number; refillPerSec: number }> {
+  if (door.bucket && Date.now() - door.readAt < SIGNED_OUT_CONFIG_MS) return door.bucket;
+  try {
+    const { data, error } = await admin.from('system_config').select('value').eq('key', SIGNED_OUT_CONFIG_KEY).maybeSingle();
+    if (!error) {
+      const held = (v: unknown, own: number) => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : own);
+      door.bucket = {
+        capacity: held(data?.value?.capacity, SIGNED_OUT_BUCKET.capacity),
+        refillPerSec: held(data?.value?.refill_per_sec, SIGNED_OUT_BUCKET.refillPerSec),
+      };
+    }
+  } catch { /* the numbers last read, else the code's own */ }
+  door.bucket ??= { ...SIGNED_OUT_BUCKET };
+  door.readAt = Date.now();
+  return door.bucket;
+}
+
+/** One token for a caller with no account. An empty or closed bucket shuts this copy's door for a moment. */
+async function signedOutMayForge(admin: EngineAdmin, door: SignedOutDoor): Promise<boolean> {
+  const bucket = await signedOutBucket(admin, door);
+  // consume_token_bucket lifts a capacity under 1 to 1, so a closed door is read here.
+  const answer = bucket.capacity < 1
+    ? 'empty'
+    : await takeFromSharedBucket(admin, { key: 'engine:signed-out', ...bucket });
+  if (answer === 'empty') door.shutUntil = Date.now() + SIGNED_OUT_PAUSE_MS;
+  return answer === 'taken';
 }
 
 /** The cost log's outcome vocabulary (props.outcome). */
@@ -394,6 +461,9 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
 
   const guard = botGuard(req, FN);
   if (guard.reject) return guard.reject;
+  const signedOutBusy = () => json({ error: 'signed_out_busy' }, 429, cors);
+  const door = deps.signedOutDoor ?? signedOutDoor;
+  if (Date.now() < door.shutUntil && !bearerToken(req.headers.get('Authorization'))) return signedOutBusy();
   /** The edge-set address alone (never a caller's own header), AS COUNTED (`countedAddress`), for
    *  the rate guard and the cost log. */
   const callerIp = countedAddress(edgeClientIp(req));
@@ -503,6 +573,11 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     if (refusedBy) {
       const refused = json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors);
       return (await firstRefusalInWindow(admin, refusedBy, identity)) ? metered(refused, 'rate_limited') : refused;
+    }
+    if (!userId && !(await signedOutMayForge(admin, door))) {
+      return (await firstRefusalInWindow(admin, SIGNED_OUT_DIAL, 'signed-out'))
+        ? metered(signedOutBusy(), 'rate_limited')
+        : signedOutBusy();
     }
   }
 
