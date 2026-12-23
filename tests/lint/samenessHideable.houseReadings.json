@@ -843,6 +843,7 @@
   {"pool":"src/data/safetyDescLines.js :: UNSAFE_WALLS","sha":"9f184fc5f012","house":"walls"},
   {"pool":"src/data/safetyDescLines.js :: UNSAFE_WALLS","sha":"a4c2f3252b0d","house":"gate"},
   {"pool":"src/data/safetyDescLines.js :: UNSAFE_WALLS","sha":"a4c2f3252b0d","house":"guardPresence"},
+  {"pool":"src/data/smallPlacePressures.js :: SMALL_PLACE_PRESSURES","sha":"40ff71d0611c","house":"institution: mill"},
   {"pool":"src/data/tensionCauses.js :: TENSION_CAUSES::external_threat::causes::wordings","sha":"01be8e4a6806","house":"militia"},
   {"pool":"src/data/tensionCauses.js :: TENSION_CAUSES::external_threat::causes::wordings","sha":"6c85cecf2170","house":"militia"},
   {"pool":"src/data/tensionCauses.js :: TENSION_CAUSES::guild_conflict::causes::wordings","sha":"0301c3e9aebc","house":"guild"},
