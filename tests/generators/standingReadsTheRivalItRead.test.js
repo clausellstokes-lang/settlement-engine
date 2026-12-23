@@ -10,6 +10,7 @@
  *    the guild's (8 of 18): a twin that says the seat is stronger (claimStanding.js; read on the labels, not the capture state).
  * RED AT THE BASE (4ff449a7b): every refused pair, each naming what prints instead. KEEP pairs green before and after.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest r2s-religious_conversion-metropolis whose Thieves' Guild draws the underworld line beside a seat ranked above it, metropolis-66 -> metropolis-17 (17 128 137 of 138)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -61,7 +62,7 @@ const PAIRS = [
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-religious_conversion-metropolis-0's seat lit no longer ranks
   // above the guild's label; the lowest r2s-religious_conversion-metropolis whose Thieves' Guild draws the underworld line
   // beside a seat ranked above it is metropolis-19 (Strong over Significant: 19 58 128 137 of 200)
-  ['r2s-religious_conversion-metropolis-66', "Thieves' Guild", UND_OLD, UND_NEW],
+  ['r2s-religious_conversion-metropolis-17', "Thieves' Guild", UND_OLD, UND_NEW],
 ];
 /** KEEP: the true sibling still prints [seed, the power, words that must still print] */
 const KEEP = [

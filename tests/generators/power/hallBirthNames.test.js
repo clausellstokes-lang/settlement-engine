@@ -6,6 +6,7 @@
  * RED FIRST (the tree before the cure of `governanceNarrative.js :: rewriteFactionPhrasing`): V dp-town-57's recent conflict said
  * "inside the Council of Aldermen of Aldermen": the `inside the council` rule re-matched a label that itself begins "Council".
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest dp-city governed by the bought hall, dp-city-87 -> dp-city-32
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -20,7 +21,7 @@ const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 const visitor = (seed) => generateSettlementPipeline(
   birthConfig({ ...DEFAULT_CONFIG, settType: String(seed.split('-')[1]), _randomizePriorities: true }), null, { seed, customContent: {} });
 /** one V birth of each size that governs by the bought hall (close-7/batch/c1-births.census.jsx's carriers) */
-const BORN = { 'dp-town-57': 'Council of Notables', /* CULTURE-TRUE 127 (U6b, 127-11): the town's hall, born the Council of Aldermen before 127 */ 'dp-city-87': 'Council of Syndics', 'dp-metropolis-9': 'Senate' };
+const BORN = { 'dp-town-57': 'Council of Notables', /* CULTURE-TRUE 127 (U6b, 127-11): the town's hall, born the Council of Aldermen before 127 */ 'dp-city-32': 'Council of Syndics', 'dp-metropolis-9': 'Senate' };
 const OLD = ['Corrupt Council', 'Corrupt City Council', 'Shadow Senate'];
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {

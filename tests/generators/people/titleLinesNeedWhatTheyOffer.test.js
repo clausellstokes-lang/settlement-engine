@@ -13,6 +13,7 @@
  * RED AT THE BASE (bcad1a358): every refused pair below; KEEP pairs (the same line in the state that bears it) green before
  * and after.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest r2s-under_siege-city that holds a lanista, city-2 -> city-5
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
@@ -156,7 +157,7 @@ describe('TAIL-POWERS batch 1 · the towns read: what each prints instead (birth
         null,
         "Shows off the training yard and invites you to the next games."
     ],
-    "r2s-under_siege-city-2": [
+    "r2s-under_siege-city-5": [
         "the lanista",
         "Shows off the training yard and invites you to the next games.",
         "Answers questions about the school and the games; nothing about the fighters' pasts."

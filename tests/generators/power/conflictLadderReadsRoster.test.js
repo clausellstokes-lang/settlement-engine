@@ -12,6 +12,7 @@
  * After the cure each prints only where its market or court stands (0 false on the 720); the rest read true.
  * Every expected word is a literal.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest seed of the same family that shows the row: r2r-town-10 -> r2r-town-25 (the merchants outbuying, a market stands), C dp-hamlet-10 -> C dp-hamlet-14 (the marsh quarrel where herding does not lead; hamlet-10 holds a market now and quarrels over its levies)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
@@ -71,7 +72,7 @@ describe('POWERS-13 #291 · the conflict ladder names a market or a court only w
   }, 240_000);
   it('the twins: each line keeps its place where its market or court stands', () => {
     expectNoSeedFailures(collectSeedFailures([
-      ['r2r-town-4', LEVIES_SETTLED], ['r2r-town-0', MURDERED], ['r2r-town-10', OUTBUYING], ['r2r-town-16', COURTS],
+      ['r2r-town-4', LEVIES_SETTLED], ['r2r-town-0', MURDERED], ['r2r-town-25', OUTBUYING], ['r2r-town-16', COURTS],
     ], ([seed, line]) => {
       const s = born(seed);
       expect(line === COURTS ? court(s) : market(s), `${seed}: the thing stands`).toBe(true);
@@ -90,7 +91,7 @@ describe('POWERS-13 #291 · the conflict ladder names a market or a court only w
 // their grounded quarrel: C dp-hamlet-0 (the herds lead), V dp-thorp-17 (the shore), dp-thorp-111 (water).
 /** What each named seed stores under G13 (read off the oracle-checked run above). */
 const EXPECTED = Object.freeze({
-  'C dp-hamlet-1': '', 'C dp-hamlet-10': 'marsh', 'C dp-hamlet-101': 'marsh', 'V dp-thorp-10': '',
+  'C dp-hamlet-1': '', 'C dp-hamlet-14': 'marsh', 'C dp-hamlet-101': 'marsh', 'V dp-thorp-10': '',
   'V dp-thorp-104': 'water', 'V dp-thorp-105': '', 'V dp-thorp-110': 'marsh', 'V dp-thorp-113': 'marsh',
 });
 describe('E3 · each fall-through quarrel only where the record holds a fact that distinguishes the place', () => {
@@ -119,9 +120,9 @@ describe('E3 · each fall-through quarrel only where the record holds a fact tha
     const h = /** @type {Record<string, boolean>} */ (holds(s));
     return { k, h, seed };
   };
-  it('C dp-hamlet-1, -10, -101, V dp-thorp-10, -104, -105, -110, -113: herding does not lead, no grazing quarrel; any quarrel names what the land holds', () => {
+  it('C dp-hamlet-1, -14, -101, V dp-thorp-10, -104, -105, -110, -113: herding does not lead, no grazing quarrel; any quarrel names what the land holds', () => {
     const got = /** @type {Record<string, string>} */ ({});
-    const failures = collectSeedFailures(['C dp-hamlet-1', 'C dp-hamlet-10', 'C dp-hamlet-101', 'V dp-thorp-10', 'V dp-thorp-104', 'V dp-thorp-105', 'V dp-thorp-110', 'V dp-thorp-113'], (id) => {
+    const failures = collectSeedFailures(['C dp-hamlet-1', 'C dp-hamlet-14', 'C dp-hamlet-101', 'V dp-thorp-10', 'V dp-thorp-104', 'V dp-thorp-105', 'V dp-thorp-110', 'V dp-thorp-113'], (id) => {
       const [corpus, seed] = id.split(' ');
       const { k, h } = read(seed, corpus === 'C' ? C(seed) : V(seed));
       expect(h.grazing, `${id}: herding does not lead`).toBe(false);

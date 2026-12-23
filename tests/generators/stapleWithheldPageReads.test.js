@@ -47,6 +47,7 @@
  * draw unmoved. 92 births of the 1,245 printed the bakers where the town holds none: 7 whose staple withheld the Bakers
  * (`r2r-city-42` among them) and 85 that never drew them (`r2r-village-4` among them). Red on `baa8eed3a`.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest seed of the same family that shows the case: r2r-hamlet-40 -> 152 (maize, its external mill withheld, the grain chain exports; with K7's cut off its resource record lists the withheld mill), r2s-indebted-city-0 -> 25 (its Bakers withheld beside a food processing chain), r2r-village-4 -> 6 (a miller with the flour secret, no bakers); the plan read at seven times its length, to reach them
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -62,7 +63,7 @@ import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
 import { settleTitleLines } from '../../src/generators/people/poolMap.js';
 import { TITLE_SECRETS } from '../../src/data/people/titleSecretsPresentations.js';
 
-const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
+const plan = new Map(censusPlan('r2', 7).map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
 const withheldIds = (s) => (s.simulationTrace || [])
   .filter((t) => t.result === 'withheld' && String(t.causes?.[0]?.source || '').startsWith('staple.'))
@@ -125,7 +126,7 @@ const namingWithheld = (s) => {
 describe('K7: no stored list of a chain\'s or a resource\'s houses names a withheld house', () => {
   it.each([
     ['r2r-metropolis-6', 'chain grain'],
-    ['r2r-hamlet-40', 'resource grain'],
+    ['r2r-hamlet-152', 'resource grain'],
     ['r2r-city-42', 'resource grain'],
   ])('%s (%s)', (seed) => {
     const s = birth(seed);
@@ -154,8 +155,8 @@ describe('K9: the foodways sentence is composed from the sources less the withhe
 });
 
 describe('K3: a place that lives on a grain it works at home keeps the grain\'s chain, worked at home', () => {
-  it('r2r-hamlet-40 (maize, its external mill withheld): the chain stands with no house and no toll note', () => {
-    const s = birth('r2r-hamlet-40');
+  it('r2r-hamlet-152 (maize, its external mill withheld): the chain stands with no house and no toll note', () => {
+    const s = birth('r2r-hamlet-152');
     expect(withheldIds(s)).toContain('institution.access_to_external_mill');
     expect(s.economicState.foodSecurity.foodRecord.staple.need).not.toBe('substitute');
     const grain = s.economicState.activeChains.find((c) => c.chainId === 'grain');
@@ -176,7 +177,7 @@ describe('K3: a place that lives on a grain it works at home keeps the grain\'s 
 });
 
 describe('K4: an output whose working house is a withheld row leaves a chain\'s outputs', () => {
-  it.each(['r2r-city-42', 'r2s-indebted-city-0'])('%s: its Bakers withheld, no chain lists "Baked goods"', (seed) => {
+  it.each(['r2r-city-42', 'r2s-indebted-city-25'])('%s: its Bakers withheld, no chain lists "Baked goods"', (seed) => {
     const s = birth(seed);
     expect(withheldIds(s)).toContain('institution.bakers_5_15');
     const listing = s.economicState.activeChains.filter((c) => (c.outputs || []).includes('Baked goods')).map((c) => c.chainId);
@@ -252,7 +253,7 @@ describe('K8: the miller\'s flour secret takes its twin where the roster holds n
   const millerOf = (s) => (s.npcs || []).filter((n) => n.secret?.what === FLOUR);
   it.each([
     ['r2r-city-42', 'its staple withheld the Bakers', TWIN],
-    ['r2r-village-4', 'it never drew Bakers', TWIN],
+    ['r2r-village-6', 'it never drew Bakers', TWIN],
     ['r2r-town-24', 'its Bakers stand', OWN],
   ])('%s (%s): the secret keeps its slot; the stakes as the roster reads', (seed, _why, stakes) => {
     const s = birth(seed);

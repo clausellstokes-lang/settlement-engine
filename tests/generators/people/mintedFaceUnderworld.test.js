@@ -19,6 +19,7 @@
  * payroll line in a town with no thieves' or criminal guild; the scan read exposure only. On the 720 at 3909655c3 the
  * other three towns are the only such faces.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the next r2r-city after 243 with no thieves' or criminal guild whose minted lord reads the cured line, r2r-city-246 -> r2r-city-486 (243 486 545 of 243..699)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -84,7 +85,7 @@ describe('COHERENCE-POWERS-7 leftover 1 · the four minted faces of the census\'
     ['r2r-city-243', 'the lord', false],
     ['r2s-politically_fractured-city-1', "the bloc's speaker", false],
     ['r2s-indebted-city-0', 'the lord', false],
-    ['r2r-city-246', 'the lord', false],
+    ['r2r-city-486', 'the lord', false],
   ], ([seed, title, lawOne]) => {
     const s = born(seed, lawOne);
     expect(hasGuild(s)).toBe(false);

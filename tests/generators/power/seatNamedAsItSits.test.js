@@ -8,6 +8,7 @@
  * "gives openly to the poor".
  * RED AT THE BASE (40238d3ab): every refused pair; KEEP pairs (the same line under a council) green before and after.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest seed of the same family that shows the row: r2r-hamlet-15 -> r2r-hamlet-146 (the nexus's merchants under a Headman's Authority), r2r-town-40 -> r2r-town-117 (the merchants hold the seat, and it is no council: a Town Mayor's)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
@@ -66,10 +67,10 @@ function born(seed) {
 /** [census town, must NOT print on a power card, prints instead] */
 const BIRTHS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-metropolis-31', 'the council knows it', 'and the hall knows it.'],
-  ['r2r-hamlet-15', 'fund the council', 'they set prices and fund the hall.'],
+  ['r2r-hamlet-146', 'fund the council', 'they set prices and fund the hall.'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): U6 closes the holder's claim at its own sentence, so the
   // merchants' claim ends at the civic works (was "expect access to the hall in return.")
-  ['r2r-town-40', 'council access', 'The established merchants fund civic works.'],
+  ['r2r-town-117', 'council access', 'The established merchants fund civic works.'],
   // RE-KEYED BY IDENTITY 2026-11-15 (TAIL-POWERS-B-4, P31 (4), a declared move): 18/16/15 cross a rung, so the third power takes
   // the band's own line in place of the level line. The lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the third
   // power is the seat's holder lit, so it takes U6's holder standing (was "They are always at the table, but cannot set their own terms.")

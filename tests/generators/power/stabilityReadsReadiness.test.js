@@ -11,6 +11,7 @@
  * reads it: no "underdefended" over a Defensible, Well-Defended or Fortress label; no "strong military presence" over an
  * Undefended, Lightly Defended or Vulnerable one.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): the lowest r2r-village that reads underdefended, r2r-village-0 (now Well-Defended) -> r2r-village-2 (Vulnerable)
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -37,7 +38,7 @@ describe('POWERS-14 · the stability label\'s defence word reads the record\'s r
       // contradicted before (the Overview's head against its Defense verdict)
       'r2r-city-32': null, 'r2r-city-41': null, 'r2r-town-29': null, 'r2r-hamlet-18': null, 'r2s-infiltrated-hamlet-0': null,
       // the guard towns: the word agrees with the label, kept
-      'r2r-city-21': /strong military presence/, 'r2r-village-0': /underdefended/,
+      'r2r-city-21': /strong military presence/, 'r2r-village-2': /underdefended/,
     });
     expectNoSeedFailures(collectSeedFailures(Object.keys(expected), (seed) => {
       const s = born(seed);

@@ -16,6 +16,7 @@
  *      fractured-1, rw3-city-wartime-1). A sentence that differs from the final roster's is settled.
  * No draw: the standing table is a pure function of the roster. Births in the reviewer's app shape; literal words.
  */
+// RE-KEYED 2026-12-23 (RUN 16; the forge's figures set for the opening): (b) rw3-city-calm-11 -> rw3-metropolis-calm-167: none of rw3-city-calm 0..499 holds a rival that keeps its host's general description under a standing of its own, so the next family the file uses; the host is again Artisans, the rival The Merchant Bloc, both sentences the same
 import { beforeAll, describe, expect, it } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
@@ -82,8 +83,8 @@ describe('(b) a rival of the density law carries its own standing, never its hos
   // to a rival that does not hold the seat: rw3-city-calm-11, The Merchant Bloc (a rival of Craft Guilds), which keeps its
   // host's general description and settles its own standing; with the path cut it carries its host's "worth buying" line, and
   // this arm reds.
-  it('rw3-city-calm-11: The Merchant Bloc (a rival of Craft Guilds) does not read its host\'s standing sentence', () => {
-    const s = born('rw3-city-calm-11');
+  it('rw3-metropolis-calm-167: The Merchant Bloc (a rival of Craft Guilds) does not read its host\'s standing sentence', () => {
+    const s = born('rw3-metropolis-calm-167');
     const circle = s.powerStructure.factions.find((f) => f.faction === 'The Merchant Bloc');
     const host = s.powerStructure.factions.find((f) => f.faction === 'Artisans');
     expect(circle?.contestsNiche, 'premise: the bloc is the density law\'s rival').toBe('Artisans');
