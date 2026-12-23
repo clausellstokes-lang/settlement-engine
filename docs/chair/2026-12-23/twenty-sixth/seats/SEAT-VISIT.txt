@@ -1,0 +1,77 @@
+SEAT VISIT: "VISIT CNOCBY", A FINISHED EXAMPLE TO READ, FOR EVERYBODY. THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+HOW YOU REPORT. On GitHub ALONE: at the top of your STATE file, on your own lane, your last commit's message beginning "VISIT ENDS:".
+Send no message to the chair's session, never ask the owner to pass anything on. The chair may write to you: read what comes, act on it.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. In short: your own lane alone, `git push origin HEAD:refs/heads/<your lane>`;
+NO PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; no built bundle in a commit; the repository is public. No new faults are looked for
+outside your order. Work through to the end without asking.
+
+YOU ARE CUT FROM lane/join-all-2026-12-23 at 6ee6da33d0. Your lane: lane/visit-2026-12-23. `npm ci` first.
+STATE: docs/chair/2026-12-23/twenty-sixth/visit/STATE.md, lists alone (REPORT at most twelve lines at the top; WHERE EACH THING STANDS;
+MEASURED; RE-AIMED; FOR THE CHAIR; LEFT and why). Plain ASCII, no long dash.
+Not yours, others change them now: src/generators, src/data beyond your own new files, what a forge reads in src/domain, the words of any
+other page, src/components/home/landingFixture.js (it is derived anew at the end).
+
+THE ORDER. The three sample settlements (Cnocby, Mossgate, Black Crag) are to be the site's examples, on the home page and on the Create page,
+with their prose narrated once, by the chair's own hand and not by the site's narration service, no fact changed. Today a press on a card's
+button forges ANOTHER settlement for each visitor ("Forge your own Cnocby"), so nobody would ever see the narrated one. The owner was told,
+and wants: a second button, "Visit Cnocby", that opens the one finished example to read, no account needed; "Forge your own Cnocby" stays
+beside it; the example carries the site's own mark "Narrated", with a switch to "Simulated" so that people can compare.
+NARRATION ITSELF STAYS CLOSED: nothing of yours may call the service, open its door, its price or its button for anybody.
+
+A. THE PAGE.
+  1. An address of its own: /samples/cnocby, /samples/mossgate, /samples/black-crag (src/lib/routes.js, a path with a parameter beside the
+     ones that stand there; an unknown name is the page not found). Its title is the settlement's name. The browser's Back leaves it for the
+     page one came from and goes one screen at a time inside it (hooks/useScreenSteps.js, components/dossier/useDossierScreens.js: a
+     shared page's own steps do this already).
+  2. It draws the WHOLE settlement as its maker sees it, to read only: PublicDossierView.jsx with `shareDm: true` (OutputContainer's readOnly
+     without a save), no header, as gallery/ReaderPreview.jsx hosts it. No eye, no quill, no Notes page that belongs to a save, no Community
+     group, no view count, no maker's name, nothing asked of the server.
+  3. In the bookmark one act: "Forge your own Cnocby" / "Sign in to forge Cnocby", the same act as on the card (hooks/useSampleFork.js,
+     useSignInFirst.js), its refusal shown where the bookmark's other refusals are shown.
+  4. In the black bar the pair "Narrated" | "Simulated" (copy state.badges, organic/DossierBar.jsx draws it on a maker's saved page today),
+     "Narrated" chosen at first. A press changes the text and nothing else: the same tab, the same place on the page, no new screen for Back.
+     It is THIS PAGE'S own state: the store's showNarrative, the preferences and a person's own settlements are never touched by it.
+     The narrated page is drawn by the road that stands: the record's embedded `aiSettlement` (a whole settlement) in OutputContainer, with
+     the thesis on the Overview and the page notes as DossierNarrativeBanner.jsx draws them. While purchases are closed the site's mark
+     "Available at launch" stands beside the pair in the form other pages use, because a visitor's own settlement will read as simulated.
+  5. A settlement whose words are not written yet (B 3) has no pair and no mark, and its page is the simulated one.
+  6. It reads at 390 px wide as every shared page does.
+
+B. THE DATA, never on the first load and in no page's own bundle: loaded on the press.
+  1. src/data/samples/<slug>.json: the simulated record, written by a script (scripts/generate-sample-dossiers.mjs) from today's forge.
+     Mossgate and Black Crag: the card's own config and its own seed, as tests/data/foundingWorldBones.test.js forges the canonical one. CNOCBY
+     IS THE HOME PAGE'S VILLAGE: forged as scripts/generate-landing-fixture.mjs forges its village (same function, same seed, read from
+     there by an export, no second copy of the seed). What a shared page's record leaves out (seed, config that no page prints, internals) is
+     left out by the function that makes a shared page's record, if one stands on the client's side; else keep it whole and say its size.
+  2. The script has `--check` (exit 1 where a file on disk is not what the forge gives today), and a test holds it, as
+     tests/build/landingFixtureFreshness does for the landing.
+  3. src/data/samples/<slug>.words.json: the narrated words, WRITTEN BY THE CHAIR LATER, a list of { path, was, text }: the field's place in the
+     record, the forge's own text that stands there, the new text; and beside the list the thesis, the page notes and the daily life piece in
+     the shape the closed service returns them. You ship the three files empty (no pair is drawn then) and prove the machinery with words of
+     your own inside a test. The narrated copy is made from the two files when the page opens: a deep copy of the record with the texts laid on.
+  4. A guard with tests, run over whatever the words files hold: a path outside the prose fields that the closed service rewrites is refused (take the
+     list from supabase/functions/generate-narrative/prompts.ts and index.ts, REFINEMENT_PASSES and DAILY_LIFE_FIELDS, by an import a test can
+     make, no second list by hand); a `was` that is not letter for letter what stands in the record is refused, so a later change of the forge
+     cannot leave an old text behind unseen; a name or a figure in `text`, the thesis, the notes or the daily life that stands nowhere in the
+     record is refused (supabase/functions/generate-narrative/inventionSignal.ts :: scanProseForInvention does this for the service: use it);
+     every name and every figure that stands in `was` stands in `text`; the caps of the service (280 signs a short field, 900 a prose field).
+
+C. THE DOORS.
+  1. Create's cards (generate/FoundingWorldsCards.jsx), the home page's fallback cards (generate/FoundingWorlds.jsx) and the empty Library's
+     (settlements/SampleCard.jsx): "Visit <name>" and "Forge your own <name>" side by side, Visit first, both in the plain face where the
+     screen has its one gold action already; on a phone one under the other. "Visit" asks no account and forges nothing.
+  2. On the home page, under the two texts "As forged" and "Narrated" (home/LandingArtifacts.jsx :: VoiceCards): one press, "Visit Cnocby".
+     The narrated text there stays as it is; the chair writes the new one.
+  3. The Guide has no line on it (the chair lays it, if any).
+
+D. MEASURE: the first load's sizes before and after (it may not grow by more than the few words of the cards), the size of each data chunk; the
+page's opening on a slow line shows the site's own "Opening the settlement...".
+E. PROVE: new unit cases for A, B 4, C; the tests that hold these files (foundingWorldBones, sampleSettlements, createFirstScreen.guards,
+foundingWorldsCardsPlate, routes, routeTitleContract, whatever census counts pages, buttons or words); one browser case that opens
+/samples/cnocby without an account, presses both words of the pair and Back; then typecheck:ratchet, typecheck:domain:strict, lint. Pictures are not
+committed: the chair looks at the page itself.
+F. Sizes: a file stays under 800 counted lines; a sentence of yours that stands on a page is listed FOR THE CHAIR, letter for letter.
