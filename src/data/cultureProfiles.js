@@ -734,7 +734,7 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
 
 export const CULTURE_PROFILE_KEYS = Object.freeze(Object.keys(CULTURE_PROFILES));
 
-/** THE CULTURES A MAKER CHOOSES AND THE ENGINE NEVER DRAWS (CULTURES WIRE 1, the chair's ruling (a)): not drawn, not blended. */
+/** THE TWO CULTURES THAT CAME LAST (CULTURES WIRE 1): not blended; drawn beside the eleven since 2026-12-23 (resolveConfig.js :: cultureLeftToChance). */
 export const CHOSEN_ONLY_CULTURES = Object.freeze(['west_african', 'east_african']);
 /** The blend's two draws read the eleven alone, so no stored blended town moves. */
 const BLEND_KEYS = Object.freeze(CULTURE_PROFILE_KEYS.filter((key) => !CHOSEN_ONLY_CULTURES.includes(key)));

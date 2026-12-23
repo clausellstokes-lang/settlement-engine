@@ -165,7 +165,7 @@ registerStep('resolveConfig', {
   })();
 
   const rawCulture = (config.culture === 'random_culture' || !config.culture)
-    ? rng.pick(CULTURES)
+    ? cultureLeftToChance(rng.random())
     : config.culture;
   // The old `mediterranean` fixture token fell through NPC naming and arrival
   // prose to the Germanic fallback. Canonicalize legacy/unknown tokens once:
@@ -357,7 +357,7 @@ registerStep('resolveConfig', {
       result: 'rolled',
       causes: [{
         source: config.culture ? `config.culture=${config.culture}` : 'config.culture=null',
-        reason: 'Culture not pinned: picked from canonical 11-culture catalog.',
+        reason: 'Culture not pinned: picked from every culture of the catalog.',
       }],
       downstreamEffects: [
         { target: 'namePool',          effect: 'culture-scoped' },
@@ -426,4 +426,16 @@ function hubsCountedAgain(pool, tier) {
   const hubs = pool.filter(r => r === 'port' || r === 'river' || r === 'crossroads');
   const times = tier === 'metropolis' ? 3 : tier === 'city' ? 1 : 0;
   return [...pool, ...Array.from({ length: times }, () => hubs).flat()];
+}
+import { CHOSEN_ONLY_CULTURES } from '../../data/cultureProfiles.js';
+
+/**
+ * A CULTURE LEFT TO CHANCE is any a maker may choose, each as often as another, in one draw. The two that came last take an equal part of
+ * every older one's share, so a seed whose draw lies outside that part keeps the culture it had.
+ * @param {number} u the draw, 0 to 1 @returns {string}
+ */
+export function cultureLeftToChance(u) {
+  const slot = u * CULTURES.length;
+  const part = (slot % 1) * (CULTURES.length + CHOSEN_ONLY_CULTURES.length) - CULTURES.length;
+  return part < 0 ? CULTURES[Math.floor(slot)] : CHOSEN_ONLY_CULTURES[Math.floor(part)];
 }
