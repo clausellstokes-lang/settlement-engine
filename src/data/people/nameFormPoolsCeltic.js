@@ -173,7 +173,8 @@ export const CELTIC_POOLS = Object.freeze({
     female: Object.freeze(GAELIC_WOMEN.filter((g) => !CELTIC_BRITTONIC.givens.includes(g))) }),
   tradeOf: CELTIC_TRADE_OF,
   trades: CELTIC_CRAFT_KINDREDS,
-  fathers: GAELIC_MEN,
+  /** no father's name begins with the "mac" it would stand after: the next of the list has its place, so no other pick moves */
+  fathers: Object.freeze(GAELIC_MEN.map((name, i) => (/^Mac /.test(name) ? GAELIC_MEN[(i + 1) % GAELIC_MEN.length] : name))),
   fatherGenitive: 0,
   kindreds: CELTIC_KINDREDS,
   nicknames: CELTIC_EPITHETS,

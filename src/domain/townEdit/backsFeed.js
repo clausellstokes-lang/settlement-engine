@@ -32,6 +32,7 @@ import { withOwnMoved } from '../seat/governmentRecord.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
 import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut, withoutPlaceRow } from '../factions/legitimacyPlace.js';
 import { raisePushed, settlePushed } from './pushedPowers.js'; // a major power the sliders raise
+import { withoutGonePowers } from './gonePowers.js';
 
 /** THE COUPLING: a house's part of the town's support moves the shares point for point. The owner may say softer or stronger. */
 export const BACKS_COUPLING = 1;
@@ -243,10 +244,11 @@ export function stepEnd(before, after, renamed = null) {
   // the step ran, so an old name in it reads as its new name and a rename alone moves nothing here; a step with no renames reads `before`
   const was = Array.isArray(renamed) && renamed.length ? throughRenames(before, renamed) : before;
   const clean = freshShares(was, freshScore(was, after));
-  const fed = settlePushed(clean, feedBacks(raisePushed(clean)));
+  const fed = settlePushed(clean, feedBacks(raisePushed(clean, was)));
   const passed = powerMoved(was, fed) ? withRulerPlaceCut(fed) : fed;
   // INCOME SHARES 1's reckoner, its one pure function, is laid here when it exists (the chair's ruling): no call yet.
-  return passed;
+  // what no step leaves behind: a power that left the list, named as one of the place (gonePowers.js)
+  return withoutGonePowers(was, passed);
 }
 
 /**
@@ -274,6 +276,28 @@ export function stepEndLines(kindMade, ended) {
   for (const name of was.keys()) if (!stands.has(name)) out.push({ op: 'remove', thing: { kind: 'power', name }, cause: 'maker_backs' });
   if (JSON.stringify(kindMade?.powerStructure?.publicLegitimacy) !== JSON.stringify(ended?.powerStructure?.publicLegitimacy)) {
     out.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field: 'publicLegitimacy', cause: 'ruler_place' });
+  }
+  return out;
+}
+
+/**
+ * A POWER THAT STOOD BEFORE A STEP AND STANDS AFTER IT NEITHER LEFT NOR CAME (SAMPLE CURES S3): one the sliders hold up is taken out by the
+ * simulator's own working and raised again at the step's end. In place of the two lines it is listed by each field that moved.
+ * @param {Rec} before the record at the step's start @param {Rec} ended the record `stepEnd` returned @param {import('./delta.js').DeltaLine[]} lines
+ * @returns {import('./delta.js').DeltaLine[]}
+ */
+export function powersThatStayed(before, ended, lines) {
+  const rowNamed = (/** @type {Rec} */ s, /** @type {string} */ name) => rows(s?.powerStructure?.factions).find((f) => String(nameOf(f)) === name);
+  const cameOrLeft = (/** @type {import('./delta.js').DeltaLine} */ l) => l.thing.kind === 'power' && l.op !== 'change';
+  const stayed = new Set(lines.filter(cameOrLeft).map((l) => String(l.thing.name)).filter((name) => rowNamed(before, name) && rowNamed(ended, name)));
+  if (!stayed.size) return lines;
+  const out = lines.filter((l) => !(cameOrLeft(l) && stayed.has(String(l.thing.name))));
+  for (const name of stayed) {
+    const [was, now] = [rowNamed(before, name), rowNamed(ended, name)].map((f) => /** @type {Record<string, unknown>} */ (f));
+    for (const field of new Set([...Object.keys(was), ...Object.keys(now)])) {
+      if (JSON.stringify(was[field]) === JSON.stringify(now[field]) || out.some((l) => l.op === 'change' && l.thing.kind === 'power' && l.thing.name === name && l.field === field)) continue;
+      out.push({ op: 'change', thing: { kind: 'power', name }, field, cause: 'maker_backs' });
+    }
   }
   return out;
 }

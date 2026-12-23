@@ -64,6 +64,10 @@ const LINES = Object.freeze({
 });
 const SMALL_CRIME = 'A local protection operation tolerated because the alternative is open conflict with people who know the terrain better.';
 
+/** WHERE MAGIC DOES NOT EXIST no power of the mages is raised: what its houses would have given it goes to the powers they also support, by
+ * the rule for any power that does not stand. A maker may still raise it by hand (`townEdit/pushedPowers.js`). @type {ReadonlySet<string>} */
+const WITHOUT_MAGIC = new Set(['arcane']);
+
 /** The rows of a settlement's list of powers. @param {any} settlement @returns {PowerRow[]} */
 const rowsOf = (settlement) => (Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : []);
 
@@ -80,17 +84,17 @@ export function rowOfKind(kind, tier) {
 
 /**
  * The settlement with a row beside its own for every major kind that has none, and what kind each name is of. A kind the ruler holds stands.
- * @param {any} settlement
+ * @param {any} settlement @param {ReadonlySet<string>} [without] kinds that get no row
  * @returns {{ view: any, lacking: Map<string, PowerRow>, kinds: Map<string, string> }} lacking: the kind -> the row it would stand as
  */
-export function withEveryPower(settlement) {
+export function withEveryPower(settlement, without = new Set()) {
   const rows = rowsOf(settlement);
   const seatKind = settlement?.powerStructure?.seat?.kind || null;
   const kinds = new Map(rows.map((row) => [String(row.faction), row.isGoverning === true && seatKind ? String(seatKind) : backingArchetypeOf(row)]));
   const stands = new Set(kinds.values());
   /** @type {Map<string, PowerRow>} */
   const lacking = new Map();
-  for (const kind of Object.keys(MAJOR_KINDS)) if (!stands.has(kind)) lacking.set(kind, rowOfKind(kind, String(settlement?.tier || 'town')));
+  for (const kind of Object.keys(MAJOR_KINDS)) if (!stands.has(kind) && !without.has(kind)) lacking.set(kind, rowOfKind(kind, String(settlement?.tier || 'town')));
   for (const [kind, row] of lacking) kinds.set(row.faction, kind);
   return { view: { ...settlement, powerStructure: { ...settlement?.powerStructure, factions: [...rows, ...lacking.values()] } }, lacking, kinds };
 }
@@ -101,7 +105,7 @@ export function withEveryPower(settlement) {
  * @param {any} settlement @returns {{ of: Map<string, number>, called: Map<string, number>, total: number, lacking: Map<string, PowerRow> }} called: the part of it a crisis brought
  */
 export function supportByKind(settlement) {
-  const { view, lacking, kinds } = withEveryPower(settlement);
+  const { view, lacking, kinds } = withEveryPower(settlement, settlement?.config?.magicExists === false ? WITHOUT_MAGIC : undefined);
   /** @type {Map<string, number>} */
   const of = new Map();
   /** @type {Map<string, number>} */

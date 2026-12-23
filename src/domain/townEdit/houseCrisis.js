@@ -47,6 +47,7 @@
  * the forge's own mint of that power's face (castPowers.js :: mintedFaceOf) joins the town as any newcomer (addPerson.js ::
  * joinsTheTown), on streams of its own, listed `raised_by_crisis`, and the new crisis's cast names that person (crisisCast.js ::
  * raisedVoiceOf). A power that works in secret has none, as at the birth. With the crisis both leave (`power_dropped`).
+ * The Occupiers a change seats bring their officer the same way, where nobody of the town stands first among them.
  * No other id is minted. Nothing here reads the store, the browser, the network or a clock.
  */
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
@@ -93,6 +94,27 @@ export const crisesOf = (v) => (Array.isArray(v) ? v.map(rec) : v && typeof v ==
 /** The container in the simulator's own shape. @param {Rec[]} l */
 const container = (l) => (l.length === 0 ? null : l.length === 1 ? l[0] : l);
 
+/** Where the settings as chosen ask for a crisis by name, in the order the birth reads them (`steps/resolveStress.js`). */
+const CHOSEN_BY_NAME = Object.freeze(['stressTypes', 'stressType', 'selectedStresses']);
+/** A crisis that was taken out is asked for again where the settings as chosen ask for it, at its own place. @param {Rec} s the worked settings, written in place @param {Rec} chosen the settings as chosen @param {string} type */
+function askedAgain(s, chosen, type) {
+  const named = (/** @type {string} */ key) => [chosen[key] ?? []].flat().map(String);
+  const picked = named('selectedStresses');
+  const asks = { selectedStresses: picked, intendedStressTypes: CHOSEN_BY_NAME.flatMap((key) => (key === 'selectedStresses' && chosen.selectedStressesRandom !== false ? [] : named(key))) };
+  for (const [key, from] of Object.entries(asks)) {
+    const held = s[key];
+    if (Array.isArray(held) && from.includes(type)) s[key] = from.filter((t) => t === type || held.includes(t));
+  }
+}
+
+/** A crisis put back that nothing in the settings brings (its own draw does not fall on it any more) is the maker's own. @param {Rec} settlement written in place @param {string} type */
+function broughtByHand(settlement, type) {
+  for (const home of SETTINGS_HOMES) {
+    const s = rec(settlement[home]);
+    if (settlement[home]) settlement[home] = { ...s, [CRISIS_EDITS]: { ...rec(s[CRISIS_EDITS]), added: [...list(rec(s[CRISIS_EDITS]).added), { type }] } };
+  }
+}
+
 /**
  * THE SETTINGS of a crisis change: `stressorEdits` in both homes, `stressTypes` and `stressType` in the worked settings.
  * Changes the record in place.
@@ -124,6 +146,8 @@ export function writeCrisisSettings(settlement, type, add) {
       s.stressType = nextTypes[0] ?? null;
       // a crisis the birth was asked for by name is asked for no more: the economy reads both lists (REMOVING 1, (e))
       if (!add) for (const asked of ['intendedStressTypes', 'selectedStresses']) if (Array.isArray(s[asked])) s[asked] = s[asked].filter((/** @type {unknown} */ t) => t !== type);
+      // put back, it is asked for again, at its own place in each list (SAMPLE CURES S5)
+      if (add && resolved.includes(type)) askedAgain(s, rec(settlement._config), type);
     }
     settlement[home] = s;
   }
@@ -324,7 +348,12 @@ function applyCrisis(add, settlement, change) {
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
   // a removal holds the seat, less what the crisis brought to it (heldSeat.js); an add asks who rules under the crisis
   const first = workTown(settlement, roster, { reads: CRISIS_READS, ...(add ? {} : { holdSeat: heldSeatOf(settlement) }) });
-  const second = workTown(changed, roster, { reads: CRISIS_READS, ...(add ? { crisisAdd: type } : { crisisDrop: type, holdSeat: heldSeatOf(settlement, type) }) });
+  const workChanged = () => workTown(changed, roster, { reads: CRISIS_READS, ...(add ? { crisisAdd: type } : { crisisDrop: type, holdSeat: heldSeatOf(settlement, type) }) });
+  let second = workChanged();
+  if (add && !crisesOf(second.stress).some((e) => e.type === type)) {
+    broughtByHand(changed, type);
+    second = workChanged();
+  }
   const { parts, units } = takeUnits(settlement, first, second, first, CRISIS_PARTS);
 
   const before = structuredClone(settlement);
@@ -413,7 +442,9 @@ function applyCrisis(add, settlement, change) {
   if (add && ruledByTheGrid(rec(settlement.config))) {
     for (const f of list(rec(settlement.powerStructure).factions)) {
       const name = String(f.faction ?? '');
-      if (powersThen.has(name) || !isPowerOfACrisis(String(bornNameOf(name)))) continue;
+      // the Occupiers in the seat bring their officer, where nobody of the town stands first among them
+      const officer = f.isGoverning === true && !list(settlement.npcs).some((p) => rec(memberOf(p, name)).rank === 1);
+      if (powersThen.has(name) || !(officer || isPowerOfACrisis(String(bornNameOf(name))))) continue;
       const stream = personStream(settlement._seed ?? settlement.id, name);
       const card = mintedFaceOf(settlement, name, stream);
       if (!card) continue;

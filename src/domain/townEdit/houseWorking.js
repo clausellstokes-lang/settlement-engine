@@ -28,6 +28,7 @@ import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
+import { decisionUnderForgeNames, makersNamesOf, underForgeNames, underMakersGovernment, underMakersNames } from './makersNames.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -140,6 +141,11 @@ function streamRoot(settlement) {
  * @returns {Rec} the working: a whole record, of which only WORKED_PARTS and what the caller names in `reads` are read
  */
 function workedAnew(settlement, roster, opts = {}) {
+  const names = makersNamesOf(settlement);
+  if (names.length) { // the powers go in by the forge's names and come back by their maker's (makersNames.js)
+    const bare = underForgeNames({ ...settlement, institutions: roster }, names);
+    return underMakersNames(workedAnew(bare, /** @type {unknown[]} */ (bare.institutions), { ...opts, ...(opts.holdSeat ? { holdSeat: decisionUnderForgeNames(opts.holdSeat, names) } : {}) }), names);
+  }
   const config = rec(settlement.config);
   const receipt = rec(settlement.generationCoherenceReceipt);
   const pins = { npcs: copy(settlement.npcs ?? []), relationships: copy(settlement.relationships ?? []), name: settlement.name };
@@ -191,7 +197,7 @@ function workedAnew(settlement, roster, opts = {}) {
   // GOVERNMENT ONE 3: the town worked out again has the shape of the record it is laid beside, and the same power in its seat
   const again = rec(generateSettlementPipeline(copy(config), undefined, /** @type {Parameters<typeof generateSettlementPipeline>[2]} */ (options)));
   const worked = rec(settlement.powerStructure).seat ? foldSeat(again, { twin: settlement }) : again;
-  return opts.holdSeat ? keepTheSeat(worked, opts.holdSeat) : worked;
+  return opts.holdSeat ? keepTheSeat(worked, opts.holdSeat) : underMakersGovernment(worked, settlement);
 }
 
 /**

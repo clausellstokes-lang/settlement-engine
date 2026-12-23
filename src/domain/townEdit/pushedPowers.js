@@ -67,8 +67,14 @@ function namesPushed(settlement) {
   return names;
 }
 
-/** Before the feed: a row at nought for every major power a slider names and the list lacks. @template {Rec} T @param {T} settlement @returns {T} */
-export function raisePushed(settlement) {
+/** Before the feed: a row at nought for every major power a slider names and the list lacks. @template {Rec} T @param {T} settlement @param {Rec} before the record before the step @returns {T} */
+export function raisePushed(settlement, before) {
+  // one its maker renamed comes back as the record held it: its forge's name would be another power's
+  const pushed = namesPushed(before);
+  const stands = new Set(rowsOf(settlement).map((f) => fold(nameOf(/** @type {never} */ (f)))));
+  const renamed = rowsOf(before).map((f) => ({ name: fold(nameOf(/** @type {never} */ (f))), f })).filter(({ name, f }) => pushed.has(name) && !stands.has(name)
+    && Array.isArray(f.formerNames) && f.isGoverning !== true && Number(f.backsShift) > 0 && Number(f.power) === Number(f.backsShift)).map(({ f }) => f);
+  if (renamed.length) return raisePushed(withRows(settlement, [...rowsOf(settlement), ...renamed.map((f) => { const { backsShift: _shift, ...row } = f; return { ...row, power: 0, ...('powerLabel' in row ? { powerLabel: powerLabelOf(0) } : {}) }; })]), settlement);
   if (!rowsOf(settlement).length || !Array.isArray(settlement.institutions) || !housePushesOf(/** @type {never} */ (withRows(settlement, [...rowsOf(settlement), ...lackingRows(settlement)]))).size) return settlement;
   return withPowersNamed(settlement, namesPushed(settlement));
 }

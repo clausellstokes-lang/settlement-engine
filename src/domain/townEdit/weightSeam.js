@@ -34,6 +34,11 @@ const list = (v) => (Array.isArray(v) ? v.map(rec) : []);
 const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
 /** A power the rule laid: an institution's own. @param {Rec} f */
 const laid = (f) => f.own === true && typeof f.institution === 'string';
+/** The name its maker gave an institution's own power, with what a rename keeps beside it; nothing where nobody renamed it. @param {Rec[]} rows @param {unknown} institution @returns {Rec} */
+function makersWordsOf(rows, institution) {
+  const row = rows.find((f) => laid(f) && f.institution === institution && Array.isArray(f.formerNames));
+  return row ? Object.fromEntries(['faction', 'name', 'kind', 'formerNames'].filter((key) => key in row).map((key) => [key, row[key]])) : {};
+}
 
 /**
  * The town the rule is asked of: the record the change leaves, its powers' shares, its income lines and its prosperity
@@ -45,10 +50,11 @@ export function simulatorsFigures(settlement) {
   const workedPower = new Map(list(rec(worked.powerStructure).factions).map((f) => [String(f.faction), f.power]));
   const own = list(rec(settlement.powerStructure).factions).filter((f) => !laid(f));
   const figured = own.map((f) => (workedPower.has(String(f.faction)) ? { ...f, power: workedPower.get(String(f.faction)) } : f));
-  // a list that does not add up to the working's holds a power the working has no figure for (a maker seated the Elders beside the Manor):
+  // a list that does not add up to the working's holds a power the working has no figure for (a maker seated the Elders beside the Manor), or
+  // lacks one the working raised under the held seat (a second group of a kind that no longer rules):
   // two figures of two lists are never mixed, and the town keeps its own
   const sum = (/** @type {Rec[]} */ rows) => rows.reduce((n, f) => n + (Number(f.power) || 0), 0);
-  const factions = own.every((f) => workedPower.has(String(f.faction))) || Math.round(sum(figured)) === Math.round(sum(list(rec(worked.powerStructure).factions))) ? figured : own;
+  const factions = Math.round(sum(figured)) === Math.round(sum(list(rec(worked.powerStructure).factions))) ? figured : own;
   const eco = rec(worked.economicState);
   return {
     ...settlement,
@@ -82,7 +88,7 @@ export function weightSeam(result, wasFactions = []) {
   const share = new Map(w.powers.map((p) => [String(p.faction), p]));
   const kept = oldFactions.filter((f) => !laid(f)).map((f) => (share.has(String(f.faction)) ? { ...f, power: share.get(String(f.faction))?.power } : f));
   const own = w.powers.filter((p) => p.own).map((p) => ({ faction: p.faction, power: p.power, own: true, institution: p.institution, person: p.person }));
-  const factions = [...kept, ...own];
+  const factions = [...kept, ...own.map((f) => ({ ...f, ...makersWordsOf([...oldFactions, ...list(wasFactions)], f.institution) }))];
   const eco = rec(settlement.economicState);
   const oldLines = list(eco.incomeSources);
   const weighed = w.incomes.map((/** @type {Rec} */ l) => {

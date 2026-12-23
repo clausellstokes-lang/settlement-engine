@@ -986,9 +986,9 @@ const ROWS = [
   ]],
   ["the district madam", 168, [
     S("Keeps a book of every important customer and what they asked for",
-      "The people in that book would pay to see it burned, and some would rather see the madam burned with it"),
+      "The people in that book would pay to see it burned, and some would rather see the keeper burned with it"),
     S("Has been holding the women's wages back as debts they can never pay off",
-      "The women are close to turning on the madam, and they know a great deal about the district's customers"),
+      "The women are close to turning on the keeper, and they know a great deal about the district's customers"),
     S("Pays a share of every house's takings to someone in authority who keeps the district open",
       "If that arrangement became known, the district would close, and the person paid would deny it first"),
   ], [
@@ -1076,11 +1076,11 @@ const ROWS = [
   ]],
   ["the madam", 151, [
     S("Keeps a list of the house's most respected customers and what they like",
-      "The people on that list would pay to see it burned, and some would sooner see the madam gone"),
-    S("Has been taking girls in who are too young, and passing them off as older",
-      "If that were known, the house would close, and the customers would turn on the madam to save themselves"),
+      "The people on that list would pay to see it burned, and some would sooner see its keeper gone"),
+    S("Has been writing down what the customers let slip, and selling it",
+      "If that were known, the house would close, and the customers would turn on its keeper to save themselves"),
     S("Pays someone in authority to leave the house alone and to send word before any raid",
-      "If the arrangement became known, both of them would fall, and the official would deny knowing the madam"),
+      "If the arrangement became known, both of them would fall, and the official would deny knowing the keeper"),
   ], [
     P("welcoming", "Elegant, attentive and warm. Makes every guest feel they were expected.",
       "Offers a drink and a seat; asks gently what brings you."),

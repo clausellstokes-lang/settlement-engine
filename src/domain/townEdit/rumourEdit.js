@@ -11,13 +11,17 @@
  * `unknown_rumour` (an edit of no rumour the town makes); `unknown_person` (a person the set may not name); `unknown_house`;
  * `bad_line` (no line of the rumour's own pool); `bad_pool` (an added rumour of no pool of ADDABLE_POOLS, or of none and no
  * words); the maker's words' and truth's (`typedWords.js`): `bad_words`, `words_too_long`, `words_refused`.
+ *
+ * WHAT THE STORED RUMOUR ALREADY NAMED AND WHAT IS GONE NOW IS LET GO (SAMPLE CURES S17): the page hands every stored choice back at each
+ * Save, so a house or a person that has left since is no refusal: the place is left empty, a person's place too beside the maker's own
+ * words; a line of a pool keeps what the page shows for it, the town's own telling. One chosen anew that does not stand is refused.
  */
 import { townRumorsOf, rumorFactsOf } from '../rumors/townRumors.js';
 import { rumorFrameOf, namedSlotsOf } from '../rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { typedWords } from './typedWords.js';
-import { EDIT_RUMOURS, OWN_RUMOUR_ID, ADDABLE_POOLS, ADDED_MAX, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../rumors/rumourEdits.js';
+import { rumourEditsOf, EDIT_RUMOURS, OWN_RUMOUR_ID, ADDABLE_POOLS, ADDED_MAX, RUMOUR_WORDS_MAX, RUMOUR_TRUTH_MAX } from '../rumors/rumourEdits.js';
 
 /** @typedef {Record<string, any>} Rec */
 
@@ -26,10 +30,10 @@ const rec = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? /** @type 
 
 /**
  * One choice, read against the town: the stored form, or a refusal.
- * @param {Rec} raw @param {string} pool @param {{ people: Map<string, unknown>, houses: Set<string> }} town
+ * @param {Rec} raw @param {string} pool @param {{ people: Map<string, unknown>, houses: Set<string> }} town @param {Rec} [stored] the same rumour's stored choice
  * @returns {{ code: string, detail?: number } | { choice: Rec }}
  */
-function checked(raw, pool, town) {
+function checked(raw, pool, town, stored = {}) {
   /** @type {Rec} */ const out = {};
   for (const [key, bound] of /** @type {const} */ ([['words', RUMOUR_WORDS_MAX], ['truth', RUMOUR_TRUTH_MAX]])) {
     if (raw[key] === undefined) continue;
@@ -44,19 +48,24 @@ function checked(raw, pool, town) {
   if (raw.people !== undefined) {
     const people = rec(raw.people);
     if (!people) return { code: 'bad_change' };
+    const gone = (/** @type {unknown} */ id) => typeof id === 'string' && id !== '' && !town.people.has(id) && Object.values(rec(stored.people) || {}).includes(id);
+    // a line of the pool saved as it was, with somebody gone: the page shows the town's own telling, and that is what stays
+    if (!out.words && raw.pool === undefined && Object.values(people).some(gone) && Object.keys({ ...raw, ...stored }).every((key) => JSON.stringify(raw[key]) === JSON.stringify(stored[key]))) return { choice: {} };
     const slots = namedSlotsOf(pool, !!out.words); // beside the maker's own words a place may be left empty
     /** @type {Rec} */ const named = {};
     for (const [slot, id] of Object.entries(people)) {
       if (!slots.includes(slot)) return { code: 'bad_change' };
       if (id === '' && out.words) { named[slot] = ''; continue; }
+      if (gone(id)) { if (out.words) named[slot] = ''; continue; }
       if (typeof id !== 'string' || !town.people.has(id)) return { code: 'unknown_person' };
       named[slot] = id;
     }
     if (Object.keys(named).length) out.people = named;
   }
   if (raw.place !== undefined) {
-    if (typeof raw.place !== 'string' || (raw.place.trim() && !town.houses.has(raw.place.trim()))) return { code: 'unknown_house' };
-    out.place = raw.place.trim();
+    const place = typeof raw.place === 'string' ? raw.place.trim() : null;
+    if (place === null || (place && !town.houses.has(place) && place !== stored.place)) return { code: 'unknown_house' };
+    out.place = town.houses.has(place) ? place : '';
   }
   return { choice: out };
 }
@@ -80,13 +89,14 @@ function apply(settlement, change) {
     people: rumorFactsOf(settlement).people,
     houses: new Set(liveInstitutions(settlement).map((i) => (typeof rec(i)?.name === 'string' ? String(rec(i)?.name).trim() : '')).filter(Boolean)),
   };
+  const held = rumourEditsOf(settlement);
   /** @type {Rec} */ const storedEdits = {};
   for (const [id, raw] of Object.entries(edits)) {
     const r = made.get(id);
     if (!r) return { ok: false, code: 'unknown_rumour' };
     if (!rec(raw)) return { ok: false, code: 'bad_change' };
     const frame = rumorFrameOf(settlement, r);
-    const got = checked(/** @type {Rec} */ (raw), frame?.pool || '', town);
+    const got = checked(/** @type {Rec} */ (raw), frame?.pool || '', town, held.edits[id]);
     if ('code' in got) return { ok: false, ...got };
     if (Object.keys(got.choice).length && !removed.includes(id)) storedEdits[id] = got.choice;
   }
@@ -98,7 +108,7 @@ function apply(settlement, change) {
     ids.add(a.id);
     const pool = a.pool === undefined ? '' : a.pool;
     if (pool !== '' && !ADDABLE_POOLS.includes(/** @type {string} */ (pool))) return { ok: false, code: 'bad_pool' };
-    const got = checked(a, /** @type {string} */ (pool), town);
+    const got = checked(a, /** @type {string} */ (pool), town, held.added.find((h) => h.id === a.id));
     if ('code' in got) return { ok: false, ...got };
     if (!pool && !got.choice.words) return { ok: false, code: 'bad_pool' };
     if (pool && got.choice.line === undefined) return { ok: false, code: 'bad_line' };
