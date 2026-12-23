@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const MIGRATION_TRAIN_BASE_HEAD = 121;
-export const MIGRATION_TRAIN_REPO_HEAD = 261;
+export const MIGRATION_TRAIN_REPO_HEAD = 262;
 
 const FORWARD_ONLY_REASON = [
   'No automatic schema rollback is admitted for this wave.',
@@ -1179,6 +1179,28 @@ export const MIGRATION_WAVES = Object.freeze([
       Object.freeze({ kind: 'function', name: '_plain_letters' }),
       Object.freeze({ kind: 'function', name: '_edit_parts' }),
       Object.freeze({ kind: 'function', name: '_reader_rivals_unsaid' }),
+    ]),
+  }),
+  Object.freeze({
+    id: 'usage-totals',
+    from: 262,
+    to: 262,
+    purpose: '262: the totals of a day (usage_daily, usage_lost_daily), the new columns of analytics_events and client_error_events, '
+      + 'the nightly job with the roll-up and the prune at 90 days, and the reports of the developer page (report_usage). '
+      + 'DEPLOYMENT remains the owner\'s manual act (`supabase db push` plus the applied-head bump).',
+    rollback: Object.freeze({
+      mode: 'forward-only',
+      reason: [
+        FORWARD_ONLY_REASON,
+        'The file carries its own @rollback annotation: 198\'s nightly and monthly functions are re-run and the new functions '
+        + 'dropped; raw events that were deleted do not come back, and their totals stand.',
+      ].join(' '),
+    }),
+    expectedObjects: Object.freeze([
+      Object.freeze({ kind: 'table', name: 'public.usage_daily' }),
+      Object.freeze({ kind: 'table', name: 'public.usage_lost_daily' }),
+      Object.freeze({ kind: 'function', name: 'roll_up_usage' }),
+      Object.freeze({ kind: 'function', name: 'report_usage' }),
     ]),
   }),
 ]);
