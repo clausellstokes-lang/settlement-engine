@@ -216,8 +216,9 @@ export default function PrivacyPage() {
         <LegalP>
           The second is when someone sends the same message three times to one person, or to five people who have
           not answered, within a day. An automatic check then opens a ticket with Support in the sender’s name,
-          with a copy of the message in it, and the sender cannot send private messages until the ticket is
-          resolved. The copy is deleted when the ticket ends, or when the sender’s account is deleted.
+          with a copy of the message in it and of any message forwarded in it, and the sender cannot send
+          private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the
+          account of the person who wrote the words is deleted.
         </LegalP>
         <LegalP>
           None of your private messages goes to an AI. They are stored on our server and are not end-to-end
@@ -277,8 +278,9 @@ export default function PrivacyPage() {
           public name and picture to stay as they are, change them too, under “Profile”.
         </LegalP>
         <LegalP>
-          Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. From
-          the day you ask, private messages stop, both ways.
+          Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. Private
+          messages stop, both ways, as soon as you ask on your Account page or Support has recorded your
+          request.
         </LegalP>
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are

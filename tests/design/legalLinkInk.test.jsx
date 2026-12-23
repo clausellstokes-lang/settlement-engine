@@ -51,7 +51,9 @@ const PAGES = [
   // message (legal-privacy.txt, "Private messages"). Before: 04bc128f…77b1.
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the ticket that takes the place of the list of reports in the second of
   // the two cases (legal-privacy.txt, "Private messages"). Before: 4ca79b3b…a0c3.
-  ['Privacy', PrivacyPage, 'a8cb834da2ee887911971e3d517aadc5481eacb33e4577ded3d0fb9eac35f6f9'],
+  // Re-pinned (the twenty-sixth chair, 2026-12-23) for the forwarded words a ticket's copy also holds, and for when private messages
+  // stop once a deletion is asked for (legal-privacy.txt, "Private messages", "Deleting your account"). Before: a8cb834d…f6f9.
+  ['Privacy', PrivacyPage, 'c14a2b55b343e5f003c25f813b9a3d647c9e5f305d1e9ad35d25ee977aaea4e5'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

@@ -522,6 +522,7 @@ describe('263: private messages', () => {
 
   describe('the words', () => {
     const ok = (body) => send(ANN, { to: BEN, body }).then(() => 'sent', (e) => e.message);
+    const nested = (deep, tag) => `${`<${tag}>`.repeat(deep)}a${`</${tag}>`.repeat(deep)}`;
 
     it('the editor\'s bare tags pass and stand as given', async () => {
       const body = '<h3>One</h3><h4>Two</h4><p><b>a</b><strong>b</strong><i>c</i><em>d</em><u>e</u><br>f</p><ul><li>g</li></ul><ol><li>h</li></ol><blockquote>i &amp; j&nbsp;&lt;k&gt; &quot;l&quot; &#39;m&#39;</blockquote>';
@@ -537,9 +538,15 @@ describe('263: private messages', () => {
       ['a lone <', 'a < b'], ['a lone >', 'a > b'], ['a reference that hides a letter', '&#102;air'], ['a reference by name', '&Tab;a'], ['a reference with no end', '&lt script'],
       ['nothing', ''], ['no body', null], ['blanks', ' \n\t '], ['blanks in tags', '<p>&nbsp;<br></p>'], ['unseen characters', '<p>\u200b\ufeff\u00a0</p>'],
       ['5,001 seen characters', 'ab cd'.repeat(1000) + '.'], ['20,001 with the tags', '<b></b>'.repeat(2857) + 'ab'],
+      ['a ninth quote inside eight', nested(9, 'blockquote')], ['a list with no end', '<ul><li>a</li>'], ['lists far inside one another, each beside a closed one', `${'<ul><li><ol></ol>'.repeat(400)}a${'</li></ul>'.repeat(400)}`],
     ])('%s is refused', async (_what, body) => {
       expect(await ok(body)).toBe('mail_body');
       expect(await q('select 1 from public.private_messages')).toEqual([]);
+    });
+
+    it('eight lists or quotes inside one another pass, and many beside one another', async () => {
+      expect(await ok(nested(8, 'ul'))).toBe('sent');
+      expect(await ok(`${nested(2, 'ol')}${nested(8, 'blockquote')}`.repeat(9))).toBe('sent');
     });
 
     it('5,000 seen characters pass, a reference counting as one', async () => {
@@ -756,7 +763,8 @@ describe('263: private messages', () => {
 
     it('nobody takes a name that passes for the site or its staff', async () => {
       for (const name of ['SettIementForge', 'Sett1ementForge', 'SettlernentForge', 'S3ttl3m3ntF0rg3', 'Settlement_Forge', 'SettlementForge_', 'SettlementForgeStaff', 'The_SettlementForge',
-        'Staff_', 'Support1', '_Admin_', 'Moderator99', 'Settlement_7']) {
+        'Staff_', 'Support1', '_Admin_', 'Moderator99', 'Settlement_7', 'SettlementForqe', 'Support_Team', 'SiteSupport', 'Forge_Support', 'Settlement_Support',
+        'SF_Support', 'Forge_Staff', 'TheStaff', 'Site_Admin', 'Moderators', 'Supp0rt_Team', 'Officia1_Support', 'HelpDesk', 'Account_Security', 'Forge_Team_2']) {
         expect(await wants(DAN, name), name).toBe('That name is reserved');
       }
       expect(await nameOf(DAN)).toBe('DanTheThird');
@@ -793,7 +801,7 @@ describe('263: private messages', () => {
     });
 
     it('other names stand, and every name the site itself gives', async () => {
-      for (const name of ['QuietForge12', 'SettlementFox', 'StaffordGreen', 'Forge_Master', 'DanTheThird']) expect(await wants(DAN, name), name).toBe('no refusal');
+      for (const name of ['QuietForge12', 'SettlementFox', 'StaffordGreen', 'Oak_Staff', 'StaffOfPower', 'SupportCleric', 'Modron', 'TheForge', 'Forge_Master', 'DanTheThird']) expect(await wants(DAN, name), name).toBe('no refusal');
       const [{ src }] = await q("select prosrc as src from pg_proc where proname = 'gen_external_name'");
       const [adjectives, nouns] = [...src.matchAll(/array\[([^\]]+)\]/g)].map((m) => [...m[1].matchAll(/'([^']+)'/g)].map((w) => w[1]));
       expect([adjectives.length, nouns.length]).toEqual([24, 24]);
