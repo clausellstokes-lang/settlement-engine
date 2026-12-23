@@ -5,7 +5,7 @@
 import { Fragment, useState } from 'react';
 import Button from '../../primitives/Button.jsx';
 import { BORDER, CARD_HDR, FS, INK, SECOND, SP, sans, swatch } from '../../theme.js';
-import { fmtInt, toCsv } from './usageMath.js';
+import { FEW_NAME, NONE, fmtInt, toCsv } from './usageMath.js';
 
 /**
  * @typedef {Record<string, any>} Row
@@ -19,9 +19,11 @@ const line = { margin: `${SP.xs}px 0`, fontFamily: sans, fontSize: FS.sm, color:
 /** @param {Column} c @param {Row} r */
 const valueOf = (c, r) => (c.value ? c.value(r) : r[c.key]);
 
-/** Nothing last, whatever the direction. @param {any} a @param {any} b @param {number} way */
+/** What has no place of its own among the rest: nothing, and the row the few are folded into. @param {any} v */
+const apart = (v) => v == null || v === FEW_NAME || v === NONE;
+/** Those last, whatever the direction. @param {any} a @param {any} b @param {number} way */
 function order(a, b, way) {
-  if (a == null || b == null) return a == null ? (b == null ? 0 : 1) : -1;
+  if (apart(a) || apart(b)) return apart(a) ? (apart(b) ? 0 : 1) : -1;
   const [x, y] = typeof a === 'string' && typeof b === 'string' ? [a.toLowerCase(), b.toLowerCase()] : [a, b];
   return x === y ? 0 : (x < y ? -1 : 1) * way;
 }

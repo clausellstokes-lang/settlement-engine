@@ -10,6 +10,18 @@ const VALUES = Object.freeze({
   culture: { east_asian: 'East Asian', south_asian: 'South Asian', west_african: 'West African', east_african: 'East African' },
   age: { new: 'Newly founded', under_50: 'Under 50 years', '50_to_199': '50 to 199 years', '200_to_499': '200 to 499 years', '500_or_more': '500 years or more' },
   resources: { left: 'Left to the forge' },
+  // the page and the field as they stand on the page (domain/editKit/partFields.js; copy/townPages.js)
+  suggestion: {
+    founding_reason: 'Founding: origin', founding_founded_by: 'Founding: founded by', founding_initial_challenge: 'Founding: early trial', founding_overcoming: 'Founding: how it survived', founding_stress_note: 'Founding: note on the crisis',
+    event_name: 'Past event: name', event_description: 'Past event: what happened', event_lasting_effects: 'Past event: lasting effects', event_plot_hooks: 'Past event: hook',
+    tension_description: 'Tension', tension_plot_hooks: 'Tension: hook', person_active_constraint: 'NPC: constraint', tie_description: 'NPC relationship', tie_tension: 'NPC relationship: tension',
+    quarrel_issue: 'Conflict: issue', quarrel_stakes: 'Conflict: at stake', quarrel_plot_hooks: 'Conflict: hook', recent_conflict_recent_conflict: 'Recent conflict',
+    arrival_arrival_scene: 'Arrival scene', origin_settlement_reason: 'Settlement origin', pressure_pressure_sentence: 'Pressure', character_historical_character: 'Character',
+    power_desc: 'Power', power_tie_narrative: 'Ties between the powers', guard_guard_effectiveness_desc: 'Guard assessment', order_safety_desc: 'Public order', crime_pattern_desc: 'Crime pattern',
+    income_desc: 'Income source', outlook_hook_hook: 'Plot hook', defense_hook_line: 'Plot hook: defence', rumour_words: 'Rumour',
+    npc_role: 'NPC: role', npc_temperament: 'NPC: temperament', npc_flaw: 'NPC: flaw', npc_goal_short: 'NPC: wants now', npc_goal_long: 'NPC: wants in life',
+    npc_secret: 'NPC: secret', npc_presentation: 'NPC: how they deal', npc_hook: 'NPC: hook', npc_constraint: 'NPC: constraint',
+  },
 });
 /** @type {Readonly<Record<string, string>>} */
 const TASKS = Object.freeze({ narrative: 'Narration', dailyLife: 'Daily life', progression: 'Account of progress' });

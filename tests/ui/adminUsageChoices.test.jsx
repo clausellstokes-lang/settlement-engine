@@ -17,6 +17,10 @@ import UsagePage from '../../src/components/admin/usage/UsagePage.jsx';
 import { codeOf, pickedNames } from '../../src/components/admin/usage/pickedNames.js';
 import { ALL_CATALOG_NAMES } from '../../src/domain/institutions/institutionCategory.js';
 import { NO_DEVICE } from '../../src/components/admin/usage/notes.js';
+import { valueName } from '../../src/components/admin/usage/valueNames.js';
+import { PART_KINDS } from '../../src/domain/editKit/partFields.js';
+import { asCode } from '../../src/lib/suggestionTally.js';
+import { partCode } from '../../src/lib/usageReasons.js';
 
 const ANSWERS = {
   versions: [{ version: 'aaaaaaaaaa', first_seen: '2026-12-20T06:00:00Z', visits: 12 }],
@@ -125,8 +129,13 @@ describe('"Suggestions"', () => {
     const first = pickedNames().get(`institution:${codeOf(ALL_CATALOG_NAMES[0])}`);
     expect(first).toBeTruthy();
     expect(cells('Added and removed')).toEqual([
-      ['Crisis', 'Famine', '6', '0'], ['Fewer than three people', '–', '–', '–'], ['Institution', first, '8', '3'], ['Institution', 'Other', '7', '1'],
+      ['Crisis', 'Famine', '6', '0'], ['Institution', first, '8', '3'], ['Institution', 'Other', '7', '1'], ['Fewer than three people', '–', '–', '–'],
     ]);
+    // the few stand last whichever way a head is pressed
+    for (const head of ['Kind ↑', 'Name', 'Name ↑']) {
+      await act(async () => { fireEvent.click(within(screen.getByRole('table', { name: 'Added and removed' })).getByRole('button', { name: head })); });
+      expect(cells('Added and removed').at(-1)[0], head).toBe('Fewer than three people');
+    }
   });
 
   test('a size and a culture reach both reports', async () => {
@@ -141,6 +150,18 @@ describe('"Suggestions"', () => {
     invoke.mockImplementation(async (_fn, { body }) => ({ data: body.report === 'picks' ? { error: 'Admin action failed' } : { rows: answers[body.report] || [] }, error: null }));
     await open('Suggestions');
     expect(within(screen.getByRole('region', { name: 'Added and removed' })).getByRole('alert').textContent).toBe('This could not be loaded: Admin action failed.');
+  });
+});
+
+describe('the names of the fields', () => {
+  test('every field of an editing page and of the NPC page reads as words of the page, and two pages never share a name', () => {
+    const codes = [...Object.entries(PART_KINDS).flatMap(([kind, k]) => k.fields.map(([field]) => asCode(`${partCode(kind)}_${field}`))),
+      ...['role', 'temperament', 'flaw', 'goal-short', 'goal-long', 'secret', 'presentation', 'hook', 'constraint'].map((field) => `npc_${asCode(field)}`), 'rumour_words'];
+    expect(codes.length).toBeGreaterThan(35);
+    const written = (code) => { const t = code.replace(/_/g, ' '); return t[0].toUpperCase() + t.slice(1); };
+    expect(codes.filter((code) => valueName('suggestion', code) === written(code))).toEqual([]);
+    const names = codes.filter((code) => code !== 'person_active_constraint').map((code) => valueName('suggestion', code));
+    expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
   });
 });
 
