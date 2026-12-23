@@ -42,9 +42,14 @@ const clone = (/** @type {any} */ x) => JSON.parse(JSON.stringify(x));
 beforeAll(async () => {
   served = await servedRoads((await chainDb()).db);
   await loadGenerationLawPayloads();
-  town = clone(generateSettlementPipeline(birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-5', customContent: {} }));
+  // RE-KEYED 2026-12-23 from rr-germanic-town-5 (3d53e4737e, what stands where, re-dealt its rumours: the first rumour a maker may open there has no
+  // place for a person of the maker's choosing) to the lowest rr-germanic-town-# that shows what the cases are about
+  town = clone(generateSettlementPipeline(birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-1', customContent: {} }));
   madeId = /** @type {string} */ (townRumorsOf(town).find((r) => rumorLiftable(town, r.id))?.id);
   house = String(townRumorsOf(town).find((r) => r.place?.name)?.place?.name || '');
+  expect([!!madeId, !!house, deadWrongDrawOf(town).length > 1], 'premise: a rumour to open, a house one is heard at, two who may be named').toEqual([true, true, true]);
+  expect(applyTownChange({ id: 'r', settlement: clone(town) }, { kind: 'edit-rumours', rumours: { edits: { [madeId]: { words: EDITED, people: { person: deadWrongDrawOf(town)[0] } } } } }).ok,
+    'premise: the rumour takes a person of the maker\'s choosing').toBe(true);
 }, PGLITE_BOOT_TIMEOUT_MS * 2);
 
 /** The maker's record with the choices stored through the one door. @param {{ added?: boolean }} [o] */

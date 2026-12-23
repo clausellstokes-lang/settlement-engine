@@ -42,7 +42,10 @@ beforeEach(async () => {
   vi.clearAllMocks();
   store = makeStore();
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
-  town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-5', customContent: {} }));
+  // RE-KEYED 2026-12-23 from pins-store-regen-5 (3d53e4737e, what stands where, re-dealt the houses: its kept person stays at their place) to the
+  // lowest pins-store-regen-# whose twelfth person moves under the pinned mint
+  town = reloaded(generateSettlementPipeline(CFG, null, { seed: 'pins-store-regen-19', customContent: {} }));
+  expect(town.npcs.length, 'premise: a twelfth person stands').toBeGreaterThan(11);
   town.npcs[11]._authored = true;
 }, 90_000);
 

@@ -34,7 +34,10 @@ const partyLink = (record) => projectShareVeil(toPublicSafe(record), writeShareV
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const ROWS = [
   ...TIERS.flatMap((tier) => Array.from({ length: 10 }, (_, n) => ({ plan: 'C', seed: `dp-${tier}-${n}`, config: { settType: tier } }))),
-  ...TOWNS.filter((t) => t.plan === 'V' && ['dp-hamlet-12', 'dp-metropolis-4', 'dp-metropolis-19', 'dp-metropolis-29'].includes(t.seed)),
+  ...TOWNS.filter((t) => t.plan === 'V' && ['dp-hamlet-12', 'dp-metropolis-19', 'dp-metropolis-29'].includes(t.seed)),
+  // RE-KEYED 2026-12-23 from V:dp-metropolis-4, which has no Customs house to re-answer now (3d53e4737e, what stands where): the lowest V:dp-metropolis-#
+  // that has one, born on its family's one config
+  { ...TOWNS.find((t) => t.plan === 'V' && t.seed === 'dp-metropolis-4'), seed: 'dp-metropolis-1' },
 ];
 
 /** Every address this tree's curate model draws an eye for (groupings, switches, whole-house cards, card eyes). */
@@ -92,8 +95,8 @@ describe('S-A site 1 on the SHARED page: no re-answer reads what a veil can hide
     expect(institutionDescShown(house, t.pub, { audience: 'reader' })).toMatch(/^Kiln crews in the surrounding woodland/);
   });
 
-  it('S-E-2: A ROSTER SET IS RE-ANSWERED ON THE FLOOR: the customs house of V:dp-metropolis-4, -19, -29 reads the docks its page lists', () => {
-    const failures = collectSeedFailures(['dp-metropolis-4', 'dp-metropolis-19', 'dp-metropolis-29'], (seed) => {
+  it('S-E-2: A ROSTER SET IS RE-ANSWERED ON THE FLOOR: the customs house of V:dp-metropolis-1, -19, -29 reads the docks its page lists', () => {
+    const failures = collectSeedFailures(['dp-metropolis-1', 'dp-metropolis-19', 'dp-metropolis-29'], (seed) => {
       const t = towns.find((x) => x.plan === 'V' && x.seed === seed);
       const house = t.pub.institutions.find((i) => i.name === 'Customs house');
       expect(house, `${seed} shows its customs house`).toBeTruthy();
@@ -127,7 +130,7 @@ describe('S-A site 1 on the SHARED page: no re-answer reads what a veil can hide
     expect(runs).toBeGreaterThan(towns.length * 3);
   }, 600000);
   it('S-E-2 CONTROL: the docks are no house a DM can hide whole (they stand in the floor); every HIDEABLE house taken off the served record moves no reader\'s line', () => {
-    const t = towns.find((x) => x.plan === 'V' && x.seed === 'dp-metropolis-4');
+    const t = towns.find((x) => x.plan === 'V' && x.seed === 'dp-metropolis-1');
     const docks = t.pub.institutions.filter((i) => /dock|harbo|wharf|pier/i.test(String(i.name)));
     expect(docks.length).toBeGreaterThan(0);
     expect(docks.some((i) => isHideableHouse(i))).toBe(false);
