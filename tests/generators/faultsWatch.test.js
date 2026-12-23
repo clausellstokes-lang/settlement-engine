@@ -59,7 +59,8 @@ function configOf(seed) {
 const SEEDS = Object.freeze([
   'r2r-city-41', 'r2r-city-31',
   'bar0-town-calm-rand-36', 'bar0-town-calm-rand-37', 'bar0-town-calm-rand-40', 'bar0-town-calm-rand-39',
-  'bar0-city-under_siege+famine-rand-2', 'bar0-city-under_siege+famine-rand-46', 'bar0-city-under_siege+famine-rand-36',
+  // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0), the lowest of the family by the case's own premise and line: -2 -> -1
+  'bar0-city-under_siege+famine-rand-1', 'bar0-city-under_siege+famine-rand-46', 'bar0-city-under_siege+famine-rand-36',
   // RE-PICKED BY THE PREMISE (SIEGE 1; the owner's word of 02:36 UTC on 2026-12-22): -31's stronger criminal power leaves it another
   // second claimant; the lowest of its family where the Garrison Bloc stands with that twin is -4
   'bar0-city-under_siege+famine-rand-4',
@@ -78,7 +79,8 @@ const SEEDS = Object.freeze([
   // tie no longer drawn there; -7 stays in the guard's loops); FR25's NEGATIVE is bar0-city-wartime-rand-51, the lowest of its
   // family of 200 with a courthouse on the roster whose ties print both the judge's line and the magistrate's (of 0..51 the
   // others print one or none)
-  'bar0-city-wartime-rand-40',
+  // 2026-12-23 (every major power for every settlement, 81215189b0): -40 -> -51, the lowest of 0..119 that prints both
+  'bar0-city-wartime-rand-51',
 ]);
 
 /** The Garrison Bloc is a power of the law before the grid of governments alone, so its town is born under that law (2026-12-22). */
@@ -165,8 +167,8 @@ describe('2 · a gate held is a post, not a round by day; a levy at need walks n
 
 describe('3 · a power with no old standing takes the final roster\'s sentence (BR30 (3))', () => {
   /** @param {string} name */
-  const power = (name, seed = 'bar0-city-under_siege+famine-rand-2') => (BORN.get(seed)?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
-  it('POSITIVE: bar0-city-under_siege+famine-rand-2: Military/Guard prints "They and the religious authorities both keep people in line"', () => {
+  const power = (name, seed = 'bar0-city-under_siege+famine-rand-1') => (BORN.get(seed)?.powerStructure?.factions || []).find((/** @type {any} */ f) => f?.faction === name);
+  it('POSITIVE: bar0-city-under_siege+famine-rand-1: Military/Guard prints "They and the religious authorities both keep people in line"', () => {
     const guard = power('Military');
     expect(guard, 'premise: the guard power stands').toBeTruthy();
     expect(power('Religion'), 'premise: the religious authorities stand on the final roster').toBeTruthy();
@@ -369,8 +371,8 @@ describe('8 · the court\'s ties print only where a court sits (FR25)', () => {
     });
     expectNoSeedFailures(failures, 'FR25 positives');
   });
-  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-40) both lines still print', () => {
-    const t = BORN.get('bar0-city-wartime-rand-40');
+  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-51) both lines still print', () => {
+    const t = BORN.get('bar0-city-wartime-rand-51');
     expect(courtHoldersOf({ institutions: t.institutions }).length, 'premise: a courthouse on the roster').toBeGreaterThan(0);
     const lines = tieLines(t);
     expect(lines.some((l) => JUDGE.test(l)), 'the judge').toBe(true);

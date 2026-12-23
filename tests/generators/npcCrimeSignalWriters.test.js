@@ -36,8 +36,10 @@ describe('the NPC writers read the crime signal', () => {
   // ~45 at the base f6209c0c5) and 52's cast no longer does. 255 is the first: a town with no criminal power whose senior
   // craft-guild master draws the row and takes the substitution. The title lines themselves pass the same writer
   // (mergeNPCLists, after birth) and none names a network. The claim is unchanged.
-  it("soak1k-255: the thieves'-guild secret takes the pool's own substitution", () => {
-    const { settlement } = birth(255);
+  // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): 255 now lists Organized Crime. 255 -> 86, the lowest of the 1,000
+  // with no criminal power whose cast draws the row and takes the substitution (86 93 108 133 199)
+  it("soak1k-86: the thieves'-guild secret takes the pool's own substitution", () => {
+    const { settlement } = birth(86);
     expect(settlement.powerStructure.factions.some((f) => f.category === 'criminal')).toBe(false);
     expect(npcsNaming(settlement, 'secret').map((n) => n.secret.what)).toEqual([]);
     expect(settlement.npcs.some((n) => n.secret?.what === 'On the payroll of a powerful outside interest as a silent informant')).toBe(true);
