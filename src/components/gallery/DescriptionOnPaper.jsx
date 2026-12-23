@@ -115,8 +115,9 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
   };
 
   /** One stateful tool: the shared Button's choice, black while pressed at the caret. */
+  // a mark takes the site's black blot under the pointer as the letters beside it do (the shared Button gives it to words alone), no square
   const tool = (mark, name, command, val, state = command) => (
-    <Button key={name} variant="secondary" aria-pressed={!!pressed[state]} aria-label={name} title={name} style={writing.tall ? TALL_TOOL : TOOL}
+    <Button key={name} variant="secondary" aria-pressed={!!pressed[state]} data-sf-words={pressed[state] ? undefined : ''} aria-label={name} title={name} style={writing.tall ? TALL_TOOL : TOOL}
       onMouseDown={(e) => cmdMouseDown(e, command, val)} onClick={(e) => cmdClick(e, command, val)}>
       <span aria-hidden="true">{mark}</span>
     </Button>
@@ -132,11 +133,11 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
         {tool(<BulletsMark />, 'Bulleted list', 'insertUnorderedList')}
         {tool(<NumbersMark />, 'Numbered list', 'insertOrderedList')}
         {writing.quotes && tool('\u201c', 'Quote', 'formatBlock', 'blockquote', 'quote')}
-        {!writing.quotes && <Button variant="ghost" aria-label="Add link" title="Add link" style={PLAIN}
+        {!writing.quotes && <Button variant="ghost" data-sf-words="" aria-label="Add link" title="Add link" style={PLAIN}
           onMouseDown={(e) => { e.preventDefault(); openLinkPopover(); }} onClick={(e) => { if (e.detail === 0) openLinkPopover(); }}>
           <span aria-hidden="true"><LinkMark /></span>
         </Button>}
-        <Button variant="ghost" aria-label="Clear formatting" title="Clear formatting" style={writing.tall ? { ...PLAIN, minHeight: 44 } : PLAIN}
+        <Button variant="ghost" data-sf-words="" aria-label="Clear formatting" title="Clear formatting" style={writing.tall ? { ...PLAIN, minHeight: 44 } : PLAIN}
           onMouseDown={(e) => cmdMouseDown(e, 'removeFormat')} onClick={(e) => cmdClick(e, 'removeFormat')}>
           <span aria-hidden="true"><ClearMark /></span>
         </Button>
@@ -148,11 +149,11 @@ export default function DescriptionOnPaper({ value = '', onChange, maxLength = 4
             placeholder="https://…" aria-label="Link address"
             // eslint-disable-next-line jsx-a11y/no-autofocus -- the link field opens to be typed in, as today's editor's does
             autoFocus />
-          <Button variant="ghost" aria-label="Apply link" title="Apply link" style={PLAIN}
+          <Button variant="ghost" data-sf-words="" aria-label="Apply link" title="Apply link" style={PLAIN}
             onMouseDown={(e) => { e.preventDefault(); applyLink(); }} onClick={(e) => { if (e.detail === 0) applyLink(); }}>
             <span aria-hidden="true"><ApplyMark /></span>
           </Button>
-          <Button variant="ghost" aria-label="Cancel" title="Cancel" style={PLAIN}
+          <Button variant="ghost" data-sf-words="" aria-label="Cancel" title="Cancel" style={PLAIN}
             onMouseDown={(e) => { e.preventDefault(); setLinkOpen(false); }} onClick={(e) => { if (e.detail === 0) setLinkOpen(false); }}>
             <span aria-hidden="true"><CancelMark /></span>
           </Button>
