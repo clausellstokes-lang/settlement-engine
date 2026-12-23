@@ -458,6 +458,8 @@ export const NON_CASCADED_SURFACES = Object.freeze([
   // simulationTrace[].causes[].reason above: "seat_unfilled: nobody holds the seat of <power>" is what the
   // battery judged at birth, under the name the power bore then.
   { path: 'generationCoherenceReceipt.judgments[].findings[].detail', why: 'the battery\'s finding, a recorded judgment of the birth record; rewriting it would falsify the receipt' },
+  { path: 'generationCoherenceReceipt.judgments[].findings[].evidence', why: 'the generation RECEIPT quoting a stored line the battery read at birth, under the name the power bore then; a receipt is history, as the finding\'s detail above' },
+  { path: 'generationCoherenceReceipt.checks[].findings[].evidence', why: 'the generation RECEIPT quoting a stored line the battery read at birth, under the name the power bore then; a receipt is history, as the finding\'s detail above' },
   { path: 'availableServices.legal[].institution', why: 'the house providing the service, owned by the institution ledger, for the reason the row above gives' },
   // RUNG1B-F7 unit 5 (the chair's ruling; soak1k-35 on the composed window db8ce5da): the same
   // collision on the crisis cast's levers, which the institution ledger cascades as a HOUSE handle.
