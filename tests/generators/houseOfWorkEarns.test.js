@@ -34,8 +34,10 @@ describe('#93: a small place\'s house of work earns', () => {
     ['rv2-famine-thorp-13', 'What the fishers land is sold here.'],
     ['rv2-wartime-thorp-5', 'The wood the woodcutters cut is sold here.'],
     ['rv2-calm-hamlet-25', 'The game and hides the hunters bring in are sold here.'],
-    ['rv2-calm-village-3', 'What the miners dig is sold here.'],
-    ['rv3-recently_betrayed-village-1', 'The stone the quarrymen cut is sold here.'],
+    // RE-AIMED 2026-12-23 (DIAL 5): rv2-calm-village-3 -> rv2-calm-village-130, by 3d53e4737e (the old one earns by its metal), and
+    // rv3-recently_betrayed-village-1 -> rv3-recently_betrayed-village-117, by d4c98b156a (another culture, and a market with its taxes)
+    ['rv2-calm-village-130', 'What the miners dig is sold here.'],
+    ['rv3-recently_betrayed-village-117', 'The stone the quarrymen cut is sold here.'],
   ];
   test('each town prints its trade\'s line beside its rents, and no house\'s stored name', () => {
     const failures = collectSeedFailures(ROWS, ([seed, text]) => {
