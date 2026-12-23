@@ -57,6 +57,14 @@ export const FLAGGED_ENGINE_URL = `${FLAGGED_URL}/functions/v1/engine-generate`;
 const HUMAN_CHECK_PORT = 5177;
 export const HUMAN_CHECK_URL = `http://localhost:${HUMAN_CHECK_PORT}`;
 
+// Trial of the chair's: every dev server is the client that forges on the server, answered by the real handler on :5180.
+const ENGINE_PORT = 5180;
+const throughTheServer = (/** @type {string} */ origin) => ({
+  VITE_ENGINE_REMOTE: 'true',
+  VITE_ENGINE_GENERATE_URL: `${origin}/functions/v1/engine-generate`,
+  E2E_ENGINE_SERVER: `http://localhost:${ENGINE_PORT}`,
+});
+
 export default defineConfig({
   testDir: './e2e',
   // Performance evidence has its own production-build server and configuration.
@@ -128,6 +136,14 @@ export default defineConfig({
   // already running on a port, reuse it (interactive dev loop).
   webServer: [
     {
+      command: 'node e2e/support/engineServer.mjs',
+      url: `http://localhost:${ENGINE_PORT}/ready`,
+      timeout: 60_000,
+      reuseExistingServer: !process.env.CI,
+      stdout: 'ignore',
+      stderr: 'pipe',
+    },
+    {
       // Default LOCAL-data server (VITE_E2E_LOCAL_DATA=true via .env.e2e).
       command: 'npm run dev -- --mode e2e',
       url: BASE_URL,
@@ -135,6 +151,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       stdout: 'ignore',
       stderr: 'pipe',
+      env: throughTheServer(`http://localhost:${PORT}`),
     },
     {
       // Supabase-CONFIGURED server for flow-e/flow-f. Dummy credentials + no
@@ -151,6 +168,7 @@ export default defineConfig({
         VITE_SUPABASE_URL: 'https://mock.supabase.co',
         VITE_SUPABASE_ANON_KEY: 'mock-anon-key-for-e2e',
         VITE_E2E_LOCAL_DATA: 'false',
+        ...throughTheServer(CONFIGURED_URL),
       },
     },
     {
@@ -179,6 +197,7 @@ export default defineConfig({
         VITE_SUPABASE_ANON_KEY: 'mock-anon-key-for-e2e',
         VITE_E2E_LOCAL_DATA: 'false',
         VITE_TURNSTILE_SITE_KEY: 'e2e-human-check',
+        ...throughTheServer(HUMAN_CHECK_URL),
       },
     },
   ],

@@ -32,7 +32,8 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) with Privacy's private messages, below. Before: 2991b765…6f52.
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the same words sent or posted in bulk, and the pause that follows
   // (legal-terms.txt, "What is not allowed"). Before: a35a816f…2bdd.
-  ['Terms', TermsPage, '1058b07530758caf691aa831729c1543450ebd07c2ddff99622377770f5150e9'],
+  // Re-pinned with the opening day's commit (2026-12-24): the version and the date alone. Before: 1058b075…50e9.
+  ['Terms', TermsPage, 'b30562a8d11e5ec3f55f1292db2e1c51985481435eb06d404302a499a9b40001'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
@@ -54,7 +55,8 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the ticket that takes the place of the list of reports in the second of
   // the two cases (legal-privacy.txt, "Private messages"). Before: 4ca79b3b…a0c3.
   // The two sets of words joined on one page (JOIN 1, 2026-12-23): neither changed a line of the other's. Before: ba72dfad…5998 and a8cb834d…f6f9.
-  ['Privacy', PrivacyPage, '8fee7e6602c8d6fd1c30954b3a5b7facd943cd32b7522e4d5c85d39d434807ca'],
+  // Re-pinned with the opening day's commit (2026-12-24): the version and the date alone. Before: 8fee7e66…07ca.
+  ['Privacy', PrivacyPage, '2a3488ea258e04f685721ff632c8df332d6d1b3199d57203fc540fa548f9a395'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
