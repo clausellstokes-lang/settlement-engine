@@ -97,7 +97,10 @@ export const SETTINGS = Object.freeze({
     // wander in bands of `ends` px inside the corner slices, from the card's edge outward (always under fault (1)'s turn:
     // the dark is nowhere wider than the paper); `room` px more between the bar's foot and what follows it
     // (src/styles/siteWash.css, section 6). At a phone the same (CURES LOOK 1, unit (9), X-8 point 6 (9)).
-    darkFoot: Object.freeze({ above: 9, below: 23, ends: 32, room: 10, noise: 'strip', seed: 'dossier:dark-foot' }),
+    // THE SEED: the first draw left the foot nearly straight past the sheet's left side at 1,920 (31 of 38 columns stepped on one row;
+    // e2e/dossier-bar-box-joint.spec.js (v)). Of the draws tried, this one wanders most there and keeps the phone's foot
+    // (e2e/dossier-sheet-head.spec.js (d)).
+    darkFoot: Object.freeze({ above: 9, below: 23, ends: 32, room: 10, noise: 'strip', seed: 'dossier:dark-foot:4' }),
     cells: Object.freeze({ desk: [2, 2], phone: [1, 2] }) }),
   // THE BOX'S OUTLINE (FIRST SCREEN 4, unit 5; T-34 point 2 (c) and point 5 (g); T-36 point 2): the bookmarks' box beside the
   // dossier's sheet, about 12rem wide and as tall as what it holds. Its own bands, sized to the box (the far one inside the 2rem
