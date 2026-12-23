@@ -71,7 +71,7 @@ import { keepOneDominant, powerLabelOf } from '../../domain/factions/powerBands.
 import { settleClaimsToFinalLabel } from '../power/claimStanding.js'; import { isMaterializedCustomContent, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js'; // ENGINE-CURE 19: the claims read again
 import { settleHouselessPowers } from '../power/rulerKin.js';
 import { lackingPowers, raiseLacking } from '../../domain/seat/majorPowers.js'; // every major power for every settlement
-import { nameBlocs } from '../../domain/seat/blocRows.js';
+import { nameBlocs } from '../../domain/seat/blocRows.js'; import { BLOC_LINES } from '../../data/blocNames.js';
 import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
 import { isPowerOfACrisis } from '../../data/governmentGrid.js';
 
@@ -347,6 +347,7 @@ function resizeSeats(powerStructure, plan, rng, config = null) {
   // The trim drops the unseated powers' shares and the mint adds each rival's, so this
   // roster does NOT total 100; `conservePower` restores it after the dispersal (below).
   nameBlocs(minted, config); // the governments, ONE 13: a rival's name and the power it leans on, for a place born under the law
+  for (const bloc of minted) if (typeof bloc.of === 'string' && Object.hasOwn(BLOC_LINES, bloc.of)) bloc.desc = BLOC_LINES[bloc.of]; // SAMPLE CURES S14: and the line of that kind, never its host's
   const factions = [...kept, ...minted];
   const keptNames = new Set(factions.flatMap(seatNamesOf));
   const removed = new Set(seats.filter(seat => !keep.has(seatKey(seat)))
@@ -645,10 +646,9 @@ export function massBandForTier(tier) {
 // after its opening are the host's own (its crisis notes: "Wartime has turned this power ...", "Locally hated ..."; its
 // standing sentence) and are not the rival's. A description general to its kind ("Clergy are present but operate at the
 // margins", "Minor landed families") is true of the rival as of the host and is copied as before. No draw.
-const A_SECOND_WATCH = 'A second armed company that wants a share of keeping order here, and of the say that goes with it.';
 /** @type {ReadonlyArray<readonly [RegExp, string]>} the host's opening line (recognised, never printed here), and the minted rival's */
 const RIVAL_DESC_OF_HOST = Object.freeze([
-  [/^(City|Town) watch; |^Standing army with genuine political weight;/, A_SECOND_WATCH],
+  [/^(City|Town) watch; |^Standing army with genuine political weight;/, BLOC_LINES.military],
   [/^Emergency committee with authority over rationing, conscription, and defence spending;/,
     "A rival bloc that wants a say over rationing, conscription and defence spending, and disputes the emergency committee's hold on them."],
   [/^(Crown-appointed emergency|Emergency) body coordinating supply, conscription, and military contracting\./,
@@ -656,7 +656,7 @@ const RIVAL_DESC_OF_HOST = Object.freeze([
   [/^(Crown-appointed emergency|Emergency) body with powers over requisition, conscription, and price controls\./,
     "A rival bloc that wants a say over requisition, conscription and prices, and disputes the emergency body's powers over them."],
   [/^Organi[sz]ed criminal network controls the black market and several informal revenue streams;/,
-    'A rival criminal network that wants a share of the black market and its takings, and contests them with the established one.'],
+    BLOC_LINES.criminal],
   [/^External administrative body; all significant decisions require approval or reversal\./,
     "A rival bloc that wants a say over the decisions made here, and disputes the outside administration's hold on them."],
   [/^External or crown-appointed body with authority to verify compliance with the conversion order\./,
