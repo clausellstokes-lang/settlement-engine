@@ -69,10 +69,10 @@ export default function PrivacyPage() {
         <LegalP>
           An event carries an ID for the visit and a country code. It also says whether you are signed in and on
           which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, change,
-          save, narrate or export a settlement, the event also carries a summary of it: its size, age, culture,
-          terrain, trade route, magic, regional threat, crises and prosperity, how its main measures stand, what
-          its priorities lean towards, and counts, such as the number of its people. The summary names no place
-          and no person, and holds nothing you wrote.
+          save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its
+          size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main
+          measures stand, what its priorities lean towards, and counts, such as the number of its people. The
+          summary names no place and no person, and holds nothing you wrote.
         </LegalP>
         <LegalP>
           When you forge, an event also says which settings you chose yourself and which you left to the forge.
@@ -155,10 +155,10 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Messages and email" id="privacy-messages">
         <LegalP>
-          “Messages”, in your account, holds what SettlementForge writes to you, your private messages and the
-          replies to your comments. From us come service messages, such as notices about security, policy, your
-          account or moderation, and every announcement. A few emails do not appear there, such as the welcome
-          and the one that tells you Support has answered.
+          “Messages”, in your account, holds what SettlementForge writes to you, your private messages, the
+          replies to your comments and the comments that name you. From us come service messages, such as notices
+          about security, policy, your account or moderation, and every announcement. A few emails do not appear
+          there, such as the welcome and the one that tells you Support has answered.
         </LegalP>
         <LegalP>
           Announcements are emailed only after you have turned on “Product updates” yourself, and every such
@@ -172,8 +172,8 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           We keep each message we send you, even after you delete it there, and whether you opened, archived or
-          deleted it. It counts as read only when you open it there or mark it read. We may also note when a
-          message reaches your account or our email provider: that note is its receipt.
+          deleted it. It counts as read when you open it there, mark it read or delete it. We may also note when
+          a message reaches your account or our email provider: that note is its receipt.
         </LegalP>
         <LegalP>
           A notice to you alone is kept with your account; one to everyone is kept once, as a shared record. All
@@ -206,9 +206,10 @@ export default function PrivacyPage() {
           stays when the first one is deleted.
         </LegalP>
         <LegalP>
-          We do not read private messages, and none of them goes to an AI. An automatic check refuses a message
-          with certain abusive words before it is sent. If you report a message, staff can read it, and the
-          report keeps a copy until your account or the writer’s is deleted.
+          We do not read private messages, and none of them goes to an AI. They are stored on our server and are
+          not end-to-end encrypted. An automatic check refuses a message with certain abusive words before it is
+          sent. If you report a message, staff can read it, with any message forwarded in it, and the report
+          keeps a copy until your account or the writer’s is deleted.
         </LegalP>
         <LegalP>
           You can block a person. Neither of you can then write to the other, and they are not told that you
@@ -264,7 +265,8 @@ export default function PrivacyPage() {
           public name and picture to stay as they are, change them too, under “Profile”.
         </LegalP>
         <LegalP>
-          Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support.
+          Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. From
+          the day you ask, private messages stop, both ways.
         </LegalP>
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are

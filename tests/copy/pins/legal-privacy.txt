@@ -15,7 +15,7 @@ What you save to your account is stored so that you can open it again. What you 
 How you use the site
 We record which features are used and where people get stuck. Each such record is a usage event; together they keep the site working and let us find and fix problems.
 Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied to an ID that is linked to your account without naming you.
-An event carries an ID for the visit and a country code. It also says whether you are signed in and on which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, change, save, narrate or export a settlement, the event also carries a summary of it: its size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards, and counts, such as the number of its people. The summary names no place and no person, and holds nothing you wrote.
+An event carries an ID for the visit and a country code. It also says whether you are signed in and on which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, change, save, narrate or export a settlement, the event also carries a summary of it, or a part of one: its size, age, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards, and counts, such as the number of its people. The summary names no place and no person, and holds nothing you wrote.
 When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a settlement, it says which of our suggested lines you were shown, which you tried and which you kept, and which names from our own lists, such as an institution or a trade good, you added or removed. Each is sent as a short code. If you used words of your own, the event says only that you did.
 Usage events are deleted after 90 days. The totals made from them are kept: they count actions and point to nobody.
 Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not stored with the events.
@@ -39,10 +39,10 @@ Our hosting and database providers run the site and store your account.
 Stripe processes purchases and subscriptions.
 Our email provider sends our email.
 Messages and email
-“Messages”, in your account, holds what SettlementForge writes to you, your private messages and the replies to your comments. From us come service messages, such as notices about security, policy, your account or moderation, and every announcement. A few emails do not appear there, such as the welcome and the one that tells you Support has answered.
+“Messages”, in your account, holds what SettlementForge writes to you, your private messages, the replies to your comments and the comments that name you. From us come service messages, such as notices about security, policy, your account or moderation, and every announcement. A few emails do not appear there, such as the welcome and the one that tells you Support has answered.
 Announcements are emailed only after you have turned on “Product updates” yourself, and every such email has a link to unsubscribe. Service messages may be emailed to you whether that setting is on or off.
 We put no tracking pixels in the notices and announcements we email you, and we do not measure whether you open them. Emails about signing in (confirming your address, a sign-in link, a password reset) may record whether they were opened.
-We keep each message we send you, even after you delete it there, and whether you opened, archived or deleted it. It counts as read only when you open it there or mark it read. We may also note when a message reaches your account or our email provider: that note is its receipt.
+We keep each message we send you, even after you delete it there, and whether you opened, archived or deleted it. It counts as read when you open it there, mark it read or delete it. We may also note when a message reaches your account or our email provider: that note is its receipt.
 A notice to you alone is kept with your account; one to everyone is kept once, as a shared record. All of these are service records, not product analytics, and what a message says never enters analytics.
 Our messages go one way. If you reply to one, your reply opens a ticket with Support, linked to the message.
 Private messages
@@ -50,7 +50,7 @@ With an account you can write to other people here, and they can write to you, u
 While it is set to “Yes”, someone who has your account ID can find you by it, and sees your public name. While it is set to “No”, nobody can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you.
 We keep each private message, who wrote it, who received it, and when. We also note which ones you have read, and do not tell the other person. If you delete a conversation, your copy goes and the other person keeps theirs. Once you have both deleted it, its words are removed, and only who wrote to whom, and when, is kept.
 Whoever receives a message can forward it, with the public name of the person who wrote it. That copy stays when the first one is deleted.
-We do not read private messages, and none of them goes to an AI. An automatic check refuses a message with certain abusive words before it is sent. If you report a message, staff can read it, and the report keeps a copy until your account or the writer’s is deleted.
+We do not read private messages, and none of them goes to an AI. They are stored on our server and are not end-to-end encrypted. An automatic check refuses a message with certain abusive words before it is sent. If you report a message, staff can read it, with any message forwarded in it, and the report keeps a copy until your account or the writer’s is deleted.
 You can block a person. Neither of you can then write to the other, and they are not told that you blocked them.
 Payments
 Your card details go to Stripe, not to us. We keep a record of what you bought, what it entitles you to, and the IDs that link your account to Stripe’s records, so that we can honour it.
@@ -69,7 +69,7 @@ At any time you can delete a settlement in your Library, or take a shared one do
 The preview that other sites and apps show under its link, with its name and main facts, may stay for up to two days more, and longer where an app keeps a copy of its own. A copy you let others import stays theirs. The file of a picture you uploaded for a map stays in our storage until you ask Support to remove it.
 Deleting your account
 Your saved settlements, maps and campaigns are not deleted with your account, and what you have shared stays shared under your public name. Delete them, and stop the sharing, first. If you do not want your public name and picture to stay as they are, change them too, under “Profile”.
-Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support.
+Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support. From the day you ask, private messages stop, both ways.
 After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too. The totals made from those events stay. The profile is locked, and can never be signed in to or changed again.
 Every private conversation you had is deleted as well, for the other person too, and so is each copy of your messages that someone forwarded.
 Some things stay, among them:

@@ -44,7 +44,7 @@ const PAGES = [
   // (the pins in tests/copy/pins/ show each, old beside new). Before: 5215a684…2a70 and, for the Terms, 16a9e5b5…9a10.
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for private messages and the finer usage counts, both ordered by the owner
   // that day: what each keeps and does is said on the page. Before: 425793ae…a5d9.
-  ['Privacy', PrivacyPage, 'b23b2109fedc1a765f35faa6c352db6f2e234aafe43abab21802c4f56c0b4a83'],
+  ['Privacy', PrivacyPage, '9067991c59ad02bb809e434598c06484469470dddb2baf27fb860c4a8fc95f88'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

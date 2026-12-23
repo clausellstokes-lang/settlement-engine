@@ -108,7 +108,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
   });
 
   it('discloses operator-message records without claiming email-open tracking', () => {
-    expect(printed).toContain('holds what SettlementForge writes to you, your private messages and the replies to your comments. From us come service messages');
+    expect(printed).toContain('holds what SettlementForge writes to you, your private messages, the replies to your comments and the comments that name you. From us come service messages');
     expect(printed).toContain('as your consent history');
     expect(printed).toContain('We put no tracking pixels in the notices and announcements we email you');
     expect(printed).toContain('what a message says never enters analytics');
@@ -130,6 +130,9 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(purge).toContain('delete from public.private_message_reports where reporter_id = p_user or reported_id = p_user');
     expect(printed).toContain('Every private conversation you had is deleted as well, for the other person too, and so is each copy of your messages that someone forwarded.');
     expect(printed).toContain('the report keeps a copy until your account or the writer’s is deleted');
+    // from the day a deletion is asked for, the account neither writes nor is written to
+    expect(/function public\._mail_open[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain('deletion_requests');
+    expect(printed).toContain('From the day you ask, private messages stop, both ways.');
     // staff read a reported message by one call, and no other call of theirs returns one
     expect(mail).toContain("raise exception 'Only admins can read reported messages'");
     expect(printed).toContain('We do not read private messages');
