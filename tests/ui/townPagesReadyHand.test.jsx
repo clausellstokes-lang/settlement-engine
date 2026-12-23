@@ -118,14 +118,14 @@ describe('an NPC\'s page is short', () => {
         let dealt; const shown = new Set();
         const first = handNow(pool, inUse, dealt);
         expect(first).toHaveLength(Math.min(HAND, free.length));
-        expect(first, 'never the one that stands').not.toContain(inUse); // anchored: the same hand is held to its full length on the line above
+        expect(first, 'never the one that stands').not.toContain(inUse); // anchored: the hand is found to hold its full number, one line above
         dealt = keepHand(first, dealt);
         first.forEach((x) => shown.add(x));
         for (let press = 1; shown.size < free.length; press += 1) {
           const next = otherHand(pool, inUse, dealt);
           expect(next.hand).toHaveLength(Math.min(HAND, free.length - first.length >= HAND || free.length > HAND ? HAND : free.length));
           expect(new Set(next.hand).size).toBe(next.hand.length);
-          expect(next.hand).not.toContain(inUse); // anchored: the same hand is held to its full length above
+          expect(next.hand).not.toContain(inUse); // anchored: the hand is found to hold its full number, two lines above
           // while any are unshown they come first
           expect(next.hand.filter((x) => !shown.has(x)).length).toBe(Math.min(HAND, free.length - shown.size));
           next.hand.forEach((x) => shown.add(x));

@@ -8,7 +8,7 @@
  * clipped year or word ('48, 'tis) keeps the apostrophe.
  */
 const OPENS_BEFORE = '(^|[\\s([{\\u2010-\\u2015/\\u2018\\u201c-])';
-const CLIPPED = /(^|[\s([{])'(?=\d\d|(?:tis|twas|twixt|til|em|cause)\b)/gi;
+const CLIPPED = /(^|[\s([{])'(?=\d\d|(?:tis|twas|twixt|til|em|cause|s)\b)/gi; // "'s" too: it follows a name printed on its own
 const OPEN_SINGLE = new RegExp(`${OPENS_BEFORE}'(?=\\S)`, 'g');
 const OPEN_DOUBLE = new RegExp(`${OPENS_BEFORE}"(?=\\S)`, 'g');
 

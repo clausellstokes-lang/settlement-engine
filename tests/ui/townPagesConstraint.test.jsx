@@ -70,9 +70,9 @@ test('a part as the hook is: the line, at most five ready lines under it, none o
   const page = open();
   await page.come();
   expect(page.rows().length).toBeLessThanOrEqual(5);
-  expect(page.rows().length).toBeGreaterThan(0);
   expect(page.line().value).toBe(curly(person.activeConstraint));
-  expect(page.rows().map((b) => b.textContent)).not.toContain(curly(person.activeConstraint)); // anchored: the rows are found, one at the least, just above
+  expect(page.rows().length).toBeGreaterThan(0);
+  expect(page.rows().map((b) => b.textContent)).not.toContain(curly(person.activeConstraint)); // anchored: the rows are found to stand, and the line above them to hold those words
   expect(page.rows().filter((b) => b.getAttribute('aria-pressed') === 'true')).toEqual([]);
   const sections = [...page.container.querySelectorAll('.tp-list .tp-class')].map((c) => c.id);
   expect(sections.slice(-3)).toEqual(['tp-person-constraint', 'tp-person-tie', 'tp-person-delete']);
