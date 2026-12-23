@@ -1,0 +1,78 @@
+SEAT SAMPLE CURES, THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+WHY. The owner has the finished forge tried on many settlements drawn over all settings, each then changed by hand as a DM would
+change it (2026-12-23, 12:07 UTC), and said: "Be judicious". The first hundred are read. What follows is what a DM would call a fault
+at the table; everything else that was only unusual is left out on purpose. Cure these, each by its cause, with the smallest change
+that does it. Nothing beside them.
+
+HOW YOU REPORT AND THE RULES: "HOW YOU REPORT" and "RULES" of SEATS-RUN-8-TO-12.txt beside this page hold for you, with these changes:
+you are cut from lane/forge-speed-2026-12-23 at d88e3e49be (if that lane gets a commit that begins "FORGE SPEED ENDS:", merge it
+plainly once); your own lane is lane/sample-cures-2026-12-23; src/generators, src/data, src/domain, src/store and src/pdf are open to
+you for these cures alone. NOT YOURS: supabase, the messages, the legal pages, the join's lists and bundles.
+
+THE TOOL THAT FOUND THEM. `git fetch origin lane/samples-2026-12-23 && git checkout FETCH_HEAD -- scripts/forge-sample && git reset -q
+scripts/forge-sample`, add `scripts/forge-sample` to .git/info/exclude and NEVER commit it. `node scripts/forge-sample/run.mjs --row N`
+forges row N, changes it as its plan says and tells every fault with its step (three seconds a row). The rows are named below. Each
+cure: the row shows it before, and no longer after. At the end rows 0 to 199 once: no fault of these kinds, and no NEW kind.
+
+THE CURES
+S1 (row 15). A DM renames a power and then lets it rule: every later change that works the town over fails inside ("Power intent
+   replay changed the generated faction identity roster", src/generators/power/economyReconciliation.js; the held seat names the power
+   by the DM's name, the working by the forge's). TRUE AFTERWARDS: every step of the change pages works, whatever the DM has renamed
+   (a power, the government) and whoever holds the seat, and every name of theirs stays. The test takes each power of three towns,
+   renames it, seats it, and runs one step of every kind.
+S2 (rows 2, 36, 69, 74). A power that leaves the list, whatever step made it leave (the Elders or the Officials with the seat, a power
+   whose weight has gone after a good or a house was added), is still named: "also first in the Elders" on a person's card, among the
+   stakes of a crisis, in another power's line ("they play the Rebels and the Elders against each other"). TRUE AFTERWARDS: at the end
+   of every step (src/domain/townEdit/backsFeed.js :: stepEnd, beside goneWords.js :: powerWordsLeave) its memberships are gone, a
+   person keeps their other powers with shares that close up to one, and no line of the record names it as a power of the place.
+   ONE EXCEPTION, the standing rule: a conflict keeps the power by its name alone (houseWorking.js :: goesWithItsPower). Where the
+   same power comes back by a later step, its first person is set as rulerChoose.js :: seatAFirst does it today, nothing more.
+S3 (the same rows). "What changes" on the page says of a new ruler only who rules. TRUE AFTERWARDS: the step's own list also names the
+   power that left or came and the powers whose weight moved, in the lines the page already has for it (changeSummary.js). No new
+   wording.
+S4 (rows 0, 8, 36). A crisis added by hand stands with its bare type and no words ("occupied" as a heading, no sentence): the entry
+   of the settings joins as { type } where the forge would have written it whole (src/generators/steps/resolveStress.js, the editor's
+   overlay). TRUE AFTERWARDS: a crisis of the catalogue added by hand carries everything a forged one of that type carries (label,
+   colour, summary, hook, note), written by the forge's own maker of that entry, with no draw. A custom one stays as authored.
+S5 (row 10). A crisis the forge was asked for, taken out and put back, does not stand (houseCrisis.js :: writeCrisisSettings: it leaves
+   `resolved` and nothing asks for it any more). TRUE AFTERWARDS: put back, it stands, for every type.
+S6 (row 2 and others). "Regenerate" of the people leaves the settlement's prominent tie with two people who are gone
+   (src/store/settlementRegenAction.js). TRUE AFTERWARDS: the tie is dealt anew among the people who stand, as the forge deals it; the
+   server's road (the op regenSection) gives the same.
+S7 (rows 4, 14). Two empty lines in the print: under a threat without a sentence and under "Criminal structure"
+   (src/pdf/sections/DefenseSecurity.jsx). TRUE AFTERWARDS: where there is no sentence, no line is laid.
+S8 (rows 2, 28, 76). A service the DM forces on the Create page is not always offered though its house stands
+   (src/generators/services/serviceRollMaterialization.js: the gates after the roll do not ask `service.forced`). TRUE AFTERWARDS: a
+   forced service of a standing house is offered, wherever the world's own law allows it. Every draw is made as today, so no town
+   without a forced service moves by a letter.
+S9 (rows 8, 12, 20, 30, 31, 66, 76, 90). Where the DM has switched magic off, a power named Arcane still stands with "Magical
+   practitioners are consulted". TRUE AFTERWARDS: where magic does not exist, the power of the mages is not raised, at the forge and
+   in every working of a change; what its houses would have given goes to the powers they also support, by the rule that holds today
+   for a power that does not stand; its people belong to the powers their houses support, or to none. Adding it by hand stays as the
+   change pages offer it today. No town with magic moves by a letter.
+S10 (rows 4, 38, 42). One service is sold under two names: "Legal services" beside "Legal services (contracts, notarial)", "Financial
+   services" beside "Financial services (letters of credit)". TRUE AFTERWARDS: the longer name alone, once, in the exports and
+   wherever that list is read; what it earns does not change.
+S11 (row 59). "Feardorcha mac Mac Bethad": a father's name that itself begins with Mac after the word mac. TRUE AFTERWARDS: such a
+   given name is never a father's name; the next one of the pool stands in its place, with no draw. Ask the other cultures' pools the
+   same question once (a particle beside itself) and cure what you find the same way.
+S12 (row 0). A thorp occupied by hand prints "Ruler: No holder recorded." LOOK whether a forged occupied thorp has an occupier's
+   officer; if it has, the added occupation brings one the same way (houseCrisis.js, R123). If it has none either, leave it and say so.
+
+NOT A FAULT, leave it: a good, an institution or a crisis a DM adds in red ink; a house with a second face after a person was added; a
+forced Shipyard inland (the page says beforehand what it can); a crossroads as a chain's resource; a conflict with a power that left.
+
+THE STORED TEST TOWNS. S9, S10 and S11 move letters of forged towns, S8 only of towns with a forced service. RECORD NOTHING. The figures
+of the forge may still move once more for the owner, and all of it is recorded in one go afterwards. Say in STATE which stored towns
+and which test files turn red by your cures, by name and by cure; every other test of the files you touch is green. S1 to S7 and S12
+move no freshly forged town: prove it with the hashes of tools/onecold.mjs's kind of run or a script of your own (six sizes, 20 seeds).
+
+COMMITS. One a cure, its test in it, red before and green after. Its message says what is true now, never how often it happened: no
+count, no share and no figure of the samples stands in a pushed text. PUSH as you go, in the background.
+
+STATE: docs/chair/2026-12-23/twenty-sixth/sample-cures/STATE.md: REPORT (at most twelve lines, at the top); the cures with their
+commits; the stored towns and files that move; FOR THE CHAIR; LEFT and why. Plain ASCII, no long dash, no model's name, no usage
+figure, no link; the owner is "they".
+THE END. About two hours. Your last commit's message begins with "SAMPLE CURES ENDS:". Push it, then end your turn with the REPORT as
+your last words. A ruling you need: write it under FOR THE CHAIR, push, go on with the smallest reading of this page.

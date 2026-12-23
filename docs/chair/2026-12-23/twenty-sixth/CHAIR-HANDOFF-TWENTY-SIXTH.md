@@ -228,3 +228,31 @@
 - 10. JOIN 1 ends only when four more lanes are in: human, gate, forge-speed, messages-3; the bundles, the first load's limits and the
   engine file's bound are made once, after them.
 - 11. STILL OPEN WITH THE OWNER: the stored story of espionageRiderDormancyFence (one word, "towards"). No answer yet.
+
+## AC-6 (13:14 UTC, 2026-12-23). Both bot lanes read; the distributions of the samples and their targets; the first cures of the samples
+
+- 1. THE HUMAN CHECK AND THE SERVER'S DOORS ARE DONE: lane/human-2026-12-23 (6546c0a43f) and lane/gate-2026-12-23 (ae7276f07b), read whole
+  by the chair and by one second reader. What is true now: the check stands on every road that signs somebody in or sends a mail, when the
+  build carries its site key, and Privacy says so; forging takes 20 calls a minute and 200 a day with an account, 40 a day for one address
+  without one; the purchases are closed on the server as well as on the page; a view of a shared settlement counts once a day for each
+  visitor. The database's part went into the files that are not applied yet (257, 261, 262): the changes to apply stay 205 to 263, 59 files.
+  The owner has the list of what they switch on themselves (12:52 UTC).
+- 2. PRIVACY says that settlements are forged on the server, what the server notes of a forging, and how views are counted. The version and
+  the date come with the day's commit; its script still has to take the legal pins and the two sums of tests/design/legalLinkInk along.
+- 3. MESSAGES 3's first round is read in its pages; its second round (the pause) is at work. Its legal lines are read by the chair: right.
+- 4. THE THIRD EARLY RUN (51327601565) ended with 39 red of 55,853 cases in 23 files: nearly all of them the known work of the join's end
+  (bundles, registers, pins). Two browser cases are cured (dc13835572). Three cases ran over their time on GitHub's machine (ordering,
+  generatorGoldenMasterLit, defenseMagicDependencyRecord): FORGE SPEED should give them room; no limit is raised, nothing skipped.
+- 5. THE SPIES' STORY is stored again for one word, on the owner's own word (12:54 UTC, "You have my okay"): cfd4d82949. The condition written
+  in that test stands for the future. The other half of that question, an address in two test files, is refused to the chair by this
+  environment's own check: it is left alone, and the owner knows.
+- 6. THE OWNER'S NEW WORDS ON THE SAMPLES (12:54 to 12:58 UTC): "take note of all of the statistical distributions and make sure that while
+  there is variability, the distributions are in target range and make logical sense. Emulating history, plausibility, intuitiveness, logic,
+  and statistics."; "And make sure the targets of the distributions are appropriate as well"; "Be judicious". RULED: the targets are set
+  first, each with its reason, by somebody who has seen no result; a second reader tries to refute each; what is out of range is cured
+  before the opening, in one go with the faults the samples find, and the stored test towns are recorded once more. Targets and figures are
+  the owner's alone and never stand here.
+- 7. SEAT SAMPLE CURES (`seats/SEAT-SAMPLE-CURES.txt`, lane/sample-cures-2026-12-23): what a DM would call a fault among the first hundred.
+- 8. A line from the chair to a seat at work goes with `priority: "next"`: without it the line waits until that seat's turn ends.
+- 9. THE ORDER OF THE END: last-cures, human, gate, forge-speed, messages-3 and sample-cures into the one join; the tuning; one recording;
+  only then the bundles, the first load's limits and the samples stored by their text; then the chair's signatures and the day's commit.

@@ -88,7 +88,7 @@ THE TOOL: scripts/forge-sample/, plain Node, run as
    If the push of a workflow file is refused, say so in STATE and stop there.
    A person's time counts too: say at each step what it took.
 
-ADDED AT 12:30 UTC ON 2026-12-23, AND IT GOVERNS: THE FIGURES ARE FOR THE OWNER ALONE.
+ADDED AT 12:27 UTC ON 2026-12-23, AND IT GOVERNS: THE FIGURES ARE FOR THE OWNER ALONE.
 The figures are for the owner alone, and this repository is public today. So:
   - Every file with figures (merged reports, tables, shares, lists of the most frequent sentences, the reports held against the usage totals)
     is sealed before it leaves the machine:
