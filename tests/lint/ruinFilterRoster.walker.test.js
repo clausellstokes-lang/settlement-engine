@@ -736,7 +736,8 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // DIAL 4 (2026-12-23): 146 -> 150, read from this arm's own failure ("expected 150 to be 146"): editKit/namesPrinted.js (bb5ba13db, EXEMPT above,
     // a name-lookup), townEdit/pushedPowers.js (81215189b, COMPLIANT), seat/crisisMovesUnsaid.js (b077d8c03, EXEMPT above) and institutions/houseBonds.js (81215189b), which reads the raw
     // roster and is neither: it is NOT exempted here, the arm above stays red on it until its read goes through the ruin filter.
-    expect(readers.length).toBe(150);
+    // DIAL 2 (2026-12-23, the chair's cure b): 150 -> 149, houseBonds.js reads no raw roster now, it asks liveInstitutions. Read from this arm's own failure ("expected 149 to be 150").
+    expect(readers.length).toBe(149);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

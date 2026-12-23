@@ -201,7 +201,8 @@ describe('BAR3-PLACES-2: the routed rows read the town', () => {
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
     // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest seed of the same family that prints the row's own line: 38 -> 46
-    ['C6485: the exploiter of a natural crisis keeps its own absence', 'r2r-thorp-46', /"role":"exploiter","reason":"no power gains"/],
+    // RE-PICKED 2026-12-23 (DIAL 2, the chair's cure c): r2r-thorp-46 -> r2r-thorp-86, the lowest thorp of the family where no power gains; at 46 a power gains, so its slot reads "no one is named for it"
+    ['C6485: the exploiter of a natural crisis keeps its own absence', 'r2r-thorp-86', /"role":"exploiter","reason":"no power gains"/],
     ['C24313: the habit twin stands under a council', 'r2r-thorp-5', /One head of household is heard first on the settlement's common matters, out of habit and with no appointment\. Nobody named them to it\."/],
     ['C4510: the mill-less famine keeps its own twin', 'r2r-thorp-17', /Someone here still has food put by, enough to matter\./],
   ]);
