@@ -15,8 +15,8 @@ in `src/lib/analyticsEvents.js`, and carries a class in the parallel `EVENT_CLAS
 Props are coarse by construction — enums, bands, counts, booleans, hashes; never names,
 prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamps).
 
-- **EVENTS_REV:** 15
-- **Events:** 104 total — 101 essential, 3 research
+- **EVENTS_REV:** 16
+- **Events:** 106 total — 103 essential, 3 research
 - **Research class** requires explicit opt-in (built + mirrored only under `research` consent, re-clamped server-side).
 - **Enriched props** below are the actual top-level keys the bound extractor emits (code-derived); events built inline at the call site show `—` and are documented in the taxonomy.
 
@@ -213,6 +213,8 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `PAGE_VIEWED` | `page_viewed` | essential | — |
 | `PAGE_LEFT` | `page_left` | essential | — |
 | `SPEED` | `speed` | essential | — |
+| `SUGGESTIONS_SEEN` | `suggestions_seen` | essential | — |
+| `NAMES_PICKED` | `names_picked` | essential | — |
 
 ## Simulation class (simulation) — engine evidence, never user telemetry
 

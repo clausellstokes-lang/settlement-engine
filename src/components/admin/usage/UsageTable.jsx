@@ -45,10 +45,10 @@ export function StateLine({ loading, error, empty }) {
 
 /**
  * @param {{ id: string, heading: string, note: string, rows: Row[], columns: Column[], loading?: boolean, error?: string|null,
- *   sort?: { key: string, down: boolean }, rowKey?: (r: Row, i: number) => string, detail?: (r: Row) => import('react').ReactNode }} props
- *   detail: what opens under a row when its first cell is pressed
+ *   sort?: { key: string, down: boolean }, rowKey?: (r: Row, i: number) => string, detail?: (r: Row) => import('react').ReactNode, controls?: import('react').ReactNode }} props
+ *   detail: what opens under a row when its first cell is pressed; a row it has nothing for has no press. controls: what the table is asked by, under its heading
  */
-export default function UsageTable({ id, heading, note, rows, columns, loading, error, sort, rowKey, detail }) {
+export default function UsageTable({ id, heading, note, rows, columns, loading, error, sort, rowKey, detail, controls }) {
   const [by, setBy] = useState(sort || null);
   const [open, setOpen] = useState(/** @type {string|null} */ (null));
   const [all, setAll] = useState(false);
@@ -67,6 +67,7 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
             onClick={() => saveCsv(`usage-${id}`, toCsv(columns.map((c) => c.head), sorted.map((r) => columns.map((c) => valueOf(c, r)))))}>CSV</Button>
         )}
       </div>
+      {controls}
       <StateLine loading={loading} error={error} empty={!rows.length} />
       {ready && (
         <div style={{ overflowX: 'auto' }}>
@@ -86,6 +87,7 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
             <tbody>
               {shown.map((r, i) => {
                 const key = keyOf(r, i);
+                const under = detail?.(r);
                 return (
                   <Fragment key={key}>
                     <tr>
@@ -93,7 +95,7 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
                         const print = c.show ? c.show(r) : (c.num ? fmtInt(r[c.key]) : String(r[c.key] ?? '–'));
                         return (
                           <td key={c.key} style={{ padding: pad, borderBottom: `1px solid ${BORDER}`, color: SECOND, verticalAlign: 'baseline', textAlign: c.num ? 'right' : 'left', whiteSpace: c.wide ? 'normal' : 'nowrap', overflowWrap: c.wide ? 'anywhere' : undefined, minWidth: c.wide ? 120 : undefined, fontVariantNumeric: c.num ? 'tabular-nums' : undefined }}>
-                            {detail && at === 0 ? (
+                            {under && at === 0 ? (
                               <Button variant="ghost" size="sm" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}
                                 style={{ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', padding: 0 }}>{print}</Button>
                             ) : print}
@@ -101,8 +103,8 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
                         );
                       })}
                     </tr>
-                    {detail && open === key && (
-                      <tr><td colSpan={columns.length} style={{ padding: SP.sm, borderBottom: `1px solid ${BORDER}`, color: SECOND }}>{detail(r)}</td></tr>
+                    {under && open === key && (
+                      <tr><td colSpan={columns.length} style={{ padding: SP.sm, borderBottom: `1px solid ${BORDER}`, color: SECOND }}>{under}</td></tr>
                     )}
                   </Fragment>
                 );
