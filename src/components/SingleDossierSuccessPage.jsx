@@ -37,7 +37,7 @@ import { t } from '../copy/index.js';
 import { Funnel, EVENTS, track } from '../lib/analytics.js';
 import { setViewStateTitle } from '../lib/seo.js';
 import { viewToPath } from '../lib/routes.js';
-import { flag } from '../lib/flags.js';
+import { paymentCheckOn } from '../lib/humanCheck.js';
 import { GOLD, INK, BORDER, sans, serif_, SP, FS, swatch, RED } from './theme.js';
 import Button from './primitives/Button.jsx';
 import CaptchaGate from './perimeter/CaptchaGate.jsx';
@@ -116,7 +116,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
 
   const autoDownloadedRef = useRef(false);
   const analyticsFiredRef = useRef(false);
-  // Wave-D human verification (INERT until activated): a managed-Turnstile token
+  // The check's token (lib/humanCheck.js; this page asks for none, paymentCheckOn): it is
   // held in a ref so it rides the verify call WITHOUT re-running the mount-time
   // verification. This is a POST-PAYMENT step — verify-single-dossier verifies the
   // token ONLY IF present and NEVER blocks a paid buyer on a missing/blocked one.
@@ -176,9 +176,9 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   }, []);
 
   useEffect(() => {
-    // Flag off (the default) or nothing to attempt: fire synchronously — the
-    // exact pre-gate behavior, no timer (doVerify no-ops when !canAttempt).
-    if (!flag('perimeterCaptcha') || !canAttempt) return doVerify();
+    // No check on this page, or nothing to attempt: fire synchronously, with
+    // no timer (doVerify no-ops when !canAttempt).
+    if (!paymentCheckOn() || !canAttempt) return doVerify();
     // Turnstile active (M11): hold the initial verify for the minted token or
     // the deadline, whichever lands first. Both release paths funnel through
     // gate.fire, which disarms itself so a token/timer race cannot double-fire.
@@ -323,12 +323,9 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
     return (
       <Sheet>
         <h1 style={{ margin: 0 }}>Confirming your purchase…</h1>
-        {/* Wave-D human verification (INERT until activated). Managed/invisible;
-            mints a best-effort token for the verify call and releases the M11
-            initial-verify gate. This is post-payment, so the server never blocks
-            delivery on a missing token — renders nothing while the
-            perimeterCaptcha flag is off. */}
-        <CaptchaGate action="verify" onToken={handleCaptchaToken} />
+        {/* The check's place, empty on this page (paymentCheckOn). This is post-payment,
+            so the server never blocks delivery on a missing token. */}
+        {paymentCheckOn() && <CaptchaGate action="verify" onToken={handleCaptchaToken} />}
       </Sheet>
     );
   }

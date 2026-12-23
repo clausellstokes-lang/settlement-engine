@@ -11,7 +11,7 @@
  *   - token first    → verify fires immediately, WITH the token;
  *   - deadline first → verify fires without one (the pre-gate fallback — the
  *                      server never blocks a paid buyer on a missing token);
- *   - flag off       → verify fires synchronously on mount, no timer (the
+ *   - check off      → verify fires synchronously on mount, no timer (the
  *                      pre-gate path, unchanged).
  * Retry stays imperative and ungated (retryVerify calls doVerify directly; not
  * re-pinned here).
@@ -19,11 +19,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { act, cleanup, render } from '@testing-library/react';
 
-const harness = vi.hoisted(() => ({ captchaFlagOn: false, capturedOnToken: null }));
+const harness = vi.hoisted(() => ({ checkOn: false, capturedOnToken: null }));
 
-// Flag registry: only perimeterCaptcha varies; every other flag reads off.
-vi.mock('../../src/lib/flags.js', () => ({
-  flag: (name) => name === 'perimeterCaptcha' && harness.captchaFlagOn,
+// The page's switch (lib/humanCheck.js, paymentCheckOn): off as shipped, held on here for the gate's own two cases.
+vi.mock('../../src/lib/humanCheck.js', () => ({
+  paymentCheckOn: () => harness.checkOn,
 }));
 
 // The widget mount point: capture onToken so tests can mint a token on cue.
@@ -76,10 +76,10 @@ afterEach(() => {
 });
 
 describe('SingleDossierSuccessPage — M11 initial-verify gate', () => {
-  test('captcha flag off: the initial verify fires synchronously on mount, tokenless, no timer', () => {
-    harness.captchaFlagOn = false;
+  test('the check off on this page: the initial verify fires synchronously on mount, tokenless, no timer', () => {
+    harness.checkOn = false;
     render(<SingleDossierSuccessPage />);
-    // Fired during mount — zero added delay on the flag-off (default) path.
+    // Fired during mount — zero added delay on the shipped path.
     expect(verifySingleDossierPurchase).toHaveBeenCalledTimes(1);
     expect(verifySingleDossierPurchase).toHaveBeenCalledWith(SESSION_ID, DT_TOKEN, undefined);
     // And exactly once: no deferred second fire hiding behind a timer.
@@ -87,8 +87,8 @@ describe('SingleDossierSuccessPage — M11 initial-verify gate', () => {
     expect(verifySingleDossierPurchase).toHaveBeenCalledTimes(1);
   });
 
-  test('captcha flag on, token first: verify holds, then fires immediately WITH the token', () => {
-    harness.captchaFlagOn = true;
+  test('the check on for this page, token first: verify holds, then fires immediately WITH the token', () => {
+    harness.checkOn = true;
     render(<SingleDossierSuccessPage />);
     // Gated: nothing fires at mount.
     expect(verifySingleDossierPurchase).not.toHaveBeenCalled();
@@ -103,8 +103,8 @@ describe('SingleDossierSuccessPage — M11 initial-verify gate', () => {
     expect(verifySingleDossierPurchase).toHaveBeenCalledTimes(1);
   });
 
-  test('captcha flag on, deadline first: verify fires tokenless at the deadline (pre-gate fallback)', () => {
-    harness.captchaFlagOn = true;
+  test('the check on for this page, deadline first: verify fires tokenless at the deadline (pre-gate fallback)', () => {
+    harness.checkOn = true;
     render(<SingleDossierSuccessPage />);
     expect(verifySingleDossierPurchase).not.toHaveBeenCalled();
     // One tick shy of the deadline: still holding.

@@ -13,15 +13,13 @@ import { supportMailto } from '../../copy/support.js';
 import { FREE_SAVE_LIMIT } from '../../config/tierFacts.js';
 import { RETENTION_MONTHS } from '../../config/entitlementLadder.js';
 import { ANON_DRAFT_TTL_MS } from '../../store/persistMerge.js';
-import { flag } from '../../lib/flags.js';
+import { humanCheckOn } from '../../lib/humanCheck.js';
 
 /** The unsaved draft's life, printed in hours; the number is the store's own. */
 const ANON_DRAFT_HOURS = ANON_DRAFT_TTL_MS / (60 * 60 * 1000);
 /** The days before a deletion asked for is carried out: the default of the server's own setting of this name
  *  (supabase/functions/account-actions), held to it by tests/components/privacyPolicyParity.test.js. */
 const DELETION_GRACE_DAYS = 7;
-/** The check of sign-ups runs only with its switch and its key (components/perimeter/); without both nobody is sent to it. */
-const signUpsAreChecked = () => flag('perimeterCaptcha') && !!import.meta.env?.VITE_TURNSTILE_SITE_KEY;
 
 export default function PrivacyPage() {
   return (
@@ -148,7 +146,7 @@ export default function PrivacyPage() {
         <LegalList items={[
           'Our hosting and database providers run the site and store your account.',
           'Stripe processes purchases and subscriptions.',
-          ...(signUpsAreChecked() ? ['Cloudflare checks sign-ups for automated abuse.'] : []),
+          ...(humanCheckOn() ? ['Cloudflare checks sign-ups for automated abuse.'] : []),
           'Our email provider sends our email.',
         ]} />
       </LegalSection>
