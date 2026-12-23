@@ -15,6 +15,7 @@
 --   every other person of it as one of a house kept back.
 --   What each house gave in a crisis (powerStructure.crisisMoves) is told of nobody closed: a move of a house whose card is closed, and one
 --   to or from a power that is hidden or whose card is closed, leaves the list, by the page's rule (crisisMovesUnsaid.js).
+--   A note of the town's that rests on a power's share follows the powers the page shows (254's _reader_face_notes).
 --
 -- -- WHAT THIS DOES NOT DO
 --   Every other sentence stands as it stood, byte for byte; a settlement that hides no power is read as before. The maker's own page and
@@ -251,6 +252,11 @@ begin
   -- nor by a house's move in a crisis
   rec := (select public._reader_moves_unsaid(rec, coalesce(jsonb_agg(f.v) filter (where f.shut), '[]'::jsonb), coalesce(jsonb_agg(f.v) filter (where not f.shut), '[]'::jsonb), '{}'::text[], false)
             from (select x.v, coalesce((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names), false) as shut from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object') as f);
+  -- nor by a note on what the trade holds (254's _reader_face_notes; the page's tradeNotesBorne)
+  if exists (select 1 from jsonb_array_elements(list) as x(v) where jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names))
+                and (lower(btrim(public._reader_face_str(x.v -> 'category')) collate "C") = 'criminal' or public._gallery_power_name(x.v) ~* '^(?:the )?(?:organi[sz]ed crime|thieves[''\u2019] guild)$')) then
+    rec := public._reader_face_notes(rec, held);
+  end if;
   kinds := array(select distinct u.k from jsonb_array_elements(list) as x(v) cross join lateral unnest(public._reader_row_kinds(x.v) || public._reader_base_kind(x.v)) as u(k)
                   where u.k is not null and jsonb_typeof(x.v) = 'object' and ((x.v -> 'hidden') = 'true'::jsonb or public._gallery_power_name(x.v) = any(names)));
   -- where the base power of the kind is itself shown, the line is that power's
