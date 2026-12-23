@@ -28,7 +28,8 @@ const CURED = [
   ['r2r-metropolis-44', 'Organized Crime is at odds with it.', 'The Arcane Senate governs Hajar al-Z\u0101gh.'],
   ['r2r-city-72', 'Organized Crime is at odds with it.', 'The Guild Council governs Tabernaeia.'], // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same three towns by seed, were Spitzgate, Tallchowk and Dongcheng; point 124: the arrangement the town's id draws
 ];
-const KEPT = [['r2r-village-13', 'Religion is at odds with it.']]; // RE-AIMED 2026-12-22 (the grid's law): was r2r-thorp-27 and its Occupation Authority, which holds the seat itself now
+const KEPT = [['r2r-village-13', 'The Military and Religion are at odds with it.']]; // RE-AIMED 2026-12-23 (81215189b0): the Military stands beside Religion there now (was "Religion is at odds with it.")
+// // RE-AIMED 2026-12-22 (the grid's law): was r2r-thorp-27 and its Occupation Authority, which holds the seat itself now
 const TEXT = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();

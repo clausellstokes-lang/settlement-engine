@@ -28,7 +28,9 @@ const SEEDS = [20, 26, 55, 57];
 // seat no longer meets this arm's premise and is rightly voiced with it. Measured over soak1k-0..999 at the train's tip:
 // five seats are voiced with nothing; soak1k-78 is the first, the slave revolt's target (Geta Aquila) with the crisis's
 // abstract goal, the crisis secret withheld and no temperament on the record — the same premise. Was 868 (Slavica Smirnov).
-const EMPTY_SEAT_SEED = 78;
+// RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): soak1k-78's seat has a concrete goal of its own now and is
+// voiced with it; the lowest of soak1k-0..669 whose seat keeps an abstract goal and is voiced with nothing is -378. Was 78 (Steise Ni Donegan).
+const EMPTY_SEAT_SEED = 378;
 /** @type {Record<number, any>} */
 const born = {};
 beforeAll(async () => {
@@ -49,14 +51,14 @@ describe('R11 · the Tonight sheet prefers the concrete', () => {
     expectNoSeedFailures(failures, 'every printed want is voiceable');
   });
 
-  it('soak1k-78: the seat (the crisis\'s target) with an abstract goal, the crisis secret withheld and no temperament on the record is voiced with nothing, never the abstract goal', () => {
+  it('soak1k-378: the seat (the crisis\'s target) with an abstract goal, the crisis secret withheld and no temperament on the record is voiced with nothing, never the abstract goal', () => {
     const seat = composeTonightSheet(born[EMPTY_SEAT_SEED]).people.find((p) => p.why === 'seat');
     // COMPOSED 2026-11-09 (STYLE-2-MERGE, SW-7 point): SW-7 re-keyed this arm at its own base seed (868, Slavica
     // Smirnov -> 'secret') under fb712a8d7's frame-keyed refusal; car 4 had already moved the arm to soak1k-78. Measured at
     // the merged tree, soak1k-78's seat still says 'want' with nothing: the frame refusal does not reach this roster.
     // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same seat, named by the
     // Latin-inspired row (was Geta Aquila); it still says 'want' with nothing.
-    expect(seat).toMatchObject({ name: 'Steise N\u00ed Donegan', says: 'want', line: '' }); // 2026-12-22: the same seat, the slave revolt's target, in the names of the day
+    expect(seat).toMatchObject({ name: 'Ruziliub Viktors', says: 'want', line: '' }); // RE-AIMED 2026-12-23: the seat of soak1k-378
   });
 
   it('soak1k-26 and -55: a crisis target whose own line falls back never voices that crisis\'s secret (F13 target_runs_plot)', () => {

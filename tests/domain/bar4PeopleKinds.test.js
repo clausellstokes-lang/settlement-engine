@@ -67,14 +67,18 @@ const WARM_COLD_TOWNS = Object.freeze([
   ['r2r-hamlet-62', 'Ilhuicacihuatl|Tlacoehua'],
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of a warm tie (a devoted mentorship) and a second in its temper; was "Ekaterina Kozlov|Nikoleta Komarov"
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-11, Radmila and Teodora
-  ['r2r-village-33', 'Kambuvatīdevī|Shashiprabhā daughter of Shyām'],
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-village-33, Kambuvatīdevī and Shashiprabhā daughter of Shyām;
+  // the lowest r2r-village whose pair's first tie is a devoted mentorship, its second in that temper
+  ['r2r-village-30', 'Galina Rurikova|Ulyana Dobroslavova'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first
   // and a formal teacher's second (the first's temper)
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of two ties, the same lifelong and formal teacher's; was "Emmet O'Sullivan|Tailtiu Fitzgerald"
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the town's one pair of two ties now; RE-AIMED 2026-12-22 by NAMES WIRE 4 (one people a town): the same town's one such pair, a respect's tie first and a rival's second
   // RE-AIMED 2026-12-22 (the grid's law): was r2s-infiltrated-town-0, Ruaidri O'Cronin and Stiofainin ingen Colla
-  ['r2s-infiltrated-town-14', 'Herfríd Benadóttir|Hródthjód Hildisdóttir'],
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2s-infiltrated-town-14, Herfríd Benadóttir and Hródthjód
+  // Hildisdóttir; the lowest of its family with a lifelong teacher's tie first and a formal teacher's second
+  ['r2s-infiltrated-town-16', 'Baethgalach mac Tomaltach|Tressach Gruamdha'],
 ]);
 
 /** The read's rows: [town, the text that must not print (ties, secrets, presentations), what prints in its place] */
@@ -89,7 +93,9 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // arrangement between Alaa ibn Khalid and Latifa al-Amin, only a long record of kept words; ...")
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards, their second tie a respect's still, another line of it (was Lubna bint Kamil and
   // Maymuna al-Najjar, "... have each watched the other do good work. ..."; red since NAMES 4 renamed them)
-  ['C18833', 'bar0-hamlet-calm-rand-23', 'Radiya bint Jubayr lost a fortune and has not spoken to Zuhal al-Thaqafiyya since.', 'Zuhal al-Thaqafiyya and Radiya bint Jubayr have stood on opposite sides of three disputes and praised each other after every one.'],
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was bar0-hamlet-calm-rand-23, Radiya bint Jubayr and Zuhal al-Thaqafiyya; the
+  // lowest of its family whose pair has a warm mentorship first and a respect's tie second
+  ['C18833', 'bar0-hamlet-calm-rand-11', 'Jayadatta lost a fortune and has not spoken to Vasantalekhādevī of Panchcheri since.', 'Jayadatta once told the council that Vasantalekhādevī of Panchcheri was right and he was wrong.'],
   // a successor drawn only where the place can pass (TI1): the index resolves to another of the pool's own lines
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's PD1): the pair keeps its drawn index 7 (as before the round) and prints the successor line's TWIN
   // (`mentor_legacy.desc#7`, where the two share no place); at f19c3b28b the gate had re-drawn it to desc#4's twin ("…spent seven years…")
@@ -100,7 +106,9 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): no successor twin in -22 now; bar0-town-occupied-rand-5 is the lowest of its family that prints it
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest of the family that prints the twin and is of neither culture whose names move next (was -5, Drifa Ormsson and Böðvildr Eriksson)
   // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-occupied-rand-3, Ah Paal Macun and Ix Zacbeliz Ueuet
-  ['C41801', 'bar0-town-occupied-rand-13', 'Asiza Müllerin named Wilmar Riedgrunder as successor in front of witnesses.', 'Asiza Müllerin once told a full room that Wilmar Riedgrunder was the best pupil they had taught.'],
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was bar0-town-occupied-rand-13, Asiza Müllerin and Wilmar Riedgrunder;
+  // the lowest of its family that prints the twin
+  ['C41801', 'bar0-town-occupied-rand-2', 'Horaia daughter of Endios named Isidotos son of Kleandros as successor in front of witnesses.', 'Horaia daughter of Endios once told a full room that Isidotos son of Kleandros was the best pupil they had taught.'],
   ['C4412', 'bar0-city-under_siege+famine-rand-22', 'Bought the vineyard by lending its old owner money', 'Came by the business by lending its old owner money'],
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): the same town and the same magistrate
   // (npc_courthouse); the name-keyed draw moved the line off his tie with the mine captain, and his tie with the stable master now
@@ -133,7 +141,9 @@ const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // the named sits in it); was r2r-village-41, Wen Tang and Haruka Wang
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest r2r-village where it holds now; the namer heads the Elder Council the named sits in (was r2r-village-113)
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-62, Evfimia and Milusha Dobrynina (namer and named are Elders)
-  ['r2r-village-171', 'Adelinga named Richwin Mock as successor in front of witnesses.'],
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-village-171, Adelinga and Richwin Mock; the lowest r2r-village of 0..397
+  // that prints it, the namer first and the named third of the Elders
+  ['r2r-village-335', 'Tümelün of the Tudaqlin named Höelün Girte as successor in front of witnesses.'],
 ]);
 
 /** @type {Record<string, any>} */

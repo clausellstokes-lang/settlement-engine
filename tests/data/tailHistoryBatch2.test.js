@@ -62,7 +62,8 @@ const UNANCHORED = [
   ['r2r-hamlet-6', 'pilgrimage_surge'], ['r2s-monster_pressure-metropolis-1', 'pilgrimage_surge'],
 ];
 /** [seed, type]: a census town holding the type's tension WITH its own event on the timeline (within living memory) */
-const KEEP = [['r2r-thorp-7', 'plague_years'], ['r2r-city-52', 'great_fire'], ['r2s-infiltrated-village-0', 'tyranny'], ['r2r-city-2', 'wild_magic'], ['r2s-famine-village-1', 'pilgrimage_surge']];
+// RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-city-2; the lowest r2r-city whose wild magic keeps its own event is -6
+const KEEP = [['r2r-thorp-7', 'plague_years'], ['r2r-city-52', 'great_fire'], ['r2s-infiltrated-village-0', 'tyranny'], ['r2r-city-6', 'wild_magic'], ['r2s-famine-village-1', 'pilgrimage_surge']];
 
 /** @param {any} town @param {string} type */
 const tensionOf = (town, type) => (town.history?.currentTensions || []).find((/** @type {any} */ t) => t.type === type);
