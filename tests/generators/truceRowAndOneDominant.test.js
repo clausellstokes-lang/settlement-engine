@@ -38,7 +38,8 @@ function born(seed) {
   return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
 }
 /** census towns: the reader's (r2r-town-37: Feudal Appointee~Thieves' Guild escalating at the truce) */
-const TRUCE_TOWNS = ['r2r-town-114', 'r2s-famine-town-34'];
+// RE-AIMED 2026-12-23 (DIAL 5: the houses 3d53e4737e and the ruler's standing ranges d2c40b09df): r2r-town-114 -> 120, r2s-famine-town-34 -> 5, each a truce under a legitimacy crisis, the case that once read escalating
+const TRUCE_TOWNS = ['r2r-town-120', 'r2s-famine-town-5'];
 /** @type {Record<string, any>} */
 const births = {};
 beforeAll(async () => {
