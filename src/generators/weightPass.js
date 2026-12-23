@@ -223,7 +223,9 @@ export function layCriminalPower(settlement) {
   if (!open.length) return settlement; // no other power stands to take what the brakes leave: the shares keep their hundred
   const sumOf = (/** @type {Array<{ f: any }>} */ list) => list.reduce((a, { f }) => a + (Number(f.power) || 0), 0);
   const pool = sumOf(open) + sumOf(crims);
-  const power = Math.min(pool, Math.round(road.points));
+  // under the governments' own law a power on the list holds a point at least (the owner, 2026-12-23: a power is listed where something here
+  // contributes to it): what the brakes leave of the money may be less than one, and the houses that back it still stand
+  const power = Math.min(pool, Math.max(ps.seat ? crims.length : 0, Math.round(road.points)));
   /** whole shares of `total` in the proportions of `list`'s powers (largest remainder, ties by their order) */
   const shareOut = (/** @type {Array<{ f: any }>} */ list, /** @type {number} */ total) => {
     const olds = sumOf(list);
@@ -232,6 +234,7 @@ export function layCriminalPower(settlement) {
     let left = total - whole.reduce((a, v) => a + v, 0);
     const order = raw.map((v, k) => ({ k, r: v - whole[k] })).sort((a, b) => b.r - a.r || a.k - b.k);
     for (const { k } of order) { if (left <= 0) break; whole[k] += 1; left -= 1; }
+    if (ps.seat) list.forEach(({ f }, k) => { if (whole[k] < 1 && Number(f.power) >= 1) { whole[whole.indexOf(Math.max(...whole))] -= 1; whole[k] = 1; } });
     return whole;
   };
   const next = factions.slice();

@@ -11,11 +11,11 @@ import {
   applyLegitimacyMultipliers,
   computeCriminalCaptureState,
   computeFactionRelationships, boycottReadsRelation, // BAR3-POWERS (C27440)
-  computePublicLegitimacy, seatHolderApartOf, // SEAT-10 U6 (CS12): the holder apart from the form, under the seat law (one specifier list: F31's line ceiling)
+  computePublicLegitimacy, trustInTheContest, seatHolderApartOf, // SEAT-10 U6 (CS12): the holder apart from the form, under the seat law (one specifier list: F31's line ceiling)
 } from '../factionDynamics.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { drawCouncilOfAKind } from './rulerKin.js'; // COHERENCE-POWERS 2B
-import { officeRowOf, seatTheRoster } from './seatedRoster.js'; // the grid's law (seat law 3): one power in the seat
+import { officeRowOf, seatTheRoster } from './seatedRoster.js'; import { standingConfigOf } from '../economy/prosperity.js'; import { standingOfPlace } from '../../domain/institutions/crisisAnswers.js'; // the grid's law (seat law 3): one power in the seat; R128: its figure without the crisis, and how the place stands
 import { provisionalDefenseLabelOf } from './provisionalDefense.js';
 import { rollsRegisterVii } from '../../domain/density/densityLaw.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
@@ -78,37 +78,39 @@ export const generatePowerStructure = (
       .map(name => name.toLowerCase()),
     priorities = getPriorities(config),
     instFlags = getInstFlags(config, institutions),
+    // under the grid's law a power's own figure is the one it has without a crisis: what a crisis does to it is what the houses do (R128, power/crisisFigures.js)
+    ownFlags = grid && config?.stressTypes?.length ? getInstFlags(standingConfigOf(config), institutions) : instFlags,
     stressFlags = getStressFlags(config, institutions),
     factions = /** @type {Array<any>} */ ([]),
     baseGovPower = tier === 'metropolis' ? 35 : tier === 'city' ? 33 : tier === 'town' ? 31 : 30,
-    merchantPower = Math.round(25 * priorityToMultiplier(instFlags.economyOutput)),
-    militaryPower = Math.round(23 * priorityToMultiplier(instFlags.militaryEffective)),
-    religiousPower = Math.round(22 * priorityToMultiplier(instFlags.religionInfluence)),
+    merchantPower = Math.round(25 * priorityToMultiplier(ownFlags.economyOutput)),
+    militaryPower = Math.round(23 * priorityToMultiplier(ownFlags.militaryEffective)),
+    religiousPower = Math.round(22 * priorityToMultiplier(ownFlags.religionInfluence)),
     criminalPower =
       instFlags.criminalEffective > 42 && (tier === 'city' || tier === 'metropolis' || instFlags.criminalEffective > 58) && (!['thorp', 'hamlet', 'village'].includes(tier) || hasMarketInstitution(nativeInstitutions)) // R6: a small place's guild power needs a market
         ? Math.round(12 * priorityToMultiplier(instFlags.criminalEffective))
         : 0,
     craftPower =
       tier !== 'thorp' && tier !== 'hamlet' && (tier !== 'village' || hasMarketInstitution(nativeInstitutions)) // R6: as the Thieves' Guild above
-        ? Math.round(17 * priorityToMultiplier(instFlags.economyOutput * 0.75 + 10))
+        ? Math.round(17 * priorityToMultiplier(ownFlags.economyOutput * 0.75 + 10))
         : 0,
     arcanePower =
-      instFlags.magicInfluence > 28 && (tier === 'city' || tier === 'metropolis')
-        ? Math.round(14 * priorityToMultiplier(instFlags.magicInfluence))
-        : instFlags.magicInfluence > 55 &&
+      ownFlags.magicInfluence > 28 && (tier === 'city' || tier === 'metropolis')
+        ? Math.round(14 * priorityToMultiplier(ownFlags.magicInfluence))
+        : ownFlags.magicInfluence > 55 &&
             (tier === 'town' || (grid && tier === 'village')) && // the grid's law: a village's Mages weigh where an arcane house stands (R-16)
             nativeInstitutions.some(function (inst) {
               var nameLower = nativeSemanticName(inst).toLowerCase();
               return nameLower.includes('mage') || nameLower.includes('wizard') || nameLower.includes('alchemist') || nameLower.includes('arcane');
             })
-          ? Math.round(9 * priorityToMultiplier(instFlags.magicInfluence))
+          ? Math.round(9 * priorityToMultiplier(ownFlags.magicInfluence))
           : 0,
     hasNobleInst = hasNobleHouseIn(nativeInstitutions), // BIRTH-1 D3: the noble house's words in one home (power/governanceLabelRoster.js)
     economyDisplacesNobles = priorities.economy > 70 && !hasNobleInst,
     hasRoyalSeat = nativeInstitutions.some(function (inst) {
       return nativeSemanticName(inst).toLowerCase().includes('royal seat');
     }),
-    nobleBasePower = Math.round(22 * priorityToMultiplier(instFlags.militaryEffective * 0.65 + instFlags.economyOutput * 0.1)),
+    nobleBasePower = Math.round(22 * priorityToMultiplier(ownFlags.militaryEffective * 0.65 + ownFlags.economyOutput * 0.1)),
     nobleInstMultiplier = hasNobleInst ? (hasRoyalSeat ? 1.9 : 1.7) : 1,
     nobleEconomyPenalty = economyDisplacesNobles ? 0.55 : 1,
     nobleTownAdjust = tier === 'town' ? (hasNobleInst ? 1.15 : 0.85) : 1,
@@ -686,9 +688,9 @@ export const generatePowerStructure = (
     legitimacyDefenseLabel,
     tier, resolveFortuneLawVersion(config), // FORTUNE-1 U3 (FS2): standing read against the size under the law the world was born under (one line: F31's ceiling)
   );
-  const standingRows = new Set(factions);
+  const calm = new Map(factions.map((f) => [f, f.power])); // the figures without the crisis (R128: a crisis moves what houses give)
   applyStressEventFactions(factions, hasStress, governingFaction, hasNobleInst, config, institutions, stressEntries || []);
-  const seated = grid ? seatTheRoster(factions, { tier, seat, settled: rollsRegisterVii(config), brought: factions.filter((f) => !standingRows.has(f)), institutions: nativeInstitutions, governmentHouse: govBody !== null, legitimacy: publicLegitimacy.govMultiplier, crisis: stressTypes, magic: generationWorldLaw.magicFunctions() ? priorities.magic : 0 }) : null;
+  const seated = grid ? seatTheRoster(factions, { tier, seat, settled: rollsRegisterVii(config), calm, entries: stressEntries || stressTypes.map((/** @type {string} */ type) => ({ type })), seed: config?._seed, place: standingOfPlace({ tier, economicState }), institutions: nativeInstitutions, governmentHouse: govBody !== null, legitimacy: trustInTheContest(publicLegitimacy, stressTypes, economicState, legitimacyDefenseLabel, tier, resolveFortuneLawVersion(config)), trusted: publicLegitimacy.govMultiplier > 1, crisis: stressTypes, magic: generationWorldLaw.magicFunctions() ? priorities.magic : 0 }) : null;
   if (seated) projection.told?.(seated);
   if (!grid) for (const f of factions) if (f.isGoverning) f.desc = occupiedSeatLine(f.faction, () => birthFactsOf({ institutions: nativeInstitutions, config: { ...config, stressTypes }, tier })) || f.desc; // TAIL-POWERS-2 P4: under an occupation the seat's line is its twin
   const standingForce = forceWordsOf(defenseFactsOf({ institutions: nativeInstitutions })); normalizeAndAnnotateFactions(factions, standingForce, { annotate: false }); // F1: the standing lines name the force that stands; SW-B1 (P51): annotated below, after the last power write
@@ -742,7 +744,7 @@ export const generatePowerStructure = (
     stressTypesArr, defenseFactsOf({ institutions: nativeInstitutions }), courtHoldersOf({ institutions: nativeInstitutions }).length > 0, config, // SEAT-10 U6: the born config, for the holder's row; R6: the soldiers line reads the place's forces; FAULTS-WATCH FR25 (c): the roster's court, the Legal row's own function
   );
 
-  return {
+  const made = {
     factions: factions,
     // Canonical "who governs" name. Sim consumers (factionProfile legitimacy
     // inheritance, ruling_authority governing-faction power, hook escalation,
@@ -759,6 +761,8 @@ export const generatePowerStructure = (
     publicLegitimacy,
     factionRelationships,
   };
+  if (seated?.moves.length) Object.assign(made, { crisisMoves: seated.moves }); // R128: what every house decided in the crises that stand
+  return made;
 };
 
 /** The power step's safety ratio (military over criminal, floored at 8; 1 with no flags). @param {any} instFlags @returns {number} */

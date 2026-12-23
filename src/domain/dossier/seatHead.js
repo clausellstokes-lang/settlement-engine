@@ -19,6 +19,7 @@ import { isVeiledPower } from '../people/cardVeil.js';
 import { governmentNameOf, seatPowerOf } from '../seat/governmentRecord.js';
 import { rulerNameBeside, rulerWordsOf } from '../seat/rulerTitleShown.js';
 import { printedGovernmentName } from '../../data/governmentGrid.js';
+import { curbLineOf } from '../seat/crisisCurb.js';
 import { whyLineOf } from '../seat/whyThisGovernment.js';
 import { governingModifierWordsOf } from '../display/governingModifierWords.js';
 import { powerDescShownOf, rulingChainOf } from './powerStrata.js';
@@ -71,6 +72,6 @@ export function seatHeadOf(settlement, { reader = false } = {}) {
     seat: { name: seatPowerOf(settlement), strength: text(row?.powerLabel) },
     ruler: person ? { name: person.shown, title: rulerWordsOf(settlement, person.name) || person.title } : null,
     absence,
-    why: text(whyLineOf(settlement, { audience: reader ? 'reader' : 'owner' })),
+    why: [text(whyLineOf(settlement, { audience: reader ? 'reader' : 'owner' })), reader ? '' : curbLineOf(settlement)].filter(Boolean).join(' '),
   };
 }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import '../../../styles/organicDevices.css';
 import '../../../styles/organicPowerRegister.css';
 import { Surface } from '../../organic/Manuscript.jsx';
@@ -8,6 +8,8 @@ import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
 import { derivePowerStrata, groupRelationships, crisisNoteFor, powerDescShownOf, withoutShownSentences } from '../../../domain/dossier/powerStrata.js';
 import { deriveFactionSupport, SUPPORT_BASIS } from '../../../domain/dossier/powerSupport.js';
+import { heldBackOf } from '../../../domain/institutions/houseBonds.js';
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { isVeiledPower } from '../../../domain/people/cardVeil.js';
 import { governmentOwnName, ownNameOf } from '../../../domain/display/powerOwnName.js';
 import { seatHeadOf } from '../../../domain/dossier/seatHead.js';
@@ -36,7 +38,7 @@ import { DossierSelf, useDossierEntities } from '../../dossier/DossierEntityCont
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { stabilityPrinted } from '../../../domain/display/stabilityWords.js';
 import { tieLineShown } from '../../../domain/display/tieLineShown.js';
-import { captureLabelOf, kindLabelOf, kindWordOf, powerMarkOf, directionWordOf, seatListNamed, seatListTitle, shareKnown, chipDirection, PANEL_PLACE, PANEL_RANK_WORD, titleAfter, seatShownOf, rosterShownOf, ladderShownOf, webShownOf, supportShownOf, panelShownOf } from './powerView.js';
+import { captureLabelOf, kindLabelOf, kindWordOf, powerMarkOf, directionWordOf, seatListNamed, seatListTitle, shareKnown, chipDirection, PANEL_PLACE, PANEL_RANK_WORD, titleAfter, seatShownOf, rosterShownOf, ladderShownOf, webShownOf, supportShownOf, houseNameShownOf, panelShownOf } from './powerView.js';
 
 /**
  * new/tabs/PowerTab.jsx: THE POWER TAB, the register (LOOK HOUSES 6, 2026-12-12), switched into the old tab's place and
@@ -136,6 +138,7 @@ function TheAccount({ account, conflict }) {
 
 /** PowerStrata :: ThePowers, each power an entry; the houses behind it always beneath (NO FOLDS F10). */
 function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader }) {
+  const holding = useMemo(() => (reader ? null : heldBackOf(settlement)), [settlement, reader]); // the maker's own page alone
   if (!powers.length) return null;
   return (
     <div className="lk-power-seat">
@@ -155,23 +158,50 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader })
               ], true)}>
             </Entry>
           );
-          if (!support.length) return <div key={`${p.name}-${i}`} className="lk-power-at">{entry}</div>;
+          const held = holding?.get(p.name) || [];
+          if (!support.length && !held.length) return <div key={`${p.name}-${i}`} className="lk-power-at">{entry}</div>;
           const groups = supportShownOf(groupSupportByBasis(support), settlement);
           return (
             <div key={`${p.name}-${i}`} className="lk-power-at">
               <Unfolded summary={entry}>
-                <p className="lk-power-label">Institutions behind this power ({support.length})</p>
+                {support.length > 0 && <p className="lk-power-label">Institutions behind this power ({support.length})</p>}
                 {groups.map((g) => (
                   <div key={g.why} className="lk-power-basis">
                     {g.why && !(reader && g.edges.every((e) => e.basis === 'authored')) && <p className="lk-power-why">{g.why}</p>}{/* row 517: no reader is told what the maker chose by hand */}
                     <Roll items={g.edges.map((edge) => ({ name: <InstitutionLink name={edge.name} settlement={settlement} style={LOOK_LINK_STYLE} /> }))} />
                   </div>
                 ))}
+                {held.length > 0 && <HoldingBack held={held} settlement={settlement} />}
               </Unfolded>
             </div>
           );
         })}
       </SectionFold>
+    </div>
+  );
+}
+
+/** THE HOUSES THAT HOLD BACK from a power a crisis lifts (R129), those with one reason together: two people at odds, or two powers in conflict. */
+function HoldingBack({ held, settlement }) {
+  const person = (npc) => <EntityLink id={entityIdFor('npc', npc, npc.name)} type="npc" fallback={npc.name} style={LOOK_LINK_STYLE} />;
+  const reasons = new Map();
+  for (const h of orderByName(held, (x) => houseNameShownOf(x.house, settlement))) {
+    const why = h.tie ? `${h.tie.a.id} ${h.tie.b.id}` : h.quarrel.join(' ');
+    reasons.set(why, [...(reasons.get(why) || []), h]);
+  }
+  return (
+    <div className="lk-power-basis">
+      <p className="lk-power-why">Holding back</p>
+      {[...reasons].map(([why, houses]) => {
+        const { tie, quarrel } = houses[0];
+        return (
+          <p key={why} className="lk-power-held">
+            {houses.map(({ house }, i) => <span key={house}>{i > 0 && ', '}<InstitutionLink name={house} settlement={settlement} style={LOOK_LINK_STYLE} /></span>)}{': '}
+            {tie ? <>{person(tie.a)} and {person(tie.b)} are {tie.type === 'enemy' ? 'enemies' : 'rivals'}.</>
+              : <RegisterMentions text={`${powerNameWithArticle(quarrel[0], false)} and ${powerNameWithArticle(quarrel[1], false)} are in conflict.`} />}
+          </p>
+        );
+      })}
     </div>
   );
 }
@@ -190,8 +220,8 @@ function kindShownOf(settlement, name, archetype, reader) {
   return kindWordOf(name, readerChipOf(settlement, name, archetype, reader), reader ? null : row);
 }
 
-/** The two reasons that are said over the houses they hold for (row 1081); every other house stands under no caption, first. */
-const CAPTIONED = Object.freeze([SUPPORT_BASIS.founded, SUPPORT_BASIS.authored]);
+/** The reasons that are said over the houses they hold for (row 1081), what moved there in a crisis among them (R128: "Until the siege ends"); every other house stands under no caption, first. */
+const CAPTIONED = Object.freeze([SUPPORT_BASIS.founded, SUPPORT_BASIS.authored, ...Object.values(SUPPORT_BASIS.crisis)]);
 /** PowerStrata :: groupSupportByBasis, less the captions that say no more than the heading. */
 function groupSupportByBasis(support) {
   const byBasis = new Map(support.some((edge) => !CAPTIONED.includes(edge.why)) ? [['', []]] : []);

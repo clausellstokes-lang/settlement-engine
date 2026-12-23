@@ -31,6 +31,7 @@ import { nameOf } from '../rulingPower.js';
 import { withOwnMoved } from '../seat/governmentRecord.js';
 import { applyFactionRenameToSettlement } from '../factionRename.js'; // TOWN SECOND 7: a step's own renames, read through
 import { PLACE_BREAKDOWN_KEY, withRulerPlaceCut, withoutPlaceRow } from '../factions/legitimacyPlace.js';
+import { raisePushed, settlePushed } from './pushedPowers.js'; // a major power the sliders raise
 
 /** THE COUPLING: a house's part of the town's support moves the shares point for point. The owner may say softer or stronger. */
 export const BACKS_COUPLING = 1;
@@ -228,7 +229,8 @@ function throughRenames(before, renamed) {
 
 /**
  * THE END OF A STEP IN EDIT MODE, ONE ORDER AT ONE CALL SITE (the chair's ruling of 16:27 UTC on 2026-12-20; the door calls it after a
- * kind succeeds): the kind has run (the seam of weight inside its kinds); THE FEED, always; THE PASS of the ruler's place
+ * kind succeeds): the kind has run (the seam of weight inside its kinds); THE FEED, always, with a major power the sliders name raised
+ * before it and one they name no more gone after it (`pushedPowers.js`); THE PASS of the ruler's place
  * (`withRulerPlaceCut`) where and only where the step moved a listed power's share, the governing row or public legitimacy; then
  * INCOME SHARES 1's reckoner.
  * @template {Rec} T
@@ -240,7 +242,8 @@ export function stepEnd(before, after, renamed = null) {
   // A STEP'S OWN RENAMES (TOWN SECOND 7; the chair's ruling of 19:41 UTC, point 2): `before` is read through them, by the same cascade
   // the step ran, so an old name in it reads as its new name and a rename alone moves nothing here; a step with no renames reads `before`
   const was = Array.isArray(renamed) && renamed.length ? throughRenames(before, renamed) : before;
-  const fed = feedBacks(freshShares(was, freshScore(was, after)));
+  const clean = freshShares(was, freshScore(was, after));
+  const fed = settlePushed(clean, feedBacks(raisePushed(clean)));
   const passed = powerMoved(was, fed) ? withRulerPlaceCut(fed) : fed;
   // INCOME SHARES 1's reckoner, its one pure function, is laid here when it exists (the chair's ruling): no call yet.
   return passed;
@@ -248,24 +251,27 @@ export function stepEnd(before, after, renamed = null) {
 
 /**
  * THE RECEIPT OF THE STEP'S END (the town editor's R1: every difference a step makes is listed): what `stepEnd` changed of the record
- * the kind returned, as delta lines: each power's row by the field that moved (its share, its word, its carried shift), and public
- * legitimacy as a part of the powers' record.
+ * the kind returned, as delta lines: each power's row by the field that moved (its share, its word, its carried shift), a power the
+ * sliders raised or let go, and public legitimacy as a part of the powers' record.
  * @param {Rec} kindMade the record the kind returned @param {Rec} ended the record `stepEnd` returned
- * @returns {Array<{ op: 'change', thing: { kind: string, name: string }, field: string, cause: string }>}
+ * @returns {Array<{ op: 'change' | 'add' | 'remove', thing: { kind: string, name: string }, field?: string, cause: string }>}
  */
 export function stepEndLines(kindMade, ended) {
   if (kindMade === ended) return [];
-  /** @type {Array<{ op: 'change', thing: { kind: string, name: string }, field: string, cause: string }>} */
+  /** @type {Array<{ op: 'change' | 'add' | 'remove', thing: { kind: string, name: string }, field?: string, cause: string }>} */
   const out = [];
   const was = new Map(rows(kindMade?.powerStructure?.factions).map((f) => [String(nameOf(f)), f]));
   for (const f of rows(ended?.powerStructure?.factions)) {
     const name = String(nameOf(f));
     const g = was.get(name);
-    if (!g || g === f) continue;
+    if (!g) { out.push({ op: 'add', thing: { kind: 'power', name }, cause: 'maker_backs' }); continue; }
+    if (g === f) continue;
     for (const field of ['power', 'powerLabel', BACKS_SHIFT]) {
       if (JSON.stringify(f[field]) !== JSON.stringify(g[field])) out.push({ op: 'change', thing: { kind: 'power', name }, field, cause: 'maker_backs' });
     }
   }
+  const stands = new Set(rows(ended?.powerStructure?.factions).map((f) => String(nameOf(f))));
+  for (const name of was.keys()) if (!stands.has(name)) out.push({ op: 'remove', thing: { kind: 'power', name }, cause: 'maker_backs' });
   if (JSON.stringify(kindMade?.powerStructure?.publicLegitimacy) !== JSON.stringify(ended?.powerStructure?.publicLegitimacy)) {
     out.push({ op: 'change', thing: { kind: 'part', name: 'powerStructure' }, field: 'publicLegitimacy', cause: 'ruler_place' });
   }

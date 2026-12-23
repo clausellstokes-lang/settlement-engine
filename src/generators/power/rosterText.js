@@ -68,6 +68,9 @@ function foldedInto(gone, finalRoster) {
   return out;
 }
 
+/** What a power that joined the list after the sentences were written had. @type {Readonly<{ standing: string, rank: number }>} */
+const NO_STANDING = Object.freeze({ standing: '', rank: -1 });
+
 /**
  * The descriptions' standing sentences settled to the final roster. `annotated` is the roster the power step's
  * standing sentences were written on (standingRosterOf, taken before the resize). A power whose sentence the final
@@ -90,7 +93,10 @@ export function settleStandingToRoster(powerStructure, annotated, force) {
     // COHERENCE-POWERS-7 (#291): a density-law rival is minted as a copy of its host, its host's standing sentence included;
     // a power new to the roster whose description ends in another power's old sentence settles from it (POWERS-11: by desc)
     const host = before.get(name) ? null : hostByStanding(String(f?.desc || ''), before);
-    const old = before.get(name) || (host ? before.get(host) : undefined);
+    // under the governments' own law a power its houses alone raised (domain/seat/majorPowers.js) joined after the sentences were written:
+    // it had none, and takes the final list's as every other power does
+    const joined = !host && !f?.contestsNiche && /** @type {{ seat?: unknown }} */ (powerStructure)?.seat ? NO_STANDING : undefined;
+    const old = before.get(name) || (host ? before.get(host) : joined);
     const now = after.get(name);
     if (!old || !now || old.standing === now.standing) return f;
     // COHERENCE-POWERS-7 (cold list REVIEW-W2A-3 #109 #713): a sentence the final roster no longer gives is settled

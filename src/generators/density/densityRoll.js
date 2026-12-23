@@ -559,8 +559,12 @@ export function rollDensityPlan(input) {
     : (Number.isFinite(Number(input.massOverride))
       ? Math.max(0, Math.round(Number(input.massOverride)))
       : null);
-  let factionCount = seatAll ? Math.max(1, ordered.length) : rolledFactionCount;
-  const namedMass = massOverride ?? rolledMass;
+  // EVERY POWER THE PLACE RAISED STANDS where the government stands beside the powers (the owner, 2026-12-23: every settlement has every major
+  // power and lists the ones something there supports); a niche's second claimant comes beside them, never in a power's place
+  const everyPower = !seatAll && Boolean(input.governmentStandsBeside);
+  let factionCount = seatAll ? Math.max(1, ordered.length) : everyPower ? Math.max(1, ordered.length) + doubledNiches : rolledFactionCount;
+  // a person for each power, as far as the size's own number of people goes
+  const namedMass = massOverride ?? (everyPower ? Math.max(rolledMass, Math.min(factionCount, bands.mass.max)) : rolledMass);
 
   // ⚠ FEASIBILITY, RESOLVED IN THE BAND'S FAVOUR. R17 forbids an NPC-less
   // faction and §810.2b forbids mass outside the band, so when a retune makes
@@ -572,7 +576,7 @@ export function rollDensityPlan(input) {
   const marked = seatAll ? [] : ordered.filter((p) => !p.isGoverning && (input.crisisSeatKeys || []).includes(p.key));
   const crisisSeats = input.governmentStandsBeside ? marked : marked.slice(0, 1);
   const seatFloor = 1 + crisisSeats.length;
-  const factionCeiling = Math.max(seatFloor, Math.min(namedMass, ordered.length || 1));
+  const factionCeiling = everyPower ? factionCount : Math.max(seatFloor, Math.min(namedMass, ordered.length || 1));
   const factionsSqueezed = factionCount > factionCeiling;
   factionCount = Math.max(seatFloor, Math.min(factionCount, factionCeiling));
 

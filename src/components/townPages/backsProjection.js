@@ -59,10 +59,10 @@ export function backsProjection(before, after) {
   // the kinds of line keep their order; inside a kind the powers stand A to Z (LISTS 1, row 19)
   const powers = orderByName([...b.rows], ([name]) => name);
   for (const [name, now] of powers) {
-    const was = a.rows.get(name);
-    if (!was) continue;
+    const was = a.rows.get(name) || { power: 0, word: '', stand: 'none' }; // a power the sliders raise comes from nought
     if (was.power !== now.power) lines.push(influenceLine(name, was.power, now.power, was.word !== now.word && now.word ? now.word : null));
   }
+  for (const [name, was] of orderByName([...a.rows].filter(([n]) => !b.rows.has(n)), ([n]) => n)) lines.push(influenceLine(name, was.power, 0, null)); // and one they let go falls to it
   if (b.most && b.most !== a.most) lines.push(mostInfluenceLine(b.most));
   for (const [name, now] of powers) {
     const was = a.rows.get(name);

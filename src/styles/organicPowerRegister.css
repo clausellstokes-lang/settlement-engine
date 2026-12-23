@@ -20,6 +20,7 @@
 /* The houses behind a power: the basis said once, the names a roll beneath it. */
 .lk-power-page .lk-power-label { font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); margin: 0.2rem 0 0.3rem; }
 .lk-power-page .lk-power-why { font-size: var(--lk-t4); color: var(--_ink-secondary); margin: 0.3rem 0 0.15rem; }
+.lk-power-page .lk-power-held { margin: 0.15rem 0; }
 /* Each power stands in its own landing element (the link's focus): the hairline is given back between two of them. */
 .lk-power-page .lk-power-at + .lk-power-at { border-top: 1px solid var(--_hairline); }
 .lk-power-page .lk-power-at > .lk-fold { border-top: 0; }

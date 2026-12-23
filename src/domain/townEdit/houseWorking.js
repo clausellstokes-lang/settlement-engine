@@ -109,7 +109,7 @@ const CRISIS_STEPS = Object.freeze(['resolveStress', 'isolationPass', 'stressCon
  */
 export const WORKED_PARTS = Object.freeze(['economicState', 'powerStructure', 'availableServices', 'spatialLayout',
   'structuralViolations', 'structuralSuggestions', 'resourceAnalysis', 'economicViability', 'settlementReason',
-  'defenseProfile', 'conflicts']);
+  'defenseProfile', 'conflicts', 'crisisHolds']);
 
 /**
  * The streams' root: the record's own `_seed`, else its id.
@@ -234,6 +234,8 @@ export const UNIT_RULES = Object.freeze({
   'powerStructure.conflicts': quarrelKey,
   'powerStructure.factions': 'whole',
   'powerStructure.factionRelationships': 'whole',
+  'powerStructure.crisisMoves': 'whole',
+  crisisHolds: 'whole',
   'economicState.incomeSources': 'whole',
   'economicState.activeChains': 'whole',
   // three whose figures add up among themselves (REMOVING 1): a figure of the record beside one of the working is no sum

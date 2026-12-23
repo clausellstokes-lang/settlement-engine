@@ -55,24 +55,26 @@ import { isCriminalInstitution } from '../corruption.js';
 import { editedValueOf } from '../servedEditRecords.js';
 import { BACKS_SEPARATOR, backsNamesOf, formatBacksValue, parseBacksPush, parseBacksValue } from '../userEditLines.js';
 import { orderByName } from '../display/nameOrder.js'; // the editing page's order of the powers, A to Z (TOWN SECOND 5)
-import { backingRowFor } from '../../data/institutionBacking.js'; import { baseRowOf } from '../institutions/backingBase.js'; // POWER LAW (unit 5): the base of a house's support, in layers
+import { backingRowFor } from '../../data/institutionBacking.js'; import { baseContextOf, baseReaderOf } from '../institutions/backingBase.js'; // POWER LAW (unit 5): the base of a house's support, in layers
+import { powerOfCrisis, sharesAfterMove } from '../institutions/crisisMoves.js'; // R128: what a house moves in a crisis
 import { FACE_SEAT, faceOfInstitution, familyOfInstitution, isFabricInstitution } from '../../data/institutionalCatalog.js';
 import { powerKindOf } from '../facts/powerKind.js'; // POINT 124b K3-2 (4): the stored craft verdict
 import { markIsThePower } from '../seat/governmentRecord.js';
 
 /**
- * The four reasons a house stands behind a power:
+ * The five reasons a house stands behind a power:
  *   founded   the exact `factionSource` mark, this power raised the house;
  *   aligned   the house's category names this power's domain (the broad signal);
- *   default   neither holds, so the house answers to the ruling power;
+ *   crisis    the house moved a part of its backing there while a crisis stands (R128);
+ *   default   none holds, so the house answers to the ruling power;
  *   authored  the DM named the powers (the `backs` edit), replacing every derived reason.
- * @typedef {'founded'|'aligned'|'default'|'authored'} SupportBasisKind
+ * @typedef {'founded'|'aligned'|'crisis'|'default'|'authored'} SupportBasisKind
  */
 
 /**
  * The loose settlement fields this derivation reads (structurally typed, no
  * `any`, so the domain any-cast ratchet stays flat).
- * @typedef {{ faction?: string, name?: string, category?: string, power?: number }} SupportFaction
+ * @typedef {{ faction?: string, name?: string, category?: string, power?: number, hidden?: boolean }} SupportFaction
  * @typedef {{ name?: string, priorityCategory?: string, category?: string, factionSource?: string }} SupportInstitution
  * @typedef {{ powerStructure?: { factions?: SupportFaction[] }, institutions?: SupportInstitution[] }} SupportSettlement
  */
@@ -107,6 +109,23 @@ export const ALIGNED_BASIS = Object.freeze({
 
 // The `founded` basis phrase (the exact factionSource signal).
 const FOUNDED_BASIS = 'Raised by this power';
+/** The `crisis` basis phrase, by the crisis (R128): how long the house stands there. @type {Readonly<Record<string, string>>} */
+export const CRISIS_BASIS = Object.freeze({
+  under_siege: 'Until the siege ends',
+  wartime: 'Until the war ends',
+  monster_pressure: 'Until the attacks stop',
+  plague_onset: 'Until the sickness passes',
+  famine: 'Until the famine ends',
+  indebted: 'Until the debt is paid',
+  occupied: 'Until the occupation ends',
+  slave_revolt: 'Until the revolt ends',
+  insurgency: 'Until the unrest ends',
+  religious_conversion: 'While the faiths are divided',
+  mass_migration: 'Until the newcomers have settled',
+  succession_void: 'Until there is an heir',
+  politically_fractured: 'While nobody agrees who decides',
+  recently_betrayed: 'Until trust returns',
+});
 // The `default` basis phrase (X-45): a house of no power's own kind answers to the ruler.
 const DEFAULT_BASIS = 'Under the ruling power, with no power of its own kind here';
 // The `authored` basis phrase (X-45): the DM named the powers.
@@ -116,13 +135,14 @@ const AUTHORED_BASIS = 'Chosen by you';
 export const SUPPORT_BASIS = Object.freeze({
   founded: FOUNDED_BASIS,
   aligned: ALIGNED_BASIS,
+  crisis: CRISIS_BASIS,
   default: DEFAULT_BASIS,
   authored: AUTHORED_BASIS,
 });
 
 /** The rank a reason sorts by inside a power's bucket: the DM's word, then the exact mark,
- *  then the broad signal, then the default. */
-const BASIS_RANK = Object.freeze({ authored: 0, founded: 1, aligned: 2, default: 3 });
+ *  then the broad signal, then what moved in a crisis, then the default. */
+const BASIS_RANK = Object.freeze({ authored: 0, founded: 1, aligned: 2, crisis: 3, default: 4 });
 
 /**
  * THE `backs` EDIT'S SPELLING (X-45). The DM's list lives in the house's own edit record
@@ -198,7 +218,13 @@ function powerIndex(settlement) {
   };
   /** @param {string} name @returns {string} */
   const archOf = (name) => archByName.get(name) || A.OTHER;
-  return { roster, ruler, leaderOf, archOf };
+  /** The power a crisis's move of this kind lands on: one that works in secret is never named by it. @param {string} arch @returns {string | null} */
+  const openLeaderOf = (arch) => {
+    const led = leaderOf(arch);
+    if (!led || !factions.some((f) => f.hidden === true && nameOf(f) === led)) return led;
+    return nameOf(factions.filter((f) => f.hidden !== true && archByName.get(String(nameOf(f))) === arch).sort((x, y) => (Number(y.power) || 0) - (Number(x.power) || 0))[0]) || null;
+  };
+  return { roster, ruler, leaderOf, openLeaderOf, archOf };
 }
 
 /**
@@ -235,11 +261,27 @@ export function houseBaseOf(settlement) {
  * old line of names alone, a founding mark and the default stand as in `houseBacksOf`. Read for membership alone, by the cast
  * (`generators/people/castPowers.js`) and its three twins (`townEdit/addPerson.js`, `townEdit/houseCrisis.js`,
  * `generators/power/rulerKin.js`); influence, the feed and every page read `houseBacksOf`.
+ * ONE THING OF A CRISIS IS READ HERE TOO (R128): a power that no house's own row stands behind, and that stands because houses moved
+ * to it, is made of those houses while the crisis lasts (a besieged thorp's Military is its shepherds and farmers), so they are its
+ * members, and the one that gave it most speaks for it. A power the crisis raised of its own brings its own speaker and needs none.
  * @param {SupportSettlement} settlement
  * @returns {Map<string, HouseBack[]>}
  */
 export function houseOwnBacksOf(settlement) {
-  return readBacks(settlement, false, false);
+  const own = readBacks(settlement, false, false);
+  if (!/** @type {{ stress?: unknown }} */ (settlement)?.stress) return own;
+  const { moves } = baseContextOf(settlement, backingArchetypeOf);
+  if (!moves?.size) return own;
+  const { ruler, openLeaderOf } = powerIndex(settlement);
+  const housed = new Set([...own.values()].flat().filter((b) => b.share * b.weight > 0).map((b) => b.faction));
+  for (const [house, move] of moves) {
+    const row = backingRowFor(house);
+    const power = move.to === 'own' ? null : openLeaderOf(move.to);
+    if (!row || !power || power === ruler || housed.has(power)) continue;
+    const { given } = sharesAfterMove(row.shares, move);
+    if (given > 0) own.set(house, [...(own.get(house) || []), { faction: power, basis: 'crisis', why: CRISIS_BASIS[move.crisis], share: given, weight: row.weight }]);
+  }
+  return own;
 }
 
 /**
@@ -343,7 +385,7 @@ function readBacks(settlement, withPush, withBase = true) {
   const factions = settlement?.powerStructure?.factions;
   const institutions = settlement?.institutions;
   if (!Array.isArray(factions) || !Array.isArray(institutions)) return byHouse;
-  const { roster, ruler, leaderOf, archOf } = powerIndex(settlement);
+  const { roster, ruler, leaderOf, openLeaderOf, archOf } = powerIndex(settlement);
   // THE DM'S WORD, read once through the settlement-level walk of the edit records (the
   // one read of `_userEdits` the observed-shape register banks), keyed by roster index.
   /** @type {Map<number, unknown>} */
@@ -356,6 +398,7 @@ function readBacks(settlement, withPush, withBase = true) {
   // the makers' lists, where a house the maker spoke for is tied to a hidden power
   const hidden = hiddenPowerFolds(settlement);
   const townTies = hidden.size && authoredBacks.size ? readBacks(withoutBacksEdits(settlement), true, withBase) : null;
+  const baseRow = withBase ? baseReaderOf(settlement, backingArchetypeOf) : null;
   /** @type {Map<string, HouseBack[]> | null} the base, read once where a house carries a push */
   let base = null;
 
@@ -363,7 +406,8 @@ function readBacks(settlement, withPush, withBase = true) {
     const inst = institutions[index];
     const key = String(inst?.name || '');
     if (!key) continue;
-    const row = withBase ? baseRowOf(backingRowFor(key), settlement, inst, backingArchetypeOf) : backingRowFor(key); // POWER LAW (unit 5; the chair's ruling of 20:24 UTC on 2026-12-20): the row's nature, the form of rule, the crises standing
+    const row = baseRow ? baseRow(backingRowFor(key), inst) : backingRowFor(key); // POWER LAW (unit 5; the chair's ruling of 20:24 UTC on 2026-12-20): the row's nature, the form of rule, the crises standing
+    const moved = /** @type {import('../institutions/backingBase.js').BaseRow | null} */ (row)?.moved;
     const weight = row ? row.weight : 1;
     /** @type {HouseBack[]} */
     const list = [];
@@ -376,6 +420,11 @@ function readBacks(settlement, withPush, withBase = true) {
       if (have) have.share += share; // the first landing keeps its phrase (the larger share lands first)
       else list.push({ faction: spelled, basis, why, share, weight });
       return true;
+    };
+    /** What the house moved in a crisis (R128), landed after its own shares: a power it backs anyway keeps its own phrase. @param {number} share */
+    const addMoved = (share) => {
+      const to = moved && (moved.to === 'own' ? nameOf(/** @type {never} */ (powerOfCrisis(factions, moved.crisis))) : openLeaderOf(moved.to));
+      if (moved && to) add(to, 'crisis', CRISIS_BASIS[moved.crisis], share);
     };
     // A MAKER'S PUSH (TOWN SECOND 5) is laid on the house's base; with the pushes set aside the house reads as one no maker touched
     const push = authoredBacks.has(index) ? parseBacksPush(authoredBacks.get(index), (n) => roster.has(n.toLowerCase())) : null;
@@ -403,7 +452,9 @@ function readBacks(settlement, withPush, withBase = true) {
       continue;
     }
     // THE EXACT MARK: factionSource names the power that raised the house, which takes it whole.
-    if (inst.factionSource && add(String(inst.factionSource), 'founded', FOUNDED_BASIS, 1)) {
+    if (inst.factionSource && add(String(inst.factionSource), 'founded', FOUNDED_BASIS, 1 - (moved?.part || 0))) {
+      if (moved) addMoved(moved.part);
+      list.sort((x, y) => y.share - x.share);
       byHouse.set(key, list);
       continue;
     }
@@ -421,6 +472,7 @@ function readBacks(settlement, withPush, withBase = true) {
         const target = leaderOf(row.fallback);
         if (target) add(target, 'aligned', alignedWhy(row.fallback), lapsed);
       }
+      if (moved) addMoved(moved.share);
     } else {
       // A house the catalogue does not place (custom content, a stranger): the economy tag's
       // category alignment, whole, as before.
@@ -767,10 +819,11 @@ export function deriveFactionSupport(settlement) {
   const seated = governingFactionOf(/** @type {any} */ (settlement));
   const oweOfficeOnly = markIsThePower(/** @type {any} */ (settlement).powerStructure) && /** @type {any} */ (settlement).powerStructure.seat.kind !== 'government' ? alignedWhy('government') : null;
   const backs = houseBacksShownOf(settlement); // BAR6-POWERS (10f-backs): the page's reading
-  // a crisis leans a part of every house's backing toward the powers it raises (`CRISIS_LEANS`): that part alone puts no house behind
-  // them (an almshouse is not the Military's because the city is besieged). The town read without its crises says who stands there.
+  // in a place born before the law of the governments a crisis leans a part of every house's backing toward the powers it raises
+  // (`CRISIS_LEANS`): that part alone puts no house behind them (an almshouse is not the Military's because the city is besieged), and the
+  // town read without its crises says who stands there. Under that law a house that moved chose to (R128), and stands on the list.
   const { stress } = /** @type {{ stress?: unknown }} */ (settlement);
-  const calm = (Array.isArray(stress) ? stress.length : stress) ? houseBacksShownOf(/** @type {SupportSettlement} */ ({ ...settlement, stress: null })) : backs;
+  const calm = (Array.isArray(stress) ? stress.length : stress) && !baseContextOf(settlement, backingArchetypeOf).moves ? houseBacksShownOf(/** @type {SupportSettlement} */ ({ ...settlement, stress: null })) : backs;
   /** Does this back put the house on the power's list? @param {HouseBack} back */
   const counts = (back) => {
     // a share at nought backs nobody (the powers chair's ruling of 2026-12-21): the list and its count read only backs above
