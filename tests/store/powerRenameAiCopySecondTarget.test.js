@@ -49,7 +49,7 @@ const noKind = (r) => { const x = clone(r); for (const f of x?.powerStructure?.f
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const [seed, settType] of [['dp-town-14', 'town'], ['dp-hamlet-66', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
+  for (const [seed, settType] of [['dp-town-4', 'town'], ['dp-town-14', 'town'], ['dp-hamlet-66', 'hamlet']]) born[seed] = generateSettlementPipeline({ ...birthConfig({ settType }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
 }, HEAVY);
 
 /** a narrated save whose AI copy is the record (the narration starts from its deep clone) @param {any} rec @param {any} [copy] */
@@ -76,8 +76,9 @@ const unlikeRecord = (st) => {
 };
 
 describe('(a) the copy comes back byte for byte', () => {
-  it('C dp-town-14: "Military/Guard" renamed "Military/Guard II" and back; "Military supply" never moves', async () => {
-    const rec = born['dp-town-14'];
+  // Re-aimed dp-town-14 to dp-town-4 on 2026-12-23 (the tuning deals the towns again): the lowest dp-town with both the power and the service.
+  it('C dp-town-4: "Military/Guard" renamed "Military/Guard II" and back; "Military supply" never moves', async () => {
+    const rec = born['dp-town-4'];
     const i = rec.powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Military');
     expect(i).toBeGreaterThanOrEqual(0);
     expect(JSON.stringify(rec), 'the service the reader saw').toContain('Military supply');
