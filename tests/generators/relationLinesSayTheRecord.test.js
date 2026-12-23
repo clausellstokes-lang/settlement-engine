@@ -61,7 +61,8 @@ const BIRTHS = /** @type {Array<[string, string, string]>} */ ([
   // "about as strong" is hamlet-10 (10 27 115 of 200)
   ['r2r-hamlet-10', "the commander's agreement", 'is now about as strong as'],
   // RE-KEYED BY IDENTITY 2026-11-15 (TAIL-POWERS-B-4, P31 (5), a declared move): under an occupation no taxes are said
-  ['r2s-occupied-town-2', 'keeps order and collects the taxes', 'The Guild Council holds the seat; Religion tells people'], // NAMES-1 (CN1): the article; RE-AIMED 2026-12-21 (the chair's ruling: "Religion" takes no article)
+  // RE-AIMED 2026-12-23 (DIAL 5): r2s-occupied-town-2 -> -3 (the Guild Council -> the Council of Notables), the lowest of the family whose seat and faith hold the ordained row; the powers moved (3d53e4737e)
+  ['r2s-occupied-town-3', 'keeps order and collects the taxes', 'The Council of Notables holds the seat; Religion tells people'], // NAMES-1 (CN1): the article; RE-AIMED 2026-12-21 (the chair's ruling: "Religion" takes no article)
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit; the seat lane's U6 and fortune's figures): r2r-metropolis-39's roster
   // lit holds no Noble Houses; the lowest r2r-metropolis whose Suppressed Noble Houses hold a row with
   // the seat is metropolis-2 (2 12 14 32 of 200)
