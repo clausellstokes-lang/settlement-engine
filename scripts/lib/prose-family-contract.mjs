@@ -287,16 +287,20 @@ const EXPECTED_ROOTS = new Map([
 // pulseHistory[].consequenceOutcomes[] and selectedOutcomes[] .metadata.warRulingRead.kind/.reason, 1/1 each (no war ruling is read in this year,
 // as at the tail close). Totals 64/1525/5308 -> 60/1429/5261; pulseHistory 51/1507/5176 -> 47/1410/5110; regionalLog
 // 2/3/113 -> 2/4/132; bytes 8408 -> 7803; digest 85f41b79 -> e556ab7b.
+// RE-RECORDED 2026-12-23, THE LAST RECORDING (DIAL 6; the owner's signing of 2026-12-20, 19:28:49 UTC), IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY.
+// The cause at the voice contract's copy. scalarRows 37183 -> 37333; news 404/2635/404 -> 407/2661/408; the regional log 68/68 -> 55/55, and pulses 0 and 2 log no
+// regional event (as pulse 2 before 2026-11-05). FOUR identities arrive, consequenceOutcomes[] and selectedOutcomes[] .metadata.warRulingRead.kind/.reason, 1/1 each;
+// one leaves, resolvedStressors[].type (no crisis ends in this year). Totals 60/1429/5261 -> 63/1431/5130; bytes 7803 -> 8278; digest e556ab7b -> 1d6fdcf4.
 const EXPECTED_CORPUS = Object.freeze({
-  scalarRows: 37183, canonEventLogEntries: 1, wizardNewsFinalEntries: 404,
-  wizardNewsAccumulatedEntries: 2635, wizardNewsUnique: 404, pulseHistory: 12,
-  regionalEventLog: 68, regionalEventLogUnique: 68, aiChronicle: 1,
+  scalarRows: 37333, canonEventLogEntries: 1, wizardNewsFinalEntries: 407,
+  wizardNewsAccumulatedEntries: 2661, wizardNewsUnique: 408, pulseHistory: 12,
+  regionalEventLog: 55, regionalEventLogUnique: 55, aiChronicle: 1,
 });
-const EXPECTED_REGIONAL_ROOTS = Object.freeze([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+const EXPECTED_REGIONAL_ROOTS = Object.freeze([1, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
 const EXPECTED_FAMILY_TOTALS = Object.freeze([
   { family: 'chronicle', identities: 7, distinctValues: 7, occurrences: 7 },
-  { family: 'pulseHistory', identities: 47, distinctValues: 1410, occurrences: 5110 },
-  { family: 'regionalLog', identities: 2, distinctValues: 4, occurrences: 132 },
+  { family: 'pulseHistory', identities: 50, distinctValues: 1412, occurrences: 5014 },
+  { family: 'regionalLog', identities: 2, distinctValues: 4, occurrences: 97 },
   { family: 'timeline', identities: 4, distinctValues: 8, occurrences: 12 },
 ]);
 // 2026-10-02 (THE VOICE PROGRAM wave 1, the owner: "Updates like these need to reflect actions not to potential"):
@@ -351,9 +355,9 @@ const EXPECTED_FAMILY_TOTALS = Object.freeze([
 // scalarRows 38127 → 38197; the news layer 415/2622/417 → 417/2627/419 (two introductions, applied|boom and applied|urban_fabric; at
 // news-voice-contract.mjs's RE-RECORDED block); canonEventLogEntries 1, pulseHistory 12, the regional log 71/71 and aiChronicle 1
 // hold. NO IDENTITY ARRIVES OR LEAVES AND NO ROW MOVES: totals 64/1525/5308, the family totals, bytes 8408 and digest 85f41b79 hold.
-const EXPECTED_TOTALS = Object.freeze({ families: 4, identities: 60, distinctValues: 1429, occurrences: 5261 });
-const EXPECTED_ROWS_BYTES = 7803; // the close of the round BAR3 (2026-11-15, ruling OC1): 7806 → 8408, the four identities arrive again; the close of the tail round (2026-11-15): 8408 → 7806, four identities leave; STYLE-2-MERGE-7 closing act 4: 8404 → 8408 (the final tip's re-key); MERGE-WAVE (FIX-PUBLIC-VEIL merge): 7523 → 7823, two identities arrive; MERGE-TRAIN (ALLEGIANCE-CAR1 merge): 7823 → 7798, two in and two out; (ALLEGIANCE-CAR2 merge): 7798 → 8098, two in; (ALLEGIANCE-CAR3 merge): 8098 → 8401, four in and two out; STYLE-2-PULSE-FOLLOWUP: 8401 → 8404, distinct counts only
-const EXPECTED_ROWS_SHA256 = 'e556ab7b353cfd26a731f89b32ed6b0c57c267a3b3808b86523be65055cde9cc';
+const EXPECTED_TOTALS = Object.freeze({ families: 4, identities: 63, distinctValues: 1431, occurrences: 5130 });
+const EXPECTED_ROWS_BYTES = 8278; // the close of the round BAR3 (2026-11-15, ruling OC1): 7806 → 8408, the four identities arrive again; the close of the tail round (2026-11-15): 8408 → 7806, four identities leave; STYLE-2-MERGE-7 closing act 4: 8404 → 8408 (the final tip's re-key); MERGE-WAVE (FIX-PUBLIC-VEIL merge): 7523 → 7823, two identities arrive; MERGE-TRAIN (ALLEGIANCE-CAR1 merge): 7823 → 7798, two in and two out; (ALLEGIANCE-CAR2 merge): 7798 → 8098, two in; (ALLEGIANCE-CAR3 merge): 8098 → 8401, four in and two out; STYLE-2-PULSE-FOLLOWUP: 8401 → 8404, distinct counts only
+const EXPECTED_ROWS_SHA256 = '1d6fdcf4137cd6500544cd415a1ca9e8e57a091d79f24900ca07434449c6c516';
 const codepoint = (left, right) => (left < right ? -1 : left > right ? 1 : 0);
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 const identityOf = (row) => `${row.family}\0${row.path}\0${row.field}`;
