@@ -53,7 +53,9 @@ describe('the leaf on generated towns', () => {
     const village1 = birth('r2read-village-1');
     expect(village1.config.nearbyResources).toContain('coal_deposits'); // anchored: the coal is live
     expect(chainWorksResource(village1, 'coal_deposits')).toBe(false);
-    const agree1 = birth('agree-village-1');
+    // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was agree-village-1, whose chain works its iron now; no agree-village of 400 holds idle iron, and
+    // r2read-village-284 is the lowest (the only one of 400) of the file's own next family that does, its wood worked
+    const agree1 = birth('r2read-village-284');
     expect(agree1.config.nearbyResources).toContain('iron_deposits'); // anchored: the iron is live
     expect(chainWorksResource(agree1, 'iron_deposits')).toBe(false);
     expect(chainWorksResource(agree1, 'managed_forest')).toBe(true);

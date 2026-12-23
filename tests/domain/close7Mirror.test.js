@@ -39,10 +39,10 @@ const lineOf = (branch, id) => /** @type {any} */ (FOOD_CULTURE)[branch]?.find((
 /** @param {string} id */
 const dawnOf = (id) => DAWN_WORK.food.find((l) => l.id === id);
 
-/** @param {string} seed @param {'C'|'V'} corpus */
+/** 'F' is the visitor's config with a famine ticked (the form's own setting). @param {string} seed @param {'C'|'V'|'F'} corpus */
 function birth(seed, corpus) {
   const settType = seed.split('-')[1];
-  const config = corpus === 'C' ? { settType } : { ...DEFAULT_CONFIG, settType, _randomizePriorities: true };
+  const config = corpus === 'C' ? { settType } : { ...DEFAULT_CONFIG, ...(corpus === 'F' ? { selectedStressesRandom: false, selectedStresses: ['famine'] } : {}), settType, _randomizePriorities: true };
   return generateSettlementPipeline(birthConfig(config), null, { seed, customContent: {} });
 }
 /** @param {unknown} s */
@@ -52,7 +52,10 @@ const fareBranchOf = (t) => Object.entries(FOOD_CULTURE).find(([, lines]) => lin
 
 /** THE CELL (R24d; A2's table at d447ee31e): printed Famine over production adequate (C 3, V 3) or surplus (C 1). */
 const CELL = /** @type {const} */ ([
-  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-171', 'adequate'], ['C', 'dp-village-76', 'adequate'], ['C', 'dp-village-54', 'surplus'],
+  ['C', 'dp-hamlet-117', 'adequate'], ['C', 'dp-hamlet-171', 'adequate'], ['C', 'dp-village-76', 'adequate'],
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was C dp-village-54, whose production reads adequate now; no village or hamlet of C or V, 0 to 399, prints Famine over
+  // surplus, so the famine is ticked, and bar0-village-famine-rand-1 is the lowest of that family that does
+  ['F', 'bar0-village-famine-rand-1', 'surplus'],
   ['V', 'dp-hamlet-100', 'adequate'], ['V', 'dp-hamlet-139', 'adequate'], ['V', 'dp-village-76', 'adequate'],
 ]);
 // RE-AIMED 2026-12-22 (the grid's law): C dp-hamlet-171 stands for C dp-village-51, whose production reads strained now

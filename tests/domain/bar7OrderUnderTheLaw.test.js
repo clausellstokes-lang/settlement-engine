@@ -68,11 +68,15 @@ const FAMILIES_UNHELD_TOWNS = [
   // r2s-insurgency-hamlet-0, bar0-hamlet-calm-rand-28, bar0-village-famine-rand-38 (each now holds the party)
   // RE-AIMED 2026-12-23: r2r-village-84 (81215189b0: every major power stands) and r2s-religious_conversion-village-0,
   // bar0-village-famine-rand-6 and -39 (59e25f41d9: a crisis raises a power of its own) left the arm (each now holds the party); the lowest of each family that does not
-  'r2r-hamlet-0', 'r2r-hamlet-88', 'r2r-thorp-52', 'r2r-village-197', 'r2s-famine-hamlet-50', 'r2s-indebted-thorp-19', 'r2s-insurgency-hamlet-8',
-  'r2s-insurgency-thorp-3', 'r2s-politically_fractured-thorp-3', 'r2s-politically_fractured-village-2', 'r2s-religious_conversion-village-4',
-  'r2s-under_siege-thorp-3',
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): were r2r-hamlet-88, r2r-village-197, r2s-famine-hamlet-50 and r2s-insurgency-hamlet-8; the lowest of each family not in the list whose line names the families with no party held
+  'r2r-hamlet-0', 'r2r-hamlet-156', 'r2r-thorp-52', 'r2r-village-119', 'r2s-famine-hamlet-97', 'r2s-indebted-thorp-19', 'r2s-insurgency-hamlet-28',
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-politically_fractured-village-2; the lowest of its family by the same rule
+  'r2s-insurgency-thorp-3', 'r2s-politically_fractured-thorp-3', 'r2s-politically_fractured-village-13', 'r2s-religious_conversion-village-4',
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-under_siege-thorp-3; the lowest of its family by the same rule, under the thorps' own seat law
+  'r2s-under_siege-thorp-6',
   // the 150 (rand-27..41)
-  'bar0-hamlet-calm-rand-21', 'bar0-thorp-calm-rand-38', 'bar0-thorp-calm-rand-39', 'bar0-village-famine-rand-10', 'bar0-village-famine-rand-17',
+  // RE-AIMED 2026-12-23 (3f08e515fe: the past): the second thorp was bar0-thorp-calm-rand-39; the lowest of its family by the same rule
+  'bar0-hamlet-calm-rand-21', 'bar0-thorp-calm-rand-38', 'bar0-thorp-calm-rand-1', 'bar0-village-famine-rand-10', 'bar0-village-famine-rand-17',
 ];
 /** THE AUDIT'S KEY, verbatim (`lowFamiliesI.mjs :: KEY['old families']`). */
 const FAMILIES_KEY = /famil|noble|clan|elder/i;
@@ -167,7 +171,8 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     // every line of the table that names "the oldest families": the no-watch line, the two quarrel lines, and their twins
     const lines = [...new Set(Object.values(GUARD_LAW_SIBLINGS).flatMap((set) => set.map((l) => l.text)))].filter((l) => /\bthe oldest families\b/.test(l));
     expect(lines.length, 'the no-watch line, the two quarrel lines and their Collapsed twins').toBe(5);
-    const collapsedUnheld = town('bar0-hamlet-under_siege-rand-11'); // RE-AIMED 2026-12-22 (the grid's law): was rand-29
+    // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was rand-11, which holds the party now; the lowest of its family that is Collapsed and holds none
+    const collapsedUnheld = town('bar0-hamlet-under_siege-rand-6'); // RE-AIMED 2026-12-22 (the grid's law): was rand-29
     expect(lawBandOf(collapsedUnheld)).toBe('collapsed');
     expect(familiesHeld(collapsedUnheld), 'the planted Collapsed record holds no party').toBe(false);
     const quiet = { history: { currentTensions: [] } };
@@ -195,7 +200,8 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
   // the TRUE holder r2r-village-105 (Collapsed; re-aimed 2026-12-22, was -58), whose population-friction tension's sides name the old families.
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-hamlet-24, r2s-famine-hamlet-3, bar0-village-famine-rand-38 and -39,
   // bar0-hamlet-under_siege-rand-29
-  const HOOK_ONLY_TOWNS = ['r2r-hamlet-0', 'r2r-hamlet-82', 'r2s-famine-hamlet-44', 'bar0-village-famine-rand-7', 'bar0-village-famine-rand-10', 'bar0-hamlet-under_siege-rand-11'];
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): were r2r-hamlet-82 and bar0-hamlet-under_siege-rand-11, whose hooks no longer hold the only families word; the lowest of each family not in the list where they do
+  const HOOK_ONLY_TOWNS = ['r2r-hamlet-0', 'r2r-hamlet-54', 'r2s-famine-hamlet-44', 'bar0-village-famine-rand-7', 'bar0-village-famine-rand-10', 'bar0-hamlet-under_siege-rand-30'];
   const PARTY_WORDS = /\bThe old families\b|\bthe oldest families\b/;
   /** The record with every tension's stored plot hooks taken away, nothing else. @param {any} t */
   const withoutHooks = (t) => {
@@ -217,11 +223,14 @@ describe('BAR7-ORDER: the siege\'s order clause reads the law band at print; the
     });
     expectNoSeedFailures(failures);
     // the other direction: the true holder's sides name the old families, so the families' line stands, with its hooks or without
-    const holder = town('r2r-village-105'); // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-58
+    // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-58; RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-village-105, whose tensions name no old
+    // families now; none of 400 r2r-villages holds both, and this is the lowest of the file's own next family that does (its stored line names them)
+    const holder = town('bar0-village-famine-rand-111');
+    expect(String(holder.economicState.safetyProfile.guardEffectivenessDesc), 'the stored line names the old families').toMatch(PARTY_WORDS);
     expect(lawBandOf(holder)).toBe('collapsed');
-    expect(holder.history.currentTensions.some((/** @type {any} */ x) => /\bold families\b/i.test(JSON.stringify([x?.description, x?.specificIssue, x?.factions]))), 'r2r-village-105: a tension\'s sides name the old families').toBe(true);
+    expect(holder.history.currentTensions.some((/** @type {any} */ x) => /\bold families\b/i.test(JSON.stringify([x?.description, x?.specificIssue, x?.factions]))), 'bar0-village-famine-rand-111: a tension\'s sides name the old families').toBe(true);
     const printed = String(deriveGuardAssessment(holder, { audience: 'owner' }) ?? '');
-    expect(printed, 'r2r-village-105: the families\' line').toMatch(PARTY_WORDS);
-    expect(String(deriveGuardAssessment(withoutHooks(holder), { audience: 'owner' }) ?? ''), 'r2r-village-105: the hooks do not hold it').toBe(printed);
+    expect(printed, 'bar0-village-famine-rand-111: the families\' line').toMatch(PARTY_WORDS);
+    expect(String(deriveGuardAssessment(withoutHooks(holder), { audience: 'owner' }) ?? ''), 'bar0-village-famine-rand-111: the hooks do not hold it').toBe(printed);
   }, 600_000);
 });
