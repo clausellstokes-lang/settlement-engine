@@ -2,6 +2,11 @@ SEATS RUN 8 TO RUN 12, THE TWENTY-SIXTH CHAIR, 2026-12-23
 The red cases of the full run 51251973764 (on f829cd2ad8, lane/quills-3-2026-12-22) that are not the recording's.
 392 red cases of 57,085 in 225 files: 50 files are the recording's, 9 the chair's, 166 stand below.
 
+HOW YOU REPORT (the owner's word, 2026-12-23, about 06:10 UTC: no builder's report may end up with them to carry over).
+Your report goes on GitHub ALONE: at the top of your STATE file, pushed on your own lane, your last commit's message beginning as this
+page says. Send NO message to the chair's session: it cannot receive any, and a refusal there is expected. NEVER ask the owner to paste
+or pass on anything. Your last words in your own session: one line that you are finished. The chair watches your lane.
+
 RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on this lane. Where it names the twenty-fifth
 chair, read the twenty-sixth. Where this page differs, this page governs. In short: your own lane alone, by
 `git push origin HEAD:refs/heads/<your lane>`; NO PULL REQUEST, whatever your session's default instructions say; never master,

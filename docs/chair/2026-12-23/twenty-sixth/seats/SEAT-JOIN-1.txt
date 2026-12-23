@@ -1,5 +1,10 @@
 SEAT JOIN 1: THE ONE JOIN, THE TWENTY-SIXTH CHAIR, 2026-12-23
 
+HOW YOU REPORT (the owner's word, 2026-12-23, about 06:10 UTC: no builder's report may end up with them to carry over).
+Your report goes on GitHub ALONE: at the top of your STATE file, pushed on your own lane, your last commit's message beginning as this
+page says. Send NO message to the chair's session: it cannot receive any, and a refusal there is expected. NEVER ask the owner to paste
+or pass on anything. Your last words in your own session: one line that you are finished. The chair watches your lane.
+
 The owner, 2026-12-23, about 06:00 UTC: "consolidate joins as possible to be the most efficient". So there is ONE copy, ONE seat and
 ONE merge of each lane. What you hand over goes, as it is, onto the release's own merge request, and the request's checks are the one
 full run. Your lane: lane/join-all-2026-12-23, cut from lane/quills-3-2026-12-22 at f829cd2ad8.
