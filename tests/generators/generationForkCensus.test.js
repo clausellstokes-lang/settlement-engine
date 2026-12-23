@@ -223,7 +223,8 @@ const GOLDEN_CONTROL_KEY = 'town|germanic|plains|road|civilized|golden-master-v3
 // and seven rows of the register re-executed (GENERATION_TIER1, from this file's own fresh literal).
 // 2026-12-23 (THE FORGE STANDS, c603fdb687; the owner's signing of 2026-12-20, 19:28:49 UTC): a28f8810.. -> 91943b57.., the row's hash in the golden
 // as it is recorded again at 1059533d09.
-const GOLDEN_CONTROL_HASH = '91943b57f84b912cd16bc7c92934134c257e1b7311901c85e115b53b343cdb62';
+// 2026-12-23 (THE TUNING, 3d53e4737e to d4c98b156a; the owner's signing of 2026-12-20, 19:28:49 UTC): 91943b57.. -> f468b0f9.., measured by A1 on this tree.
+const GOLDEN_CONTROL_HASH = 'f468b0f9eee09dc27ab763484a5b001b0c001f56a46eec9fd63c0acc0b3dbce3';
 /** EM-P0's own pinned-mode row and its chooser keys, re-measured here under the mocks. */
 const PIN_ROW = {
   settType: 'town', culture: 'germanic', terrainOverride: 'riverside',
@@ -276,6 +277,9 @@ const REPEATED_VIAS = ['fork', 'direct', 'direct', 'direct'];
 // economyReconcilePass|economicState row reads 'varies' with it). The power-structure quartet is unmoved.
 const STORES_SEED = `${CENSUS_ROW._seed}::generateEconomy::food.cropFortune`;
 const STORES_VIAS = ['fork', 'fork', 'fork'];
+// 2026-12-23 (THE TUNING, 3d53e4737e to d4c98b156a; the owner's signing of 2026-12-20, 19:28:49 UTC): the probe town's economy is reconciled once more since 3d53e4737e (the repair pass gives it a house),
+// and the pass weighs the food by the same label under its own step: a third seed, minted as the first.
+const RECONCILED_STORES_SEED = `${CENSUS_ROW._seed}::economyReconcilePass::food.cropFortune`;
 // 2026-10-01, the urban band (ODQ §934.86): 96 -> 107 pickVariant calls on the probe row (+11, measured; the institution
 // registry rebuild changed what the same seed assembles); every call is still a real choice with its own seed.
 // 2026-10-31, tension variety (GS-1, ODQ §934.101): 107 -> 69 pickVariant calls and 6 -> 15 external fnv1a32 calls
@@ -286,7 +290,8 @@ const STORES_VIAS = ['fork', 'fork', 'fork'];
 // -> 31 car 3 I7 (6ca454d2b). NO VARIANT FAMILY IS LOST: the probe row's seeds, read at 79c442330 and at the tip, carry
 // the same five families (institution description, settlement origin, stress note, five history events, three history
 // anchors); only the institution family's population moved.
-const PICK_VARIANT_CALLS = 31;
+// 2026-12-23 (THE TUNING, 3d53e4737e to d4c98b156a; the owner's signing of 2026-12-20, 19:28:49 UTC): 31 -> 34, measured by A6; it moves with 3d53e4737e, more everyday houses.
+const PICK_VARIANT_CALLS = 34;
 // 2026-11-04, window-end pin re-key (REGISTERS seat): 15 -> 16 external fnv1a32 calls on the probe row (measured;
 // FOOD-3, food diversity, traced at stage T3 in DOORS-4).
 // 2026-11-05 (LANDING-6, bisected by first-parent stage): 16 -> 17 X-46 car 1 (1264a8152) -> 15 X-46 car 3 (90dc22f18),
@@ -391,7 +396,8 @@ const PICK_VARIANT_CALLS = 31;
 // seatsFor, 3 seats by `seat|<seed>|<power or id>`), N-43 (a) and its find 2. No stream draws; the register moves with it.
 // COMPOSED ON THE WORDS BASE, MEASURED (2026-12-22): with the births, ties and names lanes together A6 reads 187. The three
 // notes above are each lane's own measure on its own tree; no caller is attributed anew here.
-const FNV_EXTERNAL_CALLS = 187;
+// 2026-12-23 (THE TUNING, 3d53e4737e to d4c98b156a; the owner's signing of 2026-12-20, 19:28:49 UTC): 187 -> 292, measured by A6 (the register says why).
+const FNV_EXTERNAL_CALLS = 292;
 /** The fork law A1 pins: the mint wrapper's equivalence rests on this line and nothing else. */
 const FORK_LAW = 'fork: (label) => createPRNG(`${seed}::${label}`),';
 /** §6.4's off-corpus block: a wizard-reachable switch, the keys it moves, and 24 seeds. */
@@ -770,7 +776,8 @@ describe('EM-P2 — generation census by execution: the instrument, the classifi
     // classes of isolationSupport (varies -> same) and generationRepairs (absent -> varies); the six varies rows stay six.
     // LANDING-8 (2026-11-06, ODQ §934.105): 17 -> 13, the same cause (8befe5a0d): the four `stress` rows' two comparands
     // now agree ('varies' both), because the record holds a copy of exactly what the stress steps produced.
-    expect(disagreeing.length, 'the rows where the two comparands disagree').toBe(16); // CLOSE-DOORS-1B (2026-11-18): 13 -> 14, measured by this arm at the frozen tree 70e557d5b: economyReconcilePass|availableServices reads same on the record and varies after the step (BAR8-FISH-ROWS, the sixth chair's point 53, whose hand-back names this count); MERGE-234 (one tie writer): 14 -> 13, measured by this arm at the 1+2+3+4 tip — the seam's `::tie` fork is retired, so `relationships` is transformed on both comparands // 2026-11-07 PEOPLE-1 CAST: 13 -> 14, the seam's tie moves `relationships` on a crisis-cast row (A4's own reading) // lane CRISIS (2026-11-03): resolveCrisisCast joins: assembleSettlement|stress's produced value differs from the record where a crisis is cast (16 -> 17)
+    // 2026-12-23 (THE TUNING): 16 -> 17, measured by this arm: assembleInstitutions|generationRepairs reads absent after the step (varies on the record).
+    expect(disagreeing.length, 'the rows where the two comparands disagree').toBe(17); // CLOSE-DOORS-1B (2026-11-18): 13 -> 14, measured by this arm at the frozen tree 70e557d5b: economyReconcilePass|availableServices reads same on the record and varies after the step (BAR8-FISH-ROWS, the sixth chair's point 53, whose hand-back names this count); MERGE-234 (one tie writer): 14 -> 13, measured by this arm at the 1+2+3+4 tip — the seam's `::tie` fork is retired, so `relationships` is transformed on both comparands // 2026-11-07 PEOPLE-1 CAST: 13 -> 14, the seam's tie moves `relationships` on a crisis-cast row (A4's own reading) // lane CRISIS (2026-11-03): resolveCrisisCast joins: assembleSettlement|stress's produced value differs from the record where a crisis is cast (16 -> 17)
     expect(nonUnanimous.length, 'exactly one row lands in two places, and it is already varies').toBe(1);
     // ⛔ THERE IS NO producedPath, AND THAT IS A MEASUREMENT. If this ever becomes non-zero a
     // second path field is owed and the register is telling half a truth about WHERE.
@@ -812,7 +819,8 @@ describe('EM-P2 — generation census by execution: the instrument, the classifi
     // re-implementation buys, so the via list alone convicts a mock that did not take.
     expect(bySeed.get(REPEATED_SEED), `${REPEATED_SEED} vias`).toEqual(REPEATED_VIAS);
     expect(bySeed.get(STORES_SEED), `${STORES_SEED} vias`).toEqual(STORES_VIAS);
-    expect(repeated.map(([seed]) => seed), 'exactly these two seeds are minted more than once').toEqual([STORES_SEED, REPEATED_SEED]);
+    expect(bySeed.get(RECONCILED_STORES_SEED), `${RECONCILED_STORES_SEED} vias`).toEqual(STORES_VIAS);
+    expect(repeated.map(([seed]) => seed), 'exactly these three seeds are minted more than once').toEqual([STORES_SEED, REPEATED_SEED, RECONCILED_STORES_SEED]);
   }, 120_000);
 
   it('A6 — the hash channel: 69 distinct pickVariant seeds, sixteen external fnv1a32 calls, and two censuses disjoint by construction', () => {
