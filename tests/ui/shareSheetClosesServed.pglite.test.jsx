@@ -82,8 +82,11 @@ function whole(/** @type {any} */ j, /** @type {{ ruler: string, issue: string }
 describe('the ruler, the power in the seat and a quarrel of it, closed in the sheet', () => {
   it('a crime seat as forged, and a place with a hidden holder: none of the three is sent whole on any page', async () => {
     const found = [];
-    for (const [n, s] of [forged(27), hiddenHolders(2)[1]].entries()) {
+    // RE-KEYED 2026-12-23 (RUN 25): the hidden holder is the first of its family, was the second, which has no conflict since the houses of a place were
+    // tuned (3d53e4737e); the first is the lowest whose seat is in one.
+    for (const [n, s] of [forged(27), hiddenHolders(2)[0]].entries()) {
       const row = seatRow(s);
+      expect(s.conflicts.some((/** @type {any} */ c) => c.parties.includes(row.faction)), `premise: ${s.name}'s seat is in a conflict`).toBe(true);
       const of = {
         ruler: s.npcs.find((/** @type {any} */ c) => membershipsOf(c).some((m) => m.rank === 1 && m.power === row.faction)).name,
         issue: s.conflicts.find((/** @type {any} */ c) => c.parties.includes(row.faction)).issue,
