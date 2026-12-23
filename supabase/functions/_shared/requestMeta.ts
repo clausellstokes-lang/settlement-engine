@@ -37,6 +37,9 @@
 import { getCorsHeaders } from './cors.ts';
 import { logSafe, maskIp } from './log.ts';
 
+/** A name that ends in "bot", as most of them do. CUBOT is a make of telephone. The one general rule of the list below. */
+const ENDS_IN_BOT = /(?<!\bcu)bot\b/i;
+
 const OBVIOUS_BOT_PATTERNS = [
   // Generic bot indicators
   /\bbot\b/i,
@@ -66,8 +69,7 @@ const OBVIOUS_BOT_PATTERNS = [
   /\bautomation\b/i,
   /headless/i,
   /phantomjs/i,
-  // A name that ends in "bot", as most of them do. CUBOT is a make of telephone.
-  /(?<!\bcu)bot\b/i,
+  ENDS_IN_BOT,
   // Libraries and tools that fetch. A name that is also an ordinary word is held to the start.
   /libcurl/i,
   /\baiohttp\b/i,
@@ -125,7 +127,7 @@ export type RequestMeta = {
 
 /** A pattern's readable name: `/\bpython-requests\b/i` -> `python-requests`. */
 function patternLabel(rx: RegExp): string {
-  return rx.source.replace(/\(\?<!.*?\)/g, '').replace(/\\b/g, '').replace(/^\^/, '').replace(/\\\//g, '');
+  return rx.source.replace(/\\b/g, '').replace(/^\^/, '').replace(/\\\//g, '');
 }
 
 /**
@@ -141,7 +143,8 @@ function patternLabel(rx: RegExp): string {
 export function botUaClass(ua: string): string {
   const value = typeof ua === 'string' ? ua : '';
   if (value === '') return 'empty';
-  for (const rx of OBVIOUS_BOT_PATTERNS) if (rx.test(value)) return patternLabel(rx);
+  // the general rule refuses, and names no program of the list: such a name stays `unclassified` here
+  for (const rx of OBVIOUS_BOT_PATTERNS) if (rx !== ENDS_IN_BOT && rx.test(value)) return patternLabel(rx);
   for (const rx of ALLOWED_BOT_PATTERNS) if (rx.test(value)) return `allowed:${patternLabel(rx)}`;
   return 'unclassified';
 }
