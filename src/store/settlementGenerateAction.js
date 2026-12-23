@@ -928,10 +928,10 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     import('../lib/analytics.js'),
     import('../lib/structuralFingerprint.js'),
     import('../lib/regionalFingerprint.js'),
-    import('../lib/constructionUsage.js'),
-  ]).then(async ([{ track, EVENTS }, fp, { extractNeighbourGenerated }, { configArchetype }]) => {
+    import('../lib/constructionUsage.js'), import('../lib/forgedValues.js'),
+  ]).then(async ([{ track, EVENTS }, fp, { extractNeighbourGenerated }, { configArchetype }, { withKnownValues }]) => {
     const { extractReducedFingerprint, computeFingerprintHash, computeConfigSignature, usedRandomSentinels, extractStressorGenesis, band5 } = fp;
-    const reduced = extractReducedFingerprint(reconciled) || {};
+    const reduced = withKnownValues(extractReducedFingerprint(reconciled) || {});
     const power = reconciled?.powerStructure || {};
     // The variance grouping key (config_signature) + an output identity hash
     // (content_hash) are async (SubtleCrypto); resolve them, but never let a

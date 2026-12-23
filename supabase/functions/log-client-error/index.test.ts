@@ -15,7 +15,7 @@ const scopedEnv = installScopedTestEnv({
   ANALYTICS_HASH_PEPPER: 'test_pepper',
 });
 
-const { handleLogClientError } = await import('./index.ts');
+const { handleLogClientError, plainSeed } = await import('./index.ts');
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
@@ -258,4 +258,18 @@ scopedEnv.test('a visit, page or browser of another form is stored as null, and 
   const { message, session_id, page, browser, seed } = admin.inserts[0];
   assertEquals({ message, session_id, page, browser, seed },
     { message: 'm', session_id: null, page: null, browser: null, seed: null });
+});
+
+scopedEnv.test('a seed is stored when it is a minted one or a sample\'s; whatever else stands in its place is stored as null', async () => {
+  const minted = 'mbz1k2x4001' + 'a1b2c3d4e5f6g7h8i9j0k1l2m3';
+  assertEquals([minted, 'mbz1k2x4a1b2c3', 'cnocby-033a'].map(plainSeed), [minted, 'mbz1k2x4a1b2c3', 'cnocby-033a']);
+  assertEquals(['cnocby-033a-0a1b2c3d4e5f', 'blackcrag-045-anon'].map(plainSeed), ['cnocby-033a', 'blackcrag-045']);
+  assertEquals([
+    'world-pulse:3f2504e0-4f89-41d3-9a0c-0305e82c3301', 'world-pulse:My typed name', 'My typed name', 'typed',
+    'lineage:3f2504e0-4f89-41d3-9a0c-0305e82c3301:sat-1', '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
+    '3f2504e04f8941d39a0c0305e82c3301', '', null, 42,
+  ].map(plainSeed), Array(10).fill(null));
+  const admin = makeAdmin();
+  await handleLogClientError(post({ message: 'm', forensics: { seed: 'cnocby-033a-0a1b2c3d4e5f' } }), { adminClient: admin.adminClient });
+  assertEquals(admin.inserts[0].seed, 'cnocby-033a');
 });

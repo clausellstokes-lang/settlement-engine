@@ -1,6 +1,7 @@
 /**
  * forgedCrisesEvent.test.js: what generation_completed says of the crises of a new settlement. It names kinds of the site's own closed
- * list and nothing else; a settlement without one says an empty list. The real action and the real pipeline run on a real store.
+ * list and nothing else; a settlement without one says an empty list; and no choice is said by a word outside
+ * its list. The real action and the real pipeline run on a real store.
  */
 import { describe, test, expect, vi, beforeEach } from 'vitest';
 import { create } from 'zustand';
@@ -28,7 +29,7 @@ async function forge(config) {
   const store = create(immer((...a) => ({ ...stub(config)(), ...createSettlementSlice(...a) })));
   const settlement = await store.getState().generateSettlement('crises-of-a-forge-1');
   await vi.waitFor(() => expect(H.sent).toHaveLength(1), { timeout: 20_000 });
-  return { types: [settlement.stressors || []].flat().map((s) => s.type), crises: H.sent[0].crises };
+  return { types: [settlement.stressors || []].flat().map((s) => s.type), crises: H.sent[0].crises, event: H.sent[0] };
 }
 
 describe('the crises of a new settlement in generation_completed', () => {
@@ -42,12 +43,18 @@ describe('the crises of a new settlement in generation_completed', () => {
   });
 
   test('none is an empty list', async () => {
-    expect(await forge({ selectedStresses: [] })).toEqual({ types: [], crises: [] });
+    expect(await forge({ selectedStresses: [] })).toMatchObject({ types: [], crises: [] });
   });
 
   test('a crisis outside the closed list is not named', async () => {
     const { types, crises } = await forge({ selectedStresses: ['famine'], stressorEdits: { added: [{ type: 'Written By Hand', name: 'Written By Hand', source: 'event' }] } });
     expect(types).toContain('Written By Hand');
     expect(crises).toEqual(['famine']);
+  });
+
+  test('a word written into a choice, as an imported file can bring one, is said as other', async () => {
+    const { event } = await forge({ selectedStresses: [], terrainOverride: 'Lady Mirelle Wood', tradeRouteAccess: 'Mirelles Way', monsterThreat: 'Lord Vane' });
+    expect(event).toMatchObject({ tier: 'town', culture: 'germanic', terrainType: 'other', tradeRouteAccess: 'other', monsterThreat: 'other' });
+    expect(JSON.stringify(event)).not.toMatch(/mirelle|vane/i); // anchored: the three are found above, each as 'other'
   });
 });

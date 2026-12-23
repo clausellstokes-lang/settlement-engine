@@ -1,7 +1,8 @@
 /**
  * tests/security/usageTotals.pglite.test.js: migration 262 on the whole chain. THE TOTALS OF A DAY AND THE FOURTEEN REPORTS: the new columns
  * hold their closed lists, a day rolled up twice reads the same, the prune takes only days that have totals, each report has its shape,
- * a filtered report folds what fewer than three people did, and the server's role alone may call any of it.
+ * a filtered report folds a row of which any side is fewer than three people and gives it no figures, and the server's role alone may call
+ * any of it.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -22,16 +23,21 @@ const visit = (n) => uuid('b', n);
 
 const NEW_FUNCTIONS = ['usage_visits(timestamptz,timestamptz)', 'usage_errors(timestamptz,timestamptz)',
   'usage_rows(timestamptz,timestamptz,text[])', 'usage_day_totals(date)', 'roll_up_usage(date)', 'prune_rolled_up_events()',
-  'analytics_nightly_maintenance()', 'analytics_monthly_prune()', 'count_usage_lost(integer,integer,integer)',
-  'usage_totals(date,date,text[],text[],text,boolean)', 'usage_people(text[],date,date,text[],text[],text,boolean)',
+  'usage_nightly()', 'analytics_monthly_prune()', 'purge_analytics_for_user(uuid)', 'usage_shown(jsonb,text)', 'count_usage_lost(integer,integer,integer)',
+  'usage_totals(date,date,text[],text[],text,boolean,text[])', 'usage_people(text[],date,date,text[],text[],text,boolean,text)',
   'report_usage(text,timestamptz,timestamptz,jsonb)'];
+/** One plain expression over its own arguments: it has no setting, so that a statement can take it in. */
+const PLAIN_FUNCTION = 'usage_sides(text,text,text,text[],text[],text)';
+const V1 = 'aaaaaaaaaa';
+const V2 = 'bbbbbbbbbb';
+const OLD = '0123456789';
 
 describe('262: the totals of a day and the reports that read them', () => {
   let db;
   let failures;
   let seq = 0;
   const q = async (sql, params = []) => (await db.query(sql, params)).rows;
-  const event = (name, props, { ago = 1, minutes = 1, who = 1, v = who, account = 'free', device = 'desktop', version = 'aaaa', corpus = 'production' } = {}) => q(
+  const event = (name, props, { ago = 1, minutes = 1, who = 1, v = who, account = 'free', device = 'desktop', version = V1, corpus = 'production' } = {}) => q(
     `insert into public.analytics_events(event, actor_id, session_id, props, consent_tier, app_version, created_at, batch_id, seq, corpus, account, device, browser)
      values ($1, $2, $3, $4::jsonb, 'product', $5, $6, gen_random_uuid(), $7, $8, $9, $10, 'chrome')`,
     [name, who && person(who), v && visit(v), JSON.stringify(props), version, at(ago, minutes), (seq += 1), corpus, account, device]);
@@ -50,20 +56,20 @@ describe('262: the totals of a day and the reports that read them', () => {
       await event('page_viewed', { page: 'home' }, { who, minutes: 1 });
       await event('page_left', { page: 'home', s: 12.5 }, { who, minutes: 2 });
       await event('page_viewed', { page: 'forge', from: 'home' }, { who, minutes: 3 });
-      await event('generation_completed', { tier: 'High Town', culture: 'norse', duration_ms: 900, crises: [['famine', 'under_siege'], ['famine'], []][who - 1] },
+      await event('generation_completed', { tier: 'Town', culture: 'norse', duration_ms: 900, crises: [['famine', 'under_siege'], ['famine'], []][who - 1] },
         { who, minutes: 4 });
       await event('tool_used', { tool: 'bookmark', act: 'open', part: 'economy' }, { who, minutes: 5 });
       await event('action_ended', { action: 'save', outcome: 'done', ms: 100 * who }, { who, minutes: 6 });
       await event('speed', { what: 'page_load', ms: 1000 * who }, { who, minutes: 7 });
     }
     await event('action_ended', { action: 'save', outcome: 'failed', reason: 'offline' }, { minutes: 8 });
-    await event('tool_used', { tool: 'quill', act: 'open' }, { who: 4, account: 'founder', device: 'phone', version: 'bbbb' });
-    await event('action_ended', { action: 'share', outcome: 'done' }, { who: 4, account: 'founder', device: 'phone', version: 'bbbb', minutes: 2 });
+    await event('tool_used', { tool: 'quill', act: 'open' }, { who: 4, account: 'founder', device: 'phone', version: V2 });
+    await event('action_ended', { action: 'share', outcome: 'done' }, { who: 4, account: 'founder', device: 'phone', version: V2, minutes: 2 });
     await event('tool_used', { tool: 'Not A Code!', act: 'open' }, { who: 5, account: 'free', corpus: 'dogfood' });
     await event('tool_used', { tool: 'bookmark', act: 'open' }, { who: 1, ago: 0, v: 21 });
     await q(`insert into public.client_error_events(kind, message, stack, url, release, session_id, page, browser, seed, created_at)
-      values ('window.error', 'Bad row 42', E'Error: Bad row 42\\n    at f (https://x.test/assets/index-abc.js:10:5)', 'https://x.test/', 'aaaa', $1, 'forge', 'chrome', 's1', $2),
-             ('window.error', 'Bad row 7', null, 'https://x.test/', 'bbbb', $3, 'home', 'safari', 's2', $4)`, [visit(1), at(1, 9), visit(2), at(1, 10)]);
+      values ('window.error', 'Bad row 42', E'Error: Bad row 42\\n    at f (https://x.test/assets/index-abc.js:10:5)', 'https://x.test/', '${V1}', $1, 'forge', 'chrome', 's1', $2),
+             ('window.error', 'Bad row 7', null, 'https://x.test/', '${V2}', $3, 'home', 'safari', 's2', $4)`, [visit(1), at(1, 9), visit(2), at(1, 10)]);
     for (const ago of [2, 1]) await q('select public.roll_up_usage($1)', [day(ago)]);
   }, PGLITE_BOOT_TIMEOUT_MS);
 
@@ -117,9 +123,9 @@ describe('262: the totals of a day and the reports that read them', () => {
   it('the prune takes a day that has totals and leaves a day that has none, by the night and by the month', async () => {
     await q("insert into public.analytics_retention_cohorts(cohort_day, day_offset, actors) values ($1, 0, 1) on conflict do nothing", [day(2)]);
     const left = async () => (await q("select props ->> 'mark' as mark from public.analytics_events where event = 'old_event' order by 1")).map((r) => r.mark);
-    await event('old_event', { mark: 'with' }, { ago: 120, version: 'old' });
-    await event('old_event', { mark: 'without' }, { ago: 121, version: 'old' });
-    await event('old_event', { mark: 'young' }, { ago: 90, version: 'old' });
+    await event('old_event', { mark: 'with' }, { ago: 120, version: OLD });
+    await event('old_event', { mark: 'without' }, { ago: 121, version: OLD });
+    await event('old_event', { mark: 'young' }, { ago: 90, version: OLD });
     await q('select public.roll_up_usage($1)', [day(120)]);
     await q('select public.analytics_monthly_prune()');
     expect(await left()).toEqual(['without', 'young']);
@@ -129,14 +135,14 @@ describe('262: the totals of a day and the reports that read them', () => {
     await q('select public.roll_up_usage($1)', [day(120)]);
     expect(await totals(120)).toEqual(kept);
     // the night rolls the missed days up first, then deletes
-    await q('select public.analytics_nightly_maintenance()');
+    await q('select public.usage_nightly()');
     expect(await left()).toEqual(['young']);
     expect((await totals(121)).map((r) => r.code)).toContain('old_event');
     expect((await totals(90)).map((r) => r.code)).toContain('old_event');
   });
 
   it('the night rolls up the oldest missed days first and stops by the clock; the prune still runs, and the next night takes the rest', async () => {
-    const [{ source }] = await q("select pg_get_functiondef('public.analytics_nightly_maintenance()'::regprocedure) as source");
+    const [{ source }] = await q("select pg_get_functiondef('public.usage_nightly()'::regprocedure) as source");
     expect(source).toContain("exit when clock_timestamp() > v_start + interval '60 seconds'");
     const days = async () => (await q("select distinct day::text as day from public.usage_daily where code = 'missed_day' order by 1")).map((r) => r.day);
     const raw = async () => (await q("select props ->> 'ago' as ago from public.analytics_events where event = 'missed_day' order by id")).map((r) => r.ago);
@@ -150,24 +156,94 @@ describe('262: the totals of a day and the reports that read them', () => {
       await db.exec(rollup.replace('  delete from public.usage_daily where day = p_day;', '  perform pg_sleep(1.1);\n  delete from public.usage_daily where day = p_day;'));
       const nights = [];
       for (let night = 0; night < 3; night += 1) {
-        await q('select public.analytics_nightly_maintenance()');
+        await q('select public.usage_nightly()');
         nights.push([await days(), await raw()]);
       }
       expect(nights).toEqual([[[day(130)], ['129', '60']], [[day(130), day(129)], ['60']], [[day(130), day(129), day(60)], ['60']]]);
     } finally { await db.exec('rollback'); }
   });
 
-  it('the nightly job makes every call of 198, word for word and in its order, before the new steps', () => {
-    const body = (file) => {
-      const sql = readFileSync(join(MIGRATIONS_DIR, file), 'utf8');
-      const start = sql.search(/^create or replace function public\.analytics_nightly_maintenance\(\)/m);
-      expect(start, file).toBeGreaterThan(-1);
-      const open = sql.indexOf('begin\n', start) + 'begin\n'.length;
-      return sql.slice(open, sql.indexOf('\nend;\n$$;', open));
-    };
-    const earlier = body('198_retention_numbers.sql');
-    expect(earlier.match(/perform public\.|refresh materialized view/g)).toHaveLength(7);
-    expect(body('262_usage_totals.sql').startsWith(earlier)).toBe(true);
+  it('the month deletes whatever is older than 400 days, a day without totals as well', async () => {
+    const left = async () => (await q("select props ->> 'mark' as mark from public.analytics_events where event = 'very_old_event' order by 1")).map((r) => r.mark);
+    await db.exec('begin');
+    try {
+      await event('very_old_event', { mark: 'day 401' }, { ago: 401 });
+      await event('very_old_event', { mark: 'day 399' }, { ago: 399 });
+      expect(await totals(401)).toEqual([]); // anchored: the event of day 399, which has no totals either, is found to stay below
+      expect((await q('select public.analytics_monthly_prune() as n'))[0].n).toBeGreaterThan(0);
+      expect(await left()).toEqual(['day 399']);
+    } finally { await db.exec('rollback'); }
+  });
+
+  it('the totals have a nightly job of their own, and 198\'s job stands as it was, whatever happens in theirs', async () => {
+    const jobs = await q("select jobname, schedule, command from cron.job where jobname in ('analytics-rollup-daily', 'usage-totals-daily') order by 1");
+    expect(jobs).toEqual([
+      { jobname: 'analytics-rollup-daily', schedule: '25 3 * * *', command: 'select public.analytics_nightly_maintenance();' },
+      { jobname: 'usage-totals-daily', schedule: '40 3 * * *', command: 'select public.usage_nightly();' },
+    ]);
+    const earlier = readFileSync(join(MIGRATIONS_DIR, '198_retention_numbers.sql'), 'utf8');
+    const start = earlier.search(/^create or replace function public\.analytics_nightly_maintenance\(\)/m);
+    expect(start).toBeGreaterThan(-1);
+    const body = earlier.slice(earlier.indexOf('$$', start) + 2, earlier.indexOf('\n$$;', start) + 1);
+    expect(body.match(/perform public\.|refresh materialized view/g)).toHaveLength(7);
+    expect((await q("select prosrc from pg_proc where oid = 'public.analytics_nightly_maintenance()'::regprocedure"))[0].prosrc).toBe(body);
+    for (const code of ['57014', 'P0004', 'P0001']) {
+      await db.exec('begin');
+      try {
+        await event('missed_day', {}, { ago: 60 });
+        await db.exec(`create or replace function public.roll_up_usage(p_day date) returns integer language plpgsql as $f$ begin raise exception 'stopped' using errcode = '${code}'; end $f$`);
+        await q('delete from public.analytics_retention_cohorts');
+        await q('select public.analytics_nightly_maintenance()');
+        expect((await q('select count(*)::int as n from public.analytics_retention_cohorts'))[0].n, code).toBeGreaterThan(0);
+        if (code === 'P0001') await q('select public.usage_nightly()');
+        else await expect(q('select public.usage_nightly()'), code).rejects.toThrow('stopped');
+      } finally { await db.exec('rollback'); }
+    }
+  });
+
+  it('a total holds the closed lists: a typed word, a name or an ID is counted as "other", and a version no build stamps as none', async () => {
+    const id = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+    const plain = id.replaceAll('-', '');
+    await db.exec('begin');
+    try {
+      await event('generation_completed', { tier: 'city', culture: 'Harrow of Lady Mirelle', terrainType: id, tradeRouteAccess: 'Mirelles Way', magicLevel: 'high', monsterThreat: 'Lord Vane',
+        prosperity: 'Moderate', config_archetype: 'my cat Tom', population_band: 'criminal-leaning', crises: ['famine', 'Lady Mirelle'] }, { ago: 70, version: 'the mirelle one' });
+      await event('tool_used', { tool: plain, act: id.replaceAll('-', '_'), part: plain }, { ago: 70, version: id });
+      await event('page_viewed', { page: plain, from: 'home' }, { ago: 70, version: plain });
+      await q('select public.roll_up_usage($1)', [day(70)]);
+      const rows = await totals(70);
+      expect(rows.filter((r) => r.what === 'forged').map((r) => `${r.code} ${r.detail}`)).toEqual(['crisis famine', 'crisis other', 'culture other', 'magic high', 'monsters other',
+        'population other', 'priorities other', 'prosperity moderate', 'size city', 'terrain other', 'trade_route other']);
+      expect(rows.filter((r) => ['tool_used', 'page_viewed', 'page_from', 'visit_end'].includes(r.what)).map((r) => `${r.what} ${r.code} ${r.detail}`))
+        .toEqual(['page_from other home', 'page_viewed other ', 'tool_used other other:other', 'visit_end other ']);
+      expect(new Set(rows.map((r) => r.version))).toEqual(new Set(['']));
+      expect(JSON.stringify(rows)).not.toMatch(/mirelle|vane|tom|3f2504e0/i); // anchored: every one of them is counted as "other", found above
+    } finally { await db.exec('rollback'); }
+  });
+
+  it('the person of a visit is the account\'s own ID, and closing the account deletes what its visits sent, not what another account sent', async () => {
+    const [one, other] = [uuid('c', 8), uuid('c', 9)];
+    await db.exec('begin');
+    try {
+      for (const [user, actor] of [[one, 38], [other, 39]]) {
+        await q('insert into auth.users(id, email) values ($1, $2)', [user, `${actor}@x.test`]);
+        await q('insert into public.analytics_identity_links(user_id, actor_id) values ($1, $2)', [user, person(actor)]);
+      }
+      const said = (mark, who, v) => event('closing_event', { mark }, { ago: 40, who, v });
+      await said('signed in', 38, 80);
+      await said('on leaving, by the device', 40, 80);
+      await said('the other account, same visit', 39, 80);
+      await said('the device, another visit', 40, 81);
+      await said('signed in, another visit', 38, 82);
+      await said('on leaving that one', 41, 82);
+      const visits = await q('select visit, person from public.usage_visits($1, $2) order by visit', [at(40, 0), at(39, 0)]);
+      expect(visits).toEqual([{ visit: visit(80), person: person(39) }, { visit: visit(81), person: person(40) }, { visit: visit(82), person: person(38) }]);
+      const [{ gone }] = await q('select public.purge_analytics_for_user($1) as gone', [one]);
+      expect(gone).toMatchObject({ events: 4, actor: person(38) });
+      expect((await q("select props ->> 'mark' as mark from public.analytics_events where event = 'closing_event' order by id")).map((r) => r.mark))
+        .toEqual(['the other account, same visit', 'the device, another visit']);
+      expect(await q('select user_id from public.analytics_identity_links where user_id = any($1::uuid[])', [[one, other]])).toEqual([{ user_id: other }]);
+    } finally { await db.exec('rollback'); }
   });
 
   it('events stored, refused and dropped add up in the day', async () => {
@@ -190,7 +266,7 @@ describe('262: the totals of a day and the reports that read them', () => {
         { day: day(1), visits: 4, forged: 3, saved: 3, shared: 1, failures: 1, errors: 2 },
         { day: day(0), visits: 1, forged: 0, saved: 0, shared: 0, failures: 0, errors: 0 },
       ]);
-      expect((await report('days', { account: ['free'] })).map((r) => [r.day, r.visits])).toEqual([[day(2), 3], [day(1), 3], ['few', 1]]);
+      expect((await report('days', { account: ['free'] })).map((r) => [r.day, r.visits])).toEqual([[day(2), 3], ['few', null]]);
     });
 
     it('errors: grouped by their signature, with the visits, versions, pages, browsers, seeds and the stack', async () => {
@@ -198,9 +274,10 @@ describe('262: the totals of a day and the reports that read them', () => {
       expect(rest).toEqual([]);
       expect(Object.keys(row).sort()).toEqual(['browsers', 'first_seen', 'last_seen', 'message', 'n', 'pages', 'place', 'seeds', 'signature', 'stack', 'versions', 'visits']);
       expect(row).toMatchObject({ signature: 'window.error: Bad row #', message: 'Bad row 7', place: 'index-abc.js:10:5', n: 2, visits: 2,
-        versions: ['aaaa', 'bbbb'], pages: ['forge', 'home'], browsers: ['chrome', 'safari'], seeds: ['s1', 's2'] });
+        versions: [V1, V2], pages: ['forge', 'home'], browsers: ['chrome', 'safari'], seeds: ['s1', 's2'] });
       expect(row.stack).toContain('at f (');
-      expect(await report('errors', { device: ['desktop'] })).toMatchObject([{ signature: 'few', message: null, stack: null, seeds: [], n: 2 }]);
+      expect(await report('errors', { device: ['desktop'] })).toEqual([{ signature: 'few', message: null, place: null, n: null, visits: null, first_seen: null, last_seen: null,
+        versions: [], pages: [], browsers: [], seeds: [], stack: null }]);
     });
 
     it('actions: tries by how they ended, the reasons, and the time of those that were done', async () => {
@@ -208,7 +285,7 @@ describe('262: the totals of a day and the reports that read them', () => {
         { action: 'save', tries: 4, done: 3, refused: 0, failed: 1, stopped: 0, p50_ms: 200, p95_ms: 290, reasons: [{ reason: 'offline', n: 1 }] },
         { action: 'share', tries: 1, done: 1, refused: 0, failed: 0, stopped: 0, p50_ms: null, p95_ms: null, reasons: [] },
       ]);
-      expect(await report('actions', { version: 'aaaa' })).toMatchObject([{ action: 'save', tries: 4, reasons: [{ reason: 'few', n: 1 }] }]);
+      expect(await report('actions', { version: V1 })).toMatchObject([{ action: 'save', tries: 4, reasons: [{ reason: 'few', n: null }] }]);
     });
 
     it('speed, tools, pages and what is forged', async () => {
@@ -222,7 +299,7 @@ describe('262: the totals of a day and the reports that read them', () => {
         { page: 'home', views: 6, visits: 6, p50_s: 12.5, ended_here: 3 },
         { page: 'forge', views: 3, visits: 3, p50_s: null, ended_here: 3 },
       ]);
-      expect((await report('forged')).filter((r) => r.field !== 'crisis')).toEqual([{ field: 'culture', value: 'norse', n: 3 }, { field: 'size', value: 'high_town', n: 3 }]);
+      expect((await report('forged')).filter((r) => r.field !== 'crisis')).toEqual([{ field: 'culture', value: 'norse', n: 3 }, { field: 'size', value: 'town', n: 3 }]);
     });
 
     it('forged: a settlement counts once under each of its crises, one without under none, and one whose event does not say under no crisis', async () => {
@@ -236,7 +313,7 @@ describe('262: the totals of a day and the reports that read them', () => {
         expect(await report('forged')).toContainEqual({ field: 'size', value: 'thorp', n: 2 });
         expect(await crises()).toEqual(said);
       } finally { await db.exec('rollback'); }
-      expect(await report('forged', { account: ['free'] })).toContainEqual({ field: 'few', value: 'few', n: 4 });
+      expect(await report('forged', { account: ['free'] })).toContainEqual({ field: 'few', value: 'few', n: null });
     });
 
     it('usage_rows makes the kinds asked for, the same rows as without asking', async () => {
@@ -252,21 +329,70 @@ describe('262: the totals of a day and the reports that read them', () => {
     it('a filtered report folds what fewer than three people did into one row', async () => {
       const [first, ...rest] = await report('tools', { account: ['free', 'founder'] });
       expect(first).toEqual({ tool: 'bookmark', act: 'open', part: 'economy', n: 3, visits: 3 });
-      expect(rest).toEqual([{ tool: 'few', act: null, part: null, n: 2, visits: 2 }]);
+      expect(rest).toEqual([{ tool: 'few', act: null, part: null, n: null, visits: null }]);
       expect(await report('forged', { device: ['phone'] })).toEqual([]);
-      expect((await report('versions', { device: ['desktop', 'phone'] })).map((r) => r.version).sort()).toEqual(['aaaa', 'few']);
+      expect((await report('versions', { device: ['desktop', 'phone'] })).map((r) => r.version).sort()).toEqual([V1, 'few']);
+    });
+
+    it('the row named few has its name alone in every report: no figure and no time', async () => {
+      const only = (row) => Object.entries(row).filter(([, v]) => v !== null && !(Array.isArray(v) && v.length === 0)).map(([, v]) => v);
+      const names = ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'versions'];
+      for (const filter of [{ account: ['founder'] }, { device: ['phone'] }, { version: V2 }, { account: ['free'], version: V2 }]) {
+        let seen = 0;
+        for (const name of names) {
+          const few = (await report(name, filter)).filter((r) => Object.values(r).includes('few'));
+          expect(few.length, name).toBeLessThan(2);
+          for (const row of few) expect(new Set(only(row)), `${name} ${JSON.stringify(row)}`).toEqual(new Set(['few']));
+          seen += few.length;
+        }
+        expect(seen, JSON.stringify(filter)).toBeGreaterThan(0);
+      }
+    });
+
+    it('a filtered row is shown when no side of the filter is one or two people, and folded when one is', async () => {
+      const visits = async (filter) => (await report('headline', filter)).map((r) => [r.code, r.visits])[0];
+      const rowOf = async (name, filter, key, code) => (await report(name, filter)).find((r) => r[key] === code);
+      const [free, both] = [{ account: ['free'] }, { account: ['free', 'founder'] }];
+      const asked = async () => ({
+        headline: [await visits({}), await visits(free), await visits(both), await visits({ device: ['desktop', 'phone'] })].map((v) => v[1]),
+        day: [(await rowOf('days', free, 'day', day(1)))?.visits, (await rowOf('days', both, 'day', day(1)))?.visits],
+        quill: [(await rowOf('tools', both, 'tool', 'quill'))?.n, (await rowOf('tools', free, 'tool', 'quill'))?.n],
+        bookmark: (await rowOf('tools', free, 'tool', 'bookmark'))?.n,
+        page: [(await rowOf('pages', free, 'page', 'home'))?.views, (await rowOf('pages', both, 'page', 'home'))?.views],
+        speed: [(await rowOf('speed', free, 'what', 'page_load'))?.n, (await rowOf('speed', both, 'what', 'page_load'))?.n],
+        road: [(await rowOf('road', free, 'step', 'visit'))?.visits, (await rowOf('road', both, 'step', 'visit'))?.visits],
+        cohort: [(await rowOf('returns', free, 'cohort', day(2)))?.people, (await rowOf('returns', both, 'cohort', day(2)))?.people],
+      });
+      await db.exec('begin');
+      try {
+        // two of the free kind open a page a founder opens as well
+        await event('page_viewed', { page: 'home' }, { who: 4, account: 'founder', device: 'phone', version: V2, minutes: 20 });
+        await event('speed', { what: 'page_load', ms: 900 }, { who: 4, account: 'founder', device: 'phone', version: V2, minutes: 21 });
+        await q('select public.roll_up_usage($1)', [day(1)]);
+        expect(await asked()).toEqual({ headline: [8, null, null, null], day: [undefined, undefined], quill: [undefined, undefined], bookmark: 3, page: [undefined, undefined],
+          speed: [undefined, undefined], road: [undefined, undefined], cohort: [3, 3] });
+        // two more founders, and every side is three people
+        for (const who of [6, 7]) {
+          const more = { who, account: 'founder', device: 'phone', version: V2 };
+          await q('insert into public.analytics_device_links(device_key, actor_id, created_at) values ($1, $2, $3)', [`d${who}`, person(who), at(1)]);
+          await event('page_viewed', { page: 'home' }, { ...more, minutes: 20 });
+          await event('speed', { what: 'page_load', ms: 900 }, { ...more, minutes: 21 });
+          await event('tool_used', { tool: 'quill', act: 'open' }, { ...more, minutes: 22 });
+        }
+        await q('select public.roll_up_usage($1)', [day(1)]);
+        expect(await asked()).toEqual({ headline: [10, 7, 10, 10], day: [3, 6], quill: [3, undefined], bookmark: 3, page: [6, 9], speed: [3, 6], road: [7, 10], cohort: [3, 3] });
+      } finally { await db.exec('rollback'); }
     });
 
     it('road, returns and versions', async () => {
       expect(await report('road')).toEqual([{ step: 'visit', visits: 8 }, { step: 'forged', visits: 3 }, { step: 'saved', visits: 3 },
         { step: 'shared', visits: 1 }, { step: 'came_back', visits: 4 }]);
-      expect(await report('road', { account: ['free'] })).toEqual([{ step: 'visit', visits: 7 }, { step: 'forged', visits: 3 }, { step: 'saved', visits: 3 },
-        { step: 'came_back', visits: 4 }, { step: 'few', visits: 0 }]);
+      expect(await report('road', { account: ['free'] })).toEqual([{ step: 'forged', visits: 3 }, { step: 'saved', visits: 3 }, { step: 'came_back', visits: 4 }, { step: 'few', visits: null }]);
       expect(await report('returns')).toEqual([
         { cohort: day(2), people: 3, day1: 3, day7: null, day30: null },
         { cohort: day(1), people: 1, day1: null, day7: null, day30: null },
       ]);
-      expect(await report('versions')).toEqual([{ version: 'bbbb', first_seen: day(1), visits: 1 }, { version: 'aaaa', first_seen: day(2), visits: 7 }]);
+      expect(await report('versions')).toEqual([{ version: V2, first_seen: day(1), visits: 1 }, { version: V1, first_seen: day(2), visits: 7 }]);
     });
 
     it('ai: the calls, the failed ones, the credits spent once and the cost', async () => {
@@ -315,6 +441,9 @@ describe('262: the totals of a day and the reports that read them', () => {
         has_function_privilege('service_role', $1, 'execute') as server`, [`public.${fn}`]);
       expect(may, fn).toEqual({ anon: false, user: false, server: true });
     }
+    const [plain] = await q(`select has_function_privilege('anon', $1, 'execute') as anon, has_function_privilege('authenticated', $1, 'execute') as user,
+      has_function_privilege('service_role', $1, 'execute') as server, (select prosecdef from pg_proc where oid = $1::regprocedure) as definer`, [`public.${PLAIN_FUNCTION}`]);
+    expect(plain).toEqual({ anon: false, user: false, server: true, definer: false });
     const paths = await q(`select p.proname from pg_proc p where p.oid = any($1::regprocedure[]) and not exists
       (select 1 from unnest(p.proconfig) c where c like 'search_path=%pg_temp')`, [NEW_FUNCTIONS.map((fn) => `public.${fn}`)]);
     expect(paths).toEqual([]);
