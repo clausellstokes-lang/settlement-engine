@@ -1,4 +1,6 @@
-SEAT MESSAGES 3: WRITING BY PUBLIC NAME, WHO CAN WRITE TO YOU, THE SAME MESSAGE SENT MANY TIMES. THE TWENTY-SIXTH CHAIR, 2026-12-23
+SEAT MESSAGES 3: WRITING BY PUBLIC NAME, WHO CAN WRITE TO YOU, THE SAME MESSAGE OR COMMENT MANY TIMES. THE TWENTY-SIXTH CHAIR, 2026-12-23
+Written 11:57 UTC. CHANGED 12:10 UTC by three new words of the owner: A7 is new, A8 and A9 are added, the tests are A10, B5 and C are new,
+the words of B7 have grown. Where you had begun the first A7 (a row in the list of reports), it goes: nothing of it is built.
 
 HOW YOU REPORT (the owner's word, 2026-12-23, about 06:10 UTC: no builder's report may end up with them to carry over).
 Your report goes on GitHub ALONE: at the top of your STATE file, pushed on your own lane, your last commit's message beginning
@@ -23,13 +25,25 @@ THE OWNER'S ORDERS (2026-12-23), letter for letter:
   share (after a public look up message) their private id if they make the switch."
   11:54 UTC: "Also we need the ability to report on messages in case of spam or abuse or something else and an automatic flag if the same
   message is being spammed multiple times to the same user or multiple users past an appropriate threshold"
+  12:02 UTC: "The automatic flag, the first thing it does is it opens a ticket on behalf of the flagged automatically and disables their
+  private message review until the ticket is resolved." and 12:04 UTC: "It means to only pause their ability to send messages: disables
+  their private message review"
+  12:03 UTC: "A variation of this should exist for comments as well in settlements. What do you think?"
 WHAT THE CHAIR ANSWERED AND THEY READ, which binds you as their order does:
   "To" takes either one: a public name or an account ID. "Write a message" stands on a person's page in the Gallery. Someone new can send
   you one message; they can't send a second until you answer; your answer opens the conversation, so nobody has to give out their account
   ID to keep talking. The switch gets three choices in place of Yes and No: "Who can write to you?" Anyone, only people with my account
-  ID, or no one; it starts on Anyone. The flag: the same message to one person three times, or to five people who never answered, within a
-  day; capitals, spaces and punctuation do not get around it; very short messages like "Thanks!" do not count; it appears in the same
-  staff list as the reports, marked as automatic; nobody is blocked by it. The Privacy page says that staff can then read it.
+  ID, or no one; it starts on Anyone.
+  The flag for messages: the same message to one person three times, or to five people who never answered, within a day; capitals, spaces
+  and punctuation do not get around it; very short messages like "Thanks!" do not count. A support ticket opens by itself in that person's
+  name, with the repeated message in it. They can't send private messages until the ticket is resolved; they still receive messages, can
+  read everything, and can answer in the ticket to explain themselves. When staff resolve the ticket, their private messages work again
+  without another step. People who have already answered them don't count.
+  The flag for comments: the same comment three times within a day, under one settlement or several; short ones like "Great work!" don't
+  count, nor do a maker's replies under their own settlement. The repeated comments are hidden until the ticket is resolved; if nothing
+  was wrong with them, they come back. A ticket opens in their name and they can't comment until it is resolved. Each flag pauses only its
+  own part: somebody flagged for comments can still send private messages, and the other way round.
+  The Privacy page says that staff can then read the message.
 
 A. THE SERVER (supabase/migrations/263_private_messages.sql itself, applied nowhere: its bodies are changed in place, no new file)
 1. profiles.private_messages_from text not null default 'anyone', one of 'anyone', 'id', 'nobody', TAKES THE PLACE of
@@ -50,27 +64,52 @@ A. THE SERVER (supabase/migrations/263_private_messages.sql itself, applied nowh
    it stands after the call, in the place of set_my_mail_switch. get_my_mail_export() carries 'who_can_write' in the place of 'messages_on'.
 6. list_gallery_by_maker_name (231) restated in 263, letter for letter but for one field more, `takes_messages`: this person's choice is
    'anyone' and `_mail_open` is true. It says what the person chose to show, and nothing of any block.
-7. THE SAME MESSAGE. private_messages.same_key uuid: the md5 of the words as they are seen (the own words, then the forwarded ones), in
-   small letters, without spaces, punctuation and unseen characters, and without the public name of the person it goes to; null where
-   fewer than 20 signs are left. It goes wherever the words go (both have deleted it), so that nothing of a deleted message stays. After a
-   send, over this sender's messages of the last 24 hours with that key: THREE to this same person, or FIVE different people who have never
-   written to the sender (whichever way they were found), make a FLAG.
-   A flag is a row of private_message_reports without a reporter: reporter_id null, `automatic` one of 'one_person', 'many_people',
-   `automatic_count`, reason 'repeated_message' (for such rows alone), the copy of the words as in a report. One row for one sender and one
-   same_key: while it is open its count and time move on; once staff dismissed it, the same words are not flagged again; once resolved, a new
-   one is opened by the next hit. When staff dismiss an automatic row, its copy of the words, its subject and its forwarded copy go, and
-   only the key, the count and the times stay. The sender is told nothing and nothing is refused.
-   In list_open_report_targets each sender's automatic rows stand in a line of their own, as a reporter's do. read_reported_message says in
-   `reports` for such a row { automatic, count, at } and no name; the audit line is written as today. Staff see the one copy, never to whom
-   the others went.
-8. Tests in tests/security/privateMessages.pglite.test.js, red first or by a plant: the name in any case; each of the three choices from
-   both sides; the one answer for every reason; the wait (a second message, a second conversation, by ID all the while, two sends at once,
-   the end of the wait by an answer in another conversation, after a deletion on either side, after a block and an unblock); no uuid in any
-   answer; takes_messages for each choice, a closed account and a blocked reader; the flag at two and three, at four and five, with the
-   spelling changed, with the name of the person in it, for a short message, for people who have answered, for a forwarded message, on
-   dismissed, on resolved, after 24 hours; the key gone with the words; an account's closing takes its flags; staff alone read it. The
-   lists that know the old names: functionGrantClasses, hostedDefaultGrants, profileColumnGrants, privacyPolicyParity,
-   operatorMessageExport, denyAllRlsCensus, migrationRollbackDiscipline, the rehearsal, tests/security/galleryByMakerName.pglite.test.js.
+7. THE SAME WORDS. One function for both kinds, `_same_words_key(p_words text) -> uuid`: the md5 of the words as they are seen, in small
+   letters, without spaces, punctuation, unseen characters and @names; null where fewer than 20 signs are left.
+   private_messages.same_key: over the own words, then the forwarded ones, and without the public name of the person it goes to. It goes
+   wherever the words go (both have deleted the message), so that nothing of a deleted message stays. A comment's key is worked out when
+   it is needed; no column.
+8. THE PAUSE. Table public.sending_pauses: whose (profiles, on delete cascade), kind 'messages' or 'comments', its ticket (support_messages,
+   on delete cascade), the count, how ('one_person', 'many_people', 'comments'), started_at, ended_at. One open pause for a person and a
+   kind. Row security on, no policy, no grant to a client role.
+   IT STARTS inside the send that reaches the mark, after it: that message or comment is delivered. Counted are the last 24 hours, and
+   nothing from before the end of this person's last pause of the same kind.
+     messages: the same key THREE times to this same person, or to FIVE different people who have never written to the sender, whichever
+     way they were found.
+     comments (add_gallery_comment and reply_gallery_comment restated from 221): the same key THREE times among the writer's comments and
+     replies that still stand, under settlements that are not their own.
+   WHILE IT LASTS send_private_message refuses, the forward and the answer too, with `mail_paused`; the two comment functions refuse with the
+   sentence below. NOTHING ELSE CHANGES: they are found and written to as before; reading, archiving, deleting, blocking, reporting, likes,
+   deleting one's own comments, opening and answering tickets all work. A pause of one kind does not touch the other.
+     The comments counted, the one just written among them, are hidden as staff hide one (hidden_at, hidden_reason), with the pause's id
+     beside it, so that exactly these can come back.
+   THE TICKET is opened by the server in this person's name: a row of support_messages with their user_id, their address from auth.users as
+   create_ticket stores it, category 'account' ('gallery' for comments), priority 'high', the subject and the opening words of B7, metadata
+   { automatic: kind }; and one internal note under it (support_ticket_events: no author, author_role 'automatic'). It names nobody the
+   message went to. A person's own ticket never starts, holds or ends a pause, whatever its metadata says: only the pause's own row counts.
+   IT ENDS when its ticket becomes 'resolved' or 'closed' for the first time: a trigger on support_messages, so that every road does it. The
+   pause ends for good; a ticket reopened later (a person's answer does that) starts none. With 'resolved' the hidden comments come back,
+   each only while this pause is still what hides it; with 'closed' they stay hidden as a hide of staff's. The copy of the words leaves the
+   ticket's opening words.
+   An account's closing (this file's purge trigger) takes its pauses and the copy of the words out of their tickets: tickets themselves stay.
+   get_my_mail_settings and the row send_private_message answers get one field more, `paused text`: the ticket's number, or null.
+   get_my_mail_export carries it too.
+9. A TICKET'S OPENING WORDS (support_messages.message) ARE SHOWN ON NO PAGE TODAY, neither to staff nor to the person who wrote them: both
+   pages draw list_ticket_thread, which gives the replies alone. The automatic ticket needs them, and so does every other one.
+   list_ticket_thread restated from 232: its first row is the opening words themselves (id the ticket's, kind 'user_reply', visibility 'user',
+   created_at the ticket's; author_role 'user', or 'automatic' where a pause opened it). Both pages then print it as they stand: "You" or
+   "Support" for the person, the role for staff. A test on each page holds that what somebody wrote in a new ticket is read there.
+10. Tests, red first or by a plant, in tests/security/privateMessages.pglite.test.js and one new file for the pause: the name in any case; each
+   of the three choices from both sides; the one answer for every reason; the wait (a second message, a second conversation, by ID all the
+   while, two sends at once, the end of the wait by an answer in another conversation, after a deletion on either side, after a block and an
+   unblock); no uuid in any answer; takes_messages for each choice, a closed account and a blocked reader; the pause at two and three, at
+   four and five, with the spelling changed, with the name of the person in it, for short words, for people who have answered, for a
+   forward, after 24 hours, two sends at once (one ticket); what still works while it lasts; the ticket's words and what is gone from them
+   after the end and after an account's closing; resolved, closed, reopened; the count anew after the end; comments under one's own
+   settlement; the hidden ones back, or not, by the status, and one that staff hid themselves staying hidden; one kind not touching the other;
+   a person who can neither end a pause nor open one by a ticket of their own. The lists that know the old names: functionGrantClasses,
+   hostedDefaultGrants, profileColumnGrants, privacyPolicyParity, operatorMessageExport, denyAllRlsCensus, migrationRollbackDiscipline, the
+   rehearsal, tests/security/galleryByMakerName.pglite.test.js, supportTickets.pglite.test.js, registerClassesMadeTrue.pglite.test.js.
 
 B. THE PAGES (Medium's work in the account page's own vocabulary; no box, no card, no new hint beyond the words below)
 1. Writing: the field's hint is "Public name or account ID"; no automatic capitals. The found name stands in its true spelling.
@@ -82,7 +121,10 @@ B. THE PAGES (Medium's work in the account page's own vocabulary; no box, no car
 4. The foot: the part "Private messages" becomes "Who can write to you", three blots in one row (they may wrap at 390), the line of the
    choice under them. Turned to 'nobody': usedTool 'switched_off'; to another from 'nobody': 'switched_on'; between the other two: nothing
    is counted. No new code of the telemetry.
-5. The staff's queue (GalleryModerationPanel.jsx): an automatic row says so in the lines below. "Repeated message" among its reasons.
+5. THE PAUSE ON THE PAGES. Messages: while `paused` is set, the line of B7 with "Open the ticket" (Account, Support) stands in the place of the
+   writing area and of Reply and Forward, from the answer of the send that started it on; everything else of the page stands. Comments: the
+   server's refusal is told in the line of B7 where a refused comment is told today, for a reply as well. Staff's queue and the person's own
+   tickets need no new part: the ticket carries its words, and staff's internal note says what Resolved and Closed do.
 6. THE REASONS of every report (REPORT_REASON_OPTIONS in galleryUtils.js, one list for settlements, comments and messages): the first one
    reads "Abuse or unsafe content"; the last one "Something else". Codes unchanged.
 7. THE WORDS, letter for letter:
@@ -95,28 +137,51 @@ B. THE PAGES (Medium's work in the account page's own vocabulary; no box, no car
    by_name: "<name> found you by your public name and can't write again until you answer."
    mail_wait: "You've already written to this person. You can write again once they answer."
    mail_off: "You've chosen “No one” under “Who can write to you”. Choose another to write."
-   staff: "Flagged automatically: the same message to 5 people within a day." / "Flagged automatically: the same message to one person, 3 times
-   within a day." with the row's own count, and the date in the form the panel gives a report's.
+   Messages while paused, and mail_paused: "You can't send private messages until your ticket SF-000123 is resolved." with "Open the ticket".
+   a comment while paused: "You can't comment until your ticket SF-000123 is resolved. It's in your account, under “Support”."
+   THE TICKET FOR MESSAGES, its subject: "Your private messages are paused". Its opening words, in paragraphs, with the row's own count:
+     "An automatic check found the same private message sent to 5 people who hadn't answered you, within a day." or "An automatic check
+     found the same private message sent to one person 3 times within a day."
+     "You can't send private messages until Support has looked at it and this ticket is resolved. You still receive messages and can read
+     all of them."
+     "If you had a good reason, reply here and tell us."
+     "The message:" and the words, plain, the forwarded ones after them under "Forwarded:".
+     after the end, in the place of the last part: "The copy of the message has been deleted."
+     staff's note: "Opened by the automatic check. Resolved or Closed: this person can send private messages again."
+   THE TICKET FOR COMMENTS, its subject: "Your comments are paused".
+     "An automatic check found the same comment posted 3 times within a day."
+     "Those comments are hidden, and you can't write new ones, until Support has looked at it and this ticket is resolved."
+     "If you had a good reason, reply here and tell us."
+     "The comment:" and the words; after the end: "The copy of the comment has been deleted."
+     staff's note: "Opened by the automatic check. Resolved: the hidden comments come back and this person can comment again. Closed: the
+     comments stay hidden and this person can comment again."
    The Guide's "Send a private message": "Open Account, then Messages. Press Write a message, type the person's public name or account ID
    and press Find. A person's page in the Gallery has the same button." and in its row "Messages" one sentence more: "At the foot of the page
    you choose who can write to you."
 
-C. THE PRIVACY PAGE, "Private messages" (src/components/legal/PrivacyPage.jsx; the chair's words, laid letter for letter; its pin taken again)
+C. THE PRIVACY PAGE, "Private messages" (src/components/legal/PrivacyPage.jsx), AND ONE PLACE OF THE TERMS (TermsPage.jsx, "What is not
+   allowed"): the chair's words, laid letter for letter; their pins taken again
    first paragraph: "With an account you can write to other people here, and they can write to you, under “Messages” in your account. “Who can
    write to you”, on the same page, is set to “Anyone” until you change it."
    second: "While it is set to “Anyone”, people can find you by your public name or your account ID, and your page in the Gallery shows “Write a
    message”. Someone who finds you by your public name can send you one message, and no other until you answer. While it is set to “People
    with my account ID”, only someone who has that ID can find you. Whoever finds you sees your public name. While it is set to “No one”, nobody
    can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you."
-   the paragraph that begins "We do not read private messages": "Staff read a private message in two cases only: when someone reports it, and
-   when its writer sends the same message to one person three times or more, or to five or more people who have not answered, within a day. An
-   automatic check finds the second case and puts a copy of that message on the list our staff look through. If they find nothing wrong with
-   it, the copy is deleted. None of your private messages goes to an AI. They are stored on our server and are not end-to-end encrypted.
-   Another automatic check refuses a message with certain abusive words before it is sent."
-   and as a paragraph of its own: "If you report a message, staff can read it, with any message forwarded in it, and the report keeps a copy
-   until your account or the writer’s is deleted."
-   The other paragraphs stand. Where another page or test says that only reported messages are read, it says both. The Terms stand.
+   the paragraph that begins "We do not read private messages" becomes three:
+     "Staff read a private message in two cases only. The first is when someone reports it: staff can then read it, with any message forwarded
+     in it, and the report keeps a copy until your account or the writer’s is deleted."
+     "The second is when someone sends the same message three times to one person, or to five people who have not answered, within a day. An
+     automatic check then opens a ticket with Support in the sender’s name, with a copy of the message in it, and the sender cannot send
+     private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the sender’s account is deleted."
+     "None of your private messages goes to an AI. They are stored on our server and are not end-to-end encrypted. Another automatic check
+     refuses a message with certain abusive words before it is sent."
+   the Terms' second point: "Harass other people here, send them advertising, or send or post the same words in bulk." and after the paragraph
+   that names Block and Report, a new one: "If the same private message or the same comment is sent several times within a day, an automatic
+   check pauses that person’s messages or comments and hides those comments. It opens a ticket with Support in their name, where they can
+   answer, and our staff decide."
+   The other paragraphs stand. Where another page or test says that only reported messages are read, it says both.
 
 D. LOOK at your own pictures of every state at 1440 and 390 wide before you end (the writing page with a name found and with no one found, both
-   lines of the wait, the three choices, a person's page, the staff's row) and say in STATE what you saw. Nothing scrolls sideways at 390.
+   lines of the wait, the three choices, a person's page, the pause on Messages and under a comment, the ticket on both sides) and say in
+   STATE what you saw. Nothing scrolls sideways at 390.
    e2e/private-messages.spec.js holds the road from a person's page to the sent message. Types, lint and the named files green at the end.
