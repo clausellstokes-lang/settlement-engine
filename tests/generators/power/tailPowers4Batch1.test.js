@@ -35,7 +35,8 @@ describe('TAIL-POWERS-4 · batch 1: a conflict line claims what the place bears'
     'r2r-thorp-7': ['the families on each side', 'and those on each side of it no longer speak to one another'],
     'r2r-thorp-4': ['the families on each side', 'and those on each side of it no longer speak to one another'],
     'r2r-hamlet-11': ['Three estates have changed hands', 'A merchant has bought land the old landholding family once held'],
-    'r2r-village-45': ['Three estates have changed hands', 'A merchant has bought land the old landholding family once held'],
+    // RE-AIMED 2026-12-23 (DIAL 5): r2r-village-45 -> r2r-village-6, the lowest r2r-village whose landed quarrel reads the merchant's twin; the powers moved (3d53e4737e)
+    'r2r-village-6': ['Three estates have changed hands', 'A merchant has bought land the old landholding family once held'],
     'r2r-hamlet-26': ['is stretched thin', 'Monsters prowl near the outlying farms'],
     'r2s-infiltrated-village-3': ['A monster incursion last season destroyed outlying farms', 'Monsters prowl near the outlying farms'],
     'r2s-slave_revolt-thorp-0': ['some streets are contested', 'parts of the settlement are contested'],
@@ -56,7 +57,8 @@ describe('TAIL-POWERS-4 · batch 1: a conflict line claims what the place bears'
     'r2r-hamlet-22': 'and the families on each side no longer speak to one another', // a hamlet of 73, herding leads
     'r2r-hamlet-8': 'A dispute over rights on the shore and access to water', // a hamlet of 57 on the shore, fish leads
     'r2r-metropolis-17': 'The merchant class is outbuying noble landholdings. Three estates have changed hands', // a metropolis
-    'r2r-town-10': 'The merchant class is outbuying noble landholdings.', // a town
+    // RE-AIMED 2026-12-23 (DIAL 5): r2r-town-10 -> r2r-town-25, the lowest r2r-town whose conflict is the merchants' and the nobles'; the powers moved (3d53e4737e)
+    'r2r-town-25': 'The merchant class is outbuying noble landholdings.', // a town
   });
   for (const [seed, keep] of Object.entries(KEEP)) {
     it(`KEEP ${seed}: "${keep}" still prints where the place bears it`, () => {
