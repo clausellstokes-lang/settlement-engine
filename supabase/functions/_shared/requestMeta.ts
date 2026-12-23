@@ -87,7 +87,6 @@ const OBVIOUS_BOT_PATTERNS = [
   /powershell/i,
   /\bcolly\b/i,
   /\bhttrack\b/i,
-  /\belectron\//i,
   // AI programs whose names end otherwise
   /\bchatgpt-user\b/i,
   /\bclaude-(user|agent)\b/i,

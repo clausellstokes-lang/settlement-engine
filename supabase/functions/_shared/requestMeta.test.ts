@@ -19,6 +19,7 @@ Deno.test('browsers, our own timed jobs and the services we use are answered', (
     'Mozilla/5.0 (Linux; Android 13; SM-S911B; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Instagram 350.0.0.0',
     'Mozilla/5.0 (Linux; Android 12; CUBOT X50) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
     'Mozilla/5.0 (Linux; Android 11; CUBOT) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+    CHROME.replace('Safari/', 'Electron/33.2.0 Safari/'), // a person inside a desktop application
     'Mozilla/5.0 (deploy check)',
     'pg_net/0.14.0',
     'Stripe/1.0 (+https://stripe.com/docs/webhooks)',
@@ -42,7 +43,7 @@ Deno.test('programs are refused by the names they say', () => {
     'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2; +https://openai.com/gptbot)', 'OAI-SearchBot/1.0', 'ChatGPT-User/1.0',
     'ClaudeBot/1.0', 'Claude-User/1.0', 'Claude-SearchBot/1.0', 'PerplexityBot/1.0', 'Perplexity-User/1.0', 'Amazonbot/0.1', 'Amzn-User/0.1', 'CCBot/2.0 (https://commoncrawl.org/faq/)',
     'Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)', 'Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)', 'Applebot/0.1',
-    CHROME.replace('Chrome/', 'Electron/33.2.0 Chrome/'), 'Diffbot/0.1', 'FirecrawlAgent', 'GoogleOther', 'Google-CloudVertexBot', 'meta-externalagent/1.1', 'meta-externalfetcher/1.1', 'MistralAI-User/1.0', 'Bytespider', 'DuckAssistBot/1.2', 'cohere-ai',
+    'Diffbot/0.1', 'FirecrawlAgent', 'GoogleOther', 'Google-CloudVertexBot', 'meta-externalagent/1.1', 'meta-externalfetcher/1.1', 'MistralAI-User/1.0', 'Bytespider', 'DuckAssistBot/1.2', 'cohere-ai',
   ]) assertEquals(answered(ua), false, ua);
 });
 
