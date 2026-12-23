@@ -50,10 +50,10 @@ describe('the change over the wire', () => {
       { op: 'townChange', ...CALL, workings: [{ a: 1 }, { a: 2 }], engineVersion: 'v1' }]);
   });
 
-  it('six requests at most, and a reply that is no answer is none', async () => {
+  it('twenty-five requests at most, and a reply that is no answer is none', async () => {
     const { bodies, opts } = serverOf([[200, { more: [], engineVersion: 'v1' }]]);
     await expect(runRemoteTownChange(CALL, opts)).rejects.toMatchObject({ code: 'engine_reply_invalid' });
-    expect(bodies).toHaveLength(6);
+    expect(bodies).toHaveLength(25);
     for (const reply of [{ engineVersion: 'v1' }, { ...DONE, settlement: null }, { ...DONE, delta: null }, { ...DONE, left: undefined }]) {
       await expect(runRemoteTownChange(CALL, serverOf([[200, reply]]).opts)).rejects.toMatchObject({ code: 'engine_reply_invalid' });
     }

@@ -8,7 +8,9 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { withWorkings, workTown } from '../../../src/domain/townEdit/houseWorking.js';
 import { loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
-import { bornAs, everyKind, savedRow, wire } from '../../helpers/townChangeRuns.js';
+import { getFullCatalogWithTierMeta } from '../../../src/data/institutionLookups.js';
+import { TOWN_CHANGE_REQUESTS } from '../../../src/lib/engineRemote.js';
+import { ADDS_THAT_TAKE_IN, bornAs, everyKind, savedRow, takesIn, underAnotherRuler, wire } from '../../helpers/townChangeRuns.js';
 
 /** @type {any} */
 let town;
@@ -18,7 +20,7 @@ beforeAll(async () => { await loadGenerationLawPayloads(); town = bornAs({ settT
 function cutAnswer(save, change) {
   /** @type {any[]} */
   let kept = [];
-  for (let turns = 1; turns <= 6; turns += 1) {
+  for (let turns = 1; turns <= TOWN_CHANGE_REQUESTS; turns += 1) {
     let left = 1;
     const { answer, short, workings } = withWorkings(kept, () => (left -= 1) >= 0, () => applyTownChange(save, change));
     if (!short) return { answer, turns };
@@ -39,6 +41,29 @@ describe('the book of workings', () => {
       expect([change.kind, cut.turns >= 2, JSON.stringify(cut.answer) === own]).toEqual([change.kind, true, true]);
     }
   }, 60_000);
+
+  it('an institution that takes in smaller ones, one or more: three more workings for each, and the answer is the door\'s own', () => {
+    for (const [settType, seed, name, forms, plain, ruled] of ADDS_THAT_TAKE_IN) {
+      const born = bornAs({ settType }, seed);
+      expect([name, takesIn(born, name)]).toEqual([name, forms]);
+      for (const [settlement, count] of /** @type {Array<[any, number]>} */ ([[born, plain], [underAnotherRuler(born), ruled]])) {
+        const [save, change] = [savedRow(settlement), { kind: 'add-institution', name }];
+        const own = applyTownChange(save, change);
+        const whole = withWorkings([], () => true, () => applyTownChange(save, change));
+        const cut = cutAnswer(save, change);
+        expect([name, own.ok, whole.workings.length, cut.turns]).toEqual([name, true, count, count]);
+        expect([name, JSON.stringify(whole.answer) === JSON.stringify(own), JSON.stringify(cut.answer) === JSON.stringify(own)]).toEqual([name, true, true]);
+      }
+    }
+  }, 120_000);
+
+  it('the longest ladder of the catalogue stays within the requests one change is asked by', () => {
+    const names = [...new Set(Object.values(getFullCatalogWithTierMeta()).flatMap((rows) => Object.keys(rows)))];
+    const most = Math.max(...names.map((name) => takesIn({ institutions: names.map((n) => ({ name: n })) }, name)));
+    expect(most).toBeGreaterThan(2);
+    // five for the change and three for each smaller institution; the server takes a book of one fewer than the requests
+    expect(5 + 3 * most).toBeLessThanOrEqual(TOWN_CHANGE_REQUESTS - 1);
+  });
 
   it('a book that holds every working makes none, and is not changed', () => {
     const save = savedRow(town);

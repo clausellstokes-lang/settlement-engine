@@ -5,7 +5,9 @@
 - Done, all six points, each pushed: with the forge on the server, the eight kinds of change that work a settlement over are worked there by the
   same door. The record, the "What changes" lines and the refusals equal the browser's door, after JSON, for all eight kinds in a thorp, a town,
   a city, a metropolis and a town with everything forced on, whole and cut after every working.
-- One press costs one request up to a metropolis, two or three with everything forced on; never more than five workings (the longest change found).
+- On this machine one press costs one request up to a metropolis (two for a city's add that takes in two smaller institutions), two to four with
+  everything forced on. A change is up to five workings and THREE MORE FOR EACH SMALLER INSTITUTION TAKEN IN: my bound of five was wrong and refused
+  such adds once cut. Cured: the server takes 24 workings, the browser asks up to 25 times; the longest ladder of the catalogue is twenty.
 - A press nobody answers leaves the working copy and every chosen name as they stood, "Yes" or "No" alike, and one line says why.
 - THE JOIN MUST BUILD THE ENGINE BUNDLE (`npm run build:edge-shared`): I committed none, so tests/build/engineTownChange*.test.js, the function's
   own Deno cases and the browser tests are green only with a bundle built from this tree.
@@ -23,7 +25,25 @@ Milliseconds of processor time (the function's own module loaded before the cloc
 | town | 162 KB | 877, one | 638, one | 575, one |
 | city | 249 KB | 1,083, one | 910, one | 810, one |
 | metropolis | 395 KB | 1,217, one | 1,085, one | 961, one |
-| everything forced on | 963 KB, at most 1,258 KB | 1,202 + 1,216 + 1,244, three | 1,227 + 1,413, two | 1,260 + 1,369, two |
+| everything forced on | 963 KB, at most 1,405 KB | 1,202 + 1,216 + 1,244, three | 1,227 + 1,413, two | 1,260 + 1,369, two |
+
+The longest change, an institution under a ruler of the maker's choice: thorp 545, town 1,257, city 1,403, metropolis 1,551, one request each;
+everything forced on 1,388 + 1,347 + 1,298 + 1,349, four.
+
+An add that takes in smaller institutions, under a ruler of the maker's choice, cold:
+
+| what is added | workings | body sent | cost |
+| --- | --- | --- | --- |
+| town, one smaller (Furrier's district) | 8 | 158 KB | 1,140, one request |
+| town, two smaller (Caravan masters' exchange) | 11 | 210 KB | 1,892, one |
+| city, two smaller (Mages' district) | 11 | 390 KB, then 854 KB | 1,847 + 1,879, two |
+
+One press, cold and warm (institution / crisis / export): town 877 / 638 / 575 cold, 442 / 334 / 254 warm; city 1,083 / 910 / 810 cold,
+641 / 408 / 366 warm; metropolis 1,217 / 1,085 / 961 cold, 594 / 543 / 459 warm.
+
+THE BOOK AGAINST THE BODY'S LIMIT (2,097,152 bytes), cut after every working, the last request being the largest. The heaviest city found (seed
+smaller-77 of 90 seeds at most, Mages' district, two smaller, eleven workings): the record 399,813, the whole book 868,301, the last body 1,189,702
+bytes, 57 in the hundred. The heaviest metropolis found (smaller-32, Thieves' guild (powerful), two smaller, ten workings): 1,271,402, 61.
 
 The time that passes is about two thirds of it. On a slower machine a press takes more requests, not longer ones: a request makes its first
 working whatever it costs, and begins another only inside WORK_BUDGET_MS (1,200 ms). NOT MEASURED on the hosted function: no deploy was mine.
@@ -63,6 +83,8 @@ working whatever it costs, and begins another only inside WORK_BUDGET_MS (1,200 
 - Green on this tree: tests/store, tests/lib and tests/domain/townEdit whole (4,954), tests/build whole, the town pages under tests/ui, the
   tests/security files that read what I touched (133), tests/docs, tests/copy, tests/edgeFunctions, Deno (50), 28 browser cases and the new one,
   both golden masters. NOT RUN: the whole suite in one go, the hosted function.
+- Added on the chair's word: adds that take in one and two smaller institutions, whole and cut after every working, against the door (the server's
+  file and the book's), and the catalogue's longest ladder held within the bound. The server's case was seen red with the bound of five.
 - Seen red: the store's and the page's cases on the code before (15 of 15); the book with a read left out; the guard with a row taken away. The
   files that need the new op or a new module cannot run on the code before.
 - NOT GREEN, AND NOT MINE: seven files of tests/lint are red on the lane I was cut from, with the same cases: domainAnyCastBaseline,
@@ -71,6 +93,11 @@ working whatever it costs, and begins another only inside WORK_BUDGET_MS (1,200 
 
 ## FOR THE CHAIR
 
+- The body's limit: what you asked me to measure stays under two thirds of it. Past that, by reckoning and not measured: a metropolis whose add takes
+  in three smaller (about 95 KB a working) would come to about 1.55 MB, 74 in the hundred, and only on a host so slow that each request makes one
+  working. A maker cannot build a longer ladder by hand: what
+  a maker added is protected and is not taken in. Past the limit the page
+  says that the settlement is too large. What would shrink the book: a working sent as the parts that differ from the one before it.
 - "Cancel" rests while a press is worked, as it always did; with the server that can be seconds, and thirty at the worst for one request. I left it.
 - A list of more than 700 entries is refused by the function as for the other ops, and the page then says that the settlement is too large. The
   only list of a saved row that could reach it is the share's hides on NPCs, ties and institutions.

@@ -464,7 +464,8 @@ export function pairedWorking(settlement, firstRoster, secondRoster, lateRoster)
 }
 
 /**
- * THE BOOK OF WORKINGS (EDIT SERVICE, 2026-12-23). One change works the town over one to five times, and the engine service keeps no
+ * THE BOOK OF WORKINGS (EDIT SERVICE, 2026-12-23). One change works the town over up to five times, and three more for
+ * each smaller institution an added one takes in (`houseAdd.js`), and the engine service keeps no
  * request at that for longer than a forging takes. So the workings of one synchronous call of the door may be laid in a book: a
  * request that must stop hands the book back, and the next one, handed the same change and that book, answers what is in it and goes on.
  * The door asks for its workings in the same order every time (it is pure), so a working's number in the order of the calls names it.
