@@ -38,7 +38,7 @@ const TOWNS = Object.freeze([
 ]);
 /** Towns whose case is about a power of the seat law before the grid's (a government as a power, a seat split between two powers,
  *  a crisis's own body): each is born under that law. */
-const OLDER_LAW = new Set(['dp-city-23', 'dp-city-34', 'dp-hamlet-64', 'dp-hamlet-98', 'dp-thorp-110', 'dp-thorp-17', 'dp-thorp-70', 'dp-thorp-95', 'dp-town-27', 'dp-town-405', 'dp-town-42', 'dp-town-60', 'dp-village-120', 'dp-village-4', 'dp-village-55', 'dp-village-68', 'dp-village-8', 'dp-village-83', 'dp-village-86', 'dp-village-98']);
+const OLDER_LAW = new Set(['dp-city-23', 'dp-city-34', 'dp-hamlet-147', 'dp-hamlet-179', 'dp-thorp-110', 'dp-thorp-17', 'dp-thorp-320', 'dp-thorp-70', 'dp-thorp-95', 'dp-town-27', 'dp-town-42', 'dp-town-533', 'dp-town-60', 'dp-village-120', 'dp-village-4', 'dp-village-55', 'dp-village-68', 'dp-village-8', 'dp-village-83']);
 /** @param {string} seed */ const lawOf = (seed) => (OLDER_LAW.has(seed) ? { _seatLawVersion: 2 } : {});
 /** @type {Map<string, Record<string, any>>} */ const born = new Map();
 
@@ -280,24 +280,48 @@ describe('the chair\'s ruling V-2: the cause of a crisis never voices it as one 
     return new Set(s.npcs.filter((n) => (n.memberships || []).some((m) => powers.has(m.power))).map((n) => n.id));
   };
 
-  it('V-4 (C) narrows it: dp-village-98\'s target, Soha al-Isfahani of the Elder Council (which LOSES), is no cause; the instigator\'s own power is', () => {
+  // 2026-12-23 (3d544685b9, how a place is ruled): dp-village-98 shows the case under today's law and no longer under the older one: the Elders lose,
+  // were the Elder Council, the target the same card; the instigator is the ale house's keeper, was the charter hall's, the gaining Merchants' one member
+  it('V-4 (C) narrows it: dp-village-98\'s target, the peat cutter of the Elders (which LOSE), is no cause; the instigator\'s own power is', () => {
     const s = generateBorn('dp-village-98', 'village');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
     const c = composeCrisisPage(s)[0];
     const card = plan.cards.find((x) => x.kind === 'crisis' && x.id === crisisCardId(c));
-    expect(card.exclude.has('npc_peat_cutter'), 'the target of the losing Elder Council').toBe(false);
-    expect(card.exclude.has('npc_adventurers_charter_hall'), 'the instigator, of the Merchant Guilds that gain').toBe(true);
+    expect(c.stakes.filter((k) => k.stake === 'loses').map((k) => k.factionId), 'the Elders lose').toEqual(['Elders']);
+    expect(s.npcs.find((n) => n.id === 'npc_peat_cutter').memberships.map((m) => m.power), 'the target is of the loser').toContain('Elders');
+    expect(card.exclude.has('npc_peat_cutter'), 'the target of the losing Elders').toBe(false);
+    expect(card.exclude.has('npc_ale_house'), 'the instigator, of the Merchants that gain').toBe(true);
     expect([...card.exclude].sort()).toEqual([...causeOf(s, c)].sort());
   });
 
-  it('Sirupalle, dp-hamlet-12 (occupied): the occupying governor never voices the occupation\'s crisis card; the card takes the next speaker or is silent', () => {
+  // added 2026-12-23: dp-village-98's instigator is no longer of the losing power too, so its target would stand free without the narrowing; the
+  // first village whose instigator is of the power that gains AND of the losing one the target is of. The exact set is C-2's (18:16 UTC): the
+  // instigators themselves, not the rest of their power
+  it('V-4 (C) narrows it where the instigator is of the losing power too: dp-village-69\'s target, Onrada von Erzstein of the Manor, is no cause', () => {
+    const s = generateBorn('dp-village-69', 'village');
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    const c = composeCrisisPage(s)[0];
+    const powersOf = (/** @type {string} */ id) => (s.npcs.find((n) => n.id === id)?.memberships || []).map((m) => m.power);
+    expect(c.stakes.filter((k) => k.stake === 'loses').map((k) => k.factionId), 'the Manor loses').toEqual(['Manor']);
+    expect(powersOf('npc_seat'), 'the target is of the loser').toEqual(['Manor']);
+    expect(powersOf('npc_adventurers_charter_hall').sort(), 'the instigator is of both').toEqual(['Manor', 'Military']);
+    const card = plan.cards.find((x) => x.kind === 'crisis' && x.id === crisisCardId(c));
+    expect(card.exclude.has('npc_seat'), 'the target of the losing Manor').toBe(false);
+    expect([...card.exclude], 'the instigator alone').toEqual(['npc_adventurers_charter_hall']);
+  });
+
+  // 2026-12-23 (3d544685b9, how a place is ruled): the occupying governor of dp-hamlet-12 is the village headman's card now, was npc_seat; the
+  // place's name moved with its people (d4c98b156a), was Sirupalle
+  it('Endagebeya, dp-hamlet-12 (occupied): the occupying governor never voices the occupation\'s crisis card; the card takes the next speaker or is silent', () => {
     const s = born.get('dp-hamlet-12');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
     const c = composeCrisisPage(s).find((x) => x.type === 'occupied');
     const cause = causeOf(s, c);
-    expect(cause.has('npc_seat'), 'the occupier is the cause on the record').toBe(true);
+    const governor = 'npc_village_headman';
+    expect(c.cast.find((r) => r.role === 'face')?.id, 'the governor is the occupation\'s face').toBe(governor);
+    expect(cause.has(governor), 'the occupier is the cause on the record').toBe(true);
     const card = plan.cards.find((x) => x.kind === 'crisis' && x.id === crisisCardId(c));
-    expect(card.exclude.has('npc_seat')).toBe(true);
+    expect(card.exclude.has(governor)).toBe(true);
     const q = plan.quotes.get(`crisis:${card.id}`);
     expect(q ? cause.has(q.speaker.id) : false, `the crisis card's speaker: ${q && q.speaker.name}`).toBe(false);
   });
@@ -393,7 +417,8 @@ describe('the chair\'s ruling V-4 (A): a person not in town says nothing', () =>
 describe('the chair\'s ruling V-4 (D): the occupier\'s people are not the town\'s voices', () => {
   /** @param {any} s */
   const occupiersOf = (s) => new Set(composeCrisisPage(s).flatMap((c) => c.stakes.filter((k) => k.reason === STAKE_REASONS.gainsOccupier).map((k) => k.factionId)));
-  for (const [seed, settType] of [['dp-thorp-81', 'thorp'], ['dp-thorp-87', 'thorp'], ['dp-village-67', 'village'], ['dp-hamlet-12', 'hamlet']]) {
+  // RE-KEYED 2026-12-23 (3d53e4737e, what stands where; d2c40b09df, safe or dangerous): was dp-village-67, no longer occupied; dp-village-116 is the first village that is
+  for (const [seed, settType] of [['dp-thorp-81', 'thorp'], ['dp-thorp-87', 'thorp'], ['dp-village-116', 'village'], ['dp-hamlet-12', 'hamlet']]) {
     // as D-2 (18:16 UTC) replaces (D)'s "on any card": no quote but on the occupier member's own house or own person card
     it(`${seed}: no quote is signed by the occupier's people but on their own house's or person card, and the occupier's own card is silent`, () => {
       const s = generateBorn(seed, settType);
@@ -410,7 +435,9 @@ describe('the chair\'s ruling V-4 (D): the occupier\'s people are not the town\'
 });
 
 describe('the chair\'s ruling V-4 (J): "a body with members and meetings" is answered by the record, not the archetype', () => {
-  for (const [seed, settType] of [['dp-thorp-70', 'thorp'], ['dp-village-120', 'village']]) {
+  // RE-KEYED 2026-12-23 (3d544685b9, how a place is ruled): was dp-thorp-70, whose first power is the Independent Bloc now, a body; dp-thorp-320 is the first thorp of the
+  // older law whose power is no one body and speaks on its card (dp-thorp-94 and -191 hold one that is silent)
+  for (const [seed, settType] of [['dp-thorp-320', 'thorp'], ['dp-village-120', 'village']]) {
     it(`${seed}: a power the page calls "no one body" (its own leaderless line) never takes a members-and-meetings version`, () => {
       const s = generateBorn(seed, settType);
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
@@ -473,7 +500,8 @@ describe('V-9 (1): a version that presumes an organised body declares it, so no 
     });
     expectNoSeedFailures(failures, 'every body-presuming version declares the word');
   });
-  for (const [seed, settType] of [['dp-thorp-70', 'thorp'], ['dp-village-120', 'village']]) {
+  // RE-KEYED 2026-12-23 with V-4 (J)'s own case above: was dp-thorp-70
+  for (const [seed, settType] of [['dp-thorp-320', 'thorp'], ['dp-village-120', 'village']]) {
     it(`${seed} (V-4 (J)'s own town): the power that is no one body prints no version that presumes a body`, () => {
       const s = generateBorn(seed, settType);
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
@@ -540,7 +568,9 @@ describe('V-9 (3): two risings on one page both speak (the chair\'s crisis.risin
 describe('V-9 (4): a house of the inn family WITHOUT BEDS gives its welcoming keeper a line (the chair\'s inn-ordinary.9)', () => {
   // at 0644fa715 these cards stood `no-speaker`: every welcoming version of the pool named a card word (lodging, company,
   // food and drink) the house refuses; the second's house holds no catalogue id on the record, so every card word refuses it
-  for (const [seed, settType, k] of [['dp-village-27', 'village', 'institution:stable_master'], ['dp-town-43', 'town', 'person:npc_public_bathhouse']]) {
+  // RE-KEYED 2026-12-23 (967fc90e9b, what a place sells and buys; R126): was dp-village-27's stable master, whose card the draw no longer reaches; dp-village-234's pack
+  // animal trader is the first village's house of the family without beds, food or company whose welcoming keeper speaks
+  for (const [seed, settType, k] of [['dp-village-234', 'village', 'institution:Pack animal trader'], ['dp-town-43', 'town', 'person:npc_public_bathhouse']]) {
     it(`${seed} ${k}: the welcoming keeper speaks, by the family's one line naming no card word`, () => {
       const plan = voicePlanOf(generateBorn(seed, settType), { audience: OWNER_AUDIENCE });
       expect(plan.outcome.get(k), `${seed} ${k}`).toBe('quote');
@@ -556,25 +586,34 @@ describe('V-9 (4): a house of the inn family WITHOUT BEDS gives its welcoming ke
 });
 
 describe('V-9 (12): "can say" means "can say a line still free on this page"; a card left with no line counts nothing and spends no one', () => {
-  // V's own birth config for its dp-village-80 (Chandragarh): at fb28eb1f8 the Carriers' hiring hall's welcoming keeper could
-  // say inn-ordinary.9 W ALONE, which the Pack animal trader's card had taken: the card was drawn, its keeper spent, it printed
-  // nothing and took a place of the tab's three, so the Stable master's card stood `capped`
-  const V80 = Object.freeze({ population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
+  // the case as found: V dp-village-80 (Chandragarh): at fb28eb1f8 the Carriers' hiring hall's welcoming keeper could say inn-ordinary.9 W ALONE,
+  // which the Pack animal trader's card had taken: the card was drawn, its keeper spent, it printed nothing and took a place of the tab's three, so
+  // the Stable master's card stood `capped`
+  // RE-KEYED 2026-12-23 (967fc90e9b, what a place sells and buys; R126): no village, town or hamlet of V, and no village or town of C, among 400 each
+  // holds two such houses now; V dp-city-40 is the first city with the same case in another family of houses: the Hireling hall's one keeper,
+  // welcoming, could say watch-ordinary.4 W, which the city watch's card has taken (the plant below shows it), and the courthouses' card speaks after
+  const V_CITY40 = Object.freeze({ population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null,
     settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50,
     priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [],
     nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [],
     customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
-  it('V dp-village-80: the Carriers\' hiring hall (its one person can say no free line) stands silent, uncounted and spending no one; the Stable master\'s quote is restored', () => {
-    const plan = voicePlanOf(generateBorn('dp-village-80', 'village', V80), { audience: OWNER_AUDIENCE });
-    expect(plan.outcome.get('institution:Pack animal trader')).toBe('quote');
-    // the hall's card holds its welcoming keeper alone, whose one sayable line the trader's card took: no one of its order
+  it('V dp-city-40: the Hireling hall (its one person can say no free line) stands silent, uncounted and spending no one; the courthouses\' quote stands', () => {
+    const s = generateBorn('dp-city-40', 'city', V_CITY40);
+    const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+    expect(plan.outcome.get('institution:professional_city_watch')).toBe('quote');
+    // the hall's card holds its welcoming keeper alone, whose one sayable line the watch's card took: no one of its order
     // can say a free line, so it is passed by, signed by no one, taking no place of the tab's three
-    expect(plan.outcome.get('institution:carriers_hiring_hall')).toBe('no-speaker');
-    expect(plan.speakers.has('institution:carriers_hiring_hall')).toBe(false);
-    expect(plan.outcome.get('institution:stable_master')).toBe('quote');
-    expect(plan.quotes.get('institution:stable_master')?.text, 'the quote it printed at d9fcec972').toBe('Most of the news that comes in turns out wrong.');
+    expect(plan.outcome.get('institution:hireling_hall')).toBe('no-speaker');
+    expect(plan.speakers.has('institution:hireling_hall')).toBe(false);
+    expect(plan.outcome.get('institution:multiple_courthouses')).toBe('quote');
+    expect(plan.quotes.get('institution:multiple_courthouses')?.text, 'the quote it prints').toBe('Petitioners learn not to complain where they can be overheard.');
     const lines = [...plan.quotes.values()].map((q) => q.lineId);
     expect(new Set(lines).size, 'no line said twice').toBe(lines.length);
+    // THE PREMISE BY A PLANT: with the watch's own speaker dead the line is free, and the hall's keeper says that very line
+    const free = structuredClone(s);
+    free.npcs.find((n) => n.id === plan.speakers.get('institution:professional_city_watch')).status = 'dead';
+    const freed = voicePlanOf(free, { audience: OWNER_AUDIENCE });
+    expect(freed.quotes.get('institution:hireling_hall')?.lineId, 'the line the watch had taken').toBe(plan.quotes.get('institution:professional_city_watch')?.lineId);
   });
   it('on every town of the sample: no card is drawn silent, and every speaker drawn signs a quote', () => {
     const failures = collectSeedFailures(plans(), ({ seed, plan }) => {
@@ -596,8 +635,10 @@ describe('V-9 (10): where the ruling power holds the seat of another named power
     expect(speakerAdmits(['depends'], npc('st', ['Feudal Stewardship']), power('Guild'), ctx, false), 'on another power\'s card').toBe(true);
     expect(speakerAdmits(['not-seat'], npc('st', ['Feudal Stewardship']), power('Guild'), ctx, false)).toBe(false);
   });
-  it('C dp-hamlet-64: the Feudal Stewardship (the seat the Manor Household holds) takes the seat\'s state; the steward\'s "We don\'t want the seat." is gone', () => {
-    const plan = voicePlanOf(generateBorn('dp-hamlet-64', 'hamlet'), { audience: OWNER_AUDIENCE });
+  // RE-KEYED 2026-12-23 (3d544685b9, how a place is ruled): was dp-hamlet-64, whose stewardship holds its own seat now; dp-hamlet-147 is the first hamlet of the
+  // older law with this split seat, secure, and a row of it that speaks
+  it('C dp-hamlet-147: the Feudal Stewardship (the seat the Manor Household holds) takes the seat\'s state; the steward\'s "We don\'t want the seat." is gone', () => {
+    const plan = voicePlanOf(generateBorn('dp-hamlet-147', 'hamlet'), { audience: OWNER_AUDIENCE });
     const ctx = /** @type {any} */ (plan.cards).context;
     expect([...ctx.seatNames].sort()).toEqual(['Feudal Stewardship', 'Manor']);
     const seats = plan.cards.filter((c) => c.kind === 'power' && ctx.seatNames.has(c.power));
@@ -617,7 +658,8 @@ describe('V-9 (10): where the ruling power holds the seat of another named power
     priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null,
     nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [],
     customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
-  for (const [seed, settType, extra] of /** @type {const} */ ([['dp-hamlet-98', 'hamlet', V_HAMLET], ['dp-village-4', 'village', {}]])) {
+  // RE-KEYED 2026-12-23 (3d544685b9): was dp-hamlet-98, one seat now; dp-hamlet-179 is the first hamlet of V under the older law whose split seat speaks
+  for (const [seed, settType, extra] of /** @type {const} */ ([['dp-hamlet-179', 'hamlet', V_HAMLET], ['dp-village-4', 'village', {}]])) {
     it(`${seed}: on a seat card, a 'member' line is said by one of the seat, a 'not-member' or 'depends' line by one of neither row`, () => {
       const plan = voicePlanOf(generateBorn(seed, settType, extra), { audience: OWNER_AUDIENCE });
       const ctx = /** @type {any} */ (plan.cards).context;
@@ -778,14 +820,16 @@ describe('V-9 (13)-a: the seat card\'s state is the page\'s own word for the sea
   // POWER LAW (the chair's ruling of 17:10 UTC on 2026-12-20): the fixture moves from dp-town-108, whose word the cut of
   // the ruler's rank now moves (a flag doubts its seat), to dp-town-405, a made town that still meets the premise
   // (Tolerated, 46; the first found by search from dp-town-0 on); the premise and every assertion are kept.
-  it('a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-405)', () => {
-    const s = generateBorn('dp-town-405', 'town');
+  // re-keyed 2026-12-23 (3d544685b9): dp-town-405's seat is not Critical now; dp-town-533 (Tolerated, 53) is the first found by the
+  // same search whose seat is held (dp-town-25's and -504's stand empty); it is a split seat, so the case holds on both its rows
+  it('a Critical seat counts as doubted, where no legitimacy flag says so (C dp-town-533)', () => {
+    const s = generateBorn('dp-town-533', 'town');
     const legit = /** @type {any} */ (s.powerStructure).publicLegitimacy || {};
     expect([legit.isContested, legit.isLegitimacyCrisis], 'neither flag doubts the seat').toEqual([false, false]);
     const seats = seatCardsOf(voicePlanOf(s, { audience: OWNER_AUDIENCE }));
-    expect(seats.length, 'the seat card').toBe(1);
-    expect(seats[0].band).toBe('Critical. The seat could fall');
-    expect([seats[0].state, seats[0].silent, seats[0].pools]).toEqual(['seat-doubted', null, ['power.seat-doubted']]);
+    expect(seats.length, 'the seat cards').toBe(2);
+    expect(seats.map((/** @type {any} */ c) => c.band)).toEqual(['Critical. The seat could fall', 'Critical. The seat could fall']);
+    expect(seats.map((/** @type {any} */ c) => [c.state, c.silent, c.pools])).toEqual([['seat-doubted', null, ['power.seat-doubted']], ['seat-doubted', null, ['power.seat-doubted']]]);
   });
 });
 
@@ -839,10 +883,11 @@ describe('V-9 (14): a VACANT seat\'s cards are silent: no pool says no one holds
   // house beside a vacant seat (`powerStrata.js :: rulingHouseApartOf` returns null on `vacant`), so `seatNames` is one row
   // and the mutant "only the ruling row silenced" is equivalent. This case pins that PRECONDITION on a plant: if the strata
   // ever name a house beside an empty seat, it reds, and the mutant is live and caught here
-  it('C dp-hamlet-64 planted vacant: the split seat reads as ONE row, and that row is silent `vacant-seat`', async () => {
+  // re-keyed 2026-12-23 with V-9 (10)'s case: was dp-hamlet-64
+  it('C dp-hamlet-147 planted vacant: the split seat reads as ONE row, and that row is silent `vacant-seat`', async () => {
     const { isSeatVacant } = await import('../../../src/domain/people/seatKeeper.js');
     const { governingFactionOf } = await import('../../../src/domain/rulingPower.js');
-    const born = generateBorn('dp-hamlet-64', 'hamlet');
+    const born = generateBorn('dp-hamlet-147', 'hamlet');
     expect([.../** @type {any} */ (voicePlanOf(born, { audience: OWNER_AUDIENCE }).cards).context.seatNames].sort(), 'born, a split seat (V-9 (10))')
       .toEqual(['Feudal Stewardship', 'Manor']);
     const s = structuredClone(born);
@@ -1183,7 +1228,8 @@ describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak 
   // liar's card at dp-city-23; V dp-town-32, dp-metropolis-132), the waystation keeper's card (C dp-village-86), the occupying
   // governor's own person card x2 (C and V dp-city-23); the local rite (C dp-thorp-1) stays silent
   const CASES = /** @type {const} */ ([['dp-town-32', 'town', false], ['dp-metropolis-132', 'metropolis', false], ['dp-city-23', 'city', false],
-    ['dp-village-86', 'village', false], ['dp-thorp-1', 'thorp', false], ['dp-town-32', 'town', true], ['dp-metropolis-132', 'metropolis', true], ['dp-city-23', 'city', true]]);
+    // re-keyed 2026-12-23 (d2c40b09df): was dp-village-86, no longer occupied; dp-village-116, the first village that is
+    ['dp-village-116', 'village', false], ['dp-thorp-1', 'thorp', false], ['dp-town-32', 'town', true], ['dp-metropolis-132', 'metropolis', true], ['dp-city-23', 'city', true]]);
   for (const [seed, settType, v] of CASES) {
     it(`${seed} (${v ? 'V' : 'C'}): an occupier's member voices only their own house's card or their own person card`, async () => {
       const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
@@ -1215,11 +1261,13 @@ describe('the chair\'s ruling V-4 D-2 (18:16 UTC): the occupier\'s people speak 
 });
 
 describe('the chair\'s ruling V-4 D-2b (19:01 UTC): on an occupier member\'s own person card, his own house\'s mouths admit him', () => {
-  it('dp-village-86 (C): the waystation keeper Hartwic Bier\'s own person card speaks, in his own mouth', () => {
-    const s = generateBorn('dp-village-86', 'village');
+  // RE-KEYED 2026-12-23 (d2c40b09df, safe or dangerous): was dp-village-86's waystation keeper Hartwic Bier, whose village is no longer occupied;
+  // dp-village-116 is the first village that is, and its militia captain is the occupier's member with a house of their own
+  it('dp-village-116 (C): the militia captain Wolfhelm Huter\'s own person card speaks, in his own mouth', () => {
+    const s = generateBorn('dp-village-116', 'village');
     const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
-    const n = s.npcs.find((x) => x.name === 'Hartwic Bier');
-    expect(n, 'the keeper is in the town').toBeTruthy();
+    const n = s.npcs.find((x) => x.name === 'Wolfhelm Huter');
+    expect(n, 'the captain is in the town').toBeTruthy();
     const card = plan.cards.find((c) => c.kind === 'person' && c.npc?.id === n.id);
     expect(card, 'his own person card').toBeTruthy();
     const o = plan.outcome.get(`person:${card.id}`);
