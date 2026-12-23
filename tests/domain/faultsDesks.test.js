@@ -225,10 +225,13 @@ function cfgFor(seed) {
 /** 13d's towns (the thirty's control C16222 first; DESKS-DEF's and DESKS-2's), and towns that keep a court or a gaol */
 // RE-AIMED 2026-12-22 (the grid's law): was r2r-town-4, which now keeps a court or a gaol
 const NEITHER = ['bar0-hamlet-calm-rand-45', 'bar0-hamlet-calm-rand-29', 'bar0-thorp-calm-rand-33', 'bar0-thorp-calm-rand-35', 'bar0-thorp-calm-rand-41',
-  'r2r-hamlet-55', 'r2r-thorp-28', 'r2r-village-19', 'r2r-village-6', 'r2r-town-7', 'r2r-town-33'];
+  'r2r-hamlet-55', 'r2r-thorp-28', 'r2r-village-19', 'r2r-village-6', 'r2r-town-7',
+  'r2r-town-8']; // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was r2r-town-33, which keeps a court or a gaol now
 /** the Unsafe twin's three towns (no watch, no court, no gaol), and two Unsafe cities that keep a watch and a court */
-const UNSAFE_EMPTY = ['bar0-hamlet-calm-rand-27', 'bar0-hamlet-calm-rand-29', 'r2r-thorp-30'];
-const UNSAFE_KEPT = ['r2r-city-0', 'r2r-city-41'];
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): none of the three, nor r2r-city-0, reads Unsafe now; the lowest of each family that does and keeps none of the houses:
+// bar0-hamlet-calm-rand-47 and -137 (was -27, -29), r2r-thorp-73 (was -30); and the lowest Unsafe city with a watch and a court, r2r-city-5
+const UNSAFE_EMPTY = ['bar0-hamlet-calm-rand-47', 'bar0-hamlet-calm-rand-137', 'r2r-thorp-73'];
+const UNSAFE_KEPT = ['r2r-city-5', 'r2r-city-41'];
 // FR18 (2): a court with no gaol is in the arm by name ("Court only", "Town hall bench only"), so the atom's court half is
 // held as its prison half is ("Prison only": bar0-town-calm-rand-30, -46, bar0-town-occupied-rand-47)
 const OTHERS = ['bar0-town-calm-rand-45', 'bar0-town-calm-rand-28', 'bar0-town-calm-rand-30', 'bar0-town-calm-rand-46', 'bar0-town-occupied-rand-47', 'bar0-city-wartime-rand-32', 'r2r-town-5', 'r2r-village-3'];
@@ -330,7 +333,7 @@ describe('13d (FR6): the Unsafe pool\'s twin `[ledger · no court or gaol · no 
       expect(line, seed).not.toBe(filled(s));
     });
     expectNoSeedFailures(failures, 'the twin stays out where a watch or a court stands');
-    const base = factsOf(towns.get('bar0-hamlet-calm-rand-27'));
+    const base = factsOf(towns.get('bar0-hamlet-calm-rand-47'));
     const over = (/** @type {Record<string, unknown>} */ o) => { const f = Object.create(base); for (const [k, v] of Object.entries(o)) Object.defineProperty(f, k, { value: v }); return f; };
     const decl = variantFactDeclaration(twin);
     expect(declarationAdmits(decl, base).admitted).toBe(true);
