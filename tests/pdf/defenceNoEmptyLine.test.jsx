@@ -47,5 +47,8 @@ describe('the defence chapter of the print', () => {
     const help = print({ threatReadiness: [row], criminalStructure: gang, supportingCapabilities: [{ ...wards, note: none }] });
     expect(help.some((line) => /arcane/i.test(line))).toBe(true);
     expect(help.filter((line) => !line.trim())).toEqual([]);
+    const rated = print({ threatReadiness: [row], criminalStructure: gang, supportingCapabilities: [{ ...wards, status: none }] }); // the band beside it stands alone
+    expect(rated.some((line) => /arcane/i.test(line))).toBe(true);
+    expect(rated.filter((line) => !line.trim())).toEqual([]);
   });
 });

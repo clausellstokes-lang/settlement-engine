@@ -283,7 +283,9 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
             <Entry key={`sc-${i}`} first={i === 0}>
               <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
                 <Text style={{ ...NAME, marginRight: 6 }}>{safe(capabilityNameShown(sc.label))}</Text>
-                <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontWeight: 700, flex: 1 }}>{safe(capabilityStatusShown(sc))}</Text>
+                {capabilityStatusShown(sc)
+                  ? <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted, fontWeight: 700, flex: 1 }}>{safe(capabilityStatusShown(sc))}</Text>
+                  : <View style={{ flex: 1 }} />}
                 {/* ⛔ THE BAND WORD, NEVER THE DIGIT (R-5b item #20): what `DefenseTab` prints for the same score,
                     through the same two functions. */}
                 {sc.score != null && (
