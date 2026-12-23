@@ -416,15 +416,18 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // as the gap's is (deficitPct above): the record is handed the rounded `magicOffset` this writer publishes, so 0.4 lb
   // of a 32 lb need, published as 0 lb, is no longer a 1 % share "provided by spell or by prayer" beside a reliance of none.
   const staple = stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute, cultureKeys); // STAPLE BUILD 13: read once, before the foodways line, which names its first grain (THE STAPLE, below)
+  // the sources less the rows the staple withheld: a mill that does not stand feeds nobody
+  const standing = stapleWithheld?.length ? foodLandOf(tier, institutions.filter((row) => !stapleWithheld.includes(row)), config, route).foodSources : foodSources;
+  const liveSources = foodSources.filter((source) => standing.includes(source));
   const foodRecord = deriveFoodRecord({
     dailyNeed: pounds.need, dailyProduction: pounds.production,
     importCoverage: pounds.imported, normalImportPct: importPct, magicOffset: pounds.magic, deficitPct, gapPct: gapShare, surplusPct, stressFamine, storageMonths,
     hasGranary: hasAnyGranary,
-    foodSources,
+    foodSources: foodSources.includes('grain') ? foodSources : liveSources, // as drawn beside grain (the mill grinds it, one source); without grain a withheld mill is none
     failedSource,
     famineCutPct: stressFamine ? Math.round((1 - famineKeeps) * 100) : 0,
     foodwaysLine: composeFoodwaysLine({
-      sources: sourcesAFamineLeaves(stapleWithheld?.length ? ((live) => foodSources.filter((source) => live.includes(source)))(foodLandOf(tier, institutions.filter((row) => !stapleWithheld.includes(row)), config, route).foodSources) : foodSources, failedSource), // STAPLE BUILD 8, K9 (N-33 point 2 (i)): THE PRINTED SENTENCE NAMES NO WITHHELD HOUSE, composed from the sources less the withheld rows' (the record's sources stay as drawn); UPKEEP-16 (n): the table does not rest on the source the famine failed
+      sources: sourcesAFamineLeaves(liveSources, failedSource), // STAPLE BUILD 8, K9 (N-33 point 2 (i)): THE PRINTED SENTENCE NAMES NO WITHHELD HOUSE, composed from the sources less the withheld rows'; UPKEEP-16 (n): the table does not rest on the source the famine failed
       cultureLines: cultureFoodwaysOf(config.cultureProfileKey, { tier, population, institutions, config }), // UPKEEP-9: a declared row is kept only where it holds
       identity: `${tier}|${population}|${terrain}|${route}|${config.cultureProfileKey || ''}`,
       market: hasMarket, // COHERENCE-AGREE-3 (F6): the market home (facts/market.js), read by foodLandOf

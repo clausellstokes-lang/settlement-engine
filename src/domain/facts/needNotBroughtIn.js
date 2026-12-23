@@ -223,7 +223,7 @@ function dealtInHere(record, gaps, critical, eco) {
  */
 export const FAILED_FOOD_COPY = Object.freeze({
   grain: Object.freeze({ grounds: Object.freeze(['grain_fields', 'fertile_floodplain']), goods: Object.freeze(['grain', 'flour']) }),
-  livestock: Object.freeze({ grounds: Object.freeze(['grazing_land']), goods: Object.freeze(['livestock', 'dairy']) }),
+  livestock: Object.freeze({ grounds: Object.freeze(['grazing_land', 'alpine_pasture']), goods: Object.freeze(['livestock', 'dairy']) }),
   fish: Object.freeze({ grounds: Object.freeze(['fishing_grounds', 'river_fish']), goods: Object.freeze(['fish', 'seafood', 'catch']) }),
   mill: Object.freeze({ grounds: Object.freeze(['river_mills']), goods: Object.freeze(['flour']) }),
   game: Object.freeze({ grounds: Object.freeze(['hunting_grounds']), goods: Object.freeze(['game meat']) }),
