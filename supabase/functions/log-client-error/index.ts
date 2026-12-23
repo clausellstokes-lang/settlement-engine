@@ -71,6 +71,17 @@ function textOrNull(v: unknown, passes: (s: string) => boolean): string | null {
   return typeof v === 'string' && passes(v) ? v : null;
 }
 
+// A minted seed (generateSeed of src/kernel/prng.js; the older settlements have shorter ones), or the
+// seed of a sample with whatever a copy of it adds after its number.
+const MINTED_SEED_RE = /^(?:[0-9a-z]{14}|[0-9a-z]{17}|[0-9a-z]{24}|[0-9a-z]{37})$/;
+const SAMPLE_SEED_RE = /^([a-z]{3,20}-[0-9][0-9a-z]{2,3})(?:-[0-9a-z]{4,12})?$/;
+
+/** The seed a report may store: a minted one whole, a sample's without what follows its number, else null. */
+export function plainSeed(v: unknown): string | null {
+  if (typeof v !== 'string') return null;
+  return MINTED_SEED_RE.test(v) ? v : SAMPLE_SEED_RE.exec(v)?.[1] ?? null;
+}
+
 function defaultAdminClient() {
   return createClient(SUPABASE_URL!, SERVICE_KEY!);
 }
@@ -133,7 +144,7 @@ export async function handleLogClientError(
     session_id: textOrNull(body.sessionId, (s) => UUID_RE.test(s)),
     page: textOrNull(body.page, (s) => PAGE_RE.test(s)),
     browser: textOrNull(body.browser, (s) => BROWSERS.has(s)),
-    seed: strBound(forensics.seed, 200),
+    seed: plainSeed(forensics.seed),
   };
 
   const { error } = await admin.from('client_error_events').insert(row);

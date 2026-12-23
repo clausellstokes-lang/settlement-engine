@@ -50,7 +50,7 @@ export default function WrongTab() {
         note={`Crash reports of the site, grouped by signature. Press a message for its stack, seeds, versions, pages and browsers. ${span(choice)} ${BY_VISITS}`}
         columns={[
           { key: 'message', head: 'Message', wide: true, show: (r) => (isFew(r.signature) ? FEW_NAME : r.message || r.signature) }, { key: 'place', head: 'Place', wide: true }, { key: 'n', head: 'Times', num: true },
-          { key: 'visits', head: 'Visits', num: true }, { key: 'first_seen', head: 'First in this time', show: (r) => fmtWhen(r.first_seen) }, { key: 'last_seen', head: 'Last in this time', show: (r) => fmtWhen(r.last_seen) },
+          { key: 'visits', head: 'Visits', num: true }, { key: 'first_seen', head: 'First in this time', wide: true, show: (r) => fmtWhen(r.first_seen) }, { key: 'last_seen', head: 'Last in this time', wide: true, show: (r) => fmtWhen(r.last_seen) },
           { key: 'versions', head: 'Versions', wide: true, value: (r) => list(r.versions).join(' '), show: (r) => list(r.versions).join(', ') || '–' },
         ]} />
       <UsageTable id="actions" heading="Actions that failed or were refused" {...actions} sort={{ key: 'bad', down: true }} rowKey={(r) => String(r.action)}
@@ -58,21 +58,21 @@ export default function WrongTab() {
         columns={[
           { key: 'action', head: 'Action', value: (r) => actionName(r.action), show: (r) => actionName(r.action) }, { key: 'tries', head: 'Tries', num: true }, { key: 'done', head: 'Done', num: true },
           { key: 'refused', head: 'Refused', num: true }, { key: 'failed', head: 'Failed', num: true }, { key: 'stopped', head: 'Stopped', num: true },
-          { key: 'bad', head: 'Share', num: true, value: badShare, show: (r) => fmtShare(badShare(r)) },
-          { key: 'p50_ms', head: 'Median', num: true, show: (r) => fmtMs(r.p50_ms) }, { key: 'p95_ms', head: '95th', num: true, show: (r) => fmtMs(r.p95_ms) },
+          { key: 'bad', head: 'Failed or refused', num: true, value: badShare, show: (r) => fmtShare(badShare(r)) },
+          { key: 'p50_ms', head: 'Median', num: true, show: (r) => fmtMs(r.p50_ms) }, { key: 'p95_ms', head: '95 in 100 under', num: true, show: (r) => fmtMs(r.p95_ms) },
         ]} />
-      <UsageTable id="reasons" heading="Reasons" loading={actions.loading} error={actions.error} rows={reasons} sort={{ key: 'n', down: true }} rowKey={(r) => `${r.action}/${r.reason}`}
-        note={`Why an action was refused, failed or was stopped, with the share of all tries of that action. ${span(choice)}`}
+      <UsageTable id="reasons" heading="Reasons and kinds" loading={actions.loading} error={actions.error} rows={reasons} sort={{ key: 'n', down: true }} rowKey={(r) => `${r.action}/${r.reason}`}
+        note={`What was noted beside the end of an action: why it was refused, failed or was stopped, and for exports and imports the kind, done or not. The share is of all tries of that action. ${span(choice)}`}
         columns={[
           { key: 'action', head: 'Action', value: (r) => actionName(r.action), show: (r) => actionName(r.action) },
-          { key: 'reason', head: 'Reason', wide: true, value: (r) => reasonName(r.action, r.reason), show: (r) => reasonName(r.action, r.reason) }, { key: 'n', head: 'Times', num: true },
+          { key: 'reason', head: 'Reason or kind', wide: true, value: (r) => reasonName(r.action, r.reason), show: (r) => reasonName(r.action, r.reason) }, { key: 'n', head: 'Times', num: true },
           { key: 'share', head: 'Share of tries', num: true, value: (r) => share(r.n, r.tries), show: (r) => fmtShare(share(r.n, r.tries)) },
         ]} />
       <UsageTable id="speed" heading="Speed" {...speed} sort={{ key: 'p95_ms', down: true }} rowKey={(r) => String(r.what)}
         note={`How long each step took: the median, and the time that 95 in 100 stay under. ${span(choice)}`}
         columns={[
           { key: 'what', head: 'Step', value: (r) => speedName(r.what), show: (r) => speedName(r.what) }, { key: 'n', head: 'Times', num: true },
-          { key: 'p50_ms', head: 'Median', num: true, show: (r) => fmtMs(r.p50_ms) }, { key: 'p95_ms', head: '95th', num: true, show: (r) => fmtMs(r.p95_ms) },
+          { key: 'p50_ms', head: 'Median', num: true, show: (r) => fmtMs(r.p50_ms) }, { key: 'p95_ms', head: '95 in 100 under', num: true, show: (r) => fmtMs(r.p95_ms) },
         ]} />
       <UsageTable id="lost" heading="Events lost" {...lost} sort={{ key: 'day', down: true }} rowKey={(r) => String(r.day)}
         note={`Usage events by day: stored, refused by the server, and dropped by the browser before sending. Only the dates of the filters reach this table. ${span(choice)}`}

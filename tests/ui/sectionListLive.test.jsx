@@ -523,7 +523,8 @@ describe('THE SECTION LIST, LIVE: R7, R8 (what it is called, and where it is not
     // The app may not import the samples: the component imports none, and no copy of the sample's names is left in it.
     const code = SOURCE.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
     expect(code).not.toMatch(/samples\/|LookSectionList|look-f3|lk-f3/); // anchored: its own imports are read below
-    expect([...code.matchAll(/from '([^']+)'/g)].map((m) => m[1])).toEqual(['react', './Manuscript.jsx']);
+    // RE-AIMED (the telemetry, 2026-12-23, the owner's order): a press on an entry is counted, so the list imports lib/usage.js.
+    expect([...code.matchAll(/from '([^']+)'/g)].map((m) => m[1])).toEqual(['../../lib/usage.js', 'react', './Manuscript.jsx']);
     expect(code).toContain("import './sectionList.css';");
     // anchored: the lines above prove code is the list's module and imports its sheet
     expect(CSS.replace(/\/\*[\s\S]*?\*\//g, '')).not.toMatch(/lk-f3/);

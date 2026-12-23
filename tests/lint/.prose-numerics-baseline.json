@@ -13,19 +13,19 @@
   },
   {
     "path": "src/components/OutputContainer.jsx",
-    "line": 967,
+    "line": 942,
     "category": "floatInterpolation",
     "snippet": "{displayProgress || 'Narrating\\u2026'}"
   },
   {
     "path": "src/components/account/AccountAutoReloadPanel.jsx",
-    "line": 170,
+    "line": 171,
     "category": "floatInterpolation",
     "snippet": "{(status.thisMonthSpentCents / 100).toFixed(2)}"
   },
   {
     "path": "src/components/account/AccountAutoReloadPanel.jsx",
-    "line": 170,
+    "line": 171,
     "category": "twoDecimalScore",
     "snippet": "{(status.thisMonthSpentCents / 100).toFixed(2)}"
   },
@@ -34,42 +34,6 @@
     "line": 187,
     "category": "floatInterpolation",
     "snippet": "{severity}"
-  },
-  {
-    "path": "src/components/admin/AdminTrendsCharts.jsx",
-    "line": 220,
-    "category": "floatInterpolation",
-    "snippet": "{((v / total) * 100).toFixed(0)}"
-  },
-  {
-    "path": "src/components/admin/AdminTrendsCharts.jsx",
-    "line": 220,
-    "category": "percentToken",
-    "snippet": "{((v / total) * 100).toFixed(0)}"
-  },
-  {
-    "path": "src/components/admin/AdminTrendsCharts.jsx",
-    "line": 261,
-    "category": "multiplier",
-    "snippet": "`${rk} × ${ck}: ${fmtInt(v)}`"
-  },
-  {
-    "path": "src/components/admin/AdminTrendsPanel.jsx",
-    "line": 261,
-    "category": "floatInterpolation",
-    "snippet": "Math.round((applied / total) * 100)"
-  },
-  {
-    "path": "src/components/admin/AdminTrendsPanel.jsx",
-    "line": 386,
-    "category": "floatInterpolation",
-    "snippet": "{proposalSummary.acceptRate}"
-  },
-  {
-    "path": "src/components/admin/AdminTrendsPanel.jsx",
-    "line": 386,
-    "category": "percentToken",
-    "snippet": "{proposalSummary.acceptRate}"
   },
   {
     "path": "src/components/contentStudio/ContentInterpretation.jsx",

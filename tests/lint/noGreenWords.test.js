@@ -53,7 +53,6 @@ const LEAVE = [
   ['src/components/map/RealmComparisons.jsx', 'GREEN', 'a bar'],
   ['src/components/dossier/EngineSections.jsx', 'surplus: \'#1a5a28\'', 'a band\'s ground under pale words (drawn by no page)'],
   ['src/components/dossier/EngineSections.jsx', 'pct >= 50 ? GREEN', 'a bar'],
-  ['src/components/admin/AdminTrendsShared.js', 'PALETTE', 'a chart\'s lines'],
   ['src/components/home/LandingArtifacts.jsx', 'const dotColor', 'a dot on the map\'s picture'],
   ['src/components/home/HomeSampleDossier.jsx', 'GREEN', 'a card\'s rule'],
   ['src/components/new/tabConstants.js', 'FACTION_COLORS', 'a chart\'s segments'],

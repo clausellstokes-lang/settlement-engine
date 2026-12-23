@@ -1,7 +1,6 @@
 /**
  * AdminSimTuningPanel.jsx — F1 sim-tuning dashboard (admin, isElevated-gated by
- * the parent AdminPanel). A cohesive sibling of AdminAnalyticsPanel /
- * AdminTrendsPanel that consumes what the SIMULATION emits — the live campaigns'
+ * the parent AdminPanel). It consumes what the SIMULATION emits: the live campaigns'
  * worldState ledgers (warPosture / deployments / occupations / tradeWarState /
  * dispositionStats / warExhaustion / pantheon), pulseHistory, and chronicle —
  * through the SAME pure display read-models the DM surfaces use, plus the engine
@@ -38,7 +37,7 @@ import { pantheonStandings, deityDisplayName } from '../../domain/display/panthe
 import { runVisibilityAudit } from '../../domain/display/visibilityAudit.js';
 import { OCCUPATION_TUNING } from '../../domain/worldPulse/occupation.js';
 import { normalizeSimulationRules } from '../../domain/worldPulse/simulationRules.js';
-import { Card, BarList, MiniTable, Empty, Select } from './AdminTrendsCharts.jsx';
+import { Card, BarList, MiniTable, Empty, Select } from './AdminSimTuningParts.jsx';
 import Button from '../primitives/Button.jsx';
 import { MUTED, INK, RED, sans, FS, SP } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';

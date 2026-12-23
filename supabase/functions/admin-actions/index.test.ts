@@ -529,6 +529,8 @@ scopedEnv.test('operational acknowledgement forwards the verified actor and cann
 scopedEnv.test('support cannot inspect or acknowledge operational obligations', async () => {
   for (const body of [
     { action: 'get_operational_health' },
+    { action: 'get_usage_report', report: 'ai', from: '2026-12-01', to: '2026-12-08' },
+    { action: 'get_usage_report', report: 'jobs', from: '2026-12-01', to: '2026-12-08' },
     {
       action: 'acknowledge_operational_obligation',
       obligationSource: 'stripe_webhook',
