@@ -42,6 +42,13 @@ removed person; the list of what the removal left did not say so.
   rule has no one it writes nothing. Now it is taken off first, and the editor's own line for it ("who still answers to someone in
   secret, with nobody between them") is listed.
 
+F5. A poor place at the onset of a plague has no line under its prosperity header: the page prints "Poor" and nothing that says how.
+- Seeds: dp-village-13 (settType alone), and ten more of 1,800 (C dp-thorp-129, dp-city-5, dp-metropolis-65; with the form's own
+  settings dp-hamlet-49, dp-village-13, -111, dp-town-28, -99, dp-city-10, -72). It was so before the tuning too (3 of 720).
+- Written by: src/data/dossierStateProse/economy.generated.js, DS-ECO-1, "COMBINATION C4: a low rung on a working approach": five of
+  its eight lines refuse the plague's onset, the other three need a siege.
+- Smallest cure: one line more in that pool for `crisis: plague_onset`. The words are the chair's or the owner's: not built.
+
 FOR THE CHAIR
 - tests/domain/townEdit/removalLeavesNoWords.test.js, "a siege removed takes its words along" (rm-words-1) stays red. The siege
   leaves; the person whose siege secret leaves with it is dealt another from their own trade's lines, and that one says "In a siege,
