@@ -12,6 +12,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig as newBirth, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { APPEARS_TO_GOVERN, crisisNoteFor } from '../../src/domain/dossier/powerStrata.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): born under law 2, as here, r2r-city-51 -> 104: no settlement of 2,300 (r2r villages, towns, cities, metropolises 0..399, five crisis families) has a merchant power as the decider any more; 104 is the lowest r2r-city whose decider stands in a relation row of the pair and is another power than the two rows' below (the lowest of all is 19, the faith again)
 
 /** BORN UNDER LAW 2 (the dial at 3, 2026-12-22): the towns named here were read under the law before the grid of governments. @param {any} c */
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
@@ -30,7 +31,7 @@ const ROWS = /** @type {Array<[string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit) (A JUDGEMENT, AT ANOTHER SIZE): r2r-village-1's governing note lit carries no claim, and no r2r-village of
   // 0..799 (nor hamlet, thorp or town of 0..199) holds the Merchant Guilds as the decider beside a relation row of the pair; the
   // lowest r2r-city that does is city-51 (alone of 0..199; the Arcane Council governs)
-  ['r2r-city-51', 'Merchant Guilds'],
+  ['r2r-city-104', 'the Occupation Authority'],
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): the governing powers of r2r-village-9 and -41 lit carry no claim on their note; the two lowest r2r-villages
   // whose governing note carries it, with the Religious Authorities the decider and a relation row of the pair, are village-28
   // and -29 (28 29 34 50 105 150 168 172 of 0..172)

@@ -8,7 +8,7 @@
  *   (1) 8k.trade: the generic `trade at work: kilns` key is answered by a house that fires a kiln, a glass furnace only where
  *       no such house stands (`tradeAtWork.js :: KILN_FURNACE_ONLY`; bar0-metropolis-calm-rand-32);
  *   (2) 8k.market: the "busy market" history line is refused under the crises that stop, starve or empty a market
- *       (REVIEW-BAR-6 C45015, bar0-village-famine-rand-43); a calm town with a market still admits it;
+ *       (REVIEW-BAR-6 C45015, bar0-village-famine-rand-43, now 104); a calm town with a market still admits it;
  *   (3) 9g.margin: the losing war's requisition row denies no margin where the purse holds one (C15153, bar0-city-wartime-rand-43);
  *   (4) LOW: precedent wants a law the page does not print as collapsed (C20639); the siege's work party names no defence (C19996);
  *   (5) the arrival pools: the dyer's twin, the tanners' twin noun, the smiths' twins, the brought-in twin, the tanners' lines.
@@ -26,6 +26,7 @@ import { KILN_FURNACE_ONLY, TRADE_HOUSES, tradeAtWorkOf } from '../../src/domain
 import { housesShortOf } from '../../src/domain/facts/houseInputAtHand.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// RE-KEYED 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement): C45015 bar0-village-famine-rand-43 -> 104, the one famine village of 600 with a market whose history slot prints the anchor row (its fish market stands beside a weekly one)
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-city-wartime-rand-170 -> bar0-city-wartime-rand-143
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
@@ -89,8 +90,8 @@ describe('BAR7-SCENES item 1 (8k.trade): the generic kilns key is answered by a 
 
 describe('BAR7-SCENES item 2 (8k.market): no busy market under the crises that stop, starve or empty a market', () => {
   const row = () => rowOf(/** @type {any[]} */ (POLITICAL_FLAVOR.stable), /Outsiders see a busy market/);
-  test('C45015 · bar0-village-famine-rand-43: the famine village whose only market is a fish market prints no busy market', () => {
-    const s = town('bar0-village-famine-rand-43');
+  test('C45015 · bar0-village-famine-rand-104: the famine village with a fish market prints no busy market', () => {
+    const s = town('bar0-village-famine-rand-104');
     // the premise, still held: a famine, a market house stands, the fish failed
     expect((Array.isArray(s.stress) ? s.stress : [s.stress]).map((/** @type {any} */ x) => x?.type)).toContain('famine');
     expect(factsOf(s).market).toBe(true);
@@ -101,7 +102,7 @@ describe('BAR7-SCENES item 2 (8k.market): no busy market under the crises that s
     expect(admits(row(), s)).toBe(false);
   });
   test('planted: refused under a famine, a siege and an outbreak; admitted in a calm town with a market', () => {
-    const base = town('bar0-village-famine-rand-43');
+    const base = town('bar0-village-famine-rand-104');
     const calm = { ...base, stress: [] };
     expect(admits(row(), calm)).toBe(true);
     for (const type of ['famine', 'under_siege', 'plague_onset']) expect(admits(row(), { ...base, stress: [{ type }] }), type).toBe(false);
@@ -207,7 +208,7 @@ describe('BAR7-SCENES item 5: the arrival pools the seam left', () => {
 
 // a planted state kept apart from the seeds: every named town of this file is born once
 test('the named towns are born in the bar0- shape', () => {
-  expectNoSeedFailures(collectSeedFailures(['bar0-village-famine-rand-43', 'bar0-city-wartime-rand-170'], (seed) => {
+  expectNoSeedFailures(collectSeedFailures(['bar0-village-famine-rand-104', 'bar0-city-wartime-rand-170'], (seed) => {
     if (!town(seed)?.name) throw new Error(`${seed}: not born`);
   }), 'born');
 });
