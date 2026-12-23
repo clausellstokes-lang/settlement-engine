@@ -1,8 +1,8 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way. This copy is lane/forge-stands at f86e58faee, file for file. Still to come in: DIAL 5, 6 and 7 (the second recording) and
-  lane/words-3 (the pass over every word), each once.
+- Under way. The forge is lane/forge-stands at f86e58faee. Still to come in: DIAL 5 and 6, the rest of RUN 14 to 26, CHRONICLE and
+  lane/words-3 (the pass over every word), each once. What came is listed under LANES.
 - After them, once: the lists left to me, the bundles, the build with its limits, the validations, the wide runs.
 
 ## LANES (merged, tip, conflicts and how they were settled)
@@ -51,6 +51,15 @@
   its maker's names is ONE working of the server's book; the second try of a crisis put back names what it reads. townEdit, seat, power, the server's road: green.
 - lane/forge-stands-2026-12-23 at f86e58faee (the sample cures and the tuning, the chair's one copy): crossed with my own merge of SAMPLE CURES, so by a merge and
   not a forward move; no conflict. Proved after it: no file differs from that copy but this page and one steadied test (accountSeatTransferPanelSilent).
+- lane/run-24-2026-12-23 at 8120385811: no conflict.
+- lane/run-14-2026-12-23 at 9859bee23e: no conflict.
+- lane/run-16-2026-12-23 at c27cc3a90a: no conflict.
+- lane/run-25-2026-12-23 at 94c609a01d: no conflict.
+- lane/run-17-2026-12-23 at 770b88b60f: no conflict.
+- lane/dial-7-2026-12-23 at 3996a37179: no conflict. Its points 1 to 3 and 5 wait for the chair's ruling.
+- lane/run-22-2026-12-23 at a178d24171: no conflict.
+- lane/run-15-2026-12-23 at 148ed6ecf2: no conflict.
+- lane/run-19-2026-12-23 at facca0b9b0: no conflict.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
