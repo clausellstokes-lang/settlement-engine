@@ -144,6 +144,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     expect(/function public\._counted_since[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain("interval '24 hours'");
     expect(printed).toContain('the sender cannot send private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the sender’s account is deleted.');
     expect(purge).toContain('delete from public.sending_pauses');
+    // anchored: the lines above find the page's sentences on private messages in this same text
     expect(printed).not.toContain('there is no private messaging');
   });
 });
