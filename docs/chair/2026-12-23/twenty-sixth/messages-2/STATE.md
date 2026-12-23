@@ -1,4 +1,4 @@
-# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 08:55 UTC)
+# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 09:09 UTC)
 
 AT WORK. Points 1, 2, 3, 5 and 7 of the order are built. Point 4 (Back) waits for lane/rulings-2026-12-23, not on GitHub yet.
 The seat's context began once with a summary; the common page, the order and this file were read again.
@@ -16,6 +16,10 @@ The seat's context began once with a summary; the common page, the order and thi
 - ad7ff0fff8: e2e/private-messages.spec.js, the whole road at 390 and 1280, the calls answered by the spec.
 - acb8547cbe: the plain merge of lane/messages-1-2026-12-23 at 9333cfd517, nothing met. Its later tip 33b162350c changes its STATE alone.
 - 51718755be: the forward's words. 091daab6c7: six pins. c6cac69581, 703ccc1a95, 0b90af394b: figures.
+
+- The brass plate's words whole (the chair's word of 09:10 UTC; the commit "The brass plate's words stand whole"): looked at 390, 1024 and
+  1440 at three dots a pixel, "Sign in" and a name with g, y, p, j and q; every word and slip measured where it was. At 390 the letters are 12 px
+  in a slip of 12.36, so the foot of the g meets the slip's rule there. A case in tests/components/accountMenuMessages.test.jsx.
 
 ## SEEN (my own pictures, 17 states at 390 and at 1280)
 - list, ticked, the delete question, a conversation, one that cannot be answered, an answer, a report, the block question, a forward, a
