@@ -1,15 +1,34 @@
 # DIAL 3, STATE
 
 REPORT
-- 1. A FAULT OF THE FORGE waits for the chair (entry 1): about 9 places in 100 are ruled by one person while their ties speak of a council, a vote or a majority.
-  It came with the switch of the seat law, d55ba39def (0 of 156 places before it, 15 of 156 at it). A cure moves the towns recorded today.
-- 2. Of the 29 files, 19 are green on this lane, the readers' faces among them: that proof ended green before anything was recorded.
-- 3. Six more are red here only until DIAL 2's golden master (1059533d09) joins; with it laid in a scratch tree all six are green.
-- 4. Four stay red for the chair: pageClashCensus (entries 1 and 2), poolDominance (one case, entry 3), factLayers (entry 4), siteCoherenceRatchet (entry 5).
-- 5. No ceiling was raised, no test weakened, no letter of the forge touched.
-- 6. The server's bundle of the intent atlas is stale since 3480e5c4d8: the chair's bundles must be built after this lane joins.
+- 1. All 29 files of the page are green on this lane, with RUN 11's second end (98f8b251b9) and DIAL 2's second end (c85782d461) merged.
+- 2. The council's fault is cured: 0 of 72 places ruled by one person say a council on a tie (it was 15), and the whole census of 1,800 pages finds none.
+- 3. The chair's five rulings are carried out, a commit each; the site list's cause was another than the one named (RULED, 5).
+- 4. NEW FOR THE CHAIR: 4 of 1,800 pages say "two priests, two congregations" where the place only has access to a parish church (entry 1). Not banked.
+- 5. NEW FOR THE CHAIR: the line "No one person speaks for it here." on the reader's face (entry 2).
+- 6. The proof of the readers' faces ended green before they were recorded. No test weakened, no letter of the forge touched.
+- 7. The server's bundle of the intent atlas must be built by the chair after this lane joins.
 
-RECORDED (surface; rows moved, old to new; cause; commit). Causes by the numbers of make-record.
+RULED BY THE CHAIR, carried out
+1. RUN 11's cures merged and read once: faultat 0 of 72; census, no line that needs a ruling body.
+2. lint/pageClashCensus, 8c18911984, by hand, since its door refuses a rise. The founding line stands on 27 pages and the late house line on 12, read on all 1,800:
+   refused on the final record 0 to 39, guild 1 to 8, presence 0 to 1 (the two last are the same two lines beside a guild and beside a rival power).
+   Every row that holds a page now must say why, and the door keeps the reason. The sample gains V:dp-hamlet-124 and C:dp-metropolis-30, one page of each line.
+   The script did not start on the joined tree (d276726373 brings import.meta.env into the store's config); it starts again.
+3. lint/poolDominance, the imports list 0.5724 to 0.5838, 88de17d22f. 17 of 17.
+4. lint/factLayers, three rows, a2782aa43d. 18 of 18.
+5. lint/siteCoherenceRatchet, six rows as measured, 160 to 158, b686e9cda6. 9 of 9. 81215189b0 is NOT the cause: its parent reads 158 too. Measured at the commit and its
+   parent: the desert town (iron to ore) since 19a5855f35; the plains and the mountain town since f745e1b986, whose new culture joins the list the corpus deals from.
+
+RECORDED AGAIN after the merges (causes: RUN 11's cures A to C, its line D, and DIAL 2's five of the day)
+- design/organic*: the thorp's stored state (seat alone to strongest) and four sample pages; c2f94ddd46. 21 of 21.
+- generators/x46NpcBand: 13 of 60; 28579ed790. 24 of 24.
+- generators/institutionBudgetPromise: 33 of 60, twice and equal; 17d9085726. 1 of 1.
+- ui/dossierWordsHold: 58 of 1,386 cells, 50 on the power page (line D, and the seat's own words), 8 on the ties' page; a4fa46300b. 3 of 3.
+- ui/safetyReaderBytes: 314 of 3,300 surfaces, the proof green first; 488e170f9a. 2 of 2.
+- Every other list stood: no other town or figure of mine moved.
+
+RECORDED IN THE FIRST ROUND (surface; rows moved, old to new; cause; commit). Causes by the numbers of make-record.
 - data/criminalSecretsByHolder: the table's hash, six words respelt; (3) ea521f2beb; e940be121d. 4 of 4.
 - domain/demographicsKernel: the case asks for "per cent of it"; ea521f2beb; ef621a1a1e. 27 of 27.
 - generators/weightPass (iv): one import more, crimeSignal.js; 13d84f914e; 1d1301b478. 8 of 8.
@@ -33,33 +52,16 @@ RECORDED (surface; rows moved, old to new; cause; commit). Causes by the numbers
 - Green and untouched: lint/entropyRootCensus 31 of 31.
 
 FOR THE CHAIR
-1. A FAULT OF THE FORGE, new in this release: a place ruled by ONE person whose ties speak of a council, a vote or a majority.
-   lint/pageClashCensus finds it. One page in six of the census (300 of 1,800, by its own functions): 28 pages print a line that needs a ruling body
-   where one person rules; banked: 0. Read on the finished record of the 28: every one has a single ruler, and 26 carry the words on a tie.
-   Example: city dp-city-146, ruled by the High Guildmaster: "will both present proposals at the next council session".
-   Where it began, on 156 of the same places: bf046fa5a1 has 0, its child d55ba39def (THE SWITCH, the seat law at 3) has 15, the tip has 15;
-   single rulers go from 39 to 72 there. So the ties are dealt while the older government stands, and are not asked again once the seat is settled.
-   ba9fc31a63 is the same cure for a card's limit and a trouble's hook. A cure moves the forge: about 9 places in 100, and the towns recorded today.
-   Not touched. If the chair cures it, every list above marked with towns is recorded again by the same commands.
-2. The same census, fewer pages: 5 of 300 print a founding line for a place with no guild where a guild stands (historyData HISTORY_DESC_SIBLINGS, line 1);
-   1 of 300 a late house line that needs no rival power; 6 of 300 clash on "ruler: lord", all through entry 1's lines. Its register was NOT written: its door refuses
-   a rise. The sample's dp-hamlet-84 lost its guild clash (a win) and shows entry 1 in its place, so the walker stays red, 3 of 4, until entry 1 is ruled.
-3. lint/poolDominance: one pool stands over its ceiling on both corpora, trade-list:imports, 0.5837 and 0.5838 against 0.5724. It is not less variety:
-   the pool counts PLACES in a list, and since fd843ed35f the need list is worked out once a record and no more once a person, so big towns weigh less.
-   Measured at the commit and before it: 0.5724 to 0.5833, on 180 towns. The ceiling asks for the chair's own row; not raised.
-4. lint/factLayers, READERS: three lines more than the register banks, all of 81215189b0: institutions/crisisMoves.js, institutions/houseBonds.js,
-   seat/majorPowers.js, each asking kind === 'criminal'. The list only shrinks and the cure is in src/domain: not touched.
-5. lint/siteCoherenceRatchet: three towns of 462 change the good that decides their site; the contradictions fall from 160 to 158 (water 119 to 118, flank 41 to 40).
-   Three rows fall by one, three rise by one (desert ore 14 to 15, mountain by biome 44 to 45, plains by biome 20 to 21). A row that rose is the chair's.
-6. SEEN, not cured: two lines of the pulse's news read "Iron Vale's the Smithy" and "moving in on the the Smithy".
+1. A line of the forge, seen by the census of all 1,800 pages: "The split is now open: two priests, two congregations, two registers of births, deaths and marriages."
+   It asks for a church, and stands in places that only have access to another place's parish church: dp-hamlet-58 and dp-thorp-147, in both corpora (4 pages).
+   Since d55ba39def, THE SWITCH: 0 of the 4 at its parent bf046fa5a1, 4 at it. Why it is printed: its other wording (data/powerSiblings.js, CRISIS_BODY_SIBLINGS) refuses
+   a place in a crisis of conversion, so where such a place has no church both are refused and the first stands. Not touched and NOT banked: the census's door
+   reads 43 against the 39 banked until it is ruled. The suite is green, since the walker reads the sample.
+2. RUN 11's line D is worked out from the record a page holds. On the reader's face it so stands beside powers where the maker's page does not print it:
+   60 powers in 56 of 120 towns. Is it meant there? The recorded words hold it as it is; another answer moves ui/dossierWordsHold on the power page.
+3. SEEN, not cured, filed by the chair for after the opening: "Iron Vale's the Smithy" and "moving in on the the Smithy" in the pulse's news.
 
 LEFT and why
-- generators/{nameHeldThroughAssembly, pipelinePinnedMode, rosterFinalUnderHeldRoster}, pipelinePinnedChoosers A1, generationForkCensus A1, powerEconomyFreshness A4:
-  red here until the golden master of DIAL 2 (1059533d09) joins. With that fixture laid in a scratch tree: 7 of 7, 15 of 15, 7 of 7, 7 of 7, 7 of 7, 10 of 10.
-- lint/{pageClashCensus, factLayers, siteCoherenceRatchet} and one case of poolDominance: entries 1 to 5.
-- DIAL 4: lint/observedShapeReaders pins the old news corpus (421 lines); it holds 404 now, and its regional log 68.
-- The chair's bundles: edgeFunctions/intentAtlasBundle.freshness is red in three cases since the atlas was distilled again (3480e5c4d8); `npm run build:edge-shared` cures it.
-- Red on the forge's own tip before this lane, not of my list: joins/supplyRecipes (institutions/houseTrade.js of 81215189b0 imports the recipes);
-  lint/sourceCitationIntegrity (its tree count, the last one of all, by the plan).
-- The page census was read on one page in six and on its fixed sample, not on the whole 1,800.
-- Neighbours run beside my files: supplyAccount 77 of 77, sectionListLive 21 of 21, organicPeopleRollColon 3 of 3, security/intentAtlasIdFree 83 of 83.
+- DIAL 4: lint/observedShapeReaders pinned the old news corpus (421 lines) when I read it; it holds 404 now, and its regional log 68.
+- The chair's bundles: edgeFunctions/intentAtlasBundle.freshness was red in three cases since the atlas was distilled again (3480e5c4d8); `npm run build:edge-shared` cures it.
+- Seen red before this lane, not of my list and not read again after the merges: joins/supplyRecipes; lint/sourceCitationIntegrity (last of all, by the plan).
