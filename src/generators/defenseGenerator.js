@@ -37,7 +37,7 @@
  */
 
 import { getInstFlags, getPriorities } from './helpers.js';
-import { computeEffectiveMagicPresence, neighbourMilitaryFactorOf } from './priorityHelpers.js';
+import { computeEffectiveMagicPresence, getInstitutionNames, neighbourMilitaryFactorOf } from './priorityHelpers.js';
 import { hasTradeRouteConnection } from '../domain/tradeRouteSemantics.js';
 import { partitionDefenseInstitutions, defenseTraditionNamesOf, defenseWallOf, defenceHeldOf } from '../domain/institutions/defenseInstitutionBuckets.js';
 import { resolveGenerationWorldLaw } from './generationContext.js';
@@ -100,7 +100,7 @@ const housedOf = (list) => list.filter((i) => !isFabricInstitution(/** @type {an
 /** The scaled parts one house opens, alone (the one `jobsOf` the house-scale reader is handed). @param {unknown} house */
 const scaledPartsOfHouse = (house) => {
   const one = [house];
-  const { inst } = getInstFlags({}, one);
+  const inst = getInstitutionNames(one); // the names' answers alone: no dial and no magic reading is asked of one house
   const names = defenseTraditionNamesOf(housedOf(one));
   return Object.keys(SCALED_PARTS).filter((id) => SCALED_PARTS[id](inst, names));
 };
