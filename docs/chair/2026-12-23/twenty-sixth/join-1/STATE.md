@@ -66,6 +66,10 @@
 - lane/run-18-2026-12-23 at 96e5dec67c: no conflict.
 - lane/run-20-2026-12-23 at 68b79ea795: no conflict.
 - lane/chronicle-2026-12-23 at 1629fce9b0: no conflict. Its second reader's cures are taken as they come.
+- lane/run-22-2026-12-23 again at 0eeb5a0131: no conflict.
+- lane/run-23-2026-12-23 again at f8163551f5: no conflict.
+- lane/run-26-2026-12-23 again at 035cb67f29: one conflict at the foot of publicProseCompose.js, both sides kept.
+- lane/dial-7-2026-12-23 again at 5b80fad3d1: its page alone.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
