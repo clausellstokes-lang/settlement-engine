@@ -50,7 +50,9 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     // criminal power holds what its money buys and the open powers share the rest: weighTown's figures, but
     // City-State Council 24 -> 23 and Thieves' Guild 6 -> 7; RE-AIMED AGAIN (step (iv) b: the points after the brakes,
     // from the criminal houses' own part): City-State Council 25, Military/Guard 15, Thieves' Guild 4
-    expect(powersOf(after)).toEqual({ ...Object.fromEntries(expected.powers.map((p) => [p.faction, p.power])), 'City-State Council': 25, 'Military': 15, "Thieves' Guild": 4 });
+    // 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the town's houses and its ruler's standing moved: City-State Council 25 -> 20, Military
+    // 15 -> 16, and Merchants and Religion each a point above the weigher's; Thieves' Guild 4 as before
+    expect(powersOf(after)).toEqual({ ...Object.fromEntries(expected.powers.map((p) => [p.faction, p.power])), 'City-State Council': 20, 'Merchants': 11, 'Military': 16, 'Religion': 13, "Thieves' Guild": 4 });
     expect(powersOf(after)).not.toEqual(powersOf(before));
     expect(after.economicState.incomeSources).not.toEqual(before.economicState.incomeSources);
     // RE-AIMED (INCOME SHARES 3, the owner's ordered rule of 2026-12-20): the reckoner lays the shares and the order last,
@@ -60,8 +62,9 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
     expect(after.economicState.incomeSources.map((/** @type {any} */ l) => l.source).sort())
       .toEqual(expected.incomes.map((l) => l.source).sort());
     expect(after.economicState.incomeSources.map((/** @type {any} */ l) => [l.source, l.percentage])).toEqual([
-      ['Property Rents', 23], ['Court Fees & Fines', 16], ['Iron & Metalwork', 14], ['Arcane Industry', 13],
-      ['Timber Trade', 11], ['Wool & Textile Trade', 11], ['Apothecary & Alchemy', 7], ['Spellcasting Services', 5],
+      // 2026-12-23 (the tuning, 3d53e4737e): this metropolis holds no house of mages now, so its two lines of magic are gone (was Property Rents 23, Arcane Industry 13, Spellcasting Services 5)
+      ['Property Rents', 28], ['Court Fees & Fines', 20], ['Iron & Metalwork', 18], ['Timber Trade', 14],
+      ['Wool & Textile Trade', 13], ['Apothecary & Alchemy', 7],
     ]);
     expect(after.economicState.prosperity).toBe(expected.prosperity.after);
   });
@@ -79,12 +82,13 @@ describe('TOWN WEIGHT 2: the rule of weight in the simulator\'s run', () => {
       expect({ ...row, percentage: null }).toEqual({ ...was, percentage: null });
     }
     expect(off.economicState.incomeSources.map((/** @type {any} */ l) => [l.source, l.percentage])).toEqual([
-      ['Market Taxes', 27], ['Guild Fees', 23], ['Property Rents', 13], ['Iron & Metalwork', 10],
-      ['Wool & Textile Trade', 10], ['Timber Trade', 9], ['Grain Sales', 8],
+      // 2026-12-23 (the tuning, 3d53e4737e): two lines more, the town's own houses that cast and heal (was seven lines, 27 to 8)
+      ['Market Taxes', 25], ['Guild Fees', 20], ['Property Rents', 11], ['Iron & Metalwork', 9],
+      ['Wool & Textile Trade', 9], ['Timber Trade', 8], ['Grain Sales', 7], ['Spellcasting Services', 7], ['Apothecary & Alchemy', 4],
     ]);
     expect(on.economicState.incomeSources.map((/** @type {any} */ l) => [l.source, l.percentage])).toEqual([
-      ['Market Taxes', 30], ['Guild Fees', 25], ['Property Rents', 11], ['Wool & Textile Trade', 11],
-      ['Timber Trade', 10], ['Grain Sales', 7], ['Iron & Metalwork', 6],
+      ['Market Taxes', 27], ['Guild Fees', 21], ['Property Rents', 10], ['Wool & Textile Trade', 10],
+      ['Timber Trade', 9], ['Spellcasting Services', 7], ['Grain Sales', 6], ['Iron & Metalwork', 6], ['Apothecary & Alchemy', 4],
     ]);
   });
 
