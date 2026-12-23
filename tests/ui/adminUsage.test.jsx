@@ -148,7 +148,7 @@ describe('each tab draws from the fixture', () => {
 
   test('Server and the older panels', async () => {
     await open('Server');
-    expect(firstCells('Nightly and other jobs')).toEqual(['AI prices read again', 'Messages delivered', 'Accounts due for deletion', 'Old usage records deleted (monthly)', 'Usage totals of the day', 'Old crash reports deleted', 'Credit balances checked', 'Warnings before saves are deleted']);
+    expect(firstCells('Nightly and other jobs')).toEqual(['AI prices read again', 'Messages delivered', 'Accounts due for deletion', 'Old usage records deleted (monthly)', 'Usage cohorts of the day', 'Usage totals of the day', 'Old crash reports deleted', 'Credit balances checked', 'Warnings before saves are deleted']);
     await openTab('Accounts and support');
     expect(screen.getByText('the older panels')).toBeTruthy();
   });
@@ -221,10 +221,10 @@ describe('the tables', () => {
 
   test('return by week: a day that is not over yet stands in no share', () => {
     expect(weekRows([
-      { cohort: '2026-12-14', people: 10, day1: 4, day7: 1, day30: null }, { cohort: '2026-12-20', people: 30, day1: 6, day7: null, day30: null }, { cohort: 'few', people: 2, day1: 0, day7: 0, day30: null },
+      { cohort: '2026-12-14', people: 10, day1: 4, day7: 1, day30: null }, { cohort: '2026-12-20', people: 30, day1: 6, day7: null, day30: null }, { cohort: 'few', people: null, day1: null, day7: null, day30: null },
     ])).toEqual([
       { cohort: '2026-12-14', people: 40, day1: 10, day1_of: 40, day7: 1, day7_of: 10 },
-      { cohort: 'Fewer than three people', people: 2, day1: 0, day1_of: 2, day7: 0, day7_of: 2 },
+      { cohort: 'Fewer than three people', people: null },
     ]);
   });
 
@@ -243,20 +243,28 @@ describe('the tables', () => {
   });
 
   test('a step of the road that was folded away leaves no share to the next one', () => {
-    const rows = roadRows([{ step: 'visit', visits: 10 }, { step: 'forged', visits: 5 }, { step: 'shared', visits: 3 }, { step: 'few', visits: 2 }]);
+    const rows = roadRows([{ step: 'visit', visits: 10 }, { step: 'forged', visits: 5 }, { step: 'shared', visits: 3 }, { step: 'few', visits: null }]);
     expect(rows.map((r) => [r.step, r.goesOn, r.ofAll])).toEqual([['visit', null, null], ['forged', 0.5, 0.5], ['shared', null, 0.3]]);
   });
 
   test('rows of fewer than three people are named so, and nothing is made of them', async () => {
     invoke.mockImplementation(async (_fn, { body }) => ({ data: { success: true, before: null, rows: {
-      headline: [{ code: 'few', visits: null }], tools: [{ tool: 'few', act: null, part: null, n: 4, visits: 2 }],
+      headline: [{ code: 'few', visits: null }], tools: [{ tool: 'few', act: null, part: null, n: null, visits: null }],
+      returns: [{ cohort: 'few', people: null, day1: null, day7: null, day30: null }],
+      forged: [{ field: 'few', value: 'few', n: null }, { field: 'size', value: 'town', n: 9 }],
     }[body.report] || [] }, error: null }));
     await open();
     expect(screen.getByText('Fewer than three people are behind these figures, so they are not shown.')).toBeTruthy();
     expect(screen.getByText('Nothing stands out in this time.')).toBeTruthy();
     await openTab('What people do');
     expect(firstCells('Tools')).toEqual(['Fewer than three people']);
+    // the server sends such a row without a figure (262), and none is printed for it, not even nought
+    const cells = (name) => within(region(name)).getAllByRole('row')[1].textContent;
+    expect(cells('Tools')).toBe('Fewer than three people–––––');
+    expect(cells('Who comes back, by week')).toBe('Fewer than three people–');
     expect(region('Never used in this time').textContent).toContain('What fewer than three people used under these filters stands here too.');
+    await openTab('Forged');
+    expect(region('Size').textContent).toContain('Answers with fewer than three people behind them are left out of these tables.');
   });
 
   test('nothing stands out of empty reports', () => {

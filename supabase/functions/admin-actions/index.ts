@@ -759,6 +759,8 @@ export async function handleAdminActions(
       case "get_usage_report": {
         const report = typeof usageReport === "string" && USAGE_REPORTS.has(usageReport) ? usageReport : null;
         if (!report) return json({ error: "Unknown report" }, 400);
+        // What the site costs and how its timed jobs run are the operator's, as get_operational_health is.
+        if ((report === "ai" || report === "jobs") && !isHighest) return json({ error: "Insufficient privileges" }, 403);
         const range = usageRange(fromDate, toDate);
         if (!range) return json({ error: "Invalid range" }, 400);
         const filter = usageReportFilter(usageFilter);

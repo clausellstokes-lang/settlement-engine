@@ -12,7 +12,7 @@ const TASKS = Object.freeze({ narrative: 'Narration', dailyLife: 'Daily life', p
 /** @type {Readonly<Record<string, string>>} */
 const JOBS = Object.freeze({
   'account-deletions-daily': 'Accounts due for deletion', 'account-deletion-cleanup-hourly': 'Rests of deleted accounts', 'analytics-prune-monthly': 'Old usage records deleted (monthly)',
-  'analytics-rollup-daily': 'Usage totals of the day', 'client-error-events-prune-daily': 'Old crash reports deleted', 'credit-balance-reconcile-daily': 'Credit balances checked',
+  'analytics-rollup-daily': 'Usage cohorts of the day', 'usage-totals-daily': 'Usage totals of the day', 'client-error-events-prune-daily': 'Old crash reports deleted', 'credit-balance-reconcile-daily': 'Credit balances checked',
   'founder-transfer-due': 'Founder seats due to pass on', 'operator-message-delivery-five-minute': 'Messages delivered', 'payment-refund-recovery-five-minute': 'Refunds recovered',
   'pricing-resync-nightly': 'AI prices read again', 'retention-warning-nightly': 'Warnings before saves are deleted',
 });

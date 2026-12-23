@@ -4,7 +4,7 @@ import { useReport, useUsage } from './UsageData.jsx';
 import UsageTable, { StateLine } from './UsageTable.jsx';
 import EngineGenerationsLine from './EngineGenerationsLine.jsx';
 import OlderTable from './OlderTable.jsx';
-import { FEW_NAME, FIELD_NAMES, fmtInt, isFew, fmtShare, fmtWhen, num, plain, share } from './usageMath.js';
+import { FEW_NAME, FIELD_NAMES, isFew, fmtShare, fmtWhen, num, plain, share } from './usageMath.js';
 import { span } from './notes.js';
 import { jobName, taskName, valueName } from './valueNames.js';
 
@@ -15,9 +15,8 @@ const place = (f) => (FIRST.includes(f) ? FIRST.indexOf(f) : FIRST.length);
 export function ForgedTab() {
   const { choice } = useUsage();
   const forged = useReport('forged');
-  const folded = forged.rows.filter((r) => isFew(r.field)).reduce((sum, r) => sum + num(r.n), 0);
   const fields = [...new Set(forged.rows.filter((r) => !isFew(r.field)).map((r) => String(r.field)))].sort((a, b) => place(a) - place(b) || (a < b ? -1 : 1));
-  const under = folded ? ` ${fmtInt(folded)} answers of ${FEW_NAME.toLowerCase()} each are left out of these tables.` : '';
+  const under = forged.rows.some((r) => isFew(r.field)) ? ` Answers with ${FEW_NAME.toLowerCase()} behind them are left out of these tables.` : '';
   if (!fields.length) return <><StateLine loading={forged.loading} error={forged.error} empty />{under && <p>{under}</p>}</>;
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', columnGap: 24 }}>

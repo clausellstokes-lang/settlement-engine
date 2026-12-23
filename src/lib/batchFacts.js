@@ -60,25 +60,30 @@ export function accountKind(auth, staff = false) {
   return auth.tier === 'free' ? 'free' : undefined;
 }
 
-const PLAIN_SEGMENT = /^[a-z][a-z-]{0,30}$/;
-const TWO_PART_PAGES = new Set(['about', 'compare', 'checkout']);
-const GALLERY_HUBS = new Set(['at-war', 'most-alive']);
+// The addresses that name a page of the site whole (the paths of lib/routes.js; tests/lib/batchFacts.test.js holds the two lists equal).
+const PAGES = new Set([
+  '/', '/home', '/forge', '/settlements', '/realm', '/map', '/compendium', '/gallery', '/gallery/at-war', '/gallery/most-alive', '/workshop',
+  '/about', '/about/what-this-is', '/about/guide', '/how-to', '/account', '/admin', '/pricing', '/founders', '/first-hundred', '/roadmap',
+  '/terms', '/privacy', '/refunds', '/feedback', '/covenant', '/bounty', '/screen',
+  '/compare', '/compare/chatgpt', '/compare/worldographer', '/compare/kanka',
+  '/signin', '/register', '/reset-password', '/set-new-password', '/verify-email', '/confirm-email', '/checkout/success',
+]);
+const ONE_OF_MANY = new Set(['settlements', 'compendium', 'gallery']);
 const GALLERY_LISTS = new Set(['terrain', 'tier', 'by']);
 
 /**
  * The pattern of a page's address: '/settlements/:id', never the ID itself, and
- * nothing after the path.
+ * nothing after the path. An address the site does not have is '/:other'.
  * @param {string} [pathname] location.pathname by default
  * @returns {string|undefined}
  */
 export function pagePattern(pathname) {
   try {
-    const [first, second, third] = String(pathname ?? window.location.pathname).split(/[?#]/)[0].split('/').filter(Boolean);
-    if (!first) return '/';
-    if (!PLAIN_SEGMENT.test(first)) return '/:other';
-    if (!second) return `/${first}`;
-    if (TWO_PART_PAGES.has(first) && PLAIN_SEGMENT.test(second)) return `/${first}/${second}`;
-    if (first === 'gallery' && GALLERY_HUBS.has(second)) return `/gallery/${second}`;
+    const parts = String(pathname ?? window.location.pathname).split(/[?#]/)[0].split('/').filter(Boolean);
+    const path = `/${parts.join('/')}`;
+    const [first, second, third] = parts;
+    if (PAGES.has(path)) return path;
+    if (!ONE_OF_MANY.has(first)) return '/:other';
     if (first === 'gallery' && third && GALLERY_LISTS.has(second)) return `/gallery/${second}/:id`;
     if (first === 'settlements' && third === 'preview') return '/settlements/:id/preview';
     return `/${first}/:id`;

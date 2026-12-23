@@ -328,6 +328,7 @@
     {"job":"account-deletions-daily","last_run":"2026-12-23T03:40:00Z","last_ok":"2026-12-23T03:40:00Z","failures":0},
     {"job":"analytics-prune-monthly","last_run":"2026-12-01T04:30:00Z","last_ok":"2026-12-01T04:30:00Z","failures":0},
     {"job":"analytics-rollup-daily","last_run":"2026-12-23T03:15:00Z","last_ok":"2026-12-23T03:15:00Z","failures":0},
+    {"job":"usage-totals-daily","last_run":"2026-12-23T03:40:00Z","last_ok":"2026-12-23T03:40:00Z","failures":0},
     {"job":"client-error-events-prune-daily","last_run":"2026-12-23T03:25:00Z","last_ok":"2026-12-23T03:25:00Z","failures":0},
     {"job":"credit-balance-reconcile-daily","last_run":"2026-12-23T03:50:00Z","last_ok":"2026-12-23T03:50:00Z","failures":0},
     {"job":"operator-message-delivery-five-minute","last_run":"2026-12-23T09:25:00Z","last_ok":"2026-12-23T09:25:00Z","failures":1},

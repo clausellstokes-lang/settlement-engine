@@ -40,7 +40,7 @@
  */
 
 import { createPRNG, generateSeed } from '../kernel/prng.js'; import { forgeReason, choicesForged } from '../lib/usageReasons.js'; import { endedAction, tookTime } from '../lib/usage.js';
-import { deriveSystemState } from '../domain/state/deriveSystemState.js'; import { crisisOf } from '../domain/facts/crisisKind.js';
+import { deriveSystemState } from '../domain/state/deriveSystemState.js'; import { CRISIS_KINDS, crisisOf } from '../domain/facts/crisisKind.js';
 import { reconcileSettlementChange } from '../domain/settlementReconciliation.js';
 import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGenCounter.js';
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
@@ -965,16 +965,16 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       legitimacy_band: band5(power.publicLegitimacy?.score),
       defense_readiness: reconciled?.defenseProfile?.readiness?.label,
       neighbour_present: !!(neighbor || reconciled?.neighborRelationship),
-      neighbour_relationship_type: reconciled?.neighborRelationship?.relationshipType || resolvedConfig?._neighbourRelType,
+      ...withKnownValues({ neighbour_relationship_type: reconciled?.neighborRelationship?.relationshipType || resolvedConfig?._neighbourRelType }),
       // A draw, not the switch: nothing is drawn while the custom content page is closed.
       custom_content_active: customContentMayDraw() && resolvedConfig?.useCustomContent !== false,
-      // per-type stressor genesis (forced-pre / emergent / post-gen / suppressed)
-      stressor_genesis: extractStressorGenesis(reconciled), crises: crisisOf(reconciled).kinds, // of the closed list alone; [] is none
+      // Both name kinds of the closed list alone; [] is none.
+      stressor_genesis: Object.fromEntries(Object.entries(extractStressorGenesis(reconciled)).filter(([kind]) => CRISIS_KINDS.includes(kind))), crises: crisisOf(reconciled).kinds,
     });
     // Activate the dead neighbour_generated event: the generation-time
     // neighbour bias (which axes it shifted), only when a neighbour was bound.
     const neigh = extractNeighbourGenerated(reconciled);
-    if (neigh) track(EVENTS.NEIGHBOUR_GENERATED, neigh);
+    if (neigh) track(EVENTS.NEIGHBOUR_GENERATED, withKnownValues(neigh));
     if (hadSettlement) {
       track(EVENTS.REGENERATION_TRIGGERED, { regen_mode: 'full', config_signature });
     }

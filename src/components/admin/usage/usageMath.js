@@ -126,7 +126,8 @@ export function weekRows(rows) {
   /** @type {Map<string, UsageRow>} */
   const weeks = new Map();
   for (const r of rows) {
-    const key = isFew(r.cohort) ? FEW_NAME : monday(String(r.cohort));
+    if (isFew(r.cohort)) { weeks.set(FEW_NAME, { cohort: FEW_NAME, people: null }); continue; }
+    const key = monday(String(r.cohort));
     const w = weeks.get(key) || { cohort: key, people: 0 };
     w.people += num(r.people);
     for (const d of ['day1', 'day7', 'day30']) {

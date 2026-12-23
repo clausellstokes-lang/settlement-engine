@@ -15,9 +15,9 @@ const back = (key, head) => ({
 /** The tools with each tool's own total, the most used tool first. @param {Record<string, any>[]} rows */
 function grouped(rows) {
   const all = new Map();
-  for (const r of rows) all.set(r.tool, (all.get(r.tool) || 0) + num(r.n));
+  for (const r of rows) if (r.n != null) all.set(r.tool, (all.get(r.tool) || 0) + num(r.n));
   return rows.map((r) => ({ ...r, all: all.get(r.tool) }))
-    .sort((a, b) => b.all - a.all || (a.tool === b.tool ? num(b.n) - num(a.n) : (a.tool < b.tool ? -1 : 1)));
+    .sort((a, b) => num(b.all) - num(a.all) || (a.tool === b.tool ? num(b.n) - num(a.n) : (a.tool < b.tool ? -1 : 1)));
 }
 
 export default function PeopleTab() {

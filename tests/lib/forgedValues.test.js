@@ -14,6 +14,7 @@ import { CULTURE_PROFILE_KEYS, resolveCultureProfileKey } from '../../src/data/c
 import { TERRAINS } from '../../src/data/worldFactOptions.js';
 import { MONSTER_THREAT_TIERS } from '../../src/data/monsterThreat.js';
 import { CRISIS_KINDS } from '../../src/domain/facts/crisisKind.js';
+import { RELATIONSHIP_TYPES } from '../../src/store/neighbourSlice.js';
 
 const read = (/** @type {string} */ file) => readFileSync(join(process.cwd(), file), 'utf8');
 const SQL = read('supabase/migrations/262_usage_totals.sql');
@@ -29,6 +30,9 @@ describe('the values a new settlement may be counted under', () => {
     expect(sorted(FORGED_VALUES.terrainType)).toEqual(sorted(TERRAINS));
     expect(sorted(FORGED_VALUES.monsterThreat)).toEqual(sorted(MONSTER_THREAT_TIERS));
     expect(sorted(FORGED_VALUES.prosperity)).toEqual(sorted(PROSPERITY_TIERS));
+    expect(sorted(FORGED_VALUES.neighbour_relationship_type)).toEqual(sorted(RELATIONSHIP_TYPES.map((t) => t.id)));
+    expect(FORGED_VALUES.relationship_type).toBe(FORGED_VALUES.neighbour_relationship_type);
+    expect(FORGED_VALUES.neighbour_tier).toBe(FORGED_VALUES.tier);
     expect(sorted(FORGED_VALUES.magicLevel)).toEqual(sorted(Array.from({ length: 101 }, (_, n) => getMagicLevel(n))));
     const routes = /const ROUTE_CHOICES=list\((\[.*\])\);/.exec(read('src/components/ConfigurationPanel.jsx'))?.[1] ?? '';
     expect(sorted(['random_trade', ...FORGED_VALUES.tradeRouteAccess])).toEqual(sorted([...routes.matchAll(/\['([a-z_]+)','/g)].map((m) => m[1])));

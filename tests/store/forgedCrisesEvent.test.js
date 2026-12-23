@@ -47,14 +47,16 @@ describe('the crises of a new settlement in generation_completed', () => {
   });
 
   test('a crisis outside the closed list is not named', async () => {
-    const { types, crises } = await forge({ selectedStresses: ['famine'], stressorEdits: { added: [{ type: 'Written By Hand', name: 'Written By Hand', source: 'event' }] } });
+    const { types, crises, event } = await forge({ selectedStresses: ['famine'], stressorEdits: { added: [{ type: 'Written By Hand', name: 'Written By Hand', source: 'event' }] } });
     expect(types).toContain('Written By Hand');
     expect(crises).toEqual(['famine']);
+    expect(Object.keys(event.stressor_genesis)).toContain('famine');
+    expect(JSON.stringify(event)).not.toMatch(/written by hand/i); // anchored: the settlement holds it, one line up
   });
 
   test('a word written into a choice, as an imported file can bring one, is said as other', async () => {
-    const { event } = await forge({ selectedStresses: [], terrainOverride: 'Lady Mirelle Wood', tradeRouteAccess: 'Mirelles Way', monsterThreat: 'Lord Vane' });
-    expect(event).toMatchObject({ tier: 'town', culture: 'germanic', terrainType: 'other', tradeRouteAccess: 'other', monsterThreat: 'other' });
+    const { event } = await forge({ selectedStresses: [], terrainOverride: 'Lady Mirelle Wood', tradeRouteAccess: 'Mirelles Way', monsterThreat: 'Lord Vane', _neighbourRelType: 'Vanes sister' });
+    expect(event).toMatchObject({ tier: 'town', culture: 'germanic', terrainType: 'other', tradeRouteAccess: 'other', monsterThreat: 'other', neighbour_relationship_type: 'other' });
     expect(JSON.stringify(event)).not.toMatch(/mirelle|vane/i); // anchored: the three are found above, each as 'other'
   });
 });
