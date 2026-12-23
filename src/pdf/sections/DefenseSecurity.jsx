@@ -179,7 +179,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
               {scoreWordPrinted(row.status)}
             </Text>
           </View>
-          <Text style={TEXT}>{safe(row.assess)}</Text>
+          {row.assess ? <Text style={TEXT}>{safe(row.assess)}</Text> : null}
         </Entry>
       ))}
 
@@ -234,7 +234,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
               <Text style={NAME}>
                 Criminal structure: {statusCase(d.criminalStructure.label)}
               </Text>
-              <Text style={TEXT}>{safe(d.criminalStructure.note)}</Text>
+              {d.criminalStructure.note ? <Text style={TEXT}>{safe(d.criminalStructure.note)}</Text> : null}
             </View>
           )}
           {/* Each kind of crime with its lines, as on the page (row 1508). */}
