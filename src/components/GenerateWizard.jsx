@@ -33,6 +33,7 @@ import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
 import InPlaceQuestion from './primitives/InPlaceQuestion.jsx';
 import { FORGE_FROM_BAR } from '../lib/forgeFromBar.js';
+import { useScreenSteps, backToFirstScreen } from '../hooks/useScreenSteps.js';
 import Button from './primitives/Button.jsx';
 import { ChangeModeBar } from './generate/ChangeModeBar.jsx';
 import { ModeSelector } from './generate/ModeSelector.jsx';
@@ -275,13 +276,30 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
    */
   const doExit = useCallback((kind) => {
     setPendingExit(null);
-    if (clearSettlement) clearSettlement();
-    setShowOutput(false);
-    if (kind !== 'back') {
-      setWizardMode(kind === 'new' ? null : kind);   // 'new' → Create landing; a mode → that mode
-      setWizardStep(0);
-    }
+    // the draft's tabs leave the browser's history with the draft, so that Back never walks the tabs of a town that is gone
+    backToFirstScreen(kind === 'back' ? ['dossier'] : ['dossier', 'create'], () => {
+      if (clearSettlement) clearSettlement();
+      setShowOutput(false);
+      if (kind !== 'back') {
+        setWizardMode(kind === 'new' ? null : kind);   // 'new' → Create landing; a mode → that mode
+        setWizardStep(0);
+      }
+    });
   }, [clearSettlement, setWizardMode, setWizardStep]);
+
+  // BACK GOES BACK ONE SCREEN (the owner's order of 2026-12-23; hooks/useScreenSteps.js): the first screen and the form's two
+  // modes share Forge's address, and a mode picked is a screen of its own. While a made town stands, its tabs are the screens.
+  const { go: goToScreen } = useScreenSteps('create', {
+    at: wizardMode || '',
+    live: !settlement,
+    kept: false, // the mode is the store's: a page come back to stands in the mode it was left in, one loaded again at the first screen
+    show: (mode) => {
+      if (mode && (phone || authTier === 'anon')) return false; // no form is offered there
+      setWizardMode(mode || null);
+      return true;
+    },
+  });
+  const pickMode = useCallback((mode) => goToScreen(mode || ''), [goToScreen]);
 
   const requestExit = useCallback((kind) => {
     // Warn before discarding an unsaved random draft — but only when the user
@@ -393,7 +411,7 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
           <WizardEmptyState
             showHomeHero={showHomeHero}
             showModePicker={showModePicker}
-            setWizardMode={setWizardMode}
+            setWizardMode={pickMode}
             onSignIn={onSignIn}
             onNavigate={onNavigate}
             isMobile={isMobile}
@@ -425,9 +443,9 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
       <div className="sg" data-create-form={wizardMode === 'advanced' ? 'advanced' : 'basic'}>
       <div className="sg-sheet">
         {/* Mode switch (Basic ⇄ Advanced) + the null/Create-exit path. The live
-            store has no entryPath, so this is the plain setWizardMode binding
-            (setWizardMode(null) exits to the Create landing). */}
-        <ChangeModeBar mode={wizardMode} onChangeMode={setWizardMode} />
+            store has no entryPath, so this is setWizardMode as a screen of its own for Back
+            (pickMode(null) exits to the Create landing). */}
+        <ChangeModeBar mode={wizardMode} onChangeMode={pickMode} />
 
         <WizardLoadedBanners
           loadedFromSave={loadedFromSave}

@@ -162,6 +162,7 @@ describe("a card on a reader's page prints what a visitor's page prints, whateve
       const { container, unmount } = render(<OutputContainer settlement={town} readOnly saveId={SID} />);
       await waitFor(() => expect(open(container)).toBeTruthy(), { timeout: 20000 });
       unmount();
+      window.history.replaceState(null, ''); // RE-AIMED (2026-12-23): the next page is opened new; one come back to stands on the tab it was left on
     }
   }, 600000);
 });

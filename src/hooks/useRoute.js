@@ -63,6 +63,9 @@ export function setLeaveGuard(guard) {
   return () => { if (leaveGuard === guard) leaveGuard = null; };
 }
 
+/** The guard that stands, for a move inside a page (hooks/useScreenSteps.js). */
+export const leaveGuardNow = () => leaveGuard;
+
 /** Whether the guard holds this move. @param {() => void} go */
 function heldByGuard(go) {
   return !!leaveGuard && leaveGuard(go) === false;
