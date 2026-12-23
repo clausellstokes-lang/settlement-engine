@@ -130,7 +130,10 @@ describe('BAR6-CRIME: crime and the force that keeps order have one reading', ()
     // HOOKS-CURES-C2 step 6 (PAGE-12's ruling 13): reseated from bar0-thorp-calm-rand-34, whose stored hooks no longer hold
     // the coordinated line (the pool draws it by key, mixed since cure C); rand-8 is the first of thorp-calm 0..599 born
     // diffuse AND coordinated (14 of 600: 8, 28, 54, 115, 154, 182, 247, 310, 315, 347, 551, 552, 587, 594).
-    const t8 = town('bar0-thorp-calm-rand-8');
+    // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): a criminal power is counted in every place of today that keeps
+    // a coordinated crime (0 of 600 thorp-calm, 320 hamlet-calm, 207 village-calm diffuse AND coordinated), so the thorp is born under the seat
+    // law before, where it is still the first of its family
+    const t8 = generateSettlementPipeline({ ...cfgFor('bar0-thorp-calm-rand-8'), _seatLawVersion: 2 }, null, { seed: 'bar0-thorp-calm-rand-8', customContent: {} });
     expect([criminalStructureKeyOf(t8), crimeWaveCoordinated(t8)]).toEqual(['diffuse', true]);
     expect(deriveCriminalStructure(t8)?.note).toBe(DIFFUSE_NOTE_COORDINATED);
     // C200637 (9a.watch): the stored guard line "exists on paper" beside a working rota watch

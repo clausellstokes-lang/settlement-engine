@@ -41,9 +41,17 @@ const cfgFor = (seed) => {
   return birthConfig({ ...DEFAULT_CONFIG, ...route, settType: m[1], selectedStressesRandom: false, selectedStresses: st, _randomizePriorities: true });
 };
 /** @type {Map<string, any>} */ const towns = new Map();
-const town = (/** @type {string} */ seed) => {
-  if (!towns.has(seed)) towns.set(seed, generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} }));
-  return towns.get(seed);
+/** A town with its order planted at nothing: no order in its streets, no trust in its government. @param {any} s */
+const noOrder = (s) => ({ ...s, defenseProfile: { ...s.defenseProfile, scores: { ...s.defenseProfile.scores, internal: 0 } },
+  powerStructure: { ...s.powerStructure, publicLegitimacy: { ...s.powerStructure.publicLegitimacy, score: 0 } } });
+/** A town by its seed; `<seed>@2` is born under the seat law before the grid's, `<seed>@no-order` is planted (`noOrder`). */
+const town = (/** @type {string} */ key) => {
+  const [seed, how] = key.split('@');
+  if (!towns.has(key)) {
+    const s = generateSettlementPipeline({ ...cfgFor(seed), ...(how === '2' ? { _seatLawVersion: 2 } : {}) }, null, { seed, customContent: {} });
+    towns.set(key, how === 'no-order' ? noOrder(s) : s);
+  }
+  return towns.get(key);
 };
 const cap = (/** @type {string} */ b) => b.charAt(0).toUpperCase() + b.slice(1);
 /** The model's band and the band the Foundations print. @param {any} s */
@@ -71,13 +79,19 @@ const REAL_ROWS = /** @type {const} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit) (A JUDGEMENT, AT ANOTHER SIZE): bar0-hamlet-calm-rand-34's model lit reads critical, and no
   // bar0-hamlet-calm-rand quiet place of 0..799 reads collapsed; the lowest quiet place of the file's other calm family that
   // does is bar0-thorp-calm-rand-185 (185 188 224 of 0..799)
-  ['bar0-thorp-calm-rand-32', 'critical'], ['bar0-thorp-calm-rand-185', 'collapsed'],
+  // RE-AIMED 2026-12-23 (04556a41c8: the defence's crime part is a share cut of order, no longer a plain take): rand-32 reads strained now, and the
+  // lowest of its family that reads critical is -3. No quiet place reads collapsed any longer (0 of 950 born today over five calm families, 0 of 564
+  // under seat law 2, 0 of 2,400 under seat and fortune law 1), so the collapsed row is rand-3 with its order PLANTED at nothing (`noOrder`)
+  ['bar0-thorp-calm-rand-3', 'critical'], ['bar0-thorp-calm-rand-3@no-order', 'collapsed'],
 ]);
 /** THE CONTROLS THAT MUST NOT MOVE (real towns of the census's 720, read at 600b7683a): seed, the model's band, why. */
 const CONTROLS = /** @type {Array<[string, string, string]>} */ ([
-  ['r2s-infiltrated-thorp-0', 'critical', 'a small place under a crisis (infiltrated), Safety Moderate, no office of the law'],
-  ['r2r-hamlet-19', 'critical', 'a small place whose Safety word is Dangerous (a crime wave stands), no office of the law'],
-  ['r2r-town-0', 'critical', 'a place that keeps a Town watch and a Courthouse, no crisis, Safety Moderate'],
+  // RE-AIMED 2026-12-23 (04556a41c8: the defence's crime part is a share cut of order): r2s-infiltrated-thorp-0,
+  // r2r-hamlet-19 and r2r-town-0 read strained now. The lowest of each family that still reads critical is -2 and -54; no r2r-town of 0..141 does with a calm
+  // Moderate page, so the town is one born under the seat law before
+  ['r2s-infiltrated-thorp-2', 'critical', 'a small place under a crisis (infiltrated), Safety Moderate, no office of the law'],
+  ['r2r-hamlet-54', 'critical', 'a small place whose Safety word is Dangerous (a crime wave stands), no office of the law'],
+  ['r2r-town-148@2', 'critical', 'a place that keeps a Town watch and a Courthouse, no crisis, Safety Moderate'],
 ]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);

@@ -21,9 +21,9 @@ import { plotHookText } from '../../../src/lib/proseSeams.js';
 import { withStop } from '../../../src/domain/display/townText.js';
 
 /** @param {string} plan @param {string} seed */
-const bornTown = (plan, seed, as = seed) => {
+const bornTown = (plan, seed, as = seed, laws = {}) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
-  const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: as, customContent: {} });
+  const town = generateSettlementPipeline({ ...birthConfig(row.config), ...laws }, null, { seed: as, customContent: {} });
   return withPublicProse(town, composePublicProse(town));
 };
 const GUILD_HOOK = 'Someone is sabotaging both guilds to destabilize the market for a third party';
@@ -37,7 +37,9 @@ describe('S-A site 2: a stored hook re-answered on the final record', () => {
   /** @type {any} */ let hamlet; /** @type {any} */ let town; /** @type {string} */ let before = '';
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    hamlet = bornTown('C', 'dp-hamlet-26');
+    // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants stand in nearly every place with a market, so no hamlet
+    // of 700 born today stores the guild hook beside no guild; the case's hamlet is born under the seat law before
+    hamlet = bornTown('C', 'dp-hamlet-26', 'dp-hamlet-26', { _seatLawVersion: 2 });
     // RE-AIMED 2026-12-22 (the grid's law): was dp-town-107, which no longer stores the loyalty hook; dp-town-582 does, under the same row
     town = bornTown('V', 'dp-town-107', 'dp-town-582');
     before = JSON.stringify([hamlet, town]);

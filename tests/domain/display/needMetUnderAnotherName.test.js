@@ -68,11 +68,11 @@ describe('a need the place\'s own resources supply is not a need left unmet (RUL
     const s = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-2', customContent: {} });
     expect(s.config.nearbyResources).toContain('gemstone_deposits');
     expect(commoditiesShown(s).filter((c) => !c.failed).map((c) => c.label)).toContain('luxury');
-    expect(importsAsPrinted(s).needed).toEqual(['stone']);
+    expect(importsAsPrinted(s).needed).toEqual(['stone', 'metals']); // RE-AIMED 2026-12-23 (81215189b0 re-dealt the village: it needs metals too)
   }, 120000);
   test('the same village without its own "luxury" keeps the need (the chip, not the place, answers it)', () => {
     const s = generateSettlementPipeline(birthConfig({ settType: 'village' }), null, { seed: 'dp-village-2', customContent: {} });
     const bare = { ...s, resourceAnalysis: { ...s.resourceAnalysis, availableResources: s.resourceAnalysis.availableResources.filter((/** @type {string} */ k) => k !== 'luxury') } };
-    expect(importsAsPrinted(bare).needed).toEqual(['stone', 'luxury goods']);
+    expect(importsAsPrinted(bare).needed).toEqual(['stone', 'metals', 'luxury goods']);
   }, 120000);
 });

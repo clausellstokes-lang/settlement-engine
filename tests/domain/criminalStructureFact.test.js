@@ -29,7 +29,9 @@ describe('the criminal structure reads the roster and the one detector', () => {
   });
 
   it('soak1k-759: a street gang is a semi-organized structure', () => {
-    const { settlement } = birth(759);
+    // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): Organized Crime counts among the town's powers today, so the
+    // town whose street gang stands alone is born under the seat law before
+    const { settlement } = birth(759, { _seatLawVersion: 2 });
     expect(deriveCriminalStructure(settlement)?.key).toBe('semi-organized');
   });
 

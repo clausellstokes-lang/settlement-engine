@@ -165,7 +165,8 @@ describe('(8) OVER THE TOWNS THE LANE\'S GUARDS BIRTH, THE WORDS EQUAL W0\'S COU
     expect(wordCounts([born.city])).toEqual({ 'Trade dependent': 11, 'On a substitute': 1, Strained: 2 });
     expect(wordCounts([born.thorp])).toEqual({});
   });
-  test('the look corpus\'s sixty births: 276 lines', () => {
-    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 189, 'On a substitute': 39, 'Supplier in trouble': 10, 'No supplier': 1, Strained: 37 });
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands, which re-dealt the births): 276 lines to 277, "Trade dependent" 189 to 190
+  test('the look corpus\'s sixty births: 277 lines', () => {
+    expect(wordCounts(born.corpus)).toEqual({ 'Trade dependent': 190, 'On a substitute': 39, 'Supplier in trouble': 10, 'No supplier': 1, Strained: 37 });
   });
 });

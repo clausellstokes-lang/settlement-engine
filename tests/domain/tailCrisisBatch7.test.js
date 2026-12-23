@@ -46,7 +46,8 @@ const stakeOf = (s, power) => ([].concat(s.stress || []).find((/** @type {any} *
 
 /** [seed] where the leadership was stored as untouched (the 8 of the census). */
 const FALSE = ['r2s-slave_revolt-town-0', 'r2s-slave_revolt-town-3', 'r2s-slave_revolt-city-1', 'r2s-slave_revolt-city-2', // RE-PICKED 2026-12-22 (the grid's law): were town-2 and city-3, whose leadership outweighs the seat now
-  'r2s-slave_revolt-metropolis-0', 'r2s-slave_revolt-metropolis-1', 'r2s-slave_revolt-metropolis-2', 'r2s-slave_revolt-metropolis-3'];
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): metropolis-1 and -2, whose leadership outweighs the seat now, to -4 and -5
+  'r2s-slave_revolt-metropolis-0', 'r2s-slave_revolt-metropolis-3', 'r2s-slave_revolt-metropolis-4', 'r2s-slave_revolt-metropolis-5'];
 
 describe('the revolt\'s own leadership is never untouched by the revolt', () => {
   /** The name the revolt's own power prints under since the grid's law (`data/blocNames.js`; was "Revolt Leadership"). */
@@ -68,12 +69,14 @@ describe('the revolt\'s own leadership is never untouched by the revolt', () => 
     // the seat (`outrankingRivalOf` names another power); the lowest r2s-slave_revolt-hamlet whose outranking rival is the
     // Revolt Leadership is hamlet-10 (10 32 72 138 159 of 200)
     // RE-PICKED 2026-12-22 (the grid's law): the lowest village and town whose leadership outweighs the seat (were hamlet-10, village-2)
-    expectNoSeedFailures(collectSeedFailures(['r2s-slave_revolt-village-6', 'r2s-slave_revolt-town-2'], (seed) => {
+    // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the lowest village and town of today (were village-6, town-2)
+    expectNoSeedFailures(collectSeedFailures(['r2s-slave_revolt-village-9', 'r2s-slave_revolt-town-7'], (seed) => {
       expect(stakeOf(birth(seed), LEADERS), `${seed} KEEPS its earlier rule: the leadership outweighs the seat (gains)`).toEqual({ factionId: LEADERS, stake: 'gains', reason: STAKE_REASONS.gainsRival });
     }), 'KEEP rows: the leadership outweighs the seat');
   });
-  it('KEEPS a power the revolt did not raise as untouched (r2s-slave_revolt-metropolis-0, Arcane Orders)', () => {
-    expect(stakeOf(birth('r2s-slave_revolt-metropolis-0'), 'Arcane')?.reason).toBe(STAKE_REASONS.untouched);
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was metropolis-0, whose Arcane outweighs whoever rules now
+  it('KEEPS a power the revolt did not raise as untouched (r2s-slave_revolt-metropolis-1, Arcane)', () => {
+    expect(stakeOf(birth('r2s-slave_revolt-metropolis-1'), 'Arcane')?.reason).toBe(STAKE_REASONS.untouched);
   });
   it('the table names the roster\'s own literal, pushed under the kind it names (stressFactions.js)', () => {
     const src = fs.readFileSync(new URL('../../src/generators/power/stressFactions.js', import.meta.url), 'utf8');
