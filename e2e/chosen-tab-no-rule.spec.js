@@ -36,6 +36,10 @@ async function savedPage(page) {
 
 /** For a tab: per device row of the foot's band, how many of the pixels between its side lines (2 page px in) are dark. */
 async function footUnder(page, tab) {
+  // the row at rest: at a phone's width the pressed tab is brought into view by a glide, and a box read on the way is not the one shot
+  let last = null;
+  await expect.poll(async () => { const now = await tab.evaluate((el) => el.getBoundingClientRect().left); const still = now === last; last = now; return still; },
+    { message: 'the row of tabs at rest', timeout: 10_000, intervals: [250] }).toBe(true);
   const r = await tab.evaluate((el) => { const a = el.getBoundingClientRect(); const row = el.parentElement.getBoundingClientRect(); return { l: a.left, r: a.right, bottom: row.bottom }; });
   const clip = { x: Math.ceil(r.l + 2), y: Math.floor(r.bottom) - 3, width: Math.floor(r.r - r.l - 4), height: 6 };
   const shot = await page.screenshot({ clip });

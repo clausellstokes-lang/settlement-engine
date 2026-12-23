@@ -34,6 +34,14 @@ async function savedPage(page) {
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const town = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}));
   expect(town.id, 'positive control: the town was saved').toBeTruthy();
+  // A CALM TOWN, whichever the forge dealt: a threat or a crisis prints its own word before the chip, and on a phone two such words
+  // fold under the name by the bar's own rule; the one row read here is the name, the seal, the chip and the day
+  await page.evaluate(() => {
+    const saves = JSON.parse(localStorage.getItem('dnd_settlement_saves'));
+    saves[0].settlement.stress = null;
+    saves[0].settlement.config = { ...saves[0].settlement.config, monsterThreat: 'heartland' };
+    localStorage.setItem('dnd_settlement_saves', JSON.stringify(saves));
+  });
   await page.goto(`/settlements/${encodeURIComponent(String(town.id))}`);
   await expect(page.locator('.lk-db')).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 15_000 });
@@ -56,7 +64,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       const end = db.querySelector('.lk-db__updated');
       const name = box(db.querySelector('.lk-db__name'));
       const seal = box(db.querySelector('.lk-db__seal'));
-      const chipEl = db.querySelector('span[title^="In draft"]');
+      const chipEl = [...db.querySelectorAll('.lk-db__facts span')].find((x) => x.children.length === 0 && x.textContent.trim() === 'Saved'); // RE-AIMED (6597eeb003): the chip's hover note is cut
       const e = box(end);
       const lh = end ? parseFloat(getComputedStyle(end).lineHeight) || parseFloat(getComputedStyle(end).fontSize) * 1.6 : 0;
       const leaves = [...db.querySelectorAll('*')].filter((x) => x.children.length === 0).map((x) => x.textContent.trim());
@@ -72,7 +80,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     // THE SEAL: 28 px or more
     expect(m.seal.height).toBeGreaterThanOrEqual(28);
     // LAST UPDATED: once, the save's day, whole on one line, never cut
-    expect(m.endText).toMatch(/^Last updated [A-Z][a-z]{2} \d{1,2}, \d{4}$/);
+    expect(m.endText).toMatch(/^Last updated \d{1,2} [A-Z][a-z]{2,3} \d{4}$/); // RE-AIMED: the day in the British form (old: "Dec 1, 2026")
     expect(m.endText).not.toContain('Invalid');
     expect(m.end.height, 'one line').toBeLessThan(m.lh * 1.5);
     expect(m.endCut, 'never cut').toBe(false);

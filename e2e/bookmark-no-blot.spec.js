@@ -79,6 +79,8 @@ async function madeDraft(page) {
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
   await expect(page.locator('.lk-dr__verbs--draft').first()).toBeAttached({ timeout: 40_000 });
+  // and the bookmark's own mark of where one stands, as the saved page below is awaited
+  if ((page.viewportSize()?.width ?? 0) >= 1280) await expect(page.locator('aside.lk-dr a[aria-current]')).toHaveCount(1, { timeout: 30_000 });
   await page.waitForTimeout(800);
 }
 
@@ -114,7 +116,9 @@ test.describe('nothing inside the bookmark draws an ink blot', () => {
     expect(await blots(page), 'the phone: at rest').toEqual([]);
     const presses = page.locator('.lk-dr-frame .lk-sl-jump').locator(PRESSES).filter({ visible: true });
     const n = await presses.count();
-    expect(n, 'positive control: presses in the phone row').toBeGreaterThan(2);
+    // RE-AIMED (32eb9749fc: a new settlement's Actions on a phone offer no Share, as the saved page): was "more than 2" with "Share" among
+    // them; the row's presses are the menu's own head and its one line, each read below
+    expect(await presses.evaluateAll((els) => els.map((el) => (el.textContent || '').trim())), 'positive control: the presses in the phone row').toEqual(['Actions', 'Save to Library']);
     for (let i = 0; i < n; i++) {
       const press = presses.nth(i);
       const words = ((await press.textContent()) || '').trim().slice(0, 24);
@@ -131,6 +135,7 @@ test.describe('nothing inside the bookmark draws an ink blot', () => {
     const tab = page.locator('.lk-tabs__sub:not(.is-on)').filter({ visible: true }).first();
     await tab.hover();
     await page.waitForTimeout(400);
-    expect(await tab.evaluate((el) => getComputedStyle(el, '::before').backgroundColor), 'a sub tab not chosen turns black').toBe(BLACK);
+    // read until the ink has come: its fade outlasts a fixed wait on a machine under load
+    await expect.poll(() => tab.evaluate((el) => getComputedStyle(el, '::before').backgroundColor), 'a sub tab not chosen turns black').toBe(BLACK);
   });
 });

@@ -6,7 +6,8 @@
  *     campaign, no import of notes.
  *   - THE SHARING PAGE prints what is chosen as words, under the labels the form prints: no switch, no field, no Share or Stop
  *     sharing among the bookmark's actions; "Preview as reader" stays.
- *   - THE VERSIONS PAGE is read: no naming of a moment, no snapshot, no revert.
+ *   - THE VERSIONS PAGE is read: no naming of a snapshot, no snapshot, no restoring.
+ *     (RE-AIMED, f84329c77a: old, "Name this moment" and "Revert to this snapshot"; new, "Name this snapshot" and "Restore this snapshot".)
  *   - THE FORGE PAGE keeps the pick of a size and the one button; no Designer mode, and a designer asked for by the store draws
  *     the plain Forge page.
  *   - AN ADDING PAGE open on a tablet draws the town's own page once the window is a phone's width.
@@ -77,7 +78,9 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
         + (await count(page, 'button', /^Choose an image/));
       if (phone(vp)) {
         expect(switches, 'no switch and no field at a phone\'s width').toBe(0);
-        await expect(page.locator('[data-sharing-read] .ms-value').first(), 'what is chosen, as words').toHaveText(/^(Public|Private)$/);
+        // RE-AIMED (25eac057e3, row 196): old, a town nobody can see printed the way its form would begin with; new, it says that it is
+        // not shared and no more. What is chosen is read as words on the shared town below.
+        await expect(page.locator('[data-sharing-read]'), 'the page says so and no more').toHaveText('This settlement is not shared.');
       } else {
         expect(switches, 'the switches and fields drawn above a phone\'s width').toBeGreaterThan(5);
       }
@@ -87,10 +90,10 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       const turn = await open(page, vp, '/settlements/proof-save-1');
       await tab(page, 'Notes', 'Versions');
       await page.getByRole('button', { name: /^Take a snapshot$/ }).click();
-      await expect(page.getByRole('button', { name: /^Revert to this snapshot$/ }).first(), 'positive control: a snapshot stands').toBeVisible({ timeout: 10_000 });
+      await expect(page.getByRole('button', { name: /^Restore this snapshot$/ }).first(), 'positive control: a snapshot stands').toBeVisible({ timeout: 10_000 });
       await turn();
       await tab(page, 'Notes', 'Versions');
-      const levers = (await count(page, 'button', /^(Take a snapshot|Revert to this snapshot)$/)) + (await count(page, 'textbox', /^Name this moment/));
+      const levers = (await count(page, 'button', /^(Take a snapshot|Restore this snapshot)$/)) + (await count(page, 'textbox', /^Name this snapshot/));
       expect(levers, `the levers at ${vp.width}`).toBe(phone(vp) ? 0 : 3);
     });
 
@@ -125,7 +128,10 @@ test.describe('at a phone\'s width the pages beyond the town are read', () => {
       await turn();
       await tab(page, 'Community', 'Sharing');
       expect(await count(page, 'button', /^Stop sharing$/), '"Stop sharing" among the Actions').toBe(1);
-      if (phone(vp)) expect(await count(page, 'button', /^(Share|Update shared page|New link|Make new link)$/), 'no share and no new link').toBe(0);
+      if (phone(vp)) {
+        expect(await count(page, 'button', /^(Share|Update shared page|New link|Make new link)$/), 'no share and no new link').toBe(0);
+        await expect(page.locator('[data-sharing-read] .ms-value').first(), 'what is chosen, as words').toHaveText(/^(Public|Private)$/);
+      }
       await page.getByRole('button', { name: /^Stop sharing$/ }).filter({ visible: true }).first().click();
       await expect(page.getByRole('button', { name: /^Cancel$/ }).filter({ visible: true }).first(), 'the question, with its Cancel').toBeVisible();
       expect(await count(page, 'button', /^Stop sharing$/), 'the question\'s own answer').toBeGreaterThan(0);

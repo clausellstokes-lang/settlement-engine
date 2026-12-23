@@ -1,8 +1,7 @@
 /**
  * THE BOX'S THREE FREE SIDES ARE ORGANIC, NEVER STRAIGHT (FIRST SCREEN 4, unit 5; the owner's word, "make sure the border is organic
  * and not straight", T-34 point 2 (c); the chair's measure, T-36 point 2). On a saved page and on a made draft at 1,920 by 800, open:
- * the box's own border image, read off the live box with its outsets and drawn again at the box's own size on black, so the paper's
- * coverage reads as brightness; along each free side (the far side, the short top, the foot) the half-covered boundary
+ * the box's own paper layer, shot alone on black where it stands, so the paper's coverage reads as brightness; along each free side (the far side, the short top, the foot) the half-covered boundary
  * moves at least 10 px from side to side with at least 3 turns (a turn: the boundary goes back by more than 2 px), and no stretch
  * of 48 px lies straight within 1 px (a line fitted to it); the near side, where the box meets the sheet, has no outset at all.
  * Nothing animated: the image is still.
@@ -62,22 +61,28 @@ test.describe('THE BOX\'S THREE FREE SIDES ARE ORGANIC, never straight', () => {
     test.setTimeout(180_000);
   });
   for (const face of ['saved', 'made']) {
-    test(`${face}: each free side wanders, none lies straight, the near side bare`, async ({ page, browser }) => {
+    test(`${face}: each free side wanders, none lies straight, the near side bare`, async ({ page }) => {
       await page.setViewportSize({ width: 1920, height: 800 });
       await open(page, face);
+      // RE-AIMED (190c60ce7d, PAPER 4, unit (5): the bookmark's box its own edge): old, the edge was the box's own border image, drawn again on
+      // a page of the case's own; new, it is a layer under the box (its ::before) cut by the paper's strips, so it is shot where it stands,
+      // the layer alone (the box's own ground and everything else hidden) on black
       const b = await page.evaluate(() => {
         const a = document.querySelector('aside.lk-dr'); const cs = getComputedStyle(a); const r = a.getBoundingClientRect();
-        return { src: cs.borderImageSource, outset: cs.borderImageOutset.split(' ').map(parseFloat), w: Math.round(r.width), h: Math.round(r.height), anim: cs.animationName };
+        const l = getComputedStyle(a, '::before'); const px = (v) => parseFloat(v) || 0;
+        return { mask: l.maskImage, drawn: l.content, top: -px(l.top), near: -px(l.right), far: -px(l.left), foot: px(l.borderImageOutset.split(' ')[2]),
+          x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), anim: cs.animationName };
       });
-      expect(b.src, 'presence control: the box draws an image').toMatch(/^url\(/);
-      const [ot, or, ob, ol] = [b.outset[0], b.outset[1] ?? b.outset[0], b.outset[2] ?? b.outset[0], b.outset[3] ?? b.outset[1] ?? b.outset[0]];
-      expect(or, 'the near side, where the box meets the sheet, has no outset').toBe(0);
+      expect(b.drawn, 'presence control: the box\'s layer is drawn').not.toBe('none');
+      expect(b.mask, 'presence control: the layer is cut by drawn strips').toContain('url(');
+      const [ot, ob, ol] = [b.top, b.foot, b.far];
+      expect(Math.min(ot, ob, ol), 'presence control: the layer reaches past the box at its three free sides').toBeGreaterThan(20);
+      expect(Math.abs(b.near), 'the near side, where the box meets the sheet, has no outset').toBe(0);
       const W = b.w + ol, H = b.h + ot + ob;
-      const ctx = await browser.newContext({ viewport: { width: W + 8, height: H + 8 }, deviceScaleFactor: 1 });
-      const p = await ctx.newPage();
-      await p.setContent(`<body style="margin:0;background:#000"><div style="width:${W}px;height:${H}px;background:${b.src.replace(/"/g, "'")} 0 0 / 100% 100% no-repeat"></div></body>`);
-      const png = await p.screenshot({ clip: { x: 0, y: 0, width: W, height: H } });
-      await ctx.close();
+      expect(b.y + b.h + ob, 'presence control: the box and its foot stand in the window').toBeLessThanOrEqual(800);
+      await page.addStyleTag({ content: `html, body { background: #000 !important; } body * { visibility: hidden !important; }
+        aside.lk-dr { visibility: visible !important; background: none !important; }` });
+      const png = await page.screenshot({ clip: { x: b.x - ol, y: b.y - ot, width: W, height: H }, animations: 'disabled', caret: 'hide' });
       const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
       const v = (x, y) => data[(y * info.width + x) * info.channels];
       const HALF = 125; // the paper (251,245,230) half laid over black

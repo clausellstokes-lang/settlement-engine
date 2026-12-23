@@ -365,7 +365,7 @@
    the pages' four strips shifted by the page's own number (a saved town's address carries its id), as every page's sheet.
    Nothing in it changes while the page scrolls (measured: a layer placed by an anchor was re-laid on scroll and is not used).
    THE BOX (the desk, where it stands): its ring laid aside likewise; a layer of its own past its free sides by its own
-   bands, cut by the strips drawn 768 px long (at its shallow bands the wander would read straight) and shifted 1,024 px from
+   bands, cut by the strips drawn 384 px long (at its shallow bands the wander reads straight at 768 px, on sixteen pages of sixteen; e2e/dossier-box-outline.spec.js) and shifted 1,024 px from
    the page's own placing, so the box never wears its page's edge. No box moves. */
 .page-wash[data-sheet="dossier"][data-paper] .dossier-ground { border-image: none; }
 .page-wash[data-sheet="dossier"][data-paper] .lk-sheet-place,
@@ -410,7 +410,7 @@
   }
 }
 @media (min-width: 80rem) {
-  .page-wash[data-paper] .lk-dr { border-image: none; isolation: isolate; --box-len: 768px; }
+  .page-wash[data-paper] .lk-dr { border-image: none; isolation: isolate; --box-len: 384px; }
   .page-wash[data-paper] .lk-dr::before {
     content: '';
     position: absolute;

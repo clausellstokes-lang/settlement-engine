@@ -3,8 +3,8 @@
  * owner's words of about 05:38 UTC: "remove them and then add in the bookmark in the appropriate tab abd subtabs actions"; and of
  * about 05:19 UTC: at a phone's width a town is read, not changed). On the maker's own saved town, at 1440 by 900 (the box) and at
  * 820 by 1180 (the docked row's "Actions"), with Edit mode off and on: on each of the four pages ONE more line of the bookmark's
- * "Actions", LAST, and a little apart: "Add institution", "Add NPC", "Add crisis", "Add trade good"; pressed, it opens the adding
- * page the plus opened, under that page's own heading; no plus is drawn anywhere on a settlement's pages. A made draft, a canon
+ * "Actions", a little apart: "Change institutions", "Add NPC", "Change crises", "Change trade goods"; pressed, it opens the page
+ * that adds and takes out, under that page's own heading; nothing follows it but "Hide marks", the marks' own line; no plus is drawn anywhere on a settlement's pages. A made draft, a canon
  * town and a visitor draw none (another reader: tests/ui/townPagesAddingActions.test.jsx); at 390 by 844 none is drawn. In Edit mode the line is added to the verbs that stand
  * there (Stop Editing first), never in their place; in read mode, while purchases are closed, no other action stands.
  */
@@ -15,10 +15,12 @@ const MAKER = {
   tier: 'premium', role: 'user', displayName: 'Cartographer', isFounder: false, needsVerification: false, emailNotifications: true,
 };
 const PAGES = [
-  ['Systems', 'institutions', 'institution', 'Add institution', 'Add an institution'],
+  // RE-AIMED (7bab10f2fc, REMOVING 1 (k): one page a kind adds and takes out): old, "Add institution", "Add crisis", "Add trade good"
+  // over "Add an institution", "Add a crisis", "Add a trade good"; new, the line and its page's heading say "Change ...".
+  ['Systems', 'institutions', 'institution', 'Change institutions', 'Change institutions'],
   ['World', 'npcs', 'person', 'Add NPC', 'Add NPC'],
-  ['Summary', 'crisis', 'crisis', 'Add crisis', 'Add a crisis'],
-  ['Systems', 'economics', 'trade', 'Add trade good', 'Add a trade good'],
+  ['Summary', 'crisis', 'crisis', 'Change crises', 'Change crises'],
+  ['Systems', 'economics', 'trade', 'Change trade goods', 'Change trade goods'],
 ];
 const DESK = { width: 1440, height: 900 };
 const TABLET = { width: 820, height: 1180 };
@@ -70,7 +72,7 @@ const drawnAdding = (page) => page.evaluate(() => [...document.querySelectorAll(
 const drawnPlus = (page) => page.evaluate(() => [...document.querySelectorAll('.ek-mark--add, [data-mark="plus"]')].filter((e) => e.getClientRects().length > 0).length);
 
 for (const viewport of [DESK, TABLET]) {
-  test(`at ${viewport.width} by ${viewport.height}: each of the four pages holds its adding action last in "Actions"; pressed, it opens its adding page; no plus; Edit mode off and on`, async ({ page }) => {
+  test(`at ${viewport.width} by ${viewport.height}: each of the four pages holds its adding action in "Actions", before "Hide marks" alone; pressed, it opens its adding page; no plus; Edit mode off and on`, async ({ page }) => {
     test.setTimeout(300_000);
     await forge(page, viewport);
     const id = await save(page);
@@ -87,7 +89,6 @@ for (const viewport of [DESK, TABLET]) {
         expect(await openTab(page, group, tabId), `${tabId} listed`).toBe(true);
         const box = await actions(page);
         const lines = box.locator('li.lk-dr__act');
-        const count = await lines.count();
         // the line is added to the actions that stand there: in Edit mode its verbs stand above it (Stop Editing first); in read mode,
         // while purchases are closed, every rung is hidden (DossierRail.jsx :: hideNotYetUsable) and the line stands alone
         if (editMode) {
@@ -96,8 +97,12 @@ for (const viewport of [DESK, TABLET]) {
           // new, the bit set by force, the line stands as on the read face: no Stop Editing among the actions.
           await expect(box.getByRole('button', { name: /^Stop editing$/ }), `${tabId}: no Stop Editing`).toHaveCount(0);
         }
-        const last = lines.nth(count - 1);
-        await expect(last.locator(`[data-town-add="${kind}"]`), `${tabId}: last among the actions`).toBeVisible();
+        // RE-AIMED (6cc78bf585, the owner's order: "Hide marks" in the bookmark): old, the line stood last of all; new, the marks' own
+        // line alone may follow it, and only on a page that draws marks.
+        const last = lines.first();
+        await expect(last.locator(`[data-town-add="${kind}"]`), `${tabId}: first among the actions`).toBeVisible();
+        const marks = await page.locator(`#sf-panel-${tabId} button.ek-mark`).count();
+        expect(await lines.locator('.lk-act__press').allTextContents(), `${tabId}: the line, then the marks' own`).toEqual(marks ? [words, 'Hide marks'] : [words]);
         await expect(last.locator('.lk-act__press')).toHaveText(words);
         await expect(last, 'a little apart').toHaveClass(/lk-dr__act--apart/);
         expect(await box.locator('[data-town-add]').count(), `${tabId}: one adding action`).toBe(1);
@@ -165,14 +170,15 @@ test('at 390 by 844 no adding action is drawn on any of the four pages', async (
   for (const [group, tabId, kind] of PAGES) {
     expect(await openTab(page, group, tabId), `${tabId} listed`).toBe(true);
     await expect(page.locator(`#sf-panel-${tabId}`), 'positive control: the page is drawn').toBeVisible();
-    expect(await page.locator(`[data-town-add="${kind}"]`).count(), `${tabId}: the line is in the document, not drawn`).toBeGreaterThan(0);
+    // RE-AIMED (2d17f23a96, PHONE VIEW 1: a phone reads a town): old, the line in the document and not drawn; new, not there at all
+    expect(await page.locator(`[data-town-add="${kind}"]`).count(), `${tabId}: the line is not in the document`).toBe(0);
     expect(await drawnAdding(page), `${tabId}: none drawn`).toBe(0);
     expect(await drawnPlus(page), `${tabId}: no plus`).toBe(0);
   }
 });
 
 // THE WARNING STANDS ON THE PAPER (the twenty-fourth chair's note of about 06:57 UTC on 2026-12-20, AA-11 point 4 (e); the owner's
-// refusal of boxed cards, AA-9 point 4): on "Add an institution", the warning of a row that does not fit draws no border on any side and
+// refusal of boxed cards, AA-9 point 4): on "Change institutions", the warning of a row that does not fit draws no border on any side and
 // no ground. Red on the tree before the style (`dee0c2a44`), where `.tp-warn` drew a side bar.
 test('at 1440 by 900 an adding page\'s warning draws no border on any side and no ground', async ({ page }) => {
   test.setTimeout(240_000);
@@ -181,7 +187,7 @@ test('at 1440 by 900 an adding page\'s warning draws no border on any side and n
   await open(page, id);
   expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
   await (await actions(page)).locator('[data-town-add="institution"]').click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 2, name: 'Change institutions' })).toBeVisible({ timeout: 15_000 });
   // RE-AIMED (LISTS 1): no warning stands in the list; it stands in the column under "What changes", while a name in red is chosen
   await expect(page.locator('.tp-list .tp-warning')).toHaveCount(0);
   await page.locator('[data-town-choice][data-town-red]').first().click();
@@ -197,7 +203,7 @@ test('at 1440 by 900 an adding page\'s warning draws no border on any side and n
   expect(look, 'no border on any side, no ground').toEqual({ borders: [], ground: false });
 });
 
-// THE SEARCH FIELD'S LABEL IS SPOKEN, NOT DRAWN (the twenty-fourth chair's word of 09:13 UTC on 2026-12-20): on "Add an institution"
+// THE SEARCH FIELD'S LABEL IS SPOKEN, NOT DRAWN (the twenty-fourth chair's word of 09:13 UTC on 2026-12-20): on "Change institutions"
 // the label's box is no larger than 1 px by 1 px; the field keeps its name.
 test('at 1440 by 900 the adding page\'s search field draws no label', async ({ page }) => {
   test.setTimeout(240_000);
@@ -206,7 +212,7 @@ test('at 1440 by 900 the adding page\'s search field draws no label', async ({ p
   await open(page, id);
   expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
   await (await actions(page)).locator('[data-town-add="institution"]').click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 2, name: 'Change institutions' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByRole('searchbox', { name: 'Search institutions' }), 'the field keeps its name').toBeVisible();
   const box = await page.locator('.tp-find__label').boundingBox();
   expect(box && box.width <= 1 && box.height <= 1, `the label's box ${JSON.stringify(box)}`).toBe(true);
@@ -283,7 +289,7 @@ test('at 1440 by 900 the die\'s outline stands at the edge where the old word st
   expect(p.target).toEqual([44, 44]);
 });
 
-// STEP 5, THREE FAULTS OF THE ADDING PAGES' LOOK (AA-7 point 5 (i)), at 1440 by 900 on "Add an institution": (T1) the title stands on
+// STEP 5, THREE FAULTS OF THE ADDING PAGES' LOOK (AA-7 point 5 (i)), at 1440 by 900 on "Change institutions": (T1) the title stands on
 // the page's own paper (no ground of its own); (T2) a row carries no small triangle; (T3) the list and the column
 // beside it, there from the start (LISTS 1), take the sheet's width together (the head's own width).
 test('STEP 5 at 1440 by 900: the adding page\'s title on the paper, no triangle on a row, the list and its column across the sheet', async ({ page }) => {
@@ -293,7 +299,7 @@ test('STEP 5 at 1440 by 900: the adding page\'s title on the paper, no triangle 
   await open(page, id);
   expect(await openTab(page, 'Systems', 'institutions')).toBe(true);
   await (await actions(page)).locator('[data-town-add="institution"]').click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Add an institution' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('heading', { level: 2, name: 'Change institutions' })).toBeVisible({ timeout: 15_000 });
   const look = await page.evaluate(() => {
     const top = getComputedStyle(document.querySelector('.tp-page .ek-page__top'));
     const line = document.querySelector('.tp-page .tp-class__head');

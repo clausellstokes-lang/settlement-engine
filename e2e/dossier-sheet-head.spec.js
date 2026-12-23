@@ -27,7 +27,7 @@
  */
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
-import { makeSettlement, prepare, settle, ACTIONS } from './support/pageProof.js';
+import { makeSettlement, prepare, settle, atRest, ACTIONS } from './support/pageProof.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
 import { SETTINGS } from '../scripts/generate-wash-outlines.mjs';
 
@@ -72,10 +72,12 @@ for (const face of FACES) {
       // the bar's head and 200 px under its foot in the window
       await page.evaluate(() => { const r = document.querySelector('[data-dark-bar]').getBoundingClientRect(); window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 80), behavior: 'instant' }); });
       await settle(page);
+      await atRest(page);
       const g = await page.evaluate(() => {
         const bar = document.querySelector('[data-dark-bar]');
         const card = document.querySelector('.dossier-ground');
-        const search = document.querySelector('input[placeholder="Search this dossier"]');
+        // RE-AIMED (3027abe8ee): the field's placeholder carries an example after its words; the field is found by its spoken name
+        const search = document.querySelector('input[aria-label="Search this dossier"]');
         if (!bar || !card || !search) return null;
         const r = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
         const kids = [...bar.querySelectorAll('*')].filter((e) => e.children.length === 0 || /^(BUTTON|A|INPUT)$/.test(e.tagName))
@@ -93,7 +95,7 @@ for (const face of FACES) {
       const tag = `${face.id}@${width}`;
       // the search line's words as inked: the page shot with its placeholder and without it
       const inked = await shot(page);
-      let blank = await page.addStyleTag({ content: 'input[placeholder="Search this dossier"]::placeholder { color: transparent !important; }' });
+      let blank = await page.addStyleTag({ content: 'input[aria-label="Search this dossier"]::placeholder { color: transparent !important; }' });
       const bare = await shot(page);
       await blank.evaluate((n) => n.remove());
       blank = null;
@@ -235,8 +237,10 @@ for (const face of FACES) {
       const top = Math.ceil(kidsLow) + 3, bottom = Math.floor(g.search.t) - 1;
       if (phone) {
       expect(bottom - top, 'presence control: room between the words and the search line').toBeGreaterThan(4);
+      // RE-AIMED (690fbcc5b1): old, columns clear of every word of the bar; a shared page's line of facts now fills the phone's bar from side
+      // to side in short pieces, and the run starts under the lowest word, so a column is clear where no word reaches the run
       const cols = [];
-      for (let x = L + 12; x < R - 12 && cols.length < 40; x += 7) if (!g.kids.some((k) => x >= k.l - 4 && x <= k.r + 4)) cols.push(x);
+      for (let x = L + 12; x < R - 12 && cols.length < 60; x += 7) if (!g.kids.some((k) => k.b + 3 > top && x >= k.l - 4 && x <= k.r + 4)) cols.push(x);
       const pick = [0, 0.25, 0.5, 0.75, 1].map((f) => cols[Math.round(f * (cols.length - 1))]);
       expect(cols.length, 'presence control: columns clear of the words').toBeGreaterThan(4);
       for (const x of pick) {

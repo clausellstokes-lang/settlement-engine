@@ -121,6 +121,20 @@ export async function settle(page, { loading = false } = {}) {
   });
 }
 
+/** Wait until the page's late parts are in and the settlement's bar and first tab have held their place for a second and more: a town
+ * just made moves by a pixel or two after `settle`, and two pictures taken across the move do not match. */
+export async function atRest(page) {
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(async () => {
+    const at = () => ['[data-dark-bar]', '[role="tab"]', '[role="tabpanel"]'].map((q) => document.querySelector(q)?.getBoundingClientRect().top.toFixed(1)).join();
+    let last = null; let still = 0;
+    for (let i = 0; i < 60 && still < 5; i += 1) {
+      const now = at(); still = now === last ? still + 1 : 0; last = now;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  });
+}
+
 /** Scroll through once (lazy pictures load), then await every picture, face and film. */
 export async function loadEverything(page) {
   await page.evaluate(async () => {

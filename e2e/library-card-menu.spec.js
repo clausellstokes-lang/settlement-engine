@@ -48,7 +48,7 @@ async function seat(page, count) {
   }, { saves: Array.from({ length: count }, (_, i) => save(i)) });
   await page.goto('/settlements');
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
-  await expect(page.getByRole('button', { name: /^Actions for / }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Open / }).first()).toBeVisible();
 }
 
 /** Open the last card's menu, its button scrolled into view. */
@@ -61,10 +61,21 @@ async function openLast(page) {
   return { button, menu };
 }
 
-for (const width of [1440, 390]) {
+// RE-AIMED (2d17f23a96, PHONE VIEW 1, the owner's order of 2026-12-20: at a phone's width a town is read, not changed): at 390 the card draws no "Actions", so
+// the menu is read at 1440 and at 620, a tablet's
+// width where the fixed bottom bar stands too, and is held gone at 390; the name still opens the town and "Delete" stays.
+test('390: no card draws an "Actions", so no menu opens there', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seat(page, 6);
+  await expect(page.getByRole('button', { name: /^Delete / }), 'positive control: six cards, each with its Delete').toHaveCount(6);
+  await expect(page.getByRole('button', { name: /^Actions for / })).toHaveCount(0);
+  await expect(page.getByRole('menu')).toHaveCount(0);
+});
+
+for (const width of [1440, 620]) {
   for (const count of [1, 6]) {
     test(`${width}: with ${count} card(s) the last card's open menu stands whole inside the window`, async ({ page }) => {
-      await page.setViewportSize({ width, height: width < 600 ? 844 : 900 });
+      await page.setViewportSize({ width, height: width < 1024 ? 844 : 900 });
       await seat(page, count);
       const { menu } = await openLast(page);
       const m = await menu.evaluate((el) => {
@@ -87,8 +98,8 @@ for (const width of [1440, 390]) {
   }
 }
 
-test('390: the last card standing just above the bottom bar opens its menu whole above the bar', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('620: the last card standing just above the bottom bar opens its menu whole above the bar', async ({ page }) => {
+  await page.setViewportSize({ width: 620, height: 844 });
   await seat(page, 6);
   const button = page.getByRole('button', { name: /^Actions for / }).last();
   await button.scrollIntoViewIfNeeded();

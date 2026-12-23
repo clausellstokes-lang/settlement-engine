@@ -76,7 +76,7 @@ async function measureRow(page, name) {
     const b = box.getBoundingClientRect();
     return {
       missing: false,
-      count: controls.length,
+      names: controls.map((el) => el.getAttribute('aria-label') || el.textContent.trim()),
       bad: controls.flatMap((el) => {
         const r = el.getBoundingClientRect();
         const label = el.getAttribute('aria-label') || el.textContent.trim();
@@ -102,7 +102,9 @@ for (const [kind, name] of [['a campaign folder card', 'Hearthfell'], ['an unass
     await expect(page.getByRole('heading', { name: `Open ${name}`, exact: true })).toBeVisible();
     const m = await measureRow(page, name);
     expect(m.missing, `${name}'s row is on the page`).toBe(false);
-    expect(m.count, `${name}'s row carries its action controls`).toBeGreaterThanOrEqual(3);
+    // RE-AIMED (2d17f23a96, PHONE VIEW 1, the owner's order of 2026-12-20: at a phone's width a town is read, not changed):
+    // old, three controls at the least, the card's "Actions" among them; new, the two that a phone keeps, by name
+    expect(m.names, `${name}'s row carries its action controls`).toEqual([`Open ${name}`, `Delete ${name}`]);
     expect(m.bad, `\n${m.bad.join('\n')}`).toEqual([]);
   });
 }

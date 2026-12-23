@@ -15,7 +15,7 @@ const MOCK_FREE_AUTH = {
   tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
 };
 
-test('at 390 each Library card\'s date stands on one line, its time and "AM" together, with no sideways scroll', async ({ browser }, testInfo) => {
+test('at 390 each Library card\'s date stands on one line, with no sideways scroll; at 1440 its hour stands beside it on that line', async ({ browser }, testInfo) => {
   test.skip(testInfo.project.name === 'mobile-safari', 'the window is set by the case itself');
   test.setTimeout(120_000);
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, timezoneId: 'UTC', locale: 'en-US' });
@@ -36,16 +36,23 @@ test('at 390 each Library card\'s date stands on one line, its time and "AM" tog
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/settlements');
-  const date = page.locator('td div:not(:has(*))', { hasText: /^Nov 28, 2026, 10:45\sAM$/ });
+  // RE-AIMED (3b20eb2712, words group 3; 4f2bfb7111 and the phone's day alone, 2026-12-22): old, "Nov 28, 2026, 10:45 AM"; new, "Updated" and the British day, and on a
+  // phone the day alone; the desk keeps the hour beside it, read below
+  const date = page.locator('td div:not(:has(*))', { hasText: /^Updated 28 Nov 2026$/ });
   await expect(date, 'positive control: the card\'s date is drawn').toHaveCount(1, { timeout: 30_000 });
-  const got = await date.evaluate((el) => {
+  const read = (el) => {
     const r = document.createRange();
     r.selectNodeContents(el);
     const tops = new Set([...r.getClientRects()].map((x) => Math.round(x.top)));
     return { lines: tops.size, size: getComputedStyle(el).fontSize, scroll: document.documentElement.scrollWidth, width: window.innerWidth };
-  });
+  };
+  const got = await date.evaluate(read);
   expect(got.size, 'the floor kept: 14 px').toBe('14px');
-  expect(got.lines, 'the date on one line, its time and "AM" together').toBe(1);
+  expect(got.lines, 'the date on one line').toBe(1);
   expect(got.scroll, 'no sideways scroll').toBeLessThanOrEqual(got.width);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const desk = page.locator('td div:not(:has(*))', { hasText: /^Updated 28 Nov 2026, 10:45$/ });
+  await expect(desk, 'at a desk the day and its hour').toHaveCount(1);
+  expect((await desk.evaluate(read)).lines, 'at a desk the day and its hour on one line').toBe(1);
   await context.close();
 });

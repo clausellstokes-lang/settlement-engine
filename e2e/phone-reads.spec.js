@@ -14,8 +14,8 @@
  * controls' own names; no tab leaves.
  * THE TABLET AND THE DESK DO NOT CHANGE: at 601 and at 1440 the eye, the secret's eye, the quill, the plus and the renaming are
  * drawn on the tabs that drew them.
- * THE FRESH TOWN: a paid maker's town just forged draws no roll ("Reroll", "Regenerate") at 390; at 601 and at 1440 it draws
- * them. (The pin is drawn on no page of the base: the draft hands no `saveId`.) The one button that forges and "Save to Library" stay at every width.
+ * THE FRESH TOWN: a paid maker's town just forged draws no roll ("Regenerate NPCs", "Regenerate history") at 390; at 601 and at 1440
+ * it draws them until it is saved, and none once it is. (The pin is drawn on no page of the base: the draft hands no `saveId`.) The one button that forges and "Save to Library" stay at every width.
  * WHAT IS DRAWN, NEVER WHAT IS ALLOWED: this case reads the page alone.
  */
 import { test, expect } from '@playwright/test';
@@ -31,8 +31,10 @@ export const CHANGING = /^(Edit|Hide|Show|Hidden from readers|Add|Reroll|Roll|Re
 /**
  * LET OFF BY NAME (the chair's ruling of 07:51 UTC on 2026-12-20): a control stays at a phone's width if it takes back what others
  * can see, so the end of a share stays where it stood (the Sharing page's Actions, a locked town's card).
+ * RE-AIMED (6cc78bf585, the owner's order of 2026-12-22): "Hide marks" stands on a phone too: it puts the signs away from the maker's
+ * own view on this device, and changes neither the town nor what readers see of it.
  */
-export const LET_OFF_BY_NAME = ['Stop sharing'];
+export const LET_OFF_BY_NAME = ['Stop sharing', 'Hide marks'];
 /**
  * THE TABS LET OFF AT 390 (the chair's ruling of 06:52 UTC on 2026-12-20): on this base the Crisis page of a town with no crisis
  * holds the plus alone, its tab listed by the plus's own reading, so with Edit mode drawn off the tab leaves. Each tab named here
@@ -40,6 +42,10 @@ export const LET_OFF_BY_NAME = ['Stop sharing'];
  * town lane lists the Crisis page for the maker at every width with its one line, this list becomes empty (signed by the chair).
  */
 export const LET_OFF_AT_390 = [];
+/** A LINE THAT SPEAKS OF A CONTROL A PHONE DOES NOT DRAW leaves with it (f84329c77a, rows 1156 to 1181): the Versions page's word on taking a snapshot. */
+const OF_A_LEVER = ['P Saving takes no snapshot, so take one before you add to the settlement. The newest 50 are kept.'];
+/** A PAGE THAT READS ITS OWN WAY ON A PHONE (25eac057e3, row 196): the Sharing page of a settlement nobody can see says so and no more. */
+const ITS_OWN_AT_390 = { 'Community / Sharing': ['P This settlement is not shared.'] };
 const CONTROL = /^\s*- (button|link|menuitem|switch|checkbox|radio)\s+"([^"]*)"/;
 
 async function savedTown(page, vp) {
@@ -49,6 +55,19 @@ async function savedTown(page, vp) {
   await page.goto('/settlements/proof-save-1');
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
   await settle(page);
+}
+
+/** The chosen tab's own page is drawn, its words come and at rest (a page is loaded at its first opening, which a fixed wait can miss). */
+async function arrived(page) {
+  const words = () => page.evaluate(() => {
+    const tabs = [...document.querySelectorAll('[role="tablist"][aria-label="Dossier pages"] [role="tab"][aria-selected="true"]')];
+    const tab = tabs[0] || document.querySelector('[role="tablist"][aria-label="Dossier sections"] [role="tab"][aria-selected="true"]');
+    const panel = document.getElementById(String(tab?.id).replace(/^sf-tab-/, 'sf-panel-'));
+    return document.querySelector('[data-sf-route-loading]') ? '' : (panel?.innerText || '').trim();
+  });
+  let last = null;
+  await expect.poll(async () => { const now = await words(); const still = now !== '' && now === last; last = now; return still; },
+    { message: 'the page is drawn and at rest', timeout: 20_000, intervals: [300] }).toBe(true);
 }
 
 /** Every tab and second-row tab, every fold open: fn(name, snapshot). */
@@ -61,7 +80,7 @@ async function walk(page, fn) {
     const tabs = await page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab').allTextContents().catch(() => []);
     for (const tab of (tabs.length ? tabs : [null])) {
       if (tab) await page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab', { name: tab, exact: true }).click();
-      await page.waitForTimeout(300);
+      await arrived(page);
       await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
       await page.waitForTimeout(120);
       const read = await page.evaluate(() => Array.from(document.querySelectorAll('main :is(h1, h2, h3, h4, h5, h6, p)'))
@@ -105,7 +124,7 @@ test.describe('at a phone\'s width a saved town is read and not changed', () => 
       for (const n of await changing(page, snap)) found.push(`${tab}: ${n}`);
       const at601 = wide.get(tab);
       expect(at601, `${tab} is a tab at 601 too`).toBeTruthy();
-      expect(read, `${tab}: the headings and paragraphs, the controls' words apart`).toEqual(at601);
+      expect(read, `${tab}: the headings and paragraphs, the controls' words apart`).toEqual(ITS_OWN_AT_390[tab] ?? at601.filter((l) => !OF_A_LEVER.includes(l)));
     });
     const absent = [...wide.keys()].filter((t) => !listed.has(t));
     expect(absent, 'no tab leaves but those let off').toEqual(LET_OFF_AT_390);
@@ -120,9 +139,11 @@ test.describe('at a phone\'s width a saved town is read and not changed', () => 
       await walk(page, async (_tab, snap) => {
         for (const n of await changing(page, snap)) {
           if (/^data-town-add=/.test(n)) seen.plus += 1;
-          else if (/'s secret$/.test(n)) seen.secret += 1;
-          else if (n === 'Rename settlement') seen.rename += 1;
-          else if (/^(Hide|Show) /.test(n)) seen.eye += 1;
+          // RE-AIMED (3b20eb2712, the curled apostrophe; the renaming names its town): old, "'s secret" and "Rename settlement"
+          else if (/\u2019s secret$/.test(n)) seen.secret += 1;
+          else if (/^Rename (?!settlement$)\S/.test(n)) seen.rename += 1;
+          // "Hide marks" (6cc78bf585) is the marks' own line, no part's eye
+          else if (/^(Hide|Show) (?!marks$)/.test(n)) seen.eye += 1;
           else if (/^Edit /.test(n)) seen.quill += 1;
         }
       });
@@ -141,26 +162,24 @@ test.describe('at a phone\'s width a fresh town is not rolled again', () => {
       await page.goto('/create');
       await page.getByRole('button', { name: /^Forge a town/ }).click();
       await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 60_000 });
-      // "Save to Library" stays at every width, and the rolls are read after it as before it
-      const more = page.locator('.lk-dr-row__more');
-      if (await more.isVisible()) await more.locator('summary').click();
-      await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
-      await expect(page.getByRole('button', { name: /Saved to Library/ }).first()).toBeAttached({ timeout: 15_000 });
       const drawn = async (sec, tab, name) => {
         await page.getByRole('tablist', { name: 'Dossier sections' }).getByRole('tab', { name: sec, exact: true }).click();
         await page.getByRole('tablist', { name: 'Dossier pages' }).getByRole('tab', { name: tab, exact: true }).click();
-        await page.waitForTimeout(300);
+        await arrived(page);
         await page.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
         return page.getByRole('button', { name, exact: true }).count();
       };
       // RE-AIMED (FIX 1): the rolls are the die, spoken "Regenerate NPCs" and "Regenerate history" (the owner's order of 03:29
       // UTC on 2026-12-20; d50802d308, townPages/DieMark.jsx). Was: "Reroll" and "Regenerate".
-      const rolls = (await drawn('World', 'NPCs', 'Regenerate NPCs')) + (await drawn('World', 'History', 'Regenerate history'));
-      if (vp.width <= 600) {
-        expect(rolls, 'no roll at a phone\'s width').toBe(0);
-      } else {
-        expect(rolls, 'the rolls drawn above a phone\'s width').toBeGreaterThan(0);
-      }
+      const rolls = async () => (await drawn('World', 'NPCs', 'Regenerate NPCs')) + (await drawn('World', 'History', 'Regenerate history'));
+      expect(await rolls(), `the rolls of an unsaved town at ${vp.width}`).toBe(vp.width <= 600 ? 0 : 2);
+      // "Save to Library" stays at every width.
+      // RE-AIMED (fad1f6f10a, MEND 2 (G)): old, the rolls read after the save as before it; new, once saved a town draws none at any width
+      const more = page.locator('.lk-dr-row__more');
+      if (await more.isVisible() && !(await more.evaluate((d) => d.open))) await more.locator('summary').click();
+      await page.locator('.lk-dr__verbs--draft').filter({ visible: true }).getByRole('button', { name: /^Save to Library$/ }).click();
+      await expect(page.getByRole('button', { name: /Saved to Library/ }).first()).toBeAttached({ timeout: 15_000 });
+      expect(await rolls(), 'no roll once the town is saved').toBe(0);
     });
   }
 });
