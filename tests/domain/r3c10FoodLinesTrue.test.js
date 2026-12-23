@@ -96,7 +96,8 @@ const copiesOf = (s) => [foodwaysLineOf(s) || '', String(s.economicState.foodSec
  * source of its own, the smallest (a thorp of 6 whose catch failed), a hamlet on its catch, a village on its mill and
  * game, a village whose grain failed, a city on its grain, a metropolis on its fish.
  */
-const NO_HERD_TOWNS = ['r2s-famine-thorp-2', 'rr3p-thorp-famine-rand-0', 'r2r-hamlet-18', 'r2r-village-42', 'r2s-famine-village-0', 'r2r-city-1', 'r2r-metropolis-11'];
+// RE-AIMED 2026-12-23 (the forge's figures set for the opening): r2r-city-1 holds herds now; the lowest r2r city of the culture on its grain alone is -15
+const NO_HERD_TOWNS = ['r2s-famine-thorp-2', 'rr3p-thorp-famine-rand-0', 'r2r-hamlet-18', 'r2r-village-42', 'r2s-famine-village-0', 'r2r-city-15', 'r2r-metropolis-11'];
 /**
  * Towns of the same culture whose record holds a herd and the grain the sentence names: the sentence stands. RE-KEYED BY
  * IDENTITY (TAIL-CLOSE-POOLS-3; was r2r-thorp-36 and r2r-village-6, herds without grain, where 825bcf24's sentence no longer
@@ -112,7 +113,11 @@ const HERD_TOWNS = ['r2r-village-38', 'r2r-village-70'];
  * no chain row works, r2s-plague_onset-thorp-2 and rr3-thorp-monster_pressure-rand-2, are the join's: the reader's
  * callers hand it the economy, not the resource analysis.)
  */
-const FISHED_OUT_TOWNS = ['rr3-village-under_siege+famine-rand-3', 'rr3-city-under_siege+famine-rand-0', 'r2s-indebted-hamlet-1', 'r2r-hamlet-10', 'r2r-village-35', 'r2r-town-29', 'r2r-city-14', 'r2r-metropolis-6'];
+// RE-AIMED 2026-12-23 (the forge's figures set for the opening): r2r-town-29 feeds on its grain and names no catch, and r2r-city-14's sea stands. The lowest r2r
+// town whose stored line names a fished-out catch is -3 (its catch alone; none of 200 holds grain beside it); the cities are -6 (herds and a
+// fished-out river) and -8 (grain and a fished-out river), the two together for the grain and the herds the old town and city held.
+// rr3-city-under_siege+famine-rand-0's river stands now; the lowest of its family whose river is fished out is -92 (its herds failed)
+const FISHED_OUT_TOWNS = ['rr3-village-under_siege+famine-rand-3', 'rr3-city-under_siege+famine-rand-92', 'r2s-indebted-hamlet-1', 'r2r-hamlet-10', 'r2r-village-35', 'r2r-town-3', 'r2r-city-6', 'r2r-city-8', 'r2r-metropolis-6'];
 /** Towns whose fish water stands: the catch is still named, and the line is the record's own. */
 const LIVE_WATER_TOWNS = ['r2r-thorp-12', 'r2r-town-15', 'r2r-metropolis-10'];
 
@@ -126,7 +131,8 @@ const TONIGHT_NO_GRAIN = ['rr3-thorp-under_siege-rand-3', 'rr3-thorp-famine-port
 const OVERVIEW_NO_GRAIN = ['rr3-thorp-under_siege+famine-rand-2', 'rr3-village-famine-rand-3', 'rr3-metropolis-famine-port-1'];
 /** Famines in towns that grow grain: the harvest line stands. */
 const TONIGHT_GRAIN = ['rr3-hamlet-under_siege+famine-rand-2', 'rr3-town-famine-rand-0'];
-const OVERVIEW_GRAIN = ['r2s-famine-town-1', 'rr3-metropolis-famine-rand-4'];
+// RE-AIMED 2026-12-23 (the forge's figures set for the opening): rr3-metropolis-famine-rand-4 grows no grain now; the lowest that does is -3
+const OVERVIEW_GRAIN = ['r2s-famine-town-1', 'rr3-metropolis-famine-rand-3'];
 
 /** (d)'s towns: a commercial sawmill beside a partial timber chain (the smallest, a town of 1,299; a city; the largest, a
  * metropolis of 169,385), and towns whose tanners, weavers or apothecary stand beside a partial chain (one under famine).
@@ -214,7 +220,7 @@ const STATED_ID = {
   'rr3-metropolis-famine-port-1': 'rr3-metropolis-famine-port-1#1',
   'rr3-hamlet-under_siege+famine-rand-2': 'rr3-hamlet-under_siege+famine-rand-2#2',
   'rr3-town-famine-rand-0': 'rr3-town-famine-rand-0#2',
-  'rr3-metropolis-famine-rand-4': 'rr3-metropolis-famine-rand-4#0',
+  'rr3-metropolis-famine-rand-3': 'rr3-metropolis-famine-rand-3#3',
 };
 /** @param {string} seed @param {'tonight'|'overview'} surface @param {boolean} withFacts */
 const famineLine = (seed, surface, withFacts) => {
@@ -285,11 +291,13 @@ describe('(e) "game from the woods" only where the record holds woodland', () =>
     expect(foodwaysLineOf({ economicState: bare.economicState })).toBe('Its own food is game from the woods.');
   });
 
-  it('the measure\'s worked example (V dp-thorp-24, a plains thorp of hunting grounds) prints the hunters\' game', async () => {
+  // RE-AIMED 2026-12-23 (the forge's figures set for the opening): dp-thorp-24's stored line draws "the hunters' game" itself now; the lowest V
+  // thorp of the plains fed by game alone whose stored line names the woods is dp-thorp-80
+  it('the measure\'s worked example (V dp-thorp-80, a plains thorp of hunting grounds) prints the hunters\' game', async () => {
     await loadGenerationLawPayloads();
-    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'thorp', _randomizePriorities: true }), null, { seed: 'dp-thorp-24', customContent: {} });
-    expect([s.config.terrainType, s.config.nearbyResources]).toEqual(['plains', ['hunting_grounds', 'crossroads_position', 'gemstone_deposits']]);
+    const s = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'thorp', _randomizePriorities: true }), null, { seed: 'dp-thorp-80', customContent: {} });
+    expect([s.config.terrainType, s.config.nearbyResources]).toEqual(['plains', ['hunting_grounds', 'crossroads_position', 'stone_quarry']]);
     expect(s.economicState.foodSecurity.foodRecord.foodwaysLine).toContain('game from the woods');
-    expect(foodwaysLineOf(s)).toBe('Each holding grows for its own table, and beyond that its food is the hunters\' game. Smoking, drying, fermenting, and winter storage are central household technologies.');
+    expect(foodwaysLineOf(s)).toBe('Each holding grows for its own table, and beyond that its food is the hunters\' game. Fermentation, careful use of water, and intensive garden plots shape the food supply.');
   }, 120000);
 });

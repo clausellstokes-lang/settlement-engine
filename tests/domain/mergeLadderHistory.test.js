@@ -164,8 +164,12 @@ function mergeWithReceipt(bend) {
   // X-46 car 3 90dc22f18 (record 12, the institution budget) on takes nothing (R1 repairs 0). Re-hunted at the landed
   // tip by the same three conditions: three rows qualify (metropolis riverside river, town plains frontier, town plains
   // plagued); this is the one of the same tier, and one of the four the 2026-10-01 hunt found.
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): THE SUBJECT MOVED AGAIN, metropolis|germanic|riverside|river ->
+  // town|germanic|coastal|port. The old subject's R1 carries a repair still and no rung takes the receipt. Re-hunted over the 63 rows by
+  // the same three conditions: two qualify (town coastal port, town plains port), no metropolis among them; this is the lower row, and
+  // one of the four the 2026-10-01 hunt found.
   const row = sample63().find((candidate) => keyOf(candidate)
-    === 'metropolis|germanic|riverside|river|civilized|golden-master-v3');
+    === 'town|germanic|coastal|port|civilized|golden-master-v3');
   const { _seed: seed, ...config } = row;
   const base = generateSettlementPipeline(config, null, { seed, customContent: {} });
   const R0 = rederive(base, config, EMPTY, ENGINE, DECLARATIONS).record;

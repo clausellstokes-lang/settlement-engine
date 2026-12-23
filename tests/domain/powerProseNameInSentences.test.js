@@ -56,25 +56,30 @@ const LABEL = /Military\/Guard|Monster Hunters \/ Adventurers|\((?:Senior Line|R
 const TOWNS = {
   'r2r-town-39': 'goal, quarrel, standing',
   'r2s-wartime-metropolis-2': 'goal, quarrel, quarrel hook, standing (a war)',
-  'r2r-metropolis-8': 'goal, quarrel (Noble Claimant (Senior Line) / (Reform Line))',
-  'r2r-metropolis-33': 'goal (Crown Creditors (Noble Coalition))',
+  // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening), each the lowest of its family whose sentences name the power: was
+  // r2r-metropolis-8, goal and quarrel in one town; no r2r-metropolis of 0 to 199 holds claimants now, so the family is the one born
+  // with no successor to the seat, and the goal and the quarrel are read in a town each
+  'r2s-succession_void-metropolis-27': 'goal (Noble Claimant (Senior Line) / (Reform Line))',
+  'r2s-succession_void-metropolis-156': 'quarrel (Noble Claimant (Senior Line) / (Reform Line))',
+  'r2r-metropolis-60': 'goal (Crown Creditors (Noble Coalition))',
   // RE-ANCHORED 2026-12-21 (the births re-deal the same seed; the chair's ruling D): metropolis-0 no longer names the
   // Neutrals in a sentence; the first of r2s-politically_fractured-metropolis 0 to 119 that does is metropolis-48 (a quarrel)
   // RE-AIMED 2026-12-22 (the ties and the names moved): metropolis-81, was metropolis-48
-  'r2s-politically_fractured-metropolis-81': 'quarrel (Third Bloc (Neutrals))',
+  // 2026-12-23, as above: metropolis-77, was metropolis-81; r2r-metropolis-60 above was -33; r2r-city-22 below was -18
+  'r2s-politically_fractured-metropolis-77': 'quarrel (Third Bloc (Neutrals))',
   'r2r-hamlet-27': 'crisis note (a hamlet)',
   'r2s-famine-village-1': 'crisis note (a famine)',
   'r2r-hamlet-18': 'a patron line and the people headline (the PDF and the Foundry lede: "..., second of ..., carries the most weight"); the DM view: "holds a third share in ..., and that lends ..."; 56 souls, the smallest)',
-  'r2r-city-18': 'a patron line (the DM view)',
+  'r2r-city-22': 'a patron line (the DM view)',
 };
 const KEEP = 'r2r-hamlet-4'; // no slashed or bracketed power: names print as the record holds them
 /** No guard stands: the label close renames Military/Guard to its twin "Military Party" (factionLabelClose.js), and the
  * rename cascade moves the prose form with the label (domain/factionRename.js :: substituteName): no sentence says "The Guard". */
-const TWIN = 'r2r-village-18';
+const TWIN = 'r2r-village-41'; // RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was -18; the lowest with no guard whose sentences name the Military
 
 /** The towns whose witness is the label "Military/Guard" printed by a reader of the record (the DM view, the people
  * headline): each read as the town stored before the simpler names. */
-const STORED_BEFORE = new Set(['r2s-wartime-metropolis-2', 'r2r-hamlet-27', 'r2r-hamlet-18', 'r2r-city-18', 'r2s-famine-village-1']);
+const STORED_BEFORE = new Set(['r2s-wartime-metropolis-2', 'r2r-hamlet-27', 'r2r-hamlet-18', 'r2r-city-22', 'r2s-famine-village-1']);
 /**
  * A town as one stored before the simpler names: born now, then every string on the record that is exactly a simpler
  * base name written back as the old name the birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the

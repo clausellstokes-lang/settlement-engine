@@ -48,7 +48,11 @@ describe('step 5: the Outlook says what the pages say', () => {
       if (/keeps order/.test(t)) expect(['critical', 'collapsed'], `${seed}: ${t}`).not.toContain(bandForVariable(s, 'law_order')); // anchored: the guard on this line holds the phrase present in `t`
       if (/pays its (?:own )?way/.test(t)) expect(LOW, `${seed}: ${t}`).not.toContain(eco.prosperity); // anchored: the guard on this line holds the phrase present in `t`
       if (/feeds itself|grows what it eats|has to come from outside/.test(t)) expect(Number(eco.foodSecurity.foodRecord.normalImportPct), `${seed}: ${t}`).toBe(0);
-      expect(t, seed).not.toMatch(/only while [a-z]+ keep arriving/); // anchored: (a mass noun keeps arriving) `read` counts the verdicts, asserted below
+      // THE CASE SAID AGAIN 2026-12-23 (RUN 20): the old words, not /only while [a-z]+ keep arriving/, stood for "a mass noun keeps arriving"
+      // while no town of the sixty depended on a good of the plural; rv2-calm-city-10 does ("only while metals keep arriving", which is
+      // right). The number is now read both ways: one mass noun keeps, one plural keep. `read` counts the verdicts, asserted below
+      const one = t.match(/only while ([a-z]+) keeps? arriving/);
+      if (one) expect(one[0], seed).toBe(`only while ${one[1]} ${one[1].endsWith('s') ? 'keep' : 'keeps'} arriving`);
     }));
     expect(read).toBe(seeds.length);
   });

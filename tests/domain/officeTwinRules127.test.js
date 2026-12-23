@@ -17,6 +17,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { OFFICE_HOLDER_FORMS, officeAsHeld } from '../../src/data/officeHolderForms.js';
 import { rosterIdentity } from '../../src/domain/worldPulse/envoyCasting.js';
 
+// RE-KEYED 2026-12-23 (RUN 20; the forge's figures set for the opening): was dp-village-127 below, whose elder
+// priesthood no woman holds now; dp-village-16 is the lowest village of the plan where one does (dp-village-126 stays)
 // RE-AIMED 2026-12-22 (the grid's law): the same seed's two were Eadgyth Klein and Meinhard Richter
 const PLAN_V = 'docs/chair/2026-11-28/twelfth/rename-tail/tools/plans/plan-V.json';
 /** every holder form of an office (src's own table) */
@@ -27,7 +29,7 @@ const OFFICE_OF = (/** @type {unknown} */ w) => { for (const [office, f] of Obje
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   const rows = JSON.parse(readFileSync(PLAN_V, 'utf8'));
-  for (const seed of ['dp-village-127', 'dp-village-126']) {
+  for (const seed of ['dp-village-16', 'dp-village-126']) {
     const row = rows.find((/** @type {any} */ r) => r.seed === seed);
     // its rule belongs to the seat law before the grid's
     born[seed] = generateSettlementPipeline({ ...birthConfig(row.config), _seatLawVersion: 2 }, null, { seed: row.seed, customContent: {} });
@@ -35,7 +37,7 @@ beforeAll(async () => {
 }, 600_000);
 
 describe('127-33: STORED, the base word; PRINTED, her form through the one door', () => {
-  for (const seed of ['dp-village-127', 'dp-village-126']) {
+  for (const seed of ['dp-village-16', 'dp-village-126']) {
     test(`V ${seed}: no stored role leaf holds a holder form; the woman holder prints hers`, () => {
       const t = born[seed];
       // 127-40 N3: and the identity an envoy road writes into the realm's ledger (`envoyCasting.js :: rosterIdentity`,

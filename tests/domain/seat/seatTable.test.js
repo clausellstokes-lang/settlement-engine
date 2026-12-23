@@ -562,7 +562,8 @@ describe('(d) born worlds at every tier, a town-size case among them', () => {
     const town = BORN.find((w) => w.tier === 'town' && w.i === 1).factions;
     expect(town.some((r) => r.hidden === true && r.category !== 'criminal'), 'the town holds a hidden non-criminal power').toBe(true);
     const today = {
-      'Merchant oligarchy': 'merchant_charter', 'Merchants': 'merchant_charter', "Thieves' Guild": 'criminal_shadow_rule',
+      // RE-AIMED 2026-12-23 (how a place is ruled, set for the opening): the same town is governed by a bought council now (a criminal seat), was the Merchant oligarchy
+      'Council of Notables': 'criminal_shadow_rule', 'Merchants': 'merchant_charter', "Thieves' Guild": 'criminal_shadow_rule',
       'Military': 'military_order', 'Religion': 'temple_authority', 'Artisans': 'merchant_charter',
       'The Independent Bloc': 'council_rule', 'Gentry': 'noble_patronage',
     };
