@@ -12,6 +12,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 3d544685b9 how a place is ruled): the lowest seed of the same family that shows the row by itself, searched over 400: r2r-hamlet-32 -> 11, r2r-town-17 -> 16
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The reader's births (`births.mjs :: cfgFor`), verbatim. @param {string} seed @returns {any} */
 const born = (seed) => {
@@ -30,13 +31,14 @@ const of = (/** @type {string} */ seed) => { if (!births.has(seed)) births.set(s
 const secrets = (seed) => (of(seed).npcs || []).map((/** @type {any} */ n) => JSON.stringify(n.secret ?? ''));
 const OLD = 'shorting investments they publicly recommend', NOW = 'betting against the ventures they talk their neighbours into';
 /** [seed, why the old line was false there] */
-const NOT = [['r2r-hamlet-32', 'a hamlet with no house of finance'], ['r2r-town-17', 'no house of finance'], ['r2s-famine-metropolis-2', 'no house of finance']];
+const NOT = [['r2r-hamlet-11', 'a hamlet with no house of finance'], ['r2r-town-16', 'no house of finance'], ['r2s-famine-metropolis-2', 'no house of finance']];
 
 describe('TAIL-TIES-4 batch 3: a secret claims no investments the town has no house for (T21)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   it('NOT: the old line is gone; INSTEAD: the same card holds the reworded row', () => {
     const failures = collectSeedFailures(NOT, ([seed, why]) => {
+      if (/^r2r-/.test(seed)) expect((of(seed).institutions || []).map((/** @type {any} */ i) => String(i.name)).filter((/** @type {string} */ n) => /\bbank|money|mint\b|pawnbroker|lender/i.test(n)), `premise: ${seed}: no house of finance`).toEqual([]);
       expect(secrets(seed).filter((t) => t.includes(OLD)), `${seed} (${why})`).toEqual([]);
       expect(secrets(seed).some((t) => t.includes(NOW)), `${seed}: instead`).toBe(true);
     });

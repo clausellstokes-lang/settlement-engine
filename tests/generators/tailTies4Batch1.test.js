@@ -16,6 +16,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 3d544685b9 how a place is ruled): the lowest seed of the same family that shows the row by itself, searched over 400: r2r-city-6 -> r2r-city-35 (6 draws no cargo hook now; 22, lower, is a row already)
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The reader's births (`births.mjs :: cfgFor`), verbatim. @param {string} seed @returns {any} */
 const born = (seed) => {
@@ -41,7 +42,7 @@ const L = {
 const NOT = [
   ['r2s-under_siege-town-60', 'cargo', 'siege'], ['r2s-under_siege-metropolis-6', 'cargo', 'siege'],
   ['r2r-village-269', 'cargo', 'isolated'], ['r2r-city-394', 'cargo', 'isolated'], ['r2r-metropolis-54', 'cargo', 'isolated'],
-  ['r2r-city-6', 'road', 'a river town'], ['r2r-city-22', 'road', 'a river town'], ['r2r-metropolis-16', 'road', 'a river town'],
+  ['r2r-city-35', 'road', 'a river town'], ['r2r-city-22', 'road', 'a river town'], ['r2r-metropolis-16', 'road', 'a river town'],
   ['r2r-hamlet-3', 'scales', 'no market'], ['r2r-village-216', 'scales', 'no market'], ['r2s-mass_migration-village-16', 'scales', 'no market'],
   ['r2r-hamlet-246', 'lender', 'no market'], ['r2r-village-72', 'lender', 'no market'], ['r2r-village-96', 'lender', 'no market'],
 ]; // HOOKS 3 (2026-12-21, the chair's ruling (c)): the 11 cargo, scales and lender rows were vacuous at 1ab18c61 (the seed no longer landed on the line); each moved to a town of the same fact on which the draw lands on the line with its rule lifted (a scratch probe). Old, in order: r2s-under_siege-town-1, r2s-under_siege-metropolis-3, r2r-village-0, r2r-city-49, r2r-metropolis-56; r2r-thorp-17, r2r-village-54, r2s-mass_migration-village-1; r2r-thorp-38, r2r-village-22, r2r-village-47 (no thorp of 900 holds scales or the lender's note: a hamlet stands for each)
@@ -60,7 +61,8 @@ describe('TAIL-TIES-4 batch 1: a cargo needs an open route; scales and a shop ne
   });
 
   it("INSTEAD: a river town's cargo is lost on its way here (the sea line's twin keeps the draw)", () => {
-    const failures = collectSeedFailures(['r2r-city-6', 'r2r-city-22', 'r2r-metropolis-16'], (seed) => { // HOOKS 1 (2026-12-21): re-aimed, the hook lists doubled and a roll lands by a list's size (r2r-metropolis-16 moved away and back as the lists grew)
+    const failures = collectSeedFailures(['r2r-city-35', 'r2r-city-22', 'r2r-metropolis-16'], (seed) => { // HOOKS 1 (2026-12-21): re-aimed, the hook lists doubled and a roll lands by a list's size (r2r-metropolis-16 moved away and back as the lists grew)
+      if (seed === 'r2r-city-35') expect(of(seed).config.tradeRouteAccess, `premise: ${seed}: a river town`).toBe('river');
       expect(hooks(seed).some((h) => h.includes(L.way)), seed).toBe(true);
     });
     expectNoSeedFailures(failures, "every river town's cargo is lost on its way here");
