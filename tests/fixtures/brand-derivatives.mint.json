@@ -24,50 +24,50 @@
     "scripts/derive-brand-marks.mjs": "f70908a21b8b40a5b231157d67c95b8fb1fc607229fdc6d1dfb219c5f4d403f4",
     "scripts/inject-ai-provenance.mjs": "0a903b70bec3bc4f4ad8891b3da74c3d42b42fb5f0fd1c6e9456454458c34c08",
     "scripts/ai-media-provenance.json": "595485192bb5e12a0db83f1c3f6494bcef5af2e48b40815360bb5543df0aecff",
-    "public/brand/arrow/arrow-strip.webp": "0c09c94f9a4e24e0eea3725da90f93a7f173c32b35b7b3890180999f2b5baaea",
+    "public/brand/arrow/arrow-strip.webp": "3dd75f405ee3a7dbac51fdf76f3ef64a04a4e15bd1146671f97a350500a7a224",
     "public/fonts/Lora-Bold.ttf": "87946e964402ff5a5b1d7eeb09f9a99dda71635a2667d07a5f17af61dc03fb31",
     "public/fonts/Lora-Regular.ttf": "e23dd6917ca78f061c94c8b304c9338cff32b5bb8d00694e58bb3c4f4bdcd9e5"
   },
   "outputs": {
     "public/brand/seal.png": {
-      "sha256": "fe93a7beff7e6775bc1b5e8e7b8922a1f7a60db06ea68c41ca01c2aba69d0ed8",
-      "bytes": 24170
+      "sha256": "cda04107aabd60f3e273f216b5ef3ba37662b401fdc280cabef08098f7668deb",
+      "bytes": 24141
     },
     "public/brand/plaque.png": {
-      "sha256": "d1dbd73586d4ea707073d94f8bae46290baa7aa42454c3a10d6540ee9c70ddc2",
-      "bytes": 49578
+      "sha256": "af11006d2b6e4c3c5f2111d58ce2c3c0d7d7e59e1432790c8d75fe6cb519c17b",
+      "bytes": 50215
     },
     "public/favicon-32.png": {
-      "sha256": "bd1572d176c2d7e33b20a7cf19e9acfa9bc865ef298457a84e08324e52ab7840",
-      "bytes": 2965
+      "sha256": "fbe9447fd552e41821146bb21b334b8f4857054395c93a2d3afe251f04004015",
+      "bytes": 2971
     },
     "public/favicon-192.png": {
-      "sha256": "e629787cfc8d7a5a0cf74b973f84f9993d60f06335e7580467d4f57b7dd58d02",
-      "bytes": 15657
+      "sha256": "8c82cc4ae8e252e8aee8db7f759314a2f52dc587f81e6e9b81dc370bc0dafc98",
+      "bytes": 15733
     },
     "public/favicon-512.png": {
-      "sha256": "35254b3a7e806e5d6e078e25cca9bdd1615697e72c88f0f075d7e8e9fd0703d8",
-      "bytes": 58992
+      "sha256": "474246798f75d7748766088c99c20d316471cb1af755be7f28ec4768efbea887",
+      "bytes": 58149
     },
     "public/apple-touch-icon.png": {
-      "sha256": "19859a4d43ea41643d3d4550412cb28f84a79c1ac98982bb87cfaa607ab62725",
-      "bytes": 11505
+      "sha256": "b8d9683d990ceff0121ef9a33c19ce8512fa9bee78795ce2554920361206ed86",
+      "bytes": 11311
     },
     "public/favicon.ico": {
-      "sha256": "1ef1355d6cc7138fa6d885a51f2d2c325ae8535a686fd554fd761120cb5aff3b",
-      "bytes": 5209
+      "sha256": "83881494ff926f480fe0dce611585332fd4004606e83ab4db7d32a987f091e51",
+      "bytes": 5218
     },
     "src/pdf/assets/brandSeal.js": {
-      "sha256": "25f8e0c484037539156e9f5551eabfd8b79f70697a8524d7154620536891424f",
-      "bytes": 21631
+      "sha256": "497e655d3e496242e2660381257bc3d30a3ee8e4f0f5626180c7753bd52ffefc",
+      "bytes": 21731
     },
     "public/og-default.png": {
-      "sha256": "195c3878350d53034b00d7ea2e0f87bc207e85019db3829736052205eadd2471",
-      "bytes": 76422
+      "sha256": "1f64f8c441cb7177373ee6bc836a8c5ae371ded0b72e7ef9e6cbf8910897add8",
+      "bytes": 75681
     },
     "public/og-craft.png": {
-      "sha256": "8e96b35c81a9ccf5333b0db5d7de9ef157c260f49ef878857313b647e013af7e",
-      "bytes": 71617
+      "sha256": "556ce45efe0ff3c29415fee2d24841aa1a1edb48b1a4f88a960b13ffaa73f5e5",
+      "bytes": 71347
     }
   }
 }
