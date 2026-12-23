@@ -7,6 +7,9 @@
  * (`validationOnPage.js :: byDesignItemsOf`, the list the tab prints), read by the desk's battery
  * reading too (`generalDeskRead.js :: recordCleanOf`); the vouching pool leaves wherever that list is
  * non-empty.
+ * RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the
+ * tuning): soak1k-9 holds no by-design item now; soak1k-82 (Sahlat al-Badd, a city) is the lowest of 0 to 82 that holds one
+ * under a battery that passes.
  */
 import { describe, expect, it } from 'vitest';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
@@ -18,9 +21,10 @@ const VOUCHES = /holds up; its story is clean|nothing about it fails to add up/;
 describe('SW-B1 · DS-GEN-11: the coherence line never vouches above a by-design contradiction', () => {
   it('the vouching line prints over a clean record and leaves once a by-design row is on it', async () => {
     await ensureLaws();
-    const s = birth(9).settlement;
+    const s = birth(82).settlement;
     const lines = (/** @type {any} */ rec) => generalDeskLines(rec, { tier: rec.tier }).viability.verdictLines
       .map((/** @type {any} */ l) => (typeof l === 'string' ? l : l?.sentence ?? l?.text ?? JSON.stringify(l))).join(' ');
+    expect(byDesignItemsOf(s.economicViability, s).length, 'premise: a by-design item is on the record').toBeGreaterThan(0);
     const clean = {
       ...s,
       structuralViolations: (s.structuralViolations || []).filter((/** @type {any} */ i) => i?.severity !== 'by_design'),
@@ -33,9 +37,9 @@ describe('SW-B1 · DS-GEN-11: the coherence line never vouches above a by-design
     expect(lines(clean), 'a clean, passing record prints no vouching line: the pool left at SW-B2').not.toMatch(VOUCHES);
   }, 60_000);
 
-  it('soak1k-9 (Shangjin): one by-design item on the tab, no vouching line above it', async () => {
+  it('soak1k-82 (Sahlat al-Badd): one by-design item on the tab, no vouching line above it', async () => {
     await ensureLaws();
-    const s = birth(9).settlement;
+    const s = birth(82).settlement;
     expect(byDesignItemsOf(s.economicViability, s).length).toBeGreaterThan(0);
     const lines = generalDeskLines(s, { tier: s.tier }).viability.verdictLines.map((/** @type {any} */ l) => (typeof l === 'string' ? l : l?.sentence ?? l?.text ?? JSON.stringify(l))).join(' ');
     // anchored: the by-design list is asserted non-empty above, the state the line must not vouch over

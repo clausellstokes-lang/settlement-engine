@@ -12,6 +12,8 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { factsOf } from '../../src/domain/facts/factsOf.js';
+import { atomHolds } from '../../src/domain/facts/factVocabulary.js';
 
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
@@ -54,8 +56,11 @@ describe('TAIL-HISTORY batch 1: the rows cured at the history group\'s tables', 
     // `war: peace`). r2r-hamlet-413 and r2r-metropolis-136 are the first of r2r-<hamlet|metropolis>-0..599 that print one
     // (hamlet 3 of 600: 413, 525, 527; metropolis 4 of 600: 136, 232, 366, 591).
     // 2026-12-22: today's births keep one at 242, 525 and 527 of the first 528 hamlets; the metropolis stands.
-    expectNoSeedFailures(collectSeedFailures(['r2r-hamlet-242', 'r2r-metropolis-136'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): r2r-hamlet-242 -> r2s-under_siege-hamlet-0;
+    // no r2r-hamlet of 0..399 prints a war hook now, and this is the file's next hamlet family, its lowest seed; the metropolis stands
+    expectNoSeedFailures(collectSeedFailures(['r2s-under_siege-hamlet-0', 'r2r-metropolis-136'], (seed) => {
       const town = bornCensus(seed);
+      expect(atomHolds('war: peace', factsOf(town)), `premise: ${seed} is not at peace`).toBe(false);
       expect(WAR_HOOKS.test(historyText(town)), `${seed} keeps a war hook`).toBe(true);
     }), 'the war hooks at war');
   }, 240_000);

@@ -67,6 +67,13 @@ describe('claims-parity — each synopsis is proven by the forged world', () => 
 
   it('THE MILL THAT OUTLIVED ITS WARS — a scarred survivor', () => {
     const t = forge(foundingSeedById('the-enduring-mill'));
+    // RE-CHOSEN 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the
+    // tuning): besi-1 -> besi-1242, the lowest besi- seed that proves the five receipts, each word for word. The synopsis
+    // names five of these six, in this order, each of the first rank or worse, and nothing after the occupation it closes on.
+    expect(eventsOf(t).filter((e) => ['major', 'catastrophic'].includes(e.severity)).sort((a, b) => b.yearsAgo - a.yearsAgo).map((e) => e.name))
+      .toEqual(['The Great Fire', 'The Plague Years', 'The Siege', 'The Debt Crisis', 'The Flood', 'The Occupation']);
+    expect(Math.min(...eventsOf(t).map((e) => e.yearsAgo)), 'the occupation is within the last generation').toBe(18);
+    expect(eventsOf(t).find((e) => e.name === 'The Occupation')?.yearsAgo, 'and it is the last of them').toBe(18);
     // Receipt 1: five or more MAJOR upheavals.
     expect(eventsOf(t).filter((e) => e.severity === 'major').length).toBeGreaterThanOrEqual(5);
     // Receipt 2: a major siege in its history.

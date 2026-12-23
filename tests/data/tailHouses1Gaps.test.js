@@ -20,6 +20,13 @@ const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', mon
 
 /** A census town, as its births script makes it. */
 const bornCensus = (/** @type {string} */ seed) => {
+  // RUN 24 (2026-12-23): no village of r2r-village-0..1499 lacks its hides now (they are bought in, or the common proves its pasture), so the
+  // house is forced by the form's own settings: a Tannery asked for, the Common grazing land left out
+  const forcedTown = /^no-pasture:(r2r-village-\d+)$/.exec(seed);
+  if (forcedTown) {
+    const toggles = { 'village::Crafts::Tannery': { allow: true, require: true }, 'village::Economy::Common grazing land': { allow: false, require: false, forceExclude: true } };
+    return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'village', _institutionToggles: toggles }), null, { seed: forcedTown[1], customContent: {} });
+  }
   // LEFT-KEYS K2 (2026-11-18): a town of the 150 (`bar0-`), as CENSUS-3 seedcfg.mjs's bar0- arm births it
   const read = /^bar0-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-([a-z_]+)-\d+$/.exec(seed);
   if (read) {
@@ -57,24 +64,26 @@ const missing = (t, name) => (t.resourceAnalysis?.gaps || []).some((/** @type {a
  * the gap list holds no row for the house now (measured: `resourceAnalysis.gaps` empty for it). No town of the census's 720
  * or the 150 holds either house with its gap `missing` (scanned whole at cc11c9504), so, as TAIL-HOUSES-5 did, each pair
  * names a town beyond them (r2r- by the same configuration) whose house still lacks its input and prints the same two texts. */
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-city-49 -> r2r-city-426; r2r-metropolis-9 -> r2r-metropolis-494; r2r-hamlet-26 -> r2r-hamlet-128; bar0-village-calm-rand-40 -> bar0-village-calm-rand-237; r2r-town-293 -> r2r-town-1156; r2r-village-1472 -> no-pasture:r2r-village-0.
 /** [seed, house, the old text's opening (must not print), the rewording's opening (prints instead)] */
 const RED = [
   ['r2r-town-54', 'Potter', 'Wheel-thrown pottery for domestic use.', 'A wheel and a small kiln for domestic pottery'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-4 (its clay bought in now)
   ['r2r-city-48', 'Potter', 'Throws pottery at the wheel for the household', 'Pottery for the household'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-17 (its clay bought in now)
   ['r2r-village-34', 'Potter', 'Domestic ware thrown on the wheel', 'A wheel and a modest kiln for domestic ware'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-27 (its clay bought in now)
   ['r2r-city-48', 'Brickmaker', 'Moulds and fires clay bricks for construction.', 'Moulds and fires clay bricks for construction whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-10 (its clay bought in now)
-  ['r2r-city-49', 'Brickmaker', 'Shapes and fires clay into bricks for building.', 'Shapes and fires clay into bricks for building, whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-45 (its clay bought in now)
+  ['r2r-city-426', 'Brickmaker', 'Shapes and fires clay into bricks for building.', 'Shapes and fires clay into bricks for building, whenever clay can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-45 (its clay bought in now)
   ['r2r-town-54', 'Brickmaker', 'Clay is moulded and fired into building brick here', 'Moulds and a kiln for building brick'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-28 (its clay bought in now)
   ['r2r-city-48', 'Vintner', 'Produces and ages wine', 'Presses and ages wine'],
-  ['r2r-metropolis-9', 'Vintner', 'Makes and ages wine', 'A cellar of presses and casks for wine'],
+  ['r2r-metropolis-494', 'Vintner', 'Makes and ages wine', 'A cellar of presses and casks for wine'],
   ['r2r-metropolis-54', 'Vintner', 'Wine pressed and matured, from local fruit or imported must, sold in bulk to the taverns', 'Wine pressed and matured from local fruit or imported must, when either comes to the cellar'],
   ['r2r-hamlet-1944', 'Dairy farmer', 'Keeps cattle or goats for milk, butter, and cheese.', 'A dairy for milk, butter, and cheese from cattle or goats'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-hamlet-12 (its gap gone); RE-KEYED 2026-11-18 (LASTCLOSE-DOORS): from r2r-hamlet-56 (its Common grazing land proves the pasture now: point 68, FR23)
   ['r2r-hamlet-714', 'Dairy farmer', 'Keeps a herd of cattle or goats for milk', 'A dairy for milk, butter, and cheese, from a herd'], // RE-KEYED 2026-11-18 (LASTCLOSE-DOORS): from r2r-hamlet-27 (its Common grazing land proves the pasture now: point 68, FR23)
   ['r2r-metropolis-58', 'Salt works', 'Evaporation pans or brine processing along the coast or riverbank.', 'Evaporation pans and brine-works, at work whenever brine can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-city-22 (its salt bought in now)
-  ['r2r-hamlet-26', 'Charcoal burner', 'Turf-covered kilns burn wood slowly down to charcoal', 'Turf-covered kilns for burning wood slowly down to charcoal whenever wood can be had'],
+  ['r2r-hamlet-128', 'Charcoal burner', 'Turf-covered kilns burn wood slowly down to charcoal', 'Turf-covered kilns for burning wood slowly down to charcoal whenever wood can be had'],
   ['r2s-occupied-metropolis-3', 'Charcoal burner', 'What they make feeds the hottest fires in the settlement.', 'whenever wood can be had'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-town-17 (its gap gone); the same text, word for word
-  ['bar0-village-calm-rand-40', 'Sawmill', 'It lifts what building and furniture-making the village can do.', 'whenever logs can be had, for building and furniture-making'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-14 (its logs bought in now); no town of the 720 bears it, this one of the 150 does
-  ['r2r-village-1472', 'Tannery', 'Converts hides into leather using oak bark. Foul', 'Converts hides into leather using oak bark, whenever hides can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-9 (its hides bought in now); RE-KEYED 2026-11-18 (LASTCLOSE-DOORS): from r2s-plague_onset-village-2 (its Common grazing land proves the pasture its hides come from now: point 68, FR21/FR23)
+  ['bar0-village-calm-rand-237', 'Sawmill', 'It lifts what building and furniture-making the village can do.', 'whenever logs can be had, for building and furniture-making'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-14 (its logs bought in now); no town of the 720 bears it, this one of the 150 does
+  ['no-pasture:r2r-village-0', 'Tannery', 'Converts hides into leather using oak bark. Foul', 'Converts hides into leather using oak bark, whenever hides can be had.'], // RE-KEYED 2026-11-18 (LEFT-KEYS K2): from r2r-village-9 (its hides bought in now); RE-KEYED 2026-11-18 (LASTCLOSE-DOORS): from r2s-plague_onset-village-2 (its Common grazing land proves the pasture its hides come from now: point 68, FR21/FR23)
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's word of 16:44): re-keyed by identity from r2r-village-36, whose Fishmonger the record
   // now answers (BAR4-RECORD b7d3da983, R1, declared: the gap's writer reads the page's one reading; the town's food record names fish,
   // "Its own food is the day's catch", so the gap is `imported`, and the page agrees: no fish gap line, the house unmarked). Measured on
@@ -82,7 +91,7 @@ const RED = [
   // r2s-monster_pressure-village-2), none drawing this row's "Buys the catch" variant; this one draws the third variant, so its own
   // pair (the old text of a2550c0ef, its rewording) is the anchor. The "Buys the catch" twin stays in the data (a reachable state).
   // (That pair is RETIRED 2026-11-18, LEFT-KEYS K2: below the table.)
-  ['r2r-town-293', 'Glassblower', 'Small-scale glasswork: bottles', 'Small-scale glasswork, when sand can be had'],
+  ['r2r-town-1156', 'Glassblower', 'Small-scale glasswork: bottles', 'Small-scale glasswork, when sand can be had'],
   ['r2r-town-406', 'Glassblower', 'Glass worked on a small scale: bottles', 'Glass worked on a small scale, whenever sand reaches the furnace'],
   ['r2r-town-9', 'Glassblower', 'A modest glassworks making bottles', 'A modest glassworks for bottles'],
 ];
@@ -103,6 +112,8 @@ const RED = [
  *   ['r2r-city-36', 'Smelter', 'Refines crude ore into workable metal over charcoal fire, and sells', 'Refines crude ore into workable metal over charcoal fire whenever ore can be had']
  * The Salt works, the Charcoal burner, the Sawmill and the Tannery keep a pair of their own above; the Dairy farmer two. */
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-village-11 -> r2r-village-0; r2r-village-52 -> r2r-village-9.
 /** [seed, house, the trade its description still names] — towns whose house HAS its input (no gap). */
 const KEEP = [
   ['r2r-town-15', 'Potter', /plates, jugs/],
@@ -110,8 +121,8 @@ const KEEP = [
   ['r2r-hamlet-2', 'Dairy farmer', /milk, butter, and (?:soft )?cheese/],
   ['r2r-hamlet-3', 'Salt works', /salt/],
   ['r2r-village-36', 'Charcoal burner', /charcoal/i],
-  ['r2r-village-11', 'Sawmill', /planks and beams/],
-  ['r2r-village-52', 'Tannery', /leather/],
+  ['r2r-village-0', 'Sawmill', /planks and beams/],
+  ['r2r-village-9', 'Tannery', /leather/],
   ['r2r-village-13', 'Fishmonger', /salt/],
 ];
 
@@ -135,6 +146,7 @@ describe('TAIL-HOUSES batch 1: a house is not described at work on an input that
       const t = town(/** @type {string} */ (seed));
       const inst = instOf(t, /** @type {string} */ (house));
       expect(inst, `${seed} holds a ${house}`).toBeDefined();
+      expect(missing(t, /** @type {string} */ (house)), `premise: ${seed}: the ${house} has its input`).toBe(false);
       expect(String(inst.desc), `${seed} ${house}`).toMatch(/** @type {RegExp} */ (re));
     }), 'the trade is still named');
   }, 600_000);

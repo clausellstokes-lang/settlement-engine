@@ -36,17 +36,19 @@ const governedByCouncil = (t) => /Council|Senate|Assembly/.test(String(t.powerSt
 const ADMIN = 'City administration';
 const APPOINTEE = "Lord's appointee";
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-city-31 -> r2r-city-6; r2r-metropolis-1 -> r2r-metropolis-52; r2r-metropolis-14 -> r2r-metropolis-70.
 /** [seed, house, the old words (must not print), the rewording's words (print instead)] */
 const RED = [
-  ['r2r-city-31', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
+  ['r2r-city-6', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
   ['r2r-city-5', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
   ['r2r-city-24', ADMIN, 'A looser arrangement than a council', 'whoever gives the orders'],
   ['r2r-city-8', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2r-city-4', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2r-city-7', ADMIN, 'Less formally constituted than a council', 'whoever sits above it'],
   ['r2s-monster_pressure-city-3', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
-  ['r2r-metropolis-1', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
-  ['r2r-metropolis-14', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
+  ['r2r-metropolis-52', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
+  ['r2r-metropolis-70', ADMIN, 'less formally constituted than a council', 'whatever rules above it'],
   ['r2s-succession_void-town-0', APPOINTEE, "A man of the lord's choosing", "One of the lord's choosing"],
   ['r2r-town-59', APPOINTEE, "A man of the lord's choosing", "One of the lord's choosing"],
 ];

@@ -38,8 +38,10 @@ const servicesOf = (/** @type {any} */ s) => /** @type {any[]} */ (Object.values
 describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); }, 60_000);
 
-  test('a coastal port with no river: its boatyard and ferry speak of the water, not the river (#502, #507, #508; rw3-village-famine-1)', () => {
-    const town = bornRw3('rw3-village-famine-1');
+  test('a coastal port with no river: its boatyard and ferry speak of the water, not the river (#502, #507, #508; rw3-village-famine-13)', () => {
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rw3-village-famine-1 -> -13;
+    // -1 sells a third service there now (Boat repair, in words that name no river), and -13 is the lowest port of the family with these two alone
+    const town = bornRw3('rw3-village-famine-13');
     expect([town.config.terrainType, town.config.tradeRouteAccess]).toEqual(['coastal', 'port']);
     const houses = town.institutions.filter((/** @type {any} */ i) => /^River (boatyard|ferry)$/.test(i.name));
     expect(houses.length, 'the village keeps both houses').toBe(2);
@@ -67,7 +69,9 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     ])];
     expect(texts.length, 'three catalogue texts and the six variants').toBe(9);
     expect(texts.filter((t) => STATE.test(String(t)))).toEqual([]);
-    expectNoSeedFailures(collectSeedFailures(['rw3-metropolis-calm-1', 'rw3-metropolis-under_siege-1'], (seed) => {
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rw3-metropolis-under_siege-1 -> -0,
+    // the lowest of the family whose quarry is worked out
+    expectNoSeedFailures(collectSeedFailures(['rw3-metropolis-calm-1', 'rw3-metropolis-under_siege-0'], (seed) => {
       const town = bornRw3(seed);
       expect(town.config.nearbyResourcesDepleted, seed).toContain('stone_quarry');
       const quarry = town.institutions.find((/** @type {any} */ i) => i.name === 'Stone quarry');
@@ -99,11 +103,12 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // RE-KEYED BY CAUSE (W2-FIX-DATA-HISTORY item D): the slavic "palisade lines ... successive stages of expansion" now
     // declares its size (tier: ≥ town), so the two small rr2s towns MATERIALIZE its small-place twin instead (the
     // materializer's own door): the false line is held out one step earlier, and the arrival still prints neither it nor
-    // nothing. The bathhouse row (rw3-hamlet-calm-1) still proves the arrival's own hold on a materialized detail.
+    // nothing. The bathhouse row (rw3-hamlet-calm-14; RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+    // was rw3-hamlet-calm-1, of another culture now) still proves the arrival's own hold on a materialized detail.
     const failures = collectSeedFailures([
       ['rr2s-thorp-calm-port-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
       ['rr2s-hamlet-calm-rand-1', 'Palisade lines and river stairs', 'painted gables and fenced garden plots face the lane'],
-      ['rw3-hamlet-calm-1', 'A communal green, bathhouse, and well', 'A communal green, bathhouse, and well'],
+      ['rw3-hamlet-calm-14', 'A communal green, bathhouse, and well', 'A communal green, bathhouse, and well'],
     ], ([seed, gone, materialized]) => {
       const town = seed.startsWith('rr2s-') ? bornRr2s(seed) : bornRw3(seed);
       expect(String(town.culturalIdentity?.architecturalDetail).toLowerCase(), `${seed}: the materialized detail`).toContain(materialized.toLowerCase());
@@ -118,7 +123,9 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     expect(String(thorp.arrivalScene), 'the thorp\'s arrival scene names its town').toContain(thorp.name);
     // anchored: the same arrival scene is shown directly above to name its town (the scene's own hook)
     expect(String(thorp.arrivalScene)).not.toMatch(/answer one another across the roofs/);
-    const town = bornRr2s('rr2s-town-indebted-port-1');
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rr2s-town-indebted-port-1 -> -151,
+    // the lowest of the family with no smith
+    const town = bornRr2s('rr2s-town-indebted-port-151');
     expect(town.institutions.some((/** @type {any} */ i) => /smith|forge/i.test(i.name)), 'no smith').toBe(false);
     expect(String(town.arrivalScene), 'the indebted town\'s arrival prints its crisis hook').toContain('outside creditor');
     // anchored: the same arrival scene is shown directly above to print its indebted hook
@@ -126,7 +133,10 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // RE-KEYED BY IDENTITY (DEBT-1, 2026-11-17): Plaviets (rw3-hamlet-calm-1) keeps its smith, and its sense beat now draws
     // another true smith line ("A few finished spearheads lie on a workshop bench"); the same claim in a hamlet whose draw
     // is the smith's blade: rw3-hamlet-calm-57
-    const hamlet = bornRw3('rw3-hamlet-calm-57');
+    // RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning): rw3-hamlet-calm-57 ->
+    // -141, the lowest rw3-hamlet-calm whose arrival prints the blade beside a smith that stands
+    const hamlet = bornRw3('rw3-hamlet-calm-141');
+    expect(hamlet.institutions.some((/** @type {any} */ i) => /smith|forge/i.test(i.name)), 'premise: a smith stands').toBe(true);
     expect(String(hamlet.arrivalScene)).toContain('A smith tests a new blade against a post');
     // anchored: the same arrival scene is shown directly above to print the smith's line
     expect(String(hamlet.arrivalScene)).not.toMatch(/most of it is the sound of blades being made/);
