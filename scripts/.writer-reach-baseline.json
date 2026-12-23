@@ -8,7 +8,7 @@
   "The reviewable slice is computed by RULE (reviewableDark), never hand-listed."
  ],
  "schema": 1,
- "frozenAtSha": "fdb6bd844726f048de5cf396ebaa83c7a5f8758c",
+ "frozenAtSha": "90b4a8fd8ec7e31a4dbd39bb9c254769d94a2716",
  "charter": "§18.1 WRWALKER Car 1 (HORIZON) — chair-signed vetoably at the INSTR-WRW pre-stage",
  "minRows": 40,
  "corpusMeta": {
@@ -24,7 +24,7 @@
  },
  "shapesDigest": "ae80161c7d49af0e94a5fd9419fcf4f0d756db8f7207e147f49e7e7b9e44da6c",
  "detectorDigest": "f86dcd9339ca8168ea3493fdd1846eade372386088ba93631ad3b49c02b8009c",
- "verdictDigest": "6504571724c489b833f033ca6d6d593c36b9b0f7a2280133fae928762810160b",
+ "verdictDigest": "f6eb01e8cf179b0dc77f446f692e37d6f07b5b39112965e66879ba5681ca6d24",
  "surfaceRoots": {
   "web": [
    "src/main.jsx"
@@ -72,38 +72,38 @@
   "json-export"
  ],
  "closureSizes": {
-  "web-display": 980,
-  "web-transitive": 1408,
-  "dossier-pdf": 864,
-  "campaign-pdf": 298,
-  "world-book": 430,
-  "foundry": 725,
-  "json-export": 372,
+  "web-display": 1003,
+  "web-transitive": 1427,
+  "dossier-pdf": 866,
+  "campaign-pdf": 300,
+  "world-book": 432,
+  "foundry": 727,
+  "json-export": 373,
   "news": 29
  },
  "population": {
   "judged": 12815,
   "lit": 711,
-  "litName": 10695,
-  "dark": 1409,
+  "litName": 10697,
+  "dark": 1407,
   "thinKeys": 16669,
   "thinShapes": 1212,
   "knownShapes": 547
  },
  "scanStats": {
-  "files": 2389,
-  "sites": 53818,
-  "propRead": 51123,
+  "files": 2431,
+  "sites": 54206,
+  "propRead": 51484,
   "elemRead": 2,
-  "destructure": 2616,
+  "destructure": 2643,
   "inOp": 77,
-  "rGrades": 10089,
-  "nGrades": 2698779,
-  "resolvedReceivers": 11136
+  "rGrades": 10121,
+  "nGrades": 2713423,
+  "resolvedReceivers": 11168
  },
  "registerDigest": "544862d503be67f7b78571a539810c9bc892964c8ca30e60cfd371d56e986069",
  "pendingSurfaceCeiling": 0,
- "reviewableDarkCount": 370,
+ "reviewableDarkCount": 368,
  "darkUnregistered": [
   {
    "identity": "Bulk grain and flour on reasons",
@@ -584,6 +584,12 @@
    "key": "causeState",
    "shape": "warTerminationReads",
    "rows": 85
+  },
+  {
+   "identity": "cell on site",
+   "key": "cell",
+   "shape": "site",
+   "rows": 312
   },
   {
    "identity": "cellA on segments",
@@ -2552,6 +2558,12 @@
    "key": "mintedAt",
    "shape": "proud",
    "rows": 2160
+  },
+  {
+   "identity": "mix on staple",
+   "key": "mix",
+   "shape": "staple",
+   "rows": 476
   },
   {
    "identity": "momentumBand on pulseHistory",
@@ -5998,30 +6010,6 @@
    "rows": 592
   },
   {
-   "identity": "sent on autoApplied",
-   "key": "sent",
-   "shape": "autoApplied",
-   "rows": 825
-  },
-  {
-   "identity": "sent on metadata",
-   "key": "sent",
-   "shape": "metadata",
-   "rows": 10107
-  },
-  {
-   "identity": "sent on selected",
-   "key": "sent",
-   "shape": "selected",
-   "rows": 535
-  },
-  {
-   "identity": "site on steadings",
-   "key": "site",
-   "shape": "steadings",
-   "rows": 444
-  },
-  {
    "identity": "sourceNote on metadata",
    "key": "sourceNote",
    "shape": "metadata",
@@ -8526,7 +8514,7 @@
   "saveId on autoApplied": "dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "score on autoApplied": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "selected on autoApplied": "web-display=N web-transitive=N",
-  "sent on autoApplied": "web-transitive=N",
+  "sent on autoApplied": "web-display=N web-transitive=N",
   "settlementId on autoApplied": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "severity on autoApplied": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "severityBySettlement on autoApplied": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-transitive=N world-book=N",
@@ -9919,7 +9907,7 @@
   "rulerName on metadata": "news=N web-transitive=N",
   "rulerSecurityBand on metadata": "news=N web-transitive=N",
   "score on metadata": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
-  "sent on metadata": "web-transitive=N",
+  "sent on metadata": "web-display=N web-transitive=N",
   "settlementId on metadata": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "settlementIds on metadata": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "sourceNote on metadata": "",
@@ -20392,7 +20380,7 @@
   "ref on purpose": "dossier-pdf=N foundry=N news=N web-display=N web-transitive=N",
   "desc on quarters": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N web-display=R web-transitive=R world-book=N",
   "landmarks on quarters": "dossier-pdf=R foundry=R json-export=N web-display=R web-transitive=R world-book=N",
-  "location on quarters": "dossier-pdf=N foundry=N web-display=N web-transitive=R",
+  "location on quarters": "campaign-pdf=N dossier-pdf=N foundry=N web-display=N web-transitive=R world-book=N",
   "name on quarters": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N news=N web-display=R web-transitive=R world-book=N",
   "criminal on raw": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "economy on raw": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N web-display=R web-transitive=N world-book=N",
@@ -20749,7 +20737,7 @@
   "saveId on selected": "dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "score on selected": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "selected on selected": "web-display=N web-transitive=N",
-  "sent on selected": "web-transitive=N",
+  "sent on selected": "web-display=N web-transitive=N",
   "settlementId on selected": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "severity on selected": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "severityBySettlement on selected": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-transitive=N world-book=N",
@@ -20862,7 +20850,7 @@
   "targetId on simulationTrace": "campaign-pdf=R dossier-pdf=R foundry=N json-export=N news=N web-display=N web-transitive=R world-book=R",
   "targetType on simulationTrace": "campaign-pdf=R dossier-pdf=R foundry=N json-export=N web-transitive=R world-book=R",
   "ts on simulationTrace": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
-  "cell on site": "web-display=N web-transitive=N",
+  "cell on site": "web-transitive=N",
   "cost on site": "dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "landform on site": "web-transitive=N",
   "source on site": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
@@ -20878,7 +20866,7 @@
   "expected on staple": "web-transitive=N",
   "kinds on staple": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "lean on staple": "dossier-pdf=R foundry=R json-export=N web-transitive=R world-book=N",
-  "mix on staple": "web-display=N",
+  "mix on staple": "",
   "need on staple": "dossier-pdf=N foundry=N web-display=N web-transitive=N",
   "short on staple": "campaign-pdf=N dossier-pdf=R foundry=R json-export=N web-display=N web-transitive=R world-book=N",
   "substitute on staple": "",
@@ -20893,7 +20881,7 @@
   "population on steadings": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "provenance on steadings": "dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "resources on steadings": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
-  "site on steadings": "web-transitive=N",
+  "site on steadings": "web-display=N web-transitive=N",
   "tier on steadings": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
   "sev on stigma": "dossier-pdf=N foundry=N json-export=N web-display=N web-transitive=N world-book=N",
   "tick on stigma": "campaign-pdf=N dossier-pdf=N foundry=N json-export=N news=N web-display=N web-transitive=N world-book=N",
@@ -22574,6 +22562,16 @@
    ],
    "previousCohort": 1379,
    "cohort": 1376
+  },
+  {
+   "charter": "§934.105",
+   "sha": "90b4a8fd8ec7e31a4dbd39bb9c254769d94a2716",
+   "admitted": [
+    "cell on site",
+    "mix on staple"
+   ],
+   "previousCohort": 1376,
+   "cohort": 1374
   }
  ]
 }
