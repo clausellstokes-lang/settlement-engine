@@ -1,131 +1,109 @@
-Every kind of fault and its first ten rows, rows 0 to 9999. No figure.
-print: an empty line, Entry: rows 4, 10, 23, 27, 29, 32, 35, 38, 43, 48
-powers: two of them are described by one sentence: rows 4, 8, 10, 12, 20, 23, 27, 29, 30, 35
-receipt: dramatic_tension, Dramatic pressure exists without an explanation. stress[]: rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
-receipt: narrative_realization, Active stress has no realized explanatory prose. stress[]: rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
-people: a man is the madam in his own secret: rows 12, 29, 35, 42, 43, 61, 62, 66, 67, 75
-graph: NPC references a missing power faction. npcs[].memberships[].power: rows 2, 15, 18, 23, 28, 34, 36, 43, 49, 56
-delta: choose-ruler moves what it does not list, change powerStructure.factions[].power: rows 2, 15, 18, 23, 28, 36, 49, 56, 67, 71
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].desc: rows 8, 12, 20, 30, 31, 42, 66, 76, 90, 104
-delta: choose-ruler moves what it does not list, remove powerStructure.factions[]: rows 2, 15, 18, 23, 28, 36, 49, 56, 67, 71
-asked: a forced service of a house that stands is not offered: rows 2, 28, 30, 40, 46, 62, 66, 76, 78, 84
-graph: Prominent relationship references a missing notable NPC. prominentRelationship.npc1: rows 2, 23, 33, 63, 82, 83, 92, 103, 113, 142
-graph: Prominent relationship references a missing notable NPC. prominentRelationship.npc2: rows 2, 23, 33, 63, 82, 83, 92, 103, 113, 143
-print: an empty line, PageChrome: rows 14, 24, 32, 48, 62, 66, 72, 73, 124, 130
-seat: nobody holds it and it is not said to stand empty: rows 0, 28, 169, 222, 244, 247, 254, 334, 338, 369
-twice: an export beside its own longer name: rows 4, 38, 42, 62, 120, 126, 145, 170, 178, 186
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.short: rows 8, 12, 42, 66, 104, 166, 240, 270, 304, 310
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.long: rows 8, 30, 66, 112, 240, 496, 570, 581, 610, 666
-kept: the name a maker gave a power is gone after add-crisis: rows 60, 69, 126, 130, 178, 228, 245, 334, 343, 344
-kept: the name a maker gave a power is gone after add-institution: rows 43, 88, 190, 314, 384, 396, 452, 470, 585, 932
-delta: choose-ruler moves what it does not list, add powerStructure.factions[]: rows 56, 91, 110, 134, 143, 157, 277, 340, 476, 545
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. institutions[].exclusionConditions[]: rows 30, 132, 134, 208, 240, 360, 570, 664, 692, 750
-kept: the name a maker gave a power is gone after remove-crisis: rows 20, 76, 190, 242, 546, 824, 860, 981, 1112, 1250
-kept: the name a maker gave a power is gone after remove-institution: rows 256, 262, 306, 468, 573, 662, 989, 1048, 1054, 1220
-delta: choose-ruler moves what it does not list, change powerStructure.factions[].desc: rows 67, 137, 177, 296, 391, 404, 511, 806, 833, 1182
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. conflicts[].desc: rows 200, 409, 478, 514, 780, 870, 1000, 1132, 1712, 2056
-print: a word twice in a row: rows 59, 163, 238, 436, 712, 986, 1207, 1287, 1372, 1381
-words: a word twice in a row: rows 59, 101, 163, 238, 712, 986, 1207, 1287, 1381, 1563
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. powerStructure.factions[].desc: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
-receipt: resource_truth, The trade line says the opposite of the prosperity label beside it. economicState.situationDesc: rows 536, 715, 974, 998, 2307, 2334, 2447, 2670, 2706, 2870
-change: add-institution fails inside (kind_failed): rows 15, 485, 494, 594, 766, 846, 1248, 1561, 1626, 1728
-change: add-import fails inside (kind_failed): rows 369, 468, 635, 896, 933, 1012, 1360, 1514, 1626, 1674
-delta: add-institution moves what it does not list, change powerStructure.factions[].backsShift: rows 124, 470, 787, 809, 868, 1084, 1131, 1747, 1842, 2070
-delta: add-institution moves what it does not list, change powerStructure.factions[].power: rows 124, 470, 787, 809, 868, 1084, 1131, 1222, 1747, 1842
+FAULTS OF ROWS 0 TO 9999, BEFORE AND AFTER THE CURES AND THE TUNING
+Before: the forge of this lane until 96f459f07. After: lane/forge-stands-2026-12-23 at f86e58faee. No figure stands here.
+"The same" means apart by no more than chance would do. Rows are the first ten.
+
+THE THIRTY KINDS OF STATE
+1. FEWER: A power or a government named by the maker loses that name at a later change. Rows now 88, 354, 564, 674, 874, 986, 1231, 1243, 1326, 1472. What is left is nearly all the government: another one stands after the change (an occupier comes or goes, a crisis council, another ruler). The ruler is the same and the name still goes in rows 88, 674, 986, 1243, 1514, 4322, 4334, 5174, 5299, 7092. A power: rows 3790, 6408, 7278, 8652, 9536
+2. GONE: Choosing a ruler leaves people and lines naming a power that left the list. Rows before 2, 15, 18, 23, 28, 34, 36, 43, 49, 56
+3. FEWER: Nobody holds the seat, and it is not said to stand empty. Rows now 15, 28, 138, 244, 247, 254, 400, 444, 468, 491. Choosing a ruler brings it as often as before; taking out a person or a house and adding a crisis, less
+4. GONE: A crisis added and taken as done does not stand. Rows before 10, 474, 610, 690, 1542, 1656, 2106, 2146, 2232, 2396
+5. GONE: After the ruling power is renamed, later changes fail inside. Rows before 15, 268, 369, 468, 485, 494, 594, 635, 766, 846
+6. THE SAME: A power made at nought is dropped by a later step (set-backs, rename-powers). Rows now 216, 5082, 5470, 6046, 6408, 8652
+7. GONE: A rumour that names a house no longer standing stops every later save of the Rumours page. Rows before 809, 3102, 5744, 6406, 6622, 8638, 9166
+8. GONE: A crisis added carries no line that explains it, by the site's own receipt. Rows before 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
+9. GONE: Dealing the people again leaves the prominent relationship on people who are gone. Rows before 2, 23, 33, 63, 82, 83, 92, 103, 113, 142
+10. FEWER: A forced service of a standing house is not offered. Rows now 2, 30, 76, 132, 260, 310, 384, 416, 526, 606. Read on six rows: works of magic where magic does not function (30, 132, 310), and fresh fish or special repairs in a landlocked or isolated place (2, 76, 132, 260, 310). Whether the world's own law refuses each one is not looked up
+11. FEWER: An excluded institution of elders stands. Rows now 2690, 4214, 7316, 9984
+12. FEWER: Magic is off, and a power of the Arcane, its people and their aims stand all the same. Rows now 176, 588, 716, 1028, 1158, 1372, 1538, 2064, 2098, 2196. At the forge gone. It comes back by a later change, mostly by a slider of a house and by adding the Academy of magic
+13. GONE: A good stands beside its own longer name in the exports. Rows before 4, 38, 42, 62, 120, 126, 145, 170, 178, 186
+14. FEWER: Two powers are described by one sentence (a bloc has the words of the power it leans on). Rows now 76, 205, 363, 376, 511, 768, 824, 897, 976, 995. What is left is mostly two blocs with one sentence: rows 76 and 205 were read
+15. GONE: A man is "the madam" in his own secret (the keeper of the house). Rows before 12, 29, 35, 42, 43, 61, 62, 66, 67, 75
+16. FEWER: A name with one word twice in a row. Rows now 163, 405, 1563, 2682, 4028, 4470, 4588, 4807, 4952, 6085. All ten read, and none is a fault: a name stands beside a like word of the sentence ("one One Rabbit lost", "Ah Chauil Can can fill it"). It is the tool that errs here; no name that repeats itself was found
+17. GONE: An empty line in print under a threat and under the criminal structure. Rows before 4, 10, 14, 23, 24, 27, 29, 32, 35, 38
+18. THE SAME: A settlement of constant monsters has neither wall nor force, by the site's own receipt. Rows now 156, 302, 414, 808, 848, 1380, 1650, 1784, 2018, 2186
+19. THE SAME: An export whose name is longer than 80 characters is sold by the site and can never be taken out: "Captive trade: ..." and "Slave trade: ...". Rows now 1588, 2624, 5292, 5580, 5608, 7636, 8344, 8672. These are the only changes left that fail inside (bad_good)
+20. THE SAME: The last person can be taken out, and nobody is named in the place. Rows now 4559, 6105, 6466
+21. THE SAME: What a maker took out or put in comes back or goes at a later change: an export or an import removed is back, an added one is gone. Rows now 643, 1662, 2050, 2547, 2912, 3872, 4176, 4644, 5406, 5766
+22. GONE: The name of the ruler is not the name of the power in the seat. Rows before 2894, 5464, 6284, 8400
+23. THE SAME: Two people of one settlement have the same name. Rows now 973, 2184, 3221, 6636, 7876, 7940. The same rows as before
+24. THE SAME: A person's change or a power's new name moves the maker's own rumour and does not say so: dmNotes.rumours. Rows now 2018, 2581, 3638, 4882, 5314, 5464, 7324, 7612, 7683, 8068
+25. THE SAME: A service is excluded and offered all the same. Rows now 6322, 7636, 9354. The same rows as before
+26. THE SAME: No crisis was asked for, and one stands. Rows now 6338, 6984, 9114. The same rows as before
+27. THE SAME: The trade line says the opposite of the prosperity beside it. Rows now 536, 715, 830, 974, 998, 2334, 2447, 2670, 2706, 2974
+28. THE SAME: A sentence on a tie begins with a small letter. Rows now 518, 1330, 1641, 2759, 3109, 3161, 3494, 5149, 5979, 6120
+29. GONE: The powers do not add up after an institution was added. Rows before 966, 3102, 4977, 6178, 7599, 8757, 9387
+30. FEWER: An added crisis does not say all it changes. Rows now 1524
+
+KINDS THAT ARE NEW
+receipt: food_verdict, An income line sells a surplus the food record does not hold. economicState.incomeSources[].desc: rows 1293, 1771, 2403, 2904, 4905
+receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].faction: rows 3456, 5490, 6338, 8164, 8954
+receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].institution: rows 3456, 5490, 6338, 8164, 8954
+delta: add-crisis moves what it does not list, change powerStructure.factions (order): rows 1524
+delta: add-institution moves what it does not list, change economicState.primaryImports (order): rows 9015
+delta: remove-institution moves what it does not list, change powerStructure.factions (order): rows 7920
+receipt: narrative_quality, Doubled article in generated prose. npcs[].secret.what: rows 8129
+
+LET BE BEFORE, A FAULT BY THE RULING OF 17:56 UTC OR FOUND NOW AT THE FORGE ITSELF
+trade: a good both sold and bought: rows 299, 564, 644, 651, 652, 678, 843, 886, 887, 984
+receipt: structural, Large hospitals require wealthy religious backing and multiple orders. structural.dependency_violation: rows 2132
+
+EVERY KIND THAT STANDS NOW, BY ITS RULE
+seat: nobody holds it and it is not said to stand empty: rows 15, 28, 138, 244, 247, 254, 400, 444, 468, 491
+asked: a forced service of a house that stands is not offered: rows 2, 30, 76, 132, 260, 310, 384, 416, 526, 606
+powers: two of them are described by one sentence: rows 76, 205, 363, 376, 511, 768, 824, 897, 976, 995
+trade: a good both sold and bought: rows 299, 564, 644, 651, 652, 678, 843, 886, 887, 984
+receipt: content_boundaries, Content falls outside the custom generated-theme profile. institutions[].exclusionConditions[]: rows 132, 208, 240, 296, 360, 570, 664, 692, 750, 800
+receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].desc: rows 176, 588, 716, 1028, 1158, 1372, 1538, 2064, 2098, 2196
+receipt: resource_truth, The trade line says the opposite of the prosperity label beside it. economicState.situationDesc: rows 536, 715, 830, 974, 998, 2334, 2447, 2670, 2706, 2974
 receipt: structural, Embattled region with no fortification or military force. Constant creature pressure makes this settlement unsurvivable without defensive infrastructure. structural.survival_crisis: rows 156, 302, 414, 808, 848, 1380, 1650, 2018, 2186, 2460
-receipt: food_verdict, Grain stands as a primary import, unqualified, where the town grows most of its need. economicState.primaryImports[]: rows 603, 914, 964, 1197, 1360, 1489, 1679, 3453, 3698, 3782
-kept: the name a maker gave the government is gone after add-crisis: rows 338, 499, 564, 986, 1514, 2050, 2753, 3053, 3196, 3602
-change: add-crisis did not do what it was asked: rows 10, 474, 610, 690, 1542, 1656, 2106, 2146, 2232, 2396
-change: add-export fails inside (kind_failed): rows 468, 635, 766, 896, 1539, 1617, 1723, 2252, 3426, 3467
-change: remove-institution fails inside (kind_failed): rows 896, 1068, 1269, 1463, 1539, 1723, 1736, 2252, 2499, 2730
-receipt: user_intent, Explicit stress premise is absent without an explained decline. _config.stressTypes: rows 10, 474, 610, 690, 1542, 1656, 2106, 2146, 2232, 2396
-change: remove-import fails inside (kind_failed): rows 15, 494, 635, 1360, 1723, 1726, 1736, 1920, 2560, 2798
-receipt: user_intent, Explicitly excluded institution remains on the final roster. _config._institutionToggles: rows 706, 938, 2352, 2690, 3630, 4214, 4770, 4844, 5370, 5770
-asked: an excluded institution stands: rows 706, 938, 2352, 2690, 3630, 4214, 4770, 4844, 5370, 6014
-delta: add-crisis moves what it does not list, change powerStructure.factions[].power: rows 388, 868, 1524, 1774, 1813, 1962, 2474, 3072, 3586, 4532
-change: remove-crisis fails inside (kind_failed): rows 268, 766, 950, 1674, 2894, 2904, 3426, 4370, 4773, 5678
-change: remove-export fails inside (kind_failed): rows 1012, 1188, 2560, 2982, 3464, 3672, 4484, 4814, 5464, 5522
-kept: the name a maker gave the government is gone after remove-crisis: rows 354, 674, 1231, 1326, 1646, 2498, 2528, 4322, 4808, 5174
-delta: add-crisis moves what it does not list, change powerStructure.factions[].backsShift: rows 388, 868, 1774, 1813, 2474, 2566, 3072, 3586, 4532, 5131
-delta: remove-institution moves what it does not list, change powerStructure.factions[].backsShift: rows 374, 868, 1382, 1842, 1962, 2243, 2532, 4218, 4966, 5674
-delta: remove-institution moves what it does not list, change powerStructure.factions[].power: rows 374, 868, 1382, 1842, 1962, 2243, 2532, 4218, 4966, 5674
+kept: the name a maker gave the government is gone after remove-crisis: rows 354, 674, 1231, 1243, 1326, 1638, 1646, 4322, 4808, 5174
+kept: the name a maker gave the government is gone after add-crisis: rows 564, 986, 1514, 2050, 2753, 2912, 3053, 3196, 3602, 3888
+words: a word twice in a row: rows 163, 405, 1563, 2682, 4028, 4470, 4588, 4807, 4952, 6085
+kept: the name a maker gave the government is gone after add-institution: rows 88, 874, 1472, 2888, 4334, 5299, 7092, 7506, 7778, 8130
+receipt: food_verdict, Grain stands as a primary import, unqualified, where the town grows most of its need. economicState.primaryImports[]: rows 914, 964, 1679, 3698, 3782, 3913, 4160, 4958, 5948, 6200
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. resourceAnalysis.resourceConditions[].label: rows 300, 1740, 1750, 2390, 4220, 4760, 5370, 5580, 5660, 6380
-delta: add-crisis moves what it does not list, change npcs (order): rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].goal: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].institution: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].memberships: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].name: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].personality: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].physical: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].plotHooks: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change relationships (order): rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change relationships[].description: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change relationships[].npc1Name: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change relationships[].strength: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change relationships[].tension: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
-delta: add-crisis moves what it does not list, change npcs[].presentation: rows 610, 1962, 3344, 4042, 5016, 5042, 7034, 8110, 8460, 8766
-delta: add-crisis moves what it does not list, change relationships[].archetypeKey: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 8110, 8460, 8766
-delta: add-crisis moves what it does not list, change relationships[].proseVariant: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8766
-delta: add-crisis moves what it does not list, change relationships[].typeName: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 8110, 8460, 8766
-delta: remove-crisis moves what it does not list, change powerStructure.factions[].backsShift: rows 568, 2330, 3654, 4716, 5131, 5994, 6380, 7372, 7688, 9126
-delta: remove-crisis moves what it does not list, change powerStructure.factions[].power: rows 568, 2330, 3654, 4716, 5131, 5994, 6380, 7372, 7688, 9126
-delta: add-crisis moves what it does not list, change npcs[].secret: rows 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460, 8766
-delta: add-crisis moves what it does not list, change relationships[].type: rows 610, 2446, 4042, 5016, 5042, 8110, 8460, 8766, 8916, 9166
-delta: add-crisis moves what it does not list, change npcs[].power: rows 1962, 2446, 3344, 5042, 7034, 8110, 8460, 8766, 8916
-delta: remove-person moves what it does not list, change npcs[].stressNote: rows 918, 951, 2530, 3336, 8380, 8804, 9034, 9147, 9168
-delta: set-backs moves what it does not list, change defenseProfile.institutions: rows 119, 553, 1810, 3686, 3842, 5430, 5906, 7030, 7842
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. powerStructure.factions[].desc: rows 312, 3176, 4154, 4292, 4975, 7229, 7314, 7847, 9166
+print: a word twice in a row: rows 163, 405, 1563, 4028, 4588, 4807, 4952, 6085, 6806, 8184
+delta: set-backs moves what it does not list, change defenseProfile.institutions: rows 43, 553, 1444, 1810, 3686, 3842, 4163, 5906, 7030, 7842
+receipt: narrative_quality, Sentence begins with a lower-case word. relationships[].tension: rows 518, 1330, 2759, 3109, 3161, 3494, 5149, 5979, 6120
+change: remove-export fails inside (bad_good): rows 1588, 2624, 5292, 5580, 5608, 7636, 8344, 8672
+delta: remove-person moves what it does not list, change npcs[].stressNote: rows 918, 5470, 5962, 6217, 6480, 8804, 9034, 9512
+delta: rename-powers moves what it does not list, change dmNotes.rumours: rows 2581, 4882, 5464, 7324, 7612, 7683, 9644, 9912
 receipt: npc_identity, Two notable NPCs share the same display name. npcs.[]: rows 973, 2184, 3221, 4065, 6636, 7876, 7940, 9631
 receipt: roster_repetition, Duplicate NPC display identity in the final settlement. npcs[]: rows 973, 2184, 3221, 4065, 6636, 7876, 7940, 9631
 receipt: structural, Embattled region with no fortification. Walls, a palisade, or a citadel are not optional under constant creature pressure. Defenders need something to stand behind. structural.survival_crisis: rows 5270, 5554, 5804, 6150, 9018, 9264, 9496, 9924
-adds up: Faction power is not conserved at 100%. powerStructure.factions: rows 966, 3102, 4977, 6178, 7599, 8757, 9387
-change: remove-export fails inside (bad_good): rows 2624, 3252, 3524, 5292, 5580, 5608, 7636
-change: the rumours cannot be saved for what an earlier one names (unknown_house): rows 809, 3102, 5744, 6406, 6622, 8638, 9166
-delta: rename-powers moves what it does not list, change dmNotes.rumours: rows 2415, 4882, 5464, 5886, 7683, 9644, 9912
-gone: crisis added and then not removable (kind_failed): rows 1561, 2904, 3680, 3729, 5736, 7360, 7744
-kept: export removed by the maker is back after add-crisis: rows 1662, 2050, 3872, 5386, 6678, 7341, 7967
-receipt: narrative_quality, Sentence begins with a lower-case word. relationships[].tension: rows 518, 2759, 3494, 6120, 6194, 6842, 9738
-change: rename-powers did not do what it was asked: rows 2012, 5082, 6046, 6408, 6652, 8652
-delta: add-crisis moves what it does not list, change npcs[].gender: rows 3344, 4042, 5042, 8460, 8766, 8916
-empty: nobody named: rows 1533, 4559, 5464, 5678, 6466, 7906
+kept: export removed by the maker is back after add-crisis: rows 1662, 2050, 2912, 3872, 5766, 7341
 receipt: structural, Embattled region with no military force. Walls without defenders are a convenient funnel. A garrison, militia, or mercenary force is required. structural.survival_crisis: rows 1784, 2876, 3176, 3736, 5982, 6950
 twice: a person: rows 973, 2184, 3221, 6636, 7876, 7940
-change: set-backs did not do what it was asked: rows 216, 3594, 5470, 8912
-gone: crisis added and then not removable (crisis_not_held): rows 585, 5400, 6681, 7088
-kept: export added by the maker is gone after add-import: rows 1624, 2085, 4176, 5406
-seat: the ruler's name is not the marked power's: rows 2894, 5464, 6284, 8400
+delta: set-person-attribute moves what it does not list, change dmNotes.rumours: rows 2018, 3638, 5314, 8068, 8114
+receipt: food_verdict, An income line sells a surplus the food record does not hold. economicState.incomeSources[].desc: rows 1293, 1771, 2403, 2904, 4905
+receipt: structural, Regular markets require a designated space. Cannot hold a weekly market without a square. structural.dependency_violation: rows 820, 926, 5364, 6364, 8276
+receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].faction: rows 3456, 5490, 6338, 8164, 8954
+receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].institution: rows 3456, 5490, 6338, 8164, 8954
+asked: an excluded institution stands: rows 2690, 4214, 7316, 9984
+change: rename-powers did not do what it was asked: rows 5082, 6046, 6408, 8652
+delta: remove-institution moves what it does not list, change npcs[].stressNote: rows 1144, 2982, 3482, 9534
+kept: export removed by the maker is back after remove-crisis: rows 5790, 7878, 9376, 9912
+receipt: user_intent, Explicitly excluded institution remains on the final roster. _config._institutionToggles: rows 2690, 4214, 7316, 9984
 asked: an excluded service is offered: rows 6322, 7636, 9354
 asked: no crisis was asked for, and one stands: rows 6338, 6984, 9114
-delta: add-institution moves what it does not list, change powerStructure.factions[].rawPower: rows 5674, 6974, 8862
-delta: remove-institution moves what it does not list, change npcs[].stressNote: rows 402, 3896, 9534
-delta: set-person-attribute moves what it does not list, change dmNotes.rumours: rows 2018, 3638, 5314
-kept: export added by the maker is gone after add-crisis: rows 174, 643, 4090
-receipt: content_boundaries, Content falls outside the heroic generated-theme profile. powerStructure.factions[].desc: rows 2978, 3132, 6496
-delta: add-crisis moves what it does not list, change relationships[].npc2Role: rows 3344, 8916
-delta: remove-crisis moves what it does not list, change npcs[].stressNote: rows 5692, 7486
-delta: remove-person moves what it does not list, change npcs[].secret: rows 1716, 9740
-gone: crisis added and then removed is still named in conflicts: rows 5576, 8488
-gone: crisis added and then removed is still named in powerStructure: rows 5576, 8488
-gone: institution added and then removed is still named in crisisHolds: rows 681, 3440
-kept: export removed by the maker is back after remove-crisis: rows 7878, 9376
+empty: nobody named: rows 4559, 6105, 6466
+kept: the name a maker gave a power is gone after add-crisis: rows 3790, 7278, 9536
+change: set-backs did not do what it was asked: rows 216, 5470
+gone: institution added and then removed is still named in structuralViolations: rows 2208, 2377
+kept: export added by the maker is gone after add-import: rows 4176, 5406
 kept: import removed by the maker is back after add-institution: rows 2547, 7092
-receipt: narrative_quality, Sentence begins with a lower-case word. relationships[].description: rows 1641, 6120
+receipt: narrative_quality, Sentence begins with a lower-case word. relationships[].description: rows 1641, 6842
+receipt: structural, Tanning requires massive amounts of water for hide processing. structural.dependency_violation: rows 5156, 5606
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.primaryExports[]: rows 1740, 5660
-delta: add-crisis moves what it does not list, change dmNotes.rumours: rows 5042
-delta: add-crisis moves what it does not list, change npcs[].allegiance: rows 3344
-delta: add-crisis moves what it does not list, change relationships[].covert: rows 3344
-delta: add-crisis moves what it does not list, change relationships[].handler: rows 3344
-delta: add-crisis moves what it does not list, change relationships[].npc2Name: rows 3344
-delta: add-crisis moves what it does not list, change relationships[].to: rows 3344
-delta: add-institution moves what it does not list, change powerStructure.factions[].desc: rows 6974
+delta: add-crisis moves what it does not list, change powerStructure.factions (order): rows 1524
+delta: add-institution moves what it does not list, change economicState.primaryImports (order): rows 9015
 delta: remove-crisis moves what it does not list, change powerStructure.factions (order): rows 6380
-delta: remove-crisis moves what it does not list, change powerStructure.factions[].desc: rows 6380
-delta: remove-crisis moves what it does not list, change powerStructure.factions[].rawPower: rows 6380
 delta: remove-institution moves what it does not list, change npcs[].secret: rows 7490
-delta: remove-person moves what it does not list, change pressureSentence: rows 9240
+delta: remove-institution moves what it does not list, change powerStructure.factions (order): rows 7920
 gone: crisis added and then removed is still named in crisisHolds: rows 2704
-gone: institution added and then not removable (kind_failed): rows 9320
-gone: institution added and then removed is still named in structuralViolations: rows 7833
+kept: export added by the maker is gone after add-crisis: rows 643
 kept: import added by the maker is gone after remove-export: rows 4644
+kept: the name a maker gave a power is gone after add-institution: rows 6408
 kept: the name a maker gave a power is gone after set-backs: rows 8652
-kept: the name a maker gave the government is gone after add-institution: rows 5718
+receipt: narrative_quality, Doubled article in generated prose. npcs[].secret.what: rows 8129
+receipt: structural, Large hospitals require wealthy religious backing and multiple orders. structural.dependency_violation: rows 2132
