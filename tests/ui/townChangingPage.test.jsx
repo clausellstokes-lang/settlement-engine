@@ -69,10 +69,10 @@ const black = (page) => page.names().filter((b) => b.getAttribute('aria-pressed'
 const part = (page, at) => page.q(at)?.textContent ?? null;
 
 describe('the bookmark\'s line', () => {
-  test('one line a kind, "Change ...", with the adding line\'s hook, on its own page; "Add NPC" and "Add rumour" as they were; none at a phone\'s width', () => {
+  test('one line a kind, "Change ...", with the adding line\'s hook, on its own page; "Add NPC" and "Add rumour" as they were; "Change powers" since the opening day; none at a phone\'s width', () => {
     const door = { saveId: 's1', open: vi.fn() };
     expect(['institutions', 'economics', 'crisis', 'npcs', 'rumors', 'power'].map((tab) => addingActOf(tab, door)?.words ?? null))
-      .toEqual(['Change institutions', 'Change trade goods', 'Change crises', 'Add NPC', 'Add rumour', null]);
+      .toEqual(['Change institutions', 'Change trade goods', 'Change crises', 'Add NPC', 'Add rumour', 'Change powers']);
     addingActOf('institutions', door).onAction();
     expect(door.open).toHaveBeenCalledWith('institution');
     expect(addingActOf('crisis', door).townAdd).toBe('crisis');
