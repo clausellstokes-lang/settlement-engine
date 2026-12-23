@@ -13,6 +13,7 @@
  * record prints anything but what it printed before.
  */
 import { describe, expect, test, vi } from 'vitest';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -44,23 +45,23 @@ const town = (culture, extra = {}) => ({
 });
 
 describe('unit 2, batch src/domain/display (a): the chain card and the sentence noun read the door', () => {
-  test.each(CASES)('the chain card names its houses (culture %s, door %s)', (culture, door) => {
+  test('the chain card names its houses (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     const t = town(culture);
     const names = chainHousesOf(['Craft guilds', 'Mill'], t.institutions.map((i) => i.name), { chain: {}, town: t }).map((h) => h.name);
     expect(names.length).toBe(2);
     expect(names.filter((n) => DOOR.test(n)).length).toBe(door ? 2 : 0);
-  });
+  }));
 
-  test.each(CASES)('the chain card names the abandoned venture with its mark (culture %s, door %s)', (culture, door) => {
+  test('the chain card names the abandoned venture with its mark (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     const t = town(culture, { plantedVenture: { name: 'Mill', venture: 'abandoned', family: 'grain' } });
     const names = chainHousesOf(['Mill'], ['Mill'], { chain: {}, town: t }).map((h) => h.name);
     expect(names.length).toBe(1);
     expect(DOOR.test(names[0])).toBe(door);
-  });
+  }));
 
-  test.each(CASES)('the sentence noun names the house (culture %s, door %s)', (culture, door) => {
+  test('the sentence noun names the house (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     expect(DOOR.test(institutionSentenceNoun('Craft guilds (5-15)', town(culture)))).toBe(door);
-  });
+  }));
 
   test('a site handed no record prints what it printed before', () => {
     expect(chainHousesOf(['Craft guilds'], ['Craft guilds (5-15)']).map((h) => h.name)).toEqual(['Craft guilds']);

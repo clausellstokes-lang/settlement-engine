@@ -35,6 +35,7 @@ import {
   GRAMMAR_KIND_REGISTRY, GRAMMAR_SLOT_ROLES, grammarReceipt, grammarSlotRoles,
 } from '../../src/domain/worldPulse/grammarNews.js';
 import { PACT_ENDINGS } from '../../src/domain/worldPulse/treatyLifecycleVoice.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 /** kind, significance, audience, desk (null = rendered into another surface), depth. */
 const EXPECTED = Object.freeze([
@@ -202,7 +203,7 @@ describe('SP-6 phrased-kind registry — GR-0 the lifecycle voice', () => {
     }
   });
 
-  test.each(GRAMMAR_KIND_REGISTRY)('$kind is byte-identical to its authored annex block', (row) => {
+  test('$kind is byte-identical to its authored annex block', () => everyRow(GRAMMAR_KIND_REGISTRY, (row) => {
     // THE TEMPLATE LAYER is annex-VERBATIM: the pool renders byte-identically to the
     // authored block, with no normalization in between. A hand edit here reds.
     const rendered = row.pool.map((variant) => (
@@ -229,7 +230,7 @@ describe('SP-6 phrased-kind registry — GR-0 the lifecycle voice', () => {
       // normalized in, which is what keeps the corpus the single source of the words.
       expect(line.slice(1)).toBe(template.slice(1));
     }
-  });
+  }));
 
   test('every pool address resolves in the GRAMMAR volume, not a legacy forward', () => {
     const address = GRAMMAR_KINDS.map((kind) => annexPool(kind).from);
@@ -354,9 +355,7 @@ describe('SP-6 phrased-kind registry — GR-0 the lifecycle voice', () => {
     expect(WHAT_PHRASES.treaty_priced_on_a_lie).toBeUndefined();
   });
 
-  test.each(GRAMMAR_KIND_REGISTRY)(
-    '$kind is deterministic and every structural family is reachable',
-    (row) => {
+  test('$kind is deterministic and every structural family is reachable', () => everyRow(GRAMMAR_KIND_REGISTRY, (row) => {
       // Contexts are supplied per row so a context-gated family is reachable at all; the
       // union across the declared contexts must reach EVERY family in the pool.
       const contexts = [...new Set(row.contexts.flatMap((c) => c || [null]))];
@@ -369,12 +368,10 @@ describe('SP-6 phrased-kind registry — GR-0 the lifecycle voice', () => {
       }
       expect(reached.size, `${row.kind}: unreachable family`).toBe(row.pool.length);
       expect(grammarReceipt(row.kind, 'same', INTERP)).toEqual(grammarReceipt(row.kind, 'same', INTERP));
-    },
+    }),
   );
 
-  test.each(GRAMMAR_KIND_REGISTRY)(
-    '$kind skips a named family when its typed evidence is absent',
-    (row) => {
+  test('$kind skips a named family when its typed evidence is absent', () => everyRow(GRAMMAR_KIND_REGISTRY, (row) => {
       for (const [templateIndex, requiredSlots] of row.requiredSlots.entries()) {
         if (!requiredSlots.length) continue;
         const context = (row.contexts[templateIndex] || [rowDefaultContext(row)])[0];
@@ -395,7 +392,7 @@ describe('SP-6 phrased-kind registry — GR-0 the lifecycle voice', () => {
         // anchored: the fallback line is pinned non-empty and its family satisfiable above.
         expect(fallback.line).not.toMatch(/\bundefined\b|\bNaN\b/);
       }
-    },
+    }),
   );
 
   test('an unhonest CONTEXT can never draw its family, and unknown kinds stay closed', () => {

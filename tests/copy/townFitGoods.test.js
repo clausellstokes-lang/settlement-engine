@@ -7,6 +7,7 @@ import { goodReasonSentence, goodFactSentence, goodForceWarning, importReasonSen
 import { GOOD_REASON_CODES, GOOD_FACT_CODES } from '../../src/domain/townEdit/goodFit.js';
 import { IMPORT_REASON_CODES, IMPORT_FACT_CODES } from '../../src/domain/townEdit/importFit.js';
 import { RESOURCE_DATA } from '../../src/data/goods/identity.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const ctx = (over = {}) => ({ townName: 'Eastwick', townSize: 'village', population: 640, ...over });
 
@@ -29,9 +30,9 @@ describe('a sentence for every reason of a trade good', () => {
   it('covers every code', () => {
     expect(new Set(cases.map(([r]) => r.code))).toEqual(new Set(GOOD_REASON_CODES));
   });
-  it.each(cases.map(([r, want]) => [r.code, r, want]))('%s', (_code, reason, want) => {
+  it('every row: %s', () => everyRow(cases.map(([r, want]) => [r.code, r, want]), (_code, reason, want) => {
     expect(goodReasonSentence(reason, ctx())).toBe(want);
-  });
+  }));
 });
 
 describe('a sentence for every fact, none of which stops an add', () => {
@@ -44,9 +45,9 @@ describe('a sentence for every fact, none of which stops an add', () => {
   it('covers every code', () => {
     expect(new Set(cases.map(([r]) => r.code))).toEqual(new Set(GOOD_FACT_CODES));
   });
-  it.each(cases.map(([r, want]) => [r.code, r, want]))('%s', (_code, fact, want) => {
+  it('every row: %s', () => everyRow(cases.map(([r, want]) => [r.code, r, want]), (_code, fact, want) => {
     expect(goodFactSentence(fact, ctx())).toBe(want);
-  });
+  }));
   it('the warning beside "Add anyway", in the chair\'s form', () => {
     expect(goodForceWarning('Eastwick')).toBe('Eastwick would not be forged with this export, so parts of the settlement may stop adding up.');
   });
@@ -67,12 +68,12 @@ describe('a sentence for every reason and fact of an import (F7 (d))', () => {
     expect(new Set(reasons.map(([r]) => r.code))).toEqual(new Set(IMPORT_REASON_CODES));
     expect(new Set(facts.map(([r]) => r.code))).toEqual(new Set(IMPORT_FACT_CODES));
   });
-  it.each(reasons.map(([r, want]) => [r.code, r, want]))('%s', (_code, reason, want) => {
+  it('every row: %s', () => everyRow(reasons.map(([r, want]) => [r.code, r, want]), (_code, reason, want) => {
     expect(importReasonSentence(reason, ctx())).toBe(want);
-  });
-  it.each(facts.map(([r, want]) => [r.code, r, want]))('fact %s', (_code, fact, want) => {
+  }));
+  it('fact %s', () => everyRow(facts.map(([r, want]) => [r.code, r, want]), (_code, fact, want) => {
     expect(importFactSentence(fact, ctx())).toBe(want);
-  });
+  }));
   it('the warning beside "Add anyway" for an import, in the chair\'s form', () => {
     expect(importForceWarning('Eastwick')).toBe('Eastwick would not be forged with this import, so parts of the settlement may stop adding up.');
   });

@@ -196,64 +196,64 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 // the budget (densityFactor still forced to 1), by the causes the recording's shift records name: every power that can stand on its list, each
 // house deciding for itself in a crisis, the British spelling of every pool, the reworded lines. Captured by this file's own loop, twice and equal.
 const BEFORE = Object.freeze([
-  'c36dce441bb1a707', // 0
-  '64c655e88e21cf81', // 1
-  '6ef5b4e183c04c70', // 2
-  '5d5ba65e4cfbd53f', // 3
+  'bfb6672f1a2e5df7', // 0
+  '85676f712df5581b', // 1
+  'ca05f76cb8e09d80', // 2
+  '0894311cd0d2e041', // 3
   '57403eaa23f2f2f4', // 4
-  'df53d8162b4f078a', // 5
-  'a71f0d32fd692840', // 6
-  'cc0b74889f4187c0', // 7
+  '5f3fb75ce6e762ca', // 5
+  '7c6fb70b9aedc108', // 6
+  'c827a71101a4f5be', // 7
   '16901cd7255615cb', // 8
-  'ebc930b118419be2', // 9
-  'e167f6632970ba3c', // 10
+  'a178a8288f57502a', // 9
+  '29f2f8b2ff24073a', // 10
   'e684127c243ef170', // 11
-  'b104fe1568237758', // 12
+  '328590f2bb816467', // 12
   'c5fc6e169d2e0a19', // 13
   '314a32bb85b78102', // 14
   '64a20d522f7ce875', // 15
   'e0e94dd45f6f8902', // 16
   'b55fd16cbfa718d7', // 17
-  '971528b739198d24', // 18
+  'efb2fe73f386df4c', // 18
   '56567f69e52a5509', // 19
   '4ee6828d33a4cc32', // 20
-  '5f2f5f044fb09dad', // 21
-  '7c9e0b2698a26ea3', // 22
+  '7e3600308e727e47', // 21
+  'c3bc166e0e8958c5', // 22
   'd787e640a18f9fb3', // 23
-  '64dc4d3260415406', // 24
+  'aedd2b5c225d030a', // 24
   'b9fc8671951b1ca4', // 25
   '9484542ede318a4b', // 26
-  '09cce365e3a706b1', // 27
+  'be45de537dd21081', // 27
   '70663a59927893f7', // 28
   '02c4c085ba0ca128', // 29
-  '0d5ea65122c1bf39', // 30
-  'c65a52975b93e577', // 31
+  'd8f1097de83ca3e8', // 30
+  '30efd5215228a001', // 31
   '36d66b8c3e085ca7', // 32
-  '998cbe646449a944', // 33
+  '09295d15da7d0b65', // 33
   '60d5f950f62ec6f5', // 34
   '58b353e93da03bda', // 35
-  'c6d308fda33e531d', // 36
-  'f2c4d81b4502b4d6', // 37
-  '5d986d09f454e2ed', // 38
+  'e79d05d51f909435', // 36
+  '4f7f62da0d75e733', // 37
+  '9d4b9b886289aabc', // 38
   'dd0d305544e2e90e', // 39
-  '5b9555cc10e2ba75', // 40
+  '53f18b7f8fcb41c4', // 40
   '62c262e14200e063', // 41
-  'eebc141f6ce501d0', // 42
+  'ce41731a6ef43c93', // 42
   'f98cdc3643ee5163', // 43
   '31600d56e2df29f2', // 44
-  'c8250c8fab8f41a9', // 45
+  'b074878450133f7f', // 45
   '571ea7010667b440', // 46
-  '79264ab0cf08253a', // 47
-  '44daab8b254e2820', // 48
-  '89775a2672581c6e', // 49
-  'b53f2382f44de70d', // 50
-  '43900b871d6e25c7', // 51
-  '1c1768ebe413e547', // 52
+  '1c3a68ed0b93d48d', // 47
+  '3ff3dd9051d1d43d', // 48
+  'c09b03530b48fcf4', // 49
+  'ae9b9e2452f2af31', // 50
+  'bfc29fdf0dfdcbce', // 51
+  '728566babc31ac61', // 52
   'f94ff6d81d94d9cc', // 53
   '6e9d9b53138c443d', // 54
-  '0826933b75004d2b', // 55
-  'dd3209cd8fa8c38f', // 56
-  '7badfb3419fc92e9', // 57
+  '5adb3ba82683e178', // 55
+  '8edf354528df7e67', // 56
+  'f9b637ee6ff49064', // 57
   'ce8bcdf87b32e488', // 58
   '079786554887a75d', // 59
 ]);

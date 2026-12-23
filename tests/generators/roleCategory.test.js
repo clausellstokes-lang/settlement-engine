@@ -60,6 +60,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const NPC_GENERATOR_SRC = readFileSync(
   join(dirname(fileURLToPath(import.meta.url)), '../../src/generators/npc/powerBand.js'),
@@ -108,14 +109,14 @@ describe('setting-agnostic role renames are mechanically inert', () => {
     expect(arrayLiteral('MID_POWER')).toContain('priest');
   });
 
-  it.each([
+  it('%s -> %s classifies identically everywhere', () => everyRow([
     ['Parish Priest', 'Priest'],
     ['Templar Commander', 'Temple Guard Commander'],
     ['Wandering Friar', 'Wandering Monk'],
     ['Deacon/Curate', 'Under-Chaplain'],
-  ])('%s -> %s classifies identically everywhere', (before, after) => {
+  ], (before, after) => {
     expect(classifiersFor(after)).toEqual(classifiersFor(before));
-  });
+  }));
 
   it('⚠ Temple Guard Commander holds only because MILITARY precedes RELIGIOUS', () => {
     // The one rename whose stability is ORDER-DEPENDENT rather than absent-label. It
@@ -156,7 +157,7 @@ describe('setting-agnostic role renames are mechanically inert', () => {
 // ── 1. roleToCategory ─────────────────────────────────────────────────────────
 
 describe('roleToCategory', () => {
-  it.each([
+  it('classifies %s as %s', () => everyRow([
     ['Mayor', 'government'],
     ['Chief Magistrate', 'government'],
     ['Council Member', 'government'],
@@ -174,9 +175,9 @@ describe('roleToCategory', () => {
     ['Master Blacksmith', 'crafts'],
     ['Land Agent', 'noble'],
     ['Baron/Baroness', 'noble'],
-  ])('classifies %s as %s', (role, expected) => {
+  ], (role, expected) => {
     expect(roleToCategory(role)).toBe(expected);
-  });
+  }));
 
   it('matches the most specific keyword first (no generic shadowing)', () => {
     // 'lord' (noble) must not swallow 'crime lord' (criminal); 'official'
@@ -320,12 +321,12 @@ describe('generateNPCs determinism after metadata-driven matching', () => {
   };
   const config = { culture: 'germanic', stressTypes: ['infiltrated'], priorityCriminal: 70, priorityMagic: 60 };
 
-  it.each(['det-1', 'det-2', 'det-3', 'det-seed-x'])('same seed ⇒ identical NPCs (%s)', (seed) => {
+  it('same seed ⇒ identical NPCs (%s)', () => everyRow(['det-1', 'det-2', 'det-3', 'det-seed-x'], (seed) => {
     const a = npcsWithSeed(seed, settlement, 'germanic', config);
     const b = npcsWithSeed(seed, settlement, 'germanic', config);
     expect(JSON.stringify(b)).toBe(JSON.stringify(a));
     expect(a.length).toBeGreaterThan(0);
-  });
+  }));
 
   it('a roster with criminal/magic/religion institutions is internally consistent with the flags', () => {
     expect(institutionCategoryFlags(settlement.institutions)).toEqual({

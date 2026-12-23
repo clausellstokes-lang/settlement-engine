@@ -33,6 +33,7 @@ const NAMED = Object.freeze({
   'src/components/compendium/CatalogTabs.jsx': 'the Compendium: a browse of the catalogue with no town in view prints the neutral name',
   'src/components/compendium/institutionSearchEntries.js': 'the Compendium\'s search entries: no town in view',
   'src/components/compendium/customContentPrinted.js': 'the Compendium: the maker\'s own content page, no town in view (rows 1411, 1426)',
+  'src/components/admin/usage/pickedNames.js': 'the developer page\'s list of the catalogue\'s names behind the codes of names_picked (USAGE 1): no town in view',
   'src/components/generate/formNames.js': 'the form\'s lists, before any town is made: no town in view',
   'src/generators/economy/viability.js': 'writes a stored sentence at birth; nothing stored moves; read at print by unit 4 (CN-5)',
   'src/generators/people/goals.js': 'writes a stored sentence at birth (a goal); nothing stored moves; read at print by unit 4 (CN-5)',

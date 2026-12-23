@@ -4,9 +4,8 @@
  * these. Read by domain/editKit/ready/crimePattern.js alone: no birth draws them.
  *
  * THE KEYS are every `type` that writer can write, spelt as it spells them (`Religious fraud`, the trade in relics, and `religious fraud`,
- * the false conversions of a change of faith, are two): the kinds of ordinary days and the kinds a crisis brings stand in two tables.
- * The type's name is printed beside the line, so no line says it. Each line says what people see of it, is true with or without anyone
- * who keeps order, and is no longer than the page prints of a pattern (200 letters).
+ * the false conversions of a change of faith, are two). The type's name is printed beside the line, so no line says it. Each line says what
+ * people see of it, is true with or without anyone who keeps order, and is no longer than the page prints of a pattern (200 letters).
  * A line of travellers or of loads that come by road excludes a siege.
  */
 const OF_ORDINARY_DAYS = Object.freeze({
@@ -384,4 +383,6 @@ const OF_A_CRISIS = Object.freeze({
   ]),
 });
 
+// Two tables, one roll: the trade in relics and the false conversions differ in their first letter alone, and no table of the site's data
+// holds two such keys (scripts/find-duplicate-keys.js).
 export const CRIME_PATTERN_LINES = Object.freeze({ ...OF_ORDINARY_DAYS, ...OF_A_CRISIS });

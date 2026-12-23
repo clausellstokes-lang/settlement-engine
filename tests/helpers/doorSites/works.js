@@ -46,4 +46,6 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/settlements/CampaignFolder.jsx', doors: ['realm'], cure: 'withheld', what: "the campaign folder's links between settlements and its Import notes (MEND 1 (F8))" },
   { file: 'src/components/settlements/SettlementCard.jsx', doors: ['realm'], cure: 'withheld', what: "what a link does to a settlement, and the changes it carries, on the Library's card (MEND 1 (J))" },
   { file: 'src/config/pageBackgrounds.js', doors: ['custom-content'], cure: 'withheld', what: "the custom content page's own paper and width (row 1447)" },
+  // LISTED 2026-12-23 (RUN 13): the developer page's new tab (ee73527b65).
+  { file: 'src/components/admin/usage/PeopleTab.jsx', doors: ['realm'], cure: 'withheld', what: "the staff's figures about worlds, on What people do" },
 ]);

@@ -105,7 +105,8 @@ describe('127-31 F3: EVERY READ OF A PERSON\'S `gender` OUTSIDE THE MINT IS ONE 
       [join('src', 'data', 'faceHonorifics.js')]: 5,
       [join('src', 'data', 'holderTitleForms.js')]: 4,
       [join('src', 'data', 'people', 'personMention.js')]: 8,
-      [join('src', 'domain', 'display', 'galleryVeil.js')]: 1,
+      // the veil's key list, moved out of galleryVeil.js into its own leaf by b077d8c031 (2026-12-23)
+      [join('src', 'domain', 'display', 'cardKinds.js')]: 1,
       // RULING 127-42 (the fourteenth chair, 2026-12-02; vetoable, on the owner's list; JOIN B, JB-9 (1b)): 124d's K12-S3
       // `withLaterMentions` hands the record's cards ({ name, gender, role }) to `personMention.js :: secondMentions` for the
       // PRONOUN of a later mention, the same use as personMention.js's own listed reads; no title or honorific is formed from

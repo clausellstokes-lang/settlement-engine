@@ -251,6 +251,9 @@ test.describe('no button shows its box', () => {
       const page = await ctx.newPage();
       if (block) await page.route(LATE_CHUNK, (r) => r.abort());
       await signedIn(page, '/create');
+      // RE-AIMED (RUN 13, 2026-12-23): both pages are read once their own controls stand. OLD a wait by the clock alone, so a slow first load was read
+      // before its stations were drawn and stood against a page that had them.
+      await page.locator('.sf-gauge-station').first().waitFor({ state: 'visible', timeout: 30_000 });
       if (!block) await page.waitForFunction(() => document.querySelectorAll('[data-blot-hit]').length > 0, null, { timeout: 20_000 });
       await page.waitForTimeout(1500);
       const rects = await page.evaluate(() => [...document.querySelectorAll('.sf-btn, .sf-gauge-station')].map((el) => { const r = el.getBoundingClientRect(); return [Math.round(r.left * 10) / 10, Math.round(r.top * 10) / 10, Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10]; }));

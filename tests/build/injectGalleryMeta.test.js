@@ -21,6 +21,7 @@ import {
 import { sharedDossierLine } from '../../src/lib/sharedDossierLine.js';
 import { TIER_ORDER } from '../../src/data/constants.js';
 import { TIER_STOCK_IMAGES, tierStockImage } from '../../src/domain/display/tierStockImage.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const SUPA = 'https://proj.supabase.co';
 
@@ -126,8 +127,10 @@ describe('buildGalleryMeta', () => {
     const shell = SAMPLE_HTML.replace('<meta name="twitter:card"', '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta name="twitter:card"');
     const out = injectGalleryMeta(shell, buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', summary: '"><script>x</script>' }, { origin: ORIGIN }));
     expect(out).toContain(`<meta property="og:image" content="${ORIGIN}${TIER_STOCK_IMAGES.village}" />`);
+    // anchored: the line above finds the card's own picture in the same page
     expect(out).not.toMatch(/og:image:(?:width|height)/);
     expect(out).toContain('content="Oakmere: a settlement shared on SettlementForge"');
+    // anchored: the line above finds the card's own words in the same page
     expect(out).not.toContain('<script>x');
     // the house card keeps its own size
     expect(injectGalleryMeta(shell, { image: `${ORIGIN}/og-craft.png` })).toMatch(/og:image:width" content="1200"/);
@@ -354,13 +357,13 @@ describe('the shared line and its twin (crawler head = client head)', () => {
 describe('twin parity (crawler head = client head)', () => {
   const REPO = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
-  test.each([
+  test('the crawler\'s line, whatever terrain the record holds (%#)', () => everyRow([
     [{ config: { terrainType: 'riverside', terrain: 'coastal' } }, undefined, 'Oakmere, a town. Forged and shared on SettlementForge.'],
     [{ config: { terrainType: 'hills' }, population: 141 }, 'auto', 'Oakmere, a town of 141 people. Forged and shared on SettlementForge.'],
     [{ config: { terrain: 'river_valley' }, population: 1200 }, undefined, 'Oakmere, a town of 1,200 people. Forged and shared on SettlementForge.'],
-  ])('the crawler\'s line, whatever terrain the record holds (%#)', (settlement, terrain, want) => {
+  ], (settlement, terrain, want) => {
     expect(buildGalleryMeta('oakmere', { name: 'Oakmere', tier: 'town', terrain, settlement }, { origin: ORIGIN }).description).toBe(want);
-  });
+  }));
 
   test('a size as its page writes it, and a fact that is not known left out', () => {
     expect(sharedDossierLine({ name: 'Wick', tier: 'thorp', population: 41 })).toBe('Wick, a thorpe of 41 people. Forged and shared on SettlementForge.');
@@ -452,6 +455,7 @@ describe('the served head of a shared settlement', () => {
     const { html, asked } = await served({ get_gallery_dossier: [ROW], get_gallery_summaries: [] });
     expect(html).toContain('content="Oakmere, a town of 640 people. Forged and shared on SettlementForge."');
     expect(html).toContain(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
+    // anchored: the lines above find the card's own words and picture in the same page
     expect(html).not.toMatch(/never-said|not_this_one/);
     expect(html).toContain('<meta property="og:title" content="Oakmere" />');
     expect(asked).toEqual([['get_gallery_dossier', { dossier_slug: 'oakmere' }], ['get_gallery_summaries', { p_slugs: ['oakmere'] }]]);

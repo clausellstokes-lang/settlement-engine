@@ -6,6 +6,7 @@ import {
 } from '../../src/domain/worldPulse/candidateEvents.js';
 import { simulateCampaignWorldInterval } from '../../src/domain/worldPulse/index.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const NOW = '2026-06-01T00:00:00.000Z';
 
@@ -88,9 +89,7 @@ describe('pending proposal semantic hold guard', () => {
     expect(result).toEqual([otherFaction, otherSettlement, otherInstitution]);
   });
 
-  test.each(['applied', 'dismissed', 'expired'])(
-    'a %s proposal releases the semantic hold and makes the candidate eligible again',
-    (status) => {
+  test('a %s proposal releases the semantic hold and makes the candidate eligible again', () => everyRow(['applied', 'dismissed', 'expired'], (status) => {
       const prior = governmentChallenge({ tick: 5 });
       const eligible = governmentChallenge({ tick: 6 });
       const candidates = [eligible];
@@ -99,7 +98,7 @@ describe('pending proposal semantic hold guard', () => {
         candidates,
         { proposals: [proposal(prior, status)] },
       )).toBe(candidates);
-    },
+    }),
   );
 
   test('unknown unanchored shapes fail safe instead of becoming a candidate-type throttle', () => {

@@ -20,6 +20,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generateAvailableServices } from '../../src/generators/servicesGenerator.js';
 import { getInstFlags } from '../../src/generators/priorityHelpers.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const KEYS_LC = new Map(Object.keys(INSTITUTION_SERVICES).map((k) => [k.toLowerCase(), k]));
 
@@ -117,7 +118,7 @@ describe('dedicated INSTITUTION_SERVICES entry wins the lookup', () => {
     ['Shipyard', 'Economy', ['International shipping', 'Customs brokerage']],
   ];
 
-  it.each(CASES)('%s surfaces only its own dedicated services', (name, category, legacyNames) => {
+  it('%s surfaces only its own dedicated services', () => everyRow(CASES, (name, category, legacyNames) => {
     const ownKeys = new Set(Object.keys(INSTITUTION_SERVICES[name]));
     // The legacy roster is the whole content of this case row: an empty one would make
     // every exclusion below vacuous, so its liveness is asserted once, up front.
@@ -131,7 +132,7 @@ describe('dedicated INSTITUTION_SERVICES entry wins the lookup', () => {
       }
     });
     expectNoSeedFailures(failures, `${name} surfaces only its own dedicated services`);
-  });
+  }));
 });
 
 // ── Behavior: defence services are not crime-gated ───────────────────────────

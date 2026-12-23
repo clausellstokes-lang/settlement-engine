@@ -103,7 +103,7 @@ const pair = (rule, claim, state, why, opts = {}) => ({
 // calm-times law prose (the controls C8611 C14349 C26333 C28848 C26311 C219464; bar read C42116)
 // PROSE-E (CHAIR-2026-11-23-N70): DS-DEF-2 full legal chain v1 re-worded in place, "people expect a hearing, not a beating" ->
 // "the accused can expect a hearing, not a beating"; the same calm-law claim, so the pin reads both words.
-const CALM_LAW = /\b((?:people|the accused can) expect a hearing, not a beating|A functioning court and prison mean crimes carry real consequences|The old families keep the peace|A thief is known by name within a day|Thieves here know that the court sits and the cells are real|With a working court, organised crime treads carefully)\b/;
+const CALM_LAW = /\b((?:people|the accused can) expect a hearing, not a beating|A functioning court and prison mean crimes carry real consequences|The old families keep the peace|A thief is known by name within a day|Thieves here know that the court sits and the cells are real|With a working court, organized crime treads carefully)\b/;
 // the line that says crime is kept down / quiet (C143088 C43177)
 const CRIME_KEPT_DOWN = /\b(enforcement keeps it down and keeps it from growing|keeps the streets quiet because trouble brings the law|Crime exists but is well-managed)\b/;
 // the diffuse claims, strong (no organisation at all) and limited
@@ -196,9 +196,9 @@ export const RULES = [
     (T) => find(T, /\b(people under arms and its works are both in good order|the soldiers who belong on them)\b/),
     (h, ag) => `the page prints "${ag.sentence}"; this line says too few people man the walls`),
 
-  // the shadow economy's "same organised hands" against the Defense tab's diffuse structure (C213284)
-  pair('9a.hands', /\bgoes through the same organised hands each time\b/,
-    (T, W) => (W.structureWord && !ORG_STRUCT.test(W.structureWord) ? W.structure : find(T, /\b(No single dominant organisation|Several gangs may be competing|Gangs may be at odds)\b/)),
+  // the shadow economy's "same organized hands" (both words as the pools write them today, ea521f2beb) against the Defense tab's diffuse structure (C213284)
+  pair('9a.hands', /\bgoes through the same organized hands each time\b/,
+    (T, W) => (W.structureWord && !ORG_STRUCT.test(W.structureWord) ? W.structure : find(T, /\b(No single dominant organization|Several gangs may be competing|Gangs may be at odds)\b/)),
     (h, ag) => `the Defense tab prints "${ag.sentence || ag.text}"; this line says one organised hand takes the off-book trade`),
 
   // the forces "well paid" against the page's own cut pay (C51048)

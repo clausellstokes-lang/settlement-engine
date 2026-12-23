@@ -188,7 +188,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
         const hits = await corner();
         if (hits.length) faults.push(`${width} at ${y}: the panel meets ${hits.join(', ')}`);
       }
-      await scrollTo(page, 0); // RE-AIMED BY FIRST SCREEN 5: "Hide" pressed where the box stands (it fades at the page's end, the box form's)
+      await scrollTo(page, 0); // RE-AIMED BY FIRST SCREEN 5: "Hide" pressed where the box stands, at the page's head
       await page.locator('.lk-dr > details > summary').click();
       const h = await page.evaluate(measure, true);
       if (Math.abs(h.column.left - h.frame.left) > 1 || Math.abs(h.column.width - h.frame.width) > 1) faults.push(`${width} hidden: the column ${h.column.left}+${h.column.width} in the frame ${h.frame.left}+${h.frame.width}`);

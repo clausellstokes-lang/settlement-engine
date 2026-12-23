@@ -6,6 +6,7 @@
  */
 import { describe, expect, test, vi } from 'vitest';
 import { applyTownChange, kindsByWord, runTownChange } from '../../../src/domain/townEdit/door.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const deepFreeze = (v) => {
   if (v && typeof v === 'object' && !Object.isFrozen(v)) {
@@ -67,11 +68,11 @@ describe('town editor: the one door', () => {
     expect(JSON.stringify(two)).toBe(JSON.stringify(one));
   });
 
-  test.each([
+  test('T3: a canon town (%s) is refused and no kind runs', () => everyRow([
     ['phase on the row', { phase: 'canon' }],
     ['a canon stamp on the row', { canonizedAt: 1765000000000 }],
     ['the campaign state', { campaignState: { phase: 'canon' } }],
-  ])('T3: a canon town (%s) is refused and no kind runs', (_label, over) => {
+  ], (_label, over) => {
     const apply = vi.fn(renameGoal.apply);
     const kinds = kindsByWord({ k: { kind: 'test-set-goal', apply } });
     const save = deepFreeze(makeSave(over));
@@ -79,7 +80,7 @@ describe('town editor: the one door', () => {
     expect(runTownChange(kinds, save, CHANGE)).toEqual({ ok: false, code: 'canon_locked' });
     expect(apply).not.toHaveBeenCalled();
     expect(JSON.stringify(save)).toBe(before);
-  });
+  }));
 
   test('T3: a canon stamp on the record itself is refused too', () => {
     const save = makeSave();
@@ -98,7 +99,7 @@ describe('town editor: the one door', () => {
     expect(runTownChange(KINDS, save, { ...CHANGE, id: 'npc_nobody' })).toEqual({ ok: false, code: 'no_such_person' });
   });
 
-  test.each([
+  test('a kind whose delta has %s is refused as bad_delta', () => everyRow([
     ['no list', undefined],
     ['an unknown op', [{ op: 'move', thing: { kind: 'person', id: 'npc_mill' }, cause: 't' }]],
     ['an unknown kind of thing', [{ op: 'add', thing: { kind: 'castle', name: 'x' }, cause: 't' }]],
@@ -106,12 +107,12 @@ describe('town editor: the one door', () => {
     ['an institution named by id', [{ op: 'remove', thing: { kind: 'institution', id: 'x' }, cause: 't' }]],
     ['a field on an add', [{ op: 'add', thing: { kind: 'person', id: 'npc_x' }, field: 'goal', cause: 't' }]],
     ['no cause', [{ op: 'change', thing: { kind: 'power', name: 'Council' } }]],
-  ])('a kind whose delta has %s is refused as bad_delta', (_label, delta) => {
+  ], (_label, delta) => {
     const kinds = kindsByWord({ k: { kind: 'test-bad', apply: (s) => ({ ok: true, settlement: s, delta }) } });
     const result = runTownChange(kinds, deepFreeze(makeSave()), { kind: 'test-bad' });
     expect(result.ok).toBe(false);
     expect(result.code).toBe('bad_delta');
-  });
+  }));
 
   test('D-1: a kind that throws is refused as kind_failed, with the fault\'s message, and the town is unchanged', () => {
     const kinds = kindsByWord({ k: { kind: 'test-throw', apply: () => { throw new Error('broke inside'); } } });
@@ -128,16 +129,16 @@ describe('town editor: the one door', () => {
     expect(runTownChange(KINDS, deepFreeze(makeSave()), CHANGE).left).toEqual([]);
   });
 
-  test.each([
+  test('D-2: a kind whose left has %s is refused as bad_left', () => everyRow([
     ['not a list', 'x'],
     ['an op on a line', [{ op: 'add', thing: { kind: 'person', id: 'npc_x' }, cause: 't' }]],
     ['no cause', [{ thing: { kind: 'person', id: 'npc_x' } }]],
     ['a person named by name', [{ thing: { kind: 'person', name: 'Ada' }, cause: 't' }]],
     ['an empty where', [{ thing: { kind: 'part', name: 'stress' }, cause: 'role_empty', where: '' }]],
-  ])('D-2: a kind whose left has %s is refused as bad_left', (_label, left) => {
+  ], (_label, left) => {
     const kinds = kindsByWord({ k: { kind: 'test-left', apply: (s) => ({ ok: true, settlement: s, delta: [], left }) } });
     expect(runTownChange(kinds, deepFreeze(makeSave()), { kind: 'test-left' }).code).toBe('bad_left');
-  });
+  }));
 
   test('two kinds of one word, or a module without { kind, apply }, make the table unusable', () => {
     expect(() => kindsByWord({ a: renameGoal, b: renameGoal })).toThrow(/two kinds/);

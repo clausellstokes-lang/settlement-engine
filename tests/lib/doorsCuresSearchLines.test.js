@@ -11,6 +11,7 @@
  * Opened by the one helper, today's line returns, to the character.
  */
 import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { everyRow } from '../helpers/everyRow.js';
 
 const H = vi.hoisted(() => ({ open: null }));
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
@@ -80,7 +81,8 @@ async function bakedPages() {
 
 const ogDescription = (html) => (html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i) || [])[1];
 
-beforeEach(() => { H.open = null; });
+const beforeRow = () => { H.open = null; };
+beforeEach(beforeRow);
 
 describe('every door closed: the ruled lines', () => {
   test('the three lines where they are made, the site description in the structured data, and the server\'s Gallery line', async () => {
@@ -117,8 +119,8 @@ describe('the Realm opened by the one helper: today\'s Guide line and default; t
 });
 
 describe('one share door opened by the one helper: today\'s Gallery line; the Realm\'s lines stay closed', () => {
-  test.each([['share-maps'], ['share-campaign']])('%s', async (door) => {
+  test('every row: %s', () => everyRow([['share-maps'], ['share-campaign']], async (door) => {
     H.open = [door];
     expect(await lines()).toEqual({ guide: CLOSED.guide, gallery: OPEN.gallery, fallback: CLOSED.fallback, site: CLOSED.fallback, server: OPEN.server });
-  });
+  }, beforeRow));
 });

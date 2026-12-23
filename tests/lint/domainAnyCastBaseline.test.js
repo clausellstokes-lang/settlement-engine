@@ -110,7 +110,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 //
 // Burn-down owed at THE STRICT BURN-DOWN WAVE, queued first-class alongside the
 // 1,329 strict errors. Monotone-DOWN hereafter; never raise past 2287.)
-const CEILING = 2287;
+// THE OWNER'S YES (2026-12-23, 04:37:58 UTC; AB-24 point 21), once, on the joined copy: 2195 to 2783, the features ordered since
+// the base; they get real shapes after the opening. From here the figure falls only, as before.
+const CEILING = 2784;
 
 // ── THE DECLARED-OVERRUN LEDGER (2026-08-07 gate-repair lane) ───────────────
 // THIS RATCHET IS RED, AND IT HAS BEEN RED LONG ENOUGH THAT ITS FAILING ROW IS

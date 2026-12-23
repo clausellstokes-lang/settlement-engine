@@ -15,13 +15,16 @@ vi.mock('../../src/lib/analytics.js', () => ({
 
 import {
   countBand, deriveGenerationId, generationFingerprint,
-  recordGenerationMilestone, GENERATION_MILESTONES,
+  recordGenerationMilestone, GENERATION_MILESTONES, KNOWN_STRESSES,
 } from '../../src/lib/generationTelemetry.js';
+import { CRISIS_KINDS } from '../../src/domain/facts/crisisKind.js';
+import { CONDITION_ARCHETYPE_TEMPLATES } from '../../src/domain/activeConditions.js';
+import { buildStressorPickerItems } from '../../src/domain/stressorPicker.js';
 
 const sampleSettlement = () => ({
   tier: 'town',
   config: { terrainType: 'coastal' },
-  stressors: [{ type: 'banditry' }, { type: 'famine' }, { type: 'banditry' }],
+  stressors: [{ type: 'insurgency' }, { type: 'famine' }, { type: 'insurgency' }],
   activeConditions: [{ archetype: 'plague' }],
   // ⚠ THE ROOT `plotHooks` / `supplyChains` ARRAYS THIS FIXTURE CARRIED WERE A
   // SHAPE THE CORPUS NEVER EMITS. Nothing writes either key on a settlement root,
@@ -32,7 +35,7 @@ const sampleSettlement = () => ({
   npcs: [{ name: 'A', plotHooks: [{}, {}] }],
   economicViability: { plotHooks: [{}] },
   history: { historicalEvents: [{ plotHooks: [{}] }] },
-  economicState: { prosperity: 'struggling', activeChains: [{}, {}] },
+  economicState: { prosperity: 'Struggling', activeChains: [{}, {}] },
   powerStructure: { factions: [{}], conflicts: [{}, {}] },
   neighbourNetwork: [{}],
 });
@@ -75,8 +78,8 @@ describe('generationFingerprint', () => {
     const fp = generationFingerprint(sampleSettlement());
     expect(fp.tier).toBe('town');
     expect(fp.terrain_class).toBe('coastal');
-    expect(fp.prosperity).toBe('struggling');
-    expect(fp.stress_types).toEqual(['banditry', 'famine', 'plague']); // sorted, unique
+    expect(fp.prosperity).toBe('Struggling');
+    expect(fp.stress_types).toEqual(['famine', 'insurgency', 'plague']); // sorted, unique
     expect(fp.hook_count_band).toBe('some');   // 4 hooks
     expect(fp.chain_count_band).toBe('low');   // 2 chains
     expect(fp.has_factions).toBe(true);
@@ -85,6 +88,22 @@ describe('generationFingerprint', () => {
     expect(fp.has_hooks).toBe(true);
     expect(fp.has_neighbours).toBe(true);
     expect(fp.has_supply_chains).toBe(true);
+  });
+
+  // Privacy: "The summary names no place and no person, and holds nothing you wrote."
+  it('says a crisis its maker named, and any value outside the lists, as "other" and never as it was written', () => {
+    const fp = generationFingerprint({
+      tier: 'Greyhollow', config: { terrainType: 'my moor' }, economicState: { prosperity: 'gone since Anna died' },
+      stressors: [{ type: 'The Curse of Anna Voss', isCustom: true }, { type: 'rats' }, { type: 'famine' }], activeConditions: [{ archetype: 'grief' }],
+    });
+    expect(fp.stress_types).toEqual(['famine', 'other']);
+    expect([fp.tier, fp.terrain_class, fp.prosperity]).toEqual(['other', 'other', 'other']);
+    expect(JSON.stringify(fp)).not.toMatch(/Anna|Greyhollow|moor|rats|grief/);
+  });
+
+  it('knows every crisis and condition of the catalogues, and no other word', () => {
+    const ours = [...CRISIS_KINDS, ...Object.keys(CONDITION_ARCHETYPE_TEMPLATES), ...buildStressorPickerItems([], []).map((item) => item.key)];
+    expect([...KNOWN_STRESSES]).toEqual([...new Set(ours)].sort());
   });
 
   it('carries no banned (free-text/PII) keys', () => {

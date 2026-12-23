@@ -111,6 +111,7 @@ import {
   governedLegacyDetectorSha256,
   scannerToolDigestOf,
 } from '../../scripts/lib/observed-shape-governance.mjs';
+import { everyRow } from '../helpers/everyRow.js';
 
 const SHA = '1'.repeat(40);
 const HASH = 'a'.repeat(64);
@@ -282,7 +283,7 @@ describe('observed-shape schema-3 baseline envelope', () => {
     expect(validateSchema3Baseline(baseline)).toBe(baseline);
   });
 
-  test.each([
+  test('fails closed on %s', () => everyRow([
     ['missing migration genesis', (baseline) => { delete baseline.migrationReview; }],
     ['string count', (baseline) => { baseline.inventory['src/probe.js'][IDENTITY] = '1'; }],
     ['boolean count', (baseline) => { baseline.inventory['src/probe.js'][IDENTITY] = true; }],
@@ -319,9 +320,9 @@ describe('observed-shape schema-3 baseline envelope', () => {
     ['genesis target-inventory receipt drift', (baseline) => {
       baseline.migrationReview.targetInventoryDigest = 'f'.repeat(64);
     }],
-  ])('fails closed on %s', (_label, mutator) => {
+  ], (_label, mutator) => {
     expect(() => validateSchema3Baseline(mutateBaseline(mutator))).toThrow();
-  });
+  }));
 
   test('integrity-binds every persisted migration receipt field', () => {
     const baseline = validBaseline();
@@ -1020,7 +1021,7 @@ describe('observed-shape schema-6 baseline envelope', () => {
     }))).toThrow(/heuristic identity is malformed/);
   });
 
-  test.each([
+  test('fails closed on %s', () => everyRow([
     ['a schema-3 envelope', (baseline) => { baseline.schema = RETIRED_EXACT_BASELINE_SCHEMA; }],
     ['missing migration genesis', (baseline) => { delete baseline.migrationReview; }],
     ['string count', (baseline) => { baseline.inventory['src/probe.js'][LEAF_IDENTITY] = '1'; }],
@@ -1071,9 +1072,9 @@ describe('observed-shape schema-6 baseline envelope', () => {
     ['genesis target-inventory receipt drift', (baseline) => {
       baseline.migrationReview.targetInventoryDigest = 'f'.repeat(64);
     }],
-  ])('fails closed on %s', (_label, mutator) => {
+  ], (_label, mutator) => {
     expect(() => validateSchema6Baseline(mutateSchema4(mutator))).toThrow();
-  });
+  }));
 
   test('integrity-binds every persisted migration receipt field', () => {
     const baseline = validSchema4Baseline();
@@ -1381,7 +1382,7 @@ describe('observed-shape schema-7 bank-by-rule envelope', () => {
     }
   });
 
-  test.each([
+  test('A5 fails closed on %s', () => everyRow([
     ['missing rowTags', (baseline) => { delete baseline.rowTags; }],
     ['empty per-file row', (baseline) => { baseline.rowTags['src/probe.js'] = {}; }],
     ['orphan identity', (baseline) => {
@@ -1405,12 +1406,12 @@ describe('observed-shape schema-7 bank-by-rule envelope', () => {
     ['extra tag field', (baseline) => {
       baseline.rowTags['src/probe.js'][LEAF_IDENTITY].extra = true;
     }],
-  ])('A5 fails closed on %s', (_label, mutator) => {
+  ], (_label, mutator) => {
     expect(() => validateSchema7Baseline(mutateSchema7(mutator))).toThrow();
     expect(() => validateSchema8Baseline(mutateSchema8(mutator))).toThrow();
     expect(() => validateSchema9Baseline(mutateSchema9(mutator))).toThrow();
     expect(() => validateSchema10Baseline(mutateSchema10(mutator))).toThrow();
-  });
+  }));
 
   test('A5 independently integrity-binds the sparse tag map', () => {
     const baseline = validSchema7Baseline();

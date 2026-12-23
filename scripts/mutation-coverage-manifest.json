@@ -740,7 +740,7 @@
     },
     "tests/generators/people/goalSentencesOnceInTown.test.js": {
       "kind": "rationale",
-      "rationale": "Introduced by GOALS-3 builder 7 (the chair's gate of 2026-11-20 12:32 UTC and rulings of 13:17 and 13:32 UTC), merged at 293edcb9e. It EXECUTES the pipeline over the lane measure's towns (seeds hxd-<size>-<i>, i < 50, every size) and asserts, from the deal's own receipts: (p) every goal sentence a town prints twice is held by an 'exhausted' card and the count per size is at or under the base's; (t) every PERSONALITY cell's draw modulus is d3937c3f8's 4, no pick holds a reserve line; (u) every card's goals are byte-identical to d3937c3f8's hashes (tests/fixtures/goal-hashes-d3937c3f8.json) except the movers the receipts name. Its subject is production output on 300+ births and the fixture pins the base byte for byte, so a regression in the rotation or the floor reds by town, sentence and card."
+      "rationale": "Introduced by GOALS-3 builder 7 (the chair's gate of 2026-11-20 12:32 UTC and rulings of 13:17 and 13:32 UTC), merged at 293edcb9e. It EXECUTES the pipeline over the lane measure's towns (seeds hxd-<size>-<i>, i < 50, every size) and asserts, from the deal's own receipts: (p) every goal sentence a town prints twice is held by an 'exhausted' card and the count per size is at or under the base's; (t) every PERSONALITY cell's draw modulus is d3937c3f8's 4, no pick holds a reserve line; (u) on all 300 towns, under both laws, a goal whose receipt marks no repeat and no refusal is the line its card drew, the wording read off the cells (tests/helpers/goalWording.mjs), and a planted repeat and a planted refusal are each named. Its subject is production output on 600 births, so a regression in the rotation or the floor reds by town, sentence and card."
     },
     "tests/generators/people/goalsNoRepeatedWording.test.js": {
       "kind": "rationale",
@@ -6536,6 +6536,18 @@
     "tests/security/wordsFollowARename.pglite.test.js": {
       "kind": "rationale",
       "rationale": "migration 259 on the whole chain. WHERE A WRITE RENAMES A POWER, THE MAKER'S WORDS GO WITH IT in that write: the power's own, and those of a quarrel, a tie or an item that bears its name, there and back again; where none or more than one answers, they stay where they are and are laid nowhere. Introduced by commit 1d0f8e7c34 (2026-12-22: \"fix-9 (259): HELD for READER 4 and READER 1: the maker's words for every text of the one table reach readers in place of the forged words, held back a\"); the lane's record names it (docs/chair/2026-12-21/twenty-fifth/words-and-eyes/STATE.md). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by DIAL 1 on 2026-12-22, where the whole copy was found without one."
+    },
+    "tests/lint/usageCodes.walker.test.js": {
+      "kind": "rationale",
+      "rationale": "THE REGISTRY OF THE USAGE CODES (src/lib/usageCodes.js) HELD AGAINST THE CALLS IN THE SOURCE: every code written in a call of the five helpers of src/lib/usage.js stands in the registry, and every code of the registry is handed somewhere. Introduced by commit d276726373 (2026-12-23: 'Telemetry (R118), part 3: what is counted, and the list of its names'). WHY RATIONALE, NOT kind:'mutation': it parses the real source on both sides of one list, so a code on one side alone reds it; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
+    },
+    "tests/security/usageTotals.pglite.test.js": {
+      "kind": "rationale",
+      "rationale": "migration 262 on the WHOLE chain as the hosted platform runs it (tests/security/hostedDefaultHarness.js): the totals of a day and the reports, their closed lists, the fold of fewer than three people, and the server's role alone may call any of it. Introduced by commit 13f459a726 (2026-12-23: 'Telemetry (R118), part 2: file 262, the totals and the reports'). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
+    },
+    "tests/security/privateMessages.pglite.test.js": {
+      "kind": "rationale",
+      "rationale": "migration 263 on the WHOLE chain, called in the browser's own role: a third person reaches nothing by any function, a search answers one and the same whoever is not found, the limits, the block, the closed account, and staff read a reported message alone. Introduced by commit 973a55ff54 (PRIVATE MESSAGES, 2026-12-23). WHY RATIONALE, NOT kind:'mutation': it loads the real migration chain into PGlite and asserts by EXECUTION, and each boot is heavy; no standing plant for it stands in the sweep. Row written by RUN 13 on 2026-12-23, where the joined copy was found without one."
     },
     "tests/ui/compendiumEntryCensus.test.jsx": {
       "kind": "rationale",

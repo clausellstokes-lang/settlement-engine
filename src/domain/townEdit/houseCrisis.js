@@ -63,7 +63,7 @@ import { familyOfInstitution, isNoPowerInstitution } from '../../data/institutio
 import { mintedFaceOf, NOBLE_BODY_FACE } from '../../generators/people/castPowers.js';
 import { isVeiledPower } from '../people/cardVeil.js';
 import { isCriminalPower } from '../people/allegiance.js';
-import { leaderlessLineOf, stressPowerRowOf } from '../people/stressPowerFaces.js';
+import { ownLeaderlessLineOf, stressPowerRowOf } from '../people/stressPowerFaces.js';
 import removePersonKind from './removePerson.js';
 import { joinsTheTown, personStream } from './addPerson.js';
 import { seatHeldThrough } from '../seat/changeOfRuler.js';
@@ -462,7 +462,7 @@ function applyCrisis(add, settlement, change) {
   const known = new Set(leftBefore.map((l) => JSON.stringify(l)));
   // R123: a power raised with nobody to speak for it says so in its own words (the old faith's rites are kept in secret)
   const speaksForItself = (/** @type {LeftLine} */ l) => l.cause === 'power_without_member' && !powersThen.has(String(l.thing.name))
-    && ruledByTheGrid(rec(settlement.config)) && !!leaderlessLineOf(settlement, String(l.thing.name));
+    && ruledByTheGrid(rec(settlement.config)) && !!ownLeaderlessLineOf(settlement, String(l.thing.name));
   for (const line of powersLeft(settlement)) if (!known.has(JSON.stringify(line)) && !speaksForItself(line)) left.push(line);
   if (seatHeld && !rec(seatCandidatesOf(settlement)[0]).id) {
     const power = nameOf(governingFactionOf(settlement));

@@ -15,6 +15,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** @param {string} seed @param {string} size @param {Record<string, number>} [laws] */
@@ -47,7 +48,7 @@ describe('D-7b: crime is the government only where more than a smuggling waypoin
   // Since 2026-12-23 (every major power for every settlement, 81215189b0) the waypoint's house puts Organized Crime on the list, so no birth of today
   // holds a waypoint and no criminal power (0 of 17 lone waypoints in 1,450 births). The case reads both: the town under the law before the grid of
   // governments, where no criminal power stands, and the town of today, where one does and the waypoint still makes no government
-  test.each([['the older law, no criminal power', { _seatLawVersion: 2 }, []], ['today, Organized Crime listed', {}, ['Organized Crime']]])('a waypoint\'s town (%s): no flag, and the birth writes none of its words', (_, laws, criminal) => {
+  test('a waypoint\'s town (%s): no flag, and the birth writes none of its words', () => everyRow([['the older law, no criminal power', { _seatLawVersion: 2 }, []], ['today, Organized Crime listed', {}, ['Organized Crime']]], (_, laws, criminal) => {
     const failures = collectSeedFailures(WAYPOINT, ([seed, size, stability, safetyLabel, crimeTypes]) => {
       const r = readOf(birth(seed, size, laws));
       expect(r.houses, `${seed}: its one criminal house (non-vacuity)`).toEqual(['Smuggling waypoint']);
@@ -59,7 +60,7 @@ describe('D-7b: crime is the government only where more than a smuggling waypoin
       expect(r.court, seed).toEqual([]);
     });
     expectNoSeedFailures(failures, 'a waypoint alone raises no criminal governance');
-  });
+  }));
 
   test('a town with a criminal power and its gangs: the flag stands, and its court with it', () => {
     const failures = collectSeedFailures(BORNE, ([seed, size]) => {

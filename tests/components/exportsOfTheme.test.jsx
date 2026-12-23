@@ -10,10 +10,12 @@ import TradeDynamicsPanel from '../../src/components/TradeDynamicsPanel.jsx';
 import { useStore } from '../../src/store/index.js';
 import { GOODS_MODIFIERS_BY_TIER } from '../../src/data/tradeGoodsData.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const GOOD = 'Enslaved persons';
 const INITIAL = useStore.getState();
-afterEach(() => { cleanup(); useStore.setState(INITIAL, true); });
+const afterRow = () => { cleanup(); useStore.setState(INITIAL, true); };
+afterEach(afterRow);
 
 const offered = (theme) => {
   useStore.setState({ goodsToggles: {}, config: { ...INITIAL.config, settType: 'town', ...theme } });
@@ -24,14 +26,13 @@ const offered = (theme) => {
 const all = Object.keys(GOODS_MODIFIERS_BY_TIER.town).length;
 
 describe('the exports of the chosen theme', () => {
-  test.each([['the page\'s first theme', {}, 1], ['heroic', { contentProfile: 'heroic' }, 1], ['grim', { contentProfile: 'grim' }, 0],
-    ['custom, slavery ticked', { contentProfile: 'custom', contentBoundaries: { slavery: true } }, 0], ['custom, none ticked', { contentProfile: 'custom', contentBoundaries: {} }, 1]])(
-    '%s', (_name, theme, withheld) => {
+  test('every row: %s', () => everyRow([['the page\'s first theme', {}, 1], ['heroic', { contentProfile: 'heroic' }, 1], ['grim', { contentProfile: 'grim' }, 0],
+    ['custom, slavery ticked', { contentProfile: 'custom', contentBoundaries: { slavery: true } }, 0], ['custom, none ticked', { contentProfile: 'custom', contentBoundaries: {} }, 1]], (_name, theme, withheld) => {
       expect(offered(theme)).toBe(all - withheld);
       expect(screen.queryAllByText(GOOD).length).toBe(1 - withheld);
       fireEvent.click(screen.getByRole('button', { name: 'Force all' }));
       expect(Object.keys(useStore.getState().goodsToggles).includes(`town_good_${GOOD}`), '"Force all" forces what is offered').toBe(!withheld);
-    });
+    }, afterRow));
 
   test('a force stored under another theme makes no such export; under a theme that allows it, it does', () => {
     const force = { [`town_good_${GOOD}`]: { allow: true, force: true, forceExclude: false }, 'town_good_Tanned leather': { allow: true, force: true, forceExclude: false } };

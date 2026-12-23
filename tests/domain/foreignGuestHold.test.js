@@ -12,6 +12,7 @@ import {
   openForeignGuestHold,
   restoreForeignGuestHold,
 } from '../../src/domain/worldPulse/foreignGuestHold.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const routeRef = (id = 'road:ash') => ({ id, name: `Road ${id}` });
 
@@ -218,9 +219,7 @@ describe('WR-7b foreign guest hold one-writer substrate', () => {
     expect(rows.map((row) => row.id)).toEqual(['hold:good-a', 'hold:good-b']);
   });
 
-  it.each(FOREIGN_GUEST_HOLD_CLOSE_REASONS)(
-    'closes through the one writer with explicit %s provenance and drops the empty key',
-    (closeReason) => {
+  it('closes through the one writer with explicit %s provenance and drops the empty key', () => everyRow(FOREIGN_GUEST_HOLD_CLOSE_REASONS, (closeReason) => {
       const otherLedger = closeReason === 'release' ? { keep: { value: 1 } } : null;
       const base = otherLedger
         ? { tick: 7, spatialLedgers: { unrelated: otherLedger } }
@@ -252,7 +251,7 @@ describe('WR-7b foreign guest hold one-writer substrate', () => {
       // absence-of-everything.
       // anchored: live closure proven by the changed/closure assertions above.
       else expect(closed.worldState).not.toHaveProperty('spatialLedgers');
-    },
+    }),
   );
 
   it('requires the exact active row and valid close chronology', () => {

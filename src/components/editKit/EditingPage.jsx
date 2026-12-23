@@ -10,7 +10,7 @@ import { partFrame, partKindOf } from '../../domain/editKit/partFields.js';
 import { namesExchangedIn } from '../../domain/editKit/namesExchanged.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { printedFields } from './printedWords.js';
-import ReadyTexts from './ReadyTexts.jsx';
+import ReadyTexts from './ReadyTexts.jsx'; import { useSuggestionTally } from './useSuggestionTally.js'; import { asCode } from '../../lib/suggestionTally.js';
 import { withPrintedNames } from '../../domain/editKit/namesPrinted.js';
 import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
@@ -35,7 +35,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import '../townPages/townPages.css';
 import '../../styles/editKit.css';
-import '../../styles/editKitPage.css';
+import '../../styles/editKitPage.css'; import { nextEntry } from '../../hooks/useScreenSteps.js';
 
 /**
  * editKit/EditingPage.jsx: THE EDITING PAGE (EDIT KIT 2, unit K5), by `drawings/EDITING-PAGE.md` on the chair's record, Z-5 and
@@ -160,6 +160,8 @@ export default function EditingPage({ address, saveId = null }) {
   const del = useDeletePart({ saveId: saveId ?? '', address, name: named });
   const whole = saveId != null ? del : null;
 
+  const plainAt = (/** @type {string} */ k) => ({ was: ownWordsText(start[k]?.state.html ?? ''), now: ownWordsText(now[k]?.html ?? ''), given: ownWordsText(start[k]?.generated ?? '') });
+  const tally = useSuggestionTally(partCode(partKindOf(address)), plainAt, record);
   const same = (a, b) => a.html === b.html && a.font === b.font && a.size === b.size && a.ink === b.ink;
   const changed = !!whole?.yes || !!tie?.changed || Object.keys(start).some((k) => now[k] && !same(now[k], start[k].state));
   const makerAt = (k) => !!now[k] && !same(now[k], { html: start[k].generated, ...DEFAULT_LOOK });
@@ -221,7 +223,7 @@ export default function EditingPage({ address, saveId = null }) {
   useEffect(() => { changedRef.current = changed; }, [changed]);
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
-    window.history.pushState({ editKitPage: true }, '');
+    window.history.pushState(nextEntry({ editKitPage: true }), ''); // with the tab it stands over (hooks/useScreenSteps.js)
     // A SECTION LINK OF THE BOOKMARK moves the address's hash, which the browser tells as it tells its Back: a move to a part of this page is
     // a place of the page, `depth` places after its first; nothing is asked there and nothing closes
     let depth = 0;
@@ -233,9 +235,9 @@ export default function EditingPage({ address, saveId = null }) {
     const onPop = () => {
       const place = window.history.state;
       if (place?.editKitPage && (depth || place.depth)) { depth = place.depth || 0; return; }
-      if (!place?.editKitPage && aPartHere()) { depth += 1; window.history.replaceState({ editKitPage: true, depth }, ''); return; }
+      if (!place?.editKitPage && aPartHere()) { depth += 1; window.history.replaceState({ ...place, editKitPage: true, depth }, ''); return; }
       depth = 0;
-      if (changedRef.current) { window.history.pushState({ editKitPage: true }, ''); raise(() => leaveFromHistory()); }
+      if (changedRef.current) { window.history.pushState(nextEntry({ editKitPage: true }), ''); raise(() => leaveFromHistory()); }
       else { window.removeEventListener('popstate', onPop); leave(); }
     };
     const leaveFromHistory = () => { clearGuard.current(); window.removeEventListener('popstate', onPop); backToTheDossier(); leave(); };
@@ -256,7 +258,7 @@ export default function EditingPage({ address, saveId = null }) {
     if (saving || (!whole?.yes && hash.unfinished())) return; // a name left half typed is chosen first: the page goes to it
     setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
     setSaving(true);
-    setRefused(false);
+    setRefused(false); const counted = tally.saving();
     if (whole?.yes) {
       const done = await whole.save(); if (done.ok) usedTool('editing_page', 'delete', { part: partCode(partKindOf(address)) });
       if (!mounted.current) return;
@@ -270,14 +272,14 @@ export default function EditingPage({ address, saveId = null }) {
       return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink };
     });
     if (tie?.changed) {
-      const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart }); if (done.ok) usedTool('editing_page', 'save', { part: partCode(partKindOf(address)) });
+      const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart }); if (done.ok) { usedTool('editing_page', 'save', { part: partCode(partKindOf(address)) }); counted(); }
       if (!mounted.current) return;
       setSaving(false);
       if (done.ok && kitNow.current.openAddress === address) close(done.address);
       return;
     }
     try {
-      const list = await kit.savePart(address, entries); if (list !== null) usedTool('editing_page', allGone ? 'delete' : 'save', { part: partCode(partKindOf(address)) });
+      const list = await kit.savePart(address, entries); if (list !== null) { usedTool('editing_page', allGone ? 'delete' : 'save', { part: partCode(partKindOf(address)) }); counted(); }
       if (!mounted.current) return;
       setSaving(false);
       if (list === null) return; // signed out: the sign-in pop-up stands over the page, every word kept; Save is pressed again
@@ -469,6 +471,7 @@ export default function EditingPage({ address, saveId = null }) {
             <HashHint />
           </section>
           <ReadyTexts texts={texts} of={ready?.lead} inUse={inUse} onUse={useText} disabled={saving}
+            tally={ready?.of === want && active ? tally.of(active, asCode(`${partCode(partKindOf(address))}_${active.split('.')[0]}`), plainAt(active).was, { puts: (text) => laysOf(text).find((l) => l.k === active)?.words }) : null}
             onOthers={texts && (ready?.more || turn > 0) ? () => setAsked({ of: forField, turn: ready?.more ? turn + 1 : 0 }) : null} />
           {(whole || !removalStepOf(address)) && (
             <section className="ek-delete" id="ek-delete" data-lk-mark={W.deleteHead} aria-labelledby="ek-delete-head">

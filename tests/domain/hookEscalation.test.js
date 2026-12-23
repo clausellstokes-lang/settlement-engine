@@ -16,6 +16,7 @@ import {
   deriveEscalationClocks,
   structuredHookOriginBreakdown,
 } from '../../src/domain/hookEscalation.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 // ── Sample settlements ──────────────────────────────────────────────────
 
@@ -133,16 +134,16 @@ describe('collectAllHooks()', () => {
 // ── deriveHookOrigin ────────────────────────────────────────────────────
 
 describe('deriveHookOrigin()', () => {
-  it.each([
+  it('every row: "%s" → %s', () => everyRow([
     ['Flour prices have tripled.',                                       'chain'],
     ['The merchant guild and the temple are at each other.',             'factionConflict'],
     ['The hospital is closed for repairs.',                              'institution'],
     ['The reeve has not been seen in three days.',                       'npc'],
     ['Bandits target food caravans on the southern road.',               'external'],
     ['Public unrest is growing in the lower district.',                  'pressure'],
-  ])('"%s" → %s', (text, expected) => {
+  ], (text, expected) => {
     expect(deriveHookOrigin(text)).toBe(expected);
-  });
+  }));
 
   it('returns "other" for unrecognized text', () => {
     expect(deriveHookOrigin('The sky is unusually blue today.')).toBe('other');

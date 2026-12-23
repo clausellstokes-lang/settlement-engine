@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { everyRow } from '../helpers/everyRow.js';
 
 // The bundled Lora/Nunito faces embed NO arrow/dingbat glyphs — verified with fontTools,
 // every codepoint below is absent from all 8 faces. ⛔ CORRECTED 2026-09-01: react-pdf does
@@ -27,7 +28,7 @@ describe('pdf sections embed no un-embedded (tofu) glyphs', () => {
     expect(files.length).toBeGreaterThan(15);
   });
 
-  it.each(files)('%s renders no tofu glyph', (f) => {
+  it('%s renders no tofu glyph', () => everyRow(files, (f) => {
     const lines = readFileSync(join(DIR, f), 'utf8').split('\n');
     const hits = [];
     lines.forEach((line, i) => {
@@ -35,5 +36,5 @@ describe('pdf sections embed no un-embedded (tofu) glyphs', () => {
       for (const g of TOFU) if (line.includes(g)) hits.push(`${f}:${i + 1} '${g}'`);
     });
     expect(hits, `un-embedded glyph in rendered source (renders as a tofu box): ${hits.join(', ')}`).toEqual([]);
-  });
+  }));
 });

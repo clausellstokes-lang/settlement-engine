@@ -17,6 +17,7 @@ import {
   WAR_LINEAGE_KIND_REGISTRY,
   WAR_LINEAGE_KINDS,
 } from '../../src/domain/worldPulse/eventProse.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const EXPECTED = Object.freeze([
   Object.freeze({ kind: 'lineage_edge_recorded', significance: 'notable', audience: 'public', section: 'events' }),
@@ -52,9 +53,7 @@ describe('SP-6 phrased-kind registry — WR-3 lineage', () => {
     }
   });
 
-  test.each(WAR_LINEAGE_KIND_REGISTRY)(
-    '$kind has five distinct, number-free structural families',
-    (row) => {
+  test('$kind has five distinct, number-free structural families', () => everyRow(WAR_LINEAGE_KIND_REGISTRY, (row) => {
       const rendered = row.pool.map((variant) => (
         typeof variant === 'function' ? String(variant(INTERP)) : String(variant)
       ));
@@ -65,12 +64,10 @@ describe('SP-6 phrased-kind registry — WR-3 lineage', () => {
         expect(line).not.toMatch(/\d|%|×/);
         expect(line).not.toContain(row.kind);
       }
-    },
+    }),
   );
 
-  test.each(WAR_LINEAGE_KIND_REGISTRY)(
-    '$kind selects deterministically and reaches every family',
-    (row) => {
+  test('$kind selects deterministically and reaches every family', () => everyRow(WAR_LINEAGE_KIND_REGISTRY, (row) => {
       const receipts = Array.from({ length: 300 }, (_, index) => (
         lineageReceipt(row.kind, `lineage:${index}`, INTERP)
       ));
@@ -78,7 +75,7 @@ describe('SP-6 phrased-kind registry — WR-3 lineage', () => {
       expect(new Set(receipts.map((receipt) => receipt.familyId)).size).toBe(5);
       expect(lineageReceipt(row.kind, 'fixed-seed', INTERP))
         .toEqual(lineageReceipt(row.kind, 'fixed-seed', INTERP));
-    },
+    }),
   );
 
   test('missing optional truths skip their templates instead of fabricating them', () => {

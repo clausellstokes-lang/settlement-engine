@@ -12,7 +12,7 @@ import DossierRail from '../../src/components/organic/DossierRail.jsx';
 import OutputContainer from '../../src/components/OutputContainer.jsx';
 import { useStore } from '../../src/store/index.js';
 
-const LEAVING = 'If you leave this page before it is done, its credits are spent.';
+const LEAVING = 'If you leave this page, or your connection is lost, before it is done, its credits are spent.';
 const TOWN = { id: 't1', name: 'Hand', tier: 'village', population: 300 };
 const SAVE = { id: 'save-t1', name: 'Hand', settlement: TOWN, aiData: {} };
 const HANDLERS = Object.fromEntries(['onEdit', 'onPolishAi', 'onRegenerateAi', 'onExport', 'onShare'].map((k) => [k, () => {}]));

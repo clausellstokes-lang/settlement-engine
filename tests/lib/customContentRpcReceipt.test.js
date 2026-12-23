@@ -6,6 +6,7 @@ import {
 import {
   admitCustomContentRpcReceipt,
 } from '../../src/lib/customContentServiceRuntime.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const DEFINITION_ID = '11111111-1111-4111-8111-111111111111';
 const REVISION_ID = '22222222-2222-4222-8222-222222222222';
@@ -71,7 +72,7 @@ describe('custom-content RPC receipt admission', () => {
     });
   });
 
-  test.each([
+  test('keeps an applied response with a mismatched %s unconfirmed', () => everyRow([
     ['command id', receipt => ({ ...receipt, commandId: 'wrong-command' })],
     ['fingerprint', receipt => ({ ...receipt, fingerprint: '0'.repeat(64) })],
     ['result', receipt => ({ ...receipt, result: null })],
@@ -82,7 +83,7 @@ describe('custom-content RPC receipt admission', () => {
         perEntry: [{ ...receipt.perEntry[0], revisionId: 'wrong-revision' }],
       }),
     ],
-  ])('keeps an applied response with a mismatched %s unconfirmed', (
+  ], (
     _label,
     mutate,
   ) => {
@@ -99,7 +100,7 @@ describe('custom-content RPC receipt admission', () => {
       persistence: { state: 'unconfirmed' },
       needsReconciliation: true,
     });
-  });
+  }));
 
   test('confirms a refusal only when it belongs to the reviewed command', () => {
     const preview = createPreview();

@@ -51,7 +51,8 @@
  * THE SIX SECTIONS ARE EQUAL (owner, 2026-11-08: "The spacing between the sections
  * ( represented by the banded thread red) are not equally spaced and scales as such can you
  * do that for me?"). A section is the shaft between two consecutive red bindings, 1 to 7,
- * each holding one painted word; the painting's own six run from 121 to 160 columns. From
+ * each holding one painted word; the painting's own six are 131 or 132 columns, Compendium's
+ * 160 (since 2026-12-23; they ran from 121 to 160 before). From
  * the width where the painting reaches S_MAX, the sections' share of every added page pixel
  * WATER-FILLS: it goes to the narrowest section(s) until they reach the next one, so the six
  * are as equal as the width allows (no section can shrink: the painting is never stretched or
@@ -174,15 +175,21 @@ export const COMPACT_MIN_SLOT = 40;
 /**
  * The red cord bindings, measured as the columns with four or more dark shaft pixels around
  * each crimson core. The last one is the arrowhead's binding.
+ *
+ * EACH HAS A THICKNESS OF ITS OWN, AND THEY STAND EVENLY (owner, 2026-12-23: "The threads in the
+ * arrow, please give them relatively different thicknesses (still evenly spaced out) to make it
+ * feel more handmade."). Bindings 1 to 7 are 27 to 42 columns wide (32 to 36 before): the same
+ * turns, wound of a finer or a fuller thread. The wood between two of them is 131 or 132
+ * columns; Compendium's, the longest word, 160.
  * @type {ReadonlyArray<Readonly<Span>>}
  */
 export const BINDINGS = /* @__PURE__ */ Object.freeze([
-  /* @__PURE__ */ Object.freeze({ x0: 512, x1: 547 }),
-  /* @__PURE__ */ Object.freeze({ x0: 668, x1: 702 }),
-  /* @__PURE__ */ Object.freeze({ x0: 836, x1: 870 }),
-  /* @__PURE__ */ Object.freeze({ x0: 994, x1: 1027 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1187, x1: 1219 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1364, x1: 1397 }),
+  /* @__PURE__ */ Object.freeze({ x0: 512, x1: 542 }),
+  /* @__PURE__ */ Object.freeze({ x0: 673, x1: 713 }),
+  /* @__PURE__ */ Object.freeze({ x0: 844, x1: 877 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1009, x1: 1036 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1196, x1: 1238 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1369, x1: 1398 }),
   /* @__PURE__ */ Object.freeze({ x0: 1530, x1: 1566 }),
   /* @__PURE__ */ Object.freeze({ x0: 1889, x1: 1958 }),
 ]);
@@ -194,23 +201,22 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze([
  * @type {ReadonlyArray<Readonly<Span>>}
  */
 export const WOOD_RUNS = /* @__PURE__ */ Object.freeze([
-  // Read again on 2026-12-23, when the shaft was lit and the letters darkened at the owner's order: seven runs reach one or two
-  // columns nearer to a letter, whose soft shade the light took away, and the last one a column
-  // further toward the plate. No letter, cord or cut moved.
-  /* @__PURE__ */ Object.freeze({ x0: 548, x1: 576 }),
-  /* @__PURE__ */ Object.freeze({ x0: 640, x1: 668 }),
-  /* @__PURE__ */ Object.freeze({ x0: 702, x1: 727 }),
-  /* @__PURE__ */ Object.freeze({ x0: 812, x1: 836 }),
-  /* @__PURE__ */ Object.freeze({ x0: 870, x1: 896 }),
-  /* @__PURE__ */ Object.freeze({ x0: 968, x1: 994 }),
+  // Read again on 2026-12-23, when the bindings got their own thicknesses (BINDINGS) and the wood
+  // between two of them moved whole, its word in the middle.
+  /* @__PURE__ */ Object.freeze({ x0: 543, x1: 576 }),
+  /* @__PURE__ */ Object.freeze({ x0: 640, x1: 673 }),
+  /* @__PURE__ */ Object.freeze({ x0: 713, x1: 736 }),
+  /* @__PURE__ */ Object.freeze({ x0: 821, x1: 844 }),
+  /* @__PURE__ */ Object.freeze({ x0: 877, x1: 907 }),
+  /* @__PURE__ */ Object.freeze({ x0: 979, x1: 1009 }),
   // Compendium's two gaps, 10 and 11 columns wide: narrower than 2 x FE, so each takes a cut
   // with a 5-column crossfade (COMPENDIUM_FE).
-  /* @__PURE__ */ Object.freeze({ x0: 1027, x1: 1037 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1176, x1: 1187 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1219, x1: 1250 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1336, x1: 1364 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1397, x1: 1432 }),
-  /* @__PURE__ */ Object.freeze({ x0: 1502, x1: 1530 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1036, x1: 1046 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1185, x1: 1196 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1238, x1: 1260 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1346, x1: 1369 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1398, x1: 1429 }),
+  /* @__PURE__ */ Object.freeze({ x0: 1499, x1: 1530 }),
   // Binding 7 to the blank plate (the run's last six columns carry the plate's one-pixel tip).
   /* @__PURE__ */ Object.freeze({ x0: 1566, x1: 1629 }),
 ]);
@@ -253,8 +259,8 @@ export const PLATE_FILL_FE = 4;
  * @type {ReadonlyArray<Readonly<{ x: number, fe: number, drop?: number, fixed?: number }>>}
  */
 export const CUTS = /* @__PURE__ */ Object.freeze([
-  ...[558, 657, 713, 825, 881, 982, 1032, 1181, 1234, 1350, 1413, 1516].map((x) => Object.freeze({
-    x, fe: x === 1032 || x === 1181 ? COMPENDIUM_FE : FE,
+  ...[558, 657, 724, 834, 892, 993, 1041, 1190, 1249, 1358, 1413, 1516].map((x) => Object.freeze({
+    x, fe: x === 1041 || x === 1190 ? COMPENDIUM_FE : FE,
   })),
   /* @__PURE__ */ Object.freeze({ x: 1586, fe: FE, drop: PLATE_SHIFT }),
   /* @__PURE__ */ Object.freeze({ x: 1881, fe: PLATE_FILL_FE, fixed: PLATE_SHIFT }),
@@ -275,8 +281,8 @@ const PLATE_CUTS = CUTS.slice(-2);
  * @type {Readonly<Record<number, number>>}
  */
 export const SLOT_TONE = /* @__PURE__ */ Object.freeze({
-  558: 1.030, 657: 1.031, 713: 1.030, 825: 1.014, 881: 1.019, 982: 1.018, 1032: 1.041,
-  1181: 0.953, 1234: 0.978, 1350: 0.954, 1413: 0.957, 1516: 0.911,
+  558: 1.034, 657: 1.033, 724: 1.035, 834: 1.016, 892: 1.022, 993: 1.020, 1041: 1.043,
+  1190: 0.954, 1249: 0.981, 1358: 0.964, 1413: 0.961, 1516: 0.909,
   // The plate's joins: both sides of the drop are the run [1566, 1629), the fixed fill stands in
   // the gap [1877, 1885). Since 2026-12-23 the wood round the plate has one light on both sides
   // of it (the owner: "can you remove that off color band behind the sign in plaque"), so one
@@ -347,12 +353,12 @@ export const featherShown = (scrollY) => !(scrollY >= 1);
  * @type {Readonly<Record<string, Readonly<Span>>>}
  */
 export const NAV_HIT = /* @__PURE__ */ Object.freeze({
-  generate: /* @__PURE__ */ Object.freeze({ x0: 547, x1: 668 }),
-  settlements: /* @__PURE__ */ Object.freeze({ x0: 702, x1: 836 }),
-  realm: /* @__PURE__ */ Object.freeze({ x0: 870, x1: 994 }),
-  compendium: /* @__PURE__ */ Object.freeze({ x0: 1027, x1: 1187 }),
-  gallery: /* @__PURE__ */ Object.freeze({ x0: 1219, x1: 1364 }),
-  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1397, x1: 1530 }),
+  generate: /* @__PURE__ */ Object.freeze({ x0: 542, x1: 673 }),
+  settlements: /* @__PURE__ */ Object.freeze({ x0: 713, x1: 844 }),
+  realm: /* @__PURE__ */ Object.freeze({ x0: 877, x1: 1009 }),
+  compendium: /* @__PURE__ */ Object.freeze({ x0: 1036, x1: 1196 }),
+  gallery: /* @__PURE__ */ Object.freeze({ x0: 1238, x1: 1369 }),
+  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1398, x1: 1530 }),
 });
 
 /**
@@ -362,10 +368,10 @@ export const NAV_HIT = /* @__PURE__ */ Object.freeze({
  * to NAV_HIT and BINDINGS.
  * @type {ReadonlyArray<number>}
  */
-export const SECTION_W = /* @__PURE__ */ Object.freeze([121, 134, 124, 160, 145, 133]);
+export const SECTION_W = /* @__PURE__ */ Object.freeze([131, 131, 132, 160, 131, 132]);
 
 /** The same widths, narrowest first: the order the water fills them in. */
-export const SECTION_W_SORTED = /* @__PURE__ */ Object.freeze([121, 124, 133, 134, 145, 160]);
+export const SECTION_W_SORTED = /* @__PURE__ */ Object.freeze([131, 131, 131, 132, 132, 160]);
 
 /** The widest painted section (Compendium): the six are equal once every one reaches it. */
 export const SECTION_W_MAX = 160;
@@ -418,16 +424,17 @@ export function fullSlots(part, s) {
 /**
  * NAV_WORD: the painted lettering inside each region (Forge, Library, Realm, Compendium,
  * Gallery, About), measured as the columns carrying three or more ink pixels. Forge's was
- * re-measured on the owner's repaint of 2026-12-16; the other five stand as first measured.
+ * re-measured on the owner's repaint of 2026-12-16; the other five moved whole with their wood on
+ * 2026-12-23, none by a column of its own.
  * @type {Readonly<Record<string, Readonly<Span>>>}
  */
 export const NAV_WORD = /* @__PURE__ */ Object.freeze({
   generate: /* @__PURE__ */ Object.freeze({ x0: 576, x1: 640 }),
-  settlements: /* @__PURE__ */ Object.freeze({ x0: 727, x1: 812 }),
-  realm: /* @__PURE__ */ Object.freeze({ x0: 896, x1: 968 }),
-  compendium: /* @__PURE__ */ Object.freeze({ x0: 1037, x1: 1176 }),
-  gallery: /* @__PURE__ */ Object.freeze({ x0: 1250, x1: 1336 }),
-  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1432, x1: 1502 }),
+  settlements: /* @__PURE__ */ Object.freeze({ x0: 736, x1: 821 }),
+  realm: /* @__PURE__ */ Object.freeze({ x0: 907, x1: 979 }),
+  compendium: /* @__PURE__ */ Object.freeze({ x0: 1046, x1: 1185 }),
+  gallery: /* @__PURE__ */ Object.freeze({ x0: 1260, x1: 1346 }),
+  'about-what-this-is': /* @__PURE__ */ Object.freeze({ x0: 1429, x1: 1499 }),
 });
 
 /**

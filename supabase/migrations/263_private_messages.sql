@@ -13,6 +13,7 @@
 --      set_my_mail_switch, get_my_mail_export.
 --   3. The staff's: read_reported_message, and the kind 'message' in list_open_report_targets (253) and resolve_report_target (256).
 --   4. A closed account takes its conversations with it (194's purge, restated).
+--   5. A public name that passes for the site or its staff is refused when a name changes (a trigger on profiles.external_name).
 --
 -- -- WHAT HOLDS
 --   Every table has row security on, no policy and no grant to a client role: the functions below are the only road, and each asks
@@ -23,7 +24,8 @@
 --
 -- @rollback: Forward-fix first. Reversal (DESTRUCTIVE: every private message, block and report of one goes): restate
 --   purge_operator_records_on_profile_deletion from 194, list_open_report_targets from 253 and resolve_report_target from 256; drop the
---   functions this file makes; drop table public.private_message_reports, public.private_blocks, public.private_messages,
+--   trigger refuse_site_like_name on public.profiles and the functions this file makes; take 'settlementforge' and 'settlement_forge' out
+--   of public.reserved_external_names; drop table public.private_message_reports, public.private_blocks, public.private_messages,
 --   public.private_thread_people, public.private_threads; alter table public.profiles drop column private_messages_on. The two archived_at
 --   columns may stay.
 -- -----------------------------------------------------------------------------
@@ -37,7 +39,7 @@ comment on column public.profiles.private_messages_on is
 
 create table if not exists public.private_threads (
   id         uuid primary key default gen_random_uuid(),
-  subject    text check (char_length(subject) between 1 and 120), -- null once both have deleted the whole conversation
+  subject    text check (char_length(subject) between 1 and 80), -- null once both have deleted the whole conversation
   created_at timestamptz not null, -- the time of its first message
   last_at    timestamptz not null  -- the time of its newest message
 );
@@ -134,6 +136,52 @@ alter table public.gallery_comment_notices add column if not exists archived_at 
 
 -- The site's own messages stand under this name beside people's: no person takes it from here on.
 insert into public.reserved_external_names (name) values ('settlementforge'), ('settlement_forge') on conflict (name) do nothing;
+
+-- Nor a name that reads as it, or as one of the reserved names with underscores or figures about it. Asked when a name changes alone:
+-- whoever holds a name keeps it. The refusal is update_external_name's own (075).
+-- And never a name in the form of an account ID (SF-, seven letters and figures; 075) or of a request's number, in any spelling a
+-- name allows (the owner, 2026-12-23: "We have to make sure that unique ids can never be confused with public ids as in a user can't
+-- have a unique id format."). The page asks the same first (src/lib/publicName.js :: readsAsAnId).
+create or replace function public._reads_as_an_id(p_name text)
+returns boolean
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select replace(lower(coalesce(p_name, '')), '_', '') ~ '^[s5]f([2-9a-hjkmnp-tv-z]{7}|[0-9]{4,}|(?=[a-z]*[0-9])[0-9a-z]{6,8})$'
+      or lower(coalesce(p_name, '')) ~ '(^|_)[s5]f_?([2-9a-hjkmnp-tv-z]{7}|[0-9]{4,}|(?=[a-z]*[0-9])[0-9a-z]{6,8})(_|$)';
+$$;
+revoke all on function public._reads_as_an_id(text) from public, anon, authenticated;
+-- For this one "never" is the rule: a name that has the form already gives way to one the site gives.
+do $$
+declare r record;
+begin
+  for r in select id from public.profiles where public._reads_as_an_id(external_name) loop
+    update public.profiles set external_name = public.gen_external_name() where id = r.id;
+  end loop;
+end;
+$$;
+
+create or replace function public._refuse_site_like_name()
+returns trigger
+language plpgsql
+set search_path = public, pg_temp
+as $$
+begin
+  if position('settlementforge' in replace(translate(lower(replace(new.external_name, '_', '')), '01i3457', 'olleast'), 'rn', 'm')) > 0
+     or exists (select 1 from public.reserved_external_names r where r.name = regexp_replace(lower(new.external_name), '[_0-9]', '', 'g')) then
+    raise exception 'That name is reserved';
+  end if;
+  if public._reads_as_an_id(new.external_name) then
+    raise exception 'That name reads as an account ID';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public._refuse_site_like_name() from public, anon, authenticated;
+drop trigger if exists refuse_site_like_name on public.profiles;
+create trigger refuse_site_like_name before update of external_name on public.profiles
+  for each row when (new.external_name is distinct from old.external_name) execute function public._refuse_site_like_name();
 
 -- -- 2. a closed account ----------------------------------------------------------------------------------------------------
 -- The copy of a person's words goes the moment its writer is taken off it, by the purge below or by the foreign key.
@@ -380,6 +428,8 @@ as $$
     left join public.profiles ap on ap.id = c.user_id
    where n.recipient_id = p_me
      and c.deleted_at is null and c.hidden_at is null and s.is_public = true
+     -- nor what a person I blocked wrote; the comment itself stays on the settlement's page
+     and not exists (select 1 from public.private_blocks k where k.blocker_id = p_me and k.blocked_id = c.user_id)
      and c.id in (select st.id from public._gallery_comments_standing(
                     array(select x.comment_id from public.gallery_comment_notices x where x.recipient_id = p_me)) as st(id));
 $$;
@@ -566,7 +616,7 @@ begin
 
   if not public._mail_open(v_me) then raise exception 'mail_off'; end if;
   if not public._mail_body_ok(p_body) then raise exception 'mail_body'; end if;
-  if p_to is not null and char_length(v_subject) not between 1 and 120 then raise exception 'mail_subject'; end if;
+  if p_to is not null and char_length(v_subject) not between 1 and 80 then raise exception 'mail_subject'; end if;
   if (select count(*) from public.private_messages m where m.sender_id = v_me and m.created_at > v_at - interval '1 hour') >= 60 then
     raise exception 'mail_limit';
   end if;
@@ -577,14 +627,18 @@ begin
   -- the copy of an earlier message: the server's own reading of it; what is itself a copy keeps its first writer
   if p_forward_source is not null or p_forward_id is not null then
     if p_forward_source = 'person' then
+      -- the closing of an account whose words are copied ends before they are read, or waits and sees the copy
+      perform 1 from public.profiles p
+        where p.id in (select unnest(array[m.sender_id, m.forward_writer_id]) from public.private_messages m where m.id = p_forward_id)
+        order by p.id for share;
       select case when m.forward_body is not null then m.forward_kind else 'person' end,
              case when m.forward_body is not null then m.forward_writer_id else m.sender_id end,
              case when m.forward_body is not null then m.forward_at else m.created_at end,
-             case when m.forward_body is not null then m.forward_subject else t.subject end,
+             -- a person's message carries no subject, for it is the words of who opened the conversation; a copy of the site's keeps the site's
+             case when m.forward_body is not null then m.forward_subject end,
              case when m.forward_body is not null then m.forward_body else m.body end
         into v_f_kind, v_f_who, v_f_at, v_f_subj, v_f_body
         from public.private_messages m
-        join public.private_threads t on t.id = m.thread_id
         join public.private_thread_people me on me.thread_id = m.thread_id and me.user_id = v_me
        where m.id = p_forward_id and m.created_at > me.deleted_before;
     elsif p_forward_source = 'site' then
@@ -750,6 +804,7 @@ set search_path = public, pg_temp
 as $$
 begin
   if p_on is null then raise exception 'mail_state'; end if;
+  perform 1 from public.profiles p where p.id = auth.uid() for no key update; -- a closing that is under way ends first, and is seen
   update public.profiles p set private_messages_on = p_on
    where p.id = auth.uid() and p.private_messages_on <> p_on and public.account_is_active(p.id);
   return coalesce((select p.private_messages_on from public.profiles p where p.id = auth.uid()), false);
@@ -816,9 +871,14 @@ begin
   if public._consume_action_rate_limit(v_me, 'private_message_report', 3600) > 30 then
     raise exception 'mail_limit_report';
   end if;
+  -- as in a forward: a closing of the accounts whose words are copied, or of the reporter's own, ends first or waits
+  perform 1 from public.profiles p
+    where p.id = v_me or p.id in (select unnest(array[m.sender_id, m.forward_writer_id]) from public.private_messages m where m.id = p_message)
+    order by p.id for share;
   insert into public.private_message_reports as r (message_id, reporter_id, reported_id, reason, note, subject, body, sent_at,
                                                    forward_kind, forward_writer_id, forward_at, forward_subject, forward_body)
-    select m.id, v_me, m.sender_id, v_reason, left(btrim(coalesce(p_note, '')), 2000), t.subject, m.body, m.created_at,
+    select m.id, v_me, m.sender_id, v_reason, left(btrim(coalesce(p_note, '')), 2000),
+           case when me.seat = 2 then t.subject end, m.body, m.created_at, -- the subject only where the reported person opened the conversation
            m.forward_kind, m.forward_writer_id, m.forward_at, m.forward_subject, m.forward_body
       from public.private_messages m
       join public.private_threads t on t.id = m.thread_id

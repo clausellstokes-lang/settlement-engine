@@ -7,6 +7,7 @@ import { foldSeat } from '../../../src/domain/seat/foldSeat.js';
 import { deriveRegenerationDelta } from '../../../src/domain/regenerationDelta.js';
 import { TIERS, forgedTown, storedTowns } from '../../helpers/oldSeatTowns.js';
 import { movedFigures, sorted } from '../../helpers/savedTownFigures.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 describe('opening a saved town moves no figure', () => {
   it('the stored places of the fixtures', () => {
@@ -15,9 +16,9 @@ describe('opening a saved town moves no figure', () => {
     expect(movedFigures(towns)).toEqual([]);
   }, 60_000);
 
-  it.each(TIERS.slice(0, 4))('forty places forged as a %s', (tier) => {
+  it('forty places forged as a %s', () => everyRow(TIERS.slice(0, 4), (tier) => {
     expect(movedFigures(Array.from({ length: 40 }, (_each, i) => ({ name: `${tier} ${i}`, settlement: forgedTown(tier, i) })))).toEqual([]);
-  }, 120_000);
+  }), 120_000);
 
   it('a comparison of an old version with the present one shows no change, once both are opened', () => {
     for (const tier of TIERS) {

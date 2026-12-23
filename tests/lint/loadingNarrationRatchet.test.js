@@ -68,7 +68,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 // counted AS the debt. The counter reads code only now, so 29 is the honest rendered
 // figure and the BELOW arm banks it rather than leaving 3 units of phantom headroom a
 // real new confession could hide in.
-const BARE_LOADING_PIN = 26; // the lists' own waits no longer say it beside the count line (NEW WORDS 3, rows 114, 176 and 190)
+// 26 -> 23 (RUN 13, 2026-12-23): the staff's older panels left with their three waits (d05e9213ed).
+// 23 -> 21 (JOIN 1, 2026-12-23): the old Messages page left with its two waits (aebf36a00b, MESSAGES 2).
+const BARE_LOADING_PIN = 21; // the lists' own waits no longer say it beside the count line (NEW WORDS 3, rows 114, 176 and 190)
 // Silent Suspense boundaries across src/ — each renders NOTHING while a lazy
 // chunk loads. Existing ones are deliberate imperceptible overlay seams;
 // new perceptible boundaries must narrate instead.

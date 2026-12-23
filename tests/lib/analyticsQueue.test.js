@@ -168,7 +168,7 @@ describe('batch after batch', () => {
     expect(taken.flatMap((b) => b.events.map((e) => e.props.i))).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
   });
 
-  test('an event refused alone is given up, and the next batch tells it', async () => {
+  test('one event refused by itself is dropped, and the batch after it counts the loss', async () => {
     const answers = [{ ok: false, status: 413 }, { ok: true, status: 202 }];
     const fetchMock = vi.fn(() => Promise.resolve(answers.shift()));
     vi.stubGlobal('fetch', fetchMock);

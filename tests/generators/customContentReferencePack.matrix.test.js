@@ -22,6 +22,7 @@ import {
   REFERENCE_PACK_NAMES,
 } from '../fixtures/customContentReferencePack.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const MATRIX = Object.freeze([
   { tier: 'thorp', route: 'isolated', terrain: 'forest', eligible: false },
@@ -158,9 +159,7 @@ describe('canonical adversarial custom-content reference pack', () => {
     }
   });
 
-  it.each(MATRIX)(
-    'replays $tier / $route / $terrain and honors active versus ineligible state',
-    (matrixCase) => {
+  it('replays $tier / $route / $terrain and honors active versus ineligible state', () => everyRow(MATRIX, (matrixCase) => {
       const pack = identifiedCustomContentReferencePack();
       const first = generate(matrixCase, pack);
       const second = generate(matrixCase, pack);
@@ -275,7 +274,7 @@ describe('canonical adversarial custom-content reference pack', () => {
             'economicState.customTradeLabels',
           ],
         });
-    },
+    }),
   );
 
   it('leaves vanilla replay byte-identical before and after a custom run', () => {

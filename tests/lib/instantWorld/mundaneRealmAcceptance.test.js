@@ -74,6 +74,7 @@ import { buildTeleportEdges } from '../../../src/domain/spatial/teleportEdges.js
 import { evaluateStressorRules, normalizeStressor } from '../../../src/domain/worldPulse/stressors.js';
 import { pressureIndex } from '../../../src/domain/worldPulse/index.js';
 import { realmMagicIsMundane } from '../../../src/domain/worldPulse/simulationRules.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 // ── The realm under test ───────────────────────────────────────────────────
 
@@ -411,7 +412,7 @@ describe('MG-4.2 — the twin-world envelope: a mundane realm is not a thinner r
     expect(MUNDANE.fingerprint).not.toEqual(MAGICAL.fingerprint);
   });
 
-  test.each(Object.keys(PENDING_BANDS))('%s lands within the PENDING tolerance band', (axis) => {
+  test('%s lands within the PENDING tolerance band', () => everyRow(Object.keys(PENDING_BANDS), (axis) => {
     const ratio = magical[axis] === 0 ? 1 : mundane[axis] / magical[axis];
     expect(
       ratio,
@@ -420,7 +421,7 @@ describe('MG-4.2 — the twin-world envelope: a mundane realm is not a thinner r
       + 'Suppression is supposed to ride the substitution arms, not delete content. If this '
       + 'reds, a substitution arm has stopped substituting.',
     ).toBeGreaterThanOrEqual(PENDING_BANDS[axis]);
-  });
+  }));
 
   test('the measured ratios are recorded where the soak can read them', () => {
     // Not an assertion about balance — an assertion that the harness MEASURES, so the

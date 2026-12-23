@@ -24,6 +24,8 @@ import { createHash } from 'node:crypto';
 import { resolve, join } from 'node:path';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
 import { cleanup, render, fireEvent } from '@testing-library/react';
+import { CONSENT_KEY } from '../../src/lib/consent.js';
+import { SPILL_KEY, clearSpill } from '../../src/lib/analyticsQueueState.js';
 // THE BOOKMARK'S TWO SWITCHES (EDIT PAGE 6, (A); config/bookmarkLines.js, closed for release): OPENED here, so that every case
 // below holds the lines as before; both branches of each switch are held in tests/ui/bookmarkLinesSwitch.test.jsx.
 const BL = vi.hoisted(() => ({ canonize: true, fullEditor: true }));
@@ -449,7 +451,13 @@ function device({ stored = null, old = null, readThrows = false, writeThrows = f
   vi.spyOn(Storage.prototype, 'removeItem').mockImplementation((k) => { calls.push(['remove', k]); if (writeThrows) throw new Error('blocked'); });
   return calls;
 }
-const writes = (calls) => calls.filter(([op]) => op !== 'get');
+/** RE-AIMED (RUN 13, 2026-12-23, d276726373): a press is counted as a use. The counter asks the stored consent before it counts anything, and keeps
+ * its own queue a second after. Those two are the counter's, not the fold's: each is set apart by its own key and its own act; every other key and
+ * act stays the fold's to answer for. The queue's waiting write is dropped after each case, so that no case finds the one before it in its calls. */
+const isConsent = ([op, key]) => op === 'get' && key === CONSENT_KEY;
+const isQueue = ([op, key]) => op === 'set' && key === SPILL_KEY;
+const ofTheFold = (calls) => calls.filter((c) => !isConsent(c) && !isQueue(c));
+const writes = (calls) => ofTheFold(calls).filter(([op]) => op !== 'get');
 /** The box's parts: each a native disclosure holding its head line, named by `data-part`. */
 const partOf_ = (c, which) => c.querySelector(`.lk-dr details[data-part="${which}"]`);
 const folded = (c) => ['sections', 'actions'].filter((w) => partOf_(c, w) && !partOf_(c, w).open);
@@ -600,7 +608,7 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
       await fold(container, 'actions');
       expect(folded(container), `throws ${writeThrows}: both open again`).toEqual([]);
       expect(writes(calls), `throws ${writeThrows}: one write a press`).toEqual([['set', KEY, 'sections'], ['set', KEY, 'both'], ['set', KEY, 'actions'], ['remove', KEY]]);
-      expect(calls.filter(([op]) => op === 'get').length, 'no read but the one at mount').toBe(1);
+      expect(ofTheFold(calls).filter(([op]) => op === 'get'), 'no read but the one at mount').toEqual([['get', KEY]]);
       cleanup();
       vi.restoreAllMocks();
     }
@@ -640,12 +648,14 @@ describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s
     const calls = device({ stored: 'both', old: 'shut' });
     const { container } = await mount(partOf(P, k, handlersOf(k)));
     expect(folded(container), 'a visitor finds it open').toEqual([]);
+    expect(calls, 'nothing at all is read before a press').toEqual([]);
     await fold(container, 'sections');
     expect(folded(container)).toEqual(['sections']);
     cleanup();
     const again = await mount(partOf(P, k, handlersOf(k))); // the page reloaded: the fold was that visit's alone
     expect(folded(again.container), 'folded and reloaded, a visitor finds it open').toEqual([]);
-    expect(calls, 'no key read or written').toEqual([]);
+    expect(calls.some(isConsent), 'the press asked the consent').toBe(true);
+    expect(ofTheFold(calls), 'no key of the fold read or written').toEqual([]);
   }, 120000);
 
   test('F6: ON THE PHONE (the rail hidden by its own container): the docked row as before, nothing folded, the key neither read nor written', async () => {
@@ -700,7 +710,7 @@ describe('THE ACTIONS AS LINES (S3): one line each, nothing under a line at rest
       expect((line.querySelector('.lk-act__press').getAttribute('aria-describedby') || '').split(' ')).toContain(state.id);
       // RE-AIMED (MEND 2 (Q), 2026-12-22): OLD nothing stood under a running narration's line; NEW the chair's one line on its credits does.
       expect(partsOf(line)).toEqual(['lk-act__press', 'lk-act__state', 'lk-act__reason']);
-      expect(line.querySelector(':scope > .lk-act__reason').textContent).toBe('If you leave this page before it is done, its credits are spent.');
+      expect(line.querySelector(':scope > .lk-act__reason').textContent).toBe('If you leave this page, or your connection is lost, before it is done, its credits are spent.');
       expect(getComputedStyle(line).whiteSpace).toBe('nowrap');
       expect(line.parentElement.children).toHaveLength(1);
     }

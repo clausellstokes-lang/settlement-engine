@@ -10,6 +10,7 @@ import { getServicesForInstitution } from '../../src/generators/services/institu
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
+import { everyRow } from '../helpers/everyRow.js';
 
 const DRAGON = { name: 'Dragon resident' };
 const offered = (config) => {
@@ -34,11 +35,11 @@ describe('a magic-off metropolis with a dragon resident (hand-built)', () => {
 describe('the soak seeds that printed the dragon line with magic off', () => {
   beforeAll(async () => { await ensureLaws(); });
   // 2026-11-04 (chair's ruling P1): SOAK-3 re-dealt the corpus (the de-aliased cellFor), so the old seed no longer carries this case's premise; re-pointed to the first seed of the new corpus that does (a magic-off metropolis; the dragon itself no longer arises with magic off, the licence cure): was 65, 89.
-  it.each([41, 47])('soak1k-%i offers no aerial deterrence', (i) => {
+  it('soak1k-%i offers no aerial deterrence', () => everyRow([41, 47], (i) => {
     const { settlement: s } = birth(i);
     expect(s.config.magicExists).toBe(false);
     const all = Object.values(s.availableServices || {}).flat().map((x) => x?.name);
     expect(all.length).toBeGreaterThan(0);
     expect(all).not.toContain('Aerial deterrence'); // anchored: the line above proves the services are live
-  });
+  }));
 });

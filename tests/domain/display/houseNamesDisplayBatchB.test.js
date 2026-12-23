@@ -13,6 +13,7 @@
  * town of the six, or a record that names no culture, prints a door cell there.
  */
 import { describe, expect, test, vi } from 'vitest';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -57,17 +58,17 @@ const town = (culture, extra = {}) => ({
 });
 
 describe('unit 2, batch src/domain/display (b): the Magic tab\'s supplier reads the door', () => {
-  test.each(CASES)('the houses that supply the magic (culture %s, door %s)', (culture, door) => {
+  test('the houses that supply the magic (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     const { supply } = deriveMagicSupplyView(/** @type {any} */ (town(culture)));
     expect(supply, 'the supplier is named').toBeTruthy();
     // anchored: the line above proves the supplier is named, so the collection is the live print
     expect(String(supply)).not.toMatch(/\(/);
     expect(String(supply).split(/, | and /).filter((n) => DOOR.test(n)).length).toBe(door ? 2 : 0);
-  });
+  }));
 
-  test.each(CASES)('every supplying house stopped: named with its stop (culture %s, door %s)', (culture, door) => {
+  test('every supplying house stopped: named with its stop (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     const { supply } = deriveMagicSupplyView(/** @type {any} */ (town(culture, { plantedStop: true })));
     expect(String(supply)).toMatch(/ · Stopped by the siege\.$/);
     expect(DOOR.test(String(supply))).toBe(door);
-  });
+  }));
 });

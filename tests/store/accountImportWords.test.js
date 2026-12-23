@@ -5,11 +5,12 @@
 import { describe, test, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { everyRow } from '../helpers/everyRow.js';
 
 const body = readFileSync(join(__dirname, '..', '..', 'src/store/accountImportBody.js'), 'utf8');
 
 describe('the import\'s words', () => {
-  test.each([
+  test('every row: %s', () => everyRow([
     'Custom content was left out: it comes with Cartographer.',
     'This file’s custom content could not be imported, so nothing was. Try again.',
     'The import stopped before it finished, so nothing was imported. Try again.',
@@ -24,7 +25,7 @@ describe('the import\'s words', () => {
     'It could not be read, so it was left out.',
     'of its items cannot be used here, so none of it was imported.',
     'of its settlements may still be in your Library. Delete them before you import it again.',
-  ])('%s', (line) => { expect(body).toContain(line); });
+  ], (line) => { expect(body).toContain(line); }));
 
   test('no note ends in the program\'s own error', () => {
     for (const gone of ['partially imported settlement', 'No dependent settlements or campaigns were imported', 'could not be remapped', 'needs premium', 'remappedProvenance.error} ']) {

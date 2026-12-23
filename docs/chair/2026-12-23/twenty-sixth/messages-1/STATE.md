@@ -1,10 +1,15 @@
-# MESSAGES 1, THE SERVER OF PRIVATE MESSAGES: STATE (2026-12-23 08:23 UTC)
+# MESSAGES 1, THE SERVER OF PRIVATE MESSAGES: STATE (2026-12-23 08:58 UTC)
 
-ENDED. Every point of the order is built. The file 263 is applied nowhere. Owed after this seat: the second reader and the chair read the file.
+ENDED AGAIN. The chair and a second reader read file 263; their four cures are in (898a9c979a),
+the first made simpler by the chair's second word (88d37238cd). The file is applied nowhere.
+One line more than the four went into it: see FOR THE CHAIR, first line.
 The seat's context began once with a summary; the common page and the order were read again.
 
 ## CONTRACT CHANGED
-- Nothing. What the contract left open, for MESSAGES 2:
+- By the chair's words of 08:43 and 08:47 UTC: `forwarded.subject` is null for every forward of a person's message; only a message of the site,
+  and a copy of its copy, carries one. The same in the export. For the staff a reported answer has no subject.
+- For MESSAGES 2: the page fills the new message's own subject with the old one; the forward's preview should show no subject for a person's.
+- What the contract left open:
   - `at` goes back as p_before letter for letter as it was given (it holds microseconds).
   - The format takes lower-case tags and `<br>` alone; of the character references only `&amp; &lt; &gt; &quot; &#39; &nbsp;`; any other is mail_body.
   - A forward needs words of one's own too: empty words are mail_body.
@@ -23,14 +28,26 @@ The seat's context began once with a summary; the common page and the order were
   and the page says the line it has for that; a server without 263 has none to give.
 - a043818ea0: a reported message in the one queue: "Read" asks the audited call; words, subject, both people's names and account IDs.
 - 2ec809f2ed, 3d23a300f6: the lists.
+- 898a9c979a: the four cures. The subject goes with its opener's messages alone (a forward: since 88d37238cd with none of a person's); a public name that passes for the site or its staff is refused
+  when it changes (a trigger on profiles); a closing account and a copy of its words wait for one another; a reply by a person one blocked is
+  neither listed nor counted, and is there again after an unblock. The staff's panel draws no subject line where there is none.
+- ba367aa613: the plain merge of lane/join-all-2026-12-23 at 75a16b787f (USAGE 1 is in), nothing met.
+- 0634b10a4c: a figure.
 
 ## PROVED
-- privateMessages.pglite: 58 cases on the whole chain, called in the browser's own role.
-- 51 plants, one at a time on scratch copies, the real file never touched: 50 red. The other (what a send answers when its receiver closes while
+- privateMessages.pglite: 65 cases on the whole chain, called in the browser's own role.
+- 50 plants, one at a time on scratch copies, the real file never touched: 49 red. The other (what a send answers when its receiver closes while
   it is under way) can only be seen by two sessions; its line is now held by a case, and it was seen right on real PostgreSQL.
 - Real PostgreSQL 16, two sessions, the whole chain, a scratch base since removed: the second send waits for the first; the 11th new person
   and the 61st message are refused; one key twice sends once; a block or a switch under way is seen by the send that waited.
   With the sender's lock planted out: 11 people, 61 messages, and the key's second send an error.
+- The four cures: five of their cases red on the file as it was, green with them; 13 plants, one for each half, all red.
+- 88d37238cd: three cases red before it, green with it; a plant that takes the site's subject out of a copy's copy is red.
+- Names: every one of the 576 pairs of words the site gives, with three figures each, passes; so do QuietForge12 and SettlementFox. The refusal
+  was seen through update_external_name and under service_role.
+- Real PostgreSQL 16 again: a forward or a report and a closing of its sender, its first writer or its reporter, each first in turn: nothing of the
+  closed account is left; with the locks planted out, words are left. 22,699 mixed calls by 8 pairs of sessions (18,430 went through): no
+  deadlock, nothing left of a closed account, no refusal outside the contract's codes.
 - Run by name and green: the queue's page, the export, the account's data section, the census of row security, consent, rollback, the
   rehearsal, 194's, 221's and the reports' own files, account deletion, profile columns, grants.
 
@@ -53,6 +70,8 @@ The seat's context began once with a summary; the common page and the order were
 - A person without a public name -> 'A DM', as 221 prints it.
 
 ## FOR THE CHAIR
+- One line in file 263 beyond the four: set_my_mail_switch takes its person's row first, as block_person_in_mail does. Old: a switch pressed while
+  the account closes ended in a refusal of 059 that is no code of the contract. New: it answers the switch as it stands. It has its case and plant.
 - A refusal leaves nothing counted, in every limit.
 - The Privacy page's sentences are held by the chair. What they may need: staff read a message only when it is reported; a copy is kept with the report.
 
@@ -63,6 +82,10 @@ The seat's context began once with a summary; the common page and the order were
 - tests/security/denyAllRlsCensus.pglite.test.js and tests/docs/migrationRollbackDiscipline.test.js: five tables more (973a55ff54).
 - tests/security/profileColumnGrants.pglite.test.js: private_messages_on, the server's (3d23a300f6).
 - tests/lib/operatorMessageExport.test.js: its stub answers the second call; no case changed, two more (5b4aab854b).
+- tests/components/phoneChromeFloor.census.test.js: /admin 68 -> 69, the small line of a reported message (0634b10a4c, alone).
+- tests/security/functionGrantClasses.js: one trigger function more; migrationRehearsalCore: its name in the wave's list (898a9c979a).
+- tests/security/privateMessages.pglite.test.js: the case of the order of a send's steps names the accounts' lock by its own words, for the
+  forward now has one before it (898a9c979a).
 - ARCHITECTURE.md, docs/DEPLOY.md, docs/CURRENT_STATE.md: head 262 -> 263, 59 wait.
 
 ## NOT BUILT
@@ -73,4 +96,4 @@ The seat's context began once with a summary; the common page and the order were
 
 ## RESUME PLAN
 1. Nothing is open on this lane. A correction from the second reader goes into file 263 itself while it is applied nowhere.
-2. After it: privateMessages.pglite, hostedDefaultGrants, denyAllRlsCensus, registerClassesMadeTrue, profileColumnGrants, by name.
+2. After it: privateMessages.pglite, functionGrantClasses' readers, hostedDefaultGrants, denyAllRlsCensus, registerClassesMadeTrue, profileColumnGrants, by name.

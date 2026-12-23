@@ -21,7 +21,8 @@ import { settlementCardImage } from '../domain/display/tierStockImage.js';
  * a CreativeWork JSON-LD node linked to the site graph. Safe no-op for a missing
  * or nameless dossier. The next route change's applyDocumentHead resets it.
  * @param {{ name?: string, slug?: string, tier?: string,
- *           publishedAt?: string, settlement?: object }} dossier
+ *           publishedAt?: string, settlement?: object, imageUrl?: string | null,
+ *           maker?: { displayName?: string | null } | null, summary?: string, description?: string }} dossier
  */
 export function setSharedDossierMeta(dossier) {
   if (typeof document === 'undefined' || !dossier) return;

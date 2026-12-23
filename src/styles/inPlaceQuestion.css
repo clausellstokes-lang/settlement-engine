@@ -5,6 +5,3 @@
 .lk-question__title { margin: 0; color: var(--oc-ink-strong); font-size: inherit; font-weight: 700; line-height: 1.3; }
 .lk-question__body { margin: 0; color: var(--oc-ink-body); font-size: 0.9em; line-height: 1.45; }
 .lk-question__answers { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.15rem; }
-/* A QUESTION STANDING HOLDS THE BOOKMARK'S BOX IN SIGHT (POP-UPS 3, the second read's cure 13): at the page's end the box fades to
-   nothing (organic/dossierRail.css, T-26 point 2 (e)); while a question stands in it, it does not fade. */
-.lk-dr:has([data-question]) { animation: none; }

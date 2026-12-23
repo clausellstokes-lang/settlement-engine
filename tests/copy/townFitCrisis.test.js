@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { crisisReasonSentence, crisisReturnSentence, crisisForceWarning } from '../../src/copy/townFit.js';
 import { CRISIS_REASON_CODES, CRISIS_RETURN_CODES } from '../../src/domain/townEdit/crisisFit.js';
 import { STRESS_TYPE_MAP } from '../../src/data/stressTypes.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const ctx = (over = {}) => ({ townName: 'Eastwick', townSize: 'village', population: 640, crisis: 'famine', ...over });
 
@@ -21,9 +22,9 @@ describe('a sentence for every reason of a crisis', () => {
   it('covers every code', () => {
     expect(new Set(cases.map(([r]) => r.code))).toEqual(new Set(CRISIS_REASON_CODES));
   });
-  it.each(cases.map(([r, c, want]) => [r.code, r, c, want]))('%s', (_code, reason, context, want) => {
+  it('every row: %s', () => everyRow(cases.map(([r, c, want]) => [r.code, r, c, want]), (_code, reason, context, want) => {
     expect(crisisReasonSentence(reason, context)).toBe(want);
-  });
+  }));
 });
 
 describe('the warning beside "Add anyway" for a crisis (the chair\'s word of 22:06 UTC)', () => {
@@ -41,9 +42,9 @@ describe('a sentence for every thing that brings a held crisis back', () => {
   it('covers every code', () => {
     expect(new Set(cases.map(([r]) => r.code))).toEqual(new Set(CRISIS_RETURN_CODES));
   });
-  it.each(cases.map(([r, want]) => [r.code, r, want]))('%s', (_code, ret, want) => {
+  it('every row: %s', () => everyRow(cases.map(([r, want]) => [r.code, r, want]), (_code, ret, want) => {
     expect(crisisReturnSentence(ret, ctx())).toBe(want);
-  });
+  }));
 });
 
 describe('THE GUARANTEE on the sentences', () => {

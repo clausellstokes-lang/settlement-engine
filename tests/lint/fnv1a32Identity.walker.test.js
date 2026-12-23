@@ -51,6 +51,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, test } from 'vitest';
 
 import { fnv1a32 as canonicalFnv1a32 } from '../../src/kernel/proseHash.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -111,9 +112,7 @@ describe('every fnv1a32 in src/ is the SAME function', () => {
     expect(DEFINITIONS.map((d) => d.rel)).toContain(CANONICAL);
   });
 
-  test.each(DEFINITIONS.map((d) => [d.rel, d]))(
-    '%s computes the canonical hash for every input',
-    (rel, definition) => {
+  test('%s computes the canonical hash for every input', () => everyRow(DEFINITIONS.map((d) => [d.rel, d]), (rel, definition) => {
       const divergent = CORPUS
         .map((input) => [input, definition.fn(input), canonicalFnv1a32(input)])
         .filter(([, mine, theirs]) => mine !== theirs)
@@ -122,7 +121,7 @@ describe('every fnv1a32 in src/ is the SAME function', () => {
         + 'prose selection, market prices, rumors, the chronicle and seeded ornament all '
         + 'persist a string one of them picked, so this is same-seed history moving')
         .toEqual([]);
-    },
+    }),
   );
 
   test('the comparison is not vacuous — a planted one-character divergence is convicted', () => {

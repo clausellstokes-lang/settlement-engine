@@ -13,6 +13,7 @@
  * the six, or a record that names no culture, prints a door cell there.
  */
 import { describe, expect, test, vi } from 'vitest';
+import { everyRow } from '../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../src/data/houseNamesByCulture.js', () => {
@@ -57,9 +58,9 @@ describe('unit 2, the daily life batch: a house a daily life line names reads th
     expect(saidLines(town('germanic')).length).toBeGreaterThan(3);
   });
 
-  test.each(CASES)('every slot that says a line names its house through the door (culture %s, door %s)', (culture, door) => {
+  test('every slot that says a line names its house through the door (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     const said = saidLines(town(culture));
     expect(said.length).toBeGreaterThan(3);
     expect(said.filter((t) => DOOR.test(t)).length).toBe(door ? said.length : 0);
-  });
+  }));
 });

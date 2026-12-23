@@ -15,6 +15,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { everyRow } from '../helpers/everyRow.js';
 
 const FN_DIR = resolve(process.cwd(), 'supabase', 'functions');
 const read = (name) => {
@@ -163,7 +164,7 @@ const AI_SPENDING = [
 ];
 
 describe('single-session census — request-layer coverage is TOTAL (every paid surface)', () => {
-  it.each(REQUIRED)('%s carries the REQUEST-LAYER single-session gate (instant eviction)', (name) => {
+  it('%s carries the REQUEST-LAYER single-session gate (instant eviction)', () => everyRow(REQUIRED, (name) => {
     const src = read(name);
     expect(src.length, `${name}/index.ts is present`).toBeGreaterThan(0);
     expect(
@@ -171,7 +172,7 @@ describe('single-session census — request-layer coverage is TOTAL (every paid 
       `${name} must import _shared/sessionGate.ts and call isSessionSuperseded — request-layer `
       + `coverage is TOTAL across the paid roster (instant 401 eviction; the belt is defense-in-depth)`,
     ).toBe(true);
-  });
+  }));
 
   it('the credit-spending AI surfaces ALSO run the spend_credits belt (defense-in-depth)', () => {
     // Both layers: the request-layer gate (above) AND assert_current_session inside

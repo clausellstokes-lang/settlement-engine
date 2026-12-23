@@ -45,6 +45,7 @@ import { HOUSE_NAMES_BY_CULTURE } from '../../../src/data/houseNamesByCulture.js
 import { SERVICE_CATEGORY_MAP } from '../../../src/generators/services/serviceCategoryTables.js';
 import { SERVICE_DEPENDENCE, SERVICE_DEPENDENCE_BY_DESC } from '../../../src/data/crisisDependence.js';
 import { HOLDER_RECORDS } from '../../../src/domain/prose/holderTable.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const SOURCE = readFileSync(new URL('../../../src/data/houseNameLinesByCulture.js', import.meta.url), 'utf8');
 
@@ -186,12 +187,12 @@ describe('A TWIN TOUCHES ITS OWN HOUSE\'S LINES ALONE (N-29 point 3 (c))', () =>
     }
   });
 
-  test.each(CULTURES)('%s: every twin stands under a header, and the parse holds every twin the module exports', (culture) => {
+  test('%s: every twin stands under a header, and the parse holds every twin the module exports', () => everyRow(CULTURES, (culture) => {
     expect(HEADERS[culture]?.length).toBe(HOUSE_NAME_LINES_BY_CULTURE[culture].length);
     expect(HEADERS[culture].map((h, i) => (h ? null : i)).filter((i) => i != null)).toEqual([]);
-  });
+  }));
 
-  test.each(CULTURES)('%s: the header is true: a house whose ruled cell is built in the culture, whose lines the twin reads', (culture) => {
+  test('%s: the header is true: a house whose ruled cell is built in the culture, whose lines the twin reads', () => everyRow(CULTURES, (culture) => {
     const twins = HOUSE_NAME_LINES_BY_CULTURE[culture];
     const wrong = [];
     twins.forEach((t, i) => {
@@ -207,11 +208,11 @@ describe('A TWIN TOUCHES ITS OWN HOUSE\'S LINES ALONE (N-29 point 3 (c))', () =>
       }
     });
     expect(wrong).toEqual([]);
-  });
+  }));
 
-  test.each(CULTURES)('%s: no twin reads a line another house holds', (culture) => {
+  test('%s: no twin reads a line another house holds', () => everyRow(CULTURES, (culture) => {
     expect(reachOf(HOUSE_NAME_LINES_BY_CULTURE[culture], HEADERS[culture])).toEqual([]);
-  });
+  }));
 
   test('a line several houses hold: a twin whose header leaves one holder out is red; one whose header names every holder is not (the chair, 08:39 UTC on 2026-12-14)', () => {
     // "Grave maintenance" is a service of the Burial ground and of the Graveyard alone; "Burial" of the five burial houses.

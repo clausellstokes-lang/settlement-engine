@@ -129,7 +129,8 @@
  * that read them and the face under its second name, NOBODY (revoked likewise). The functions 260 re-states keep their rows. NOBODY +10.
  * MESSAGES 1 (2026-12-23), by hand, by the grants migration 263 states: the thirteen calls of a person's private messages and the staff's
  * read_reported_message(uuid), USER (revoked from public and anon, granted to authenticated by name), each also in SIGNED_IN_ONLY; eleven helpers
- * NOBODY and two trigger functions TRIGGER (revoked from public, anon and authenticated). The three functions 263 re-states keep their rows.
+ * NOBODY and three trigger functions TRIGGER (revoked from public, anon and authenticated). The three functions 263 re-states keep their rows.
+ * + 1 NOBODY, by hand: 263 creates _reads_as_an_id(text), revoked likewise (the owner, 2026-12-23: a public name never has an account ID's form).
  * USER +14, NOBODY +11, TRIGGER +2.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
@@ -349,6 +350,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_page_door_cut(jsonb,text[],boolean,text[])": 'NOBODY', // 226
   "_party_link_served_as_laid(settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_private_forward_gone()": 'TRIGGER', // 263
+  "_reads_as_an_id(text)": 'NOBODY', // 263
+  "_refuse_site_like_name()": 'TRIGGER', // 263
   "_private_thread_unpaired()": 'TRIGGER', // 263
   "_purge_private_mail(uuid)": 'NOBODY', // 263
   "_reader_face(jsonb,jsonb,boolean)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)

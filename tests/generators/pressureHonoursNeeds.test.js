@@ -47,7 +47,7 @@ describe('G13 (3): the small-place pool says no thin harvest or late frost besid
   beforeAll(async () => { await loadGenerationLawPayloads(); });
   it('C dp-hamlet-104, -106, -128 and V dp-hamlet-18: Secure printed, the pool line is another of the pool', () => {
     const FOOD_TALK = /^The harvest was thin this year|^The last frost came late and damaged the seedstock/;
-    const POOL = /^A family moved away last spring|^A stranger passed through a month ago|^Two families have been in a quiet feud|^The question of who tends the shared fields|^A dispute over grazing rights and water access has been running/;
+    const POOL = /^A family moved away last spring|^Someone passed through a month ago|^Two families have been in a quiet feud|^The question of who tends the shared fields|^A dispute over grazing rights and water access has been running/;
     expectNoSeedFailures(collectSeedFailures(['C dp-hamlet-104', 'C dp-hamlet-106', 'C dp-hamlet-128', 'V dp-hamlet-18'], (id) => {
       const [corpus, seed] = id.split(' ');
       const settType = seed.split('-')[1];
@@ -62,7 +62,7 @@ describe('G13 (3): the small-place pool says no thin harvest or late frost besid
   // `needs: ['livestock'], excludes: ['grain']`, the source list being grain first, then the herds). Red first by name on E3's
   // G13 (3) tree: C dp-hamlet-42 and dp-thorp-32 (game leads), dp-thorp-17 (grain), V dp-thorp-43 (no home source) printed it.
   it('G16: C dp-hamlet-42, dp-thorp-17, dp-thorp-32 and V dp-thorp-43: herding does not lead, the pool prints another line', () => {
-    const POOL = /^A family moved away last spring|^A stranger passed through a month ago|^Two families have been in a quiet feud|^The question of who tends the shared fields|^The harvest was thin this year|^The last frost came late/;
+    const POOL = /^A family moved away last spring|^Someone passed through a month ago|^Two families have been in a quiet feud|^The question of who tends the shared fields|^The harvest was thin this year|^The last frost came late/;
     expectNoSeedFailures(collectSeedFailures(['C dp-hamlet-42', 'C dp-thorp-17', 'C dp-thorp-32', 'V dp-thorp-43'], (id) => {
       const [corpus, seed] = id.split(' ');
       const settType = seed.split('-')[1];

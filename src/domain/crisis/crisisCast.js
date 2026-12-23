@@ -229,9 +229,11 @@ export const CAST_ABSENCES = Object.freeze({
   // BAR3-PLACES-2 (C6485, 2026-11-15): the profiteer's empty slot says only what the cast bears: no one on the roster is
   // cast for it. "no power gains" stood beside the war's own text ("certain families are quietly thriving on contracts";
   // "those with the right friends are getting rich") and beside a power whose stake is that contracts made part of it
-  // rich (warDivides): the war's profit is the crisis text's, its profiteer simply unnamed. The exploiter keeps noGains.
+  // rich (warDivides): the war's profit is the crisis text's, its profiteer simply unnamed.
   // BAR3-CLOSE-SWEEP-B (2026-11-16, letter d): the style law's form (no "on the roster": the retired word's word is "power");
   // the truth unchanged: the slot names no one, power or person.
+  // DIAL 2 (2026-12-23, the chair's ruling): the instigator, the exploiter and the collaborator say it too where a power gains
+  // and none of its people is cast (`nobodyCast`); noGains stands only where no power gains.
   noProfiteer: 'no one is named for it',
   occupierOnly: 'no one is named: no local power gains', // R2-CODE-B-11, row 179: the collaborator is a local
   outsideHand: 'an outside hand, unnamed',
@@ -813,6 +815,9 @@ export function leverCandidates(s, kind) {
   return { candidates: out, absent: CAST_ABSENCES.noLever };
 }
 
+/** Why a role nobody is cast for stands empty, by the stakes the cast reads: a power gains and none of its people is cast, or no power gains. @param {CastStake[]} stakes */
+const nobodyCast = (stakes) => (stakes.some((k) => k.stake === 'gains') ? CAST_ABSENCES.noProfiteer : CAST_ABSENCES.noGains);
+
 /**
  * Rule 3 — the instigator.
  * @param {CastSettlement} s @param {string} kind @param {CastStake[]} stakes
@@ -829,8 +834,7 @@ export function instigatorCandidates(s, kind, stakes) {
   const rivalName = outrankingRivalOf(/** @type {never} */ (s));
   const rival = factions.some((f) => factionName(f) === rivalName) ? rivalName : null;
   const gainers = stakes.filter((k) => k.stake === 'gains')
-    .map((k) => factions.find((f) => factionName(f) === k.factionId))
-    .filter((f) => !!f)
+    .map((k) => factions.find((f) => factionName(f) === k.factionId)).filter((f) => !!f)
     .sort((a, b) => numOf(/** @type {CastFaction} */ (b).power) - numOf(/** @type {CastFaction} */ (a).power));
   // ROUND THREE item 4: "already carries more weight than whoever holds the seat" only where someone holds it; under an
   // empty seat the rival is named by what it gains (`instigatorGains`), and so ONLY where its stake IS gains (the rival
@@ -864,7 +868,7 @@ export function instigatorCandidates(s, kind, stakes) {
     for (const n of membersOf(s, factionName(f))) if (!actsForTheSeat(n)) out.push(npcRow(n, 'instigator', smallNameBacked(n, f, gainers.includes(f)) ? CAST_REASONS.instigatorBacked : reason));
     out.push(factionRow(f, 'instigator', reason));
   }
-  return { candidates: out, absent: nature === 'engineered' ? CAST_ABSENCES.outsideHand : CAST_ABSENCES.noGains };
+  return { candidates: out, absent: nature === 'engineered' ? CAST_ABSENCES.outsideHand : nobodyCast(stakes) };
 }
 
 /**
@@ -926,7 +930,7 @@ export function exploiterCandidates(s, stakes, role) {
   const headsAGainer = (n) => [...gainers].some((p) => { const top = membersOf(s, p)[0]; return !!top && key(top) === key(n); });
   /** @param {CastNpc} n */
   const reasonOf = (n) => (grade(n) === 2 && !headsAGainer(n) ? CAST_REASONS.exploiterMember : reasons[grade(n)]);
-  return { candidates: pool.map(({ n }) => npcRow(n, role, reasonOf(n))), absent: role === 'profiteer' ? CAST_ABSENCES.noProfiteer : CAST_ABSENCES.noGains };
+  return { candidates: pool.map(({ n }) => npcRow(n, role, reasonOf(n))), absent: role === 'profiteer' ? CAST_ABSENCES.noProfiteer : nobodyCast(stakes) };
 }
 
 /**
@@ -1037,7 +1041,7 @@ export function collaboratorCandidates(s, stakes) {
     });
   for (const { n } of ambitious) out.push(npcRow(n, 'collaborator', CAST_REASONS.collaboratorAmbition));
   const onlyTheOccupier = [...gainers].every((g) => occupiers.has(g)) && [...gainers].some((g) => occupiers.has(g));
-  return { candidates: out, absent: onlyTheOccupier ? CAST_ABSENCES.occupierOnly : CAST_ABSENCES.noGains };
+  return { candidates: out, absent: onlyTheOccupier ? CAST_ABSENCES.occupierOnly : nobodyCast(stakes) };
 }
 
 /** What a power says that has chosen its side already: it leads a rising, or draws people to a faith of its own. @type {ReadonlyArray<string>} */

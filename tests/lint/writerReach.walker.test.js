@@ -370,7 +370,9 @@ describe('writer-with-no-reader ratchet: the frozen register', () => {
     // is ~3.6× the rung roster, so the per-id rows grew with it. A cost ceiling re-keyed at the measured figure, not a
     // claim loosened; the per-id rows want ONE pattern row each (`weakness on osr#:npc_*`) — the register's shape, for
     // the chair (docs/PEOPLE_1_CAST_2026-11-07.md §4).
-    expect(JSON.stringify(frozen).length, 'surfaceReach must stay under 1.3 MB').toBeLessThan(1_300_000);
+    // 1,300,000 to 1,500,000 (2026-12-23, JOIN 1) BY THE TWENTY-SIXTH CHAIR'S RULING (its handoff, AC-2, 5), MEASURED: 1,436,611 at the
+    // joined copy; the cast's new names lengthen one row for each fact of each person. The one pattern row stays wanted.
+    expect(JSON.stringify(frozen).length, 'surfaceReach must stay under 1.5 MB').toBeLessThan(1_500_000);
   });
 
   test('CHARSET_SURFACES mirrors SURFACE_CLASSES minus news and minus web-transitive — the six RENDERING classes, pinned for the day CHARSET Car 1 lands', () => {

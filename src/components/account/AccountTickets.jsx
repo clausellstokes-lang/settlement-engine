@@ -17,6 +17,7 @@
  * thread payload simply doesn't contain them.
  */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useScreenSteps } from '../../hooks/useScreenSteps.js';
 import { supabase } from '../../lib/supabase.js';
 import { t, tOptional } from '../../copy/index.js';
 import { SUPPORT_EMAIL, supportMailto } from '../../copy/support.js';
@@ -163,7 +164,7 @@ export default function AccountTickets({ operatorMessage = null }) {
     setView('create');
   }, [operatorMessage]);
 
-  const openThread = useCallback(async (ticket) => {
+  const showThread = useCallback(async (ticket) => {
     setActive(ticket); setView('thread'); setEvents([]); setError(null);
     setLoading(true);
     try {
@@ -176,6 +177,22 @@ export default function AccountTickets({ operatorMessage = null }) {
       setLoading(false);
     }
   }, []);
+
+  // The list, a new ticket and one ticket are screens of their own for the browser's Back (hooks/useScreenSteps.js). What is
+  // typed in a new ticket stands when Back leaves it, and is there again on Forward.
+  const screens = useScreenSteps('tickets', {
+    at: view === 'thread' ? `thread:${active?.id}` : view,
+    kept: false,
+    show: (at) => {
+      if (!at.startsWith('thread:')) { setError(null); setView(at); return true; }
+      const ticket = tickets?.find((row) => `thread:${row.id}` === at);
+      if (!ticket) return false;
+      showThread(ticket);
+      return true;
+    },
+  });
+  const { go: goToScreen, back: backToScreen } = screens;
+  const openThread = (ticket) => goToScreen(`thread:${ticket.id}`);
 
   const submitCreate = useCallback(async () => {
     if (!subject.trim() || !message.trim()) return;
@@ -197,7 +214,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       });
       setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId('');
       setLinkedOperatorMessageId(null);
-      setView('list');
+      backToScreen('list');
       await loadTickets();
     } catch (e) {
       logged('create', e);
@@ -205,7 +222,7 @@ export default function AccountTickets({ operatorMessage = null }) {
     } finally {
       setCreating(false);
     }
-  }, [subject, message, category, priority, settlementId, linkedOperatorMessageId, loadTickets]);
+  }, [subject, message, category, priority, settlementId, linkedOperatorMessageId, loadTickets, backToScreen]);
 
   const submitReply = useCallback(async () => {
     if (!active || !replyBody.trim()) return;
@@ -251,7 +268,7 @@ export default function AccountTickets({ operatorMessage = null }) {
             <Button variant="primary" size="sm" onClick={() => {
               setError(null); setLinkedOperatorMessageId(null);
               setSubject(''); setMessage(''); setCategory('general'); setPriority('normal'); setSettlementId('');
-              setView('create');
+              goToScreen('create');
             }}
              >
               New ticket
@@ -259,7 +276,7 @@ export default function AccountTickets({ operatorMessage = null }) {
           </>
         )}
         {view !== 'list' && (
-          <Button variant="ghost" size="sm" onClick={() => { setError(null); setView('list'); }}
+          <Button variant="ghost" size="sm" onClick={() => backToScreen('list')}
            >
             Back to tickets
           </Button>

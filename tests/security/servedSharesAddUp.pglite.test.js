@@ -8,6 +8,7 @@ import { SERVED_OWNER, servedRoads } from './servedRecordPglite.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { sharesOfPrinted } from '../../src/domain/display/wholeShares.js';
 import { withPrintedFigures } from '../../src/domain/display/printedFigures.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -43,7 +44,7 @@ afterAll(async () => { await served?.db.close(); });
 
 describe('the shares of a town whose rows are not all served', () => {
   it('an income and a power are held back in each', () => { for (const { town, roads } of read) expect([incomes(town).length - incomes(roads.listed).length, powers(town).length - powers(roads.listed).length], town.name).toEqual([1, 1]); });
-  it.each(['listed', 'member', 'link', 'import'])('%s: the income shares add to 100, and are the numbers the page prints', (road) => {
+  it('%s: the income shares add to 100, and are the numbers the page prints', () => everyRow(['listed', 'member', 'link', 'import'], (road) => {
     for (const { town, roads } of read) {
       const rows = incomes(roads[road]);
       const open = incomes(town).filter((r) => r.isCriminal !== true);
@@ -52,15 +53,15 @@ describe('the shares of a town whose rows are not all served', () => {
       expect(rows.map((r) => r.percentage)).toEqual(sharesOfPrinted(open, 'percentage'));
       expect(incomes(withPrintedFigures(roads[road])).map((r) => r.percentage)).toEqual(rows.map((r) => r.percentage));
     }
-  });
-  it.each(['listed', 'member', 'link', 'import'])("%s: and so are the powers'", (road) => {
+  }));
+  it("%s: and so are the powers'", () => everyRow(['listed', 'member', 'link', 'import'], (road) => {
     for (const { town, roads } of read) {
       const rows = powers(roads[road]);
       expect(rows.length, town.name).toBeGreaterThan(0);
       expect(sum(rows, 'power'), `${town.name}: ${powers(town).length} powers, ${rows.length} served`).toBe(100);
       expect(powers(withPrintedFigures(roads[road])).map((r) => r.power)).toEqual(rows.map((r) => r.power));
     }
-  });
+  }));
 });
 
 describe('the rule', () => {

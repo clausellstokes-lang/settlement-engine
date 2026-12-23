@@ -23,7 +23,7 @@ import { CHOOSE_RULER, occupiersRule, rulerChoicesOf } from '../../domain/townEd
 import { seatHeadOf } from '../../domain/dossier/seatHead.js';
 import { governmentOwnLabel, ownNameLabel, powerNameListed } from '../../domain/display/powerOwnName.js';
 import { Names, Told } from './AddingNames.jsx';
-import { useTeller } from './useTeller.js';
+import { useTeller } from './useTeller.js'; import { countPicked } from './pickedNames.js';
 import { TOWN_PAGE_WORDS as W, refusalLine, comesBackLine, nowReads } from '../../copy/townPages.js';
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
@@ -280,7 +280,7 @@ export default function TownPowersPage({ saveId, onClose }) {
     const result = await saveTownEdit(get, set);
     if (!result.ok) { setWorking(false); setSaving(false); setSaveFault(result.code); return; }
     // THE RECORD HAS LANDED: the row read again, and a hide that appeared since the first read carried, before success is told
-    owedRef.current = due;
+    owedRef.current = due; countPicked(due.baseTown, due.steps.map((s) => s?.change));
     const done = await carryLate();
     setWorking(false);
     setSaving(false);

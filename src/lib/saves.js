@@ -531,6 +531,8 @@ function saveEntryFromSupabaseRow(row) {
     tier:      row.tier,
     timestamp: row.updated_at,
     savedAt:   new Date(row.updated_at).getTime(),
+    // the day of its first save, for the dossier's bar; read only: no write carries it back. Null where the read did not ask for it.
+    createdAt: row.created_at || null,
     settlement: usable ? row.data : null,
     config:    usable ? row.config : null,
     ...(usable ? spreadToggles(row.toggles) : {}),
@@ -686,6 +688,7 @@ async function supabaseListMeta() {
     tier:      row.tier,
     timestamp: row.updated_at,
     savedAt:   new Date(row.updated_at).getTime(),
+    createdAt: row.created_at || null,
     settlement: null,
     config:    null,
     seed:      row.seed ?? null,

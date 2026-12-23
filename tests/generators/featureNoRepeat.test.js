@@ -7,6 +7,7 @@ import { describe, expect, test } from 'vitest';
 import { keyedUnheld } from '../../src/generators/hookVariety.js';
 import { NPC_FEATURES } from '../../src/data/npcData.js';
 import { birthOnTheButtonsRoad, forgeConfigFor } from '../../scripts/generate-landing-fixture.mjs';
+import { everyRow } from '../helpers/everyRow.js';
 
 describe('keyedUnheld', () => {
   const pool = ['a', 'b', 'c', 'd', 'e'];
@@ -35,11 +36,11 @@ describe('keyedUnheld', () => {
 });
 
 describe('a town holds no feature twice until the store is used up', () => {
-  test.each(['owner-typical-hamlet-4', 'owner-typical-town-1', 'owner-typical-city-1'])('%s', (seed) => {
+  test('every row: %s', () => everyRow(['owner-typical-hamlet-4', 'owner-typical-town-1', 'owner-typical-city-1'], (seed) => {
     const town = birthOnTheButtonsRoad(forgeConfigFor(seed.split('-')[2]), seed);
     const features = town.npcs.map((n) => n.physical?.feature).filter(Boolean);
     expect(features.length).toBeGreaterThan(2);
     const most = Math.min(features.length, NPC_FEATURES.length);
     expect(new Set(features).size).toBe(most);
-  }, 120000);
+  }), 120000);
 });

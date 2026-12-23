@@ -7,6 +7,7 @@ import {
   weighedRecord, withCrisis, withOwnMoved, withStandingBack, withoutCrisis,
 } from '../../../src/domain/seat/governmentRecord.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const government = (over = {}) => ({
@@ -229,7 +230,7 @@ describe('the power in the seat need not be the strongest', () => {
     power: ['Mages', 'Military', 'Merchants'][place], kind: ['arcane', 'military', 'merchant'][place], name: 'Merchant Council', officePart,
   });
 
-  it.each([[1, 0], [1, 0.05], [2, 0], [2, 0.05], [2, 0.25]])('a holder in place %i with an office of %f keeps its place, its mark and its part', (place, officePart) => {
+  it('a holder in place %i with an office of %f keeps its place, its mark and its part', () => everyRow([[1, 0], [1, 0.05], [2, 0], [2, 0.05], [2, 0.25]], (place, officePart) => {
     const ps = layGovernment(seatedAt(place), holds(place, officePart));
     const s = { powerStructure: ps };
     const power = ['Mages', 'Military', 'Merchants'][place];
@@ -248,9 +249,9 @@ describe('the power in the seat need not be the strongest', () => {
     expect(moved.factions[place].power).toBe(ps.factions[place].power + 40);
     expect(moved.factions.filter((_each, i) => i !== place)).toEqual(ps.factions.filter((_each, i) => i !== place));
     expect(moved.seat.officePart * moved.factions[place].power).toBeCloseTo(officePart * ps.factions[place].power, 9);
-  });
+  }));
 
-  it.each([[1, 7], [2, 0], [2, 9]])('a folded holder in place %i beside a council of %i is weighed in the order it was born with', (place, office) => {
+  it('a folded holder in place %i beside a council of %i is weighed in the order it was born with', () => everyRow([[1, 7], [2, 0], [2, 9]], (place, office) => {
     const old = seatedAt(place);
     delete old.factions[place].isGoverning;
     old.factions[0].power -= office;
@@ -264,7 +265,7 @@ describe('the power in the seat need not be the strongest', () => {
     expect(ps.factions[place].power).toBe(own + office);
     expect(weighedRows({ powerStructure: ps })).toEqual(old.factions);
     expect(weighedRecord({ powerStructure: ps }).powerStructure.governingName).toBe('Merchant Council');
-  });
+  }));
 
   it('at a birth the decision may name another power than the first answer: the mark moves, no row goes and no figure moves', () => {
     const first = seatedAt(0);

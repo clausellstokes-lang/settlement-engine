@@ -1,10 +1,14 @@
 {
-  "total": 2195,
-  "totalAny": 2157,
+  "total": 2784,
+  "totalAny": 2746,
   "totalSuppress": 38,
   "files": {
     "src/domain/activeConditions.js": {
       "any": 22,
+      "suppress": 0
+    },
+    "src/domain/addedSinceNarration.js": {
+      "any": 7,
       "suppress": 0
     },
     "src/domain/aiGrounding.js": {
@@ -75,6 +79,10 @@
       "any": 14,
       "suppress": 0
     },
+    "src/domain/display/closedPeopleCut.js": {
+      "any": 2,
+      "suppress": 0
+    },
     "src/domain/display/deityEffects.js": {
       "any": 9,
       "suppress": 0
@@ -82,6 +90,18 @@
     "src/domain/display/dossierViewModel.js": {
       "any": 5,
       "suppress": 1
+    },
+    "src/domain/display/foodAccountShown.js": {
+      "any": 9,
+      "suppress": 0
+    },
+    "src/domain/display/foundationRowsShown.js": {
+      "any": 5,
+      "suppress": 0
+    },
+    "src/domain/display/governmentHead.js": {
+      "any": 1,
+      "suppress": 0
     },
     "src/domain/display/mobilizationStatus.js": {
       "any": 7,
@@ -91,20 +111,40 @@
       "any": 8,
       "suppress": 0
     },
+    "src/domain/display/outlookShown.js": {
+      "any": 4,
+      "suppress": 0
+    },
+    "src/domain/display/overlayFindingsPrinted.js": {
+      "any": 5,
+      "suppress": 0
+    },
     "src/domain/display/pantheonDepth.js": {
       "any": 11,
       "suppress": 0
     },
+    "src/domain/display/powerOwnName.js": {
+      "any": 1,
+      "suppress": 0
+    },
     "src/domain/display/publicSafe.js": {
-      "any": 3,
+      "any": 4,
       "suppress": 0
     },
     "src/domain/display/realmArcSummary.js": {
       "any": 12,
       "suppress": 0
     },
+    "src/domain/display/regenerationShown.js": {
+      "any": 7,
+      "suppress": 0
+    },
     "src/domain/display/regionWakeReplay.js": {
       "any": 5,
+      "suppress": 0
+    },
+    "src/domain/display/rumorLift.js": {
+      "any": 2,
       "suppress": 0
     },
     "src/domain/display/stateProse/causalDossierProse.js": {
@@ -115,8 +155,40 @@
       "any": 1,
       "suppress": 0
     },
+    "src/domain/display/supplyLineWord.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/display/systemsHealthShown.js": {
+      "any": 1,
+      "suppress": 0
+    },
     "src/domain/display/threatAssessment.js": {
       "any": 1,
+      "suppress": 0
+    },
+    "src/domain/display/townPrinted.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/display/unseenCaptureIds.js": {
+      "any": 18,
+      "suppress": 0
+    },
+    "src/domain/display/veilClosedFirst.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/display/veilHeldHouseLines.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/display/veilRestore.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/display/veilSameWords.js": {
+      "any": 3,
       "suppress": 0
     },
     "src/domain/display/warStatus.js": {
@@ -128,7 +200,7 @@
       "suppress": 0
     },
     "src/domain/districtProfile.js": {
-      "any": 5,
+      "any": 7,
       "suppress": 0
     },
     "src/domain/dossier/chronicleFeed.js": {
@@ -137,6 +209,118 @@
     },
     "src/domain/dossier/entityLinks.js": {
       "any": 20,
+      "suppress": 0
+    },
+    "src/domain/dossier/governmentNames.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/dossier/hookNames.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/dossier/houseConnections.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/dossier/powerSupport.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/dossier/seatHead.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/editKit/hookSlots.js": {
+      "any": 4,
+      "suppress": 0
+    },
+    "src/domain/editKit/namesPrinted.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/editKit/ownWords.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/editKit/partFields.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/editKit/partWordsShown.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/event.js": {
+      "any": 11,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/founding.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/handful.js": {
+      "any": 8,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/income.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/index.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/origin.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/past.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/power.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/powerTie.js": {
+      "any": 4,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/pressure.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/quarrel.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/recentConflict.js": {
+      "any": 8,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/safety.js": {
+      "any": 9,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/tension.js": {
+      "any": 5,
+      "suppress": 0
+    },
+    "src/domain/editKit/ready/tie.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/editKit/sentenceHomes.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/editKit/textEyes.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/editKit/wordsFollowNames.js": {
+      "any": 15,
       "suppress": 0
     },
     "src/domain/events/applyEvent.js": {
@@ -183,6 +367,14 @@
       "any": 3,
       "suppress": 0
     },
+    "src/domain/factions/legitimacyPlace.js": {
+      "any": 5,
+      "suppress": 0
+    },
+    "src/domain/facts/crisisBody.js": {
+      "any": 4,
+      "suppress": 0
+    },
     "src/domain/foodLedger.js": {
       "any": 1,
       "suppress": 0
@@ -199,7 +391,19 @@
       "any": 0,
       "suppress": 3
     },
+    "src/domain/institutions/backingBase.js": {
+      "any": 8,
+      "suppress": 0
+    },
+    "src/domain/institutions/houseBonds.js": {
+      "any": 5,
+      "suppress": 0
+    },
     "src/domain/institutions/institutionRoster.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/institutions/processorMatch.js": {
       "any": 1,
       "suppress": 0
     },
@@ -215,8 +419,20 @@
       "any": 5,
       "suppress": 0
     },
+    "src/domain/openSettlement.js": {
+      "any": 1,
+      "suppress": 0
+    },
     "src/domain/pendingEdits.js": {
       "any": 11,
+      "suppress": 0
+    },
+    "src/domain/people/seatKeeper.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/people/stressPowerFaces.js": {
+      "any": 2,
       "suppress": 0
     },
     "src/domain/region/contestOverThirdParty.js": {
@@ -251,6 +467,66 @@
       "any": 1,
       "suppress": 0
     },
+    "src/domain/rumors/rumorWords.js": {
+      "any": 11,
+      "suppress": 0
+    },
+    "src/domain/rumors/rumourEdits.js": {
+      "any": 4,
+      "suppress": 0
+    },
+    "src/domain/seat/blocRows.js": {
+      "any": 4,
+      "suppress": 0
+    },
+    "src/domain/seat/changeOfRuler.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/seat/crisisCurb.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/seat/foldSeat.js": {
+      "any": 19,
+      "suppress": 0
+    },
+    "src/domain/seat/governmentNameAside.js": {
+      "any": 11,
+      "suppress": 0
+    },
+    "src/domain/seat/majorPowers.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/seat/pastReasons.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/seat/readerFace.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/seat/rulerOfOnePower.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/seat/rulerTitleShown.js": {
+      "any": 22,
+      "suppress": 0
+    },
+    "src/domain/seat/seatOffice.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/seat/seatRead.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/seat/whyThisGovernment.js": {
+      "any": 13,
+      "suppress": 0
+    },
     "src/domain/settlement.schema.js": {
       "any": 121,
       "suppress": 0
@@ -267,6 +543,18 @@
       "any": 2,
       "suppress": 0
     },
+    "src/domain/supply/supplyAccount.js": {
+      "any": 25,
+      "suppress": 0
+    },
+    "src/domain/supply/supplyLaws.js": {
+      "any": 54,
+      "suppress": 0
+    },
+    "src/domain/supply/supplyTownInputs.js": {
+      "any": 4,
+      "suppress": 0
+    },
     "src/domain/supplyChainState.js": {
       "any": 0,
       "suppress": 11
@@ -278,6 +566,122 @@
     "src/domain/timeProgression.js": {
       "any": 0,
       "suppress": 2
+    },
+    "src/domain/townEdit/crimeRule.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/townEdit/crisisFit.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/townEdit/crownHeir.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/townEdit/door.js": {
+      "any": 5,
+      "suppress": 0
+    },
+    "src/domain/townEdit/goneWords.js": {
+      "any": 5,
+      "suppress": 0
+    },
+    "src/domain/townEdit/goodFit.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/townEdit/governmentChoose.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/townEdit/governmentRename.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/townEdit/heldSeat.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/townEdit/houseAdd.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/townEdit/houseBacks.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/townEdit/houseCrisis.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/townEdit/houseRemove.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/townEdit/houseWorking.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/townEdit/importFit.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/townEdit/institutionFit.js": {
+      "any": 5,
+      "suppress": 0
+    },
+    "src/domain/townEdit/namesStanding.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/townEdit/personAttribute.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/townEdit/powerRename.js": {
+      "any": 2,
+      "suppress": 0
+    },
+    "src/domain/townEdit/removeEntry.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/townEdit/rulerChoose.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/townEdit/rumourEdit.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/townEdit/setQuarrel.js": {
+      "any": 8,
+      "suppress": 0
+    },
+    "src/domain/townEdit/setTie.js": {
+      "any": 6,
+      "suppress": 0
+    },
+    "src/domain/townEdit/townWeight.js": {
+      "any": 7,
+      "suppress": 0
+    },
+    "src/domain/townEdit/tradeGoodsHeld.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/townEdit/weightSeam.js": {
+      "any": 4,
+      "suppress": 0
+    },
+    "src/domain/townEdit/weightWorking.js": {
+      "any": 3,
+      "suppress": 0
+    },
+    "src/domain/townEdit/wordsAnew.js": {
+      "any": 2,
+      "suppress": 0
     },
     "src/domain/townMap/arch/grammarIR.js": {
       "any": 1,
@@ -295,6 +699,22 @@
       "any": 6,
       "suppress": 0
     },
+    "src/domain/voices/bonds.js": {
+      "any": 5,
+      "suppress": 0
+    },
+    "src/domain/voices/cardsOf.js": {
+      "any": 1,
+      "suppress": 0
+    },
+    "src/domain/voices/personGrounds.js": {
+      "any": 15,
+      "suppress": 0
+    },
+    "src/domain/voices/roots.js": {
+      "any": 5,
+      "suppress": 0
+    },
     "src/domain/worldPulse/advanceInterval.js": {
       "any": 28,
       "suppress": 0
@@ -308,7 +728,7 @@
       "suppress": 0
     },
     "src/domain/worldPulse/applyWorldPulseOccupationAuthority.js": {
-      "any": 5,
+      "any": 7,
       "suppress": 0
     },
     "src/domain/worldPulse/applyWorldPulsePrimitives.js": {

@@ -26,6 +26,7 @@ import {
   SOVEREIGNTY_KINDS,
   sovereigntyReceipt,
 } from '../../src/domain/worldPulse/sovereigntyNews.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 /** kind, significance, audience, desk, authored depth. */
 const EXPECTED = Object.freeze([
@@ -148,9 +149,7 @@ describe('SP-6 phrased-kind registry — WR-10 the sovereignty market', () => {
     })).toBe('events');
   });
 
-  test.each(SOVEREIGNTY_KIND_REGISTRY)(
-    '$kind retains its exact frequency-scaled receipt-annex families',
-    (row) => {
+  test('$kind retains its exact frequency-scaled receipt-annex families', () => everyRow(SOVEREIGNTY_KIND_REGISTRY, (row) => {
       const rendered = row.pool.map((variant) => (
         typeof variant === 'function' ? String(variant(INTERP)) : String(variant)
       ));
@@ -168,7 +167,7 @@ describe('SP-6 phrased-kind registry — WR-10 the sovereignty market', () => {
         // anchored: same liveness — the rendered set is annex-equal and non-empty above.
         expect(line).not.toMatch(/\b(?:rng|roll|score|ratio|tick|chance|probability|threshold|multiplier|schema|json|stateRead|flag)\b/i);
       }
-    },
+    }),
   );
 
   test('the annex address of every pool is the war volume, not the legacy forward', () => {
@@ -218,9 +217,7 @@ describe('SP-6 phrased-kind registry — WR-10 the sovereignty market', () => {
     expect(annexLines('streams_rerouted')).toHaveLength(10);
   });
 
-  test.each(SOVEREIGNTY_KIND_REGISTRY)(
-    '$kind is deterministic and every structural family is reachable',
-    (row) => {
+  test('$kind is deterministic and every structural family is reachable', () => everyRow(SOVEREIGNTY_KIND_REGISTRY, (row) => {
       const receipts = Array.from({ length: 1200 }, (_, index) => (
         sovereigntyReceipt(row.kind, `wr-ten:${index}`, INTERP)
       ));
@@ -228,12 +225,10 @@ describe('SP-6 phrased-kind registry — WR-10 the sovereignty market', () => {
       expect(new Set(receipts.map((receipt) => receipt.familyId)).size).toBe(row.pool.length);
       expect(sovereigntyReceipt(row.kind, 'same', INTERP))
         .toEqual(sovereigntyReceipt(row.kind, 'same', INTERP));
-    },
+    }),
   );
 
-  test.each(SOVEREIGNTY_KIND_REGISTRY)(
-    '$kind skips a named family when its typed evidence is absent',
-    (row) => {
+  test('$kind skips a named family when its typed evidence is absent', () => everyRow(SOVEREIGNTY_KIND_REGISTRY, (row) => {
       for (const [templateIndex, requiredSlots] of row.requiredSlots.entries()) {
         if (!requiredSlots.length) continue;
         const familyId = `${row.kind}.${templateIndex + 1}`;
@@ -255,7 +250,7 @@ describe('SP-6 phrased-kind registry — WR-10 the sovereignty market', () => {
         // anchored: fallback line pinned non-empty and its family satisfiable above.
         expect(fallback.line).not.toMatch(/\bundefined\b|\bNaN\b/);
       }
-    },
+    }),
   );
 
   test('unknown kinds stay closed and the sole covert row is exact', () => {

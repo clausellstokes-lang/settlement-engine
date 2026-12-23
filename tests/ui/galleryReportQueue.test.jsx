@@ -95,6 +95,16 @@ describe('GalleryModerationPanel: a reported private message (263)', () => {
     await waitFor(() => expect(rpc).toHaveBeenCalledWith('resolve_report_target', expect.objectContaining({ p_kind: 'message', p_target_id: 'pm1', p_status: 'resolved' })));
   });
 
+  test('an answer has no subject of its own, and none is drawn', async () => {
+    rpc.mockImplementation((fn) => Promise.resolve({ data: fn === 'list_open_report_targets' ? queue : { ...answer, subject: null }, error: null }));
+    const Panel = await importPanel();
+    const { container } = render(<Panel />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Read' }));
+    const from = await screen.findByText(/From Ann_Writes/);
+    expect(from.previousElementSibling).toBeNull();
+    expect(container.textContent).not.toMatch(/null|undefined/); // anchored: the writer's line was found above
+  });
+
   test('a refused read is said, and shows nothing', async () => {
     rpc.mockImplementation((fn) => Promise.resolve(fn === 'list_open_report_targets' ? { data: queue, error: null } : { data: null, error: { message: 'Only admins can read reported messages' } }));
     const Panel = await importPanel();

@@ -10,7 +10,8 @@
  * Imported once from src/main.jsx so every view gets it automatically.
  *
  * Specific rules:
- *   - :focus-visible always shows a ring. Components must NOT override
+ *   - :focus-visible always shows a ring, or on a field you write in
+ *     the thick line under its words. Components must NOT override
  *     this with `outline: none`. If the design needs a different ring
  *     color, override --sf-focus only.
  *   - prefers-reduced-motion collapses animation to 1ms — the
@@ -38,6 +39,18 @@
   outline: 3px solid var(--sf-focus);
   outline-offset: var(--sf-focus-ring-offset);
   border-radius: 3px;
+}
+
+/* THE FIELD YOU WRITE IN TAKES NO BOX (the owner, 2026-12-23: "For this no boxes please like the rest of the website"). While it
+ * is in use the line under its words turns thick, in the ink of those words, so it reads on the paper and on the dark grounds
+ * alike; it stands for the field's own thin line, which steps back. Every button, link and choice keeps the ring. The outline is
+ * transparent, not gone: a screen in forced colours, which paints no shadow, still draws it. One class more than
+ * `.sg :focus-visible` (styles/siteGrammar.css) weighs, so it holds in every build order. */
+:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image']), textarea, [contenteditable]:not([contenteditable='false']), [role='textbox']):focus-visible {
+  outline-color: transparent;
+  border-radius: 0;
+  border-bottom-color: transparent !important; /* some fields write their thin line inline */
+  box-shadow: inset 0 -2px 0 currentColor;
 }
 
 /* THE STICKY BAR DRAWS ITS RING INSIDE ITS OWN BOX.

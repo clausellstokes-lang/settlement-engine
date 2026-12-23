@@ -10,7 +10,17 @@ CAUSE=("THE ONE RECORDING UNDER THE OWNER'S TWO ORDERS OF 2026-12-23 (lane/quill
 "(4) LINES OF THE READY TEXTS ARE REWORDED where they used a phrase the house's rule on style strikes (1b5387f13e), and six hook lines of the townspeople read as sound, one meaning each (8603f0a9a8): a word, never a fact, under every law; "
 "(5) A LINE THAT NAMES OR RANKS A POWER IS WRITTEN AGAIN when the final list of powers no longer bears it out, and a power laid back after the list was thinned has its one sentence again (cfaef7823c), under the governments' own law alone; "
 "(6) A CRISIS'S OWN NOTES are worded so that what a maker keeps to themselves is never told in them (b077d8c031), words alone; "
-"(7) THE APOSTROPHE AFTER A LINKED NAME (861e03d7ed), which moves no settlement. ")
+"(7) THE APOSTROPHE AFTER A LINKED NAME (861e03d7ed), which moves no settlement. "
+"and, over the recording of the morning of 2026-12-23, the five cures the chair opened the forge for on that day (07:13 UTC): "
+"(a) A TIE'S LINE ABOUT TWO PEOPLE'S ACCOUNTS NAMES NO COUNCIL (0949d95559): words alone, under every law; "
+"(b) A RUINED HOUSE HOLDS NOTHING BACK in a crisis (9a21c1eb28); "
+"(c) AN EMPTY ROLE IN A CRISIS SAYS \"no one is named for it\" where a power gains, and \"no power gains\" only where none does (c62db01406): a word of the cast's own reasons; "
+"(d) TWO ARRIVAL LINES HAVE A TWIN UNDER A SIEGE (e7a434fc8f); "
+"(e) the rule that reads the word theatre, which no forge reads. (a) and (c) move stored settlements; (b), (d) and (e) move none. "
+"and, over the recording with those five, the three cures of the forge that RUN 11 laid by the chair's rulings, merged at 98f8b251b9: "
+"(8) A TOWN ONE PERSON RULES DRAWS NO COUNCIL'S TIE (f94cb1dc0d), which moves none of the stored towns; "
+"(9) THE INSURGENCY'S SUMMARY IS READ ONCE MORE after the powers' last shares (3c5bd57426): the one of its two lines that is true then; "
+"(10) WHY THE SEAT IS HELD IS ASKED AGAIN on the finished list of powers, on their last shares and the last trust (95cd93dc9c): one stored key, under the governments' own law alone. ")
 surface,action,rows,form,extra,name=sys.argv[1:7]
 r={"_doc":f"ONE SURFACE, ONE RECORD: {surface}. "+extra+f" Written at {SHA}.","ownerWords":OWNER,"ownerDate":"2026-12-20","odqRow":ODQ,"cause":CAUSE+extra,"seat":"DIAL 2 under the twenty-sixth chair, on branch lane/dial-2-2026-12-23","surfaces":[{"surface":surface,"action":action,"predictedRows":int(rows),"proofForm":form}]}
 p=f"docs/shift-records/2026-12-23-{name}.json"; open(p,'w',encoding='utf8').write(json.dumps(r,indent=2,ensure_ascii=False)+'\n'); print(p)

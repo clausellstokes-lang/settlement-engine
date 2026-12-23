@@ -41,7 +41,10 @@ async function footUnder(page, tab) {
   await expect.poll(async () => { const now = await tab.evaluate((el) => el.getBoundingClientRect().left); const still = now === last; last = now; return still; },
     { message: 'the row of tabs at rest', timeout: 10_000, intervals: [250] }).toBe(true);
   const r = await tab.evaluate((el) => { const a = el.getBoundingClientRect(); const row = el.parentElement.getBoundingClientRect(); return { l: a.left, r: a.right, bottom: row.bottom }; });
-  const clip = { x: Math.ceil(r.l + 2), y: Math.floor(r.bottom) - 3, width: Math.floor(r.r - r.l - 4), height: 6 };
+  // RE-AIMED (RUN 13, 2026-12-23): both ends are held 2 px inside the tab. OLD the width was cut from the tab's own, so where the tab begins on a part
+  // of a pixel the sample ran up to a pixel nearer the right side line and read that line, in the rows above the foot, as a dark place under the tab.
+  const x = Math.ceil(r.l + 2);
+  const clip = { x, y: Math.floor(r.bottom) - 3, width: Math.floor(r.r - 2) - x, height: 6 };
   const shot = await page.screenshot({ clip });
   return page.evaluate(async ({ b64, dark }) => {
     const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();

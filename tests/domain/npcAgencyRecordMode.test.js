@@ -9,6 +9,7 @@ import {
   isPublicOutcome,
   isStateOnlyOutcome,
 } from '../../src/domain/worldPulse/pulseHelpers.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 function npcState(patch = {}) {
   return {
@@ -101,10 +102,10 @@ describe('NPC repeated-action record mode', () => {
       .toBeGreaterThan(state.goalProgress.short);
   });
 
-  test.each([
+  test('%s remains public', () => everyRow([
     ['first action', null],
     ['changed action', 'bargain'],
-  ])('%s remains public', (_label, lastAction) => {
+  ], (_label, lastAction) => {
     const action = actionFor(npcState({ lastAction }), { legitimacy: 0.5 });
 
     expect(action).toMatchObject({
@@ -113,7 +114,7 @@ describe('NPC repeated-action record mode', () => {
     });
     expect(action.recordMode).toBeUndefined();
     expect(isPublicOutcome(action)).toBe(true);
-  });
+  }));
 
   test('a repeated action that crosses its proposal threshold remains a public DM question', () => {
     const proposal = actionFor(

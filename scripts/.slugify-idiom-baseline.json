@@ -3,7 +3,7 @@
   "src/domain/contradictions.js",
   "src/domain/counterfactual.js",
   "src/domain/dailyLife.js",
-  "src/domain/display/publicSafe.js",
+  "src/domain/display/galleryMemberKey.js",
   "src/domain/districtProfile.js",
   "src/domain/explanation.js",
   "src/domain/factionProfile.js",

@@ -8,9 +8,11 @@
  */
 .sf-library-search::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 
-/* THE SEARCH AS A RULED LINE (LIBRARY SHEET 1, L6): the field is a line to write on, its box gone. The input sets no
-   outline of its own, so the line takes the house's keyboard ring (a11y.css, --sf-focus) while the field holds focus. */
-.lib-search:focus-within { outline: 3px solid var(--sf-focus); outline-offset: 2px; }
+/* THE SEARCH AS A RULED LINE (LIBRARY SHEET 1, L6): the field is a line to write on, its box gone. While it is in use the
+   whole line turns thick, as under every field you write in (a11y.css), and the input inside draws none of its own; the
+   transparent outline is what a screen in forced colours paints. */
+.lib-search:focus-within { outline: 3px solid transparent; outline-offset: 2px; box-shadow: inset 0 -2px 0 currentColor; }
+.lib-search input.sf-library-search:focus-visible { box-shadow: none; }
 
 /* THE SEARCH'S TEMPORARY TEXT (FIXES 8, (L)): what the field searches and one example, in the house's second ink at full
    strength (the browser's own grey is not the house's and sits under the text floor on this paper). */

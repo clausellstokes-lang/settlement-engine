@@ -67,6 +67,9 @@ const SCAN_DIRS = ['src/generators', 'src/domain'];
 // de-obfuscated reality; these revealed sites remain id-join conversion
 // candidates, and the shrink-only rule holds from the new baseline.
 const FROZEN_LABEL_JOINS = Object.freeze({
+  // THE OWNER'S YES (2026-12-23, 04:37:58 UTC; AB-24 point 21), once: the ready lines ask the sentence's own writer
+  // (governanceNarrative.js) in that writer's own words, a list of names; there is no id in it to join by.
+  'src/domain/editKit/ready/recentConflict.js': 1,
   // ONE SITE ADDED 2026-11-30, "6c" of the ledger-leak cure (the chair's ruling: one site, with
   // its reason). The gallery veil must withhold a chain that only a hidden house works, by the
   // PRODUCT's own processor join — whose legacy branch IS the frozen 12-character-prefix rule —

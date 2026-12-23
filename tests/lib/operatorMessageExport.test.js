@@ -1,10 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { everyRow } from '../helpers/everyRow.js';
 
-afterEach(() => {
+const afterRow = () => {
   vi.resetModules();
   vi.clearAllMocks();
-});
+};
+afterEach(afterRow);
 
 /** The private messages' own call (263) answers by itself; `rpc` answers the other. */
 const NO_MAIL = { messages_on: true, blocked: [], conversations: [] };
@@ -95,16 +97,16 @@ describe('operator message service-record export', () => {
   });
 
   // NEW WORDS 13, row 937: a half that is missing from the answer is a failure, never "none", and each has its own line.
-  it.each([
+  it('an answer of %j says which record did not load', () => everyRow([
     [null, 'Your messages did not load, so nothing was exported. Try again.'],
     [{ consent_changes: [] }, 'Your messages did not load, so nothing was exported. Try again.'],
     [{ operator_messages: [] }, 'Your consent records did not load, so nothing was exported. Try again.'],
-  ])('an answer of %j says which record did not load', async (data, line) => {
+  ], async (data, line) => {
     const { getMyOperatorServiceExport } = await load({ configured: true, rpc: vi.fn().mockResolvedValue({ data, error: null }) });
     const { exportFailureLine } = await import('../../src/lib/accountData.js');
     const failure = await getMyOperatorServiceExport().then(() => null, (e) => e);
     expect(exportFailureLine(failure)).toBe(line);
-  });
+  }, afterRow));
 
   const records = () => vi.fn().mockResolvedValue({ data: { operator_messages: [], consent_changes: [] }, error: null });
 

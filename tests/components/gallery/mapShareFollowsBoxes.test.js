@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { mapShareWorldSnapshot, tickedWorld } from '../../../src/components/gallery/mapShareSnapshot.js';
 import { buildRealmArcSummary } from '../../../src/domain/display/realmArcSummary.js';
 import { serializeWorldSnapshotPublic } from '../../../src/domain/display/worldSnapshotPublic.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const members = [{ id: 'a', name: 'Ashford', tier: 'town', settlement: { name: 'Ashford' } }, { id: 'b', name: 'Bram', tier: 'town', settlement: { name: 'Bram' } }];
 const worldState = { tick: 9, simulationRules: { intensity: 'normal' }, pantheon: { 'deity.tide': { tier: 'major', seats: 2 } } };
@@ -24,12 +25,12 @@ describe('the summary follows the boxes', () => {
     expect(digest({})).toBe(whole);
     expect(mapShareWorldSnapshot(worldState, regionalGraph, members, ALL)).toEqual(serializeWorldSnapshotPublic(worldState, regionalGraph, members, ALL));
   });
-  it.each([['pantheon', /Tide/i, /Bram/], ['warNetwork', /Bram|Ashford/, /Tide/i]])('%s unticked: nothing of it in the summary or in the page\'s lines, the rest stands', (key, gone, kept) => {
+  it('%s unticked: nothing of it in the summary or in the page\'s lines, the rest stands', () => everyRow([['pantheon', /Tide/i, /Bram/], ['warNetwork', /Bram|Ashford/, /Tide/i]], (key, gone, kept) => {
     for (const said of [digest({ [key]: false }), lines({ [key]: false })]) {
       expect(gone.test(said)).toBe(false);
       expect(said).toMatch(kept);
     }
-  });
+  }));
   it('the State of the realm unticked: no summary at all', () => {
     expect(digest({ dashboard: false })).toBe('');
     expect(mapShareWorldSnapshot(worldState, regionalGraph, members, { ...ALL, dashboard: false }).dashboard).toBeUndefined();

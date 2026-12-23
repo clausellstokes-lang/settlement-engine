@@ -17,7 +17,8 @@ import { isPractisingNpc } from '../../../src/domain/magicReliance.js';
 import { recordNamesAMage } from '../../../src/domain/facts/magic.js';
 import { patronageOf, dmPowerViewOf } from '../../../src/domain/people/patronage.js';
 import { powerTailOf } from '../../../src/components/new/tabs/peopleView.js';
-import { powerNameWithArticle } from '../../../src/data/people/powerSentenceName.js'; // rows 644 to 651: a power in a sentence takes its article
+import { powerNameWithArticle } from '../../../src/data/people/powerSentenceName.js';
+import { everyRow } from '../../helpers/everyRow.js'; // rows 644 to 651: a power in a sentence takes its article
 
 const copy = (x) => JSON.parse(JSON.stringify(x));
 let CITY;
@@ -44,7 +45,7 @@ const SEATS = [
 ];
 
 describe('a crown', () => {
-  test.each(SEATS)('%s: the title is the seat\'s, on no card, and its form is the one who wears it', (power, kind, category, way, sex, title) => {
+  test('%s: the title is the seat\'s, on no card, and its form is the one who wears it', () => everyRow(SEATS, (power, kind, category, way, sex, title) => {
     const { s, ruler } = seated(power, kind, category, way, { sex });
     expect(ruler, 'the first of the power in the seat').toBeTruthy();
     expect(ruler.gender).toBe(sex);
@@ -56,7 +57,7 @@ describe('a crown', () => {
     expect(powerTailOf(ruler, power, false, { title: seatTitleOnCard(s, ruler) })).toContain(`${title}, first of ${powerNameWithArticle(power)}`);
     expect(cardPowerLine(ruler, [], power, false, { title: seatTitleOnCard(s, ruler) })).toContain(`${title}, first of ${powerNameWithArticle(power)}`);
     expect(s.npcs.filter((c) => c !== ruler && seatTitleOnCard(s, c))).toEqual([]);
-  }, 60000);
+  }), 60000);
   test('the ruler\'s sex is the title\'s and no other person\'s draw moves', () => {
     const her = seated('Mages', 'arcane', 'magic', 'crown', { sex: 'female' }); const his = seated('Mages', 'arcane', 'magic', 'crown', { sex: 'male' });
     expect([her.ruler.gender, his.ruler.gender]).toEqual(['female', 'male']);
@@ -96,12 +97,12 @@ describe('the other ways', () => {
 
 describe('a title is not a class: the readers that take a person\'s words for a trade', () => {
   const person = (role, title = role) => ({ id: 'x', name: 'Hild', role, title });
-  test.each(['Wizard King', 'Wizard Queen', 'Wizard Lord', 'Wizard Lady', 'the wizard queen'])('%s alone names no mage', (t) => {
+  test('%s alone names no mage', () => everyRow(['Wizard King', 'Wizard Queen', 'Wizard Lord', 'Wizard Lady', 'the wizard queen'], (t) => {
     expect(isPractisingNpc(person(t))).toBe(false);
     expect(recordNamesAMage({ npcs: [person(t)] })).toBe(false);
     expect(withoutCrownTitles(`${t}, the tanner`)).toContain('the tanner');
     expect(withoutCrownTitles(`${t}, the tanner`)).not.toMatch(/wizard/i); // anchored: the same words are found to keep "the tanner" on the line above
-  });
+  }));
   test('a mage is one still, crowned or not', () => {
     for (const t of ['the wizard', "the council's archmage"]) expect(recordNamesAMage({ npcs: [person(t)] }), t).toBe(true);
     expect(recordNamesAMage({ npcs: [person('Wizard King', 'the archmage')] })).toBe(true);

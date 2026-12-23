@@ -70,7 +70,7 @@ function isUndeployedRpc(e) {
 }
 
 /**
- * A reported private message (263): its words, its subject, who wrote it and who reported it. The words are read by one call that
+ * A reported private message (263): its words, its subject (an answer has none: the subject is its opener's), who wrote it and who reported it. The words are read by one call that
  * leaves its line in the audit log, so they are asked for by a press and never with the list. The server gives them without a tag.
  */
 function ReportedMessage({ message, mobile }) {
@@ -80,7 +80,7 @@ function ReportedMessage({ message, mobile }) {
   const copy = message.forwarded;
   return (
     <div style={{ display: 'grid', gap: 4 }}>
-      <strong style={{ color: INK, fontFamily: sans, fontSize: FS.sm, overflowWrap: 'anywhere' }}>{message.subject}</strong>
+      {message.subject && <strong style={{ color: INK, fontFamily: sans, fontSize: FS.sm, overflowWrap: 'anywhere' }}>{message.subject}</strong>}
       <div style={small}>From {who(message.writer)}, {formatDate(message.at)}</div>
       <p style={words}>{message.words}</p>
       {copy && !copy.gone && (

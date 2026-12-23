@@ -28,6 +28,7 @@ import {
   getCustomContentField,
 } from '../../src/domain/content/customContentManifest.js';
 import { makeTownFixture } from '../fixtures/townMapFixtures.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const LOCAL_UID = 'custom-scene-hall';
 const DEFINITION_ID = 'definition:custom-scene-hall';
@@ -202,10 +203,10 @@ describe('custom TownScene presentation contract', () => {
     expect(institution).not.toHaveProperty('heightCm');
   });
 
-  it.each([
+  it('keeps %s 2D plan geometry invariant', () => everyRow([
     ['layout v1', null],
     ['layout v2', { layoutLawVersion: 2 }],
-  ])('keeps %s 2D plan geometry invariant', (_label, mapEdits) => {
+  ], (_label, mapEdits) => {
     const plain = makeTownFixture({
       tier: 'town',
       terrain: 'plains',
@@ -247,7 +248,7 @@ describe('custom TownScene presentation contract', () => {
     expect(glyphKindFor(presentedBuilding, presentedDistrict?.category).kind).toBe(
       'watchtower',
     );
-  });
+  }));
 
   it('resolves registered portrait grammar and provenance without accepting raw geometry', () => {
     const settlement = makeTownFixture({

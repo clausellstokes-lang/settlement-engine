@@ -7,7 +7,7 @@
  *     names no watcher;
  *   · C25320 "most are settled before they come to blows" where the safety label reads violence (`quarrelUnderViolence`);
  *   · C14930 the religious-fraud line's church and clergy where the place has only access to a neighbour's church;
- *   · C12387 "No single dominant organisation" beside the crime structure's one ring (`criminalStructureKeyOf`);
+ *   · C12387 "No single dominant organization" beside the crime structure's one ring (`criminalStructureKeyOf`);
  *   · the theocratic-economy flag only where the tithes lead the income record and a religious power is Strong or Dominant;
  *   · C10009 C19458 the siege's "What is already in store is all there will be" where food is still grown or made by magic;
  *   · C20434 the siege's "cannot cover ~N lbs" counts no import a closed siege lets in.
@@ -20,6 +20,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { RULES, stateWords } from '../helpers/pageLaws/law9.mjs';
+import { DOSSIER_STATE_PROSE_ECONOMY as ECONOMY } from '../../src/data/dossierStateProse/economy.generated.js';
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -50,7 +52,7 @@ const crimeLines = (t) => (t.economicState?.safetyProfile?.crimeTypes || []).map
 const STORES = 'The siege has cut every road in, and the outlying farms are abandoned or burned. What is already in store is all there will be until it lifts.';
 const GROWN = 'The siege has cut every road in, and the outlying farms are abandoned or burned. What is still grown here and what is already in store are all there will be until it lifts.';
 const GROWN_MAGIC = 'The siege has cut every road in, and the outlying farms are abandoned or burned. What is still grown here, what magic makes, and what is already in store are all there will be until it lifts.';
-const NO_DOMINANT = 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organisation';
+const NO_DOMINANT = 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization';
 
 /** @type {Array<{ seed: string, read: (t: any) => string[], not: string, instead: string, row: string }>} */
 const NOT = [
@@ -83,13 +85,28 @@ describe('BAR3-DEFECON batch 1: the safety and food lines read the town they pri
     expectNoSeedFailures(failures);
   }, 600_000);
 
-  test('NOT C12387: "No single dominant organisation" is not printed beside the one ring; the background line keeps its theft', () => {
+  test('NOT C12387: "No single dominant organization" is not printed beside the one ring; the background line keeps its theft', () => {
     // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-1, which prints no background-crime line now
     const lines = crimeLines(town('r2s-occupied-town-199'));
     const background = lines.find((l) => l.startsWith('Petty theft, minor fraud, and opportunistic violence are persistent'));
     expect(background, 'the background-crime line prints').toBeTypeOf('string');
     expect(String(background).startsWith(NO_DOMINANT), 'its no-dominant lead').toBe(false);
     expect(String(background)).toContain('driven by too many people with too little');
+    // anchored: the lead looked for is the one the pool writes (ea521f2beb spells it organization): a town with no one ring still prints it
+    // (r2r-town-24, the lowest r2r-town of 200: 24 120)
+    expect(crimeLines(town('r2r-town-24')).filter((l) => l.startsWith(NO_DOMINANT)).length, 'the no-dominant lead prints where no ring stands').toBeGreaterThan(0);
+  }, 300_000);
+
+  test("LAW 9's rule on the organized hands finds both of its lines as the pools write them", () => {
+    const loose = String(crimeLines(town('r2r-town-24')).find((l) => l.startsWith(NO_DOMINANT)));
+    const [hands] = [...JSON.stringify(ECONOMY).matchAll(/"text":"([^"]*same organized hands each time[^"]*)"/g)].map((m) => m[1]);
+    expect(hands, 'the pool holds the organized-hands line').toBeTypeOf('string');
+    const page = (/** @type {string[]} */ lines) => ({ tabs: { 'Systems/Economics': lines }, all: lines.map((text, i) => ({ tab: 'Systems/Economics', i, text })), crises: new Set() });
+    const rule = /** @type {any} */ (RULES.find((r) => r.rule === '9a.hands'));
+    const found = (/** @type {string[]} */ lines) => { const T = page(lines); return rule.run(T, stateWords(T)); };
+    expect(found([loose, hands]).length, 'both on one page').toBeGreaterThan(0);
+    expect(found([hands]), 'the hands alone').toEqual([]);
+    expect(found([loose]), 'the loose crime alone').toEqual([]);
   }, 300_000);
 
   test('the theocratic flag stands only where the tithes lead the income and a religious power is Strong or Dominant', () => {
