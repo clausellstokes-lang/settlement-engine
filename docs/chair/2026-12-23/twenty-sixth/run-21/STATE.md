@@ -1,0 +1,41 @@
+# RUN 21: STATE
+
+REPORT
+- In work. Findings below are pushed as they come; the re-keyed files follow.
+
+FINDINGS
+
+F1. A stored stake says a power "already carries more weight than whoever holds the seat" where the record's own shares say
+it does not. (Crisis tab, print and journal: "The Rebels gain: already carry more weight than whoever holds the seat".)
+- Seeds: r2s-slave_revolt-town-3 (The Rebels 19, the Artisans in the seat 20), r2s-slave_revolt-town-0 (19 and 19),
+  r2s-slave_revolt-hamlet-1 (The Rebels 35, the Merchants in the seat 52). And the other way round: r2s-slave_revolt-city-1
+  (The Rebels 26, the Officials in the seat 15) is told only that they lead the revolt.
+- Measured: of 200 slave revolts (50 each of hamlet, village, town, city) 89 say it and 25 of those are untrue; of 300 r2r
+  towns and cities, 3. It was so before the tuning too (79 and 26 at bfd3bae1dd).
+- Written by: src/generators/steps/resolveCrisisCast.js (src/domain/crisis/crisisCast.js, deriveStakes) reads the shares;
+  src/generators/power/crisisBonds.js (settleCrisisMoves) moves the shares after it.
+- Smallest cure: the stakes alone are derived again on the shares settleCrisisMoves hands back. A forge writes it: not touched.
+
+F2. Renaming the power that rules moves who every house backs, and in a town where a maker pushed a house it moves the
+powers' shares.
+- Seed: ts5-hamlet-0 of tests/domain/townEdit/powerRename.test.js, the Lord's steward pushed wholly to the Manor, then the
+  Feudal Stewardship renamed: 44 becomes 50 and the Manor's 39 becomes 33, though a rename may move no figure.
+- Where: only a place from before the law of the governments (the case forges one; saved places are such). 13 of 40 of those
+  move; of 40 born today one house in one town moves by a point (ts5-town-6, the Vintner, 53 and 47 to 52 and 48: the odd
+  point of a half goes by the A to Z order of the names).
+- Written by: src/domain/institutions/backingBase.js, baseContextOf: the form of rule is read off the ruling row's NAME
+  (ruleFormOf(ruleNameOf(...))), and a new name has none, so the part owed to the seat falls away.
+- Smallest cure: read the stored verdict first, as the other readers do (the renamed row keeps kind.form; the family above,
+  one kind or representation would stand beside it at the rename). The forge's readers read this file: not touched.
+- tests/domain/townEdit/powerRename.test.js, "through the door, on towns plain and pushed", stays red for it.
+
+FOR THE CHAIR
+- tests/domain/townEdit/removalLeavesNoWords.test.js, "a siege removed takes its words along" (rm-words-1) stays red. The siege
+  leaves; the person whose siege secret leaves with it is dealt another from their own trade's lines, and that one says "In a siege,
+  the stores would come up short, and the books would show where the weapons went"
+  (src/data/people/titleSecretsPresentations.js, line 584: the citadel's armoury). The line is told in peace as well and is true
+  there, but right after a maker removes a siege it reads as a word left behind. Either the line is said without the word
+  ("If the stores were counted ..."; it is forged text) or the case is told that this one line is no siege's. I changed neither.
+
+RE-KEYED
+- (in work)
