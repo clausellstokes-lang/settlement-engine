@@ -115,7 +115,7 @@ const DEFENSE_VULNERABILITY_RE = /fort|milit|wall|garrison|defen[cs]e|guard|stru
  */
 export function deriveGuardAssessment(settlement, options = {}) { // S-D-Y1-e: `options.audience`, the page's (a DM's own words by `display/ownWords.js`)
   const value = settlement?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  return typeof value === 'string' && value.trim() ? guardLineAsPrinted((options.shipped && guardLineShippedOf(settlement, value.trim())) || value.trim(), settlement, options.audience) : null; // BAR5-SAFETY: below
+  return typeof value === 'string' && value.trim() ? guardLineAsPrinted(value.trim(), settlement, options.audience, options.shipped) : null; // BAR5-SAFETY: below
 }
 
 /**
@@ -990,10 +990,10 @@ import { isOwnWords } from './ownWords.js'; // S-D-Y1-e: a DM's own words, the l
 /**
  * The guard assessment as printed: a line that says how a wrong is answered reads the law's band the page prints
  * (`guardLineUnderTheLaw.js`); a DM's own line (an edited field, `userEdits.js`) is returned as written.
- * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @returns {string}
+ * @param {string} text @param {unknown} settlement @param {'owner' | 'reader' | undefined} [audience] S-D-Y1-e: the page's @param {boolean} [shipped] a reader's copy: the save's finished sentence, where it carries one @returns {string}
  */
-function guardLineAsPrinted(text, settlement, audience) {
-  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw(text, settlement), settlement), settlement, audience))); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
+function guardLineAsPrinted(text, settlement, audience, shipped = false) {
+  return /** @type {string} */ (isOwnWords(settlement, 'economicState.safetyProfile.guardEffectivenessDesc', audience) ? guardLineKeptAsWritten(text, settlement, audience) : organizedShown(guardClausesAsShown(guardLineUnderTheForce(guardLineUnderTheLaw((shipped && guardLineShippedOf(settlement, text)) || text, settlement), settlement), settlement, audience))); // BAR6-CRIME (d) (h): the force that keeps order; GUARD-LINE: the gate clause on the page's roster (hiddenHouseClauses.js)
 }
 
 // ── BAR6-CRIME (BRIEF-BAR6 (a) (c) (d); vetoable by the owner) ── at the END: no line above moves.
@@ -1042,8 +1042,7 @@ import { verySafeLineShown } from './verySafeLineShown.js'; // S-D-Y1: the Very 
 import { footholdAsShown, guardClausesAsShown, guardLineKeptAsWritten, safetyClausesAsShown, safetyLineKeptAsWritten } from './hiddenHouseClauses.js'; // GUARD-LINE: a players' page answers a house-chosen clause on what it shows; at the end, so no cited line moves
 
 // ── RUN 23 (the twenty-sixth chair's ruling, 2026-12-23) ── THE GUARD LINE SHIPS FINISHED; at the END, so no cited line moves.
-import { publicProseOf } from './publicProse.js';
-const GUARD_PATH = 'economicState.safetyProfile.guardEffectivenessDesc';
+import { publicProseOf } from './publicProse.js'; import { ownWordsStampOf } from './ownWords.js';
 /** The rungs of the `defense:posture` site that carry the guard line beside their own sentence; its eye and a maker's own words clear all three. */
 const GUARD_CARRIERS = Object.freeze(['posture', 'terrain', 'prize']);
 
@@ -1054,7 +1053,7 @@ const GUARD_CARRIERS = Object.freeze(['posture', 'terrain', 'prize']);
  */
 export function guardLineToShip(settlement, served) {
   const value = served?.economicState?.safetyProfile?.guardEffectivenessDesc;
-  if (typeof value !== 'string' || !value.trim() || isOwnWords(settlement, GUARD_PATH, 'owner')) return null;
+  if (typeof value !== 'string' || !value.trim() || ownWordsStampOf(settlement).guardEffectivenessDesc) return null;
   const shown = new Set((Array.isArray(served.npcs) ? served.npcs : []).map((/** @type {any} */ n) => n?.id).filter(Boolean));
   const read = { ...served, npcs: (Array.isArray(settlement?.npcs) ? settlement.npcs : []).filter((/** @type {any} */ n) => shown.has(n?.id)) };
   return guardLineUnderTheForce(guardLineUnderTheLaw(value.trim(), read), read);
@@ -1070,10 +1069,9 @@ export function withGuardLineShipped(lens, line) {
 
 /**
  * The finished guard line a reader's copy carries, or null: no stamp, a hidden or reworded line, or a stamp of an older save,
- * which holds the line as stored (the page then reads the line as it did). @param {unknown} settlement @param {string} stored @returns {string | null}
+ * which holds the line as stored (the page then reads the line as it did). Asked only where the line is not a maker's own. @param {unknown} settlement @param {string} stored @returns {string | null}
  */
 function guardLineShippedOf(settlement, stored) {
-  if (isOwnWords(settlement, GUARD_PATH, 'reader')) return null;
   const lens = /** @type {Record<string, { field?: unknown } | null> | null} */ (publicProseOf(/** @type {never} */ (settlement), 'defense:posture'));
   const line = GUARD_CARRIERS.map((k) => lens?.[k]?.field).find((f) => typeof f === 'string' && f.trim());
   return typeof line === 'string' && line.trim() !== stored ? line.trim() : null;
