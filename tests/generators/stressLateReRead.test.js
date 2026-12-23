@@ -73,7 +73,8 @@ const LOST_IN_RESIZE = ['r2r-thorp-142', 'r2r-thorp-29', 'r2r-thorp-52', 'r2s-in
 /** No rival of standing at any point. */
 // ENGINE-CURE 19 (the chair's ruling of 00:52 UTC, 2026-12-14): was r2s-insurgency-metropolis-1, whose premise was the stale word; the first r2s-insurgency-metropolis to hold it now
 // 2026-12-23: r2s-insurgency-metropolis-5 -> 2, the lowest of the family (2 7 11 13 18 20 of 60) with no rival at the end
-const NEVER = ['r2r-metropolis-26', 'r2s-insurgency-metropolis-2'];
+// RE-AIMED 2026-12-23 (DIAL 5): r2r-metropolis-26 -> -81, r2s-insurgency-metropolis-2 -> -1, the lowest of each family with no rival of standing at the end; the powers moved (3d53e4737e, 3d544685b9)
+const NEVER = ['r2r-metropolis-81', 'r2s-insurgency-metropolis-1'];
 /** monster_pressure: a defence that exists keeps "built for quieter times"; none takes the twin. */
 const DEFENDED = ['r2r-hamlet-10', 'r2s-monster_pressure-thorp-2', 'r2s-monster_pressure-metropolis-3'];
 const UNDEFENDED = ['r2r-thorp-5', 'r2s-monster_pressure-village-3'];
