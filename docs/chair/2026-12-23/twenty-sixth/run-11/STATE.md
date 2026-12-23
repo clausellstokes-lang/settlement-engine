@@ -34,7 +34,7 @@ Every major power for every settlement (81215189b0):
 - ea965e785a: laterStepsOneSeat (beside the government every raised power stands; the older roll keeps its band); seatDecidedAfterTheLastEconomy (R128 to R132: no council of the crisis in front; the standing government rules under its own name and the houses' answers are written; the Manor is listed and not in the seat); seatKeeperContender (five small births, named, where the keeper stands alone in a power, the rule of domain/seat/rulerOfOnePower.js); fortuneLawSafety (village-0 and village-1 out, thorp-1 and dials-hamlet-0 in); tollNamePrintedEverywhere (metropolis-8, 2 -> 1); goalsNoRepeatedWording (the marks counted by the wording, not by the place in the cast).
 
 A leaf and two test files, no town moved:
-- e39165e100 and the commit after it: powerStructure (2). stabilityUnderLegitimacy moved whole to power/stabilityUnderLegitimacy.js; no line of the file that a document cites has moved. (The first commit moved the climate rung instead; that left six citations past the end of the file, so the second puts it back.)
+- e39165e100 and 3b8bc4e740: powerStructure (2). stabilityUnderLegitimacy moved whole to power/stabilityUnderLegitimacy.js; no line of the file that a document cites has moved. (The first commit moved the climate rung instead; that left six citations past the end of the file, so the second puts it back.)
 - 751be809c2: goalSentencesOnceInTown. The assertions on the stored reference moved whole from the six size arms into the reference's own case; none is dropped.
 - 0d1119e751: nameRowsLatin. Red on the hosted run alone, by its time limit as I read it; one check a name in place of one a pair, 7.4 s -> 0.8 s here.
 
@@ -55,3 +55,8 @@ A leaf and two test files, no town moved:
 - seatAloneOnTheList, 150 small places. Fault 3.
 - people/stressPowersFaced, the first case. Fault 4.
 - people/goalSentencesOnceInTown, the two cases of the reference. Point 5.
+
+## CHECKED
+- The 39 files by name: 6 red cases, those under LEFT. lane/quills-3-2026-12-22 had not moved from f829cd2ad8.
+- All of tests/lint, with labelJoins and pipelinePinnedChoosers: 86 red cases, the same 86 as on the base. The walkers that read src/generators/power ran again after 3b8bc4e740: none new.
+- powerEconomyFreshness (2 cases) is red on the base too and is on no list I hold.
