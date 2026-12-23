@@ -67,6 +67,7 @@ describe('the per-section rerolls are the premium owner\'s (law (1))', () => {
       await openTab('premium', tabName);
       expect((await screen.findAllByRole('button', { name: REROLL[tabName] }, { timeout: 15000 })).length).toBeGreaterThan(0);
       cleanup();
+      window.history.replaceState(null, ''); // RE-AIMED (2026-12-23): the next page is opened new; one come back to stands on the tab it was left on
       await openTab('free', tabName);
       // LIVENESS FIRST: the tab's own header beside where the button stands has rendered.
       await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
@@ -80,6 +81,7 @@ describe('the per-section rerolls are the premium owner\'s (law (1))', () => {
       await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
       expect(screen.queryAllByRole('button', { name: REROLL[tabName] }).length, 'positive control: drawn on the unsaved draft').toBeGreaterThan(0);
       cleanup();
+      window.history.replaceState(null, ''); // RE-AIMED (2026-12-23): the next page is opened new; one come back to stands on the tab it was left on
       await openTab('premium', tabName, { activeSaveId: 'save-1' });
       await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
       expect(screen.queryByRole('button', { name: REROLL[tabName] })).toBeNull(); // anchored: the header text beside the button rendered just above

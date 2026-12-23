@@ -243,7 +243,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null }) {
-  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = mayAdd && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -323,17 +323,17 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const [tableViewHeld, setTableViewHeld] = useState(() => !!(playerView || (readOnly && !saveId)) && !!useStore.getState().userPrefs?.tableViewOpen); const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen) && !tableViewHeld; // N-75: on a reader's page what stands open at opening is the page's own choice, then the reader's
   const setUserPref = useStore(s => s.setUserPref);
   // EDIT PAGE 1 (U2): a made draft's "Share" opens the Community tab's Sharing once, as the page first stands
-  const [activeTab, _setActiveTab] = useState(() => rail?.visit?.arrive || 'overview');
+  const screensOf = saveId != null ? `save:${saveId}` : `${hideHeader ? 'draft' : 'shared'}:${rawSettlement?._seed ?? rawSettlement?.id ?? rawSettlement?.name ?? ''}`; const [cameBackTo] = useState(() => screenHere('dossier', screensOf)?.at.split('|')[0]); const [activeTab, _setActiveTab] = useState(() => cameBackTo || rail?.visit?.arrive || 'overview');
   // Analytics: how the next resolved tab came to be selected. A direct tab-strip
   // click reports 'tab_click', a group click 'group_click'; the resolver falling
   // back to a different tab (or the initial mount) reports 'auto_select'. Read +
   // cleared by the DOSSIER_TAB_VIEWED effect below. Additive — never affects flow.
   const pendingTabViaRef = useRef('auto_select');
   const [searchQuery, setSearchQuery] = useState(''); // X-19b: the tab state is never touched while searching
-  const setActiveTab = (id, via = 'tab_click') => {
-    pendingTabViaRef.current = via;
-    _setActiveTab(id); setSearchQuery(''); // opening any tab ends a search
-  };
+  const setActiveTab = (id, via = 'tab_click', landing = false) => { // a person's press is a screen of its own for Back; the page's own landing is not
+    pendingTabViaRef.current = via; setSearchQuery(''); // opening any tab ends a search
+    screens.go(id, { replace: landing || via === 'leave_question' || id === selectedTab });
+  }; const { open: openAdding, ...screens } = useDossierScreens({ of: screensOf, live: !!rawSettlement, draft: hideHeader, activeTab, adding: townAdding, setTab: _setActiveTab, setAdding: setTownAdding, onHistory: (tab) => { setSearchQuery(''); if (tab !== selectedTab) pendingTabViaRef.current = 'tab_click'; } }); const townDoor = React.useMemo(() => (mayAdd ? { saveId, open: openAdding } : null), [mayAdd, saveId, openAdding]);
   const [pendingAiAction, setPendingAiAction] = useState(null);
   // Whether the first-save WelcomeCreditCard is currently showing. When it is, it
   // owns the single violet Narrate pitch in this region, so DossierActionBand
@@ -842,7 +842,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // because this component owns the active settlement and the tab state. All
   // renderable tabs are passed (not the group-filtered `tabs`) so a link can
   // reach any tab across group boundaries; setActiveTab re-derives the group.
-  const entityNav = useDossierEntityNav(activeSettlement, setActiveTab, allTabs, { playerView, publicDossier });
+  const entityNav = useDossierEntityNav(activeSettlement, setActiveTab, allTabs, { playerView, publicDossier, cameBack: !!cameBackTo }); const [focusAtOpening] = useState(focusedEntity);
   // THE NEWS ADDRESS LAW, realm-wide (owner 2026-07-22). The dossier's own
   // Chronicle names entities that may live in OTHER settlements (cross-settlement
   // world-pulse refs). This provides the realm entity web + cross-settlement
@@ -855,7 +855,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // CROSS-SETTLEMENT FOCUS (INSPECTOR-ADDRESS-WEB, owner 2026-07-22): land a Realm
   // Inspector link on the right tab + card once this dossier mounts. Extracted to
   // a hook (keeps this file under its line ceiling); see useCrossSettlementFocus.
-  useCrossSettlementFocus({ focusedEntity: playerView || publicDossier ? null : focusedEntity, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab }); // N-55: a reader's page opens on its own choice and the reader's
+  useCrossSettlementFocus({ focusedEntity: playerView || publicDossier ? null : focusedEntity, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab: (id, via) => setActiveTab(id, via, focusedEntity === focusAtOpening), held: cameBackTo ? focusAtOpening : null }); // N-55: a reader's page opens on its own choice and the reader's
 
   // Deferred null check (see comment near the top of this component).
   // All hooks are now committed; safe to early-exit.
@@ -1009,7 +1009,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                 {searchQuery.trim() ? (
                   <DossierSearchResults settlement={activeSettlement} query={searchQuery} tabs={allTabs} publicDossier={publicDossier} playerView={playerView}
                     npcProps={{ canAuthorNpc: npcAuthoringAllowed }} onOpenTab={setActiveTab}>{renderTab()}</DossierSearchResults>
-                ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => setTownAdding(null)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
+                ) : addingKind ? <TownAddingPage kind={addingKind} saveId={saveId} onClose={() => screens.back(activeTab)} /> : <TownPagesOpen.Provider value={townDoor}>{renderTab()}</TownPagesOpen.Provider>}
                 </VoicesAudience>
               </div>
             </FeatureErrorBoundary>
@@ -1048,4 +1048,4 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   );
 }
 import { withHistoryShown } from '../domain/display/historyShown.js'; // the history's stored lines as every page prints them; at the end of the file, so no cited line moves
-import { keepAsTyped } from '../domain/display/townPrinted.js'; // at the end of the file, so no cited line moves
+import { keepAsTyped } from '../domain/display/townPrinted.js'; import { screenHere } from '../hooks/useScreenSteps.js'; import { useDossierScreens } from './dossier/useDossierScreens.js'; // at the end of the file, so no cited line moves
