@@ -40,6 +40,7 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { waitForDossier } from './support/dossierHead.js';
 import fs from 'node:fs';
 import { purchasesOpen } from '../src/lib/launchGate.js';
 
@@ -84,18 +85,6 @@ function sizeButton(scope, label) {
 function primaryCta(scope) {
   return scope.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first();
 }
-function dossierMeta(page) {
-  return page
-    .locator('main')
-    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
-    .first();
-}
-async function waitForDossier(page) {
-  await page.keyboard.press('Escape').catch(() => {});
-  await expect(dossierMeta(page)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
-}
-
 function seedAuth(page, auth) {
   return page.addInitScript((a) => {
     try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ }
@@ -152,7 +141,7 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
       // CLOSED: the export is hidden on the maker's page (unit (k)), so nothing can start a download
       const openExport = await savedDossierExportButton(page, { hidden: true });
       await expect(openExport, 'before launch a non-staff account\'s export is not drawn').toHaveCount(0);
-      await expect(page.getByRole('dialog', { name: 'Export dossier' })).toHaveCount(0);
+      await expect(page.getByRole('region', { name: 'Export dossier', exact: true })).toHaveCount(0);
       await page.waitForTimeout(1_500);
       expect(downloads.length, 'no download starts before launch for a non-staff account').toBe(0);
       return;
@@ -163,7 +152,7 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     // RE-AIMED (POP-UPS 8, MONEY $3): the teaser was a dialog; it is a part of the page under the control, so named.
     const teaser = page.getByRole('region', { name: 'Available at launch' });
     await expect(teaser).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole('dialog', { name: 'Export dossier' }), 'the variant picker never opens behind the teaser').toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Export dossier', exact: true }), 'the variant picker never opens behind the teaser').toHaveCount(0);
 
     await teaser.getByRole('button', { name: 'OK', exact: true }).click();
     await expect(teaser).toHaveCount(0);
@@ -180,15 +169,16 @@ test.describe('Tier 3.7 Flow D — PDF export journey', () => {
     const openExport = await savedDossierExportButton(page);
     await openExport.click();
 
-    // ExportSheet modal — pick + commit. The primary CTA reads
-    // "Export {variant label}"; a draft settlement defaults to Draft Brief.
+    // ExportSheet: a part of the page since POP-UPS 7, unit (5) (cff58ef4da), no dialog. The primary CTA reads "Export PDF":
+    // the kinds are an old canon settlement's alone (row 1200, 53517390a0; OLD "Export Draft Brief" and its two others).
     // ⚠ NAMED EXACTLY, never /Export/i: the loose regex also matched the
     // "Unlock this settlement’s dossier PDF · $2.99" purchase modal, so the
     // dialog assertion below could pass on a sheet that has no variant CTA at
     // all. 'Export dossier' is ExportSheet.jsx's own aria-labelledby title.
-    const sheet = page.getByRole('dialog', { name: 'Export dossier' });
+    const sheet = page.getByRole('region', { name: 'Export dossier', exact: true });
     await expect(sheet).toBeVisible({ timeout: 10_000 });
-    const commit = sheet.getByRole('button', { name: /^Export (Draft Brief|Canon Dossier|Timeline Packet)$/ });
+    await expect(page.getByRole('dialog'), 'no dialog').toHaveCount(0);
+    const commit = sheet.getByRole('button', { name: 'Export PDF', exact: true });
     await expect(commit).toBeVisible();
 
     // The export runs client-side and triggers an anchor download.

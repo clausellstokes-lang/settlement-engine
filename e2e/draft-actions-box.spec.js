@@ -10,7 +10,7 @@
  * (3) AT A PHONE'S WIDTH the docked row's "Actions" opens them, the save first; a press saves;
  * (4) RETIRED BY NAME (NEXT STEPS 2): the card of next steps' lead to the box, at 1,440 and at a phone, left with the card (the
  *     owner's word of 2026-12-15);
- * (5) A DIALOG A CONTROL OPENS FROM THE BOX stands over the page: the export's sheet is the topmost element at its centre.
+ * (5) WHAT A CONTROL OPENS FROM THE BOX stands in the box: the export's choices unfold under their press, their answers apart.
  */
 import { test, expect } from '@playwright/test';
 import { BUY_THIS_DOSSIER_ON } from '../src/config/buyThisDossier.js';
@@ -104,21 +104,35 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
   });
 
   // (4) at 1,440, the card of next steps' save and export steps leading to the box: RETIRED BY NAME (NEXT STEPS 2).
-  test('(5) at 1,440 the export\'s sheet, opened from the box, stands over the page', async ({ page }) => {
+  // RE-AIMED: OLD the sheet a dialog over the page and the site's chrome; NEW a part of the page where its press stands, no dialog
+  // (POP-UPS 7, unit (5), cff58ef4da: the sign-in is the one pop-up kept), its title marked, its answers apart and each reached.
+  test('(5) at 1,440 the export\'s choices, opened from the box, unfold in the box under their press', async ({ page }) => {
     await madeDraft(page, DESK, STAFF);
     const box = page.locator('aside.lk-dr');
-    // (5) the export's sheet, opened from the box, stands over the page and the site's chrome
-    await box.locator('.lk-dr__actions').getByRole('button', { name: /^Export dossier$/ }).click();
-    const sheet = page.getByRole('dialog').first();
-    await expect(sheet).toBeVisible();
-    expect(await topmost(sheet), 'the dialog is the topmost element at its centre').toBe(true);
-    // and at the window's top, where the site's header and the toolbar stand: the dialog, not the chrome, is there
-    const onTop = await page.evaluate(() => [10, 40, 80].map((y) => !!document.elementFromPoint(window.innerWidth / 2, y)?.closest('[role="dialog"]')));
-    expect(onTop, 'the dialog over the site\'s chrome at 10, 40 and 80 px').toEqual([true, true, true]);
+    const press = box.locator('.lk-dr__actions').getByRole('button', { name: /^Export dossier$/ });
+    await press.click();
+    const part = box.getByRole('region', { name: 'Export dossier', exact: true });
+    await expect(part).toBeVisible();
+    await expect(page.locator('[role="dialog"], [role="alertdialog"], [aria-modal]'), 'no dialog').toHaveCount(0);
+    await expect(part.getByRole('heading', { name: 'Export dossier' }), 'the mark goes to its title').toBeFocused();
+    const answers = [part.getByRole('button', { name: 'Cancel', exact: true }), part.getByRole('button', { name: 'Export PDF', exact: true })];
+    for (const a of answers) {
+      await a.scrollIntoViewIfNeeded();
+      expect(await topmost(a), 'the answer is topmost at its centre').toBe(true);
+    }
+    // the two answers never lie over one another in the box's narrow column
+    const [c, e] = await Promise.all(answers.map((a) => a.boundingBox()));
+    expect(c.x + c.width <= e.x + 0.5 || c.y + c.height <= e.y + 0.5, `Cancel ${JSON.stringify(c)} clear of Export PDF ${JSON.stringify(e)}`).toBe(true);
+    const held = await box.boundingBox();
+    for (const r of [c, e]) expect(r.x >= held.x && r.x + r.width <= held.x + held.width, 'inside the box').toBe(true);
+    await answers[0].click();
+    await expect(part).toHaveCount(0);
+    await expect(press, 'its press stands').toBeVisible();
   });
 
   // ADDED BY THE CHAIR (T-38 point 3): at a phone's width each control is reached in the frame's phone form, folded and open.
-  for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library']], ['a staff account', STAFF, ['Save to Library', 'Export dossier']]]) {
+  // RE-AIMED: at a phone's width no "Export dossier", for a staff account either (the owner's order of 2026-12-21, 0b580a3403)
+  for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library']], ['a staff account', STAFF, ['Save to Library']]]) {
     test(`(3) at a phone, ${who}: each control reached under the docked row's "Actions", folded then open, each topmost`, async ({ page }) => {
       await madeDraft(page, PHONE, auth);
       const more = page.locator('.lk-dr-row__more');
@@ -130,6 +144,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
       const drawn = await more.locator('.lk-dr-row__menu .lk-act__press').evaluateAll((bs) => bs.map((b) => b.textContent.trim()));
       await expect(more.locator('.lk-dr-row__menu').locator('.lk-act__help, .lk-pill, .lk-pill__tip, [role="tooltip"]'), 'no "?" and no note in the menu').toHaveCount(0);
       expect(drawn, 'the order: the save first').toEqual(words);
+      await expect(more.getByRole('button', { name: 'Export dossier' }), 'no export at a phone\'s width').toHaveCount(0);
       for (const w of BAR_VERBS) await expect(more.getByRole('button', { name: w, exact: true }), `no "${w}"`).toHaveCount(0);
       for (const w of words) {
         const c = more.getByRole('button', { name: w, exact: true });
