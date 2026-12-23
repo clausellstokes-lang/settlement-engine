@@ -18,6 +18,7 @@ import { SIEGE_NO_FORCE_ORDER } from '../../src/generators/safetyLineTruth.js';
 import { TIMBER_LINE, TIMBER_SAWN_LINE } from '../../src/generators/economy/incomeLineSiblings.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: bar0-city-under_siege+famine-rand-5 -> bar0-city-under_siege+famine-rand-1
+// RE-PICKED 2026-12-23 (DIAL 5: other houses, 3d53e4737e): the lowest seeds of the same family that print the sawn twin: r2r-village-11 -> 50, r2r-village-17 -> 87; r2r-village-16 -> 48, the lowest that prints the managed line (the keep)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's own birth (seedcfg.mjs, its r2r- and bar0- arms). @param {string} seed */
@@ -46,13 +47,13 @@ describe('BAR2-LABELS batch 3: the record\'s lines read the record (LB3, LB5, LB
   }, 240_000);
 
   test('LB6 NOT: managed felling where no managed woodland stands (the sawn twin prints); KEEP: the woodland keeps it', () => {
-    const failures = collectSeedFailures(['r2r-village-11', 'r2r-village-17', 'bar0-metropolis-calm-rand-3'], (seed) => {
+    const failures = collectSeedFailures(['r2r-village-50', 'r2r-village-87', 'bar0-metropolis-calm-rand-3'], (seed) => {
       const t = text(birth(seed));
       expect(t.includes(TIMBER_LINE), `${seed}: no managed felling`).toBe(false);
       expect(t.includes(TIMBER_SAWN_LINE), `${seed}: the sawn twin`).toBe(true);
     });
     expectNoSeedFailures(failures, 'the timber line reads the woodland');
-    expect(text(birth('r2r-village-16')).includes(TIMBER_LINE), 'r2r-village-16 keeps the line').toBe(true);
+    expect(text(birth('r2r-village-48')).includes(TIMBER_LINE), 'r2r-village-48 keeps the line').toBe(true);
   }, 240_000);
 
   test('LB3 NOT: "Diversified" where one source is half the income (Concentrated prints); KEEP: a spread city keeps it', () => {
