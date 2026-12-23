@@ -119,7 +119,7 @@ const LANES = Object.freeze({ mechanicalOutcomes: 8, selectedOutcomes: 24 });
 // RE-RECORDED 2026-12-05 BY CLOSE 2 AT THE THIRD JOIN (the chair's ruling R3 (2), precedent 3d50676bb, in ruling OC1's form, vetoable by the owner) AT
 // THE JOINED TREE, IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY AND THE OSR WALKER'S PRODUCERS ARM. CORPUS 424/2/422/42 ->
 // 421/2/419/42 (the cause recorded once, at the voice contract's copy).
-const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 421, retirements: 2, finalEntries: 419, homes: 42 });
+const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 404, retirements: 0, finalEntries: 404, homes: 44 });
 // ── RE-RECORDED 2026-09-01 BY T8 · SHIFT (ODQ §858 + §860) ─────────────────────────────────────
 // 53/106/14/92/400/544 → 51/102/12/90/393/536. `fields` holds at 2, as it must: the address grammar
 // is still headline-and-summary and nothing was added to it.
@@ -231,7 +231,12 @@ const CORPUS = Object.freeze({ pulseRoots: 12, introductions: 421, retirements: 
 // 42/2/84/0/84/674/848 -> 42/2/84/0/84/676/842: no home or address in or out; two rows move a count, applied|npc_contest headline
 // 41/82 -> 42/79 and summary 53/82 -> 54/79 (distinct/occurrences); every row stays indicative; digest 5a1e97cf -> ce0bb732;
 // RAW_LIVENESS, the 26 rewrite rows and their totals unmoved (measured equal).
-const ADDRESS_TOTALS = Object.freeze({ homes: 42, fields: 2, identities: 84, prospectiveIdentities: 0, indicativeIdentities: 84, distinctValues: 676, occurrences: 842 });
+// RE-RECORDED 2026-12-23, THE ONE RECORDING IN THREE PARTS (DIAL 3, the chair's page of the seats DIAL 2 to 4 and RESUME PLAN 6; under the owner's
+// signing of 2026-12-20 19:28:49 UTC), IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY. The cause and the homes at the
+// voice contract's copy. ADDRESS_TOTALS 42/2/84/0/84/676/842 -> 44/2/88/0/88/628/808; every row stays indicative; digest ce0bb732 -> 8c10c85a.
+// RAW_LIVENESS mechanical 53/26, selected 163/111, union 216/111 -> mechanical 60/27, selected 153/98, union 213/98, zero prospective in
+// both; the 26 rewrite rows and their totals unmoved, no rule crosses.
+const ADDRESS_TOTALS = Object.freeze({ homes: 44, fields: 2, identities: 88, prospectiveIdentities: 0, indicativeIdentities: 88, distinctValues: 628, occurrences: 808 });
 const RAW_LIVENESS = Object.freeze({
   pulseRecords: 12,
   lanes: Object.freeze([
@@ -273,7 +278,7 @@ const RAW_LIVENESS = Object.freeze({
     // 2026-11-09 (MERGE-TRAIN at the ALLEGIANCE-CAR3 merge, e9070d614's year): mechanical 52/26 → 50/25, selected 164/97 → 165/97,
     // union 216/97 → 215/97. All indicative; the union's distinct count still equals the selected lane's (97 = 97).
     // 2026-11-11 (STYLE-2-MERGE-7, closing act 4): mechanical 50/25 → 51/26, at point 36 (the simulation batch); nothing at point 18.
-    Object.freeze({ field: 'mechanicalOutcomes', capPerPulse: 8, headlineOccurrences: 53, distinctValues: 26, prospectiveOccurrences: 0, prospectiveDistinctValues: 0, indicativeOccurrences: 53, indicativeDistinctValues: 26 }),
+    Object.freeze({ field: 'mechanicalOutcomes', capPerPulse: 8, headlineOccurrences: 60, distinctValues: 27, prospectiveOccurrences: 0, prospectiveDistinctValues: 0, indicativeOccurrences: 60, indicativeDistinctValues: 27 }),
     // ⭐ THE CONTROL THAT HELD FOR TWO RE-RECORDS NOW MOVES, AND THAT IS THE POINT OF KEEPING IT.
     // T8 recorded this lane byte-identical twice running because the corruption work never authors
     // into it. WAR LANDING (§876): 151/80/95/66/56/14 → 153/78/95/63/58/15, and the shape names the
@@ -285,7 +290,7 @@ const RAW_LIVENESS = Object.freeze({
     // 2026-10-01 (the urban band + the druid rulings): 154/78/96/63/58/15 → 155/75/93/59/62/16.
     // 2026-10-02 (THE VOICE PROGRAM wave 1): every persisted headline in this lane is now a deed; its prospective half is zero.
     // 2026-11-11 (STYLE-2-MERGE-7, closing act 4): selected 165/97 → 165/103, at point 18 (SW-12 PULSE-LINES, 8acfc52f1); nothing after.
-    Object.freeze({ field: 'selectedOutcomes', capPerPulse: 24, headlineOccurrences: 163, distinctValues: 111, prospectiveOccurrences: 0, prospectiveDistinctValues: 0, indicativeOccurrences: 163, indicativeDistinctValues: 111 }),
+    Object.freeze({ field: 'selectedOutcomes', capPerPulse: 24, headlineOccurrences: 153, distinctValues: 98, prospectiveOccurrences: 0, prospectiveDistinctValues: 0, indicativeOccurrences: 153, indicativeDistinctValues: 98 }),
   ]),
   // TE36: the union follows the mechanical lane alone — 228 → 207 (−21, the same 21),
   // 83 → 80 distinct, 168 → 147 prospective. The indicative halves do not move at all.
@@ -307,7 +312,7 @@ const RAW_LIVENESS = Object.freeze({
   // 2026-11-09 (MERGE-TRAIN at the ALLEGIANCE-CAR3 merge): 216/97 → 215/97 (mechanical −2, selected +1).
   // 2026-11-11 (STYLE-2-MERGE-7, closing act 4): 215/97 → 216/103 (selected +6 distinct at point 18; mechanical +1 occurrence at point 36);
   // the union's distinct count still equals the selected lane's (103 = 103).
-  union: Object.freeze({ headlineOccurrences: 216, distinctValues: 111, prospectiveOccurrences: 0, prospectiveDistinctValues: 0, indicativeOccurrences: 216, indicativeDistinctValues: 111 }),
+  union: Object.freeze({ headlineOccurrences: 213, distinctValues: 98, prospectiveOccurrences: 0, prospectiveDistinctValues: 0, indicativeOccurrences: 213, indicativeDistinctValues: 98 }),
 });
 // TE36 (ODQ §271): 17/9 → 16/10 and 69/168 → 66/147. THE RULE COUNT IS UNCHANGED AT 26 —
 // no rewrite rule was added or deleted; one CROSSED from active to inert because the corpus
