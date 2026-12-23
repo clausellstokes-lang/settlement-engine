@@ -18,7 +18,8 @@ import '../../styles/organicKit.css'; // the kit's sheet, loaded with the kit (C
  */
 export function Surface({ field = false, posture, as: Tag = 'div', className = '', children, ...rest }) {
   const cls = ['oc-surface', field ? 'oc-field' : '', className].filter(Boolean).join(' ');
-  return <Tag className={cls} data-posture={posture} {...rest}>{/\blk-page\b/.test(className) ? curlyNode(children) : children}</Tag>;
+  const drawn = <Tag className={cls} data-posture={posture} {...rest}>{children}</Tag>;
+  return /\blk-page\b/.test(className) ? curlyNode(drawn) : drawn; // the whole element, so that its turned children stay its own and no list without keys
 }
 
 /** Display heading — the period voice at 24px+ (size: 'xl'|'l'|'m'|'s'). */
