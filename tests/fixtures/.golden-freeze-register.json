@@ -355,7 +355,7 @@
       "suite": "tests/property/generatorGoldenMasterLit.test.js",
       "recordEnv": "UPDATE_GOLDEN",
       "proofForm": null,
-      "sha256": "e72c3a6a17a86a80bb997c7351798b8ccc5897fe2d189a25fe552bd118f3d564",
+      "sha256": "00162ecbd68880c9c4a3f8956975cbe119a016d5e9f5cd5915d762629ca988b5",
       "rows": 609,
       "seedSet": null,
       "distinctFloor": null,
