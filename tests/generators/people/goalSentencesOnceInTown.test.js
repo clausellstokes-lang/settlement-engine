@@ -87,7 +87,7 @@ const landWithholdsHere = (town) => {
   const row = /** @type {Record<string, { withholds?: ReadonlyArray<string> }>} */ (TERRAIN_DATA)[String(town?.config?.terrainType ?? '')];
   return Array.isArray(row?.withholds) && row.withholds.length > 0;
 };
-/** (u) per size, filled by the size arms: towns read and towns set aside. @type {Map<string, { read: number, setAside: string[] }>} */
+/** (u) per size, filled by the size arms: towns read and towns set aside. @type {Map<string, { read: number, setAside: string[], stray: string[], moved: number }>} */
 const U_TALLY = new Map();
 /**
  * D-4's SET-ASIDE (the fifteenth chair's U-ARM ruling 2 of 2026-12-05, on D-4 FLOOR 0c4a1e1c46; the sibling of 117-5 (C)).
@@ -196,15 +196,11 @@ describe("the gate's count: no goal sentence printed twice in one town (p)", () 
       // (p) and (t) on the product's LIT births, then on the law-1 births (u) makes, where (u) is read
       for (const law1 of [false, true]) {
         const { count, holdings, moved, stray, drawnReserve, unexhausted, named, setAside, read } = measure(size, law1);
-        if (law1) U_TALLY.set(size, { read, setAside });
+        if (law1) U_TALLY.set(size, { read, setAside, stray, moved });
         const law = law1 ? 'under law 1, the reference\'s own law' : 'lit';
         expect(holdings, `anti-vacuity (${law}): the towns print goals`).toBeGreaterThan(TOWNS);
         expect(unexhausted, `a sentence printed twice with no exhausted holder (${law})`).toEqual([]);
         expect(count, `identical goal sentences in ${size}, ${law} (${named.join(' | ') || 'none'})`).toBeLessThanOrEqual(/** @type {any} */ (CEILING)[size] ?? 0);
-        if (law1) {
-          expect(stray, `(u) ${size}, ${law}: only repeats and refused cards move (${moved} holdings moved)`).toEqual([]);
-          if (size === 'city' || size === 'metropolis') expect(moved, `(u) ${law}: anti-vacuity: the cure moved repeats here`).toBeGreaterThan(0);
-        }
         expect(drawnReserve, `(t) a reserve line drawn (${law})`).toEqual([]);
       }
     }, 240_000); // its own budget, carrying the measured figure (CI-FIT-3, CLOSE-5, 2026-11-23): each tier now births twice (lit, and law 1 for (u): the chair's N66); the slowest of the six (metropolis) 52.3 s here on the flipped tree (075fbdd89, --maxWorkers=3; 30.1 s born once); about 96.2 s on a CI runner (the measured factor), past three quarters of its old 120 s; was 120_000 (one budget covers all six)
@@ -212,6 +208,11 @@ describe("the gate's count: no goal sentence printed twice in one town (p)", () 
 
   it('(u) over the six sizes: read on at least 264 of the 300 towns, at most 20 set aside on a withholding land, and exactly 18 by D-4\'s pass', () => {
     expect([...U_TALLY.keys()].sort(), '(u) every size arm ran its law-1 births').toEqual([...SIZES].sort());
+    // MOVED HERE 2026-12-23, whole, out of the six size arms: (u) reads a stored reference, and its reds hid what (p) and (t) say of a size
+    for (const [size, { stray, moved }] of U_TALLY) {
+      expect(stray, `(u) ${size}, under law 1: only repeats and refused cards move (${moved} holdings moved)`).toEqual([]);
+      if (size === 'city' || size === 'metropolis') expect(moved, `(u) ${size}: anti-vacuity: the cure moved repeats here`).toBeGreaterThan(0);
+    }
     const tallies = [...U_TALLY.values()];
     const read = tallies.reduce((n, t) => n + t.read, 0);
     const setAside = tallies.flatMap((t) => t.setAside);
