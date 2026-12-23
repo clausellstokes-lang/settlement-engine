@@ -1,13 +1,14 @@
-# MESSAGES 1, THE SERVER OF PRIVATE MESSAGES: STATE (2026-12-23 08:52 UTC)
+# MESSAGES 1, THE SERVER OF PRIVATE MESSAGES: STATE (2026-12-23 08:58 UTC)
 
-ENDED AGAIN. The chair and a second reader read file 263; their four cures are in (898a9c979a). The file is applied nowhere.
+ENDED AGAIN. The chair and a second reader read file 263; their four cures are in (898a9c979a),
+the first made simpler by the chair's second word (88d37238cd). The file is applied nowhere.
 One line more than the four went into it: see FOR THE CHAIR, first line.
 The seat's context began once with a summary; the common page and the order were read again.
 
 ## CONTRACT CHANGED
-- By the chair's word of 08:43 UTC: `forwarded.subject` may be null (a forwarded answer: the subject is its opener's alone). The same in the
-  export, and in a report's subject for the staff.
-- For MESSAGES 2: the forward's preview on the writing page shows the conversation's subject over an answer; what is sent carries none there.
+- By the chair's words of 08:43 and 08:47 UTC: `forwarded.subject` is null for every forward of a person's message; only a message of the site,
+  and a copy of its copy, carries one. The same in the export. For the staff a reported answer has no subject.
+- For MESSAGES 2: the page fills the new message's own subject with the old one; the forward's preview should show no subject for a person's.
 - What the contract left open:
   - `at` goes back as p_before letter for letter as it was given (it holds microseconds).
   - The format takes lower-case tags and `<br>` alone; of the character references only `&amp; &lt; &gt; &quot; &#39; &nbsp;`; any other is mail_body.
@@ -27,7 +28,7 @@ The seat's context began once with a summary; the common page and the order were
   and the page says the line it has for that; a server without 263 has none to give.
 - a043818ea0: a reported message in the one queue: "Read" asks the audited call; words, subject, both people's names and account IDs.
 - 2ec809f2ed, 3d23a300f6: the lists.
-- 898a9c979a: the four cures. The subject goes with its opener's messages alone; a public name that passes for the site or its staff is refused
+- 898a9c979a: the four cures. The subject goes with its opener's messages alone (a forward: since 88d37238cd with none of a person's); a public name that passes for the site or its staff is refused
   when it changes (a trigger on profiles); a closing account and a copy of its words wait for one another; a reply by a person one blocked is
   neither listed nor counted, and is there again after an unblock. The staff's panel draws no subject line where there is none.
 - ba367aa613: the plain merge of lane/join-all-2026-12-23 at 75a16b787f (USAGE 1 is in), nothing met.
@@ -41,6 +42,7 @@ The seat's context began once with a summary; the common page and the order were
   and the 61st message are refused; one key twice sends once; a block or a switch under way is seen by the send that waited.
   With the sender's lock planted out: 11 people, 61 messages, and the key's second send an error.
 - The four cures: five of their cases red on the file as it was, green with them; 13 plants, one for each half, all red.
+- 88d37238cd: three cases red before it, green with it; a plant that takes the site's subject out of a copy's copy is red.
 - Names: every one of the 576 pairs of words the site gives, with three figures each, passes; so do QuietForge12 and SettlementFox. The refusal
   was seen through update_external_name and under service_role.
 - Real PostgreSQL 16 again: a forward or a report and a closing of its sender, its first writer or its reporter, each first in turn: nothing of the
