@@ -80,6 +80,7 @@ export const PRICE_LIST_NAMES = Object.freeze({
   // REPOINT — another catalogue good is plainly right.
   'smoked seafood': repoint('fish'), // 69 +1 (guessed: Salt)
   'mineral salts': repoint('salt'), // 26 (guessed: Fish)
+  'salt slabs': repoint('salt'), // the west African merchants' salt, by the cultures (d4c98b156a) (guessed: Fish)
   'raw gemstones': repoint('luxury_goods'), // 14 +1 (guessed: Textiles)
   'processed textiles': repoint('textiles'), // 8 (guessed: Milled flour)
   'quality horses': repoint('livestock'), // PRICE-NAMES' own measure (guessed: Textiles); the chair: a horse is livestock

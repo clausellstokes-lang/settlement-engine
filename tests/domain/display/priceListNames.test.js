@@ -71,7 +71,7 @@ const KEEP = {
   'imported silk': 'textiles', 'steel and iron': 'iron', 'salted provisions and hardtack': 'provisions',
   'advanced weapons and armor': 'arms', 'flour and meal': 'flour', 'silk from eastern routes': 'textiles', 'pig iron': 'iron', 'dyed cloth': 'textiles', 'grain and produce': 'grain',
 };
-const REPOINT = { 'smoked seafood': 'fish', 'mineral salts': 'salt', 'raw gemstones': 'luxury_goods', 'processed textiles': 'textiles', 'quality horses': 'livestock' };
+const REPOINT = { 'smoked seafood': 'fish', 'mineral salts': 'salt', 'salt slabs': 'salt', 'raw gemstones': 'luxury_goods', 'processed textiles': 'textiles', 'quality horses': 'livestock' };
 const NO_ROW = ['magical identification', 'weapon enchantment', 'ship passage', 'contraband goods', 'ship construction', 'planar trade access'];
 const OWN = ['sacred wood', 'paper materials', 'precious metals', 'herbs and forage', 'game meat', 'game and hides', 'luxury materials',
   'alchemical reagents and scribal supplies', 'extraplanar goods', 'caravan trade goods', 'exotic imports', 'river craft', 'river barges',
