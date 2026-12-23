@@ -13,6 +13,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 
 import GalleryPage from '../../src/components/GalleryPage.jsx';
 import { galleryMapsCampaignsShown } from '../../src/lib/launchGate.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const mocks = vi.hoisted(() => ({
   galleryApi: {
@@ -80,11 +81,12 @@ function tabNames() {
   return within(group).getAllByRole('button').map(b => b.textContent);
 }
 
-afterEach(() => {
+const afterRow = () => {
   cleanup();
   vi.clearAllMocks();
   vi.unstubAllEnvs();
-});
+};
+afterEach(afterRow);
 
 describe('the switch itself', () => {
   test('only exactly "true" shows the two tabs', () => {
@@ -111,7 +113,7 @@ describe('switch off (the build as it is)', () => {
     expect(screen.queryByTestId('campaigns-body')).toBeNull();
   });
 
-  test.each(['maps', 'campaigns'])('an address /gallery/%s is a settlement\'s slug, never a tab; back from it opens Settlements', async (word) => {
+  test('an address /gallery/%s is a settlement\'s slug, never a tab; back from it opens Settlements', () => everyRow(['maps', 'campaigns'], async (word) => {
     listOf([XTOWN]);
     mocks.galleryApi.fetchPublicDossier.mockResolvedValue(null);
     mocks.galleryApi.fetchGalleryComments.mockResolvedValue([]);
@@ -125,15 +127,15 @@ describe('switch off (the build as it is)', () => {
     noTabRow();
     expect(screen.queryByTestId('maps-body')).toBeNull();
     expect(screen.queryByTestId('campaigns-body')).toBeNull();
-  });
+  }, afterRow));
 
-  test.each(['', 'TRUE', '1'])('a misspelled value (%j) hides them too', async (v) => {
+  test('a misspelled value (%j) hides them too', () => everyRow(['', 'TRUE', '1'], async (v) => {
     vi.stubEnv('VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN', v);
     listOf([XTOWN]);
     render(<GalleryPage onNavigate={vi.fn()} />);
     await screen.findByText('Xtown');
     noTabRow();
-  });
+  }, afterRow));
 });
 
 describe('switch on (VITE_GALLERY_MAPS_CAMPAIGNS_SHOWN=true)', () => {

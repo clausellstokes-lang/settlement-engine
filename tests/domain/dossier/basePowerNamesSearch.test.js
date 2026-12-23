@@ -13,6 +13,7 @@ import { searchDossier } from '../../../src/domain/dossier/dossierSearch.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { BASE_POWER_RENAMES, BASE_POWER_NEW_NAMES } from '../../../src/data/basePowerNames.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 await loadGenerationLawPayloads();
 
@@ -34,16 +35,16 @@ describe('a town born before: its old base names', () => {
     for (const fresh of BASE_POWER_NEW_NAMES) expect(all.has(fresh), fresh).toBe(false);
   });
 
-  test.each(before)('%s: each base power is found by its own name and by its simpler name', (_label, s) => {
+  test('%s: each base power is found by its own name and by its simpler name', () => everyRow(before, (_label, s) => {
     const olds = namesOf(s).filter((/** @type {string} */ n) => Object.hasOwn(BASE_POWER_RENAMES, n));
     expect(olds.length).toBeGreaterThan(0);
     for (const old of olds) {
       expect(found(s, old), old).toContain(old);
       expect(found(s, BASE_POWER_RENAMES[/** @type {keyof typeof BASE_POWER_RENAMES} */ (old)]), `${old} by its simpler name`).toContain(old);
     }
-  });
+  }));
 
-  test.each(before)('%s: the merchants\' and the artisans\' powers are found by their common words', (_label, s) => {
+  test('%s: the merchants\' and the artisans\' powers are found by their common words', () => everyRow(before, (_label, s) => {
     let met = 0;
     for (const [old, words] of Object.entries(COMMON)) {
       if (!namesOf(s).includes(old)) continue;
@@ -51,7 +52,7 @@ describe('a town born before: its old base names', () => {
       for (const w of words) expect(found(s, w), `${old} by "${w}"`).toContain(old);
     }
     expect(met).toBeGreaterThan(0);
-  });
+  }));
 });
 
 describe('a town born now: its simpler names', () => {
@@ -61,19 +62,19 @@ describe('a town born now: its simpler names', () => {
     expect(['Religion', 'Merchants', 'Artisans', 'Military', 'Arcane', 'Nobility', 'Gentry', 'Manor'].filter((n) => all.has(n))).toEqual(['Religion', 'Merchants', 'Artisans', 'Military', 'Arcane', 'Nobility', 'Gentry', 'Manor']);
   });
 
-  test.each(now)('%s: each base power is found by its simpler name', (_label, s) => {
+  test('%s: each base power is found by its simpler name', () => everyRow(now, (_label, s) => {
     const fresh = namesOf(s).filter((/** @type {string} */ n) => BASE_POWER_NEW_NAMES.includes(n));
     expect(fresh.length).toBeGreaterThan(0);
     for (const n of fresh) expect(found(s, n), n).toContain(n);
-  });
+  }));
 
-  test.each(now)('%s: the merchants\' and the artisans\' powers are found by their common words', (_label, s) => {
+  test('%s: the merchants\' and the artisans\' powers are found by their common words', () => everyRow(now, (_label, s) => {
     const NEW = /** @type {Record<string, string>} */ ({ 'Merchant Guilds': 'Merchants', 'Craft Guilds': 'Artisans' });
     for (const [old, words] of Object.entries(COMMON)) {
       if (!namesOf(s).includes(NEW[old])) continue;
       for (const w of words) expect(found(s, w), `${NEW[old]} by "${w}"`).toContain(NEW[old]);
     }
-  });
+  }));
 
   test('the common words are met in the births at all', () => {
     const all = new Set(now.flatMap(([, s]) => namesOf(s)));

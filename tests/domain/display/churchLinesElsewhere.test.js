@@ -18,6 +18,7 @@ import { STRESS_TYPE_MAP } from '../../../src/data/stressTypes.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, familyNamesByTier, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
 import { institutionDisplayName, institutionHouseLabel } from '../../../src/domain/display/institutionDisplayName.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 const SIX = ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek'];
@@ -78,15 +79,15 @@ describe('U1: every traced line prints its plain word in a town of the five, and
   test('each line holds a church or druid word as stored (the measure is not vacuous)', () => {
     expect(STORED.filter((l) => !CHURCH_WORD.test(l))).toEqual([]);
   });
-  test.each(FIVE)('%s: no line prints a church or druid word', (culture) => {
+  test('%s: no line prints a church or druid word', () => everyRow(FIVE, (culture) => {
     expect(STORED.map((l) => churchLineShown(l, town(culture))).filter((l) => CHURCH_WORD.test(l))).toEqual([]);
-  });
+  }));
   // RE-AIMED 2026-12-14 by NAMES ROWS BUILD 6 (COMMON point 16 (a), N-96): in a culture of the six whose "Druid Circle" row is
   // built (N-39 point 3 (e)), that house's own line prints as the five print it, in the ruled word (N-19 point 6 (a)).
-  test.each(SIX)('%s: every line prints as stored, save a built house\'s own line', (culture) => {
+  test('%s: every line prints as stored, save a built house\'s own line', () => everyRow(SIX, (culture) => {
     const built = GROVE_BUILT_IN_SIX.includes(culture) ? { 'Druids gathered in a circle and rooted to the country around them.': 'Grove keepers gathered in a circle and rooted to the country around them.' } : {};
     expect(STORED.map((l) => churchLineShown(l, town(culture)))).toEqual(STORED.map((l) => (Object.hasOwn(built, l) ? built[l] : l)));
-  });
+  }));
   test('a record that names no culture prints as stored; a template keeps its names', () => {
     expect(STORED.map((l) => churchLineShown(l, {}))).toEqual([...STORED]);
     expect(churchLineShown(STORED[13], town('south_asian'))).toBe("Asha Rao stood witness at the naming of Vikram Iyer's eldest child. The tie was made before their careers set them against each other.");

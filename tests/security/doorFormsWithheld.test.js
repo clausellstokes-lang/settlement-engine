@@ -15,6 +15,7 @@ import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRes
 import { playersFeedAtRest } from '../../src/domain/display/playersFeedAtRest.js';
 import { houseNameShownIn } from '../../src/domain/display/churchLinesElsewhere.js';
 import { isHideableTie } from '../../src/domain/display/galleryVeil.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const CASES = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'mixed'];
 const FORMS = ['druid circle', 'grove circle'];
@@ -45,16 +46,16 @@ describe("THE DOOR'S GUARANTEE", () => {
     for (const c of CASES) expect(townIn(c, true).printed).toBe('Grove circle');
   });
 
-  test.each(CASES)('%s: the players\' record at rest names the withheld house by no form', (culture) => {
+  test('%s: the players\' record at rest names the withheld house by no form', () => everyRow(CASES, (culture) => {
     const text = JSON.stringify(playersRecordAtRest(townIn(culture, true).t)).toLowerCase();
     expect(FORMS.filter((f) => text.includes(f))).toEqual([]);
-  });
+  }));
 
-  test.each(CASES)('%s: the realm feed made for players drops a line naming it as the door prints it', (culture) => {
+  test('%s: the realm feed made for players drops a line naming it as the door prints it', () => everyRow(CASES, (culture) => {
     const { t, printed } = townIn(culture, true);
     const kept = playersFeedAtRest([{ headline: 'Dusk', summary: lineNaming(printed) }, { headline: 'Market', summary: 'A quiet market day.' }], [{ id: 'm1', settlement: t }]);
     expect(kept.map((e) => e.summary)).toEqual(['A quiet market day.']);
-  });
+  }));
 
   test('the control: the house shown, the line stands on the record and in the feed', () => {
     const { t, printed } = townIn('south_asian', false);

@@ -17,6 +17,7 @@ import { dirname, join } from 'node:path';
 import React from 'react';
 import { describe, test, expect } from 'vitest';
 import { Font, renderToBuffer } from '@react-pdf/renderer';
+import { everyRow } from '../helpers/everyRow.js';
 
 // Register the on-disk TTFs BEFORE the PDF module (which imports theme.js and its
 // Vite-URL font registration) loads — first-registered source wins, and fontkit
@@ -44,11 +45,11 @@ Font.register({
 const countPages = (buf) => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
 
 describe('SettlementPDF renders the whole document to real PDF bytes (R8)', () => {
-  test.each([
+  test('a %s settlement paginates to a valid multi-page PDF', () => everyRow([
     ['metropolis', 'mediterranean', 'coastal', 'port'],
     ['village', 'germanic', 'grassland', 'road'],
     ['thorp', 'norse', 'tundra', 'none'],
-  ])('a %s settlement paginates to a valid multi-page PDF', async (settType, culture, terrain, tradeRouteAccess) => {
+  ], async (settType, culture, terrain, tradeRouteAccess) => {
     // Dynamic import so the font re-registration above lands before theme.js runs.
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const { normalizeSettlement } = await import('../../src/domain/normalizeSettlement.js');
@@ -66,7 +67,7 @@ describe('SettlementPDF renders the whole document to real PDF bytes (R8)', () =
     expect(buf.length).toBeGreaterThan(5000);
     // Full-suite contention measured this real byte render at 30,013 ms. Keep the
     // complete coverage and give the loaded case roughly 2x measured headroom.
-  }, 60_000);
+  }), 60_000);
 });
 
 /**

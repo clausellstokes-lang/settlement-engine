@@ -12,6 +12,7 @@ import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { applyFactionRenameToSettlement } from '../../src/domain/factionRename.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { BASE_POWER_NEW_NAMES } from '../../src/data/basePowerNames.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const towns = JSON.parse(readFileSync(new URL('../fixtures/base-power-names/towns-born-before.json', import.meta.url), 'utf8'));
 const namesOf = (/** @type {any} */ s) => s.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
@@ -19,14 +20,14 @@ const opened = (/** @type {any} */ s) => /** @type {any} */ (normalizeSettlement
 const newNameIn = (/** @type {unknown} */ v) => BASE_POWER_NEW_NAMES.some((n) => JSON.stringify(v).includes(`"${n}"`));
 
 describe('a town stored with the old base names, opened now', () => {
-  test.each(towns.map((/** @type {any} */ t) => [t.label, t.settlement]))('%s keeps every power\'s name, and no new name is written on it', (_label, settlement) => {
+  test('%s keeps every power\'s name, and no new name is written on it', () => everyRow(towns.map((/** @type {any} */ t) => [t.label, t.settlement]), (_label, settlement) => {
     const stored = JSON.stringify(settlement);
     const town = opened(settlement);
     expect(namesOf(town)).toEqual(namesOf(settlement));
     expect(newNameIn(settlement)).toBe(false);
     expect(newNameIn(town)).toBe(false);
     expect(JSON.stringify(settlement)).toBe(stored);
-  });
+  }));
 
   test('a maker\'s own name for a base power, stored on a town born before, is kept', () => {
     const settlement = structuredClone(towns[0].settlement);

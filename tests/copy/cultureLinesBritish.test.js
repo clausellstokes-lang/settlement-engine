@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { CULTURE_PROFILES, CULTURE_LINE_SIBLINGS } from '../../src/data/cultureProfiles.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const LINES = [
   ['A fortified high precinct overlooks the market, theater, and workshops; where geography permits, it also overlooks a working harbor.',
@@ -30,17 +31,17 @@ const profileTexts = () => {
 
 describe('SPELLING 4 (C): the four culture lines print British, key and value together', () => {
   const texts = profileTexts();
-  it.each(LINES)('the profiles hold the British line, not the American one: %s', (old, now) => {
+  it('the profiles hold the British line, not the American one: %s', () => everyRow(LINES, (old, now) => {
     expect(texts.has(now)).toBe(true);
     expect(texts.has(old)).toBe(false);
-  });
-  it.each(LINES)('the sibling table is keyed by the British line, its own row and its twin meeting it: %s', (old, now) => {
+  }));
+  it('the sibling table is keyed by the British line, its own row and its twin meeting it: %s', () => everyRow(LINES, (old, now) => {
     expectAbsentWithAnchor(Object.keys(CULTURE_LINE_SIBLINGS), old, now);
     const rows = CULTURE_LINE_SIBLINGS[now];
     expect(Array.isArray(rows)).toBe(true);
     expect(rows.some((r) => r.text === now)).toBe(true);
     expect(rows.filter((r) => r.twinOf).every((r) => r.twinOf === now)).toBe(true);
-  });
+  }));
   it('every sibling key is a line the profiles hold, and every twin names its own key', () => {
     for (const [key, rows] of Object.entries(CULTURE_LINE_SIBLINGS)) {
       expect(texts.has(key), key).toBe(true);

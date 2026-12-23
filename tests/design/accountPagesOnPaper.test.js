@@ -10,6 +10,7 @@
  */
 import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { everyRow } from '../helpers/everyRow.js';
 
 const BUILT = [
   'AccountAiKeysSection.jsx',
@@ -21,13 +22,13 @@ const BUILT = [
 ];
 
 describe("the account's pages are written on the paper", () => {
-  test.each(BUILT)('%s draws no side bar and no pale ground', (name) => {
+  test('%s draws no side bar and no pale ground', () => everyRow(BUILT, (name) => {
     const src = readFileSync(`src/components/account/${name}`, 'utf8');
     expect(src).toMatch(/export /);
     // anchored: the same source is found to hold an export on the line above
     expect(src, 'a side bar').not.toMatch(/borderLeft:\s*`[234]px solid/);
     expect(src, 'the old pale ground of a notice').not.toMatch(/background:\s*swatch\['#FAF8F4'\]/); // anchored: the same source is found to hold an export above
-  });
+  }));
 
   test("the AI keys' status row stands on the paper: no box and no ground of its own (the chair's word of 11:55 UTC)", () => {
     const src = readFileSync('src/components/account/AccountAiKeysSection.jsx', 'utf8');

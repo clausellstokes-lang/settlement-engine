@@ -8,6 +8,7 @@ import {
 } from '../../src/copy/townFit.js';
 import { FIT_REASON_CODES } from '../../src/domain/townEdit/institutionFit.js';
 import { allInstitutionSizes } from '../../src/domain/townEdit/institutionSizes.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const ctx = (over = {}) => ({ townName: 'Eastwick', townSize: 'town', population: 3200, institution: 'Mint', needs: null, ...over });
 
@@ -56,9 +57,9 @@ describe('a sentence for every reason code', () => {
   it('covers every code', () => {
     expect(new Set(cases.map(([r]) => r.code))).toEqual(new Set(FIT_REASON_CODES));
   });
-  it.each(cases.map(([r, c, want]) => [r.code, r, c, want]))('%s', (_code, reason, context, want) => {
+  it('every row: %s', () => everyRow(cases.map(([r, c, want]) => [r.code, r, c, want]), (_code, reason, context, want) => {
     expect(reasonSentence(reason, context)).toBe(want);
-  });
+  }));
   it('the short note, what it takes in, the joins', () => {
     expect(sizeNote(1)).toBe('For a larger settlement.');
     expect(sizeNote(-2)).toBe('For a smaller settlement.');

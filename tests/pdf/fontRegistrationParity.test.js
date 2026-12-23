@@ -7,6 +7,7 @@ import { jsPDF } from 'jspdf';
 import { NAMING_DATA } from '../../src/data/namingData.js';
 
 import { BOOK_DRAWABLE_RANGES, BOOK_FACES, BOOK_FAMILY, bookDrawableCodepoints } from '../../src/utils/jsPdfBookFont.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 /**
  * Font-registration parity (audit finding: the byte-render tests re-register fonts
@@ -39,9 +40,9 @@ describe('PDF font registration is in lockstep across prod / test / disk', () =>
     expect(prod.size).toBeGreaterThanOrEqual(4);
   });
 
-  test.each(Object.entries(harnesses))('%s registers exactly the production font-file set', (name, set) => {
+  test('%s registers exactly the production font-file set', () => everyRow(Object.entries(harnesses), (name, set) => {
     expect([...set].sort(), `${name} font set drifted from theme.js`).toEqual([...prod].sort());
-  });
+  }));
 
   test('every registered font file exists in public/fonts/', () => {
     for (const file of prod) {

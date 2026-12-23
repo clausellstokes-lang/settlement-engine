@@ -38,6 +38,7 @@ import { STRESSOR_SPINE_PHRASES } from '../../src/data/stressorSpinePhrases.js';
 import { STRESS_TYPE_META } from '../../src/data/stressTypesMeta.js';
 import { gen } from '../simulation/simHelpers.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 /**
  * A LEGACY-shaped settlement: every field spelled the way settlements saved
@@ -385,9 +386,7 @@ describe('the stressor phrase vocabulary', () => {
       .toEqual(Object.keys(STRESS_TYPE_META).sort());
   });
 
-  it.each(Object.keys(STRESS_TYPE_META))(
-    '%s composes grammatically into BOTH the strain and the fear frame',
-    (type) => {
+  it('%s composes grammatically into BOTH the strain and the fear frame', () => everyRow(Object.keys(STRESS_TYPE_META), (type) => {
       const spine = deriveSimulationSpine({ name: 'Vocab', stressors: stressorsOfTypes(type) });
       const { strain, fear } = STRESSOR_SPINE_PHRASES[type];
 
@@ -403,7 +402,7 @@ describe('the stressor phrase vocabulary', () => {
       }
       expect(strain).not.toBe(fear); // anchored: both values are pinned into full sentences above, so neither can be undefined here.
       expect(fear.toLowerCase()).not.toContain(STRESS_TYPE_META[type].label.toLowerCase()); // anchored: `fear` is pinned into the composed sentence above, proving it is the live authored value.
-    },
+    }),
   );
 });
 

@@ -30,6 +30,7 @@ vi.mock('../../src/lib/supabase.js', () => {
 
 import { updateGalleryMetadata, stopSharingSettlement } from '../../src/lib/gallery.js';
 import { updateSharedPage } from '../../src/lib/sharedPage.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const url = (f) => `https://zq.example/storage/v1/object/public/gallery-images/u1/${f}.jpg`;
 const settle = () => new Promise((r) => { setTimeout(r, 10); });
@@ -37,10 +38,11 @@ const files = () => [...S.files].map((f) => f.replace('u1/', '').replace('.jpg',
 const removed = () => S.log.filter((l) => l.startsWith('remove'));
 const seat = (row) => { S.row = { is_public: true, unlisted_slug: null, gallery_image_url: null, shared_copy: null, ...row }; };
 
-beforeEach(() => { S.files = new Set(['u1/a.jpg', 'u1/b.jpg', 'u1/c.jpg']); S.log = []; S.refuse = {}; S.fails = 0; });
+const beforeRow = () => { S.files = new Set(['u1/a.jpg', 'u1/b.jpg', 'u1/c.jpg']); S.log = []; S.refuse = {}; S.fails = 0; };
+beforeEach(beforeRow);
 
 describe('Remove, and a new cover in place of an old one, on a shared settlement', () => {
-  test.each([['Remove', '', ['b', 'c']], ['a new cover', url('b'), ['b', 'c']]])('%s: the old file stands while readers are served it, and leaves at the press', async (_n, next, left) => {
+  test('%s: the old file stands while readers are served it, and leaves at the press', () => everyRow([['Remove', '', ['b', 'c']], ['a new cover', url('b'), ['b', 'c']]], async (_n, next, left) => {
     seat({ gallery_image_url: url('a'), shared_copy: url('a') });
     await updateGalleryMetadata('s', { imageUrl: next });
     await settle();
@@ -49,7 +51,7 @@ describe('Remove, and a new cover in place of an old one, on a shared settlement
     await settle();
     expect(files()).toEqual(left);
     expect(S.log.indexOf('remove u1/a.jpg')).toBeGreaterThan(S.log.indexOf('update_shared_page'));
-  });
+  }, beforeRow));
 
   test('a cover kept and replaced before any press leaves at once; the one readers see stands', async () => {
     seat({ gallery_image_url: url('b'), shared_copy: url('a') });

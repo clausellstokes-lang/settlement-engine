@@ -25,6 +25,7 @@ import { describe, expect, test } from 'vitest';
 
 import { FACTION_POWER_UNIT, factionPowerShare01 } from '../../src/domain/factionPowerShare.js';
 import { normalizeAndAnnotateFactions } from '../../src/generators/power/rulingStructure.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -100,11 +101,11 @@ describe('the cliff is gone where it was chartered', () => {
     'src/domain/worldPulse/warSeatBooks.js',
   ]);
 
-  test.each(CURED)('%s carries no magnitude sniff and reads the ONE leaf', (rel) => {
+  test('%s carries no magnitude sniff and reads the ONE leaf', () => everyRow(CURED, (rel) => {
     const code = readCode(rel);
     expect(SNIFF.test(code), `${rel} magnitude-sniffs a power field again`).toBe(false);
     expect(code, `${rel} no longer imports the one reader`).toMatch(/factionPowerShare01/);
-  });
+  }));
 
   test('the scan is not vacuous — it convicts the exact body it was built from', () => {
     // Verbatim from the six, before the cure.

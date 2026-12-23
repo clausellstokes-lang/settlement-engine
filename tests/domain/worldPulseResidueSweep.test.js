@@ -18,6 +18,7 @@ import { describe, expect, test } from 'vitest';
 
 import { simulateCampaignWorldPulse } from '../../src/domain/worldPulse/pulseKernel.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const NOW = '2026-01-01T00:00:00.000Z';
 const SEEDS = ['sweep-03', 'sweep-11', 'sweep-24', 'sweep-37', 'sweep-46', 'sweep-59', 'sweep-72', 'sweep-88'];
@@ -62,9 +63,7 @@ const hasAlphaSignal = (result) =>
 describe('war_mobilization residue suppression holds across the seed × interval space (G sweep)', () => {
   let fired = 0;
 
-  test.each(SEEDS.flatMap(seed => INTERVALS.map(interval => [seed, interval])))(
-    'seed=%s interval=%s — paused mobilization leaves no posture / signal residue',
-    (seed, interval) => {
+  test('seed=%s interval=%s — paused mobilization leaves no posture / signal residue', () => everyRow(SEEDS.flatMap(seed => INTERVALS.map(interval => [seed, interval])), (seed, interval) => {
       const baseline = run(mobilizationCampaign(seed), interval);
       const firedInBaseline = (baseline.selected || []).some(o => o.candidateType === 'war_mobilization')
         || baseline.worldState.warPosture?.alpha?.state === 'war_preparation';
@@ -79,7 +78,7 @@ describe('war_mobilization residue suppression holds across the seed × interval
       expect(paused.worldState.warPosture?.alpha).toBeUndefined();
       // (2) No information_flow signal channel from the paused mobilizer.
       expect(hasAlphaSignal(paused)).toBe(false);
-    },
+    }),
   );
 
   // Non-vacuity guard: the sweep must have mobilized across MANY combos, not a lucky one.

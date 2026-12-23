@@ -10,6 +10,7 @@
  * a town of the six, or a record that names no culture, prints a door cell there.
  */
 import { describe, expect, test, vi } from 'vitest';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../../src/data/houseNamesByCulture.js', () => {
@@ -54,18 +55,18 @@ const texts = (t, audience, element, act, extra = {}) => {
 };
 
 describe('unit 2, batch src/domain/traditions: a house a tradition names reads the door', () => {
-  test.each(CASES.flatMap(([c, door]) => AUDIENCES.map((a) => [c, door, a])))('the house that keeps the rite (culture %s, door %s, %s)', (culture, door, audience) => {
+  test('the house that keeps the rite (culture %s, door %s, %s)', () => everyRow(CASES.flatMap(([c, door]) => AUDIENCES.map((a) => [c, door, a])), (culture, door, audience) => {
     const all = texts(town(culture), audience, 'market', 'fair');
     const named = all.filter((t) => /market squares/i.test(t));
     expect(named.length, 'the house is named').toBeGreaterThan(0);
     expect(named.filter((t) => DOOR.test(t)).length).toBe(door ? named.length : 0);
-  });
+  }));
 
-  test.each(CASES.flatMap(([c, door]) => AUDIENCES.map((a) => [c, door, a])))('a house that owns the rite (culture %s, door %s, %s)', (culture, door, audience) => {
+  test('a house that owns the rite (culture %s, door %s, %s)', () => everyRow(CASES.flatMap(([c, door]) => AUDIENCES.map((a) => [c, door, a])), (culture, door, audience) => {
     const owned = { ownerKey: 'k', ownerKind: 'institution', ownerLabel: 'Multiple market squares' };
     const all = texts(town(culture), audience, 'harvest', 'feast', owned);
     const named = all.filter((t) => /market squares/i.test(t));
     expect(named.length, 'the owner is named').toBeGreaterThan(0);
     expect(named.filter((t) => DOOR.test(t)).length).toBe(door ? named.length : 0);
-  });
+  }));
 });

@@ -13,6 +13,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { bootHostedChain, ENVIRONMENTAL_FAILURE } from './hostedDefaultHarness.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget
 const uid = (n) => `e2000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
@@ -71,14 +72,14 @@ it("the staff's function sends each of the six through the caller's own client, 
 });
 
 describe('the staff are answered as each is allowed', () => {
-  it.each(['support', 'an admin', 'a developer'])('%s reads the summary, the tickets, the warnings, the notes and the queue', async (who) => {
+  it('%s reads the summary, the tickets, the warnings, the notes and the queue', () => everyRow(['support', 'an admin', 'a developer'], async (who) => {
     const me = PEOPLE[who];
     expect(await ask(me, 'admin_user_summary')).toMatchObject([{ id: PERSON, email_masked: 'p***@example.test', warnings: 1, tickets: 1, redacted: true }]);
     expect(await ask(me, 'admin_support_messages')).toMatchObject([{ user_id: PERSON, subject: 'A question', email_masked: 'p***@example.test' }]);
     expect(await ask(me, 'admin_list_warnings')).toMatchObject([{ reason: 'Be civil', issued_by: ADMIN }]);
     expect(await ask(me, 'admin_list_internal_notes')).toMatchObject([{ note: 'Wrote twice this week', author_id: SUPPORT }]);
     expect(await ask(me, 'list_ticket_pool')).toMatchObject([{ user_id: PERSON, subject: 'A question', email_masked: 'p***@example.test' }]);
-  });
+  }));
 
   it('the full card is answered to an admin and a developer, each read logged under their own name, and refused to support', async () => {
     const logged = () => q("select actor_id, target_user_id, reason from public.audit_log where action = 'read_full_pii'");
@@ -93,7 +94,7 @@ describe('the staff are answered as each is allowed', () => {
 });
 
 describe('nobody else is answered', () => {
-  it.each(['a plain account', 'a visitor'])('%s is refused all six', async (who) => {
+  it('%s is refused all six', () => everyRow(['a plain account', 'a visitor'], async (who) => {
     for (const name of SIX) await expect(ask(PEOPLE[who], name), name).rejects.toThrow(/not authorized|permission denied/);
-  });
+  }));
 });

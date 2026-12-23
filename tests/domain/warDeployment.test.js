@@ -12,6 +12,7 @@ import { buildWorldSnapshot } from '../../src/domain/worldPulse/worldSnapshot.js
 import { deriveCausalState } from '../../src/domain/causalState.js';
 import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 import { createPRNG } from '../../src/kernel/prng.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Feature A (war/deployment) — A1 test gates.
@@ -175,13 +176,13 @@ describe('war layer — deployment + drain', () => {
     expect(deployed.recordMode).toBeUndefined();
   });
 
-  test.each([
+  test('WR-1 opener rejects stale opportunism contradicted by %s', () => everyRow([
     ['a current patron', { tier: 'town', population: 4000 }, true],
     ['an equal live host under temporary pressure', {
       tier: 'city', population: 5000,
       activeConditions: [{ archetype: 'war_pressure', severity: 1 }],
     }, false],
-  ])('WR-1 opener rejects stale opportunism contradicted by %s', (_counterforce, targetPatch, hasPatron) => {
+  ], (_counterforce, targetPatch, hasPatron) => {
     const saves = [
       save('strong', 'Ironhold', { tier: 'city', population: 5000 }),
       save('weak', 'Thornmere', targetPatch),
@@ -232,7 +233,7 @@ describe('war layer — deployment + drain', () => {
     }]);
     expect(lit.deployments.strong, 'counterforced opportunism cannot open one stale war').toBeUndefined();
     expect(lit.graphChannels).toEqual([]);
-  });
+  }));
 
   test('a fresh age-0 deployment keeps its first conscription visible and conserved', () => {
     const saves = [attacker('strong', 'Ironhold'), victim('weak', 'Thornmere')];

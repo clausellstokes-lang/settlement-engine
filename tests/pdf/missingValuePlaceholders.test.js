@@ -31,6 +31,7 @@ import { PowerStructure } from '../../src/pdf/sections/PowerStructure.jsx';
 import { ResourcesProduction } from '../../src/pdf/sections/ResourcesProduction.jsx';
 import { ViabilityAssessment } from '../../src/pdf/sections/ViabilityAssessment.jsx';
 import { AIAppendix } from '../../src/pdf/sections/AIAppendix.jsx';
+import { everyRow } from '../helpers/everyRow.js';
 
 // Recursively flatten an element tree to its text leaves. Function-type
 // components are executed (they are plain functions in src/pdf — no hooks);
@@ -105,10 +106,10 @@ describe("section sweep — no literal ', ' text node on sparse data", () => {
     ['ViabilityAssessment', ViabilityAssessment],
   ];
 
-  test.each(SECTIONS)("%s renders no ', ' placeholder", (_name, Chapter) => {
+  test("%s renders no ', ' placeholder", () => everyRow(SECTIONS, (_name, Chapter) => {
     const texts = collectText(Chapter({ settlement: SPARSE, vm: sparseVm }));
     expect(texts).not.toContain(', ');
-  });
+  }));
 
   test('missing stat-strip values surface as placeholder dash (en dash) (DefenseSecurity)', () => {
     expect(collectText(DefenseSecurity({ settlement: SPARSE, vm: sparseVm }))).toContain('–');

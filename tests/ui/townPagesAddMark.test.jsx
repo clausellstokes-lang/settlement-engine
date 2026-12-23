@@ -17,6 +17,7 @@ vi.mock('../../src/store/index.js', () => {
 import AddMark from '../../src/components/townPages/AddMark.jsx';
 import { TownPagesOpen } from '../../src/components/townPages/townPagesOpen.js';
 import { EditKitContext, INERT_KIT } from '../../src/components/editKit/EditKitContext.jsx';
+import { everyRow } from '../helpers/everyRow.js';
 
 afterEach(cleanup);
 const KIT_ON = { ...INERT_KIT, owner: true, editing: true };
@@ -42,14 +43,14 @@ describe('the plus mark', () => {
     expect(container.innerHTML).toBe('');
     expect(door.open).not.toHaveBeenCalled();
   });
-  test.each([
+  test('draws nothing on %s', () => everyRow([
     ['a reader\'s page (the inert kit)', { kit: INERT_KIT }],
     ['the maker\'s page out of Edit mode', { kit: { ...KIT_ON, editing: false } }],
     ['a page with no adding pages\' door', { door: null }],
     ['a canon town', { rows: [row({ phase: 'canon' })] }],
     ['a row the store does not hold', { rows: [] }],
-  ])('draws nothing on %s', (_name, opts) => {
+  ], (_name, opts) => {
     const { container } = draw(opts);
     expect(container.innerHTML).toBe('');
-  });
+  }, cleanup));
 });

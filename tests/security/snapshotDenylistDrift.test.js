@@ -6,6 +6,7 @@ import { describe, expect, test } from 'vitest';
 import { PRIVATE_KEY_RE } from '../../src/domain/display/publicSafe.js';
 import { COVERT_KEY_RE } from '../../src/domain/display/worldSnapshotPublic.js';
 import { jsRegexTokens, sqlRegexAlternation } from '../helpers/sourceContract.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 // The gallery world-snapshot denylist lives in THREE hand-mirrored places: the
 // client PRIVATE_KEY_RE (publicSafe.js) + COVERT_KEY_RE (worldSnapshotPublic.js),
@@ -75,11 +76,11 @@ describe('gallery snapshot denylist — SQL mirror stays in sync with the JS reg
     expect(SQL_ALTS.length, 'SQL scanner denylist alternatives').toBeGreaterThanOrEqual(30);
   });
 
-  test.each(JS_TOKENS)('the net-current SQL sanitizer denies the "%s" key (membership)', (token) => {
+  test('the net-current SQL sanitizer denies the "%s" key (membership)', () => everyRow(JS_TOKENS, (token) => {
     expect(
       sqlDenies(token),
       `client denylist token "${token}" is NOT covered by the net-current SQL scanner — a `
         + 'private key the client drops could reach the gallery (only 2 of the 3 mirrors updated).',
     ).toBe(true);
-  });
+  }));
 });

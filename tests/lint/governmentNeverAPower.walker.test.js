@@ -35,6 +35,7 @@ import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { buildJournalDocuments } from '../../foundry-module/scripts/build-journals.js';
 import { TIERS, forgedTown } from '../helpers/oldSeatTowns.js';
 import { movedFigures } from '../helpers/savedTownFigures.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const GOVERNMENTS = new Set([...ALL_GOVERNMENT_NAMES, ...OLD_GOVERNMENT_NAMES].flatMap((name) => [name, String(printedGovernmentName(name))]));
@@ -86,10 +87,10 @@ const place = (tier, i, law) => {
 beforeAll(async () => { await loadSettlementDoor(); });
 
 describe('(a) the law of the record, through every door', () => {
-  it.each(PLACES)('$name', ({ tier, law }) => {
+  it('every row: $name', () => everyRow(PLACES, ({ tier, law }) => {
     const faults = [0, 1, 2, 3].flatMap((i) => Object.entries(DOORS).flatMap(([door, open]) => recordFaults(open(place(tier, i, law))).map((fault) => `${i}, ${door}: ${fault}`)));
     expect(faults).toEqual([]);
-  }, 60_000);
+  }), 60_000);
 
   it('a place whose seat is held by a power that is not the largest goes through every door unchanged, mark and figures', () => {
     let below = 0;
@@ -153,10 +154,10 @@ const listFaults = (s) => Object.entries(LISTS).flatMap(([list, read]) => [...ne
   .filter((name) => GOVERNMENTS.has(name) || (!!name && name === governmentNameOf(s))).map((name) => `${list}: ${name}`));
 
 describe('(b) no list of powers holds a government', () => {
-  it.each(TIERS)('a %s in peace, besieged, occupied, sick and at war', (tier) => {
+  it('a %s in peace, besieged, occupied, sick and at war', () => everyRow(TIERS, (tier) => {
     const faults = [0, 1, 2, 3, 4].flatMap((i) => listFaults(openSettlement(place(tier, i, 2))).map((fault) => `${i}: ${fault}`));
     expect(faults).toEqual([]);
-  }, 60_000);
+  }), 60_000);
 
   it('the Foundry pages and the world\'s journal list no government among the powers', () => {
     for (const tier of TIERS) {
@@ -264,7 +265,7 @@ describe('(e) the guard bites', () => {
 // ── (f) the saved town's figures ───────────────────────────────────────────
 
 describe('(f) opening a saved town moves no figure', () => {
-  it.each(TIERS)('a %s, in peace and under each crisis', (tier) => {
+  it('a %s, in peace and under each crisis', () => everyRow(TIERS, (tier) => {
     expect(movedFigures([0, 1, 2, 3, 4, 5].map((i) => ({ name: `${tier} ${i}`, settlement: place(tier, i, 2) })))).toEqual([]);
-  }, 60_000);
+  }), 60_000);
 });

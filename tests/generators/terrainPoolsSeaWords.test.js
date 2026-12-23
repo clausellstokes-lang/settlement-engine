@@ -13,6 +13,7 @@ import { getServicesForInstitution } from '../../src/generators/services/institu
 import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { createPRNG } from '../../src/kernel/prng.js';
 import { clearActiveRng, setActiveRng } from '../../src/kernel/rngContext.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const GREEK = { key: 'greek', label: 'Greek-inspired' };
 
@@ -76,28 +77,28 @@ describe('the soak seeds that printed a catch inland', () => {
   beforeAll(async () => { await ensureLaws(); });
   const inland = (s) => waterAccessKind(s.config.terrainType, s.config.tradeRouteAccess) === 'none';
 
-  it.each([17, 33, 86])('soak1k-%i lands no catch', (i) => {
+  it('soak1k-%i lands no catch', () => everyRow([17, 33, 86], (i) => {
     const { settlement: s } = birth(i);
     expect(inland(s)).toBe(true);
     const sources = (s.economicState?.incomeSources || []).map((x) => (typeof x === 'string' ? x : x?.source));
     expect(sources.length).toBeGreaterThan(0);
     expect(sources.join(' | ')).not.toMatch(/\bFish\b/); // anchored: the line above proves the income sources are live
-  });
+  }));
 
   // 2026-11-04 (chair's ruling P1): SOAK-3 re-dealt the corpus (the de-aliased cellFor), so the old seed no longer carries this case's premise; re-pointed to the first seed of the new corpus that does (an inland place with a fish institution): was 7, then 90 (no fish institution). Re-picked 2026-11-04 after x46-1b and x46-3 composed (the budget moved the corpus again).
-  it.each([11, 4])('soak1k-%i dries no fish on racks at the gate', (i) => {
+  it('soak1k-%i dries no fish on racks at the gate', () => everyRow([11, 4], (i) => {
     const { settlement: s } = birth(i);
     expect(inland(s)).toBe(true);
     expect(String(s.arrivalScene || '').length).toBeGreaterThan(0);
     expect(String(s.arrivalScene || '')).not.toMatch(/Racks of drying fish/); // anchored: the line above proves the arrival scene is live text
-  });
+  }));
 
   // 2026-11-04 (chair's ruling P1): SOAK-3 re-dealt the corpus (the de-aliased cellFor), so the old seed no longer carries this case's premise; re-pointed to the first seed of the new corpus that does (an inland place with a Fish market): was 93; 35 still carries it.
-  it.each([4, 35])('soak1k-%i sells no morning catch', (i) => {
+  it('soak1k-%i sells no morning catch', () => everyRow([4, 35], (i) => {
     const { settlement: s } = birth(i);
     expect(inland(s)).toBe(true);
     const all = Object.values(s.availableServices || {}).flat().map((x) => x?.name);
     expect(all.length).toBeGreaterThan(0);
     expect(all).not.toContain('Fresh fish retail'); // anchored: the line above proves the services are live
-  });
+  }));
 });

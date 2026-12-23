@@ -25,11 +25,12 @@ import { deriveCausalView } from '../../src/domain/causalViews.js';
 import { recalculateFactionRelationships } from '../../src/domain/factionRelationshipUpdate.js';
 import { deriveDistrictProfile } from '../../src/domain/districtProfile.js';
 import { counterfactualCandidates } from '../../src/domain/counterfactual.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 // ── deriveFactionArchetype ───────────────────────────────────────────────
 
 describe('deriveFactionArchetype()', () => {
-  it.each([
+  it('every row: "%s" → %s', () => everyRow([
     ['Town Council',                  'government'],
     ['Mayor and Council',             'government'],
     ['Royal Authority',               'government'],
@@ -52,9 +53,9 @@ describe('deriveFactionArchetype()', () => {
     ['Arcane Orders',                 'arcane'],
     ['Mage Council',                  'arcane'],
     ['Occupation Authority',          'occupation'],
-  ])('"%s" → %s', (name, expected) => {
+  ], (name, expected) => {
     expect(deriveFactionArchetype(name)).toBe(expected);
-  });
+  }));
 
   it('returns "other" for unrecognized names', () => {
     expect(deriveFactionArchetype('Mysterious Cabal')).toBe('other');
@@ -81,7 +82,7 @@ describe('templateForArchetype()', () => {
   const archetypes = ['government', 'military', 'religious', 'merchant',
                        'craft', 'criminal', 'arcane', 'occupation', 'other'];
 
-  it.each(archetypes)('%s template has all five resources at low|medium|high', (a) => {
+  it('%s template has all five resources at low|medium|high', () => everyRow(archetypes, (a) => {
     const t = templateForArchetype(a);
     const bands = ['low', 'medium', 'high'];
     expect(bands).toContain(t.resources.wealth);
@@ -89,15 +90,15 @@ describe('templateForArchetype()', () => {
     expect(bands).toContain(t.resources.publicTrust);
     expect(bands).toContain(t.resources.coerciveForce);
     expect(bands).toContain(t.resources.informationAccess);
-  });
+  }));
 
-  it.each(archetypes)('%s template has non-empty wants / fears / leverage / vulnerabilities', (a) => {
+  it('%s template has non-empty wants / fears / leverage / vulnerabilities', () => everyRow(archetypes, (a) => {
     const t = templateForArchetype(a);
     expect(t.wants.length).toBeGreaterThan(0);
     expect(t.fears.length).toBeGreaterThan(0);
     expect(t.leverage.length).toBeGreaterThan(0);
     expect(t.vulnerabilities.length).toBeGreaterThan(0);
-  });
+  }));
 
   it('unknown archetype falls back to "other"', () => {
     const t = templateForArchetype('not-a-real-archetype');

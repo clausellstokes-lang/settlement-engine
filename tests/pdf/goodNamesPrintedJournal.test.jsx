@@ -28,6 +28,7 @@ import { GOOD_NAMES_PRINTED } from '../../src/domain/display/goodNamesPrinted.js
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -51,8 +52,7 @@ describe('the journal prints a good\'s name in British spelling; a key or a matc
     expect(lines.some((l) => l.includes('woollen cloth'))).toBe(true);
   }, 180000);
 
-  test.each(['r2r-thorp-38', 'r2r-town-58', 'r2r-hamlet-49', 'r2r-hamlet-22', 'r2r-city-4', 'r2r-city-54', 'r2r-thorp-7'])(
-    '%s: no line of the journal holds a stored name of the table (the pill\'s two lines set aside)', (seed) => {
+  test('%s: no line of the journal holds a stored name of the table (the pill\'s two lines set aside)', () => everyRow(['r2r-thorp-38', 'r2r-town-58', 'r2r-hamlet-49', 'r2r-hamlet-22', 'r2r-city-4', 'r2r-city-54', 'r2r-thorp-7'], (seed) => {
       expect(journalLines(seed).lines.filter((l) => KEY_RE.test(l) && !PILL_LINE.test(l))).toEqual([]);
-    }, 180000);
+    }), 180000);
 });

@@ -21,6 +21,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
 import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const STRAIN = /(\d+)% of daily food need remains uncovered/;
 
@@ -52,7 +53,7 @@ const PLACES = [
 describe('the food share has one home, the writer\'s record', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  it.each(PLACES)('%s', (_name, birth) => {
+  it('every row: %s', () => everyRow(PLACES, (_name, birth) => {
     const s = /** @type {any} */ (birth());
     const fs = s.economicState.foodSecurity;
     const rec = fs.foodRecord;
@@ -80,17 +81,17 @@ describe('the food share has one home, the writer\'s record', () => {
     if (rec.gapPct === 0) expect(summary).not.toMatch(/PROVISIONING STRAIN/); // anchored: the summary is proven a stored string on the line above
     // and a form that says the need is met (support, self-sufficient) stands only beside a share of nothing
     if (/PROVISIONING SUPPORT|self-sufficient/.test(summary)) expect(rec.gapPct).toBe(0);
-  });
+  }));
 
   // N-14 (the chair's amendment of N-13 point 3 (f)): A SHARE OF NOTHING IS NO SUPPORT. The summary divides the pounds
   // it is handed for the support form, as before; where that share rounds to nothing it takes the self-sufficient form.
   // It printed "imports, reserves, or extraordinary supply cover 0% of daily food need" in these two.
-  it.each([['r2s-wartime-village-14'], ['r2s-wartime-village-2']])('%s: no support form beside a covered share of nothing', (seed) => {
+  it('%s: no support form beside a covered share of nothing', () => everyRow([['r2s-wartime-village-14'], ['r2s-wartime-village-2']], (seed) => {
     // RE-PICKED 2026-12-22 (was r2r-town-21): village-2 is the only town of the 720 with such a share today; village-14 the next of its family
     const s = /** @type {any} */ (generateSettlementPipeline(configOf({ seed, size: 'village', crisis: 'wartime' }, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} }));
     expect(s.economicViability.metrics.foodBalance.rawDeficit).toBeGreaterThan(0); // anchored: the record's pounds still show a covered gap
     expect(s.economicViability.summary).toBe('✓ VIABLE: Settlement is economically self-sufficient and historically plausible.');
-  });
+  }));
 
   it('the whole pounds: what rounding leaves over goes into the largest source, never into the uncovered row', () => {
     // 17 lb of need: 13.4 grown, 1.4 bought, 1.8 short; rounded 13 + 1 + 2 = 16, and the pound left goes to the field

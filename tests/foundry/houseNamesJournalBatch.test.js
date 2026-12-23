@@ -15,6 +15,7 @@
  * and not the door's; or a town of the six, or a record that names no culture, prints a door cell there.
  */
 import { describe, expect, test, vi } from 'vitest';
+import { everyRow } from '../helpers/everyRow.js';
 
 const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 vi.mock('../../src/data/houseNamesByCulture.js', () => {
@@ -91,15 +92,15 @@ describe('unit 2, batch src/foundry/journalPages.js: a house the journal names r
     for (const [site, lines] of Object.entries(sitesOf(pagesOf('germanic')))) expect(lines.length, site).toBeGreaterThan(0);
   });
 
-  test.each(CASES)('every site names its house through the door (culture %s, door %s)', (culture, door) => {
+  test('every site names its house through the door (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     for (const [site, lines] of Object.entries(sitesOf(pagesOf(culture)))) {
       expect(lines.filter((l) => DOOR.test(l)).length, site).toBe(door ? lines.length : 0);
     }
-  });
+  }));
 
-  test.each(CASES)('the crisis page\'s cast names an institution through the door (culture %s, door %s)', (culture, door) => {
+  test('the crisis page\'s cast names an institution through the door (culture %s, door %s)', () => everyRow(CASES, (culture, door) => {
     const planted = (pagesOf(culture).get('Crisis') || '').split('\n').filter((l) => /· planted$/.test(l));
     expect(planted.length).toBe(1);
     expect(DOOR.test(planted[0])).toBe(door);
-  });
+  }));
 });

@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
 import { readFileSync } from 'node:fs';
+import { everyRow } from '../helpers/everyRow.js';
 
 // Dead-code guard (cohesion wave 6#5): symbols purged from the tree must STAY
 // purged. Each entry below was verified zero-caller (grep across src/ + tests/)
@@ -30,10 +31,10 @@ const PURGED = [
 ];
 
 describe('joins: purged dead code stays deleted', () => {
-  test.each(PURGED)('%s no longer mentions %s', (file, symbol) => {
+  test('%s no longer mentions %s', () => everyRow(PURGED, (file, symbol) => {
     const src = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
     expect(src.includes(symbol), `${file} mentions purged symbol ${symbol} again`).toBe(false);
-  });
+  }));
 
   test('the real generateSpatialLayout (spatialGenerator.js) is still alive', () => {
     // Guard the guard: the shadow purge must never be "satisfied" by the live

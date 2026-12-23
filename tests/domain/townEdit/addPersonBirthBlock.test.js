@@ -10,6 +10,7 @@ import { mesoamericanBlockOf, rowOfTown } from '../../../src/generators/people/n
 import { isPoolName } from '../../../src/domain/townEdit/typedWords.js';
 import { frozenSave } from './townEditTowns.js';
 import { applyDrawnAdd } from './drawnAdd.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 /** The block a seed's town is named by. @param {string} culture @param {string} seed */
 const blockOf = (culture, seed) => {
@@ -25,7 +26,7 @@ const seedOf = (culture, block) => {
 };
 
 describe('town editor: an added person bears a name of the town\'s own block', () => {
-  test.each([['slavic', 'east'], ['slavic', 'south'], ['mesoamerican', 'nahua'], ['mesoamerican', 'day']])('%s, the %s block', (culture, block) => {
+  test('%s, the %s block', () => everyRow([['slavic', 'east'], ['slavic', 'south'], ['mesoamerican', 'nahua'], ['mesoamerican', 'day']], (culture, block) => {
     const seed = seedOf(culture, block);
     let s = generateSettlementPipeline({ settType: 'village', terrainOverride: 'plains', tradeRouteAccess: 'road', culture, monsterThreat: 'moderate' }, null, { seed, customContent: {} });
     expect(s._seed, 'the record holds its seed').toBe(seed);
@@ -37,5 +38,5 @@ describe('town editor: an added person bears a name of the town\'s own block', (
       expect(isPoolName(result.town.settlement, card, card.name), `add ${i}: ${card.name}`).toBe(true);
       s = result.town.settlement;
     }
-  }, 120_000);
+  }), 120_000);
 });

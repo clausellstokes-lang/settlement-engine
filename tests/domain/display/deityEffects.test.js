@@ -33,6 +33,7 @@ import {
   DEITY_DOMAIN_PRESSURE,
   DEITY_THRESHOLD_CAP,
 } from '../../../src/domain/worldPulse/dispositionProfile.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // P0.2 — the shared deity-coupling module. It is the SINGLE SOURCE the UI reads;
@@ -167,16 +168,16 @@ describe('describeDeityEffects — per-axis', () => {
     ]);
   });
 
-  test.each([
+  test('supported domain %s appends its conditional pressure preview', () => everyRow([
     ['war', 'war-domain worship lowers the settlement’s bar for war'],
     ['conquest', 'conquest-domain worship lowers the settlement’s bar for war'],
     ['hunt', 'hunt-domain worship lowers the settlement’s bar for war slightly'],
     ['harvest', 'harvest-domain worship raises the settlement’s bar for war'],
-  ])('supported domain %s appends its conditional pressure preview', (domain, effect) => {
+  ], (domain, effect) => {
     expect(describeDeityEffects({ domain })).toEqual([
       `With disposition channels active, ${effect}`,
     ]);
-  });
+  }));
 
   test('supported domains are case-normalized by the core reader', () => {
     expect(describeDeityEffects({ domain: ' War ' })).toEqual([

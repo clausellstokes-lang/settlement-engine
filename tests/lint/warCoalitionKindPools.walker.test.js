@@ -13,6 +13,7 @@ import {
   WAR_COALITION_KINDS,
   warCoalitionReceipt,
 } from '../../src/domain/worldPulse/eventProse.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const EXPECTED = Object.freeze([
   ['coalition_entry_priced', 'notable', 'public', 'war'],
@@ -79,9 +80,7 @@ describe('SP-6 phrased-kind registry — WR-6 coalition graph', () => {
     }
   });
 
-  test.each(WAR_COALITION_KIND_REGISTRY)(
-    '$kind retains the five receipt-annex families',
-    (row) => {
+  test('$kind retains the five receipt-annex families', () => everyRow(WAR_COALITION_KIND_REGISTRY, (row) => {
       const rendered = row.pool.map((variant) => (
         typeof variant === 'function' ? String(variant(INTERP)) : String(variant)
       ));
@@ -96,12 +95,10 @@ describe('SP-6 phrased-kind registry — WR-6 coalition graph', () => {
         expect(line).toBe(line.trim());
         expect(line).not.toMatch(/\d|%|×|_|\$\{|\bundefined\b|\bNaN\b/);
       }
-    },
+    }),
   );
 
-  test.each(WAR_COALITION_KIND_REGISTRY)(
-    '$kind is deterministic and all five structural families are reachable',
-    (row) => {
+  test('$kind is deterministic and all five structural families are reachable', () => everyRow(WAR_COALITION_KIND_REGISTRY, (row) => {
       const receipts = Array.from({ length: 400 }, (_, index) => (
         warCoalitionReceipt(row.kind, `wr-six:${index}`, INTERP)
       ));
@@ -109,12 +106,10 @@ describe('SP-6 phrased-kind registry — WR-6 coalition graph', () => {
       expect(new Set(receipts.map((receipt) => receipt.familyId)).size).toBe(5);
       expect(warCoalitionReceipt(row.kind, 'same', INTERP))
         .toEqual(warCoalitionReceipt(row.kind, 'same', INTERP));
-    },
+    }),
   );
 
-  test.each(WAR_COALITION_KIND_REGISTRY)(
-    '$kind skips a family when its named evidence is absent',
-    (row) => {
+  test('$kind skips a family when its named evidence is absent', () => everyRow(WAR_COALITION_KIND_REGISTRY, (row) => {
       for (const [templateIndex, requiredSlots] of row.requiredSlots.entries()) {
         if (!requiredSlots.length) continue;
         const familyId = `${row.kind}.${templateIndex + 1}`;
@@ -128,7 +123,7 @@ describe('SP-6 phrased-kind registry — WR-6 coalition graph', () => {
         expect(fallback.familyId).not.toBe(familyId);
         expect(fallback.line).not.toMatch(/\bundefined\b|\bNaN\b/);
       }
-    },
+    }),
   );
 
   test('the annex address of each pool is the one the corpus actually holds', () => {

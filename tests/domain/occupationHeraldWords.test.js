@@ -28,6 +28,7 @@ import {
   occupationYieldWordFor,
   resistanceWordFor,
 } from '../../src/domain/worldPulse/occupation.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const GRID = Array.from({ length: 201 }, (_, i) => i / 200);
 const JUNK = [-5, 5, NaN, Infinity, -Infinity, null, undefined, 'x', {}];
@@ -39,25 +40,25 @@ const LADDERS = [
 ];
 
 describe('TE-HERALD-1 — the occupation ladders are total and closed', () => {
-  test.each(LADDERS)('%s: every rung is produced across the domain', (_name, words, fn) => {
+  test('%s: every rung is produced across the domain', () => everyRow(LADDERS, (_name, words, fn) => {
     expect([...new Set(GRID.map(fn))].sort()).toEqual([...words].sort());
-  });
+  }));
 
-  test.each(LADDERS)('%s: junk still lands inside the vocabulary', (_name, words, fn) => {
+  test('%s: junk still lands inside the vocabulary', () => everyRow(LADDERS, (_name, words, fn) => {
     for (const junk of JUNK) expect(words).toContain(fn(/** @type {any} */ (junk)));
-  });
+  }));
 
-  test.each(LADDERS)('%s: the ladder is monotone', (_name, words, fn) => {
+  test('%s: the ladder is monotone', () => everyRow(LADDERS, (_name, words, fn) => {
     const rank = (v) => words.indexOf(fn(v));
     for (let i = 1; i < GRID.length; i += 1) {
       expect(rank(GRID[i])).toBeGreaterThanOrEqual(rank(GRID[i - 1]));
     }
-  });
+  }));
 
-  test.each(LADDERS)('%s: the vocabulary is frozen and has no duplicate rung', (_name, words) => {
+  test('%s: the vocabulary is frozen and has no duplicate rung', () => everyRow(LADDERS, (_name, words) => {
     expect(Object.isFrozen(words)).toBe(true);
     expect(new Set(words).size).toBe(words.length);
-  });
+  }));
 });
 
 describe('TE-HERALD-1 — the occupation words break where the CONSTANTS break', () => {
@@ -65,10 +66,9 @@ describe('TE-HERALD-1 — the occupation words break where the CONSTANTS break',
   // here, it is the bug this arm found: `0.2 * 3` is 0.6000000000000001, so a test that
   // spelled `0.6` was checking a different number than the source used, and the third
   // rung looked unreachable. The source now computes the cuts once and exports them.
-  test.each(OCCUPATION_RESISTANCE_CUTS.map((cut, i) => [i, cut]))(
-    'resistance changes word at floor multiple %i (%s)', (_i, cut) => {
+  test('resistance changes word at floor multiple %i (%s)', () => everyRow(OCCUPATION_RESISTANCE_CUTS.map((cut, i) => [i, cut]), (_i, cut) => {
       expect(resistanceWordFor(cut - 1e-9)).not.toBe(resistanceWordFor(cut));
-    },
+    }),
   );
 
   test('the cuts really are whole multiples of the one named floor', () => {
@@ -78,14 +78,14 @@ describe('TE-HERALD-1 — the occupation words break where the CONSTANTS break',
   });
 
   // PER_OCCUPATION_BURDEN_CAP 0.6 — half of it, and all of it.
-  test.each([0.3, 0.6])('burden changes word at %s', (cut) => {
+  test('burden changes word at %s', () => everyRow([0.3, 0.6], (cut) => {
     expect(occupationBurdenWordFor(cut - 1e-9)).not.toBe(occupationBurdenWordFor(cut));
-  });
+  }));
 
   // PER_OCCUPATION_BENEFIT_CAP 0.45 and OCCUPIER_BENEFIT_CONTAINMENT 0.9.
-  test.each([0.45, 0.9])('yield changes word at %s', (cut) => {
+  test('yield changes word at %s', () => everyRow([0.45, 0.9], (cut) => {
     expect(occupationYieldWordFor(cut - 1e-9)).not.toBe(occupationYieldWordFor(cut));
-  });
+  }));
 
   test('a resistance below the surfacing floor reads as the quietest rung', () => {
     // The floor is the one place where the ladder and the ENGINE agree by construction:

@@ -13,6 +13,7 @@ import { InstitutionsTab } from '../../src/components/compendium/CatalogTabs.jsx
 import { distinctInstitutions, institutionAnchor } from '../../src/components/compendium/institutionSearchEntries.js';
 import { institutionSizes } from '../../src/domain/townEdit/institutionSizes.js';
 import { sizeSpan } from '../../src/copy/townFit.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 afterEach(cleanup);
 
@@ -53,7 +54,7 @@ describe('the filter by size', () => {
     expect(rowsOf(container)).toHaveLength(282);
     expect(countLine(container)).toBe(282);
   });
-  it.each(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'])('a size keeps each entry listed at it (%s)', (size) => {
+  it('a size keeps each entry listed at it (%s)', () => everyRow(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'], (size) => {
     const { container } = render(<InstitutionsTab search="" />);
     const word = { thorp: 'Thorpe', hamlet: 'Hamlet', village: 'Village', town: 'Town', city: 'City', metropolis: 'Metropolis' }[size];
     press(container, word);
@@ -64,7 +65,7 @@ describe('the filter by size', () => {
     expect(container.querySelector('.cx-filters [aria-pressed="true"]').textContent).toBe(word);
     press(container, 'All sizes');
     expect(rowsOf(container)).toHaveLength(282);
-  });
+  }, cleanup));
   it('the search and the filter narrow together', () => {
     const { container } = render(<InstitutionsTab search="guild" />);
     const searched = rowsOf(container).map((li) => li.id);

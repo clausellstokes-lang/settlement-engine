@@ -1,6 +1,7 @@
 import { describe, test, expect } from 'vitest';
 
 import { distributeMigrants } from '../../src/domain/worldPulse/populationDynamics.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 /**
  * Conservation invariant for the migrant split (audit finding). distributeMigrants
@@ -32,12 +33,12 @@ describe('distributeMigrants — population is conserved (no phantom people)', (
     expect(deltas.every((d) => d.delta > 0)).toBe(true); // no zero/negative rows survive the filter
   });
 
-  test.each([1, 2, 3, 4, 5, 8, 11, 25, 100])('sum(deltas) === migrants for migrants=%i', (migrants) => {
+  test('sum(deltas) === migrants for migrants=%i', () => everyRow([1, 2, 3, 4, 5, 8, 11, 25, 100], (migrants) => {
     const { deltas } = split(migrants);
     const total = deltas.reduce((s, d) => s + d.delta, 0);
     expect(total).toBe(migrants);
     expect(deltas.every((d) => Number.isInteger(d.delta) && d.delta > 0)).toBe(true);
-  });
+  }));
 
   test('the fixture actually distributes (not vacuous — multiple destinations receive)', () => {
     const { deltas } = split(25);

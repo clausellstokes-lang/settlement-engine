@@ -14,6 +14,7 @@ import {
 import { pluralPowerName as domainPlural } from '../../src/domain/display/pluralPowerName.js';
 import { powerHeadline } from '../../src/pdf/lib/headlines.js';
 import { CRISIS_PAGE_COPY, stakeWordOf } from '../../src/domain/crisis/crisisPage.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 /** name -> [inside a sentence, opening one, plural] */
 const NEW = {
@@ -60,7 +61,7 @@ describe('the one table: each simpler name\'s article and number', () => {
 });
 
 describe('a town born now: each simpler name through the doors', () => {
-  test.each([...Object.entries(NEW), ...Object.entries(PLAIN)])('%s: its sentence form, opening and inside, and its number', (name, [inside, opening, plural]) => {
+  test('%s: its sentence form, opening and inside, and its number', () => everyRow([...Object.entries(NEW), ...Object.entries(PLAIN)], (name, [inside, opening, plural]) => {
     expect(powerNameWithArticle(name)).toBe(inside);
     expect(powerNameWithArticle(name, true)).toBe(opening);
     expect(powerNameInSentence(name)).toBe(inside);
@@ -70,7 +71,7 @@ describe('a town born now: each simpler name through the doors', () => {
     expect(pluralPowerName(inside)).toBe(plural);
     expect(powerVerb(name, 'gains', 'gain')).toBe(plural ? 'gain' : 'gains');
     expect(powerPossessive(name)).toBe(plural ? `${name}'` : `${name}'s`);
-  });
+  }));
 
   test('"The Occupiers" as the record holds it: its article once, and plural', () => {
     expect(powerNameWithArticle('The Occupiers')).toBe('the Occupiers');
@@ -113,7 +114,7 @@ describe('a town stored before: every old name takes its article and its number 
   test('the eleven old names are the closed list', () => {
     expect(Object.keys(OLD).sort()).toEqual(Object.keys(BASE_POWER_RENAMES).sort());
   });
-  test.each(Object.entries(OLD))('%s: its forms', (name, [said, inside, opening, plural, possessive]) => {
+  test('%s: its forms', () => everyRow(Object.entries(OLD), (name, [said, inside, opening, plural, possessive]) => {
     expect(powerSentenceName(name)).toBe(said);
     expect(powerNameInSentence(name)).toBe(inside); // a bare slot brings the article (row 1450)
     expect(powerNameInSentence(name, true)).toBe(opening);
@@ -122,7 +123,7 @@ describe('a town stored before: every old name takes its article and its number 
     expect(pluralPowerName(name)).toBe(plural);
     expect(powerPossessive(name)).toBe(possessive);
     expect(withPowerArticle(`; the ${said} controls one district`, name)).toBe(`; the ${said} controls one district`);
-  });
+  }));
   test('the headline and the stake words', () => {
     const power = (/** @type {string} */ top, /** @type {string} */ rival) => ({ factions: [{ name: top, isGoverning: true, power: 10 }, { name: rival, power: 20 }] });
     expect(powerHeadline(power('Elder Council', 'Military/Guard'))).toMatch(/^The Elder Council holds the seat, but more weight lies with the Guard\b/);

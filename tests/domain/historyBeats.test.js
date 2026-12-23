@@ -21,6 +21,7 @@ import {
   LIKELY_FUTURE_ARCS,
 } from '../../src/domain/simulationSpine.js';
 import { gen } from '../simulation/simHelpers.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 // ── Sample settlements ──────────────────────────────────────────────────
 
@@ -448,7 +449,7 @@ describe('the likely-future beat CONSUMES the spine derivation (one writer)', ()
     ['nothing at all', {}],
   ];
 
-  it.each(FIXTURES)('agrees on which ARM answered: %s', (_label, settlement) => {
+  it('agrees on which ARM answered: %s', () => everyRow(FIXTURES, (_label, settlement) => {
     const spineArm = spineArmOf(deriveSimulationSpine(settlement));
     const beatArm = beatArmOf(deriveHistoryBeats(settlement).likelyFuture);
     expect(
@@ -458,7 +459,7 @@ describe('the likely-future beat CONSUMES the spine derivation (one writer)', ()
       + ' likelyFutureFacts(); if they disagree about the ARM, one of them has'
       + ' grown a derivation of its own again.',
     ).toBe(spineArm);
-  });
+  }));
 
   it('THE CASING FORK, named: a proper name keeps its capitals in the beat', () => {
     // Divergence (3), pinned on its own so its repair cannot be quietly undone

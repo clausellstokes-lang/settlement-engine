@@ -15,6 +15,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { scanProseNumericsSource } from '../helpers/proseNumericsWalk.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
@@ -774,11 +775,11 @@ describe('prose numerics detector discriminates (executed mutants)', () => {
     },
   ];
 
-  it.each(cases)('$category: the clean control stays quiet and the mutant is caught', ({ category, clean, mutant }) => {
+  it('$category: the clean control stays quiet and the mutant is caught', () => everyRow(cases, ({ category, clean, mutant }) => {
     expect(scanProseNumericsSource({ source: clean, path: 'src/control.js' }).hits).toEqual([]);
     const found = scanProseNumericsSource({ source: mutant, path: 'src/mutant.js' }).hits;
     expect(found.map((hit) => hit.category)).toContain(category);
-  });
+  }));
 
   it('allows whole world counts and dates rather than banning all numbers', () => {
     const clean = 'export const beat = { summary: `${wagons} wagons arrived over ${years} years.` };';
@@ -930,12 +931,12 @@ describe('E-E JSX prose numerics detector discriminates (executed mutants)', () 
     ['twoDecimalScore', '<p>Hold chance 0.62, roll 0.41</p>'],
   ];
 
-  it.each(cases)('%s: a JSX mutant is caught', (category, body) => {
+  it('%s: a JSX mutant is caught', () => everyRow(cases, (category, body) => {
     const source = `export function Mutant() { return (${body}); }`;
     const result = scanProseNumericsSource({ source, path: 'src/Mutant.jsx' });
     expect(result.parseError).toBeNull();
     expect(result.hits.map((hit) => hit.category)).toContain(category);
-  });
+  }));
 
   it('the clean JSX control stays quiet', () => {
     const source = 'export function Clean() { return (<p>The watch is badly outmatched.</p>); }';

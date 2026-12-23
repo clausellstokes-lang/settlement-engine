@@ -11,6 +11,7 @@ import { describe, expect, test } from 'vitest';
 import { prepareAuthoritativeCanonEvent } from '../../src/domain/events/prepareCanonEvent.js';
 import { previewEvent } from '../../src/domain/events/previewEvent.js';
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const NOW = '2026-07-24T12:05:00.000Z';
 
@@ -135,7 +136,7 @@ describe('prepareAuthoritativeCanonEvent', () => {
     expect(prepared.logEntry.narrativeSummary).toBe(preview.narrativeSummary);
   });
 
-  test.each([
+  test('refuses %s before producing a projection', () => everyRow([
     [
       'unsupported event',
       { event: { ...routeEvent(), type: 'KILL_NPC' }, phase: 'canon' },
@@ -151,7 +152,7 @@ describe('prepareAuthoritativeCanonEvent', () => {
       { event: routeEvent(), phase: 'canon', settlement: null },
       'no_settlement',
     ],
-  ])('refuses %s before producing a projection', (_label, overrides, reason) => {
+  ], (_label, overrides, reason) => {
     const beforeSettlement = settlement();
     const result = prepareAuthoritativeCanonEvent({
       settlement: beforeSettlement,
@@ -161,5 +162,5 @@ describe('prepareAuthoritativeCanonEvent', () => {
       ...overrides,
     });
     expect(result).toEqual({ ok: false, reason });
-  });
+  }));
 });

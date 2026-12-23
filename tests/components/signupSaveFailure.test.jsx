@@ -17,6 +17,7 @@ vi.mock('../../src/store/saveMoments.js', () => ({ recordSaveMomentForActiveSave
 import { useStore, registerAuthIntentHandlers } from '../../src/store/index.js';
 import { SaveToLibraryButton } from '../../src/components/generate/SaveToLibraryButton.jsx';
 import { t } from '../../src/copy/index.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const town = (name = 'Zq Ford') => ({ name, tier: 'town' });
 const signedIn = async (settlement) => {
@@ -26,23 +27,26 @@ const signedIn = async (settlement) => {
 };
 const page = (settlement) => render(<SaveToLibraryButton settlement={settlement} canSave onSignIn={() => {}} />);
 
-beforeEach(() => {
+const beforeRow = () => {
   H.fail = null;
   vi.spyOn(console, 'warn').mockImplementation(() => {});
   useStore.setState({ signupSaveError: null, onboardingNudge: null, activeSaveId: null, savedSettlements: [] });
-});
-afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+};
+beforeEach(beforeRow);
+const afterRow = () => { cleanup(); vi.restoreAllMocks(); };
+afterEach(afterRow);
+const betweenRows = async () => { await afterRow(); await beforeRow(); };
 
 describe('the save promised at sign-in', () => {
-  test.each([
+  test('%s is said under the Save line', () => everyRow([
     ['any failure', 'network down', 'errors.saveFailed'],
     ['a full Library', 'Save limit reached for this plan', 'errors.libraryFull'],
-  ])('%s is said under the Save line', async (_name, message, key) => {
+  ], async (_name, message, key) => {
     H.fail = message;
     page(town());
     await signedIn(town());
     expect(screen.getByRole('alert').textContent).toBe(t(key));
-  });
+  }, betweenRows));
 
   test('it stands over that settlement alone, and the next press takes it away', async () => {
     H.fail = 'network down';

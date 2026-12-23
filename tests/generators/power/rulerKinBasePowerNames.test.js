@@ -9,6 +9,7 @@
 import { describe, expect, test } from 'vitest';
 import { rulingKindOf, settleHouselessPowers } from '../../../src/generators/power/rulerKin.js';
 import { BASE_POWER_RENAMES } from '../../../src/data/basePowerNames.js';
+import { everyRow } from '../../helpers/everyRow.js';
 
 const PAIRS = Object.entries(BASE_POWER_RENAMES);
 
@@ -20,17 +21,17 @@ const settle = (/** @type {string} */ ruler, /** @type {string} */ name) => {
 };
 
 describe('the noble, landed and military names, old and new, read alike', () => {
-  test.each([['Nobility', 'Noble Houses'], ['Nobility', 'Noble Families'], ['Gentry', 'Landed Gentry'], ['Manor', 'Manor Household'],
-    ['Military', 'Military/Guard'], ['Military', 'Military Party']])('%s with no house is settled as %s is, under a civic ruler', (fresh, old) => {
+  test('%s with no house is settled as %s is, under a civic ruler', () => everyRow([['Nobility', 'Noble Houses'], ['Nobility', 'Noble Families'], ['Gentry', 'Landed Gentry'], ['Manor', 'Manor Household'],
+    ['Military', 'Military/Guard'], ['Military', 'Military Party']], (fresh, old) => {
     const before = settle('Town Council', old);
     expect(before.dropped + before.folded, `${old} is a roster power the settle reaches`).toBe(1);
     expect(settle('Town Council', fresh)).toEqual(before);
-  });
+  }));
 
-  test.each([['Nobility', 'Noble Families', 'Noble Houses'], ['Gentry', 'Landed Gentry', 'Noble Families'], ['Manor', 'Manor Household', 'Noble Families'],
-    ['Military', 'Military Party', 'Military Council']])('%s with no house is settled as %s is, under a ruler of its kind (%s)', (fresh, old, ruler) => {
+  test('%s with no house is settled as %s is, under a ruler of its kind (%s)', () => everyRow([['Nobility', 'Noble Families', 'Noble Houses'], ['Gentry', 'Landed Gentry', 'Noble Families'], ['Manor', 'Manor Household', 'Noble Families'],
+    ['Military', 'Military Party', 'Military Council']], (fresh, old, ruler) => {
     expect(settle(ruler, fresh)).toEqual(settle(ruler, old));
-  });
+  }));
 
   test('a name off the roster stays (the control: the settle reaches only the roster powers)', () => {
     expect(settle('Town Council', 'Lantern Society')).toEqual({ folded: 0, dropped: 0, left: 2, rulerPower: 40 });
@@ -38,8 +39,8 @@ describe('the noble, landed and military names, old and new, read alike', () => 
 });
 
 describe('every base power, old and new name, reads alike', () => {
-  test.each(PAIRS)('%s and its new name %s settle alike and draw the same ruling kind', (old, fresh) => {
+  test('%s and its new name %s settle alike and draw the same ruling kind', () => everyRow(PAIRS, (old, fresh) => {
     expect(settle('Town Council', fresh)).toEqual(settle('Town Council', old));
     expect(rulingKindOf(fresh)).toBe(rulingKindOf(old));
-  });
+  }));
 });

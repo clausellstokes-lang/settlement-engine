@@ -12,6 +12,7 @@ import { describe, expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { readingsOf } from '../helpers/basePowerNamesReadings.js';
 import { BASE_POWER_RENAMES } from '../../src/data/basePowerNames.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 const read = (/** @type {string} */ name) => JSON.parse(readFileSync(new URL(`../fixtures/base-power-names/${name}`, import.meta.url), 'utf8'));
 const towns = read('towns-born-before.json');
@@ -35,14 +36,14 @@ describe('a town stored with the old base names', () => {
     for (const fresh of Object.values(BASE_POWER_RENAMES)) expect(names.has(fresh), fresh).toBe(false);
   });
 
-  test.each(towns.map((/** @type {any} */ t, /** @type {number} */ i) => [t.label, t.settlement, before[i]]))('%s reads the same before and after', (label, settlement, was) => {
+  test('%s reads the same before and after', () => everyRow(towns.map((/** @type {any} */ t, /** @type {number} */ i) => [t.label, t.settlement, before[i]]), (label, settlement, was) => {
     expect(was.label).toBe(label);
     const stored = JSON.stringify(settlement);
     expect(readingsOf(settlement)).toEqual(was.readings);
     expect(JSON.stringify(settlement)).toBe(stored);
-  });
+  }));
 
-  test.each(towns.map((/** @type {any} */ t, /** @type {number} */ i) => [t.label, t.settlement, before[i]]))('%s, its old names written as the new, reads the same kinds, legitimacy and income lines', (_label, settlement, was) => {
+  test('%s, its old names written as the new, reads the same kinds, legitimacy and income lines', () => everyRow(towns.map((/** @type {any} */ t, /** @type {number} */ i) => [t.label, t.settlement, before[i]]), (_label, settlement, was) => {
     expect(verdictsOf(readingsOf(renamed(settlement)))).toEqual(verdictsOf(was.readings));
-  });
+  }));
 });

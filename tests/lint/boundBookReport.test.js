@@ -12,6 +12,7 @@ import {
   formatBoundBookReport,
   parseBoundBookArgs,
 } from '../../scripts/audit/bound-book-report.mjs';
+import { everyRow } from '../helpers/everyRow.js';
 
 const motionRow = (overrides = {}) => ({
   owner: 'time',
@@ -118,11 +119,11 @@ describe('Bound Book report-mode audit', () => {
     expect(report.findings.missingStaticComposition).toHaveLength(0);
   });
 
-  it.each([
+  it('fails only after the %s debt family is explicitly enforced', () => everyRow([
     ['seams', 'unregisteredArtwork'],
     ['steps', 'legacyParchmentBackground'],
     ['motion', 'rawMotionValue'],
-  ])('fails only after the %s debt family is explicitly enforced', (scope, category) => {
+  ], (scope, category) => {
     const report = auditBoundBook({
       root: '/virtual/repo',
       config: validConfig(),
@@ -133,7 +134,7 @@ describe('Bound Book report-mode audit', () => {
     expect(report.findings[category].length).toBeGreaterThan(0);
     expect(report.totals.enforcedDebt).toBeGreaterThan(0);
     expect(report.exitCode).toBe(1);
-  });
+  }));
 
   it('keeps missing reduced-motion composition as report debt until motion enforcement', () => {
     const config = validConfig();

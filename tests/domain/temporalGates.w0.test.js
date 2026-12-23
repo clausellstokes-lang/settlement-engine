@@ -28,6 +28,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve, join, relative } from 'node:path';
 
 import { INTERVAL_WEEKS } from '../../src/domain/worldPulse/worldState.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 // ── 1. Sim-path wall-clock backstop (workers + kernel) ───────────────────────
 
@@ -116,9 +117,9 @@ describe('4-4-5 calendar mirrors — the local INTERVAL_WEEKS copies cannot drif
     return table;
   }
 
-  test.each(MIRROR_FILES)('%s mirrors the single-source table exactly', (file) => {
+  test('%s mirrors the single-source table exactly', () => everyRow(MIRROR_FILES, (file) => {
     expect(mirrorTableOf(file)).toEqual({ ...INTERVAL_WEEKS });
-  });
+  }));
 
   test('the week→month conversion both mirrors use is the exact 4-4-5 ratio (12/52 = 3/13)', () => {
     // months = weeks × 3 / 13: a one_year advance consumes exactly 12 months.

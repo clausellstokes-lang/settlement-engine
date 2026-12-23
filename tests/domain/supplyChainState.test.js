@@ -14,6 +14,7 @@ import {
   supplyChainStatusBreakdown,
   hasDisruptedChains,
 } from '../../src/domain/supplyChainState.js';
+import { everyRow } from '../helpers/everyRow.js';
 
 function flourChain(over = {}) {
   return {
@@ -40,7 +41,7 @@ function flourChain(over = {}) {
 // ── canonicalSupplyChainStatus ──────────────────────────────────────────
 
 describe('canonicalSupplyChainStatus()', () => {
-  it.each([
+  it('legacy "%s" → canonical "%s"', () => everyRow([
     ['operational',         'stable'],
     ['running',             'stable'],
     ['entrepot',            'stable'],
@@ -51,9 +52,9 @@ describe('canonicalSupplyChainStatus()', () => {
     // subsistence trade shutdown read as a running chain.
     ['magically_sustained', 'substituted'],
     ['unexploited',         'blocked'],
-  ])('legacy "%s" → canonical "%s"', (legacy, canonical) => {
+  ], (legacy, canonical) => {
     expect(canonicalSupplyChainStatus(legacy)).toBe(canonical);
-  });
+  }));
 
   it('already-canonical values pass through', () => {
     for (const s of ['stable', 'strained', 'scarce', 'blocked',
