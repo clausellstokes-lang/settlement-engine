@@ -47,8 +47,9 @@ describe('the war-contracts secret needs a town the war made rich', () => {
   // RE-PICKED BY THE PREMISE (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): lit (the fortune law on), r2s-wartime-city-0 reads
   // Moderate. Re-scanned r2s-wartime-city-0..99 lit for the case's own predicate (the label Comfortable): 6 13 53 59 ...; 6
   // is the first (was r2s-wartime-city-0)
-  it('r2s-wartime-city-6: a comfortable town keeps it', () => {
-    const s = born('r2s-wartime-city-6');
+  // RE-AIMED 2026-12-23 (DIAL 5: the trades' own chance and the budget of houses, 3d53e4737e): r2s-wartime-city-6 reads Poor now -> r2s-wartime-city-1, Comfortable with one holder
+  it('r2s-wartime-city-1: a comfortable town keeps it', () => {
+    const s = born('r2s-wartime-city-1');
     expect(s.economicState.prosperity).toBe('Comfortable');
     expect(holders(s).length).toBe(1);
   });

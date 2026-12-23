@@ -12,7 +12,8 @@ const END = 'the place was rebuilt afterwards, down to what people believe about
 describe('the character of a place by its worst event', () => {
   it('says that the event changed everything, and not that the buildings stood', async () => {
     await loadGenerationLawPayloads();
-    const s = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ settType: 'thorp', selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'worst-5', customContent: {} }));
+    // RE-AIMED 2026-12-23 (DIAL 5: event kinds may repeat, the past dealt anew, 3f08e515fe): worst-5 -> worst-24, the lowest of the family whose worst event is the Occupation
+    const s = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ settType: 'thorp', selectedStresses: [], selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed: 'worst-24', customContent: {} }));
     expect(s.history.historicalCharacter).toBe(`The Occupation changed everything here; ${END}`);
   });
 
