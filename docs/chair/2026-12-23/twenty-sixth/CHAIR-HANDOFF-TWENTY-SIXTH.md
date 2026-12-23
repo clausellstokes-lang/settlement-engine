@@ -109,3 +109,59 @@
   chair's machine.
 - 8. THE ORDER OF THE DAY IS CHANGED IN ONE POINT: database, then the server's functions, then the site; the refund words of Terms must
   not be online before the server's rule for a broken narration is.
+
+## AC-3 (09:48 UTC, 2026-12-23). The mailbox, the finer usage totals, the card of a shared link; two early runs; what the join still takes
+
+- 1. THE OWNER'S WORDS SINCE AC-2, letter for letter (UTC, the hour as I read the clock).
+  07:29: "i'd also like to know in aggregrate the most common types and shapes (a generic word to describe the trends of all the
+  combinations of settlement combinations and pool choices (if not direclty edited by them) in aggregate that people choose so i can
+  optimzie some future choices. in teh telemtry. what are your thoughts on that?" 07:30: "or which ones they pick from the suggested
+  pool opotions" 07:31: "i want it as detailed as "aggregate" can reasonably demand because that data could be valuable later on"
+  07:34: "where are comments at if you are viewing someone else's settlement?" 07:35: "is this in the Community tab?"
+  07:40: "last thing i want ot add. a message system to other users through their unique id in the account page's message page. in that
+  page, there should be an exclusive yes or no (ink blot) toggle if users want to be allowed to send private messages with the caveat
+  that to send them, they have to have recieve on as well. If a user has it on no, that means that no one can send them a direct private
+  message outside of staff and what that means for the person trying to send it to them is that they simply can't look them up. what are
+  yoru thoughts and how would you refine it?" and "have it start with yes."
+  07:42: "that also means that we have a new system or notification system. So in the sign in field at the top right in the arrow a
+  simple parenthises around a number to que interest and show how many messages both from other users and system wide notification or from
+  staff. when they go to the account page, that number shows next to the messages link tab and so on and so forth until split between
+  where they come from. how would you refine this?"
+  07:44: "and they can archive and delete messages, so add an archive in there as well, mark them read, unread, reply to those messages,
+  forward, have full format options, basically treat it almost like a mini email system but only on this website. what are your thoughts?"
+  07:45: "okay please show me screenshots whne you've made them. thank you." "oh and how do settlement cards look like (as in when you share a
+  link to someone else like in discord) it should show a card with a short description" "it should send a picture of whatever image the
+  user put in or the default we have set if they did not." "by the maker's own image i mean the image they upload to represent the
+  settlement" "okay, i think i'm done designing the webiste, based on all of these deisngs what are your thougthts on the full webiste
+  now?" 07:53: "the card should say by who as well in the title" 07:54: "no need to repeat esettlement forge in the title" 07:55: "and the
+  dscription is hte defualt info that you have only if the user did not put his own description in" 07:57: "um... the url can't be the
+  name of hte settlement can it? that has to be just a reference for my sake"
+  08:49: "Please remove the word saved in the black bar. Rather above the last updated line have a created on line" and "The threads in the
+  arrow, please give them relatively different thicknesses (still evenly spaced out) to make it feel more handmade."
+- 2. HOW THE CHAIR READS THEM. All of it is in the version that is deployed.
+  PRIVATE MESSAGES: one Yes or No switch for both directions, on Yes for every account; found by the exact account ID alone; Block and
+  Report on every message, and a daily limit on writing to new people, from the first day; matching lines on Privacy and Terms. THE NUMBER
+  counts unread things only, nothing at zero, "(9+)" at most, the same beside "Messages" on the account page, split there into other
+  people, SettlementForge, replies to comments. THE MAILBOX: Inbox, Sent, Archive; reply, forward, mark read or unread, archive, delete
+  (one's own copy alone); bold, italics, headings, lists, quotes; no pictures and no links one can click. SCREENSHOTS are owed.
+  THE USAGE TOTALS in detail: each setting alone, in pairs and as a whole combination, chosen by hand or rolled; each suggested line
+  shown, picked or passed over; words of one's own only as "own words"; small groups fold. THE CARD: the settlement's own picture, else our
+  painting of its size; the maker's Summary, else the first words of their Description, else the default line; the title "<name> by
+  <maker>". THE BLACK BAR and THE THREADS as the words say; "Canon" stays in the bar where a settlement is marked canon.
+- 3. DONE AND JOINED OR READY FOR THE JOIN: the telemetry, USAGE 1 and USAGE 2, MESSAGES 1 (file 263), RUN 6 to RUN 12, DIAL 4; and
+  THE RULINGS STAND (lane/rulings-2026-12-23, its STATE says what the join needs): the arrow, the faint blot, the line about Save, the
+  picture at the top of a page, Back, the black bar, the card, the samples. THE LEGAL LINES STAND (lane/legal-2026-12-23): private
+  messages and the finer counts on Privacy and Terms, read by a second reader against file 263, file 262 and the events; one cure in the
+  code with them: a crisis its maker named is "other" in an event.
+- 4. STILL AT WORK: DIAL 2 (the five last cures and RUN 11's three, recorded once: "DIAL 2 ENDS AGAIN:"), DIAL 3 ("DIAL 3 ENDS AGAIN:"),
+  MESSAGES 2 (the pages of the mailbox: "MESSAGES 2 ENDS:"), RUN 13 (what the early runs left: "RUN 13 ENDS:"), JOIN 1.
+- 5. TWO EARLY RUNS ON GITHUB, so that surprises showed early. The first (ended 08:19) read 179 red of 57,206 and no browser case ran;
+  the second (ended 09:31), on a trial copy with the newest lanes, 152 red of 57,378 and 2 of about 630 in the browser, and the built
+  site starts. Nearly all of the 152 are cured on a lane or are registers and bundles made once at the join. Neither run is the one run
+  after the join.
+- 6. THE DATABASE FILES are 205 to 263 now, 59 files. 262 (usage totals) and 263 (private messages) go in with the others.
+- 7. THE CHAIR'S OWN CHECKS stay for the end: the three signatures, each a commit of its own; the story of espionageRiderDormancyFence
+  waits on the owner's word (asked at 07:12, no answer yet) and stays red until then.
+- 8. FOR AFTER THE OPENING, new: Back does not bring a draft back once one leaves the Forge from its first tab (the draft is kept); the
+  ragged lower edge of the black bar repeats half way at a wide window; the developer page has no total of how often the die was pressed;
+  a suggestion is not counted when the whole browser tab is closed.
