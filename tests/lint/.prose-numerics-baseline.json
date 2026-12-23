@@ -177,13 +177,13 @@
     "path": "src/components/map/PantheonPanel.jsx",
     "line": 232,
     "category": "floatInterpolation",
-    "snippet": "`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`"
+    "snippet": "`Faith strength ${Math.round(strength * 100)} per cent (${statusWord})`"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
     "line": 232,
     "category": "percentToken",
-    "snippet": "`Faith strength ${Math.round(strength * 100)} percent (${statusWord})`"
+    "snippet": "`Faith strength ${Math.round(strength * 100)} per cent (${statusWord})`"
   },
   {
     "path": "src/components/map/PantheonPanel.jsx",
@@ -289,7 +289,7 @@
   },
   {
     "path": "src/components/new/tabs/PowerTab.jsx",
-    "line": 276,
+    "line": 306,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
   },
@@ -303,13 +303,13 @@
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
     "line": 296,
     "category": "floatInterpolation",
-    "snippet": "`${r.name}: ${pct} percent (power ${r.power})`"
+    "snippet": "`${r.name}: ${pct} per cent (power ${r.power})`"
   },
   {
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
     "line": 296,
     "category": "percentToken",
-    "snippet": "`${r.name}: ${pct} percent (power ${r.power})`"
+    "snippet": "`${r.name}: ${pct} per cent (power ${r.power})`"
   },
   {
     "path": "src/components/new/tabs/power/PowerStrata.jsx",
@@ -481,27 +481,9 @@
   },
   {
     "path": "src/components/townPages/TownBacksPage.jsx",
-    "line": 170,
+    "line": 169,
     "category": "percentToken",
     "snippet": "{shown[i]}"
-  },
-  {
-    "path": "src/components/townPages/TownPersonPage.jsx",
-    "line": 461,
-    "category": "floatInterpolation",
-    "snippet": "{standing}"
-  },
-  {
-    "path": "src/components/townPages/TownPersonPage.jsx",
-    "line": 554,
-    "category": "floatInterpolation",
-    "snippet": "{engine.standing}"
-  },
-  {
-    "path": "src/components/townPages/TownPersonPage.jsx",
-    "line": 556,
-    "category": "floatInterpolation",
-    "snippet": "{card && constrained && section('constraint', W.constraint, roll('constraint', null, 'tp-person-constraint-head'))}"
   },
   {
     "path": "src/domain/activeConditions.js",

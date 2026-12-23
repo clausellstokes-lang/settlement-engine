@@ -668,9 +668,12 @@ function isWordReadAsNumber(hit) {
 // JOINED (the one copy, 2026-12-22): 155 -> 151 as measured on the whole. floatInterpolation 109 -> 105, multiplier 6 -> 5,
 // twoDecimalScore 9 -> 8; percentToken 31 -> 33, two approved shares: TownBacksPage.jsx's (what a house backs) and
 // PowerStructure.jsx's (row 1505). The baseline is taken again by the scanner itself and holds every live row.
-const REVIEWED_TOTAL_CEILING = 151;
+// DIAL 4 (2026-12-23): 151 -> 148, floatInterpolation 105 -> 102: three rows of TownPersonPage.jsx left with their lines
+// (`{standing}`, `{engine.standing}`, the constraint's section). Two sentences were respelt ("per cent"), and the walk reads that
+// spelling too now (proseNumericsWalk.js), so their share rows stay; two rows only moved (PowerTab.jsx, TownBacksPage.jsx).
+const REVIEWED_TOTAL_CEILING = 148;
 const REVIEWED_CATEGORY_CEILINGS = Object.freeze({
-  floatInterpolation: 105,
+  floatInterpolation: 102,
   percentToken: 33,
   multiplier: 5,
   twoDecimalScore: 8,
@@ -1023,8 +1026,8 @@ describe('prose numerics live-tree ratchet (exact legacy identity, shrink-only)'
     const temporaryRegeneratedBaseline = JSON.parse(JSON.stringify(mutatedLive));
     expect(mutatedLive).toEqual(temporaryRegeneratedBaseline);
     expect(ceilingViolations(temporaryRegeneratedBaseline)).toEqual([
-      'total 152 exceeds reviewed ceiling 151',
-      'floatInterpolation 106 exceeds reviewed ceiling 105',
+      'total 149 exceeds reviewed ceiling 148',
+      'floatInterpolation 103 exceeds reviewed ceiling 102',
     ]);
   });
 
