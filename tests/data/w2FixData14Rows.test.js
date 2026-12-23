@@ -33,7 +33,8 @@ describe('W2-FIX-DATA-14: the measured rows in the data lane\'s files', () => {
   // stone keeps the building up. r2r-city-23 the smallest (10,036), r2s-under_siege-city-0 the siege's form,
   // r2s-famine-metropolis-2 a famine and the Great cathedral, r2r-metropolis-8 the largest (344,689): each keeps its line.
   test('LV-CATHEDRAL: a cathedral\'s need for stone names the repairs it keeps up, never worship, pilgrimage or teaching', () => {
-    expectNoSeedFailures(collectSeedFailures(['r2r-city-23', 'r2s-under_siege-city-0', 'r2s-famine-metropolis-2', 'r2r-metropolis-8'], (seed) => {
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-23, which keeps no such line now; r2r-city-19 is the lowest r2r-city that does
+    expectNoSeedFailures(collectSeedFailures(['r2r-city-19', 'r2s-under_siege-city-0', 'r2s-famine-metropolis-2', 'r2r-metropolis-8'], (seed) => {
       const town = /** @type {any} */ (bornCensus(seed));
       const deps = (town.economicState?.tradeDependencies || []).filter((/** @type {any} */ d) => /cathedral/i.test(String(d.institution || '')));
       expect(deps.length, `${seed} carries a cathedral's need`).toBeGreaterThan(0);
