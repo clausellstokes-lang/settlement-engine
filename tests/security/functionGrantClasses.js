@@ -786,7 +786,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "usage_day_totals(date)": 'SERVER', // 262
   "usage_errors(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
   "usage_people(text[],date,date,text[],text[],text,boolean)": 'SERVER', // 262
-  "usage_rows(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
+  "usage_rows(timestamp with time zone,timestamp with time zone,text[])": 'SERVER', // 262
   "usage_totals(date,date,text[],text[],text,boolean)": 'SERVER', // 262
   "usage_visits(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
   "validate_redeem_code(text)": 'USER',

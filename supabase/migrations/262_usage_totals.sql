@@ -11,7 +11,8 @@
 --      the browser and the seed. All are empty on the rows that stand.
 --   3. usage_visits, usage_errors and usage_rows: the one definition of every total.
 --   4. roll_up_usage(day): the totals of one finished day. The nightly job makes every earlier call, then rolls up each finished day
---      that has no totals, then deletes raw events older than 90 days, a day at a time, and only of a day that has its totals.
+--      that has no totals (the oldest first, for 60 seconds a night), then deletes raw events older than 90 days, a day at a time, and
+--      only of a day that has its totals.
 --   5. report_usage(report, from, to, filter): the fourteen reports of the developer page.
 --
 -- -- HOW THE TOTALS COUNT
@@ -137,8 +138,9 @@ grant execute on function public.usage_errors(timestamptz, timestamptz) to servi
 
 -- Raw events as countable rows. Beside the five general events: 'event' (every other event by its name), 'page_from' (the page a page
 -- was opened from), 'forged' (a field of a new settlement and its value), 'client_error', 'visit' (one a visit a day) and 'visit_end'
--- (the last page of that visit). The detail of a tool is act or act:part, of an action outcome or outcome:reason.
-create or replace function public.usage_rows(p_from timestamptz, p_to timestamptz)
+-- (the last page of that visit). The detail of a tool is act or act:part, of an action outcome or outcome:reason. A settlement forged with
+-- two crises counts once under each, one without under 'none'. With p_what only the rows of those kinds are made.
+create or replace function public.usage_rows(p_from timestamptz, p_to timestamptz, p_what text[] default null)
 returns table (day date, what text, code text, detail text, account text, device text, version text, visit uuid, person uuid, ms integer)
 language sql
 stable
@@ -146,7 +148,7 @@ set search_path = public, pg_temp
 as $$
   with visits as materialized (
     select * from public.usage_visits(p_from, p_to)
-  ), raw as materialized (
+  ), raw as (
     select (e.created_at at time zone 'utc')::date as day, e.event, e.props, e.session_id as visit,
            coalesce(v.person, e.actor_id) as person,
            coalesce(v.account, case when e.corpus in ('dogfood', 'synthetic') then 'staff' else e.account end, '') as account,
@@ -160,15 +162,21 @@ as $$
       from public.analytics_events e
       left join visits v on v.visit = e.session_id and v.day = (e.created_at at time zone 'utc')::date
      where e.created_at >= p_from and e.created_at < p_to
-  ), coded as materialized (
+       and (p_what is null or case
+             when e.event in ('tool_used', 'action_ended', 'page_left', 'speed') then e.event = any(p_what)
+             when e.event = 'page_viewed' then p_what && array['page_viewed', 'page_from']
+             when e.event = 'generation_completed' then p_what && array['event', 'forged']
+             else 'event' = any(p_what) end)
+  ), coded as not materialized (
     select r.day, r.event, r.props, r.visit, r.person, r.account, r.device, r.version,
            case when coalesce(r.code, '') = '' then '' when r.code ~ '^[a-z0-9][a-z0-9_]{0,39}$' then r.code else 'other' end as code,
            case when coalesce(r.first, '') = '' then '' when r.first ~ '^[a-z0-9][a-z0-9_]{0,39}$' then r.first else 'other' end as first,
            case when coalesce(r.second, '') = '' then '' when r.second ~ '^[a-z0-9][a-z0-9_]{0,39}$' then ':' || r.second else ':other' end as second
       from raw r
   )
+  select x.* from (
   select r.day,
-         case when r.event in ('tool_used', 'action_ended', 'page_viewed', 'page_left', 'speed') then r.event else 'event' end,
+         case when r.event in ('tool_used', 'action_ended', 'page_viewed', 'page_left', 'speed') then r.event else 'event' end as what,
          case when r.event in ('tool_used', 'action_ended', 'page_viewed', 'page_left', 'speed') then r.code else r.event end,
          case r.event when 'tool_used' then r.first || r.second
                       when 'action_ended' then case when r.first in ('done', 'refused', 'failed', 'stopped') then r.first else 'other' end || r.second
@@ -192,6 +200,9 @@ as $$
                     ('terrain', r.props ->> 'terrainType'), ('trade_route', r.props ->> 'tradeRouteAccess'),
                     ('magic', r.props ->> 'magicLevel'), ('monsters', r.props ->> 'monsterThreat'),
                     ('prosperity', r.props ->> 'prosperity'), ('priorities', r.props ->> 'config_archetype')) as g(field, value)
+     union
+     select 'crisis', left(btrim(regexp_replace(lower(c.value), '[^a-z0-9]+', '_', 'g'), '_'), 40)
+       from jsonb_array_elements_text(case when r.props -> 'crises' = '[]' then '["none"]' when jsonb_typeof(r.props -> 'crises') = 'array' then r.props -> 'crises' end) as c(value)
    ) f
    where r.event = 'generation_completed' and f.value <> ''
   union all
@@ -204,9 +215,11 @@ as $$
   select v.day, 'visit', '', '', v.account, v.device, v.version, v.visit, v.person, null from visits v
   union all
   select v.day, 'visit_end', v.last_page, '', v.account, v.device, v.version, v.visit, v.person, null from visits v where v.last_page <> ''
+  ) x
+   where p_what is null or x.what = any(p_what)
 $$;
-revoke all on function public.usage_rows(timestamptz, timestamptz) from public, anon, authenticated;
-grant execute on function public.usage_rows(timestamptz, timestamptz) to service_role;
+revoke all on function public.usage_rows(timestamptz, timestamptz, text[]) from public, anon, authenticated;
+grant execute on function public.usage_rows(timestamptz, timestamptz, text[]) to service_role;
 
 -- -- 4. a day's totals, the nightly job and the prune --------------------------------------------------------------------------
 create or replace function public.usage_day_totals(p_day date)
@@ -283,7 +296,9 @@ language plpgsql
 security definer
 set search_path = public, pg_temp
 as $$
-declare v_day date;
+declare
+  v_day   date;
+  v_start timestamptz;
 begin
   perform public.rollup_analytics_daily();
   perform public.rollup_analytics_v2_daily();
@@ -296,13 +311,15 @@ begin
     refresh materialized view concurrently research.mv_archetype_clusters;
     refresh materialized view concurrently research.mv_edit_frequency;
   exception when others then null; end;
-  -- 262: every finished day without totals, the oldest first, then the prune
+  -- 262: every finished day without totals, the oldest first, for 60 seconds by the clock (the rest follows the next night), then the prune
+  v_start := clock_timestamp();
   for v_day in
     select d::date
       from generate_series((now() at time zone 'utc')::date - 400, (now() at time zone 'utc')::date - 1, interval '1 day') d
      where not exists (select 1 from public.usage_daily u where u.day = d::date)
      order by 1
   loop
+    exit when clock_timestamp() > v_start + interval '60 seconds';
     begin
       perform public.roll_up_usage(v_day);
     exception when others then raise warning 'roll_up_usage(%) failed: %', v_day, sqlerrm; end;
@@ -397,29 +414,35 @@ $$;
 revoke all on function public.usage_totals(date, date, text[], text[], text, boolean) from public, anon, authenticated;
 grant execute on function public.usage_totals(date, date, text[], text[], text, boolean) to service_role;
 
--- How many people at least stand behind each code (detail null) and each code with its detail: counted from raw events where they still
--- stand, else the most that one stored total counted.
+-- How many people at least stand behind each code (detail null) and each code with its detail: the most that one total counted, and, when
+-- that is fewer than three for any of them, counted from the raw events that still stand. The reports ask only whether it is three.
 create or replace function public.usage_people(p_what text[], p_from date, p_to date, p_accounts text[], p_devices text[], p_version text, p_staff boolean)
 returns table (what text, code text, detail text, people bigint)
 language sql
 stable
 set search_path = public, pg_temp
 as $$
+  with t as materialized (
+    select u.what, u.code, u.detail, max(u.people)::bigint as people
+      from public.usage_totals(p_from, p_to, p_accounts, p_devices, p_version, p_staff) u
+     where u.what = any(p_what)
+     group by grouping sets ((u.what, u.code, u.detail), (u.what, u.code))
+  ), r as (
+    select distinct w.what, w.code, w.detail, w.person
+      from public.usage_rows(greatest(p_from, (now() at time zone 'utc')::date - 90)::timestamp at time zone 'utc',
+                             (p_to + 1)::timestamp at time zone 'utc', p_what) w
+     where exists (select 1 from t where t.people < 3)
+       and (p_staff or w.account <> 'staff')
+       and (p_accounts is null or w.account = any(p_accounts))
+       and (p_devices is null or w.device = any(p_devices))
+       and (p_version is null or w.version = p_version)
+  )
   select x.what, x.code, x.detail, max(x.people)
     from (
-      select r.what, r.code, r.detail, count(distinct r.person) as people
-        from public.usage_rows(greatest(p_from, (now() at time zone 'utc')::date - 90)::timestamp at time zone 'utc',
-                               (p_to + 1)::timestamp at time zone 'utc') r
-       where r.what = any(p_what) and (p_staff or r.account <> 'staff')
-         and (p_accounts is null or r.account = any(p_accounts))
-         and (p_devices is null or r.device = any(p_devices))
-         and (p_version is null or r.version = p_version)
-       group by grouping sets ((r.what, r.code, r.detail), (r.what, r.code))
+      select t.what, t.code, t.detail, t.people from t
       union all
-      select t.what, t.code, t.detail, max(t.people)::bigint
-        from public.usage_totals(p_from, p_to, p_accounts, p_devices, p_version, p_staff) t
-       where t.what = any(p_what)
-       group by grouping sets ((t.what, t.code, t.detail), (t.what, t.code))
+      select r.what, r.code, r.detail, count(distinct r.person)
+        from r group by grouping sets ((r.what, r.code, r.detail), (r.what, r.code))
     ) x
    group by 1, 2, 3
 $$;
@@ -429,6 +452,7 @@ grant execute on function public.usage_people(text[], date, date, text[], text[]
 -- One report as a list of rows. The range is whole days in UTC, the last being the day that holds the instant before p_to. The filter is
 -- { account: [..], device: [..], version, staff }; staff's own use is left out unless staff is true. Under a filter of account, device or
 -- version, every row with fewer than three people behind it is folded into one row named 'few'.
+-- The list of people (u) is materialized, so that without such a filter nobody is counted for it, however the statement is planned.
 create or replace function public.report_usage(p_report text, p_from timestamptz, p_to timestamptz, p_filter jsonb default '{}'::jsonb)
 returns jsonb
 language plpgsql
@@ -548,7 +572,7 @@ begin
     select jsonb_agg(to_jsonb(o) order by o.n desc, o.last_seen desc) into v_out from o;
 
   elsif p_report = 'actions' then
-    with u as (
+    with u as materialized (
       select * from public.usage_people(array['action_ended'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
     ), t as (
       select case when v_narrow and coalesce(c.people, 0) < 3 then 'few' else t.code end as action,
@@ -577,7 +601,7 @@ begin
     select jsonb_agg(to_jsonb(o) order by o.tries desc, o.action) into v_out from o;
 
   elsif p_report = 'speed' then
-    with u as (
+    with u as materialized (
       select * from public.usage_people(array['speed'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
     ), o as (
       select case when v_narrow and coalesce(u.people, 0) < 3 then 'few' else t.code end as what, sum(t.n) as n,
@@ -590,7 +614,7 @@ begin
     select jsonb_agg(to_jsonb(o) order by o.n desc, o.what) into v_out from o;
 
   elsif p_report = 'tools' then
-    with u as (
+    with u as materialized (
       select * from public.usage_people(array['tool_used'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
     ), t as (
       select v_narrow and coalesce(u.people, 0) < 3 as few, t.code, t.detail, t.n, t.visits
@@ -605,7 +629,7 @@ begin
     select jsonb_agg(to_jsonb(o) order by o.n desc, o.tool, o.act, o.part) into v_out from o;
 
   elsif p_report = 'pages' then
-    with u as (
+    with u as materialized (
       select code, max(people) as people from public.usage_people(array['page_viewed', 'page_left', 'visit_end'], v_from, v_to, v_accounts, v_devices, v_version, v_staff)
        where v_narrow and detail is null group by 1
     ), o as (
@@ -645,7 +669,7 @@ begin
     select jsonb_agg(jsonb_build_object('step', o.step, 'visits', o.visits) order by o.at) into v_out from o;
 
   elsif p_report = 'forged' then
-    with u as (
+    with u as materialized (
       select * from public.usage_people(array['forged'], v_from, v_to, v_accounts, v_devices, v_version, v_staff) where v_narrow
     ), t as (
       select v_narrow and coalesce(u.people, 0) < 3 as few, t.code, t.detail, t.n

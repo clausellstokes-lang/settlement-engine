@@ -21,7 +21,7 @@ const person = (n) => uuid('a', n);
 const visit = (n) => uuid('b', n);
 
 const NEW_FUNCTIONS = ['usage_visits(timestamptz,timestamptz)', 'usage_errors(timestamptz,timestamptz)',
-  'usage_rows(timestamptz,timestamptz)', 'usage_day_totals(date)', 'roll_up_usage(date)', 'prune_rolled_up_events()',
+  'usage_rows(timestamptz,timestamptz,text[])', 'usage_day_totals(date)', 'roll_up_usage(date)', 'prune_rolled_up_events()',
   'analytics_nightly_maintenance()', 'analytics_monthly_prune()', 'count_usage_lost(integer,integer,integer)',
   'usage_totals(date,date,text[],text[],text,boolean)', 'usage_people(text[],date,date,text[],text[],text,boolean)',
   'report_usage(text,timestamptz,timestamptz,jsonb)'];
@@ -50,7 +50,8 @@ describe('262: the totals of a day and the reports that read them', () => {
       await event('page_viewed', { page: 'home' }, { who, minutes: 1 });
       await event('page_left', { page: 'home', s: 12.5 }, { who, minutes: 2 });
       await event('page_viewed', { page: 'forge', from: 'home' }, { who, minutes: 3 });
-      await event('generation_completed', { tier: 'High Town', culture: 'norse', duration_ms: 900 }, { who, minutes: 4 });
+      await event('generation_completed', { tier: 'High Town', culture: 'norse', duration_ms: 900, crises: [['famine', 'under_siege'], ['famine'], []][who - 1] },
+        { who, minutes: 4 });
       await event('tool_used', { tool: 'bookmark', act: 'open', part: 'economy' }, { who, minutes: 5 });
       await event('action_ended', { action: 'save', outcome: 'done', ms: 100 * who }, { who, minutes: 6 });
       await event('speed', { what: 'page_load', ms: 1000 * who }, { who, minutes: 7 });
@@ -134,6 +135,28 @@ describe('262: the totals of a day and the reports that read them', () => {
     expect((await totals(90)).map((r) => r.code)).toContain('old_event');
   });
 
+  it('the night rolls up the oldest missed days first and stops by the clock; the prune still runs, and the next night takes the rest', async () => {
+    const [{ source }] = await q("select pg_get_functiondef('public.analytics_nightly_maintenance()'::regprocedure) as source");
+    expect(source).toContain("exit when clock_timestamp() > v_start + interval '60 seconds'");
+    const days = async () => (await q("select distinct day::text as day from public.usage_daily where code = 'missed_day' order by 1")).map((r) => r.day);
+    const raw = async () => (await q("select props ->> 'ago' as ago from public.analytics_events where event = 'missed_day' order by id")).map((r) => r.ago);
+    await db.exec('begin');
+    try {
+      for (const ago of [130, 129, 60]) await event('missed_day', { ago }, { ago });
+      // the same job with a shorter clock, and a roll-up that takes longer than that clock for a day that has events
+      await db.exec(source.replace("interval '60 seconds'", "interval '1 second'"));
+      const [{ rollup }] = await q("select pg_get_functiondef('public.roll_up_usage(date)'::regprocedure) as rollup");
+      expect(rollup.split('  delete from public.usage_daily where day = p_day;')).toHaveLength(2);
+      await db.exec(rollup.replace('  delete from public.usage_daily where day = p_day;', '  perform pg_sleep(1.1);\n  delete from public.usage_daily where day = p_day;'));
+      const nights = [];
+      for (let night = 0; night < 3; night += 1) {
+        await q('select public.analytics_nightly_maintenance()');
+        nights.push([await days(), await raw()]);
+      }
+      expect(nights).toEqual([[[day(130)], ['129', '60']], [[day(130), day(129)], ['60']], [[day(130), day(129), day(60)], ['60']]]);
+    } finally { await db.exec('rollback'); }
+  });
+
   it('the nightly job makes every call of 198, word for word and in its order, before the new steps', () => {
     const body = (file) => {
       const sql = readFileSync(join(MIGRATIONS_DIR, file), 'utf8');
@@ -199,7 +222,31 @@ describe('262: the totals of a day and the reports that read them', () => {
         { page: 'home', views: 6, visits: 6, p50_s: 12.5, ended_here: 3 },
         { page: 'forge', views: 3, visits: 3, p50_s: null, ended_here: 3 },
       ]);
-      expect(await report('forged')).toEqual([{ field: 'culture', value: 'norse', n: 3 }, { field: 'size', value: 'high_town', n: 3 }]);
+      expect((await report('forged')).filter((r) => r.field !== 'crisis')).toEqual([{ field: 'culture', value: 'norse', n: 3 }, { field: 'size', value: 'high_town', n: 3 }]);
+    });
+
+    it('forged: a settlement counts once under each of its crises, one without under none, and one whose event does not say under no crisis', async () => {
+      const crises = async () => (await report('forged')).filter((r) => r.field === 'crisis').map((r) => [r.value, r.n]);
+      const said = [['famine', 2], ['none', 1], ['under_siege', 1]];
+      expect(await crises()).toEqual(said);
+      await db.exec('begin');
+      try {
+        await event('generation_completed', { tier: 'thorp' }, { ago: 0, v: 21 });
+        await event('generation_completed', { tier: 'thorp', crises: 'famine' }, { ago: 0, v: 21 });
+        expect(await report('forged')).toContainEqual({ field: 'size', value: 'thorp', n: 2 });
+        expect(await crises()).toEqual(said);
+      } finally { await db.exec('rollback'); }
+      expect(await report('forged', { account: ['free'] })).toContainEqual({ field: 'few', value: 'few', n: 4 });
+    });
+
+    it('usage_rows makes the kinds asked for, the same rows as without asking', async () => {
+      const range = [at(3, 0), at(-1, 0)];
+      const rows = async (what) => (await q('select r::text as r, r.what from public.usage_rows($1, $2, $3::text[]) r order by 1', [...range, what]));
+      const all = await rows(null);
+      const kinds = [...new Set(all.map((r) => r.what))].sort();
+      expect(kinds).toEqual(['action_ended', 'client_error', 'event', 'forged', 'page_from', 'page_left', 'page_viewed', 'speed', 'tool_used', 'visit', 'visit_end']);
+      for (const kind of kinds) expect(await rows([kind]), kind).toEqual(all.filter((r) => r.what === kind));
+      expect(await rows(['forged', 'event', 'page_from'])).toEqual(all.filter((r) => ['forged', 'event', 'page_from'].includes(r.what)));
     });
 
     it('a filtered report folds what fewer than three people did into one row', async () => {

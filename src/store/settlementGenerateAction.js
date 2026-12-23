@@ -40,7 +40,7 @@
  */
 
 import { createPRNG, generateSeed } from '../kernel/prng.js'; import { forgeReason, choicesForged } from '../lib/usageReasons.js'; import { endedAction, tookTime } from '../lib/usage.js';
-import { deriveSystemState } from '../domain/state/deriveSystemState.js';
+import { deriveSystemState } from '../domain/state/deriveSystemState.js'; import { crisisOf } from '../domain/facts/crisisKind.js';
 import { reconcileSettlementChange } from '../domain/settlementReconciliation.js';
 import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGenCounter.js';
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
@@ -969,7 +969,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       // A draw, not the switch: nothing is drawn while the custom content page is closed.
       custom_content_active: customContentMayDraw() && resolvedConfig?.useCustomContent !== false,
       // per-type stressor genesis (forced-pre / emergent / post-gen / suppressed)
-      stressor_genesis: extractStressorGenesis(reconciled),
+      stressor_genesis: extractStressorGenesis(reconciled), crises: crisisOf(reconciled).kinds, // of the closed list alone; [] is none
     });
     // Activate the dead neighbour_generated event: the generation-time
     // neighbour bias (which axes it shifted), only when a neighbour was bound.
