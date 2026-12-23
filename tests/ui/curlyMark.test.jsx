@@ -12,6 +12,7 @@ import { variantByVid } from '../helpers/drawnProse.js';
 import { townPrinted, keepAsTyped } from '../../src/domain/display/townPrinted.js';
 import { townVoiceBritish } from '../../src/domain/display/townVoiceBritish.js';
 import { TOWN_VOICE_PHRASES, TOWN_VOICE_WORDS } from '../../src/domain/display/townVoiceBritish.data.js';
+import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
 import { curlyNode } from '../../src/components/organic/curlyNode.js';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
@@ -45,6 +46,10 @@ describe('THE CURLY MARK', () => {
     expect(curly("the thieves' guild and the town's walls")).toBe('the thieves\u2019 guild and the town\u2019s walls');
     expect(curly("A series of 'accidents' targeting newcomers")).toBe('A series of \u2018accidents\u2019 targeting newcomers');
     expect(curly("'Tis said")).toBe('\u2019Tis said');
+    // a name printed as a link stands in a piece of its own, and the "'s" begins the next one (the owner, 2026-12-23)
+    expect(curly("'s brother")).toBe('\u2019s brother');
+    expect(renderToStaticMarkup(curlyNode(<p><a href="#npc">{'Freyd\u00eds'}</a>{"'s 'friends'"}</p>))).toContain('Freyd\u00eds</a>\u2019s \u2018friends\u2019');
+    expect(curlyMarks("'s \"brother\"")).toBe('\u2019s \u201cbrother\u201d');
   });
   it('a sentence gets its stop and no text gets two', () => {
     expect(withStop('The road is shut')).toBe('The road is shut.');
@@ -60,8 +65,9 @@ describe('THE CURLY MARK', () => {
     // rows 472 and 480, each in its own words; the size a line speaks may be any
     expect(townPrinted('merchants recognising economic potential before anyone else did')).toBe('merchants recognizing economic potential before anyone else did');
     const banked = variantByVid({ leaf: 'general', blockId: 'DS-GEN-17', poolKey: 'GARRISONED', vid: 2, slots: { settlement: 'Oakham' } });
-    expect(banked).toContain('its defense');
-    expect(townPrinted(banked)).toBe(banked.replace('its defense', 'its defence'));
+    // the pool holds the one spelling itself since 2026-12-23 (R127); a line stored before is printed the same
+    expect(banked).toContain('its defence');
+    expect(townPrinted(banked.replace('its defence', 'its defense'))).toBe(banked);
     expect(townPrinted('Harbor Master')).toBe('Harbour Master');
     const mine = 'My color of honor, a harbor I organised myself';
     expect(townPrinted(mine)).toBe(mine);
