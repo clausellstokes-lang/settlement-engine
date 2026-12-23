@@ -7,6 +7,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
+import { sharedMapLog } from './sharedMapLog.js';
 import { closedEventNewsIds, maskChronicleHiddenNames, withoutClosedEventNews } from '../../src/domain/display/publicSafe.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
@@ -46,6 +47,11 @@ async function shared(data, { way = 'gallery', overrides = {}, narrated = null, 
   return k;
 }
 const page = async (k) => (await as('anon', '', () => q('select * from public.get_gallery_dossier($1)', [`b-${k}`])))[0];
+/** The log of a settlement, on the shared map's read; its own page serves none (CHRONICLE 1, D; RE-AIMED by the owner's word of 2026-12-23). */
+const logOf = async (k) => {
+  expect((await page(k)).chronicle, 'the page').toEqual([]);
+  return sharedMapLog(q, (sql, args) => as('anon', '', () => q(sql, args)), OWNER, `00000000-0000-0000-0000-00000027${k}`);
+};
 const link = async (k) => (await as('anon', '', () => q('select public.get_unlisted_dossier($1) as j', [`k-${k}`])))[0].j;
 const imported = async (k) => (await as('authenticated', READER, () => q('select * from public.import_gallery_dossier($1)', [`b-${k}`])))[0];
 
@@ -109,13 +115,13 @@ describe('254: what is kept beside the settlement', () => {
     const unshared = async (overrides) => {
       const k = await shared(open, { log: [line], overrides });
       await q("update public.settlements set ai_data = $2::jsonb where right(id::text, 4) = $1 and id::text like '%00000027%'", [k, JSON.stringify({ aiSettlement: held })]);
-      return (await page(k)).chronicle;
+      return logOf(k);
     };
     // pressed while Religion ruled, saved since with the Red Hand in the seat
     const savedSince = async (overrides) => {
       const k = await shared(open, { log: [line], overrides });
       await as('authenticated', OWNER, () => q("update public.settlements set data = $2::jsonb where right(id::text, 4) = $1 and id::text like '%00000027%'", [k, JSON.stringify(held)]));
-      return (await page(k)).chronicle;
+      return logOf(k);
     };
     for (const [name, read] of [['a copy nobody shares', unshared], ['saved since the press', savedSince]]) {
       expect((await read({})).map((e) => [e.id, e.narrativeSummary]), name).toEqual([[line.id, line.narrativeSummary]]);
@@ -140,11 +146,11 @@ describe('254: what is kept beside the settlement', () => {
     const change = { name: 'The change at the council house', description: 'It changed hands by night.', type: 'political', yearsAgo: 0, campaignEventId: `campaign.faction_capture.${at}.12` };
     const s = { ...clone(STORED), history: { historicalEvents: [change], currentTensions: [] } };
     const log = [{ id: `wizard_news.12.faction_capture.${at}`, type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary: 'The council house changed hands by night, and three were killed.' }];
-    const open = await page(await shared(s, { log }));
-    expect(open.chronicle.map((e) => e.id)).toEqual(['wizard_news.12.faction_capture.t1:officials']);
+    const open = await logOf(await shared(s, { log }));
+    expect(open.map((e) => e.id)).toEqual(['wizard_news.12.faction_capture.t1:officials']);
     expect(maskChronicleHiddenNames(log, s).map((e) => e.id), 'the browser\'s').toEqual(['wizard_news.12.faction_capture.t1:officials']);
     const deltas = [{ address: `card:event:${CARD_KINDS.event.idOf(change)}`, hidden: true }];
-    expect((await page(await shared(s, { log, overrides: { $veil: { v: 1, deltas } } }))).chronicle, 'the event closed').toEqual([]);
+    expect(await logOf(await shared(s, { log, overrides: { $veil: { v: 1, deltas } } })), 'the event closed').toEqual([]);
   });
 
   it('two captures of one season are told of one power by one id: the event closed takes its line from the log, whoever else the season names', async () => {
@@ -154,12 +160,13 @@ describe('254: what is kept beside the settlement', () => {
     const log = [line(RED, 'The council house changed hands by night, and three were killed.'), line('Officials', 'The clerks were bought.')];
     const s = { ...town(RED, 'merchant', [{ ...red, hidden: true }, faith, { faction: 'Officials', category: 'government' }]), history: { historicalEvents: [mine, theirs], currentTensions: [] } };
     const overrides = { $veil: { v: 1, deltas: [{ address: `card:event:${CARD_KINDS.event.idOf(mine)}`, hidden: true }] } };
-    const closed = (await page(await shared(s, { log, overrides }))).chronicle.map((e) => e.narrativeSummary);
+    const closed = (await logOf(await shared(s, { log, overrides }))).map((e) => e.narrativeSummary);
     expect(withoutClosedEventNews(maskChronicleHiddenNames(log, s), closedEventNewsIds(readerFaceOf(s), overrides)).map((e) => e.narrativeSummary), 'the browser\'s').toEqual(closed);
     const told = 'campaign.faction_capture.t1:officials.12';
-    const open = await page(await shared(s, { log }));
-    expectPresentThenAbsent(open.chronicle.map((e) => e.narrativeSummary).join(), closed.join(), 'three were killed');
-    expect([open.data.history.historicalEvents.map((e) => e.campaignEventId), open.chronicle.length], 'nothing closed').toEqual([[told, told], 2]);
+    const k = await shared(s, { log });
+    const [open, openLog] = [await page(k), await logOf(k)];
+    expectPresentThenAbsent(openLog.map((e) => e.narrativeSummary).join(), closed.join(), 'three were killed');
+    expect([open.data.history.historicalEvents.map((e) => e.campaignEventId), openLog.length], 'nothing closed').toEqual([[told, told], 2]);
     expect(readerFaceOf(s).history.historicalEvents.map((e) => e.campaignEventId), 'the browser\'s').toEqual([told, told]);
   });
 
@@ -168,14 +175,14 @@ describe('254: what is kept beside the settlement', () => {
     const s = town(guild, 'criminal', [{ faction: guild, category: 'criminal', hidden: true }, faith], { thesis: 'A town.' });
     const log = ["The thieves' guild took the council house by night.", "Only thieves' guild men were seen.", 'A quiet day.'].map((narrativeSummary, i) => ({ id: `log-${i}`, type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary }));
     const want = ['The Officials took the council house by night.', 'Only an unseen interest men were seen.', 'A quiet day.'];
-    expect((await page(await shared(s, { log }))).chronicle.map((e) => e.narrativeSummary)).toEqual(want);
+    expect((await logOf(await shared(s, { log }))).map((e) => e.narrativeSummary)).toEqual(want);
     expect(maskChronicleHiddenNames(log, s).map((e) => e.narrativeSummary), 'the browser\'s').toEqual(want);
     // an honest power kept back by hand too, by the name it has and by one it had
     const silver = town('The Silver Exchange', 'merchant', [{ faction: 'The Silver Exchange', hidden: true, formerNames: ['Merchants'] }, faith], { thesis: 'A town.' });
     for (const place of [town('Merchants', 'merchant', [{ faction: 'Merchants', hidden: true }, faith], { thesis: 'A town.' }), silver]) {
       const lines = ['Only merchants decide here.', 'MERCHANTS RULE HERE.', 'The merchants took the hall.'].map((narrativeSummary, i) => ({ id: `log-${i}`, type: 'NOTE', timestamp: '2026-01-01T00:00:00Z', narrativeSummary }));
       const said = ['Only an unseen interest decide here.', 'an unseen interest RULE HERE.', 'The Officials took the hall.'];
-      expect((await page(await shared(place, { log: lines }))).chronicle.map((e) => e.narrativeSummary)).toEqual(said);
+      expect((await logOf(await shared(place, { log: lines }))).map((e) => e.narrativeSummary)).toEqual(said);
       expect(maskChronicleHiddenNames(lines, place).map((e) => e.narrativeSummary), 'the browser\'s').toEqual(said);
     }
   });

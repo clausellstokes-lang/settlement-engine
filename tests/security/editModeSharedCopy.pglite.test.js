@@ -14,6 +14,7 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
+import { sharedMapLog } from './sharedMapLog.js';
 import { writeShareVeil, CARD_KINDS, readShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { projectShareVeil, applyVeil, resolveVeil, veilChronicle, defaultVeilFor } from '../../src/domain/display/galleryVeil.js';
@@ -3421,8 +3422,9 @@ describe('THE CHRONICLE (EDIT MODE 13): one more consequence the server matches;
     const listed = await w.gallery((await slugs()).public_slug);
     const preview = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
     const keep = ['The Wool Hall held a fair.', 'Rain fell for a week.', 'The Night Marketeers sang.'];
-    expect(lines(listed.chronicle), 'the listed read').toEqual(keep);
-    expect(lines(preview.chronicle), 'the preview of the Gallery\'s page').toEqual(keep);
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle; the shared map's read serves the lines kept
+    expect([listed.chronicle, preview.chronicle], 'the listed read, and its preview').toEqual([[], []]);
+    expect(lines(await sharedMapLog(w.q, w.anon, OWNER, T)), "the shared map's member").toEqual(keep);
     const imported = await w.imported((await slugs()).public_slug);
     await w.owner('select public.share_settlement_unlisted($1)', [T]);
     const players = await w.players((await slugs()).unlisted_slug);
@@ -3434,7 +3436,8 @@ describe('THE CHRONICLE (EDIT MODE 13): one more consequence the server matches;
     await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T, JSON.stringify(writeShareVeil({}, []))]);
     await pressBefore(w, T);
     const open = await w.gallery((await slugs()).public_slug);
-    expect(lines(open.chronicle).length, 'nothing closed: every line').toBe(LOG.length);
+    expect(open.chronicle).toEqual([]);
+    expect(lines(await sharedMapLog(w.q, w.anon, OWNER, T)).length, 'nothing closed: every line').toBe(LOG.length);
     await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T,
       JSON.stringify(writeShareVeil({}, [{ address: `card:institution:${CARD_KINDS.institution.idOf(HELD)}`, hidden: true }]))]);
     await pressBefore(w, T);
@@ -3448,8 +3451,10 @@ describe('THE CHRONICLE (EDIT MODE 13): one more consequence the server matches;
     const pageKeeps = veilChronicle(pageVeiled, LOG).map((e) => e.narrativeSummary);
     const pageHides = LOG.map((e) => e.narrativeSummary).filter((s) => !pageKeeps.includes(s));
     expect(pageHides.length, 'the page hides some line').toBeGreaterThan(0);
-    expect(pageHides.filter((s) => lines(listed.chronicle).includes(s))).toEqual([]);
-    expect(lines(listed.chronicle), 'the lines naming no closed house').toEqual(['The Wool Hall held a fair.', 'Rain fell for a week.', 'The Night Marketeers sang.']);
+    expect(listed.chronicle).toEqual([]);
+    const served = lines(await sharedMapLog(w.q, w.anon, OWNER, T));
+    expect(pageHides.filter((s) => served.includes(s))).toEqual([]);
+    expect(served, 'the lines naming no closed house').toEqual(['The Wool Hall held a fair.', 'Rain fell for a week.', 'The Night Marketeers sang.']);
   });
 
   it('(B) (EDIT MODE 15) the twin: on the pressed copy the house written open: no line of the chronicle names it; every other line stays, in order', async () => {
@@ -3457,7 +3462,8 @@ describe('THE CHRONICLE (EDIT MODE 13): one more consequence the server matches;
       { address: `card:institution:${CARD_KINDS.institution.idOf(HELD)}`, hidden: false }]))]);
     await w.owner('select public.update_shared_page($1)', [T]);
     const listed = await w.gallery((await slugs()).public_slug);
-    expect(lines(listed.chronicle)).toEqual(['The Wool Hall held a fair.', 'Rain fell for a week.', 'The Night Marketeers sang.']);
+    expect(listed.chronicle).toEqual([]);
+    expect(lines(await sharedMapLog(w.q, w.anon, OWNER, T))).toEqual(['The Wool Hall held a fair.', 'Rain fell for a week.', 'The Night Marketeers sang.']);
     expect(said(listed, ['Night Market was', 'night market prices', 'MARKET WORDS'])).toEqual([]);
     await w.owner('update public.settlements set gallery_member_overrides = $2::jsonb where id = $1', [T,
       JSON.stringify(writeShareVeil({}, [{ address: `card:institution:${CARD_KINDS.institution.idOf(HELD)}`, hidden: true }]))]);
@@ -3505,7 +3511,9 @@ describe('THE CHRONICLE WIDENED (EDIT MODE 14): on every road the server drops a
     const listed = await w.gallery(slug);
     const preview = (await w.owner('select public.preview_shared_page($1, $2) as v', [T, 'gallery']))[0].v;
     const map = ((await w.anon("select public.get_gallery_map('c14-realm') as out"))[0].out?.members || [])[0];
-    return { listed: lines(listed.chronicle), 'the preview of the Gallery\'s page': lines(preview.chronicle), "the map's member": lines(map?.chronicle) };
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page serves a chronicle; the lines are the shared map's member's
+    expect([listed.chronicle, preview.chronicle], 'the listed read, and its preview').toEqual([[], []]);
+    return { "the map's member": lines(map?.chronicle) };
   };
   beforeAll(async () => {
     w = await boot();

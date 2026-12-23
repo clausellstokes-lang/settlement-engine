@@ -40,7 +40,7 @@
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads } from './servedRecordPglite.js';
+import { atRestOfRoad, servedRoads } from './servedRecordPglite.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -70,8 +70,12 @@ const CAMPAIGNS = Object.freeze([
 
 /** The chain's readers (`servedRecordPglite.js :: servedRoads`), booted once below. @type {any} */
 let W = null;
-/** What the page at rest is served of a saved settlement and its chronicle: the gallery's read as anon, cut by the door. */
-const served = (s, chronicle = []) => W.atRest(s, chronicle);
+/**
+ * What the page at rest is served of a saved settlement and its chronicle: the gallery's read as anon, cut by the door. With a chronicle, a shared
+ * map's member. RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23, "Chronicles does not show in shared"): was the gallery's read, which serves no
+ * chronicle now; the member's is the one read that still does, by the same two passes and the same door.
+ */
+const served = async (s, chronicle = []) => (chronicle.length ? atRestOfRoad('member', (await W.roads(s, chronicle)).member) : W.atRest(s));
 /** The players' record at rest of a saved settlement, as served. */
 const atRest = async (s) => (await served(s)).settlement;
 

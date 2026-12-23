@@ -330,7 +330,8 @@ describe('a file made for players is made from the same record as the players\' 
       // are held by the veil guard's string scan (VEIL-GUARD).
       // RE-AIMED (C1, the chair's named re-aim (2) of 2026-12-21): the same veilChronicle, now inside withoutClosedEventNews with
       // closedEventNewsIds(source, veilOverrides) (was: veilChronicle alone); the claim unchanged
-      'src/lib/gallery.js': (src) => /chronicle:\s*withoutClosedEventNews\(veilChronicle\(settlement,\s*(\/\*\* @type \{any\} \*\/ )?\(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\), snapshotAt\), closedEventNewsIds\(source, veilOverrides\)\)/.test(src)
+      // RE-AIMED (CHRONICLE 1, D): the same mapping, for a shared map's member alone; a shared page's is an empty list
+      'src/lib/gallery.js': (src) => /chronicle:\s*!memberChronicle \? \[\] : withoutClosedEventNews\(veilChronicle\(settlement,\s*(\/\*\* @type \{any\} \*\/ )?\(dmFull \? sanitizeChronicle\(row\.chronicle\) : maskChronicleHiddenNames\(sanitizeChronicle\(row\.chronicle\), source\)\), snapshotAt\), closedEventNewsIds\(source, veilOverrides\)\)/.test(src)
         && !/\b(wizardNews|pulseHistory|serializeWorldSnapshotPublic)\b/.test(src),
     };
     const unread = Object.entries({ ...READS_NONE, ...OWN_CHRONICLE }).filter(([f, holds]) => !rows.includes(f) || !holds(code(f))).map(([f]) => f);

@@ -12,9 +12,8 @@
 --   earlier included), the private link, its live refresh, the preview, a shared map's member and the import. Where the maker
 --   has let the hooks out (Hide all secrets at No) that function is not the one read, and nothing changes. Its grants as 217
 --   leaves them.
---   get_gallery_dossier(text): 231's body with one condition: the chronicle is served where the stored row's own lifecycle is
---   canon, or it has none, as the shared map's member read serves it (225); else it is an empty list. The shared copy keeps the
---   log alone, so the condition reads the row. Its grants as 231 leaves them.
+--   get_gallery_dossier(text): 231's body with no chronicle: an empty list, for every settlement (the owner's word of 2026-12-23).
+--   Its grants as 231 leaves them.
 --   _hooks_cut(jsonb, boolean), new, for no client role; _closed_cards(settlements) and _closed_cards_cut(jsonb, text[], boolean),
 --   225's bodies with the lines marked 233: a tab or a box the maker closed is closed for every reader, whatever the switch over
 --   secrets says; and what a share holds back to start with is held back on every copy, pressed or not. The houses a read holds back are read once a read. Their grants as 225 leaves
@@ -950,7 +949,7 @@ end;
 $$;
 revoke all on function public._closed_cards_cut(jsonb, text[], boolean) from public, anon, authenticated;
 
--- ── the listed read: 231's body, its chronicle by the stored row's lifecycle ────────────────────────────────────────
+-- ── the listed read: 231's body, its chronicle an empty list ───────────────────────────────────────────────────────
 create or replace function public.get_gallery_dossier(dossier_slug text)
 returns table (
   id uuid,
@@ -1019,15 +1018,8 @@ as $$
     r.threat_level,
     r.net_votes,
     r.comment_count,
-    -- 225 (EDIT MODE 13; EDIT MODE 14, THE CHRONICLE WIDENED): the chronicle drops each line naming a house the cut removes, over the
-    -- served record and the narrated copy where the share is narrated
-    -- 233: where the stored row's own lifecycle is canon, or it has none (the condition of the shared map's member read, 225); else empty
-    case when not (s0.campaign_state is not null
-     and coalesce(s0.campaign_state->>'phase', '') <> 'canon'
-     and coalesce(s0.campaign_state->>'canonizedAt', '') = ''
-     and coalesce(s0.campaign_state->'worldState'->>'canonizedAt', '') = '')
-         then public._closed_chronicle_cut(public._gallery_public_chronicle_json(s.campaign_state -> 'eventLog', case when s.gallery_share_dm then null else base.j end),
-      jsonb_build_array(s.data, base.j), public._closed_cards(s)) else '[]'::jsonb end as chronicle,
+    -- 233: no shared page has a chronicle
+    '[]'::jsonb as chronicle,
     ap.external_name as author_name,
     r.aliveness,
     -- 220: the maker's public name (231: whenever the account has one, whatever 195's switch says); only the public name

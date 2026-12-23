@@ -28,7 +28,7 @@ import { useRealmEntityNav } from './map/useRealmEntityNav.js';
 import SettlementWorkbenchMount from './dossier/SettlementWorkbenchMount.jsx';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js'; import { recordWithRoleTitlesFollowed } from '../domain/display/publicSafe.js'; import useIsMobile from '../hooks/useIsMobile.js'; // D-10a: the preview's title homes
 import NotesLeaveGuard from './dossier/NotesLeaveGuard.jsx';
-import { DOOR, doorClosed } from '../lib/underDevelopment.js';
+
 // P104 / X-4 — Welcome-credit gift card. Self-gates on signed-in +
 // first-saved + ledger-unspent state; renders nothing otherwise.
 // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the card's paper begins where the dark bar inside it ends, so the card is handed
@@ -85,7 +85,7 @@ import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 // effective lines the viewerCanAuthor alignment below costs — this file sits
 // EXACTLY at the 600-line components ceiling, so additions must be net-zero.
 import {
-  ChronicleTab, DMCompassTab, DailyLifeTab, DefenseTab, DeityAssignmentPanel, EconomicsTab, FaithTab, HistoryTab,
+  ChangeLogTab, DMCompassTab, DailyLifeTab, DefenseTab, DeityAssignmentPanel, EconomicsTab, FaithTab, HistoryTab,
   MagicTab, NPCsTab, NotesTab, OverviewTab, PlotHooksTab, PowerTab, RelationshipsTab, ResourcesTab, RumorsTab,
   ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab,
 } from './dossier/dossierLazyTabs.js';
@@ -105,11 +105,11 @@ import '../styles/wash/wash-dossier.css'; import { printedGroupingOf } from '../
 //              AI-narrated layer and only appears when narration produced it.
 //   systems  → Services, Economics, Power, Defense, Resources, Viability
 //   world    → Relationships, Daily Life, NPCs, History, Neighbours
-//   notes    → DM Notes, AI Notes, Chronicle (the living-history feed, §8 M3c).
-//              DM/AI notes are owner-private; the Chronicle is the one Notes
-//              sub-tab that also renders on public gallery dossiers, fed by
-//              the RPC's allowlisted `chronicle` column (migration 032)
-//              through the publicChronicle prop.
+//   notes    → DM Notes, AI Notes, Chronicle (CHRONICLE 1, 2026-12-23: the
+//              maker's own changes, components/changeLog; an older
+//              settlement's events of play stand beneath them), Versions.
+//              Every one of them is the maker's alone: no shared page and no
+//              player view has a Notes tab or a Chronicle.
 //
 // Simulation lives in the drawer trigger near the dossier actions, not in
 // the reading tab strip. Sub-tabs the current settlement doesn't render
@@ -150,8 +150,8 @@ export const TAB_GROUPS = Object.freeze({
 // COMMUNITY (GALLERY VISITOR 1, unit (53); the owner's design of 2026-12-16): a LISTED Gallery settlement's page alone, the last
 // group, after Notes. Not a group of the dossier's own: its tabs are the host's pages (`rail.visit.community`), and the group
 // stands only where a host hands them; no other page hands any.
-// A SHARED PAGE'S CHRONICLE (the chair's order of 09:35 UTC on 2026-12-16): the main tab that stands in Notes' place there.
-const CHRONICLE_GROUP = Object.freeze({ label: 'Chronicle', tabs: Object.freeze(['chronicle']) });
+// A SHARED PAGE HAS NO CHRONICLE (CHRONICLE 1; the owner's word of 2026-12-23): nothing stands in Notes' place there.
+
 const COMMUNITY_GROUP = Object.freeze({ label: 'Community', tabs: Object.freeze(['community_sharing', 'community_description', 'community_comments', 'community_maker']) });
 
 const TABS = [
@@ -177,8 +177,8 @@ const TABS = [
   { id: 'npcs',       label: 'NPCs' },
   { id: 'dm_notes',   label: 'DM notes' },
   { id: 'ai_notes',   label: 'Campaign context' },
-  { id: 'chronicle',  label: 'Chronicle' },
 ];
+
 
 
 function chronicleReferenceFor(saveEntry) {
@@ -186,7 +186,7 @@ function chronicleReferenceFor(saveEntry) {
   return cs?.worldState?.canonizedAt || cs?.canonizedAt || cs?.startedAt || null;
 }
 
-export function collectChronicle(saveEntry, settlement, publicChronicle = null, campaignWorldState = null, savedSettlements = []) {
+export function collectChronicle(saveEntry, settlement, campaignWorldState = null, savedSettlements = []) {
   // The unified Chronicle feed (spec §8 M3c): manual events + party-caused +
   // world-pulse, merged + normalized + sorted newest-first and timed relative to
   // canonization by the shared domain helper, so screen + any future surface
@@ -200,18 +200,18 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
   // The legacy per-save paths are kept as a fallback for any save that happens to
   // carry them.
   //
-  // A PUBLIC gallery dossier has no saved campaignState — the gallery RPC
-  // projects an allowlisted copy of the eventLog into its own `chronicle`
-  // column (migration 032; re-filtered client-side in gallery.js), threaded
-  // here as publicChronicle and fed through the same manual-source
-  // normalization. It is consulted ONLY when there is no save entry at all;
-  // owner surfaces (live editor, saved view) never pass it, so the owner feed
-  // is byte-for-byte what it was before.
+  // THE MAKER'S PAGE ALONE (CHRONICLE 1): a shared page and the player view
+  // hand no save entry, so their feed is empty; the owner's feed is what it
+  // was. This is the OLD list, the events of play an older settlement may
+  // still hold; the maker's own changes are the change log's
+  // (components/changeLog/ChangeLogTab.jsx), read from the same row, and that
+  // tab prints this list beneath them, only where it holds something. The
+  // player view of a saved settlement is handed none of either.
   const worldEntries = campaignWorldState
     ? settlementWorldPulseEntries(campaignWorldState, saveEntry?.id ?? settlement?.id, { savedSettlements })
     : [];
   const feed = buildChronicleFeed({
-    manual:     saveEntry ? saveEntry.campaignState?.eventLog : publicChronicle,
+    manual:     saveEntry?.campaignState?.eventLog,
     worldPulse: worldEntries.length ? worldEntries : saveEntry?.campaignState?.worldPulse?.events,
     worldLog:   saveEntry?.campaignState?.worldState?.eventLog,
     // H9 (2026-08-11): the `recent` slot is GONE, here and at the sibling read in
@@ -231,7 +231,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
   return feed;
 }
 
-export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
+export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null, barCreated = null }) {
   const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const mayAdd = saveId != null && !playerView && !!editKit.owner; const addingKind = mayAdd && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
@@ -370,8 +370,8 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const dossierNotes = liveSaveEntry?.aiData?.dossierNotes || null;
   const aiGuidance = typeof dossierNotes?.aiGuidance === 'string' ? dossierNotes.aiGuidance.trim() : '';
   const chronicle = React.useMemo(
-    () => collectChronicle(liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements),
-    [liveSaveEntry, rawSettlement, publicChronicle, owningWorldState, allSavedSettlements],
+    () => (liveSaveEntry && !playerView ? collectChronicle(liveSaveEntry, rawSettlement, owningWorldState, allSavedSettlements) : []),
+    [liveSaveEntry, playerView, rawSettlement, owningWorldState, allSavedSettlements],
   );
   // History tab keeps a short "Recent Events" glance; the full Chronicle lives
   // under Notes (spec §8 M3c relocation).
@@ -498,23 +498,23 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // action band, not as a reading tab, so the strip carries no meta entry.
   // THE COMMUNITY TAB'S PAGES (GALLERY VISITOR 1, unit (53)): handed by a listed Gallery settlement's host alone.
   const communityTabs = (rail?.visit?.community || []).filter((c) => c && COMMUNITY_GROUP.tabs.includes(c.id));
-  // A SHARED PAGE SHOWS NO "NOTES" (the chair's order of 09:35 UTC on 2026-12-16): on the Gallery's page and the private link's
-  // alike, "Chronicle" stands in Notes' place, and only while the chronicle has entries; the owner's own pages keep Notes.
-  const sharedChronicle = publicDossier && Array.isArray(chronicle) && chronicle.length > 0;
+  // A SHARED PAGE SHOWS NO "NOTES" (the chair's order of 09:35 UTC on 2026-12-16) and no "Chronicle" in its place (CHRONICLE 1): on
+  // the Gallery's page and the private link's alike; the owner's own pages keep Notes.
+
   const tabGroups = {};
   for (const [gid, group] of Object.entries(TAB_GROUPS)) {
-    if (publicDossier && gid === 'notes') { if (sharedChronicle) tabGroups.chronicle = CHRONICLE_GROUP; continue; }
+    if (publicDossier && gid === 'notes') continue;
     tabGroups[gid] = group;
   }
   if (communityTabs.length) tabGroups.community = COMMUNITY_GROUP;
   const baseTabs = TABS.filter(t => {
-    if (t.id === 'chronicle' && (publicDossier ? !sharedChronicle : !chronicle.length && doorClosed(DOOR.REALM))) return false; // an empty chronicle has no tab: a shared page's (09:35), and every page's while the Realm is closed (row 1157)
     // Notes (DM/AI) are owner-private prep: hidden from the public player
     // view, but shown on saved settlements even though the dossier prose is
     // readOnly (editability is keyed on saveId inside NotesTab, not readOnly).
-    // The Chronicle is NOT private — event titles + summaries ship publicly
-    // through the gallery RPC's allowlisted `chronicle` column (migration 032,
-    // disclosed in the share flow) — so it stays visible in the player view.
+    // The Chronicle and Versions are the maker's alone too, and are not in this
+    // list: they are added below, for a live saved row and never the player
+    // view, so an unsaved settlement and a shared page have neither of them,
+    // whatever their record holds.
     if (playerView && ['dm_notes', 'ai_notes'].includes(t.id)) return false;
     // DM Notes and AI Notes are private prep spaces — never surface them on a
     // public / shared gallery dossier (readOnly with no owning saveId), even in
@@ -565,11 +565,11 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     // rumor ledger the tab itself shows its launch teaser (BUILD-T3). CURES LOOK 2, unit (28) (the owner, 2026-12-16: "change
     // rumors to be no longer be purple but everything else"): drawn as every other tab, no launch tone.
     { id:'rumors', label:'Rumours' },
-    // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
+    // Chronicle (CHRONICLE 1) and Versions — the maker's own changes, and the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
     ...(liveSaveEntry && !playerView
-      ? [{ id:'versions', label:'Versions' }] : []),
+      ? [{ id:'chronicle', label:'Chronicle' }, { id:'versions', label:'Versions' }] : []),
     // STRIP-1: the town-map tab registration is REMOVED (owner ruling, ODQ §725).
     // COMMUNITY (unit (53)): the tabs a listed Gallery settlement's host hands, each with something to show.
     ...communityTabs.map(({ id, label }) => ({ id, label })),
@@ -691,7 +691,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     if (community) return community.node;
     switch (selectedTab) {
       case 'plot_hooks': return <PlotHooksTab settlement={s} publicDossier={publicDossier} playerView={playerView} />;
-      case 'chronicle':  return <ChronicleTab entries={chronicle} />;
+      case 'chronicle':  return <ChangeLogTab save={liveSaveEntry} played={chronicle} />;
       case 'versions':   return <VersionsTab save={liveSaveEntry} />;
       case 'daily_life': return <DailyLifeTab settlement={s} aiSettlement={aiSettlement} publicDossier={publicDossier} playerView={playerView} />;
       // Traditions — the founding-traditions register (THE TRADITIONS wave, T-1).
