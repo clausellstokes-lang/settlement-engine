@@ -30,13 +30,14 @@ Each service row and the overall banner use one of four states. Keep them honest
 | Degraded | `pill-degraded` | `banner-degraded` | Working, but slow or partial. |
 | Down | `pill-down` | `banner-down` | Not working. |
 | Maintenance | `pill-maintenance` | `banner-maintenance` | Deliberately offline for planned work. |
-| Not open yet | `pill-maintenance` | `banner-ok` | Not offered yet: checkout, until the day purchases open. |
+| Not open yet | `pill-maintenance` | `banner-ok` | Not offered yet: checkout, narration and the Surveyor, until the day purchases open. |
 
 The overall banner should reflect the **worst** service state. If checkout is Down,
 the banner is Down even if everything else is fine.
 
-While purchases are closed, Checkout and billing says "Not open yet" and the banner says "All open services are
-operational." On the day purchases open, set the row to Operational and the banner to "All services are operational."
+While purchases are closed, two rows say "Not open yet": Checkout and billing, and Narration and the Surveyor (narration
+is paid in credits, and its control is not drawn before that day). The banner says "All open services are operational."
+On the day purchases open, set the rows to Operational and the banner to "All services are operational."
 
 ## Updating the page during an incident
 
