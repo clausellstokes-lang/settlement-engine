@@ -239,7 +239,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       }}
       style={{
         color: 'inherit', textDecoration: 'underline',
-        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '1px' } : null),
+        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '2px' } : null),
       }}
     >
       {t('hero.noteSignin')}
