@@ -189,6 +189,15 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * AND NOWHERE ELSE. Most recently at the ENGINE-HYGIENE landing (SHIFT RECORD,
  * 2026-09-01, TE-AGNOSTIC-1 cars `f2c1ad181` / `97d119c9b`); before that at T8.
  *
+ * ── 2026-12-23, THE ONE RECORDING AFTER THE FORGE STOOD, SIGNED ON DIAL 2's LANE ──
+ * THE HUNDRED-AND-NINETEENTH MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-12-20
+ * 19:28:49 UTC, "I pre-sign everything and sign everything now"; ODQ §934.105); the record is
+ * docs/shift-records/2026-12-23-the-forge-stands-espionage-dormancy-fence.json, and its causes are the stored towns' own: the pools' British
+ * spelling at their source, and the reworded ready lines. CL5 holds: every other arm of this fence read green at the tree before the write, so
+ * the espionage subsystem stays dormant. On THIS corpus 351 of 360 rows move (metropolis 60, city 60, town 60, village 60, hamlet 59, thorp 52)
+ * against c3fd271b41 (which reproduces `5c74326b…`), by words alone; 360/360 hashes stay distinct. Measured by scripts/audit/refence.mjs before the write.
+ *
+ *
  * ── 2026-12-22, THE ONE RECORDING AFTER THE LAST MERGES, SIGNED ON DIAL 1's LANE ──
  * THE HUNDRED-AND-EIGHTEENTH MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-12-20
  * 19:28:49 UTC, "I pre-sign everything and sign everything now"; ODQ §934.105); the record is
@@ -1447,7 +1456,7 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * superseded by the ENGINE-HYGIENE re-record above, which is the record of the
  * one chartered window that has been spent since.
  */
-const PRE_COUPLING_CORPUS_SHA = '5c74326b2a03672d7c83a94c822bc08c11422cec0db1844a75b2852a9e5c5521';
+const PRE_COUPLING_CORPUS_SHA = '3e74f630b236ee1e50db46284af2ec0a69eee912f517acec30544730746f5737';
 
 const CORPUS_TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const CORPUS_ROUTES = Object.freeze(['road', 'isolated', 'port', 'crossroads']);
