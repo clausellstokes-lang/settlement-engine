@@ -1,11 +1,15 @@
 /** valueNames.js - plain names for the values, tasks and jobs that come from the database as codes. */
+import { SIZE_LABEL } from '../../../config/tierFacts.js';
 
 /** @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 const VALUES = Object.freeze({
+  size: SIZE_LABEL,
   population: { hamlet_lt100: 'Under 100', village_100_500: '100 to 499', small_town_500_2k: '500 to 1,999', town_2k_10k: '2,000 to 9,999', city_gt_10k: '10,000 or more' },
   crisis: { occupied: 'Under occupation', indebted: 'Indebted to an outside power', plague_onset: 'Disease outbreak', monster_pressure: 'Beasts and raiders' },
   monsters: { heartland: 'Safe heartland', frontier: 'Active frontier', plagued: 'Embattled region' },
   culture: { east_asian: 'East Asian', south_asian: 'South Asian', west_african: 'West African', east_african: 'East African' },
+  age: { new: 'Newly founded', under_50: 'Under 50 years', '50_to_199': '50 to 199 years', '200_to_499': '200 to 499 years', '500_or_more': '500 years or more' },
+  resources: { left: 'Left to the forge' },
 });
 /** @type {Readonly<Record<string, string>>} */
 const TASKS = Object.freeze({ narrative: 'Narration', dailyLife: 'Daily life', progression: 'Account of progress' });
