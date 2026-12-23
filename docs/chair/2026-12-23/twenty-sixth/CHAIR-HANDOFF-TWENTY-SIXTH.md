@@ -305,3 +305,50 @@
   landing page through the demo to the configuration, on their word.
 - 8. THE SECOND RECORDING, planned: cures and tuning are laid on the joined copy, that copy goes at once onto the checking branch (every red case
   in fifty minutes), and three seats record beside it in parts (DIAL 5 to 7). The three samples of the site are forged again and looked at.
+
+## AC-9 (17:51 UTC, 2026-12-23). The forge stands again; the server's part for the change pages; the second recording; one more pass over every word
+
+- 1. THE TUNING IS LAID (lane/tuning-2026-12-23, six commits). Five helpers proposed, one second reader tried to refute, the chair ruled each
+  change by AC-7 point 4 and read every line of it. The rules:
+  (a) 3d53e4737e: the everyday trades of a place stand as often as their own chance says (`everyday` in the catalogue); the rest of the list
+  gives way. There is always room for one house more, so that one small village differs from the next.
+  (b) in the same commit THREE OF THE SEVEN ANCHORS OF THE HOUSES' BUDGET MOVE: 100 people 8 to 10, 400 people 16 to 20, 60,000 people 93 to 85.
+  The file calls the seven the owner's veto point: they are told in plain words, with the whole table, and strike what they do not want. The
+  curve is measured again.
+  (c) d2c40b09df: the word for a place's streets adds the force, the neighbours and the courts instead of taking the greatest of them. A fence
+  known by word of mouth is no gang. The usual ranges are read again by their own definition.
+  (d) 3d544685b9: one power far ahead leans to one ruler, also where no other power counts at all.
+  (e) 967fc90e9b: a place is known abroad for three of its services at most; silk goes where the money is; a town that grows all it eats buys no
+  grain.
+  (f) 3f08e515fe: a kind of past event may come twice, an event never; great places lie oftener where roads and waters meet.
+  (g) d4c98b156a: a culture left to chance is any of the thirteen (AC-8 point 5): ruled IN.
+- 2. A TUNING IS LOOKED AT FOR SAMENESS TOO. Every range was met, and yet the smallest villages had become too much alike: averages do not show
+  it. Whoever changes chances counts afterwards how much two places of a size have in common, and how many different houses are seen.
+- 3. THE SPIES' STORED STORY IS NOT MOVED by the cures and the tuning (measured on the tuned copy: the owner's own number).
+- 4. THE FIFTH EARLY RUN (0b7b30bf08, run 51372130703): the browser's 664 cases with none red, for the first time (their forge ran in the browser;
+  the fourth is the run that forged on the server's code); 124 red of 57,761 unit cases, about a hundred of them the thirteen cultures; the
+  rest is the known work of the join's end.
+- 5. EDIT SERVICE HAS ENDED (a89a4b5ff0): the eight kinds of change that work a settlement over run on the server, through the one door of the
+  editor. The working notes of a saved settlement (`src/domain/townEdit/houseWorking.js`) go along with the request and come back. Read whole by
+  the chair and by a second reader, who tried 480 changes with the notes and without. Cured on the one copy after the reading: a crisis's
+  words that a working says are kept with it (c6a2e6a2f4); a page of choices handed another settlement begins anew (8de06839c5). ONE REQUEST
+  WORKS FOR AT MOST 1,000 ms (496d7d39c9): measured in fresh processes, loading counted in, where the host allows 2,000. A forced settlement of
+  the largest size takes one request more by it. docs/DEPLOY.md says so.
+- 6. SAMPLE CURES HAS ENDED (6cf23e12bd), S1 to S18. Two of its sentences on the merchants' power were not in the reader's face: put in, in the
+  page's list and in file 260 (b9eeddec66). LESSON: a changed sentence on a power is followed by tests/security/hiddenPowersUnsaid,
+  readersFace and readersFaceNames, before anything else.
+- 7. THE ONE COPY IS `lane/forge-stands-2026-12-23` (f86e58faee): the join lane at 9d679f53f4 with all of the above. The chair merged it; the seat
+  JOIN 1 takes it by a plain forward move. Types, strict types and lint green, nineteen files round the changes green. THE FORGE DOES NOT MOVE
+  AGAIN BEFORE THE OPENING.
+- 8. THE SECOND RECORDING IS SEATED: DIAL 5, 6 and 7 (`seats/SEATS-DIAL-5-TO-7.txt`), beside the sixth early run (62bcd0bb4d, run 51397136617), which
+  lists every red case of this copy.
+- 9. THE OWNER'S WORDS SINCE AC-8. About 17:28 UTC: "What's our overall progress?" Answered with what is built, what runs and the order of the
+  rest. About 17:29 UTC: "Do one more comprehensive and exhaustive apple test wording pass for me. Make sure the guide page is updated." and a
+  question on a key of theirs, answered. About 17:36 UTC: a plan for a short film of the site, without a voice, from recordings of the
+  screen alone; its papers stay off the record, and it takes up the lost order of AC-8 point 7.
+- 10. ONE MORE PASS OVER EVERY WORD. Twelve readers by parts of the site, each after the lessons of the study (T-48, T-49, the strict pass's page,
+  the guards of AA-22, the rulings of AB-14 to AB-24), and six second readers who try to refute each row. The Guide is held sentence by
+  sentence against the site as it stands, and takes in what is new since 22 December. Never a settlement's own text. The rows count on from
+  1899 and go to the owner as one list; they are laid on `lane/words-3-2026-12-23` with their tests, before the one full run, and joined once.
+- 11. WHAT FOLLOWS: the recording and the words into the one join; the home page's village and the three samples looked at on that copy; the
+  join's close; the chair's signatures; the day's commit; request 75 with the one full run; then the large sample runs.

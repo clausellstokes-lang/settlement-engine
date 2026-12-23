@@ -1,0 +1,97 @@
+SEATS DIAL 5, DIAL 6 AND DIAL 7: THE SECOND RECORDING IN THREE PARTS, THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+WHY. The owner's word of 12:07, 12:54 and 12:55 UTC on 2026-12-23: sample settlements are forged, what is broken in them is put right, and
+every distribution is brought into its target range before the opening. That changes the forge once more (AC-6 to AC-8 of
+CHAIR-HANDOFF-TWENTY-SIXTH.md). So the stored test towns are recorded once more, by three seats at once, each on a machine and a lane of
+its own. What you record stands: from your start on, nobody changes a letter of a forged settlement.
+
+HOW YOU REPORT. On GitHub ALONE: at the top of your STATE file, on your own lane, your last commit's message beginning as this page says.
+Send no message to the chair's session, never ask the owner to pass anything on. The chair may write to you: read what comes and act on it.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. In short: your own lane alone, `git push origin HEAD:refs/heads/<your lane>`;
+NO PULL REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped
+or weakened; no hosted database, no supabase command; no built bundle in a commit; the repository is public.
+NO FIGURE of the samples or of the targets stands on your lane, in no file and no message: the chair holds them. You name causes, never
+how often a thing stands.
+
+START
+1. You are cut from lane/forge-stands-2026-12-23 at f86e58faee ("THE FORGE STANDS AGAIN:" and one page after it; what it holds stands in
+   docs/chair/2026-12-23/twenty-sixth/forge-stands/STATE.md). `npm ci`.
+   OLD side: bfd3bae1dd (the joined copy before the forge's last changes): `git worktree add --detach $S/base bfd3bae1dd`, node_modules
+   linked into it.
+2. The commands are those of docs/chair/2026-12-21/twenty-fifth/dial/STATE.md in your tree, "RESUME PLAN" 3 to 7; read them, and the STATE
+   files of dial-2, dial-3, dial-4 under docs/chair/2026-12-23/twenty-sixth/ (REPORT, RECORDED, AGAIN AT THE JOIN), which used them last.
+   R is docs/chair/2026-12-21/twenty-fifth/dial/run, S a scratch folder outside the repository, T a file with your session's trailers and
+   the Owner-Signed line of the newest record.
+3. The red cases of this very copy come from GitHub's run 51397136617 (it began at 17:41 UTC and takes about fifty minutes). The script that
+   lists them stands on the record's lane alone: `git fetch origin lane/chair-2026-11-08 && git show
+   FETCH_HEAD:docs/chair/2026-12-21/twenty-fifth/run/ghreds.py > $S/ghreds.py`, then, once the run has ended, `python3 -I $S/ghreds.py
+   51397136617 $S/reds` (REDS.json: file, case, first line). Begin with the
+   surfaces named below, they are known to move. When the list is in, take from it the folders named in your part. A red case that no part
+   names, and every red case under tests/security and tests/edgeFunctions: one line under FOR THE CHAIR, nothing touched.
+
+THE CAUSES (each moved field has one of them, or you STOP that surface and write it FOR THE CHAIR)
+(1) SAMPLE CURES, S1 to S18, by the commits of lane/sample-cures-2026-12-23 (each names its S): what the samples showed to be broken.
+(2) THE TUNING, six commits: 3d53e4737e what stands where, d2c40b09df safe or dangerous, 3d544685b9 how a place is ruled, 967fc90e9b what
+    a place sells and buys, 3f08e515fe the past, d4c98b156a the cultures (each names its rule; AC-9 point 1 lists them): which institutions stand and what follows from it, the
+    word for the streets, how a place is ruled, what it sells and buys, its past. The proof of this cause is the chair's own count over many
+    thousands of forged places before and after; you name the commit and what it changed.
+(3) A CULTURE LEFT TO CHANCE (d4c98b156a) is any of the thirteen, no longer of the eleven alone: about two in thirteen of the places forged WITHOUT a
+    chosen culture have another people, and with it other names and words. No stored town of the golden masters is one of them.
+HOW TO TELL THEM APART. Split the moved rows first by one question: does the list of institutions differ? Where it does, the whole town
+follows (people, powers, goods, words), and its cause is (2); you then read ten such rows of different sizes old beside new and see that
+the town still makes sense. Where the list is the same, every moved field is traced to its commit as before.
+THE CHAIR NAMES HEREWITH, under the owner's signing of 19:28:49 UTC on 2026-12-20: every surface, list, hash, figure and seed below that
+moves by (1), (2) or (3). Each surface or list is a commit of its own; its message says old, new and the cause. A guard is never loosened: a list
+that only shrinks is never raised; if it rose, read it first, then FOR THE CHAIR.
+THE LIST OF THE CULTURES' CASES IS KNOWN BEFORE THE RUN ENDS: about seventy files are red on the fifth early run (51372130703, `ghreds.py` as
+above) and were green on the fourth (51352644120); most of them rely on what one seed holds. Begin with those in your folders.
+A TEST THAT RELIES ON WHAT ONE SEED HOLDS (a town that no more has the house the case is about) is RE-AIMED: another seed or a forced house
+that shows the same thing, never a softer question. Its message names the old seed, the new one and what both hold. If no seed among two
+hundred shows it, that is a finding: FOR THE CHAIR.
+STOP, NEVER RECORD: tests/property/espionageRiderDormancyFence. Its number is the owner's own condition. If it is red, write old and new
+and what moved into STATE, push, go on with the rest. (surface espionage-dormancy-fence is another thing and is recorded as before.)
+NOT YOURS, the chair signs them last: domainAnyCastBaseline, labelJoins, samenessHideable's signature, sovereigntyLightingContract. NOT
+YOURS, the seat JOIN 1's at the close: the bundles, lint/sourceCitationIntegrity, the limits of the first load, organicSamples' last drawing.
+NOT YOURS, the chair makes them again beside you: the home page's village and the three cards (src/components/home/landingFixture.js,
+src/data/sampleSettlements.js, copy/landingProseGrounding, copy/landingNarrationGrounding, data/foundingWorldBones, ui/homeLanding,
+build/landingChronicleTagCategory).
+
+PART 1, DIAL 5, lane/dial-5-2026-12-23: THE SIGNED SURFACES
+Old side and new side of forge-lit and forge-corpus (parts 0 and 1), compare-families, read-moved, ten towns read. The default reader's view
+of each town old beside new: what a maker hides must be told nowhere it was not. Then in this order: generator-golden-master-lit and
+generator-golden-master (609 rows each), demographics-lifecycle-golden, herald-knowledge-desk-golden, espionage-dormancy-fence, the preset
+witness, dossier-prose-manifest, the map's corpus and the print only if red, lint/goldenFreeze.walker, domain/worldFactRederive,
+domain/editWorldFactResources (A2 and A6, the file's own plant), the dormancy goldens, property/dmLayerGoldenIsolation. The red cases of
+tests/property, tests/generators.
+Last commit: "DIAL 5 ENDS: ...".
+
+PART 2, DIAL 6, lane/dial-6-2026-12-23: THE LISTS WITHOUT A SIGNED DOOR
+FIRST, in the background, because it is the longest: `node scripts/page-clash-census.mjs` over all pages (about 80 minutes) for
+lint/pageClashCensus. Then data/criminalSecretsByHolder; design/organicHousesTowns, organicPeopleTowns (organicSamples once at your end);
+domain/{believedMarketsTr3,composeStateProse,demographicsFloor,demographicsKernel,intentAtlasSoakDistiller,modeSpeedsWy1};
+generators/{generationForkCensus,institutionBudgetPromise,institutionBudgetDensity,pipelinePinnedChoosers,pipelinePinnedMode,
+powerEconomyFreshness,weightPass,x46NpcBand}; lint/{entropyRootCensus,factLayers,newsHeadlineContract,newsVoiceContract,poolDominance,
+proseFamilyContract,siteCoherenceRatchet}; ui/{dossierWordsHold,safetyReaderBytes}. ui/safetyReaderBytes: the proof ends green before
+anything is recorded, or an owner's line stands on a reader's page: STOP, push, FOR THE CHAIR. The red cases of tests/data, tests/design,
+tests/domain, tests/ui.
+Last commit: "DIAL 6 ENDS: ...".
+
+PART 3, DIAL 7, lane/dial-7-2026-12-23: THE REGISTERS, THE LONG RUNS AND THE REST
+Start property/editCorpusRatchet and domain/mergeLadderHeldKeys at once (plain, long). Then lint/{tuningRegister,presumedThings,
+presumptionClasses,wiringCensusDeclared,proseWiringCensus,proseCorpusBytes,proseNumerics,ruinFilterRoster,observedShapeReaders,
+writerReach}, build/domainGeneratorsBoundary, the house readings of samenessHideable. The tuning's own changed figures are in the tuning
+register by its door (TUNING_INVENTORY_REFREEZE, "RESUME PLAN" 2), each row's reason the commit's own. The red cases of tests/lint,
+tests/components, tests/pdf, tests/joins, tests/copy, tests/store, tests/lib and the browser's.
+Last commit: "DIAL 7 ENDS: ...".
+
+HOW. Heavy runs one after another, two or three workers. Push after each surface or list, in bundles, in the background (the hook runs types
+and lint, about four minutes). STATE, lists alone: docs/chair/2026-12-23/twenty-sixth/dial-<n>/STATE.md: REPORT (at most twelve lines, at the
+top); RECORDED (surface, rows moved, cause, commit); RE-AIMED (file, old seed, new seed); FOR THE CHAIR; LEFT and why. Plain ASCII, no long
+dash, no model's name, no usage figure, no link, the owner is "they". What a maker hides and how a reader could have seen it is never
+written: say "the reader's face".
+A PASS OVER THE SITE'S OWN WORDS (labels, notices, the Guide; never a settlement's text) is read beside you on another lane and joined after
+you. A red case that pins such a word is not yours.
+THE END. You do not merge each other's lanes: the seat JOIN 1 takes all three once. At the end run your own files once more, by name, and
+`npm run typecheck:ratchet`. Work through to the end without asking; a ruling you need stands under FOR THE CHAIR, and you go on.

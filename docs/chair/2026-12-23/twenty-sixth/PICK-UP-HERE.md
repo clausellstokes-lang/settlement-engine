@@ -1,10 +1,13 @@
-# Pick up here: the twenty-sixth chair's page (15:50 UTC on 2026-12-23)
+# Pick up here: the twenty-sixth chair's page (17:51 UTC on 2026-12-23)
 
-Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-8) first, then AC-7 and AC-6. The
+Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-9) first, then AC-8 to AC-6. The
 older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds the lists of what is left.
 
 | What | Branch | Ends with |
 |---|---|---|
+| THE ONE COPY the second recording is taken from, everything of the forge in it | `lane/forge-stands-2026-12-23` (the chair's; its page `forge-stands/STATE.md`) | "THE FORGE STANDS AGAIN:" done |
+| The second recording, three parts | `lane/dial-5-2026-12-23`, `lane/dial-6-2026-12-23`, `lane/dial-7-2026-12-23` (page `seats/SEATS-DIAL-5-TO-7.txt`) | "DIAL 5 ENDS:", "DIAL 6 ENDS:", "DIAL 7 ENDS:" |
+| One more pass over every word of the site, rows from 1899 | `lane/words-3-2026-12-23` (the chair's) | "THE WORDS STAND:" |
 | THE ONE JOIN, everything in it once | `lane/join-all-2026-12-23` (seat JOIN 1, its page `seats/SEAT-JOIN-1.txt`) | "JOIN 1 ENDS:" |
 | The chair's rulings: arrow, faint blot, Save line, picture at the top, Back, black bar, card, samples | `lane/rulings-2026-12-23` | "THE RULINGS STAND:" done |
 | The chair's last cures, with the legal lines in them (Privacy and Terms for the messages and the finer counts) | `lane/last-cures-2026-12-23` | merged last by JOIN 1 at its newest tip |
