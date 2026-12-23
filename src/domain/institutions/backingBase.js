@@ -25,6 +25,7 @@ import {
 } from '../../data/backingBase.js';
 import { governingFactionOf, nameOf } from '../rulingPower.js';
 import { isCriminalInstitution } from '../corruption.js';
+import { storedFormOf } from '../facts/powerKind.js';
 import { ruleNameOf, seatOfRecord } from '../seat/seatRead.js';
 import { weighedRecord } from '../seat/governmentRecord.js';
 import { sharesAfterMove, standingCrises, writtenMovesOf } from './crisisMoves.js';
@@ -51,9 +52,26 @@ export function ruleFormOf(name) {
   const byName = /** @type {Record<string, RuleForm['family']>} */ (RULE_BY_NAME)[bare];
   const govFamily = /** @type {Record<string, string>} */ (GOVERNMENT_FAMILY)[bare];
   const family = byName || (govFamily ? /** @type {Record<string, RuleForm['family']>} */ (RULE_BY_GOVERNMENT_FAMILY)[govFamily] : undefined);
-  if (!family) return null;
-  const kind = family === 'one-kind' ? /** @type {Record<string, string>} */ (RULING_KIND_BY_GOVERNMENT_FAMILY)[govFamily] ?? null : null;
-  return { family, kind };
+  return family ? ruleOf(family, govFamily) : null;
+}
+
+/** One of the three families of rule with the kind it is of, by the government's title family. @param {RuleForm['family']} family @param {string} govFamily @returns {RuleForm} */
+const ruleOf = (family, govFamily) => ({ family, kind: family === 'one-kind' ? /** @type {Record<string, string>} */ (RULING_KIND_BY_GOVERNMENT_FAMILY)[govFamily] ?? null : null });
+
+/**
+ * The form of rule a power renamed by a maker was born under: a new name is no form, and a rename moves nobody's support. Read off its first
+ * name, which the maker's record keeps; else off the title family its stored verdicts hold (`facts/powerKind.js :: SeatForm`). Null where
+ * the row was never renamed.
+ * @param {unknown} row the ruling row @returns {RuleForm | null}
+ */
+function bornRuleOf(row) {
+  const stored = storedFormOf(row);
+  if (!stored) return null;
+  const former = /** @type {{ formerNames?: unknown }} */ (row).formerNames;
+  const byFirstName = Array.isArray(former) ? ruleFormOf(former[0]) : null;
+  if (byFirstName) return byFirstName;
+  const family = /** @type {Record<string, RuleForm['family']>} */ (RULE_BY_GOVERNMENT_FAMILY)[String(stored.family)];
+  return family ? ruleOf(family, String(stored.family)) : null;
 }
 
 /** The family of rule each kind of power stands under where its way says nothing more (the table's own families, by the stored kind). */
@@ -103,7 +121,7 @@ export function baseContextOf(record, archetypeOf) {
     if (!cur || power > cur.power) leaders.set(kind, { power, open: f.hidden !== true });
   }
   const openKinds = new Set([...leaders].filter(([kind, l]) => l.open && kind !== 'criminal' && kind !== SEAT_KIND).map(([kind]) => kind));
-  if (!ruledByWay) return { form: ruleFormOf(ruleNameOf(settlement, () => rulerName || '')), crises, openKinds };
+  if (!ruledByWay) return { form: bornRuleOf(ruler) ?? ruleFormOf(ruleNameOf(settlement, () => rulerName || '')), crises, openKinds };
   return { form: ruleFormOfSeat(seat), crises, openKinds, moves: writtenMovesOf(settlement.powerStructure) };
 }
 

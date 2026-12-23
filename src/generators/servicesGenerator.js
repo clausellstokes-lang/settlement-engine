@@ -73,7 +73,7 @@ export const generateAvailableServices = (
       entertainment: [],
       criminal: [],
     };
-  const { criminalEffective, seen } = materializeInstitutionServiceRolls({
+  const { criminalEffective, seen, criminalByForceAlone } = materializeInstitutionServiceRolls({
     buckets,
     tier,
     institutions,
@@ -101,7 +101,7 @@ export const generateAvailableServices = (
   if (
     !hasCriminalInst &&
     (criminalEffective >= 38 || securityRatio < 1.2) &&
-    buckets.criminal.length === 0 &&
+    buckets.criminal.length === criminalByForceAlone &&
     !['thorp', 'hamlet', 'village'].includes(config.tier || config.settType || 'village')
   ) {
     if (securityRatio < 0.6) {

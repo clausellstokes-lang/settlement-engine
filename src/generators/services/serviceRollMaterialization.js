@@ -237,7 +237,7 @@ function upkeepRoll(seed, institutionName, serviceName) {
  *   },
  *   upkeep?:{ prosperity?:unknown, seed?:string }|null,
  * }} input
- * @returns {{criminalEffective:number,seen:Set<string>}}
+ * @returns {{criminalEffective:number,seen:Set<string>,criminalByForceAlone:number}}
  */
 export function materializeInstitutionServiceRolls(input) {
   const {
@@ -253,6 +253,7 @@ export function materializeInstitutionServiceRolls(input) {
   const seen = new Set();
   const materializedByIdentity = new Map();
   const ambiguousDefinitionKeys = new Set();
+  let criminalByForceAlone = 0; // the criminal rows no roll gave: the overlay after this pass reads the others alone
   const mergedOpts = Object.assign({}, opts, {
     _tradeRoute: config._tradeRoute || '',
     // A-11: the world law's water fact, for a row that names its inland alternative.
@@ -287,7 +288,8 @@ export function materializeInstitutionServiceRolls(input) {
       );
       buckets[category].push(projected);
       materializedByIdentity.set(identityKey, [projected]);
-      placedRows += 1;
+      if (service.byForceAlone !== true) placedRows += 1;
+      else if (category === 'criminal') criminalByForceAlone += 1;
 
       // Cross-list, do not move. Lodging provisions still prove the
       // settlement has food, preventing a contradictory notable absence.
@@ -312,8 +314,8 @@ export function materializeInstitutionServiceRolls(input) {
         service.category,
       )) continue;
       const identityKey = availableServiceIdentityKey(service);
-      // A SERVICE THE DM FORCED IS OFFERED wherever the world's own law allows it: every roll below is made as it always was, and none
-      // of them, nor a like-named service another house's roll left out, holds a forced one back.
+      // A SERVICE THE DM FORCED IS OFFERED wherever the world's own law allows it: every roll below is made as it always was, none for a
+      // row that stands by force alone, and none of them, nor a like-named service another house's roll left out, holds a forced one back.
       const forced = service.forced === true;
       const leftOutBefore = seen.has(identityKey) && !materializedByIdentity.has(identityKey);
       if (seen.has(identityKey) && !(forced && leftOutBefore)) {
@@ -371,7 +373,7 @@ export function materializeInstitutionServiceRolls(input) {
 
       // Preserve the old short-circuit order: both rng calls are conditional,
       // and changing their sequence would perturb all later seeded output.
-      const rolled = leftOutBefore || (
+      const rolled = leftOutBefore || service.byForceAlone === true || (
         !(
           category === 'criminal'
           && isCriminalProvider(institution)
@@ -404,5 +406,5 @@ export function materializeInstitutionServiceRolls(input) {
     }
   }
 
-  return { criminalEffective, seen };
+  return { criminalEffective, seen, criminalByForceAlone };
 }
