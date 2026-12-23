@@ -40,7 +40,8 @@
   "after-base: long-pages-3-2026-12": "a line of Privacy or Terms written after the instrument's base by the owner's word of 2026-12-21 (docs/chair/2026-12-21/twenty-fifth/long-pages-3/STATE.md, BANK AT THE FULL RUN, the chair's yes; five lines, no other): it prints on a page about the site and in no settlement's text; the word is the site's own name or verb, or the page of saved settlements. Banked BY HAND, as the lines of About and the Guide.",
   "after-base: join-table-2026-12": "a line of a table, written after the instrument's base: a name in a list of houses or powers, a pair of the spelling's table, or a table read whole and not drawn from: it stands under its own key and says nothing of a settlement by itself; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
   "after-base: join-cause-2026-12": "a cause's own word, written after the instrument's base: the line is keyed by a crisis and names that crisis (a siege's line says the siege, a famine's the hunger), so it prints where the thing is; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5, on DIAL 4's entry 4), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
-  "after-base: join-probe-2026-12": "a line about one settlement of a known seed, written after the instrument's base and held true by a test that forges it (data/foundingSeeds.probe, data/sampleSettlements, landingFixtureFreshness); banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5), against the letter of the door's base rule; owed after the release: the row leaves when the line declares"
+  "after-base: join-probe-2026-12": "a line about one settlement of a known seed, written after the instrument's base and held true by a test that forges it (data/foundingSeeds.probe, data/sampleSettlements, landingFixtureFreshness); banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-2, point 5), against the letter of the door's base rule; owed after the release: the row leaves when the line declares",
+  "after-base: join-staff-page-2026-12": "the staff page's own sentences, written after the instrument's base: a list of what the usage reports say, printed whole on a developer's page and drawn from no pool; banked BY HAND under the twenty-sixth chair's ruling of 2026-12-23 (its handoff, AC-7, point 5)"
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -311,6 +312,30 @@
     "family",
     "Your Library has room for ",
     "33f0cad1b83ed62d"
+   ]
+  ],
+  "src/components/admin/usage/Combinations.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Left to the forge",
+    "f5f188359cd3f3c6"
+   ]
+  ],
+  "src/components/admin/usage/SuggestionsTab.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Composed by the forge",
+    "e9a106ac356202d7"
+   ]
+  ],
+  "src/components/admin/usage/valueNames.js": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Left to the forge",
+    "f5f188359cd3f3c6"
    ]
   ],
   "src/components/compendium/CatalogTabs.jsx": [
@@ -835,6 +860,24 @@
     "after-base: long-pages-3-2026-12",
     "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
     "ad43847791e117f1"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Settlements are forged on our server. When you forge, your choices go there, with the seed and any name you typed. When ",
+    "0a147b8370729dd4"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a ",
+    "a563d048f0ba4cad"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Our server’s own record of each forging is separate as well, and nothing here stops it. It holds the time, how long the ",
+    "528b22097142f7ff"
    ]
   ],
   "src/components/legal/TermsPage.jsx": [
@@ -31268,114 +31311,6 @@
     "family",
     "A wedding has been called off because the priest will not perform it.",
     "7a7e3f127eb39ed3"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "Control of the market licensing process",
-    "0048df1da4eb3ceb"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "Two licences have been granted for the same pitch, and both holders mean to set up on market day.",
-    "0af979d0ed07410a"
-   ],
-   [
-    "docks",
-    "after-base: whole-copy-2026-12",
-    "Control of the dock taxation authority",
-    "64253a055f453cce"
-   ],
-   [
-    "docks",
-    "after-base: whole-copy-2026-12",
-    "A boat has been held at the quay for three days because two collectors both demand the duty.",
-    "c1ba1522e8fe371b"
-   ],
-   [
-    "docks",
-    "after-base: whole-copy-2026-12",
-    "A boat has lain at the quay since the water closed, and two collectors both demand the duty on its cargo.",
-    "7d310775cc5d5693"
-   ],
-   [
-    "mercenary",
-    "after-base: whole-copy-2026-12",
-    "A mercenary contract being disputed by both parties",
-    "6e2ca7e4fdb41f5d"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "Rights to the best market stalls",
-    "87e4eecfa67acd5b"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "A good stall has been taken over by night, and its holder wants it back before market day.",
-    "d3816f0757769cdc"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "The cost of keeping the guard",
-    "0fe2bd8d0d41922e"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "The guard has not been paid this month, and some of them have started taking payment in kind.",
-    "be238b4828e080b7"
-   ],
-   [
-    "armedForce",
-    "after-base: whole-copy-2026-12",
-    "A tally of what the guard costs has been drawn up, and the numbers on it do not add up.",
-    "473d2606788856da"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "A stall with no token has traded three market days running, and nobody will say who lets it stand.",
-    "a166396943fc53ce"
-   ],
-   [
-    "docks",
-    "after-base: whole-copy-2026-12",
-    "Mooring rights at the quay",
-    "3c5196befc40bc26"
-   ],
-   [
-    "watch",
-    "after-base: whole-copy-2026-12",
-    "Rough handling of local people by the watch",
-    "03be13fcb95e77c1"
-   ],
-   [
-    "watch",
-    "after-base: whole-copy-2026-12",
-    "Trust in the watch",
-    "ac89e7c17a3c7d6f"
-   ],
-   [
-    "watch",
-    "after-base: whole-copy-2026-12",
-    "A man was beaten by the watch and let go without charge, and he can name the one who did it.",
-    "712ee741f770e016"
-   ],
-   [
-    "watch",
-    "after-base: whole-copy-2026-12",
-    "The watch says he fell. Two people saw otherwise, and one has already changed her story.",
-    "cd6aad70bcac5f1a"
-   ],
-   [
-    "walls",
-    "after-base: whole-copy-2026-12",
-    "Repairs to the walls, and who must pay for them",
-    "16c5cfa267863f00"
    ]
   ],
   "src/generators/power/conflicts.js": [
@@ -33009,6 +32944,11 @@
    "src/components/admin/AdminSimTuningPanel.jsx",
    "data.warnings",
    "not-a-draw"
+  ],
+  [
+   "src/components/admin/usage/OverviewTab.jsx",
+   "said",
+   "after-base: join-staff-page-2026-12"
   ],
   [
    "src/components/auth/SecurityQuestionsFields.jsx",
