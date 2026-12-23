@@ -30,7 +30,7 @@ const scopedEnv = installScopedTestEnv({
   ANALYTICS_HASH_PEPPER: 'test-pepper',
 });
 
-const { handleIngestEvents, stripProps, __setSupabaseFactory, recordVelocity, bandForCounts } = await import('./index.ts');
+const { handleIngestEvents, SINK_BUCKET, stripProps, __setSupabaseFactory, recordVelocity, bandForCounts } = await import('./index.ts');
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
@@ -120,7 +120,7 @@ function makeLimiterAdmin(rate: { data?: unknown; error?: { message: string } | 
     rpc: (fn: string) =>
       fn === 'ingest_check_rate'
         ? Promise.resolve({ data: rate.data ?? null, error: rate.error ?? null })
-        : Promise.resolve({ data: null, error: null }),
+        : Promise.resolve({ data: fn === 'consume_token_bucket' ? { allowed: true } : null, error: null }),
     auth: { getUser: () => Promise.resolve({ data: { user: null } }) },
   };
   return { client, upserts };
@@ -217,7 +217,9 @@ function makeCountingAdmin(from = 0) {
   const base = makeLimiterAdmin({ data: true });
   const counts = new Map<string, number>();
   const calls: Array<{ key: string; max: unknown; seconds: unknown }> = [];
-  base.client.rpc = (_fn: string, args: Record<string, unknown>) => {
+  const other = base.client.rpc;
+  base.client.rpc = (fn: string, args: Record<string, unknown>) => {
+    if (fn === 'consume_token_bucket') return other(fn);
     const key = String(args.p_key);
     calls.push({ key, max: args.p_max, seconds: args.p_window_seconds });
     const n = (counts.get(key) ?? (args.p_window_seconds === 86_400 ? from : 0)) + 1;
@@ -279,6 +281,45 @@ scopedEnv.test("a batch over the hour's count does not spend the day's", async (
     assertEquals(admin.calls.length, 0);
   } finally {
     __setSupabaseFactory(null);
+  }
+});
+
+scopedEnv.test('everybody together has one count, priced by the kilobytes of the batch', async () => {
+  const admin = makeLimiterAdmin({ data: true });
+  const asked: Array<Record<string, unknown>> = [];
+  const other = admin.client.rpc;
+  admin.client.rpc = (fn: string, args: Record<string, unknown>) => {
+    if (fn === 'consume_token_bucket') asked.push(args);
+    return other(fn, args);
+  };
+  __setSupabaseFactory(() => admin.client);
+  try {
+    for (const [filler, address] of [['', '203.0.113.7'], ['x'.repeat(3000), '203.0.113.8'], ['€'.repeat(20_000), '2001:db8::1']]) {
+      const res = await handleIngestEvents(new Request('https://edge/ingest-events', {
+        method: 'POST', headers: { ...UA, 'cf-connecting-ip': address }, body: JSON.stringify({ deviceToken: 'dev-abc', events: [], filler }),
+      }));
+      assertEquals(res.status, 202);
+      await res.text();
+    }
+    assertEquals(asked.map((a) => a.p_cost), [1, 3, 59]);
+    assertEquals(new Set(asked.map(({ p_cost: _cost, ...rest }) => JSON.stringify(rest))), new Set([JSON.stringify({ p_key: SINK_BUCKET.key, p_capacity: 262_144, p_refill_per_sec: 5 })]));
+  } finally {
+    __setSupabaseFactory(null);
+  }
+});
+
+scopedEnv.test('with nothing left in the count of everybody, or no answer from it, the batch is refused and nothing is stored', async () => {
+  for (const answer of [{ data: { allowed: false }, error: null }, { data: null, error: { message: 'no answer' } }]) {
+    const admin = makeLimiterAdmin({ data: true });
+    const other = admin.client.rpc;
+    admin.client.rpc = (fn: string, args: unknown) => fn === 'consume_token_bucket' ? Promise.resolve(answer) : other(fn, args);
+    __setSupabaseFactory(() => admin.client);
+    try {
+      assertEquals(await batchFrom('203.0.113.7'), 429);
+      assertEquals(admin.upserts, []);
+    } finally {
+      __setSupabaseFactory(null);
+    }
   }
 });
 

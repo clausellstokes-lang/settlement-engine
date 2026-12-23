@@ -2,7 +2,7 @@ import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
 import { botGuard, edgeClientIp, readRequestMeta } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
-import { countedAddress } from '../_shared/rateLimit.ts';
+import { countedAddress, takeFromSharedBucket } from '../_shared/rateLimit.ts';
 import { EVENTS, EVENT_CLASS, EVENT_NAME_RE, EDIT_KINDS } from '../_shared/analyticsEventsBundle.js';
 // The ONE writer of the two actor mapping tables — first-contact claiming that
 // yields to the stored row instead of discarding a losing insert. Import-free so
@@ -109,6 +109,9 @@ export function stripProps(props: unknown): Record<string, unknown> {
 // generate-chronicle fixed with regression tests).
 const MAX_BODY_BYTES = 64 * 1024;
 
+/** What everybody together may send, in kilobytes: 256 MB at once, and 5 KB more a second. A batch costs its own size, at least one. */
+export const SINK_BUCKET = Object.freeze({ key: 'ingest:everybody', capacity: 256 * 1024, refillPerSec: 5 });
+
 // Snapshot-cap contract (lib-infra-3): the number of snapshots this fn persists per
 // envelope. MUST equal the client's MAX_SNAPSHOTS_PER_ENVELOPE (src/lib/analyticsQueue.js)
 // — a cross-contract test pins client ≤ server so a multi-settlement export can never
@@ -201,9 +204,11 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   if (!SUPABASE_URL || !SERVICE_KEY) return json({ error: 'sink_unavailable' }, 503, headers);
 
   let body: Record<string, unknown>;
+  let bytes = 0;
   try {
     const text = await req.text();
-    if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413, headers);
+    bytes = new TextEncoder().encode(text).length;
+    if (bytes > MAX_BODY_BYTES) return json({ error: 'too_large' }, 413, headers);
     body = JSON.parse(text);
   } catch {
     return json({ error: 'invalid_json' }, 400, headers);
@@ -238,6 +243,11 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
     p_max: 10_000, p_window_seconds: 86_400,
   });
   if (dayRateErr || dayUnderRate !== true) return json({ error: 'rate_limited' }, 429, headers);
+
+  // Everybody together, by the size of the batch, asked last of the counts by address and before anything is stored.
+  // Fail CLOSED, as the counts above. The page keeps the batch and says nothing (src/lib/analyticsFlush.js).
+  const together = await takeFromSharedBucket(admin, { ...SINK_BUCKET, cost: Math.max(1, Math.ceil(bytes / 1024)) });
+  if (together !== 'taken') return json({ error: 'rate_limited' }, 429, headers);
 
   // ── Resolve actor (JWT → identity link, adopting device actor; else device) ──
   const authHeader = req.headers.get('Authorization') || '';
