@@ -162,7 +162,8 @@ const ONE_MEMBER = ['r2r-hamlet-30', 'r2r-thorp-1', 'r2s-occupied-village-0', 'r
 // `bornCensus` births them; a key is taken where on the record, its public form and the share veil the seat counts two or
 // more members (`seatMembers`), v2 and its sibling v1 are admitted and the twin v6 refused, and the owner's printed dossier
 // says "goes to the whole <seat>"; the first such key not named already (0..119: 6, 25, 42, 45, 58, ...) is r2r-hamlet-42.
-const MANY_MEMBERS = ['r2r-hamlet-6', 'r2r-hamlet-25', 'r2r-hamlet-42'];
+// RE-AIMED 2026-12-23 (d55ba39def, the grid of governments, for 6 and 42; 81215189b0, every major power, for 25): 6, 25 and 42 left the arm; the scan's first three today
+const MANY_MEMBERS = ['r2r-hamlet-3', 'r2r-hamlet-4', 'r2r-hamlet-10'];
 
 describe('BAR8-DESKS-DEF · 14c over born census towns: the seat of one takes the twin, the seat of many the line (every town, every form)', () => {
   // A PLAIN TEST THAT LOOPS OVER THE ROWS (2026-11-18, BAR8-DESKS-2, ruling BR32 (3)): it was an `it.each`, which the
@@ -197,9 +198,11 @@ describe('BAR8-DESKS-DEF · 14c over born census towns: the seat of one takes th
 describe('BAR8-DESKS-2 · 13a: the internal row is keyed by the court the Legal row prints', () => {
   it('each town\'s internal pool is the Legal row\'s own pair: the flag-court towns move, the court town does not', () => {
     const pk = (/** @type {any} */ o) => { if (!o || typeof o !== 'object') return null; if (o.provenance?.poolKey) return o.provenance.poolKey; for (const v of Object.values(o)) { const r = pk(v); if (r) return r; } return null; };
+    // RE-AIMED 2026-12-23 (d55ba39def: a new settlement is born under the grid of governments): a council and a town hall hear the cases of
+    // r2r-town-15 and -4 now; the next r2r towns are -25 and -7
     const CASES = /** @type {Array<[string, string]>} */ ([
-      ['r2r-town-5', 'Internal Security: detention without process'], ['r2r-town-15', 'Internal Security: detention without process'],
-      ['r2r-town-4', 'Internal Security: no legal infrastructure'], ['r2r-town-0', 'Internal Security: full legal chain (court AND prison)'],
+      ['r2r-town-5', 'Internal Security: detention without process'], ['r2r-town-25', 'Internal Security: detention without process'],
+      ['r2r-town-7', 'Internal Security: no legal infrastructure'], ['r2r-town-0', 'Internal Security: full legal chain (court AND prison)'],
     ]);
     expectNoSeedFailures(collectSeedFailures(CASES, ([seed, key]) => {
       const s = /** @type {any} */ (bornCensus(seed));
