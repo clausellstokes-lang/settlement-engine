@@ -43,12 +43,15 @@ beforeAll(async () => {
   // with the one named, and 131 the next; they stand for hxd-town-34 and wd-town-1303
   // RE-AIMED 2026-12-23 (81215189b0, R126: most places have one NPC more, so the rumours are dealt among others): of hxd-town-0 on, 163 is the
   // first to quote one, a true bond, and 348 the first dead wrong debt whose maker's line opens with the one named; they stand for 131 and 112
-  born.push({ seed: 'hxd-town-163', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-163', customContent: {} }) });
+  // RE-KEYED 2026-12-23 (d4c98b156a, the cultures; 3d53e4737e, what stands where): neither 163 nor 348 quotes one now. No true bond is quoted by
+  // hxd-town-0 to -1199, nor by the first 400 of hxd-village and hxd-city: of wd-town-0 on, 772 is the first; of hxd-town-0 on, 847 is the first
+  // dead wrong debt whose maker's line opens with the one named
+  born.push({ seed: 'wd-town-772', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'wd-town-772', customContent: {} }) });
   // a birth whose page quotes a whisper of a dead wrong debt, whose maker's line opens with the one named (RUMORS REDESIGN
   // 2: measured, the first of wd-<tier>-0 to -284 to quote one; RUMORS REDESIGN 3, the rumors dealt on the stored seed:
   // wd-town-936, the first of wd-town-0 to -1199; RUMORS REDESIGN 4, the rumors dealt through the one door: wd-town-1303,
   // the first of wd-town-0 on)
-  born.push({ seed: 'hxd-town-348', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-348', customContent: {} }) });
+  born.push({ seed: 'hxd-town-847', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-847', customContent: {} }) });
 }, 240_000);
 
 const COLD_TIES = ['rival', 'enemy', 'political'];

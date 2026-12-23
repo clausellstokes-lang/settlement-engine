@@ -28,14 +28,16 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
-/** The seeds that drop at least one drawn row on the base (B-count's keys). */
+/** The seeds that drop at least one drawn row on the base (B-count's keys). RE-KEYED on 2026-12-23 (RUN 21; 3d53e4737e, what stands
+ *  where): nine hold every rite they draw now. dp-hamlet-7 to -16; dp-town-1, -8, -11, -24, -27 to -38, -52, -78, -82, -146; dp-city-5, -27
+ *  to -52, -70; dp-metropolis-121 to -61: the lowest of each size not yet listed whose old draw drops a row. */
 const DROPPERS = [
   'dp-thorp-1', 'dp-thorp-7', 'dp-thorp-8', 'dp-thorp-10', 'dp-thorp-13', 'dp-thorp-15',
-  'dp-hamlet-0', 'dp-hamlet-6', 'dp-hamlet-7', 'dp-hamlet-9', 'dp-hamlet-12', 'dp-hamlet-14',
+  'dp-hamlet-0', 'dp-hamlet-6', 'dp-hamlet-9', 'dp-hamlet-12', 'dp-hamlet-14', 'dp-hamlet-16',
   'dp-village-1', 'dp-village-2', 'dp-village-4', 'dp-village-5', 'dp-village-9', 'dp-village-14',
-  'dp-town-1', 'dp-town-8', 'dp-town-11', 'dp-town-23', 'dp-town-24', 'dp-town-27',
-  'dp-city-0', 'dp-city-5', 'dp-city-24', 'dp-city-27', 'dp-city-30', 'dp-city-48',
-  'dp-metropolis-32', 'dp-metropolis-58', 'dp-metropolis-83', 'dp-metropolis-105', 'dp-metropolis-113', 'dp-metropolis-121',
+  'dp-town-23', 'dp-town-38', 'dp-town-52', 'dp-town-78', 'dp-town-82', 'dp-town-146',
+  'dp-city-0', 'dp-city-24', 'dp-city-30', 'dp-city-48', 'dp-city-52', 'dp-city-70',
+  'dp-metropolis-32', 'dp-metropolis-58', 'dp-metropolis-61', 'dp-metropolis-83', 'dp-metropolis-105', 'dp-metropolis-113',
 ];
 /** Seeds that drop nothing on the base: they must still draw. */
 const KEEPERS = [

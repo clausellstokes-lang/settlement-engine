@@ -187,6 +187,8 @@ function apply(settlement, change) {
   const handled = new Set(people.filter((p) => rec(p.allegiance).handler === id).map((p) => String(p.id)));
   if (handled.size) {
     const kept = new Map(people.map((p) => [String(p.id), p.allegiance === undefined ? undefined : structuredClone(p.allegiance)])); // copies: the rule writes a handler in place
+    // the removed person's id goes first: where no one else can handle for the pool the rule deals none, and the agent is left with none
+    for (const p of people) if (handled.has(String(p.id))) p.allegiance = { ...rec(p.allegiance), handler: null };
     assignHandlers(people, settlement);
     for (const p of people) {
       const pid = String(p.id);
