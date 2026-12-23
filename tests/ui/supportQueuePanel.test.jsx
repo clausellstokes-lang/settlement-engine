@@ -29,6 +29,7 @@ const POOL = [
 ];
 // Agent thread: BOTH a user-visible reply AND an internal note (agents see all).
 const AGENT_THREAD = [
+  { id: 't-1', author_role: 'user', kind: 'user_reply', visibility: 'user', body: 'It was there last night.' },
   { id: 'e-1', author_role: 'user', kind: 'user_reply', visibility: 'user', body: 'please help' },
   { id: 'e-2', author_role: 'support', kind: 'internal_note', visibility: 'internal', body: 'suspected duplicate of SF-42' },
 ];
@@ -85,6 +86,9 @@ describe('A5 — SupportQueuePanel (agent queue)', () => {
     const Panel = await importPanel();
     render(<Panel />);
     await openTicket();
+    // what was written in the new ticket is read first (263)
+    const opened = screen.getByText('It was there last night.');
+    expect(opened.compareDocumentPosition(screen.getByText('please help')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText('please help')).toBeTruthy();
     // The internal note IS visible to the agent (unlike the owner).
     expect(screen.getByText('suspected duplicate of SF-42')).toBeTruthy();

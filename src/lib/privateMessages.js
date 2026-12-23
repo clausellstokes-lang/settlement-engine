@@ -13,7 +13,7 @@ const FOLDERS = new Set(['inbox', 'sent', 'archive']);
 const SOURCES = new Set(['person', 'site', 'reply']);
 const STATES = new Set(['read', 'unread', 'archived', 'inbox', 'deleted']);
 const WHO = new Set(['anyone', 'id', 'nobody']);
-const CODES = new Set(['mail_off', 'mail_not_found', 'mail_closed', 'mail_wait', 'mail_limit_new', 'mail_limit', 'mail_limit_find', 'mail_limit_report',
+const CODES = new Set(['mail_off', 'mail_not_found', 'mail_closed', 'mail_paused', 'mail_wait', 'mail_limit_new', 'mail_limit', 'mail_limit_find', 'mail_limit_report',
   'mail_words', 'mail_body', 'mail_subject', 'mail_forward', 'mail_state', 'mail_gone']);
 
 /** A call that did not end well: `code` is one of the contract's, or `other`. */
@@ -121,7 +121,8 @@ export async function findPersonToWrite(to) {
 }
 
 /**
- * Send a message: to a public name or an account ID (a new conversation, with its subject) or into a conversation.
+ * Send a message: to a public name or an account ID (a new conversation, with its subject) or into a conversation. `paused` is the
+ * number of the ticket this very message paused the sender's messages with, or null.
  * @param {{ key: string, body: string, to?: string|null, thread?: string|null, subject?: string|null, forward?: { source: string, id: string }|null }} m
  */
 export async function sendPrivateMessage({ key, body, to = null, thread = null, subject = null, forward = null }) {
@@ -130,7 +131,7 @@ export async function sendPrivateMessage({ key, body, to = null, thread = null, 
     p_forward_source: forward?.source ?? null, p_forward_id: forward?.id ?? null,
   }));
   if (!text(row?.thread) || !text(row?.message)) throw new MailError('other');
-  return Object.freeze({ thread: row.thread, message: row.message, at: text(row.at) });
+  return Object.freeze({ thread: row.thread, message: row.message, at: text(row.at), paused: textOrNull(row.paused) });
 }
 
 /** Mark, move or delete the caller's own copies; returns how many changed. @param {string} source @param {string[]} ids @param {string} state */
@@ -165,9 +166,10 @@ function who(v) {
   return /** @type {'anyone'|'id'|'nobody'} */ (v);
 }
 
+/** Who can write to the caller, their own ID and name, and the number of the ticket their messages are paused by, or null. */
 export async function getMyMailSettings() {
   const row = oneRow(await call('get_my_mail_settings'));
-  return Object.freeze({ messagesFrom: who(row?.messages_from), accountId: text(row.account_id), publicName: text(row.public_name).trim() });
+  return Object.freeze({ messagesFrom: who(row?.messages_from), accountId: text(row.account_id), publicName: text(row.public_name).trim(), paused: textOrNull(row.paused) });
 }
 
 /** @param {'anyone'|'id'|'nobody'} from @returns {Promise<'anyone'|'id'|'nobody'>} what the choice now is */

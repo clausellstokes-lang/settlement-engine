@@ -98,8 +98,12 @@ describe('writing', () => {
     expect(rpc).toHaveBeenLastCalledWith('send_private_message', { p_key: 'k1', p_body: '<p>a</p>', p_to: 'SF-1', p_thread: null, p_subject: 'S', p_forward_source: null, p_forward_id: null });
     await mail.sendPrivateMessage({ key: 'k2', body: '<p>b</p>', thread: 't1' });
     expect(rpc).toHaveBeenLastCalledWith('send_private_message', { p_key: 'k2', p_body: '<p>b</p>', p_to: null, p_thread: 't1', p_subject: null, p_forward_source: null, p_forward_id: null });
-    expect(await mail.sendPrivateMessage({ key: 'k3', body: '', to: 'SF-1', subject: 'S', forward: { source: 'site', id: 's1' } })).toEqual({ thread: 't1', message: 'm1', at: 'x' });
+    expect(await mail.sendPrivateMessage({ key: 'k3', body: '', to: 'SF-1', subject: 'S', forward: { source: 'site', id: 's1' } })).toEqual({ thread: 't1', message: 'm1', at: 'x', paused: null });
     expect(rpc.mock.lastCall[1]).toMatchObject({ p_forward_source: 'site', p_forward_id: 's1' });
+  });
+  it('hands on the number of the ticket the send was paused by', async () => {
+    answer([{ thread: 't1', message: 'm1', at: 'x', paused: 'SF-000123' }]);
+    expect(await mail.sendPrivateMessage({ key: 'k', body: 'a', thread: 't1' })).toMatchObject({ paused: 'SF-000123' });
   });
   it('an answer with no message in it is a failure', async () => {
     answer([]);
@@ -127,7 +131,9 @@ describe('acts and settings', () => {
   });
   it('reads and sets who can write; an answer that is none of the three is a failure', async () => {
     answer([{ messages_from: 'id', account_id: 'SF-1', public_name: 'Ben' }]);
-    expect(await mail.getMyMailSettings()).toEqual({ messagesFrom: 'id', accountId: 'SF-1', publicName: 'Ben' });
+    expect(await mail.getMyMailSettings()).toEqual({ messagesFrom: 'id', accountId: 'SF-1', publicName: 'Ben', paused: null });
+    answer([{ messages_from: 'id', account_id: 'SF-1', public_name: 'Ben', paused: 'SF-000123' }]);
+    expect(await mail.getMyMailSettings()).toMatchObject({ paused: 'SF-000123' });
     answer('nobody');
     expect(await mail.setMyMailFrom('nobody')).toBe('nobody');
     expect(rpc).toHaveBeenLastCalledWith('set_my_mail_from', { p_from: 'nobody' });
@@ -146,7 +152,7 @@ describe('acts and settings', () => {
 });
 
 describe('a refusal', () => {
-  it.each(['mail_off', 'mail_not_found', 'mail_closed', 'mail_limit_new', 'mail_limit', 'mail_limit_find', 'mail_limit_report', 'mail_words',
+  it.each(['mail_off', 'mail_not_found', 'mail_closed', 'mail_paused', 'mail_limit_new', 'mail_limit', 'mail_limit_find', 'mail_limit_report', 'mail_words',
     'mail_body', 'mail_subject', 'mail_forward', 'mail_state', 'mail_gone'])('%s is handed on by its code', async (code) => {
     refuse(code);
     await expect(mail.sendPrivateMessage({ key: 'k', body: 'a', thread: 't' })).rejects.toMatchObject({ name: 'MailError', code });

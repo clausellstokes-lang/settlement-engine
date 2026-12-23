@@ -27,6 +27,7 @@ import { deleteWords, refusalWords } from '../../src/copy/privateMessages.js';
 const PERSON = mailRow();
 const OTHER = mailRow({ id: 't2', who: 'MarrowQuill', subject: 'Thank you', excerpt: 'Just what we needed.', unread: false, at: '2026-12-20T20:00:00Z' });
 const ALL = [PERSON, OTHER, REPLY_ROW, SITE_ROW];
+const toTicket = vi.fn();
 /** @type {any} */
 let log;
 beforeEach(() => { usedTool.mockReset(); log = vi.spyOn(console, 'error').mockImplementation(() => {}); });
@@ -38,7 +39,7 @@ const press = (name) => act(async () => { fireEvent.click(typeof name === 'objec
 const tick = (name) => fireEvent.click(screen.getByRole('checkbox', { name }));
 async function open(mail = mailBox(ALL), to = undefined) {
   await act(async () => {
-    render(<OperatorMessagesProvider mail={mail} readSiteMessage={vi.fn().mockResolvedValue(SITE_MESSAGE)}><AccountMessagesSection to={to} /></OperatorMessagesProvider>);
+    render(<OperatorMessagesProvider mail={mail} readSiteMessage={vi.fn().mockResolvedValue(SITE_MESSAGE)}><AccountMessagesSection to={to} onTicket={toTicket} /></OperatorMessagesProvider>);
   });
   return mail;
 }
@@ -577,6 +578,94 @@ describe('what is counted', () => {
     await press('Delete');
     await press('Delete');
     expect(counted()).toEqual([]);
+  });
+});
+
+describe('the pause', () => {
+  const LINE = "You can't send private messages until your ticket SF-000123 is resolved.";
+  const settings = (paused, over = {}) => vi.fn().mockResolvedValue({ messagesFrom: 'anyone', accountId: 'SF-7654321', publicName: 'Ann_Writes', paused, ...over });
+  const none = (...words) => { for (const w of words) expect(screen.queryByRole('button', { name: w })).toBeNull(); };
+  /** The line stands once, and its press is Account, Support. */
+  const stands = async () => {
+    expect(screen.getAllByText(LINE)).toHaveLength(1);
+    toTicket.mockClear();
+    await press('Open the ticket');
+    expect(toTicket).toHaveBeenCalledTimes(1);
+  };
+
+  it('stands in the place of the writing area; the list, the folders and the foot stand as they were', async () => {
+    const mail = await open(mailBox(ALL, { getMyMailSettings: settings('SF-000123') }));
+    expect(names()).toHaveLength(4);
+    expect(screen.queryByText(LINE)).toBeNull();
+    expect(button('Anyone')).toBeTruthy();
+    await press('Write a message');
+    await stands();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    none('Send', 'Find');
+    await press('Back to messages');
+    expect(names()).toHaveLength(4);
+    expect(mail.findPersonToWrite).not.toHaveBeenCalled();
+  });
+
+  it('stands in the place of Reply and Forward in a conversation; the rest can be done as before', async () => {
+    const mail = await open(mailBox(ALL, { getMyMailSettings: settings('SF-000123') }));
+    await press(/^BenOfTheHill: Your crisis/);
+    await stands();
+    none('Reply', 'Forward');
+    for (const w of ['Report', 'Mark unread', 'Delete', 'Block']) expect(button(w)).toBeTruthy();
+    await press('Archive');
+    expect(lastState(mail)).toEqual(['person', ['t1'], 'archived']);
+  });
+
+  it('stands in the place of Forward under a message of the site; "Reply in Support" stands', async () => {
+    await open(mailBox(ALL, { getMyMailSettings: settings('SF-000123') }));
+    await press(/^SettlementForge: A note about your gallery item/);
+    await stands();
+    none('Forward');
+    expect(button('Reply in Support')).toBeTruthy();
+  });
+
+  it('says one thing where the other person has not answered either', async () => {
+    await open(mailBox(ALL, { getMyMailSettings: settings('SF-000123'), getMyMailThread: vi.fn().mockResolvedValue({ ...THREAD, waits: true }) }));
+    await press(/^BenOfTheHill: Your crisis/);
+    await stands();
+    expect(screen.queryByText('You can write again once BenOfTheHill answers.')).toBeNull();
+  });
+
+  it('begins with the answer of the send that started it: that message is sent, and no other can be written', async () => {
+    await open(mailBox(ALL, { sendPrivateMessage: vi.fn().mockResolvedValue({ thread: 't1', message: 'm9', at: 'x', paused: 'SF-000123' }) }));
+    await press(/^BenOfTheHill: Your crisis/);
+    await press('Reply');
+    await type('<p>Come and play on Friday.</p>');
+    await press('Send');
+    expect(screen.getByText('Sent.')).toBeTruthy();
+    await stands();
+    none('Reply', 'Forward');
+    await press('Back to messages');
+    await press('Write a message');
+    await stands();
+  });
+
+  it('a send refused by it asks for the ticket\'s number, and the line takes the place of the writing area', async () => {
+    const asked = settings(null);
+    const mail = await open(mailBox(ALL, { getMyMailSettings: asked, sendPrivateMessage: refuse('mail_paused') }));
+    await press(/^BenOfTheHill: Your crisis/);
+    await press('Reply');
+    await type('<p>Come and play on Friday.</p>');
+    asked.mockResolvedValue({ messagesFrom: 'anyone', accountId: 'SF-7654321', publicName: 'Ann_Writes', paused: 'SF-000123' });
+    await press('Send');
+    await stands();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(mail.sendPrivateMessage).toHaveBeenCalledTimes(1);
+    await press('Back to messages'); // nothing is left to ask about
+    expect(names()).toHaveLength(4);
+  });
+
+  it('over, everything is there again', async () => {
+    await open();
+    await press('Write a message');
+    expect(button('Find')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Open the ticket' })).toBeNull();
   });
 });
 

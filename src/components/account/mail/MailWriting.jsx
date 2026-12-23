@@ -19,9 +19,9 @@ const WRITING = Object.freeze({ name: W.message, clean: cleanMessage, written: c
  * left: `leaveRef` is handed the page's own ways out. A name the page was opened with (`begin`) stands in the field, looked up once. The same words sent again after a failure carry the same key, so nothing is
  * sent twice; other words carry a new one.
  * @param {{ mail: any, thread?: string|null, forward?: null|{ source: string, id: string, shown: any, subject: string }, begin?: string, off?: boolean, leaveRef: { current: null|((go: () => void) => void) },
- *   onSent: (sent: any) => void, onCancel: () => void }} props
+ *   onSent: (sent: any) => void, onPaused: () => Promise<void>, onCancel: () => void }} props
  */
-export default function MailWriting({ mail, thread = null, forward = null, begin = '', off = false, leaveRef, onSent, onCancel }) {
+export default function MailWriting({ mail, thread = null, forward = null, begin = '', off = false, leaveRef, onSent, onPaused, onCancel }) {
   const id = useId();
   const [to, setTo] = useState(begin);
   const [name, setName] = useState(/** @type {string|null} */ (null));
@@ -89,6 +89,8 @@ export default function MailWriting({ mail, thread = null, forward = null, begin
       onSent(sent);
     } catch (caught) {
       console.error('A message was not sent:', caught);
+      // paused since the page was read: the page asks for the ticket's number, and its line takes the place of this
+      if (/** @type {any} */ (caught)?.code === 'mail_paused') await onPaused();
       setFault(refusalWords(/** @type {any} */ (caught)?.code));
       setBusy(false);
     }

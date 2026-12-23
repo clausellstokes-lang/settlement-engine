@@ -17,8 +17,9 @@ import MailList from './mail/MailList.jsx';
 import MailConversation from './mail/MailConversation.jsx';
 import MailWriting from './mail/MailWriting.jsx';
 import MailSettings from './mail/MailSettings.jsx';
-import { Choice, Said, TALL } from './mail/MailParts.jsx';
+import { Choice, Paused, Said, TALL } from './mail/MailParts.jsx';
 import { MAIL_WORDS as W, refusalWords } from '../../copy/privateMessages.js';
+import { GHOST_LINE } from './accountTheme.js';
 import { isPublicName } from '../../lib/routes.js';
 
 const FOLDERS = /** @type {const} */ (['inbox', 'sent', 'archive']);
@@ -49,7 +50,7 @@ function after(row, state, folder) {
   return { ...row, archived: state === 'archived' };
 }
 
-function MessagesPage({ onReply, to }) {
+function MessagesPage({ onReply, onTicket, to }) {
   const { owner, counts, unreadCount, refresh, drop, mail, readSiteMessage } = useOperatorMessages();
   // a name in the address opens the writing page, once: loaded again or come back to, the entry's own screen stands
   const [screen, setScreen] = useState(() => /** @type {Screen} */ ({ folder: 'inbox', source: null, open: null,
@@ -58,6 +59,8 @@ function MessagesPage({ onReply, to }) {
   const [said, setSaid] = useState(/** @type {null|{ words: string, bad?: boolean }} */ (null));
   const [settings, setSettings] = useState(/** @type {any} */ (null));
   const off = settings?.messagesFrom === 'nobody';
+  // the number of the ticket one's messages are paused by, from the settings or from the answer of the send that began it
+  const [paused, setPaused] = useState(/** @type {string|null} */ (null));
   const [settingsFailed, setSettingsFailed] = useState(false);
   const [blocks, setBlocks] = useState(/** @type {any[]} */ ([]));
   const leaveRef = useRef(/** @type {any} */ (null));
@@ -94,10 +97,12 @@ function MessagesPage({ onReply, to }) {
     .catch((/** @type {any} */ e) => console.error('Messages, the people blocked:', e)), [mail]);
   const readSettings = useCallback(() => {
     setSettingsFailed(false);
-    return mail.getMyMailSettings().then((/** @type {any} */ s) => { if (alive.current) setSettings(s); })
+    return mail.getMyMailSettings().then((/** @type {any} */ s) => { if (alive.current) { setSettings(s); setPaused(s.paused); } })
       .catch((/** @type {any} */ e) => { console.error('Messages, the settings:', e); if (alive.current) setSettingsFailed(true); });
   }, [mail]);
   useEffect(() => { readSettings(); readBlocks(); }, [readBlocks, readSettings]);
+
+  const sentOne = (/** @type {any} */ sent) => { if (sent?.paused) setPaused(sent.paused); load(); };
 
   // back on the list, the keyboard stands where it was: on the row that was opened
   const cameFrom = useRef(/** @type {string|null} */ (null));
@@ -133,22 +138,27 @@ function MessagesPage({ onReply, to }) {
     return (
       <div className="mail">
         <h3 className="mail-subject">{writing.forward ? W.forward : W.write}</h3>
-        <MailWriting mail={mail} forward={writing.forward} begin={writing.to} off={off} leaveRef={leaveRef} onCancel={() => close({ writing: null })}
-          onSent={() => {
+        {paused ? (
+          <>
+            <Button variant="ghost" onClick={() => close({ writing: null })} style={{ alignSelf: 'flex-start', ...GHOST_LINE.md, ...TALL }}>{W.back}</Button>
+            <Paused ticket={paused} onTicket={onTicket} />
+          </>
+        ) : <MailWriting mail={mail} forward={writing.forward} begin={writing.to} off={off} leaveRef={leaveRef} onPaused={readSettings} onCancel={() => close({ writing: null })}
+          onSent={(sent) => {
             leaveRef.current = null;
             // a forward sent ends on the list, and Back from there is the conversation it came from
             if (open) go({ writing: null, open: null }, { replace: true }); else close({ writing: null });
-            setSaid({ words: W.sentSaid }); load();
-          }} />
+            setSaid({ words: W.sentSaid }); sentOne(sent);
+          }} />}
       </div>
     );
   }
   if (open) {
     return (
       <div className="mail">
-        <MailConversation key={`${open.source}:${open.id}`} mail={mail} readSiteMessage={readSiteMessage} open={open} act={act} messagesOn={settings ? !off : null}
+        <MailConversation key={`${open.source}:${open.id}`} mail={mail} readSiteMessage={readSiteMessage} open={open} act={act} messagesOn={settings ? !off : null} paused={paused} onTicket={onTicket} onPaused={readSettings}
           leaveRef={leaveRef} onBack={() => close({ open: null })} onForward={(forward) => go({ writing: { forward } })} onReplyInSupport={onReply}
-          onAnswered={load} onBlocked={() => { readBlocks(); refresh({ anew: true }); }} />
+          onAnswered={sentOne} onBlocked={() => { readBlocks(); refresh({ anew: true }); }} />
       </div>
     );
   }
@@ -196,7 +206,7 @@ function MessagesPage({ onReply, to }) {
 }
 
 /** Another person signed in begins the page anew: nothing of the one before stays drawn. */
-export default function AccountMessagesSection({ onReply, to }) {
+export default function AccountMessagesSection({ onReply, onTicket, to }) {
   const { epoch } = useOperatorMessages();
-  return <Section title="Messages"><MessagesPage key={epoch} onReply={onReply} to={to} /></Section>;
+  return <Section title="Messages"><MessagesPage key={epoch} onReply={onReply} onTicket={onTicket} to={to} /></Section>;
 }

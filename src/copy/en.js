@@ -1144,6 +1144,7 @@ export const en = Object.freeze({
     commentsMoreFail:  'More comments did not load. Try again.',
     commentPostFail:   'The comment was not posted. Try again.',
     commentTooMany:    'The comment was not posted: too many this hour. Try again later.',
+    commentPaused:     "You can't comment until your ticket {ticket} is resolved. It's in your account, under \u201cSupport\u201d.",
     replyPostFail:     'The reply was not posted. Try again.',
     replyUnread:       'Your reply was posted. Reload the page to see it.',
     commentDeleteFail: 'The comment was not deleted. Try again.',

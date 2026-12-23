@@ -105,23 +105,6 @@ describe('GalleryModerationPanel: a reported private message (263)', () => {
     expect(container.textContent).not.toMatch(/null|undefined/); // anchored: the writer's line was found above
   });
 
-  test('a message flagged automatically says so, with its count and its date', async () => {
-    let reports = [{ automatic: 'many_people', count: 7, at: '2026-12-23T12:00:00Z' }];
-    rpc.mockImplementation((fn) => Promise.resolve({ data: fn === 'list_open_report_targets' ? [{ ...queue[0], reasons: ['repeated_message'] }] : { ...answer, reports }, error: null }));
-    const Panel = await importPanel();
-    const many = render(<Panel />);
-    expect(await screen.findByText('Repeated message')).toBeTruthy();
-    fireEvent.click(await screen.findByRole('button', { name: 'Read' }));
-    expect(await screen.findByText('Flagged automatically: the same message to 7 people within a day. 23 Dec 2026')).toBeTruthy();
-    expect(screen.queryByText(/Reported by/)).toBeNull();
-    many.unmount();
-    reports = [{ automatic: 'one_person', count: 3, at: '2026-12-23T12:00:00Z' }, ...answer.reports];
-    render(<Panel />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Read' }));
-    expect(await screen.findByText('Flagged automatically: the same message to one person, 3 times within a day. 23 Dec 2026')).toBeTruthy();
-    expect(screen.getByText(/Reported by BenOfTheHill/)).toBeTruthy();
-  });
-
   test('a refused read is said, and shows nothing', async () => {
     rpc.mockImplementation((fn) => Promise.resolve(fn === 'list_open_report_targets' ? { data: queue, error: null } : { data: null, error: { message: 'Only admins can read reported messages' } }));
     const Panel = await importPanel();

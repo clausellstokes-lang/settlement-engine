@@ -25,6 +25,7 @@ export const MAIL_WORDS = Object.freeze({
   nobodyLine: "No one can find you or write to you, and you can't write to anyone. SettlementForge can still write to you.",
   yourId: 'Your account ID', yourIdUse: 'Give it to people who should be able to write to you.', copy: 'Copy', copied: 'Copied',
   blockedPeople: 'Blocked',
+  openTicket: 'Open the ticket',
   reason: 'Reason', notes: 'Notes', sendReport: 'Send report',
   leaveTitle: 'Leave this page?', leaveBody: 'Your changes are not saved and will be lost.', keep: 'Keep editing', discard: 'Discard changes',
 });
@@ -62,6 +63,8 @@ export function whoLine(from, name) {
   return from === 'id' ? MAIL_WORDS.idLine : MAIL_WORDS.nobodyLine;
 }
 
+/** While one's messages are paused: the number of the ticket that decides. @param {string} ticket */
+export const pausedWords = (ticket) => `You can't send private messages until your ticket ${ticket} is resolved.`;
 /** To the one who wrote by a public name and waits for the answer. @param {string} name */
 export const waitsWords = (name) => `You can write again once ${name} answers.`;
 /** To the one who was written to by their public name and has not answered. @param {string} name */

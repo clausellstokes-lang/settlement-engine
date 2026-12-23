@@ -485,6 +485,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
       {section === 'messages' && (
         <AccountMessagesSection
           to={routeWriteTo}
+          onTicket={() => navigate('account', { search: '?section=support', scroll: false })}
           onReply={(message) => navigate('account', {
             search: `?section=support&message=${encodeURIComponent(message.id)}`,
             scroll: false,

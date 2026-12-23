@@ -70,7 +70,7 @@ function isUndeployedRpc(e) {
 }
 
 /**
- * A reported private message (263): its words, its subject (an answer has none: the subject is its opener's), who wrote it, and who reported it or that it was flagged automatically. The words are read by one call that
+ * A reported private message (263): its words, its subject (an answer has none: the subject is its opener's), who wrote it and who reported it. The words are read by one call that
  * leaves its line in the audit log, so they are asked for by a press and never with the list. The server gives them without a tag.
  */
 function ReportedMessage({ message, mobile }) {
@@ -89,17 +89,11 @@ function ReportedMessage({ message, mobile }) {
           <p style={words}>{copy.body}</p>
         </>
       )}
-      {(Array.isArray(message.reports) ? message.reports : []).map((report) => (report.automatic ? (
-        <div key={`automatic:${report.at}`} style={small}>
-          {report.automatic === 'one_person'
-            ? `Flagged automatically: the same message to one person, ${report.count} times within a day.`
-            : `Flagged automatically: the same message to ${report.count} people within a day.`} {formatDate(report.at)}
-        </div>
-      ) : (
+      {(Array.isArray(message.reports) ? message.reports : []).map((report) => (
         <div key={`${report.account_id}:${report.at}`} style={small}>
           Reported by {who(report)}, {formatDate(report.at)}: {human(report.reason)}{report.note ? `. ${report.note}` : ''}
         </div>
-      )))}
+      ))}
     </div>
   );
 }
@@ -195,7 +189,7 @@ function UnifiedReportQueue() {
                   {!t.is_public && t.kind !== 'message' && <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>not public</span>}
                 </div>
                 <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 }}>
-                  {(Array.isArray(t.reasons) ? t.reasons : []).map(r => (r === 'repeated_message' ? 'Repeated message' : human(r))).join(', ')}
+                  {(Array.isArray(t.reasons) ? t.reasons : []).map(r => human(r)).join(', ')}
                 </div>
                 {t.kind === 'message' && read[t.target_id] && <ReportedMessage message={read[t.target_id]} mobile={mobile} />}
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: SP.sm }}>
