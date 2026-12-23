@@ -632,8 +632,7 @@ describe('the browser\'s Back', () => {
     await open();
     await press(/^BenOfTheHill: Your crisis/);
     await press(screen.getAllByRole('button', { name: 'Forward' })[1]);
-    expect(here().at).toBe('inbox||person:t1|write:m2');
-    expect(JSON.stringify(window.history.state)).not.toMatch(/crisis|BenOfTheHill|night/i);
+    expect(window.history.state).toEqual({ screens: { messages: { of: 'user-a', at: 'inbox||person:t1|write:m2', n: 2 } } });
     cleanup();
     await open();
     expect(document.querySelector('.mail-thread')).toBeTruthy();

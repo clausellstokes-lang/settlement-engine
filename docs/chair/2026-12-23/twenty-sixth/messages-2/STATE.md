@@ -1,6 +1,6 @@
-# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 09:14 UTC)
+# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 09:58 UTC)
 
-AT WORK. Points 1, 2, 3, 5 and 7 of the order are built. Point 4 (Back) waits for lane/rulings-2026-12-23, not on GitHub yet.
+ENDED. All seven points of the order are built; the page waits for file 263 alone.
 The seat's context began once with a summary; the common page, the order and this file were read again.
 
 ## CONTRACT CHANGED
@@ -17,7 +17,14 @@ The seat's context began once with a summary; the common page, the order and thi
 - ad7ff0fff8: e2e/private-messages.spec.js, the whole road at 390 and 1280, the calls answered by the spec.
 - acb8547cbe: the plain merge of lane/messages-1-2026-12-23 at 9333cfd517, nothing met. Its later tip 33b162350c changes its STATE alone.
 - 51718755be: the forward's words. 091daab6c7: six pins. c6cac69581, 703ccc1a95, 0b90af394b: figures.
-
+- fc3dcead7e: the one plain merge of lane/rulings-2026-12-23 at 9157060118, and Back on it.
+  - A folder, a source, an opened conversation and the writing page are each a screen of src/hooks/useScreenSteps.js. Back goes back one, Forward
+    goes on; "Back to messages", "Cancel" and a message sent leave the entry they added. A draft half written asks before Back leaves it.
+  - A forward sent ends on the list; Back from there is the conversation it came from.
+  - The page loaded again stands where it stood; a forward loaded again opens its conversation. The browser's entry holds ids alone, never a
+    word of a message, and another person signed in does not find them.
+  - Met in the merge, both sides kept: src/components/OutputContainer.jsx (the page counts and the town page's count beside Back),
+    e2e/dossier-bar-one-row.spec.js and e2e/edit-mode-verbs-in-the-box.spec.js; the three run green, the two specs at every width they name.
 - The refusal of words the site does not take: "This message can't be sent. If this is wrong, write to Support." (the chair's word of 09:20 UTC).
 - The brass plate's words whole (the chair's word of 09:10 UTC; the commit "The brass plate's words stand whole"): looked at 390, 1024 and
   1440 at three dots a pixel, "Sign in" and a name with g, y, p, j and q; every word and slip measured where it was. At 390 the letters are 12 px
@@ -29,6 +36,7 @@ The seat's context began once with a summary; the common page, the order and thi
 - Paper, hairlines, ink blots; no box, no card, no rounded corner. The number reads "Wanderer (3)" at 1280, the circle and "(3)" at 390.
 - Nothing scrolls sideways. Every press is 44 px high; the editor's tools and the question's answers were 40 and are 44 here now.
 - Mended from the pictures: the delete question stood beside "Select all", it has its own line; a field's name touched its field's ring.
+- Six of the states again after the rulings came in, at both widths: a faint blot behind each choice not chosen, nothing moved.
 
 ## RED AND WHY (none is of this lane)
 - tests/components/phoneChromeFloor.census.test.js: /admin 68 -> 69, the staff's reading of a reported message (a043818ea0).
@@ -36,11 +44,14 @@ The seat's context began once with a summary; the common page, the order and thi
   sourceCitationIntegrity (2). None names a file of this lane.
 - Red on lane/join-all-2026-12-23 at 2b62c7e01f as here: tests/ui/dossierRailLive.test.jsx (3: the two folds, the running line),
   tests/components/launchLock.libraryHeaderLanding.test.jsx (1: LandingBelowFold).
+- tests/lint/negativeAssertionAnchor.walker.test.js: tests/build/injectGalleryMeta.test.js and tests/build/metaShell.test.js, as they came with
+  lane/rulings-2026-12-23.
 
 ## NOT BUILT
-- Point 4, Back: see the top.
+- Nothing the order names.
 
 ## FOR THE CHAIR
+- The join of this lane brings lane/rulings-2026-12-23 whole; of the joined copy it holds what came by MESSAGES 1's first end (8487632c2a) and no more.
 - File 263 must be applied before these pages go live: the counts and the lists have no other road, and the number stays away without it.
 - The Guide's line on "Messages" reads as the chair gave it at 08:47 UTC (e131f3962e); it stands in HowToUse.jsx alone.
 - Deleted: src/components/account/GalleryCommentNoticeList.jsx; its rows are rows of the one list. Its "Clear" is the list's "Delete".
@@ -79,12 +90,7 @@ The seat's context began once with a summary; the common page, the order and thi
 - A search of the messages; a link from a person's page to "Write a message".
 
 ## NOT FOUND
-- Nothing the order names is missing but lane/rulings-2026-12-23.
+- Nothing.
 
 ## RESUME PLAN
-1. `git ls-remote origin refs/heads/lane/rulings-2026-12-23`; when its tip begins "THE RULINGS STAND:", merge it once, plainly.
-2. Its Messages section and src/hooks/useScreenSteps.js show the manner: make `screen` of AccountMessagesSection.jsx (folder, source, open,
-   writing) its screens; the browser's Back goes back one. A draft half written still asks. Add cases to tests/ui/privateMessages.test.jsx
-   and a step to e2e/private-messages.spec.js.
-3. Run by name: the four files above, the e2e spec through a scratch config, usageCodes.walker, phoneChromeFloor.
-4. Point 4 leaves NOT BUILT; the last commit's message begins "MESSAGES 2 ENDS:".
+1. Nothing is left on this lane. The join takes it; then phoneChromeFloor's /admin reads 69 as MESSAGES 1 has set it (0634b10a4c).
