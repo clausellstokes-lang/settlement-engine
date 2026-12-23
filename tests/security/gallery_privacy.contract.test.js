@@ -199,11 +199,12 @@ describe('gallery client chronicle contract', () => {
     expect(src).toMatch(/\['dm_notes', 'ai_notes'\]\.includes\(t\.id\) && readOnly && !saveId/);
   });
 
-  it('discloses the public chronicle in the share flow', () => {
+  // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23, "Chronicles does not show in shared"): no chronicle is public, so the line that told of one is
+  // gone; was: the line names the settlement's chronicle, each event's title and summary
+  it('the share flow says what is public, and tells of no chronicle', () => {
     const share = readFileSync(SHARING_WORDS, 'utf8');
-    // RE-AIMED to the ruled line (row 35 of the apple pass, ruled by the chair at 12:18 UTC on 2026-12-19): the Gallery page shows each event's title and summary
-    // and since row 202 of the second pass the same line names the maker's public name and picture before the chronicle
-    expect(share).toMatch(/The Gallery page shows your public name and picture, and your settlement\u2019s chronicle: each event\u2019s title and summary\./);
+    expect(share).toMatch(/The Gallery page shows your public name and picture\./);
+    expect(share).not.toMatch(/event\u2019s title and summary/); // anchored: the same source is found to hold the line above
   });
 });
 

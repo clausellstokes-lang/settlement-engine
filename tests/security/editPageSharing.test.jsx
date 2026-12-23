@@ -249,12 +249,14 @@ describe('G-P5: "up to date" only where the shared page shows what the maker\'s 
   // (the press wrote the hides back with the mode taken out); now the press writes no hide at all: G-P10 (a) below.
 });
 
-describe('THE CHRONICLE\'S LINE (a line of privacy; the chair\'s ruling of 17:38 UTC)', () => {
+describe('THE LINE OF WHAT A PUBLIC PAGE SHOWS OF THE MAKER (a line of privacy; the chair\'s ruling of 17:38 UTC)', () => {
   test('shown while Public is chosen, letter for letter; not on Private, whose read sends no chronicle', async () => {
     // RE-AIMED by the chair's word (NEW WORDS 4, row 202): the long line where the record cannot say it holds no event; the short one
     // where it says so
+    // RE-AIMED (CHRONICLE 1, D; the owner's word of 2026-12-23): no shared page has a chronicle, so one line stands, whatever the record holds
     for (const [over, line, words] of [
-      [{}, SHARING.chronicleLine, 'Your email stays private. The Gallery page shows your public name and picture, and your settlement\u2019s chronicle: each event\u2019s title and summary.'],
+      [{}, SHARING.publicYouLine, 'Your email stays private. The Gallery page shows your public name and picture.'],
+      [{ campaignState: { phase: 'canon', eventLog: [{ id: 'e1', narrativeSummary: 'The bridge fell.' }] } }, SHARING.publicYouLine, 'Your email stays private. The Gallery page shows your public name and picture.'],
       [{ campaignState: { eventLog: [] } }, SHARING.publicYouLine, 'Your email stays private. The Gallery page shows your public name and picture.'],
     ]) {
       await mount({ id: 'zq-save', gallery_share_dm: false, ...over }, null);
