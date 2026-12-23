@@ -421,7 +421,7 @@ describe('K4 THE DEPENDENCY METRIC (§6: a named, enemy-targetable fragility)', 
     });
     const line = magicDependencySentence(hungryCity(), substitution);
     expect(line).toContain('Vashad');
-    expect(line).toContain('percent');
+    expect(line).toMatch(/about \d+ per cent of what it eats each day/);
     expect(line).toContain('reagents keep arriving');
     expect(magicDependencySentence(hungryCity(), null)).toBe(null);
   });
