@@ -85,7 +85,7 @@ const widestOf = (pub) => {
  * The places: LASTING-RULED.md's three (Radhawadi lasting only; Albaminus both; Kabahchihua the captured hall under
  * Tolerated), Kilwood (both, under 200 years), and two places merited by LASTING alone whose standing opens on the place
  * (Bergstadt under 200 years, Tenoco over), found by seed search on the visitor pool. [seed, size].
- * RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): three no longer hold their merits; the lowest of each family that does: visitor-village-8 -> -185
+ * RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where, and 3f08e515fe, the past): three no longer hold their merits; the lowest of each family that does: visitor-village-8 -> -185
  * (both merits), visitor-hamlet-55 -> -155 (LASTING alone, under 200 years, the standing opening on the place),
  * visitor-village-13 -> -154 (the same, over 200 years).
  */

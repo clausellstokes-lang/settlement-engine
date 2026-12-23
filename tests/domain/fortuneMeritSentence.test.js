@@ -60,7 +60,7 @@ const WIDEST = [
 ].filter((address) => isHideable(address));
 
 /**
- * The six places of PAGES.md (the ruled draft's instrument): [seed, size, dials]. RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): three no longer
+ * The six places of PAGES.md (the ruled draft's instrument): [seed, size, dials]. RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where, and 3f08e515fe, the past): three no longer
  * hold the merit; the lowest of each family that does: hxd-metropolis-73 -> -10 (the recent band), visitor-village-8 -> -1 and
  * visitor-town-97 -> -3 (the generation).
  */
