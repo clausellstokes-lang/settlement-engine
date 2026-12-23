@@ -133,6 +133,7 @@ export const ALLOWANCES = Object.freeze([
   { id: 'church-embedded', unit: '127c', source: 'power/rulingStructure.js:598 -> powerStructure', pages: ['owner', 'players'], re: /Church institutions are well-embedded in civic life/ },
   { id: 'woodcarver-church', unit: '127c', source: 'institutionalCatalog.js / institutionDescVariants.js (Woodcarver) -> institutions[].desc', pages: ['owner', 'players'], re: /sacred images and reliquaries/ },
   { id: 'church-land', unit: '127c', source: 'factionDynamics.js:764 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Church land exemptions and the church's rules/ },
+  { id: 'church-charities', unit: '127c', source: 'factionDynamics.js:775 -> powerStructure.factionRelationships[].narrative', pages: ['owner', 'players'], re: /Merchants pay for churches, (?:charities|hospitals) and indulgences/ },
   { id: 'church-endowment', unit: '127c', source: 'institutionDescVariants.js (Almshouse) -> institutions[].desc', pages: ['owner', 'players'], re: /church endowment/i },
   { id: 'parish-priest-rites', unit: '127c', source: 'institutionServices.js (Access to parish church) -> availableServices', pages: ['owner', 'players'], re: /said by the parish priest/ },
   { id: 'npc-no-say-church', unit: '127c', source: 'npcStructureVariants.js -> npcs[] constraint', pages: ['owner'], re: /no say over the church or its clergy/ },
@@ -152,7 +153,9 @@ export const ALLOWANCES = Object.freeze([
 // THE LAW OF THE SEAT AND THE RULERS' TITLES BY PEOPLE (RUN 2, 2026-12-22; RULE-OF-THE-SEAT, R83): 11 -> 8. Three allowances read no line of
 // the grid any more and leave by this file's law: office-alderman, church-temporal and council-aldermen, which a settlement born today,
 // whose government is no power and whose ruler takes the people's own title, does not print.
-export const ALLOWANCE_CEILING = 8;
+// EVERY MAJOR POWER FOR EVERY SETTLEMENT (R126, 81215189b0; named by the twenty-sixth chair, 2026-12-23): 8 -> 9. The merchants and the
+// faith now stand beside each other in dp-town-1, so the old line two branches under church-land's prints there: church-charities.
+export const ALLOWANCE_CEILING = 9;
 
 /**
  * Judge one page's views. @param {Record<string, string[]>} views @param {string} culture @param {RegExp} frozen

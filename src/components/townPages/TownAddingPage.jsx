@@ -22,6 +22,7 @@ import { TOWN_PAGE_WORDS as W, exportLine, importLine, refusalLine, mayStopLine,
 import '../../styles/editKit.css';
 import '../../styles/editKitPage.css';
 import './townPages.css';
+import SaveLine from './SaveLine.jsx';
 import TownPersonPage from './TownPersonPage.jsx';
 import TownBacksPage from './TownBacksPage.jsx';
 import TownPowersPage from './TownPowersPage.jsx';
@@ -312,6 +313,7 @@ function AddingPage({ kind, saveId, onClose }) {
     <Surface as="section" className="lk-page ek-page tp-page" aria-label={heading} data-town-page={kind}>
       <div className="ek-page__top">
         <h2 className="ek-page__heading">{heading}</h2>
+        <SaveLine inRail={inRail} acts={acts} lead={W.savePlaceNames} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, town)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, town)}</p> : (
@@ -320,12 +322,12 @@ function AddingPage({ kind, saveId, onClose }) {
             {searchField}
             <RedKey town={town} />
             {kind === 'trade' && (
-              <div className="tp-sizes" role="group" aria-label={W.sides}>
+              <div className="tp-sizes" role="group" aria-label={W.sides} data-blot-set="">
                 {[['export', W.exports], ['import', W.imports]].map(([id, words]) => <Button key={id} size="sm" variant={side === id ? 'primary' : 'ghost'} aria-pressed={side === id} onClick={() => setSide(id)}>{words}</Button>)}
               </div>
             )}
             {kind === 'institution' && (
-              <div className="tp-sizes" role="group" aria-label={W.sizes}>
+              <div className="tp-sizes" role="group" aria-label={W.sizes} data-blot-set="">
                 {[null, ...SIZES].map((id) => (
                   <Button key={id || 'all'} size="sm" variant={size === id ? 'primary' : 'ghost'} aria-pressed={size === id} onClick={() => setSize(id)}>{id ? sizeWord(id) : ALL_SIZES}</Button>
                 ))}

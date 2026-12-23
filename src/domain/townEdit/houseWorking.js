@@ -27,6 +27,7 @@ import { isMaterializedCustomContent } from '../content/customContentSemanticAut
 import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
+import { CARD_KINDS } from '../display/cardKinds.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -226,7 +227,8 @@ export function labelKey(item) {
  * A plain object is walked key by key; a string, a number or a list with no rule is one unit.
  * THE LIMIT ON QUARRELS (the chair, 01:24 UTC on 2026-12-19): a quarrel is keyed by its two `parties`, unordered (as
  * the simulator's `power/conflicts.js` pairs them), so a quarrel the working cannot draw, which neither working
- * holds, stays as the record holds it through every change, also when the change moves another quarrel.
+ * holds, stays as the record holds it through every change, also when the change moves another quarrel. A quarrel the
+ * maker changed stays likewise (`makersQuarrelsAside`), and one the maker wrote words on (`wordedQuarrelsStay`).
  * @type {Readonly<Record<string, 'whole' | ((item: Rec) => string)>>}
  */
 export const UNIT_RULES = Object.freeze({
@@ -358,6 +360,61 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
   return next;
 }
 
+/** A record's two homes of conflicts, where it has them. @param {Rec} s @returns {Array<Rec[] | null>} */
+const quarrelHomes = (s) => [s.conflicts, rec(s.powerStructure).conflicts].map((home) => (Array.isArray(home) ? home.map(rec) : null));
+/** Each of the two homes laid anew by `lay`, where the record has it. @param {Rec} s @param {(home: Rec[], at: number) => Rec[]} lay @returns {Rec} */
+function withQuarrelHomes(s, lay) {
+  const [own, powers] = quarrelHomes(s);
+  return { ...s, ...(own ? { conflicts: lay(own, 0) } : {}), ...(powers ? { powerStructure: { ...rec(s.powerStructure), conflicts: lay(powers, 1) } } : {}) };
+}
+/** Every conflict of a record, from both homes. @param {Rec} s @returns {Rec[]} */
+const quarrelsOf = (s) => quarrelHomes(s).flatMap((home) => home ?? []);
+/**
+ * Whether a conflict goes with a power that leaves: for the reader's face, and where a crisis ends and takes its powers along.
+ * With every other power that leaves it stays, that power by its name alone, and its page offers the ones that stand (setQuarrel.js).
+ * @param {Rec} quarrel @param {Rec} before @param {Rec} after
+ */
+function goesWithItsPower(quarrel, before, after) {
+  const [had, has] = [before, after].map((s) => { const rows = rec(s.powerStructure).factions; return new Map((Array.isArray(rows) ? rows.map(rec) : []).map((f) => [String(f.faction ?? ''), f])); });
+  const [were, are] = [before, after].map((s) => { const types = rec(s.config).stressTypes; return Array.isArray(types) ? types : []; });
+  const ended = were.some((type) => !are.includes(type));
+  return Array.isArray(quarrel.parties) && quarrel.parties.map(String).some((name) => had.has(name) && !has.has(name) && (ended || had.get(name)?.hidden === true));
+}
+
+/**
+ * A CONFLICT ITS MAKER CHANGED STAYS AS THEY MADE IT (R121): a stored one that no working over the stored roster writes (other powers, or
+ * the same two over another thing) is no conflict of the simulator's to move, so its pair is set aside in every working, and the limit on
+ * quarrels holds it.
+ * @param {Rec} stored @param {Rec} first @param {Rec} second @param {Rec} lateRef @returns {Rec[]} the three workings
+ */
+function makersQuarrelsAside(stored, first, second, lateRef) {
+  const drawn = new Set([first, lateRef].flatMap(quarrelsOf).map((c) => JSON.stringify([c.parties, c.issue])));
+  const theirs = new Set(quarrelsOf(stored).filter((c) => !drawn.has(JSON.stringify([c.parties, c.issue])) && !goesWithItsPower(c, stored, second)).map(quarrelKey));
+  return theirs.size ? [first, second, lateRef].map((w) => withQuarrelHomes(w, (home) => home.filter((c) => !theirs.has(quarrelKey(c))))) : [first, second, lateRef];
+}
+
+/**
+ * A CONFLICT ITS MAKER WROTE WORDS ON STAYS: the words are kept on the saved row under the conflict's address, so a conflict that a working
+ * moved from under them is laid back where it stood.
+ * @param {Rec} row the saved row @param {Rec} before the record before the change @param {Rec} after the record after it
+ * @returns {Rec} the record after it, the same object where nothing is laid back
+ */
+export function wordedQuarrelsStay(row, before, after) {
+  const written = new Set((Array.isArray(row.dossier_edits) ? row.dossier_edits : []).map((entry) => String(rec(entry).part ?? '')));
+  const address = (/** @type {Rec} */ c) => `card:conflict:${CARD_KINDS.conflict.idOf(c)}`;
+  const gone = (/** @type {Rec} */ c, /** @type {Rec[]} */ now) => written.has(address(c)) && !now.some((x) => address(x) === address(c)) && !goesWithItsPower(c, before, after);
+  if (!quarrelsOf(before).some((c) => gone(c, quarrelsOf(after)))) return after;
+  return withQuarrelHomes(after, (home, which) => {
+    const next = [...home];
+    (quarrelHomes(before)[which] ?? []).forEach((c, i) => {
+      if (!gone(c, home)) return;
+      const at = next.findIndex((x) => quarrelKey(x) === quarrelKey(c));
+      next.splice(at < 0 ? i : at, at < 0 ? 0 : 1, copy(c));
+    });
+    return next;
+  });
+}
+
 /**
  * THE TAKE: the stored record's worked parts, with every unit the two workings differ on taken from the second.
  * @param {Rec} stored @param {Rec} first @param {Rec} second
@@ -366,6 +423,7 @@ function takeKeyed(s, a, b, l, path, rawKey, out) {
  * @returns {{ parts: Rec, units: TakenUnit[] }} `parts`: the worked parts that changed, as they now stand
  */
 export function takeUnits(stored, first, second, lateRef = first, partList = WORKED_PARTS) {
+  [first, second, lateRef] = makersQuarrelsAside(stored, first, second, lateRef);
   /** @type {TakenUnit[]} */
   const units = [];
   /** @type {Rec} */

@@ -99,10 +99,13 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     // in 15, and no dial pins a faction or a conflict; "rain-grey" was colour no field
     // holds. What every fork carries: the docks and the harbour master (20/20), and the
     // Merchant Guilds and the Religious Authorities both as powers (19/20, 97/100).
-    // RE-MATCHED 2026-12-22 (the chair's yes, 21:25 UTC): under the seat law 3 the religious authorities stand in 17 of
-    // 20 forks, and no dial holds both powers, so the card promises the merchants alone.
-    teaser:  'A harbour town with docks and a harbour master, where the merchants hold power.',
-    tags:    ['Coastal trade', 'Merchant guilds'],
+    // RE-MATCHED 2026-12-23 (the owner: Cnocby, Mossgate and Black Crag again, because the system has changed). For one
+    // day the card promised the merchants alone. Of 100 towns forged today at these dials, the merchants and the church
+    // are both among the three strongest powers in 100, "Iron" stands among what is bought in in 100, and none has any
+    // iron of its own. Bars of iron are not promised: about one town in seven has a Smelter that works bought ore. The tag
+    // "Merchant guilds" left: the guild house of that name stands in 78 of 100 and the power's name is "Merchants".
+    teaser:  'A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes from elsewhere.',
+    tags:    ['Coastal trade', 'Merchants and church', 'Imported iron'],
     config: {
       settType:         'town',
       tradeRouteAccess: 'port',
@@ -123,8 +126,12 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
     name:    'Black Crag',
     tier:    'city',
     terrain: 'mountain',
-    teaser:  'A mountain city built on iron, where the merchant guilds hold power and the mines now give up too little ore.',
-    tags:    ['Industrial', 'Guild power', 'Dwindling resource'],
+    // RE-MATCHED 2026-12-23 (the same order). "Built on iron" left the card: of 160 cities forged at these dials every one
+    // tells that it was built where roads meet, and iron and metalwork is 2 to 5 of every 100 of its income. "Hold power"
+    // left it too: the merchants, named "Merchants" by the city, are among its four strongest powers in 160 of 160, among
+    // the three strongest in 151. The iron is worked out in 160, and 157 say so among what they buy in.
+    teaser:  'A mountain city at a crossroads, where the merchants are a power and the iron mines are worked out.',
+    tags:    ['Crossroads', 'Merchant power', 'Exhausted iron'],
     config: {
       settType:         'city',
       tradeRouteAccess: 'crossroads',
@@ -137,8 +144,8 @@ export const SAMPLE_SETTLEMENTS = Object.freeze([
       priorityEconomy:  78,
       priorityCriminal: 45,
       priorityMagic:    12,
-      // The card's central promise — a city on iron whose mines are giving
-      // out — must survive every user's fork, not just the canonical seed.
+      // The card's promise that the iron mines are worked out
+      // must survive every user's fork, not just the canonical seed.
       // Iron presence + depletion are both random rolls, so under a pure seed
       // it held in only ~2 of 12 suffixed forks. Pin the nearby resources (a
       // real wizard dial — the four-state resource picker) with iron marked

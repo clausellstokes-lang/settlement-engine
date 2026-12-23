@@ -20,7 +20,7 @@
  * @param {Request} request
  * @returns {Promise<Response>}
  */
-import { injectGalleryMeta } from './_galleryMeta.js';
+import { cardFactsOf, injectGalleryMeta } from './_galleryMeta.js';
 import { resolveMetaRoute, buildMetaForKind } from './_metaShell.js';
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
@@ -65,7 +65,7 @@ async function rpc(name, body) {
  */
 async function fetchDataForRoute(route) {
   if (route.kind === 'gallery-unlisted') {
-    return rpc('get_unlisted_dossier', { p_slug: route.slug });
+    return cardFactsOf(await rpc('get_unlisted_dossier', { p_slug: route.slug }));
   }
   // 'gallery-index' carries no per-record fetch. A generic-but-valid card renders
   // without it. (The /world seed post is retired, point 129.)

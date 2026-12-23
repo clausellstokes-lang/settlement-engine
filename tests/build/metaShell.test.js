@@ -12,7 +12,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { resolveMetaRoute, buildMetaForKind } from '../../api/_metaShell.js';
-import { injectGalleryMeta, ORIGIN } from '../../api/_galleryMeta.js';
+import { cardFactsOf, injectGalleryMeta, ORIGIN } from '../../api/_galleryMeta.js';
+import { TIER_STOCK_IMAGES } from '../../src/domain/display/tierStockImage.js';
 import metaShellHandler from '../../api/meta-shell.js';
 import galleryMetaHandler from '../../api/gallery-meta.js';
 
@@ -55,15 +56,26 @@ describe('the unlisted class UNFURLS but never indexes (V-20)', () => {
   const route = resolveMetaRoute({ pathname: '/gallery', searchParams: 'slug=cryptoSlug42' });
   const dossier = { name: 'Duskhollow', tier: 'town', settlement: { population: 3400, config: { terrain: 'marsh' } } };
 
-  it('builds a real per-item card (title + coarse facts + per-slug og-image) yet flags noindex', () => {
+  // RE-AIMED (the owner, 2026-12-23: the picture uploaded for the settlement, "or the default we have set if they did not"): the drawn
+  // card stood on both lines; the site's painting for a town stands now. A private link's maker gives no picture.
+  it('builds a real per-item card (title + coarse facts + the painting for its size) yet flags noindex', () => {
     const m = buildMetaForKind(route, dossier, { supabaseUrl: SUPA });
     // Unfurls as ITSELF: the party sees the settlement, not a generic card.
     expect(m.title).toContain('Duskhollow');
     expect(m.description).toContain('Duskhollow');
-    expect(m.image).toBe(`${SUPA}/functions/v1/og-image?slug=cryptoSlug42`);
+    expect(m.image).toBe(`${ORIGIN}${TIER_STOCK_IMAGES.village}`);
     // Reachable only by exact link: the URL keeps the ?slug= form, and noindex.
     expect(m.url).toBe(`${ORIGIN}/gallery?slug=cryptoSlug42`);
     expect(m.noindex).toBe(true);
+  });
+
+  it('takes its few facts from the row the link is served by, and nothing else', () => {
+    const facts = cardFactsOf({ name: 'Duskhollow', tier: 'town', unlisted: true, author_name: 'SaltwickSam', dossier: { population: 3400, secret: 'unsaid' } });
+    expect(JSON.stringify(facts)).not.toContain('unsaid');
+    const m = buildMetaForKind(route, facts, { supabaseUrl: SUPA });
+    expect(m.cardTitle).toBe('Duskhollow by SaltwickSam'); // the name the link's own page shows
+    expect(m.description).toBe('Duskhollow, a town of 3,400 people. Forged and shared on SettlementForge.');
+    expect(cardFactsOf(null)).toBeNull();
   });
 
   it('degrades to a generic-but-per-slug noindex card when the record is missing (no leak)', () => {
@@ -78,9 +90,10 @@ describe('the unlisted class UNFURLS but never indexes (V-20)', () => {
     const m = buildMetaForKind(route, dossier, { supabaseUrl: SUPA });
     const out = injectGalleryMeta(shell, m);
     expect(out).toMatch(/<meta name="robots" content="noindex, nofollow"/);
-    // The card is still present (unfurl works): title + per-slug image injected.
+    // The card is still present (unfurl works): title + the painting injected, not at the house card's size.
     expect(out).toContain('og:title" content="Duskhollow');
-    expect(out).toContain(`og:image" content="${SUPA}/functions/v1/og-image?slug=cryptoSlug42"`);
+    expect(out).toContain(`og:image" content="${ORIGIN}${TIER_STOCK_IMAGES.village}"`);
+    expect(out).not.toMatch(/og:image:(?:width|height)/);
   });
 });
 

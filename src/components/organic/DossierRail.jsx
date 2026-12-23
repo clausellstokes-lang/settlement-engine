@@ -96,6 +96,9 @@ export function useHandRailActions(acts, undo = null) {
   useLayoutEffect(() => () => hand?.(null), [hand]);
   return !!hand;
 }
+/** Whether the bookmark stands as the row "Jump to ... Actions" (a phone, a narrow window), as it says to the page inside it (townPages/SaveLine.jsx). */
+const RailAsRow = createContext(false);
+export const useRailAsRow = () => useContext(RailAsRow);
 
 /** "Regenerate the narrative?", its words and its two answers as the shared dialog printed them (POP-UPS 1, unit (2)). */
 const REGEN_ASK = (price, onConfirm, onCancel) => ({
@@ -604,7 +607,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
   return (
     <div className={`lk-dr-frame${box ? ' lk-dr-frame--box' : ''}${right ? ' lk-dr-frame--right' : ''}`} data-page-acts={handed ? '' : undefined} ref={frameEl}>
       <HandRailActs.Provider value={setHanded}>
+      <RailAsRow.Provider value={box === false}>
       <SectionList name={name} names={names} rail={rail} more={more} onPages={onPages} tail={visit?.tail ?? null} after={visit?.after ?? null} few={!!visit?.few} dossier pages={!bare} place={draft ? 'draft' : save ? 'saved' : 'visit'}>{children}</SectionList>
+      </RailAsRow.Provider>
       </HandRailActs.Provider>
     </div>
   );

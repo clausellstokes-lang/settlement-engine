@@ -154,7 +154,10 @@ describe('the landing prose quotes the fixture it is about', () => {
     // 2026-11-23 (THE FLIP, CLOSE-6, the ninth chair's N118): [9, 12] -> [3, 12]. The lit timeline at lf-033 (the faith
     // of Vael at week 1, the war footing at week 3; the Elder Council's capture of the water left the run); body2 was
     // re-grounded (an owner veto point).
-    for (const spoken of [3, 12]) {
+    // 2026-12-23 (the owner: Cnocby, Mossgate and Black Crag again): [3, 12] -> [5, 11]. The village forged at the place's
+    // own dials derives a new run at lf-033 (the lord against the militia captain at week 5, the bond with the
+    // neighbouring village put to the test at week 11).
+    for (const spoken of [5, 11]) {
       expect(
         weeks,
         `the prose calls out week ${spoken}, which the fixture's advance timeline no longer contains`
@@ -187,16 +190,19 @@ describe('the landing prose quotes the fixture it is about', () => {
       // the cast), Uathach O'Neill shielding their people and the broken trade routes in.
       // 2026-11-23 (THE FLIP, CLOSE-6, the ninth chair's N118): re-grounded with body2 on the lit timeline at lf-033; six
       // beats, the Elder Council's capture of the water out, the conversion to Vael in.
-      ['turned to the faith of vael', 'cnocby turns to the faith of vael'],
+      // 2026-12-23 (the owner's order of that day): the village forged at the place's own dials; the conversion to Vael, the
+      // war footing at week 3, Étaín Sullivan and the crime at week 12 out; the beats below in, a war footing at week 10 among them.
+      ['the artisans had joined the elders', 'the artisans join the elders'],
       // 2026-12-08 (SITE-PAGE LANDING 3, the sixteenth chair's order 6 on sample 6): body2 cut to 61 words, cutting
       // only; the split between the faiths (and Vael's patron-creed clause) left to the card, which prints all six
       // beats. Four beats narrated; the pair for the split is retired with the words that narrated it.
-      ['war footing', 'war footing'],
+      ['ragallach maccarthy had moved against deòiridh fharranta', 'ragallach maccarthy suppresses deòiridh fharranta'],
       // 2026-12-06 (SITE-DEFECTS C, P40): re-grounded with body2 on the third join's timeline at lf-033 (64fcebd4dc);
       // Uathach O'Neill and the broken trade routes out, Étaín Sullivan in; five beats narrated, the Elder Council's
       // week-6 contest unnarrated (the paragraph says only what the card shows, not all of it).
-      ['étaín sullivan set out to shield their people', 'étaín sullivan shields their people'],
-      ['crime had taken hold', 'crime takes hold'],
+      ['cnocby had gone onto a war footing', 'cnocby goes onto a war footing'],
+      ['cairistìona the carpenter pushed through reforms', 'cairistìona the carpenter pushes through reforms'],
+      ['the bond with cúil coll was put to the test', 'relations between cúil coll and cnocby are put to the test'],
     ]) {
       expect(
         headlines,
@@ -208,12 +214,41 @@ describe('the landing prose quotes the fixture it is about', () => {
     }
   });
 
+  // 2026-12-23: three ways the two lists of the Realm contradicted themselves once, each held here on what is printed.
+  it('the weeks and the Chronicle print no ending alone, no line twice, and no settlement under another size than its own', () => {
+    const advance = fixture.realm.advance.map((entry) => entry.text);
+    const chronicle = fixture.realm.chronicle.map((entry) => entry.text);
+    const lines = [...fixture.realm.advance.map((entry) => entry.headline), ...advance, ...chronicle];
+    // anchored: the lists carry their rows, and a beginning is among them.
+    expect(lines.length).toBeGreaterThanOrEqual(9);
+    expect(lines.join(' | ')).toContain('goes onto a war footing');
+    expect(lines.filter((line) => /\b(?:is over|has ended|has passed|passes into history|run its course)\b/.test(line)), 'an ending stands without its beginning').toEqual([]);
+    // anchored: the Chronicle carries its three rows.
+    expect(chronicle).toHaveLength(3);
+    expect(chronicle.filter((line) => advance.includes(line)), 'the Chronicle prints a line of the town\'s own weeks again').toEqual([]);
+    const tierOf = Object.fromEntries(fixture.realm.neighbors.map((n) => [n.name, n.tier]));
+    // anchored: the realm holds a city, the size the broken faith pact's line got wrong.
+    expect(Object.values(tierOf)).toContain('city');
+    const wrong = Object.entries(tierOf).flatMap(([name, tier]) => lines.filter((line) => {
+      const said = line.match(new RegExp(`${name}, an? (thorp|hamlet|village|town|city|metropolis)\\b`));
+      return said && said[1] !== tier;
+    }));
+    expect(wrong, 'a line gives a settlement another size than its own').toEqual([]);
+    // The incident on the border came after the last week the town's list prints, and the card says its week.
+    const incident = fixture.realm.relationships.find((rel) => rel.type === 'border incident');
+    const weekOf = (/** @type {any} */ row) => Number(String(row?.week).replace(/\D/g, ''));
+    expect(weekOf(incident), 'the border incident lost its week').toBeGreaterThan(weekOf(fixture.realm.advance.at(-1)));
+  });
+
   // P40 (2026-12-06): the beat the paragraph puts AT "week twelve" is the card's Week 12 row, not merely a row.
-  it('the beat body2 places at week twelve is the advance card\'s Week 12 row', () => {
-    const last = fixture.realm.advance.find((entry) => entry.week === `Week ${fixture.weeks}`);
-    expect(last, `the advance card has no Week ${fixture.weeks} row`).toBeTruthy();
-    expect(last.headline.toLowerCase(), 'the card\'s last row is no longer crime taking hold').toContain('crime takes hold');
-    // RE-AIMED (ruled line 24): the paragraph that placed it is gone; the card's Week 12 row is what the page prints.
+  // RE-AIMED 2026-12-23 (the village forged again): the run's last row is Week 11, the bond with Cúil Coll put to the test.
+  // Was: Week 12, crime taking hold.
+  it('the advance card\'s last row is the Week 11 beat, within the weeks its head names', () => {
+    const last = fixture.realm.advance.at(-1);
+    expect(last?.week, 'the advance card\'s last row moved to another week').toBe('Week 11');
+    expect(fixture.weeks, 'the card\'s head names fewer weeks than its rows run').toBeGreaterThanOrEqual(11);
+    expect(last.headline, 'the card\'s last row is another beat').toBe('Relations between Cúil Coll and Cnocby are put to the test');
+    // RE-AIMED (ruled line 24): the paragraph that placed it is gone; the card's last row is what the page prints.
     expect(landing.realm.body2).toBeUndefined();
   });
 
@@ -239,7 +274,7 @@ describe('the landing prose quotes the fixture it is about', () => {
   // RE-AIMED (the strict pass, unit A, ruled lines 17 to 19): the voice's paragraph is gone, and the left card prints
   // the three facts in plain words (voice.asForged), each bound here to its receipt. Was: "the 02 body names the town
   // and counts the receipts the card shows".
-  it('the left card\'s three plain facts are the three receipts, in order', () => {
+  it('the left card\'s three plain facts are the place\'s three receipts, in order', () => {
     expect(landing.voice.body).toBeUndefined();
     const [route, timber, smith] = landing.voice.asForged;
     const byLabel = Object.fromEntries(fixture.voice.receipts.map((r) => [r.label, r.text.toLowerCase()]));
@@ -259,7 +294,9 @@ describe('the landing prose quotes the fixture it is about', () => {
     // urban band's re-emitted fixture (2026-09-30), which derived no conflict for lf-033, until
     // the one-faction-set fixture (GS-2, ODQ §934.101; re-emitted 2026-10-31) derived one again.
     // 2026-11-07 (PEOPLE-LAND second seat): four -> three, the conflict receipt gone with the grouping.
-    expect(fixture.voice.receipts).toHaveLength(3);
+    // 2026-12-23: three -> four, the village has a quarrel again (the Elders and the Military). The left card prints the three
+    // plain facts of the place, which are the receipts after the quarrel's, in their order; the quarrel stands in the brief.
+    expect(fixture.voice.receipts.map((r) => r.label)).toEqual(['conflict', 'route', 'resource', 'institution']);
     expect(landing.voice.asForged, 'the card prints a number of facts the fixture does not carry').toHaveLength(3);
   });
 

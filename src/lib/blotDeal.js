@@ -9,9 +9,13 @@
  * dealt again by the recipe's fixed rule, from the name alone. The outlines are written as two custom properties on the control (`--blot-own-calm`,
  * `--blot-own-tight`), which the sheets and the control's patch read before the generated set. A blot
  * keeps its outline while it stands: it is dealt once. Where no script runs the generated set stands as before.
+ *
+ * A CHOICE OF A SET is dealt a third image beside them, `--blot-own-faint`: its own tight outline as a wash that has dried (the
+ * owner, 2026-12-23), which the sheet paints behind it while it is not chosen. Only a choice (`isChoice`): the string is about
+ * 2 KB. Where no script runs there is none, and nothing is drawn.
  */
-import { deal } from './blotRecipe.js';
-import { KINDS } from './blotReach.js';
+import { deal, faintSvg, urlOf, FAINT } from './blotRecipe.js';
+import { KINDS, schedule } from './blotReach.js';
 
 /** The controls dealt: every control the late sheet names, and the Gallery's chosen name, which wears the chosen tab's ink. */
 export const DEALT = `${KINDS}, .gv-mention__name`;
@@ -35,6 +39,34 @@ export function nameOf(el) {
   return `${kind}|${plain(raw)}|${own}`;
 }
 
+const STATE = ['aria-pressed', 'aria-checked', 'aria-selected'];
+const hasState = (el) => STATE.some((a) => el.hasAttribute(a));
+/** No faint blot: the bookmark, the painted bars, the sign-in, the ready texts (lines of prose to pick), the purple of launch, a row of writing
+ *  tools (bold, italic, a colour: they act on the words and are no choice of a set). A press that opens a fold is no choice either (`isChoice`). */
+const NO_FAINT = '.lk-dr, .lk-sl-jump, [data-sf-arrow-header], [data-sf-bottom-nav], .sg-signin-sheet, [aria-labelledby="auth-modal-title"], .ek-ready__list, .is-launch, [data-skin="launch"], [role="toolbar"]';
+
+/**
+ * A CHOICE OF A SET (the owner, 2026-12-23): what the sheet may lay the faint blot behind while it is not chosen. A station of
+ * the gauge, a tab of either row; any control of a marked set (`data-blot-set`, `data-blot-each`)
+ * and of Create's grid of chips (the resources, which cycle through four states and say none); and, in a row nobody
+ * marked, a control that says whether it is chosen and stands beside another that does (a press that says it alone, a lone
+ * switch, is no set).
+ */
+export function isChoice(el) {
+  if (el.closest(NO_FAINT) || el.hasAttribute('aria-expanded')) return false;
+  if (el.matches('.sf-gauge-station, .lk-tabs__sub, .lk-tabs__group, .lk-edit-tab') || el.closest('[data-blot-set], [data-blot-each], .cr-chips')) return true;
+  if (!hasState(el)) return false;
+  const seat = el.closest('.lk-act') || el; // an action line stands in a box of its own
+  return !!seat.parentElement && [...seat.parentElement.children].some((o) => {
+    const press = o.matches('.lk-act') ? o.querySelector(':scope > .lk-act__press') : o;
+    return o !== seat && !!press && press.matches(KINDS) && hasState(press);
+  });
+}
+
+const more = () => typeof matchMedia === 'function' && matchMedia('(prefers-contrast: more)').matches;
+/** Deals a choice its faint blot: its own tight outline, dried (lib/blotRecipe.js). */
+function dealFaint(el, p) { el.style.setProperty('--blot-own-faint', urlOf(faintSvg(p, more() ? FAINT.rimMore : FAINT.rim))); }
+
 /** Deals every control not yet dealt. Returns how many were dealt now. */
 export function dealAll(root = document) {
   let made = 0;
@@ -43,7 +75,9 @@ export function dealAll(root = document) {
     dealt.add(el);
     const name = nameOf(el);
     el.style.setProperty('--blot-own-calm', deal('calm', `${name}|calm`).url);
-    el.style.setProperty('--blot-own-tight', deal('tight', `${name}|tight`).url);
+    const tight = deal('tight', `${name}|tight`);
+    el.style.setProperty('--blot-own-tight', tight.url);
+    if (isChoice(el)) dealFaint(el, tight.p);
     made++;
   }
   return made;
@@ -54,6 +88,12 @@ let started = false;
 export function startDealing() {
   if (started || typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
   started = true;
-  dealAll();
+  if (dealAll()) schedule(); // the faint blots' room is measured once they are dealt (lib/blotReach.js)
+  // more contrast asked for, or no longer, while the page stands: the faint blots alone are drawn again
+  if (typeof matchMedia === 'function') {
+    matchMedia('(prefers-contrast: more)').addEventListener?.('change', () => {
+      for (const el of /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[style*="--blot-own-faint"]'))) dealFaint(el, deal('tight', `${nameOf(el)}|tight`).p);
+    });
+  }
   new MutationObserver(() => { dealAll(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 }

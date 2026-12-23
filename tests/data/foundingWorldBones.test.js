@@ -60,8 +60,10 @@ const forkSeeds = (/** @type {any} */ sample) => Array.from({ length: FORK_SAMPL
 const conditionOf = (s, key) => (s.resourceAnalysis?.resourceConditions || []).find((/** @type {any} */ r) => r.key === key)?.condition;
 /** @param {any} s @param {RegExp} re */
 const hasInstitution = (s, re) => (s.institutions || []).some((/** @type {any} */ i) => re.test(String(i.name)));
-/** @param {any} s @param {RegExp} re */
-const hasFaction = (s, re) => (s.powerStructure?.factions || []).some((/** @type {any} */ f) => re.test(String(f.faction)));
+/** The strongest powers, by the names the site prints. @param {any} s @param {number} n @returns {string[]} */
+const strongest = (s, n) => [...(s.powerStructure?.factions || [])].sort((a, b) => b.power - a.power).slice(0, n).map((f) => String(f.faction));
+/** The names of one of the economy's lists of goods. @param {any} s @param {'primaryImports' | 'localProduction'} list @returns {string[]} */
+const goodNames = (s, list) => (s.economicState?.[list] || []).map((/** @type {any} */ g) => String(typeof g === 'string' ? g : g?.name));
 
 /**
  * @typedef {{ clause: string, holds: (s: any) => boolean }} Promise
@@ -78,25 +80,27 @@ const PROMISES = {
     ],
   },
   'sample-mossgate': {
-    teaser: 'A harbour town with docks and a harbour master, where the merchants hold power.',
-    tags: ['Coastal trade', 'Merchant guilds'],
+    teaser: 'A harbour town with docks and a harbour master, where the merchants and the church hold power and all the iron comes from elsewhere.',
+    tags: ['Coastal trade', 'Merchants and church', 'Imported iron'],
     promises: [
       { clause: 'a harbour town · tag Coastal trade', holds: (s) => s.tier === 'town' && s.config.terrainType === 'coastal' && s.config.tradeRouteAccess === 'port' },
       { clause: 'with docks and a harbour master', holds: (s) => hasInstitution(s, /^Docks\/port facilities$/) && hasInstitution(s, /^Harbour master's office$/) },
-      { clause: 'the merchants hold power · tag Merchant guilds', holds: (s) => hasFaction(s, /^Merchants$/) },
+      { clause: 'the merchants and the church hold power (both among the three strongest) · tag Merchants and church', holds: (s) => ['Merchants', 'Religion'].every((name) => strongest(s, 3).includes(name)) && hasInstitution(s, /^Parish churches/) },
+      { clause: 'all the iron comes from elsewhere (Iron among the imports, no deposit, no ore or iron among its own goods) · tag Imported iron', holds: (s) => goodNames(s, 'primaryImports').includes('Iron') && conditionOf(s, 'iron_deposits') == null && !goodNames(s, 'localProduction').some((name) => /\b(?:iron|ore)\b/i.test(name)) },
     ],
   },
   'sample-blackcrag': {
-    teaser: 'A mountain city built on iron, where the merchant guilds hold power and the mines now give up too little ore.',
-    tags: ['Industrial', 'Guild power', 'Dwindling resource'],
+    teaser: 'A mountain city at a crossroads, where the merchants are a power and the iron mines are worked out.',
+    tags: ['Crossroads', 'Merchant power', 'Exhausted iron'],
     promises: [
-      { clause: 'a mountain city', holds: (s) => s.tier === 'city' && s.config.terrainType === 'mountain' },
-      { clause: 'built on iron · tag Industrial (iron on the card, a Smelter, Specialized metalworkers)', holds: (s) => conditionOf(s, 'iron_deposits') != null && hasInstitution(s, /^Smelter$/) && hasInstitution(s, /^Specialized metalworkers$/) },
-      { clause: 'where the merchant guilds hold power · tag Guild power', holds: (s) => hasFaction(s, /^Merchants$/) },
+      // RE-AIMED 2026-12-23: "built on iron" left the card (the city tells that it was built where roads meet, and lives on
+      // its market, its guilds and its tolls), and "are a power" is measured by strength, not by the name being there.
+      { clause: 'a mountain city at a crossroads · tag Crossroads (the dial, and the city\'s own words on its origin)', holds: (s) => s.tier === 'city' && s.config.terrainType === 'mountain' && s.config.tradeRouteAccess === 'crossroads' && /crossroads|roads (?:cross|meet)|meeting of roads/i.test(String(s.settlementReason)) },
+      { clause: 'where the merchants are a power (among the four strongest) · tag Merchant power', holds: (s) => strongest(s, 4).includes('Merchants') },
       // RE-KEYED BY IDENTITY (COHERENCE-AGREE-3, the chair's ruling of 2026-11-12): the card's promise is its own words
       // and unchanged; only the dossier label it quotes is re-spelled, the shortage label naming its own land.
-      { clause: 'the mines now give up too little ore (the dossier\'s "Iron ore (local iron mines exhausted)")', holds: (s) => JSON.stringify(s.economicState).includes('Iron ore (local iron mines exhausted)') },
-      { clause: 'tag Dwindling resource (iron depleted)', holds: (s) => conditionOf(s, 'iron_deposits') === 'depleted' },
+      { clause: 'the iron mines are worked out (the dossier\'s "Iron ore (local iron mines exhausted)")', holds: (s) => JSON.stringify(s.economicState).includes('Iron ore (local iron mines exhausted)') },
+      { clause: 'tag Exhausted iron (iron depleted)', holds: (s) => conditionOf(s, 'iron_deposits') === 'depleted' },
     ],
   },
 };

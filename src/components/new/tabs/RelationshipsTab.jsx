@@ -295,7 +295,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
 
       {/* NPC Relationships */}
       {rels.length>0&&<SectionFold id="relationships-ties" head={`NPC Relationships (${rels.length})`}>
-        <p className="lk-relationships-filters">
+        <p data-blot-set className="lk-relationships-filters">
           {REL_TYPES.map(({key,label})=>{
             const n=typeFilterCountOf(rels,key);
             if(n==null) return null;
@@ -303,7 +303,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
           })}
         </p>
         {/* From filter (only when neighbours exist) */}
-        {neighbours.length>0&&<p className="lk-relationships-filters">
+        {neighbours.length>0&&<p data-blot-set className="lk-relationships-filters">
           <span className="lk-entry__label">From:</span>
           {['all',...orderByName(allSettlements,name=>name)].map(name=>(
             <FilterChoice key={name} onPick={()=>setFromFilter(name)} chosen={fromFilter===name}>{name==='all'?'All settlements':name}</FilterChoice>

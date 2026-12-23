@@ -54,7 +54,7 @@ export default function ReadersSay({ state, signedIn, isMaker, onPick, onSignIn,
       </div>
       <p className={top.length ? 'gv-readers__line' : 'gv-readers__line gv-readers__line--none'}>{top.length ? top.map((r) => `${r.label} ${r.count}`).join(SEP) : 'No reader has picked a phrase yet.'}</p>
       {canPick && open && (
-        <div data-blot-set id={`${id}-picks`} className="gv-readers__picks" role="group" aria-label={READERS_SAY}>
+        <div data-blot-each="" id={`${id}-picks`} className="gv-readers__picks" role="group" aria-label={READERS_SAY}>
           {orderByName(REACTION_VOCAB, (r) => r.label).map(({ key, label }) => {
             const busy = busyKey === `${itemId}:${key}`;
             return (

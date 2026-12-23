@@ -42,7 +42,7 @@ vi.mock('../../src/lib/dossierEdits.js', () => ({
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
-import { applyTownEditChange, beginTownEdit, TOWN_EDIT_KEY } from '../../src/store/townEditSession.js';
+import { applyTownEditChange, beginTownEdit, saveTownEdit, TOWN_EDIT_KEY } from '../../src/store/townEditSession.js';
 import { activateOutboxOwner, resetOutbox, setOutboxClock, setOutboxScheduler } from '../../src/store/outbox.js';
 import { lastChangeOf, partEntriesOf, rememberChange } from '../../src/store/lastChange.js';
 import { pressLastChange } from '../../src/components/lastChange/pressLastChange.js';
@@ -197,6 +197,46 @@ describe('a conflict between two powers: its address is its powers and its cause
     expect(server.row.dossier_edits).toEqual(mine);
     expect([...closedCardAddresses(server.row.gallery_member_overrides)]).toContain(from);
   });
+});
+
+describe('a conflict its maker changed, or wrote words on, and an institution that comes afterwards', () => {
+  it('stays as they made it, in both its homes, where the forged one would have moved', async () => {
+    const forged = copy(generateSettlementPipeline({ ...birthConfig({ settType: 'village', selectedStressesRandom: false, selectedStresses: [] }), _seatLawVersion: 3 }, null, { seed: 'pool-0', customContent: {} }));
+    const [quarrel] = forged.conflicts;
+    const from = cardPartAddress('conflict', quarrel);
+    const entry = { field: ['stakes'], html: 'More than either will say.', font: 'lora', size: 'body', ink: 'ink' };
+    const homes = (/** @type {any} */ s) => [s.conflicts, s.powerStructure.conflicts];
+    /** The institution added and saved. @param {any[]} words @param {boolean} changes */
+    const added = async (words, changes) => {
+      const { get, set, savePart } = open();
+      const row = { settlement: copy(forged), dossier_edits: copy(words), gallery_member_overrides: null };
+      set((/** @type {any} */ d) => { Object.assign(d.savedSettlements[0], copy(row)); d.settlement = copy(forged); });
+      server.row = { ...server.row, ...copy(row) };
+      if (changes) {
+        const id = from.slice('card:conflict:'.length);
+        const may = quarrelChoices(forged, id);
+        expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
+        const change = await applyTownEditChange(get, set, { kind: SET_QUARREL, id, from: may.from, to: may.to, about: 'trade' });
+        const to = `card:conflict:${/** @type {any} */ (change).delta.find((/** @type {any} */ l) => l.op === 'add' && l.thing.kind === 'quarrel').thing.id}`;
+        expect(await savePairChoice(get, set, { from, to, closed: false, entries: [], savePart })).toMatchObject({ ok: true });
+      }
+      const before = copy(server.row);
+      expect(beginTownEdit(get, set, 'save-1')).toEqual({ ok: true });
+      expect(await applyTownEditChange(get, set, { kind: 'add-institution', name: 'Citizen militia' })).toMatchObject({ ok: true });
+      expect(await saveTownEdit(get, set)).toMatchObject({ ok: true, written: true });
+      expect(server.row.settlement.institutions.some((/** @type {any} */ i) => i.name === 'Citizen militia')).toBe(true);
+      expect(server.row.dossier_edits).toEqual(before.dossier_edits);
+      expect(rowOf(get).settlement).toEqual(server.row.settlement);
+      return { before: before.settlement, after: server.row.settlement };
+    };
+    const plain = await added([], false);
+    expect(homes(plain.after), 'the forged one moves with the powers').not.toEqual(homes(plain.before));
+    const changed = await added([], true);
+    expect(changed.before.conflicts[0].issue).not.toBe(quarrel.issue);
+    expect(homes(changed.after)).toEqual(homes(changed.before));
+    const worded = await added([{ part: from, ...entry }], false);
+    expect(homes(worded.after)).toEqual(homes(forged));
+  }, 60_000);
 });
 
 describe('a debt, which players do not see unless its maker shows it, turned into an ordinary tie', () => {

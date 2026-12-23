@@ -31,9 +31,11 @@
  *   (f) the slip field is clear of the plate's engraving and rivets;
  *   (g) contrast riders on real wood pixels, including the NEGATIVE ones that decide the
  *       header's focus mark: INK clears 3:1 on the upper band only, PARCH_100 on the lower
- *       band only, neither on rows 24 to 36, and the house bronze focus colour does not
+ *       band only, neither on row 32 and rows 38 to 51, and the house bronze focus colour does not
  *       clear 3:1 on wood at all. (The active-page plaque these rows once certified was
- *       removed by the owner on 2026-09-19; the band riders stand on their own.)
+ *       removed by the owner on 2026-09-19; the band riders stand on their own.) Each painted word's
+ *       ink is at least 4.5:1 against the wood or metal beside it, in the middle and at its
+ *       darkest tenth (the owner's order of 2026-12-23).
  *   (h) the feather: nothing hangs below the band left of the barb outside the feather's
  *       columns, nothing opaque crosses the feather layer's right edge, and the rows the
  *       feather shares with the always-drawn hang are opaque but for two named ends.
@@ -104,6 +106,20 @@ const cordCount = (x) => {
   }
   return n;
 };
+/**
+ * Red thread pixels of any crimson (blue at or above green counts from one level): the bindings'
+ * own measure since 2026-12-23, when each binding's threads were varied from the painting's own
+ * and binding 5's turned warmer (12 of its 33 columns carry three pixels of the bluer cord above,
+ * 28 carry three of these).
+ */
+const redCount = (x) => {
+  let n = 0;
+  for (let y = 4; y < 63; y += 1) {
+    const [r, g, b] = px(strip, x, y);
+    if (b > g && r > 1.6 * g + 10) n += 1;
+  }
+  return n;
+};
 /** A plain-wood column: no cord pixel, at most one dark grain fleck. */
 const plain = (x) => darkCount(x) <= 1 && cordCount(x) === 0;
 /** A lettering column: three or more pixels under 0.55 of the row median in rows [14, 61). */
@@ -141,20 +157,22 @@ const FILES = {
     size: [STRIP_W, STRIP_H],
     // The owner's repaint of 2026-12-16 (Create painted as Forge): 69,618 B as repainted, plus the
     // credit put back on 2026-12-22. The ceiling moved with the file (70,500 for the first cut).
-    bytes: 71414,
-    ceiling: 71414,
-    sha256: '04894de53a083a48d053a7ef6a8597e29d6432ef3420898c7ff59920c9ec9743',
-    kitSha256: 'd59e986344b60b9d9497ba18555934091df10f634321e5ef53b9c8b5e40aa786',
+    // Relit 2026-12-23 at the owner's order: 68,028 B as encoded, plus the credit.
+    bytes: 70038,
+    ceiling: 70038,
+    sha256: '0c09c94f9a4e24e0eea3725da90f93a7f173c32b35b7b3890180999f2b5baaea',
+    kitSha256: '8689f7cf3a2fb888df223982fedecc9c967b63987133182288f7cf2f1235caca',
     restored: '2026-09-16',
   },
   // The chair's re-cut (2026-09-17): the kit's arrow-filler-v3.q90.webp (6,366 B) plus the
   // credit. Its ceiling moved with the file (5,200 for the 5,024 B first cut), by that ruling.
+  // Relit with the strip on 2026-12-23: 5,968 B as encoded, plus the credit.
   [FILLER_REL]: {
     size: [FILLER_W, FILLER_H],
-    bytes: 8246,
-    ceiling: 8246,
-    sha256: '43ddc3bf581170c7e501accc0e6392f58923c313957cc3e4936203a86a13d85d',
-    kitSha256: 'fb8659db9d8a2c3c8bebe3048c6ec14763ac8e4c2324a3cdb1c2c748f1f7d536',
+    bytes: 7950,
+    ceiling: 7950,
+    sha256: 'cb79ed1f6eee394daa2c01e8510d2ff0faa7883ad74a821dfc2beb41e9331a85',
+    kitSha256: '33d165605e51870bd2272f0e882fdfe2efc2c6de680716afd687caab5eb1a221',
     restored: '2026-09-17',
   },
 };
@@ -257,13 +275,14 @@ describe('(c) bindings are cord; words and the plate are not', () => {
   it('every binding is mostly cord columns with dark edges, and no painted-word region or the plate carries cord', () => {
     const failures = [];
     BINDINGS.forEach((b, i) => {
-      const heavy = columns(b).filter((x) => cordCount(x) >= 3).length;
-      if (heavy < 0.6 * (b.x1 - b.x0)) failures.push(`binding ${i}: ${heavy} cord columns of ${b.x1 - b.x0}`);
+      // Four columns in five carry thread (the lowest measured 2026-12-23: 0.85, bindings 3 and 6).
+      const heavy = columns(b).filter((x) => redCount(x) >= 3).length;
+      if (heavy < 0.8 * (b.x1 - b.x0)) failures.push(`binding ${i}: ${heavy} cord columns of ${b.x1 - b.x0}`);
       if (darkCount(b.x0) < 4 || darkCount(b.x1 - 1) < 4) failures.push(`binding ${i}: soft edge`);
       if (i < BINDINGS.length - 1 && (darkCount(b.x0 - 1) >= 4 || darkCount(b.x1) >= 4)) failures.push(`binding ${i}: extends`);
     });
     for (const [id, hit] of [...Object.entries(NAV_HIT), ['plate', PLATE]]) {
-      const cord = columns(hit).filter((x) => cordCount(x) >= 3);
+      const cord = columns(hit).filter((x) => redCount(x) >= 3);
       if (cord.length) failures.push(`${id}: cord columns ${cord.slice(0, 5).join(',')}`);
     }
     expect(failures).toEqual([]);
@@ -272,6 +291,9 @@ describe('(c) bindings are cord; words and the plate are not', () => {
   it('CONTROL: the cord detector fires on a binding and stays quiet on wood', () => {
     expect(cordCount(525)).toBeGreaterThanOrEqual(3);
     expect(cordCount(558)).toBe(0);
+    expect(redCount(525)).toBeGreaterThanOrEqual(3);
+    expect(redCount(558)).toBe(0);
+    expect(WOOD_COLUMNS.filter((x) => redCount(x) > 0)).toEqual([]);
   });
 });
 
@@ -280,7 +302,7 @@ describe('(d) cuts, wood runs and words', () => {
     const failures = [];
     // The columns a join's crossfade shows: [x - fe, x + fe) at a cut; [x, x + fe) from the
     // left and [x + drop - fe, x + drop) from the right at the plate's drop (2026-11-09). The
-    // plate's FIXED fill joins the shaded gap instead (the next arm).
+    // plate's FIXED fill joins the gap after the plate instead (the next arm).
     for (const { x, fe, drop = 0 } of [...CUTS.filter((c) => !c.fixed), { x: COMPACT_JOIN.left, fe: FE }, { x: COMPACT_JOIN.right, fe: FE }]) {
       const shown = drop ? [...columns({ x0: x, x1: x + fe }), ...columns({ x0: x + drop - fe, x1: x + drop })] : columns({ x0: x - fe, x1: x + fe });
       for (const c of shown) if (!plain(c)) failures.push(`cut ${x}: column ${c} is not plain wood`);
@@ -289,12 +311,11 @@ describe('(d) cuts, wood runs and words', () => {
     expect(CUTS.filter((c) => c.fe !== FE).map((c) => [c.x, c.fe])).toEqual([[1032, 5], [1181, 5], [1881, PLATE_FILL_FE]]);
   });
 
-  it('the plate\'s fixed fill joins the shaded gap: plain wood by its own light, between the plate\'s outline and the binding', () => {
-    // Measured 2026-11-09 (FIX-ARROW-PLAQUE): [1877, 1885) is the arrowhead's binding's shade,
-    // 12 to 21 pixels per column under half the SHAFT's row median, so not plain by the shaft's
-    // light. Against the GAP's own row median it is: no cord, and at most one pixel per column
-    // under half of it (the plain-wood rule, the median read over SHADED_GAP itself). The plate's
-    // outline (1872-1875) and the binding (from 1889) carry 2 or more by the same rule.
+  it('the plate\'s fixed fill stands in free, lit wood between the plate\'s right tip and the binding, and the wood has one light on both sides of the plate', () => {
+    // Since 2026-12-23 (the owner's order: the off-colour band behind the sign-in plate goes) the
+    // gap [1877, 1885) is lit wood: plain by the SHAFT's row median, no longer in the binding's
+    // shade. The rule by the gap's own row median (2026-11-09) is kept beside it. The plate's
+    // outline (1872-1875) and the binding (from 1889) carry 2 or more by that rule.
     const [fill] = CUTS.filter((c) => c.fixed);
     expect([fill.x - fill.fe, fill.x + fill.fe]).toEqual([SHADED_GAP.x0, SHADED_GAP.x1]);
     expect(fill.fixed).toBe(PLATE_SHIFT);
@@ -302,9 +323,25 @@ describe('(d) cuts, wood runs and words', () => {
     const gapMedian = Array.from({ length: 63 }, (_, y) => percentile(gap.map((x) => luma(px(strip, x, y))), 0.5));
     const inked = (x) => { let n = 0; for (let y = 4; y < 63; y += 1) if (luma(px(strip, x, y)) < 0.5 * gapMedian[y]) n += 1; return n; };
     expect(gap.filter((x) => cordCount(x) > 0 || inked(x) > 1)).toEqual([]);
-    expect(gap.every((x) => darkCount(x) >= 4)).toBe(true);
+    expect(gap.filter((x) => !plain(x))).toEqual([]);
     // CONTROL: the same rule convicts the plate's outline and the arrowhead's binding.
     expect([1872, 1873, 1874, 1875, 1889, 1890].map(inked).every((n) => n >= 2)).toBe(true);
+    // One light: the gap after the plate and the wood run before it, each within 0.03 of the
+    // tone 0.857 (mean BT.601 luma, rows 6 to 59, over the filler's median).
+    const luma601 = (p) => 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2];
+    const tile = [];
+    for (let x = 0; x < FILLER_W; x += 1) for (let y = 6; y < 60; y += 1) tile.push(luma601(px(filler, x, y)));
+    const tone = (span) => {
+      let sum = 0;
+      for (const x of columns(span)) for (let y = 6; y < 60; y += 1) sum += luma601(px(strip, x, y));
+      return sum / (54 * (span.x1 - span.x0)) / percentile(tile, 0.5);
+    };
+    const before = WOOD_RUNS.find((r) => r.x1 > PLATE.x0 - FE && r.x1 <= PLATE.x0 + 6);
+    expect(before).toBeDefined();
+    expect(Math.abs(tone(before) - 0.857)).toBeLessThanOrEqual(0.03);
+    expect(Math.abs(tone(SHADED_GAP) - 0.857)).toBeLessThanOrEqual(0.03);
+    // CONTROL: the tone measure convicts the binding beyond the gap.
+    expect(Math.abs(tone({ x0: 1889, x1: 1897 }) - 0.857)).toBeGreaterThan(0.03);
   });
 
   it("CONTROL: Compendium's gaps convict a cut there at the full FE (ink on both sides)", () => {
@@ -430,7 +467,7 @@ describe('(e) the filler tile', () => {
     // Every column a join's filler meets: a cut's own, the far side of the plate's drop (1608,
     // 2026-11-09) and the compact join's two. The plate's fixed fill (1881) continues the
     // plate's lit band, so its tone is measured over the run the plate's drop sits in, not over
-    // the shaded gap it joins (0.526 there; it read as a dark patch, the seat's screenshots).
+    // the gap it joins (0.526 there until 2026-12-23; it read as a dark patch, the seat's screenshots).
     const cuts = [...CUTS.flatMap((c) => (c.drop ? [c.x, c.x + c.drop] : [c.x])), COMPACT_JOIN.left, COMPACT_JOIN.right];
     expect(Object.keys(SLOT_TONE).map(Number).sort((a, b) => a - b)).toEqual([...new Set(cuts)].sort((a, b) => a - b));
     const failures = [];
@@ -475,9 +512,13 @@ describe('(f2) the hover glow boxes sit on the plates and words, clear of the co
     }
     // The nock's binding, the plate's red wax seal (inside the plate; two runs) and binding 1 (two
     // runs). Re-read 2026-12-22 on the repaint's second encode: the seal was [368, 407] in one run
-    // and the nock's binding [79, 118]; no pixel there moved by more than 28 levels.
-    expect(cordRuns).toEqual([[81, 118], [369, 374], [375, 404], [514, 536], [537, 544]]);
-    expect(LOGO_PLATE.x0).toBeGreaterThanOrEqual(118);
+    // and the nock's binding [79, 118]; no pixel there moved by more than 28 levels. Read again
+    // 2026-12-23, when the light was evened and each binding's threads varied: the nock's binding is
+    // four runs, the seal four, binding 1 two.
+    expect(cordRuns).toEqual([
+      [82, 90], [92, 95], [96, 103], [104, 119], [369, 374], [375, 378], [379, 403], [406, 407], [514, 541], [542, 544],
+    ]);
+    expect(LOGO_PLATE.x0).toBeGreaterThanOrEqual(119);
     expect(LOGO_PLATE.x1).toBeLessThanOrEqual(BINDINGS[0].x0);
     const failures = [];
     for (const [id, word] of Object.entries(NAV_WORD)) {
@@ -499,18 +540,18 @@ describe('(g) contrast on real wood pixels', () => {
   });
   const rowsWhere = (pick) => rows.map((r, y) => (pick(r) ? y : -1)).filter((y) => y >= 0);
 
-  it('INK clears 3:1 on the upper band, rows 4 to 23, and nowhere below row 23', () => {
+  it('INK clears 3:1 on the upper band, rows 4 to 37 but for row 32, and nowhere below row 37', () => {
     expect(legacy.INK).toBe('#1B1408');
-    expect(rowsWhere(([ink]) => ink >= 3)).toEqual(Array.from({ length: 20 }, (_, i) => 4 + i));
+    expect(rowsWhere(([ink]) => ink >= 3)).toEqual(Array.from({ length: 34 }, (_, i) => 4 + i).filter((y) => y !== 32));
   });
 
-  it('PARCH_100 clears 3:1 on the lower band, rows 37 to 66, and nowhere above row 37', () => {
+  it('PARCH_100 clears 3:1 on the lower band, rows 52 to 66, and nowhere above row 52', () => {
     expect(legacy.PARCH_100).toBe('#F4EAD0');
-    expect(rowsWhere(([, parch]) => parch >= 3)).toEqual(Array.from({ length: 30 }, (_, i) => 37 + i));
+    expect(rowsWhere(([, parch]) => parch >= 3)).toEqual(Array.from({ length: 15 }, (_, i) => 52 + i));
   });
 
-  it('NEGATIVE: on rows 24 to 36 neither clears 3:1, so a one-colour mark cannot span the band; the INK and PARCH_100 pair does (15:1 against each other)', () => {
-    expect(rowsWhere(([ink, parch]) => ink < 3 && parch < 3)).toEqual([0, 1, 2, 3, ...Array.from({ length: 13 }, (_, i) => 24 + i), 67]);
+  it('NEGATIVE: on row 32 and rows 38 to 51 neither clears 3:1, so a one-colour mark cannot span the band; the INK and PARCH_100 pair does (15:1 against each other)', () => {
+    expect(rowsWhere(([ink, parch]) => ink < 3 && parch < 3)).toEqual([0, 1, 2, 3, 32, ...Array.from({ length: 14 }, (_, i) => 38 + i), 67]);
     expect(contrast(INK, PARCH_100)).toBeGreaterThan(15);
   });
 
@@ -518,6 +559,53 @@ describe('(g) contrast on real wood pixels', () => {
     const values = [];
     for (let y = 0; y < BAND_H; y += 1) for (const x of WOOD_COLUMNS) values.push(lum(px(strip, x, y)));
     expect(contrast(BRONZE, percentile(values, 0.5))).toBeLessThan(3);
+  });
+});
+
+describe('(g2) the painted words read against the wood and the brass', () => {
+  /** Each word's box [x0, x1) by rows [y0, y1): the two on the sign-in plate, then NAV_WORD's six. */
+  const BOXES = {
+    SettlementF: { x0: 189, x1: 367, y0: 14, y1: 46 },
+    rge: { x0: 409, x1: 457, y0: 14, y1: 50 },
+    ...Object.fromEntries(Object.entries(NAV_WORD).map(([id, w]) => [id, {
+      x0: w.x0 - 1, x1: w.x1 + 1, y0: WORD_ROWS.top, y1: WORD_ROWS.bottom,
+    }])),
+  };
+  /**
+   * A letter's ink is what is darker than a tenth of the box's own ground (its 75th percentile of
+   * relative luminance); the ground beside it is the pixels 2 to 4 columns or rows from anything
+   * darker than 0.4 of that level, down to row 46 (below it the shaft's own lower edge darkens).
+   */
+  const read = ({ x0, x1, y0, y1 }) => {
+    const L = (x, y) => lum(px(strip, x, y));
+    const box = [];
+    for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) box.push(L(x, y));
+    const level = percentile(box, 0.75);
+    const ink = box.filter((v) => v < 0.1 * level);
+    const touched = new Set();
+    for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) if (L(x, y) < 0.4 * level) touched.add(y * STRIP_W + x);
+    const near = (x, y, d) => {
+      for (let j = -d; j <= d; j += 1) for (let i = -d; i <= d; i += 1) if (touched.has((y + j) * STRIP_W + x + i)) return true;
+      return false;
+    };
+    const ground = [];
+    for (let y = y0 - 4; y <= 46; y += 1) for (let x = x0; x < x1; x += 1) if (near(x, y, 4) && !near(x, y, 1)) ground.push(L(x, y));
+    const q = percentile(ink, 0.5);
+    return { inked: ink.length, middle: contrast(q, percentile(ground, 0.5)), darkest: contrast(q, percentile(ground, 0.1)) };
+  };
+
+  it('each painted word is at least 4.5:1 against what lies beside it, in the middle and at its darkest tenth', () => {
+    // Measured 2026-12-23: the lowest middle is rge's 5.69, the lowest darkest tenth About's 4.58.
+    // The strip before that day passes the middle (5.78 to 6.92) and reads 3.41 to 3.98 at the tenth.
+    expect(Object.keys(BOXES)).toHaveLength(8);
+    const failures = [];
+    for (const [id, box] of Object.entries(BOXES)) {
+      const { inked, middle, darkest } = read(box);
+      if (!(inked > 250)) failures.push(`${id}: ${inked} ink pixels`);
+      if (!(middle >= 4.5)) failures.push(`${id}: middle ${middle.toFixed(2)}`);
+      if (!(darkest >= 4.5)) failures.push(`${id}: darkest tenth ${darkest.toFixed(2)}`);
+    }
+    expect(failures).toEqual([]);
   });
 });
 

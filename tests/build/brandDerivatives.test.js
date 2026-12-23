@@ -97,7 +97,7 @@ const register = JSON.parse(readFileSync(join(ROOT, 'scripts', 'ai-media-provena
  * below is a guess about pixels that no longer exist, and this is the arm that
  * says so first.
  */
-const STRIP_SHA256 = '04894de53a083a48d053a7ef6a8597e29d6432ef3420898c7ff59920c9ec9743';
+const STRIP_SHA256 = '0c09c94f9a4e24e0eea3725da90f93a7f173c32b35b7b3890180999f2b5baaea';
 
 /** Every file the derivation writes, repo-relative, in the script's own order. */
 const DERIVED = Object.freeze([

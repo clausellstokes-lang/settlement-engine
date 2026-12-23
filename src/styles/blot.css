@@ -126,6 +126,27 @@
   left: calc(0px - var(--blot-hit-l, 0px));
 }
 
+/* ==== THE FAINT BLOT, A WASH THAT HAS DRIED (the owner, 2026-12-23, after two example pictures; the twenty-sixth chair) ====
+ * Behind every choice of a set that is NOT CHOSEN lies its own outline as a wash that has dried: the inside a breath darker than
+ * the paper, a thin rim a breath darker still. Whoever looks for a button finds its shape; whoever reads does not notice it. On
+ * touch screens too: this stands outside the hover block. The presses are the ones that turn black under the pointer (the head is
+ * the grey blot's own, (a) below), and of them the choices alone: only a choice is dealt the image (`--blot-own-faint`,
+ * lib/blotDeal.js, which leaves out the bookmark, the painted bars, the sign-in and the ready texts), so any other draws none.
+ * IT IS THE CONTROL'S OWN BORDER IMAGE, not a layer on ::before: it is painted beneath the words and beneath the black's layer, so
+ * the black and its fade in both directions stay to the px what they are (its outline and reach differ from this one's on the
+ * gauge and on an option), it takes no room, moves nothing, widens no page and no area that takes a press (lib/blotReach.js sizes
+ * that by the ::before). Its room past the box is measured there, so that two rims never cross (`--blot-faint-t`, `-r`, `-b`, `-l`);
+ * until it is measured nothing is drawn. `!important`: the shared Button's inline `border` sets every border image to none, and the
+ * border it covers is transparent. The rim is stronger where more contrast is asked for (lib/blotDeal.js). Not in print. */
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media screen and (not (forced-colors: active)) {
+    :is(.sf-btn[data-sf-words], .lk-act:not(.lk-act--quiet):not(.lk-act--unavailable) > .lk-act__press, .lk-dr .lk-sl-list a[href],
+      .lk-tabs__sub:not(.is-on):not(.is-launch), .lk-tabs__group:not(.is-on), .lk-verb:not(.lk-verb--launch):not(p *), .sf-gauge-station, .lk-edit-tab):not(:disabled):not([aria-disabled="true"]):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:not(.lk-sl-list *)[aria-current]:not([aria-current="false"])):not([data-sf-arrow-header] *):not([data-sf-bottom-nav] *):not(.sg-signin-sheet *):not([aria-labelledby="auth-modal-title"] *):not(:is(.lk-dr, .lk-dr-frame .lk-sl-jump) *) {
+      border-image: var(--blot-own-faint, none) 0 fill / 0 / var(--blot-faint-t) var(--blot-faint-r) var(--blot-faint-b) var(--blot-faint-l) !important;
+    }
+  }
+}
+
 /* ==== THE GREY BLOT (BLOT 1; the owner's words of 2026-12-18: "Black means chosen but let's add grey. The point of grey is that
  * black will now also highlight buttons that the mouse pointer is over to also signify that it can be clicked. In such cases,
  * grey is what happens to anything that already is chosen"; the twenty-third chair's six points, Z-5 point 4) ====
@@ -185,7 +206,7 @@
       --sf-link-ink: var(--oc-btn-blotchosenink);
       color: var(--oc-btn-blotchosenink);
     }
-    /* (b) where dozens stand chosen at once (`data-blot-each`, REMOVING 1): the grey is the chosen one's under the pointer, and no other's */
+    /* (b) where several may stand chosen at once (`data-blot-each`, REMOVING 1): the grey is the chosen one's under the pointer, and no other's */
     [data-blot-each] .sf-blot[aria-pressed="true"]:not(:disabled):hover::before { background-color: var(--oc-btn-blotgrey); }
     /* (b) the grey: the chosen one of a set while another choice of it is under the pointer */
     [data-blot-set]:has(:is(button, a[href], [role="tab"], [role="radio"], [role="option"]):not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-current]:not([aria-current="false"])):not(.is-on):hover)
@@ -201,7 +222,7 @@
       transition: background-color var(--oc-motion-ink) var(--oc-ease-ink);
     }
     /* the chosen option keeps the wave's own settling (a11y.css) beside the fade */
-    [data-blot-set] .sf-blot.sf-btn:is([aria-pressed], [aria-checked], [aria-selected]):not([data-skin='launch']):not(:disabled)::before {
+    :is([data-blot-set], [data-blot-each]) .sf-blot.sf-btn:is([aria-pressed], [aria-checked], [aria-selected]):not([data-skin='launch']):not(:disabled)::before {
       transition: --sf-wave-reach 600ms ease-out, background-color var(--oc-motion-ink) var(--oc-ease-ink);
     }
   }

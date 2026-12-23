@@ -22,6 +22,8 @@
 .ek-page__acts { display: inline-flex; align-items: center; gap: 0.75rem; }
 .ek-page__refused { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_rubric); margin: 0.2rem 0 0; }
 .ek-page__heading { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0.8rem 0 0.4rem; }
+/* WHERE SAVE STANDS (townPages/SaveLine.jsx): a quiet line under the heading, in the page's note form */
+.ek-page .ek-page__save-line { font-family: var(--_sans); font-size: var(--lk-t4); color: var(--_ink-body); margin: 0.25rem 0 0.75rem; max-width: none; }
 
 /* THE TOOLS: one row at desk, then a hairline across the column: the page's only long rule. */
 .ek-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 2.25rem; padding: 0.25rem 0; border-bottom: 1px solid var(--_hairline);
