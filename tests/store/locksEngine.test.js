@@ -194,7 +194,9 @@ describe('REGEN — a stored id carries nobody, and follows an authored keeper a
       // the same seed and the same crier npc_town_crier, whose id still moves on the reroll (the guard below).
       // RE-SEATED `-6`/npcs[17] to `-1`/npcs[5] on 2026-12-22 (the names by people and the powers of today re-deal the roster): under
       // this file's mint -1's npc_power_gentry moves to npc_mills_2_5, the first move of -0..-8.
-      null, { seed: 'pins-store-regen-1', customContent: {} },
+      // RE-SEATED `-1` to `-5`, the same npcs[5] and npc_power_gentry, on 2026-12-23 (the tuning deals the roster again): it moves to
+      // npc_traveling_performers, the first move of the gentry's own of -0..-9.
+      null, { seed: 'pins-store-regen-5', customContent: {} },
     )));
     // The survival ground is the ENTITY policy (a user-authored character), not the lock.
     expect(town.npcs[5].id, 'the fixture is the gentry\'s first, by identity').toBe('npc_power_gentry');
