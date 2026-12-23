@@ -31,7 +31,8 @@ import { institutionDisplayNameShownIn } from '../../../domain/display/instituti
 import { SERVICE_PROVENANCE_SENTINELS } from '../../../domain/institutionRename.js';
 import { servicesShownOf } from '../../../domain/display/townOffers.js';
 import { impairedInstitutionOf } from '../deskHostArgs.js';
-import { stoppingCrisesOf, rowStoppedBy, rowShortOf, rowMarkText, markedDescription, ordinaryTimesLine, setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js';
+import { stoppingCrisesOf, rowStoppedBy, rowShortOf, rowMarkText, markedDescription, ordinaryTimesLine, setsWithMarkedHousesWorse, FAILING_MARK_AGAIN } from '../../../domain/display/crisisStoppedRow.js';
+import { VENTURE_MARKS } from '../../../domain/facts/supplyStory.js';
 
 
 // ── 1 · the rows this audience is handed (ServicesTab :: services) ──
@@ -69,10 +70,27 @@ export function billOf(settlement, services) {
   const crises = stoppingCrisesOf(settlement);
   const stoppedBy = new Map(allServices.map((s) => [s.svc, typeof s.svc === 'object' ? rowStoppedBy(settlement, 'service', s.svc, crises) : null]));
   const shortBy = new Map(allServices.map((s) => [s.svc, typeof s.svc === 'object' ? rowShortOf(settlement, 'service', s.svc) : null]));
-  /** @param {any} svc */
-  const shown = (svc) => {
+  const markOf = (/** @type {any} */ svc) => (stoppedBy.get(svc) || shortBy.get(svc) ? rowMarkText(settlement, 'service', svc, crises) : null);
+  /** @param {any} svc @param {Set<any>} [again] the rows whose failing house has said its whole mark above (`failingSaidAbove`) */
+  const shown = (svc, again) => {
     if (!stoppedBy.get(svc) && !shortBy.get(svc)) return svc;
-    return { ...svc, desc: markedDescription(rowMarkText(settlement, 'service', svc, crises), serviceLinePrinted(svc.desc)) };
+    return { ...svc, desc: markedDescription(again?.has(svc) ? FAILING_MARK_AGAIN : markOf(svc), serviceLinePrinted(svc.desc)) };
+  };
+  /**
+   * X-50 beside D-6 (the twenty-sixth chair's ruling, 2026-12-23): every row of a failing house wears the mark, and the
+   * whole sentence is said once on the tab: on the first row of the house in an open category; the later rows say "Failing." alone.
+   * @param {(cat: string) => boolean} isOpen @returns {Set<any>} the later rows
+   */
+  const failingSaidAbove = (isOpen) => {
+    const said = new Set(); const again = new Set();
+    for (const cat of catOrder) {
+      if (!isOpen(cat)) continue;
+      for (const svc of [...(services[cat] || [])].sort(cmp)) {
+        if (typeof svc !== 'object' || markOf(svc) !== VENTURE_MARKS.failing) continue;
+        if (said.has(svc.institution)) again.add(svc); else said.add(svc.institution);
+      }
+    }
+    return again;
   };
   const ordinaryLine = ordinaryTimesLine([...stoppedBy.values()].filter(Boolean), [...shortBy.values()]);
   const missing = orderByName((J0[tier] || []).filter((k) => !services?.[k]?.length), (k) => Ts[k]?.label ?? '');
@@ -99,7 +117,7 @@ export function billOf(settlement, services) {
     }
     return null;
   })();
-  return { tier, sets, impaired, degraded, vulnerable, allServices, shown, ordinaryLine, missing, hasCustom, catStats, catOrder, impairedInstitution, impairedRow, cmp };
+  return { tier, sets, impaired, degraded, vulnerable, allServices, shown, failingSaidAbove, ordinaryLine, missing, hasCustom, catStats, catOrder, impairedInstitution, impairedRow, cmp };
 }
 
 // ── 4 · X-50, an impact said once, over the open categories (ServicesTab :: impactPlan), verbatim ──
