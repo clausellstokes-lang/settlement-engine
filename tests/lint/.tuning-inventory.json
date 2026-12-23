@@ -7,10 +7,10 @@
     "    npx vitest run tests/lint/tuningRegister.walker.test.js",
     "The refreeze EXITS NON-ZERO by design; the proof is a separate ordinary run."
   ],
-  "measuredAtSha": "2b952f801eaff7fa7315c49f80e01a5ca1810d96",
-  "measuredBy": "DIAL 1",
+  "measuredAtSha": "ccee5fba0e9650ea18cf920a9f2d866c66fb8b3c",
+  "measuredBy": "JOIN 1, the one join, 2026-12-23",
   "date": "2026-12-23",
-  "note": "2026-12-23, the powers of a place and what a crisis moves (R126, R128 to R132): 22 new tables with draft rows; the others have other readers; no older value moved",
+  "note": "Readers alone, no value and no table: six tables of seatContest.js and whyThisGovernment.js by RUN 11's cure C (the seat's why is settled where the seat is), RULER_PLACE_NEAR_TIE by c5791c7650 (stressPowerFaces.js asks isBlocOrMovement). By the twenty-sixth chair's ruling (its handoff, AC-4, point 3).",
   "schemaVersion": 1,
   "trees": {
     "p1": [
@@ -1699,7 +1699,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 792,
+      "line": 796,
       "spanDigest": "8ec1eb2f2f45cd86006c3b379a3b78202226263e2eed7f7fe78f30d01a97edce",
       "leaves": {
         "value": 0.1
@@ -1825,6 +1825,7 @@
       },
       "dependents": [
         "src/domain/factions/legitimacyPlace.js",
+        "src/domain/people/stressPowerFaces.js",
         "src/generators/economy/incomeShares.js"
       ],
       "namedDependents": []
@@ -2235,7 +2236,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 7,
-      "line": 25,
+      "line": 26,
       "spanDigest": "3dba36c9088af22e5ba68f9aa9113f5f59342be4b1841759533d9600ef2565a6",
       "leaves": {
         "ally": 1,
@@ -2257,7 +2258,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 27,
+      "line": 28,
       "spanDigest": "f697482c82b3ba4b412a4409625e387c216f81941554e58b6a6971530584c7ee",
       "leaves": {
         "value": 4
@@ -2273,7 +2274,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 28,
+      "line": 29,
       "spanDigest": "0ad4d4bcd17bc8cbef91760362c29609b7222e0185f35ec8fdf8221f4030eb75",
       "leaves": {
         "value": 0.25
@@ -2289,7 +2290,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 2,
-      "line": 30,
+      "line": 31,
       "spanDigest": "ea6c5cc6622c7277470c5598891e2e5ab5d067d426cfddec8e73b774c6a01d1b",
       "leaves": {
         "high": -0.5,
@@ -2306,7 +2307,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 31,
+      "line": 32,
       "spanDigest": "358507b200617e5dfb4ccf496490f9f0209c05dccdaeb710e925fedfba280208",
       "leaves": {
         "value": 0.25
@@ -2322,7 +2323,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 32,
+      "line": 33,
       "spanDigest": "c471e8f30345813cefa67da0a0f935ee1a7b89135961c2a9a950e82e8d112286",
       "leaves": {
         "value": -0.5
@@ -2839,7 +2840,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 462,
+      "line": 464,
       "spanDigest": "7a28e2bcec812a997c8e475c3ff100dfa007d24a9df84101674997923cc1c56b",
       "leaves": {
         "value": 12
@@ -3015,7 +3016,7 @@
       },
       "dependents": [
         "src/domain/seat/changeOfRuler.js",
-        "src/generators/power/factionStanding.js",
+        "src/domain/seat/whyThisGovernment.js",
         "src/generators/power/seatedRoster.js"
       ],
       "namedDependents": [
@@ -3035,7 +3036,7 @@
       },
       "dependents": [
         "src/domain/seat/changeOfRuler.js",
-        "src/generators/power/factionStanding.js",
+        "src/domain/seat/whyThisGovernment.js",
         "src/generators/power/seatedRoster.js"
       ],
       "namedDependents": [
@@ -3053,7 +3054,7 @@
       },
       "dependents": [
         "src/domain/seat/changeOfRuler.js",
-        "src/generators/power/factionStanding.js",
+        "src/domain/seat/whyThisGovernment.js",
         "src/generators/power/seatedRoster.js"
       ],
       "namedDependents": [
@@ -3077,7 +3078,7 @@
       },
       "dependents": [
         "src/domain/seat/changeOfRuler.js",
-        "src/generators/power/factionStanding.js",
+        "src/domain/seat/whyThisGovernment.js",
         "src/generators/power/seatedRoster.js"
       ],
       "namedDependents": []
@@ -3157,7 +3158,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 32,
+      "line": 34,
       "spanDigest": "9b8ca0282b870a948857525150bca44c572ea69953d1a5d6ea3c370fed5a587e",
       "leaves": {
         "value": 0.02
@@ -3165,6 +3166,7 @@
       "dependents": [
         "src/domain/display/governmentHead.js",
         "src/domain/dossier/seatHead.js",
+        "src/generators/generateSettlementPipeline.js",
         "src/generators/power/factionStanding.js",
         "src/generators/power/seatDecision.js"
       ],
@@ -3174,7 +3176,7 @@
       "exported": true,
       "idiom": "literal",
       "keys": 1,
-      "line": 34,
+      "line": 36,
       "spanDigest": "217f841d26a08e48d0a8510ad134580f3b303e06800866b405885b0741a408db",
       "leaves": {
         "value": 2
@@ -3182,6 +3184,7 @@
       "dependents": [
         "src/domain/display/governmentHead.js",
         "src/domain/dossier/seatHead.js",
+        "src/generators/generateSettlementPipeline.js",
         "src/generators/power/factionStanding.js",
         "src/generators/power/seatDecision.js"
       ],
@@ -10628,7 +10631,7 @@
       "exported": false,
       "idiom": "literal",
       "keys": 1,
-      "line": 83,
+      "line": 84,
       "spanDigest": "0ef9e755ea596c85be5ec7c20dc737d2d984b3031086a0a2b1b25b4e8bad649b",
       "leaves": {
         "value": 8
