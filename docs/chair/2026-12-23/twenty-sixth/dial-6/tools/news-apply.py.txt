@@ -1,0 +1,49 @@
+# news-apply.py <dump.json> "<cause, one line>": writes the voice, headline and prose contracts, their baselines and the two walkers' literals from one dump.
+# The old figures are read from the baselines as they stand; a literal that is not found once stops it and names itself.
+import json,re,sys,collections
+o=json.load(open(sys.argv[1])); sc=json.load(open(sys.argv[1]+'.scalar')); cause=sys.argv[2]; p=o['prose']; v=o['voice']
+def sub(f,prs):
+    s=open(f).read()
+    for a,b in prs:
+        if a==b: continue
+        assert s.count(a)==1,(f,s.count(a),a[:160]); s=s.replace(a,b)
+    open(f,'w').write(s)
+def dump(b,f): open(f,'w').write(json.dumps(b,indent=2,ensure_ascii=False)+'\n')
+VB='tests/lint/.news-voice-baseline.json'; HB='tests/lint/.news-headline-contract-baseline.json'; PB='tests/lint/.prose-family-contract-baseline.json'
+vb=json.load(open(VB)); hb=json.load(open(HB)); pb=json.load(open(PB)); ob=json.loads(json.dumps(pb)); oh=json.loads(json.dumps(hb))
+lit=lambda d:'{ '+', '.join(f'{k}: {x}' for k,x in d.items())+' }'; inner=lambda d:lit(d)[2:-2]
+order=['pulseRoots','introductions','retirements','finalEntries','homes']; OC={k:vb['corpus'][k] for k in order}; C={k:v[k] for k in order}
+A=o['address']; was={r['home'] for r in hb['addressTotality']['rows']}; now={r['home'] for r in A}
+note=f"// RE-RECORDED (DIAL 6; the owner's signing of 2026-12-20, 19:28:49 UTC), IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY.\n// Cause: {cause}\n"
+sub('scripts/lib/news-voice-contract.mjs',[('const CORPUS = Object.freeze({\n',note+f"// {list(OC.values())} -> {list(C.values())}. HOMES THAT LEAVE: {', '.join(sorted(was-now)) or 'none'}.\n// HOMES THAT ARRIVE: {', '.join(sorted(now-was)) or 'none'}.\nconst CORPUS = Object.freeze({{\n"),(inner(OC),inner(C))])
+vb['corpus']=C; dump(vb,VB)
+OT=oh['addressTotality']['totals']; pro=[r for r in A if r.get('prospective') or r.get('mood')=='prospective']; assert not pro,'a prospective row: read it first'
+T=dict(OT,homes=len(now),identities=len(A),indicativeIdentities=len(A),distinctValues=sum(r['distinctValues'] for r in A),occurrences=sum(r['occurrences'] for r in A))
+hb['corpus']=C; hb['addressTotality']={'rows':A,'rowsSha256':o['addressSha'],'totals':T}; OR=oh['rewriteLiveness']['raw']; hb['rewriteLiveness']['raw']=o['raw']; dump(hb,HB)
+num=lambda d:inner({k:x for k,x in d.items() if isinstance(x,int) and k not in('capPerPulse',)})
+prs=[(inner(OC),inner(C)),('const ADDRESS_TOTALS = Object.freeze('+lit(OT)+');',note+f"// ADDRESS_TOTALS {list(OT.values())} -> {list(T.values())}; digest {oh['addressTotality']['rowsSha256'][:8]} -> {o['addressSha'][:8]}.\nconst ADDRESS_TOTALS = Object.freeze({lit(T)});")]
+prs+=[(num(a),num(b)) for a,b in zip(OR['lanes'],o['raw']['lanes'])]+[(num(OR['union']),num(o['raw']['union']))]
+sub('scripts/lib/news-headline-contract.mjs',prs); sub('tests/lint/newsHeadlineContract.walker.test.js',[(lit(OT),lit(T))])
+pb.update({k:p[k] for k in ['corpus','familyTotals','rows','rowsSha256','totals']}); dump(pb,PB)
+size=lambda r:len(json.dumps(r,separators=(',',':'),ensure_ascii=False).encode()); B0,B1=size(ob['rows']),size(p['rows'])
+lib='scripts/lib/prose-family-contract.mjs'; L=open(lib).read(); W='tests/lint/proseFamilyContract.walker.test.js'
+roots0=re.search(r'EXPECTED_REGIONAL_ROOTS = Object\.freeze\((\[.*?\])\)',L).group(1)
+roots1=str(sorted({r['rootOrdinal'] for r in sc if r['root']=='pulseResult' and r['path'][0].get('value')=='regionalGraph' and r['path'][1].get('value')=='eventLog'}))
+P={r['path']:r for r in p['rows']}; O={r['path']:r for r in ob['rows']}; of={r['family']:r for r in ob['familyTotals']}; nf={r['family']:r for r in p['familyTotals']}
+fl=lambda r:"{ family: '%s', identities: %d, distinctValues: %d, occurrences: %d }"%(r['family'],r['identities'],r['distinctValues'],r['occurrences'])
+keys=['families','identities','distinctValues','occurrences']; tl=lambda t,d=0:'{ '+', '.join(f'{k}: {t[k]-(d if k!="families" else 0)}' for k in keys)+' }'
+oc,pc=ob['corpus'],p['corpus']; i=L.index('const EXPECTED_CORPUS = Object.freeze({'); j=L.index('});',i); blk=L[i:j]
+for k in oc:
+    if isinstance(oc[k],int) and oc[k]!=pc[k]: blk,n=re.subn(rf'\b{k}: {oc[k]}\b',f'{k}: {pc[k]}',blk); assert n==1,(k,n)
+open(lib,'w').write(L[:i]+note+f"// arrive: {', '.join(sorted(set(P)-set(O))) or 'none'}; leave: {', '.join(sorted(set(O)-set(P))) or 'none'}. Totals {[ob['totals'][k] for k in keys]} -> {[p['totals'][k] for k in keys]};\n// bytes {B0} -> {B1}; digest {ob['rowsSha256'][:8]} -> {p['rowsSha256'][:8]}; pulses that log a regional event {roots0} -> {roots1}.\n"+blk+L[j:])
+fam=[(fl(of[f]),fl(nf[f])) for f in of]; reg0,reg1=oc['regionalEventLog'],pc['regionalEventLog']
+sub(lib,[(f'EXPECTED_REGIONAL_ROOTS = Object.freeze({roots0})',f'EXPECTED_REGIONAL_ROOTS = Object.freeze({roots1})'),(tl(ob['totals']),tl(p['totals'])),(f'const EXPECTED_ROWS_BYTES = {B0};',f'const EXPECTED_ROWS_BYTES = {B1};'),(f"'{ob['rowsSha256']}'",f"'{p['rowsSha256']}'")]+fam)
+s=open(W).read(); prs=[(f'toBe({B0});',f'toBe({B1});'),(f"toBe('{ob['rowsSha256']}');",f"toBe('{p['rowsSha256']}');"),(f'.map((row) => row.rootOrdinal))]).toEqual({roots0});',f'.map((row) => row.rootOrdinal))]).toEqual({roots1});'),(f'.size).toBe({reg0});',f'.size).toBe({reg1});'),(f'{{ regionalEventLog: {reg0}, regionalEventLogUnique: {reg0} }}',f'{{ regionalEventLog: {reg1}, regionalEventLogUnique: {reg1} }}'),(tl(dict(ob['totals'],families=ob['totals']['families']-1),7),tl(dict(p['totals'],families=p['totals']['families']-1),7))]+[x for x in fam if s.count(x[0])]
+two=lambda r:f"distinctValues: {r['distinctValues']}, occurrences: {r['occurrences']}"
+for l in ['selectedOutcomes','mechanicalOutcomes','consequenceOutcomes']:
+    k=f'pulseHistory[].{l}[].headline'; prs.append((f"headline('{l}')).toMatchObject({{ {two(O[k])} }})",f"headline('{l}')).toMatchObject({{ {two(P[k])} }})"))
+for k in ['regionalGraph.eventLog[].changes[].kind','regionalGraph.eventLog[].sourceEvent.type']: h=f"path: '{k}', field: '{k.split('.')[-1]}', "; prs.append((h+two(O[k]),h+two(P[k])))
+norm=lambda r:''.join('[]' if y['kind']=='index' else '.'+y['value'] for y in r['path']).lstrip('.')
+nul=collections.Counter(norm(r) for r in sc if r['value'] is None and norm(r) in P); a=s.index('nullHomes].sort('); have=re.findall(r"^      '([^']+)': (\d+),",s[a:s.index('    });',a)],re.M)
+assert {k for k,_ in have}==set(nul),('a home of nulls came or left: by hand',set(nul)^{k for k,_ in have})
+prs+=[(f"      '{k}': {x},",f"      '{k}': {nul[k]},") for k,x in have]; sub(W,prs); print('written')

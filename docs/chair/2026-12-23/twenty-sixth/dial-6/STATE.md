@@ -1,7 +1,12 @@
 # DIAL 6, STATE
 
 REPORT
-- (written at the end)
+- Every list the page names is recorded on f86e58faee, each a commit of its own with old, new and cause, but four that ROSE and are yours (FOR THE CHAIR 1 to 4).
+- For two of the four, the page census and the coherence of places, a tried patch lies beside this file; a word from you and it is one commit.
+- The readers' bytes: the proof ended green before the record. No owner's line stands on a reader's page.
+- The control row of the forge equals DIAL 5's golden master (f468b0f9), so the six cases that read that list turn green at the join.
+- The red cases of the four folders went back to the RUN seats: I read your word late (RE-AIMED).
+- IT WAITS FOR THE FORGE'S LAST TIP. HOW TO RECORD AGAIN is one script, tried today. Nothing more is recorded on today's forge.
 
 RECORDED (surface; rows moved; cause; commit). THE TUNING is 3d53e4737e to d4c98b156a; the owner's signing of 2026-12-20, 19:28:49 UTC.
 - generators/x46NpcBand: 60 of 60; the tuning, and S13 (b5fa2e979f) in two secrets' words; 4ae9713889. 24 of 24.
@@ -23,11 +28,25 @@ RECORDED (surface; rows moved; cause; commit). THE TUNING is 3d53e4737e to d4c98
   generators/institutionBudgetDensity, lint/entropyRootCensus.
 
 RE-AIMED (file, old seed, new seed)
-- each commit's message or the comment above the row names old seed, new seed and what both hold: 440b56ac61, 6256174388, 2ef43b17dd, e89eb1d2c0,
-  fee792317 (tests/data, tests/domain), 07b8002fb and 904d9d081 (tests/domain), 670cbb237 (tests/domain, tests/ui).
-- ui/dossierRailLive F5, not the tuning: the counter's queue is set apart as the file's other lines do; 61030c5f2.
+- YOUR WORD OF 18:17 UTC I READ ONLY AT 20:42: from then on this seat re-aimed red cases that you had given to the RUN seats. 160 files that a RUN lane, DIAL 5 or DIAL 7
+  holds went back to the base in b6d41be9fb, so the join meets no two versions. Mine stand in the history, if a second reading helps: 440b56ac61, 6256174388, 2ef43b17dd,
+  e89eb1d2c0, 07b8002fb8, 904d9d0815, 670cbb237f, 61030c5f2a, fee792317f.
+- What stays, held by no other lane: domain/dossier/backingBaseYardstick (births of a crisis 3 to 6 a size; at three the crisis of succession read the other way by chance,
+  at 6, 12, 20 and 30 it reads as asked), domain/townEdit/removalLeavesNoWords (rm-words-1 to -2: the first's citadel keeps a line of its own house about a siege).
+
+HOW TO RECORD AGAIN (WAITS FOR THE FORGE'S LAST TIP)
+1. Merge the tip into this lane. From the root: sh docs/chair/2026-12-23/twenty-sixth/dial-6/tools/record-again.sh.txt <out folder> "<the cause, one line>"
+   One part or some: PARTS="x46 news" before it. Python and node alone, nothing of an older machine.
+2. It writes x46NpcBand, institutionBudgetPromise, the three news contracts, the atlas, the four sample towns, safetyReaderBytes (its proof first), dossierWordsHold,
+   poolDominance and, last, organicSamples; after each the plain run and its exit code. Commit list by list.
+3. It prints, to be set by hand: composeStateProse's pools (APART=), the counts of generationForkCensus, weightPass, powerEconomyFreshness, pipelinePinnedChoosers.
+   The fork register's fresh literal stands in the log of generationForkCensus; the comments of its rows are kept by hand.
+4. It reads alone: siteCoherenceRatchet's literal and the page census (80 minutes with two workers; it goes on where it stopped with the same out folder). The two patches
+   beside this file hold today's figures: take them again after the tip.
+5. The script was tried today: its news and x46 parts, run on the base, gave this lane's files again letter for letter but for the notes; so did the promise's paste.
 
 FOR THE CHAIR
+Points 6, 7, 11, 12, 15 to 24 and 26 to 30 come from files that other seats hold: leads, if their own pages do not say them.
 1. lint/pageClashCensus: ONE ROW ROSE, 43 to 47 pages ("printed side refused on the final record"); the door writes nothing, and nothing is written. Read: the same three
    lines you banked and no new one (the founding line of the farming families, the late line of one house, the split's line). The guild row falls 8 to 3. Cause: the
    tuning, other houses in other towns. page-clash.patch beside this file holds the whole register, two sample pages in place of two that print none now, and the
@@ -85,6 +104,8 @@ FOR THE CHAIR
 29. domain/basePowerNamesSavedTown red four times, one sentence a town: the merchants "are closing the gap" reads "have drawn ahead" (S15, b1c5a246c). Nothing else
    differs. The stored readings were taken on older code, so I took none anew: your word.
 30. data/tensionSpareWordings masks a tension's sentence where a siege's account quotes it word for word; the rest of the account is still compared.
+
+31. lint/seedLoopTotality, lint/tuningRegister and lint/proseWiringCensus are red on this lane; DIAL 7 holds their cures.
 
 LEFT and why
 - the lists that rose (FOR THE CHAIR 1 to 4): a list that only shrinks is not raised by a seat.

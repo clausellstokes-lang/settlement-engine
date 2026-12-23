@@ -1,0 +1,3 @@
+const R=process.cwd()+'/'; const fs=await import('node:fs');
+const {rawBitFormOf}=await import(R+'tests/helpers/dormancyOracle.js'); const {generateSettlementPipeline:g}=await import(R+'src/generators/generateSettlementPipeline.js');
+const F='tests/fixtures/x46-npc-band-dark-digests.json'; const D=JSON.parse(fs.readFileSync(F,'utf8')); let n=0; for(const seed of Object.keys(D)){const tier=seed.split('-')[2]; const v=rawBitFormOf(g({settType:tier,tier},null,{seed,customContent:{}})); if(D[seed]!==v){n++;D[seed]=v;}} fs.writeFileSync(F,JSON.stringify(D,null,2)+'\n'); console.log('moved',n,'of',Object.keys(D).length);

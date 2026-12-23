@@ -1,0 +1,37 @@
+# record-again.sh <out folder> "<the cause, one line>": every list of DIAL 6 once more, from the repository's root, one after another. Part by part: PARTS="x46 news" sh ...
+# Writes by itself: x46, promise, news, atlas, towns, safety, words, pools, samples. Prints alone (the figures are then set by hand): counts, site, census. Commit list by list.
+D=$(dirname "$0"); S=$1; CAUSE=$2; mkdir -p "$S"; R=docs/chair/2026-12-21/twenty-fifth/dial/run; v="npx vitest run --maxWorkers=2"
+for part in ${PARTS:-x46 promise news atlas towns safety words pools samples counts site census}; do echo "== $part $(date -u +%H:%M)"; case $part in
+x46) cp "$D/x46.mjs.txt" "$S/x46.mjs"; node "$S/x46.mjs"; $v tests/generators/x46NpcBand.test.js > "$S/x46.log" 2>&1; echo "exit $?";;
+promise) S="$S" bash $R/promise-capture.sh.txt; python3 -I - "$S/ibp.out" <<'P'
+import json,re,sys
+l=sorted(set(open(sys.argv[1]).read().split('\n'))-{''}); assert len(l)==1,'not twice and equal'; h=json.loads(l[0]); f='tests/generators/institutionBudgetPromise.test.js'; s=open(f).read()
+rows=re.findall(r"^  '([0-9a-f]{16})', // (\d+)",s,re.M); assert [int(n) for _,n in rows]==list(range(60)) and len(h)==60,(len(rows),len(h))
+open(f,'w').write(re.sub(r"^  '[0-9a-f]{16}', // (\d+)",lambda m:f"  '{h[int(m.group(1))]}', // {m.group(1)}",s,flags=re.M)); print('moved',sum(x[0]!=y for x,y in zip(rows,h)),'of 60')
+P
+  $v tests/generators/institutionBudgetPromise.test.js > "$S/promise.log" 2>&1; echo "exit $?";;
+news) python3 -I - <<'P'
+def cp(a,b,x,y):
+    s=open(a).read(); assert x in s,x; open(b,'w').write(s.replace(x,y))
+cp('scripts/lib/news-voice-contract.mjs','scripts/lib/zz-voice.mjs','    if (result[key] !== expected) throw new Error(','    if (false) throw new Error(')
+cp('scripts/lib/prose-family-contract.mjs','scripts/lib/zz-prose.mjs','  if (!same(regionalRoots, EXPECTED_REGIONAL_ROOTS)) {','  if (false) {')
+P
+  cp "$D/news-dump.test.js.txt" tests/lint/zzNews.test.js; NEWS_OUT="$S/news.json" $v tests/lint/zzNews.test.js > "$S/news-dump.log" 2>&1; rm -f tests/lint/zzNews.test.js scripts/lib/zz-voice.mjs scripts/lib/zz-prose.mjs
+  python3 -I "$D/news-apply.py.txt" "$S/news.json" "$CAUSE" && $v tests/lint/newsVoiceContract.walker.test.js tests/lint/newsHeadlineContract.walker.test.js tests/lint/proseFamilyContract.walker.test.js > "$S/news.log" 2>&1; echo "exit $?";;
+atlas) node scripts/distill-intent-atlas.mjs; $v tests/domain/intentAtlasSoakDistiller.test.js > "$S/atlas.log" 2>&1; echo "exit $?";;
+towns) LOOK_HOUSES_TOWNS=1 $v tests/design/organicHousesTowns.test.jsx > "$S/towns0.log" 2>&1; LOOK_PEOPLE_TOWNS=1 $v tests/design/organicPeopleTowns.test.jsx >> "$S/towns0.log" 2>&1
+  $v tests/design/organicHousesTowns.test.jsx tests/design/organicPeopleTowns.test.jsx > "$S/towns.log" 2>&1; echo "exit $? (the recording pass itself ends red, this one must be green)";;
+safety) cp $R/safety-reader-proof.test.jsx.txt tests/ui/zzSafetyProof.test.jsx; SAFETY_READER_BYTES_RECORD=1 $v tests/ui/zzSafetyProof.test.jsx > "$S/safety-proof.log" 2>&1; P=$?; rm -f tests/ui/zzSafetyProof.test.jsx
+  echo "THE PROOF: exit $P (not 0: STOP, take back tests/ui/safetyReaderBytes.base.json, tell the chair)"; [ $P = 0 ] && { $v tests/ui/safetyReaderBytes.test.jsx > "$S/safety.log" 2>&1; echo "exit $?"; };;
+words) DOSSIER_WORDS_RECORD=1 $v tests/ui/dossierWordsHold.test.jsx > "$S/words0.log" 2>&1; $v tests/ui/dossierWordsHold.test.jsx > "$S/words.log" 2>&1; echo "exit $?";;
+pools) node scripts/census/pool-dominance.mjs > "$S/pools-read.log" 2>&1; node scripts/census/pool-dominance.mjs --tighten | tail -1; grep "> ceiling" "$S/pools-read.log" | grep -v "does not repeat" | cut -c1-200;;
+samples) UPDATE_ORGANIC_SAMPLES=1 $v tests/design/organicSamples.test.js > "$S/samples.log" 2>&1; echo "exit $?";;
+counts) python3 -I - <<'P'
+s=open('tests/domain/composeStateProse.test.js').read(); a="    expect(apart.length, 'cells that would tell the two coordinates apart')"; assert s.count(a)==1
+open('tests/domain/zzCompose.test.js','w').write(s.replace(a,"    process.stdout.write('APART='+JSON.stringify(measuredApart)+'\\n');\n"+a))
+P
+  npx vitest run --maxWorkers=1 tests/domain/zzCompose.test.js > "$S/compose.log" 2>&1; rm -f tests/domain/zzCompose.test.js; grep APART= "$S/compose.log"
+  for t in generationForkCensus weightPass powerEconomyFreshness pipelinePinnedChoosers pipelinePinnedMode; do npx vitest run --maxWorkers=1 tests/generators/$t.test.js > "$S/$t.log" 2>&1; echo "$t exit $?"; grep "AssertionError" "$S/$t.log" | cut -c1-220; done;;
+site) UPDATE_SITE_COHERENCE_BASELINE=1 npx vitest run --maxWorkers=1 tests/lint/siteCoherenceRatchet.test.js > "$S/site.log" 2>&1; grep -A8 '"totals"' "$S/site.log" | head -9; echo "the whole literal: $S/site.log (a rise is the chair's)";;
+census) node scripts/page-clash-census.mjs --workers=2 --out="$S/clash" > "$S/clash.log" 2>&1; echo "exit $?"; grep -v "^page-clash-census: [0-9]* pages into" "$S/clash.log" | tail -20;;
+esac; done

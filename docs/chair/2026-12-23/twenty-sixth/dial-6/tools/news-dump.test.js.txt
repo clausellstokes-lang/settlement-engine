@@ -1,0 +1,11 @@
+import { it } from 'vitest'; import { writeFileSync } from 'node:fs';
+import { buildObservedCorpus, OBSERVED_SCALAR_FIELDS } from '../../scripts/lib/observed-shape-corpus.mjs';
+import * as H from '../../scripts/lib/news-headline-contract.mjs'; import * as V from '../../scripts/lib/zz-voice.mjs'; import * as P from '../../scripts/lib/zz-prose.mjs';
+import { APPLIED_HEADLINE_REWRITES } from '../../src/domain/worldPulse/worldPulseFeedCuration.js';
+it('dump', async () => { const c = await buildObservedCorpus({ scalarFields: OBSERVED_SCALAR_FIELDS }); const s = c.scalarObservations; const o = { meta: c.scalarMeta };
+ const t = (k, f) => { try { o[k] = f(); } catch (e) { o[k + 'Err'] = String(e.message).slice(0, 2000); } };
+ writeFileSync(process.env.NEWS_OUT + '.scalar', JSON.stringify(s));
+ t('voice', () => V.reconstructWizardNewsIntroductions(s)); t('debt', () => V.measureNewsVoiceDebt(o.voice.entries)); t('prose', () => P.deriveProseFamilyContract(s, c.scalarMeta));
+ t('address', () => H.deriveNewsAddressRows(o.voice.entries)); t('addressSha', () => H.addressRowsSha256(o.address)); let raw; t('rawRows', () => (raw = H.selectPersistedHeadlineRows(s))); t('raw', () => H.rawHeadlineLivenessOf(raw));
+ t('live', () => { const l = H.analyzeHeadlineRewriteLiveness(raw, APPLIED_HEADLINE_REWRITES); return { ...l, rows: l.rows.map((r) => ({ ...r })) }; });
+ writeFileSync(process.env.NEWS_OUT, JSON.stringify(o)); }, 900_000);
