@@ -14,11 +14,24 @@ const field = { ...text, border: `1px solid ${BORDER}`, background: CARD, paddin
 const row = /** @type {const} */ ({ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: SP.md });
 
 /** @param {{ checked: boolean, onChange: () => void, children: string }} props */
-function Tick({ checked, onChange, children }) {
+export function Tick({ checked, onChange, children }) {
   const id = useId();
   return (
     <label htmlFor={id} style={{ ...text, display: 'inline-flex', alignItems: 'center', gap: SP.xs }}>
       <input id={id} type="checkbox" aria-label={children} checked={checked} onChange={onChange} />{children}
+    </label>
+  );
+}
+
+/** One of a list, or all of it. @param {{ label: string, options: string[][], value: string|null, onChange: (next: string|null) => void }} props */
+export function OneOf({ label, options, value, onChange }) {
+  const id = useId();
+  return (
+    <label htmlFor={id} style={text}>{label}{' '}
+      <select id={id} aria-label={label} value={value || ''} style={field} onChange={(e) => onChange(e.target.value || null)}>
+        <option value="">All</option>
+        {options.map(([code, name]) => <option key={code} value={code}>{name}</option>)}
+      </select>
     </label>
   );
 }

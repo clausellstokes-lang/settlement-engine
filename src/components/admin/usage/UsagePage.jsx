@@ -1,5 +1,5 @@
 /**
- * UsagePage.jsx - the developer page: one filter bar, seven tabs. Only the open tab is
+ * UsagePage.jsx - the developer page: one filter bar, eight tabs. Only the open tab is
  * mounted, so only its reports are read; the choice stands while one changes tabs.
  */
 import { useCallback, useEffect, useState } from 'react';
@@ -11,10 +11,11 @@ import OverviewTab from './OverviewTab.jsx';
 import WrongTab from './WrongTab.jsx';
 import PeopleTab from './PeopleTab.jsx';
 import { ForgedTab, JobsTable, MoneyTab } from './OtherTabs.jsx';
+import SuggestionsTab from './SuggestionsTab.jsx';
 import { firstChoice } from './usageMath.js';
 
 const TABS = [
-  { id: 'overview', label: 'Overview' }, { id: 'wrong', label: 'What’s wrong' }, { id: 'people', label: 'What people do' }, { id: 'forged', label: 'Forged' },
+  { id: 'overview', label: 'Overview' }, { id: 'wrong', label: 'What’s wrong' }, { id: 'people', label: 'What people do' }, { id: 'forged', label: 'Forged' }, { id: 'suggestions', label: 'Suggestions' },
   { id: 'money', label: 'Money and AI' }, { id: 'server', label: 'Server' }, { id: 'accounts', label: 'Accounts and support' },
 ];
 
@@ -53,6 +54,7 @@ export default function UsagePage({ accounts = null, server = null }) {
           {tab === 'wrong' && <WrongTab />}
           {tab === 'people' && <PeopleTab />}
           {tab === 'forged' && <ForgedTab />}
+          {tab === 'suggestions' && <SuggestionsTab />}
           {tab === 'money' && <MoneyTab />}
           {tab === 'server' && <><JobsTable />{server}</>}
           {tab === 'accounts' && accounts}
