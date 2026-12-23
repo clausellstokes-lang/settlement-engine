@@ -144,8 +144,12 @@ describe('STATECRAFT-BAND U1 — the seeded run: the chain at the band', () => {
     // test's seeded-run code at the three settings: 0.01 (live) -> scandals 72, mobilizations 242; head dark -> mobilizations 221;
     // 0.06 -> scandals 95, mobilizations 294. Re-keyed by the relations recorded above: the ceiling two under the mutant (95 - 2 = 93;
     // the mutant is still caught), the floor at the floor-to-live ratio 5:7 (72 x 5/7 -> 51), the mobilization floor the dark twin - 10.
-    expect.soft(scandals, 'spy scandals in twenty years').toBeGreaterThanOrEqual(51);
-    expect.soft(scandals).toBeLessThanOrEqual(93);
-    expect.soft(mobilizations, 'war mobilizations in twenty years (the dark twin: 221)').toBeGreaterThanOrEqual(211);
+    // RE-MEASURED 2026-12-23 (THE SECOND RECORDING, DIAL 5: the tuning gives the four courts other houses, powers and ties, 3d53e4737e to 3f08e515fe), this
+    // test's seeded-run code at the three settings: 0.01 (live) -> scandals 48, mobilizations 843; head dark -> mobilizations 329; 0.06 -> scandals 70,
+    // mobilizations 95. Re-keyed by the relations recorded above: the ceiling two under the mutant (70 - 2 = 68; the mutant is still caught, and by the
+    // mobilization floor too), the floor at the floor-to-live ratio 5:7 (48 x 5/7 -> 34), the mobilization floor the dark twin - 10 (329 - 10 = 319).
+    expect.soft(scandals, 'spy scandals in twenty years').toBeGreaterThanOrEqual(34);
+    expect.soft(scandals).toBeLessThanOrEqual(68);
+    expect.soft(mobilizations, 'war mobilizations in twenty years (the dark twin: 329)').toBeGreaterThanOrEqual(319);
   }, 480_000);
 });
