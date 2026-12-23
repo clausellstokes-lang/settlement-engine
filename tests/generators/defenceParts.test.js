@@ -29,11 +29,13 @@ const GROUPS = new Set(['BUILT', 'STANDS', 'SUSTAINS', 'GROUND', 'AGAINST', 'LIM
 // the lit birth's values (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): the fortune law moves the label by design; eight of the
 // sixteen moved (was hamlet-0 Poor, village-0 Struggling, town-0 Moderate, town-2 Moderate, city-1 Prosperous,
 // metropolis-0 Wealthy, metropolis-2 Comfortable, wartime-town-0 Comfortable)
+// RECORDED AGAIN 2026-12-23 (RUN 14; the forge's figures were set for the opening, and every seed deals another settlement):
+// five of the sixteen moved (was hamlet-0 Comfortable, village-0 Comfortable, town-0 Poor, metropolis-0 Prosperous, wartime-town-0 Moderate)
 const PRINTED_AT_BASE = Object.freeze({
-  'v3build-thorp-0': 'Struggling', 'v3build-thorp-1': 'Poor', 'v3build-hamlet-0': 'Comfortable', 'v3build-hamlet-1': 'Struggling',
-  'v3build-village-0': 'Comfortable', 'v3build-town-0': 'Poor', 'v3build-town-2': 'Poor', 'v3build-city-0': 'Struggling',
-  'v3build-city-1': 'Moderate', 'v3build-metropolis-0': 'Prosperous', 'v3build-metropolis-2': 'Moderate',
-  'v3build-famine-town-0': 'Struggling', 'v3build-under_siege-city-0': 'Struggling', 'v3build-wartime-town-0': 'Moderate',
+  'v3build-thorp-0': 'Struggling', 'v3build-thorp-1': 'Poor', 'v3build-hamlet-0': 'Prosperous', 'v3build-hamlet-1': 'Struggling',
+  'v3build-village-0': 'Moderate', 'v3build-town-0': 'Moderate', 'v3build-town-2': 'Poor', 'v3build-city-0': 'Struggling',
+  'v3build-city-1': 'Moderate', 'v3build-metropolis-0': 'Wealthy', 'v3build-metropolis-2': 'Moderate',
+  'v3build-famine-town-0': 'Struggling', 'v3build-under_siege-city-0': 'Struggling', 'v3build-wartime-town-0': 'Poor',
   'v3build-occupied-village-0': 'Poor', 'v3build-occupied-city-0': 'Poor',
 });
 
