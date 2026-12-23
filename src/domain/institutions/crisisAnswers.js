@@ -65,11 +65,15 @@ const bounded = (/** @type {number} */ v, /** @type {number} */ least, /** @type
 
 /** What a house's score gives: the chance that it moves (even at 1, nine to one at 2), and the least and the most of its backing it moves. */
 const chanceAt = (/** @type {number} */ score) => 1 / (1 + detPow(9, 1 - score));
-const leastAt = (/** @type {number} */ score) => bounded(0.1 + 0.1 * score, 0.1, 0.4);
-const mostAt = (/** @type {number} */ score) => bounded(0.2 + 0.15 * score, 0.2, 0.5);
+const PART = Object.freeze({ least: 0.1, leastPer: 0.1, leastTop: 0.4, most: 0.2, mostPer: 0.15, mostTop: 0.5 });
+const leastAt = (/** @type {number} */ score) => bounded(PART.least + PART.leastPer * score, PART.least, PART.leastTop);
+const mostAt = (/** @type {number} */ score) => bounded(PART.most + PART.mostPer * score, PART.most, PART.mostTop);
 
 /** What makes a place rally, and how much each part of it counts. */
 const RALLY = Object.freeze({ base: -0.1, need: 0.5, unity: 0.4, luck: 0.5 });
+/** What a quarrel counts that is not a high one, what a place counts whose quarrels are not known, how far from that is the whole way, and how hard a need pulls. */
+const QUARRELS = Object.freeze({ lesser: 0.5, usual: 0.75, reach: 1.25 });
+const NEED_PULL = 1.5;
 /** What holds a place together, and how much each part of it counts. */
 const UNITY = Object.freeze({ trust: 0.5, small: 0.25, concord: 0.25 });
 /** @type {Readonly<Record<string, number>>} */
@@ -96,8 +100,8 @@ const CALLS = 8;
 export function standingOfPlace({ tier, economicState, conflicts = null }) {
   const points = /** @type {Record<string, number>} */ (FORTUNE_LAW_TUNING.standing.prosperityPoints)[String(economicState?.prosperityStanding ?? economicState?.prosperity)] ?? 0;
   const trust = bounded((points - 8) / 12, -1, 1);
-  const quarrels = conflicts ? conflicts.reduce((sum, c) => sum + (String(c?.intensity).toLowerCase() === 'high' ? 1 : 0.5), 0) : 0.75;
-  return { trust, unity: UNITY.trust * trust + UNITY.small * (SMALL[tier] ?? 0) + UNITY.concord * bounded((0.75 - quarrels) / 1.25, -1, 1) };
+  const quarrels = conflicts ? conflicts.reduce((sum, c) => sum + (String(c?.intensity).toLowerCase() === 'high' ? 1 : QUARRELS.lesser), 0) : QUARRELS.usual;
+  return { trust, unity: UNITY.trust * trust + UNITY.small * (SMALL[tier] ?? 0) + UNITY.concord * bounded((QUARRELS.usual - quarrels) / QUARRELS.reach, -1, 1) };
 }
 
 /**
@@ -110,7 +114,7 @@ export function rallyOf(houses, type, { seed, unity }) {
   const weigh = (/** @type {typeof houses} */ list) => list.reduce((sum, h) => sum + h.row.weight, 0);
   const all = weigh(houses);
   const held = all > 0 ? weigh(houses.filter((h) => h.group !== undefined && groups.includes(h.group))) / all : 0;
-  const need = bounded(1.5 * (1 - held / usual), -1, 1);
+  const need = bounded(NEED_PULL * (1 - held / usual), -1, 1);
   const luck = 2 * unit(`${seed ?? ''}|houses|${type}|rally`) - 1;
   const r = bounded(RALLY.base + RALLY.need * need + RALLY.unity * unity + RALLY.luck * luck, -1, 1);
   return r > 0 && everyone ? 2 * r : r;

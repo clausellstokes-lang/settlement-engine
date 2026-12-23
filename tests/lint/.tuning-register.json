@@ -611,6 +611,63 @@
         "LINES_WITHIN"
       ],
       "note": "STRUCTURAL, indexed not a dial. LINES_WITHIN, the letters the lines of one kind of crime run to on the page. Unsuffixed, so the _TUNING glob cannot see it. Indexed by DIAL 1 (2026-12-22) by the chair's word of 13:41 UTC; no value changed."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/institutions/crisisAnswers.js",
+      "exports": [
+        "PART",
+        "RALLY",
+        "QUARRELS",
+        "NEED_PULL",
+        "UNITY",
+        "SMALL",
+        "TRADE_BOND",
+        "BOND_STOPS",
+        "BOND_PULL",
+        "RULER_PULL",
+        "TRUST_PULL",
+        "CALL",
+        "CALLS"
+      ],
+      "note": "Indexed by DIAL 1 (2026-12-23) by the chair's word of 13:31 UTC on 2026-12-22 and of 03:50 UTC on 2026-12-23 (the powers of a place and what a crisis moves); unsuffixed, so the _TUNING glob cannot see them; no value changed. PART, the least and the most of its backing a house moves, by its score; RALLY, how a place answers a crisis together: its base, its need, its unity and its luck; QUARRELS, what quarrels take from a place's unity; NEED_PULL, how hard a need the place's houses do not meet pulls them; UNITY, what a place's unity is made of: trust, smallness, concord; SMALL, how far a size holds together of itself; TRADE_BOND, how far houses that trade together move together; BOND_STOPS, the bond at which a house does not go; BOND_PULL, how hard a bond draws a house; RULER_PULL, how hard the ruler draws the houses, with a hall and without; TRUST_PULL, how hard trust in the ruler draws them; CALL, how much more each further call brings; CALLS, how often the call goes out."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/institutions/houseBonds.js",
+      "exports": [
+        "TIE_COUNTS",
+        "PEOPLE_SCALE",
+        "POWERS_PART",
+        "QUARREL",
+        "RULER_FAVOUR",
+        "NEVER_STOPS"
+      ],
+      "note": "Indexed by DIAL 1 (2026-12-23) by the chair's word of 13:31 UTC on 2026-12-22 and of 03:50 UTC on 2026-12-23 (the powers of a place and what a crisis moves); unsuffixed, so the _TUNING glob cannot see them; no value changed. TIE_COUNTS, what each kind of tie counts between two houses' people; PEOPLE_SCALE, how much of the people's ties makes a whole bond; POWERS_PART, what the powers' own relation adds; QUARREL, what a quarrel between two powers takes; RULER_FAVOUR, what the ruler's favour adds; NEVER_STOPS, the least a bond may read where it never stops a house."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/density/densityBands.js",
+      "exports": [
+        "HOUSES_ALONE_SHARE"
+      ],
+      "note": "Indexed by DIAL 1 (2026-12-23) by the chair's word of 13:31 UTC on 2026-12-22 and of 03:50 UTC on 2026-12-23 (the powers of a place and what a crisis moves); unsuffixed, so the _TUNING glob cannot see them; no value changed. HOUSES_ALONE_SHARE, the part of its houses' support a power holds that only its houses raise."
+    },
+    {
+      "kind": "tables",
+      "file": "src/domain/rumors/rumorWords.js",
+      "exports": [
+        "READY_OF_A_SOURCE"
+      ],
+      "note": "Indexed by DIAL 1 (2026-12-23) by the chair's word of 13:31 UTC on 2026-12-22 and of 03:50 UTC on 2026-12-23 (the powers of a place and what a crisis moves); unsuffixed, so the _TUNING glob cannot see them; no value changed. READY_OF_A_SOURCE, how many ready texts one source of a rumour gives."
+    },
+    {
+      "kind": "tables",
+      "file": "src/generators/power/seatedRoster.js",
+      "exports": [
+        "OFFICE_IN_A_CRISIS"
+      ],
+      "note": "Indexed by DIAL 1 (2026-12-23) by the chair's word of 13:31 UTC on 2026-12-22 and of 03:50 UTC on 2026-12-23 (the powers of a place and what a crisis moves); unsuffixed, so the _TUNING glob cannot see them; no value changed. OFFICE_IN_A_CRISIS, the most an office counts for while a crisis raises another power."
     }
   ],
   "moduleSide": [
@@ -4331,6 +4388,251 @@
       },
       "band": null,
       "note": "STRUCTURAL, indexed not a dial. The part of the daily need from which a food gap is said. Registered DRAFT by DIAL 1 (2026-12-22, the chair's word of 13:31 UTC on the tuning), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#PART": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "least": "fraction01",
+        "leastPer": "fraction01",
+        "leastTop": "fraction01",
+        "most": "fraction01",
+        "mostPer": "fraction01",
+        "mostTop": "fraction01"
+      },
+      "band": null,
+      "note": "The least and the most of its backing a house moves, by its score. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#RALLY": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "base": "multiplier",
+        "need": "multiplier",
+        "unity": "multiplier",
+        "luck": "multiplier"
+      },
+      "band": null,
+      "note": "How a place answers a crisis together: its base, its need, its unity and its luck. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#QUARRELS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "lesser": "multiplier",
+        "usual": "multiplier",
+        "reach": "multiplier"
+      },
+      "band": null,
+      "note": "What quarrels take from a place's unity. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#NEED_PULL": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "How hard a need the place's houses do not meet pulls them. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#UNITY": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "trust": "multiplier",
+        "small": "multiplier",
+        "concord": "multiplier"
+      },
+      "band": null,
+      "note": "What a place's unity is made of: trust, smallness, concord. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#SMALL": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "thorp": "multiplier",
+        "hamlet": "multiplier",
+        "village": "multiplier",
+        "town": "multiplier",
+        "city": "multiplier",
+        "metropolis": "multiplier"
+      },
+      "band": null,
+      "note": "How far a size holds together of itself. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#TRADE_BOND": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "How far houses that trade together move together. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#BOND_STOPS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "The bond at which a house does not go. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#BOND_PULL": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "How hard a bond draws a house. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#RULER_PULL": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "housed": "multiplier",
+        "bare": "multiplier"
+      },
+      "band": null,
+      "note": "How hard the ruler draws the houses, with a hall and without. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#TRUST_PULL": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "How hard trust in the ruler draws them. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#CALL": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "How much more each further call brings. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/crisisAnswers.js#CALLS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "How often the call goes out. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/houseBonds.js#TIE_COUNTS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "ally": "multiplier",
+        "family": "multiplier",
+        "mentor_student": "multiplier",
+        "respect": "multiplier",
+        "patron_client": "multiplier",
+        "rival": "multiplier",
+        "enemy": "multiplier"
+      },
+      "band": null,
+      "note": "What each kind of tie counts between two houses' people. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/houseBonds.js#PEOPLE_SCALE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "How much of the people's ties makes a whole bond. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/houseBonds.js#POWERS_PART": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "What the powers' own relation adds. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/houseBonds.js#QUARREL": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "high": "multiplier",
+        "moderate": "multiplier"
+      },
+      "band": null,
+      "note": "What a quarrel between two powers takes. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/houseBonds.js#RULER_FAVOUR": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "What the ruler's favour adds. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/institutions/houseBonds.js#NEVER_STOPS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "multiplier"
+      },
+      "band": null,
+      "note": "The least a bond may read where it never stops a house. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/density/densityBands.js#HOUSES_ALONE_SHARE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "fraction01"
+      },
+      "band": null,
+      "note": "The part of its houses' support a power holds that only its houses raise. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/domain/rumors/rumorWords.js#READY_OF_A_SOURCE": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "count"
+      },
+      "band": null,
+      "note": "How many ready texts one source of a rumour gives. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
+    },
+    "src/generators/power/seatedRoster.js#OFFICE_IN_A_CRISIS": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "value": "fraction01"
+      },
+      "band": null,
+      "note": "The most an office counts for while a crisis raises another power. Registered DRAFT by DIAL 1 (2026-12-23, the chair's words of 13:31 UTC on 2026-12-22 and 03:50 UTC on 2026-12-23), no value changed, signed by none, the owner's to sign."
     }
   },
   "roles": {
