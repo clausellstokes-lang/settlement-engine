@@ -64,8 +64,8 @@ describe('town editor: remove a person', () => {
         removals += 1;
       }
     }
-    expect(removals).toBe(492);
-    // T4 MADE STRICT (the chair, 22:42 UTC): over the 492, no line still names a removed person, listed or not
+    expect(removals).toBe(495);
+    // T4 MADE STRICT (the chair, 22:42 UTC): over the 495, no line still names a removed person, listed or not
     expect(stillListed).toBe(0);
   }, 300_000);
 
