@@ -1,6 +1,6 @@
-# Pick up here: the twenty-sixth chair's page (13:49 UTC on 2026-12-23)
+# Pick up here: the twenty-sixth chair's page (15:50 UTC on 2026-12-23)
 
-Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-7) first, then AC-6 and AC-5. The
+Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-8) first, then AC-7 and AC-6. The
 older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds the lists of what is left.
 
 | What | Branch | Ends with |
@@ -11,10 +11,11 @@ older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds th
 | The recording: the forge's tip, then its three parts | `lane/dial-2026-12-22`; `lane/dial-2-2026-12-23`, `lane/dial-3-2026-12-23`, `lane/dial-4-2026-12-23` | all done, joined |
 | The page clash census, counted whole once | `lane/census-1-2026-12-23` (page `seats/SEAT-CENSUS-1.txt`) | done |
 | Private messages: the server (file 263), the pages | `lane/messages-1-2026-12-23`, `lane/messages-2-2026-12-23` (page `seats/SEATS-MESSAGES.txt`) | both done, joined |
-| Writing by public name, who can write to you, the pause with its ticket | `lane/messages-3-2026-12-23` (page `seats/SEAT-MESSAGES-3.txt`) | done (0108855587), read by the chair and one second reader; to be joined |
-| The human check at sign-in; the server's doors | `lane/human-2026-12-23`, `lane/gate-2026-12-23` (two seats on the chair's own machine; pages private) | done, read by the chair and one second reader; to be joined |
-| The heaviest forging made faster, no settlement moved | `lane/forge-speed-2026-12-23` (page `seats/SEAT-FORGE-SPEED.txt`) | done (efd596073f); to be joined |
-| What the first thousand samples found, cured | `lane/sample-cures-2026-12-23` (page `seats/SEAT-SAMPLE-CURES.txt`) | "SAMPLE CURES ENDS:" |
+| Writing by public name, who can write to you, the pause with its ticket | `lane/messages-3-2026-12-23` (page `seats/SEAT-MESSAGES-3.txt`) | done, joined |
+| The human check at sign-in; the server's doors | `lane/human-2026-12-23`, `lane/gate-2026-12-23` (two seats on the chair's own machine; pages private) | done, joined; `lane/gate` has one commit more (9c929c6fca), to be joined |
+| The heaviest forging made faster, no settlement moved | `lane/forge-speed-2026-12-23` (page `seats/SEAT-FORGE-SPEED.txt`) | done, joined |
+| Adding and removing institutions, crises and trade goods on the server | `lane/edit-service-2026-12-23` (page `seats/SEAT-EDIT-SERVICE.txt`), with `lane/privacy-changes-2026-12-23` | "EDIT SERVICE ENDS:", then one second reader |
+| What the samples found, cured | `lane/sample-cures-2026-12-23` (page `seats/SEAT-SAMPLE-CURES.txt`) | "SAMPLE CURES ENDS:" |
 | Sample settlements, a hundred to a million (never joined into the release) | `lane/samples-2026-12-23` (page `seats/SEAT-SAMPLES.txt`) | "SAMPLES READY FOR THE LARGE RUNS:", then "SAMPLES ENDS:" |
 | The finer usage totals | `lane/usage-1-2026-12-23`, `lane/usage-2-2026-12-23` (page `seats/SEATS-USAGE.txt`) | both done, joined |
 | The red tests' cures | `lane/run-6-2026-12-23` to `lane/run-12-2026-12-23` done, joined; `lane/run-13-2026-12-23` (page `seats/SEAT-RUN-13.txt`) | done |
@@ -25,7 +26,7 @@ older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds th
 
 Each seat keeps a STATE of its own on its lane, `docs/chair/2026-12-23/twenty-sixth/<seat>/STATE.md`, its report on top.
 
-Left, in order: the open lanes into the one join; the tuning after the targets, with one recording; the registers and the server's bundles once more there; build, start; then the chair's
+Left, in order: the open lanes into the one join; the cures of the samples and the tuning after the targets on top of it, with one recording; the registers and the server's bundles once more there; build, start; then the chair's
 hand on the final tip, with the tools of `tools/README.md`: the three signatures, the table tests, the census, the day's commit; the joined
 copy onto the release's head, whose own checks are the one full run; the chair's verdict on the whole site and the opening-day page to the
 owner; the merge; then database (205 to 263), the server's functions, the site.

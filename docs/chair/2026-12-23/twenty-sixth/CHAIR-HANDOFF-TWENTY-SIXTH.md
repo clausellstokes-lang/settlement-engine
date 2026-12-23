@@ -276,3 +276,32 @@
 - 5. THE JOIN'S THREE POINTS FOR THE CHAIR, ruled: the lines with the site's own verb are banked under the reason that says so; the staff page's own
   sentences too, with a reason of their own; the quote signs go out of the one comment that makes the scan read the next comment as a
   line. The shapes' two reads stay as they are laid.
+
+## AC-8 (15:50 UTC, 2026-12-23). The fourth early run and the hole it found; four small things settled; the ten thousand samples are read
+
+- 1. THE FOURTH EARLY RUN (a966f631da, run 51352644120, on the chair's checking branch) ended with 47 red of 57,760 cases in 20 of 5,194 files and
+  two red browser cases of 664. It was the first run whose browser tests forge through the server's own code, as the site is released. The
+  unit cases are the known work of the join's end, the chair's own signings, or came from bundles the chair had rebuilt for that copy
+  alone. The two browser cases are one real hole:
+- 2. THE HOLE: with the forge on the server, adding or taking out an institution, a crisis or a trade good failed. Those eight kinds of change
+  (`crimeRule.js :: WORKING_KINDS`) work the settlement over with the whole forge, and a release build holds none. THE CURE is seat EDIT
+  SERVICE (`seats/SEAT-EDIT-SERVICE.txt`, lane/edit-service-2026-12-23): the server runs the editor's one door for these kinds and no other;
+  it keeps nothing; the browser tests run as the site is released from now on. Read by the chair whole to 30471597a9: right, but for the
+  bound on how often one change may work the settlement over (an institution that takes in smaller ones needs more); given back. One second
+  reader follows at its end. Privacy names those changes (lane/privacy-changes-2026-12-23); both go into the join together.
+- 3. A leftover case of the server's log (the class of a program refused by the one general rule) is cured in the server's code, not in its test:
+  lane/gate at 9c929c6fca. Who is refused did not change.
+- 4. The spies' stored story is signed by the owner's own word of 12:54 UTC: the register's row names the file (65446c8327). Three page tests that
+  measured before the page stood are steadied without a changed question (9858d108bc).
+- 5. A CULTURE LEFT TO CHANCE IS ANY OF THE THIRTEEN. The twenty-fifth chair had kept the last two out of the random draw for one reason, that no stored
+  town should move. The stored towns are recorded again now, so the reason is gone. One draw as before; a seed the two do not take keeps
+  its culture; no row of the golden masters is touched. Tried on the fifth early run (0b7b30bf08); if it costs little it goes in with the
+  tuning, in a commit of its own, else with the first update after the opening.
+- 6. THE TEN THOUSAND SAMPLES ARE READ (lane/samples-2026-12-23, dc74073a0b). Nothing fell, no row forged twice gave two records, every save opened
+  unchanged, every event was stored and counted. The frequent faults are the ones SAMPLE CURES holds already (S1 to S18). What the ten
+  thousand added is rare, each below one in a thousand: RULED, after the opening. The same ten thousand are forged once more on the cured
+  and tuned forge; the hundred thousand and the million start after the release's own full run.
+- 7. FOUND AGAIN, an order of the owner's of 2026-12-07 that had got lost: once the site is live, a screen recording of a walk through it, from the
+  landing page through the demo to the configuration, on their word.
+- 8. THE SECOND RECORDING, planned: cures and tuning are laid on the joined copy, that copy goes at once onto the checking branch (every red case
+  in fifty minutes), and three seats record beside it in parts (DIAL 5 to 7). The three samples of the site are forged again and looked at.
