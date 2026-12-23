@@ -29,6 +29,19 @@ powers' shares.
   one kind or representation would stand beside it at the rename). The forge's readers read this file: not touched.
 - tests/domain/townEdit/powerRename.test.js, "through the door, on towns plain and pushed", stays red for it.
 
+F3. CURED. A person added by the drawn add could carry a tell another person of the town already has, though free ones were left.
+- Seed: amend-m2-10 (metropolis, riverside, port): the new fishmonger "speaks of himself in the third person when angry", as another
+  does; twelve lines were free.
+- Written by: src/domain/townEdit/addPerson.js (heldLinesOf, heldSecrets): the drawn line says "themselves", the held ones "himself"
+  or "herself", and they were compared letter for letter. Now both are read in one form (heldCardLine).
+
+F4. CURED. Remove the only person who could handle a criminal power's secret agents, and the agents' cards still pointed at the
+removed person; the list of what the removal left did not say so.
+- Seeds: amend-m2-4 (Adelhart Krause, the gang boss: two agents), amend-m2-5 (Winbolt Wegdorfer, the gang boss: four agents).
+- Written by: src/domain/townEdit/removePerson.js (R-4): the old handler was not taken off before the rule was asked, and where the
+  rule has no one it writes nothing. Now it is taken off first, and the editor's own line for it ("who still answers to someone in
+  secret, with nobody between them") is listed.
+
 FOR THE CHAIR
 - tests/domain/townEdit/removalLeavesNoWords.test.js, "a siege removed takes its words along" (rm-words-1) stays red. The siege
   leaves; the person whose siege secret leaves with it is dealt another from their own trade's lines, and that one says "In a siege,
