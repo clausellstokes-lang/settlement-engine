@@ -1,5 +1,13 @@
 # RUN 7, STATE
 
+## REPORT
+- Work's tip: b71440cc89; after it only this file changed.
+- 65 cases of my 27 files were red on the full run of f829cd2ad8. Each has since passed here, in Chromium. The last whole run of the 27 gave 131 green, 3 red; those 3 were mended after it, and their files ran twice, green. The 27 have not run whole again on the tip, nor on GitHub.
+- Most were right pages and old cases: re-aimed, each listed below with its order. Some were read too early, or hung on which town the forge dealt.
+- Cured on the site, two faults of the paper's edge: the bookmark's box had straight stretches at its side and foot (3ee81a8e4a); the dark bar's foot ended on a level line past the sheet's side at 1920 (a5c22c6878).
+- For RUN 6: `atRest` is new in e2e/support/pageProof.js; nothing else there changed.
+- Left: no known red. No ruling is asked.
+
 Lane lane/run-7-2026-12-23, cut from f829cd2ad8. My part: 27 browser files, 65 red cases on the full run of that commit.
 
 ## Cured, by cause
