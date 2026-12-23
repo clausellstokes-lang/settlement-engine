@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { hashAt, hashNamesOf, foundIn, wordsOf } from './hashNames.js';
 import { TOWN_PAGE_WORDS as W } from '../../copy/townPages.js';
@@ -63,7 +63,7 @@ export function useHashNames(record) {
     if (!now || before === null) { shut.current = ''; if (open?.owner === owner && !open.names) close(); return; }
     const place = `${owner}|${before.length - now.length}`;
     if (shut.current === place) return;
-    put.current = by;
+    put.current = by; if (open?.place !== place) usedTool('hash_names', 'open');
     if (open?.place !== place || open.query !== now.query) setOpen({ owner, place, query: now.query, length: now.length, before: before.slice(0, -now.length), at: -1, names: null });
   };
   /** A line that is the search itself. @param {string} owner @param {string} query @param {ReadonlyArray<Found>} names @param {(found: Found) => void} by @param {boolean} [mine] */
@@ -73,7 +73,7 @@ export function useHashNames(record) {
   };
   const pick = (/** @type {Found|undefined} */ found) => {
     if (!found || !open) return;
-    close();
+    close(); usedTool('hash_names', 'chosen');
     put.current(found, wordsOf(found, open.before), open.length);
   };
   /** @param {{ key: string, preventDefault: () => void, stopPropagation: () => void }} e @returns {boolean} whether the list took the key */

@@ -29,7 +29,7 @@
  * THE MAKER ALONE (G-P4): drawn only on the maker's own saved town for a signed-in maker (MakerCommunity.jsx :: makerSharingStands).
  * No browser storage is read or written (G-P9).
  */
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { sendReason } from '../../lib/usageReasons.js'; import { usedTool, endedAction } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import DescriptionOnPaper from './DescriptionOnPaper.jsx';
 import CoverImageField from './CoverImageField.jsx';
@@ -280,7 +280,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
     setBusy(true); setError(null); setAskFailed(null);
     try {
       const fresh = await rotateSettlementUnlistedSlug(saveId);
-      setNewSlug(fresh);
+      setNewSlug(fresh); usedTool('sharing', 'new_link');
       try { updateSavedSettlement?.(saveId, { unlisted_slug: fresh }); } catch { /* non-fatal */ }
       backTo.current = 'newLink';
       setAsking(null);
@@ -296,19 +296,19 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
   const toHead = () => queueMicrotask(() => formRef.current?.scrollIntoView?.({ block: 'start' }));
   const press = async () => {
     setPressing(true);
-    setAtServer(null); // what the server said is stale from here on
+    const began = Date.now(); setAtServer(null); // what the server said is stale from here on
     setBusy(true); setError(null);
     try {
       // FAIL CLOSED (the chair's ruling of 19:09 UTC, 10 (a)): a first public share with no record handed to the form
       // writes nothing, shares nothing and presses nothing
       if (choice === 'public' && way !== 'public' && !settlement) {
-        setError(way === 'none' ? SHARE_SETTINGS.shareFailed : W.notPublic);
+        setError(way === 'none' ? SHARE_SETTINGS.shareFailed : W.notPublic); endedAction('share', 'refused', { reason: 'other' });
         return;
       }
       if (choice === 'public' && way !== 'public') {
         const { blocking } = validateDossier(settlement);
         if (blocking.length > 0) {
-          setError(t(way === 'none' ? 'errors.publishBlocked' : 'errors.publicBlocked'));
+          setError(t(way === 'none' ? 'errors.publishBlocked' : 'errors.publicBlocked')); endedAction('share', 'refused', { reason: 'faults_found' });
           return;
         }
       }
@@ -329,7 +329,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       // R5: the press to the private way saves first with no rumour stamped (lib/saves.js reads `privateLink`), then moves the
       // row; a refused save refuses the press, and the page says its shared page is out of date (its existing words)
       if (choice === 'private' && way !== 'private' && settlement && liftedRumorIdsOf(overrides).size) {
-        try { await savesService.update(saveId, { settlement, privateLink: true }); } catch (e) {
+        try { await savesService.update(saveId, { settlement, privateLink: true }); } catch (e) { endedAction('share', 'failed', { reason: sendReason(e) });
           if (way === 'none') setError(shareErrorWords(e, SHARE_SETTINGS.shareFailed));
           else if (live.current) { setAnswer(false); setFromBefore(false); }
           return;
@@ -347,9 +347,9 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         await updateGalleryMetadata(saveId, { importable: true });
         try { updateSavedSettlement?.(saveId, { gallery_importable: true }); } catch { /* non-fatal */ }
       }
-      await refresh();
+      endedAction('share', 'done', { ms: Date.now() - began }); usedTool('sharing', choice === way ? 'updated' : choice === 'public' ? 'public_link' : 'private_link'); await refresh();
     } catch (e) {
-      setError(shareErrorWords(e, way === 'none' ? SHARE_SETTINGS.shareFailed : W.updateFailed));
+      endedAction('share', 'failed', { reason: sendReason(e), ms: Date.now() - began }); setError(shareErrorWords(e, way === 'none' ? SHARE_SETTINGS.shareFailed : W.updateFailed));
     } finally {
       if (live.current) { setBusy(false); setPressing(false); toHead(); }
     }
@@ -365,7 +365,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         try { updateSavedSettlement?.(saveId, { gallery_image_url: null }); } catch { /* non-fatal */ }
       }
       try { updateSavedSettlement?.(saveId, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
-      setAsking(null);
+      setAsking(null); usedTool('sharing', 'stopped');
       await refresh();
     } catch (e) {
       setAskFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));

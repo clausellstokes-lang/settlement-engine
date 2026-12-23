@@ -37,7 +37,7 @@
  * docs/DEPLOY.md ("Local preview — the DEV-only admin persona").
  */
 
-import { auth as authService } from '../lib/auth.js';
+import { auth as authService } from '../lib/auth.js'; import { authReason, wayCode } from '../lib/usageReasons.js'; import { usedTool, endedAction } from '../lib/usage.js';
 import { endPaidReturn, paidReturnCovers } from '../lib/paidReturn.js';
 import { isStaffRole, staffUnlocksPaidFeatures } from '../lib/staffEntitlements.js';
 import { DEFAULT_MODEL_PREFERENCE } from '../config/pricing.js';
@@ -634,7 +634,7 @@ export const createAuthSlice = (set, get) => ({
               // Tier 8.8 — fire SIGNUP_COMPLETED + (if applicable)
               // SIGNUP_AFTER_ANON. We piggyback on the same first-
               // signin-per-user flag so this fires once per account.
-              import('../lib/analytics.js').then(({ Funnel }) => {
+              if (Date.now() - Date.parse(user.created_at) < 86400000) import('../lib/analytics.js').then(({ Funnel }) => { // a new account's first sign-in alone
                 Funnel.signupCompleted({ userId: user.id });
               }).catch(() => { /* never block auth */ });
             }
@@ -677,7 +677,7 @@ export const createAuthSlice = (set, get) => ({
     try {
       // captchaToken is ADDITIVE (Wave-D perimeter): undefined unless the
       // perimeterCaptcha flag is on and the widget produced a token.
-      const result = /** @type {any} */ (await authService.signUp(email, password, captchaToken));
+      const began = Date.now(); const result = /** @type {any} */ (await authService.signUp(email, password, captchaToken));
       if (result.session) {
         // Auto-confirmed (dev mode or mock)
         alignCampaignAuthBoundary(get, result.user, result.session);
@@ -703,10 +703,10 @@ export const createAuthSlice = (set, get) => ({
         // own and the fresh boot adopts it, so there is no claim to carry.
         set(state => { state.auth.loading = false; });
       }
-      return { needsVerification: result.needsVerification, existingAccount: result.existingAccount };
+      endedAction('sign_up', result.existingAccount ? 'refused' : 'done', { reason: result.existingAccount ? 'email_taken' : undefined, ms: Date.now() - began }); return { needsVerification: result.needsVerification, existingAccount: result.existingAccount };
     } catch (e) {
       set(state => { state.auth.loading = false; state.auth.error = e.message; });
-      throw e;
+      endedAction('sign_up', 'failed', { reason: authReason(e) }); throw e;
     }
   },
 
@@ -714,7 +714,7 @@ export const createAuthSlice = (set, get) => ({
   authSignIn: async (email, password, rememberMe = true, captchaToken) => {
     set(state => { state.auth.loading = true; state.auth.error = null; });
     try {
-      const result = await authService.signIn(email, password, rememberMe, captchaToken);
+      const began = Date.now(); usedTool('sign_in_way', 'password'); const result = await authService.signIn(email, password, rememberMe, captchaToken);
       alignCampaignAuthBoundary(get, result.user, result.session);
       alignSavedSettlementsOwner(get, result.user?.id);
       activateOutboxOwner(result.user?.id);
@@ -740,10 +740,10 @@ export const createAuthSlice = (set, get) => ({
           loading: false, error: null,
         };
       });
-      activateOutboxOwner(result.user?.id);
+      activateOutboxOwner(result.user?.id); endedAction('sign_in', 'done', { ms: Date.now() - began });
     } catch (e) {
       set(state => { state.auth.loading = false; state.auth.error = e.message; });
-      throw e;
+      endedAction('sign_in', 'failed', { reason: authReason(e) }); throw e;
     }
   },
 
@@ -760,18 +760,18 @@ export const createAuthSlice = (set, get) => ({
     try {
       await authService.signOut();
     } catch (e) {
-      console.error('Sign out error:', e);
+      console.error('Sign out error:', e); endedAction('sign_out', 'failed', { reason: authReason(e) });
       return false;
     }
     forgetEvictedSave();
-    get().clearAuth();
+    get().clearAuth(); endedAction('sign_out', 'done');
     return true;
   },
 
   /** Send password reset email. */
   authResetPassword: async (email, captchaToken) => {
     try {
-      await authService.resetPassword(email, captchaToken);
+      usedTool('sign_in_way', 'reset'); await authService.resetPassword(email, captchaToken);
     } catch (e) {
       set(state => { state.auth.error = e.message; });
       throw e;
@@ -860,11 +860,11 @@ export const createAuthSlice = (set, get) => ({
    */
   authMagicLink: async (email) => {
     try {
-      const result = await authService.signInWithMagicLink(email);
+      usedTool('sign_in_way', 'link'); const result = await authService.signInWithMagicLink(email);
       return result;  // { sentTo: email }
     } catch (e) {
       set(state => { state.auth.error = e.message; });
-      throw e;
+      endedAction('sign_in', 'failed', { reason: authReason(e) }); throw e;
     }
   },
 
@@ -886,7 +886,7 @@ export const createAuthSlice = (set, get) => ({
   authOAuth: async (provider) => {
     set(state => { state.auth.loading = true; state.auth.error = null; });
     try {
-      const result = /** @type {any} */ (await authService.signInWithOAuth(provider));
+      usedTool('sign_in_way', wayCode(provider)); const result = /** @type {any} */ (await authService.signInWithOAuth(provider));
       // Mock-mode short-circuit: there's no real redirect, so report
       // back to the caller instead of leaving the UI in a loading state.
       if (result?.mock) {
@@ -900,7 +900,7 @@ export const createAuthSlice = (set, get) => ({
       // error object so the caller can also read `e.userMessage`.
       const safe = e.userMessage || e.message;
       set(state => { state.auth.loading = false; state.auth.error = safe; });
-      throw e;
+      endedAction('sign_in', 'failed', { reason: authReason(e) }); throw e;
     }
   },
 

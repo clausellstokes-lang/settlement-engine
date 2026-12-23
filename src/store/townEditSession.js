@@ -35,7 +35,7 @@
  * `change_in_flight`, `door_unavailable`, `no_step`, `saved_town_moved`, `save_refused`, `save_failed`, and
  * every code of the door and of its kinds, handed through as they are.
  */
-import { isCanonSave } from '../domain/campaign/canon.js';
+import { isCanonSave } from '../domain/campaign/canon.js'; import { changeReason } from '../lib/usageReasons.js'; import { endedAction, tookTime } from '../lib/usage.js';
 import { persistSaveUpdate, waitingSaveUpdate, withdrawSaveUpdate } from './campaignSliceShared.js';
 import { adoptPublicProseAck } from './settlementSlice.js';
 import { saves } from '../lib/saves.js';
@@ -373,7 +373,7 @@ export async function writeSavedRecord(get, set, row, settlement, also = {}) {
  * @param {{ hides?: string[] }} [also] the hidden cards a deletion takes off with their eyes, so that "Undo" closes them again
  * @returns {Promise<{ok: true, written: boolean, left: LeftLine[]} | {ok: false, code: string}>}
  */
-export async function saveTownEdit(get, set, also = {}) {
+async function writeTownEdit(get, set, also = {}) {
   const state = get();
   const edit = editOf(state);
   if (!edit) return { ok: false, code: 'no_edit' };
@@ -410,3 +410,18 @@ export async function saveTownEdit(get, set, also = {}) {
   return { ok: true, written: true, left: leftOfSteps(edit.steps) };
 }
 
+/**
+ * "Save", counted by its end: a save with no step taken is no save.
+ * @param {() => any} get
+ * @param {(fn: (draft: any) => void) => void} set
+ * @param {{ hides?: string[] }} [also]
+ * @returns {ReturnType<typeof writeTownEdit>}
+ */
+export async function saveTownEdit(get, set, also = {}) {
+  const began = Date.now();
+  const result = await writeTownEdit(get, set, also);
+  const ms = Date.now() - began;
+  if (result.ok === false) endedAction('save_changes', result.code === 'save_failed' ? 'failed' : 'refused', { reason: changeReason(result.code), ms });
+  else if (result.written) { endedAction('save_changes', 'done', { ms }); tookTime('save_changes', ms); }
+  return result;
+}

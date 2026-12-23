@@ -43,7 +43,7 @@
  * here; the other reads live in versionsView.js beside this file.
  */
 
-import { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useMemo, useEffect, useRef, lazy, Suspense } from 'react'; import { usedTool } from '../../lib/usage.js';
 import '../../styles/organicDevices.css';
 import '../../styles/organicVersions.css';
 import { useStore } from '../../store/index.js';
@@ -186,7 +186,7 @@ function VersionsTimeline({ save }) {
       setSnapshotError(t('errors.snapshotRecordFail'));
       return;
     }
-    setSnapshotLabel('');
+    setSnapshotLabel(''); usedTool('versions', 'saved');
     setSnapshotError(null);
   };
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState } from 'react'; import { usedTool } from '../../../lib/usage.js';
 import { useStore } from '../../../store/index.js';
 import { useNotesDraft, identityOf, draftKeyOf, saveKeyOf, keepNote, settleNotes, dropNotes, putQuestionAway } from '../../../store/notesDraft.js';
 import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
@@ -99,14 +99,14 @@ export default function NotesTab({ saveId, notes, section }) {
       rememberChange(useStore.getState, (fn) => useStore.setState?.(fn), rowId, { road: 'notes', before, after: { dmNotes, aiGuidance } });
       // Only what stands as it was sent is settled, so keystrokes typed during the write stay, unsaved.
       settleNotes(key, { dmNotes, aiGuidance });
-      setSaved(true);
+      setSaved(true); usedTool('notes', 'saved');
       setTimeout(() => setSaved(false), 1800);
     } catch {
       // updateDossierNotes updates local state optimistically and rethrows when
       // the cloud write fails — without this catch the rejection was unhandled and
       // the user saw no error, then the notes vanished on reload (cloud never got
       // them). Surface it so they can retry; the draft text is still in the boxes.
-      setError(t('errors.notesSaveFail'));
+      setError(t('errors.notesSaveFail')); usedTool('notes', 'failed');
     } finally {
       setSaving(false);
     }

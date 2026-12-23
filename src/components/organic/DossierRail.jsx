@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'; import { lineCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import { useStore } from '../../store/index.js';
 import { bookmarksSideOf, marksHiddenOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
@@ -340,7 +340,7 @@ function Verbs({ acts, place, asks = true, onPressed = null }) {
       {acts.map((a) => {
         const launch = !!a.launch || lockedForLaunch(a);
         const line = {
-          id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: onPressed && !staysOpen(a) ? () => { onPressed(); a.onAction?.(); } : a.onAction, words: a.words,
+          id: place === 'rail' ? a.id : `${a.id}-${place}`, onClick: counted(a, onPressed && !staysOpen(a) ? () => { onPressed(); a.onAction?.(); } : a.onAction), words: a.words,
           hint: launch || a.busy ? null : a.hint, state: a.busy ? a.hint : (a.state ?? null), running: !!a.busy, launch,
           disabled: !!a.disabled || !!a.busy, 'aria-pressed': a.pressed, quiet: !!a.quiet, 'aria-label': a.label,
           reason: a.busy && NARRATION_IDS.has(a.id) ? NARRATION_RUNS : (a.reason ?? null),
@@ -468,7 +468,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // on a phone; the eyes, the quills and the phone's signs go from the maker's own view and come back, and nothing else changes.
   const marksHidden = useStore(s => marksHiddenOf(s.displayPrefs));
   const setMarks = useStore(s => s.setDossierMarks);
-  if (marks && owner && kit.owner && !editMode) acts = [...acts, { id: 'marks', words: marksHidden ? MARKS_LINE.show : MARKS_LINE.hide, onAction: () => setMarks(marksHidden ? 'shown' : 'hidden') }];
+  if (marks && owner && kit.owner && !editMode) acts = [...acts, { id: 'marks', words: marksHidden ? MARKS_LINE.show : MARKS_LINE.hide, onAction: () => { usedTool('marks', marksHidden ? 'show' : 'hide'); setMarks(marksHidden ? 'shown' : 'hidden'); } }];
   // THE QUESTION IN THE LINE'S PLACE (POP-UPS 1, unit (2)): "Regenerate the narrative?" stands where its line stood, in its words.
   if (confirmRegen) acts = acts.map((a) => (a.id === 'regenerate' || a.id === 'edit-regenerate' ? { ...a, ask: REGEN_ASK(narrationFree ? null : getAiCostForModel('narrative', modelPreference), () => { setConfirmRegen(false); handlers.onRegenerateAi?.(); }, () => setConfirmRegen(false)) } : a));
   // no narration is removed while one is being written: what arrives would stand again
@@ -569,7 +569,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   // A PRESS: that part folded or opened, the other as it stands; the sheet does not move (THE EQUAL BANDS).
   const pressOf = (/** @type {'sections' | 'actions'} */ part) => (e) => {
     e.preventDefault();
-    const next = { ...folds, [part]: !folds[part] };
+    const next = { ...folds, [part]: !folds[part] }; usedTool('bookmark', next[part] ? 'close' : 'open', { part: part === 'actions' ? 'actions' : 'sections' });
     setFolds(next);
     if (!remembers || !standsAsRail(railEl.current)) return;
     const word = wordOf(next);
@@ -594,7 +594,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   );
   const more = has ? (
     <details className="lk-dr-row__more lk-secfold" ref={moreEl}>
-      <summary className="lk-dr-row__ctl lk-secfold__summary">{ACTIONS}</summary>
+      <summary className="lk-dr-row__ctl lk-secfold__summary" onClick={() => usedTool('bookmark', moreEl.current?.open ? 'close' : 'open', { part: 'actions' })}>{ACTIONS}</summary>
       <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
         {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" asks={box === false} onPressed={closeMenu} />}
       </div>
@@ -608,4 +608,9 @@ export default function DossierRail({ name, names = null, children, settlement, 
       </HandRailActs.Provider>
     </div>
   );
+}
+
+/** A line's press, counted by the line's code and then made. @param {{ id: string }} a @param {((...given: any[]) => any) | undefined} act */
+function counted(a, act) {
+  return act && ((...given) => { usedTool('bookmark', lineCode(a.id)); return act(...given); });
 }

@@ -6,7 +6,7 @@
  * (ShareAsk.jsx, U2i), and calls the server's own ending of a share (`stop_sharing_settlement`). Nothing else of the form stands
  * here: no way to begin a share or change its way. A town locked and not shared, or not locked, shows nothing.
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import Ask from './ShareAsk.jsx';
 import { SHARING as W } from '../../copy/sharing.js';
@@ -46,7 +46,7 @@ export function useLockedShareStop(save) {
     setBusy(true); setFailed(null);
     try {
       await stopSharingSettlement(save.id);
-      setAsking(false); setEnded(true);
+      setAsking(false); setEnded(true); usedTool('sharing', 'stopped');
       try { updateSavedSettlement?.(save.id, { is_public: false, visibility: 'public', unlisted_slug: null }); } catch { /* non-fatal */ }
     } catch (e) {
       setFailed(shareErrorWords(e, SHARE_SETTINGS.stopFailed));

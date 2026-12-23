@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { partCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 import { useEditKit } from './EditKitContext.jsx';
 import EditingField from './EditingField.jsx';
@@ -6,7 +6,7 @@ import { BulletsMark, NumbersMark, LinkMark, ClearMark, ApplyMark, CancelMark } 
 import { INKS } from './PartMarks.jsx';
 import { takeRiseFrom } from './editKitMotion.js';
 import { removalStepOf } from '../../domain/townEdit/removalStep.js';
-import { partFrame } from '../../domain/editKit/partFields.js';
+import { partFrame, partKindOf } from '../../domain/editKit/partFields.js';
 import { namesExchangedIn } from '../../domain/editKit/namesExchanged.js';
 import { ownWordsText } from '../../domain/editKit/ownWords.js';
 import { printedFields } from './printedWords.js';
@@ -250,14 +250,14 @@ export default function EditingPage({ address, saveId = null }) {
   useLayoutEffect(() => { kitNow.current = kit; });
   const close = (/** @type {string} */ at = address) => { clearGuard.current(); closeHistory.current(); leave(at); };
 
-  const onCancel = () => { if (changed) raise(() => close()); else close(); };
+  const onCancel = () => { usedTool('editing_page', 'cancel', { part: partCode(partKindOf(address)) }); if (changed) raise(() => close()); else close(); };
   const onSave = async () => {
     if (saving || (!whole?.yes && hash.unfinished())) return; // a name left half typed is chosen first: the page goes to it
     setAsking(null); // the chair's cure 2: a question standing when Save is pressed is put away, so nothing discards under a save
     setSaving(true);
     setRefused(false);
     if (whole?.yes) {
-      const done = await whole.save();
+      const done = await whole.save(); if (done.ok) usedTool('editing_page', 'delete', { part: partCode(partKindOf(address)) });
       if (!mounted.current) return;
       setSaving(false);
       if (done.ok && kitNow.current.openAddress === address) close();
@@ -269,14 +269,14 @@ export default function EditingPage({ address, saveId = null }) {
       return { field: f.field, html: s.html, font: s.font, size: s.size, ink: s.ink };
     });
     if (tie?.changed) {
-      const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart });
+      const done = await tie.save({ entries, closed: kit.cardEye(address).closed, savePart: kit.savePart }); if (done.ok) usedTool('editing_page', 'save', { part: partCode(partKindOf(address)) });
       if (!mounted.current) return;
       setSaving(false);
       if (done.ok && kitNow.current.openAddress === address) close(done.address);
       return;
     }
     try {
-      const list = await kit.savePart(address, entries);
+      const list = await kit.savePart(address, entries); if (list !== null) usedTool('editing_page', allGone ? 'delete' : 'save', { part: partCode(partKindOf(address)) });
       if (!mounted.current) return;
       setSaving(false);
       if (list === null) return; // signed out: the sign-in pop-up stands over the page, every word kept; Save is pressed again

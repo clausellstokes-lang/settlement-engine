@@ -123,7 +123,6 @@ export default function PendingChangesBar() {
     .join(' · ');
 
   const onCommit = async () => {
-    Funnel.track(EVENTS.EDIT_COMMITTED, { count });
     if (typeof commit !== 'function') return;
     const result = await commit({ intentIds });
     if (result?.status === 'partial') {
@@ -135,7 +134,6 @@ export default function PendingChangesBar() {
     }
   };
   const onDiscard = async () => {
-    Funnel.track(EVENTS.EDIT_REVERTED, { count });
     if (typeof revert === 'function') await revert({ intentIds });
     setResultNote('');
   };

@@ -1,4 +1,4 @@
-import Button from '../primitives/Button.jsx';
+import Button from '../primitives/Button.jsx'; import { usedTool } from '../../lib/usage.js';
 import DieMark from '../townPages/DieMark.jsx';
 
 /** The part's words: one ordinary word for a sentence, a role, a trait and a whole rumour alike; the die says what a press does. FOR THE OWNER. */
@@ -32,14 +32,14 @@ export default function ReadyTexts({ texts, inUse = -1, onUse, onOthers = null, 
       <div className="ek-ready__head">
         {under ? <h4 className="ek-page__sub" id={`${id}-head`}>{READY_WORDS.head}</h4>
           : <h3 className="ek-page__sub" id={`${id}-head`} aria-live="polite">{of ? `${READY_WORDS.head}: ${of}` : READY_WORDS.head}</h3>}
-        {onOthers && <DieMark label={READY_WORDS.others} onPress={onOthers} disabled={disabled} />}
+        {onOthers && <DieMark label={READY_WORDS.others} onPress={() => { usedTool('suggestions', 'others'); onOthers(); }} disabled={disabled} />}
       </div>
       {texts !== null && texts.length > 0 && (
         <ul className="ek-ready__list" data-blot-set="">
           {texts.map((text, at) => (
             <li key={text.words} className="ek-ready__item">
               <Button variant="secondary" size="sm" style={AS_TEXT} aria-pressed={at === inUse} disabled={disabled} onMouseDown={(e) => e.preventDefault()}
-                onClick={() => { if (at !== inUse) onUse(at); }}>{text.lead && text.words.startsWith(text.lead) ? <span><strong>{text.lead}</strong>{text.words.slice(text.lead.length)}</span> : text.words}</Button>
+                onClick={() => { if (at !== inUse) { usedTool('suggestions', 'chosen'); onUse(at); } }}>{text.lead && text.words.startsWith(text.lead) ? <span><strong>{text.lead}</strong>{text.words.slice(text.lead.length)}</span> : text.words}</Button>
               {text.note && <p className="ek-ready__note">{text.note}</p>}
             </li>
           ))}

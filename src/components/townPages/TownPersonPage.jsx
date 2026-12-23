@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
@@ -365,12 +365,12 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const result = now.length ? await saveOverOlderWords(get, set, changes.some((/** @type {any} */ c) => c?.attribute === 'constraint') ? address : null) : { ok: true, code: '' };
     setSaving(false);
     if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current();
+    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
     closedRef.current = true;
     if (!now.length) cancelTownEdit(get, set);
     onClose();
   };
-  const onCancel = () => { if (dirty) setAsking(() => close); else close(); };
+  const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (dirty) setAsking(() => close); else close(); };
 
   const blocked = openFault || (custom ? 'custom_content_held' : null) || (!fresh && base && !card ? 'unknown_person' : null);
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page

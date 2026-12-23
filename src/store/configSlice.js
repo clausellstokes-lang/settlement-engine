@@ -8,7 +8,7 @@
 
 import {
   userContentTunableIntentForPatch,
-} from '../domain/content/userContentTunableIntent.js';
+} from '../domain/content/userContentTunableIntent.js'; import { choiceCode, newChoices } from '../lib/usageReasons.js'; import { usedTool } from '../lib/usage.js';
 
 export const DEFAULT_CONFIG = {
   settType:                'random',       // 'random' | 'custom' | tier name
@@ -169,7 +169,7 @@ export const createConfigSlice = (set, _get) => ({
       }
       return { ok: false, reason: 'invalid_config_patch' };
     }
-    const keys = Object.keys(partial);
+    const keys = Object.keys(partial); for (const key of newChoices(keys)) usedTool('forge_form', 'change', { part: choiceCode(key) });
     const unknownKeys = keys.filter(key => !isAllowedConfigKey(key));
     if (unknownKeys.length) {
       if (import.meta.env.DEV) {

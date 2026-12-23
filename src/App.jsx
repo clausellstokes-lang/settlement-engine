@@ -19,7 +19,7 @@
  *   account     — Full account page (post-auth)
  *   admin       — Developer admin panel (elevated roles only)
  */
-import { sendForgeFromBar } from './lib/forgeFromBar.js';
+import { sendForgeFromBar } from './lib/forgeFromBar.js'; import { useRoutePage } from './hooks/usePageCount.js';
 import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import useIsMobile from './hooks/useIsMobile';
 import { PRESSED_FLOOR } from './design/proseScale.js';
@@ -151,7 +151,7 @@ export default function App() {
   const route = useRoute();
   const { params, legacy, notFound } = route;
   const view = notFound ? NOT_FOUND_VIEW : route.view;
-  const setView = navigate;
+  const setView = navigate; useRoutePage(view);
   // A11y: move focus to <main> on every view change so keyboard / screen-reader
   // users aren't stranded at the top of the DOM after navigating (WCAG 2.4.3).
   // The skip-to-content link + main[tabIndex=-1] below are the target.

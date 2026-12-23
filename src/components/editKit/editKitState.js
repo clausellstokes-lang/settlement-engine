@@ -1,10 +1,10 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react'; import { eyeCode, partCode, sendReason } from '../../lib/usageReasons.js'; import { usedTool, endedAction } from '../../lib/usage.js';
 import { liftedRumorIdsOf, RUMOR_ADDRESS_PREFIX } from '../../domain/display/rumorLift.js';
 import { CARD_KINDS, defaultVeilFor, resolveVeil, readShareVeil, writeShareVeil, clampVeilDeltas, parseVeilAddress, VEIL_OVERRIDE_KEY } from '../../domain/display/galleryVeil.js';
 import { galleryMemberKey } from '../../domain/display/publicSafe.js';
 import { servedCardIdSetsOf, veilCardsOf } from '../../domain/display/unseenCaptureIds.js';
 import { readEdits, sameField } from '../../domain/editKit/editEntry.js';
-import { partAt } from '../../domain/editKit/partFields.js';
+import { partAt, partKindOf } from '../../domain/editKit/partFields.js';
 import { withOwnWords } from '../../domain/editKit/ownWords.js';
 import { isTextEye, textEyeStands } from '../../domain/editKit/textEyes.js';
 import { saveDossierPart, setDossierEye, writeSwitchToRow } from '../../lib/dossierEdits.js';
@@ -367,7 +367,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!secret && cardEye(address).inert) return; // a card the share holds back to start with: nothing to ask
     if (!signedIn) { onSignIn?.(); return; }
     const act = secret ? (secret.closed ? 'show' : 'hide') : (closedCardAddresses(shown).has(address) ? 'show' : 'hide');
-    // A CARD DRAWN FOR VISITORS UNDER ANOTHER ID TOO: its eye is written at every id the card is shown by, through the same door; a
+    const part = eyeCode(parseVeilAddress(address)); usedTool('eyes', act === 'hide' ? 'hide' : 'show', { part }); // A CARD DRAWN FOR VISITORS UNDER ANOTHER ID TOO: its eye is written at every id the card is shown by, through the same door; a
     // hide all or none (closeCardEyes), a show opening each of them that stands closed
     const every = secret ? [address] : cardEyeAddresses(address, record);
     if (every.length > 1) {
@@ -393,7 +393,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
         setHeld({ base: overrides, value: /** @type {object} */ (answer) });
         updateSavedSettlement?.(saveId, { gallery_member_overrides: answer });
       } catch {
-        setHeld(laid ? { base: overrides, value: laid } : null);
+        setHeld(laid ? { base: overrides, value: laid } : null); usedTool('eyes', 'failed', { part });
         setFailed({ address, act });
       }
       return;
@@ -418,7 +418,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
         } catch { /* the row reads No with every secret hidden, which is true */ }
       }
     } catch {
-      setHeld(null);
+      setHeld(null); usedTool('eyes', 'failed', { part });
       setFailed({ address, act });
     }
   }, [owner, signedIn, onSignIn, sharing, saveId, shown, overrides, setEye, setSwitch, updateSavedSettlement, cardEye, record]);
@@ -429,7 +429,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     if (!owner || !saveId || typeof address !== 'string') throw new Error('not the maker');
     // signed out: the site's own sign-in pop-up, no call; the page keeps its words (resolves to null, not a refusal)
     if (!signedIn) { onSignIn?.(); return null; }
-    const list = await saveEdits(saveId, address, entries);
+    const began = Date.now(); const list = await Promise.resolve(saveEdits(saveId, address, entries)).catch((/** @type {unknown} */ e) => { endedAction('save_changes', 'failed', { reason: sendReason(e) }); throw e; }); endedAction('save_changes', 'done', { ms: Date.now() - began });
     updateSavedSettlement?.(saveId, { dossier_edits: list });
     // the words have landed: remembered for "Undo" (UNDO 1), what the part held before and what it holds now
     await Promise.resolve(onChanged?.({ road: 'part', address, before: partEntriesOf(edits, address), after: partEntriesOf(list, address) })).catch(() => {});
@@ -452,7 +452,7 @@ export function useEditKitState({ owner: ownerNow, signedIn = true, onSignIn, sh
     openAddress: owner && editing ? openAddress : null,
     laid,
     openField: open?.field ?? null,
-    openPart: (address, field = null) => { setFailed(null); if (owner && typeof address === 'string' && parts(address)) setOpen({ key, address, field }); },
+    openPart: (address, field = null) => { setFailed(null); if (owner && typeof address === 'string' && parts(address)) { usedTool('editing_page', 'open', { part: partCode(partKindOf(address)) }); setOpen({ key, address, field }); } },
     closePart: () => setOpen(null),
     savePart,
     // kept in the kit's frozen shape; with Edit mode always on for the maker it turns nothing on or off (unit (b))

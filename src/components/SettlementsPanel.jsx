@@ -1,4 +1,4 @@
-import { powerNameHeldBy } from '../domain/powerNameHeld.js';
+import { powerNameHeldBy } from '../domain/powerNameHeld.js'; import { sendReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { FolderPlus } from 'lucide-react';
 
@@ -238,11 +238,11 @@ export default function SettlementsPanel({ onNavigate, routeId }) {
         // No try/catch shape changes around it: `bindActiveSaveId` swallows its
         // own persist rejection and reports it, so the promise it returns cannot
         // reject and the discarded return value is not a leak.
-        if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
+        endedAction('save', 'done'); if (typeof setActiveSaveId === 'function') setActiveSaveId(newSaveId);
         // (31): the Library's own read, so the saved row reaches the store without leaving the page (store/freshSaveListRead.js).
         import('../store/freshSaveListRead.js').then(({ readListAfterFreshSave }) => readListAfterFreshSave(newSaveId)).catch(() => {});
       } catch (e) {
-        console.error('[SettlementsPanel] fork auto-save failed:', e);
+        console.error('[SettlementsPanel] fork auto-save failed:', e); endedAction('save', sendReason(e) === 'limit' ? 'refused' : 'failed', { reason: sendReason(e) });
       }
     }
 

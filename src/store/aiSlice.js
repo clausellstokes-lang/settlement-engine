@@ -29,7 +29,7 @@
 // throws and never rejects — it resolves the FIRST attempt's outcome as a
 // boolean, so each site below reports `false` the way its old catch reported an
 // error, and the retry keeps running underneath.
-import { persistSaveUpdate } from './campaignSliceShared.js';
+import { persistSaveUpdate } from './campaignSliceShared.js'; import { narrationReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
 import { settlementFingerprint } from '../lib/settlementFingerprint.js';
 import { getAiCostForModel, isFastModelPreference } from '../config/pricing.js';
 import { freeNarrationModel, readFreeNarrationUnused } from '../lib/freeNarration.js';
@@ -310,7 +310,7 @@ export const createAiSlice = (set, get) => ({
       if (get().aiLoading || get().settlement !== settlement) return;
       if (!free) {
         set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
-        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' });
+        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'credits' }); endedAction('narration', 'refused', { reason: 'credits' });
         return;
       }
     }
@@ -420,7 +420,7 @@ export const createAiSlice = (set, get) => ({
         // abandoned or switched-away run never counts as engagement.
         get().bumpLifetimeNarrate?.();
 
-        track(EVENTS.AI_GENERATION_COMPLETED, {
+        endedAction('narration', words ? 'failed' : 'done', { reason: words ? 'incomplete' : undefined, ms: Date.now() - startedAt }); track(EVENTS.AI_GENERATION_COMPLETED, {
           type: 'narrative',
           duration_band: durationBand(Date.now() - startedAt),
           partial_failure: !!partialFailure,
@@ -546,7 +546,7 @@ export const createAiSlice = (set, get) => ({
       // written and paid for, is kept with its own save (keepInRow).
       const disposition = aiRequestDisposition(get, myRequestId, capturedSaveId);
       if (disposition === 'abandon') {
-        await keepInRow(result, { written: !mostMissing });
+        endedAction('narration', 'stopped', { reason: 'moved_on', ms: Date.now() - startedAt }); await keepInRow(result, { written: !mostMissing });
         return;
       }
       if (disposition === 'release') {
@@ -555,7 +555,7 @@ export const createAiSlice = (set, get) => ({
           state.aiProgress = '';
           state.aiAbortController = null;
         });
-        await keepInRow(result, { written: !mostMissing });
+        endedAction('narration', 'stopped', { reason: 'moved_on', ms: Date.now() - startedAt }); await keepInRow(result, { written: !mostMissing });
         return;
       }
 
@@ -571,7 +571,7 @@ export const createAiSlice = (set, get) => ({
           state.aiError = words;
           if (!refunded && typeof creditsRemaining === 'number') state.creditBalance = creditsRemaining;
         });
-        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'server' });
+        track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: 'server' }); endedAction('narration', 'failed', { reason: 'incomplete', ms: Date.now() - startedAt });
       } else {
         await land(result, { creditsRemaining: refunded ? null : creditsRemaining, partialFailure, failedFields, words });
       }
@@ -603,13 +603,13 @@ export const createAiSlice = (set, get) => ({
           }
         });
         if (disposition === 'commit') {
-          track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: errorKindFromError(e?.cause ?? e) });
+          track(EVENTS.AI_GENERATION_FAILED, { type: 'narrative', error_kind: errorKindFromError(e?.cause ?? e) }); endedAction('narration', 'failed', { reason: narrationReason(errorKindFromError(e?.cause ?? e)), ms: Date.now() - startedAt });
           resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
           if (text && !isRegenerate) await land(text, { words, brokeOff: true });
         }
       }
       // The reader has left this settlement's page: a first narration's text is kept with its save; an earlier one stays.
-      if (text && disposition !== 'commit') await keepInRow(text);
+      if (disposition !== 'commit') endedAction('narration', 'stopped', { reason: 'moved_on', ms: Date.now() - startedAt }); if (text && disposition !== 'commit') await keepInRow(text);
     }
   },
 
@@ -658,7 +658,7 @@ export const createAiSlice = (set, get) => ({
     const elevated = get().isElevated();
     if (!elevated && (creditBalance == null || creditBalance < cost)) {
       set(state => { state.aiError = creditBalance == null ? CREDITS_UNREAD : creditsShortWords(cost, state.creditBalance); });
-      track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' });
+      track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: 'credits' }); endedAction('narration', 'refused', { reason: 'credits' });
       return;
     }
 
@@ -763,7 +763,7 @@ export const createAiSlice = (set, get) => ({
       });
       get().bumpLifetimeNarrate?.();
 
-      track(EVENTS.AI_GENERATION_COMPLETED, {
+      endedAction('narration', 'done', { ms: Date.now() - startedAt }); track(EVENTS.AI_GENERATION_COMPLETED, {
         type: 'progression',
         duration_band: durationBand(Date.now() - startedAt),
         partial_failure: !!partialFailure,
@@ -816,7 +816,7 @@ export const createAiSlice = (set, get) => ({
           if (disposition === 'commit') state.aiError = e.message || 'Progression failed';
         });
         if (disposition === 'commit') {
-          track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: errorKindFromError(e) });
+          track(EVENTS.AI_GENERATION_FAILED, { type: 'progression', error_kind: errorKindFromError(e) }); endedAction('narration', 'failed', { reason: narrationReason(errorKindFromError(e)), ms: Date.now() - startedAt });
           resyncCreditBalanceAfterFailure(get, myRequestId, capturedSaveId);
         }
       }
