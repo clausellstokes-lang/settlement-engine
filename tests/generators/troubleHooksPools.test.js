@@ -137,13 +137,14 @@ describe('MIXED-KEY: the rank is the kernel\'s mixed key', () => {
   }, 120_000);
 });
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3f08e515fe the past, 3d544685b9 how a place is ruled): the lowest seed of the same family that shows the row by itself: hxd-metropolis-61 -> 22, a metropolis with a legitimacy crisis (hxd-hamlet-36 still holds one)
 describe('HOOKS-FINISH arm 3d: the legitimacy pool on the two births where a kept line read false at the end', () => {
-  test('no legitimacy line the door kept at the pick reads false on the final record of hxd-hamlet-36 or hxd-metropolis-61', async () => {
+  test('no legitimacy line the door kept at the pick reads false on the final record of hxd-hamlet-36 or hxd-metropolis-22', async () => {
     await loadGenerationLawPayloads();
     const pool = POOLS.legitimacy_crisis || [];
     const fails = [];
     let seen = 0;
-    for (const [size, seed] of [['hamlet', 'hxd-hamlet-36'], ['metropolis', 'hxd-metropolis-61']]) {
+    for (const [size, seed] of [['hamlet', 'hxd-hamlet-36'], ['metropolis', 'hxd-metropolis-22']]) {
       const { result: record, ledger } = withPresumptionLedger(() => birth(size, seed));
       if ((record.history?.currentTensions || []).some((x) => x.type === 'legitimacy_crisis')) seen++;
       const facts = factsOf(record);
