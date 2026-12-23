@@ -316,7 +316,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // THE MAKER'S OWN WORDS (QUILLS 1): the guard, the public order and each crime pattern take their marks and are printed as written
   const orderOwn = own(DEFENSE_ORDER, ['safetyDesc']);
   const orderMarks = { address: DEFENSE_ORDER, eyeAddress: 'block:defense.order', label: 'the public order', quill: true };
-  const guardAssessment = deriveGuardAssessment(r, { audience: pageAudience });
+  const guardAssessment = deriveGuardAssessment(r, { audience: pageAudience, shipped: publicDossierPassed === true });
   const safetyLine = safetyLineSaidOnce(deriveSafetyLine(r, { audience: pageAudience }), r, { audience: pageAudience }); // BAR6-CRIME (a) (c) (d): the public-order line as printed (a DM's own line by identity); G6 #11: told once; S-D-Y1: the audience as passed
   // X-52 FOOD ENDURANCE (lane DEFENSE-3): the one food record read for a siege, one sentence.
   const foodEndurance = foodEnduranceLine(r);
