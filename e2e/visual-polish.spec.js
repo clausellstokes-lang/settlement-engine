@@ -231,6 +231,9 @@ test('the phone landing does not scroll sideways, and is the hero alone (§934.2
       images: body
         .flatMap((el) => [...String(el.getAttribute('style') || '').matchAll(/url\((['"]?)([^'")]+)\1\)/g)])
         .map((x) => x[2])
+        // RE-AIMED: the landing's press is an ink blot (BLOT 1, d21ccdef28), its shape a drawing written out in its own style; the
+        // references inside that drawing ("%23l" and its fellows) point at the drawing's own gradients and name no picture
+        .filter((u) => !/^(%23|#)/.test(u))
         .concat(body.filter((el) => /^(IMG|PICTURE|VIDEO)$/.test(el.tagName)).map((el) => el.tagName)),
     };
   });

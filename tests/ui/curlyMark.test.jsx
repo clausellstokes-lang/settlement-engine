@@ -13,6 +13,7 @@ import { townPrinted, keepAsTyped } from '../../src/domain/display/townPrinted.j
 import { townVoiceBritish } from '../../src/domain/display/townVoiceBritish.js';
 import { TOWN_VOICE_PHRASES, TOWN_VOICE_WORDS } from '../../src/domain/display/townVoiceBritish.data.js';
 import { curlyMarks } from '../../src/domain/display/curlyMarks.js';
+import { Surface } from '../../src/components/organic/Manuscript.jsx';
 import { curlyNode } from '../../src/components/organic/curlyNode.js';
 import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
 import SubstrateTab from '../../src/components/new/tabs/SubstrateTab.jsx';
@@ -60,6 +61,14 @@ describe('THE CURLY MARK', () => {
     const plain = <p>No mark</p>;
     expect(curlyNode(plain)).toBe(plain);
     expect(renderToStaticMarkup(curlyNode(<div><option>{"the thieves' guild"}</option></div>))).toContain('thieves&#x27;');
+  });
+  it('a page whose own section turns keeps its sections as its own: no list without keys (the sheet\u2019s root)', () => {
+    const said = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const drawn = renderToStaticMarkup(<Surface className="lk-page"><p>{"the town's walls"}</p><p>No mark</p></Surface>);
+    const lines = said.mock.calls.map((c) => String(c[0]));
+    said.mockRestore();
+    expect(drawn).toContain('<p>the town\u2019s walls</p><p>No mark</p>');
+    expect(lines).toEqual([]);
   });
   it('the settlement\u2019s own phrases take the one spelling where they are printed; a maker\u2019s words do not', () => {
     // rows 472 and 480, each in its own words; the size a line speaks may be any

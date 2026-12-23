@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 
 /**
  * e2e/frozen-notice-on-paper.spec.js: CARDS 3, STEP 3 (d), THE NOTICES. The Library row's notice that a town is frozen
- * (`SettlementCard.jsx`, "Frozen until ...") is written on the paper in the notice's form (the chair's ruling of 06:56 UTC):
- * one line in the second ink under the kit's hairline; no ground of its own, no box, no side bar. Its words stay letter for
+ * (`SettlementCard.jsx`, "Frozen. Reactivate it before ...") is written on the paper in the notice's form (the chair's ruling of 06:56 UTC):
+ * one line in the body ink under the kit's hairline; no ground of its own, no box, no side bar. Its words stay letter for
  * letter, and its first letter keeps its place. At 390 by 844 and at 1440 by 900; a frozen save seeded beside a live one.
  */
 
@@ -24,7 +24,7 @@ function save(id, name, extra) {
 }
 
 for (const [width, height, x] of [[390, 844, 41], [1440, 900, 269]]) {
-  test(`${width}: the frozen notice is one line in the second ink under the kit's hairline`, async ({ page }) => {
+  test(`${width}: the frozen notice is one line in the body ink under the kit's hairline`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     const list = [save('live-1', 'Ashford', {}), save('frozen-1', 'Brindle', { accessState: 'inactive_plan', retentionExpiresAt: '2027-03-20T12:00:00.000Z' })];
     await page.addInitScript((saves) => {
@@ -39,7 +39,7 @@ for (const [width, height, x] of [[390, 844, 41], [1440, 900, 269]]) {
     }, list);
     await page.goto('/settlements');
     await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
-    const line = page.getByText(/^Frozen until /).first();
+    const line = page.getByText(/^Frozen\. /).first();
     await expect(line).toBeVisible({ timeout: 15_000 });
     const found = await line.evaluate((el) => {
       const cs = getComputedStyle(el);
@@ -50,11 +50,13 @@ for (const [width, height, x] of [[390, 844, 41], [1440, 900, 269]]) {
         top: `${cs.borderTopWidth} ${cs.borderTopStyle} ${cs.borderTopColor}`, x: Math.round(r.getBoundingClientRect().left),
       };
     });
-    expect(found.text, 'its words stay').toMatch(/^Frozen until .+\.$/);
+    // RE-AIMED: the line says what brings the settlement back and by when (row 767, f3b815077d; OLD "Frozen until {day}.")
+    expect(found.text, 'its words stay').toMatch(/^Frozen\. Reactivate it before .*2027, or it is deleted.*\.$/);
     expect(found.ground, 'no ground of its own').toBe('rgba(0, 0, 0, 0)');
     expect(found.sides, 'no box and no side bar').toEqual([]);
     expect(found.top, 'the kit\'s hairline above').toBe('1px solid rgb(200, 184, 154)');
-    expect(found.color, 'the second ink').toBe('rgb(44, 34, 16)');
+    // RE-AIMED: the body ink since the line is a sentence of two parts at 14 px (f3b815077d; OLD the second ink, rgb(44, 34, 16))
+    expect(found.color, 'the body ink').toBe('rgb(74, 59, 34)');
     expect(found.x, 'its first letter keeps its place').toBe(x);
   });
 }

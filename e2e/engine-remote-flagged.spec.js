@@ -18,12 +18,13 @@
  * Pins, in Chromium:
  *   (a) a visitor's forge produces a dossier;
  *   (b) a signed-in account's metropolis does;
- *   (c) a founding-world "Visit" does;
+ *   (c) a sample settlement's "Forge your own" does;
  *   (d) a 429 from the function prints the limit's own sentence, not "Try once more".
  * Every arm asserts the function answered (status and op), so a dossier made any other way
  * cannot pass.
  */
 import { test, expect } from '@playwright/test';
+import { waitForDossier as dossierStands } from './support/dossierHead.js';
 import { answerWithEngineFunction, loadEngineFunction } from './support/engineFunction.js';
 import { en } from '../src/copy/en.js';
 
@@ -46,7 +47,7 @@ const MOCK_FREE_AUTH = {
 };
 
 function hero(page) {
-  return page.locator('section[aria-label*="generator"]').first();
+  return page.locator('section[aria-label="Forge a settlement"]').first();
 }
 function sizeButton(scope, label) {
   return scope.locator(`button[data-settlement-size="${label.toLowerCase()}"]`);
@@ -54,14 +55,8 @@ function sizeButton(scope, label) {
 function primaryCta(scope) {
   return scope.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first();
 }
-function dossierMeta(page, tier = '(thorp|hamlet|village|town|city|capital|metropolis)') {
-  return page.locator('main').getByText(new RegExp(`\\b${tier}\\b\\s*·\\s*(pop\\.?|population)\\s*\\d`, 'i')).first();
-}
-async function waitForDossier(page, tier) {
-  await page.keyboard.press('Escape').catch(() => {});
-  await expect(dossierMeta(page, tier)).toBeVisible({ timeout: 45_000 });
-  await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
-}
+/** The function's reply is waited for longer than a forge on this machine. */
+const waitForDossier = (page, kind) => dossierStands(page, { kind, timeout: 45_000 });
 
 /** Route the function's URL to the real handler; answer the replies it gave. */
 async function serveFunction(page, opts = {}) {
@@ -122,14 +117,14 @@ test.describe('the flagged client (VITE_ENGINE_REMOTE=true) against the real eng
     expect(replies.filter((r) => r.op === 'generate' && r.status === 200)).toHaveLength(1);
   });
 
-  test('(c) a founding-world "Visit" produces a dossier, made by the function', async ({ page }) => {
+  test('(c) a sample settlement\'s "Forge your own" produces a dossier, made by the function', async ({ page }) => {
     await page.addInitScript((auth) => {
       try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
     }, MOCK_FREE_AUTH);
     const replies = await serveFunction(page);
     await page.goto('/create');
     const worlds = page.getByRole('region', { name: 'Sample settlements' });
-    const visit = worlds.getByRole('button', { name: /^Visit /i }).first();
+    const visit = worlds.getByRole('button', { name: /^Forge your own / }).first();
     await expect(visit).toBeVisible({ timeout: 15_000 });
     await visit.click();
     await waitForDossier(page);

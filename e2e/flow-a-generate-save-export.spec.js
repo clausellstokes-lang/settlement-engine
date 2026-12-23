@@ -18,6 +18,7 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { dossierMeta, waitForDossier as dossierStands } from './support/dossierHead.js';
 
 // Wait helpers reused across tests. The hero either mounts or it doesn't,
 // based on flag('homepageAnonGen') + auth tier + !settlement; if it
@@ -34,15 +35,7 @@ async function waitForDossier(page) {
   await page.keyboard.press('Escape').catch(() => {});
   // RE-AIMED BY POP-UPS 2 (the chair's M-ACT (1)): "Start over" leaves a made town's Actions; the save's line is the signal.
   await expect(page.locator('[data-draft-action="save"]').first()).toBeAttached({ timeout: 30_000 });
-  await expect(dossierMeta(page)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
-}
-
-function dossierMeta(page) {
-  return page
-    .locator('main')
-    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
-    .first();
+  await dossierStands(page);
 }
 
 async function seedAnonCapAndRerender(page) {

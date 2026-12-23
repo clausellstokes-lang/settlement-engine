@@ -177,7 +177,7 @@ test.describe('Tier 3.7 Flow E — post-checkout entitlement reconciliation', ()
     await expect(page.getByRole('button', { name: /Dismiss/i })).toBeVisible();
   });
 
-  test('premium verified but tier never lands → persistent processing notice with session ref', async ({ page }) => {
+  test('premium verified but tier never lands → persistent processing notice that says what to do', async ({ page }) => {
     // The poll runs the full attempt budget (~13.5s) before reporting PROCESSING.
     test.setTimeout(60_000);
     await stubSupabase(page, {
@@ -193,11 +193,12 @@ test.describe('Tier 3.7 Flow E — post-checkout entitlement reconciliation', ()
 
     await expect(page.getByText(/Confirming your purchase/i)).toBeVisible({ timeout: 20_000 });
 
-    // Persistent amber processing notice, carrying the session reference
-    // (sessionId.slice(0,12) === 'cs_test_prem'). Never a false green success.
-    const processing = page.getByText(/the purchase is not confirmed yet/i);
+    // Persistent amber processing notice. Never a false green success. RE-AIMED (row 1014, 01cf50adbd): it carried the
+    // session's reference; it says what to do now, the receipt sent through Support, and prints no reference.
+    const processing = page.getByText(/Your purchase is not confirmed yet\. Reload the page later\./);
     await expect(processing).toBeVisible({ timeout: 30_000 });
-    await expect(processing).toContainText('cs_test_prem');
+    await expect(processing).toContainText('If nothing has changed, send your Stripe receipt through Support.');
+    await expect(page.getByText('cs_test_prem')).toHaveCount(0);
     await expect(page.getByText(PREMIUM_SUCCESS)).toHaveCount(0);
     await expect(page.getByRole('button', { name: /Dismiss/i })).toBeVisible();
   });
