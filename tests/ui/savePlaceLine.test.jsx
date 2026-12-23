@@ -4,6 +4,7 @@
  *
  * HELD: each kind of page prints its own exact words under its heading while the bookmark holds its actions with Save among them;
  * none is printed where no bookmark stands, and none on a blocked page; Add NPC says "Press Add first." until "Add" has been pressed.
+ * Where the bookmark is a row (a phone, a narrow window) the line names "Actions", the word that stands there.
  */
 import React from 'react';
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
@@ -92,6 +93,19 @@ describe.each(PAGES)('%s', (_name, kind, words) => {
     const { container } = draw(kind(), { rail: false });
     expect(container.querySelector('.ek-page__heading')).not.toBeNull();
     expect(lines(container)).toEqual([]);
+  }, 120_000);
+});
+
+describe('where the bookmark is a row', () => {
+  test('the line names "Actions", and Save stands in that menu', async () => {
+    const sheet = document.head.appendChild(document.createElement('style'));
+    sheet.textContent = '.lk-dr { display: none; }';
+    try {
+      const { container } = draw('institution');
+      await waitFor(() => expect([...container.querySelectorAll('.lk-dr-row__menu button')].some((b) => b.textContent.trim() === 'Save')).toBe(true), { timeout: 60_000 });
+      expect(container.querySelector('.lk-dr-row__more summary').textContent).toBe('Actions');
+      expect(lines(container)).toEqual(['Press a name to add or remove it. When you\u2019re done, press Actions, then Save.']);
+    } finally { sheet.remove(); }
   }, 120_000);
 });
 
