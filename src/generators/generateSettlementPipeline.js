@@ -1,4 +1,4 @@
-import { withConflictRelations } from './factionDynamics.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; // P19; the powers' words after the last move of a share
+import { withConflictRelations } from './factionDynamics.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; import { settleInsurgencyToRecord } from './stressNarrative.js'; import { settleSeatWhyToRecord } from '../domain/seat/whyThisGovernment.js'; // P19; the powers' words after the last move of a share
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
 import { settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from './power/rosterText.js'; import { settleCrisisMoves } from './power/crisisBonds.js';
@@ -210,13 +210,13 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) { // the grid's law: the standing sentences on the last figures (Organized Crime's is laid last)
     finalCtx.settlement.powerStructure = settleStandingToRoster(finalCtx.settlement.powerStructure, standingsWrittenOn, standingForceOf(finalCtx.settlement.institutions));
   }
-  wordsAtFinalShares(finalCtx.settlement); // ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
+  wordsAtFinalShares(finalCtx.settlement); settleInsurgencyToRecord(finalCtx.settlement); // the insurgency's summary on those words; ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { mintedLordsAtStanding(finalCtx.settlement); settleConstraintsToRecord(finalCtx.settlement); } // the grid's law: a minted lord at the settled standing; a held cast stays as held
   settleTroubleHooksToRecord(finalCtx.settlement); // a trouble's hooks on the final list of powers
   settleSeatHolderToRecord(finalCtx.settlement); // SEAT-10 U6 (E65): the holder known only on the final record (R2) holds the office in its rows; before withConflictRelations reads them
-  if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); // POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
+  if (finalCtx.settlement?.powerStructure) finalCtx.settlement = settleRulerPlace(finalCtx.settlement, PLACE_SEAMS); settleSeatWhyToRecord(finalCtx.settlement); // the seat's reason on the finished list; POWER LAW (unit 3; the chair's rulings of 15:14 and 15:34 UTC on 2026-12-20): after the last write of a share, before the relation rows are read; with its tail (point 4 (b))
   // TAIL-POWERS-B-2 (P19): a pair the conflicts hold at HIGH, called symbiotic or dependent, names the quarrel (draw-free)
   if (finalCtx.settlement?.powerStructure) finalCtx.settlement.powerStructure = withConflictRelations(finalCtx.settlement.powerStructure, finalCtx.settlement.conflicts);
   if (typeof options.onComplete === 'function') {

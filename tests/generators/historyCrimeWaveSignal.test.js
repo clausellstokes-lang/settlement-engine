@@ -15,7 +15,9 @@ import { crimeSignalOf } from '../../src/domain/crimeSignal.js';
 describe('the crime-wave tension reads the crime signal', () => {
   beforeAll(async () => { await ensureLaws(); });
 
-  for (const i of [134, 830]) {
+  // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): soak1k-134 now lists Organized Crime. 134 -> 102, the lowest of the
+  // 1,000 with no crime signal that tells a crime wave once the writer's own refusal is taken out (102 115 447 471 528 534 608 610 830 842)
+  for (const i of [102, 830]) {
     it(`soak1k-${i}: a place with no criminal faction or house tells no crime wave`, () => {
       const { settlement } = birth(i);
       expect(crimeSignalOf({ seats: settlement.powerStructure.factions, estate: settlement.institutions }).present).toBe(false);

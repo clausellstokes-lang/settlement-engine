@@ -21,6 +21,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { cardHonorificOf } from '../../src/domain/people/cardDoor.js';
 import { FACE_HONORIFICS } from '../../src/data/faceHonorifics.js';
 import { FLAWS_DENIED_BY_TEMPERAMENT, NPC_PERSONALITY_TRAITS } from '../../src/data/npcData.js';
+// RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0), read by `npcData.js :: secretOwes` on the two cards: r2r-village-13 -> r2r-village-96 (the lowest exchanged debt of 400), r2r-village-181 -> r2r-village-298 (the lowest that holds this line), r2r-village-3 -> r2r-hamlet-223 (no r2r-village of 400 holds this line with a debtor whose own secret agrees)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shapes (r2r-, r2s-) @param {string} seed */
@@ -43,7 +44,7 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the same town holds the claim on the merged tree, under new names, on another line of the pool
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same exchanged tie, its two cards under their new names, another line of its pool
-  ['r2r-village-13', 'Kümüsh of the Bayandur owes Kümüsh of the Dodurga a great deal', 'Kümüsh of the Dodurga owes Kümüsh of the Bayandur a great deal'],
+  ['r2r-village-96', 'Borislav Alexeyev owes Yuri Stepanov a large sum in coin', 'Yuri Stepanov owes Borislav Alexeyev a large sum in coin'],
   // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed at the joined line (98363cb84) where two declared cures meet: the places
   // branch's b7bf413a7 (H1, BAR3-PLACES-HANDBACK: "made worse by decisions taken by {faction}") rewords the famine secret,
   // the people branch's a2f332ec (P4) fills its {faction} slot with the power's sentence name; both show here
@@ -56,9 +57,9 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // r2r-village whose debt line the debtor's own secret agrees with (was Lofn Halfdarson and Thorstein Ljotsson)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the same pair, its debt now drawn at another index
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-23 on the ties lane)
-  ['r2r-village-181', 'Seven Movement once spoke up for Nine Grass when it cost him something to do it.'], // the debtor's own secret agrees
+  ['r2r-village-298', 'Geikhatu son of Jürchedei once spoke up for Öljeitü son of Jayan when it cost the ferryman something to do it.'], // the debtor's own secret agrees
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the same town's one old debt, never exchanged
-  ['r2r-village-3', 'Uglješa Gavrilović owes Zoran Čupić a large sum in coin'], // the debtor's own secret agrees
+  ['r2r-hamlet-223', 'Usāma al-Dabbī owes Abū Hujr Atarid a large sum in coin'], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elders'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);

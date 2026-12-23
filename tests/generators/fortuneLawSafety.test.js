@@ -279,9 +279,10 @@ const tupleOf = (legitimacy) => {
  *  ruler lower than first (the cut of that place). Every other town of the arm carries none. RE-PINNED 2026-12-22 (the grid of
  *  governments: who holds the seat is decided by the powers' strength and the office): eight towns, the ruler second, third or fourth
  *  (was three, each second). */
-const PLACE_ROWS = Object.freeze({ 'u5s-village-0': -3, 'u5s-village-1': -3, 'u5s-dials-town-0': -3, 'u5s-dials-town-1': -3, 'u5s-city-0': -10, 'u5s-dials-city-0': -6, 'u5s-city-1': -6, 'u5s-dials-city-1': -6 });
+// MEASURED AGAIN 2026-12-23 (every major power for every settlement, 81215189b0): village-0 and village-1 out (their rulers lead), thorp-1 and dials-hamlet-0 in
+const PLACE_ROWS = Object.freeze({ 'u5s-thorp-1': -3, 'u5s-dials-hamlet-0': -6, 'u5s-dials-town-0': -3, 'u5s-dials-town-1': -3, 'u5s-city-0': -10, 'u5s-dials-city-0': -6, 'u5s-city-1': -6, 'u5s-dials-city-1': -6 });
 /** Where each of those rulers stands among the powers. */
-const PLACES = Object.freeze({ 'u5s-village-0': 2, 'u5s-village-1': 2, 'u5s-dials-town-0': 2, 'u5s-dials-town-1': 2, 'u5s-city-0': 4, 'u5s-dials-city-0': 3, 'u5s-city-1': 3, 'u5s-dials-city-1': 3 });
+const PLACES = Object.freeze({ 'u5s-thorp-1': 2, 'u5s-dials-hamlet-0': 3, 'u5s-dials-town-0': 2, 'u5s-dials-town-1': 2, 'u5s-city-0': 4, 'u5s-dials-city-0': 3, 'u5s-city-1': 3, 'u5s-dials-city-1': 3 });
 
 /** @type {Record<string, { lit: any, one: any, none: any }>} */
 const births = {};

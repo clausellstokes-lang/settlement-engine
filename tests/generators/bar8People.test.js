@@ -47,7 +47,8 @@ beforeAll(async () => { await loadGenerationLawPayloads(); });
 const births = new Map();
 /** @param {string} seed @returns {any} */
 const born = (seed) => {
-  if (!births.has(seed)) births.set(seed, generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} }));
+  const [name, older] = seed.split('@'); // "@law2": the birth under the older seat law, handed on purpose
+  if (!births.has(seed)) births.set(seed, generateSettlementPipeline({ ...cfgFor(name), ...(older ? { _seatLawVersion: 2 } : {}) }, null, { seed: name, customContent: {} }));
   return births.get(seed);
 };
 
@@ -145,13 +146,16 @@ describe('BAR8 K-PEOPLE (14b) · no house\'s network is handled only by another 
   const SEEDS = ['r2r-city-0', 'r2r-city-3', 'r2r-city-17', 'r2r-city-52', 'r2r-city-59', 'r2s-under_siege-city-3', 'r2s-under_siege-metropolis-0',
     'r2s-occupied-metropolis-1', 'r2s-occupied-metropolis-3', 'r2s-plague_onset-city-2', 'r2s-succession_void-city-0'];
   it('no swap in the towns where the base dealt one', () => {
-    const failures = collectSeedFailures(SEEDS, (seed) => { expect(swaps(born(seed)), seed).toEqual([]); });
+    const failures = collectSeedFailures(SEEDS.flatMap((s) => [s, `${s}@law2`]), (seed) => { expect(swaps(born(seed)), seed).toEqual([]); });
     expectNoSeedFailures(failures, 'the swap of two houses\' networks');
   });
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-city-10 lit hands no house's network to another house's face; the lowest r2r-city that does is
   // city-0 (0 1 4 11 13 20 of 200)
-  it('THE POSITIVE: a network handled one way by another house\'s face stands (the deal\'s design, r2r-city-0)', () => {
-    const g = networks(born('r2r-city-0'));
+  // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): Organized Crime stands wherever a house backs it, so its agents are the
+  // power's own and none of 400 cities crosses two houses' networks; the crossing is read under the older law, handed on purpose, and the
+  // guard above reads its towns under both
+  it('THE POSITIVE: a network handled one way by another house\'s face stands (the deal\'s design, r2r-city-0 under the older law)', () => {
+    const g = networks(born('r2r-city-0@law2'));
     expect([...g].some(([a, hs]) => !hs.has(a) && hs.size > 0)).toBe(true);
   });
 });
@@ -190,7 +194,8 @@ describe('BAR8 K-PEOPLE (14h) · "win two more people" in a power that holds the
     });
     expectNoSeedFailures(failures, 'two more people in a power that holds them');
   });
-  it('THE POSITIVE: the line is still dealt where the power holds four (r2r-hamlet-8)', () => {
-    expect((born('r2r-hamlet-20').npcs || []).some((/** @type {any} */ n) => wins(n).length > 0)).toBe(true);
+  // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest hamlet that deals the line: r2r-hamlet-20 -> r2r-hamlet-58
+  it('THE POSITIVE: the line is still dealt where the power holds four (r2r-hamlet-58)', () => {
+    expect((born('r2r-hamlet-58').npcs || []).some((/** @type {any} */ n) => wins(n).length > 0)).toBe(true);
   });
 });

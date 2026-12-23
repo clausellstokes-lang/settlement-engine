@@ -34,7 +34,8 @@ const TOWNS = Object.freeze({
   'bar0-city-under_siege+famine-rand-45': ['imported'], // C0893
   'bar0-city-under_siege+famine-rand-27': ['imported'],
   'bar0-town-calm-rand-46': ['livestock'],
-  'bar0-city-wartime-rand-33': ['livestock'],
+  // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest of the family that prints a livestock service row: 33 -> 0
+  'bar0-city-wartime-rand-0': ['livestock'],
   'bar0-town-calm-rand-47': ['hunt'], // C36003
   'bar0-town-calm-rand-30': ['hunt'],
 });

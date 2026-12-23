@@ -93,8 +93,19 @@ describe('COHERENCE-POWERS-6 item 2: the keeper of a vacant seat heads no conten
   });
 
   it('on fresh succession births at every size', () => {
-    const misses = [];
-    for (const t of TIERS) for (let i = 0; i < 8; i += 1) misses.push(...missesOf(born(t, `pfu-void-${t}-${i}`), `pfu-void-${t}-${i}`));
+    // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): a small place holds powers its few people cannot each
+    // head, and where nobody else stands in one its rung stays with the keeper (domain/seat/rulerOfOnePower.js, the rule's own word):
+    // five births, named here; everywhere else the keeper heads no contender
+    const misses = []; const alone = [];
+    for (const t of TIERS) for (let i = 0; i < 8; i += 1) {
+      const seed = `pfu-void-${t}-${i}`; const s = born(t, seed); const keeper = seatKeeperOf(s);
+      for (const miss of missesOf(s, seed)) {
+        const power = / heads (.+), which contests the seat$/.exec(miss)?.[1];
+        const members = (s.npcs || []).filter((c) => (c.memberships || []).some((m) => m.power === power));
+        if (power && members.length === 1 && members[0].id === keeper?.id) alone.push(`${seed}: ${power}`); else misses.push(miss);
+      }
+    }
     expect(misses).toEqual([]);
+    expect(alone).toEqual(['pfu-void-thorp-0: Merchants', 'pfu-void-thorp-6: Merchants', 'pfu-void-hamlet-2: Artisans', 'pfu-void-hamlet-3: Artisans', 'pfu-void-hamlet-7: Merchants']);
   }, 300000);
 });

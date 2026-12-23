@@ -17,8 +17,8 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
-/** @param {string} seed @param {string} size */
-const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), null, { seed, customContent: {} });
+/** @param {string} seed @param {string} size @param {Record<string, number>} [laws] */
+const birth = (seed, size, laws = {}) => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), ...laws }, null, { seed, customContent: {} });
 /** The flag and everything the birth writes from it. @param {any} t */
 const readOf = (t) => {
   const sp = t.economicState?.safetyProfile || {};
@@ -44,11 +44,14 @@ const BORNE = /** @type {Array<[string, string]>} */ ([['pdfcure-town-66', 'town
 describe('D-7b: crime is the government only where more than a smuggling waypoint stands', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('a waypoint\'s town with no criminal power: no flag, and the birth writes none of its words', () => {
+  // Since 2026-12-23 (every major power for every settlement, 81215189b0) the waypoint's house puts Organized Crime on the list, so no birth of today
+  // holds a waypoint and no criminal power (0 of 17 lone waypoints in 1,450 births). The case reads both: the town under the law before the grid of
+  // governments, where no criminal power stands, and the town of today, where one does and the waypoint still makes no government
+  test.each([['the older law, no criminal power', { _seatLawVersion: 2 }, []], ['today, Organized Crime listed', {}, ['Organized Crime']]])('a waypoint\'s town (%s): no flag, and the birth writes none of its words', (_, laws, criminal) => {
     const failures = collectSeedFailures(WAYPOINT, ([seed, size, stability, safetyLabel, crimeTypes]) => {
-      const r = readOf(birth(seed, size));
+      const r = readOf(birth(seed, size, laws));
       expect(r.houses, `${seed}: its one criminal house (non-vacuity)`).toEqual(['Smuggling waypoint']);
-      expect(r.criminal, seed).toEqual([]);
+      expect(r.criminal, seed).toEqual(criminal);
       expect(r.flag, seed).toBe(false);
       expect(r.stability, seed).toBe(stability);
       expect(r.safetyLabel, seed).toBe(safetyLabel);

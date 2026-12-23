@@ -33,16 +33,18 @@ const contestedWords = (printed) => ['many doubt', 'many question its right', "t
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
-/** The census's births (`births.mjs :: cfgFor` and `seedcfg.mjs`'s r2s arm), as tailTiesBatch1 holds them. @param {string} seed @returns {any} */
-const born = (seed) => {
+/** The census's births (`births.mjs :: cfgFor` and `seedcfg.mjs`'s r2s arm), as tailTiesBatch1 holds them. @param {string} seed @param {string} [older] @returns {any} */
+const born = (seed, older = '') => {
+  // "@law2": the birth under the older seat law, handed on purpose
+  const law = older ? { _seatLawVersion: 2 } : {};
   const r2r = /^r2r-(\w+)-\d+$/.exec(seed);
-  if (r2r) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: r2r[1] }), null, { seed, customContent: {} });
+  if (r2r) return generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: r2r[1] }), ...law }, null, { seed, customContent: {} });
   const r2s = /** @type {RegExpExecArray} */ (/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed));
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [r2s[1]], selectedStressesRandom: false, settType: r2s[2] }), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [r2s[1]], selectedStressesRandom: false, settType: r2s[2] }), ...law }, null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */
 const cache = new Map();
-const town = (/** @type {string} */ seed) => { if (!cache.has(seed)) cache.set(seed, born(seed)); return cache.get(seed); };
+const town = (/** @type {string} */ seed) => { if (!cache.has(seed)) cache.set(seed, born(...seed.split('@'))); return cache.get(seed); };
 const card = (/** @type {string} */ seed, /** @type {string} */ name) => (town(seed).npcs || []).find((/** @type {any} */ n) => n.name === name);
 
 describe('TAIL-TIES-3 batch 1', () => {
@@ -51,10 +53,13 @@ describe('TAIL-TIES-3 batch 1', () => {
   it('NOT (a): no "smaller house behind the leading one" where the town holds no house of the trade; the card claims no position', () => {
     // the rows as substrings (each was a plain-literal regex: exactly equivalent); the anchor is the seat-holder's own
     // structural row, which the same writer (`npcStructure.js :: reg`) prints on the same cards
+    // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): the three hamlets hold a trade power now, so they are read
+    // under the older law; r2r-hamlet-24 is the lowest hamlet of today with a trade's card and no power of the trade
     const NOT = [
-      ['r2r-hamlet-57', 'Runs a smaller house behind the leading one in quiet times', 'Growing into the leading house'],
-      ['r2r-hamlet-9', 'Runs a smaller house behind the leading one in the trade while the seat fails', 'disorder that lets the house get ahead'],
-      ['r2r-hamlet-2', 'bigger houses take more of the trade', 'big houses leave alone'],
+      ['r2r-hamlet-24', 'Runs a smaller house behind the leading one in the trade while the seat fails', 'disorder that lets the house get ahead'],
+      ['r2r-hamlet-57@law2', 'Runs a smaller house behind the leading one in quiet times', 'Growing into the leading house'],
+      ['r2r-hamlet-9@law2', 'Runs a smaller house behind the leading one in the trade while the seat fails', 'disorder that lets the house get ahead'],
+      ['r2r-hamlet-2@law2', 'bigger houses take more of the trade', 'big houses leave alone'],
     ];
     const failures = collectSeedFailures(NOT, ([seed, position, constraint]) => {
       const s = town(/** @type {string} */ (seed));
@@ -65,7 +70,7 @@ describe('TAIL-TIES-3 batch 1', () => {
     });
     expectNoSeedFailures(failures, 'no trade-house row and no trade power where the town holds no house of the trade');
     // what prints instead: the card keeps its own goal and no structural position (the refusal's rule)
-    const stableKeeper = (town('r2r-hamlet-57').npcs || []).find((/** @type {any} */ n) => n.title === 'the stable keeper');
+    const stableKeeper = (town('r2r-hamlet-57@law2').npcs || []).find((/** @type {any} */ n) => n.title === 'the stable keeper');
     expect(stableKeeper.structuralPosition).toBeUndefined();
     expect(stableKeeper.goal?.short).toBeTruthy();
   });

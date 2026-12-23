@@ -13,6 +13,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+// RE-PICKED 2026-12-23 (a Headwoman's Authority is one ruler, 12c018d093; every major power for every settlement, 81215189b0): the lowest seed of the same family that holds the row's own rule: r2r-hamlet-56 -> r2r-hamlet-19 (hamlet-1 holds the first row), r2r-village-285 -> r2r-village-166, r2r-town-6 -> r2r-town-53, r2r-hamlet-6 -> r2r-hamlet-27, r2r-hamlet-69 -> r2r-hamlet-4 (hamlet-3 holds the second row)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape (r2r-) @param {string} seed */
@@ -31,23 +32,24 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 5, the twentieth chair's start file C-5 point 2 (a)): r2r-hamlet-41 is
   // Steppe-inspired, a row a later meeting may move; r2r-hamlet-52 is the lowest r2r-hamlet of 0 to 199 of the Germanic-, Norse-
   // or Latin-inspired whose rival pair shares no trade and prints the twin (was r2r-hamlet-41, Kadan Kereit and Mönkhzul Borjigin)
-  ['r2r-hamlet-56', 'Vladimir Dirov and Mikhail Glebov are rivals in the same line of work.', 'Vladimir Dirov and Mikhail Glebov are rivals, and neither gives the other ground.'],
+  ['r2r-hamlet-19', 'Badī al-Tawīla and Mālik ibn Durayd are rivals in the same line of work.', 'Badī al-Tawīla and Mālik ibn Durayd are rivals, and neither gives the other ground.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3, the owner's order of 2026-12-21): the lowest r2r-village of 200 that prints the line
   // now (was r2r-village-54, Genji Luo and Xin Ma)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-village-148 on the ties lane)
-  ['r2r-village-285', 'Vladislav Andreyev and Vadim Evgenyev bid for the same contracts and sit at the same tables.'], // the pair shares a trade
+  ['r2r-village-166', 'Taniguchi Saburō and Matsui Koharu bid for the same contracts and sit at the same tables.'], // the pair shares a trade
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-town-15's rivalry lit no longer draws the shared-trade line; the lowest r2r-town whose rival pair draws it
   // is town-95 (95 125 129 144 151 171 of 200)
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-town of 200 that prints it now is town-13 (was r2r-town-95, Lei Tang and Yang Dong)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-13 on the ties lane)
-  ['r2r-town-6', 'Every client Dominik Gürtler wins is one Bilhild Dorn lost'], // the pair shares a trade
+  // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-town of 700 that prints it now (was r2r-town-53, Qulan Bayan and Shirindari of the Ildurgin)
+  ['r2r-town-54', 'Every client Sevdi of the Burchogli wins is one Bekech of the Kayi lost'], // the pair shares a trade
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-33 on the ties lane)
-  ['r2r-hamlet-6', 'Frithurun and Hiltibald Herberts trained together and have competed ever since.'], // a shared past: any pair
+  ['r2r-hamlet-27', 'Umm Zakariyā Fathia and Baraka bint Fahd trained together and have competed ever since.'], // a shared past: any pair
   ['r2r-hamlet-40', "Two Rabbit has hired away Nine Lizard's best assistant."], // the draw is not moved: the same index's tension
-  ['r2r-hamlet-69', 'Syneros son of Philetus and Hilara daughter of Felicio will both present proposals at the next council session.'], // likewise
+  ["r2r-hamlet-4", "Buqa Külük and Kököchü of the Je'üred will both present proposals at the next council session."], // likewise
 ]);
 
 /** @type {Record<string, string>} */

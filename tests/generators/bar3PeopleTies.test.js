@@ -17,6 +17,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { STRESS_ECONOMIC_EFFECTS } from '../../src/data/npcData.js';
 import { TITLE_LINE_DECLARATIONS } from '../../src/data/people/titleSecretsPresentations.js';
+// RE-PICKED 2026-12-23 (a Headwoman's Authority is one ruler, 12c018d093; every major power for every settlement, 81215189b0): the lowest seed of the same family that holds the row's own rule: r2r-village-79 -> r2r-thorp-277 (no r2r-village, r2r-hamlet or r2r-town of 400 prints the twin), r2r-hamlet-301 -> 105, 38 -> 1, 131 -> 130, 21 -> 10, 195 -> 139, 331 -> 9, 139 -> 137, r2r-town-44 -> r2r-town-94
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** the census's 720 shape (r2r-) @param {string} seed */
@@ -28,7 +29,7 @@ function born(seed) {
 
 /** [town, the line that must not print, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
-  ['r2r-village-79', 'Ah Tunal Muan has asked Ix Chable Chan for a vote against', "Ah Tunal Muan has asked Ix Chable Chan for a favour against her own interests. It is the first payment Ah Tunal Muan has asked for."], // NAMES-1 (CN2): the second mention a pronoun,
+  ['r2r-thorp-277', 'Aychechek has asked Sevichuk of the Yagma for a vote against', "Aychechek has asked Sevichuk of the Yagma for a favour against the outsiders' agent's own interests. It is the first payment Aychechek has asked for."], // NAMES-1 (CN2): the second mention a pronoun,
   // RE-PICKED BY THE PREMISE (TIES 1, the owner's order of 2026-12-21: no kind of tie takes more than a quarter of a town's
   // ties): r2r-village-0 and r2r-hamlet-36 each held one kind twice among fewer than eight ties, so the cap re-picks a tie
   // there and the witness tie is no longer dealt. r2r-hamlet-161 and r2r-hamlet-183 are the lowest r2r-hamlet of 200 that
@@ -36,17 +37,17 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // and Ziyad al-Hassan). The claim is the same: the vote line refused, its twin in the same slot.
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-161)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-87 on the ties lane)
-  ['r2r-hamlet-301', 'Hedone and Agapetus sit on opposite sides of most questions and vote together', 'Hedone and Agapetus take opposite sides of most questions and stand together on the few that touch their shared interests.'],
+  ['r2r-hamlet-105', 'Mulha bint Ghāzī al-Mahmiyya and Zāhida al-Awrā sit on opposite sides of most questions and vote together', 'Mulha bint Ghāzī al-Mahmiyya and Zāhida al-Awrā take opposite sides of most questions and stand together on the few that touch their shared interests.'],
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-183)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-349 on the ties lane)
-  ['r2r-hamlet-38', 'Ajjarāja son of Bhūtikalasha voted against Meruvardhana son of Thakkana on a small matter', 'Ajjarāja son of Bhūtikalasha spoke against Meruvardhana son of Thakkana on a small matter last week.'],
+  ['r2r-hamlet-1', 'Isidor Miroslavov voted against Maria Shchurova on a small matter', 'Isidor Miroslavov spoke against Maria Shchurova on a small matter last week.'],
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
   // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the
   // pair still shares no trade and the trade claim is still refused (was "Muluc Balam took Chan Chan …", the drawn order)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-14)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-27 on the ties lane)
   ['r2r-hamlet-68', "Vinayasvāminīdevī daughter of Chitraratha took Diddādevī daughter of Prithvīhara in as an apprentice and taught them the trade", "Vinayasvāminīdevī daughter of Chitraratha took Diddādevī daughter of Prithvīhara under their wing early and taught them the customs, the clients, and the names worth knowing."],
-  ['r2r-hamlet-131', 'Homonoea has fallen on hard times', "Homonoea has begun to count the debt Cestia owes among the boat-master's assets, and has had it written down before witnesses."], // NAMES-1 (CN2): two women, the role,
+  ['r2r-hamlet-130', 'Khristina Glukhareva has fallen on hard times', "Khristina Glukhareva has begun to count the debt Daria owes among the lady's assets, and has had it written down before witnesses."], // NAMES-1 (CN2): two women, the role,
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-thorp-0)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-thorp-160 on the ties lane)
   ['r2r-thorp-67', 'Isidotos has asked Aristo for a second favour before repaying the first.', 'Isidotos has asked Aristo for a second favour before repaying the first, which would put him two favours ahead.'],
@@ -61,7 +62,7 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-AIMED BY THE NEW KINDS (TIES 3): the lowest r2r-hamlet of 200 that prints the line now (was r2r-hamlet-42, Ai Li and Rong Liu)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-85)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the same town holds the claim on the merged tree, under new names
-  ['r2r-hamlet-21', "Grigori Tretyakov has asked Timofei Denisov for a vote against Denisov's own interests."], // the voter is seated
+  ['r2r-hamlet-10', "Hedone daughter of Zoilus has asked Anthus for a vote against his own interests."], // the voter is seated
   // RE-PICKED BY THE PREMISE (TIES 2, the chair's ruling of 06:13 UTC on 2026-12-21 under the owner's order of that day: the
   // tie roll's two forced tests lean, they no longer force): r2r-hamlet-26's tie is rolled another kind. r2r-hamlet-69 is the
   // lowest r2r-hamlet of 200 that prints the vote line (was r2r-hamlet-26, Anastasia Borisov and Egor Petrov). The claim is
@@ -70,12 +71,13 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // Caesar and Cassia Severus; r2r-hamlet-5, Panteleimon Akropolites and Dionysios Chomatenos)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-147)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-158 on the ties lane)
-  ['r2r-hamlet-195', 'Lulach Ballach and Bláth Ní Mulconry sit on opposite sides of most questions and vote together'], // one power in common
+  // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-hamlet of 400 that prints it now, under an Elder Council (was r2r-hamlet-139, Yao Xue and Qi Yi)
+  ['r2r-hamlet-143', 'Ah Tzam Pech and Ix Kukul Chay sit on opposite sides of most questions and vote together'], // one power in common
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-52)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-174 on the ties lane)
-  ['r2r-hamlet-331', 'Bāsim ibn Fikrī voted against Dalīla al-Tawīla on a small matter last week.'], // one power in common
+  ['r2r-hamlet-9', 'Willibert Köhler voted against Albolt on a small matter last week.'], // one power in common
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the same town and the same line, was Haruto Zhao and Fujio Zhang
-  ['r2r-hamlet-139', 'Zhu Yu voted against Yao Xue on a small matter last week.'], // one power in common
+  ['r2r-hamlet-137', "Soqatai of the Ba'arin voted against Geikhatu of the Ja'uriyad on a small matter last week."], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
   // its own predicate (a mentor tie drawn at the trade line's index, #3 `sharedTrade`, on a pair whose trades are known and
@@ -87,7 +89,7 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // fifties, and Akakisa Argyros, mid-twenties; was r2r-town-34, Hildegard Goldstein and Norbert Meyer)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-town-2)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-town-94 on the ties lane)
-  ['r2r-town-44', 'Hunydd ferch Heilyn took Trahaearn ap Rhiryd in as an apprentice and taught them the trade'], // the pair shares a trade
+  ['r2r-town-94', 'Afinius Lupus took Arescusa daughter of Anthus in as an apprentice and taught them the trade'], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */

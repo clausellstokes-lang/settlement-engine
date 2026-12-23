@@ -15,7 +15,9 @@ import {
 } from '../factionDynamics.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { drawCouncilOfAKind } from './rulerKin.js'; // COHERENCE-POWERS 2B
-import { officeRowOf, seatTheRoster } from './seatedRoster.js'; import { standingConfigOf } from '../economy/prosperity.js'; import { standingOfPlace } from '../../domain/institutions/crisisAnswers.js'; // the grid's law (seat law 3): one power in the seat; R128: its figure without the crisis, and how the place stands
+import { officeRowOf, seatTheRoster } from './seatedRoster.js';
+import { standingConfigOf } from '../economy/prosperity.js';
+import { standingOfPlace } from '../../domain/institutions/crisisAnswers.js'; // the grid's law (seat law 3): one power in the seat; R128: its figure without the crisis, and how the place stands
 import { provisionalDefenseLabelOf } from './provisionalDefense.js';
 import { rollsRegisterVii } from '../../domain/density/densityLaw.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
@@ -23,11 +25,9 @@ import { applyStressEventFactions } from './stressFactions.js';
 import { annotateFactionStanding } from './factionStanding.js';
 import { buildGovernanceLabels } from './governanceNarrative.js';
 import { governanceLabelRosterOf, hasNobleHouseIn, noGrazingQuarrelOfBirth } from './governanceLabelRoster.js'; // BIRTH-1 D3; G43: the grazing flag's one home
-import {
-  isMaterializedCustomContent,
-  nativeSemanticName,
-  nativeSemanticNames,
-} from '../../domain/content/customContentSemanticAuthority.js';
+import { isMaterializedCustomContent, nativeSemanticName, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js';
+import { stabilityUnderLegitimacy } from './stabilityUnderLegitimacy.js'; // 2026-12-23: moved whole out of this file's end (F31's ceiling: a split, never a raise)
+export { stabilityUnderLegitimacy }; // re-exported for its importers
 import { resolveGenerationWorldLaw } from '../generationContext.js'; import { hasMarketInstitution } from '../economy/viability.js'; import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; import { courtHoldersOf } from '../../domain/facts/defence.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js'; import { FACTION_DESC_SIBLINGS, GOV_DESC_OF_UNNAMED_SEAT, REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; export { FACTION_DESC_SIBLINGS }; import { occupiedSeatLine } from './governingStressVignettes.js'; import { resolveFortuneLawVersion } from '../../domain/fortune/fortuneLaw.js'; // SIZE-3, R6, F1, F10, CENSUS-1c, CENSUS-4f, CENSUS-5c and CENSUS-5e (R-AB: the tables moved to data/powerSiblings.js, re-exported): one line, so no cited line moves; FORTUNE-1 U3 (FS2): the fortune law's reader, for the standing (F31's ceilings: no line added, no packed line added)
 
 import { renormalizeFactionPower } from './renormalizeFactionPower.js'; export { renormalizeFactionPower }; // LANDING-R2 (ODQ §934.105): moved verbatim to power/renormalizeFactionPower.js, re-exported for its importers
@@ -786,15 +786,3 @@ export function captureClimateOf(settlement, safetyRatio = null) {
 /** The sets this step can answer (R-Q): every set whose atoms are settled before the power step. */
 const FACTION_DESC_SIBLINGS_SETTLED = Object.freeze(Object.fromEntries(Object.entries(FACTION_DESC_SIBLINGS)
   .filter(([, set]) => !set.some((l) => [...(/** @type {any} */ (l).needs || []), ...(/** @type {any} */ (l).excludes || [])].includes('militia')))));
-
-/**
- * THE STABILITY UNDER A LEGITIMACY CRISIS (TAIL-POWERS-3 P16 (G2), lifted out of the power step's return for the tail of
- * the ruler's place, the chair's ruling of 15:34 UTC on 2026-12-20, point 4 (b); the same rule): no bare "Stable" beside
- * a Legitimacy Crisis. Draw-free and idempotent (the rewritten word no longer matches). At the END of the file so no
- * cited line moves.
- * @param {unknown} stability @param {{ label?: unknown } | null | undefined} publicLegitimacy @returns {any}
- */
-export function stabilityUnderLegitimacy(stability, publicLegitimacy) {
-  return /^Stable(;|$)/.test(String(stability)) && publicLegitimacy?.label === 'Legitimacy Crisis'
-    ? String(stability).replace(/^Stable/, "Tense (the seat has lost the people's trust)") : stability;
-}

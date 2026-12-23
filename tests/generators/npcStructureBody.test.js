@@ -29,12 +29,12 @@ const { T } = await import(/* @vite-ignore */ `data:text/javascript;base64,${Buf
  * [the T row's own line, ...the data pool]). @param {string} key @param {unknown} text */
 const memberOf = (key, text) => [{ text: T[key].position }, ...POSITION_VARIANTS[key]].some((r) => new RegExp(`^${r.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\\{(?:house|export|import)\\\}/g, '.+')}$`).test(String(text)));
 
-/** @param {string} seed the readers' shape (rpf-/rw3-: DEFAULT_CONFIG, Random off for crises) */
-function born(seed) {
+/** @param {string} seed the readers' shape (rpf-/rw3-: DEFAULT_CONFIG, Random off for crises) @param {Record<string, number>} [laws] */
+function born(seed, laws = {}) {
   const m = seed.match(/^(?:rpf|rw3)-(thorp|hamlet|village|town|city|metropolis)-([a-z_+]+)-\d+$/);
   const stresses = m[2] === 'calm' ? [] : m[2].split('+');
-  return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false,
-    selectedStresses: stresses, _randomizePriorities: true }), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: m[1], selectedStressesRandom: false,
+    selectedStresses: stresses, _randomizePriorities: true }), ...laws }, null, { seed, customContent: {} });
 }
 const BODY = { other: ['noble'], religious: ['religious'], criminal: ['criminal'], magic: ['magic'] };
 const OLD_FAMILY = /old famil|lesser family|greater family|old names/;
@@ -51,7 +51,10 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
   it('every reader\'s town prints none of its cured rows', () => {
     expectNoSeedFailures(collectSeedFailures([
     ['rpf-hamlet-famine-13', 'Heads an old family while the seat fails'],
-    ['rpf-village-succession_void+famine-13', 'Heads an old family while the seat fails'],
+    // 2026-12-23 (every major power for every settlement, 81215189b0): the village lists its Manor today, whose lady heads an old family in truth; the
+    // row reads the law before the grid of governments, and the town of today is read by the sweep below under its own row
+    ['rpf-village-succession_void+famine-13', 'Heads an old family while the seat fails', { _seatLawVersion: 2 }],
+    ['rpf-village-succession_void+famine-13', 'Belongs to a lesser family behind the leading one while the seat fails.'],
     ['rpf-city-occupied-13', "Holds an office whose purse shrinks with everyone else's."],
     ['rpf-village-occupied-13', "Holds an office whose purse shrinks with everyone else's."],
     ['rpf-metropolis-occupied-13', "Holds an office whose purse shrinks with everyone else's."],
@@ -62,8 +65,8 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
     ['rpf-town-calm-13', 'Leads a squad in quiet times, where the work is routine and the risks are low.'],
     ['rpf-town-calm-13', 'Belongs to a lesser old family, behind the leading one.'],
     ['rpf-metropolis-wartime-13', 'Leads a squad whose members are being pulled toward one side'],
-  ], ([seed, line]) => {
-    const s = born(seed);
+  ], ([seed, line, laws]) => {
+    const s = born(seed, laws);
     expect(s.npcs.filter((c) => String(c.structuralPosition || '').startsWith(line)).map((c) => `${c.name}, ${c.title}`)).toEqual([]);
     expect(s.npcs.length, 'premise: the roster is live').toBeGreaterThan(0);
     for (const c of s.npcs) {
@@ -85,7 +88,8 @@ describe('POWERS-9 · a structural row of the card\'s own body', () => {
     // the census's 720 shape (SECOND-WAVE-CENSUS births: every random dial on)
     const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
       selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
-    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'town' }), null, { seed: 'r2r-town-55', customContent: {} });
+    const town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...dials, settType: 'village' }), null, { seed: 'r2r-village-179', customContent: {} });
+    // RE-PICKED 2026-12-23 (81215189b0): r2r-town-55 -> r2r-village-179; no r2r-town of 700 holds a noble power's lesser miller now
     const miller = town.npcs.find((c) => c.title === 'the miller' && firstPower(c, town)?.category === 'noble');
     expect(miller?.structuralPosition).toBe('Belongs to a lesser old family, behind the leading one.');
   }, 60_000);

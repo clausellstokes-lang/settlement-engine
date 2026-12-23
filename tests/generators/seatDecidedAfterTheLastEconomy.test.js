@@ -12,7 +12,6 @@ import { ALL_GOVERNMENT_NAMES, GOVERNMENT_HOUSES, OLD_GOVERNMENT_NAMES } from '.
 import { decisionOf } from '../../src/domain/seat/governmentRecord.js';
 import { houseFits } from '../../src/domain/seat/houseThatFits.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
-import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** @param {string} tier @param {string} seed @param {Record<string, unknown>} [over] @param {object} [options] */
@@ -65,14 +64,16 @@ describe('a birth under the grid\'s law', () => {
     expect(getStepMeta().find((m) => m.name === 'powerEconomyReconcilePass').mutates).toContain('institutions');
   }, 30000);
 
-  test('a crisis rules in front of the standing government, whose own name lies beneath', () => {
-    for (const [kind, name] of [['under_siege', 'War Council'], ['plague_onset', 'Quarantine Council']]) {
+  // RE-AIMED 2026-12-23 (in a crisis every institution decides for itself, R128 to R132, 81215189b0): no council of the crisis is laid in
+  // front any more; the standing government rules under its own name, and the houses' answers to the call lie on the record
+  test('a crisis lays no council in front: the standing government rules under its own name, and the answers are written', () => {
+    for (const kind of ['under_siege', 'plague_onset']) {
       const s = forge('town', `seat-crisis-${kind}`, struck(kind));
       expect(typesOf(s)).toContain(kind);
       holdsTheLaw(s);
       const { seat, government } = s.powerStructure;
-      expect([government, seat.crisis.kind, seat.crisis.government.name]).toEqual([name, kind, name]);
-      expect([seat.officePart, seat.crisis.part]).toEqual([0, 0]); // the seat and its crisis add nothing to a figure
+      expect([government, seat.crisis, seat.officePart]).toEqual([seat.name, null, 0]); // the seat adds nothing to a figure
+      expect(s.powerStructure.crisisMoves.length, `${kind}: the houses' answers`).toBeGreaterThan(0);
       expect(ALL_GOVERNMENT_NAMES).toContain(seat.name);
     }
   }, 30000);
@@ -103,7 +104,8 @@ describe('the house beside the government', () => {
     }
     const thorp = forge('thorp', 'seat-reeve', forced('thorp', "Lord's reeve"));
     expect(thorp.powerStructure).toMatchObject({ governingName: 'Elders', government: 'Elder Stewardship' });
-    expectAbsentWithAnchor(thorp.powerStructure.factions.map((f) => f.faction), 'Manor', 'Elders');
+    // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): the Manor the reeve backs is listed now; it is not in the seat
+    expect(thorp.powerStructure.factions.filter((f) => ['Elders', 'Manor'].includes(f.faction)).map((f) => [f.faction, f.isGoverning === true]).sort()).toEqual([['Elders', true], ['Manor', false]]);
   }, 30000);
 
   test('no house that stands denies the government; where one gave way the seat was laid before it and the power stands', () => {
