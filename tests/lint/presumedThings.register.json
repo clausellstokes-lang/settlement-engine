@@ -49,7 +49,7 @@
    ["docks", "after-release", "A fortified high precinct overlooks the market, theatre, and workshops; where geography permits, it also overlooks a wor", "31f4902de265c111"],
    ["temple", "after-release", "Farmsteads and craft yards form compact wards around a hall, church, or fortified manor.", "019aa05a678f5e99"],
    ["temple", "after-release", "Temple tanks and bazaars, with a quarter for each trade and guilds to run them.", "773aec0d2ba649ac"],
-   ["temple", "after-release", "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional center.", "b0db3cbc774ffd5b"],
+   ["temple", "after-release", "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional centre.", "1480309091622bc7"],
    ["temple", "after-release", "Written office and examination or appointment coexist with household, temple, and merchant authority.", "4209982cfbccc11a"]
   ],
   "src/data/dossierCausalProse.generated.js": [
@@ -297,7 +297,7 @@
    ["mill", "after-release", "The Mill That Outlived Its Wars", "ad5e7e637bfe41ef"]
   ],
   "src/data/geographyData.js": [
-   ["docks", "after-release", "Natural harbor access", "73648971bfd7a2d6"]
+   ["docks", "after-release", "Natural harbour access", "21fadf74b6feebe6"]
   ],
   "src/data/historyData.js": [
    ["temple", "after-release", "Temple Guard Commander", "9970df9ccaf40c7e"],
@@ -364,8 +364,8 @@
    ["walls", "after-release", "Masonry ramparts studded with towers and pierced by many gates.", "98bc7f5fa53e0f17"],
    ["watch", "after-release", "Watchmen serving part-time. Night patrols and gate duty.", "837006bf0b956def"],
    ["garrison", "after-release", "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, ", "a2cdeb4bcbf27797"],
-   ["garrison", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies ", "e7a63c6a99211dbd"],
-   ["watch", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies ", "e7a63c6a99211dbd"],
+   ["garrison", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies", "f11e3ef43241f8d3"],
+   ["watch", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies", "f11e3ef43241f8d3"],
    ["temple", "after-release", "Metropolitan cathedral. Seat of the highest regional religious authority. Pilgrimage destination.", "c6fded0acf9197fb"]
   ],
   "src/data/institutionLadders.js": [
@@ -436,7 +436,7 @@
    ["docks", "after-release", "River or coastal dock. Essential for bulk water trade and river transport.", "9721c19644aefe1c"],
    ["garrison", "after-release", "A billet and contracting office for a band of professional soldiers available between campaigns. Offers caravan escort, ", "a2cdeb4bcbf27797"],
    ["garrison", "after-release", "Garrison forces distributed across quarters. No single barracks can secure a metropolis.", "d20803420a0527c3"],
-   ["garrison", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies ", "e7a63c6a99211dbd"],
+   ["garrison", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies", "f11e3ef43241f8d3"],
    ["garrison", "after-release", "Housing for guards or small garrison.", "fb898a4586d615a4"],
    ["garrison", "after-release", "the garrison commander", "da0b66780c1fab44"],
    ["granary", "after-release", "A hamlet stores household by household; the granary is the town rung.", "c67626f463e1e008"],
@@ -458,7 +458,7 @@
    ["market", "after-release", "Fowling is a marsh and field trade; towns buy the birds at market.", "0cd9c06644f7d714"],
    ["market", "after-release", "Official announcer who reads proclamations, market prices, and news at fixed times in the market square. Employed by the", "17b0383cf4122d15"],
    ["market", "after-release", "Official announcer who reads proclamations, market prices, and news at fixed times in the market squares. Employed by th", "45ff700715b04000"],
-   ["market", "after-release", "Organises hunting parties across the surrounding territory. Sells venison, pelts, and game to market. Doubles as a sourc", "df2b1924d6e1742e"],
+   ["market", "after-release", "Organizes hunting parties across the surrounding territory. Sells venison, pelts, and game to market. Doubles as a sourc", "4448c5d8d0b2f9d2"],
    ["market", "after-release", "Permanent market activity in multiple locations.", "d8e852276a891ec8"],
    ["market", "after-release", "Permanent underground market: contraband, forged documents, illegal services.", "42f1ef19a88ab483"],
    ["market", "after-release", "Shambles and meat markets under strict civic regulation.", "3c213db9b79cb9ef"],
@@ -485,9 +485,9 @@
    ["walls", "after-release", "City walls and gates", "dea0e5067d854ba9"],
    ["walls", "after-release", "City walls carry their gates in their own row.", "87d6f8adf5c1fc47"],
    ["walls", "after-release", "Commons are a rural institution; towns graze on leased or enclosed land outside the walls.", "79397693123a74be"],
-   ["walls", "after-release", "Dense multi-story blocks, tenement courts, and suburbs spilling past the walls.", "a8efd0822561749e"],
+   ["walls", "after-release", "Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls.", "c87ff4c4d6df466e"],
    ["watch", "after-release", "A loft of message birds kept by people who file no returns. Word arrives unsigned and ahead of the watch. Only a standin", "a93a15db324ef47d"],
-   ["watch", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, specialty broadheads, composite bows to commission. Supplies ", "e7a63c6a99211dbd"],
+   ["watch", "after-release", "Guild bowyers and fletchers: standard arrows by the sheaf, speciality broadheads, composite bows to commission. Supplies", "f11e3ef43241f8d3"],
    ["watch", "after-release", "Professional city watch", "cc97a267a73f230a"],
    ["watch", "after-release", "the watch captain", "7c4fd90270cb9b1f"],
    ["watch", "after-release", "the watch commander", "5803337e88093f1c"],
@@ -775,7 +775,7 @@
    ["docks", "after-release", "grew around a natural harbour that fish seemed to prefer. Nobody knows why, and nobody questions it", "4fe8cbf90bde3091"],
    ["docks", "after-release", "storms that destroyed the first harbour", "21eca42a68ceff6f"],
    ["garrison", "after-release", "the barracks guard", "d767927dc0a11533"],
-   ["market", "after-release", "began when a merchant realised the local sheep produced finer wool than anything available on the open market", "398b894ab79c5aa6"],
+   ["market", "after-release", "began when a merchant realized the local sheep produced finer wool than anything available on the open market", "16a9165a6569fb15"],
    ["market", "after-release", "competition from nearby markets", "65a7c88cc3206da9"],
    ["market", "after-release", "grew around a sheep run whose owner had the rare good sense to also build a mill and a market", "5ce058a24e9fc77b"],
    ["market", "after-release", "The market stalls near the gate are attended by people who seem more interested in watching the street than selling.", "ee5896f82bbd47f2"],
@@ -832,7 +832,7 @@
    ["temple", "after-release", "Church institutions are well-embedded in civic life; their opinion on appointments, taxation, and law is sought and usua", "d56cf67d32974dee"],
    ["temple", "after-release", "Church institutions hold direct temporal power; tithes, land, and courts are all ecclesiastical.", "08a1e6c5bacbd8f6"],
    ["temple", "after-release", "Clergy and church institutions exercise meaningful civic influence through moral authority, land ownership, and popular ", "66fcf46efb43008a"],
-   ["temple", "after-release", "Clergy operate here but the church holds little civic authority; organised crime has crowded out most formal moral influ", "c519bd7b5c16aebd"],
+   ["temple", "after-release", "Clergy operate here but the church holds little civic authority; organized crime has crowded out most formal moral influ", "4a9e5ba2a10c87f3"],
    ["temple", "after-release", "Major church institutions hold structural influence. Land grants, charity, and moral authority give them leverage across", "cc1d439e393633aa"],
    ["temple", "after-release", "Major church institutions hold structural influence. Land grants, hospital networks, and moral authority give them lever", "18f47373e476306e"],
    ["temple", "after-release", "Priests sit on the council, and church law and the council's law are hard to tell apart.", "e0703288ac745a8c"],
@@ -867,7 +867,7 @@
    ["mercenary", "after-release", "The mercenary company focuses on protecting those who pay them, not the general population.", "2729c113ba8e3f28"],
    ["mercenary", "after-release", "The mercenary company has effectively become another gang.", "af45573add5622e4"],
    ["militia", "after-release", " The militia is composed of locals who know the gangs personally. Enforcement is complicated.", "f8fa039bb957aa45"],
-   ["militia", "after-release", "The citizen militia is well organised and willing: these are people defending their own homes. ", "eb0ee40c6c2ece9b"],
+   ["militia", "after-release", "The citizen militia is well organized and willing: these are people defending their own homes. ", "f4407ed02527074d"],
    ["militia", "after-release", "The citizen militia musters when needed but cannot maintain consistent patrol. ", "0de722a8009ed34a"],
    ["militia", "after-release", "The militia musters for emergencies only; day-to-day crime is uncontested.", "56fa869ca3eb8adb"],
    ["prison", "after-release", " A functioning court and prison mean crimes carry real consequences.", "269d54d08e6175bc"],

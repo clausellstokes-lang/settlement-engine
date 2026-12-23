@@ -182,24 +182,6 @@
     "after-base: long-pages-2026-12",
     "On a tablet or larger screen, open the settlement by its name in the Library. A text you can change has a quill beside i",
     "4b99463ae6de3be0"
-   ],
-   [
-    "granary",
-    "after-base: long-pages-2026-12",
-    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
-    "38f1bb81a9a40efb"
-   ],
-   [
-    "famine",
-    "after-base: long-pages-2026-12",
-    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
-    "38f1bb81a9a40efb"
-   ],
-   [
-    "house: reeve",
-    "after-base: long-pages-2026-12",
-    "One change may bring others: a famine makes the merchants stronger, and the granary’s reeve goes with the granary.",
-    "38f1bb81a9a40efb"
    ]
   ],
   "src/components/InterviewPanel.jsx": [
@@ -216,12 +198,6 @@
     "after-base: site-verb-2026-12",
     "SettlementForge studies the structure of settlements (sizes, counts, conditions) and their seeds, under a pseudonym, to ",
     "cbb6390a1936348d"
-   ],
-   [
-    "market",
-    "after-base: whole-copy-2026-12",
-    "Include your usage in market research: which kinds of settlement you make, and which settings you choose. It may be shar",
-    "cd8bdd71fcd9fb49"
    ],
    [
     "market",
@@ -308,12 +284,6 @@
     "after-base: whole-copy-2026-12",
     "Your Library has room for 1 more, so only the first is imported.",
     "8f869880fdd27745"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "Your Library has room for ",
-    "33f0cad1b83ed62d"
    ],
    [
     "house: library",
@@ -466,12 +436,6 @@
     "after-base: whole-copy-2026-12",
     "Under siege by ",
     "c63298bd07742c8c"
-   ],
-   [
-    "garrison",
-    "after-base: whole-copy-2026-12",
-    ". The garrison is thinning under sustained assault.",
-    "3d99d85789614645"
    ],
    [
     "garrison",
@@ -835,27 +799,9 @@
    ],
    [
     "smith",
-    "after-base: whole-copy-2026-12",
-    "An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event",
-    "76473b22453fd462"
-   ],
-   [
-    "smith",
-    "after-base: whole-copy-2026-12",
-    "“Forge research” is off until you turn it on. It records the structure of settlements you forge, each with its seed, to ",
-    "516b686eb8195fc7"
-   ],
-   [
-    "house: library",
-    "after-base: whole-copy-2026-12",
-    "At any time you can delete a settlement in your Library, or take a shared one down with “Stop sharing” on its own page. ",
-    "099ad1ef2bdab989"
-   ],
-   [
-    "smith",
     "after-base: long-pages-3-2026-12",
     "An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event",
-    "76473b22453fd462"
+    "08a8e6118e4d300f"
    ],
    [
     "smith",
@@ -871,18 +817,6 @@
    ]
   ],
   "src/components/legal/TermsPage.jsx": [
-   [
-    "smith",
-    "after-base: whole-copy-2026-12",
-    "SettlementForge is a tool for game masters. It forges settlements for tabletop role-playing games, each simulated from c",
-    "d1da66ba19755932"
-   ],
-   [
-    "smith",
-    "after-base: whole-copy-2026-12",
-    "You can forge settlements without an account. Saving them takes one, and so do some other features. When you create an a",
-    "71a3c3e9c7bd4a14"
-   ],
    [
     "smith",
     "after-base: long-pages-3-2026-12",
@@ -1060,8 +994,8 @@
    [
     "market",
     "root",
-    "Flat agricultural land. Daily life organised around the farming calendar: planting, harvest, and the market cycle. Weath",
-    "17b2b773ef7e6dcb"
+    "Flat agricultural land. Daily life organized around the farming calendar: planting, harvest, and the market cycle. Weath",
+    "23c2408ef601f378"
    ],
    [
     "market",
@@ -1104,18 +1038,6 @@
     "family",
     "There are no walls, no garrison, no meaningful watch. The settlement is completely open. People have learned to live wit",
     "5e0b2b58c563bba9"
-   ],
-   [
-    "docks",
-    "after-base: whole-copy-2026-12",
-    "Salt air, tidal rhythms, the permanent smell of fish. The sea is both livelihood and existential risk. Weather is watche",
-    "8588e5a16bb8a991"
-   ],
-   [
-    "streets",
-    "after-base: whole-copy-2026-12",
-    "There are defences, but nobody would call this a fortress. The watch patrols the main streets at night. Most people feel",
-    "8ceccff3a00975eb"
    ],
    [
     "docks",
@@ -1912,14 +1834,14 @@
    [
     "quarters",
     "word",
-    "Citizen or district levies provide defense; stone enclosures, towers, fortified heights, and naval assets where relevant",
-    "32c2539a37354045"
+    "Citizen or district levies provide defence; stone enclosures, towers, fortified heights, and naval assets where relevant",
+    "b80ab2bf7909df3d"
    ],
    [
     "streets",
     "family",
-    "A lordly court shares practical administration with guild officers and sworn neighborhood representatives.",
-    "d6ecb307ee51f62c"
+    "A lordly court shares practical administration with guild officers and sworn neighbourhood representatives.",
+    "c725333bbee3b83b"
    ],
    [
     "notary",
@@ -1936,32 +1858,32 @@
    [
     "streets",
     "family",
-    "Kinship and neighborhood obligations carry legal force, while poets, judges, and mediators preserve public memory.",
-    "100245cbdb055a0b"
+    "Kinship and neighbourhood obligations carry legal force, while poets, judges, and mediators preserve public memory.",
+    "a48b883281034d9c"
    ],
    [
     "streets",
     "family",
-    "Formal law and charitable endowment sit beside neighborhood mediation and courtly patronage.",
-    "be2b623871332d5e"
+    "Formal law and charitable endowment sit beside neighbourhood mediation and courtly patronage.",
+    "7f5c5a65ae95b1b0"
    ],
    [
     "streets",
     "family",
-    "Daily observance, schools, charitable endowments, pilgrimage traffic, and neighborhood shrines organize sacred life.",
-    "f471123b61522360"
+    "Daily observance, schools, charitable endowments, pilgrimage traffic, and neighbourhood shrines organize sacred life.",
+    "028aff1b277bea5c"
    ],
    [
     "house: citadel",
     "family",
-    "Controlled gates, towers, citadels, and protected water infrastructure define strategic defense.",
-    "f902c6ebc6e4fa6c"
+    "Controlled gates, towers, citadels, and protected water infrastructure define strategic defence.",
+    "7486b7cd249813ac"
    ],
    [
     "streets",
     "family",
-    "Neighborhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.",
-    "eec2399d72abf8d4"
+    "Neighbourhood, household, legal, charitable, and commercial obligations intersect in streets and courtyards.",
+    "58b3af98ef011e4b"
    ],
    [
     "house: fishing",
@@ -1990,8 +1912,8 @@
    [
     "house: household levy",
     "family",
-    "A household levy is the common defense; a retinue stands beside it only where a lord can keep one.",
-    "1ab073b6dd2be7ef"
+    "A household levy is the common defence; a retinue stands beside it only where a lord can keep one.",
+    "8043d010a3b1fdd7"
    ],
    [
     "streets",
@@ -2002,38 +1924,38 @@
    [
     "streets",
     "family",
-    "Administrative officers, lineage organizations, neighborhood heads, guilds, and landed patrons overlap.",
-    "467d06a496519683"
+    "Administrative officers, lineage organizations, neighbourhood heads, guilds, and landed patrons overlap.",
+    "ea0abbce115f9555"
    ],
    [
     "streets",
     "family",
-    "Ritual calendars connect family memorials, neighborhood festivals, pilgrimage, and civic legitimacy.",
-    "a3fe45748b8e644f"
+    "Ritual calendars connect family memorials, neighbourhood festivals, pilgrimage, and civic legitimacy.",
+    "60340a59efa3c0e6"
    ],
    [
     "armedForce",
     "family",
-    "Where the state can pay for it, defense runs in depth: enclosed wards, controlled gates, stored grain, and drilled troop",
-    "45fa8d73393d1a18"
+    "Where the state can pay for it, defence runs in depth: enclosed wards, controlled gates, stored grain, and drilled troop",
+    "6643b2fed7087dbb"
    ],
    [
     "streets",
     "family",
-    "Office, household seniority, lineage, guild membership, education, and neighborhood duty create intersecting hierarchies",
-    "16ac726179a4bd31"
+    "Office, household seniority, lineage, guild membership, education, and neighbourhood duty create intersecting hierarchie",
+    "57d37d6e1a249f79"
    ],
    [
     "streets",
     "family",
-    "Causeways, terraces, canals or reservoirs connect dense neighborhoods to monumental public space.",
-    "92a8d0925c0d8e3b"
+    "Causeways, terraces, canals or reservoirs connect dense neighbourhoods to monumental public space.",
+    "6bbac76d57b28ff8"
    ],
    [
     "streets",
     "family",
-    "Markets and neighborhood organizations operate inside a wider system of civic labor and tribute.",
-    "19e64069fccdc7fa"
+    "Markets and neighbourhood organizations operate inside a wider system of civic labour and tribute.",
+    "5be307263d317b27"
    ],
    [
     "openTrade",
@@ -2044,8 +1966,8 @@
    [
     "streets",
     "family",
-    "Calendar rites, neighborhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.",
-    "e26ca6c25c756345"
+    "Calendar rites, neighbourhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.",
+    "6bb16b2dd2a78dd1"
    ],
    [
     "streets",
@@ -2056,32 +1978,32 @@
    [
     "streets",
     "family",
-    "A large central compound anchors neighborhoods organized around wells and workshops.",
-    "25c9c7651b4df5a9"
+    "A large central compound anchors neighbourhoods organized around wells and workshops.",
+    "dce338bb0a340a90"
    ],
    [
     "streets",
     "family",
-    "Court officers, councils, merchant and craft corporations, religious endowments, and neighborhood leaders overlap.",
-    "f129c762d7226836"
+    "Court officers, councils, merchant and craft corporations, religious endowments, and neighbourhood leaders overlap.",
+    "57eacacc1c1fc4e4"
    ],
    [
     "streets",
     "family",
-    "Occupation, neighborhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.",
-    "52ac582f14db47ef"
+    "Occupation, neighbourhood, household, guild, patronage, and religious affiliation create multiple routes to belonging.",
+    "9f4818fc19dbd792"
    ],
    [
     "shrine",
     "word",
-    "Daily observance, schools, charitable endowments, pilgrimage traffic, and neighborhood shrines organize sacred life.",
-    "f471123b61522360"
+    "Daily observance, schools, charitable endowments, pilgrimage traffic, and neighbourhood shrines organize sacred life.",
+    "028aff1b277bea5c"
    ],
    [
     "shrine",
     "word",
-    "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional center.",
-    "b0db3cbc774ffd5b"
+    "Temple, shrine, household, ancestor, philosophical, and state observances coexist without a single institutional centre.",
+    "1480309091622bc7"
    ],
    [
     "shrine",
@@ -2110,8 +2032,8 @@
    [
     "temple",
     "implied",
-    "Calendar rites, neighborhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.",
-    "e26ca6c25c756345"
+    "Calendar rites, neighbourhood temples, household offerings, pilgrimage, and civic ceremony are materially intertwined.",
+    "6bb16b2dd2a78dd1"
    ],
    [
     "temple",
@@ -3400,12 +3322,6 @@
     "after-base: close-true",
     "no institution: tavern",
     "0ed3340e99985e22"
-   ],
-   [
-    "siege",
-    "after-base: whole-copy-2026-12",
-    "{settlement}'s market still keeps its hours and has almost nothing to sell, because nothing has come in openly since the",
-    "04fc59094c161ede"
    ],
    [
     "siege",
@@ -4937,8 +4853,8 @@
    [
     "quarters",
     "word",
-    "Hospitals and infirmaries across the districts, medical care organised for a city's numbers.",
-    "7b5b9a6045ffdaea"
+    "Hospitals and infirmaries across the districts, medical care organized for a city's numbers.",
+    "464400cec7eb7533"
    ],
    [
     "quarters",
@@ -4949,8 +4865,8 @@
    [
     "quarters",
     "word",
-    "Multi-story blocks packed around tenement courts, and suburbs that have outgrown the walls.",
-    "a9e0843df1c70c11"
+    "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.",
+    "6b741fc4710d8501"
    ],
    [
     "quarters",
@@ -5045,14 +4961,14 @@
    [
     "garrison",
     "implied",
-    "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The w",
-    "de91696cb20e538d"
+    "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The ",
+    "6d94f547ab4208de"
    ],
    [
     "watch",
     "implied",
-    "Arrows by the sheaf, specialty broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The w",
-    "de91696cb20e538d"
+    "Arrows by the sheaf, speciality broadheads, and commissioned composite bows from the guild's bowyers and fletchers. The ",
+    "6d94f547ab4208de"
    ],
    [
     "walls",
@@ -5099,8 +5015,8 @@
    [
     "walls",
     "implied",
-    "Multi-story blocks packed around tenement courts, and suburbs that have outgrown the walls.",
-    "a9e0843df1c70c11"
+    "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.",
+    "6b741fc4710d8501"
    ],
    [
     "house: baker",
@@ -5196,13 +5112,13 @@
     "house: fishing",
     "family",
     "Builds and mends flat-bottomed river craft: barges, punts, ferries, fishing boats. The work turns on river-boat knowledg",
-    "d4c9716aeb770cab"
+    "bfe10985d0f02570"
    ],
    [
     "house: fishing",
     "family",
     "River boats, all flat-bottomed, made and repaired here: barges, punts, ferries, and fishing craft. It takes a specialist",
-    "0b57a2dccc67db5b"
+    "aaaee6dd0fcc409c"
    ],
    [
     "smith",
@@ -5357,8 +5273,8 @@
    [
     "house: cobbler",
     "family",
-    "Organised cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
-    "24820b59f7237050"
+    "Organized cobblers who shoe the town in boots, shoes, and sandals, with quality kept under strict regulation.",
+    "eea4108b9e7c95fc"
    ],
    [
     "house: mine",
@@ -5495,20 +5411,20 @@
    [
     "house: carpenter",
     "family",
-    "Guild-organised carpenters, joiners, and furniture makers for building and fitting out.",
-    "a78b9adff4d40bea"
+    "Guild-organized carpenters, joiners, and furniture makers for building and fitting out.",
+    "4240c28402e915bf"
    ],
    [
     "house: carpenter",
     "family",
-    "Builders' carpenters, joiners, and furniture makers, each trade organised under its guild.",
-    "4cd8949e97c8a57e"
+    "Builders' carpenters, joiners, and furniture makers, each trade organized under its guild.",
+    "ea75d8e522c79860"
    ],
    [
     "house: apothecary",
     "family",
-    "Apothecary shops crowded into one quarter, where competition forces each to specialise. One leans to chirurgery, another",
-    "a8023f84a4cdf979"
+    "Apothecary shops crowded into one quarter, where competition forces each to specialize. One leans to chirurgery, another",
+    "4d9f7694cc44f86a"
    ],
    [
     "house: apothecary",
@@ -5531,8 +5447,8 @@
    [
     "house: alchemist",
     "family",
-    "A cluster of alchemists' workshops, organised into a guild.",
-    "82abb3ef516783a9"
+    "A cluster of alchemists' workshops, organized into a guild.",
+    "f1e4c2c353495652"
    ],
    [
     "streets",
@@ -5549,8 +5465,8 @@
    [
     "house: hired blade",
     "family",
-    "Organised bands of hired blades. Major forces, hundreds to thousands strong.",
-    "7279c86983cf264c"
+    "Organized bands of hired blades. Major forces, hundreds to thousands strong.",
+    "40b4c92efc12c9f9"
    ],
    [
     "house: teleportation",
@@ -5609,8 +5525,8 @@
    [
     "streets",
     "family",
-    "Multi-story blocks packed around tenement courts, and suburbs that have outgrown the walls.",
-    "a9e0843df1c70c11"
+    "Multi-storey blocks packed around tenement courts, and suburbs that have outgrown the walls.",
+    "6b741fc4710d8501"
    ],
    [
     "prisoner",
@@ -5736,25 +5652,25 @@
     "house: fishing",
     "after-base: close-false",
     "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river const",
-    "20db476059d1b418"
+    "61a20b733913b3b6"
    ],
    [
     "house: fishing",
     "after-base: close-false",
     "Builds and repairs flat-bottomed craft for shallow water: punts, ferries, fishing boats. Specialist knowledge: shallow d",
-    "e93309dab034221e"
+    "6be3e30af3c0868e"
    ],
    [
     "house: fishing",
     "after-base: close-false",
-    "Builds and mends flat-bottomed boats for shallow water: punts, ferries, fishing craft. The work turns on a shallow draft",
-    "83d03ab88fd81eb6"
+    "Builds and mends flat-bottomed boats for shallow water: punts, ferries, fishing craft. The work turns on a shallow draug",
+    "9e891ab2418baaae"
    ],
    [
     "house: fishing",
     "after-base: close-false",
     "Shallow-water boats, all flat-bottomed, made and repaired here: punts, ferries, and fishing craft. It takes a specialist",
-    "58a543b49791411a"
+    "703fb6e348a48c73"
    ],
    [
     "clergy",
@@ -5813,8 +5729,8 @@
    [
     "house: hired blade",
     "after-base: close-false",
-    "Organised bands of hired blades, a few score to a few hundred strong.",
-    "058f2527f0e3fc48"
+    "Organized bands of hired blades, a few score to a few hundred strong.",
+    "eaf981563336a4f9"
    ],
    [
     "house: tavern",
@@ -6701,8 +6617,8 @@
    [
     "physician",
     "family",
-    "Physicians specialised in specific conditions, diseases, and treatments.",
-    "8f2504d5648cde89"
+    "Physicians specialized in specific conditions, diseases, and treatments.",
+    "c12c80520185c045"
    ],
    [
     "physician",
@@ -6747,12 +6663,6 @@
     "74e48198e3ccc460"
    ],
    [
-    "house: theater",
-    "family",
-    "Hire a theater for private performances or special events.",
-    "2ba34fd98561f6d4"
-   ],
-   [
     "house: bathhouse",
     "family",
     "Business and social conversations conducted in the bathhouse.",
@@ -6781,12 +6691,6 @@
     "family",
     "Beds or floor space available in most taverns.",
     "c919d9ec9a1aa857"
-   ],
-   [
-    "house: theater",
-    "family",
-    "Hire theater space during off-hours for private performances or rehearsals.",
-    "1ab2fd094e020df3"
    ],
    [
     "streets",
@@ -6943,8 +6847,8 @@
    [
     "quarters",
     "word",
-    "Multiple inn districts catering to merchants, travelers, and long-term visitors.",
-    "7471dda0aa324ff4"
+    "Multiple inn districts catering to merchants, travellers, and long-term visitors.",
+    "2f8d78186f606c0a"
    ],
    [
     "quarters",
@@ -6979,8 +6883,8 @@
    [
     "quarters",
     "word",
-    "Organised shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.",
-    "637c7bc840cffaa1"
+    "Organized shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.",
+    "bc485f50880e7fcf"
    ],
    [
     "quarters",
@@ -6997,14 +6901,14 @@
    [
     "quarters",
     "word",
-    "Multi-story buildings. Tenements for poor.",
-    "35e45129b7d6d4a6"
+    "Multi-storey buildings. Tenements for poor.",
+    "dad5bf5f698ff966"
    ],
    [
     "quarters",
     "word",
-    "Dense multi-story blocks, tenement courts, and suburbs spilling past the walls.",
-    "a8efd0822561749e"
+    "Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls.",
+    "c87ff4c4d6df466e"
    ],
    [
     "quarters",
@@ -7064,7 +6968,7 @@
     "garrison",
     "implied",
     "A rough hall operating under a regional adventurers' charter. Posts bounties, shelters monster hunters, and coordinates ",
-    "7480a2537a13192d"
+    "c74f53561bfcd97b"
    ],
    [
     "market",
@@ -7262,7 +7166,7 @@
     "house: fishing",
     "family",
     "Builds and repairs flat-bottomed river craft: barges, punts, ferries, fishing boats. Specialist knowledge of river const",
-    "20db476059d1b418"
+    "61a20b733913b3b6"
    ],
    [
     "house: shipyard",
@@ -7417,8 +7321,8 @@
    [
     "house: carpenter",
     "family",
-    "Construction carpenters, joiners, and furniture makers, organised by guild.",
-    "a93a25e4c5b16c0e"
+    "Construction carpenters, joiners, and furniture makers, organized by guild.",
+    "66ae84860faba70b"
    ],
    [
     "house: apothecary",
@@ -7501,8 +7405,8 @@
    [
     "streets",
     "family",
-    "One per neighborhood.",
-    "5217b6c8ffe7555a"
+    "One per neighbourhood.",
+    "1c7945b062d202ed"
    ],
    [
     "clergy",
@@ -7585,8 +7489,8 @@
    [
     "streets",
     "family",
-    "Dense multi-story blocks, tenement courts, and suburbs spilling past the walls.",
-    "a8efd0822561749e"
+    "Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls.",
+    "c87ff4c4d6df466e"
    ],
    [
     "prisoner",
@@ -7676,7 +7580,7 @@
     "house: adventurers' charter",
     "family",
     "A rough hall operating under a regional adventurers' charter. Posts bounties, shelters monster hunters, and coordinates ",
-    "7480a2537a13192d"
+    "c74f53561bfcd97b"
    ],
    [
     "house: adventurers' guild",
@@ -7749,12 +7653,6 @@
     "family",
     "Human trafficking network",
     "2f25af4cc2adbc4c"
-   ],
-   [
-    "house: theater",
-    "family",
-    "Cities keep permanent theaters.",
-    "6dd36c85299b57fd"
    ],
    [
     "house: brothel",
@@ -7955,14 +7853,8 @@
    [
     "openTrade",
     "after-base: close-true",
-    " has been rutted deep by heavy wagons moving in one direction: toward the settlement loaded, away from it loaded differe",
-    "1d61c2d98ac9bd5e"
-   ],
-   [
-    "house: waystation",
-    "after-base: whole-copy-2026-12",
-    "was established as a waystation for travellers",
-    "c73a1b28be290019"
+    " has been rutted deep by heavy wagons moving in one direction: towards the settlement loaded, away from it loaded differ",
+    "02ff08b3501cf93b"
    ],
    [
     "market",
@@ -8353,8 +8245,8 @@
    [
     "smith",
     "family",
-    "Those weapons have been used, and the smith's hand can be recognised on the work by anyone who knows it",
-    "9ed3012a9547680c"
+    "Those weapons have been used, and the smith's hand can be recognized on the work by anyone who knows it",
+    "fb619cfb024eee25"
    ],
    [
     "smith",
@@ -8923,8 +8815,8 @@
    [
     "smith",
     "family",
-    "Those weapons have been used, and the smith's work can be recognised by anyone who knows it",
-    "3dfc7e0d3b9da64a"
+    "Those weapons have been used, and the smith's work can be recognized by anyone who knows it",
+    "952eac6b330406f3"
    ],
    [
     "smith",
@@ -10879,8 +10771,8 @@
    [
     "practitioner",
     "word",
-    "A traveling practitioner needs only a large enough community to offer services.",
-    "d67e4ba2064b4bcd"
+    "A travelling practitioner needs only a large enough community to offer services.",
+    "fda2df6c5045315a"
    ],
    [
     "practitioner",
@@ -11133,8 +11025,8 @@
    [
     "occupation",
     "word",
-    "Their position under the occupation exists because they helped legitimise the takeover (a public statement they made in ",
-    "510aac11129dc5cf"
+    "Their position under the occupation exists because they helped legitimize the takeover (a public statement they made in ",
+    "e2ac9688428885af"
    ],
    [
     "occupation",
@@ -11583,12 +11475,6 @@
     "family",
     "Smelted iron ready for the smith",
     "bc134b3d2373df08"
-   ],
-   [
-    "house: theater",
-    "family",
-    "Theater, music, commissioned art",
-    "cd4efa52eba61690"
    ],
    [
     "house: academy",
@@ -12993,12 +12879,6 @@
     "79862ff5da78a60e"
    ],
    [
-    "garrison",
-    "after-base: whole-copy-2026-12",
-    "The garrison, the guard, or another armed force.",
-    "81a280bda124127d"
-   ],
-   [
     "armedForce",
     "after-base: whole-copy-2026-12",
     "The garrison, the guard, or another armed force.",
@@ -13341,8 +13221,8 @@
    [
     "mercenary",
     "root",
-    " appears on the settlement roster. Power is sustained by traveling clergy / mercenary contracts / external sponsorship r",
-    "6d814c236a0e923e"
+    " appears on the settlement roster. Power is sustained by travelling clergy / mercenary contracts / external sponsorship ",
+    "ad1c21b2a7c9a3b7"
    ],
    [
     "house: smuggling",
@@ -13353,8 +13233,8 @@
    [
     "clergy",
     "family",
-    " appears on the settlement roster. Power is sustained by traveling clergy / mercenary contracts / external sponsorship r",
-    "6d814c236a0e923e"
+    " appears on the settlement roster. Power is sustained by travelling clergy / mercenary contracts / external sponsorship ",
+    "ad1c21b2a7c9a3b7"
    ]
   ],
   "src/domain/criminalIncome.js": [
@@ -19051,12 +18931,6 @@
   ],
   "src/domain/display/incomeDisplayName.js": [
    [
-    "temple",
-    "after-base: whole-copy-2026-12",
-    "Temple tithes & rents",
-    "14276a2d5ff924f9"
-   ],
-   [
     "house: apothecary",
     "after-base: whole-copy-2026-12",
     "Apothecary & Alchemy",
@@ -19255,8 +19129,8 @@
    [
     "quarters",
     "after-base: whole-copy-2026-12",
-    "Multiple inn districts catering to merchants, travelers, and long-term visitors.",
-    "7471dda0aa324ff4"
+    "Multiple inn districts catering to merchants, travellers, and long-term visitors.",
+    "2f8d78186f606c0a"
    ],
    [
     "streets",
@@ -19375,8 +19249,8 @@
    [
     "quarters",
     "after-base: whole-copy-2026-12",
-    "Organised shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.",
-    "637c7bc840cffaa1"
+    "Organized shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.",
+    "bc485f50880e7fcf"
    ],
    [
     "house: jeweller",
@@ -19579,8 +19453,8 @@
    [
     "quarters",
     "after-base: whole-copy-2026-12",
-    "Multi-story buildings. Tenements for poor.",
-    "35e45129b7d6d4a6"
+    "Multi-storey buildings. Tenements for poor.",
+    "dad5bf5f698ff966"
    ],
    [
     "temple",
@@ -19859,8 +19733,8 @@
    [
     "prison",
     "root",
-    "A sizable gaol holding debtors, criminals, and political prisoners together.",
-    "4326364d82a77efa"
+    "A sizeable gaol holding debtors, criminals, and political prisoners together.",
+    "47d49d452de6d9ea"
    ],
    [
     "walls",
@@ -20099,8 +19973,8 @@
    [
     "streets",
     "family",
-    "Leatherworkers who cure hides at scale. Their reek pushes them toward the downstream edge, where the streets can spare t",
-    "df28869fde676712"
+    "Leatherworkers who cure hides at scale. Their reek pushes them towards the downstream edge, where the streets can spare ",
+    "cd2ff2ef0e55353c"
    ],
    [
     "house: baker",
@@ -20297,8 +20171,8 @@
    [
     "prisoner",
     "family",
-    "A sizable gaol holding debtors, criminals, and political prisoners together.",
-    "4326364d82a77efa"
+    "A sizeable gaol holding debtors, criminals, and political prisoners together.",
+    "47d49d452de6d9ea"
    ],
    [
     "streets",
@@ -20523,8 +20397,8 @@
    [
     "temple",
     "root",
-    "The fervor has cooled to embers, and the temples keep their ordinary hours once more.",
-    "cfa94945e6d93bed"
+    "The fervour has cooled to embers, and the temples keep their ordinary hours once more.",
+    "9a67d336aa60f3e0"
    ],
    [
     "temple",
@@ -21111,8 +20985,8 @@
    [
     "streets",
     "family",
-    "Fever burns through the streets in earnest, and the healers labor day and night against it.",
-    "ad96bd5460bad830"
+    "Fever burns through the streets in earnest, and the healers labour day and night against it.",
+    "81d1a3375845832e"
    ],
    [
     "streets",
@@ -21396,90 +21270,6 @@
    ]
   ],
   "src/domain/display/resourceDisplayName.js": [
-   [
-    "docks",
-    "after-base: whole-copy-2026-12",
-    "Deep natural harbour",
-    "837cbba9e6d75b0d"
-   ],
-   [
-    "resource: deep_harbour",
-    "after-base: whole-copy-2026-12",
-    "Deep natural harbour",
-    "837cbba9e6d75b0d"
-   ],
-   [
-    "resource: foraging_areas",
-    "after-base: whole-copy-2026-12",
-    "Wild foraging areas",
-    "8324501eda8f6b6c"
-   ],
-   [
-    "resource: grain_fields",
-    "after-base: whole-copy-2026-12",
-    "Extensive grain fields",
-    "328c19b87ddb4667"
-   ],
-   [
-    "resource: grazing_land",
-    "after-base: whole-copy-2026-12",
-    "Open grazing land",
-    "26850f1436a93dad"
-   ],
-   [
-    "resource: iron_deposits",
-    "after-base: whole-copy-2026-12",
-    "Iron ore deposits",
-    "be44174a624ea897"
-   ],
-   [
-    "resource: precious_metals",
-    "after-base: whole-copy-2026-12",
-    "Precious metal veins",
-    "5b974285b2aa4fe8"
-   ],
-   [
-    "resource: coal_deposits",
-    "after-base: whole-copy-2026-12",
-    "Coal or peat deposits",
-    "5331a0578e121d7a"
-   ],
-   [
-    "resource: hot_springs",
-    "after-base: whole-copy-2026-12",
-    "Hot springs / healing waters",
-    "47955767bc89a3c4"
-   ],
-   [
-    "resource: magical_node",
-    "after-base: whole-copy-2026-12",
-    "Magical ley line node",
-    "60abe7e2ab3a2e72"
-   ],
-   [
-    "resource: oasis_water",
-    "after-base: whole-copy-2026-12",
-    "Oasis and water rights",
-    "890fdba290f88372"
-   ],
-   [
-    "resource: date_palms",
-    "after-base: whole-copy-2026-12",
-    "Date palms and orchards",
-    "d09d399b670b1251"
-   ],
-   [
-    "resource: glass_sand",
-    "after-base: whole-copy-2026-12",
-    "Fine glass sand",
-    "1011e9f0cacee4e3"
-   ],
-   [
-    "resource: hot_springs_mineral",
-    "after-base: whole-copy-2026-12",
-    "Mineral hot springs",
-    "c36fc91d807b3b93"
-   ],
    [
     "docks",
     "root",
@@ -22931,20 +22721,8 @@
    [
     "garrison",
     "after-base: whole-copy-2026-12",
-    "The charter hall handles anything beyond the garrison’s usual work. ",
-    "9e5cbc33bb31617b"
-   ],
-   [
-    "garrison",
-    "after-base: whole-copy-2026-12",
     " and a professional garrison: enough to make raiders and most armies think twice, not enough for a long siege without fu",
     "b25d74ea4f633d90"
-   ],
-   [
-    "garrison",
-    "after-base: whole-copy-2026-12",
-    "A professional garrison, but no walls: enough against raiders, not against a siege.",
-    "7efa00bd384a6c51"
    ],
    [
     "garrison",
@@ -24627,8 +24405,8 @@
    [
     "quarters",
     "word",
-    "'s population disperses to neighboring districts",
-    "9d256e0e8d8960ff"
+    "'s population disperses to neighbouring districts",
+    "e6b05a135228e30d"
    ]
   ],
   "src/domain/factionProfile.js": [
@@ -24679,8 +24457,8 @@
    [
     "market",
     "root",
-    "Black-market grain becomes a profitable specialty.",
-    "bc86278843d3ee87"
+    "Black-market grain becomes a profitable speciality.",
+    "95b34c3013a22e7f"
    ],
    [
     "bank",
@@ -24739,8 +24517,8 @@
    [
     "garrison",
     "root",
-    "Troops sent to honor the alliance thin the home garrison.",
-    "db0bef28a67ec939"
+    "Troops sent to honour the alliance thin the home garrison.",
+    "093a2056dd9f63a1"
    ],
    [
     "temple",
@@ -24853,14 +24631,14 @@
    [
     "market",
     "root",
-    "Panic markets and rumor-driven runs eat into the ledgers.",
-    "edf5f083537e17e1"
+    "Panic markets and rumour-driven runs eat into the ledgers.",
+    "9ee99ccff5bf7474"
    ],
    [
     "temple",
     "root",
-    "A regional religious surge draws the faithful and the funds toward the temple.",
-    "323d425510196c67"
+    "A regional religious surge draws the faithful and the funds towards the temple.",
+    "ec2a277ed29cb352"
    ],
    [
     "market",
@@ -24919,8 +24697,8 @@
    [
     "armedForce",
     "family",
-    "Troops sent to honor the alliance thin the home garrison.",
-    "db0bef28a67ec939"
+    "Troops sent to honour the alliance thin the home garrison.",
+    "093a2056dd9f63a1"
    ],
    [
     "house: warehouse",
@@ -26817,8 +26595,8 @@
    [
     "revolt",
     "word",
-    "The gathering has become a riot-band: an organised crowd, short of rebellion but past all petitioning, that holds the sq",
-    "3723e57d7512ea7f"
+    "The gathering has become a riot-band: an organized crowd, short of rebellion but past all petitioning, that holds the sq",
+    "d66a83b982443935"
    ],
    [
     "streets",
@@ -27741,8 +27519,8 @@
    [
     "docks",
     "root",
-    "'s sea approaches: a siege from the water. Its harbor trade is strangled; combined with a land siege, ",
-    "13a6082b0f877be5"
+    "'s sea approaches: a siege from the water. Its harbour trade is strangled; combined with a land siege, ",
+    "216eb09464324dd2"
    ],
    [
     "war",
@@ -27753,8 +27531,8 @@
    [
     "docks",
     "root",
-    "'s sea approaches. The harbor breathes again, its trade unstrangled.",
-    "45e3cfe2d08eed78"
+    "'s sea approaches. The harbour breathes again, its trade unstrangled.",
+    "372beffd8c3820f8"
    ],
    [
     "war",
@@ -27949,8 +27727,8 @@
    [
     "war",
     "root",
-    " of installments: the price of the war laid on the loser.",
-    "12baf010d0013a8d"
+    " of instalments: the price of the war laid on the loser.",
+    "0d5abc51370b1a9d"
    ],
    [
     "walls",
@@ -28087,8 +27865,8 @@
    [
     "market",
     "root",
-    "Market gossip tracks shortages and favors.",
-    "ccb8ad371bb7fb59"
+    "Market gossip tracks shortages and favours.",
+    "534cc6c6bbe4e27e"
    ],
    [
     "market",
@@ -28123,8 +27901,8 @@
    [
     "house: smuggling",
     "family",
-    "Smuggling, favors, and protection money distort ordinary commerce.",
-    "f2b4345ce2a10f22"
+    "Smuggling, favours, and protection money distort ordinary commerce.",
+    "875d0c1b135c4d01"
    ]
   ],
   "src/domain/worldPulse/relationshipRulesAdversarial.js": [
@@ -28137,8 +27915,8 @@
    [
     "house: smuggling",
     "family",
-    "Crime or trade pressure gives the criminal network room to expand smuggling and favors.",
-    "909e5b7973c6038e"
+    "Crime or trade pressure gives the criminal network room to expand smuggling and favours.",
+    "f373820b5b23ca24"
    ]
   ],
   "src/domain/worldPulse/relationshipRulesCore.js": [
@@ -28547,8 +28325,8 @@
    [
     "militia",
     "root",
-    "Raider pressure pushes the militia toward full mobilization.",
-    "d21cfe7ceea418eb"
+    "Raider pressure pushes the militia towards full mobilization.",
+    "822df5d143ec92f1"
    ],
    [
     "market",
@@ -28787,8 +28565,8 @@
    [
     "market",
     "root",
-    "The trade that fed the boom has failed; markets retreat and the town empties toward richer roads.",
-    "8dd392ef844c07e9"
+    "The trade that fed the boom has failed; markets retreat and the town empties towards richer roads.",
+    "88eba911ee3a416c"
    ],
    [
     "mason",
@@ -29819,8 +29597,8 @@
    [
     "armedForce",
     "family",
-    "The needs of the coming harvest are drawing soldiers back toward their fields.",
-    "1fd33bfd8907822b"
+    "The needs of the coming harvest are drawing soldiers back towards their fields.",
+    "026319080748e542"
    ]
   ],
   "src/generators/aiLayer.js": [
@@ -30647,8 +30425,8 @@
    [
     "quarters",
     "word",
-    " is too big to put down by force alone: the enslaved hold whole districts and are organised, and the governing power has",
-    "1d039f280bee5a36"
+    " is too big to put down by force alone: the enslaved hold whole districts and are organized, and the governing power has",
+    "42e207f92cfc8291"
    ],
    [
     "siege",
@@ -31455,8 +31233,8 @@
    [
     "clergy",
     "family",
-    "Clergy operate here but the church holds little civic authority; organised crime has crowded out most formal moral influ",
-    "c519bd7b5c16aebd"
+    "Clergy operate here but the church holds little civic authority; organized crime has crowded out most formal moral influ",
+    "4a9e5ba2a10c87f3"
    ],
    [
     "clergy",
@@ -31503,8 +31281,8 @@
    [
     "house: craft guild",
     "family",
-    "Well-organised craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negoti",
-    "695ecabddce7bb22"
+    "Well-organized craft guilds with established trade monopolies; a persistent civic voice that merchant houses must negoti",
+    "eedd297ad1795b20"
    ],
    [
     "house: craft guild",
@@ -31743,8 +31521,8 @@
    [
     "revolt",
     "word",
-    "Street-level confrontations between insurgent supporters and the watch. Officially categorised as riot and disorder.",
-    "1f134a5a6a3e8fac"
+    "Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.",
+    "57f7eb1b48d9e3e8"
    ],
    [
     "revolt",
@@ -31800,8 +31578,8 @@
    [
     "revolt",
     "word",
-    "Street-level confrontations between insurgent supporters and those who keep order. Officially categorised as riot and di",
-    "ffe336dc50a773de"
+    "Street-level confrontations between insurgent supporters and those who keep order. Officially categorized as riot and di",
+    "47b9b54d75136959"
    ],
    [
     "practitioner",
@@ -31836,8 +31614,8 @@
    [
     "watch",
     "implied",
-    "Street-level confrontations between insurgent supporters and the watch. Officially categorised as riot and disorder.",
-    "1f134a5a6a3e8fac"
+    "Street-level confrontations between insurgent supporters and the watch. Officially categorized as riot and disorder.",
+    "57f7eb1b48d9e3e8"
    ],
    [
     "watch",
@@ -32697,8 +32475,8 @@
    [
     "house: warehouse",
     "family",
-    "Major trade centers need warehouse facilities for bulk goods storage.",
-    "a8aa19dccb6d5481"
+    "Major trade centres need warehouse facilities for bulk goods storage.",
+    "d48427a800edb8b6"
    ],
    [
     "house: alchemist",
@@ -32884,21 +32662,6 @@
   [
    "src/components/townPages/addingSearch.js",
    "rows",
-   "not-a-draw"
-  ],
-  [
-   "src/components/townPages/TownRumoursPage.jsx",
-   "(RUMOR_LINES[pool] || [])",
-   "not-a-draw"
-  ],
-  [
-   "src/components/townPages/TownRumoursPage.jsx",
-   "found.slice(0, 12)",
-   "not-a-draw"
-  ],
-  [
-   "src/components/townPages/TownRumoursPage.jsx",
-   "readyWordsOf(/** @type {any} */ ({ ...preview, dmNotes: { ...preview.dmNotes, rumours: plain } }), o",
    "not-a-draw"
   ],
   [
