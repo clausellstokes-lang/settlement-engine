@@ -22,11 +22,13 @@
  * The five waypoints (GENERATION_MILESTONES): generate / save / canonize /
  * export / narrate. Fire-and-forget; never throws.
  *
- * Dependency-light: imports only analytics.js (already on the boot graph), so it
- * can be dynamic-imported at each store waypoint without cold-start cost.
+ * Dependency-light: imports only analytics.js (already on the boot graph) and the closed
+ * lists of forgedValues.js (which imports nothing), so it can be dynamic-imported at each
+ * store waypoint without cold-start cost.
  */
 
 import { track, EVENTS } from './analytics.js';
+import { withKnownValues } from './forgedValues.js';
 
 export const GENERATION_MILESTONES = Object.freeze(['generate', 'save', 'canonize', 'export', 'narrate']);
 
@@ -102,17 +104,26 @@ export function deriveGenerationId(seed, stampIso) {
   return 'g_' + fnv1aHex(basis);
 }
 
-/** The bounded set of stressor/condition TYPE enum ids present (catalog ids, never prose). */
+/**
+ * The crises and conditions the event may name, by the catalogue's own ids. A crisis its maker named has that name for its type:
+ * it is said as 'other', and never as it was written. The words stand here so that this module stays light.
+ * @enforced-by tests/lib/generationTelemetry.test.js
+ */
+export const KNOWN_STRESSES = Object.freeze(('alliance_burden army_deployed boom cold_war_sanctions corruption_exposed coup_detat coup_suppressed criminal_corridor '
+  + 'custom_crisis dominant_npc_removed faction_challenge famine flourishing food_anchor_lost government_overthrown indebted infiltrated insurgency magic_deadzone '
+  + 'magical_instability market_shock mass_migration monster_pressure occupation_burden occupation_lifted occupation_resistance occupied plague plague_onset '
+  + 'politically_fractured rebellion recently_betrayed reconstruction regional_authority_instability regional_conflict_pressure regional_criminal_pressure '
+  + 'regional_export_market_loss regional_import_shortage regional_information_shock regional_migration_pressure regional_protection_gap regional_religious_pressure '
+  + 'regional_route_disruption regional_service_disruption regional_tax_revenue_disruption reinforcement_cost relief_burden religious_conversion siege_lifted '
+  + 'slave_revolt stressor_residual succession_void trade_embargo trade_realignment trade_route_cut under_siege vassal_extraction vassal_trade_coercion war_drain '
+  + 'war_exhaustion war_mobilization war_pressure war_spoils wartime').split(' '));
+
+/** The bounded set of stressor/condition TYPE enum ids present (catalog ids, never prose, never a name a person gave). */
 function stressTypes(settlement) {
   const out = new Set();
-  for (const s of arr(settlement.stressors).concat(arr(settlement.stress))) {
-    const t = str(s?.type) || str(s?.archetype) || str(s?.id);
-    if (t) out.add(t);
-  }
-  for (const c of arr(settlement.activeConditions)) {
-    const t = str(c?.archetype);
-    if (t) out.add(t);
-  }
+  const say = (t) => { if (t) out.add(KNOWN_STRESSES.includes(t) ? t : 'other'); };
+  for (const s of arr(settlement.stressors).concat(arr(settlement.stress))) say(s?.type || s?.archetype || s?.id);
+  for (const c of arr(settlement.activeConditions)) say(c?.archetype);
   return [...out].sort().slice(0, 12);
 }
 
@@ -134,10 +145,11 @@ export function generationFingerprint(settlement) {
   // ratchet caught as growth. `economicState.activeChains` is the live address.
   const chains = arr(s.economicState?.activeChains).length;
   const neighbours = arr(s.neighbourNetwork).length + arr(s.neighbours).length;
+  const known = withKnownValues({ tier: str(s.tier), terrainType: str(cfg.terrainType), prosperity: str(s.economicState?.prosperity) });
   return {
-    tier: str(s.tier),
-    terrain_class: str(cfg.terrainType),
-    prosperity: str(s.economicState?.prosperity),
+    tier: known.tier,
+    terrain_class: known.terrainType,
+    prosperity: known.prosperity,
     stress_types: types,
     hook_count_band: countBand(hooks),
     chain_count_band: countBand(chains),
