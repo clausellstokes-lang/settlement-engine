@@ -78,8 +78,10 @@ describe('TAIL-POWERS-3 · batch 1: the account names a power by its prose form;
   const KEEP = /** @type {Record<string, string>} */ ({
     'r2r-thorp-0': 'Stable', // no Legitimacy Crisis
     'r2r-metropolis-11': 'Stable (theocratic governance)', // a High Theocratic Council governs
-    'r2r-town-54': 'Stable (theocratic governance)', // a religious power of weight stands
-    'r2r-town-9': 'Ordered (strong military presence)', // a garrison stands
+    // RE-AIMED 2026-12-23 (DIAL 5): r2r-town-54 -> r2r-metropolis-40 (a Ducal Governorship governs, Religion Strong beside it; no r2r-town of 200 under a
+    // seat of no faith writes the word), r2r-town-9 -> r2r-town-25 (its Barracks stand); what stands where (3d53e4737e) and the safety word (d2c40b09df) moved both
+    'r2r-metropolis-40': 'Stable (theocratic governance)', // a religious power of weight stands
+    'r2r-town-25': 'Ordered (strong military presence)', // a garrison stands
   });
   for (const [seed, keep] of Object.entries(KEEP)) {
     it(`KEEP ${seed}: "${keep}" still prints where the record bears it`, () => {
