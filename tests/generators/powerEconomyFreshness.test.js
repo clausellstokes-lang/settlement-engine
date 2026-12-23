@@ -544,8 +544,10 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     // window line and commit by commit inside car 3): 46/11 -> 48/9 at X-46 car 1 U2 433289899 (the owner's bands), then
     // X-46 car 3 (90dc22f18) -> 52/5: U3 47829c070 the density factor 57/0, U9 d207c8136 50/7, U10 751c05c7c 52/5. No
     // later stage moves them. The 57 rows still all land in one of the two columns.
-    expect(controlOverwritten).toHaveLength(52);
-    expect(controlThrew).toHaveLength(5);
+    // 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): 52/5 -> 50/7, measured by this arm: two rows' replay refuses the held roster now. The 57 rows still all land in one
+    // of the two columns.
+    expect(controlOverwritten).toHaveLength(50);
+    expect(controlThrew).toHaveLength(7);
     expect(controlKept, 'the counterforce kept the share, so this arm proves nothing').toEqual([]);
   }, 180_000);
 
@@ -653,7 +655,9 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     // the town's own record, a face for every seat of power) leave one more held receipt stale at the closeout. Still live.
     // 32 -> 29 (B1(i), CLOSE-7 BATCH; R24e (2), "the three counts are re-stated with their cause"): the 24 desert rows of the golden
     // corpus B1(i) moves, their withheld houses and what follows. Still live.
-    expect(staleAtCloseout).toHaveLength(29);
+    // 29 -> 36 (2026-12-23, the tuning, 3d53e4737e to d4c98b156a): measured by this arm; the corpus's towns hold other houses and sell other goods, and
+    // seven more held receipts are stale at the closeout. Still live.
+    expect(staleAtCloseout).toHaveLength(36);
     expect(staleWitness, 'no stale row was captured, so the refusal below proves nothing')
       .not.toBeNull();
     expect(() => assertPowerEconomyFreshness(
@@ -812,7 +816,8 @@ describe('EM-R3 — the power structure is final under a held pin', () => {
     // 28 -> 29 (2026-11-15, the close of the tail round, TAIL-CLOSE-DOORS-4, A3's same cause, measured by this arm's own run
     // at the golden's tree 8c11f73ea): the unpinned replay recomputes one more receipt.
     // 29 -> 26 (B1(i), CLOSE-7 BATCH; R24e (2)): A3's same cause, the 24 desert golden rows B1(i) moves.
-    expect(refreshedAway).toHaveLength(26);
+    // 26 -> 30 (2026-12-23, the tuning): A3's same cause; the unpinned replay recomputes four more receipts.
+    expect(refreshedAway).toHaveLength(30);
 
     // ANTI-VACUITY (2): the refresher is not inert in general — skip it on an UNPINNED run and
     // the record moves, so the identity above is a property of the HELD path.
