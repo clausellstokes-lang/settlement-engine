@@ -1,5 +1,5 @@
 /**
- * Export-only loader for operator messages and consent compliance history.
+ * Export-only loader for operator messages, consent compliance history and the person's own private messages (263).
  *
  * These records belong in a member's data export, but they are not portable
  * product state and must never be imported into another account. The database
@@ -98,6 +98,48 @@ export function normalizeOperatorServiceExport(value) {
   };
 }
 
+const isRecord = (value) => !!value && typeof value === 'object' && !Array.isArray(value);
+
+/** What a message carries of an earlier one: its copy, or that it is gone. */
+function normalizeForwarded(value) {
+  if (!isRecord(value)) return null;
+  if (value.gone === true) return { gone: true };
+  return { from: nullableString(value.from), at: nullableString(value.at), subject: nullableString(value.subject), body: nullableString(value.body) };
+}
+
+/**
+ * The person's private messages as they see them, or null where the answer is not one.
+ * @param {any} data
+ */
+function normalizePrivateMessages(data) {
+  const raw = Array.isArray(data) && data.length === 1 ? data[0] : data;
+  if (!isRecord(raw) || typeof raw.messages_on !== 'boolean' || !Array.isArray(raw.blocked) || !Array.isArray(raw.conversations)) return null;
+  return {
+    messagesOn: raw.messages_on,
+    blocked: raw.blocked.filter(isRecord).map((b) => ({ name: nullableString(b.name), at: nullableString(b.at) })),
+    conversations: raw.conversations.filter(isRecord).map((c) => ({
+      id: nullableString(c.id),
+      subject: nullableString(c.subject),
+      name: nullableString(c.name),
+      archived: c.archived === true,
+      messages: (Array.isArray(c.messages) ? c.messages : []).filter(isRecord).map((m) => ({
+        id: nullableString(m.id), mine: m.mine === true, body: nullableString(m.body), at: nullableString(m.at), forwarded: normalizeForwarded(m.forwarded),
+      })),
+    })),
+  };
+}
+
+/** A server that has no private messages yet (263 not applied) has none to give; every other failure is one. */
+async function getMyPrivateMessagesExport() {
+  const { data, error } = await supabase.rpc('get_my_mail_export');
+  if (error && (error.code === 'PGRST202' || error.code === '42883')) return null;
+  const mail = error ? null : normalizePrivateMessages(data);
+  if (!mail) {
+    throw Object.assign(new Error('The private messages could not be loaded for the export.', { cause: error }), { code: 'account_export_messages' });
+  }
+  return mail;
+}
+
 /**
  * Load the caller's complete service-record export. A configured backend failure
  * is fatal: silently downloading an archive without these records would make the
@@ -105,7 +147,7 @@ export function normalizeOperatorServiceExport(value) {
  */
 export async function getMyOperatorServiceExport() {
   if (!isConfigured || !supabase) return emptyOperatorServiceExport();
-  const { data, error } = await supabase.rpc('get_my_operator_service_export');
+  const [{ data, error }, mail] = await Promise.all([supabase.rpc('get_my_operator_service_export'), getMyPrivateMessagesExport()]);
   // One call reads both records; each is said to have not loaded by its own name (lib/accountData.js :: exportFailureLine).
   const raw = Array.isArray(data) && data.length === 1 ? data[0] : data;
   if (error || !Array.isArray(raw?.operator_messages ?? raw?.operatorMessages)) {
@@ -114,5 +156,5 @@ export async function getMyOperatorServiceExport() {
   if (!Array.isArray(raw?.consent_changes ?? raw?.consentChanges)) {
     throw Object.assign(new Error('The consent records could not be loaded for the export.'), { code: 'account_export_consents' });
   }
-  return normalizeOperatorServiceExport(data);
+  return { ...normalizeOperatorServiceExport(data), ...(mail ? { privateMessages: mail } : {}) };
 }
