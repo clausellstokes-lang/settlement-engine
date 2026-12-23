@@ -64,7 +64,8 @@ const json = (v) => JSON.parse(JSON.stringify(v));
 const CAMPAIGNS = Object.freeze([
   { settType: 'village', seed: 'veil-scan-village-0' },
   { settType: 'town', seed: 'veil-scan-town-18' },
-  { settType: 'city', seed: 'veil-scan-city' },
+  // RE-KEYED 2026-12-23 from veil-scan-city, which stamps no hidden power under the older law now (3d53e4737e, what stands where): the lowest veil-scan-city-# that does
+  { settType: 'city', seed: 'veil-scan-city-10' },
   { settType: 'metropolis', seed: 'veil-scan-metropolis' },
 ]);
 

@@ -75,11 +75,14 @@ async function galleryPage(town, overrides) {
 
 const ROADS = [['the party link', partyLink], ['the campaign map\'s member page', campaignMember]];
 
-describe('6h: r2-8279 (the reader\'s town): the hidden guild and market on both roads', () => {
+// RE-KEYED 2026-12-23 from r2-8279, which holds neither house now (3d53e4737e, what stands where), to r2-5099: the lowest of the reader's plan
+// (i = 11 + 53k) that holds both, its criminal row labelled by the guild (tests/security/ledgerLeakCriminalIncome.test.js, the same town)
+describe('6h: r2-5099 (a town of the reader\'s plan): the hidden guild and market on both roads', () => {
   let born;
   beforeAll(() => {
-    born = json(generateSettlementPipeline({ settType: 'metropolis', culture: 'norse', monsterThreat: 'plagued', _randomizePriorities: true,
-      terrainOverride: 'hills', tradeRouteAccess: 'mountain_pass' }, null, { seed: 'r2-8279', customContent: {} }));
+    born = json(generateSettlementPipeline({ settType: 'metropolis', culture: 'latin', monsterThreat: 'frontier', _randomizePriorities: true,
+      tradeRouteAccess: 'random_trade', terrainOverride: 'auto', stressTypes: ['mass_migration'] }, null, { seed: 'r2-5099', customContent: {} }));
+    expect(born.institutions.map(i => i.name), 'premise: the town holds the guild and the market').toEqual(expect.arrayContaining(["Thieves' guild (powerful)", 'Whisper market']));
   }, 120_000);
   const GUILD = "Thieves' guild (powerful)";
 

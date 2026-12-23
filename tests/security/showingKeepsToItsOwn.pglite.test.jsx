@@ -81,7 +81,9 @@ beforeAll(async () => {
   H.q = served.q;
   const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
   // a settlement of today: the power in its seat stands on the page by its own row, words and all
-  town = clone(generateSettlementPipeline({ ...CFG, _seatLawVersion: 3 }, null, { seed: 'pins-store-regen-5', customContent: {} }));
+  // RE-KEYED 2026-12-23 from pins-store-regen-5 (3d53e4737e, what stands where, re-dealt the houses: its kept person stays at their place) to the
+  // lowest pins-store-regen-# whose twelfth person moves under the pinned mint to the place of one who has a secret
+  town = clone(generateSettlementPipeline({ ...CFG, _seatLawVersion: 3 }, null, { seed: 'pins-store-regen-48', customContent: {} }));
   governingFactionOf(town).desc = WORDS;
   town.npcs[11]._authored = true;
   activateOutboxOwner(OWNER);
@@ -320,7 +322,7 @@ describe('(5) a tie and a rumour', () => {
     const { generateSettlementPipeline } = await import('../../src/generators/generateSettlementPipeline.js');
     const { townRumorWordsOf, rumorLiftable } = await import('../../src/domain/rumors/rumorWords.js');
     const { composePublicProse } = await import('../../src/components/new/publicProseCompose.js');
-    const rec = clone(generateSettlementPipeline({ ...CFG, settType: 'village' }, null, { seed: 'zq-lift-34', customContent: {} }));
+    const rec = clone(generateSettlementPipeline({ ...CFG, settType: 'village' }, null, { seed: 'zq-lift-94', customContent: {} })); // RE-KEYED 2026-12-23 from zq-lift-34 (3d53e4737e re-dealt its rumours): the lowest zq-lift-# whose rumour comes back at its place about others
     const { after } = await rolled(rec);
     const say = (/** @type {any} */ r) => new Map(townRumorWordsOf(r).filter((w) => rumorLiftable(r, w.id)).map((w) => [w.id, w.telling]));
     const [was, now] = [say(rec), say(after)];

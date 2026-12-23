@@ -33,6 +33,7 @@ import { deriveSafetyLine, deriveGuardAssessment } from '../../src/domain/displa
 import { safetyLineSaidOnce } from '../../src/domain/display/guardLineUnderTheLaw.js';
 import { DefenseTab } from '../../src/components/new/tabs/DefenseTab.jsx';
 import { OWN_WORDS, isOwnWords, ownWordsStampOf } from '../../src/domain/display/ownWords.js';
+import { crimeWaveStands } from '../../src/domain/facts/lawBand.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 afterEach(() => cleanup());
@@ -74,7 +75,7 @@ describe('S-D-Y1-e: a DM\'s own words on a reader\'s page', () => {
   /** @type {Record<string, any>} */ const t = {};
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    for (const [p, s] of [['V', 'dp-city-8'], ['V', 'dp-town-100'], ['V', 'dp-hamlet-41'], ['C', 'dp-thorp-13'], ['V', 'dp-city-104']]) t[`${p}:${s}`] = bornOf(p, s);
+    for (const [p, s] of [['V', 'dp-city-8'], ['V', 'dp-town-100'], ['V', 'dp-hamlet-41'], ['C', 'dp-thorp-13'], ['V', 'dp-city-104'], ['V', 'dp-city-26']]) t[`${p}:${s}`] = bornOf(p, s);
   }, 600000);
 
   it('THE CLOSED LIST: the stamp carries fixed keys set true for the two fields alone, both directions', () => {
@@ -190,7 +191,10 @@ describe('S-D-Y1-e: a DM\'s own words on a reader\'s page', () => {
   });
 
   it('an unedited town moves nothing: its reader line is the stamped reading, as before', () => {
-    const plain = withPublicProse(t['V:dp-city-104'], composePublicProse(t['V:dp-city-104']));
+    // RE-KEYED 2026-12-23 from V:dp-city-104, which is no longer Very Safe with a crime wave (d2c40b09df, safe or dangerous): the lowest dp-city-# that is
+    const plain = withPublicProse(t['V:dp-city-26'], composePublicProse(t['V:dp-city-26']));
+    expect(crimeWaveStands(plain), 'premise: a crime wave stands').toBe(true);
+    expect(String(plain.economicState.safetyProfile.safetyDesc), 'premise: the town is Very Safe').toMatch(/^Visitors can walk anywhere at any hour, and there is little crime/);
     expect(String(deriveSafetyLine(galleryPayloadFor(plain), { audience: 'reader' }))).toMatch(/keeps order in the streets, but crime is rising all the same\./); // Y1-d's (i), unmoved
   });
 });

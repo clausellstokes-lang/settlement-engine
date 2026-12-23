@@ -48,11 +48,15 @@ let town;
 beforeAll(async () => {
   // THE TOWN: forged, then people added through the door by the maker: one shown and one hidden on a public house, one hidden
   // alone on a second public house, one on a veiled house where the town has one
-  const forged = generateSettlementPipeline({ settType: 'city' }, null, { seed: 'connections-readers-1', customContent: {} });
+  // RE-KEYED 2026-12-23 from connections-readers-1 (d4c98b156a, the cultures: the second house's face there is "Danladi", and six others are "son of
+  // Danladi", so a row could not be told by the face's name) to the lowest connections-readers-# whose second face's name stands in no other person's
+  const forged = generateSettlementPipeline({ settType: 'city' }, null, { seed: 'connections-readers-0', customContent: {} });
   const faceOf = (s, i) => s.npcs.find((n) => n.institution?.kind === 'house' && n.institution.key === i.name);
   const pub = forged.institutions.filter((i) => faceOf(forged, i) && cardInstitutionVeilOf(faceOf(forged, i)) === 'public');
   const veiled = forged.institutions.find((i) => faceOf(forged, i) && cardInstitutionVeilOf(faceOf(forged, i)) === 'veiled') || null;
   houses = { p: pub[0], q: pub[1], v: veiled };
+  const second = String(faceOf(forged, houses.q).name);
+  expect(forged.npcs.filter((n) => String(n.name).includes(second)).map((n) => n.name), 'premise: the second house\'s face is told by a name no other person\'s holds').toEqual([second]);
   let s = forged;
   for (const [house, name] of [[houses.p, SHOWN], [houses.p, HIDDEN[0]], [houses.q, HIDDEN[1]], ...(veiled ? [[veiled, VEILED]] : [])]) {
     const r = applyTownChange({ id: 's1', settlement: s }, { kind: 'add-person', role: faceOf(s, house).institution.title, institution: house.name, name });
