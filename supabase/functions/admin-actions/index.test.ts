@@ -550,6 +550,33 @@ scopedEnv.test('support cannot inspect or acknowledge operational obligations', 
   }
 });
 
+scopedEnv.test('the reports of what people choose take names of closed lists alone; anything else is refused before the database', async () => {
+  const ask = async (filter: unknown) => {
+    const stub = makeOperationalAdminClient('developer');
+    const res = await handleAdminActions(
+      req({ action: 'get_usage_report', report: 'combos', from: '2026-12-01', to: '2026-12-08', filter }, { Authorization: 'Bearer jwt' }),
+      { userClient: makeUserClient({ id: 'developer1', email: 'dev@x.com' }), adminClient: stub.adminClient },
+    );
+    return { status: res.status, calls: stub.rpc };
+  };
+  const base = { account: null, device: null, version: null, staff: false };
+  const good = { fields: ['size', 'crisis'], way: 'chosen', field: 'plot_hook', size: 'village', culture: 'norse' };
+  const held = await ask(good);
+  assertEquals(held.status, 200);
+  assertEquals(held.calls.length, 1);
+  assertEquals((held.calls[0].args as Record<string, unknown>).p_filter, { ...base, ...good });
+  const bare = await ask({ way: null, field: '', unknown: 'x' });
+  assertEquals((bare.calls[0].args as Record<string, unknown>).p_filter, base);
+  for (const bad of [
+    { fields: ['size', 'name'] }, { fields: 'size' }, { fields: [{}] }, { way: 'both' }, { field: 'Lady Mirelle' }, { field: "x'; drop table a" },
+    { field: ['plot_hook'] }, { size: 'Village' }, { size: 7 }, { culture: 'elvish' },
+  ]) {
+    const refused = await ask(bad);
+    assertEquals(refused.status, 400);
+    assertEquals(refused.calls.length, 0);
+  }
+});
+
 // ── mint_redeem_code (migration 107) ─────────────────────────────────────────
 // Minting a redeem code is deferred money (a free month or a credit grant), so
 // it is HIGHEST-role gated like grant_credits, the code is generated

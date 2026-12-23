@@ -96,9 +96,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 /** The names report_usage (migration 262) answers to. */
 const USAGE_REPORTS: ReadonlySet<string> = new Set([
   "headline", "days", "errors", "actions", "speed", "tools", "pages", "road", "forged", "returns", "ai", "jobs", "versions", "lost",
+  "combos", "chosen", "suggestions", "picks",
 ]);
 const USAGE_ACCOUNTS: ReadonlySet<string> = new Set(["signed_out", "free", "cartographer", "founder", "staff"]);
 const USAGE_DEVICES: ReadonlySet<string> = new Set(["phone", "tablet", "desktop"]);
+/** The settings of a forge that may be put together, and the sizes and cultures a report may be asked for (src/lib/forgedValues.js). */
+const USAGE_FIELDS: ReadonlySet<string> = new Set([
+  "size", "culture", "terrain", "trade_route", "crisis", "monsters", "magic", "priorities", "age", "content", "neighbour", "resources",
+]);
+const USAGE_WAYS: ReadonlySet<string> = new Set(["out", "chosen"]);
+const USAGE_SIZES: ReadonlySet<string> = new Set(["thorp", "hamlet", "village", "town", "city", "metropolis"]);
+const USAGE_CULTURES: ReadonlySet<string> = new Set([
+  "germanic", "latin", "celtic", "arabic", "norse", "slavic", "east_asian", "mesoamerican", "south_asian", "steppe", "greek",
+  "west_african", "east_african", "mixed",
+]);
 
 /** A range in milliseconds, its end left out: two days (the last one whole) or two instants. The last 30 days without one. */
 function usageRange(from: unknown, to: unknown): { from: number; to: number } | null {
@@ -127,7 +138,21 @@ function usageReportFilter(value: unknown): Record<string, unknown> | null {
   const version = value.version === undefined || value.version === "" ? null : value.version;
   if (account === undefined || device === undefined) return null;
   if (version !== null && (typeof version !== "string" || !/^[A-Za-z0-9._-]{1,40}$/.test(version))) return null;
-  return { account, device, version, staff: value.staff === true };
+  // What the reports of people's choices are asked for: names of closed lists, and a field of the edit pages in the form of a code.
+  const fields = list(value.fields, USAGE_FIELDS);
+  if (fields === undefined) return null;
+  const more: Record<string, unknown> = fields ? { fields } : {};
+  for (const [key, known] of [["way", USAGE_WAYS], ["size", USAGE_SIZES], ["culture", USAGE_CULTURES]] as const) {
+    const asked = value[key];
+    if (asked === undefined || asked === null || asked === "") continue;
+    if (typeof asked !== "string" || !known.has(asked)) return null;
+    more[key] = asked;
+  }
+  if (value.field !== undefined && value.field !== null && value.field !== "") {
+    if (typeof value.field !== "string" || !/^[a-z0-9][a-z0-9_]{0,39}$/.test(value.field)) return null;
+    more.field = value.field;
+  }
+  return { account, device, version, staff: value.staff === true, ...more };
 }
 
 function hasOwn(record: Record<string, unknown>, key: string) {
