@@ -31,6 +31,37 @@ function allowedAt(/** @type {string} */ tier) {
   return ALLOWED[tier] ??= Object.entries(site.catalog.institutionalCatalog?.[tier] ?? {}).flatMap(([category, rows]) => Object.entries(/** @type {any} */ (rows)).map(([name, d]) => ({ name, chance: d.required ? 1 : d.p ?? d.baseChance ?? 0, category })));
 }
 
+/** What of a settlement is read by itself beside the headline: how its people are made up. @param {any} t @returns {Record<string, number>} */
+function within(t) {
+  const people = list(t.npcs); const women = people.filter((p) => p.gender === 'female'); const range = site.constants.POPULATION_RANGES[t.tier]; const roles = {}; for (const p of people) roles[p.role] = (roles[p.role] || 0) + 1;
+  const seated = new Set(list(site.seat.seatCandidatesOf(t)).map((x) => x?.id ?? x?.npc?.id)); const holder = people.find((p) => seated.has(p.id));
+  return { 'head count in its range': (t.population - range.min) / (range.max - range.min), 'women named': women.length, 'women of a hundred named': people.length ? (100 * women.length) / people.length : NaN,
+    'women first in a power': women.filter((p) => list(p.memberships).some((m) => m.rank === 1)).length, 'a woman in the seat': holder ? Number(holder.gender === 'female') : NaN, 'roles that stand twice': Object.values(roles).filter((n) => n > 1).length };
+}
+
+/** Every figure as it is spread: by size and sample, and by what a maker would expect to move it. @param {any} t @param {any} plan @param {any} c @param {Record<string, number>} h @param {string} at */
+function countSpreads(t, plan, c, h, at) {
+  const conf = t.config || {}; const crises = [t.stress].flat().filter(Boolean).map((x) => x.type); const ruler = list(t.powerStructure?.factions).find((f) => f.isGoverning)?.faction ?? 'nobody';
+  const groups = ['all', ...(crises.length ? [...new Set(crises)] : ['none']).map((x) => `crisis=${x}`), `route=${conf.tradeRouteAccess}`, `terrain=${conf.terrainType}`, `threat=${conf.monsterThreat}`,
+    `magic=${conf.magicExists === false || conf.priorityMagic === 0 ? 'off' : 'on'}`, `prosperity=${words(t.economicState?.prosperity)}`, `rules=${ruler}`, `century=${Math.min(20, Math.floor((t.history?.age ?? 0) / 100))}`].map((g) => `${g}|${at}`);
+  for (const [k, v] of Object.entries({ ...h, ...within(t) })) for (const g of groups) c.spread(g, k, v);
+  const people = list(t.npcs); const ties = {}; for (const r of list(t.relationships)) for (const id of [r.from, r.to]) ties[id] = (ties[id] || 0) + 1;
+  for (const f of list(t.powerStructure?.factions)) { const n = people.filter((p) => list(p.memberships).some((m) => m.power === f.faction)).length; c.spread(groups[0], 'members of a power', n); c.spread(groups[0], `members of ${f.faction}`, n); }
+  for (const p of people) { c.spread(groups[0], 'ties of a person', ties[p.id] || 0); c.spread(groups[0], 'quarrels of a person', list(t.conflicts).filter((q) => list(q.parties).some((x) => list(p.memberships).some((m) => m.power === x))).length); }
+}
+
+/** Rows whose answers are held whole, to be compared: more of them would only take room. */
+const COMPARED = 10000;
+/** How alike two settlements of one size are. @param {any} t @param {any} plan @param {any} c @param {string} at @param {Set<string>} touched */
+function countAlike(t, plan, c, at, touched) {
+  const roles = {}; for (const p of list(t.npcs)) roles[p.role] = (roles[p.role] || 0) + 1; for (const [r, n] of Object.entries(roles)) if (n > 1) c.add(`role twice|${r}|${at}`);
+  if (plan.row >= COMPARED) return;
+  const held = new Set(list(t.institutions).map((i) => i.name)); const ruler = list(t.powerStructure?.factions).find((f) => f.isGoverning)?.faction ?? 'nobody';
+  c.same(`the first three exports|${at}`, list(t.economicState?.primaryExports).slice(0, 3).join(' + ')); c.same(`ruler and government|${at}`, `${ruler}, ${t.powerStructure?.government}`);
+  c.same(`the ten most telling houses|${at}`, allowedAt(t.tier).filter((o) => held.has(o.name) && !touched.has(o.name)).sort((a, b) => a.chance - b.chance || (a.name < b.name ? -1 : 1)).slice(0, 10).map((o) => o.name).sort().join(' + '));
+  for (const n of new Set(list(t.npcs).map((p) => p.name))) c.same(`a person's name|${at}`, n);
+}
+
 /** @param {any} t @param {any} plan @param {any} asked @param {any} c the counter */
 export function countSettlement(t, plan, asked, c) {
   const at = `${plan.sample}|${t.tier}`; const add = (/** @type {string} */ k, n = 1) => c.add(`${k}|${at}`, n);
@@ -47,11 +78,11 @@ export function countSettlement(t, plan, asked, c) {
   const powers = [...list(t.powerStructure?.factions)].sort((a, b) => b.power - a.power);
   if (powers.length) { add(`first power|${band(powers[0].power, 5)}`); add(`last power|${band(powers.at(-1).power, 5)}`); }
   for (const f of powers) { add(`power stands|${f.faction}`); add(`power share|${f.faction}|sum`, f.power || 0); if (f.hidden) add(`power in secret|${f.faction}`); }
-  for (const p of list(t.npcs)) { add(`office|${p.category}`); add(`office and sex|${p.category}|${p.gender}`); add(`sex|${p.gender}`); add(`role|${p.role}`); add(`heritage|${p.heritage ?? p.culture ?? p.nameCulture ?? 'the settlement\'s own'}`); add(`rank|${p.importance}`); }
+  for (const p of list(t.npcs)) { add(`office|${p.category}`); add(`office and sex|${p.category}|${p.gender}`); add(`sex|${p.gender}`); add(`role|${p.role}`); add(`rank|${p.importance}`); }
   for (const r of list(t.relationships)) add(`tie|${r.archetypeKey}`); for (const q of list(t.conflicts)) add(`quarrel|${q.issue}`); add(`quarrels|${list(t.conflicts).length}`);
   for (const e of list(t.history?.historicalEvents)) add(`past event|${e.name}`); for (const e of list(t.history?.currentTensions)) add(`tension|${e.type}`);
   add(`culture|${t.config?.culture}`); add(`terrain|${t.config?.terrainType}`); add(`route|${t.config?.tradeRouteAccess}`); add(`threat|${t.config?.monsterThreat}`); add(`receipt|${t.generationCoherenceReceipt?.status}`);
-  const h = headline(t);
+  const h = headline(t); countSpreads(t, plan, c, h, at); countAlike(t, plan, c, at, touched);
   for (const [k, v] of Object.entries(h)) c.mean(`figure|${k}|${at}`, v);
   if (plan.sample === 'even') for (const name of Object.keys(settingsOf())) { if (name === 'changes' || plan[name] === undefined) continue; const v = valueOf(plan, name); c.add(`setting|${name}=${v}`); for (const [k, x] of Object.entries(h)) c.mean(`moves|${name}=${v}|${k}`, x); }
 }

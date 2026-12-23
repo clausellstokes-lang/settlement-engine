@@ -5,27 +5,21 @@ receipt: dramatic_tension, Dramatic pressure exists without an explanation. stre
 receipt: narrative_realization, Active stress has no realized explanatory prose. stress[]: rows 0, 8, 16, 20, 22, 30, 32, 36, 42, 44
 people: a man is the madam in his own secret: rows 12, 29, 35, 42, 43, 61, 62, 66, 67, 75
 graph: NPC references a missing power faction. npcs[].memberships[].power: rows 2, 15, 18, 23, 28, 34, 36, 43, 49, 56
-trade: a good both brought in and made here: rows 10, 27, 29, 41, 59, 106, 127, 128, 129, 131
 delta: choose-ruler moves what it does not list, change powerStructure.factions[].power: rows 2, 15, 18, 23, 28, 36, 49, 56, 67, 71
-graph: A house carries more than one face. npcs[].institution: rows 20, 23, 28, 40, 43, 49, 67, 72, 80, 102
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factions[].desc: rows 8, 12, 20, 30, 31, 42, 66, 76, 90, 104
 delta: choose-ruler moves what it does not list, remove powerStructure.factions[]: rows 2, 15, 18, 23, 28, 36, 49, 56, 67, 71
 asked: a forced service of a house that stands is not offered: rows 2, 28, 30, 40, 46, 62, 66, 76, 78, 84
 graph: Prominent relationship references a missing notable NPC. prominentRelationship.npc1: rows 2, 23, 33, 63, 82, 83, 92, 103, 113, 142
 graph: Prominent relationship references a missing notable NPC. prominentRelationship.npc2: rows 2, 23, 33, 63, 82, 83, 92, 103, 113, 143
-graph: Conflict references a missing power faction. conflicts[].parties[]: rows 18, 23, 49, 67, 69, 81, 102, 177, 216, 218
 print: an empty line, PageChrome: rows 14, 24, 32, 48, 62, 66, 72, 73, 124, 130
 seat: nobody holds it and it is not said to stand empty: rows 0, 28, 169, 222, 244, 247, 254, 334, 338, 369
 twice: an export beside its own longer name: rows 4, 38, 42, 62, 120, 126, 145, 170, 178, 186
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.short: rows 8, 12, 42, 66, 104, 166, 240, 270, 304, 310
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.long: rows 8, 30, 66, 112, 240, 496, 570, 581, 610, 666
-trade: a good both sold and bought: rows 5, 14, 180, 221, 299, 309, 328, 330, 420, 510
 kept: the name a maker gave a power is gone after add-crisis: rows 60, 69, 126, 130, 178, 228, 245, 334, 343, 344
 kept: the name a maker gave a power is gone after add-institution: rows 43, 88, 190, 314, 384, 396, 452, 470, 585, 932
 delta: choose-ruler moves what it does not list, add powerStructure.factions[]: rows 56, 91, 110, 134, 143, 157, 277, 340, 476, 545
 receipt: content_boundaries, Content falls outside the custom generated-theme profile. institutions[].exclusionConditions[]: rows 30, 132, 134, 208, 240, 360, 570, 664, 692, 750
-receipt: user_intent, Explicitly required institution is absent from the final roster. _config._institutionToggles: rows 12, 66, 130, 330, 394, 518, 542, 662, 708, 794
-asked: a forced institution does not stand (no reason said): rows 12, 66, 130, 330, 394, 518, 542, 662, 708, 794
 kept: the name a maker gave a power is gone after remove-crisis: rows 20, 76, 190, 242, 546, 824, 860, 981, 1112, 1250
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. conflicts[].desc: rows 104, 200, 398, 409, 478, 514, 564, 666, 780, 870
 kept: the name a maker gave a power is gone after remove-institution: rows 256, 262, 306, 468, 573, 662, 989, 1048, 1054, 1220
@@ -36,7 +30,6 @@ receipt: content_boundaries, Content falls outside the custom generated-theme pr
 receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicViability.issues[].description: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
 receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicViability.issues[].message: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
 receipt: content_boundaries, Content falls outside the custom generated-theme profile. powerStructure.factions[].desc: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
-population: more people named than live there: rows 244, 766, 1670, 1914, 2106, 2374, 2490, 3046, 3370, 3372
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.primaryExports[]: rows 104, 656, 948, 1126, 1310, 1330, 1394, 1740, 2164, 2332
 receipt: resource_truth, The trade line says the opposite of the prosperity label beside it. economicState.situationDesc: rows 536, 715, 974, 998, 2307, 2334, 2447, 2670, 2706, 2870
 receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.primaryExports[]: rows 94, 834, 1056, 1379, 1430, 1472, 1566, 1738, 1904, 2260
@@ -77,13 +70,11 @@ change: remove-export fails inside (kind_failed): rows 1012, 1188, 2560, 2982, 3
 kept: the name a maker gave the government is gone after remove-crisis: rows 354, 674, 1231, 1326, 1646, 2498, 2528, 4322, 4808, 5174
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].institution.title: rows 362, 409, 470, 600, 809, 1171, 1542, 2624, 3276, 4204
 delta: add-crisis moves what it does not list, change powerStructure.factions[].backsShift: rows 388, 868, 1774, 1813, 2474, 2566, 3072, 3586, 4532, 5131
-receipt: structural, A miller needs grain: either from local farmland or via market access. structural.dependency_violation: rows 56, 914, 1076, 1220, 1525, 1962, 3453, 3782, 3913, 5094
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.incomeSources[].institution: rows 600, 809, 992, 2530, 3276, 3456, 4204, 4716, 5758, 6338
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.incomeSources[].source: rows 600, 809, 992, 2530, 3276, 3456, 4204, 4716, 5758, 6338
 delta: remove-institution moves what it does not list, change powerStructure.factions[].backsShift: rows 374, 868, 1382, 1842, 1962, 2243, 2532, 4218, 4966, 5674
 delta: remove-institution moves what it does not list, change powerStructure.factions[].power: rows 374, 868, 1382, 1842, 1962, 2243, 2532, 4218, 4966, 5674
 receipt: resource_truth, A chain prints a resource whose row refuses the town's access. economicState.activeChains[].resource: rows 14, 542, 1600, 1612, 2506, 3080, 3734, 3974, 4058, 5730
-receipt: structural, Regular markets require a designated space. Cannot hold a weekly market without a square. structural.dependency_violation: rows 613, 820, 926, 1360, 4229, 4336, 5364, 5651, 5850, 5946
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. resourceAnalysis.resourceConditions[].label: rows 300, 1740, 1750, 2390, 4220, 4760, 5370, 5580, 5660, 6380
 delta: add-crisis moves what it does not list, change npcs (order): rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
 delta: add-crisis moves what it does not list, change npcs[].goal: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
@@ -140,19 +131,14 @@ receipt: world_law_magic, Functional-magic claim in a world where magic does not
 change: rename-powers did not do what it was asked: rows 2012, 5082, 6046, 6408, 6652, 8652
 delta: add-crisis moves what it does not list, change npcs[].gender: rows 3344, 4042, 5042, 8460, 8766, 8916
 empty: nobody named: rows 1533, 4559, 5464, 5678, 6466, 7906
-receipt: structural, Tanning requires massive amounts of water for hide processing. structural.dependency_violation: rows 829, 2774, 5156, 5606, 6397, 8357
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].presentation.impression: rows 350, 600, 809, 1171, 4204, 9450
 twice: a person: rows 973, 2184, 3221, 6636, 7876, 7940
 receipt: content_boundaries, Content falls outside the custom generated-theme profile. npcs[].secret.what: rows 1078, 6070, 8960, 8988, 9814
 receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.customTradeLabels.exports[]: rows 405, 749, 3147, 6691, 6949
 receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.primaryExports[]: rows 405, 749, 3147, 6691, 6949
-receipt: structural, Colosseum-scale entertainment requires enormous investment and audience. structural.dependency_violation: rows 2272, 8936, 8978, 9455, 9818
 gone: crisis added and then not removable (crisis_not_held): rows 585, 5400, 6681, 7088
 kept: export added by the maker is gone after add-crisis: rows 174, 643, 3964, 4090
 receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.safetyProfile.safetyLabel: rows 312, 4975, 7229, 7847
-receipt: structural, Inner fortress requires outer defences. structural.dependency_violation: rows 4940, 5900, 7812, 8526
-receipt: structural, Sellsword district requires military infrastructure and sustained demand. structural.dependency_violation: rows 1792, 2824, 3334, 4940
-receipt: structural, Specialized gear suppliers follow adventurer concentration. structural.dependency_violation: rows 1792, 2824, 7659, 9076
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].presentation.behaviour: rows 350, 809, 1171, 4204
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].secret.what: rows 688, 809, 1171, 9450
 seat: the ruler's name is not the marked power's: rows 2894, 5464, 6284, 8400
@@ -170,8 +156,6 @@ receipt: content_boundaries, Content falls outside the heroic generated-theme pr
 receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicViability.issues[].description: rows 2978, 3132, 6496
 receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicViability.issues[].message: rows 2978, 3132, 6496
 receipt: content_boundaries, Content falls outside the heroic generated-theme profile. powerStructure.factions[].desc: rows 2978, 3132, 6496
-receipt: structural, Concentration of scholars requires educational infrastructure to attract them. structural.dependency_violation: rows 4995, 5958, 6780
-receipt: structural, Sewage infrastructure requires engineered water supply for flushing and drainage. structural.dependency_violation: rows 2368, 2585, 3814
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factionRelationships[].narrative: rows 2392, 4226, 7886
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. pressureSentence: rows 1730, 4174, 6120
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. spatialLayout.quarters[].desc: rows 2332, 6124, 8954
@@ -192,7 +176,6 @@ receipt: content_boundaries, Content falls outside the grounded generated-theme 
 receipt: content_boundaries, Content falls outside the grounded generated-theme profile. pressureSentence: rows 312, 7229
 receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicState.safetyProfile.safetyLabel: rows 3132, 6496
 receipt: narrative_quality, Sentence begins with a lower-case word. relationships[].description: rows 1641, 6120
-receipt: structural, Formal bardic training requires cultural infrastructure. structural.dependency_violation: rows 260, 2116
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.institutionalServices[].output: rows 2332, 3456
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.intent.long.target.id: rows 3276, 5194
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. relationships[].description: rows 362, 3276
@@ -222,11 +205,3 @@ receipt: content_boundaries, Content falls outside the grounded generated-theme 
 receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.primaryImports[]: rows 5815
 receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicState.customTradeLabels.imports[]: rows 6331
 receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicState.primaryImports[]: rows 6331
-receipt: structural, A bishop's seat requires 10,000+ population and an established congregational structure. structural.dependency_violation: rows 1216
-receipt: structural, Extraplanar commerce arrives through a permanent teleportation circle. No circle, no planar trade. structural.dependency_violation: rows 3970
-receipt: structural, Formal courts require civic authority to enforce judgements. structural.dependency_violation: rows 786
-receipt: structural, Large hospitals require wealthy religious backing and multiple orders. structural.dependency_violation: rows 7936
-receipt: structural, Large-scale incarceration requires an active judicial system. structural.dependency_violation: rows 8493
-receipt: structural, Medieval hospitals were run by religious orders as acts of charity. structural.dependency_violation: rows 7490
-receipt: structural, Specialized courts require large population and complex legal needs. structural.dependency_violation: rows 6746
-receipt: structural, Stable planar contact requires a permanent teleportation circle. No circle, no embassy. structural.dependency_violation: rows 3970

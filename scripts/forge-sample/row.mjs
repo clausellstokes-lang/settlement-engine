@@ -2,7 +2,7 @@
 import { makeChange, nextChange, openRow, sortsOf } from './changes.mjs';
 import { countMoved, countSettlement, headline } from './figures.mjs';
 import { clearPage, constraintsShown, forgeRow, layPage, press } from './forge.mjs';
-import { askedFor, beyondTheDelta, didAsAsked, plainPath, printedOf, printedWords, recordWords, sameRecord, sense, stillKept, whereApart } from './judges.mjs';
+import { asRuled, askedFor, beyondTheDelta, didAsAsked, plainPath, printedOf, printedWords, recordWords, sameRecord, sense, stillKept, whereApart } from './judges.mjs';
 import { takeEvents } from './collector.mjs';
 import { planOf } from './plan.mjs';
 import { freeTheMachine, seedTheMachine, stream } from './rng.mjs';
@@ -70,7 +70,7 @@ export async function runRow(number, count, how = {}) {
   const made = await forgeRow(plan);
   sendOn('forge', made.events);
   const t = made.settlement; const size = t?.tier ?? 'none'; const at = { row: number, size, sample };
-  const say = (/** @type {string} */ step, /** @type {Fault[]} */ found) => { if (found.length) { count.faults(found, { ...at, step }); for (const [k, w] of found) tell(`  ${step}: ${k}${w ? `  (${w})` : ''}`); } };
+  const say = (/** @type {string} */ step, /** @type {Fault[]} */ told_) => { const found = told_.map(([k, w]) => /** @type {Fault} */ ([asRuled(k, String(w ?? ''), step), w])); if (found.length) { count.faults(found, { ...at, step }); for (const [k, w] of found) tell(`  ${step}: ${k}${w ? `  (${w})` : ''}`); } };
   tell(`row ${number}: ${JSON.stringify(plan)}`);
   if (made.fault) say('forged', [[`throws at the forge: ${made.fault.message?.slice(0, 100)}`, String(made.fault.stack).slice(0, 300)]]);
   if (!t) { count.add(`not forged|${sample}|${made.refusal?.reason ?? made.refusal?.code ?? 'no code'}`); if (!made.fault) say('forged', [[made.refusal ? `refused at the forge: ${made.refusal.reason ?? made.refusal.code}` : 'refuses at the forge without a code', JSON.stringify(made.refusal)]]); return { forged: null, final: null, plan }; }

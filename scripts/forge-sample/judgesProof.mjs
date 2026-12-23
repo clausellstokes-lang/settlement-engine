@@ -1,6 +1,7 @@
 /** forge-sample/judgesProof.mjs: every judge catches its fault once on a planted one, and says nothing of it where it was not planted.  node scripts/forge-sample/judgesProof.mjs */
+import { addUp, counter, empty, read, variety } from './counts.mjs';
 import { forgeRow } from './forge.mjs';
-import { askedFor, beyondTheDelta, didAsAsked, printedWords, recordWords, sameRecord, sense, stillKept, whereApart, wordFaults } from './judges.mjs';
+import { askedFor, beyondTheDelta, didAsAsked, printedWords, recordWords, sameRecord, sense, stillKept, whereApart, wordFaults, asRuled } from './judges.mjs';
 import { planOf } from './plan.mjs';
 import { openSite, site } from './site.mjs';
 
@@ -78,4 +79,17 @@ const taken = site.door.applyTownChange(row, { kind: 'remove-institution', name:
   const held = new Map(); const [first] = town.powerStructure.factions; const t = structuredClone(town); t.powerStructure.factions[0].faction = 'The Quiet Hands'; t.institutions = t.institutions.slice(1); const gone = town.institutions[0].name;
   const clean = [...stillKept(held, { kind: 'rename-powers', renames: [[first.faction, 'The Quiet Hands']] }, t), ...stillKept(held, { kind: 'remove-institution', name: gone }, t), ...stillKept(held, { kind: 'remove-tie' }, t)].length;
   const right = !clean && stillKept(held, { kind: 'remove-tie' }, town).length === 2; if (!right) bad += 1; out(`${right ? 'caught' : 'MISSED'}  what a maker gave or took away, undone by a later change`); }
+for (const [kind, words, step, let_] of /** @type {Array<[string, string, string, boolean]>} */ ([
+  ['graph: A house carries more than one face. npcs[].institution', '', 'change 2: add-person', true], ['trade: a good both sold and bought', 'Alum', 'forged', true],
+  ['receipt: world_law_magic, Functional-magic claim. npcs[].role', '', 'change 3: add-person', true], ['receipt: world_law_magic, Functional-magic claim. npcs[].role', '', 'forged', false],
+  ['receipt: world_law_magic, Functional-magic claim. powerStructure.factions[].desc', '', 'change 3: add-import', false], ['graph: NPC references a missing power faction. npcs[]', '', 'change 1: choose-ruler', false],
+  ['receipt: resource_truth, A chain prints a resource whose row refuses the town', 'crossroads_position: road', 'forged', true], ['receipt: resource_truth, A chain prints a resource whose row refuses the town', 'iron_deposits', 'forged', false],
+  ['change: set-backs did not do what it was asked', 'Mill: Military 14 / 0', 'change 1: set-backs', true], ['change: set-backs did not do what it was asked', 'Mill: Manor 2 / 0, a power is gone', 'change 2: set-backs', false],
+])) { const right = asRuled(kind, words, step).startsWith('let be') === let_; if (!right) bad += 1; out(`${right ? 'caught' : 'MISSED'}  ${let_ ? 'let be' : 'still a fault'}: ${kind.slice(0, 70)}, ${step}`); }
+{ // two blocks added up read as one, and the bins hold every value
+  const one = empty(); const two = empty(); const whole = empty(); const values = Array.from({ length: 101 }, (_, i) => i);
+  for (const v of values) { counter(v % 2 ? one : two).spread('all', 'legitimacy', v); counter(whole).spread('all', 'legitimacy', v); counter(v % 2 ? one : two).same('x', String(v % 10)); }
+  const sum = addUp(addUp(empty(), one), two); const got = read(sum).all.legitimacy; const alike = variety(sum).x;
+  const right = JSON.stringify(got) === JSON.stringify(read(whole).all.legitimacy) && got[0] === 101 && got[1] === 50 && Math.abs(got[5] - 50) < 1 && Math.abs(got[4] - 10) < 1 && alike['pairs alike'] === 11 * 5 + 9 * 45 && alike.given === 101;
+  if (!right) bad += 1; out(`${right ? 'caught' : 'MISSED'}  the spread of a figure and the answers alike, over two blocks  ${JSON.stringify([got, alike['pairs alike']])}`); }
 out(bad ? `${bad} judges missed` : 'every judge caught its planted fault'); process.exit(bad ? 1 : 0);

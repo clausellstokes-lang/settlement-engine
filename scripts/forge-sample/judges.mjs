@@ -221,7 +221,7 @@ export function didAsAsked(change, before, after, left) {
   if (change.kind === 'choose-government' && site.record.governmentNameOf(after) !== change.name && !list(site.governments.governmentChoicesOf(after)).some((r) => r.on && r.id === change.name)) not(`${change.name} / ${site.record.governmentNameOf(after)}`);
   if (change.kind === 'rename-government' && site.record.governmentNameOf(after) !== change.to) not(`${change.to} / ${site.record.governmentNameOf(after)}`);
   if (change.kind === 'rename-powers') for (const [, to] of change.renames) if (!list(after.powerStructure?.factions).some((f) => f.faction === to)) not(to);
-  if (change.kind === 'set-backs') { const now = site.backs.houseBackPointsOf(after, change.house); const want = new Map(change.split); const got = new Map(list(now?.listed).map((n, i) => [n, now.split[i]])); for (const [n, v] of want) if ((got.get(n) ?? 0) !== v) { not(`${change.house}: ${n} ${v} / ${got.get(n) ?? 0}`); break; } }
+  if (change.kind === 'set-backs') { const now = site.backs.houseBackPointsOf(after, change.house); const want = new Map(change.split); const got = new Map(list(now?.listed).map((n, i) => [n, now.split[i]])); for (const [n, v] of want) if ((got.get(n) ?? 0) !== v) { not(`${change.house}: ${n} ${v} / ${got.get(n) ?? 0}${got.has(n) || !list(before.powerStructure?.factions).some((f) => f.faction === n) ? '' : ', a power is gone'}`); break; } }
   for (const [kind, rows] of /** @type {const} */ ([['remove-event', after.history?.historicalEvents], ['remove-tension', after.history?.currentTensions], ['remove-tie', after.relationships], ['remove-quarrel', after.conflicts]])) if (change.kind === kind) { const was = { 'remove-event': before.history?.historicalEvents, 'remove-tension': before.history?.currentTensions, 'remove-tie': before.relationships, 'remove-quarrel': before.conflicts }[kind]; if (list(rows).length !== list(was).length - 1) not(change.id); }
   if (change.kind === 'set-person-attribute' && change.attribute === 'name' && change.value && !list(after.npcs).some((p) => p.id === change.id && String(p.name).includes(change.value))) not(change.value);
   return out;
@@ -256,4 +256,18 @@ export function stillKept(held, change, t) {
   if (change.kind === 'rename-powers') for (const [from, to] of change.renames) held.set(`power:${to}`, { kind: 'power', from, name: to });
   if (change.kind === 'rename-government') held.set('government', { kind: 'government', name: change.to });
   return out;
+}
+
+/** What the chair has ruled no fault: counted apart, under "let be", so that a kind which grows is still seen. */
+const LET_BE = /** @type {Array<[RegExp, string]>} */ ([
+  [/^graph: A house carries more than one face/, 'a second person of a house is offered on purpose'], [/^trade: a good both/, 'a place may need more than it makes, or trade both ways'],
+  [/^population: more people named/, 'a tiny place'], [/^graph: Conflict references a missing power/, 'a conflict keeps the power by its name'],
+  [/^asked: a forced institution does not stand|Explicitly required institution is absent/, 'the page says beforehand what it can'],
+]);
+/** A step a maker made by hand may bring what the forge would not. The powers and the seat are the forge's own answer to it and stay judged. */
+const BY_HAND = /world_law_magic|content_boundaries|receipt: structural|receipt: resource_truth, A (chain|trade list)|^magic off: an institution/;
+/** @param {string} kind @param {string} words @param {string} step @returns {string} the kind, or the kind as one let be */
+export function asRuled(kind, words, step) {
+  const why = LET_BE.find(([at]) => at.test(kind))?.[1] ?? (/whose row refuses/.test(kind) && /crossroads/.test(words) ? 'a crossroads on a road' : /^change \d/.test(step) && BY_HAND.test(kind) && !/powerStructure\.factions/.test(kind) ? 'by the maker\'s own hand' : /^change: set-backs did not/.test(kind) && !/a power is gone/.test(words) ? 'a slider may change which power leads its kind' : '');
+  return why ? `let be (${why}): ${kind}` : kind;
 }
