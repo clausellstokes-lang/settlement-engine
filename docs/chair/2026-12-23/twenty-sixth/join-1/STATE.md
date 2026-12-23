@@ -1,7 +1,7 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: the forge, RUN 6 to RUN 10, DIAL 4 and the held lines are in; the other lanes are awaited.
+- Under way: the forge, RUN 6 to RUN 10, RUN 12, DIAL 4 and the held lines are in; the other lanes are awaited.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -14,6 +14,7 @@
 - lane/run-7-2026-12-23 at 475d6e11f0: no conflict.
 - lane/dial-4-2026-12-23 at f767f19bde: no conflict.
 - lane/run-10-2026-12-23 at 08f0a42487: no conflict. Both it and DIAL 4 moved the two presumption registers; they are read again by their doors in the first closing step.
+- lane/run-12-2026-12-23 at 1de9087a28: no conflict.
 
 ## MEASURED
 
