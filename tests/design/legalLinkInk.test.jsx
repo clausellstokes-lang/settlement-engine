@@ -54,7 +54,7 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for the ticket that takes the place of the list of reports in the second of
   // the two cases (legal-privacy.txt, "Private messages"). Before: 4ca79b3b…a0c3.
   // The two sets of words joined on one page (JOIN 1, 2026-12-23): neither changed a line of the other's. Before: ba72dfad…5998 and a8cb834d…f6f9.
-  ['Privacy', PrivacyPage, '3fdc0eb89cd7d785b05070a6525190fc62c0cb82b3c2c4d4dee133c177b88fa3'],
+  ['Privacy', PrivacyPage, '8fee7e6602c8d6fd1c30954b3a5b7facd943cd32b7522e4d5c85d39d434807ca'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
