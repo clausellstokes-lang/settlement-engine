@@ -117,7 +117,7 @@ function makeDoor(profile: Row = {}, plans: Row[] = []) {
   /** The platform knows the token, or no longer does. */
   const session = { known: true };
   const press = (body: Row, signedIn = true) => handleCreateCheckout(
-    new Request('https://edge/create-checkout', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(signedIn ? { Authorization: 'Bearer jwt' } : {}) }, body: JSON.stringify(body) }),
+    new Request('https://edge/create-checkout', { method: 'POST', headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...(signedIn ? { Authorization: 'Bearer jwt' } : {}) }, body: JSON.stringify(body) }),
     {
       stripeClient, adminClient: () => client, rateLimit: () => Promise.resolve(true),
       userClient: () => ({ auth: { getUser: () => Promise.resolve(session.known ? { data: { user: { id: ME, email: 'me@example.test' } }, error: null } : { data: { user: null }, error: { message: 'signed out' } }) }, rpc: () => Promise.resolve({ data: false, error: null }) }),

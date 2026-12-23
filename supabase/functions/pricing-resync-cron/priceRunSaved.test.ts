@@ -48,7 +48,7 @@ async function run(save: Save, applyCreditCosts = true) {
     },
   };
   const res = await handlePricingResyncCron(
-    new Request('https://edge/pricing-resync-cron', { method: 'POST', headers: { 'x-cron-secret': SECRET } }),
+    new Request('https://edge/pricing-resync-cron', { method: 'POST', headers: { 'User-Agent': 'pg_net/0.14.0', 'x-cron-secret': SECRET } }),
     {
       envSecret: () => SECRET, adminClient: () => client, now: () => NIGHT,
       fetchText: (url) => Promise.resolve(url.endsWith('.md') ? PRICE_PAGE : 'no prices here'),

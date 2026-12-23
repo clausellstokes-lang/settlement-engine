@@ -16,10 +16,12 @@
  *   - UA is read from `user-agent`. Falls back to ''.
  *   - `denyObviousBot` checks the UA against a small allowlist of
  *     legitimate bots (Stripe, Supabase, monitoring) — those are
- *     accepted. Everything else matching the deny list is rejected.
+ *     accepted. Everything else matching the deny list, and a request
+ *     that says no name at all, is rejected.
  *
  * The bot list is conservative: it only matches strings that are
- * clearly bots ("bot", "crawler", "spider", common scraping tools).
+ * clearly programs ("bot", "crawler", "spider", common tools that fetch,
+ * AI programs). Link previews ask none of the doors that read it.
  * It does NOT match all browsers — that would create a denial-of-
  * service vector if a Chrome update changed its UA string. False
  * negatives (real bots that get through) are cheaper than false
@@ -62,21 +64,57 @@ const OBVIOUS_BOT_PATTERNS = [
   /\bplaywright\b/i,
   /\bpuppeteer\b/i,
   /\bautomation\b/i,
+  /headless/i,
+  /phantomjs/i,
+  // A name that ends in "bot", as most of them do. CUBOT is a make of telephone.
+  /(?<!\bcu)bot\b/i,
+  // Libraries and tools that fetch. A name that is also an ordinary word is held to the start.
+  /libcurl/i,
+  /\baiohttp\b/i,
+  /\burllib3\b/i,
+  /\bscrapy\b/i,
+  /\bokhttp\b/i,
+  /^node\b/i,
+  /^undici\b/i,
+  /^got\b/i,
+  /\bsuperagent\b/i,
+  /^deno\b/i,
+  /^bun\b/i,
+  /\breqwest\b/i,
+  /guzzlehttp/i,
+  /\bfaraday\b/i,
+  /\bhttpie\b/i,
+  /powershell/i,
+  /\bcolly\b/i,
+  /\bhttrack\b/i,
+  /\belectron\//i,
+  // AI programs whose names end otherwise
+  /\bchatgpt-user\b/i,
+  /\bclaude-(user|agent)\b/i,
+  /\bperplexity-user\b/i,
+  /\bgoogle(other|-extended|-agent|-gemininotebook)\b/i,
+  /\bmeta-external(agent|fetcher)\b/i,
+  /\bamzn-user\b/i,
+  /\bmistralai-/i,
+  /\bbytespider\b/i,
+  /\bcohere-ai\b/i,
+  /\bfirecrawlagent\b/i,
 ];
 
 /**
  * Bots we deliberately accept. These are infra integrations we depend
  * on — blocking them would break webhooks / monitoring / e2e tests.
  *
- * Pattern: longer-than-substring matches so a deceptive UA "stripe-
- * bot-scraper" doesn't slip through on "stripe".
+ * Each is held to the START of the name, so that naming one of them
+ * further on allows nothing.
  */
 const ALLOWED_BOT_PATTERNS = [
   /^Stripe\//i,            // Stripe's own webhook UA
-  /Supabase/i,             // Supabase health checks
-  /UptimeRobot/i,           // monitoring
-  /Pingdom/i,               // monitoring
-  /BetterStack/i,           // monitoring
+  /^pg_net\//i,            // our database's timed jobs
+  /^Supabase/i,            // Supabase health checks
+  /^(Mozilla\/5\.0[ +]\(compatible; ?)?UptimeRobot\//i, // monitoring
+  /^Pingdom/i,              // monitoring
+  /^Better ?Stack/i,        // monitoring
 ];
 
 export type RequestMeta = {
@@ -88,7 +126,7 @@ export type RequestMeta = {
 
 /** A pattern's readable name: `/\bpython-requests\b/i` -> `python-requests`. */
 function patternLabel(rx: RegExp): string {
-  return rx.source.replace(/\\b/g, '').replace(/^\^/, '').replace(/\\\//g, '');
+  return rx.source.replace(/\(\?<!.*?\)/g, '').replace(/\\b/g, '').replace(/^\^/, '').replace(/\\\//g, '');
 }
 
 /**
@@ -124,7 +162,8 @@ export function readRequestMeta(req: Request): RequestMeta {
   const ua = h.get('user-agent') || '';
 
   const isAllowedBot = ALLOWED_BOT_PATTERNS.some(rx => rx.test(ua));
-  const isObviousBot = !isAllowedBot && OBVIOUS_BOT_PATTERNS.some(rx => rx.test(ua));
+  // Every browser and every program of ours says a name.
+  const isObviousBot = !isAllowedBot && (ua.trim() === '' || OBVIOUS_BOT_PATTERNS.some(rx => rx.test(ua)));
   return { ip, ua, isObviousBot, isAllowedBot };
 }
 

@@ -26,7 +26,7 @@ const { handleFounderTransfer, hashToken, __resetRateCacheForTest } = await impo
 scopedEnv.release();
 
 const req = (body: unknown, headers: Record<string, string> = { Authorization: 'Bearer jwt' }) =>
-  new Request('https://edge/founder-transfer', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+  new Request('https://edge/founder-transfer', { method: 'POST', headers: { 'User-Agent': 'Mozilla/5.0', 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
 
 /** Configurable stubs. rpcData maps fn → return value; tables maps table → the row a
  *  select resolves. sessionRow feeds current_account_session (null = missing → allow). */
@@ -401,7 +401,7 @@ function makeRunDueDeps(cfg: {
 const dueReq = (secret: string | null) =>
   new Request('https://edge/founder-transfer', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', ...(secret !== null ? { 'x-cron-secret': secret } : {}) },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'content-type': 'application/json', ...(secret !== null ? { 'x-cron-secret': secret } : {}) },
     body: JSON.stringify({ action: 'run_due' }),
   });
 

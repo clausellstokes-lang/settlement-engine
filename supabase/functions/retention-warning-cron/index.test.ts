@@ -116,7 +116,7 @@ const NOW = () => "2026-07-01T00:00:00.000Z";
 const enabledCfg = { enabled: true, url: "u", secret: "s", warnWindowDays: 14 };
 
 function req(method = "POST", secret: string | null = SECRET) {
-  const headers = new Headers();
+  const headers = new Headers({ "User-Agent": "pg_net/0.14.0" });
   if (secret !== null) headers.set("x-cron-secret", secret);
   return new Request("https://x/retention-warning-cron", { method, headers });
 }

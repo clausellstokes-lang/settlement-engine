@@ -424,12 +424,18 @@ export async function handleSendEmail(
     return new Response("ok", { headers: corsHeaders });
   }
 
-  const guard = botGuard(req, "send-email");
-  if (guard.reject) return guard.reject;
+  // The nightly sweep calls from a function, under its runtime's name: a call that carries the sweep's header is asked for
+  // its secret, below, in place of its name. Under any other template the name is asked after all.
+  const sweeps = Boolean(req.headers.get(SWEEP_SECRET_HEADER));
+  const refused = () => botGuard(req, "send-email").reject;
+  const reject = sweeps ? null : refused();
+  if (reject) return reject;
   const ip = edgeClientIp(req);
 
   try {
     const { template, payload = {}, recipient = null } = await req.json();
+    const lateReject = sweeps && template !== SWEEP_TEMPLATE ? refused() : null;
+    if (lateReject) return lateReject;
 
     // Template validation
     if (!template || !TEMPLATES[template]) {

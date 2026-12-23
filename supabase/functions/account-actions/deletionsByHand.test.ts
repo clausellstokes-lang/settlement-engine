@@ -46,7 +46,7 @@ function makeDesk(o: { role?: string; email?: string; stands?: boolean | null } 
   const press = (body: Row = {}, authorization = bearer(0)) => handleAccountActions(
     new Request('https://edge/account-actions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: authorization },
+      headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: authorization },
       body: JSON.stringify({ action: 'process_deletions', confirm: { typedDeletionPhrase: PHRASE }, ...body }),
     }),
     {

@@ -62,7 +62,7 @@ function makeSeat(profile: Row | null, refuse: { read?: boolean; write?: boolean
     const res = await handleFounderTransfer(
       new Request('https://edge/founder-transfer', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
+        headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
         body: JSON.stringify({ action: 'nominee_confirm', case_id: 'case-1', code: '123456' }),
       }),
       {
