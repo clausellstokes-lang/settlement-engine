@@ -35,7 +35,9 @@ beforeAll(async () => {
 
 describe('the safety profile names only a force that stands (item 3)', () => {
   test('RED-FIRST #640: no "A mercenary company provides enforcement" where a town watch stands', () => {
-    const s = birth('rr2s-town-indebted-port-1');
+    // RE-AIMED 2026-12-23 (DIAL 5): rr2s-town-indebted-port-1 -> -22, a town with a Town watch and a hired body, no garrison, whose guard line is written below
+    // the hired body's branch (so it would print there without the cure); what stands where (3d53e4737e) moved it
+    const s = birth('rr2s-town-indebted-port-22');
     const d = defenceOf({ institutions: s.institutions });
     expect(d.watch && d.mercenary, 'anchored: a watch and a hired body stand').toBe(true);
     expect(s.economicState.safetyProfile.guardEffectivenessDesc.startsWith('A mercenary company provides enforcement')).toBe(false);
@@ -46,7 +48,8 @@ describe('the safety profile names only a force that stands (item 3)', () => {
   });
 
   test('RED-FIRST #104: no "Local enforcement is present" where no garrison, watch or militia stands', () => {
-    const s = birth('rr2s-thorp-calm-port-1');
+    // RE-AIMED 2026-12-23 (DIAL 5): rr2s-thorp-calm-port-1 reads Very Safe now, -> -0, the lowest of the family with no force that reads Safe; the safety word (d2c40b09df)
+    const s = birth('rr2s-thorp-calm-port-0');
     const d = defenceOf({ institutions: s.institutions });
     expect(d.garrison || d.watch || d.militia, 'anchored: no force stands').toBe(false);
     expect(s.economicState.safetyProfile.safetyLabel, 'anchored: the Safe line').toBe('Safe');
