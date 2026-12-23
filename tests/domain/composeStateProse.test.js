@@ -352,7 +352,10 @@ describe('⭐ THE BASE-SIDE SYNTHESIS — every recorded cell, against the compo
       // c6e8a4ad6 alone moved the count, 72 -> 60 (2482faa60 reads 72; the mover is bf718398e — reverting it alone on the
       // merge restores 72, reverting 46459cb16 alone does not). The DRAW did not move; the REACH did: the food change lands
       // the run on governanceFractured worlds less often. DS-DEF-8 and DS-ECO-6 are reached with 0 cells apart.
-      'DS-POW-1 :: governanceFractured true': { cells: 60, coordinates: ['vid 4 / index 3'] },
+      // THE FORGE STANDS (2026-12-23, c603fdb687; the owner's signing of 2026-12-20, 19:28:49 UTC), re-declared BY IDENTITY: 60 -> 85. MEASURED by
+      // this arm: the same coordinate; 12 of the 25 are the two African-inspired cultures' cells (six a culture); the other 13 are one cell more in
+      // each of eleven older cultures and two in the Germanic, where the forge deals the government fractured once more.
+      'DS-POW-1 :: governanceFractured true': { cells: 85, coordinates: ['vid 4 / index 3'] },
       // W2-WRITE round 1, the cold list's corpus variants (2026-11-13), declared BY IDENTITY: the pool's player face, which
       // was one canonical line, gains two lines for a town with organised crime (v4, v5 `organised crime`, appended
       // after the three dm-only lines), so the cells where the run reaches such a town and draws v4 read vid 4 at
@@ -364,7 +367,9 @@ describe('⭐ THE BASE-SIDE SYNTHESIS — every recorded cell, against the compo
       // its hand-back's row 9a.hands) declares v4 `crime: ≥ organized` where it read `organised crime`, so where a recorded
       // cell's town has organised crime below that band v4 is refused and the draw reaches v5 (`[street · organised crime]`)
       // at player index 2. The same 172 cells, one coordinate more. MEASURED by this arm at the frozen tree (70e557d5b).
-      'DS-ECO-6 :: TIER: minor shadow activity (≥3)': { cells: 172, coordinates: ['vid 4 / index 1', 'vid 5 / index 2'] },
+      // THE FORGE STANDS (2026-12-23), re-declared BY IDENTITY: 172 -> 200, the same two coordinates. MEASURED by this arm: the 28 more are the two
+      // African-inspired cultures' own cells (14 a culture); no other culture's count moves.
+      'DS-ECO-6 :: TIER: minor shadow activity (≥3)': { cells: 200, coordinates: ['vid 4 / index 1', 'vid 5 / index 2'] },
     };
     /** @type {Record<string, { cells: number, coordinates: string[] }>} */
     const measuredApart = {};
