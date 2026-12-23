@@ -18,6 +18,7 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 967fc90e9b what a place sells and buys): the lowest seed of the same family that shows the row by itself, searched over 400: r2r-city-7 -> r2r-city-9 (a company for hire stands in 7)
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @type {Map<string, any>} */
@@ -46,9 +47,11 @@ describe('the hire service needs a company for hire (row 03905)', () => {
     expectNoSeedFailures(collectSeedFailures([
       ['r2r-city-2', 'Legal services (contracts, notarial)'],
       ['r2r-city-3', 'Financial services (letters of credit)'],
-      ['r2r-city-7', 'Legal services (contracts, notarial)'],
+      ['r2r-city-9', 'Legal services (contracts, notarial)'],
     ], ([seed, keep]) => {
       const town = birth(seed);
+      const names = town.institutions.map((/** @type {any} */ i) => String(i.name));
+      expect([names.some((n) => /city watch|garrison/i.test(n)), names.filter((n) => /mercenary quarter|free company hall|hireling hall|hired blades/i.test(n))], `premise: ${seed}: a watch or a garrison stands and no company for hire`).toEqual([true, []]);
       expectAbsentWithAnchor(serviceOutputs(town), 'Armed escort & mercenary hire', 'Legal services', 'GONE');
       expectAbsentWithAnchor(exportsOf(town), 'Military contract services', keep, 'GONE');
       expect(exportsOf(town), 'KEEP').toContain(keep);

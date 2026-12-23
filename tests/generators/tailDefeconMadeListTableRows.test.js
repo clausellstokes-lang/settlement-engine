@@ -20,6 +20,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 967fc90e9b what a place sells and buys): the lowest seed of the same family that shows the row by itself, searched over 400: KEEP r2r-metropolis-19 -> 25 (glass, Window glass), r2r-town-12 -> 42 (Fine wool cloth)
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's birth (the r2r- and r2s- arms). @param {string} seed */
@@ -62,10 +63,10 @@ const KEEP = [
   ['r2r-town-19', 'processed textiles', 'Weavers'],
   ['r2r-town-0', 'Processed textiles', 'Weavers'],
   ['r2r-village-6', 'Finished clothing', 'Tailor'],
-  ['r2r-metropolis-19', 'glass', 'Glassmakers'],
-  ['r2r-metropolis-19', 'Window glass', 'Glassmakers'],
+  ['r2r-metropolis-25', 'glass', 'Glassmakers'],
+  ['r2r-metropolis-25', 'Window glass', 'Glassmakers'],
   ['r2r-town-15', 'pottery', 'Potter'],
-  ['r2r-town-12', 'Fine wool cloth', 'Weavers'],
+  ['r2r-town-42', 'Fine wool cloth', 'Weavers'],
 ];
 /** the export side: (seed, the good no house makes, a good the town still exports) */
 const GONE_EXPORT = [
@@ -85,8 +86,8 @@ describe('D33: flour, textiles, glass and pottery are made only where a house of
   });
   test('each KEEP town still lists the good its house makes (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP, ([seed, good, house]) => {
-      expect(madeIn(seed), `${seed} still lists "${good}"`).toContain(good);
       expect(town(seed).institutions.map((/** @type {any} */ i) => String(i.name)).some((n) => n.includes(house)), `${seed}: its ${house} stands`).toBe(true);
+      expect(madeIn(seed), `${seed} still lists "${good}"`).toContain(good);
     }), 'D33: every KEEP town still lists the good, and its house stands');
   });
   test('each GONE_EXPORT town exports no good no house makes; it still exports its own (every row)', () => {

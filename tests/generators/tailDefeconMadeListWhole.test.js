@@ -30,6 +30,7 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-36 -> r2r-village-104
 
+// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 967fc90e9b what a place sells and buys): the lowest seed of the same family that shows the row by itself, searched over 400: GONE_A r2r-town-21 -> 47 (a bowyer stands in 21), r2r-town-19 -> 49, r2r-village-14 -> 130 (an inn stands in 14; 26 is a row already); KEEP_A r2r-village-55 -> 297
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The census's birth (the r2r- and r2s- arms). @param {string} seed */
@@ -57,10 +58,10 @@ const GONE_A = [
   // RE-KEYED BY IDENTITY (SEAM-ECON item 6, 2026-11-17; BRIEF-BAR6-SEAM rule S5): BAR6-RECORD's declared cure (b) lists the
   // leatherworkers' goods only beside a cobbler, so this town (a tanner, no cobbler) no longer makes its sibling 'Leather
   // goods'; the same town and the same unmade good are kept, beside a good it still makes (its cooper's).
-  ['r2r-town-21', 'Arrows (sheaf)', 'Barrels and containers'],          // no bowyer
+  ['r2r-town-47', 'Arrows (sheaf)', 'Barrels and containers'],          // no bowyer
   ['r2r-village-6', 'Dyed cloth', 'Preserved foods'],                   // a Tailor, no dyer
-  ['r2r-town-19', 'Dyed cloth', 'Finished clothing'],                   // Weavers and a Tailor's guild, no dyer
-  ['r2r-village-14', 'Hospitality for travellers', 'Salted fish'],      // no inn, tavern, alehouse, bath, waystation
+  ['r2r-town-49', 'Dyed cloth', 'Finished clothing'],                   // Weavers and a Tailor's guild, no dyer
+  ['r2r-village-130', 'Hospitality for travellers', 'Ale (barrel)'],    // no inn, tavern, alehouse, bath, waystation
   ['r2r-village-26', 'Hospitality for travellers', 'Medical care (basic)'], // a divine Healer, no inn
   ['r2r-hamlet-6', 'Quality tools and weapons', 'iron'],                // no smith or metalworker
   ['r2r-hamlet-40', 'Advanced weapons and armor', 'Honey and beeswax'], // no smith or metalworker
@@ -68,11 +69,13 @@ const GONE_A = [
   ['r2r-city-19', 'Ship construction', 'Information brokerage'],       // no shipyard or boatyard
   ['r2r-city-19', 'Ocean-going vessels', 'Information brokerage'],     // no shipyard
 ];
+/** the re-keyed GONE_A rows ask something only where a chain of the town makes the good and no house of the table stands: asserted first (seed, the house it lacks) */
+const NO_HOUSE = /** @type {Record<string, RegExp>} */ ({ 'r2r-town-47': /bowyer/i, 'r2r-town-49': /dyer/i, 'r2r-village-130': /\binn\b|tavern|ale ?house|bath|waystation|caravanserai/i });
 /** (a) (seed, the good, the house that makes it there) */
 const KEEP_A = [
   ['r2r-village-104', 'Barrels and containers', 'Cooper'],
   ['r2r-village-29', 'Bows and crossbows', 'Bowyer'],
-  ['r2r-village-55', 'Dyed cloth', 'Dyer'],
+  ['r2r-village-297', 'Dyed cloth', 'Dyer'],
 ];
 
 /** (b) (seed, the raw the record names unexploited, a good the town still makes) */
@@ -131,6 +134,11 @@ test('D30 (b): the made list\'s terrain check is the exploitation record\'s own,
 describe('D30 (a): a made good is listed only where a house of the whole table makes or works it', () => {
   test('each GONE_A town lists no unmade good; it still makes its own (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(GONE_A, ([seed, gone, still]) => {
+      if (NO_HOUSE[seed]) {
+        const s = birth(seed);
+        expect(s.economicState.activeChains.some((/** @type {any} */ c) => c.outputs.includes(gone)), `premise: ${seed}: a chain here makes "${gone}"`).toBe(true);
+        expect(s.institutions.map((/** @type {any} */ i) => String(i.name)).filter((/** @type {string} */ n) => NO_HOUSE[seed].test(n)), `premise: ${seed}: no house works "${gone}"`).toEqual([]);
+      }
       const list = madeIn(seed);
       expectAbsentWithAnchor(list, gone, still, `${seed}: the unmade good, beside a good the town makes`);
       expect(list, `${seed} lists no "${gone}"; it still makes "${still}"`).toContain(still);
@@ -138,8 +146,8 @@ describe('D30 (a): a made good is listed only where a house of the whole table m
   });
   test('each KEEP_A town still lists the good its house makes (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(KEEP_A, ([seed, good, house]) => {
-      expect(madeIn(seed), `${seed} still lists "${good}"`).toContain(good);
       expect(birth(seed).institutions.map((/** @type {any} */ i) => String(i.name)).some((n) => n.includes(house)), `${seed}: its ${house} stands`).toBe(true);
+      expect(madeIn(seed), `${seed} still lists "${good}"`).toContain(good);
     }), 'D30 (a): every KEEP_A town still lists the good, and its house stands');
   });
 });

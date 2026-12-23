@@ -29,7 +29,9 @@ const cfgFor = (seed) => {
 };
 /** @param {string} seed @returns {string} the safety profile's guard line and its crime lines, joined */
 const safetyOf = (seed) => {
-  const sp = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} }).economicState?.safetyProfile || {};
+  const s = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
+  if (seed === POOR_ROAD_WATCH) poorRoad = s;
+  const sp = s.economicState?.safetyProfile || {};
   return [sp.guardEffectivenessDesc, ...(sp.crimeTypes || []).map((c) => `${c.type}: ${c.desc}`)].join('\n');
 };
 
@@ -44,7 +46,9 @@ const CURED = [
   ['r2s-mass_migration-thorp-3', 'Lodging and a way onward', 'black market passage: A way onward, sold quietly to newcomers who were told to move on.'],
   // 2026-11-15 BAR2-LABELS-2 LB4 (the chair's grant LB7): the anchor re-keyed by its identity, the same slot of the same town. r2r-town-9's military
   // gate is 0.88 (Moderate), so its guard line is the irregular-pay line now ("well paid" only at a gate of 1, safetyLineTruth.js :: payTruth).
-  ['r2r-town-9', 'keep what rounds they can while the supplies they need are cut off', 'The garrison and town watch are disciplined but resource-constrained: motivated with inadequate equipment and irregular pay.'],
+  // RE-KEYED BY IDENTITY 2026-12-23 (RUN 17; 3d53e4737e what stands where): the same town still shows the case (a watch whose supply is critical on a poor road, no
+  // crisis; no town of 400 shows it with a garrison), but its garrison is gone, so both sentences name its force today, the town watch alone
+  ['r2r-town-9', 'keeps what rounds it can while the supplies it needs are cut off', 'The town watch is disciplined but resource-constrained: motivated with inadequate equipment and irregular pay.'],
 ];
 // [seed, a true sibling that must still print]
 const KEPT = [
@@ -52,6 +56,10 @@ const KEPT = [
   ['r2r-thorp-11', "war profiteering: Whatever the army's buyers will take is sold to them dear"],
   ['r2r-hamlet-5', 'Deserters passing through need food and discretion, and some here give both.'],
 ];
+/** the row of r2r-town-9 asks something only here: the watch's supply is critical, no crisis stands, and the town watch is its one force */
+const POOR_ROAD_WATCH = 'r2r-town-9';
+/** @type {any} */
+let poorRoad;
 const TEXT = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();
@@ -62,6 +70,11 @@ describe('V3: the seven safety lines say only what their town bears', () => {
   test('each CURED row: the old line does not print; its twin does (every row)', () => {
     expectNoSeedFailures(collectSeedFailures(CURED, ([seed, gone, instead]) => {
       const t = TEXT.get(seed);
+      if (seed === POOR_ROAD_WATCH) {
+        expect([].concat(poorRoad.stress || []), `premise: ${seed}: no crisis`).toEqual([]);
+        expect(poorRoad.institutions.filter((/** @type {any} */ i) => /watch|garrison/i.test(i.name)).map((/** @type {any} */ i) => i.name), `premise: ${seed}: the town watch alone`).toEqual(['Town watch']);
+        expect(poorRoad.economicState.tradeDependencies.some((/** @type {any} */ d) => d.institution === 'Town watch' && d.severity === 'critical' && !/^Supply route severed/.test(d.impact)), `premise: ${seed}: its supply critical, no route severed`).toBe(true);
+      }
       expectAbsentWithAnchor(t, gone, instead, seed);
       expect(t, `${seed}: "${gone}" does not print; "${instead}" does`).toContain(instead);
     }), 'every CURED row: the safety line says only what its town bears');
