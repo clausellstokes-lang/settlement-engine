@@ -1,0 +1,11 @@
+tests/generators/generationDialMetamorphic.test.js
+tests/domain/editKit/readyTexts.test.js
+tests/security/crisisMovesReaders.pglite.test.js
+tests/generators/seatAloneOnTheList.test.js
+tests/domain/seat/savedTownKeepsItsFigures.large.test.js
+tests/domain/customContentPresentationClaims.test.js
+tests/security/balanceReadFaster.pglite.test.js
+tests/generators/laterStepsOneSeat.test.js
+tests/domain/customContentMechanicalClaims.test.js
+tests/generators/routeTerrainResources.test.js
+tests/ui/renameHidesWhole.test.js

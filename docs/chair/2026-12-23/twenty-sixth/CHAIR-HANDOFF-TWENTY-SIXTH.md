@@ -165,3 +165,36 @@
 - 8. FOR AFTER THE OPENING, new: Back does not bring a draft back once one leaves the Forge from its first tab (the draft is kept); the
   ragged lower edge of the black bar repeats half way at a wide window; the developer page has no total of how often the die was pressed;
   a suggestion is not counted when the whole browser tab is closed.
+
+## AC-4 (10:43 UTC, 2026-12-23). The recording and the red tests are done; what the end of the join takes, with its tools
+
+- 1. NO NEW WORD OF THE OWNER since 08:49. Shown to them since AC-3: the black bar and the threads; sixteen pictures of the edit, add
+  and change pages; the page of new ready lines L55 to L3181 ("strike any of them by its number"); the crises page; the usage totals;
+  the mailbox on a computer and a phone. ONE QUESTION IS OPEN WITH THEM: the stored story of espionageRiderDormancyFence ("toward",
+  "towards"). DIAL 2 measured it once more after its last cures: the same two hashes as in its first report. Only after their yes, by the
+  chair's own hand, a commit of its own.
+- 2. ENDED SINCE AC-3: MESSAGES 2 (422be1a927, joined), DIAL 2 (c85782d461, with RUN 11's second end in it, joined), RUN 13 (fd2eeb4d7b,
+  sent to the join). STILL AT WORK: DIAL 3 (its lists once more on DIAL 2's tip), JOIN 1, and one new seat, CENSUS 1
+  (`seats/SEAT-CENSUS-1.txt`): the page clash census counted whole on the forge as it opens.
+- 3. RULINGS on DIAL 2's entries: its 1 and 5 are CENSUS 1's; its 2, the tuning inventory's readers, goes through that inventory's own door
+  at the close, readers alone, no value; its 3 accepted; its 4 cured. On RUN 13's entry (the landing's fourth sheet, its lower edge): left
+  as it is, for after the opening.
+- 4. THE CHAIR'S LAST CURES are lane/last-cures-2026-12-23, merged last by JOIN 1. It holds the legal lines at their newest tip (three more
+  sentences put right on Privacy, on closing an account and on the download of one's data), plain names for the fields on the developer
+  page, the status page (checkout is "Not open yet" while purchases are closed) and the formatting bar. THE CHAIR'S READING of money,
+  sign-in, consent and legal lines is done over the whole site; what was not true is put right in words.
+- 5. THE THREE SIGNATURES are rehearsed on the copy of the second early run: sixty-one cases of five files green. Tools and steps:
+  `tools/README.md` beside this file. A second file in the list of label joins (crisisMovesUnsaid.js) is cured in the code, step 0, and
+  not signed: the owner's yes covers one row.
+- 6. A FOURTH CHECK, sovereigntyLightingContract, has two limits on tests that hide behind a table; the site's tests stood at 246 files
+  against 106 and at more inline tables than 50. No limit is raised. 161 files are rewritten by `tools/eachrow.mjs`: one test that walks
+  every row and names each row that fails; every row still runs. Rehearsed: only the census of the same file stays, frozen again last of all.
+  Order on the final joined copy: the signatures, the rewriting, one run of what it touched and of the guards that read test files, the
+  census, the day's commit.
+- 7. THE DAY'S COMMIT is written by a script of the chair's (private): the database's marker to 263, written ahead of the push and saying so;
+  the date and version of Terms and Privacy; "Change powers" opened with file 228; the First Hundred's six months counted from the day,
+  through the host's build command; the status page's date.
+- 8. NOTHING GOES ONLINE BY ITSELF after the merge: the host skips the build that follows a push and never tries again; somebody presses
+  "Redeploy" when the six checks are green on that commit. So the order of the day holds: database, functions, that press.
+- 9. TWO QUESTIONS OF LICENCE stand on public/third-party-notices.html for the owner and their counsel (the decision queue's section 295): the
+  text editor inside the map, and the font cut anew under its reserved name. Nothing is built on them before the opening.
