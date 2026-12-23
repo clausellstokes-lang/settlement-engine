@@ -26,6 +26,8 @@ export const nameCode = (name) => String(name ?? '').toLowerCase().replace(/[^a-
 
 /** @param {unknown} v @returns {any[]} */
 const list = (v) => (Array.isArray(v) ? v : []);
+/** Where a settlement keeps the names it is given after its forging: its neighbours' and its god's. */
+const LATER = Object.freeze([['', 'neighbourNetwork'], ['', 'neighborRelationship'], ['config', 'primaryDeitySnapshot']]);
 /** @type {WeakMap<object, string[]>} */
 const NAMES = new WeakMap();
 
@@ -39,11 +41,10 @@ export function namesOf(settlement) {
   if (known) return known;
   const power = settlement.powerStructure || {};
   const people = list(settlement.npcs).flatMap((p) => [p?.name, ...String(p?.name ?? '').split(/[\s()]+/).filter((w) => /^\p{Lu}/u.test(w) && w !== 'The')]);
-  const named = (/** @type {any} */ x) => (typeof x === 'string' ? [x] : [x?.name, x?.faction, x?.displayName, x?.customName, ...list(x?.formerNames)]);
-  const all = [settlement.name, ...people,
-    ...[settlement.institutions, power.factions, settlement.factions, settlement.neighbourNetwork, settlement.neighborNetwork, settlement.config?.customDeities].flatMap(list).flatMap(named),
-    ...[settlement.neighborRelationship, settlement.neighbour, settlement.neighbor, power.government, power.seat?.government, settlement.config?.primaryDeitySnapshot, settlement.primaryDeity].flatMap(named),
-    ...[...list(settlement.conflicts), ...list(power.conflicts)].flatMap((c) => list(c?.parties)), ...list(power.factionRelationships).flatMap((t) => list(t?.pair))];
+  const named = (/** @type {any} */ x) => (typeof x === 'string' ? [x] : [x?.name, x?.faction, x?.neighbourName, x?.neighborName, ...list(x?.formerNames)]);
+  const rows = [...[settlement.institutions, power.factions].flatMap(list), ...LATER.flatMap(([from, key]) => { const at = (from ? settlement[from] : settlement)?.[key]; return Array.isArray(at) ? at : [at]; })];
+  const all = [settlement.name, power.government, ...people, ...rows.flatMap(named),
+    ...list(settlement.conflicts).flatMap((c) => list(c?.parties)), ...list(power.factionRelationships).flatMap((t) => list(t?.pair))];
   const names = [...new Set(all.filter((n) => typeof n === 'string').map((n) => n.replace(/[\u2018\u2019]/g, "'").replace(/^the\s+/i, '').trim()).filter((n) => n.length > 1 && /\p{L}/u.test(n)))];
   NAMES.set(settlement, names);
   return names;

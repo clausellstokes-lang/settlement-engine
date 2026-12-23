@@ -1,5 +1,5 @@
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
-import { ALL_GOVERNMENT_NAMES, CRISIS_ROWS } from '../../data/governmentGrid.js';
+import { ALL_GOVERNMENT_NAMES, CRISIS_ROWS, OLD_GOVERNMENT_NAMES } from '../../data/governmentGrid.js';
 import { BASE_POWER_RENAMES, BASE_POWER_WORDS } from '../../data/basePowerNames.js';
 import { CRISIS_KINDS } from '../../domain/facts/crisisKind.js';
 import { goodsUniverse } from '../../domain/townEdit/goodFit.js';
@@ -18,16 +18,16 @@ const plain = (label) => String(label ?? '').replace(/(?:\s*\((?:transit|naval r
 /** @type {Set<string> | null} */
 let goods = null;
 const isGood = (/** @type {unknown} */ label) => { goods ??= new Set([...goodsUniverse().map((g) => g.label), ...importChoices()].map(plain)); return goods.has(plain(label)); };
-const GOVERNMENTS = new Set(ALL_GOVERNMENT_NAMES);
-const POWERS = new Set([...Object.keys(BASE_POWER_WORDS), ...Object.keys(BASE_POWER_RENAMES), ...CRISIS_ROWS.stays]);
+const GOVERNMENTS = new Set([...ALL_GOVERNMENT_NAMES, ...OLD_GOVERNMENT_NAMES].map(nameCode));
+const POWERS = new Set([...Object.keys(BASE_POWER_WORDS), ...Object.keys(BASE_POWER_RENAMES), ...CRISIS_ROWS.stays].map(nameCode));
 
 /** Each kind's code of a name. @type {Readonly<Record<'institution'|'good'|'crisis'|'government'|'ruler', (name: any) => string>>} */
 export const PICKED_CODE = Object.freeze({
   institution: (name) => (catalogIdForName(name) ? nameCode(name) : OTHER),
   good: (label) => (isGood(label) ? nameCode(plain(label)) : OTHER),
   crisis: (type) => (/** @type {readonly string[]} */ (CRISIS_KINDS).includes(type) ? type : OTHER),
-  government: (name) => (GOVERNMENTS.has(name) ? nameCode(name) : OTHER),
-  ruler: (name) => (POWERS.has(name) ? nameCode(name) : OTHER),
+  government: (name) => (GOVERNMENTS.has(nameCode(name)) ? nameCode(name) : OTHER),
+  ruler: (name) => (POWERS.has(nameCode(name)) ? nameCode(name) : OTHER),
 });
 
 /**
