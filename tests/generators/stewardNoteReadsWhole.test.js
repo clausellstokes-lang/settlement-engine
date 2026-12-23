@@ -14,10 +14,11 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const birthConfig = (c) => ({ ...newBirth(c), _seatLawVersion: 2 });
 
 describe('COHERENCE-POWERS-8 #565 · the steward\'s note reads whole', () => {
-  it('rr2s-town-calm-rand-9 (the app\'s shape): "each would say it does", never "both would say themselves"', async () => {
+  // RE-AIMED 2026-12-23 (DIAL 5): rr2s-town-calm-rand-9 -> -49, the lowest of the family whose steward's note draws this variant; the powers moved (3d53e4737e)
+  it('rr2s-town-calm-rand-49 (the app\'s shape): "each would say it does", never "both would say themselves"', async () => {
     await loadGenerationLawPayloads();
     const cfg = birthConfig({ ...DEFAULT_CONFIG, settType: 'town', selectedStressesRandom: false, selectedStresses: [], _randomizePriorities: true });
-    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-9', customContent: {} }));
+    const s = /** @type {any} */ (generateSettlementPipeline(cfg, null, { seed: 'rr2s-town-calm-rand-49', customContent: {} }));
     const text = JSON.stringify(s.powerStructure.factions.map((/** @type {any} */ f) => f.desc));
     expect(text).toContain('Which one actually governs depends on the day and the question; each would say it does.');
     expectAbsentWithAnchor(text, 'both would say themselves', 'each would say it does', 'the steward note reads whole');
