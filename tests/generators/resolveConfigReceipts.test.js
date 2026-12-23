@@ -37,10 +37,12 @@ describe('explicit isolation carries a support-model receipt', () => {
   // 2026-11-07), one cause: the receipt's local foodshed is the land's harvest as the food writer grows it,
   // so the first seed's forest town now grows enough to be viable (56/52) and has no gap to label. The second
   // seed's town is precarious (51/52) and still carries the gap this arm is about.
+  // RE-AIMED 2026-12-23 (DIAL 5): 'receipts-iso-town-2' -> 'receipts-iso-town-0': the second seed's town leaves no isolation gap now; the lowest of the family that is precarious
+  // (51/52) carries the gap; what stands where (3d53e4737e)
   test('town + no-magic + explicit isolated stays isolated and labels its support gap', () => {
     const s = gen(
       { ...BASE_CFG, settType: 'town', magicExists: false, tradeRouteAccess: 'isolated' },
-      'receipts-iso-town-2',
+      'receipts-iso-town-0',
     );
     expect(s.config.tradeRouteAccess).toBe('isolated');
 
