@@ -885,4 +885,9 @@ export const HABIT_FORK_REGISTRY = Object.freeze([
     reason: 'HASHED, NOT DRAWN, and discovered by the scan because it is a keyed choice: one reading per (host, house) off the cured hash01 root, compared against PATRON_EXPOSURE_TUNING odds that rise with the host court\'s suspicion rank, so the answer is stable while the band holds and monotone in it. It consumes ZERO rng. Its answer is binary (the covert patronage stands exposed or it does not) and is never exported as words',
     closeOwed: 'whether the exposure is DM-addressable as a pin (the house unmasked, a binary outcome with no vocabulary yet) or only through a direction over the counter-game; until that is ruled the reading stays the world\'s',
   }),
+  fork({
+    forkId: 'HBF-105', module: 'src/domain/institutions/crisisAnswers',
+    symbol: 'crisisMovesOf', discovery: 'idiom', disposition: 'STAY',
+    reason: 'which house backs a power a crisis has raised when no other house does. The generator\'s own, read when a settlement is forged or its crises are changed and NEVER ON A TICK: no history stands behind it that a habit could load. The houses are ordered by how near they stand to the crisis, then by their own weight, and the hash of the seed and the house\'s name only parts two that are even. It consumes ZERO rng, and a DM settles whom a house backs on its edit page',
+  }),
 ]);
