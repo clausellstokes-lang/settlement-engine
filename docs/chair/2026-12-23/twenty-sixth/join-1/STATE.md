@@ -1,9 +1,9 @@
 # JOIN 1, STATE
 
 ## REPORT
-- EVERY LANE IS IN (17:55 UTC). THE COPY STANDS FOR THE TUNING AND THE ONE RECORDING (AC-6, 9; AC-8, 8). I wait for them on this branch.
-- After them, once: the lists, the bundles, the build with its limits, the validations, the wide runs.
-- The shapes' list waits for that too: twelve new reads of SAMPLE CURES (each with its writer) and four rows gone; the tuning may move them again.
+- Under way. This copy is lane/forge-stands at f86e58faee, file for file. Still to come in: DIAL 5, 6 and 7 (the second recording) and
+  lane/words-3 (the pass over every word), each once.
+- After them, once: the lists left to me, the bundles, the build with its limits, the validations, the wide runs.
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -49,6 +49,8 @@
 - lane/edit-service-2026-12-23 again at a89a4b5ff0: no conflict.
 - lane/sample-cures-2026-12-23 at 8855b665c3 (SAMPLE CURES ENDS): three conflicts, both sides kept (houseWorking.js, houseCrisis.js, rosterText.js): a working under
   its maker's names is ONE working of the server's book; the second try of a crisis put back names what it reads. townEdit, seat, power, the server's road: green.
+- lane/forge-stands-2026-12-23 at f86e58faee (the sample cures and the tuning, the chair's one copy): crossed with my own merge of SAMPLE CURES, so by a merge and
+  not a forward move; no conflict. Proved after it: no file differs from that copy but this page and one steadied test (accountSeatTransferPanelSilent).
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
