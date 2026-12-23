@@ -62,7 +62,8 @@
  *   version) → OPTIONAL identity for a generate (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
- *   rate guard (429; staff skip it) → for a caller with no account, the count of all of them
+ *   rate guard (429 `rate_limited`, and `signed_out_busy` past the day's number of an address with no
+ *   account; staff skip it) → for a caller with no account, the count of all of them
  *   together (429 `signed_out_busy`) → generate (422 on a generator throw) → 200.
  *
  * Anonymous callers are served a generate and stepMeta (verify_jwt = false in supabase/config.toml): generation
@@ -150,9 +151,12 @@ import { EVENTS as ANALYTICS_EVENTS, EVENTS_REV as ANALYTICS_EVENTS_REV } from '
 // Per account when signed in, per IP when anonymous; staff skip both. Fixed windows on
 // the existing `ingest_check_rate` limiter, so a burst can straddle a boundary (~2x).
 export const ENGINE_GENERATE_RATE_LIMITS = Object.freeze({
-  // "Forge again" stands beside every draft: a person who presses it again and again is not held, and the day's number holds a program.
+  // A person who forges one draft after another, or presses the dice again and again, is not held; the day's number holds a program.
   perMinute: { max: 20, windowSeconds: 60, prefix: 'engm' },
   perDay: { max: 200, windowSeconds: 86_400, prefix: 'engd' },
+  // With no account the page gives one forge a day (src/lib/anonGenCounter.js), and forks of its samples. An address is not a
+  // person: a household, a table of players or a school shares one. Past this number signing in cures it, and the reply says so.
+  perDaySignedOut: { max: 40, windowSeconds: 86_400, prefix: 'engd' },
 });
 
 /** The one bucket of every caller with no account, when its `system_config` row can't be read. */
@@ -298,8 +302,9 @@ async function isStaff(admin: EngineAdmin, userId: string): Promise<boolean> {
 type RateDial = { max: number; windowSeconds: number; prefix: string };
 
 /** Both windows, one identity key. Null when both are under rate; else the window that refused. */
-async function refusingDial(admin: EngineAdmin, identity: string): Promise<RateDial | null> {
-  for (const dial of [ENGINE_GENERATE_RATE_LIMITS.perMinute, ENGINE_GENERATE_RATE_LIMITS.perDay]) {
+async function refusingDial(admin: EngineAdmin, identity: string, signedOut: boolean): Promise<RateDial | null> {
+  const { perMinute, perDay, perDaySignedOut } = ENGINE_GENERATE_RATE_LIMITS;
+  for (const dial of [perMinute, signedOut ? perDaySignedOut : perDay]) {
     const ok = await checkUserIpRate(admin, {
       prefix: dial.prefix,
       userId: identity,
@@ -588,9 +593,11 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
   // ── Rate guard (fail closed) ────────────────────────────────────────────────────────
   if (!staff) {
     const identity = userId ? `u:${userId}` : await addressIdentity(callerIp);
-    const refusedBy = await refusingDial(admin, identity);
+    const refusedBy = await refusingDial(admin, identity, !userId);
     if (refusedBy) {
-      const refused = json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors);
+      const refused = refusedBy === ENGINE_GENERATE_RATE_LIMITS.perDaySignedOut
+        ? signedOutBusy()
+        : json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors);
       return (await firstRefusalInWindow(admin, refusedBy, identity)) ? metered(refused, 'rate_limited') : refused;
     }
     if (!userId && !(await signedOutMayForge(admin, door))) {

@@ -116,8 +116,8 @@ The owner's steps (docs/DESIGN_ENGINE_SERVICE.md "What the owner does"), once:
    functions ship from CI at a green commit rather than by hand.
 3. **Vercel:** `VITE_ENGINE_REMOTE` — off until the service is proven, `true` at launch.
 4. **The dials:** the rate limits in `supabase/functions/engine-generate/index.ts ::
-   ENGINE_GENERATE_RATE_LIMITS` (20 a minute, 200 a day per account or IP; staff unlimited),
-   and the veto on any rule in the design. Forging without an account has one count for everybody
+   ENGINE_GENERATE_RATE_LIMITS` (20 a minute per account or IP; 200 a day per account, 40 a day
+   per IP without one; staff unlimited), and the veto on any rule in the design. Forging without an account has one count for everybody
    together besides, in `system_config` under `engine_signed_out_rate_limit`
    (`{"capacity": 1200, "refill_per_sec": 20}`): a change holds within a minute without a deploy,
    and a capacity of 0 closes forging without an account. An account is never counted there.

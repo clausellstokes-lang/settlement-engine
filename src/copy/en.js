@@ -430,10 +430,11 @@ export const en = Object.freeze({
       rubric: 'Forge limit reached',
       body:   'Too many settlements were forged from here. Wait a while, then forge again.',
     },
-    // The one count of everybody without an account is used up, or closed. An account is not counted there.
+    // Without an account: this address's number for the day, or the one count of everybody together, is used up (or that count is
+    // closed). Signing in cures each: an account is counted by itself.
     engineSignedOutBusy: {
       rubric: 'Forge busy',
-      body:   'Forging without an account is busy right now. Sign in and you can still forge.',
+      body:   'Too many settlements were forged without an account. Sign in and you can still forge.',
     },
     // The engine service could not be reached: a network failure, a server fault, or a build
     // with no service configured (remote-path R3). The connection first. No "nothing was lost"

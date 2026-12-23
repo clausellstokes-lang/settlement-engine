@@ -68,6 +68,7 @@ type StubOpts = {
   users?: Record<string, string>; // jwt -> user id
   roles?: Record<string, string>; // user id -> profiles.role
   rateError?: boolean;
+  dayUsed?: boolean; // the day's window of every key is over its number
   inactive?: Record<string, boolean>; // user id -> account_is_active false
   insertError?: boolean; // analytics_events insert answers an error
   bucketEmpty?: boolean; // the bucket of everybody without an account has no token
@@ -119,6 +120,7 @@ function makeAdmin(opts: StubOpts = {}) {
       const key = String(args.p_key);
       const n = (counts.get(key) ?? 0) + 1;
       counts.set(key, n);
+      if (opts.dayUsed && String(args.p_key).startsWith('engd:')) return Promise.resolve({ data: false, error: null });
       return Promise.resolve({ data: n <= Number(args.p_max), error: null });
     },
   };
@@ -230,7 +232,7 @@ scopedEnv.test('rate: an anonymous IP gets 20 a minute, the 21st is 429 rate_lim
   assertEquals(admin.rpcCalls.filter((c) => REFUSAL_GATE_KEY.test(String(c.p_key))).map((c) => [c.p_key, c.p_max, c.p_window_seconds]),
     [[`engmr:u:ip:${ADDR_CALLER_HASH}`, 1, 60]]);
   assert(admin.rpcCalls.every((c) => !String(c.p_key).includes('203.0.113.7')), 'no key holds the address');
-  assert(admin.rpcCalls.some((c) => c.p_key === `engd:u:ip:${ADDR_CALLER_HASH}` && c.p_window_seconds === 86_400 && c.p_max === 200));
+  assert(admin.rpcCalls.some((c) => c.p_key === `engd:u:ip:${ADDR_CALLER_HASH}` && c.p_window_seconds === 86_400 && c.p_max === 40), 'the day: 40 for an address with no account');
 });
 
 scopedEnv.test('rate: a signed-in caller is metered per account, not per IP', async () => {
@@ -242,6 +244,7 @@ scopedEnv.test('rate: a signed-in caller is metered per account, not per IP', as
   assertEquals(res.status, 200);
   await res.body?.cancel();
   assertEquals(admin.rpcCalls.map((c) => c.p_key), ['engm:u:u:user-1', 'engd:u:u:user-1']);
+  assertEquals(admin.rpcCalls.map((c) => c.p_max), [20, 200]);
   assertEquals(admin.activeCalls, ['user-1']);
 });
 
@@ -273,6 +276,17 @@ scopedEnv.test('account: an inactive signed-in account is 403 and never metered;
   assertEquals(ok.status, 200);
   await ok.body?.cancel();
   assertEquals(anon.activeCalls, []);
+});
+
+scopedEnv.test("rate: past the day's number an address with no account is told so by its own code, an account by the limit's", async () => {
+  const out = makeAdmin({ dayUsed: true });
+  const signedOut = await handleEngineGenerate(post({ seed: 'day', config: { settType: 'thorp' } }), { adminClient: out.adminClient });
+  assertEquals([signedOut.status, await signedOut.json()], [429, { error: 'signed_out_busy' }]);
+  assertEquals(out.bucketCalls, [], 'the count of everybody together is not touched');
+  assertEquals(outcomesOf(out), ['rate_limited']);
+  const own = makeAdmin({ dayUsed: true });
+  const account = await handleEngineGenerate(post({ seed: 'day', config: { settType: 'thorp' } }, OWN), { adminClient: own.adminClient });
+  assertEquals([account.status, (await account.json()).error], [429, 'rate_limited']);
 });
 
 scopedEnv.test('rate: staff are unlimited and never metered', async () => {
