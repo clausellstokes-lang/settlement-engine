@@ -7,6 +7,7 @@ import { useStore } from '../../store/index.js';
 import { setLeaveGuard } from '../../hooks/useRoute.js';
 import { beginTownEdit, applyTownEditChange, saveTownEdit, cancelTownEdit, TOWN_EDIT_KEY } from '../../store/townEditSession.js';
 import { offeredPointsOf } from '../../domain/townEdit/pushedPowers.js';
+import SaveLine from './SaveLine.jsx';
 import { moveShare } from './backsSliders.js';
 import { backsProjection } from './backsProjection.js';
 import { applyTownChange } from '../../domain/townEdit/door.js';
@@ -153,6 +154,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
       <div className="ek-page__top">
         {!blocked && <div className="ek-page__row"><span className="ek-page__state">{W.editing}</span></div>}
         <h2 className="ek-page__heading">{heading}</h2>
+        <SaveLine inRail={inRail} acts={acts} lead={W.savePlaceSliders} />
         {saveFault && <p className="tp-line" role="alert" data-town-save-fault={saveFault}>{refusalLine(saveFault, townName)}</p>}
       </div>
       {blocked ? <p className="tp-line" role="status">{refusalLine(blocked, townName)}</p> : (

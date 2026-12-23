@@ -31,6 +31,12 @@ export const TOWN_PAGE_WORDS = Object.freeze({
   imports: 'Imports',
   atTable: 'At the table:',
   save: 'Save',
+  // WHERE SAVE STANDS (the owner's order of 2026-12-23): one line under the heading of every page whose Save is in the bookmark
+  // (townPages/SaveLine.jsx). The sentence is the same on every page; the words before it are the page's own
+  savePlace: 'When you\u2019re done, press Save in the bookmark.',
+  savePlaceNames: 'Press a name to add or remove it.',
+  savePlaceSliders: 'Move the sliders.',
+  savePlaceAdd: 'Press Add first.',
   saving: 'Saving\u2026',
   cancel: 'Cancel',
   add: 'Add',

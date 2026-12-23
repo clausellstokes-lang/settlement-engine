@@ -16,6 +16,7 @@ import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
+import SaveLine from '../townPages/SaveLine.jsx';
 import WhatChanges from '../townPages/WhatChanges.jsx';
 import { useDeletePart } from '../townPages/useDeletePart.js';
 import { usePairChoice } from '../townPages/usePairChoice.js';
@@ -416,6 +417,7 @@ export default function EditingPage({ address, saveId = null }) {
         {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
         <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
+        <SaveLine inRail={inRail} acts={acts} />
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
             {toolPress(<b>B</b>, 'Bold', 'bold')}
