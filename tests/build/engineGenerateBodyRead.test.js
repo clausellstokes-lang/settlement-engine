@@ -10,6 +10,7 @@
  *     exceed the cap by more than the one chunk that passed it;
  *   - an honest body is served as today (a declared length that matches; a streamed body under
  *     the cap with no declared length).
+ * The bodies are derive calls, an account's own, so they are sent signed in.
  * The same arms run under Deno in supabase/functions/engine-generate/index.test.ts (CI).
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -21,7 +22,7 @@ const TOO_LARGE = { error: 'payload_too_large', maxBytes: CAP };
 
 /** @type {(req: Request, deps?: object) => Promise<Response>} */
 let handleEngineGenerate;
-/** @type {(opts?: { underRate?: boolean }) => () => object} */
+/** @type {(opts?: { underRate?: boolean, users?: Record<string, string> }) => () => object} */
 let adminDouble;
 
 beforeAll(async () => {
@@ -61,7 +62,7 @@ function streamed(bytes, headers = {}) {
   const { stream, seen } = countingStream(bytes);
   const req = new Request('https://edge.test/functions/v1/engine-generate', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'user-agent': UA, 'cf-connecting-ip': '203.0.113.9', ...headers },
+    headers: { 'Content-Type': 'application/json', 'user-agent': UA, 'cf-connecting-ip': '203.0.113.9', Authorization: 'Bearer jwt-u1', ...headers },
     body: stream,
     duplex: 'half',
   });
@@ -70,7 +71,7 @@ function streamed(bytes, headers = {}) {
 
 async function answer(req) {
   let made = 0;
-  const admin = adminDouble();
+  const admin = adminDouble({ users: { 'jwt-u1': 'user-1' } });
   const res = await handleEngineGenerate(req, { adminClient: () => { made += 1; return admin(); } });
   return { status: res.status, reply: await res.json(), made };
 }

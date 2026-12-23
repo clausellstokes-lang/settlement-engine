@@ -82,15 +82,15 @@ const limitedRows = (admin) => admin.inserts.filter((row) => row.props.outcome =
 describe('a refused call writes at most one cost-log row per limiter key per limiter window', () => {
   it('twenty refused calls from one key in one window write one rate_limited row; the six allowed are logged as before', async () => {
     const admin = makeAdmin();
-    const statuses = await calls(admin, '203.0.113.7', 26, { op: 'derive', seed: 's', config: { settType: 'thorp' } });
+    const statuses = await calls(admin, '203.0.113.7', 26);
     expect(statuses).toEqual([...Array(6).fill(200), ...Array(20).fill(429)]);
     expect(outcomes(admin)).toEqual([...Array(6).fill('ok'), 'rate_limited']);
   }, 240_000);
 
   it('a second key writes its own one row', async () => {
     const admin = makeAdmin();
-    await calls(admin, '203.0.113.7', 10, { op: 'derive', seed: 's', config: { settType: 'thorp' } });
-    await calls(admin, '198.51.100.23', 10, { op: 'derive', seed: 's', config: { settType: 'thorp' } });
+    await calls(admin, '203.0.113.7', 10);
+    await calls(admin, '198.51.100.23', 10);
     const limited = limitedRows(admin);
     expect(limited).toHaveLength(2);
     expect(new Set(limited.map((row) => row.props.caller_hash)).size).toBe(2);
@@ -99,14 +99,14 @@ describe('a refused call writes at most one cost-log row per limiter key per lim
 
   it('refusals by the day window write one row in that window', async () => {
     const admin = makeAdmin({ refuseDay: true });
-    const statuses = await calls(admin, '203.0.113.7', 5, { op: 'derive', seed: 's', config: { settType: 'thorp' } });
+    const statuses = await calls(admin, '203.0.113.7', 5);
     expect(statuses).toEqual(Array(5).fill(429));
     expect(outcomes(admin)).toEqual(['rate_limited']);
   }, 240_000);
 
   it('a limiter that errors answers 429 every time and writes no row', async () => {
     const admin = makeAdmin({ rateError: true });
-    const statuses = await calls(admin, '203.0.113.7', 4, { op: 'derive', seed: 's', config: { settType: 'thorp' } });
+    const statuses = await calls(admin, '203.0.113.7', 4);
     expect(statuses).toEqual(Array(4).fill(429));
     expect(admin.inserts).toHaveLength(0);
   }, 240_000);

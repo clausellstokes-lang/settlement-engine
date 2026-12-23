@@ -56,15 +56,16 @@
  *   CORS preflight → method gate (POST) → bot guard (403) → the signed-out door's own short
  *   closing (429 `signed_out_busy`; a caller with no Bearer token only) → body cap (413: a declared length
  *   past it before any read; any other body read only up to it) + parse (413/400)
- *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → the
+ *   → for derive and regenSection, an account (401 `sign_in_required`: no Bearer token, or one that
+ *   resolves to nobody; not logged in the cost log) → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → the
  *   length of every list and name a metered body carries (413) → version pin (409 `engine_version_retired`, carrying the served
- *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
+ *   version) → OPTIONAL identity for a generate (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
  *   rate guard (429; staff skip it) → for a caller with no account, the count of all of them
  *   together (429 `signed_out_busy`) → generate (422 on a generator throw) → 200.
  *
- * Anonymous callers are served (verify_jwt = false in supabase/config.toml): generation
+ * Anonymous callers are served a generate and stepMeta (verify_jwt = false in supabase/config.toml): generation
  * spends no credits and touches no account row, so the rate guard is its only ceiling,
  * keyed per account when signed in and otherwise by `ip:` and the keyed hash of the edge-set
  * address (`_shared/requestMeta.ts :: edgeClientIp`) AS COUNTED (`countedAddress`): an IPv4
@@ -491,6 +492,27 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
   if (!RECORD_OPS.includes(op) && rawBytes > MAX_BODY_BYTES) {
     return json({ error: 'payload_too_large', maxBytes: MAX_BODY_BYTES }, 413, cors);
   }
+
+  // ── The two ops on a settlement that stands are an account's own: asked before anything the body carries is measured ─
+  const authHeader = req.headers.get('Authorization');
+  // No service-role client means no identity and no rate guard; refuse rather than serve unmetered.
+  const unserved = () => {
+    if (deps.adminClient || (SUPABASE_URL && SERVICE_KEY)) return null;
+    logError(FN, null, 'service-role environment missing', { stage: 'config' });
+    return json({ error: 'engine_unavailable' }, 503, cors);
+  };
+  const makeAdmin = deps.adminClient ?? (defaultAdminClient as unknown as () => EngineAdmin);
+  let known: { admin: EngineAdmin; userId: string } | null = null;
+  if (RECORD_OPS.includes(op)) {
+    const signIn = () => json({ error: 'sign_in_required' }, 401, cors);
+    if (!bearerToken(authHeader)) return signIn();
+    const down = unserved();
+    if (down) return down;
+    const admin = makeAdmin();
+    const userId = await resolveUserId(admin, authHeader);
+    if (!userId) return signIn();
+    known = { admin, userId };
+  }
   const { seed, config, engineVersion, pins, section, settlement, locks } = body;
   if (op !== 'stepMeta') {
     // A regeneration's seed is optional (the pass mints one); every other op's is required.
@@ -539,16 +561,12 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     return json({ stepMeta: getStepMeta(), engineVersion: ENGINE_VERSION }, 200, cors);
   }
 
-  // No service-role client means no rate guard; refuse rather than serve unmetered.
-  if (!deps.adminClient && (!SUPABASE_URL || !SERVICE_KEY)) {
-    logError(FN, null, 'service-role environment missing', { stage: 'config' });
-    return json({ error: 'engine_unavailable' }, 503, cors);
-  }
-  const admin = (deps.adminClient ?? (defaultAdminClient as unknown as () => EngineAdmin))();
+  const down = unserved();
+  if (down) return down;
+  const admin = known?.admin ?? makeAdmin();
 
-  // ── Identity (optional), session gate, staff ────────────────────────────────────────
-  const authHeader = req.headers.get('Authorization');
-  const userId = await resolveUserId(admin, authHeader);
+  // ── Identity (optional for a generate), session gate, staff ─────────────────────────
+  const userId = known?.userId ?? await resolveUserId(admin, authHeader);
   let staff = false;
   /** The metered reply, logged once (the cost log). */
   const metered = async (response: Response, outcome: GenerationOutcome): Promise<Response> => {

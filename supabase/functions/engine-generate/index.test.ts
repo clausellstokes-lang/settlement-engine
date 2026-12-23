@@ -81,7 +81,7 @@ function makeAdmin(opts: StubOpts = {}) {
   const client = {
     auth: {
       getUser(jwt: string) {
-        const id = opts.users?.[jwt];
+        const id = opts.users?.[jwt] ?? (jwt === 'jwt-own' ? 'user-own' : undefined);
         return Promise.resolve(id ? { data: { user: { id } }, error: null } : { data: { user: null }, error: { message: 'bad jwt' } });
       },
     },
@@ -129,6 +129,9 @@ function post(body: unknown, headers: Record<string, string> = {}) {
     body: JSON.stringify(body),
   });
 }
+
+/** The headers of a caller signed in: every stub knows this token. derive and regenSection are an account's own. */
+const OWN = { Authorization: 'Bearer jwt-own' };
 
 scopedEnv.test('the served version is the bundle meta\'s content hash', () => {
   assertEquals(ENGINE_VERSION, engineMeta.engineVersion);
@@ -421,6 +424,22 @@ scopedEnv.test('method and shape: OPTIONS 200, GET 405, bad JSON / seed / config
   assertEquals(admin.rpcCalls.length, 0);
 });
 
+scopedEnv.test('ACCOUNT: derive and regenSection answer 401 without an account, before the body is measured or metered', async () => {
+  const bodies = [
+    { op: 'derive', seed: 's', config: { settType: 'thorp' } },
+    { op: 'regenSection', section: 'npcs', settlement: { pad: 'x'.repeat(300 * 1024) }, config: {} },
+    { op: 'derive', seed: 7, config: [], extra: 'x'.repeat(40_000) }, // past every later check: the account is asked first
+  ];
+  for (const body of bodies) {
+    for (const [headers, made] of [[{}, 0], [{ Authorization: 'Basic x' }, 0], [{ Authorization: 'Bearer not-a-user' }, 1]] as Array<[Record<string, string>, number]>) {
+      const admin = makeAdmin();
+      const res = await handleEngineGenerate(post(body, headers), { adminClient: admin.adminClient });
+      assertEquals([res.status, await res.json()], [401, { error: 'sign_in_required' }]);
+      assertEquals([admin.made(), admin.rpcCalls.length, admin.bucketCalls.length, admin.inserts.length], [made, 0, 0, 0]);
+    }
+  }
+});
+
 // ── ENGINE-4 unit 1: the two non-birth ops ─────────────────────────────────────────────
 
 scopedEnv.test('DERIVE: three seeds — the settlement is the bundle\'s own pipeline call with the pins, verbatim (no birthConfig)', async () => {
@@ -431,7 +450,7 @@ scopedEnv.test('DERIVE: three seeds — the settlement is the bundle\'s own pipe
     // Every chooser of a step or none (the runner's rule): generatePopulation's two.
     const pins = JSON.parse(JSON.stringify({ npcs: record.npcs || [], relationships: record.relationships || [] }));
     const admin = makeAdmin();
-    const res = await handleEngineGenerate(post({ op: 'derive', seed, config, pins }), { adminClient: admin.adminClient });
+    const res = await handleEngineGenerate(post({ op: 'derive', seed, config, pins }, OWN), { adminClient: admin.adminClient });
     assertEquals(res.status, 200);
     const body = await res.json();
     assertEquals(body.engineVersion, ENGINE_VERSION);
@@ -448,9 +467,9 @@ scopedEnv.test('DERIVE: a body over the generate cap (256 KB) is accepted for de
   const gen = await handleEngineGenerate(post({ seed: 's', config: { pad } }), { adminClient: admin.adminClient });
   assertEquals(gen.status, 413);
   assertEquals((await gen.json()).maxBytes, 256 * 1024);
-  const derive = await handleEngineGenerate(post({ op: 'derive', seed: cases.seeds[0], config: cases.config, pins: { pad } }), { adminClient: makeAdmin().adminClient });
+  const derive = await handleEngineGenerate(post({ op: 'derive', seed: cases.seeds[0], config: cases.config, pins: { pad } }, OWN), { adminClient: makeAdmin().adminClient });
   assert(derive.status !== 413, `derive answered ${derive.status}`);
-  const huge = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: { pad: 'x'.repeat(2 * 1024 * 1024) } }), { adminClient: makeAdmin().adminClient });
+  const huge = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: { pad: 'x'.repeat(2 * 1024 * 1024) } }, OWN), { adminClient: makeAdmin().adminClient });
   assertEquals(huge.status, 413);
 });
 
@@ -475,7 +494,7 @@ scopedEnv.test('GENERATE: past 32 KB, only the four toggle bags are admitted —
   assertEquals(admin.made(), 0);
 });
 
-scopedEnv.test('DERIVE and REGEN: past 32 KB outside the record and toggle bags is 413 before any client; the bags keep the 2 MiB cap', async () => {
+scopedEnv.test('DERIVE and REGEN: past 32 KB outside the record and toggle bags is 413 before the meter; the bags keep the 2 MiB cap', async () => {
   const nearbyResources: string[] = [];
   while (JSON.stringify(nearbyResources).length < 40_000) nearbyResources.push(`resource-${nearbyResources.length}`);
   const bodies = [
@@ -486,13 +505,13 @@ scopedEnv.test('DERIVE and REGEN: past 32 KB outside the record and toggle bags 
   ];
   for (const body of bodies) {
     const admin = makeAdmin();
-    const res = await handleEngineGenerate(post(body), { adminClient: admin.adminClient });
+    const res = await handleEngineGenerate(post(body, OWN), { adminClient: admin.adminClient });
     assertEquals(res.status, 413, JSON.stringify(Object.keys(body)));
     assertEquals(await res.json(), { error: 'payload_too_large', maxBytes: 32 * 1024 });
-    assertEquals(admin.made(), 0);
+    assertEquals(admin.rpcCalls.length, 0);
   }
   const pad = 'x'.repeat(300 * 1024);
-  const bagged = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { institutions: 5, pad }, locks: { pad }, config: {} }), { adminClient: makeAdmin().adminClient });
+  const bagged = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { institutions: 5, pad }, locks: { pad }, config: {} }, OWN), { adminClient: makeAdmin().adminClient });
   assertEquals(bagged.status, 422, 'past the caps and the meter; the pass refuses the record');
   await bagged.body?.cancel();
 });
@@ -502,10 +521,10 @@ scopedEnv.test('OPS: an unknown op and a non-object pins bag are refused 400', a
   const bad = await handleEngineGenerate(post({ op: 'advance', seed: 's', config: {} }), { adminClient: admin.adminClient });
   assertEquals(bad.status, 400);
   assertEquals((await bad.json()).error, 'invalid_op');
-  const pins = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: {}, pins: [1] }), { adminClient: admin.adminClient });
+  const pins = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: {}, pins: [1] }, OWN), { adminClient: admin.adminClient });
   assertEquals(pins.status, 400);
   assertEquals((await pins.json()).error, 'invalid_pins');
-  assertEquals(admin.made(), 0, 'shape refusals reach no client');
+  assertEquals(admin.rpcCalls.length, 0, 'shape refusals reach no meter');
 });
 
 scopedEnv.test('STEPMETA: the registry rows, with no identity, no rate guard and no client', async () => {
@@ -530,7 +549,7 @@ scopedEnv.test('REGEN: three seeds — each section\'s parts are the bundle\'s o
     for (const section of ['npcs', 'history']) {
       const admin = makeAdmin();
       const body = { op: 'regenSection', section, settlement, config: settlement.config, seed: replay, ...(section === 'npcs' ? { locks: {} } : {}) };
-      const res = await handleEngineGenerate(post(body), { adminClient: admin.adminClient });
+      const res = await handleEngineGenerate(post(body, OWN), { adminClient: admin.adminClient });
       assertEquals(res.status, 200);
       const reply = await res.json();
       assertEquals(reply.engineVersion, ENGINE_VERSION);
@@ -553,16 +572,16 @@ scopedEnv.test('REGEN: no seed — the pass mints one and reports it; a record o
   // Carried past the generate cap (256 KB) by a key the pass does not read.
   settlement._capPad = 'x'.repeat(300 * 1024);
   assert(new TextEncoder().encode(JSON.stringify(settlement)).length > 256 * 1024, 'the record is over the generate cap');
-  const res = await handleEngineGenerate(post({ op: 'regenSection', section: 'history', settlement, config: settlement.config }), { adminClient: makeAdmin().adminClient });
+  const res = await handleEngineGenerate(post({ op: 'regenSection', section: 'history', settlement, config: settlement.config }, OWN), { adminClient: makeAdmin().adminClient });
   assertEquals(res.status, 200);
   const reply = await res.json();
   assert(typeof reply.parts._regenSeed === 'string' && reply.parts._regenSeed.length > 0, 'a minted seed');
   assert(reply.parts.history && typeof reply.parts.history === 'object');
-  const huge = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { pad: 'x'.repeat(2 * 1024 * 1024) }, config: {} }), { adminClient: makeAdmin().adminClient });
+  const huge = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { pad: 'x'.repeat(2 * 1024 * 1024) }, config: {} }, OWN), { adminClient: makeAdmin().adminClient });
   assertEquals(huge.status, 413);
 });
 
-scopedEnv.test('REGEN: a bad section, settlement, locks or seed is refused 400 with no client', async () => {
+scopedEnv.test('REGEN: a bad section, settlement, locks or seed is refused 400 before the meter', async () => {
   const admin = makeAdmin();
   const cases400: Array<[Record<string, unknown>, string]> = [
     [{ op: 'regenSection', section: 'economy', settlement: {}, config: {} }, 'invalid_section'],
@@ -573,11 +592,11 @@ scopedEnv.test('REGEN: a bad section, settlement, locks or seed is refused 400 w
     [{ op: 'regenSection', section: 'npcs', settlement: {} }, 'invalid_config'],
   ];
   for (const [body, error] of cases400) {
-    const res = await handleEngineGenerate(post(body), { adminClient: admin.adminClient });
+    const res = await handleEngineGenerate(post(body, OWN), { adminClient: admin.adminClient });
     assertEquals(res.status, 400, JSON.stringify(body));
     assertEquals((await res.json()).error, error);
   }
-  assertEquals(admin.made(), 0, 'shape refusals reach no client');
+  assertEquals(admin.rpcCalls.length, 0, 'shape refusals reach no meter');
 });
 
 scopedEnv.test('COST LOG: one engine_generate row per metered call — op, outcome, duration, version, a keyed caller hash, no IP (ENGINE-5 unit 4)', async () => {
@@ -602,12 +621,12 @@ scopedEnv.test('COST LOG: one engine_generate row per metered call — op, outco
   assert(!JSON.stringify(row).includes('203.0.113.7'), 'the IP is never stored');
   // The same caller hashes the same; an account hashes apart from its IP.
   const again = makeAdmin({ users: { jwt1: 'user-1' } });
-  await handleEngineGenerate(post({ op: 'derive', seed: cases.seeds[0], config: cases.config }), { adminClient: admin.adminClient });
+  await handleEngineGenerate(post({ seed: cases.seeds[0], config: cases.config }), { adminClient: admin.adminClient });
   await handleEngineGenerate(post({ op: 'derive', seed: cases.seeds[0], config: cases.config }, { Authorization: 'Bearer jwt1' }), { adminClient: again.adminClient });
   const second = admin.inserts[1].row.props as Record<string, unknown>;
   const account = again.inserts[0].row.props as Record<string, unknown>;
-  assertEquals(second.op, 'derive');
   assertEquals(second.caller_hash, props.caller_hash);
+  assertEquals(account.op, 'derive');
   assertEquals(account.caller, 'account');
   assert(account.caller_hash !== props.caller_hash);
   assert(!JSON.stringify(again.inserts[0].row).includes('user-1'), 'the account id is never stored');
@@ -615,7 +634,7 @@ scopedEnv.test('COST LOG: one engine_generate row per metered call — op, outco
 
 scopedEnv.test('COST LOG: rate_limited, refused (inactive) and failed are logged; stepMeta and shape refusals are not; a log failure never changes the reply', async () => {
   const limited = makeAdmin();
-  for (let i = 0; i < 7; i++) await handleEngineGenerate(post({ op: 'derive', seed: 's', config: {} }), { adminClient: limited.adminClient });
+  for (let i = 0; i < 7; i++) await handleEngineGenerate(post({ op: 'derive', seed: 's', config: {} }, OWN), { adminClient: limited.adminClient });
   assertEquals(limited.inserts.at(-1)?.row.props && (limited.inserts.at(-1)!.row.props as Record<string, unknown>).outcome, 'rate_limited');
   assertEquals(limited.inserts.length, 7);
   const inactive = makeAdmin({ users: { jwtX: 'user-x' }, inactive: { 'user-x': true } });
@@ -623,13 +642,13 @@ scopedEnv.test('COST LOG: rate_limited, refused (inactive) and failed are logged
   assertEquals(r403.status, 403);
   assertEquals((inactive.inserts[0].row.props as Record<string, unknown>).outcome, 'refused');
   const failing = makeAdmin();
-  const r422 = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { institutions: 5 }, config: {} }), { adminClient: failing.adminClient });
+  const r422 = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { institutions: 5 }, config: {} }, OWN), { adminClient: failing.adminClient });
   assertEquals(r422.status, 422);
   assertEquals((failing.inserts[0].row.props as Record<string, unknown>).outcome, 'failed');
   assertEquals((failing.inserts[0].row.props as Record<string, unknown>).op, 'regenSection');
   const quiet = makeAdmin();
   await handleEngineGenerate(post({ op: 'stepMeta' }), { adminClient: quiet.adminClient });
-  await handleEngineGenerate(post({ op: 'derive', seed: '', config: {} }), { adminClient: quiet.adminClient });
+  await handleEngineGenerate(post({ op: 'derive', seed: '', config: {} }, OWN), { adminClient: quiet.adminClient });
   assertEquals(quiet.inserts.length, 0);
   await loadGenerationLawPayloads();
   const broken = makeAdmin({ insertError: true });
@@ -640,11 +659,11 @@ scopedEnv.test('COST LOG: rate_limited, refused (inactive) and failed are logged
 
 // ── The sixteenth chair's rulings on parts B and C (2026-12-06) ─────────────────────────
 
-/** `n` derive calls from one address through one stub; their statuses. */
-async function deriveCalls(admin: ReturnType<typeof makeAdmin>, ip: string, n: number) {
+/** `n` generate calls from one address through one stub; their statuses. */
+async function generateCalls(admin: ReturnType<typeof makeAdmin>, ip: string, n: number) {
   const statuses: number[] = [];
   for (let i = 0; i < n; i++) {
-    const res = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: { settType: 'thorp' } }, { 'cf-connecting-ip': ip }), { adminClient: admin.adminClient });
+    const res = await handleEngineGenerate(post({ seed: 's', config: { settType: 'thorp' } }, { 'cf-connecting-ip': ip }), { adminClient: admin.adminClient });
     statuses.push(res.status);
     await res.body?.cancel();
   }
@@ -654,10 +673,10 @@ const outcomesOf = (admin: ReturnType<typeof makeAdmin>) => admin.inserts.map((x
 
 scopedEnv.test('COST LOG: a refused call writes at most one row per limiter key per limiter window; a second key its own; allowed calls as before', async () => {
   const admin = makeAdmin();
-  const statuses = await deriveCalls(admin, '203.0.113.7', 26);
+  const statuses = await generateCalls(admin, '203.0.113.7', 26);
   assertEquals(statuses, [...Array(6).fill(200), ...Array(20).fill(429)]);
   assertEquals(outcomesOf(admin), [...Array(6).fill('ok'), 'rate_limited']);
-  await deriveCalls(admin, '198.51.100.23', 10);
+  await generateCalls(admin, '198.51.100.23', 10);
   const limited = admin.inserts.filter((x) => (x.row.props as Record<string, unknown>).outcome === 'rate_limited');
   assertEquals(limited.length, 2);
   assertEquals(new Set(limited.map((x) => (x.row.props as Record<string, unknown>).caller_hash)).size, 2);
@@ -666,7 +685,7 @@ scopedEnv.test('COST LOG: a refused call writes at most one row per limiter key 
 
 scopedEnv.test('COST LOG: a limiter that errors answers 429 every time and writes no row', async () => {
   const admin = makeAdmin({ rateError: true });
-  assertEquals(await deriveCalls(admin, '203.0.113.7', 4), [429, 429, 429, 429]);
+  assertEquals(await generateCalls(admin, '203.0.113.7', 4), [429, 429, 429, 429]);
   assertEquals(admin.inserts.length, 0);
 });
 
@@ -688,7 +707,7 @@ function streamedPost(bytes: Uint8Array, headers: Record<string, string> = {}) {
   }, { highWaterMark: 0 });
   const init: RequestInit & { duplex?: string } = {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'user-agent': BROWSER_UA, 'cf-connecting-ip': '203.0.113.7', ...headers },
+    headers: { 'Content-Type': 'application/json', 'user-agent': BROWSER_UA, 'cf-connecting-ip': '203.0.113.7', ...OWN, ...headers },
     body,
     duplex: 'half',
   };
