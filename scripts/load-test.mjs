@@ -143,7 +143,7 @@ async function fireOne(descriptor, timeoutMs, fetchImpl) {
   try {
     const res = await fetchImpl(descriptor.url, {
       method: descriptor.method,
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0 (load test)' },
       body: descriptor.method === 'POST' ? JSON.stringify(descriptor.body ?? {}) : undefined,
       signal: ctrl.signal,
     });

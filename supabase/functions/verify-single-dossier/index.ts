@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import Stripe from 'https://esm.sh/stripe@14.14.0?target=deno';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
 import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
+import { countedCaller } from '../_shared/rateLimit.ts';
 // Structured error logging for the money path (review B16 observability).
 import { logError } from '../_shared/logError.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
@@ -35,15 +36,11 @@ async function timingSafeEqualStr(a: string, b: string): Promise<boolean> {
 
 // In-memory backstop (review B16 #8, hardened). The primary limiter is the DB RPC
 // below; when IT is unavailable (missing env, RPC error, throw) the original code
-// failed FULLY OPEN. A first patch added a PER-IP in-memory cap — but the IP comes
-// from x-forwarded-for (spoofable, see readRequestMeta), so an attacker rotating
-// XFF got a FRESH per-IP bucket every request and could still amplify into Stripe
-// unbounded. The backstop therefore now has TWO dimensions and BOTH must pass:
-//   1. per-IP — fairness between honest callers.
-//   2. GLOBAL — one IP-INDEPENDENT per-instance ceiling. This is the dimension XFF
-//      rotation cannot defeat: a spoofed IP gets a fresh per-IP bucket, but every
-//      per-IP-allowed attempt still counts against the single global ceiling, so a
-//      limiter outage can no longer be amplified past a bounded per-instance rate.
+// failed FULLY OPEN. The backstop has TWO dimensions and BOTH must pass:
+//   1. per-IP — the address the edge sets, as counted (_shared/rateLimit.ts ::
+//      countedCaller) — fairness between honest callers.
+//   2. GLOBAL — one IP-INDEPENDENT per-instance ceiling: every attempt the per-IP
+//      count allows still counts here, so a limiter outage has a bounded rate.
 // Only consulted on the fail-open branches; under normal operation the DB limiter
 // is authoritative. Best-effort: edge instances are ephemeral and not shared, so
 // these are coarse caps, not precise quotas. Failing fully closed here was rejected
@@ -115,7 +112,7 @@ export function _resetBackstopsForTest(): void {
  * false when the caller is over either the DB limit or the backstop.
  */
 async function withinRateLimit(req: Request): Promise<boolean> {
-  const ip = readRequestMeta(req).ip;
+  const ip = countedCaller(req);
   try {
     const url = Deno.env.get('SUPABASE_URL');
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');

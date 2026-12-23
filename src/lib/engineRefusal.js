@@ -2,12 +2,13 @@
  * lib/engineRefusal.js — WHICH OF THE ENGINE SERVICE'S FAILURES HAS A SENTENCE OF ITS OWN.
  *
  * The remote transport rejects with a typed code (`lib/engineRemote.js ::
- * ENGINE_REMOTE_ERROR_CODES`). Three of them are said as their own refusal rather than the
+ * ENGINE_REMOTE_ERROR_CODES`). These of them are said as their own refusal rather than the
  * generic "The forge stalled … Try once more", because that advice is false for each:
  *   engine_version_retired → ENGINE_VERSION_RETIRED (only a reload cures it; ENGINE-3)
  *   engine_rate_limited    → ENGINE_RATE_LIMITED    (a limit, not a failure; waiting cures it)
+ *   engine_signed_out_busy → ENGINE_SIGNED_OUT_BUSY (everybody without an account is counted together; signing in cures it)
  *   engine_unavailable     → ENGINE_UNAVAILABLE     (not reached; nothing lost; the connection first)
- * (the last two: remote-path R3, 2026-11-10). This is the ONE map: the generation lane, the
+ * (the limit and the unreachable service: remote-path R3, 2026-11-10). This is the ONE map: the generation lane, the
  * section-regeneration lane and the hero's own catch all read it, so a surface cannot say a
  * code differently from the lane that recorded it.
  *
@@ -20,6 +21,7 @@ import { REFUSAL_REASONS } from './refusalReasons.js';
 const ENGINE_CODE_REASONS = Object.freeze({
   engine_version_retired: REFUSAL_REASONS.ENGINE_VERSION_RETIRED,
   engine_rate_limited: REFUSAL_REASONS.ENGINE_RATE_LIMITED,
+  engine_signed_out_busy: REFUSAL_REASONS.ENGINE_SIGNED_OUT_BUSY,
   engine_unavailable: REFUSAL_REASONS.ENGINE_UNAVAILABLE,
   engine_remote_unsupported: REFUSAL_REASONS.ENGINE_UNSUPPORTED,
 });

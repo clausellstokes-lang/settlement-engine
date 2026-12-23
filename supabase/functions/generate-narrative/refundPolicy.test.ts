@@ -129,7 +129,7 @@ function makeAdminClient(forcedOverride: string, onRpc?: (fn: string) => void) {
 const req = (body: unknown) =>
   new Request('https://edge/generate-narrative', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
     body: JSON.stringify(body),
   });
 

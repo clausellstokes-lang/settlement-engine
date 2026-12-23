@@ -77,7 +77,7 @@ function makeAdminClient(cronCfg: Record<string, unknown>, opts: { cronReadError
 const okFetch = (_url: string) => Promise.resolve("no prices here");
 
 const req = (method: string, headers: Record<string, string> = {}) =>
-  new Request("https://edge/pricing-resync-cron", { method, headers });
+  new Request("https://edge/pricing-resync-cron", { method, headers: { "User-Agent": "pg_net/0.14.0", ...headers } });
 
 scopedEnv.test("GET is rejected 405", async () => {
   const res = await handlePricingResyncCron(req("GET", { "x-cron-secret": SECRET }), {

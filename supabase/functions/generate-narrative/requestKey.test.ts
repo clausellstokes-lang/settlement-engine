@@ -67,7 +67,7 @@ function account(balance: number) {
       const res = await handleGenerateNarrative(
         new Request('https://edge/generate-narrative', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
+          headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
           body: JSON.stringify({ type: 'narrative', settlement: { name: 'Testford', tier: 'village' }, idempotencyKey }),
         }),
         { userClient: () => user, adminClient: () => admin },

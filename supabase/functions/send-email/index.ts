@@ -30,7 +30,8 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.108.2";
-import { botGuard } from "../_shared/requestMeta.ts";
+import { botGuard, edgeClientIp } from "../_shared/requestMeta.ts";
+import { countedAddress } from "../_shared/rateLimit.ts";
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 // This previously emitted "*"; the shared helper fails closed (echoes the
 // matched origin, never "*") and accepts the Cloudflare Pages preview origin.
@@ -360,7 +361,7 @@ async function consumeAnonRateLimit(
 
   const admin = createClient(supabaseUrl, serviceKey);
   const { data, error } = await admin.rpc("consume_email_rate_limit", {
-    p_ip: ip,
+    p_ip: countedAddress(ip), // counted as every other door counts it; the log below keeps the edge's address, masked
     p_recipient: recipient,
     p_window_seconds: ANON_RATE_LIMIT.windowSeconds,
     p_ip_limit: ANON_RATE_LIMIT.ipLimit,
@@ -423,12 +424,18 @@ export async function handleSendEmail(
     return new Response("ok", { headers: corsHeaders });
   }
 
-  const guard = botGuard(req, "send-email");
-  if (guard.reject) return guard.reject;
-  const { ip } = guard.meta;
+  // The nightly sweep calls from a function, under its runtime's name: a call that carries the sweep's header is asked for
+  // its secret, below, in place of its name. Under any other template the name is asked after all.
+  const sweeps = Boolean(req.headers.get(SWEEP_SECRET_HEADER));
+  const refused = () => botGuard(req, "send-email").reject;
+  const reject = sweeps ? null : refused();
+  if (reject) return reject;
+  const ip = edgeClientIp(req);
 
   try {
     const { template, payload = {}, recipient = null } = await req.json();
+    const lateReject = sweeps && template !== SWEEP_TEMPLATE ? refused() : null;
+    if (lateReject) return lateReject;
 
     // Template validation
     if (!template || !TEMPLATES[template]) {

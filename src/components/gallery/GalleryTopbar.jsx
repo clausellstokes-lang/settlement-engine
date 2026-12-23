@@ -47,6 +47,7 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, offWhile =
             id="gallery-search"
             className="gx-input"
             type="search"
+            maxLength={100}
             aria-label={`Search ${nounPlural}`}
             aria-describedby={disabled ? 'gallery-search-off' : undefined}
             placeholder={noun === 'settlement' ? GALLERY_SEARCH_EXAMPLE : undefined}

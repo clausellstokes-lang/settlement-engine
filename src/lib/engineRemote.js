@@ -48,6 +48,7 @@ export const ENGINE_VERSION_RETIRED_CODE = 'engine_version_retired';
  *   engine_version_retired    — 409: the pinned version is not the one deployed.
  *   engine_remote_unsupported — the request carries inputs the service does not take.
  *   engine_rate_limited       — 429: the service's rate guard refused.
+ *   engine_signed_out_busy    — 429 `signed_out_busy`: the count of every caller with no account together refused.
  *   engine_refused            — any other 4xx (bot guard, session, inactive account, shape).
  *   engine_unavailable        — not configured, a network failure, a 5xx.
  *   engine_reply_invalid      — a 200 whose body is not the contract's reply.
@@ -57,6 +58,7 @@ export const ENGINE_REMOTE_ERROR_CODES = Object.freeze([
   ENGINE_VERSION_RETIRED_CODE,
   'engine_remote_unsupported',
   'engine_rate_limited',
+  'engine_signed_out_busy',
   'engine_refused',
   'engine_unavailable',
   'engine_reply_invalid',
@@ -224,6 +226,9 @@ async function postEngine(body, { fetchImpl, url, getAccessToken = defaultAccess
     throw engineRemoteError(ENGINE_VERSION_RETIRED_CODE,
       'The engine version this request pinned is no longer served.',
       { status: 409, requested: reply.requested ?? null, servedVersion: reply.engineVersion ?? null });
+  }
+  if (response.status === 429 && reply?.error === 'signed_out_busy') {
+    throw engineRemoteError('engine_signed_out_busy', 'The engine service is busy for callers without an account.', { status: 429 });
   }
   if (response.status === 429) {
     throw engineRemoteError('engine_rate_limited', 'The engine service is rate limiting this caller.', { status: 429 });

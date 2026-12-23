@@ -9,11 +9,12 @@ import { ENGINE_REMOTE_ERROR_CODES, ENGINE_VERSION_RETIRED_CODE } from '../../sr
 import { REFUSAL_REASONS, isRefusalReason } from '../../src/lib/refusalReasons.js';
 
 describe('engineRefusalReason', () => {
-  it('maps the three codes with a sentence of their own, each a member of the transport\'s vocabulary', () => {
+  it('maps the codes with a sentence of their own, each a member of the transport\'s vocabulary', () => {
     const mapped = ENGINE_REMOTE_ERROR_CODES.filter((code) => engineRefusalReason(code) != null);
-    expect(mapped.sort()).toEqual(['engine_rate_limited', 'engine_remote_unsupported', 'engine_unavailable', ENGINE_VERSION_RETIRED_CODE].sort());
+    expect(mapped.sort()).toEqual(['engine_rate_limited', 'engine_signed_out_busy', 'engine_remote_unsupported', 'engine_unavailable', ENGINE_VERSION_RETIRED_CODE].sort());
     for (const code of mapped) expect(isRefusalReason(engineRefusalReason(code)), code).toBe(true);
     expect(engineRefusalReason('engine_rate_limited')).toBe(REFUSAL_REASONS.ENGINE_RATE_LIMITED);
+    expect(engineRefusalReason('engine_signed_out_busy')).toBe(REFUSAL_REASONS.ENGINE_SIGNED_OUT_BUSY);
     expect(engineRefusalReason('engine_unavailable')).toBe(REFUSAL_REASONS.ENGINE_UNAVAILABLE);
     expect(engineRefusalReason(ENGINE_VERSION_RETIRED_CODE)).toBe(REFUSAL_REASONS.ENGINE_VERSION_RETIRED);
   });

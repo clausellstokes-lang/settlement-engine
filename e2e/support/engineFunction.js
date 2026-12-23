@@ -74,14 +74,16 @@ export function loadEngineFunction() {
 }
 
 /**
- * A service-role double (the shape of `index.test.ts :: makeAdmin`): no user resolves, so every
- * caller is anonymous and metered per IP; the cost log's insert succeeds; the rate limiter
- * answers `underRate`.
- * @param {{ underRate?: boolean }} [opts]
+ * A service-role double (the shape of `index.test.ts :: makeAdmin`): only a token named in `users`
+ * resolves, so every other caller is anonymous and metered per IP; the cost log's insert succeeds; the rate limiter
+ * answers `underRate`, and the one bucket of everybody without an account always has a token.
+ * @param {{ underRate?: boolean, users?: Record<string, string> }} [opts] `users`: token to account ID
  */
-export function adminDouble({ underRate = true } = {}) {
+export function adminDouble({ underRate = true, users = {} } = {}) {
   const client = {
-    auth: { getUser: async () => ({ data: { user: null }, error: { message: 'no session in e2e' } }) },
+    auth: { getUser: async (jwt) => (users[jwt]
+      ? { data: { user: { id: users[jwt] } }, error: null }
+      : { data: { user: null }, error: { message: 'no session in e2e' } }) },
     from() {
       const q = {
         select: () => q,
@@ -92,9 +94,11 @@ export function adminDouble({ underRate = true } = {}) {
       };
       return q;
     },
-    rpc: async (fn) => (fn === 'account_is_active'
-      ? { data: true, error: null }
-      : { data: underRate, error: null }),
+    rpc: async (fn) => {
+      if (fn === 'account_is_active') return { data: true, error: null };
+      if (fn === 'consume_token_bucket') return { data: { allowed: true }, error: null };
+      return { data: underRate, error: null };
+    },
   };
   return () => client;
 }

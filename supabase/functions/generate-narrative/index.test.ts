@@ -195,7 +195,7 @@ const SETTLEMENT = {
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://edge/generate-narrative', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body),
   });
 
@@ -598,7 +598,7 @@ scopedEnv.test('a multi-byte body OVER the BYTE cap (but under code-unit count) 
   const res = await handleGenerateNarrative(
     new Request('https://edge/generate-narrative', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
+      headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', Authorization: 'Bearer jwt' },
       body,
     }),
     { userClient: user.userClient, adminClient: admin.adminClient },

@@ -89,6 +89,7 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 VITE_STRIPE_PUBLISHABLE_KEY=...     # for Stripe.js
 VITE_GENERATE_NARRATIVE_URL=...      # the edge function URL
+VITE_PURCHASES_OPEN=true             # opens purchases on the page; set it and the functions' secret PURCHASES_OPEN on the same day
 ```
 
 **The engine service's client switch (docs/DESIGN_ENGINE_SERVICE.md, ENGINE-2):**
@@ -115,8 +116,11 @@ The owner's steps (docs/DESIGN_ENGINE_SERVICE.md "What the owner does"), once:
    functions ship from CI at a green commit rather than by hand.
 3. **Vercel:** `VITE_ENGINE_REMOTE` — off until the service is proven, `true` at launch.
 4. **The dials:** the rate limits in `supabase/functions/engine-generate/index.ts ::
-   ENGINE_GENERATE_RATE_LIMITS` (6 a minute, 200 a day per account or IP; staff unlimited),
-   and the veto on any rule in the design.
+   ENGINE_GENERATE_RATE_LIMITS` (20 a minute per account or IP; 200 a day per account, 40 a day
+   per IP without one; staff unlimited), and the veto on any rule in the design. Forging without an account has one count for everybody
+   together besides, in `system_config` under `engine_signed_out_rate_limit`
+   (`{"capacity": 1200, "refill_per_sec": 20}`): a change holds within a minute without a deploy,
+   and a capacity of 0 closes forging without an account. An account is never counted there.
 
 The order, every time it is turned on:
 
@@ -574,6 +578,9 @@ run without. <!-- @enforced-by tests/docs/deployRunbookFreshness.test.js -->
 
 ```
 STRIPE_SECRET_KEY            # webhook, checkout, portal, and dossier verification
+PURCHASES_OPEN               # exactly `true` lets a purchase start; anything else keeps every
+                             #   checkout closed on the server, whatever the page says. Set it
+                             #   on the day purchases open, with the page's VITE_PURCHASES_OPEN.
 STRIPE_WEBHOOK_SECRET        # stripe-webhook signature verification
 STRIPE_PRICE_PREMIUM         # per the PRICE_MAP in create-checkout
 STRIPE_PRICE_SINGLE_DOSSIER

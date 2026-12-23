@@ -13,7 +13,7 @@
  *   - aiIpRateGuard maps those to a ready 429 / 503 Response and null-to-proceed.
  */
 import { assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
-import { checkAiIpRate, aiIpRateGuard } from './rateLimit.ts';
+import { checkAiIpRate, aiIpRateGuard, countedCaller } from './rateLimit.ts';
 
 /** Build a stub admin whose consume_token_bucket returns a fixed verdict, and
  *  record whether rpc() was called (to prove the sentinel-IP path skips it). */
@@ -158,4 +158,13 @@ Deno.test('aiIpRateGuard: over-limit → a 429 Response; infra error → a 503 R
   const err = makeAdmin({ data: null, error: { message: 'boom' } });
   const res503 = await aiIpRateGuard(err.admin, '203.0.113.7', CORS);
   assertEquals(res503?.status, 503);   // limiter-infra error DENIES with 503, never opens
+});
+
+Deno.test('countedCaller: the edge\'s own address, as counted, whatever other address a header names', () => {
+  const by = (headers: Record<string, string>) => countedCaller(new Request('https://edge.test/', { headers }));
+  const others = { 'x-forwarded-for': '198.51.100.9', 'x-real-ip': '198.51.100.8' };
+  assertEquals(by({ 'cf-connecting-ip': '203.0.113.7', ...others }), '203.0.113.7');
+  assertEquals(by({ 'cf-connecting-ip': '2001:db8:1:2::9' }), by({ 'cf-connecting-ip': '2001:db8:1:2:ffff::1' }));
+  assertEquals(by({ 'cf-connecting-ip': '::ffff:203.0.113.7' }), '203.0.113.7');
+  assertEquals(by(others), '0.0.0.0');
 });

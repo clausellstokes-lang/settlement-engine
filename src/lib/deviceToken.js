@@ -1,12 +1,10 @@
 /**
  * deviceToken.js — a stable, anonymous per-device token (§6).
  *
- * Used to de-duplicate gallery view counts for signed-out readers: the same
- * device counts at most one view per dossier per day. It is NOT an identifier
- * we tie to a person — it's a random opaque string in localStorage, regenerated
- * if cleared. It is sent to the bump_public_view RPC and with a batch of usage
- * events (analyticsFlush.js), where the server stores a keyed hash and never the
- * token itself.
+ * It is NOT an identifier we tie to a person — it's a random opaque string in
+ * localStorage, regenerated if cleared. It goes with a batch of usage events
+ * (analyticsFlush.js), where the server stores a keyed hash and never the token
+ * itself, and to the bump_public_view RPC, which no longer reads it (257).
  *
  * Pure-ish: persistence is the only side effect, behind defensive guards so a
  * private-mode / disabled-storage browser degrades to a per-session token

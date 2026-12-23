@@ -107,7 +107,7 @@ function makeAdminClient(activeResult: boolean | null) {
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request('https://edge/account-actions', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: { 'User-Agent': 'Mozilla/5.0', 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body),
   });
 

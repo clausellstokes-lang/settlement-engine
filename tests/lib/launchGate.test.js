@@ -54,6 +54,20 @@ describe('startCheckout refuses while purchases are closed', () => {
     expect(invoke).toHaveBeenCalledTimes(0);
   });
 
+  it('with purchases opened by the build and closed on the server, the refusal is the page\'s own', async () => {
+    vi.resetModules();
+    vi.stubEnv('VITE_PURCHASES_OPEN', 'true');
+    invoke.mockResolvedValue({ data: null, error: { context: new Response(JSON.stringify({ error: PURCHASES_CLOSED_CODE }), { status: 403 }) } });
+    try {
+      const { startCheckout } = await import('../../src/lib/stripe.js');
+      await expect(startCheckout('premium')).rejects.toMatchObject({ code: PURCHASES_CLOSED_CODE, message: 'Purchases open at launch.' });
+      expect(invoke).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+
   it('CONTROL: with purchases opened by the build, the same call reaches the edge function', async () => {
     vi.resetModules();
     vi.doMock('../../src/lib/launchGate.js', async (orig) => ({ ...(await orig()), purchasesOpen: () => true }));

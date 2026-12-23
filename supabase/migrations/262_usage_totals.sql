@@ -12,7 +12,8 @@
 --   3. usage_value, usage_visits, usage_errors and usage_rows: the one definition of every total.
 --   4. roll_up_usage(day): the totals of one finished day. A nightly job of its own (03:40, after 198's) rolls up each finished day that
 --      has no totals (the oldest first, for 60 seconds a night), then deletes raw events older than 90 days, a day at a time, and only
---      of a day that has its totals. The monthly job deletes whatever is older than 400 days.
+--      of a day that has its totals. The same night deletes the views' rows of earlier days (029: a row decides only on its own day) and the
+--      callers' counts older than two days. The monthly job deletes whatever is older than 400 days.
 --   5. report_usage(report, from, to, filter): the eighteen reports of the developer page; usage_counts folds four of them.
 --   6. Closing an account also deletes the events that its visits sent under a device's own ID.
 --
@@ -369,6 +370,10 @@ begin
   end loop;
   begin perform public.prune_rolled_up_events();
   exception when others then raise warning 'prune_rolled_up_events failed: %', sqlerrm; end;
+  begin
+    delete from public.gallery_views where viewed_on < (now() at time zone 'utc')::date;
+    delete from public.ingest_rate_buckets where window_start < now() - interval '2 days';
+  exception when others then raise warning 'the old rows of views and counts were not deleted: %', sqlerrm; end;
 end;
 $$;
 revoke all on function public.usage_nightly() from public, anon, authenticated;
