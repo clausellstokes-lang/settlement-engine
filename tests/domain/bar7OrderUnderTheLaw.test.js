@@ -66,11 +66,13 @@ const FAMILIES_UNHELD_TOWNS = [
   // the census's 720 (7 the law-collapse twin, 5 the drawn line)
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-hamlet-24, r2r-village-17, r2s-famine-hamlet-3, r2s-indebted-thorp-0,
   // r2s-insurgency-hamlet-0, bar0-hamlet-calm-rand-28, bar0-village-famine-rand-38 (each now holds the party)
-  'r2r-hamlet-0', 'r2r-hamlet-88', 'r2r-thorp-52', 'r2r-village-84', 'r2s-famine-hamlet-50', 'r2s-indebted-thorp-19', 'r2s-insurgency-hamlet-8',
-  'r2s-insurgency-thorp-3', 'r2s-politically_fractured-thorp-3', 'r2s-politically_fractured-village-2', 'r2s-religious_conversion-village-0',
+  // RE-AIMED 2026-12-23: r2r-village-84 (81215189b0: every major power stands) and r2s-religious_conversion-village-0,
+  // bar0-village-famine-rand-6 and -39 (59e25f41d9: a crisis raises a power of its own) left the arm (each now holds the party); the lowest of each family that does not
+  'r2r-hamlet-0', 'r2r-hamlet-88', 'r2r-thorp-52', 'r2r-village-197', 'r2s-famine-hamlet-50', 'r2s-indebted-thorp-19', 'r2s-insurgency-hamlet-8',
+  'r2s-insurgency-thorp-3', 'r2s-politically_fractured-thorp-3', 'r2s-politically_fractured-village-2', 'r2s-religious_conversion-village-4',
   'r2s-under_siege-thorp-3',
   // the 150 (rand-27..41)
-  'bar0-hamlet-calm-rand-21', 'bar0-thorp-calm-rand-38', 'bar0-thorp-calm-rand-39', 'bar0-village-famine-rand-6', 'bar0-village-famine-rand-39',
+  'bar0-hamlet-calm-rand-21', 'bar0-thorp-calm-rand-38', 'bar0-thorp-calm-rand-39', 'bar0-village-famine-rand-10', 'bar0-village-famine-rand-17',
 ];
 /** THE AUDIT'S KEY, verbatim (`lowFamiliesI.mjs :: KEY['old families']`). */
 const FAMILIES_KEY = /famil|noble|clan|elder/i;

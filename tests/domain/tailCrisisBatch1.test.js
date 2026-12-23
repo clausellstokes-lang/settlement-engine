@@ -39,6 +39,7 @@ beforeAll(async () => {
       if (!m) throw new Error(`no configuration for ${seed}`);
       cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] });
     }
+    if (OLDER_LAW.has(seed)) cfg = { ...cfg, _seatLawVersion: 2 };
     const s = generateSettlementPipeline(cfg, null, { seed, customContent: {} });
     born.set(seed, s);
     return s;
@@ -55,6 +56,9 @@ const vantages = (s) => [].concat(s.stress || []).flatMap((e) => ['cover', 'over
 const hooks = (s) => (s.economicViability?.plotHooks || []).map((/** @type {any} */ h) => (typeof h === 'string' ? h : h.hook)).join(' ');
 
 /** [seed, surface, sentence that must NOT print, what prints in its place] */
+// RE-AIMED 2026-12-23 (59e25f41d9: a crisis raises a power of its own) and 81215189b0 (every major power stands): a rival power stands in every small place under an insurgency today
+// (r2s-insurgency-thorp, -hamlet and -village 0..149), so the plain twin, for a place with none, is read under the seat law before
+const OLDER_LAW = new Set(['r2s-insurgency-hamlet-0']);
 const FALSE = [
   ['r2s-plague_onset-hamlet-1', faith, 'Devotion runs deep, and the rites set the rhythm of the week.', 'Devotion runs deep, but while the quarantine holds the rites are kept at home, not together.'],
   // CULTURE-TRUE 127 (the chair's 127-2, B1/C1; re-pointed by meaning: the Faith tab says 'house of worship', the facts pinned are unchanged)
