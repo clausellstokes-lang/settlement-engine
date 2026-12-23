@@ -72,7 +72,17 @@ function readAsk(line) {
   };
 }
 
-for (const [width, height] of [[390, 844], [1440, 900]]) {
+// RE-AIMED (2d17f23a96, PHONE VIEW 1, the owner's order of 2026-12-20: at a phone's width a town is read, not changed): at 390 the card draws no "Actions", so
+// the destruction's question is asked at a tablet's width and at a desk's, and not on a phone; the name still opens the town and "Delete" stays.
+test('390: the card offers no "Actions", so no destruction is recorded there', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seat(page, [save({ id: 'canon-1', name: 'Ashford', extra: { campaignState: { phase: 'canon', eventLog: [], locks: {} } } })]);
+  await expect(page.getByRole('button', { name: 'Open Ashford' }), 'positive control: the card stands').toBeVisible();
+  await expect(page.getByRole('button', { name: 'Delete Ashford' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Actions for / })).toHaveCount(0);
+});
+
+for (const [width, height] of [[620, 900], [1440, 900]]) {
   test(`${width}: the question that records a canon town's destruction is written on the paper`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seat(page, [save({ id: 'canon-1', name: 'Ashford', extra: { campaignState: { phase: 'canon', eventLog: [], locks: {} } } })]);
@@ -86,6 +96,9 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     expect(found.answers.length, `${width}: its answers stand`).toBe(2);
   });
 
+}
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
   test(`${width}: the question that ends a locked town's share is written on the paper`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await seat(page, [save({ id: 'locked-1', name: 'Brindle', extra: { accessState: 'inactive_plan', unlisted_slug: 'party-brindle' } })]);
