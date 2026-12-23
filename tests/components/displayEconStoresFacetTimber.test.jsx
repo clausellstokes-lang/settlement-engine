@@ -33,13 +33,16 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+// RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): the arcane power's share of a longer list falls under the 30 that gives control, so of r2r-town and r2r-city
+// 0..59 none reads "Guild" today; r2r-town-1 is born under law 2, where it does.
+const LAW_TWO = new Set(['r2r-town-1']);
 /** The census's own birth (CENSUS-3 seedcfg.mjs, its r2r-/r2s- arms). @param {string} seed */
 const birth = (seed) => {
   const calm = seed.match(new RegExp(`^r2r-${SIZE}-(\\d+)$`));
   const crisis = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-(\\d+)$`));
   const cfg = calm ? { ...DEFAULT_CONFIG, ...DIALS, settType: calm[1] }
     : { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [/** @type {RegExpMatchArray} */ (crisis)[1]], selectedStressesRandom: false, settType: /** @type {RegExpMatchArray} */ (crisis)[2] };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(cfg), ...(LAW_TWO.has(seed) ? { _seatLawVersion: 2 } : {}) }, null, { seed, customContent: {} });
 };
 /** @type {Map<string, any>} */ const towns = new Map();
 const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(seed, birth(seed)); return towns.get(seed); };

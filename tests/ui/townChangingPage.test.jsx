@@ -38,7 +38,9 @@ beforeAll(async () => {
   Element.prototype.scrollIntoView = () => {};
   await loadGenerationLawPayloads();
   const forge = (selectedStresses, seed) => JSON.parse(JSON.stringify(generateSettlementPipeline({ ...birthConfig({ settType: 'town', selectedStresses, selectedStressesRandom: false }), _seatLawVersion: 3 }, null, { seed, customContent: {} })));
-  town = forge(['under_siege'], 'rm-council-under_siege');
+  // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R128: a crisis adds no power of its own): the siege changes nothing in that town's seat now, so the seed is the lowest
+  // whose siege seats the War Council over the government that comes back (was 'rm-council-under_siege')
+  town = forge(['under_siege'], 'rm-council-under_siege-2');
   atPeace = forge([], 'rm-at-peace');
 }, 60_000);
 afterEach(cleanup);

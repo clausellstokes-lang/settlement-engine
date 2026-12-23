@@ -141,7 +141,7 @@ describe('AutonomyPanel', () => {
     fireEvent.click(screen.getByRole('button', { name: /advance until it fires/i }));
     const said = (await waitFor(() => screen.getByTestId('autonomy-receipt'))).textContent;
     expect(said).toContain('◇ Time stopped after 1 week. Try again.');
-    expect(said).toContain('Food in Ashford = not known');
+    expect(said).toContain('Food security in Ashford = not known'); // RE-AIMED 2026-12-23 (RUN 9, ad17650fca, row 504: the signal wears the page's name; was "Food")
     expect(said).not.toMatch(/advance_paused|food_security|unreadable|ashford/); // anchored: both lines are read from this same receipt just above
     expect(warn).toHaveBeenCalledWith(expect.any(String), 'advance_refused:advance_paused');
     warn.mockRestore();

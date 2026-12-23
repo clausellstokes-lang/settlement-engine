@@ -84,7 +84,12 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     expect(text).toContain('Read a dossier'); // RULED-3 RF13; STRICT I 1: the tabs' one task (G1), the groups beneath it
     expect(text, 'the DM Summary tab was removed (X-5)').not.toContain('DM Summary'); // anchored: the tab table heading is on this render
     expect(text, 'the Neighbours route was removed (X-6)').not.toMatch(/Neighbours tab/); // anchored: same render
-    const cells = [...container.querySelectorAll('td, th, dt, strong, b, span, div')].map((n) => n.textContent.trim());
+    // RE-AIMED 2026-12-23 (RUN 9, 8181d66595): the lookup list stands in the page's two columns, so the Compendium's own section "Neighbours" is a cell now.
+    // It names a section of the Compendium, not a tab of the dossier: a cell that is only such a link is read apart.
+    const lookup = [...container.querySelectorAll('a[href^="/compendium?tab="]')];
+    expect(lookup.map((a) => a.textContent.trim()), 'the lookup list is on this render').toContain('Neighbours');
+    const ofLookup = (n) => lookup.some((a) => a.contains(n) || (n.contains(a) && n.textContent.trim() === a.textContent.trim()));
+    const cells = [...container.querySelectorAll('td, th, dt, strong, b, span, div')].filter((n) => !ofLookup(n)).map((n) => n.textContent.trim());
     for (const tab of ['Foundations', 'Institutions', 'Outlook', 'Relationships', 'Plot hooks']) expect(cells, `${tab} row`).toContain(tab); // RE-AIMED at join 24: the tab's approved name, as the dossier and the Guide now print it
     for (const gone of ['Neighbours', 'Viability', 'DM Summary']) expect(cells, `${gone} row`).not.toContain(gone); // anchored: the live rows are asserted above
   });

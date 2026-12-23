@@ -53,8 +53,8 @@ const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 /** A birth at the criminal dial (the measure's corpus), by its index. @param {number} i */
 const crim = (i) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, priorityCriminal: 90, settType: TIERS[i % TIERS.length] }), null, { seed: `rc-d13-${i}`, customContent: {} });
-/** A birth at the defaults. @param {string} seed @param {string} size */
-const create = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, _randomizePriorities: true, settType: size }), null, { seed, customContent: {} });
+/** A birth at the defaults. @param {string} seed @param {string} size @param {object} [law] an older law, handed on purpose */
+const create = (seed, size, law = {}) => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, ...RIDERS, _randomizePriorities: true, settType: size }), ...law }, null, { seed, customContent: {} });
 /** The players' page as the party link builds it. @param {any} owner */
 const pageOf = (owner) => projectShareVeil(toPublicSafe(withPublicProse(owner, composePublicProse(owner))), writeShareVeil({}, []));
 /** The served record the composer counts from. @param {any} owner */
@@ -152,7 +152,9 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
     const cases = /** @type {Array<[() => any, string, string]>} */ ([
       [() => crim(686), 'posture', 'posture'],
       [courtLaidByHand, 'threat', 'internal'],
-      [() => create('pdfcure-city-66', 'city'), 'state', 'publicOrder'],
+      // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): on both sides the page words Ardwick's public order alike now, as it
+      // does for each of pdfcure-city-0..134 and rc-d13-0..112; the same seed is born under law 2, where the two still part (its name there is Fionnbeag)
+      [() => create('pdfcure-city-66', 'city', { _seatLawVersion: 2 }), 'state', 'publicOrder'],
     ]);
     /** The defence desk's draw of one unit on a record, as the composer's site draws it. @param {any} s @param {string} lens @param {string} unit */
     const defenceDraw = (s, lens, unit) => {

@@ -50,7 +50,8 @@ const CURED = [
 // RE-AIMED 2026-12-22 (RUN 2, the same premise under the law of the seat, AB-20): r2r-city-149's composite bands 'adequate'; of r2r-city 0..199 the one
 // whose row bands 'surplus' with no cap is r2r-city-39 (was r2r-city-149), and by row 503 that mark prints "Strong".
 // r2r-hamlet-10 bands 'surplus' too, and no r2r-hamlet of 0..199 bands 'adequate' with no cap; r2r-village-0 is the lowest r2r-village that does.
-const KEPT = [['r2r-city-39', 'Strong'], ['r2r-village-0', 'Adequate'], ['r2s-succession_void-city-0', 'Strained']];
+// RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): no r2r-city of 0..199 bands 'surplus' with no cap now; r2r-hamlet-1 is the lowest r2r-hamlet that does (was r2r-city-39).
+const KEPT = [['r2r-hamlet-1', 'Strong'], ['r2r-village-0', 'Adequate'], ['r2s-succession_void-city-0', 'Strained']];
 const WORD = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();

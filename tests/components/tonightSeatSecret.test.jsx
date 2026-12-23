@@ -63,7 +63,9 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 // 97, 114) are kept; the next six seam settlements in corpus order whose seat's own line is a voiceable want overridden by the crisis secret (14,
 // 33, 43, 45, 67, 72) join them. Measured over soak1k-0..239: 31 seats voiced with the secret. The Foundry arm reads the first of the twelve still.
 // Was [0, 2, 18, 34, 36, 37, 38, 42, 90, 97, 114, 134], the Foundry arm 2.
-const SEAM_SEEDS = [0, 14, 33, 36, 42, 43, 45, 67, 72, 90, 97, 114];
+// RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): 14 is no longer a seam (its seat-holder is voiced from the crisis cast: no seat row). The eleven that still hold are
+// kept; the first seam settlement in corpus order not in the set whose seat's own want is overridden by the crisis secret, 3, joins them.
+const SEAM_SEEDS = [0, 3, 33, 36, 42, 43, 45, 67, 72, 90, 97, 114];
 const FOUNDRY_SEED = 0;
 /** @type {Record<number, any>} */
 const born = {};

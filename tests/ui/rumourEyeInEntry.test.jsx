@@ -38,7 +38,8 @@ beforeAll(async () => {
   const pipe = await import('../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../src/domain/density/densityCreateBoundary.js');
   await dens.loadGenerationLawPayloads();
-  town = JSON.parse(JSON.stringify(pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-5', customContent: {} })));
+  // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): every rumour of rr-germanic-town-5 may be lifted now; of 0..15 town-0 is the lowest with some that may and some that may not
+  town = JSON.parse(JSON.stringify(pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture: 'germanic' }), null, { seed: 'rr-germanic-town-0', customContent: {} })));
   words = townRumorWordsOf(town);
 }, 120_000);
 beforeEach(() => { sent.length = 0; H.phone = false; });
