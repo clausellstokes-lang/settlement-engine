@@ -12,7 +12,10 @@
     "last. Regenerate for review with UPDATE_SITE_COHERENCE_BASELINE=1 — print-only, never",
     "written, and it always exits non-zero so it can never be mistaken for a pass.",
     "frozenAt names the commit whose GENERATION SUBSTRATE produced these rows; SCW-0 itself",
-    "touches zero src/ files, so the landing commit derives identically."
+    "touches zero src/ files, so the landing commit derives identically.",
+    "2026-12-23, the recording: six rows re-stated by the chair's ruling, three down and three up by one, the total 160 to 158. Three towns of 462:",
+    "desert metropolis scw0-a1, iron to ore, since 19a5855f35; plains hamlet scw0-a2 and mountain village scw0-b1, since f745e1b986, whose new",
+    "culture joins the list this corpus deals its cultures from. Each measured at the commit and at its parent; the rest of the rows stand."
   ],
   "frozenAt": "f0e60758a36b320c0126b7aabcb5496b664ba56e",
   "corpusMeta": {
@@ -27,8 +30,8 @@
     "desert|coast|(biome)": 6,
     "desert|dunes|(biome)": 28,
     "desert|mountain-flank|coal": 9,
-    "desert|mountain-flank|iron": 2,
-    "desert|mountain-flank|ore": 14,
+    "desert|mountain-flank|iron": 1,
+    "desert|mountain-flank|ore": 15,
     "desert|mountain-flank|stone": 1,
     "desert|river|(biome)": 6,
     "forest|coast|(biome)": 6,
@@ -49,14 +52,14 @@
     "hills|river|timber": 3,
     "mountain|coast|(biome)": 6,
     "mountain|marsh|reed": 6,
-    "mountain|mountain-flank|(biome)": 44,
+    "mountain|mountain-flank|(biome)": 45,
     "mountain|river|(biome)": 6,
-    "mountain|river|timber": 4,
+    "mountain|river|timber": 3,
     "plains|coast|(biome)": 6,
     "plains|marsh|reed": 7,
-    "plains|mountain-flank|coal": 14,
+    "plains|mountain-flank|coal": 13,
     "plains|mountain-flank|iron": 1,
-    "plains|plain|(biome)": 20,
+    "plains|plain|(biome)": 21,
     "plains|river|(biome)": 5,
     "plains|river|preserved": 6,
     "plains|river|timber": 7,
@@ -67,10 +70,10 @@
     "riverside|river|(biome)": 50
   },
   "totals": {
-    "waterOnDry": 119,
+    "waterOnDry": 118,
     "marshOnDry": 27,
-    "flankOnFlat": 41,
+    "flankOnFlat": 40,
     "dunesOnWet": 0,
-    "anyContradiction": 160
+    "anyContradiction": 158
   }
 }
