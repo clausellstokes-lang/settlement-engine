@@ -87,7 +87,8 @@ export function settleStandingToRoster(powerStructure, annotated, force) {
   const finalRoster = standingRosterOf(factions);
   const before = standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy }); // BAR4-HISTORY C14176
   const after = standingsOf(finalRoster, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships }); // 13G (N97): the AFTER read carries the record's rows (the tie read bought at the coherence seam), the BEFORE read the power step's
-  const seated = Boolean(/** @type {{ seat?: unknown }} */ (powerStructure)?.seat); let moved = false;
+  const seated = Boolean(/** @type {{ seat?: unknown }} */ (powerStructure)?.seat);
+  let moved = false;
   const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure).factionRelationships }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
   const next = factions.map((f) => {
     const name = String(f?.faction || '');
@@ -97,7 +98,8 @@ export function settleStandingToRoster(powerStructure, annotated, force) {
     // under the governments' own law a power its houses alone raised (domain/seat/majorPowers.js) joined after the sentences were written: it had
     // none, and takes the final list's as every other power does; so does one that left the list and was raised again (`standingHeld`)
     const joined = !host && !f?.contestsNiche && seated ? NO_STANDING : undefined;
-    const had = before.get(name) || (host ? before.get(host) : joined); const old = seated ? standingHeld(String(f?.desc || ''), had, beside.get(name)) : had;
+    const had = before.get(name) || (host ? before.get(host) : joined);
+    const old = seated ? standingHeld(String(f?.desc || ''), had, beside.get(name)) : had;
     const now = after.get(name);
     if (!old || !now || old.standing === now.standing) return f;
     // COHERENCE-POWERS-7 (cold list REVIEW-W2A-3 #109 #713): a sentence the final roster no longer gives is settled whether or not the rank moved: the figures moved under it ("a slow war with the guild" after the guild left)
