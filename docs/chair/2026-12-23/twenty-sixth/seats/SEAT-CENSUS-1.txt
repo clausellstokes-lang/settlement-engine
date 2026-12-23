@@ -1,0 +1,35 @@
+SEAT CENSUS 1, THE TWENTY-SIXTH CHAIR, 2026-12-23
+The page clash census counted once whole on the forge as it will open, its register written by its own door, and one list that only
+shrinks. Your lane is lane/census-1-2026-12-23, cut from lane/join-all-2026-12-23 at 7accf53352.
+
+FIRST: fetch lane/dial-2-2026-12-23 and merge c85782d461 plainly (RUN 11's cures come with it). That is the forge as it opens: nothing
+that is still to be joined moves a town. Its STATE, FOR THE CHAIR 1 and 5, is where your two units come from.
+
+HOW YOU REPORT, RULES, HOW: they stand in SEATS-RUN-8-TO-12.txt beside this page and hold for you whole. The forge stands still: no unit
+of yours moves a town, a name, a figure or a printed line.
+
+UNIT 1, first and small. src/domain/seat/whyThisGovernment.js reads powerStructure.seat three times since RUN 11's cure C; its row in
+scripts/.observed-shape-readers-baseline.json allows two, and that list only shrinks. Cure it in the file: one read fewer (the seat read
+once and handed on), no row, no other shape. Proof: the file's own tests, tests/lint/observedShapeReaders, and both golden masters, green.
+
+UNIT 2. The register scripts/.page-clash-census.json banks one page of 1,800 (guild, V:dp-hamlet-84). That page prints no clash any more.
+Its door reads all 1,800 pages, about 80 minutes:
+  node scripts/page-clash-census.mjs --workers=3 --out=<a folder outside the tree>
+Run it in the background with its log in a file and nothing heavy beside it. The pages are saved one by one: a run that dies goes on with
+the same --out. Look at it every twenty minutes, not more often. Then read every row's figure.
+  A. Every row stands at 0. Write the register through its door (--write --from=<that folder>). The walker
+     tests/lint/pageClashCensus.walker.test.js asks at three places for a printed clash in the fixed sample, and none is left in the 1,800.
+     The walker does not get weaker: the sample gains ONE PLANTED PAGE. It is the birth of V dp-hamlet-84 into which, after the birth and
+     before the page is drawn, the one line is put back that clashed there (historyData HISTORY_DESC_SIBLINGS#0, the guild), through a
+     field of the plan row that the sample's planted row alone carries. It prints the row guild and its refused note from the renderer to
+     the walker, so the wire stays held end to end, and it is never counted among the 1,800. The three places read the planted page;
+     V:dp-hamlet-84 stays in the sample with an empty list, as C:dp-hamlet-26 did before it. Show once, in the STATE, that a renderer
+     which writes no refused notes still reds the walker.
+  B. No row rose, and some page still carries one. Write the register through its door; that page takes the old witness's place in SAMPLE
+     and in the walker; the commit's text gives both sides of the pair as they print.
+  C. A row rose. Write nothing. List each page under FOR THE CHAIR with the two sides as they print, letter for letter, and the sources of
+     both lines; push, end your turn with "CENSUS 1 WAITS:" as the first words of the last commit. The chair answers by message.
+In every case the walker runs green once at the end, and lint and types are clean on the files you touched.
+
+END: the last commit begins "CENSUS 1 ENDS:". STATE at docs/chair/2026-12-23/twenty-sixth/census-1/STATE.md, at most 30 lines: each row's
+figure over the 1,800, what moved in the register, the planted page or the new witness, what waits for the chair. JOIN 1 merges you.
