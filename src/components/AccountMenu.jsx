@@ -89,6 +89,10 @@ import { PHONE_CHROME_FLOOR } from '../design/proseScale.js';
 import UnreadMessageBadge, { normalizeUnreadCount, unreadMessagesLabel } from './account/UnreadMessageBadge.jsx';
 import { useOperatorMessages } from './account/OperatorMessagesProvider.jsx';
 
+// The slip's line is 1 em tall and its words clip sideways (the ellipsis), which clips below the line too and cut the g, the y
+// and the p. The box that clips is taller by this and gives the same back in its margin, so nothing moves.
+const WHOLE_LETTERS = { paddingBlock: '0.25em', marginBlock: '-0.25em' };
+
 /**
  * ⛔ THE DEV-ONLY PREVIEW PERSONA MARKER (ODQ §934.35). The owner asked for "a
  * dummy admin account for our preview purposes only"; store/authSlice.js seats
@@ -348,7 +352,7 @@ export default function AccountMenu({
             </span>
           )}
           <span style={{ ...slipStyle, textTransform: 'none', ...(circle ? { visibility: 'hidden' } : null) }}>
-            <span ref={nameRef} style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', fontSize: nameSize }}>Sign in</span>
+            <span ref={nameRef} style={{ ...WHOLE_LETTERS, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', fontSize: nameSize }}>Sign in</span>
           </span>
         </ArrowControl>
       </div>
@@ -435,7 +439,7 @@ export default function AccountMenu({
             ref={nameRef}
             title={name}
             style={{
-              minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+              ...WHOLE_LETTERS, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
               fontSize: nameSize, textTransform: 'none', letterSpacing: 'normal',
             }}
           >

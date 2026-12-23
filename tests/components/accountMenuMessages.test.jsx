@@ -65,6 +65,14 @@ describe('AccountMenu operator-message badge', () => {
     expect(screen.getByRole('button', { name: /Account menu, 12 unread messages$/ }).textContent).toMatch(/\(9\+\)$/);
   });
 
+  it.each([['Sign in', { isAnon: true }], ['Peggy', { isAnon: false, displayName: 'Peggy' }]])('"%s" clips sideways alone: the box has room for a g, and gives it back', (words, props) => {
+    render(<AccountMenu layout={layout} {...props} />);
+    const { style } = screen.getByText(words);
+    expect(style.overflow).toBe('hidden');
+    expect(style.paddingBlock).toBe('0.25em');
+    expect(style.marginBlock).toBe('-0.25em');
+  });
+
   it('renders no empty badge at either render point', () => {
     render(<AccountMenu layout={layout} isAnon={false} displayName="Alice" unreadCount={0} />);
     const trigger = screen.getByRole('button', { name: 'Alice, Account menu' });
