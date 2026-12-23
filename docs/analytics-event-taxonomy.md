@@ -279,6 +279,8 @@ already covered by the existing `gallery_*` events and `world_pulse_advanced` fi
 Since `EVENTS_REV` 15 the list also holds the five general events (`tool_used`, `action_ended`,
 `page_viewed`, `page_left`, `speed`; sent through `src/lib/usage.js`), and 34 names above that no code
 sent have left it. The generated [dictionary](./analytics-event-dictionary.md) says which names stand.
+Since `EVENTS_REV` 16 it holds `suggestions_seen` and `names_picked` (what people take of the suggested
+lines and of the catalogue, in codes alone), and `generation_completed` says which fields were chosen by hand.
 
 - **58 new events** (+ 6 existing with extended props, + typed `edit_events` rows on the research plane).
 - Research-class events: exactly 3 — `world_stressor_transitions`,
