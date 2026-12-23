@@ -198,3 +198,33 @@
   "Redeploy" when the six checks are green on that commit. So the order of the day holds: database, functions, that press.
 - 9. TWO QUESTIONS OF LICENCE stand on public/third-party-notices.html for the owner and their counsel (the decision queue's section 295): the
   text editor inside the map, and the font cut anew under its reserved name. Nothing is built on them before the opening.
+
+## AC-5 (12:12 UTC, 2026-12-23). The owner's words since 10:57: the server's forge on, the human check, writing by public name, the pause, a million samples
+
+- 1. DONE FROM THEIR WORDS, on lane/last-cures-2026-12-23: no box round the field one writes in, anywhere on the site (de3d66db9b); a
+  message's subject holds 80 characters and shows its count (aab5491648); a public name can never have the form of an account ID, on the
+  page and in the database (a5f0724111).
+- 2. THE SERVER FORGES FROM THE OPENING. "Switch it on." (11:11 UTC; it confirms W-133). The switch goes into the day's commit through the
+  host's build command, `VITE_ENGINE_REMOTE=${VITE_ENGINE_REMOTE:-true}`: on by itself, off by one setting of the host. On the day the
+  chair checks the live service between the functions and "Redeploy" (DEPLOY-STEP-2026-11-08.md, step 4a, with the settlements that have
+  every institution forced on). Seat FORGE SPEED (`seats/SEAT-FORGE-SPEED.txt`) makes that heaviest case faster and moves no settlement.
+- 3. THE HUMAN CHECK AND THE BOTS (11:13 to 11:15 UTC): lane/human-2026-12-23 and lane/gate-2026-12-23, two seats on the chair's own
+  machine. Their pages are not on this record. One second reader reads both, and MESSAGES 3.
+- 4. WRITING BY PUBLIC NAME, WHO CAN WRITE TO YOU, THE PAUSE (11:52 to 12:04 UTC): seat MESSAGES 3 (`seats/SEAT-MESSAGES-3.txt`, their
+  words letter for letter): file 263, the mailbox, a person's page in the Gallery, Privacy and Terms. The same message or comment sent many
+  times opens a support ticket in that person's name, and that kind of sending stops until the ticket is resolved. With it: a ticket's
+  opening words, shown on no page until now, are shown to staff and to the person who wrote them.
+- 5. A HUNDRED TO A MILLION SAMPLE SETTLEMENTS (12:07 UTC): seat SAMPLES (`seats/SEAT-SAMPLES.txt`), a tool on a lane of its own that is
+  not joined into the release. Broken things are cured before the opening; tuning goes into the first update.
+- 6. APPROVED FOR THE FIRST UPDATE AFTER THE OPENING (11:20 UTC): people's ties nudge what an institution supports, in quiet times too,
+  without a line of the reason on the page. The measures stand in the chair's private files.
+- 7. THE RECORDING IS DONE: DIAL 2, 3, 4 and CENSUS 1 have ended. RULED on DIAL 3's points: the four pages of its first point are banked by
+  hand, 43, for places that only reach another place's church (the line itself after the opening); its second stands as it is; its third
+  after the opening.
+- 8. THE FIRST LOAD'S WEIGHT: one cause, the database's client. A cure of this morning had left its settings unread by the build, so a build
+  without an address kept it. Three lines in src/lib/supabase.js, given to JOIN 1. A cure of that kind is judged by the built files' sizes.
+- 9. THE THIRD EARLY RUN is on the checking branch (67d1b2a1d2, run 51327601565): the joined copy of 11:52, the last cures, the signatures
+  and the day's commit rehearsed, the server's forge switched on. Its types and lint are green.
+- 10. JOIN 1 ends only when four more lanes are in: human, gate, forge-speed, messages-3; the bundles, the first load's limits and the
+  engine file's bound are made once, after them.
+- 11. STILL OPEN WITH THE OWNER: the stored story of espionageRiderDormancyFence (one word, "towards"). No answer yet.

@@ -1,6 +1,6 @@
-# Pick up here: the twenty-sixth chair's page (10:43 UTC on 2026-12-23)
+# Pick up here: the twenty-sixth chair's page (12:12 UTC on 2026-12-23)
 
-Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-4) first. The
+Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-5) first, then AC-4. The
 older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds the lists of what is left.
 
 | What | Branch | Ends with |
@@ -8,9 +8,13 @@ older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds th
 | THE ONE JOIN, everything in it once | `lane/join-all-2026-12-23` (seat JOIN 1, its page `seats/SEAT-JOIN-1.txt`) | "JOIN 1 ENDS:" |
 | The chair's rulings: arrow, faint blot, Save line, picture at the top, Back, black bar, card, samples | `lane/rulings-2026-12-23` | "THE RULINGS STAND:" done |
 | The chair's last cures, with the legal lines in them (Privacy and Terms for the messages and the finer counts) | `lane/last-cures-2026-12-23` | merged last by JOIN 1 at its newest tip |
-| The recording: the forge's tip, then its three parts | `lane/dial-2026-12-22`; `lane/dial-2-2026-12-23`, `lane/dial-3-2026-12-23`, `lane/dial-4-2026-12-23` | DIAL 2 and DIAL 4 done, joined; "DIAL 3 ENDS AGAIN:" |
-| The page clash census, counted whole once | `lane/census-1-2026-12-23` (page `seats/SEAT-CENSUS-1.txt`) | "CENSUS 1 ENDS:" |
+| The recording: the forge's tip, then its three parts | `lane/dial-2026-12-22`; `lane/dial-2-2026-12-23`, `lane/dial-3-2026-12-23`, `lane/dial-4-2026-12-23` | all done, joined |
+| The page clash census, counted whole once | `lane/census-1-2026-12-23` (page `seats/SEAT-CENSUS-1.txt`) | done |
 | Private messages: the server (file 263), the pages | `lane/messages-1-2026-12-23`, `lane/messages-2-2026-12-23` (page `seats/SEATS-MESSAGES.txt`) | both done, joined |
+| Writing by public name, who can write to you, the pause with its ticket | `lane/messages-3-2026-12-23` (page `seats/SEAT-MESSAGES-3.txt`) | "MESSAGES 3 ENDS:" |
+| The human check at sign-in; the server's doors | `lane/human-2026-12-23`, `lane/gate-2026-12-23` (two seats on the chair's own machine; pages private) | read by the chair and one second reader, then joined |
+| The heaviest forging made faster, no settlement moved | `lane/forge-speed-2026-12-23` (page `seats/SEAT-FORGE-SPEED.txt`) | "FORGE SPEED ENDS:" |
+| Sample settlements, a hundred to a million (never joined into the release) | `lane/samples-2026-12-23` (page `seats/SEAT-SAMPLES.txt`) | "SAMPLES READY FOR THE LARGE RUNS:", then "SAMPLES ENDS:" |
 | The finer usage totals | `lane/usage-1-2026-12-23`, `lane/usage-2-2026-12-23` (page `seats/SEATS-USAGE.txt`) | both done, joined |
 | The red tests' cures | `lane/run-6-2026-12-23` to `lane/run-12-2026-12-23` done, joined; `lane/run-13-2026-12-23` (page `seats/SEAT-RUN-13.txt`) | done |
 | The telemetry; the held lines on money, sign-in, consent and law | `lane/telemetry-2026-12-23`, `lane/held-lines-2026-12-23` | done, joined |
