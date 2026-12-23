@@ -75,7 +75,8 @@ describe('the mark\'s promise (kind S1): no row on offer bare while the record s
     ['r2s-under_siege-metropolis-0', 'siege-travel', ['Services']], // the veterans' armed escort
     ['r2s-famine-village-2', 'famine-food', ['Services']], // the ale house's ale in a grain famine
     ['r2s-under_siege-thorp-0', 'income-house', ['Economics']], // the fish share beside its stopped fishing community
-    ['r2r-village-1', 'magic-medical', ['Magic']], // the priest's divine healing magic
+    // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-1, which keeps no priest's healing now; the lowest r2r-village where it prints beside an occasional medical role
+    ['r2r-village-11', 'magic-medical', ['Magic']], // the priest's divine healing magic
     // RE-KEYED BY IDENTITY (BIRTH-1, 2026-11-17): the birth now brings clay in for r2r-village-4's brickmaker (a connected
     // road no siege shuts: `resourceGenerator.js :: importsBroughtAtBirth`); the same brickmaker the page says no clay
     // reaches stands in r2r-town-54, a town of the 720 on no road.
@@ -155,7 +156,8 @@ describe('the mark\'s promise (kind S1): no row on offer bare while the record s
   }, 120_000);
 
   test('(c) S3 (C45429): the medical role is held where the priest\'s divine healing magic prints; absent where nothing heals by magic', () => {
-    const village = town('r2r-village-1');
+    // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-village-1, as in the controls above
+    const village = town('r2r-village-11');
     expect(magicRoleBandShown(village, 'medical', deriveMagicPosture(village).roles.medical)).toBe('occasional');
     const thorp = town('r2r-thorp-1'); // KEEP: the profile's own "absent", nothing printed that heals by magic
     expect(magicRoleBandShown(thorp, 'medical', deriveMagicPosture(thorp).roles.medical)).toBe('absent');

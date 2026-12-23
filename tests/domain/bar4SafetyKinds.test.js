@@ -57,7 +57,8 @@ const CENSUS_720 = [
   ...STRESSES.flatMap((st) => SIZES.flatMap((size) => [0, 1, 2, 3].map((i) => `r2s-${st}-${size}-${i}`))),
 ];
 /** The read towns of REVIEW-BAR-4's six rows (not among the 720). */
-const READ = ['bar0-village-calm-rand-22', 'bar0-city-under_siege+famine-rand-2', 'bar0-hamlet-under_siege-rand-0', 'bar0-village-famine-rand-21', 'bar0-city-under_siege+famine-rand-23'];
+// RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-village-famine-rand-21, no diffuse presence now; the lowest of its family with a covert fence, a diffuse presence and the theft line
+const READ = ['bar0-village-calm-rand-22', 'bar0-city-under_siege+famine-rand-2', 'bar0-hamlet-under_siege-rand-0', 'bar0-village-famine-rand-2', 'bar0-city-under_siege+famine-rand-23'];
 const SAMPLE = [...CENSUS_720, ...READ];
 /**
  * The covert-service-only town (r2r-village-12) was OWED at e52d55824: the survival line was settled where the services were not
@@ -106,7 +107,7 @@ describe('BAR4-SAFETY: the three kinds read one settled fact each', () => {
       expect(siegeMotionOf(town(seed)), `${seed}: the siege advances`).toBe('advancing');
       expect(linesOf(town(seed)).tonight.join(' '), `${seed}: the advancing twin prints`).toContain(`The besiegers around ${name} tighten their lines each week`);
     }
-    const famine = town('bar0-village-famine-rand-21');
+    const famine = town('bar0-village-famine-rand-2');
     expect(criminalStructureKeyOf(famine), 'C46446: Black Market Revenue and a covert fence are a diffuse presence').toBe('diffuse');
     expect(linesOf(famine).crime.join(' '), 'C46446: the survival line names the theft, not "no infrastructure"').toContain('Hunger-driven theft of food');
   }, 600_000);

@@ -49,17 +49,23 @@ const NOT = [
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-village-7 and r2r-city-21 lit hold no
   // crime wave. Of the census's 720 lit, the towns with a crime wave whose safety line prints the twin are r2r-city-54 and
   // r2r-metropolis-32, -37, -57, and no village: the village's row takes r2r-metropolis-32 (A JUDGEMENT, AT ANOTHER SIZE).
-  { row: 'C17459', seed: 'r2r-metropolis-32', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
-  { row: 'C17459', seed: 'r2r-city-54', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
+  // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-metropolis-32, no crime wave now; the lowest metropolis with one that prints the twin
+  { row: 'C17459', seed: 'r2r-metropolis-9', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
+  // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-city-54, no crime wave now; the lowest city with one that prints the twin
+  { row: 'C17459', seed: 'r2r-city-1', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
   { row: 'C22802', seed: 'r2r-village-10', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
-  { row: 'C22802', seed: 'r2r-town-18', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
-  { row: 'C31257', seed: 'r2r-thorp-1', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
+  // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-town-18, no crime wave now; the lowest town with one that prints the twin
+  { row: 'C22802', seed: 'r2r-town-10', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
+  // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-thorp-1, no crime wave now; the lowest thorp with one under an occupation that prints the twin
+  { row: 'C31257', seed: 'r2r-thorp-136', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
   // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-3, which holds no crime wave now
-  { row: 'C31257', seed: 'r2s-occupied-town-28', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
+  // RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2s-occupied-town-28, no crime wave now; the lowest occupied town with one that prints the twin
+  { row: 'C31257', seed: 'r2s-occupied-town-0', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
 ];
 /** KEEP: each original where no crime wave stands. */
 const KEEP = [
-  { seed: 'r2r-thorp-12', read: said('safetyDesc'), line: first(WELL[0]) },
+  // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): was r2r-thorp-12, which prints another safety line now; the lowest thorp of no crime wave that prints it
+  { seed: 'r2r-thorp-2', read: said('safetyDesc'), line: first(WELL[0]) },
   { seed: 'r2r-village-5', read: said('economicDragDesc'), line: sentences(HARM[0])[1] },
   { seed: 'r2s-occupied-thorp-0', read: said('safetyDesc'), line: OCCUPIED[0] },
 ];
@@ -71,9 +77,13 @@ const CARTS = /** @type {string} */ (OUTLOOK_HOOK_SIBLINGS[TIMBER_RAFT_HOOK][1].
 // scratch it prints the carts line. r2r-metropolis-2 and r2s-insurgency-city-3 still buy no timber (measured on the 720).
 const TIMBER_NOT = [
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-40, which prints no timber hook now
-  { seed: 'r2r-metropolis-14', not: CARTS }, { seed: 'r2r-metropolis-2', not: CARTS }, { seed: 'r2s-insurgency-city-3', not: TIMBER_RAFT_HOOK },
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-metropolis-14, no timber hook now; the lowest metropolis on a road or crossroads that buys no timber and prints the twin (-33 stands on a river)
+  // RE-AIMED 2026-12-23 (d4c98b156a: the cultures): was r2r-metropolis-2, no timber hook now; the next metropolis of the same case after -40
+  // RE-AIMED 2026-12-23 (3f08e515fe: the past): the third was r2s-insurgency-city-3, which buys its shipbuilding timber now, so the rafts are true there; no insurgency city of 400 on water prints the twin, and r2r-metropolis-33, on a river, is the lowest metropolis that does
+  { seed: 'r2r-metropolis-40', not: CARTS }, { seed: 'r2r-metropolis-115', not: CARTS }, { seed: 'r2r-metropolis-33', not: TIMBER_RAFT_HOOK },
 ];
-const TIMBER_KEEP = 'r2r-city-4'; // imports Timber
+// RE-AIMED 2026-12-23 (3f08e515fe: the past): was r2r-city-4, no timber hook now; the lowest city that imports timber and prints the carts line
+const TIMBER_KEEP = 'r2r-city-18'; // imports Timber
 // RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-0 and r2s-wartime-city-2, both loosely organized now
 // RE-AIMED 2026-12-23 (51275a65a2: the crime road reads the share after its last move): was r2s-wartime-city-74; the lowest wartime city of several gangs is -104
 const RIVALS = ['r2r-metropolis-7', 'r2s-wartime-city-104'];
@@ -123,7 +133,12 @@ describe('BAR3-DEFECON-2: the crime lines read the crime wave and the rival gang
   }, 300_000);
 
   test('NOT the dates: a good imported as a shortage is not also exported; the oasis chain keeps it on its own card', () => {
-    const t = town('r2r-city-39');
+    // RE-AIMED 2026-12-23 (3f08e515fe: the past): r2r-city-39's date palms are not worked out now, and no r2r city, metropolis, town, village or
+    // hamlet of 400 holds the shortage, the oasis chain and its water trade together; so the same seed is born on the ground it had, set by the
+    // form's own resource settings (the six it stood by, three of them depleted)
+    const t = generateSettlementPipeline({ ...cfgFor('r2r-city-39'), nearbyResourcesRandom: false,
+      nearbyResources: ['date_palms', 'oasis_water', 'salt_flats', 'ancient_grove', 'stone_quarry', 'managed_forest'],
+      nearbyResourcesState: { date_palms: 'depleted', salt_flats: 'depleted', managed_forest: 'depleted' } }, null, { seed: 'r2r-city-39', customContent: {} });
     const imports = /** @type {string[]} */ (t.economicState.primaryImports);
     const shortage = imports.find((x) => /^Dates\b.*\(local /.test(x));
     expect(shortage, 'r2r-city-39 imports dates as a shortage').toBeTypeOf('string');
