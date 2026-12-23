@@ -506,7 +506,7 @@ const ROUTE_BASELINE = Object.freeze({
   '/about/what-this-is':    { roots: 1, files: 16, floored: 1, ruled: 0, bare: 0 },
   // RULED-1 to RULED-3 and RULED-10 on the Guide (the words pass): floored 13 -> 9, floored sites left the page with its cut words; re-measured by this census.
   '/about/guide':           { roots: 1, files: 12, floored: 0, ruled: 0, bare: 0 },
-  '/account':               { roots: 1, files: 46, floored: 4, ruled: 4, bare: 0 }, // 10 -> 4 (RUN 2, 2026-12-22); 11 -> 10 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '/account':               { roots: 1, files: 46, floored: 6, ruled: 4, bare: 0 }, // 4 -> 6 (MESSAGES 2, 2026-12-23: Messages writes with the site's own editor, whose two floored lines /account now reaches). 10 -> 4 (RUN 2, 2026-12-22); 11 -> 10 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
   // floored 86 -> 87 (GREEN-BASE, 2026-11-08, re-measured; red at the base 262e8b255 and on every wave lane): ENGINE-5's
   // engine-cost dashboard line (4b2310b44, AdminAnalyticsPanel.jsx, one floored site, 0 bare).
   // floored 87 -> 68 (telemetry, 2026-12-23): the older Analytics, Client errors and Trends panels are gone; the tables in their place use one size.
@@ -604,7 +604,7 @@ const ROUTE_BASELINE = Object.freeze({
   // (shell) floored 128 -> 135 (W2-SURVEYOR, the chair's ruling: the Interview keeps a way in
   // BY PHRASE, so the door mounts InterviewPanel again and its SEVEN floored sites return; the
   // U1 note's "eight" counted the shell's retired route hint with them). `bare` holds.
-  '(shell)':                { roots: 1, files: 61, floored: 108, ruled: 2, bare: 0 }, // 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
+  '(shell)':                { roots: 1, files: 61, floored: 107, ruled: 2, bare: 0 }, // 108 -> 107 (MESSAGES 2, 2026-12-23: the red circle of the unread number is gone, its sized line with it). 127 -> 108 (RUN 2, 2026-12-22); 130 -> 127 (FIX 1, re-banked on join 27: fell, no file collapsed and no bare rose)
 });
 
 /**
