@@ -5,7 +5,7 @@
  * pattern's module, tests/ui/lookPatternGuard.js, on the eighteenth chair's ten conditions of the pattern, E-34, and its
  * ruling of Power's measure, E-66 point 4). The register (src/components/organic/proving/PowerRegister.jsx) is built
  * beside the live Power tab (src/components/new/tabs/PowerTab.jsx, its strata from power/PowerStrata.jsx), unrouted; these
- * guards hold it to the live tab before any switch. Towns: the two fixture towns (seeds look-city, look-thorp-14, born as
+ * guards hold it to the live tab before any switch. Towns: the two fixture towns (seeds look-city, look-thorp, born as
  * tests/design/organicSampleTowns.test.jsx :: snapshotOf births them), a corpus of sixty births (ten seeds on each of six
  * sizes, `power-<size>-<i>`), and HAND-BUILT CASES (P2) for each kind the live tab treats apart that none of them holds.
  *
@@ -74,8 +74,7 @@ vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGua
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
-// RE-AIMED (RUN 13, 2026-12-23): the thorp was 'look-thorp' until d15d6ac2ec moved the devices' record to 'look-thorp-14' (81215189b0, R126).
-const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp-14' }];
+const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
 const CORPUS_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CORPUS_PER_SIZE = 10;
 /**
