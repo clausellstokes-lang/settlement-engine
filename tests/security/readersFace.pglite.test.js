@@ -16,6 +16,8 @@ import { buildWorldExport } from '../../src/lib/worldExport.js';
 import { CARD_KINDS } from '../../src/domain/display/galleryVeil.js';
 import { BASE_POWER_WORDS } from '../../src/data/basePowerNames.js';
 import { pluralPowerName } from '../../src/data/people/powerSentenceName.js';
+import { applyTownChange } from '../../src/domain/townEdit/door.js';
+import { quarrelChoices } from '../../src/domain/townEdit/setQuarrel.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget: never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
 const OWNER = '00000000-0000-0000-0000-000000254001';
@@ -191,6 +193,59 @@ describe('254: the server\'s face is the browser\'s', () => {
     const browser = clone({ ...f, powerStructure: { ...f.powerStructure, seat: readerSeat(f.powerStructure.seat, f.powerStructure.factions, f.powerStructure.governingName) } });
     return [(await q('select public._reader_face_record($1::jsonb) as j', [JSON.stringify(s)]))[0].j, browser];
   };
+
+  it('a conflict between powers that its maker changed: the reader\'s face, in both faces', async () => {
+    const both = async (s) => {
+      const browser = clone(toPublicSafe(s));
+      const [{ j }] = await q('select public._gallery_sanitize_public_json(public._reader_face_record($1::jsonb)) as j', [JSON.stringify(s)]);
+      for (const at of [['conflicts'], ['powerStructure', 'conflicts']]) expect(at.reduce((v, k) => v?.[k], j), at.join('.')).toEqual(at.reduce((v, k) => v?.[k], browser));
+      expect(browser.powerStructure.conflicts).toEqual(browser.conflicts);
+      return browser.conflicts;
+    };
+    const kept = (s, name) => { const t = clone(s); t.powerStructure.factions.find((f) => f.faction === name).hidden = true; return t; };
+    const met = { party: 0, seat: 0, one: 0 };
+    const places = [...[1, 2, 3].map(forged), ...hiddenHolders(4)];
+    for (const [n, s] of places.entries()) {
+      const holder = s.powerStructure.governingName;
+      for (const [at, quarrel] of s.conflicts.entries()) {
+        const id = CARD_KINDS.conflict.idOf(quarrel);
+        const may = quarrelChoices(s, id);
+        const newcomer = may.second.find((name) => !quarrel.parties.includes(name));
+        const picks = [...may.kinds.filter((k) => k.key !== may.about).filter((_, i) => i === (n + at) % 11).map((k) => ({ about: k.key, to: may.to })), ...(newcomer ? [{ about: may.about, to: newcomer }] : [])];
+        for (const pick of picks) {
+          const done = applyTownChange({ settlement: s }, { kind: 'set-quarrel', id, from: may.from, ...pick });
+          expect(done.ok, `${n}: ${JSON.stringify(pick)}`).toBe(true);
+          const after = done.town.settlement;
+          const now = after.conflicts[at];
+          for (const name of now.parties) {
+            const told = await both(kept(after, name));
+            if (name !== holder) {
+              // the reader's face of the other conflicts, as beside the forged one
+              const others = (await both(kept({ ...s, conflicts: s.conflicts.filter((_, i) => i !== at), powerStructure: { ...s.powerStructure, conflicts: s.powerStructure.conflicts.filter((_, i) => i !== at) } }, name)));
+              expect(told, `${n}: ${now.issue}`).toEqual(others);
+              met.party += 1;
+            } else {
+              // the reader's face of the power in the seat
+              const row = told.find((c) => c.issue === now.issue);
+              const folk = readerFaceOf(kept(after, name)).powerStructure.governingName;
+              if (row) expect([row.parties, folk === name || !row.desc.includes(name)], `${n}: ${row.desc}`).toEqual([now.parties.map((p) => (p === name ? folk : p)), true]);
+              met.seat += row ? 1 : 0;
+              // the reader's face where the folk's own row stands beside it
+              if (folk === name) continue;
+              const beside = clone(s);
+              if (!beside.powerStructure.factions.some((f) => f.faction === folk)) beside.powerStructure.factions.push({ faction: folk, category: 'government', power: 4 });
+              const self = applyTownChange({ settlement: beside }, { kind: 'set-quarrel', id, from: name, to: folk, about: 'honour' });
+              expect(self.ok).toBe(true);
+              expect(self.town.settlement.conflicts[at].parties).toEqual([name, folk]);
+              expect((await both(kept(self.town.settlement, name))).map((c) => c.issue)).not.toContain(self.town.settlement.conflicts[at].issue); // anchored: the same conflict stands in the record on the line above
+              met.one += 1;
+            }
+          }
+        }
+      }
+    }
+    expect([met.party > 8, met.seat > 2, met.one > 2], JSON.stringify(met)).toEqual([true, true, true]);
+  }, 180_000);
 
   it('a crisis\'s government is told as the browser tells it: where the folk\'s own could have it, and nowhere else', async () => {
     const body = { ruler: 'HOLDER', body: true, office: [], form: {} };
