@@ -22,6 +22,18 @@ export function sharedDossierLine({ name, tier, population } = {}) {
   return `${name}, a ${size || 'settlement'}${people}. Forged and shared on SettlementForge.`;
 }
 
+/**
+ * THE TITLE OF A SHARED SETTLEMENT (the owner, 2026-12-23: "the card should say by who as well in the title"): its name and its maker's
+ * public name, the one its page shows. A page that shows no maker gives none, and the title is the settlement's name alone.
+ * @param {string} name
+ * @param {unknown} [maker]
+ * @returns {string}
+ */
+export function sharedDossierTitle(name, maker) {
+  const by = typeof maker === 'string' ? maker.trim() : '';
+  return by ? `${name} by ${by}` : name;
+}
+
 /** The most letters a card's words run to: a chat cuts a longer text off by itself, in the middle of a word. */
 const CARD_WORDS = 200;
 

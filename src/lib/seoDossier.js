@@ -12,7 +12,7 @@
  * already renders reach the head. No seed, DM note, or raw settlement blob.
  */
 import { ORIGIN, SITE_NAME, upsertMeta, upsertJsonLd, setSocialImage, galleryCardImage } from './seo.js';
-import { makersWords, sharedDossierLine } from './sharedDossierLine.js';
+import { makersWords, sharedDossierLine, sharedDossierTitle } from './sharedDossierLine.js';
 import { settlementCardImage } from '../domain/display/tierStockImage.js';
 
 /**
@@ -31,16 +31,16 @@ export function setSharedDossierMeta(dossier) {
   const slug = dossier.slug;
   const description = sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population });
 
-  const pageTitle = `${name} · ${SITE_NAME}`;
+  const cardTitle = sharedDossierTitle(name, dossier.maker?.displayName);
   const canonical = slug ? `${ORIGIN}/gallery/${encodeURIComponent(slug)}` : `${ORIGIN}/gallery`;
   // the picture on the card: the one uploaded for the settlement, else the painting for its size (api/_galleryMeta.js, the crawler's head)
   const own = settlementCardImage(dossier.imageUrl, dossier.tier);
   const image = own ? (own.startsWith('/') ? `${ORIGIN}${own}` : own) : galleryCardImage(slug);
   const words = makersWords(dossier) || description;
 
-  document.title = pageTitle;
-  upsertMeta('property', 'og:title', pageTitle);
-  upsertMeta('name', 'twitter:title', pageTitle);
+  document.title = `${cardTitle} · ${SITE_NAME}`; // a card names the site on a line of its own, a browser's tab does not
+  upsertMeta('property', 'og:title', cardTitle);
+  upsertMeta('name', 'twitter:title', cardTitle);
   upsertMeta('property', 'og:description', words);
   upsertMeta('name', 'twitter:description', words);
   upsertMeta('name', 'description', words);

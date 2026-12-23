@@ -24,7 +24,7 @@
  * (still per-slug URL + image) card rather than leaking anything.
  */
 
-import { makersWords, sharedDossierLine } from '../src/lib/sharedDossierLine.js';
+import { makersWords, sharedDossierLine, sharedDossierTitle } from '../src/lib/sharedDossierLine.js';
 import { settlementCardImage } from '../src/domain/display/tierStockImage.js';
 
 export const ORIGIN = 'https://settlementforge.com';
@@ -79,6 +79,7 @@ export function cardFactsOf(row, said) {
   return row && {
     name: row.name, tier: row.tier, settlement: { population: row.population ?? row.dossier?.population },
     summary: said?.gallery_summary, description: row.gallery_description, imageUrl: row.gallery_image_url,
+    maker: row.unlisted ? row.author_name : row.maker_name, // the name each page shows
   };
 }
 
@@ -90,10 +91,10 @@ export function cardFactsOf(row, said) {
  * when the row is present.
  *
  * @param {string} slug
- * @param {{ name?: string, tier?: string, publishedAt?: string, summary?: string, description?: string, imageUrl?: string,
+ * @param {{ name?: string, tier?: string, publishedAt?: string, summary?: string, description?: string, imageUrl?: string, maker?: string | null,
  *           settlement?: { name?: string, population?: number } } | null} dossier
  * @param {{ origin?: string, supabaseUrl?: string }} [opts]
- * @returns {{ title: string, description: string, image: string, imageAlt?: string, url: string, type: string }}
+ * @returns {{ title: string, cardTitle?: string, description: string, image: string, imageAlt?: string, url: string, type: string }}
  */
 export function buildGalleryMeta(slug, dossier, opts = {}) {
   const origin = opts.origin || ORIGIN;
@@ -114,8 +115,10 @@ export function buildGalleryMeta(slug, dossier, opts = {}) {
 
   const description = sharedDossierLine({ name, tier: dossier.tier, population: dossier.settlement?.population });
 
+  const title = sharedDossierTitle(name, dossier.maker);
   return {
-    title: `${name} · ${SITE_NAME}`,
+    title: `${title} · ${SITE_NAME}`,
+    cardTitle: title, // a card names the site on a line of its own (the owner, 2026-12-23: "no need to repeat" it "in the title")
     description: makersWords(dossier) || description,
     image,
     imageAlt: `${name}: a settlement shared on ${SITE_NAME}`,
@@ -191,7 +194,7 @@ function upsertCanonical(html, href) {
  * cuts a settlement's picture to another picture's size.
  *
  * @param {string} html — the built index.html
- * @param {{ title?: string, description?: string, image?: string, imageAlt?: string, url?: string, type?: string, noindex?: boolean }} meta
+ * @param {{ title?: string, cardTitle?: string, description?: string, image?: string, imageAlt?: string, url?: string, type?: string, noindex?: boolean }} meta
  * @returns {string}
  */
 export function injectGalleryMeta(html, meta) {
@@ -200,8 +203,8 @@ export function injectGalleryMeta(html, meta) {
 
   if (meta.title) {
     out = out.replace(/<title>[^<]*<\/title>/i, `<title>${escapeText(meta.title)}</title>`);
-    out = upsertMeta(out, 'property', 'og:title', meta.title);
-    out = upsertMeta(out, 'name', 'twitter:title', meta.title);
+    out = upsertMeta(out, 'property', 'og:title', meta.cardTitle || meta.title);
+    out = upsertMeta(out, 'name', 'twitter:title', meta.cardTitle || meta.title);
   }
   if (meta.description) {
     out = upsertMeta(out, 'name', 'description', meta.description);

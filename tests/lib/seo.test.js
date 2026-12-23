@@ -136,6 +136,12 @@ describe('setSharedDossierMeta — named share + CreativeWork', () => {
     expect(cw.datePublished).toBe('2026-07-01T00:00:00Z');
   });
 
+  it('names the maker in the title where the page names one', () => {
+    setSharedDossierMeta({ name: 'Ashford', slug: 'ashford-9f2', tier: 'town', settlement: { population: 2400 }, maker: { displayName: 'SaltwickSam' } });
+    expect(document.title).toBe('Ashford by SaltwickSam · SettlementForge');
+    expect(meta('property', 'og:title')).toBe('Ashford by SaltwickSam');
+  });
+
   it('never leaks a seed/secret from the settlement blob into the head', () => {
     setSharedDossierMeta({
       name: 'Ashford',

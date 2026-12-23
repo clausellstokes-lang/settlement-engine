@@ -70,9 +70,10 @@ describe('the unlisted class UNFURLS but never indexes (V-20)', () => {
   });
 
   it('takes its few facts from the row the link is served by, and nothing else', () => {
-    const facts = cardFactsOf({ name: 'Duskhollow', tier: 'town', unlisted: true, dossier: { population: 3400, secret: 'unsaid' } });
+    const facts = cardFactsOf({ name: 'Duskhollow', tier: 'town', unlisted: true, author_name: 'SaltwickSam', dossier: { population: 3400, secret: 'unsaid' } });
     expect(JSON.stringify(facts)).not.toContain('unsaid');
     const m = buildMetaForKind(route, facts, { supabaseUrl: SUPA });
+    expect(m.cardTitle).toBe('Duskhollow by SaltwickSam'); // the name the link's own page shows
     expect(m.description).toBe('Duskhollow, a town of 3,400 people. Forged and shared on SettlementForge.');
     expect(cardFactsOf(null)).toBeNull();
   });
