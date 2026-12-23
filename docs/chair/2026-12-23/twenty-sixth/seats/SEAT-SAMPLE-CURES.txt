@@ -125,7 +125,12 @@ S17 A RUMOUR WHOSE HOUSE OR PERSON IS GONE (row 809; src/domain/townEdit/rumourE
    shows for it), the rumour keeps its words, and the Save goes through. A house or a person chosen anew that does not stand is
    refused as today.
 
-S9, S11, S13 to S16 move letters of forged towns: name them in STATE as above, record nothing.
+S18 A LINE THAT CONTRADICTS ITSELF (row 9; src/generators/narrativeText.js, the character of a place by its worst event; added 13:47 UTC).
+   "The Great Fire left the buildings standing and changed everything else; the place was rebuilt afterwards, down to what people
+   believe about it" becomes "The Great Fire changed everything here; the place was rebuilt afterwards, down to what people believe
+   about it", for every event that takes this line. Its reader, src/domain/facts/shapingEvent.js (one expression and its comment), goes with it.
+
+S9, S11, S13 to S16 and S18 move letters of forged towns: name them in STATE as above, record nothing.
 Rows to run at the end: 0 to 199 as said, and every row named here.
 STILL NOT A FAULT: a good made here and brought in as well (a place can need more than it makes); food sold by a hungry place where the
 DM forced the good; a slider moved on a house that carries no weight; more people named than live in a tiny place.
