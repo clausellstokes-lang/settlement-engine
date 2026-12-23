@@ -30,19 +30,22 @@ describe('how many powers stand', () => {
     expect(DENSITY_BANDS.metropolis.factions).toEqual({ min: 7, max: 10 });
   });
 
-  it('the roll seats inside the lower band and draws the same numbers', () => {
+  // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): beside the government every power the place raised stands, so
+  // the band bounds the older roll alone, and the second claimants beside keep the tier's own bound
+  it('beside the government every raised power stands, and the older roll keeps its band', () => {
     const powers = Array.from({ length: 12 }, (_each, i) => ({ key: `P${i}`, name: `P${i}`, category: 'economy', power: 30 - i, isGoverning: i === 2, officeRoleKey: null }));
     for (const tier of TIERS) {
-      const band = powersBesideGovernment(DENSITY_BANDS[tier].factions, true);
+      const band = DENSITY_BANDS[tier].factions;
       for (let i = 0; i < 40; i += 1) {
         const at = { tier, powers, particulars: null };
         const beside = rollDensityPlan({ ...at, rng: createPRNG(`one-seat-${i}`), governmentStandsBeside: true });
         const among = rollDensityPlan({ ...at, rng: createPRNG(`one-seat-${i}`) });
-        // the houses the place will hold: the powers seated and the second claimants of their niches
-        const count = beside.factions.length + beside.doubledNiches.length;
-        expect(count).toBeGreaterThanOrEqual(band.min);
-        expect(count).toBeLessThanOrEqual(band.max + (DENSITY_BANDS[tier].rivalBonusSeat || 0));
-        expect(count).toBeLessThanOrEqual(among.factions.length + among.doubledNiches.length);
+        expect(beside.factions.map((each) => each.name).sort()).toEqual(powers.map((each) => each.name).sort());
+        expect(beside.doubledNiches.length).toBeLessThanOrEqual(DENSITY_BANDS[tier].doubledNiches.max);
+        // the houses the older roll holds: the powers seated and the second claimants of their niches
+        const older = among.factions.length + among.doubledNiches.length;
+        expect(older).toBeGreaterThanOrEqual(band.min);
+        expect(older).toBeLessThanOrEqual(band.max + (DENSITY_BANDS[tier].rivalBonusSeat || 0));
         // the power in the seat stands, though it is the third by weight
         expect(beside.factions.some((each) => each.isGoverning)).toBe(true);
       }
