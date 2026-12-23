@@ -51,6 +51,9 @@ Figures read again on the same seed:
 20. tests/ui/dossierHouseTwins.base.json, by its own door: ten towns, was nine; no miss of any kind on any of them (two towns had one).
 21. tests/ui/hamperInstitutionWord.test.jsx: the sums of the two bundles made at dcd030c25c.
 22. tests/ui/townRumoursPage.test.jsx: the two sides compared in one printed form; no seed changed.
+23. tests/ui/dossierRailLive.test.jsx, F5: red on GitHub alone. The file says that the counter's waiting write is dropped after each case and brings
+    in the call for it, and the call was never written; on a slow machine the case before wrote inside this one. Shown with a wait of 1.3 seconds
+    put in: red without the call, in GitHub's own words, green with it.
 
 ## CURED ON THE SITE
 
