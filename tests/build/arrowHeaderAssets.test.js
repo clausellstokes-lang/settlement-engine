@@ -158,10 +158,10 @@ const FILES = {
     // The owner's repaint of 2026-12-16 (Create painted as Forge): 69,618 B as repainted, plus the
     // credit put back on 2026-12-22. The ceiling moved with the file (70,500 for the first cut).
     // Relit 2026-12-23 at the owner's order: 68,028 B as encoded, plus the credit.
-    bytes: 70476,
-    ceiling: 70476,
-    sha256: '3dd75f405ee3a7dbac51fdf76f3ef64a04a4e15bd1146671f97a350500a7a224',
-    kitSha256: '567f48da59aeb4774dca90f2254236806e36200fc37d0d3fbdcc83f4d6a26658',
+    bytes: 70474,
+    ceiling: 70474,
+    sha256: '105d4217efe38eaeb9dd45c42ae4dc27ac1c1f67240f146094566986f6b76ae8',
+    kitSha256: 'c483e10d247c1c176144e4ec247710a9820d74cb5551779e480cc47076fdb07a',
     restored: '2026-09-16',
   },
   // The chair's re-cut (2026-09-17): the kit's arrow-filler-v3.q90.webp (6,366 B) plus the
