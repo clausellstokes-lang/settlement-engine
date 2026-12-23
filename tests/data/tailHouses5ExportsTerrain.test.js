@@ -56,6 +56,8 @@ const DENIED = {
   'no fish in': (t) => atomHolds('fish', factsOf(t)) !== true && !(t.economicState?.primaryImports || []).some((/** @type {string} */ x) => /fish/i.test(String(x))),
 };
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-town-29 -> r2r-town-50.
 /** [seed, house, what denies it, the old words (must not print), the rewording's words (print instead)] */
 const RED = [
   ['r2r-hamlet-28', STRATEGIC, 'no navy', 'controls sea routes', 'within reach of the sea routes'],
@@ -73,7 +75,7 @@ const RED = [
   ['r2r-hamlet-12', 'Access to external mill', 'no lord', 'banalité', 'Grain is taken out of the hamlet to be ground.'],
   ['r2r-town-3', 'Fish market', 'fish spent', 'where fresh catch', 'where, whenever fish can be had, fresh catch'],
   ['r2r-town-6', 'Fish market', 'fish spent', 'salted barrels by weight, each', 'by weight whenever fish can be had'],
-  ['r2r-town-29', 'Fish market', 'fish spent', "The morning's catch or", "Whenever fish can be had, the morning's catch"],
+  ['r2r-town-50', 'Fish market', 'fish spent', "The morning's catch or", "Whenever fish can be had, the morning's catch"],
   ['r2r-town-0', 'Fish market', 'no fish in', 'where carted barrels', 'where, whenever fish can be had, carted barrels'],
   ['r2r-town-5', 'Fish market', 'no fish in', 'come in by cart, sold', 'come in by cart whenever fish can be had'],
   ['r2r-town-11', 'Fish market', 'no fish in', 'by the barrel, each', 'by the barrel whenever fish can be had'],

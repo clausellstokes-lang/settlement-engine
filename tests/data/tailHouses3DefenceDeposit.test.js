@@ -50,6 +50,8 @@ const DENIED = {
   fish: (t) => resource(t, 'river_fish') !== 'available',
 };
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-city-27 -> r2r-city-1.
 /** [seed, house, what denies it, the old text's words (must not print), the rewording's words (print instead)] */
 const RED = [
   ['r2r-metropolis-11', WALLS, 'citadel', 'citadel ring', 'Layered wall systems: an outer wall and an inner wall'],
@@ -58,7 +60,7 @@ const RED = [
   ['r2r-town-2', 'Parish burial grounds', 'gate', 'burial beyond the gate', 'and burial out beyond the houses'],
   ['r2r-metropolis-14', 'Stone quarry', 'quarry', "Half the region's building stone was cut here.", 'worked whenever good stone can be had'],
   ['r2r-city-18', 'Stone quarry', 'quarry', 'has gone to every part of the region', 'at work whenever good stone can be had'],
-  ['r2r-city-27', 'Stone quarry', 'stone', "Much of the region's building stone was cut here.", 'A stone quarry and its dressing yards, worked whenever good stone can be had.'],
+  ['r2r-city-1', 'Stone quarry', 'stone', "Much of the region's building stone was cut here.", 'A stone quarry and its dressing yards, worked whenever good stone can be had.'],
   ['r2r-town-38', 'Mine', 'founding', 'the settlement grew around the mine', 'at the pithead, worked whenever ore can be had'],
   ['r2r-town-12', 'Mine', 'founding', 'the mine is the reason the settlement grew', 'with its winding gear and ore carts, worked whenever ore can be had'],
   ['r2r-town-45', 'Mine', 'founding', 'the mine is why the place grew at all', 'at the head, worked whenever ore can be had'],
@@ -66,11 +68,13 @@ const RED = [
   ['r2s-plague_onset-thorp-2', 'Fishing community', 'fish', 'what the water gives, the fishing households take', 'worked by the fishing households whenever fish can be had'],
 ];
 
+// RE-KEYED 2026-12-23 (RUN 24; the forge's figures set for the opening, SAMPLE CURES S1 to S18 and the six commits of the tuning):
+// each seed is the lowest of its family that holds the row's premise and prints its words. Moved: r2r-city-11 -> r2r-city-24.
 /** [seed, house, the trade or the thing its text still names] — true siblings: green before and after. */
 const KEEP = [
   ['r2r-metropolis-3', 'Citadel', 'fortress'],
   ['r2r-metropolis-3', WALLS, 'wall'],
-  ['r2r-city-11', 'Stone quarry', 'yards beside it for dressing the stone'],
+  ['r2r-city-24', 'Stone quarry', 'yards beside it for dressing the stone'],
   ['r2r-town-11', 'Mine', 'winding gear and ore carts'],
   ['r2r-city-4', 'Garrison', 'arms'],
   ['r2r-thorp-30', 'Fishing community', 'drying racks'],
