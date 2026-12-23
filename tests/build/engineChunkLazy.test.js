@@ -42,6 +42,10 @@ const assetsDir = join(distDir, 'assets');
 // happens to sort after "core" — a latent flake, independent of any real size
 // change. Selecting on identity (not hash order) is the fix.
 const ENGINE_CHUNK_RE = /^engine-(?!core-)[A-Za-z0-9_-]+\.js$/;
+// The one big file by the whole form of its name: `engine-` and the build's eight signs, nothing between. The small files
+// cut from it (`engine-leaf-<name>-<hash>.js`, `engine-shared-lazy-<hash>.js`) match the pattern above too, and which of
+// them all is listed first changes with the big one's hash.
+const BIG_ENGINE_FILE_RE = /^engine-[A-Za-z0-9_-]{8}\.js$/;
 const ENGINE_CORE_LAZY_CHUNK_RE =
   /^engine-core-lazy-[A-Za-z0-9_-]+\.js$/;
 const PIPELINE_METADATA_CHUNK_RE = /^pipeline-metadata-[A-Za-z0-9_-]+\.js$/;
@@ -61,9 +65,9 @@ describe.runIf(distExists)('engine chunk — first-paint contract', () => {
   });
 
   it('engine chunk is within a sane size band (catches both a merge-into-hot-chunk and runaway growth)', () => {
-    const engine = readdirSync(assetsDir).find(f => ENGINE_CHUNK_RE.test(f));
-    expect(engine).toBeDefined();
-    const size = statSync(join(assetsDir, engine)).size;
+    const engine = readdirSync(assetsDir).filter(f => BIG_ENGINE_FILE_RE.test(f));
+    expect(engine).toHaveLength(1);
+    const size = statSync(join(assetsDir, engine[0])).size;
     expect(size).toBeGreaterThan(200_000);   // < this → engine likely merged into a hot chunk
     expect(size).toBeLessThan(1_400_000);     // > this → a heavy dep snuck into the engine
   });
