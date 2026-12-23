@@ -76,3 +76,49 @@ commits; the stored towns and files that move; FOR THE CHAIR; LEFT and why. Plai
 figure, no link; the owner is "they".
 THE END. About two hours. Your last commit's message begins with "SAMPLE CURES ENDS:". Push it, then end your turn with the REPORT as
 your last words. A ruling you need: write it under FOR THE CHAIR, push, go on with the smallest reading of this page.
+
+ADDED AT 13:34 UTC ON 2026-12-23, after the thousand were read. It widens four cures and adds four. Everything above stands.
+
+S1 also: a renamed power gets its old name back when a house is added or a crisis is taken out (rows 21, 190;
+   src/domain/townEdit/houseWorking.js, UNIT_RULES takes powerStructure.factions whole). Every name a DM gave stays, whatever step
+   follows. Rows 268, 369, 446, 468, 485, 494, 594, 635, 766, 896 fail inside with the same words as row 15.
+S2 also: after a house is added the shares add up to a hundred again (row 966, change 6).
+S3 also: adding a house (rows 124, 470, 787, 809), taking one out (row 374), taking a crisis out (row 568).
+S9 also: where magic does not exist, no house's line speaks of "Warded weapons" (src/data/institutionDescVariants.js, the outfitter for
+   those who go underground, and its line in institutionalCatalog.js). Its twin there: "Gear for those who go underground. Ropes,
+   lanterns, silver weapons, and such." It is chosen the way the line on fortunes told without magic is chosen today.
+S11 also: a father's or a house's name that repeats the word before it ("Ix Kauil Kauil", row 163; "Ah Balam Balam", row 101; "Baale
+   Baale Ige Ajadi", row 436).
+S12 also: "No holder recorded." (src/domain/dossier/powerStrata.js) reads "No one is named to the seat." wherever it stands; the tests
+   that hold the old words are re-aimed and named.
+S13 THE KEEPER'S SECRETS (src/data/people/titleSecretsPresentations.js, "the madam" and "the district madam"). The second secret of
+   "the madam", on people who are too young, goes out whole; no line of that kind stands anywhere on this site. In its place:
+     "Has been writing down what the customers let slip, and selling it"
+     "If that were known, the house would close, and the customers would turn on its keeper to save themselves"
+   And as a man may hold the office, the four other lines name no madam: "... and some would sooner see its keeper gone"; "... and the
+   official would deny knowing the keeper"; "... and some would rather see the keeper burned with it"; "The women are close to turning
+   on the keeper, ...". The other secrets, their order and every draw stay.
+S14 A SECOND GROUP OF ONE KIND SPEAKS FOR ITSELF (rows 4, 8, 10, 12, 20, 23, 27, 29, 30, 35). A bloc that leans on a power stands on the
+   page right under it with that power's own sentence, and a bloc of the Merchants sometimes with the Artisans'. The home is
+   applyDensityLaw.js :: rivalDescOf, where the second armed company and the rival criminal network already have a line. TRUE
+   AFTERWARDS: every bloc the density law mints has the line of the kind it leans on (its stored `of`, never its host's):
+     merchant:  "Merchants who act together and want a larger share of the trade here, and of the say that goes with it."
+     craft:     "Masters who act together and want better terms for their trades, and more of a say in the place."
+     arcane:    "Mages who act together and want a say of their own in how magic is used here."
+     noble:     "Landed families who act together to keep their rights, and want more of a say in the place."
+     religious: "Believers who act together and want the faith to count for more in how the place is run."
+   What says how near it stands to the others follows as today. The powers and movements a crisis raises keep their own lines.
+S15 THE MERCHANTS AND THE LANDED FAMILIES (rows 0, 2, 3, 7, 40; src/generators/power/factionStanding.js, the note beside
+   NOBLE_STILL_AHEAD). "The merchants are closing the gap" is printed where they have already passed them, and "Still ahead of merchant
+   interests" where the two are level. TRUE AFTERWARDS: ahead by up to twelve points: "The merchants have drawn ahead, and the noble
+   families are using every law and every social tie they have to slow them down."; level: "The merchants have drawn level, and ..." with
+   the same end; "Still ahead ..." only where the families' share is the greater. The reader's face (src/domain/seat/readerFace.js) knows
+   the new sentences and still knows the old one, which saved settlements keep.
+S16 AN EXCLUDED GOVERNMENT (rows 706, 938). A DM excludes the "Household elder" (or the "Informal elder consensus") on the Create page,
+   and it stands all the same, because some government must stand. TRUE AFTERWARDS: another government of that size that is not excluded
+   stands in its place, without a new draw; where all are excluded, it stays as today.
+
+S9, S11, S13 to S16 move letters of forged towns: name them in STATE as above, record nothing.
+Rows to run at the end: 0 to 199 as said, and every row named here.
+STILL NOT A FAULT: a good made here and brought in as well (a place can need more than it makes); food sold by a hungry place where the
+DM forced the good; a slider moved on a house that carries no weight; more people named than live in a tiny place.

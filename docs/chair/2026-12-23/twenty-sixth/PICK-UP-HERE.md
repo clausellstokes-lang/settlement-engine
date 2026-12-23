@@ -1,4 +1,4 @@
-# Pick up here: the twenty-sixth chair's page (13:14 UTC on 2026-12-23)
+# Pick up here: the twenty-sixth chair's page (13:10 UTC on 2026-12-23)
 
 Read `docs/OPERATING_STANDARD.md` on master, then `CHAIR-HANDOFF-TWENTY-SIXTH.md` beside this file, its last entry (AC-6) first, then AC-5. The
 older page, `docs/chair/2026-12-21/twenty-fifth/PICK-UP-HERE.md`, still holds the lists of what is left.

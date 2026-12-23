@@ -229,7 +229,7 @@
   engine file's bound are made once, after them.
 - 11. STILL OPEN WITH THE OWNER: the stored story of espionageRiderDormancyFence (one word, "towards"). No answer yet.
 
-## AC-6 (13:14 UTC, 2026-12-23). Both bot lanes read; the distributions of the samples and their targets; the first cures of the samples
+## AC-6 (13:10 UTC, 2026-12-23). Both bot lanes read; the distributions of the samples and their targets; the first cures of the samples
 
 - 1. THE HUMAN CHECK AND THE SERVER'S DOORS ARE DONE: lane/human-2026-12-23 (6546c0a43f) and lane/gate-2026-12-23 (ae7276f07b), read whole
   by the chair and by one second reader. What is true now: the check stands on every road that signs somebody in or sends a mail, when the
