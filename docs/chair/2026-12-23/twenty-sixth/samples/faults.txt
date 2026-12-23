@@ -21,60 +21,34 @@ kept: the name a maker gave a power is gone after add-institution: rows 43, 88, 
 delta: choose-ruler moves what it does not list, add powerStructure.factions[]: rows 56, 91, 110, 134, 143, 157, 277, 340, 476, 545
 receipt: content_boundaries, Content falls outside the custom generated-theme profile. institutions[].exclusionConditions[]: rows 30, 132, 134, 208, 240, 360, 570, 664, 692, 750
 kept: the name a maker gave a power is gone after remove-crisis: rows 20, 76, 190, 242, 546, 824, 860, 981, 1112, 1250
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. conflicts[].desc: rows 104, 200, 398, 409, 478, 514, 564, 666, 780, 870
 kept: the name a maker gave a power is gone after remove-institution: rows 256, 262, 306, 468, 573, 662, 989, 1048, 1054, 1220
 delta: choose-ruler moves what it does not list, change powerStructure.factions[].desc: rows 67, 137, 177, 296, 391, 404, 511, 806, 833, 1182
+receipt: world_law_magic, Functional-magic claim in a world where magic does not function. conflicts[].desc: rows 200, 409, 478, 514, 780, 870, 1000, 1132, 1712, 2056
 print: a word twice in a row: rows 59, 163, 238, 436, 712, 986, 1207, 1287, 1372, 1381
 words: a word twice in a row: rows 59, 101, 163, 238, 712, 986, 1207, 1287, 1381, 1563
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.safetyProfile.crimeTypes[].desc: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicViability.issues[].description: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicViability.issues[].message: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
 receipt: content_boundaries, Content falls outside the custom generated-theme profile. powerStructure.factions[].desc: rows 36, 72, 120, 126, 158, 176, 430, 1016, 1078, 1222
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.primaryExports[]: rows 104, 656, 948, 1126, 1310, 1330, 1394, 1740, 2164, 2332
 receipt: resource_truth, The trade line says the opposite of the prosperity label beside it. economicState.situationDesc: rows 536, 715, 974, 998, 2307, 2334, 2447, 2670, 2706, 2870
-receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.primaryExports[]: rows 94, 834, 1056, 1379, 1430, 1472, 1566, 1738, 1904, 2260
 change: add-institution fails inside (kind_failed): rows 15, 485, 494, 594, 766, 846, 1248, 1561, 1626, 1728
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.safetyProfile.safetyLabel: rows 36, 72, 120, 158, 1016, 1078, 1374, 2264, 2334, 2722
 change: add-import fails inside (kind_failed): rows 369, 468, 635, 896, 933, 1012, 1360, 1514, 1626, 1674
 delta: add-institution moves what it does not list, change powerStructure.factions[].backsShift: rows 124, 470, 787, 809, 868, 1084, 1131, 1747, 1842, 2070
 delta: add-institution moves what it does not list, change powerStructure.factions[].power: rows 124, 470, 787, 809, 868, 1084, 1131, 1222, 1747, 1842
-magic off: an institution of magic stands: rows 30, 350, 600, 688, 809, 992, 1171, 1542, 2332, 2530
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.customTradeLabels.exports[]: rows 104, 656, 948, 1126, 1310, 1330, 1394, 2164, 2594, 3346
-receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.customTradeLabels.exports[]: rows 94, 834, 1056, 1430, 1566, 1738, 2528, 2824, 2963, 3227
 receipt: structural, Embattled region with no fortification or military force. Constant creature pressure makes this settlement unsurvivable without defensive infrastructure. structural.survival_crisis: rows 156, 302, 414, 808, 848, 1380, 1650, 2018, 2186, 2460
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.customTradeLabels.imports[]: rows 64, 456, 508, 642, 784, 1158, 1614, 1898, 1996, 2578
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.primaryImports[]: rows 64, 456, 508, 642, 784, 1158, 1614, 1898, 1996, 2578
-receipt: resource_truth, A trade list carries a good only a refused chain makes. economicState.primaryExports[]: rows 601, 1409, 1529, 1851, 2426, 2442, 2452, 3021, 3481, 3814
 receipt: food_verdict, Grain stands as a primary import, unqualified, where the town grows most of its need. economicState.primaryImports[]: rows 603, 914, 964, 1197, 1360, 1489, 1679, 3453, 3698, 3782
 kept: the name a maker gave the government is gone after add-crisis: rows 338, 499, 564, 986, 1514, 2050, 2753, 3053, 3196, 3602
 change: add-crisis did not do what it was asked: rows 10, 474, 610, 690, 1542, 1656, 2106, 2146, 2232, 2396
 change: add-export fails inside (kind_failed): rows 468, 635, 766, 896, 1539, 1617, 1723, 2252, 3426, 3467
 change: remove-institution fails inside (kind_failed): rows 896, 1068, 1269, 1463, 1539, 1723, 1736, 2252, 2499, 2730
 receipt: user_intent, Explicit stress premise is absent without an explained decline. _config.stressTypes: rows 10, 474, 610, 690, 1542, 1656, 2106, 2146, 2232, 2396
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.compound.inst.names[]: rows 600, 809, 992, 1171, 1542, 2530, 2624, 2658, 3276, 3456
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.safetyProfile.compound.inst.names[]: rows 600, 809, 992, 1171, 1542, 2530, 2624, 2658, 3276, 3456
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].institution.family: rows 600, 809, 992, 1171, 1542, 2530, 2624, 2658, 3276, 3456
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].institution.key: rows 600, 809, 992, 1171, 1542, 2530, 2624, 2658, 3276, 3456
 change: remove-import fails inside (kind_failed): rows 15, 494, 635, 1360, 1723, 1726, 1736, 1920, 2560, 2798
 receipt: user_intent, Explicitly excluded institution remains on the final roster. _config._institutionToggles: rows 706, 938, 2352, 2690, 3630, 4214, 4770, 4844, 5370, 5770
 asked: an excluded institution stands: rows 706, 938, 2352, 2690, 3630, 4214, 4770, 4844, 5370, 6014
-receipt: structural, Embattled region with no military force. Walls without defenders are a convenient funnel. A garrison, militia, or mercenary force is required. structural.survival_crisis: rows 626, 1584, 1784, 2134, 2412, 2532, 2876, 3082, 3176, 3736
-receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.customTradeLabels.imports[]: rows 884, 896, 1431, 2097, 2445, 3077, 3182, 3296, 3314, 3968
-receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.primaryImports[]: rows 884, 896, 1431, 2097, 2445, 3077, 3182, 3296, 3314, 3968
-receipt: structural, Embattled region with no fortification. Walls, a palisade, or a citadel are not optional under constant creature pressure. Defenders need something to stand behind. structural.survival_crisis: rows 1284, 2314, 2567, 2960, 3342, 3562, 3695, 3818, 5270, 5554
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].role: rows 362, 409, 470, 600, 809, 1171, 1542, 2624, 3276, 4106
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].title: rows 362, 409, 470, 600, 809, 1171, 1542, 2624, 3276, 4106
 delta: add-crisis moves what it does not list, change powerStructure.factions[].power: rows 388, 868, 1524, 1774, 1813, 1962, 2474, 3072, 3586, 4532
 change: remove-crisis fails inside (kind_failed): rows 268, 766, 950, 1674, 2894, 2904, 3426, 4370, 4773, 5678
 change: remove-export fails inside (kind_failed): rows 1012, 1188, 2560, 2982, 3464, 3672, 4484, 4814, 5464, 5522
 kept: the name a maker gave the government is gone after remove-crisis: rows 354, 674, 1231, 1326, 1646, 2498, 2528, 4322, 4808, 5174
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].institution.title: rows 362, 409, 470, 600, 809, 1171, 1542, 2624, 3276, 4204
 delta: add-crisis moves what it does not list, change powerStructure.factions[].backsShift: rows 388, 868, 1774, 1813, 2474, 2566, 3072, 3586, 4532, 5131
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.incomeSources[].institution: rows 600, 809, 992, 2530, 3276, 3456, 4204, 4716, 5758, 6338
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.incomeSources[].source: rows 600, 809, 992, 2530, 3276, 3456, 4204, 4716, 5758, 6338
 delta: remove-institution moves what it does not list, change powerStructure.factions[].backsShift: rows 374, 868, 1382, 1842, 1962, 2243, 2532, 4218, 4966, 5674
 delta: remove-institution moves what it does not list, change powerStructure.factions[].power: rows 374, 868, 1382, 1842, 1962, 2243, 2532, 4218, 4966, 5674
-receipt: resource_truth, A chain prints a resource whose row refuses the town's access. economicState.activeChains[].resource: rows 14, 542, 1600, 1612, 2506, 3080, 3734, 3974, 4058, 5730
 receipt: world_law_magic, Functional-magic claim in a world where magic does not function. resourceAnalysis.resourceConditions[].label: rows 300, 1740, 1750, 2390, 4220, 4760, 5370, 5580, 5660, 6380
 delta: add-crisis moves what it does not list, change npcs (order): rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
 delta: add-crisis moves what it does not list, change npcs[].goal: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460
@@ -95,70 +69,38 @@ delta: add-crisis moves what it does not list, change relationships[].proseVaria
 delta: add-crisis moves what it does not list, change relationships[].typeName: rows 610, 1962, 2446, 3344, 4042, 5016, 5042, 8110, 8460, 8766
 delta: remove-crisis moves what it does not list, change powerStructure.factions[].backsShift: rows 568, 2330, 3654, 4716, 5131, 5994, 6380, 7372, 7688, 9126
 delta: remove-crisis moves what it does not list, change powerStructure.factions[].power: rows 568, 2330, 3654, 4716, 5131, 5994, 6380, 7372, 7688, 9126
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.tradeDependencies[].detail: rows 2332, 2530, 2658, 3456, 5150, 5758, 6124, 6916, 7094, 8558
 delta: add-crisis moves what it does not list, change npcs[].secret: rows 1962, 2446, 3344, 4042, 5016, 5042, 7034, 8110, 8460, 8766
 delta: add-crisis moves what it does not list, change relationships[].type: rows 610, 2446, 4042, 5016, 5042, 8110, 8460, 8766, 8916, 9166
-delta: set-backs moves what it does not list, change defenseProfile.institutions: rows 119, 553, 1810, 3686, 3842, 5430, 5906, 5916, 7030, 7842
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.tradeDependencies[].affectedServices[]: rows 2332, 2530, 2658, 3456, 5758, 6124, 7094, 8558, 8954, 9738
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.tradeDependencies[].resource: rows 2332, 2530, 2658, 3456, 5758, 6124, 7094, 8558, 8954, 9738
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].secret.stakes: rows 688, 809, 1730, 4174, 4542, 4948, 5618, 7640, 7848, 7886
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.government: rows 1730, 3802, 4174, 4542, 4948, 5618, 6120, 7640, 7848, 7886
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.seat.desc: rows 1730, 2332, 3802, 4174, 4542, 4948, 6120, 7640, 7848, 7886
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.seat.name: rows 1730, 3802, 4174, 4542, 4948, 5618, 6120, 7640, 7848, 7886
-change: set-backs did not do what it was asked: rows 216, 3594, 4428, 5470, 7076, 8202, 8524, 8596, 8912
 delta: add-crisis moves what it does not list, change npcs[].power: rows 1962, 2446, 3344, 5042, 7034, 8110, 8460, 8766, 8916
 delta: remove-person moves what it does not list, change npcs[].stressNote: rows 918, 951, 2530, 3336, 8380, 8804, 9034, 9147, 9168
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.safetyProfile.crimeTypes[].desc: rows 312, 3176, 4154, 4292, 4975, 7229, 7314, 7847, 9166
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicViability.issues[].description: rows 312, 3176, 4154, 4292, 4975, 7229, 7314, 7847, 9166
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicViability.issues[].message: rows 312, 3176, 4154, 4292, 4975, 7229, 7314, 7847, 9166
+delta: set-backs moves what it does not list, change defenseProfile.institutions: rows 119, 553, 1810, 3686, 3842, 5430, 5906, 7030, 7842
 receipt: content_boundaries, Content falls outside the grounded generated-theme profile. powerStructure.factions[].desc: rows 312, 3176, 4154, 4292, 4975, 7229, 7314, 7847, 9166
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.intent.short.target.id: rows 600, 809, 2658, 3456, 6338, 7030, 8560, 8600, 9902
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.crisisMoves[].house: rows 1542, 2530, 3276, 3456, 4204, 5194, 5758, 6338, 8560
 receipt: npc_identity, Two notable NPCs share the same display name. npcs.[]: rows 973, 2184, 3221, 4065, 6636, 7876, 7940, 9631
 receipt: roster_repetition, Duplicate NPC display identity in the final settlement. npcs[]: rows 973, 2184, 3221, 4065, 6636, 7876, 7940, 9631
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.institutionalServices[].institutions[]: rows 2530, 2658, 3456, 5758, 8558, 8560, 8600, 9738
-receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.institutionalServices[].exportLabel: rows 1379, 1472, 1904, 2260, 3450, 6316, 6326, 7550
-receipt: world_law_magic, Maritime claim without coastal or ocean-going capability. economicState.institutionalServices[].output: rows 1379, 1472, 1904, 2260, 3450, 6316, 6326, 7550
+receipt: structural, Embattled region with no fortification. Walls, a palisade, or a citadel are not optional under constant creature pressure. Defenders need something to stand behind. structural.survival_crisis: rows 5270, 5554, 5804, 6150, 9018, 9264, 9496, 9924
 adds up: Faction power is not conserved at 100%. powerStructure.factions: rows 966, 3102, 4977, 6178, 7599, 8757, 9387
+change: remove-export fails inside (bad_good): rows 2624, 3252, 3524, 5292, 5580, 5608, 7636
 change: the rumours cannot be saved for what an earlier one names (unknown_house): rows 809, 3102, 5744, 6406, 6622, 8638, 9166
 delta: rename-powers moves what it does not list, change dmNotes.rumours: rows 2415, 4882, 5464, 5886, 7683, 9644, 9912
 gone: crisis added and then not removable (kind_failed): rows 1561, 2904, 3680, 3729, 5736, 7360, 7744
 kept: export removed by the maker is back after add-crisis: rows 1662, 2050, 3872, 5386, 6678, 7341, 7967
 receipt: narrative_quality, Sentence begins with a lower-case word. relationships[].tension: rows 518, 2759, 3494, 6120, 6194, 6842, 9738
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.institutionalServices[].exportLabel: rows 2332, 2530, 2658, 3456, 5758, 8558, 9738
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.institutionalServices[].label: rows 2332, 2530, 2658, 3456, 5758, 8558, 9738
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.tradeDependencies[].institution: rows 2530, 2658, 3456, 5758, 7094, 8558, 9738
 change: rename-powers did not do what it was asked: rows 2012, 5082, 6046, 6408, 6652, 8652
 delta: add-crisis moves what it does not list, change npcs[].gender: rows 3344, 4042, 5042, 8460, 8766, 8916
 empty: nobody named: rows 1533, 4559, 5464, 5678, 6466, 7906
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].presentation.impression: rows 350, 600, 809, 1171, 4204, 9450
+receipt: structural, Embattled region with no military force. Walls without defenders are a convenient funnel. A garrison, militia, or mercenary force is required. structural.survival_crisis: rows 1784, 2876, 3176, 3736, 5982, 6950
 twice: a person: rows 973, 2184, 3221, 6636, 7876, 7940
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. npcs[].secret.what: rows 1078, 6070, 8960, 8988, 9814
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.customTradeLabels.exports[]: rows 405, 749, 3147, 6691, 6949
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.primaryExports[]: rows 405, 749, 3147, 6691, 6949
+change: set-backs did not do what it was asked: rows 216, 3594, 5470, 8912
 gone: crisis added and then not removable (crisis_not_held): rows 585, 5400, 6681, 7088
-kept: export added by the maker is gone after add-crisis: rows 174, 643, 3964, 4090
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.safetyProfile.safetyLabel: rows 312, 4975, 7229, 7847
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].presentation.behaviour: rows 350, 809, 1171, 4204
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].secret.what: rows 688, 809, 1171, 9450
+kept: export added by the maker is gone after add-import: rows 1624, 2085, 4176, 5406
 seat: the ruler's name is not the marked power's: rows 2894, 5464, 6284, 8400
 asked: an excluded service is offered: rows 6322, 7636, 9354
 asked: no crisis was asked for, and one stands: rows 6338, 6984, 9114
 delta: add-institution moves what it does not list, change powerStructure.factions[].rawPower: rows 5674, 6974, 8862
 delta: remove-institution moves what it does not list, change npcs[].stressNote: rows 402, 3896, 9534
 delta: set-person-attribute moves what it does not list, change dmNotes.rumours: rows 2018, 3638, 5314
-kept: export added by the maker is gone after add-import: rows 1624, 2085, 4176
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. history.founding.stressNote: rows 2204, 6070, 9132
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. pressureSentence: rows 6070, 6980, 7836
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. npcs[].role: rows 1183, 2047, 2855
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. npcs[].title: rows 1183, 2047, 2855
-receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicState.safetyProfile.crimeTypes[].desc: rows 2978, 3132, 6496
-receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicViability.issues[].description: rows 2978, 3132, 6496
-receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicViability.issues[].message: rows 2978, 3132, 6496
+kept: export added by the maker is gone after add-crisis: rows 174, 643, 4090
 receipt: content_boundaries, Content falls outside the heroic generated-theme profile. powerStructure.factions[].desc: rows 2978, 3132, 6496
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. powerStructure.factionRelationships[].narrative: rows 2392, 4226, 7886
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. pressureSentence: rows 1730, 4174, 6120
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. spatialLayout.quarters[].desc: rows 2332, 6124, 8954
 delta: add-crisis moves what it does not list, change relationships[].npc2Role: rows 3344, 8916
 delta: remove-crisis moves what it does not list, change npcs[].stressNote: rows 5692, 7486
 delta: remove-person moves what it does not list, change npcs[].secret: rows 1716, 9740
@@ -167,19 +109,8 @@ gone: crisis added and then removed is still named in powerStructure: rows 5576,
 gone: institution added and then removed is still named in crisisHolds: rows 681, 3440
 kept: export removed by the maker is back after remove-crisis: rows 7878, 9376
 kept: import removed by the maker is back after add-institution: rows 2547, 7092
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. arrivalScene: rows 120, 7836
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.customTradeLabels.exports[]: rows 3988, 7242
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.primaryExports[]: rows 3988, 7242
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. npcs[].role: rows 1332, 6632
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. npcs[].title: rows 1332, 6632
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. npcs[].institution.title: rows 1183, 2047
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. pressureSentence: rows 312, 7229
-receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicState.safetyProfile.safetyLabel: rows 3132, 6496
 receipt: narrative_quality, Sentence begins with a lower-case word. relationships[].description: rows 1641, 6120
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.institutionalServices[].output: rows 2332, 3456
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. npcs[].goal.intent.long.target.id: rows 3276, 5194
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. relationships[].description: rows 362, 3276
-receipt: world_law_magic, Functional-magic claim in a world where magic does not function. relationships[].tension: rows 362, 4204
+receipt: world_law_magic, Functional-magic claim in a world where magic does not function. economicState.primaryExports[]: rows 1740, 5660
 delta: add-crisis moves what it does not list, change dmNotes.rumours: rows 5042
 delta: add-crisis moves what it does not list, change npcs[].allegiance: rows 3344
 delta: add-crisis moves what it does not list, change relationships[].covert: rows 3344
@@ -198,10 +129,3 @@ gone: institution added and then removed is still named in structuralViolations:
 kept: import added by the maker is gone after remove-export: rows 4644
 kept: the name a maker gave a power is gone after set-backs: rows 8652
 kept: the name a maker gave the government is gone after add-institution: rows 5718
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.customTradeLabels.imports[]: rows 2366
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. economicState.primaryImports[]: rows 2366
-receipt: content_boundaries, Content falls outside the custom generated-theme profile. npcs[].institution.title: rows 6632
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.customTradeLabels.imports[]: rows 5815
-receipt: content_boundaries, Content falls outside the grounded generated-theme profile. economicState.primaryImports[]: rows 5815
-receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicState.customTradeLabels.imports[]: rows 6331
-receipt: content_boundaries, Content falls outside the heroic generated-theme profile. economicState.primaryImports[]: rows 6331
