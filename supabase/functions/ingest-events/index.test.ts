@@ -372,3 +372,62 @@ scopedEnv.test('stripProps bounds recursion depth and rejects non-object roots',
   assertEquals(stripProps(['array', 'root']), {});
   assertEquals(stripProps(null), {});
 });
+
+/** Send one batch to an admin that records its rows and its count of the day. */
+async function sendBatch(batch: Record<string, unknown>, lost: () => Promise<{ error: { message: string } | null }>) {
+  const admin = makeLimiterAdmin({ data: true });
+  const rows: Array<Record<string, unknown>> = [];
+  const told: Array<Record<string, unknown>> = [];
+  const { from, rpc } = admin.client;
+  admin.client.from = (name: string) => ({
+    ...from(name),
+    upsert: (list: Array<Record<string, unknown>>) => {
+      if (name === 'analytics_events') rows.push(...list);
+      return Promise.resolve({ error: null });
+    },
+  });
+  admin.client.rpc = (fn: string, args: Record<string, unknown>) => {
+    if (fn !== 'count_usage_lost') return rpc(fn, args);
+    told.push(args);
+    return lost();
+  };
+  __setSupabaseFactory(() => admin.client);
+  try {
+    const res = await handleIngestEvents(new Request('https://edge/ingest-events', {
+      method: 'POST', headers: UA, body: JSON.stringify({ deviceToken: 'dev-abc', ...batch }),
+    }));
+    return { status: res.status, body: await res.json(), rows, told };
+  } finally {
+    __setSupabaseFactory(null);
+  }
+}
+const homeViews = (n: number) => Array.from({ length: n }, (_, seq) => ({ event: 'homepage_view', seq }));
+const counted = () => Promise.resolve({ error: null });
+
+scopedEnv.test("a batch's device, account and browser are stored when each is on its list, else null", async () => {
+  const good = await sendBatch({ device: 'phone', account: 'signed_out', browser: 'safari', events: homeViews(1) }, counted);
+  assertEquals([good.rows[0].device, good.rows[0].account, good.rows[0].browser], ['phone', 'signed_out', 'safari']);
+  const bad = await sendBatch({ device: 'Phone', account: 7, browser: ['chrome'], events: homeViews(1) }, counted);
+  assertEquals([bad.rows[0].device, bad.rows[0].account, bad.rows[0].browser], [null, null, null]);
+});
+
+scopedEnv.test('what was stored, refused and dropped is counted in one call', async () => {
+  const sent = await sendBatch({
+    droppedCount: 4, refusedCount: 2, events: [...homeViews(50), { event: 'homepage_view', seq: 50 }],
+  }, counted);
+  assertEquals(sent.status, 202);
+  assertEquals(sent.body.rejected, [{ seq: 50, reason: 'event_cap_exceeded' }]);
+  assertEquals(sent.told, [{ p_stored: 50, p_refused: 3, p_dropped: 4 }]);
+});
+
+scopedEnv.test('a told count is held between 0 and 10,000', async () => {
+  const sent = await sendBatch({ droppedCount: 1e12, refusedCount: -5, events: homeViews(1) }, counted);
+  assertEquals(sent.told, [{ p_stored: 1, p_refused: 0, p_dropped: 10_000 }]);
+});
+
+scopedEnv.test('a count that fails does not fail the batch', async () => {
+  for (const lost of [() => Promise.resolve({ error: { message: 'no such function' } }), () => Promise.reject(new Error('gone'))]) {
+    const sent = await sendBatch({ events: homeViews(1) }, lost);
+    assertEquals([sent.status, sent.body.accepted.events, sent.told.length], [202, 1, 1]);
+  }
+});

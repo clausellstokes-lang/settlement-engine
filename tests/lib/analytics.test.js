@@ -59,18 +59,18 @@ describe('Tier 8.8 — EVENTS inventory', () => {
     expect(EVENTS.PAID_AFTER_ANON).toBe('paid_after_anon');
   });
 
-  it('exposes the full Tier 8.9 schema (19 total)', () => {
+  it('exposes the names of the Tier 8.9 schema that the site sends', () => {
     const required = [
       'HOMEPAGE_VIEW',
-      'ANONYMOUS_GENERATION_STARTED', 'ANONYMOUS_GENERATION_COMPLETED',
-      'DOSSIER_PREVIEW_VIEWED', 'HOW_SIMULATED_OPENED',
-      'SIGNUP_GATE_SEEN', 'SIGNUP_STARTED', 'SIGNUP_COMPLETED', 'SIGNUP_AFTER_ANON',
-      'SETTLEMENT_SAVED', 'PDF_EXPORT_CLICKED',
-      'SINGLE_DOSSIER_CHECKOUT_STARTED', 'SINGLE_DOSSIER_PURCHASED',
-      'PREMIUM_MODAL_SEEN', 'PREMIUM_CHECKOUT_STARTED', 'PREMIUM_PURCHASED',
-      'AI_NARRATIVE_CLICKED', 'AI_NARRATIVE_COMPLETED', 'CREDITS_EXHAUSTED',
-      'NEIGHBOR_PREVIEW_CLICKED', 'UPGRADE_AFTER_NEIGHBOR_CLICKED',
+      'ANONYMOUS_GENERATION_COMPLETED',
+      'DOSSIER_PREVIEW_VIEWED',
+      'SIGNUP_COMPLETED', 'SIGNUP_AFTER_ANON',
+      'PDF_EXPORT_CLICKED',
+      'SINGLE_DOSSIER_PURCHASED',
+      'PREMIUM_PURCHASED',
       'PAID_AFTER_ANON',
+      // Rev 15: the five general events.
+      'TOOL_USED', 'ACTION_ENDED', 'PAGE_VIEWED', 'PAGE_LEFT', 'SPEED',
     ];
     for (const k of required) {
       expect(EVENTS).toHaveProperty(k);

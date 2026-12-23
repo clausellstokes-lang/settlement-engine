@@ -53,6 +53,9 @@ export function setAnalyticsElevated(fn) { S.elevatedGetter = typeof fn === 'fun
  *  imported by the LAZY flush module so it costs no eager bytes (lib-infra-5). */
 export function setAnalyticsSessionId(fn) { S.sessionIdGetter = typeof fn === 'function' ? fn : null; }
 
+/** Register the reader of the store's `auth`; the flush turns it into one of five kinds of account. */
+export function setAnalyticsAccount(fn) { S.accountGetter = typeof fn === 'function' ? fn : null; }
+
 // ── Lazy flush module (the loadEngine memoized-import idiom) ──────────────────
 let _flushMod = /** @type {any} */ (null);
 let _flushLoad = /** @type {Promise<any>|null} */ (null);

@@ -32,6 +32,8 @@ export const __queueState = {
   elevatedGetter: /** @type {null | (() => boolean)} */ (null),
   /** host/test-registered session-id override; flush falls back to lib/sessionId.js */
   sessionIdGetter: /** @type {null | (() => (string | null | undefined))} */ (null),
+  /** host-registered reader of the store's `auth`, for the kind of account on a batch */
+  accountGetter: /** @type {null | (() => any)} */ (null),
 };
 const S = __queueState;
 

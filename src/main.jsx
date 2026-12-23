@@ -12,7 +12,7 @@ import './styles/organicVars.css';
 import { useStore } from './store';
 import { emitCssTokens } from './design/tokens.js';
 import { installAnalyticsProvider } from './lib/analyticsProvider.js';
-import { installAnalyticsQueue, setAnalyticsElevated } from './lib/analyticsQueue.js';
+import { installAnalyticsQueue, setAnalyticsAccount, setAnalyticsElevated } from './lib/analyticsQueue.js';
 import { track, EVENTS } from './lib/analytics.js';
 import { returnVisitBand, stampVisit } from './lib/session.js';
 import { reportError, installGlobalErrorHandlers } from './lib/errorReporter.js';
@@ -62,6 +62,8 @@ setAnalyticsElevated(() => {
   try { const s = useStore.getState(); return typeof s.isElevated === 'function' && s.isElevated() === true; }
   catch { return false; }
 });
+// The kind of account a batch comes from: signed out, free, Cartographer, Founder or staff (read at flush time too).
+setAnalyticsAccount(() => useStore.getState().auth);
 {
   const rv = returnVisitBand();
   let entry = 'other';

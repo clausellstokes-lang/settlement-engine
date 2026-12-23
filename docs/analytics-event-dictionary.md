@@ -15,8 +15,8 @@ in `src/lib/analyticsEvents.js`, and carries a class in the parallel `EVENT_CLAS
 Props are coarse by construction — enums, bands, counts, booleans, hashes; never names,
 prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamps).
 
-- **EVENTS_REV:** 14
-- **Events:** 133 total — 129 essential, 4 research
+- **EVENTS_REV:** 15
+- **Events:** 104 total — 101 essential, 3 research
 - **Research class** requires explicit opt-in (built + mirrored only under `research` consent, re-clamped server-side).
 - **Enriched props** below are the actual top-level keys the bound extractor emits (code-derived); events built inline at the call site show `—` and are documented in the taxonomy.
 
@@ -33,24 +33,11 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 
 | Constant | Event | Class | Enriched props (code-derived) |
 |---|---|---|---|
-| `ANONYMOUS_GENERATION_STARTED` | `anonymous_generation_started` | essential | — |
 | `DOSSIER_PREVIEW_VIEWED` | `dossier_preview_viewed` | essential | — |
-| `HOW_SIMULATED_OPENED` | `how_simulated_opened` | essential | — |
-| `SIGNUP_GATE_SEEN` | `signup_gate_seen` | essential | — |
-| `SIGNUP_STARTED` | `signup_started` | essential | — |
 | `SIGNUP_COMPLETED` | `signup_completed` | essential | — |
-| `SETTLEMENT_SAVED` | `settlement_saved` | essential | — |
 | `PDF_EXPORT_CLICKED` | `pdf_export_clicked` | essential | — |
-| `SINGLE_DOSSIER_CHECKOUT_STARTED` | `single_dossier_checkout_started` | essential | — |
 | `SINGLE_DOSSIER_PURCHASED` | `single_dossier_purchased` | essential | — |
-| `PREMIUM_MODAL_SEEN` | `premium_modal_seen` | essential | — |
-| `PREMIUM_CHECKOUT_STARTED` | `premium_checkout_started` | essential | — |
 | `PREMIUM_PURCHASED` | `premium_purchased` | essential | — |
-| `AI_NARRATIVE_CLICKED` | `ai_narrative_clicked` | essential | — |
-| `AI_NARRATIVE_COMPLETED` | `ai_narrative_completed` | essential | — |
-| `CREDITS_EXHAUSTED` | `credits_exhausted` | essential | — |
-| `NEIGHBOR_PREVIEW_CLICKED` | `neighbor_preview_clicked` | essential | — |
-| `UPGRADE_AFTER_NEIGHBOR_CLICKED` | `upgrade_after_neighbor_clicked` | essential | — |
 
 ## Critique-implementation expansion
 
@@ -66,18 +53,12 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `PRICING_MOMENT_DISMISSED` | `pricing_moment_dismissed` | essential | — |
 | `WELCOME_CREDIT_GRANTED` | `welcome_credit_granted` | essential | — |
 | `WELCOME_CREDIT_SPENT` | `welcome_credit_spent` | essential | — |
-| `ANON_CAP_UNLOCK_SHOWN` | `anon_cap_unlock_shown` | essential | — |
-| `ANON_CAP_UNLOCK_CLICKED` | `anon_cap_unlock_clicked` | essential | — |
-| `LOCKED_DESTINATION_SHOWN` | `locked_destination_shown` | essential | — |
 | `DOSSIER_GROUP_TAB_CLICKED` | `dossier_group_tab_clicked` | essential | — |
 | `SIMULATION_DRAWER_OPENED` | `simulation_drawer_opened` | essential | — |
-| `EDIT_MODE_TOGGLED` | `edit_mode_toggled` | essential | — |
 | `EDIT_PENDING_QUEUED` | `edit_pending_queued` | essential | — |
 | `EDIT_CASCADE_PREVIEWED` | `edit_cascade_previewed` | essential | — |
 | `EDIT_COMMITTED` | `edit_committed` | essential | — |
 | `EDIT_REVERTED` | `edit_reverted` | essential | — |
-| `WORKSHOP_OPENED` | `workshop_opened` | essential | — |
-| `WORKSHOP_LOCKED_SHOWN` | `workshop_locked_shown` | essential | — |
 | `MAP_ROUTES_MODE_ENTERED` | `map_routes_mode_entered` | essential | — |
 | `MAP_DROP_PREVIEW_SHOWN` | `map_drop_preview_shown` | essential | — |
 | `RETURN_VISIT_DETECTED` | `return_visit_detected` | essential | — |
@@ -94,7 +75,6 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `GENERATION_STARTED` | `generation_started` | essential | — |
 | `GENERATION_COMPLETED` | `generation_completed` | essential | `config_archetype` |
 | `GENERATION_FAILED` | `generation_failed` | essential | — |
-| `GENERATION_STEP_TIMINGS` | `generation_step_timings` | research | — |
 | `WIZARD_STEP_VIEWED` | `wizard_step_viewed` | essential | — |
 | `WIZARD_ABANDONED` | `wizard_abandoned` | essential | — |
 | `REGENERATION_TRIGGERED` | `regeneration_triggered` | essential | — |
@@ -107,21 +87,12 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `DOSSIER_TAB_VIEWED` | `dossier_tab_viewed` | essential | — |
 | `DOSSIER_SECTION_DWELL` | `dossier_section_dwell` | essential | — |
 | `DOSSIER_READ_SESSION_SUMMARY` | `dossier_read_session_summary` | essential | — |
-| `CAUSAL_EXPLANATION_OPENED` | `causal_explanation_opened` | essential | — |
-| `PIPELINE_RAIL_STEP_INSPECTED` | `pipeline_rail_step_inspected` | essential | — |
-| `COMPENDIUM_ENTRY_OPENED` | `compendium_entry_opened` | essential | — |
-| `NPC_PINNED` | `npc_pinned` | essential | — |
 
 ## v2: editing
 
 | Constant | Event | Class | Enriched props (code-derived) |
 |---|---|---|---|
-| `EDIT_DROPPED` | `edit_dropped` | essential | — |
 | `CANON_PHASE_CHANGED` | `canon_phase_changed` | essential | — |
-| `CANON_EDIT_CHOICE_MADE` | `canon_edit_choice_made` | essential | — |
-| `NARRATIVE_DRIFT_MODAL_SHOWN` | `narrative_drift_modal_shown` | essential | — |
-| `NARRATIVE_DRIFT_DECISION` | `narrative_drift_decision` | essential | — |
-| `VERSION_RESTORED` | `version_restored` | essential | — |
 | `EVENT_EDIT_APPLIED` | `event_edit_applied` | essential | — |
 
 ## v2: ai
@@ -133,8 +104,6 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `AI_GENERATION_FAILED` | `ai_generation_failed` | essential | — |
 | `AI_VERIFIER_REPORT` | `ai_verifier_report` | essential | — |
 | `NARRATIVE_VIEW_TOGGLED` | `narrative_view_toggled` | essential | — |
-| `AI_NARRATIVE_STALE_DETECTED` | `ai_narrative_stale_detected` | essential | — |
-| `CREDITS_SPENT` | `credits_spent` | essential | — |
 
 ## v2: campaign / world pulse
 
@@ -157,13 +126,11 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | Constant | Event | Class | Enriched props (code-derived) |
 |---|---|---|---|
 | `REGIONAL_CHANNEL_STATUS_CHANGED` | `regional_channel_status_changed` | essential | — |
-| `REGIONAL_IMPACT_QUEUED` | `regional_impact_queued` | essential | — |
 | `REGIONAL_IMPACT_STATUS_CHANGED` | `regional_impact_status_changed` | essential | — |
 | `REGIONAL_GRAPH_SNAPSHOT` | `regional_graph_snapshot` | research | — |
 | `REGIONAL_ARC_EMERGED` | `regional_arc_emerged` | essential | — |
 | `REGIONAL_PROPAGATION_APPLIED` | `regional_propagation_applied` | essential | — |
 | `NEIGHBOUR_GENERATED` | `neighbour_generated` | essential | — |
-| `NEIGHBOUR_LINKED` | `neighbour_linked` | essential | — |
 
 ## v2: map
 
@@ -185,7 +152,6 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | `FOUNDRY_EXPORT_COMPLETED` | `foundry_export_completed` | essential | — |
 | `GALLERY_PUBLISHED` | `gallery_published` | essential | — |
 | `GALLERY_UNPUBLISHED` | `gallery_unpublished` | essential | — |
-| `GALLERY_DOSSIER_VIEWED` | `gallery_dossier_viewed` | essential | — |
 | `GALLERY_ENGAGEMENT` | `gallery_engagement` | essential | — |
 | `GALLERY_IMPORTED` | `gallery_imported` | essential | — |
 
@@ -242,6 +208,11 @@ prose, seeds, or free text (the inverse-sanitizer discipline + server-side clamp
 | Constant | Event | Class | Enriched props (code-derived) |
 |---|---|---|---|
 | `ENGINE_GENERATE` | `engine_generate` | essential | — |
+| `TOOL_USED` | `tool_used` | essential | — |
+| `ACTION_ENDED` | `action_ended` | essential | — |
+| `PAGE_VIEWED` | `page_viewed` | essential | — |
+| `PAGE_LEFT` | `page_left` | essential | — |
+| `SPEED` | `speed` | essential | — |
 
 ## Simulation class (simulation) — engine evidence, never user telemetry
 

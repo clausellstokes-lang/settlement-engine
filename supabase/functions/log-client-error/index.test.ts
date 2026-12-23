@@ -238,3 +238,24 @@ scopedEnv.test('malformed JSON is rejected 400', async () => {
   );
   assertEquals(res.status, 400);
 });
+
+scopedEnv.test("a report's visit, page, browser and seed are stored", async () => {
+  const admin = makeAdmin();
+  const visit = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+  await handleLogClientError(post({
+    message: 'm', sessionId: visit, page: '/settlements/:id', browser: 'firefox', forensics: { seed: 'harrowmoor-8823' },
+  }), { adminClient: admin.adminClient });
+  const { session_id, page, browser, seed } = admin.inserts[0];
+  assertEquals({ session_id, page, browser, seed },
+    { session_id: visit, page: '/settlements/:id', browser: 'firefox', seed: 'harrowmoor-8823' });
+});
+
+scopedEnv.test('a visit, page or browser of another form is stored as null, and the report still stands', async () => {
+  const admin = makeAdmin();
+  await handleLogClientError(post({
+    message: 'm', sessionId: 'someone', page: '/settlements/42?x=1', browser: 'Chrome 120', forensics: null,
+  }), { adminClient: admin.adminClient });
+  const { message, session_id, page, browser, seed } = admin.inserts[0];
+  assertEquals({ message, session_id, page, browser, seed },
+    { message: 'm', session_id: null, page: null, browser: null, seed: null });
+});

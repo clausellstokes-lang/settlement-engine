@@ -245,3 +245,33 @@ describe('benign browser notices are not application errors', () => {
     expect(debugged).not.toHaveBeenCalled();
   });
 });
+
+describe('where a crash happened', () => {
+  it("carries the visit's ID as sessionId.js keeps it, the page's pattern and the browser's family", async () => {
+    const { beacon, reportError } = await loadWithEndpoint();
+    const { getSessionId } = await import('../../src/lib/sessionId.js');
+    const visit = getSessionId();
+    window.history.pushState({}, '', '/settlements/abc-123?key=1');
+    reportError(errAt('boom'));
+    const body = JSON.parse(beacon.mock.calls[0][1]);
+    expect(body.sessionId).toBe(visit);
+    expect(body.page).toBe('/settlements/:id');
+    expect(body.browser).toBe('other'); // jsdom's own line names no family
+    window.history.pushState({}, '', '/');
+    sessionStorage.clear();
+  });
+
+  it('carries no visit when usage events are switched off, or before one has begun', async () => {
+    const { beacon, reportError } = await loadWithEndpoint();
+    reportError(errAt('before a visit'));
+    const { getSessionId } = await import('../../src/lib/sessionId.js');
+    const { setConsent } = await import('../../src/lib/consent.js');
+    getSessionId();
+    setConsent({ essential: false });
+    reportError(errAt('switched off'));
+    expect(beacon).toHaveBeenCalledTimes(2);
+    for (const [, wire] of beacon.mock.calls) expect(JSON.parse(wire).sessionId).toBeUndefined();
+    setConsent({ essential: true });
+    sessionStorage.clear();
+  });
+});
