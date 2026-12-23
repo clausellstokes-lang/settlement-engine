@@ -2,11 +2,20 @@
 
 ## REPORT
 
-- Under way. 36 files, 90 red cases. No finding about the site so far.
+- Under way. 36 files, 90 red cases. One finding about the site so far (an occupied place's ruler).
 
 ## FINDINGS
 
-None so far.
+1. MEDIUM. An occupied place is told of a ruler it does not have. Seeds: r2r-city-228, r2r-village-181, r2s-occupied-metropolis-10 (37, 46, 50, 62, 91).
+   - Lines, on the current succession quarrel: "The ailing ruler wants a final errand completed before naming a successor" and "Someone is poisoning the
+     ruler slowly, and someone in the household knows".
+   - Why untrue: the same page says the government is the Occupation Authority, held by The Occupiers, "External administrative body; all significant
+     decisions require approval or reversal". No one person rules there, has a household there, or names a successor.
+   - Written by: src/data/historyData.js:1146-1147 (the two rows) and src/data/troubleHooks.js, succession_crisis, at 1 and at 2 (their second home).
+     Both refuse a council, an elder and an empty seat, and not an occupier.
+   - Measured: 8 of the 277 occupied places in my cache (27 of random crises, 150 hamlets, 100 metropolises).
+   - Smallest cure: 'ruler: occupier' added to the excludes of the two rows in both homes; the next line of the pool prints. It moves letters of forged
+     places, so it is not cured here.
 
 ## RE-KEYED (file, old seed, new seed)
 
