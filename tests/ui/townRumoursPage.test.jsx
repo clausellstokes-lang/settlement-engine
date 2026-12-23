@@ -100,8 +100,10 @@ afterEach(() => { cleanup(); act(() => { useStore.setState({ settlement: null, s
 // RE-AIMED (REMOVING 1, (m), the owner's words of 2026-12-22): was the one quill at the tab's head, "Edit the rumours", opening every rumour;
 // now a quill on each rumour, beside its eye, opening that one; and (23:10 UTC) it says what it does, as the eye does, not the whole rumour over again
 const quillsOf = (/** @type {HTMLElement} */ c) => within(c).queryAllByRole('button', { name: 'Edit this rumour' });
+// RE-AIMED 2026-12-23 (RUN 25, 3d53e4737e: other houses stand, so the first rumour told has an apostrophe today): the tests' set-up draws the page's
+// words as stored (tests/setup/storedWords.js), so the two are compared in the one printed form
 /** The quill beside one telling. @param {HTMLElement} c @param {string | undefined} telling */
-const quillOf = (c, telling) => /** @type {HTMLElement} */ (quillsOf(c).find((q) => telling && q.closest('[data-testid="town-rumor"]')?.textContent?.includes(telling)));
+const quillOf = (c, telling) => /** @type {HTMLElement} */ (quillsOf(c).find((q) => telling && curly(String(q.closest('[data-testid="town-rumor"]')?.textContent)).includes(curly(telling))));
 /** The page's lines, and a press on "Yes" under "Delete". @param {HTMLElement} page */
 const wordsLine = (page) => /** @type {HTMLTextAreaElement} */ (within(page).getByRole('textbox', { name: 'What people say' }));
 const truthLine = (/** @type {HTMLElement} */ page) => /** @type {HTMLTextAreaElement} */ (within(page).getByRole('textbox', { name: 'DM truth' }));
