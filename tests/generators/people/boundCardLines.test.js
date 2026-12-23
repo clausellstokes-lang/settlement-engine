@@ -34,6 +34,9 @@ const ROWS = [
 /** births of the measure (C: `{ settType }`), one or more per row */
 const SEEDS = ['dp-city-1', 'dp-city-101', 'dp-village-0', 'dp-city-15', 'dp-city-125', 'dp-city-26', 'dp-metropolis-38', 'dp-metropolis-138', 'dp-hamlet-14', 'dp-thorp-148', 'dp-city-53',
   'dp-city-8',
+  // THE FLOOR STANDS, THE SAMPLE GROWS (2026-12-23, RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): no birth above draws rows 7, 8
+  // and 9 today; the lowest that do: town-27 (8), town-376 (7), hamlet-1976 (9, the headman's dues: a headman's seat stands in one hamlet of ninety)
+  'dp-town-27', 'dp-town-376', 'dp-hamlet-1976',
   'dp-city-70', 'dp-hamlet-77', 'dp-village-34']; // the last three, 2026-12-22 (the names by people, the grid of governments): the lowest that hold rows 5, 9 and 10 today; RE-AIMED 2026-12-22 by NAMES WIRE 4 (the owner's order, one people a town): the lowest dp-city that holds the "cannot bring ... to sell it" row, which the renamed towns no longer draw
 /** @type {Record<string, any>} */ const towns = {};
 beforeAll(async () => {

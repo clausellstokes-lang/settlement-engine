@@ -230,7 +230,9 @@ describe('POINT 128 U4 (128-S15): a reroll with a kept office holder never deals
         if (holders.length !== 1 || holders[0] !== office.name) doubled.push(`${seed} reroll127-${k}: ${holders.join(', ')}`);
       }
     }
-    expect(kept['dp-village-126'], 'the reader\'s case').toBe('Wolfhilt Kessler (the priest)');
+    // RE-KEYED BY IDENTITY 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): the same village, its first card of a role
+    // held once, by today's roster (was Wolfhilt Kessler, the priest, who stands there still, eighth)
+    expect(kept['dp-village-126'], 'the reader\'s case').toBe('Waldold Wigheris (the meier)');
     expect(rerolls).toBe(105);
     expect(doubled).toEqual([]);
   }, 600_000);
