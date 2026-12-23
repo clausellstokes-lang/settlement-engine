@@ -146,7 +146,7 @@ export function runTownChange(kinds, save, change) {
     .filter((l, i, all) => !listedKeys.has(lineKey(l)) && all.findIndex((x) => lineKey(x) === lineKey(l)) === i);
   for (const line of followLines(followed)) if (!listedKeys.has(lineKey(line)) && !more.some((l) => lineKey(l) === lineKey(line))) more.push(line);
   const told = new Set(followed.where);
-  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: more.length ? [...result.delta, ...more] : result.delta, left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
+  return { ok: true, town: { ...row, settlement: followed.settlement }, delta: powersThatStayed(/** @type {any} */ (settlement), settled, more.length ? [...result.delta, ...more] : result.delta), left: stillLeft([...left.filter((l) => !told.has(String(l.where))), ...goneLines.left], settled) };
 }
 
 /** @type {Map<string, TownChangeKind>|null} */
@@ -163,7 +163,7 @@ export function applyTownChange(save, change) {
   return runTownChange(realKinds, save, change);
 }
 import { gonePowerLines, stillLeft } from './gonePowers.js'; // a power that left the list; at the end, so no cited line moves
-import { stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
+import { powersThatStayed, stepEnd, stepEndLines } from './backsFeed.js'; // TOWN SECOND 5: the step's end; at the end of the file, so no cited line moves
 import { WORKING_KINDS, crimeRuleAt, crimeRuleLines } from './crimeRule.js'; // CRIME 5, step (vii): at the end, so no cited line moves
 import { followLines, wordsFollowInRecord } from '../editKit/wordsFollowNames.js'; // R119: at the end, so no cited line moves
 import { wordedQuarrelsStay } from './houseWorking.js'; // R121: a conflict its maker wrote words on stays; at the end, so no cited line moves

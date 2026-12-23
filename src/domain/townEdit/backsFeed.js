@@ -279,3 +279,25 @@ export function stepEndLines(kindMade, ended) {
   }
   return out;
 }
+
+/**
+ * A POWER THAT STOOD BEFORE A STEP AND STANDS AFTER IT NEITHER LEFT NOR CAME (SAMPLE CURES S3): one the sliders hold up is taken out by the
+ * simulator's own working and raised again at the step's end. In place of the two lines it is listed by each field that moved.
+ * @param {Rec} before the record at the step's start @param {Rec} ended the record `stepEnd` returned @param {import('./delta.js').DeltaLine[]} lines
+ * @returns {import('./delta.js').DeltaLine[]}
+ */
+export function powersThatStayed(before, ended, lines) {
+  const rowNamed = (/** @type {Rec} */ s, /** @type {string} */ name) => rows(s?.powerStructure?.factions).find((f) => String(nameOf(f)) === name);
+  const cameOrLeft = (/** @type {import('./delta.js').DeltaLine} */ l) => l.thing.kind === 'power' && l.op !== 'change';
+  const stayed = new Set(lines.filter(cameOrLeft).map((l) => String(/** @type {any} */ (l.thing).name)).filter((name) => rowNamed(before, name) && rowNamed(ended, name)));
+  if (!stayed.size) return lines;
+  const out = lines.filter((l) => !(cameOrLeft(l) && stayed.has(String(/** @type {any} */ (l.thing).name))));
+  for (const name of stayed) {
+    const [was, now] = [rowNamed(before, name), rowNamed(ended, name)].map((f) => /** @type {Record<string, unknown>} */ (f));
+    for (const field of new Set([...Object.keys(was), ...Object.keys(now)])) {
+      if (JSON.stringify(was[field]) === JSON.stringify(now[field]) || out.some((l) => l.op === 'change' && l.thing.kind === 'power' && /** @type {any} */ (l.thing).name === name && l.field === field)) continue;
+      out.push({ op: 'change', thing: { kind: 'power', name }, field, cause: 'maker_backs' });
+    }
+  }
+  return out;
+}
