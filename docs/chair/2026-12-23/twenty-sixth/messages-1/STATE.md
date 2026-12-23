@@ -26,7 +26,7 @@ The seat's context began once with a summary; the common page and the order were
 
 ## PROVED
 - privateMessages.pglite: 58 cases on the whole chain, called in the browser's own role.
-- 51 plants, one at a time on scratch copies, the real file never touched: 50 red. The other (what a send answers when its receiver closes while
+- 50 plants, one at a time on scratch copies, the real file never touched: 49 red. The other (what a send answers when its receiver closes while
   it is under way) can only be seen by two sessions; its line is now held by a case, and it was seen right on real PostgreSQL.
 - Real PostgreSQL 16, two sessions, the whole chain, a scratch base since removed: the second send waits for the first; the 11th new person
   and the 61st message are refused; one key twice sends once; a block or a switch under way is seen by the send that waited.
