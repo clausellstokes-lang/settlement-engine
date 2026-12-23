@@ -1,4 +1,4 @@
-import { withConflictRelations } from './factionDynamics.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; // P19; the powers' words after the last move of a share
+import { withConflictRelations } from './factionDynamics.js'; import { wordsAtFinalShares } from './density/applyDensityLaw.js'; import { settleInsurgencyToRecord } from './stressNarrative.js'; // P19; the powers' words after the last move of a share
 import { settleArcaneToPractitioners, settleClergyToFinalRoster } from './power/claimStanding.js'; // TAIL-POWERS-B-4 P31 (1); TAIL-CONTENT-CLOSE-1
 import { settleConstraintsToRecord } from './npcStructure.js'; import { settleTroubleHooksToRecord } from './history/troubleHooksOf.js'; import { mintedLordsAtStanding } from './people/castPowers.js'; import { settleSeatHolderToRecord } from './power/factionStanding.js'; // SEAT-10 U6 (E65): the final-record pass
 import { settleStandingToRoster, standingForceOf, standingRosterOf } from './power/rosterText.js'; import { settleCrisisMoves } from './power/crisisBonds.js';
@@ -210,7 +210,7 @@ export function generateSettlementPipeline(config = {}, importedNeighbour = null
   if (finalCtx.settlement?.powerStructure?.seat && !Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'powerStructure')) { // the grid's law: the standing sentences on the last figures (Organized Crime's is laid last)
     finalCtx.settlement.powerStructure = settleStandingToRoster(finalCtx.settlement.powerStructure, standingsWrittenOn, standingForceOf(finalCtx.settlement.institutions));
   }
-  wordsAtFinalShares(finalCtx.settlement); // ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
+  wordsAtFinalShares(finalCtx.settlement); settleInsurgencyToRecord(finalCtx.settlement); // the insurgency's summary on those words; ENGINE-CURE 18, after the last move of a share: each power's word is the band of its share as stored (RECORD-MEASURE-2 G1: one Dominant)
   settleClergyToFinalRoster(finalCtx.settlement?.powerStructure?.factions); // TAIL-POWERS-B-4 (P31 (1)): the margins line reads the final roster
   settleArcaneToPractitioners(finalCtx.settlement?.powerStructure?.factions, finalCtx.settlement); // TAIL-CONTENT-CLOSE-1: practitioners named only where one works magic
   if (!Object.hasOwn(/** @type {{ pins?: Record<string, unknown> }} */ (options).pins ?? {}, 'npcs')) { mintedLordsAtStanding(finalCtx.settlement); settleConstraintsToRecord(finalCtx.settlement); } // the grid's law: a minted lord at the settled standing; a held cast stays as held
