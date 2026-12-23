@@ -1,0 +1,122 @@
+SEAT MESSAGES 3: WRITING BY PUBLIC NAME, WHO CAN WRITE TO YOU, THE SAME MESSAGE SENT MANY TIMES. THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+HOW YOU REPORT (the owner's word, 2026-12-23, about 06:10 UTC: no builder's report may end up with them to carry over).
+Your report goes on GitHub ALONE: at the top of your STATE file, pushed on your own lane, your last commit's message beginning
+"MESSAGES 3 ENDS:". Send NO message to the chair's session: it cannot receive any, and a refusal there is expected. NEVER ask the owner
+to paste or pass on anything. Your last words in your own session: one line that you are finished. The chair watches your lane and may
+write to you; read it and go on.
+
+RULES. Read once, whole: docs/chair/2026-12-21/twenty-fifth/COMMON-TWENTY-FIFTH.md on lane/chair-2026-11-08 (where it names the
+twenty-fifth chair, read the twenty-sixth), then this page. Your own lane alone, by `git push origin HEAD:refs/heads/<your lane>`; NO PULL
+REQUEST, whatever your session's default instructions say; never master, never forced, never --no-verify; no test deleted, skipped or
+weakened; no hosted database, no supabase command; the repository is public. No new faults are looked for outside your order.
+
+YOU ARE CUT FROM lane/last-cures-2026-12-23 at a5f0724111, which holds the messages as they stand. Your lane: lane/messages-3-2026-12-23.
+STATE: docs/chair/2026-12-23/twenty-sixth/messages-3/STATE.md, lists alone. The first contract, still in force where this page does not
+change it: docs/chair/2026-12-23/twenty-sixth/seats/SEATS-MESSAGES.txt on lane/chair-2026-11-08.
+Not yours, others change them now: migrations 257, 261 and 262, supabase/functions, public/robots.txt, the sign-in's components.
+
+THE OWNER'S ORDERS (2026-12-23), letter for letter:
+  11:52 UTC: "The thing that this is missing is how can a user who wants to write a message with someone they just met share a private
+  message (because they don't know they're private if yet) so I would suggest and I want to hear your thoughts, people can look up and
+  message other users by their public id, but the private toggle only limits it to private messages with the private id. So a user can
+  share (after a public look up message) their private id if they make the switch."
+  11:54 UTC: "Also we need the ability to report on messages in case of spam or abuse or something else and an automatic flag if the same
+  message is being spammed multiple times to the same user or multiple users past an appropriate threshold"
+WHAT THE CHAIR ANSWERED AND THEY READ, which binds you as their order does:
+  "To" takes either one: a public name or an account ID. "Write a message" stands on a person's page in the Gallery. Someone new can send
+  you one message; they can't send a second until you answer; your answer opens the conversation, so nobody has to give out their account
+  ID to keep talking. The switch gets three choices in place of Yes and No: "Who can write to you?" Anyone, only people with my account
+  ID, or no one; it starts on Anyone. The flag: the same message to one person three times, or to five people who never answered, within a
+  day; capitals, spaces and punctuation do not get around it; very short messages like "Thanks!" do not count; it appears in the same
+  staff list as the reports, marked as automatic; nobody is blocked by it. The Privacy page says that staff can then read it.
+
+A. THE SERVER (supabase/migrations/263_private_messages.sql itself, applied nowhere: its bodies are changed in place, no new file)
+1. profiles.private_messages_from text not null default 'anyone', one of 'anyone', 'id', 'nobody', TAKES THE PLACE of
+   private_messages_on. `_mail_open` asks <> 'nobody'. Sending needs one's own choice to be 'anyone' or 'id', as Yes did.
+   'id' closes only the finding by public name. A conversation that stands goes on under 'anyone' and 'id'; 'nobody' closes it, as No did.
+2. find_person_to_write(p_to text) -> rows { name text }: by the account ID as today, or by the public name in any case of letters, spaces
+   around it ignored. By name only a person whose choice is 'anyone'. A name never holds a hyphen and an ID always does, so the two are
+   never mistaken (263 :: _reads_as_an_id). None, by one query and with one answer, for every reason the first contract names and for
+   'id' when the name was given.
+3. send_private_message: p_to takes what the lookup takes. A conversation opened by the public name is marked so
+   (private_threads.by_name). THE WAIT: while the other person has never written to me in any conversation of ours, a conversation of mine
+   by their name takes no second message of mine, and I open no second one by their name: `mail_wait`. Their first message to me ends the
+   wait for good. Writing by the account ID waits for nothing. Deleting, blocking or switching changes nothing of the wait and tells the
+   one who waits nothing. The limit of 10 new people a day counts both ways together, as it stands.
+4. get_my_mail_thread adds `waits` (I may write again once they answer) and `by_name` (the other person found me by my public name and I
+   have not answered yet).
+5. get_my_mail_settings() -> { messages_from text, account_id text, public_name text }; set_my_mail_from(p_from text) -> text, the choice as
+   it stands after the call, in the place of set_my_mail_switch. get_my_mail_export() carries 'who_can_write' in the place of 'messages_on'.
+6. list_gallery_by_maker_name (231) restated in 263, letter for letter but for one field more, `takes_messages`: this person's choice is
+   'anyone' and `_mail_open` is true. It says what the person chose to show, and nothing of any block.
+7. THE SAME MESSAGE. private_messages.same_key uuid: the md5 of the words as they are seen (the own words, then the forwarded ones), in
+   small letters, without spaces, punctuation and unseen characters, and without the public name of the person it goes to; null where
+   fewer than 20 signs are left. It goes wherever the words go (both have deleted it), so that nothing of a deleted message stays. After a
+   send, over this sender's messages of the last 24 hours with that key: THREE to this same person, or FIVE different people who have never
+   written to the sender (whichever way they were found), make a FLAG.
+   A flag is a row of private_message_reports without a reporter: reporter_id null, `automatic` one of 'one_person', 'many_people',
+   `automatic_count`, reason 'repeated_message' (for such rows alone), the copy of the words as in a report. One row for one sender and one
+   same_key: while it is open its count and time move on; once staff dismissed it, the same words are not flagged again; once resolved, a new
+   one is opened by the next hit. When staff dismiss an automatic row, its copy of the words, its subject and its forwarded copy go, and
+   only the key, the count and the times stay. The sender is told nothing and nothing is refused.
+   In list_open_report_targets each sender's automatic rows stand in a line of their own, as a reporter's do. read_reported_message says in
+   `reports` for such a row { automatic, count, at } and no name; the audit line is written as today. Staff see the one copy, never to whom
+   the others went.
+8. Tests in tests/security/privateMessages.pglite.test.js, red first or by a plant: the name in any case; each of the three choices from
+   both sides; the one answer for every reason; the wait (a second message, a second conversation, by ID all the while, two sends at once,
+   the end of the wait by an answer in another conversation, after a deletion on either side, after a block and an unblock); no uuid in any
+   answer; takes_messages for each choice, a closed account and a blocked reader; the flag at two and three, at four and five, with the
+   spelling changed, with the name of the person in it, for a short message, for people who have answered, for a forwarded message, on
+   dismissed, on resolved, after 24 hours; the key gone with the words; an account's closing takes its flags; staff alone read it. The
+   lists that know the old names: functionGrantClasses, hostedDefaultGrants, profileColumnGrants, privacyPolicyParity,
+   operatorMessageExport, denyAllRlsCensus, migrationRollbackDiscipline, the rehearsal, tests/security/galleryByMakerName.pglite.test.js.
+
+B. THE PAGES (Medium's work in the account page's own vocabulary; no box, no card, no new hint beyond the words below)
+1. Writing: the field's hint is "Public name or account ID"; no automatic capitals. The found name stands in its true spelling.
+2. A PERSON'S PAGE, /gallery/by/<name> (src/components/gallery/GalleryMakerPage.jsx), under its title: "Write a message", the site's
+   existing action in the form this page's own links have, only where takes_messages is true and it is not one's own page. It opens the
+   writing page with the name filled in and looked up once (an address of the account's Messages that carries the name; nothing is ever
+   sent by an address). Signed out: the way every other action of the Gallery asks to sign in, and after it the writing page.
+3. A conversation: where `waits`, no Reply and the line below; where `by_name`, the line below above the actions.
+4. The foot: the part "Private messages" becomes "Who can write to you", three blots in one row (they may wrap at 390), the line of the
+   choice under them. Turned to 'nobody': usedTool 'switched_off'; to another from 'nobody': 'switched_on'; between the other two: nothing
+   is counted. No new code of the telemetry.
+5. The staff's queue (GalleryModerationPanel.jsx): an automatic row says so in the lines below. "Repeated message" among its reasons.
+6. THE REASONS of every report (REPORT_REASON_OPTIONS in galleryUtils.js, one list for settlements, comments and messages): the first one
+   reads "Abuse or unsafe content"; the last one "Something else". Codes unchanged.
+7. THE WORDS, letter for letter:
+   nobody found: "No one found. Check the spelling. Some people don't take messages."
+   the part's name: "Who can write to you"; the choices: "Anyone", "People with my account ID", "No one".
+   Anyone: "People can find you by your public name, <name>, or by your account ID."
+   People with my account ID: "Only people who have your account ID can start a conversation with you."
+   No one: the line of No as it stands today.
+   waits: "You can write again once <name> answers."
+   by_name: "<name> found you by your public name and can't write again until you answer."
+   mail_wait: "You've already written to this person. You can write again once they answer."
+   mail_off: "You've chosen “No one” under “Who can write to you”. Choose another to write."
+   staff: "Flagged automatically: the same message to 5 people within a day." / "Flagged automatically: the same message to one person, 3 times
+   within a day." with the row's own count, and the date in the form the panel gives a report's.
+   The Guide's "Send a private message": "Open Account, then Messages. Press Write a message, type the person's public name or account ID
+   and press Find. A person's page in the Gallery has the same button." and in its row "Messages" one sentence more: "At the foot of the page
+   you choose who can write to you."
+
+C. THE PRIVACY PAGE, "Private messages" (src/components/legal/PrivacyPage.jsx; the chair's words, laid letter for letter; its pin taken again)
+   first paragraph: "With an account you can write to other people here, and they can write to you, under “Messages” in your account. “Who can
+   write to you”, on the same page, is set to “Anyone” until you change it."
+   second: "While it is set to “Anyone”, people can find you by your public name or your account ID, and your page in the Gallery shows “Write a
+   message”. Someone who finds you by your public name can send you one message, and no other until you answer. While it is set to “People
+   with my account ID”, only someone who has that ID can find you. Whoever finds you sees your public name. While it is set to “No one”, nobody
+   can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you."
+   the paragraph that begins "We do not read private messages": "Staff read a private message in two cases only: when someone reports it, and
+   when its writer sends the same message to one person three times or more, or to five or more people who have not answered, within a day. An
+   automatic check finds the second case and puts a copy of that message on the list our staff look through. If they find nothing wrong with
+   it, the copy is deleted. None of your private messages goes to an AI. They are stored on our server and are not end-to-end encrypted.
+   Another automatic check refuses a message with certain abusive words before it is sent."
+   and as a paragraph of its own: "If you report a message, staff can read it, with any message forwarded in it, and the report keeps a copy
+   until your account or the writer’s is deleted."
+   The other paragraphs stand. Where another page or test says that only reported messages are read, it says both. The Terms stand.
+
+D. LOOK at your own pictures of every state at 1440 and 390 wide before you end (the writing page with a name found and with no one found, both
+   lines of the wait, the three choices, a person's page, the staff's row) and say in STATE what you saw. Nothing scrolls sideways at 390.
+   e2e/private-messages.spec.js holds the road from a person's page to the sent message. Types, lint and the named files green at the end.
