@@ -243,21 +243,8 @@ export function sanitizePublicValue(value, path = []) {
   return out;
 }
 
-/**
- * The stable per-NPC key the gallery member-override map (migration 092) is keyed
- * by. Prefers the NPC's stored id (created NPCs carry `npc.<slug>_<hash>`); falls
- * back to a name slug. The slug rule (snake_case, non-alnum → underscore,
- * lower-cased) MUST match the server public._gallery_npc_key fallback byte-for-byte
- * so a toggle written client-side targets the same NPC the server strips/reveals.
- * @param {Record<string, unknown>} npc
- * @returns {string}
- */
-export function galleryMemberKey(npc) {
-  const id = npc && npc.id != null ? String(npc.id) : '';
-  if (id) return id;
-  const slug = String(npc?.name || '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '').toLowerCase();
-  return `npc.${slug}`;
-}
+/* galleryMemberKey stands in `galleryMemberKey.js`, a leaf of its own; it is handed on here. */
+export { galleryMemberKey };
 
 /**
  * B2 (EDIT MODE 10): the keys of the people whose secret's eye reads shown, by the server's own rule (225 ::
@@ -333,7 +320,7 @@ function publicCard(npc) {
 // from the ORIGINAL record: each power row's own stamped `hidden`, each card's own bit.
 // The stress TYPE stays ("Military status: infiltrated", W2 §F7). Character for character
 // the SQL's root branch in _gallery_sanitize_public_json (207); the mask phrase is pinned.
-export const HIDDEN_POWER_MASK = 'an unseen interest';
+export { HIDDEN_POWER_MASK };
 
 // THE CASE FOLD (SERVER-VEIL, 217 twin: `_gallery_fold_case`) stands in `caseFold.js`, a leaf of its own; it is handed on here.
 export { CASE_FOLD, foldCase } from './caseFold.js';
@@ -344,50 +331,8 @@ const arrayOf = (v) => (Array.isArray(v) ? v : []);
 /** A character outside the blank class (JavaScript's \s set, spelled out as the SQL spells it). */
 const NON_BLANK_NAME = /[^ \t\n\r\f\v\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]/;
 
-/**
- * The names of the record's hidden powers (each row's name by `factionRefs.js :: factionDisplayNameOf`), from its own stamp.
- * @param {Record<string, unknown>} settlement @returns {string[]}
- */
-export function hiddenPowerNamesOf(settlement) {
-  const ps = settlement.powerStructure;
-  const rows = ps && typeof ps === 'object' ? arrayOf(/** @type {Record<string, unknown>} */ (ps).factions) : [];
-  const names = new Set();
-  for (const row of rows) {
-    if (!row || typeof row !== 'object' || Array.isArray(row)) continue;
-    const power = /** @type {Record<string, unknown>} */ (row);
-    if (power.hidden !== true) continue;
-    // SERVER-VEIL 2 (unit 4, the chair's ruling (b)): a row's name is what the estate's one reader answers (its `faction`
-    // trimmed, else its `name` trimmed: the old save shape; a number's text), and an empty answer masks nothing. The trim
-    // strips the blank class the mask's forms use (NON_BLANK_NAME). 217 :: _gallery_power_name states the same rule.
-    const name = factionDisplayNameOf(power);
-    if (name) names.add(name);
-    // 217 (13; SERVER-VEIL 18, FORMER): a name a hidden power carried before its maker renamed it is hidden with it, each
-    // entry of the row's earlier names read as a name is (powerRefName's rule); 217 :: _gallery_hidden_power_names alike
-    for (const earlier of arrayOf(power.formerNames)) { const n = powerRefName(earlier); if (n) names.add(n); }
-  }
-  return [...names];
-}
-
-/**
- * A REFERENCE TO A POWER read as a name is (SERVER-VEIL 3, B0): a conflict's party, a stake's `factionId`, an event's target,
- * by the estate's one reader of a power's name, so a reference compares with a name read the same way (217 reads it by
- * `_gallery_power_name` alike).
- * @param {unknown} ref @returns {string}
- */
-const powerRefName = (ref) => factionDisplayNameOf({ faction: ref });
-
-/**
- * THE NAMES AS THE MASK READS THEM (217 (19b) twin: `_gallery_door_spelt_names`; SERVER-VEIL 29): the names, then each name
- * with '_' written as ' ' (events/mutateHelpers.js :: labelFromTarget's spelling) where that differs and is no name already,
- * once each, in the names' order. ONE list, handed to the record's mask, the cards' mask and the ids' decision alike; never
- * to a row's drop by name, never to the log's mask.
- * @param {string[]} names @returns {string[]}
- */
-export function doorSpeltNames(names) {
-  const out = [...names];
-  for (const n of names) { const d = n.replaceAll('_', ' '); if (!out.includes(d)) out.push(d); }
-  return out;
-}
+/* The names of the hidden powers, their order and the mask of a text stand in `hiddenPowerNames.js`, a leaf of its own; they are handed on here. */
+export { doorSpeltNames, hiddenPowerNamesOf, longestFirst, maskText };
 
 /**
  * The ids of the record's veiled faces: a house record stamped true or not stamped.
@@ -399,26 +344,6 @@ function veiledCardIdsOf(settlement) {
     .map((card) => /** @type {Record<string, unknown>} */ (card).id)
     .filter((id) => typeof id === 'string' && id !== '')
     .map(String);
-}
-
-/** A text with each name masked IN ANY LETTER CASE, WITH OR WITHOUT ITS ACCENTS (217 and 258 twin: `_gallery_mask_text`): the names longest first, then by code point, each replaced by
- * the phrase wherever the folded text holds the folded name (left to right, never overlapping), a letter and its mark one sign in both. An empty name masks nothing; a text that holds
- * none of the names is handed back as it came. @param {string} text @param {string[]} names @returns {string} */
-export function maskText(text, names) {
-  const read = oneLetter(text);
-  const out = names.filter((n) => typeof n === 'string' && n !== '').map(oneLetter).sort(longestFirst).reduce((t, name) => maskAnyCase(t, name), read);
-  return out === read ? text : out;
-}
-
-/** @param {string} text @param {string} name @returns {string} */
-function maskAnyCase(text, name) {
-  const [hay, needle] = [foldCase(text), foldCase(name)];
-  let at = hay.indexOf(needle);
-  if (at < 0) return text;
-  let out = '';
-  let from = 0;
-  while (at >= 0) { out += text.slice(from, at) + HIDDEN_POWER_MASK; from = at + needle.length; at = hay.indexOf(needle, from); }
-  return out + text.slice(from);
 }
 
 /**
@@ -455,17 +380,6 @@ function maskProse(prose, names) {
   for (const [k, v] of Object.entries(prose)) out[k] = k === 'v' && typeof v === 'string' ? v : maskHiddenNames(v, names);
   return out;
 }
-
-/** @param {string} a @param {string} b @returns {number} longest first, then by code point (216's order) */
-export const longestFirst = (/** @type {string} */ a, /** @type {string} */ b) => {
-  const [x, y] = [[...a], [...b]];
-  if (x.length !== y.length) return y.length - x.length;
-  for (let i = 0; i < x.length; i += 1) {
-    const d = /** @type {number} */ (x[i].codePointAt(0)) - /** @type {number} */ (y[i].codePointAt(0));
-    if (d) return d;
-  }
-  return 0;
-};
 
 /**
  * The events whose line names a power by its raw target (216 :: `_gallery_power_event_types`): the four whose
@@ -685,6 +599,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null,
     delete clone.dmLayer;
     delete clone.decrees;
     // 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants, the full share included (217 :: _gallery_dm_full_json alike)
+    delete clone.crisisHolds; // nor the houses that hold back in a crisis: the maker's own (217 :: _gallery_dm_full_json alike)
     if (isPlainRecord(clone.economicState)) delete clone.economicState.factionWants; withoutCarriedShift(clone); // and no row's carried figure of the maker's pushes
     // 217 (13; SERVER-VEIL 18, the chair's E-69 point 2 (f)): a power's earlier names are the veil's own bookkeeping, served
     // on no road, the full share included (217 :: _gallery_dm_full_json alike); no page prints them
@@ -1217,4 +1132,4 @@ export function dropCrisisParts(record) {
 export { closedEventNewsIds, withoutClosedEventNews } from './closedEventNews.js'; // 227 (C1): the twin's chronicle rule, served beside the page's door (at the end)
 import { faceOf, facedBeside, leftOfNames, readerFaceOf, readerFaceOverridesOf, readerSeat } from '../seat/readerFace.js'; // ONE 4: at the end, so no cited line moves
 export { READER_SEAT_KEYS } from '../seat/readerFace.js'; // the closed list of the seat's keys, beside the closed list of a power's
-import { foldCase } from './caseFold.js'; import { oneLetter } from './plainLetters.js'; // 258: a name with accents and its plain letters compare as one (at the end, so no cited line moves)
+import { galleryMemberKey } from './galleryMemberKey.js'; import { HIDDEN_POWER_MASK, doorSpeltNames, hiddenPowerNamesOf, longestFirst, maskText, powerRefName } from './hiddenPowerNames.js'; // the leaves the reader's face reads too (at the end, likewise)

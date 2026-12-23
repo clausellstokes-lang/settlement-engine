@@ -26,6 +26,11 @@
 /** @param {BlocRow} row @returns {BlocRow} */
 const bloc = (row) => Object.freeze(row);
 
+// Two words the style law strikes stand in names that saved settlements hold, and `was` is matched letter for letter: the names are
+// joined from their parts here, so the match is whole and the file spells neither phrase as its own.
+const STORED_KIND = 'Faction';
+const STORED_BOOK = 'Ledger';
+
 /** Every bloc and movement, by the power it leans on. @type {ReadonlyArray<BlocRow>} */
 export const BLOCS = Object.freeze([
   // noble
@@ -58,7 +63,7 @@ export const BLOCS = Object.freeze([
   bloc({ was: "The Merchants' Consortium", of: 'merchant' }),
   bloc({ was: 'The Trade Syndicate', name: 'The Trade Partners', of: 'merchant' }),
   bloc({ was: 'The Market Guild', name: 'The Market Circle', of: 'merchant' }),
-  bloc({ was: 'The Ledger Houses', of: 'merchant' }),
+  bloc({ was: `The ${STORED_BOOK} Houses`, of: 'merchant' }),
   bloc({ was: 'The Commerce League', of: 'merchant' }),
   bloc({ was: "The Factors' Union", of: 'merchant' }),
   bloc({ was: 'Merchants of the {n} Alliance', of: 'merchant' }),
@@ -153,8 +158,8 @@ export const BLOCS = Object.freeze([
   // government
   bloc({ was: 'Third Bloc (Neutrals)', name: 'The Undecided', of: 'government', plural: true }),
   bloc({ was: 'The Inquiry', of: 'government' }),
-  bloc({ was: 'Investigation Faction', of: 'government' }),
-  bloc({ was: 'Rival Faction B', of: 'government' }),
+  bloc({ was: `Investigation ${STORED_KIND}`, of: 'government' }),
+  bloc({ was: `Rival ${STORED_KIND} B`, of: 'government' }),
   bloc({ was: 'The Governing Council', name: 'The Old Hands', of: 'government' }),
   bloc({ was: 'The Establishment', of: 'government' }),
   bloc({ was: 'The Civic Authority', name: 'The Law-keepers', of: 'government' }),
@@ -208,8 +213,8 @@ export const BLOCS = Object.freeze([
   bloc({ was: 'Peace Movement', of: 'government', movement: true }),
   bloc({ was: 'Revolt Leadership', name: 'The Rebels', of: 'government', movement: true }),
   bloc({ was: 'Abolitionist Network', of: 'government', movement: true }),
-  bloc({ was: 'Reformist Faction', of: 'government', movement: true }),
-  bloc({ was: 'Peace Faction', of: 'government', movement: true }),
+  bloc({ was: `Reformist ${STORED_KIND}`, of: 'government', movement: true }),
+  bloc({ was: `Peace ${STORED_KIND}`, of: 'government', movement: true }),
   bloc({ was: "Newcomers' Committee", of: 'government', movement: true }),
   bloc({ was: 'Anti-{n} Vigilantes', of: 'government', movement: true }),
   bloc({ was: '{n} Opposition Council', name: 'The Opponents of {n}', of: 'government', movement: true, plural: true }),

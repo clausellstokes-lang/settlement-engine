@@ -24,7 +24,7 @@ export const RECENT_CONFLICT_LINES = Object.freeze({
     'An old man died having promised the same thing to two of his children. Both were at the bedside, and they remember different words.',
     'Someone who was never asked before wants a say in what is decided, and has not been told no. Those who were always asked are finding reasons to meet without them.',
     'A borrowed tool came back broken, and the borrower swears it was cracked when it was lent. It was worth little. What has been said since cannot be mended so cheaply.',
-    'A family has taken in a stranger and will not say where the guest came from. The neighbours have stopped calling, and watch the door instead.',
+    'A family has taken in a guest and will not say from where. The neighbours have stopped calling, and watch the door instead.',
     'A punishment was handed out that some think too light and others too heavy. The one who was punished has become a cause for both.',
     'Two people were each promised the same piece of ground, and both have the promise from someone in charge. Neither will be the first to step off it.',
     'Some have been asked to give more than others towards what everyone uses, and they have found it out. They want to see how the shares were reckoned.',
@@ -94,7 +94,7 @@ export const RECENT_CONFLICT_LINES = Object.freeze({
     'Messages have been opened on their way and closed again with great care. Everyone who could have done it has been asked, and every one of them was shocked.',
   ]),
   plague_onset: Object.freeze([
-    'A family has hidden its sick rather than give them up to the quarantine. The neighbours know, and have not yet decided whom to be afraid of.',
+    'A family has hidden its sick and will not give them up to the quarantine. The neighbours know, and have not yet decided whom to be afraid of.',
     'Someone is selling a cure, and some who took it are better and some are not. The ones who are better will not hear a word against it.',
     'People cannot agree on who brought the sickness. The one most often named has stopped going out, and that is taken as proof.',
     'Those who carry food to the sick say that they should be paid for the danger. Others say that it is a duty, and say it from a good way off.',
