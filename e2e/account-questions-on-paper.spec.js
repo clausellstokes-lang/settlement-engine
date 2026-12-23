@@ -19,7 +19,8 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
     await page.setViewportSize({ width: w, height: h });
     await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, MAKER);
     await page.goto('/account?section=data');
-    await page.getByRole('button', { name: 'Request account deletion' }).click();
+    // RE-AIMED: the act and its answer read "Delete account" (NEW WORDS 13, 25abe9e6cd; OLD "Request account deletion", "Delete my account")
+    await page.getByRole('button', { name: 'Delete account', exact: true }).click();
     const label = page.locator('#delete-confirm-label');
     await expect(label, 'positive control: the question opens').toBeVisible();
     const found = await label.evaluate((el) => {
@@ -37,6 +38,6 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
     expect(found.ground, 'no ground of its own').toBe('rgba(0, 0, 0, 0)');
     expect(found.fieldSides, 'the field is a ruled line').toEqual(['Bottom']);
     expect(found.fieldGround, 'the field has no ground').toBe('rgba(0, 0, 0, 0)');
-    expect(found.answers, 'its answers stay').toEqual(['Delete my account', 'Cancel']);
+    expect(found.answers, 'its answers stay').toEqual(['Delete account', 'Cancel']);
   });
 }
