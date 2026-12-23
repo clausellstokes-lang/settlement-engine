@@ -122,6 +122,7 @@ describe('every reader, shared and public path prints the bytes it printed befor
     const surfaces = Object.values(now).reduce((n, h) => n + Object.keys(h).length, 0);
     console.log(`READER BYTES: ${Object.keys(now).length} towns, ${surfaces} reader surfaces hashed, ${moved.length} moved`);
     console.log(`OWNER LINES ${LINES} of 300 towns, LEAKS ${LEAKS.length} ${[...new Set(LEAKS)]}`);
+    expect(LINES, 'the owner has lines to look for').toBeGreaterThan(0);
     expect(LEAKS).toEqual([]);
   });
 });
