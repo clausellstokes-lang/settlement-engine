@@ -44,7 +44,8 @@ describe('the law of the ruler\'s place on the settled record', () => {
     const body = src.slice(src.indexOf('weighFinalRecord(finalCtx.settlement'));
     const call = body.indexOf('settleRulerPlace(');
     expect(src.split('settleRulerPlace(').length - 1).toBe(1); // the pass with its tail (point 4 (b)), called once
-    for (const step of ['keepOneDominant(', 'settleClergyToFinalRoster(', 'settleArcaneToPractitioners(', 'settleSeatHolderToRecord(']) {
+    // 2026-12-23: the powers' words are written by wordsAtFinalShares, which took keepOneDominant's place (51275a65a2) and calls it
+    for (const step of ['wordsAtFinalShares(', 'settleClergyToFinalRoster(', 'settleArcaneToPractitioners(', 'settleSeatHolderToRecord(']) {
       expect(body.indexOf(step)).toBeGreaterThan(-1);
       expect(body.indexOf(step)).toBeLessThan(call);
     }
