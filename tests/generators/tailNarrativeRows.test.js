@@ -27,7 +27,8 @@ const cfgFor = (seed) => {
 const births = new Map();
 /** @param {string} seed @returns {any} */
 const born = (seed) => {
-  if (!births.has(seed)) births.set(seed, generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} }));
+  const [name, older] = seed.split('@'); // "@law2": the birth under the older seat law, handed on purpose
+  if (!births.has(seed)) births.set(seed, generateSettlementPipeline({ ...cfgFor(name), ...(older ? { _seatLawVersion: 2 } : {}) }, null, { seed: name, customContent: {} }));
   return births.get(seed);
 };
 /** @param {any} s @param {'pressure'|'history'} where @returns {string} */
@@ -42,7 +43,10 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     ['B00096', 'r2r-thorp-9', 'history', /^"?Little has happened here/, /^"?Apart from the Uprising, little has happened/],
     ['20438', 'r2r-hamlet-36', 'pressure', /built for quieter years/, /^Three farmsteads/],
     ['20439', 'r2s-monster_pressure-hamlet-3', 'pressure', /built for quieter years/, /^Three farmsteads/],
-    ['00338', 'r2s-politically_fractured-thorp-1', 'pressure', /Three powers in/, /^The powers of Itzixpan are each waiting for the other to slip/],
+    // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): no thorp holds two powers any more, so the two-power line
+    // is read under the older law, and the same town reads today's line for a town of more than three
+    ['00338', 'r2s-politically_fractured-thorp-1@law2', 'pressure', /Three powers in/, /^The powers of Itzixpan are each waiting for the other to slip/],
+    ['00338', 'r2s-politically_fractured-thorp-1', 'pressure', /Three powers in/, /^The powers of Itzixpan are each waiting for one of the others to slip/],
     ['00172', 'r2s-monster_pressure-thorp-1', 'pressure', /Three farmsteads/, /^The bounty /],
     ['B00101', 'r2r-hamlet-8', 'history', /Nothing has ever forced/, /^"?It came through the Purge/],
     ['01333', 'r2r-hamlet-33', 'pressure', /paints its civic buildings/, /still keeps up its appearances/],
@@ -64,7 +68,8 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     // Thieves' Guild beside the Arcane Senate governing, so its contrast is true there and no longer the case. Re-scanned
     // r2s-indebted-metropolis-0..199 lit for the case's own predicate (the slot draws the loans row, and the first power is the
     // governing one): 4 5 12 27 ...; 4 is the first (was r2s-indebted-metropolis-0)
-    ['03831', 'r2s-indebted-metropolis-0', 'pressure', /a distinction that has not gone unnoticed/, /took the loans and is now repaying them/],
+    // RE-PICKED 2026-12-23 (81215189b0): the lowest indebted metropolis that holds the row's own rule: 0 -> 12
+    ['03831', 'r2s-indebted-metropolis-12', 'pressure', /a distinction that has not gone unnoticed/, /took the loans and is now repaying them/],
     ['B17142', 'r2s-famine-town-1', 'pressure', /at least three powers/, /its strongest powers are each watching who holds/],
     ['B04491', 'r2r-city-37', 'pressure', /nor keep them fed/, /nor find them all work/],
     ['B01841', 'r2s-politically_fractured-metropolis-24', 'pressure', /all three powers/, /the only person every power here will still speak to/],
@@ -84,7 +89,8 @@ describe('B1 the narrative text rows read the town (TAIL-NARRATIVE batch 1)', ()
     ['00053', 'r2r-hamlet-37', 'history', /^"?Every plan made here now allows for the Siege happening again; nobody expects it/],
     ['00014', 'r2r-town-14', 'history', /the local clergy and the civic authority/],
     ['20438', 'r2r-hamlet-10', 'pressure', /were built for quieter years than these/],
-    ['00338', 'r2r-town-426', 'pressure', /^Three powers in /],
+    // RE-PICKED 2026-12-23 (81215189b0): the lowest of the r2r families that holds exactly three powers and prints it: town-426 -> hamlet-72
+    ['00338', 'r2r-hamlet-72', 'pressure', /^Three powers in /],
     ['00172', 'r2s-monster_pressure-hamlet-1', 'pressure', /^Three farmsteads have been abandoned/],
     ['01333', 'r2s-indebted-city-1', 'pressure', /still paints its civic buildings/],
     ['00138', 'r2r-town-38', 'history', /made its name in trade, not war/],
@@ -124,8 +130,8 @@ describe('B2 the Origin row\'s group agrees with the founder (TAIL-NARRATIVE FA)
    * table holds a founder that agrees, the FOUNDER now resolves (the drawn Origin row kept), else FA moves the row. */
   const CURED = /** @type {Array<[string, RegExp, RegExp, RegExp, RegExp | null]>} */ ([
     ['r2r-thorp-2', /^a healer who stopped/, /customs post/, /^a discharged soldier/, /customs post where trade roads crossed/],
-    ['r2r-town-9', /^merchants recognising/, /frontier outpost/, /^a noble granted lands/, /frontier outpost/],
-    ['r2s-famine-town-3', /^religious authorities/, /toll collection point/, /^merchants recognising/, /toll collection point/],
+    ['r2r-town-9', /^merchants recognizing/, /frontier outpost/, /^a noble granted lands/, /frontier outpost/],
+    ['r2s-famine-town-3', /^religious authorities/, /toll collection point/, /^merchants recognizing/, /toll collection point/],
     ['r2s-under_siege-village-2', /^refugees fleeing war/, /two rival mining operations/, /^a community of tradespeople/, /two rival mining operations/],
     ['r2s-occupied-hamlet-0', /^a household that settled first/, /defensive stronghold/, /^a household that settled first/, /mining camp that became permanent/],
     ['r2s-monster_pressure-metropolis-3', /^the slow accretion/, /defensive stronghold/, /^imperial decree/, /defensive stronghold/],
@@ -279,7 +285,7 @@ describe('B4 the new lines claim no fight and no need the record lacks (TAIL-NAR
     }), 'the new lines claim no fight and no need');
   });
   const KEEP = /** @type {Array<[string, RegExp]>} */ ([
-    ['r2r-thorp-17', /^Since the hunt failed, food is power in .+, and every household is watching what the others eat\.$/],
+    ['r2r-thorp-17@law2', /^Since the hunt failed, food is power in .+, and every household is watching what the others eat\.$/],
     ['r2s-monster_pressure-city-3', /outlying farms are being hit one after another/],
   ]);
   it('the true siblings still print (every row)', () => {

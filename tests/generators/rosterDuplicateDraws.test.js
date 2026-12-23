@@ -63,7 +63,9 @@ describe('REVIEW-INTAKE-4 — no roster carries one secret or one goal twice', (
     // lit tree.
     // RE-MEASURED 2026-12-22 (the grid of governments, d55ba39def): 890 -> 950, by this file's own 1,000 births: a crisis's people
     // stand in the cast at every size (R81), so sixty more births carry two cards or more.
-    expect(rosters).toBe(950);
+    // RE-MEASURED 2026-12-23: 950 -> 960 (a crisis raises a power of its own, 59e25f41d9) -> 998 (every major power for every settlement, a person
+    // for each, 81215189b0), by this file's own 1,000 births.
+    expect(rosters).toBe(998);
   });
 
   it('no roster repeats a secret', () => {

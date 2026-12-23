@@ -62,7 +62,8 @@ const GONE = [
   // PDF-CURE D-7b (2026-12-05): r2r-village-53's one criminal house is a smuggling waypoint, which no longer makes crime the
   // government, so neither the vacuum line nor its reworded twin prints; the anchor is a crime line the town still prints
   ['15308', 'r2r-village-53', 'has filled the power vacuum', 'Some goods change hands here without a licence or a duty paid.'],
-  ['14654', 'r2s-plague_onset-village-160', 'No single dominant organisation', 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little'],
+  // RE-AIMED 2026-12-23 (every text pool in British spelling, -ize kept, ea521f2beb): organisation -> organization, here and in KEEP
+  ['14654', 'r2s-plague_onset-village-160', 'No single dominant organization', 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little'],
 ];
 /** The liveness anchor of each SILENT pair: a sibling crime line the same profile really prints. */
 const LIVE = {
@@ -90,7 +91,7 @@ const KEEP = [
   ['09343', 'r2s-mass_migration-village-3', 'Forged residence documents'],
   ['09714', 'r2s-plague_onset-village-3', 'the stalls that pay their fees'],
   ['18208', 'r2r-village-12', 'Some goods change hands here without a licence'],
-  ['14654', 'r2r-village-58', 'No single dominant organisation'],
+  ['14654', 'r2r-village-58', 'No single dominant organization'],
 ];
 
 const towns = {};

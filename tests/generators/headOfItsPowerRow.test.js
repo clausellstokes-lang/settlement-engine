@@ -43,10 +43,12 @@ describe('COHERENCE-POWERS-8 · the head of its power is not under its leaders',
     expect(boss.structuralPosition).toBeUndefined(); // the first of a lesser criminal power: no row (the refusal's rule)
   }, 60000);
   // RE-PICKED 2026-12-22 (names by people, the grid of governments): city 48 -> 4, metropolis 1 -> 3, the lowest of today that hold the case
-  it('rr2s-metropolis-plague_onset-port-3: Jóra in austroena, the guild archmage, heads the casters', async () => {
+  // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest of the family whose guild archmage heads the
+  // Arcane and reads the row: port-3 -> port-31
+  it('rr2s-metropolis-plague_onset-port-31: Xun Yan, the guild archmage, heads the casters', async () => {
     await loadGenerationLawPayloads();
-    const s = born('rr2s-metropolis-plague_onset-port-3');
-    const mage = s.npcs.find((/** @type {any} */ c) => c.name === 'Jóra in austroena');
+    const s = born('rr2s-metropolis-plague_onset-port-31');
+    const mage = s.npcs.find((/** @type {any} */ c) => c.name === 'Xun Yan');
     // the lit birth's value (THE FLIP, 2026-11-23, both birth laws lit): the seat's state lit is "fails", not contested, so the
     // head row takes the failing seat's words (was "while many doubt the seat's right, and the seat wants their spells.")
     expect(mage.structuralPosition).toBe('Heads the casters while the seat fails; if the seat needs their spells, it now owes them.') // TAIL-TIES-3 (T11): the contested rows claim no rival, re-keyed by identity;

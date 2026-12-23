@@ -99,7 +99,9 @@ describe('POWERS-12 · the guard towns (the census\'s 720 shape)', () => {
   /** @type {Array<[string, string, string | undefined, string, string]>} seed, tier, stress, power, the rung it reads */
   const TOWNS = [
     ['r2s-under_siege-city-6', 'city', 'under_siege', 'Religion', MARGINS],
-    ['r2s-famine-town-15', 'town', 'famine', 'Merchants', LOCAL],
+    // RE-PICKED 2026-12-23 (a crisis raises a power of its own, 59e25f41d9; every major power, 81215189b0): the lowest famine town whose
+    // Merchants would claim the ruling class as their own beside Minor were the claims not settled: 15 -> 10
+    ['r2s-famine-town-10', 'town', 'famine', 'Merchants', LOCAL],
     ['r2s-under_siege-metropolis-0', 'metropolis', 'under_siege', 'Nobility', LESSER],
     ['r2s-indebted-town-31', 'town', 'indebted', 'Gentry', LESSER],
     ['r2r-metropolis-3', 'metropolis', undefined, 'Military', WELL_FUNDED],

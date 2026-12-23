@@ -91,6 +91,14 @@ function repeatsOf(holdings) {
   return out;
 }
 
+/** The holdings beyond one a wording that carry no shared rung: the deal marks whoever TOOK a held wording, wherever they stand in the
+ * cast, so a wording held k times bears k - 1 marks at the least. @param {ReturnType<typeof holdingsOf>} holdings */
+function unmarkedBeyondOne(holdings) {
+  /** @type {Map<string, ReturnType<typeof holdingsOf>>} */ const by = new Map();
+  for (const h of holdings) if (!SHARED_RUNGS.includes(h.receipt.repeat?.[h.v])) by.set(h.wording, [...(by.get(h.wording) || []), h]);
+  return [...by.values()].flatMap((hs) => hs.slice(1));
+}
+
 /** A holding's NAME values (its receipt's slots that the rule masks), sorted, as one key; '' when it names no one. @param {any} h */
 const namesOf = (h) => { const v = Object.entries(h.receipt[h.v]?.slots || {}).filter(([k]) => NAME_SLOTS.has(k)).map(([, x]) => String(x)).sort(); return v.length ? JSON.stringify(v) : ''; };
 
@@ -313,7 +321,9 @@ describe('GR1 for goals: the real reserve lowers the repeats (f)', () => {
       const holdings = holdingsOf(cast);
       expect(holdings.length, 'anti-vacuity').toBeGreaterThan(60);
       expect(repeatsOf(holdings).length, `${seed}: repeats with the reserve`).toBeLessThan(/** @type {any} */ (REPEATS_AT_84A8606B9)[seed]);
-      const unmarked = repeatsOf(holdings).filter((h) => !SHARED_RUNGS.includes(h.receipt.repeat?.[h.v]));
+      // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): in gr1-metropolis-0 a card earlier in the cast now takes, at
+      // 'twice', a wording a later card drew first, so the marks are counted by the wording and not by the place in the cast
+      const unmarked = unmarkedBeyondOne(holdings);
       expect(unmarked.map((h) => `${h.id}.${h.v}: ${h.wording}`)).toEqual([]);
       expect(sharingViolations(holdings, cast, town.relationships)).toEqual([]);
       // the reserve did work here: some repeat took a reserve line (its taken index lies past its cell's own lines)

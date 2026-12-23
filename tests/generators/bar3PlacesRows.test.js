@@ -174,7 +174,8 @@ describe('BAR3-PLACES-2: the routed rows read the town', () => {
   const CURED = /** @type {Array<[string, string, RegExp, RegExp]>} */ ([
     // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): bar0-city-wartime-rand-6 (the read town) lit casts no profiteer; the lowest bar0-city-wartime-rand whose
     // profiteer slot is empty is rand-3 (3 9 16 19 36 42 of 200)
-    ['C6485 the profiteer under the war (re-picked from the read town)', 'bar0-city-wartime-rand-3', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
+    // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest seed of the same family that prints the row's own line: 3 -> 0
+    ['C6485 the profiteer under the war (re-picked from the read town)', 'bar0-city-wartime-rand-0', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 the profiteer under the war (a thorp)', 'r2r-thorp-11', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 the profiteer beside a power the contracts made rich', 'r2s-wartime-metropolis-0', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
     ['C6485 class: the profiteer under a debt', 'r2s-indebted-city-2', /"role":"profiteer","reason":"no power gains"/, /"role":"profiteer","reason":"no one is named for it"/],
@@ -199,7 +200,8 @@ describe('BAR3-PLACES-2: the routed rows read the town', () => {
 
   /** [row, seed, the true sibling that must still print] */
   const KEEP = /** @type {Array<[string, string, RegExp]>} */ ([
-    ['C6485: the exploiter of a natural crisis keeps its own absence', 'r2r-thorp-38', /"role":"exploiter","reason":"no power gains"/],
+    // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest seed of the same family that prints the row's own line: 38 -> 46
+    ['C6485: the exploiter of a natural crisis keeps its own absence', 'r2r-thorp-46', /"role":"exploiter","reason":"no power gains"/],
     ['C24313: the habit twin stands under a council', 'r2r-thorp-5', /One head of household is heard first on the settlement's common matters, out of habit and with no appointment\. Nobody named them to it\."/],
     ['C4510: the mill-less famine keeps its own twin', 'r2r-thorp-17', /Someone here still has food put by, enough to matter\./],
   ]);
@@ -267,11 +269,11 @@ describe('BAR3-PLACES-3: the compact and the guild war read the town', () => {
 
   const GUILD_HOOKS = 'historyData:HISTORICAL_EVENTS_DATA.plotHooks:guild_conflict';
   const GUILD_POOL = 'troubleHooks:TROUBLE_HOOKS:guild_conflict'; // HOOKS-BUILD (2026-11-20): the live quarrel's hooks are its kind's pool
-  /** The birth's own ledger and its self-check's findings on the final record, for the guild war's hooks. @param {string} seed */
-  const guildHookCheck = (seed) => {
+  /** The birth's own ledger and its self-check's findings on the final record, for the guild war's hooks. @param {string} seed @param {{ _seatLawVersion?: number }} [law] */
+  const guildHookCheck = (seed, law = {}) => {
     /** @type {any[]} */
     const ledger = [];
-    const { result } = withPresumptionLedger(() => generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} }), ledger);
+    const { result } = withPresumptionLedger(() => generateSettlementPipeline({ ...cfgFor(seed), ...law }, null, { seed, customContent: {} }), ledger);
     const mine = ledger.filter((e) => e.pool === GUILD_HOOKS || e.pool === GUILD_POOL);
     return { record: result, text: JSON.stringify(result), noted: mine, findings: presumptionFindings(result, mine) };
   };
@@ -290,9 +292,14 @@ describe('BAR3-PLACES-3: the compact and the guild war read the town', () => {
   });
 
   it("C13868: the read hamlet's sabotage hook declares the guild, and the self-check reads its absence on the final record", () => {
-    const { text, findings } = guildHookCheck('bar0-hamlet-under_siege-rand-6');
+    // RE-AIMED 2026-12-23 (every major power for every settlement, 81215189b0): the hamlet's guild power stands to the end now, so the
+    // late write is read under the older law, handed on purpose, and today's birth of the same hamlet bears its hook out
+    const { text, findings } = guildHookCheck('bar0-hamlet-under_siege-rand-6', { _seatLawVersion: 2 });
     expect(text, 'the hook the reader met is on the record').toMatch(/Someone is sabotaging both guilds to destabilize the market for a third party/);
     expect(findings.map((f) => f.atom), 'the guild atom fails on the final record (a late write, named)').toContain('guild');
+    const today = guildHookCheck('bar0-hamlet-under_siege-rand-6');
+    expect(today.text, "today's birth prints the hook too").toMatch(/Someone is sabotaging both guilds to destabilize the market for a third party/);
+    expect(today.findings.filter((f) => f.atom === 'guild'), 'and its guild stands on the final record').toEqual([]);
   });
 
   /** [row, seed, the true sibling that must still print] */
