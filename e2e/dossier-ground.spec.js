@@ -15,7 +15,7 @@
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
 import { CONFIGURED_URL } from '../playwright.config.js';
-import { makeSettlement, prepare, settle, ACTIONS } from './support/pageProof.js';
+import { makeSettlement, prepare, settle, atRest, ACTIONS } from './support/pageProof.js';
 import { SETTINGS } from '../scripts/generate-wash-outlines.mjs';
 
 const LINE = [200, 184, 154];
@@ -81,6 +81,7 @@ for (const face of FACES) {
       if (face.action) { await ACTIONS[face.action](page); await settle(page); }
       await page.locator('[role="tabpanel"][id^="sf-panel-"]').first().waitFor({ timeout: 30_000 });
       await settle(page);
+      await atRest(page);
       const first = await page.evaluate(boxOf);
       expect(first, 'presence control: the dossier is on the page').not.toBeNull();
       const stops = {
@@ -201,6 +202,7 @@ function groundAt() {
 }
 
 async function readOnePaper(page) {
+  await atRest(page);
   const g = await page.evaluate(groundAt);
   expect(g, 'presence control: the dossier is on the page').not.toBeNull();
   const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });

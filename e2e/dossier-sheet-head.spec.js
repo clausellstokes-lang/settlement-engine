@@ -27,7 +27,7 @@
  */
 import { test, expect } from '@playwright/test';
 import sharp from 'sharp';
-import { makeSettlement, prepare, settle, ACTIONS } from './support/pageProof.js';
+import { makeSettlement, prepare, settle, atRest, ACTIONS } from './support/pageProof.js';
 import { CONFIGURED_URL } from '../playwright.config.js';
 import { SETTINGS } from '../scripts/generate-wash-outlines.mjs';
 
@@ -72,6 +72,7 @@ for (const face of FACES) {
       // the bar's head and 200 px under its foot in the window
       await page.evaluate(() => { const r = document.querySelector('[data-dark-bar]').getBoundingClientRect(); window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 80), behavior: 'instant' }); });
       await settle(page);
+      await atRest(page);
       const g = await page.evaluate(() => {
         const bar = document.querySelector('[data-dark-bar]');
         const card = document.querySelector('.dossier-ground');
