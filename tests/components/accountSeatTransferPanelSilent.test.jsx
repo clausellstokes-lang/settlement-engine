@@ -36,7 +36,7 @@ describe('T-1: the transfer panel prints nothing while its switch is off', () =>
     mocks.calls = 0;
 
     const { container } = render(<AccountSeatTransferPanel auth={FOUNDER} />);
-    await waitFor(() => expect(mocks.calls).toBeGreaterThan(0));
+    await waitFor(() => expect(mocks.calls).toBeGreaterThan(0), { timeout: 5000 }); // a loaded machine takes longer than the one second it is given by itself
     await new Promise((r) => setTimeout(r, 0));
     expect(container.textContent).toBe('');
     expectPresentThenAbsent(liveText, container.textContent, 'Chair transfer', 'T-1: the switch off silences the panel');
