@@ -146,7 +146,8 @@ export default function PrivacyPage() {
         <LegalList items={[
           'Our hosting and database providers run the site and store your account.',
           'Stripe processes purchases and subscriptions.',
-          ...(humanCheckOn() ? ['Cloudflare checks sign-ups for automated abuse.'] : []),
+          // Only where the check is on (lib/humanCheck.js). It stands in these forms and nowhere else.
+          ...(humanCheckOn() ? ['Cloudflare checks that a person, not a program, is signing up, signing in, asking for a sign-in or reset link, or confirming a password. When such a form opens, your browser contacts Cloudflare, which receives your IP address and technical details about your browser.'] : []),
           'Our email provider sends our email.',
         ]} />
       </LegalSection>

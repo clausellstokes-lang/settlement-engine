@@ -9,19 +9,24 @@
  * The pins were taken on the fourth join's wave-0 tip (318729abca). The words builders change
  * the sentences that site-look-research/words/RULED-5.md rules and re-pin in the same commit
  * (PIN_WRITE=1, the helper's header); after them no seat changes a character of either page.
+ * The Privacy page has a twin for a build with the check of a person on (lib/humanCheck.js): it differs from the first pin
+ * by one line, held below.
  * A layout change (type, measure, the sheet) moves no character, so it leaves the pin green.
  */
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { cleanup, render } from '@testing-library/react';
 import TermsPage from '../../src/components/legal/TermsPage.jsx';
 import PrivacyPage from '../../src/components/legal/PrivacyPage.jsx';
-import { firstDifference, printedLines, readOrWritePin } from './printedTextPin.js';
+import { firstDifference, PIN_DIR, printedLines, readOrWritePin } from './printedTextPin.js';
 
-afterEach(() => cleanup());
+afterEach(() => { cleanup(); vi.unstubAllEnvs(); });
 
 const PAGES = [
   ['the Terms', 'legal-terms.txt', () => <TermsPage />],
   ['the Privacy page', 'legal-privacy.txt', () => <PrivacyPage />],
+  ['the Privacy page with the check of a person on', 'legal-privacy-human-check.txt', () => { vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'a-key'); return <PrivacyPage />; }],
 ];
 
 describe('the legal text is pinned to the character', () => {
@@ -37,4 +42,11 @@ describe('the legal text is pinned to the character', () => {
       expect(actual === pinned, `${name} differs from its pin at ${firstDifference(pinned, actual)}`).toBe(true);
     });
   }
+
+  test('the check adds one line to the Privacy page and changes no other', () => {
+    const [off, on] = ['legal-privacy.txt', 'legal-privacy-human-check.txt'].map((pin) => readFileSync(join(PIN_DIR, pin), 'utf8').split('\n'));
+    const added = on.filter((line) => !off.includes(line));
+    expect(added).toEqual(['Cloudflare checks that a person, not a program, is signing up, signing in, asking for a sign-in or reset link, or confirming a password. When such a form opens, your browser contacts Cloudflare, which receives your IP address and technical details about your browser.']);
+    expect(on.filter((line) => line !== added[0])).toEqual(off);
+  });
 });
