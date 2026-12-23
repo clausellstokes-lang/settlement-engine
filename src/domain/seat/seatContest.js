@@ -89,16 +89,31 @@ export function seatOf({ own, office, houses, legitimacy, trusted = legitimacy >
   const standing = kept || best === null ? old : best;
   /** @type {SeatWhyKey} */ let standingWhy;
   if (best === null) standingWhy = 'alone';
-  else if (kept) standingWhy = oldOwn > most ? 'strongest' : oldOwn === most ? 'old_order' : trusted ? 'good_name' : 'old_order_over';
+  else if (kept) standingWhy = keptWhy(oldOwn, most, trusted);
   else if (oldOwn + office >= most) standingWhy = 'bad_name';
   else standingWhy = others.some((p) => p !== best && own[p] === most) || (old !== 'folk' && oldOwn === most) ? 'none_stronger' : 'strongest';
   const occupied = crisis.includes('occupied');
   return { power: occupied ? 'occupiers' : standing, standing, kept, why: occupied ? 'occupied' : standingWhy, standingWhy };
 }
 
+/** Why the one who held the seat before keeps it, where another power stands. @param {number} own @param {number} most the strongest other's figure
+ * @param {boolean} trusted @returns {'strongest'|'old_order'|'good_name'|'old_order_over'} */
+function keptWhy(own, most, trusted) {
+  return own > most ? 'strongest' : own === most ? 'old_order' : trusted ? 'good_name' : 'old_order_over';
+}
+
 /**
- * The key read once more on the finished list: a rival the density law trimmed off it explains nothing there, so a holder no
- * other power is listed beside rules `alone` (a lost trust and an occupation stay what they were).
- * @template {string|null} K @param {K} why @param {boolean} others another power stands on the finished list @returns {K|'alone'}
+ * THE REASON ASKED AGAIN ON THE FINISHED LIST (the chair, 2026-12-23): powers join the list and leave it after the contest, and their
+ * figures move. The rule is the contest's own: `alone` where no other power stands, else what the figures and the trust say. An
+ * occupation and a lost trust stay what they are, and so does no reason at all.
+ * @template {string|null} K @param {K} why
+ * @param {{ own: number, others: ReadonlyArray<number>, trusted: boolean, kept?: boolean }} list the holder's figure and each other power's as they now
+ *   stand; kept: they held the seat before the contest (asked only where the figures are equal and `why` does not tell)
+ * @returns {K|SeatWhyKey}
  */
-export const whyOnTheList = (why, others) => (others || why === null || why === 'bad_name' || why === 'occupied' ? why : 'alone');
+export function whyOnTheList(why, { own, others, trusted, kept = true }) {
+  if (why === null || why === 'bad_name' || why === 'occupied') return why;
+  if (!others.length) return 'alone';
+  const asked = keptWhy(own, Math.max(...others), trusted);
+  return asked === 'old_order' && (why === 'none_stronger' || (why === 'strongest' && !kept)) ? 'none_stronger' : asked;
+}

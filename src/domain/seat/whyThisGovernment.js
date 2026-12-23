@@ -25,7 +25,9 @@ import { activeCrisisTypes } from '../facts/crisisKind.js';
 import { liveInstitutionNames } from '../facts/liveInstitutionNames.js';
 import { hasInstitution } from '../facts/institutions.js';
 import { prosperityLabelOf } from '../prosperityRank.js';
+import { KIND_OF_POWER } from '../../data/governmentGrid.js';
 import { eventOfReason } from './pastReasons.js';
+import { oldOrderOf, whyOnTheList } from './seatContest.js';
 import { MAKEUP_BOUNDS } from './wayOfRuling.js'; // the rule's own bounds, so that the reason a page gives never drifts from it
 
 /** A reason is named only where it added at least this much to the odds of the way that was drawn. */
@@ -226,4 +228,22 @@ export function whyLineOf(settlement, { audience = 'owner' } = {}) {
   const favourite = !reasons && FAVOURITE_WAY[/** @type {keyof typeof FAVOURITE_WAY} */ (words)] === seat.way;
   const second = `${plain}${reasons ? ` because ${reasons}` : favourite ? `, ${WAY_WHY_LINES[words].like}` : ''}.`;
   return [seat.crisis ? CRISIS_WHY_LINES[seat.crisis.kind] : '', first, second].filter(Boolean).join(' ');
+}
+
+/**
+ * WHY THE SEAT IS HELD, ASKED AGAIN ON THE FINISHED RECORD (the chair, 2026-12-23): after the last power has joined the list, the last share
+ * has moved and the ruler's place has cut the trust. The contest's own rule answers (`seatContest.js :: whyOnTheList`), on the
+ * printed shares and the printed trust. No draw. Mutates in place, and writes nothing where the reason stands.
+ * @param {any} settlement
+ */
+export function settleSeatWhyToRecord(settlement) {
+  const held = settlement?.powerStructure?.seat;
+  const { seat, others } = sharesOf(settlement);
+  if (!held?.why?.seat || !seat) return;
+  const why = whyOnTheList(held.why.seat, {
+    own: seat.share, others: others.map((o) => o.share),
+    trusted: Number(settlement.powerStructure.publicLegitimacy?.govMultiplier) > 1,
+    kept: held.kind === KIND_OF_POWER[oldOrderOf(liveInstitutionNames(settlement))],
+  });
+  if (why !== held.why.seat) settlement.powerStructure = { ...settlement.powerStructure, seat: { ...held, why: { ...held.why, seat: why } } };
 }
