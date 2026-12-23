@@ -12,6 +12,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const LOAD_FAILED = 'The reports did not load. Refresh.';
 const UPDATE_FAILED = 'The report was not updated. Try again.';
+const READ_FAILED = 'The message did not load. Try again.';
 
 // "All" first, then A to Z (LISTS 138); the switch opens on Open by its key.
 const STATUS_OPTIONS = [
@@ -68,6 +69,35 @@ function isUndeployedRpc(e) {
   return /could not find the function|function\b.*\bdoes not exist/i.test(String(e?.message || ''));
 }
 
+/**
+ * A reported private message (263): its words, its subject, who wrote it and who reported it. The words are read by one call that
+ * leaves its line in the audit log, so they are asked for by a press and never with the list. The server gives them without a tag.
+ */
+function ReportedMessage({ message, mobile }) {
+  const small = { color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 };
+  const words = { margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.45, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
+  const who = (person) => `${person?.name || ''} (${person?.account_id || ''})`;
+  const copy = message.forwarded;
+  return (
+    <div style={{ display: 'grid', gap: 4 }}>
+      <strong style={{ color: INK, fontFamily: sans, fontSize: FS.sm, overflowWrap: 'anywhere' }}>{message.subject}</strong>
+      <div style={small}>From {who(message.writer)}, {formatDate(message.at)}</div>
+      <p style={words}>{message.words}</p>
+      {copy && !copy.gone && (
+        <>
+          <div style={small}>Forwarded message, from {copy.from}, {formatDate(copy.at)}</div>
+          <p style={words}>{copy.body}</p>
+        </>
+      )}
+      {(Array.isArray(message.reports) ? message.reports : []).map((report) => (
+        <div key={`${report.account_id}:${report.at}`} style={small}>
+          Reported by {who(report)}, {formatDate(report.at)}: {human(report.reason)}{report.note ? `. ${report.note}` : ''}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // The unified cross-kind queue (173): one row per reported TARGET across
 // settlements, maps, campaigns, and comments. Dormant-safe (an undeployed RPC
 // yields an empty queue). Destructive takedown (ban/delete/set-private/remove
@@ -78,6 +108,21 @@ function UnifiedReportQueue() {
   const [targets, setTargets] = useState([]);
   const [busyKey, setBusyKey] = useState(null);
   const [error, setError] = useState(null);
+  const [read, setRead] = useState(/** @type {Record<string, any>} */ ({})); // the reported messages opened here, by message
+
+  const readMessage = async (messageId) => {
+    const key = `message:${messageId}`;
+    setBusyKey(key); setError(null);
+    try {
+      const { data, error: e } = await supabase.rpc('read_reported_message', { p_message: messageId });
+      if (e || !data) throw new Error(e?.message || READ_FAILED);
+      setRead((r) => ({ ...r, [messageId]: data }));
+    } catch (err) {
+      console.error('[gallery] reported message read failed', err); setError(READ_FAILED);
+    } finally {
+      setBusyKey(null);
+    }
+  };
 
   const load = useCallback(async () => {
     setError(null);
@@ -141,12 +186,16 @@ function UnifiedReportQueue() {
                   <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900, textTransform: 'uppercase' }}>{t.kind}</span>
                   <strong style={{ color: INK, fontFamily: sans, fontSize: FS.sm, overflowWrap: 'anywhere' }}>{t.label || t.target_id}</strong>
                   <span style={{ color: RED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>{t.report_count} report{Number(t.report_count) === 1 ? '' : 's'}</span>
-                  {!t.is_public && <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>not public</span>}
+                  {!t.is_public && t.kind !== 'message' && <span style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic' }}>not public</span>}
                 </div>
                 <div style={{ color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800 }}>
                   {(Array.isArray(t.reasons) ? t.reasons : []).map(r => human(r)).join(', ')}
                 </div>
+                {t.kind === 'message' && read[t.target_id] && <ReportedMessage message={read[t.target_id]} mobile={mobile} />}
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: SP.sm }}>
+                  {t.kind === 'message' && !read[t.target_id] && (
+                    <Button variant="secondary" size="sm" busy={busyKey === key} onClick={() => readMessage(t.target_id)}>Read</Button>
+                  )}
                   <Button variant="success" size="sm" busy={busyKey === key} onClick={() => resolve(t.kind, t.target_id, 'resolved')}>Resolve</Button>
                   <Button variant="danger" size="sm" busy={busyKey === key} onClick={() => resolve(t.kind, t.target_id, 'dismissed')}>Dismiss</Button>
                 </div>
