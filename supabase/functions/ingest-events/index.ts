@@ -1,8 +1,8 @@
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { botGuard, edgeClientIp, readRequestMeta } from '../_shared/requestMeta.ts';
+import { botGuard } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
-import { countedAddress, takeFromSharedBucket } from '../_shared/rateLimit.ts';
+import { countedCaller, takeFromSharedBucket } from '../_shared/rateLimit.ts';
 import { EVENTS, EVENT_CLASS, EVENT_NAME_RE, EDIT_KINDS } from '../_shared/analyticsEventsBundle.js';
 // The ONE writer of the two actor mapping tables — first-contact claiming that
 // yields to the stored row instead of discarding a losing insert. Import-free so
@@ -215,7 +215,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   }
 
   const admin = adminFactory(SUPABASE_URL, SERVICE_KEY);
-  const meta = readRequestMeta(req);
+  const address = countedCaller(req);
 
   // ── Anti-abuse IP gate (consulted BEFORE the device actor is resolved+inserted) ──
   // The per-actor/device rate key below is derived from the client-controlled
@@ -227,19 +227,17 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   // the 120/hour per device — so a shared NAT of many honest users is not throttled;
   // it exists to stop unbounded amplification, not to meter legitimate telemetry. A
   // distinct `ipall:` bucket keeps it separate from the tokenless `ip:` fallback below.
-  // (x-forwarded-for is spoofable — see readRequestMeta — so an attacker rotating BOTH
-  // the token AND XFF is bounded only at the platform/proxy layer; this closes the
-  // trivial single-host case, which was the open hole.) Fail CLOSED: only a definite
-  // `true` proceeds, matching the actor-key check below.
+  // The address is the one the edge sets, as counted (`countedCaller`). Fail CLOSED: only
+  // a definite `true` proceeds, matching the actor-key check below.
   const { data: ipUnderRate, error: ipRateErr } = await admin.rpc('ingest_check_rate', {
-    p_key: `ipall:${meta.ip}`, p_max: 2000, p_window_seconds: 3600,
+    p_key: `ipall:${address}`, p_max: 2000, p_window_seconds: 3600,
   });
   if (ipRateErr || ipUnderRate === false) return json({ error: 'rate_limited' }, 429, headers);
 
   // The day's count for each address, by the address as the other doors count it, hashed.
   // Fail CLOSED: only a definite `true` proceeds.
   const { data: dayUnderRate, error: dayRateErr } = await admin.rpc('ingest_check_rate', {
-    p_key: `ipday:${await sha256hex(`${countedAddress(edgeClientIp(req))}|${PEPPER}`)}`,
+    p_key: `ipday:${await sha256hex(`${address}|${PEPPER}`)}`,
     p_max: 10_000, p_window_seconds: 86_400,
   });
   if (dayRateErr || dayUnderRate !== true) return json({ error: 'rate_limited' }, 429, headers);
@@ -276,7 +274,7 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   }
 
   // ── Rate limit (per actor / device / ip) ────────────────────────────────────
-  const rateKey = actorId ? `u:${actorId}` : (deviceKey ? `d:${deviceKey}` : `ip:${meta.ip}`);
+  const rateKey = actorId ? `u:${actorId}` : (deviceKey ? `d:${deviceKey}` : `ip:${address}`);
   // Fail CLOSED (mirrors account-actions / log-client-error): a null/undefined
   // result from an RPC error must NOT sail through as "under rate" on this
   // anonymous verify_jwt=false, service-role-writing path. Only a definite
@@ -289,8 +287,8 @@ export async function handleIngestEvents(req: Request): Promise<Response> {
   // band. When elevated/burst, it is stamped as `_vband` on the event rows below
   // (additive prop, no new event name). Normal traffic gets no stamp.
   const _now = Date.now();
-  const ipVelocity = recordVelocity(_ipWindows, meta.ip, _now);
-  const actorVelocity = recordVelocity(_actorWindows, actorId || deviceKey || `ip:${meta.ip}`, _now);
+  const ipVelocity = recordVelocity(_ipWindows, address, _now);
+  const actorVelocity = recordVelocity(_actorWindows, actorId || deviceKey || `ip:${address}`, _now);
   const velocityBand = bandForCounts(ipVelocity, actorVelocity);
 
   const batchId = uuidOrNull(body.batchId) || crypto.randomUUID();

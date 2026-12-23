@@ -25,7 +25,7 @@ import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionG
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { HOUSE_SPELLING } from '../_shared/houseSpelling.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
-import { aiIpRateGuard } from '../_shared/rateLimit.ts';
+import { aiIpRateGuard, countedCaller } from '../_shared/rateLimit.ts';
 import { creditsNotReturned, OWN_DAY_FULL } from '../_shared/promptEfficiency.ts';
 
 const ANTHROPIC_API_KEY = Deno.env.get('ANTHROPIC_API_KEY')!;
@@ -190,7 +190,7 @@ export async function handleGenerateChronicle(
     // Wave-D per-IP AI burst gate (item 2): FAIL-CLOSED on the cross-instance token
     // bucket (migration 156) — 429 over-limit, 503 on a limiter-infra error, never a
     // silent open. Inert in tests / local (no cf-connecting-ip → sentinel IP → no RPC).
-    const ipGate = await aiIpRateGuard(supabaseAdmin, guard.meta.ip, cors);
+    const ipGate = await aiIpRateGuard(supabaseAdmin, countedCaller(req), cors);
     if (ipGate) return ipGate;
 
     // Trust-boundary gate: reject a banned / disabled / soft-deleted account

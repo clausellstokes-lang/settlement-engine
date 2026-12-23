@@ -24,7 +24,7 @@ import { logError } from '../_shared/logError.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
-import { aiIpRateGuard } from '../_shared/rateLimit.ts';
+import { aiIpRateGuard, countedCaller } from '../_shared/rateLimit.ts';
 import { runCreditedCall } from './creditFlow.ts';
 import { resolveProviderKey, isVaultUnavailable } from './byok.ts';
 import { resolveCapturedModel } from './modelResolver.ts';
@@ -189,7 +189,7 @@ export async function handleAiAnalyst(
     // Wave-D per-IP AI burst gate (item 2): FAIL-CLOSED on the cross-instance token
     // bucket (migration 156) — 429 over-limit, 503 on a limiter-infra error, never a
     // silent open. Inert in tests / local (no cf-connecting-ip → sentinel IP → no RPC).
-    const ipGate = await aiIpRateGuard(supabaseAdmin, guard.meta.ip, cors);
+    const ipGate = await aiIpRateGuard(supabaseAdmin, countedCaller(req), cors);
     if (ipGate) return ipGate;
 
     // Trust-boundary gate: banned/disabled/soft-deleted accounts (fail closed on !== true).

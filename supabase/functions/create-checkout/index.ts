@@ -52,7 +52,7 @@ import { botGuard, readRequestMeta } from '../_shared/requestMeta.ts';
 // Structured error logging for the money path (review B16 observability).
 import { logError } from '../_shared/logError.ts';
 // The account's own count of payment pages (ingest_check_rate, migration 036).
-import { checkUserIpRate } from '../_shared/rateLimit.ts';
+import { checkUserIpRate, countedCaller } from '../_shared/rateLimit.ts';
 import { PURCHASES_CLOSED_CODE, purchasesOpen } from '../_shared/purchases.ts';
 // One CORS allowlist for every edge function (incl. Cloudflare Pages preview).
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
@@ -221,7 +221,7 @@ export function _resetBackstopsForTest(): void {
  * backstop rather than fail fully open. Returns false when over the limit.
  */
 async function withinDossierRateLimit(req: Request): Promise<boolean> {
-  const ip = readRequestMeta(req).ip;
+  const ip = countedCaller(req);
   try {
     const url = Deno.env.get('SUPABASE_URL');
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');

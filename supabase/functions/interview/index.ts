@@ -32,7 +32,7 @@ import { logError } from '../_shared/logError.ts';
 import { isSessionSuperseded, deviceLabelFromRequest } from '../_shared/sessionGate.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { scheduleAutoReload } from '../_shared/autoReload.ts';
-import { aiIpRateGuard } from '../_shared/rateLimit.ts';
+import { aiIpRateGuard, countedCaller } from '../_shared/rateLimit.ts';
 import { runCreditedCall } from '../ai-analyst/creditFlow.ts';
 import { resolveProviderKey, isVaultUnavailable } from '../ai-analyst/byok.ts';
 import { resolveCapturedModel } from '../ai-analyst/modelResolver.ts';
@@ -134,7 +134,7 @@ export async function handleInterview(
     }
 
     // Per-IP AI burst gate (fail-closed; inert in tests / local).
-    const ipGate = await aiIpRateGuard(supabaseAdmin, guard.meta.ip, cors);
+    const ipGate = await aiIpRateGuard(supabaseAdmin, countedCaller(req), cors);
     if (ipGate) return ipGate;
 
     // Trust-boundary gate: banned/disabled/soft-deleted accounts (fail closed on !== true).

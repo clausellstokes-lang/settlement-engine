@@ -31,7 +31,7 @@
  * (a body held to its cap).
  */
 
-import { UNKNOWN_CLIENT_IP } from './requestMeta.ts';
+import { edgeClientIp, UNKNOWN_CLIENT_IP } from './requestMeta.ts';
 
 /** The subset of a supabase-js client this module needs (keeps it stub-friendly). */
 type RateAdmin = {
@@ -135,6 +135,11 @@ export function countedAddress(ip: string): string {
     return [groups[6] >> 8, groups[6] & 0xff, groups[7] >> 8, groups[7] & 0xff].join('.');
   }
   return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
+}
+
+/** The address a request is counted by: the one the edge sets, never a header the caller can write, as counted above. */
+export function countedCaller(req: Request): string {
+  return countedAddress(edgeClientIp(req));
 }
 
 /** The eight 16-bit groups of an IPv6 address of `edgeClientIp`'s shape (an IPv4 tail allowed), or null. */
