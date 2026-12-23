@@ -61,7 +61,8 @@ const PAIRS = [
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-religious_conversion-metropolis-0's seat lit no longer ranks
   // above the guild's label; the lowest r2s-religious_conversion-metropolis whose Thieves' Guild draws the underworld line
   // beside a seat ranked above it is metropolis-19 (Strong over Significant: 19 58 128 137 of 200)
-  ['r2s-religious_conversion-metropolis-66', "Thieves' Guild", UND_OLD, UND_NEW],
+  // RE-AIMED 2026-12-23 (DIAL 5): r2s-religious_conversion-metropolis-66 -> -17, the lowest of the family whose Thieves' Guild (Suppressed) draws the underworld line beside a seat above it (Strong); the powers moved (3d53e4737e)
+  ['r2s-religious_conversion-metropolis-17', "Thieves' Guild", UND_OLD, UND_NEW],
 ];
 /** KEEP: the true sibling still prints [seed, the power, words that must still print] */
 const KEEP = [
