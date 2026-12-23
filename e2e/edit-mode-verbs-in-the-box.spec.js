@@ -67,7 +67,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // RE-AIMED (the owner's order of 13:15 UTC, the chair's ruling of 14:02 UTC on 2026-12-20: the old paid editor left the site,
     // EDITOR OUT 1): old, with the bit on the box offered Stop Editing, Mark Canon and the strip's other verbs in the ruled order, and
     // Stop Editing left edit mode; new, with the bit set by force the page draws nothing of the old editor: no Stop Editing, no
-    // Mark Canon, no panel of its stack; the box holds the read face's lines, and the chip stands once, in the bar.
+    // Mark Canon, no panel of its stack; the box holds the read face's lines, and no phase's chip is drawn.
     const box = await actions(page);
     for (const words of [/^Stop editing$/, /^Mark Canon$/, /^Reset to draft$/, /^Remove narrative$/]) {
       await expect(page.getByRole('button', { name: words }), `${words} not drawn`).toHaveCount(0);
@@ -80,8 +80,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // THE STRIP IS NOT DRAWN: no "Back to list"
     await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
     await expect(box.getByRole('button', { name: /Export Image/ }), 'Export Image stays withheld').toHaveCount(0);
-    expect(await page.evaluate(() => [...document.querySelectorAll('.lk-db span[title^="In draft:"]')].filter((e) => e.offsetParent).length), 'the chip in the bar').toBe(1);
-    const chips = await page.evaluate(() => [...document.querySelectorAll('main span[title^="In draft:"]')].filter((e) => e.offsetParent).length);
-    expect(chips, 'the phase\'s chip once').toBe(1);
+    // RE-AIMED (the owner's order of 2026-12-23, "remove the word saved in the black bar"): a town not yet canon draws no phase's chip,
+    // in the bar or out of it; the bar's end is the positive control
+    await expect(page.locator('.lk-db .lk-db__updated'), 'positive control: the bar\'s end').toBeVisible();
+    const chips = await page.evaluate(() => [...document.querySelectorAll('main span')].filter((e) => e.offsetParent && /^(Saved|Draft)$/.test(e.textContent.trim())).length);
+    expect(chips, 'no phase\'s chip').toBe(0);
   });
 }

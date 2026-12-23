@@ -17,7 +17,7 @@
   --lk-db-ink: #F3E7C6;
   --lk-db-gold: #D9B566;
   --lk-db-quiet: #C0AE8A;
-  --oc-entry: var(--lk-db-gold); /* on the dark ground the entry ink (the phase's chip "Saved", PhaseBadge) is the bar's state-word ink (LOOK 1, row L5) */
+  --oc-entry: var(--lk-db-gold); /* on the dark ground the entry ink (a state word's, PhaseBadge) is the bar's state-word ink (LOOK 1, row L5) */
   --lk-t3: var(--oc-type-body);
   --lk-t5: var(--oc-type-uiS);
   --_sans: 'Nunito', system-ui, sans-serif;
@@ -65,12 +65,20 @@
 @media (max-width: 640px) { .lk-db__word { order: -1; flex-basis: 100%; } }
 /* THE ONE ROW (FIXES 6, (BB); the owner's words of 2026-12-19, "just simplify it shorten it"): on every bar but a Gallery
    visitor's, the name, the seal, the facts' words and the choice of view stand on one row (the name's line is laid open into
-   it; the choice keeps the row's right end); the seal is drawn at 30 px. "Last updated" stands at the bar's right end in the
+   it; the choice keeps the row's right end); the seal is drawn at 30 px. "Created on" and "Last updated" stand at the bar's right end in the
    visitor's end's letters, at its own width; where the row cannot hold it (a phone) it folds whole under the row at its left. */
 .lk-db__id--row { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; row-gap: 0.3rem; }
 .lk-db__id--row .lk-db__nameline { display: contents; }
 .lk-db__id--row .lk-db__choice { order: 1; }
-.lk-db__updated { flex: none; }
+/* CREATED ON over LAST UPDATED (the owner's order of 2026-12-23): two lines, each whole (the end is as wide as its words), ending at
+   one right edge at a desk and beginning at one left edge on a phone; they take 0.2rem of the bar's padding above and below, so
+   that the bar is no taller than its seal makes it. */
+.lk-db__days { flex-flow: column nowrap; align-items: flex-end; gap: 0; margin-block: -0.2rem; line-height: 1.3; }
+@media (max-width: 640px) { .lk-db__days { align-items: flex-start; } }
+/* "Canon" is written in the page's own dark inks, which are this ground's: in the bar it takes the state word's gold, "Clock-bound"
+   the quiet ink. An empty line of facts (no threat, no stress, not canon) takes no room. */
+.lk-db__facts { --oc-ink-deepest: var(--lk-db-gold); --oc-ink-body: var(--lk-db-quiet); }
+.lk-db .lk-db__facts:empty { display: none; }
 /* CENSUS 3, the floors (rows i-16, i-24, i-29, i-30): the facts and the end of the bar at 14 px on a phone too
    (max(--lk-t5, 14 px) above; from 640 the token is 14 already, so no wider width moves). */
 

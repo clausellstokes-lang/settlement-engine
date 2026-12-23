@@ -54,11 +54,14 @@ import './dossierBar.css';
  * town. The kind, the population and the route are the sheet head's, under the bar. On the maker's own saved page alone (the
  * band's gate, no visitor's facts, no preview's word) the row's right end prints "Last updated" and the day the host hands as
  * words (`updated`, the Library card's date in the Gallery's form, galleryUtils.js :: formatDate); no other page prints it.
+ * CREATED ON (the owner's order of 08:49 UTC on 2026-12-23, "remove the word saved in the black bar. Rather above the last updated line
+ * have a created on line"): above that line, in the same letters, "Created on" and the day the host hands as `created`; a day that is
+ * not known prints no line. The chip handed as `chip` prints "Canon" alone and nothing on a settlement not yet canon (PhaseBadge.jsx).
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
   aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,
-  narrated = null, chip = null, visit = null, word = null, updated = null }) {
+  narrated = null, chip = null, visit = null, word = null, updated = null, created = null }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -145,9 +148,14 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {ends.length > 0 && endLine}
         </div>
       ) : (ends.length > 0 && endLine)}
-      {/* LAST UPDATED (FIXES 6, (BB)): the maker's own saved page alone, at the row's right end in the visitor's end's letters; on a
-          phone, where the row cannot hold it, it folds whole under the row at its left (a flex item at its own width: never cut) */}
-      {row && band && !word && updated && <span className="lk-db__end lk-db__updated">{`Last updated ${updated}`}</span>}
+      {/* CREATED ON over LAST UPDATED (FIXES 6, (BB)): the maker's own saved page alone, at the row's right end in the visitor's end's letters; on a
+          phone, where the row cannot hold it, they fold whole under the row at its left (a flex item at its own width: never cut) */}
+      {row && band && !word && updated && (
+        <div className="lk-db__end lk-db__days">
+          {created && <span className="lk-db__created">{`Created on ${created}`}</span>}
+          <span className="lk-db__updated">{`Last updated ${updated}`}</span>
+        </div>
+      )}
       {/* THE MAKER'S PREVIEW (EDIT PAGE 6, (V3)): the one word, in the name's letters and the bar's ink; a word and no control */}
       {word && <span className="lk-db__word">{word}</span>}
     </div>

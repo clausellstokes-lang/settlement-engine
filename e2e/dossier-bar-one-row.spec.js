@@ -6,8 +6,10 @@
  * and at 390 wherever "Last updated" does not fold (where it folds, the row above it holds the 56 and the date stands whole on one
  * line under it, at the row's left); the seal is drawn at 28 px or more; the bar prints no kind, no population, no route and no
  * "Raw"; "Last updated" and the save's day stand at its right end on the maker's own page, never cut, never on two lines; the
- * phase's chip reads 14 px at 1,440 and 1,024 and 12 px or more on a phone. A draft on Create prints no "Last updated". Positive
- * controls: the bar holds the town's name and the chip "Saved".
+ * days read 14 px at every width. A draft on Create prints no "Last updated". Positive control: the bar holds the town's name.
+ * RE-AIMED (the owner's order of 2026-12-23, "remove the word saved in the black bar. Rather above the last updated line have a
+ * created on line"): the bar prints no "Saved"; "Created on" and the day of the first save stand whole above "Last updated", ending
+ * at its right edge at a desk and beginning at its left on a phone.
  */
 import { test, expect } from '@playwright/test';
 
@@ -34,6 +36,12 @@ async function savedPage(page) {
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const town = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}));
   expect(town.id, 'positive control: the town was saved').toBeTruthy();
+  // the two days told apart: first saved on the 6th of December 2026, last changed on the 21st
+  await page.evaluate(() => {
+    const rows = JSON.parse(localStorage.getItem('dnd_settlement_saves'));
+    Object.assign(rows[0], { savedAt: new Date(2026, 11, 6, 12).getTime(), timestamp: new Date(2026, 11, 21, 12).toISOString() });
+    localStorage.setItem('dnd_settlement_saves', JSON.stringify(rows));
+  });
   await page.goto(`/settlements/${encodeURIComponent(String(town.id))}`);
   await expect(page.locator('.lk-db')).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 15_000 });
@@ -47,8 +55,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     const town = await savedPage(page);
     const bar = page.locator('.lk-db');
     await expect(bar, 'positive control: the bar holds the town\'s name').toContainText(town.name);
-    const chip = bar.locator('.lk-db__facts span:not([title])', { hasText: /^Saved$/ }); // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut
-    await expect(chip, 'positive control: the phase\'s chip').toHaveText('Saved');
+    await expect(bar.getByText(/^(Saved|Draft)$/), 'no "Saved" in the bar').toHaveCount(0);
 
     const m = await page.evaluate(() => {
       const db = document.querySelector('.lk-db');
@@ -56,13 +63,15 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       const end = db.querySelector('.lk-db__updated');
       const name = box(db.querySelector('.lk-db__name'));
       const seal = box(db.querySelector('.lk-db__seal'));
-      const chipEl = db.querySelector('span[title^="In draft"]');
+      const first = db.querySelector('.lk-db__created');
+      const f = box(first);
       const e = box(end);
       const lh = end ? parseFloat(getComputedStyle(end).lineHeight) || parseFloat(getComputedStyle(end).fontSize) * 1.6 : 0;
       const leaves = [...db.querySelectorAll('*')].filter((x) => x.children.length === 0).map((x) => x.textContent.trim());
       const cs = getComputedStyle(db);
       return { bar: box(db).height, barTop: box(db).top, padB: parseFloat(cs.paddingBottom), padR: parseFloat(cs.paddingRight), idBottom: box(db.querySelector('.lk-db__id')).bottom, name, seal, end: e && { top: e.top, left: e.left, height: e.height, right: e.right },
-        endText: end && end.textContent, lh, endCut: end ? end.scrollWidth > Math.ceil(e.width) : false, chipPx: parseFloat(getComputedStyle(chipEl).fontSize),
+        endText: end && end.textContent, lh, endCut: end ? end.scrollWidth > Math.ceil(e.width) : false, endPx: parseFloat(getComputedStyle(end).fontSize),
+        firstText: first && first.textContent, first: f && { top: f.top, bottom: f.bottom, left: f.left, right: f.right, height: f.height },
         leaves, dbRight: box(db).right, text: db.textContent };
     });
     // THE WORDS: no kind, no population, no route, no "Raw"
@@ -71,12 +80,16 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     expect(m.leaves.filter((w) => /route$/i.test(w)), 'no route in the bar').toEqual([]);
     // THE SEAL: 28 px or more
     expect(m.seal.height).toBeGreaterThanOrEqual(28);
-    // LAST UPDATED: once, the save's day, whole on one line, never cut
-    expect(m.endText).toMatch(/^Last updated [A-Z][a-z]{2} \d{1,2}, \d{4}$/);
-    expect(m.endText).not.toContain('Invalid');
+    // LAST UPDATED: once, the save's day in the site's day form, whole on one line, never cut; CREATED ON above it
+    expect(m.endText).toBe('Last updated 21 Dec 2026');
+    expect(m.firstText).toBe('Created on 6 Dec 2026');
+    expect(m.first.height, 'one line').toBeLessThan(m.lh * 1.5);
+    expect(m.first.bottom, 'above it').toBeLessThanOrEqual(m.end.top + 1);
+    if (viewport.width > 640) expect(Math.abs(m.first.right - m.end.right), 'one right edge').toBeLessThanOrEqual(1);
+    else expect(Math.abs(m.first.left - m.end.left), 'one left edge').toBeLessThanOrEqual(1);
     expect(m.end.height, 'one line').toBeLessThan(m.lh * 1.5);
     expect(m.endCut, 'never cut').toBe(false);
-    const folded = m.end.top >= m.name.bottom - 1;
+    const folded = m.first.top >= m.name.bottom - 1;
     if (viewport.width > 640) expect(folded, 'at a desk and a tablet the day stands on the row').toBe(false);
     if (folded) {
       // folded whole under the row, at the row's left; the row above it holds the height
@@ -86,8 +99,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       expect(m.bar, `the bar's box at most ${MAX} px`).toBeLessThanOrEqual(MAX);
       expect(Math.abs(m.dbRight - m.padR - m.end.right), 'at the row\'s right end').toBeLessThanOrEqual(1);
     }
-    // THE CHIP'S SIZE: 14 px at a desk and a tablet; 12 or more on a phone
-    if (viewport.width > 640) expect(m.chipPx).toBe(14);
-    else expect(m.chipPx).toBeGreaterThanOrEqual(12);
+    // THE LETTERS OF THE DAYS: 14 px at every width
+    expect(m.endPx).toBe(14);
   });
 }
