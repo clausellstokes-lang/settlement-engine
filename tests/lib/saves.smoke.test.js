@@ -80,6 +80,19 @@ describe('saves — local backend round-trip', () => {
     expect(loaded.institutionToggles).toEqual(entry.institutionToggles);
   });
 
+  test('the day of the first save does not move on an update or an upsert', async () => {
+    const id = await saves.save({ name: 'Kept Day', tier: 'town', settlement: { name: 'Kept Day' } });
+    const rows = JSON.parse(localStorage.getItem('dnd_settlement_saves'));
+    rows[0].savedAt = 1700000000000;
+    localStorage.setItem('dnd_settlement_saves', JSON.stringify(rows));
+    await saves.update(id, { name: 'Kept Day Two', timestamp: '2026-12-21T12:00:00Z' });
+    await saves.upsert({ id, name: 'Kept Day Three', settlement: { name: 'Kept Day Three' } });
+    const [e] = await saves.list();
+    expect(e.name, 'positive control: both writes landed').toBe('Kept Day Three');
+    expect(e.savedAt).toBe(1700000000000);
+    expect(e.createdAt, 'a save kept in the browser has no such field').toBeUndefined();
+  });
+
   test('migration default-fills campaignState on v1 entries at load time', async () => {
     // Plant a v1-shaped entry directly in localStorage to simulate an
     // older save written before the v2 migration shipped.
@@ -383,6 +396,20 @@ describe('saves — supabase backend round-trip (mocked)', () => {
     expect(e.versionHistory).toEqual([{ id: 'snap-rt', label: 'Round trip', settlement: { name: 'Round Trip' } }]);
     expect(e.campaignState.phase).toBe('canon');
     expect(e.campaignState.canonizedAt).toBe('2026-01-03');
+  });
+
+  test('the day a row was created is handed on, apart from the day of its update, and no write carries it back', async () => {
+    const row = { user_id: 'test-user-id', name: 'Dated', tier: 'town', data: { name: 'Dated' }, config: {}, access_state: 'active', updated_at: '2026-12-21T12:00:00Z' };
+    mockState.rows.push({ ...row, id: 'd-1', created_at: '2026-12-06T12:00:00Z' }, { ...row, id: 'd-2' });
+    const [dated, unknown] = await saves.list();
+    expect(dated.createdAt).toBe('2026-12-06T12:00:00Z');
+    expect(dated.timestamp).toBe('2026-12-21T12:00:00Z');
+    expect(unknown.createdAt, 'a read that did not bring the day says so, and never lends the day of the update').toBeNull();
+    await saves.update('d-1', dated);
+    await saves.save(dated);
+    const written = [...Object.keys(mockState.lastUpdate.partial), ...Object.keys(mockState.lastInsert)];
+    expect(written, 'positive control: the two writes were read').toEqual(expect.arrayContaining(['name', 'data', 'user_id']));
+    expect(written.filter((k) => /created/i.test(k))).toEqual([]);
   });
 
   test('inactive supabase rows load as retained metadata without settlement payload', async () => {

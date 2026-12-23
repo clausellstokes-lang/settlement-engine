@@ -4,7 +4,7 @@
  * "Library" control, in the header, is the way back, present at 1,440 and 390 (proved FIRST, and pressed). The town's name is the first
  * thing on the dark, its left edge on the search line's left edge (at 1,440 and 1,920, where the search line stands); the seal follows
  * the name on its line, at its right, about 0.75rem off; the line of facts under the name with the phase's chip in it. A signed-in free
- * maker's saved town. Positive controls: the bar holds the town's name; the facts hold the chip "Saved".
+ * maker's saved town. Positive controls: the bar holds the town's name; the bar's end holds "Last updated".
  */
 import { test, expect } from '@playwright/test';
 
@@ -77,10 +77,11 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1920, height: 108
       expect(Math.abs(m.nameLeft - m.searchLeft), 'the name\'s left edge on the search line\'s').toBeLessThanOrEqual(1);
     }
 
-    // THE LINE OF FACTS UNDER THE NAME, THE PHASE'S CHIP IN IT
-    // RE-AIMED BY CURES REDS 1: the phase's chip prints the lifecycle's own label, "Saved" on a saved town, never "Draft" (the panels'
-    // page head, T-43 point 6 (c), as tests/components/lookPanelsPageHead.test.jsx holds it)
-    await expect(bar.locator('.lk-db__facts').getByText('Saved', { exact: true }), 'positive control: the chip in the facts').toBeVisible();
+    // RE-AIMED (the owner's order of 2026-12-23, "remove the word saved in the black bar"): a town not yet canon prints no phase in the
+    // bar; the two days at its end are the positive control
+    await expect(bar.locator('.lk-db__updated'), 'positive control: the bar\'s end').toBeVisible();
+    await expect(bar.locator('.lk-db__created')).toBeVisible();
+    await expect(bar.getByText(/^(Saved|Draft)$/), 'no "Saved" in the bar').toHaveCount(0);
 
     // THE SITE'S "Library" PRESSED REACHES THE LIST
     await site.click();

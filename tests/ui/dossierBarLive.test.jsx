@@ -376,7 +376,9 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       // the maker's preview: its one word (EDIT PAGE 6, unit (V3); signed by the seat, N-96)
       'word',
       // the maker's own saved page: the day of "Last updated", handed as words (FIXES 6, (BB); signed by the seat, N-96)
-      'updated']);
+      'updated',
+      // the day it was created, the line above it (the owner's order of 2026-12-23, "above the last updated line have a created on line")
+      'created']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
     expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null,\s+narrated = null, chip = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);
