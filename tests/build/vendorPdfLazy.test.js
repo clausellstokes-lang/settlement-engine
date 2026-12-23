@@ -993,7 +993,7 @@ describe.runIf(distExists)('Tier 9.7 — vendor-pdf lazy load contract', () => {
 
   it.skipIf(!requireDistRead)('the engine chunk still exists (lazy) and remains large', () => {
     const files = readdirSync(assetsDir);
-    const engine = files.find(f => /^engine-[A-Za-z0-9_-]+\.js$/.test(f) && !/^engine-core-/.test(f));
+    const engine = files.find(f => /^engine-[A-Za-z0-9_-]{8}\.js$/.test(f)); // the name and its eight letters: a leaf's name (engine-leaf-...) can stand before it in the list
     expect(engine, 'expected a lazy engine-<hash>.js chunk to still be emitted').toBeDefined();
     // ⚠ statSync().size IS THE RIGHT READ, AND THE DIFFERENCE IS NOT COSMETIC. This chunk
     // carries non-ASCII in its emitted generator prose, so its BYTE length and its

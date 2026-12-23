@@ -96,9 +96,11 @@
  * R | E | none            | member  | src/domain/facts/fishBoughtIn.js
  * R | E | chains          | direct  | src/domain/region/tradeLinks.js
  * R | E | identity        | surface | src/domain/resourceTerrainCompatibility.js
+ * R | l | identity+chains | surface | src/components/admin/usage/pickedNames.js
  * R | l | chains          | surface | src/components/new/SupplyChainsPanel.jsx
  * R | l | chains          | direct  | src/components/ServicesTogglePanel.jsx
  * R | l | identity+chains | surface | src/components/settlement/EventComposer.jsx
+ * R | l | identity+chains | surface | src/components/townPages/pickedNames.js
  * R | l | chains          | direct  | src/components/TradeDynamicsPanel.jsx
  * R | l | identity        | surface | src/copy/townFit.js
  * R | l | chains          | direct  | src/domain/compendium/institutionFacts.js
