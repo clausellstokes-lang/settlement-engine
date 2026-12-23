@@ -51,8 +51,9 @@ const RED = [
   // (then 5% -> 4% at 9cc8c6821, above; Toll Revenue stays 15%)
   // (then 4% -> 6% at INCOME SHARES 3, the owner's ordered rule: the reckoner lays the income shares; Toll Revenue 15% -> 13%)
   // (then 6% -> 5%, and r2s-plague_onset-town-0's Market Taxes 36% -> 27%, at join 27 (9dfdb81e1), the powers and the economy, the owner's ordered rule; re-keyed by FIX 1)
-  ['r2s-famine-town-1', 'Economics', '- Grain sales: 6%', '- Grain sales (scarce): 6%'],
-  ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 27%', '- Market taxes (curtailed): 27%'],
+  // (then 6% -> 7%, and the Market taxes 27% -> 26%, at 81215189b0, R126 and R128: every major power stands and a crisis moves the houses; RUN 8)
+  ['r2s-famine-town-1', 'Economics', '- Grain sales: 7%', '- Grain sales (scarce): 7%'],
+  ['r2s-plague_onset-town-0', 'Economics', '- Market taxes: 26%', '- Market taxes (curtailed): 26%'],
   // re-aimed (JOIN CURES 1 unit 5, 2026-12-13): the chain's word moved with the owner's word (E-130 point 3; the look's W3,
   // 46e6a99cad: "impaired" gives way to "Supply disrupted" through the print's helper the journal reads); the row and the mark are the same
   ['r2s-famine-town-1', 'Economics', '- **Grain & bread** *(supply disrupted)*', '- **Grain & bread** *(supply disrupted)*: Scarce in the famine.'],

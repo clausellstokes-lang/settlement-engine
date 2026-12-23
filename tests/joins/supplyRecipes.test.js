@@ -456,12 +456,12 @@ describe('supplyRecipes: LIST W, THE WORLD CLOSES (E-104 point 4 (f), amended by
   });
 });
 
-describe('supplyRecipes: read by nothing under src but the account (unit T), and it reads only the goods', () => {
-  test('no file under src imports the recipes but files under src/domain/supply/', () => {
+describe('supplyRecipes: read by nothing under src but the account (unit T) and the trade between houses (R129), and it reads only the goods', () => {
+  test('no file under src imports the recipes but files under src/domain/supply/ and the one that says which houses trade (houseTrade.js, 81215189b0)', () => {
     const readers = [];
     const walk = (dir) => { for (const e of readdirSync(dir)) { const p = join(dir, e); if (statSync(p).isDirectory()) walk(p); else if (/\.(m?jsx?|tsx?)$/.test(e) && /supplyRecipes(\.js)?['"]/.test(readFileSync(p, 'utf8'))) readers.push(relative(ROOT, p)); } };
     walk(join(ROOT, 'src'));
-    expect(readers.filter((r) => r !== 'src/data/supplyRecipes.js' && !r.startsWith('src/domain/supply/'))).toEqual([]);
+    expect(readers.filter((r) => r !== 'src/data/supplyRecipes.js' && !r.startsWith('src/domain/supply/'))).toEqual(['src/domain/institutions/houseTrade.js']);
   });
   test('the recipes import the goods and nothing else', () => {
     const src = readFileSync(join(ROOT, 'src/data/supplyRecipes.js'), 'utf8');

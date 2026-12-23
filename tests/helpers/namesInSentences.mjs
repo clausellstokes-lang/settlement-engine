@@ -4,6 +4,7 @@
  * that walker's CN1 and by tests/generators/people/powerTextFinalRoster.test.js.
  */
 import { BASE_POWER_WORDS } from '../../src/data/basePowerNames.js';
+import { BLOCS } from '../../src/data/blocNames.js';
 
 /** the record's machinery, never read aloud */
 const SKIP_KEYS = new Set(['simulationTrace', 'generationCoherenceReceipt', '_config', 'config', '_seed', 'id']);
@@ -53,6 +54,15 @@ export function proseStringsOf(record) {
 
 /** @param {unknown} name @returns {boolean} whether the name is one of the eight simpler base names */
 export const isSimplerName = (name) => typeof name === 'string' && Object.hasOwn(BASE_POWER_WORDS, name);
+
+/**
+ * A bloc's or a movement's name of ONE word after its "The" ("The Newcomers", "The Rebels", "The Watchful"; `data/blocNames.js`, f2355a8c94):
+ * a common word too, so rule 3 reads it (a capital at a sentence's head is the sentence's own: "Newcomers keep arriving ..."); in the middle
+ * of a sentence, and with a possessive, its bare form is caught as before.
+ */
+const ONE_WORD_BLOCS = new Set(BLOCS.map((row) => /^The ([A-Z][a-z]+)$/.exec(row.name || '')?.[1]).filter(Boolean));
+/** @param {string} name */
+const isPlainWordName = (name) => isSimplerName(name) || ONE_WORD_BLOCS.has(name);
 
 /** @param {string} name @param {string} [flags] */
 const wholeRe = (name, flags = '') => new RegExp(`(?<![\\p{L}\\p{N}_'\u2019-])${esc(name)}(?![\\p{L}\\p{N}_-])`, `u${flags}`);
@@ -120,7 +130,7 @@ export function bareLabelsIn(sentence, forms, longer = {}) {
     // a simpler name is read as a whole name (THE WHOLE NAME above); "Religion", which takes no "the", stands bare as
     // its own sentence form and is never a bare label; every other name as before
     if (isSimplerName(f) && BASE_POWER_WORDS[f].article === false) continue;
-    const at = isSimplerName(f) ? wholeNameStands(sentence, f, longer[f] || []) : null;
+    const at = isPlainWordName(f) ? wholeNameStands(sentence, f, longer[f] || []) : null;
     const re = new RegExp(`(?<![\\w'’])${esc(f)}(?![\\w])`, 'g');
     for (let m = re.exec(sentence); m; m = re.exec(sentence)) {
       if (at && !at.includes(m.index)) continue;

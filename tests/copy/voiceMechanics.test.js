@@ -1200,6 +1200,8 @@ const AGNOSTIC_TELLS = Object.freeze([
 // below means a NEW tell reds, a row that leaves must be struck here, and the
 // keys car cannot land without emptying its own entries.
 const AGNOSTIC_TELLS_DEFERRED = Object.freeze({
+  'src/data/crisisMoves.js :: spell-level scale':
+    'The same INSTITUTION key `Healer (divine, 1st level)`, named in the group of houses that heal (81215189b0, R128: a group names houses by their catalogue key); it leaves with the keys car together with its siblings below.',
   'src/data/institutionBacking.js :: spell-level scale':
     'The same INSTITUTION key `Healer (divine, 1st level)`, repeated as the backing catalogue\'s row key (X-45, the owner 2026-11-02: one judgment call per catalogue family, keyed by the catalogue name); it leaves with the keys car together with its siblings below.',
   'src/data/institutionServices.js :: spell-level scale':

@@ -64,7 +64,7 @@ describe('AR-25a: Palaiopetra\'s motivation, on the PDF and in the Foundry journ
   test('Palaiopetra (ACCEPT A w1-town-5): the stored goal holds the key; no printed surface does', () => {
     const town = birth('mx99sgwy004dptbsaf4uyc7o', 'town');
     const stored = (town.npcs || []).map((n) => n?.goal?.long || '').filter((g) => [...g.matchAll(KEY)].some((m) => known(m[0])));
-    expect(stored).toEqual(['Open a lasting way to bring mountain_timber in for the work at the carpenters.']) // the same seed's town of today, Andronkrene;
+    expect(stored).toEqual(['Win those who govern here over to bringing mountain_timber in for the work at the docks and wharves.']); // the same seed's town of today (81215189b0, R126)
     const vm = buildViewModel({ settlement: town, dmView: true });
     const pdf = leaves(NotableNPCs({ settlement: town, narrativeMode: false, vm })).join('\n');
     // The journal prints its three first people's wants (`journalPages.js :: notableNpcs`); the bearer of the goal need
@@ -73,7 +73,7 @@ describe('AR-25a: Palaiopetra\'s motivation, on the PDF and in the Foundry journ
     const journal = buildJournalPages(buildViewModel({ settlement: first, dmView: true }), { settlement: first }).map((p) => p.markdown).join('\n');
     for (const [where, text] of [['pdf', pdf], ['journal', journal]]) {
       expect([...text.matchAll(KEY)].map((m) => m[0]).filter(known), where).toEqual([]);
-      expect(text, where).toContain('bring mountain timber in for the work at the carpenters.');
+      expect(text, where).toContain('bringing mountain timber in for the work at the docks and wharves.');
     }
   });
 });

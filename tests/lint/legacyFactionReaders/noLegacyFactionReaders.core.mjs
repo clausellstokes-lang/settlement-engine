@@ -53,6 +53,9 @@ export const OTHER_SHAPES = Object.freeze({
   'src/domain/npc/regenIdentityFold.js': 'the ladder ledger', 'src/domain/townMap/ladderRead.js': 'the ladder ledger',
   'src/domain/worldPulse/gratitudeBonds.js': 'the ladder ledger', 'src/domain/worldPulse/npcLadderKernel.js': 'the ladder ledger',
   'src/domain/worldPulse/warPeaceDecision.js': 'the ladder ledger',
+  // RUN 8 (2026-12-23): five files read, none reads the grouping: a tension's names, or `powers = settlement.powerStructure`
+  'src/domain/seat/readerFace.js': 'a tension\'s names (d92fcf67bc, 0da22468ed)', 'src/domain/voices/cardsOf.js:427': 'a tension\'s names',
+  'src/generators/power/crisisBonds.js': 'powers = powerStructure (81215189b0)', 'src/generators/power/rosterText.js': 'a tension\'s names',
   'src/foundry/journalPages.js': 'vm.power', 'src/generators/aiLayer.js': 'power labels',
   'src/generators/density/densityRoll.js': 'the band', 'src/generators/historyGenerator.js': 'a tension',
   'src/generators/power/economyReconciliation.js': 'the power projection', 'src/generators/power/governanceNarrative.js': 'the powers (param)',

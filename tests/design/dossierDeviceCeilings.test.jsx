@@ -8,7 +8,7 @@
  * grows one back. Per (town, page state, routed tab) it records [boxes, stripes, stripe colours, pills, bars, [sizes]].
  *
  * WHAT IT RENDERS. Two towns born as tests/design/organicSampleTowns.test.jsx :: snapshotOf births them ('look-city' a city,
- * 'look-thorp' a thorp), each in two page states: the owner's page, and the players' page stamped at rest (that file's
+ * 'look-thorp-14' a thorp), each in two page states: the owner's page, and the players' page stamped at rest (that file's
  * `playersAtRest`: withPublicProse + toPublicSafe + the default share veil) with PublicDossierView's props. Every tab
  * OutputContainer.jsx routes for that page (TAB_GROUPS, the presence gates beside `allTabs`, the props of `renderTab`) is
  * mounted alone under the voices' audience, and every fold is opened as tests/ui/dossierWordsHold.test.jsx opens them.
@@ -99,7 +99,9 @@ const RECORD = process.env.DOSSIER_CEILINGS_RECORD === '1';
 const PHONE_FLOOR_PX = 12;
 const TOWNS = [
   { id: 'city', settType: 'city', seed: 'look-city' },
-  { id: 'thorp', settType: 'thorp', seed: 'look-thorp' },
+  // RE-AIMED (RUN 8, 2026-12-23): 'look-thorp' until 81215189b0 (R126) gave that thorp a power whose card has a voice, a second size on
+  // the Power tab: the town moved, not the look. '-14' is the first of look-thorp-1..21 with a crisis and no cell above the record.
+  { id: 'thorp', settType: 'thorp', seed: 'look-thorp-14' },
 ];
 const FIELDS = ['boxes', 'stripes', 'stripe colours', 'pills', 'bars'];
 

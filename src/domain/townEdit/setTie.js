@@ -199,7 +199,7 @@ function apply(settlement, change) {
   Object.assign(row, wordsFor({ ...settlement, relationships }, row, key, from, to, String(seed)));
   settlement.relationships = relationships;
 
-  const stream = createPRNG(String(seed)).fork('town-edit').fork(SET_TIE).fork(id).fork(`${String(from.id)}>${String(to.id)}::${key}`);
+  const stream = createPRNG(String(seed)).fork('town-edit').fork(SET_TIE).fork(id).fork(`${String(from.id)}>${String(to.id)}`).fork(String(key));
   const told = belowTheTie(settlement, was, wasTo, NO_TIE, stream, old);
   /** @type {LeftLine[]} */
   const left = [...told.left];
