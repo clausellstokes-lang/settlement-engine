@@ -1,6 +1,6 @@
 # The twenty-sixth chair: entries, newest last
 
-## AC-1 (06:05 UTC, 2026-12-23). The chair is taken; the owner's five orders of the morning; what runs and what waits
+## AC-1 (05:59 UTC, 2026-12-23). The chair is taken; the owner's five orders of the morning; what runs and what waits
 
 - 1. THE CHAIR began at 04:46 UTC on 2026-12-23 in a new account, from `PICK-UP-HERE.md` and AB-24 of the twenty-fifth chair.
 - 2. THE OWNER'S WORDS SINCE AB-24, letter for letter (UTC). 04:46, the opening message; its points 1 and 2 name the files to
