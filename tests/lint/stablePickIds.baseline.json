@@ -367,7 +367,7 @@
     },
     "food_culture|collapsed": {
       "present": {
-        "X0": "10eed72905e5",
+        "X0": "527af16bbd83",
         "X1": "1a47a5f4b362",
         "X2": "ce244ed55189",
         "X3": "6c3da73a0d6c"
@@ -677,8 +677,8 @@
     },
     "recent_changes|condition.rebellion": {
       "present": {
-        "K0": "c1728c4f6e3c",
-        "K1": "588d55554cf6",
+        "K0": "caee9437c7f2",
+        "K1": "3126582ca6bf",
         "K2": "9b8ba1d1fc54"
       },
       "retired": []
@@ -846,7 +846,7 @@
     "recent_changes|condition.war_mobilization": {
       "present": {
         "K0": "de61d8b160c2",
-        "K1": "82ba2dcb496b"
+        "K1": "70933af3932e"
       },
       "retired": []
     },
@@ -860,7 +860,7 @@
     "recent_changes|condition.trade_realignment": {
       "present": {
         "K0": "b3c58d9d40f4",
-        "K1": "807648615c11"
+        "K1": "c5237f507fa6"
       },
       "retired": []
     },
@@ -1662,7 +1662,7 @@
         "SAID.inst.hall-ordinary.1": "a63be3a50fe1",
         "SAID.inst.hall-ordinary.2": "32aebe33a721",
         "SAID.inst.hall-ordinary.3": "cca929048031",
-        "SAID.inst.hall-ordinary.4": "ed7505843b70",
+        "SAID.inst.hall-ordinary.4": "6351ae4f8c8b",
         "SAID.inst.hall-ordinary.5": "1c53c60a27fe",
         "SAID.inst.hall-ordinary.6": "5807f74ee5ab",
         "SAID.inst.hall-ordinary.7": "b1ef6684a1d6",
@@ -1694,7 +1694,7 @@
         "SAID.inst.pit-ordinary.3": "f2170f0b31fe",
         "SAID.inst.pit-ordinary.4": "87c3b9c60a9e",
         "SAID.inst.pit-ordinary.5": "a94ab1cc4dd1",
-        "SAID.inst.show-ordinary.1": "c39137209659",
+        "SAID.inst.show-ordinary.1": "b77b089e7df3",
         "SAID.inst.show-ordinary.2": "f4731619cfc3",
         "SAID.inst.show-ordinary.3": "e4a7fbd07636",
         "SAID.inst.show-ordinary.4": "8692b1d826fd",
@@ -1722,13 +1722,13 @@
         "SAID.inst.water-ordinary.3": "1de5d707e851",
         "SAID.inst.water-ordinary.4": "a4150f0777ff",
         "SAID.inst.water-ordinary.5": "781aa0b0bc6b",
-        "SAID.inst.workshop-ordinary.1": "185b408b6e4e",
+        "SAID.inst.workshop-ordinary.1": "35cc59506772",
         "SAID.inst.workshop-ordinary.2": "3bd7223148d8",
         "SAID.inst.workshop-ordinary.3": "bf47959740e4",
         "SAID.inst.workshop-ordinary.4": "ca199aa78cf4",
         "SAID.inst.workshop-ordinary.5": "9f33bc833234",
         "SAID.inst.workshop-ordinary.6": "e8462eb0197e",
-        "SAID.inst.workshop-ordinary.7": "43b8290dd3fb",
+        "SAID.inst.workshop-ordinary.7": "7293b6daab48",
         "SAID.inst.workshop-ordinary.8": "383e22a4d96f",
         "SAID.power.lesser-contender.1": "a380aa0ba87b",
         "SAID.power.lesser-contender.2": "c0892ece32ff",
@@ -1762,7 +1762,7 @@
         "SAID.power.seat-doubted.1": "db13df2af61c",
         "SAID.power.seat-doubted.2": "8437ef78c43d",
         "SAID.power.seat-doubted.3": "08cc2c778d0a",
-        "SAID.power.seat-doubted.4": "65cdacdc7b90",
+        "SAID.power.seat-doubted.4": "6e54bf131ec9",
         "SAID.power.seat-doubted.5": "57a2b4411e08",
         "SAID.power.seat-secure.1": "35d46f05d248",
         "SAID.power.seat-secure.2": "44db895673fc",
@@ -1832,7 +1832,7 @@
         "SAID.tension.threat.4": "9ee91c2fd101",
         "SAID.tension.threat.5": "31e2fbc9b549",
         "SAID.tension.trade.1": "64ac54ed6a67",
-        "SAID.tension.trade.2": "a9c6bdf0cf0f",
+        "SAID.tension.trade.2": "364a25cc510d",
         "SAID.tension.trade.3": "9522cea0fc90",
         "SAID.tension.trade.4": "8842dbe9d618",
         "SAID.tension.trade.5": "7eddb6416207",
@@ -1853,7 +1853,7 @@
         "SAID.crisis.faith.5": "12bb4a809663",
         "SAID.crisis.hunger.1": "ef5cef80e73f",
         "SAID.crisis.hunger.2": "9fc8c3e8b30c",
-        "SAID.crisis.hunger.3": "31d6b6a2c1b0",
+        "SAID.crisis.hunger.3": "3bce8dec26a0",
         "SAID.crisis.hunger.4": "a9cfc6355d3c",
         "SAID.crisis.hunger.5": "8df778ef1e38",
         "SAID.crisis.newcomers.1": "bc6c9c098391",
@@ -1877,7 +1877,7 @@
         "SAID.crisis.seat.3": "d806bc76ca97",
         "SAID.crisis.seat.4": "f6bf6bef6ec5",
         "SAID.crisis.seat.5": "3ec8b01359d7",
-        "SAID.crisis.sickness.1": "609fa383db76",
+        "SAID.crisis.sickness.1": "92ebdb32ea95",
         "SAID.crisis.sickness.2": "512f728d7e45",
         "SAID.crisis.sickness.3": "82cdbf74bcf5",
         "SAID.crisis.sickness.4": "1241a7f8890f",
@@ -1888,7 +1888,7 @@
         "SAID.crisis.siege.4": "5dfa7915171d",
         "SAID.crisis.siege.5": "aa1a78e7ec7d",
         "SAID.crisis.trust.1": "ea82d6ae089b",
-        "SAID.crisis.trust.2": "981c3dd86074",
+        "SAID.crisis.trust.2": "1c7d141462cb",
         "SAID.crisis.trust.3": "a14b28211b05",
         "SAID.crisis.trust.4": "7db71e839557",
         "SAID.crisis.trust.5": "59d7038e0b38",
@@ -2493,7 +2493,7 @@
         "LIE.office.hall.5": "3e489d726335",
         "LIE.office.faith.1": "8a297bb35e65",
         "LIE.office.faith.2": "835e343314d1",
-        "LIE.office.faith.3": "1bcddb984548",
+        "LIE.office.faith.3": "b13ee20c1361",
         "LIE.office.faith.4": "ae96e2052955",
         "LIE.office.faith.5": "5c308f35ab54",
         "LIE.front.trade.1": "eebdc97dcd63",

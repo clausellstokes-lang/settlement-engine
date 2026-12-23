@@ -213,30 +213,6 @@
    ],
    [
     "defense",
-    "26028d0545a6e6f0",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "2989366336e876ee",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "503fe6c96c0f4e89",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "50f7ea2da8a31a3b",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
     "56630b138a60de3c",
     2,
     "town-voice"
@@ -250,12 +226,6 @@
    [
     "defense",
     "59edf0d70467342a",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "5e6c7bdd6e8af2fe",
     1,
     "town-voice"
    ],
@@ -279,19 +249,7 @@
    ],
    [
     "defense",
-    "6693f30a6f94c083",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
     "7f7529058e384742",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "8230846005ecfb5f",
     1,
     "town-voice"
    ],
@@ -303,19 +261,7 @@
    ],
    [
     "defense",
-    "8c4d7ab36b6ca2c4",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
     "8d9663583bb57c49",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "94bfae47fe4031c3",
     1,
     "town-voice"
    ],
@@ -327,32 +273,8 @@
    ],
    [
     "defense",
-    "b5332036d6e916fe",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
     "c05c08d7b90f91a0",
     2,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "c8f96828c462988a",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "cad2b8133bcd9f85",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "d0ffeb9283893ff9",
-    1,
     "town-voice"
    ],
    [
@@ -363,19 +285,7 @@
    ],
    [
     "defense",
-    "f8962cce2b37014e",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
     "f9cd06b8a1c1d320",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "fa217682b0ae4b35",
     1,
     "town-voice"
    ],
@@ -383,12 +293,6 @@
     "defenses",
     "1912c48496fb1ad0",
     2,
-    "town-voice"
-   ],
-   [
-    "defenses",
-    "1a18fba6e556df02",
-    1,
     "town-voice"
    ]
   ],
@@ -430,12 +334,6 @@
     "113bea99f02a81c3",
     2,
     "town-voice"
-   ],
-   [
-    "defense",
-    "cbaf147b50907365",
-    1,
-    "town-voice"
    ]
   ],
   "src/data/dossierStateProse/power.generated.js": [
@@ -452,33 +350,7 @@
     "town-voice"
    ]
   ],
-  "src/data/dossierStateProse/stressors.generated.js": [
-   [
-    "defense",
-    "13102b0a79110ed2",
-    1,
-    "town-voice"
-   ],
-   [
-    "judgments",
-    "07d87433f649c7c1",
-    1,
-    "town-voice"
-   ]
-  ],
   "src/data/dossierStateProse/warFaith.generated.js": [
-   [
-    "defense",
-    "aa6ea51814773430",
-    1,
-    "town-voice"
-   ],
-   [
-    "defense",
-    "dc2132c6103cf960",
-    1,
-    "town-voice"
-   ],
    [
     "honored",
     "3b7e776fc4151cf7",
@@ -531,12 +403,6 @@
     "installment",
     "d953f93718aaf886",
     2,
-    "town-voice"
-   ],
-   [
-    "judgment",
-    "cfb584e9dc41ab4e",
-    1,
     "town-voice"
    ]
   ],
