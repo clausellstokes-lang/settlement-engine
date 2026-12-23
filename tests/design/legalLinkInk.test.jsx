@@ -39,7 +39,9 @@ const PAGES = [
   // lines 2 and 4); no sentence of the legal text moved. Before: e341d1c2…ad69.
   // Re-pinned (LONG PAGES 3, 2026-12-22) for the whole page's new text, sent to the owner with every changed promise
   // named. Before: 30744ac7…8675.
-  ['Privacy', PrivacyPage, '5215a684cdc2946f560391e262c669b664cb14da28733f6e4de80652be362a70'],
+  // Re-pinned (RUN 8, 2026-12-23) for ONE word, the British spelling of ea521f2beb (R127): "lean toward" -> "lean towards"; with that
+  // word turned back the old pin holds. Before: 5215a684…2a70.
+  ['Privacy', PrivacyPage, '5d6c698c14846b33cd043a843e4db21ca319d457578624243262c896c3884b15'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
