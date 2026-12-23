@@ -281,7 +281,7 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
   // re-spelling by the same seam, an imported "Glass sand" as "Fine glass sand", named here (ENGINE STEP 14, for the owner).
   // RE-AIMED, sheet 6 rows 560 and 566: the pill prints "Precious metals" as the row does; the armour is spelt British.
   const RESPELLED = Object.freeze({ 'Advanced weapons and armor': 'Advanced weapons and armour', 'Glass sand': 'Fine glass sand' });
-  const RESPELLED_TOWNS = 9; // RE-AIMED 2026-12-22 (sheet 6 row 560): was 92; the 83 of "Precious metals" print alike now, the 9 of Glass sand stay
+  const RESPELLED_TOWNS = 8; // TAKEN AGAIN 2026-12-23 (RUN 19; 3d53e4737e, what stands where): was 9; RE-AIMED 2026-12-22 (sheet 6 row 560): was 92; the 83 of "Precious metals" print alike now, the 9 of Glass sand stay
 
   test('(e) on a players\' page the price list prints no label the same page\'s trade list does not print (the 600 at rest, and a share that reveals more)', () => {
     let rows = 0;
