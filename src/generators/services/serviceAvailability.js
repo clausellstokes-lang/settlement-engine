@@ -104,7 +104,7 @@ export const serviceDomainOf = (serviceName, institutionName) => {
 /**
  * The demand multiplier of one service. `flags` is the place's `getInstFlags(config, institutions)`, read ONCE by the caller for its
  * whole pass (FORGE SPEED): nothing it reads changes between two services, and it was read anew for each of several hundred.
- * @param {string} serviceName @param {string} institutionName @param {ReturnType<typeof import('../helpers.js').getInstFlags>} flags
+ * @param {any} serviceName @param {any} institutionName @param {ReturnType<typeof import('../helpers.js').getInstFlags>} flags
  */
 export const getServiceTierInfo = (serviceName, institutionName, flags) => {
   const domain = serviceDomainOf(serviceName, institutionName);
