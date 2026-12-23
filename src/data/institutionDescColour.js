@@ -418,8 +418,6 @@ export const DESC_VARIANT_COLOUR_DECLARATIONS = Object.freeze({
   "A fixed teleportation circle, guarded in its access and costly to keep. For the rare settlement that has one, it changes everything.": COLOUR,
   "Rival organizations.": COLOUR,
   "Guilds set against one another.": COLOUR,
-  "Specialized kit for the delving trade. Warded weapons, silver weapons, and the like.": COLOUR,
-  "Gear for those who go underground. Warded weapons, silver weapons, and such.": COLOUR,
   "Scholars and researchers, gathered in number.": COLOUR,
   "A cluster of learned men and their researches.": COLOUR,
   "An organized trade in contraband.": COLOUR,

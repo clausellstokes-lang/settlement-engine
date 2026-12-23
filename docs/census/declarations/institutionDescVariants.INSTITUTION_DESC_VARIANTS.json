@@ -4785,7 +4785,8 @@
       "needs": [],
       "excludes": [],
       "crisis": [],
-      "colour": true
+      "colour": false,
+      "colourReadBy": "SAMPLE CURES S9 (2026-12-23, the twenty-sixth chair): no longer a colour line: a weapon is warded only where magic is, so it declares by its magic sibling set (DESC_VARIANT_SIBLINGS; the set's rows carry the atoms, not this one)"
     },
     {
       "id": "city|Adventuring|Dungeon delving supply district#1",
@@ -4793,7 +4794,8 @@
       "needs": [],
       "excludes": [],
       "crisis": [],
-      "colour": true
+      "colour": false,
+      "colourReadBy": "SAMPLE CURES S9 (2026-12-23, the twenty-sixth chair): no longer a colour line: a weapon is warded only where magic is, so it declares by its magic sibling set (DESC_VARIANT_SIBLINGS; the set's rows carry the atoms, not this one)"
     },
     {
       "id": "city|Adventuring|Sage's quarter#0",
