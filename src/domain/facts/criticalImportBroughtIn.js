@@ -55,6 +55,7 @@ export const FAMILY_WORDS = Object.freeze({
   hide: ['hide', 'leather', 'fur', 'pelt'], fish: ['fish'], fuel: ['charcoal', 'fuel', 'peat', 'coal'],
   provision: ['provision', 'foodstuff', 'preserved'], glass: ['glass'],
 });
+/** The same table, by word. @type {ReadonlyMap<string, string[]>} */ const FAMILIES_BY_WORD = new Map([...new Set(Object.values(FAMILY_WORDS).flat())].map((w) => [w, Object.keys(FAMILY_WORDS).filter((f) => FAMILY_WORDS[f].includes(w))]));
 const WIDE_WORDS = Object.freeze({ metal: ['iron', 'copper', 'precious', 'tin'] });
 export const WORKED_GOOD = /\b(?:tools?|arms|armou?r|weapons?|fittings?|components?|torcs?|jewel(?:le)?ry|candles?|supplies|equipment|vessels?|rigging|cordage)\b/i;
 
@@ -62,7 +63,7 @@ export const WORKED_GOOD = /\b(?:tools?|arms|armou?r|weapons?|fittings?|componen
 export const wordsOf = (label) => label.toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^a-z]+/).filter(Boolean)
   .map((w) => (w.length > 3 && /[^su]s$/.test(w) ? w.slice(0, -1) : w));
 /** @param {string[]} words @returns {Set<string>} */
-export const familiesOf = (words) => new Set(Object.entries(FAMILY_WORDS).filter(([, ws]) => ws.some((w) => words.includes(w))).map(([f]) => f));
+export const familiesOf = (words) => new Set(words.flatMap((w) => FAMILIES_BY_WORD.get(w) ?? []));
 
 /** An import meets a need under another name (`needMetBy`'s rule). @param {string} need @param {string} imp */
 export function meets(need, imp) {

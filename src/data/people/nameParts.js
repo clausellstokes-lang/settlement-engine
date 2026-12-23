@@ -45,6 +45,9 @@ const isRoman = (w) => w !== '' && ROMAN.test(w);
 /** A declared word and the same word in plain letters: the lists print it with its accents, a name stored before them holds it plain. @param {string} w */
 const spellings = (w) => { const p = plainLetters(w); return p === w ? [w] : [w, p]; };
 
+/** Lines by their first word, each word's in the list's order. @param {string[]} list @returns {Map<string, string[]>} */
+const byFirstWord = (list) => { /** @type {Map<string, string[]>} */ const m = new Map(); for (const l of list) { const [w] = l.split(' '), held = m.get(w); if (held) held.push(l); else m.set(w, [l]); } return m; };
+
 /**
  * The closed sets of a table: every culture's particles (longest first), marks (longest first) and given names of more than
  * one word.
@@ -75,10 +78,10 @@ function closedSetsOf(table) {
   return {
     particles: [...particles.values()].sort((a, b) => byLength(a.words, b.words)),
     marks: [...marks].sort(byLength),
-    compounds: [...compounds].sort(byLength),
-    dayNumbers,
+    compounds: byFirstWord([...compounds].sort(byLength)),
+    dayNumbers: byFirstWord([...dayNumbers]),
     daySigns,
-    leads: [...leads].sort(byLength),
+    leads: byFirstWord([...leads].sort(byLength)),
     kin,
     bynames,
     familyFirst,
@@ -118,11 +121,11 @@ export function readNameParts(name, table) {
   // 7. the family name first, where one people's lists hold both words in that order (NAMES WIRE 4)
   if (words.length === 2 && sets.familyFirst.some((f) => f.families.has(words[0]) && f.givens.has(words[1]))) return { ...out, given: words[1], second: words[0] };
   // 3. the given name, after a declared leading part where the name opens with one (N-141 point 4 (d))
-  const lead = sets.leads.find((l) => { if (!l.startsWith(words[0])) return false; const lw = l.split(' '); return words.length > lw.length && lw.every((w, i) => words[i] === w); });
+  const lead = sets.leads.get(words[0])?.find((l) => { const lw = l.split(' '); return words.length > lw.length && lw.every((w, i) => words[i] === w); });
   if (lead) { out.lead = lead; words = words.slice(lead.split(' ').length); }
-  const compound = sets.compounds.find((g) => { if (!words.length || !g.startsWith(words[0])) return false; const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
+  const compound = sets.compounds.get(words[0])?.find((g) => { const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
   // a day name is one given name: a declared number of one word or more, then a sign (NAMES 5: "Matlactli Once Calli")
-  const dayNumber = [...sets.dayNumbers].map((n) => n.split(' ')).filter((nw) => words.length > nw.length && nw.every((w, i) => words[i] === w) && sets.daySigns.has(words[nw.length]))
+  const dayNumber = (sets.dayNumbers.get(words[0]) ?? []).map((n) => n.split(' ')).filter((nw) => words.length > nw.length && nw.every((w, i) => words[i] === w) && sets.daySigns.has(words[nw.length]))
     .sort((a, b) => b.length - a.length)[0];
   const givenLength = dayNumber ? dayNumber.length + 1 : compound ? compound.split(' ').length : 1;
   out.given = words.slice(0, givenLength).join(' ');
