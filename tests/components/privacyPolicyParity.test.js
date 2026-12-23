@@ -133,10 +133,17 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     // from the day a deletion is asked for, the account neither writes nor is written to
     expect(/function public\._mail_open[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain('deletion_requests');
     expect(printed).toContain('From the day you ask, private messages stop, both ways.');
-    // a reported message, or one flagged automatically, is read by staff by one call, and no other call of theirs returns one
+    // a reported message is read by staff by one call, and no other call of theirs returns one
     expect(mail).toContain("raise exception 'Only admins can read reported messages'");
-    expect(printed).toContain('Staff read a private message in two cases only: when someone reports it, and when its writer sends the same message to one person three times or more, or to five or more people who have not answered, within a day.');
-    expect(printed).toContain('If they find nothing wrong with it, the copy is deleted.');
+    expect(printed).toContain('Staff read a private message in two cases only. The first is when someone reports it: staff can then read it, with any message forwarded in it');
+    // the second case: three to one person, five who have not answered, a day; its copy stands in the sender's ticket until that ends
+    expect(printed).toContain('The second is when someone sends the same message three times to one person, or to five people who have not answered, within a day.');
+    const check = /function public\._pause_same_message[\s\S]*?\n\$\$;/.exec(mail)?.[0] || '';
+    expect(check).toContain('>= 3');
+    expect(check).toContain('>= 5');
+    expect(/function public\._counted_since[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain("interval '24 hours'");
+    expect(printed).toContain('the sender cannot send private messages until the ticket is resolved. The copy is deleted when the ticket ends, or when the sender’s account is deleted.');
+    expect(purge).toContain('delete from public.sending_pauses');
     expect(printed).not.toContain('there is no private messaging');
   });
 });

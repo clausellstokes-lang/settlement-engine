@@ -30,7 +30,9 @@ const PAGES = [
   // Re-pinned (LONG PAGES 3, 2026-12-22) for the whole page's new text, sent to the owner with every changed promise
   // named. Before: 643c8b90…9abd.
   // Re-pinned (the twenty-sixth chair, 2026-12-23) with Privacy's private messages, below. Before: 2991b765…6f52.
-  ['Terms', TermsPage, 'a35a816f6a62c611e145474ac3f30f46e88a84d1a1686b83c49785aeadd32bdd'],
+  // Re-pinned (the twenty-sixth chair, 2026-12-23) for the same words sent or posted in bulk, and the pause that follows
+  // (legal-terms.txt, "What is not allowed"). Before: a35a816f…2bdd.
+  ['Terms', TermsPage, '1058b07530758caf691aa831729c1543450ebd07c2ddff99622377770f5150e9'],
   // Privacy re-pinned at the fourth join (JOINER 11, 2026-12-08) for EIGHT characters, each a straight apostrophe curled
   // (the chair's ruling (a)); folded to one kind, the pin before and after are equal. Before: 2206269a…8bee.
   // Re-pinned (2026-12-14) for the two sentences the nineteenth chair ruled on a plan that lapses: PLAIN REST 1's
@@ -47,7 +49,9 @@ const PAGES = [
   // picture and words. Before: 425793ae…a5d9.
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for who can write to one, and for the two cases in which staff read a private
   // message (legal-privacy.txt, "Private messages"). Before: 04bc128f…77b1.
-  ['Privacy', PrivacyPage, '4ca79b3b941da709b292da255b117f23c1ca901339c4f5ab07d2b944f119a0c3'],
+  // Re-pinned (the twenty-sixth chair, 2026-12-23) for the ticket that takes the place of the list of reports in the second of
+  // the two cases (legal-privacy.txt, "Private messages"). Before: 4ca79b3b…a0c3.
+  ['Privacy', PrivacyPage, 'a8cb834da2ee887911971e3d517aadc5481eacb33e4577ded3d0fb9eac35f6f9'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.

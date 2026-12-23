@@ -209,16 +209,19 @@ export default function PrivacyPage() {
           stays when the first one is deleted.
         </LegalP>
         <LegalP>
-          Staff read a private message in two cases only: when someone reports it, and when its writer sends the
-          same message to one person three times or more, or to five or more people who have not answered,
-          within a day. An automatic check finds the second case and puts a copy of that message on the list our
-          staff look through. If they find nothing wrong with it, the copy is deleted. None of your private
-          messages goes to an AI. They are stored on our server and are not end-to-end encrypted. Another
-          automatic check refuses a message with certain abusive words before it is sent.
+          Staff read a private message in two cases only. The first is when someone reports it: staff can then
+          read it, with any message forwarded in it, and the report keeps a copy until your account or the
+          writer’s is deleted.
         </LegalP>
         <LegalP>
-          If you report a message, staff can read it, with any message forwarded in it, and the report keeps a
-          copy until your account or the writer’s is deleted.
+          The second is when someone sends the same message three times to one person, or to five people who have
+          not answered, within a day. An automatic check then opens a ticket with Support in the sender’s name,
+          with a copy of the message in it, and the sender cannot send private messages until the ticket is
+          resolved. The copy is deleted when the ticket ends, or when the sender’s account is deleted.
+        </LegalP>
+        <LegalP>
+          None of your private messages goes to an AI. They are stored on our server and are not end-to-end
+          encrypted. Another automatic check refuses a message with certain abusive words before it is sent.
         </LegalP>
         <LegalP>
           You can block a person. Neither of you can then write to the other, and they are not told that you
