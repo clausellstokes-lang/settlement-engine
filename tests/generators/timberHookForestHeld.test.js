@@ -78,7 +78,8 @@ describe('the cut\'s towns and their guard, born as the app births them', () => 
     expect(falseForest).toEqual([]);
   });
   it('the guard towns, with a forest standing, import no timber and so print no timber hook, by the line\'s rule (a calm city with a managed forest; a village by shipbuilding timber)', () => {
-    const towns = ['r2r-city-26', 'r2r-village-11'].map((seed) => ({ seed, s: born(seed) }));
+    // RE-AIMED 2026-12-23 (DIAL 5: the routes of cities and the goods, 3f08e515fe, 3d53e4737e): r2r-city-26 holds no stand now -> r2r-city-6, a calm city with a managed forest
+    const towns = ['r2r-city-6', 'r2r-village-11'].map((seed) => ({ seed, s: born(seed) }));
     expect(towns.map(({ seed, s }) => [seed, forestHeld(s), printsTimberHook(s)])).toEqual(towns.map(({ seed }) => [seed, true, false]));
   });
 });

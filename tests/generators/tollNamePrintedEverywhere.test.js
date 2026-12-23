@@ -19,9 +19,10 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const CATALOGUE = /Strategic Crossroads/;
+// RE-AIMED 2026-12-23 (DIAL 5: the routes of cities, 3f08e515fe): r2r-city-8 stands at a crossroads now -> r2r-city-40, a river city whose toll runs and is the target of one goal
 /** seed → [access, the toll's printed name] */
 const SEEDS = {
-  'r2r-city-8': ['river', 'River Toll'],
+  'r2r-city-40': ['river', 'River Toll'],
   'r2r-metropolis-8': ['river', 'River Toll'],
   'r2r-metropolis-49': ['port', 'Harbour Dues'],
 };
@@ -44,7 +45,7 @@ describe('FINDING 1: an NPC\'s goal about the toll names the toll\'s house, and 
   // every goal naming a toll house (toll bridge, caravaneer's post, coaching inn, customs house) names a house the
   // roster holds: none false. The protective half is unchanged: no goal names a crossroads.
   /** @type {Record<string, number>} the toll goals per seed at 0ea65f574 (r2r-metropolis-49: the toll-keeper and the customs collector); 2026-12-22, the casts of the grid of governments: r2r-metropolis-8 1 to 2; 2026-12-23, every major power for every settlement, 81215189b0: 2 to 1 */
-  const TOLL_GOALS = { 'r2r-city-8': 1, 'r2r-metropolis-8': 1, 'r2r-metropolis-49': 2 };
+  const TOLL_GOALS = { 'r2r-city-40': 1, 'r2r-metropolis-8': 1, 'r2r-metropolis-49': 2 };
   for (const [seed, [access, printed]] of Object.entries(SEEDS)) {
     test(`${seed} (${access}): no goal names a crossroads or the toll's label "${printed}", and the toll's goal names its house as the roster prints it`, async () => {
       const { houseFill } = await import('../../src/generators/people/goals.js');
