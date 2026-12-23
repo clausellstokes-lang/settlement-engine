@@ -65,8 +65,11 @@ describe('the goods pills print only where the record bears them out (item 2)', 
     expect(exports).toContain('Rare spices and exotic dyes (transit)†'); // THE SWITCH (T-19): the ledger adds the transit mark, keyed "† re-exported transit goods"
   }, 60000);
 
-  test('no guild goods without a guild, no barrels by a thatcher, no cloth by a shepherd (rww-village-famine-1)', () => {
-    const town = birthApp('rww-village-famine-1');
+  test('no guild goods without a guild, no barrels by a thatcher, no cloth by a shepherd (rww-village-famine-246)', () => {
+    // RE-KEYED 2026-12-23 (RUN 22): was rww-village-famine-1; its herds graze the alpine pasture, which a famine that took the herds now fails too, so no
+    // wool is made there; the lowest of the family that shows the case, with that cure and before it
+    const town = birthApp('rww-village-famine-246');
+    expect(roster(town), 'premise: a thatcher and a shepherd').toEqual(expect.arrayContaining(['Thatcher', 'Shepherd']));
     expect(town.economicState.localProduction, 'anchored: the record lists them').toEqual(expect.arrayContaining(['Guild-manufactured goods']));
     // RE-KEYED BY IDENTITY (TAIL-DEFECON-C-4, D33): the record no longer lists "Fine wool cloth" where no weaver or fuller
     // stands (a Shepherd herds; the table's cloth row); the page claim below is unchanged.
