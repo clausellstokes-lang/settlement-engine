@@ -1971,7 +1971,9 @@ describe('reader-with-no-writer ratchet: the live scan', () => {
       // settlementDetail/shareOnArrival.js): 11 identities, 14 reads, cleared as a DOM global. (b) The re-dealt year carries no
       // writer of `factionName` (4 reads) and `settlementIds` (1) in the `stressors` family (WorldPulseData.js): they left the
       // CLEARED set and are two of the rung's NEW rows, the schema-43 story again. (c) One read of `reasons` left heraldFeed.js.
-      files: 3, identities: 27, counts: 55,
+      // 3/27/55 to 3/28/55 (2026-12-23, JOIN 1), RE-DERIVED AND NAMED: no filter moved. NotesLeaveGuard.jsx rewrites the browser's own
+      // entry since Back goes back one screen (330ed5677f): `replaceState` came, one of its two reads of `state` left; both a DOM global.
+      files: 3, identities: 28, counts: 55,
     });
     expect(UNREVIEWED_UI_COHORT.tag).toBe('UNREVIEWED-UI');
     expect(UNREVIEWED_UI_COHORT.scopes).toEqual([...EXACT_SCAN_EXCLUDED_SCOPE]);
