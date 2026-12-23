@@ -5988,9 +5988,9 @@
     },
     "ledger:trade-list:imports": {
       "top1": 0.1344,
-      "top5": 0.5724,
+      "top5": 0.5838,
       "lines": 15,
-      "reason": "banked BY ITS OWN ROW at the last close (LASTCLOSE-DOORS, 2026-11-19, the chair's ruling on its hand-back's §3 (1)), through the door's own bankNew narrowed to this pool (at the higher of the two corpora's readings), NOT --bank-new: point 68's imports list (FR24); 15 lines, top1 0.13, not lopsided; registered at the last close"
+      "reason": "THE CHAIR'S OWN ROW, 2026-12-23: top5 0.5724 to 0.5838, by hand under the chair's ruling, through no door. Cause fd843ed35f: the need list is worked out once a record and no more once a person, so a big town weighs less; the pool counts places in a list, and no line repeats more. Measured on 180 towns, 0.5724 before the commit and 0.5833 at it; on both whole corpora 0.5837 and 0.5838. Before it: banked BY ITS OWN ROW at the last close (LASTCLOSE-DOORS, 2026-11-19, the chair's ruling on its hand-back's §3 (1)), through the door's own bankNew narrowed to this pool (at the higher of the two corpora's readings), NOT --bank-new: point 68's imports list (FR24); 15 lines, top1 0.13, not lopsided; registered at the last close"
     },
     "ledger:troubleHooks:TROUBLE_HOOKS:corruption_scandal": {
       "top1": 0.1655,
