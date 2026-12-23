@@ -87,6 +87,8 @@ describe('the steadings, the Economics, Rumors & News and War tabs and their tea
     await loadGenerationLawPayloads();
     await preloadCampaignRuntimeForStore(useStore);
     page = born('C', 'dp-town-36');
+    // the first walk brings in every part that loads late (the search bar, the panels); its reading is thrown away, so no later one is read before them
+    await shown(<PublicDossierView dossier={dossierOf(true)} showHeader={false} />, {});
   }, 240000);
 
   /** @param {boolean} shareDm */
