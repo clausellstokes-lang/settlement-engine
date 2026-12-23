@@ -9,13 +9,14 @@ import { priorityToCategory } from '../economicGenerator.js';
 import { getInstFlags, getPriorities, getStressFlags, priorityToMultiplier } from '../helpers.js';
 import {
   applyLegitimacyMultipliers,
-  computeCriminalCaptureState,
   computeFactionRelationships, boycottReadsRelation, // BAR3-POWERS (C27440)
   computePublicLegitimacy, trustInTheContest, seatHolderApartOf, // SEAT-10 U6 (CS12): the holder apart from the form, under the seat law (one specifier list: F31's line ceiling)
 } from '../factionDynamics.js';
 import { inferFactionCategory } from './factionCategories.js';
 import { drawCouncilOfAKind } from './rulerKin.js'; // COHERENCE-POWERS 2B
-import { officeRowOf, seatTheRoster } from './seatedRoster.js'; import { standingConfigOf } from '../economy/prosperity.js'; import { standingOfPlace } from '../../domain/institutions/crisisAnswers.js'; // the grid's law (seat law 3): one power in the seat; R128: its figure without the crisis, and how the place stands
+import { officeRowOf, seatTheRoster } from './seatedRoster.js';
+import { standingConfigOf } from '../economy/prosperity.js';
+import { standingOfPlace } from '../../domain/institutions/crisisAnswers.js'; // the grid's law (seat law 3): one power in the seat; R128: its figure without the crisis, and how the place stands
 import { provisionalDefenseLabelOf } from './provisionalDefense.js';
 import { rollsRegisterVii } from '../../domain/density/densityLaw.js';
 import { ruledByTheGrid } from '../../domain/seat/seatLaw.js';
@@ -23,11 +24,10 @@ import { applyStressEventFactions } from './stressFactions.js';
 import { annotateFactionStanding } from './factionStanding.js';
 import { buildGovernanceLabels } from './governanceNarrative.js';
 import { governanceLabelRosterOf, hasNobleHouseIn, noGrazingQuarrelOfBirth } from './governanceLabelRoster.js'; // BIRTH-1 D3; G43: the grazing flag's one home
-import {
-  isMaterializedCustomContent,
-  nativeSemanticName,
-  nativeSemanticNames,
-} from '../../domain/content/customContentSemanticAuthority.js';
+import { isMaterializedCustomContent, nativeSemanticName, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js';
+// the climate rung, moved whole to power/captureClimate.js on 2026-12-23 (F31's ceiling: a split, never a raise), re-exported for its importers
+import { safetyRatioOf } from './captureClimate.js';
+export { captureClimateOf } from './captureClimate.js';
 import { resolveGenerationWorldLaw } from '../generationContext.js'; import { hasMarketInstitution } from '../economy/viability.js'; import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js'; import { courtHoldersOf } from '../../domain/facts/defence.js'; import { resolveSibling } from '../../domain/facts/drawDeclared.js'; import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js'; import { FACTION_DESC_SIBLINGS, GOV_DESC_OF_UNNAMED_SEAT, REEVE_ANSWERS_TO_ELECTORS } from '../../data/powerSiblings.js'; export { FACTION_DESC_SIBLINGS }; import { occupiedSeatLine } from './governingStressVignettes.js'; import { resolveFortuneLawVersion } from '../../domain/fortune/fortuneLaw.js'; // SIZE-3, R6, F1, F10, CENSUS-1c, CENSUS-4f, CENSUS-5c and CENSUS-5e (R-AB: the tables moved to data/powerSiblings.js, re-exported): one line, so no cited line moves; FORTUNE-1 U3 (FS2): the fortune law's reader, for the standing (F31's ceilings: no line added, no packed line added)
 
 import { renormalizeFactionPower } from './renormalizeFactionPower.js'; export { renormalizeFactionPower }; // LANDING-R2 (ODQ §934.105): moved verbatim to power/renormalizeFactionPower.js, re-exported for its importers
@@ -764,24 +764,6 @@ export const generatePowerStructure = (
   if (seated?.moves.length) Object.assign(made, { crisisMoves: seated.moves }); // R128: what every house decided in the crises that stand
   return made;
 };
-
-/** The power step's safety ratio (military over criminal, floored at 8; 1 with no flags). @param {any} instFlags @returns {number} */
-function safetyRatioOf(instFlags) {
-  return instFlags?.inst ? instFlags.militaryEffective / Math.max(8, instFlags.criminalEffective) : 1.0;
-}
-
-/**
- * THE CLIMATE RUNG (ALLEGIANCE-CAR2, the design §3.4): the strengths-only classifier (factionDynamics.js ::
- * computeCriminalCaptureState) over a settlement's CURRENT powers, institutions and config; draw-free. The
- * seam hands it to domain/people/hallCapture.js :: hallCaptureOf, which caps it at 'equilibrium'.
- * @param {{ config?: any, institutions?: any[], powerStructure?: { factions?: any[] } }} settlement @param {number | null} [safetyRatio] CRIME 4 (vi): the caller's ratio
- * @returns {'none'|'adversarial'|'equilibrium'|'corrupted'|'capture'}
- */
-export function captureClimateOf(settlement, safetyRatio = null) {
-  const instFlags = getInstFlags(settlement?.config || {}, settlement?.institutions || []);
-  const factions = Array.isArray(settlement?.powerStructure?.factions) ? settlement.powerStructure.factions : [];
-  return computeCriminalCaptureState(factions, safetyRatio ?? safetyRatioOf(instFlags), instFlags.inst || {});
-}
 
 /** The sets this step can answer (R-Q): every set whose atoms are settled before the power step. */
 const FACTION_DESC_SIBLINGS_SETTLED = Object.freeze(Object.fromEntries(Object.entries(FACTION_DESC_SIBLINGS)
