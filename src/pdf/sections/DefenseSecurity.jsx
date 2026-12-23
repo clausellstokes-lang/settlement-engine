@@ -292,7 +292,7 @@ export function DefenseSecurity({ settlement, chapter = null, narrativeMode, vm,
                   </Text>
                 )}
               </View>
-              <Text style={TEXT}>{safe(sc.note)}</Text>
+              {sc.note ? <Text style={TEXT}>{safe(sc.note)}</Text> : null}
             </Entry>
           ))}
         </View>
