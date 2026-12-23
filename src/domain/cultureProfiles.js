@@ -10,6 +10,7 @@ export {
   CULTURE_PROFILE_KEYS,
   culturalNotesFor,
   cultureInstitutionMultiplier,
+  identityAtFinalFacts,
   materializeCulturalIdentity,
   resolveCultureProfileKey,
 } from '../data/cultureProfiles.js';

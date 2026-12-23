@@ -968,7 +968,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { face: 'the abbot', exclusiveGroup: 'religiousCenter', tags: ['religious', 'monastery'], priorityCategory: 'religion' },
       at: {
-        town: { name: 'Monastery or friary', baseChance: 0.3, rare: true, desc: 'Religious community. May operate hospital/school.' },
+        town: { name: 'Monastery or friary', baseChance: 0.3, rare: true, desc: 'A religious community, with its own house and lands.' },
         city: { face: 'the senior abbot', name: 'Multiple monasteries', baseChance: 0.75, exclusiveGroupCoexists: true, desc: 'Different religious orders.' },
         metropolis: { face: 'the senior abbot', name: 'Major monasteries (5-10)', baseChance: 0.7, exclusiveGroupCoexists: true, desc: 'Five to ten major monastic houses: scholarly, contemplative, and charitable functions at scale.', priorityCategory: 'infrastructure' },
       },

@@ -466,7 +466,7 @@ export const CULTURE_PROFILES = Object.freeze({
     ],
     exchangePattern: [
       { text: 'Livestock, horses, felt, leather, transport, tribute, and caravan brokerage dominate exchange.', needs: ['livestock'], excludes: ['crisis: threat'] }, // BAR6-CULTURE (B4): declares what it presumes; read at print (pdf/lib/cultureOnPage.js ruling (iii))
-      { text: 'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.', needs: ['market'] },
+      { text: 'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.', needs: ['market', 'tier: ≥ town'] },
     ],
     foodways: [
       'Meat, dairy, fermented drinks, traded grain, hardy vegetables, and preserved travel foods form the staple pattern.',
@@ -524,7 +524,7 @@ export const CULTURE_PROFILES = Object.freeze({
     ],
     defensePattern: [
       'Citizen or district levies provide defence; stone enclosures, towers, fortified heights, and naval assets where relevant follow as a place grows.',
-      'Civic musters come first; paid guards are added only when a threat lasts and the town can pay.',
+      'Civic musters come first; paid guards are added only when a threat lasts and the place can pay.',
     ],
     socialTexture: [
       'Household, citizenship, association, patronage, public rhetoric, and military service define competing forms of status.',
@@ -547,17 +547,17 @@ export const CULTURE_PROFILES = Object.freeze({
   west_african: profile({
     key: 'west_african',
     label: 'West-African-inspired',
-    scope: 'Walled towns of earth, their compounds and markets, under a ruler and a council of titled officers.', // builtForm, civicPattern
+    scope: 'Compounds of earth round open yards, under a ruler and a council of titled officers.', // builtForm, civicPattern
     builtForm: [
       'Rooms of earth, round and square, gather around the open yard of each household\'s compound.', // builtForm: compounds of round and square rooms about a yard
-      { text: 'An earth wall pierced by gates closes the town, its compounds, and its market.', needs: ['walls', 'market'] }, // builtForm: walled with gates; defensePattern: walled towns with gates
+      { text: 'An earth wall pierced by gates closes round the compounds and the market.', needs: ['walls', 'market'] }, // builtForm: walled with gates; defensePattern: walled towns with gates
     ],
     civicPattern: [
       'A ruler governs with a council of titled officers, each office holding its own place in the council\'s order.', // civicPattern: a king and his council of titled officers
       'The titled officers advise the throne and, when they must, stand against it.', // civicPattern: Oyo's council checking the king; Kano's council in its order
     ],
     exchangePattern: [
-      { text: 'The town\'s markets gather farm produce, cloth, and wares carried from far away.', needs: ['market'] }, // exchangePattern: the markets of the walled towns
+      { text: 'The market brings together farm produce, cloth, and wares of every kind.', needs: ['market'] }, // exchangePattern: the markets of the walled towns
       'Kola travels north from the forest, and salt, cloth, and copper come south in return.', // exchangePattern: the caravan trade
     ],
     foodways: [
@@ -565,19 +565,19 @@ export const CULTURE_PROFILES = Object.freeze({
       'Cowpeas, dried fish traded inland, and milk and meat from the herders round out the table.', // STAPLES: cowpea; fish dried and smoked; cattle, milk
     ],
     sacredLife: [
-      'Household shrines and the town\'s shrines keep the rites of the gods, each tended by its own keepers.', // sacredLife: household and town shrines
+      'The rites of the gods are kept at home and in common, each by its own keepers.', // sacredLife: household and town shrines
       'The past is kept in words spoken aloud, and those who keep a family\'s words are honoured guests.', // sacredLife: the tellers of the house's words keep the past
     ],
     defensePattern: [
       'As a place grows, it is ringed with banked earth, and its gates are closed at need.', // defensePattern: walled towns with gates; true of a place with no walls, as every culture's fallback line is (tests/domain/defenseRosterLines.test.js)
-      { text: 'Bowmen muster from the quarters, and horsemen ride out where the open country allows.', needs: ['militia'] }, // defensePattern: horsemen in the grassland; bowmen
+      { text: 'Bowmen muster from the compounds, and horsemen ride out where the open country allows.', needs: ['militia'] }, // defensePattern: horsemen in the grassland; bowmen
     ],
     socialTexture: [
       'Praise names spoken aloud carry a person\'s standing and the deeds of their family.', // socialTexture: praise names spoken aloud
       'The compound, its household head, and the titles held within it decide who is heard.', // builtForm: the compound; civicPattern: titled officers
     ],
     architecturalDetails: [
-      { text: 'a market spreads beneath shade trees at the heart of the town', needs: ['market'] }, // architecturalDetails: a market under shade trees
+      { text: 'a market spreads beneath old shade trees', needs: ['market'] }, // architecturalDetails: a market under shade trees
       'compound walls of red earth enclose shaded yards', // builtForm: compounds of earth walls about courtyards
       { text: 'the gates in the earth wall stand open by day', needs: ['walls'] }, // defensePattern: walled towns with gates
     ],
@@ -593,13 +593,13 @@ export const CULTURE_PROFILES = Object.freeze({
   east_african: profile({
     key: 'east_african',
     label: 'East-African-inspired',
-    scope: 'Round thatched houses on the hillsides, weekly markets, and a royal court that travels between strongholds.', // scope; builtForm
+    scope: 'Round thatched houses, days of fast and feast, and a royal court that travels between strongholds.', // scope; builtForm
     builtForm: [
-      'Round houses of stone or wattle, under conical roofs of thatch, gather on the hillside.', // builtForm: round houses, conical thatch
+      'Round houses of stone or wattle stand close together under conical roofs of thatch.', // builtForm: round houses, conical thatch
       'Houses of worship are cut from the living rock or built in courses of wood and stone.', // builtForm: houses of worship cut from the rock
     ],
     civicPattern: [
-      "An appointed governor rules the district, and the village's quarrels go first to the elders' judgement.", // civicPattern
+      "An appointed governor rules the country round about, and quarrels go first to the elders' judgement.", // civicPattern
       'A dispute the elders cannot settle goes on to the king\'s judges.', // civicPattern: the elders, then the king's judge
     ],
     exchangePattern: [
@@ -615,7 +615,7 @@ export const CULTURE_PROFILES = Object.freeze({
       'Scribes copy and keep the books of the faith, and the devout guard them.', // sacredLife: books kept by the devout
     ],
     defensePattern: [
-      'The strong place is a flat-topped mountain, hard to climb and easy to hold.', // defensePattern: the flat-topped fortresses
+      'The strong places stand on high ground, hard to climb to and easy to hold.', // defensePattern: the flat-topped fortresses
       { text: 'Levies gather to the lord\'s drum, each lord bringing a following of his own.', needs: ['militia'] }, // defensePattern: levies, followings
     ],
     socialTexture: [
@@ -623,9 +623,9 @@ export const CULTURE_PROFILES = Object.freeze({
       'A guest is owed hospitality, and the elders\' word carries weight.', // socialTexture: hospitality; the elders' word
     ],
     architecturalDetails: [
-      'conical thatched roofs crowd the slope', // architecturalDetails: thatched round roofs
+      'conical thatched roofs stand close together', // architecturalDetails: thatched round roofs
       'painted walls brighten the larger houses', // architecturalDetails: painted walls
-      'a flat-topped mountain rises above the houses', // defensePattern: the flat-topped mountain
+      { text: 'a flat-topped mountain rises above the houses', needs: ['terrain: mountain'] }, // defensePattern: the flat-topped mountain
     ],
     institutionBias: { // institutionBias: from the fields above (markets, the strong place)
       categories: { Defense: 1.05, Economy: 1.04 },
@@ -730,6 +730,10 @@ export const CULTURE_LINE_SIBLINGS = Object.freeze({
     Object.freeze({ text: 'workshops, shrines, and meeting halls crowd the approaches to the agora', needs: Object.freeze(['market', 'institution: temple', 'tier: ≥ village']) }),
     Object.freeze({ text: 'a shade tree and a worn bench mark the ground where people meet', twinOf: 'workshops, shrines, and meeting halls crowd the approaches to the agora', needs: Object.freeze(['tier: ≤ hamlet']) }),
   ]),
+  'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.': Object.freeze([
+    Object.freeze({ text: 'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.', needs: Object.freeze(['market', 'tier: ≥ town']) }),
+    Object.freeze({ text: 'Families on the move and families that stay barter with one another.', twinOf: 'Seasonal markets connect mobile producers to settled grain, metalwork, textiles, and administration.', needs: Object.freeze(['tier: ≤ village']) }),
+  ]),
 });
 
 export const CULTURE_PROFILE_KEYS = Object.freeze(Object.keys(CULTURE_PROFILES));
@@ -761,7 +765,7 @@ export function resolveCultureProfileKey(value) {
 /**
  * @typedef {object} KnownFacts what the configuration answers before the roster exists (W2-FIX-DATA-2 item 4)
  * @property {(row: unknown) => boolean} refuses true when an atom the row declares is ANSWERED false by those facts (the
- *   tier); an atom they cannot answer (walls, a market, a house) is not a refusal here: the print side reads it
+ *   tier and the terrain); an atom they cannot answer (walls, a market, a house) is not a refusal here: the print side reads it
  */
 
 /**
@@ -872,6 +876,48 @@ export function materializeCulturalIdentity(culture, rng = null, known = null) {
     socialTexture: `${first.socialTexture} ${second.socialTexture}`,
     architecturalDetail: `${first.architecturalDetail}; ${second.architecturalDetail}`,
   });
+}
+
+/** The fields that carry one drawn line each, beside the profile list it was drawn from. */
+const LINE_LISTS = Object.freeze(/** @type {const} */ ([
+  ['builtForm', 'builtForm'], ['civicPattern', 'civicPattern'], ['exchangePattern', 'exchangePattern'], ['foodways', 'foodways'],
+  ['sacredLife', 'sacredLife'], ['defensePattern', 'defensePattern'], ['socialTexture', 'socialTexture'], ['architecturalDetail', 'architecturalDetails'],
+]));
+
+/**
+ * THE CULTURE'S LINES HELD TO THE FINISHED RECORD. They are drawn before any house stands, so a line may name a market,
+ * a court or a militia the place never got: there it gives way, without a roll, to its twin or to the next line of its
+ * list that is true here (`resolveKnown`). Where none is, the line stays and the pages leave it out, as before.
+ * @template {Record<string, any> | null | undefined} T
+ * @param {T} identity the record's `culturalIdentity` @param {() => unknown} facts the finished record's facts
+ * @returns {T}
+ */
+export function identityAtFinalFacts(identity, facts) {
+  if (!identity) return identity;
+  /** @type {any} */ let held;
+  const known = { refuses: (/** @type {unknown} */ row) => { const d = declarationOf(row); return (d.needs.length || d.excludes.length) > 0 && !declarationAdmits(d, (held ??= facts()), { crisisScoped: false }).admitted; } };
+  const settled = (/** @type {string} */ key, /** @type {string} */ list, /** @type {string} */ text) => {
+    const values = CULTURE_PROFILES[key]?.[list] || [];
+    const row = values.find((/** @type {any} */ v) => textOf(v) === text);
+    return row === undefined ? text : textOf(/** @type {any} */ (resolveKnown(row, values, known)));
+  };
+  /** @type {Record<string, string>} */ const moved = {};
+  for (const [field, list] of LINE_LISTS) {
+    const text = identity[field];
+    if (typeof text !== 'string' || !text) continue;
+    let line = text;
+    if (identity.key !== 'mixed') line = settled(identity.key, list, text);
+    else if (Array.isArray(identity.sourceKeys)) {
+      // a blend joins two profiles' lines: each half is held to its own
+      const [a, b] = identity.sourceKeys; const gap = field === 'architecturalDetail' ? '; ' : ' ';
+      const opens = (/** @type {any} */ row) => text.startsWith(`${textOf(row)}${gap}`);
+      const rows = CULTURE_PROFILES[a]?.[list] || [];
+      const row = rows.find(opens) || Object.values(CULTURE_LINE_SIBLINGS).flat().find((twin) => opens(twin) && rows.some((/** @type {any} */ v) => textOf(v) === twin.twinOf)); // a small place's twin counts too
+      if (row) line = `${settled(a, list, textOf(/** @type {any} */ (row)))}${gap}${settled(b, list, text.slice(textOf(/** @type {any} */ (row)).length + gap.length))}`;
+    }
+    if (line !== text) moved[field] = line;
+  }
+  return Object.keys(moved).length ? Object.freeze({ ...identity, ...moved }) : identity;
 }
 
 /**

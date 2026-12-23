@@ -83,6 +83,10 @@ export const ARRIVAL_SENSES = Object.freeze([
       { text: (n) => `Soot from the forges has darkened the house fronts of ${n} nearest the smithies.`, needs: ['institution: smith', 'tier: ≥ town'] },
       { text: () => 'More than one person you pass has the burn-scarred hands of someone who works at a forge.', needs: ['institution: smith', 'tier: ≥ town'] },
       { text: () => 'Old horseshoes and broken tools lie in a pile behind a smithy, waiting to go back into the fire.', needs: ['institution: smith', 'tier: ≥ town'] },
+      // A village or smaller has one forge: these twins say the same of it, so its first trade is not left out of the scene
+      { text: (n) => `One smithy stands in ${n}, its front dark with soot.`, twinOf: 'Soot from the forges has darkened the house fronts of {name} nearest the smithies.', needs: ['institution: smith'], excludes: ['tier: ≥ town'] },
+      { text: () => 'The smith has old burn scars on both hands, and a nod for whoever passes.', twinOf: 'More than one person you pass has the burn-scarred hands of someone who works at a forge.', needs: ['institution: smith'], excludes: ['tier: ≥ town'] },
+      { text: () => 'Old horseshoes and broken tools lie in a pile behind the smithy, waiting to go back into the fire.', twinOf: 'Old horseshoes and broken tools lie in a pile behind a smithy, waiting to go back into the fire.', needs: ['institution: smith'], excludes: ['tier: ≥ town'] },
     ] },
   // ARMS speaks only where the settlement EXPORTS weapons or armour (no `lines`, so it is never a candidate on a
   // smithy alone): the owner's own example, "if a big part of their output is in making military weapons".
@@ -370,6 +374,7 @@ export const ARRIVAL_SENSES = Object.freeze([
     ],
     dominant: [
       { text: () => 'Spice and drying herbs scent every lane, and the stalls are piled with them.', needs: ['market', 'trade at work: spice'], excludes: ['crisis: hunger', 'crisis: under_siege'] }, // BAR6-SCENES (LAW 6 rule 6b, 2026-11-16) (REVIEW-WIDE-6 C15780): spice made here, sold, or brought in past no siege; no stalls piled under a famine or a siege
+      { text: () => 'A few bundles of herbs hang drying by a doorway, and their scent carries some way down the lane.', twinOf: 'Spice and drying herbs scent every lane, and the stalls are piled with them.', excludes: ['market'] }, // where no market stands
       { text: () => 'A few bundles of drying herbs hang by the stalls, and there is little else to scent the lanes.', twinOf: 'Spice and drying herbs scent every lane, and the stalls are piled with them.', needs: ['market'] }, // BAR6-SCENES (LAW 6 rule 6b, 2026-11-16): its twin
       { text: () => 'Sacks of herbs and spices stand open in the doorways, and the smell of them clings to your clothes.', needs: ['trade at work: spice'] }, // BAR6-SCENES (LAW 6 rule 6b, 2026-11-16): the spice is made here, sold, or brought in past no siege (a line a fact can make false leaves the colour mark)
       { text: () => 'A doorway here and there sells remedies, and the bitter smell of them reaches the lane.', twinOf: 'Sacks of herbs and spices stand open in the doorways, and the smell of them clings to your clothes.' }, // BAR6-SCENES (LAW 6 rule 6b, 2026-11-16): its twin // R-AO (CENSUS-2f); TAIL-HISTORY-3 (the chair's Y14, the arrival pool's measure): no carts where no route reaches (2 of 12): reworded, the colour mark kept
@@ -537,7 +542,7 @@ export const ARRIVAL_PEOPLE = Object.freeze({
   west_african: [
     { text: () => "A singer stands at a compound's gate and calls out a family's praise names until someone inside sends out a gift.", crisis: ['any'] }, // a family's praise sung
     { text: () => 'Kola nuts are broken and shared round before anyone speaks of business.', needs: ['market'] }, // kola shared before business
-    { text: () => "A woman sells shea butter by the scoop from a mat beneath the market's shade tree.", needs: ['market'], excludes: ['crisis: hunger'] }, // shea butter at a market under a tree
+    { text: () => "Women sell from mats in the shade of a great tree, and each has her own place there.", needs: ['market'], excludes: ['crisis: hunger'] }, // the market a women's place, under a tree
     { text: () => 'Pack animals are unloaded in a yard, and slabs of salt are stacked against its wall.', excludes: ['crisis: under_siege', 'route: isolated'] }, // a caravan unloading salt
   ],
   // CULTURES WIRE 1: the East-African-inspired culture's lines, from the research's PROFILE.md arrival beats (each named beside it)

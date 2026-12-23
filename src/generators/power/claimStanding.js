@@ -134,7 +134,9 @@ const CLAIM_RUNGS = Object.freeze([
     'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.',
   ].map((claim) => ({ claim, minor: merchantRung, suppressed: () => MERCHANTS_AT_MARGINS })),
   // TAIL-POWERS batch 2 (P1): the merchants' own lower rungs, read at Suppressed (true at Minor, so left there)
-  ...[LOCAL_MERCHANTS, LEADING_LOCAL_MERCHANTS, 'The established merchants fund civic works and expect council access in return.']
+  // (the port's and the crossroads' merchants are matched by their openings: their words are rulingStructure.js's own)
+  ...[LOCAL_MERCHANTS, LEADING_LOCAL_MERCHANTS, 'The established merchants fund civic works and expect council access in return.',
+    /^Maritime traders and factor houses [^.]*\./, /^Market merchants who profit from [^.]*\./]
     .map((claim) => ({ claim, minor: () => null, suppressed: () => MERCHANTS_AT_MARGINS })),
   // TAIL-POWERS batch 2 (P1): the craft guilds' ladder (rulingStructure.js), read at the label; matched by pattern (the
   // house's word is the rulingStructure.js line's own, declared there), as the church claims are
