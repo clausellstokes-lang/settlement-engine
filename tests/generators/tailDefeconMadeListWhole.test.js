@@ -29,6 +29,8 @@ import { RESOURCE_CHAINS } from '../../src/data/goods/chains.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-36 -> r2r-village-104
+// RE-AIMED 2026-12-23 (DIAL 5; the trades' own chance and the budget of houses, 3d53e4737e): the good is listed again on each new GONE_A town when the houses'
+// table is lifted: r2r-town-21 -> 47, r2r-town-19 -> 49, r2r-village-14 -> 130; KEEP_A r2r-village-55 -> r2r-town-33 (its Dyer)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -57,10 +59,10 @@ const GONE_A = [
   // RE-KEYED BY IDENTITY (SEAM-ECON item 6, 2026-11-17; BRIEF-BAR6-SEAM rule S5): BAR6-RECORD's declared cure (b) lists the
   // leatherworkers' goods only beside a cobbler, so this town (a tanner, no cobbler) no longer makes its sibling 'Leather
   // goods'; the same town and the same unmade good are kept, beside a good it still makes (its cooper's).
-  ['r2r-town-21', 'Arrows (sheaf)', 'Barrels and containers'],          // no bowyer
+  ['r2r-town-47', 'Arrows (sheaf)', 'Barrels and containers'],          // a Cooper, no bowyer
   ['r2r-village-6', 'Dyed cloth', 'Preserved foods'],                   // a Tailor, no dyer
-  ['r2r-town-19', 'Dyed cloth', 'Finished clothing'],                   // Weavers and a Tailor's guild, no dyer
-  ['r2r-village-14', 'Hospitality for travellers', 'Salted fish'],      // no inn, tavern, alehouse, bath, waystation
+  ['r2r-town-49', 'Dyed cloth', 'Finished clothing'],                   // Weavers and a Tailor's guild, no dyer
+  ['r2r-village-130', 'Hospitality for travellers', 'Ale (barrel)'],     // no inn, tavern, alehouse, bath, waystation
   ['r2r-village-26', 'Hospitality for travellers', 'Medical care (basic)'], // a divine Healer, no inn
   ['r2r-hamlet-6', 'Quality tools and weapons', 'iron'],                // no smith or metalworker
   ['r2r-hamlet-40', 'Advanced weapons and armor', 'Honey and beeswax'], // no smith or metalworker
@@ -72,7 +74,7 @@ const GONE_A = [
 const KEEP_A = [
   ['r2r-village-104', 'Barrels and containers', 'Cooper'],
   ['r2r-village-29', 'Bows and crossbows', 'Bowyer'],
-  ['r2r-village-55', 'Dyed cloth', 'Dyer'],
+  ['r2r-town-33', 'Dyed cloth', 'Dyer'],
 ];
 
 /** (b) (seed, the raw the record names unexploited, a good the town still makes) */

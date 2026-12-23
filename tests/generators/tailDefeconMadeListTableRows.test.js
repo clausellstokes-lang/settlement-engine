@@ -19,6 +19,8 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
+// RE-AIMED 2026-12-23 (DIAL 5; the trades' own chance and the budget of houses, 3d53e4737e): the lowest of the pool where the house stands and the good is made:
+// r2r-metropolis-19 -> 25 (its Glassmakers' two goods), r2r-town-12 -> 42 (its Weavers' fine wool cloth)
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -62,10 +64,10 @@ const KEEP = [
   ['r2r-town-19', 'processed textiles', 'Weavers'],
   ['r2r-town-0', 'Processed textiles', 'Weavers'],
   ['r2r-village-6', 'Finished clothing', 'Tailor'],
-  ['r2r-metropolis-19', 'glass', 'Glassmakers'],
-  ['r2r-metropolis-19', 'Window glass', 'Glassmakers'],
+  ['r2r-metropolis-25', 'glass', 'Glassmakers'],
+  ['r2r-metropolis-25', 'Window glass', 'Glassmakers'],
   ['r2r-town-15', 'pottery', 'Potter'],
-  ['r2r-town-12', 'Fine wool cloth', 'Weavers'],
+  ['r2r-town-42', 'Fine wool cloth', 'Weavers'],
 ];
 /** the export side: (seed, the good no house makes, a good the town still exports) */
 const GONE_EXPORT = [
