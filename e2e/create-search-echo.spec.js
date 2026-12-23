@@ -335,7 +335,10 @@ test.describe('every key\'s echo comes first (Chromium, 1440)', () => {
       expect(keyFrameMoves(frames, moves), `from ${depth}: never in a key's own frame`).toEqual([]);
       expect(moves.filter((m, k) => moves.findIndex((o) => o.v === m.v) !== k), `from ${depth}: never twice for one key`).toEqual([]);
       expect(seen.inView, `from ${depth}: once the text stands, a matching row stands whole in the window`).toBeGreaterThan(0);
-      expect(seen.folds.find((f) => f.shows)?.id, `from ${depth}: the first fold that shows a match`).toBe('services');
+      // RE-AIMED: Institutions shows a match too now (row 320, 47130622a8: the
+      // houses are searched by the names they print, "Grand temple" among them);
+      // OLD Services the first fold that shows one; NEW both, Institutions first as it stands first in the section
+      expect(seen.folds.filter((f) => f.shows).map((f) => f.id), `from ${depth}: the folds that show a match`).toEqual(['institutions', 'services']);
       await clearField(page);
     }
     // at the section's top, a match stands in the window from the first key on: the page never moves
