@@ -71,7 +71,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // Caesar and Cassia Severus; r2r-hamlet-5, Panteleimon Akropolites and Dionysios Chomatenos)
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-147)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-158 on the ties lane)
-  ['r2r-hamlet-139', 'Yao Xue and Qi Yi sit on opposite sides of most questions and vote together'], // one power in common
+  // RE-AIMED 2026-12-23 (a town one person rules draws no council's tie, `people/ties.js`): the lowest r2r-hamlet of 400 that prints it now, under an Elder Council (was r2r-hamlet-139, Yao Xue and Qi Yi)
+  ['r2r-hamlet-143', 'Ah Tzam Pech and Ix Kukul Chay sit on opposite sides of most questions and vote together'], // one power in common
   // RE-AIMED BY THE GROWN HEADS (TIES 3, the chair's ruling (a) of 2026-12-21, change (iii)): the lowest of its family that holds the claim now (was r2r-hamlet-52)
   // MEASURED ON THE WORDS BASE (the ties lane and the names lanes both moved this witness): the lowest of its family that holds the claim on the merged tree (was r2r-hamlet-174 on the ties lane)
   ['r2r-hamlet-9', 'Willibert Köhler voted against Albolt on a small matter last week.'], // one power in common

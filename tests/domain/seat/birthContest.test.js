@@ -3,7 +3,7 @@
  * legitimacy, and not always the strongest. The mark adds nothing to a power's figure.
  */
 import { describe, expect, test } from 'vitest';
-import { FOLK_WEIGHT, OFFICE_WEIGHT, oldOrderOf, seatOf, strongMagicWeight } from '../../../src/domain/seat/seatContest.js';
+import { FOLK_WEIGHT, OFFICE_WEIGHT, oldOrderOf, whyOnTheList, seatOf, strongMagicWeight } from '../../../src/domain/seat/seatContest.js';
 
 const seat = (own, over = {}) => seatOf({ own: { folk: 23, ...own }, office: 22, houses: [], legitimacy: 1, ...over });
 
@@ -65,5 +65,25 @@ describe('the contest', () => {
     }
     for (const tier of ['village', 'town']) expect(strongMagicWeight(100, tier)).toBeCloseTo(18, 9);
     for (const tier of ['thorp', 'hamlet']) expect(strongMagicWeight(100, tier)).toBe(0);
+  });
+});
+
+describe('the reason asked again on the finished list', () => {
+  const ask = (why, own, others, more = {}) => whyOnTheList(why, { own, others, trusted: false, ...more });
+  const MOVES = ['alone', 'strongest', 'none_stronger', 'old_order', 'good_name', 'old_order_over'];
+  test('alone only where no other power stands', () => {
+    for (const why of MOVES) expect(ask(why, 40, []), why).toBe('alone');
+  });
+  test('else what the figures and the trust say', () => {
+    for (const why of MOVES) {
+      expect(ask(why, 40, [30, 20]), why).toBe('strongest');
+      expect(ask(why, 30, [20, 40]), why).toBe('old_order_over');
+      expect(ask(why, 30, [20, 40], { trusted: true }), why).toBe('good_name');
+      expect(ask(why, 30, [30]), why).toBe(why === 'none_stronger' ? 'none_stronger' : 'old_order');
+    }
+    expect(ask('strongest', 30, [30], { kept: false })).toBe('none_stronger');
+  });
+  test('an occupation, a lost trust and no reason stay', () => {
+    for (const why of ['occupied', 'bad_name', null]) for (const others of [[], [10], [90]]) expect(ask(why, 40, others)).toBe(why);
   });
 });

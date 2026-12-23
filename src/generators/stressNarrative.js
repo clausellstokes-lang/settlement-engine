@@ -25,6 +25,7 @@
  */
 import { drawDeclared, resolveSiblingSentences } from '../domain/facts/drawDeclared.js';
 import { atomHolds } from '../domain/facts/factVocabulary.js';
+import { factsOf } from '../domain/facts/factsOf.js';
 
 /**
  * #8 (STYLE-RULINGS §1(b), WAVE-RULINGS item 8; W4 PEOPLE second seat 2026-11-07): the migration's crisis
@@ -196,10 +197,8 @@ const RENDERERS = {
   // re-read renders this again after the last roster write (assembleSettlement.js, THE LATE RE-READ). Anything else
   // (refused, unanswered, no facts) keeps the plain line, true in every insurgency. No draw.
   insurgency: (name, _roll, facts) => {
-    const h = name || "the settlement";
-    return facts && atomHolds('rival power', facts) === true
-      ? "A strong power in " + h + " has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits."
-      : "Some in " + h + " have stopped obeying the government. They stall, their taxes go unpaid, and they wait.";
+    const { strong, plain } = insurgencyLinesOf(name);
+    return facts && atomHolds('rival power', facts) === true ? strong : plain;
   },
 
   // religious_conversion: three wordings, picked by the name's length (an H modulus). Variants 0
@@ -345,4 +344,30 @@ function RELIGIOUS_CONVERSION_VARIANTS(s) {
     { id: 1, needs: ['institution: temple'], text: "The religious community of " + s + " has fractured. Both sides claim the legitimate succession. Both hold services. Both have a priest who will not acknowledge the other. The congregation has been forced to choose, and some of them have chosen neither." },
     { id: 2, text: "An outside authority is requiring " + s + " to convert. The governing power has formally complied. The population's compliance is more varied, more private, and more complicated than the official record shows." },
   ];
+}
+
+/** The insurgency's two lines: with a rival of standing, and without one. @param {string|undefined} name */
+function insurgencyLinesOf(name) {
+  const h = name || "the settlement";
+  return {
+    strong: "A strong power in " + h + " has stopped obeying the government. Its people stall, its taxes go unpaid, and it waits.",
+    plain: "Some in " + h + " have stopped obeying the government. They stall, their taxes go unpaid, and they wait.",
+  };
+}
+
+/**
+ * THE INSURGENCY READ ONCE MORE (the chair, 2026-12-23): the powers' shares move after the assembly's late re-read, and the strong
+ * line needs a rival of standing on the FINISHED record. No draw. Only one of the two lines above is ever replaced (a summary a
+ * maker wrote stays), and only where the other one is now the true one.
+ * @param {any} settlement the finished record, mutated in place
+ */
+export function settleInsurgencyToRecord(settlement) {
+  const { strong, plain } = insurgencyLinesOf(settlement?.name);
+  for (const held of [settlement?.stress, settlement?.stressors]) {
+    for (const e of Array.isArray(held) ? held : [held]) {
+      if (e?.type !== 'insurgency' || (e.summary !== strong && e.summary !== plain)) continue;
+      const line = renderStressSummary('insurgency', settlement.name, null, e.direction, factsOf(settlement));
+      if (line !== e.summary) e.summary = line;
+    }
+  }
 }
