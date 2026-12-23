@@ -214,6 +214,8 @@ describe('A5 — the support queue for a support account (T9)', () => {
     try {
       const AdminPanel = (await import('../../src/components/AdminPanel.jsx')).default;
       render(<AdminPanel onBack={() => {}} />);
+      // RE-AIMED (RUN 13, 2026-12-23, ee73527b65): /admin opens on Overview; the queue stands under the tab "Accounts and support".
+      fireEvent.click(await screen.findByRole('button', { name: 'Accounts and support' }));
       expect(screen.getByRole('heading', { level: 2, name: 'Support Queue' })).toBeTruthy();
       await openTicket();
       fireEvent.click(screen.getByRole('button', { name: /^claim$/i }));
