@@ -348,7 +348,7 @@ export function goalContextOf(settlement, cards, relationships) {
     reads: null,
     // GR1 (GOALS-1, the chair's rule): every `cellCandidates` call's id (its candidates' rotation group), and the reserve
     // lines' candidates of each call, filed apart from the draw (`GOAL_RESERVE_LINES`)
-    calls: { n: 0 }, cardsNamed: cardsByName(byId.values()), /** a cell's admitted lines, by pool (`admittedIn`) @type {Map<string, AdmittedLine[]>} */ admitted: new Map(),
+    calls: { n: 0 }, cardsNamed: cardsByName(byId.values()), /** a cell's admitted lines, by pool (`cellCandidates`) @type {Map<string, AdmittedLine[]>} */ admitted: new Map(),
     /** @type {Map<number, Candidate[]>} */
     reserve: new Map(),
     // the handler's agents: handler id → [{ agent, archetype }] (the agent's covert handler tie names the kind)
@@ -471,12 +471,6 @@ function personCardsOf(slots, ctx) {
 }
 
 /** @typedef {{ template: string, named: string[], notes: Rec[] }} AdmittedLine a line the record's facts admit: its template, the slots it names, its ledger notes */
-/** The lines of a cell the facts admit, asked once a deal (the facts are one reading for the whole context). @param {unknown[]} lines @param {string} poolId @param {boolean} counted @param {GoalContext} ctx @returns {AdmittedLine[]} */
-function admittedIn(lines, poolId, counted, ctx) {
-  const key = `${counted ? 'cell' : 'reserve'}:${poolId}`; const known = ctx.admitted.get(key); if (known) return known;
-  const out = lines.flatMap((line) => { const { result: kept, notes } = quiet(() => filterDeclared([line], { facts: ctx.facts, poolId, surface: 'npcs' })); return kept.length ? [{ template: templateOf(kept[0]), named: slotsIn(templateOf(kept[0])), notes }] : []; });
-  ctx.admitted.set(key, out); return out;
-}
 /**
  * Every line of a cell the record fills and admits, unheld: the candidates of one sub-kind. GR1: every candidate carries
  * its WORDING and this call's id (`call`, its rotation group); the reserve lines of the cell (`GOAL_RESERVE_LINES`) are
@@ -511,7 +505,17 @@ function cellCandidates(family, kind, vantage, slots, ctx, held, extra = {}) {
   const build = (counted) => {
     /** @type {Candidate[]} */
     const out = [];
-    for (const { template, named, notes } of admittedIn(counted ? cell : reserve, poolId, counted, ctx)) {
+    // the lines the facts admit, asked once a deal (the facts are one reading for the whole context); the pool is named here, beside its
+    // door, where the instrument of the presumed words follows it
+    const key = `${counted ? 'cell' : 'reserve'}:${poolId}`; const known = ctx.admitted.get(key); const admitted = known ?? [];
+    if (!known) {
+      for (const line of counted ? cell : reserve) {
+        const { result: kept, notes } = quiet(() => filterDeclared([line], { facts: ctx.facts, poolId, surface: 'npcs' }));
+        if (kept.length) admitted.push({ template: templateOf(kept[0]), named: slotsIn(templateOf(kept[0])), notes });
+      }
+      ctx.admitted.set(key, admitted);
+    }
+    for (const { template, named, notes } of admitted) {
       // NAMES-3 (CV7): a line's agreement forms (`{power|it|them}`) take their power's own number, from the record's name
       const agreed = template.includes('|') ? fillAgreement(template, slots) : template;
       // NAMES-1 (CN2): a person's later mention in the line is a pronoun, a surname, a role or a given name
