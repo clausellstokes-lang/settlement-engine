@@ -125,6 +125,13 @@ describe('the rendered-dossier arm: one planted fault per row', () => {
       expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · strong military presence', `${label}:Fortress`)), label).toEqual([]);
       expect(pageCensusFindings({ tier: 'town' }, ov('Town · Council · a quiet place', `${label}:Fortress`)), label).toEqual([]);
     }
+    // P16three (RUN 9, 2026-12-23), positive control: a face's own line stands between it and the next; three faces read nothing, two red, and a
+    // "Third" that stands past the panel's next head is not the ruling three's
+    const three = (/** @type {string[]} */ ...lines) => pageCensusFindings({ tier: 'town' }, { 'Systems/Power': ['The ruling three of Brindle', ...lines] }).map((f) => f.row);
+    const [head, lends, second, third] = ['Head · the Elder · also in the Merchants', 'The Elder heads Brindle and also holds a full share in the Merchants.', 'Second · the Priest', 'Third · the Reeve'];
+    expect(three(head, lends, second, third, 'The hall')).toEqual([]);
+    expect(three(head, lends, second, 'The hall')).toEqual(['P16three']);
+    expect(three(head, lends, second, 'The hall', third)).toEqual(['P16three']);
     // P17 (CURES AFTER 20), positive control: the roll's goods stand one to a line; a service far down the list reds, a list of goods reads nothing,
     // and a service in the roll BEFORE it (Exports) or the line after its end (Food security) is not read as produced here
     const prod = (/** @type {string[]} */ ...lines) => ({ 'Systems/Economics': ['Exports', ...lines] });
