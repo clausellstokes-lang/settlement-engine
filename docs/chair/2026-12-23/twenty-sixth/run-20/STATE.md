@@ -30,3 +30,6 @@ F3. The guide's line on a West African or East African place says a market, a hi
 - Untrue: of the 105 such places among the census's 720, 47 have no market; 45 of the 53 East African ones stand on no hills; 89 of the 105 are ruled by no lord and no crown.
 - Writer: src/domain/summary/settlementQuickGuide.js, SCOPE_PHRASE west_african and east_african. The eleven older cultures' clauses are each read against the record (scopeAgainstRecord, scopeAtSize, scopeAgainstRoster, scopeAgainstRule); the two new ones are read by none.
 - Smallest cure: read the same four facts for them, by the file's own ways. Only pages print it: cured on this lane, see CURED ON THE SITE.
+
+## CURED ON THE SITE
+- F3, src/domain/summary/settlementQuickGuide.js (scopeAgainstRule): the two African guide lines name a market, the hills, a ruler with a titled council and a travelling court only where the record holds them; under an occupation they name the occupier, as every other culture's line does. The authored phrases stand whole. No forged letter moves (no file under src/generators or src/data reads this module). Guard: tests/domain/scopeLineNewCultures.test.js, red before, green after.
