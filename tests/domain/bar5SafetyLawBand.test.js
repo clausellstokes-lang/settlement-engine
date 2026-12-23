@@ -61,7 +61,8 @@ const CENSUS_SMALL = [
 ];
 /** The read towns of REVIEW-BAR-5 the audit found the rule in (its sixty: C42116 and its two siblings), and the wide read's
  * four cities the chair named (18:20 UTC: "crimes carry real consequences", "arrested, heard and held" under Collapsed). */
-const READ = ['bar0-village-famine-rand-24', 'bar0-hamlet-calm-rand-21', 'bar0-hamlet-under_siege-rand-21',
+// RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-village-famine-rand-24, which draws another line now; the lowest of its family that draws C42116's line under a collapsed law
+const READ = ['bar0-village-famine-rand-0', 'bar0-hamlet-calm-rand-21', 'bar0-hamlet-under_siege-rand-21',
   'bar0-city-under_siege+famine-rand-30', 'bar0-city-under_siege+famine-rand-32', 'bar0-city-under_siege+famine-rand-36', 'bar0-city-under_siege+famine-rand-37'];
 const SAMPLE = [...CENSUS_SMALL, ...READ];
 /** The whole of the census's 720, for the row's band before and after the chair's ruling LB2. */
@@ -130,7 +131,7 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
   }, 900_000);
 
   test('(c) the positive control: C42116, its stored line fires beside its row; the printed line is its twin', () => {
-    const t = town('bar0-village-famine-rand-24');
+    const t = town('bar0-village-famine-rand-0');
     const stored = t.economicState.safetyProfile.guardEffectivenessDesc;
     expect(rowPrinted(t), 'C42116: the page prints the law collapsed').toBe('Law & order · Collapsed');
     expect(stored, 'C42116: the draw is not moved').toBe(NO_WATCH_SMALL[3]);
