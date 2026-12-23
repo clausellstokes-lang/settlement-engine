@@ -29,8 +29,13 @@ function resolvedBefore(/** @type {any} */ name, /** @type {any} */ settlement) 
 }
 
 describe('a town born now: its Merchants and Artisans find their houses', () => {
-  const town = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-2', customContent: {} });
+  // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): c24-town-2 keeps no merchant guilds house now; c24-town-4 is the lowest that keeps both houses and both powers
+  const town = generateSettlementPipeline({ settType: 'town' }, null, { seed: 'c24-town-4', customContent: {} });
   const names = town.powerStructure.factions.map((/** @type {any} */ f) => f.faction);
+
+  test('premise: both guild houses stand', () => {
+    for (const house of [/^Merchant guilds \(/, /^Craft guilds \(/]) expect(town.institutions.some((/** @type {any} */ i) => house.test(i.name)), String(house)).toBe(true);
+  });
 
   test('the born town holds the new names and the guild houses (the case stands on a real birth)', () => {
     expect(names).toContain('Merchants');
