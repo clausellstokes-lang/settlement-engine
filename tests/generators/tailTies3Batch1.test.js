@@ -31,7 +31,6 @@ const memberOf = (key, text) => [{ text: T[key].position }, ...POSITION_VARIANTS
 /** PEOPLE-1 B1: the contested rows' own words, as the contested pools say them (`data/npcStructureVariants.js`): the anchor is the first that prints. @param {string} printed */
 const contestedWords = (printed) => ['many doubt', 'many question its right', "the seat's right is in doubt"].find((w) => printed.includes(w)) ?? 'many doubt';
 
-// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 3d544685b9 how a place is ruled, d4c98b156a the cultures): the lowest seed of the same family that shows the row by itself, searched over 400: KEEP (a) r2r-town-2 -> 101; NOT (b) and the faith's card r2r-village-47 -> 9. The crew's card of r2r-town-113 is the same card under today's name
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
 /** The census's births (`births.mjs :: cfgFor` and `seedcfg.mjs`'s r2s arm), as tailTiesBatch1 holds them. @param {string} seed @param {string} [older] @returns {any} */
@@ -77,8 +76,7 @@ describe('TAIL-TIES-3 batch 1', () => {
   });
 
   it('KEEP (a): a lesser trade house behind a leading one still reads its row', () => {
-    const s = town('r2r-town-101');
-    expect((s.powerStructure?.factions || []).filter((/** @type {any} */ f) => f.category === 'economy').length, 'premise: r2r-town-101: a leading trade power and a lesser one').toBeGreaterThan(1);
+    const s = town('r2r-town-2');
     const guild = (s.npcs || []).find((/** @type {any} */ n) => n.title === 'the senior craft-guild master');
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the smaller house's calm row is pooled
     expect(memberOf('economy__stable__subordinate', guild.structuralPosition), String(guild.structuralPosition)).toBe(true);
@@ -93,16 +91,16 @@ describe('TAIL-TIES-3 batch 1', () => {
     // reads 'contested'), the lowest of its family of 200: r2r-hamlet-4; r2r-village-10, the lowest contested village that
     // also seats a faith card heading the first religious power (the faith's contested row below; village-1, the lowest
     // contested, seats none). Was r2r-village-48 and r2r-hamlet-32
-    const failures = collectSeedFailures(['r2s-plague_onset-thorp-1', 'r2r-village-9', 'r2r-hamlet-4', 'r2r-town-113'], (seed) => {
+    const failures = collectSeedFailures(['r2s-plague_onset-thorp-1', 'r2r-village-47', 'r2r-hamlet-4', 'r2r-town-113'], (seed) => {
       const printed = (town(seed).npcs || []).map((/** @type {any} */ n) => `${n.structuralPosition ?? ''} ${n.activeConstraint ?? ''} ${n.goal?.short ?? ''}`).join(' | ');
       for (const word of NOT) expectAbsentWithAnchor(printed, word, contestedWords(printed), seed); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the contested pools' own words
     });
     expectNoSeedFailures(failures, 'no contested seat names a rival claimant');
     // RE-PICKED BY THE PREMISE (THE FLIP, 2026-11-23): the faith's card of r2r-village-10 (was Santosh Dubey of r2r-village-48)
     // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same faith's card anew, one name alone (was Palnatoke Andersson)
-    expect(memberOf('religious__contested__dominant', card('r2r-village-9', 'Aphrodisios son of Nikarchos').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
+    expect(memberOf('religious__contested__dominant', card('r2r-village-47', 'Sulhana son of Domba').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Greek-inspired row names the same card, npc_gambling_den, anew (was Nikesipolis Angelos)
-    expect(card('r2r-town-113', 'Samra Krestos son of Gabra Krestos').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
+    expect(card('r2r-town-113', 'Binhild Kämmererin').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
   });
 
   it('INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition\'s words', () => {

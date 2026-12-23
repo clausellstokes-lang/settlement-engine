@@ -21,7 +21,6 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): r2r-hamlet-4 -> r2r-hamlet-78, found by a plant that lets every line about a council or a vote through: the town where the real gate turns that very tie from the line; the lowest seed of the same family that prints the line: r2r-town-1 -> r2r-town-3, r2r-city-3 -> r2r-city-6, r2r-village-0 -> r2r-village-45, r2r-city-8 -> r2r-city-9, r2r-village-3 -> r2r-village-0
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-hamlet-38 -> r2r-hamlet-4, r2r-hamlet-47 -> r2r-hamlet-6, r2r-town-40 -> r2r-town-2, r2r-town-40 -> r2r-town-7, r2r-town-5 -> r2r-town-8, r2s-famine-town-2 -> r2s-famine-town-1, r2r-town-15 -> r2r-town-1, r2r-city-1 -> r2r-city-3, r2r-village-50 -> r2r-village-0, r2r-city-0 -> r2r-city-7, r2r-city-1 -> r2r-city-8, r2r-village-21 -> r2r-village-3
 
-// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 3d544685b9 how a place is ruled): the lowest seed of the same family that shows the row by itself, searched over 400: KEEP r2r-town-3 -> 10, r2r-city-6 -> 7, r2r-village-45 -> 53; DEBT r2r-village-0 -> 1
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The reader's births (`births.mjs :: cfgFor`), verbatim. @param {string} seed @returns {any} */
 const born = (seed) => {
@@ -47,14 +46,14 @@ const COUNCIL_NOT = [
 ];
 /** a body rules: the line still prints */
 const COUNCIL_KEEP = [
-  ['r2r-town-14', 'at the next council session'], ['r2r-town-10', 'at the next council session'],
-  ['r2r-city-0', 'to audit each other\'s accounts'], ['r2r-city-7', 'to audit each other\'s accounts'],
+  ['r2r-town-14', 'at the next council session'], ['r2r-town-3', 'at the next council session'],
+  ['r2r-city-0', 'to audit each other\'s accounts'], ['r2r-city-6', 'to audit each other\'s accounts'],
   // RE-KEYED BY IDENTITY (TAIL-TIES-7, 2026-11-15): r2r-village-50 was a NOT pair under "Headman's Authority". The declared
   // move d6880513 (TAIL-POWERS-2 DA, P7 + P8: "Headman's Authority" is said only where the roster holds a headman's house),
   // brought by the join (JOIN-6 · 8, 00e8ba474), makes its governing power the "Elder Council": a body rules, and the line prints.
-  ['r2r-village-53', 'to audit each other\'s accounts'],
+  ['r2r-village-45', 'to audit each other\'s accounts'],
 ];
-const DEBT_SEEDS = ['r2r-city-7', 'r2r-city-9', 'r2r-village-1'];
+const DEBT_SEEDS = ['r2r-city-7', 'r2r-city-9', 'r2r-village-0'];
 
 describe('TAIL-TIES batch 1: the council lines need a ruling body (T1/T5); one state for the debt (T2)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });

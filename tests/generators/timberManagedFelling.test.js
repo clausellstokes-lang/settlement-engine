@@ -11,7 +11,6 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { TIMBER_MANAGED_LINE, TIMBER_PLAIN_LINE } from '../../src/generators/economy/incomeLineSiblings.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
-// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where): the lowest seed of the same family that shows the row by itself, searched over 400: r2r-city-38 -> r2r-city-9
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @param {string} seed r2r-<size>-<i> or r2s-<crisis>-<size>-<i> (the capacity reader's render5.mjs shapes) */
 const born = (seed) => {
@@ -24,7 +23,7 @@ const timber = (/** @type {any} */ s) => s.economicState.incomeSources.find((/**
 beforeAll(async () => { await loadGenerationLawPayloads(); }, 120_000);
 
 describe('(b) "managed felling" only where the felling is managed', () => {
-  for (const seed of ['r2r-hamlet-27', 'r2r-town-25', 'r2r-city-9', 'r2s-wartime-city-1']) {
+  for (const seed of ['r2r-hamlet-27', 'r2r-town-25', 'r2r-city-38', 'r2s-wartime-city-1']) {
     it(`${seed}: a shipbuilding stand nobody works takes the plain line`, () => {
       const s = born(seed);
       const names = s.institutions.map((/** @type {any} */ i) => String(i.name).toLowerCase());

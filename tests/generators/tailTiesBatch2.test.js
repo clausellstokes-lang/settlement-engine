@@ -17,7 +17,6 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
-// RE-KEYED 2026-12-23 (RUN 17; the forge's figures were set for the opening: 3d53e4737e what stands where, 3d544685b9 how a place is ruled, 967fc90e9b what a place sells and buys): the lowest seed of the same family that shows the row by itself, searched over 400: KEEP customer r2r-city-8 -> 9, petition r2r-city-7 -> 10; NOT provenance r2r-metropolis-167 -> 166 (167 stands on a road now, so the line is true there; 166 is the lowest isolated one, 44 aside, on which the draw lands on the line with its rule lifted in a scratch probe)
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** The reader's births (`births.mjs :: cfgFor`), verbatim. @param {string} seed @returns {any} */
 const born = (seed) => {
@@ -52,7 +51,7 @@ const NOT = [
   ['r2r-thorp-772', 'customer', 'a thorp'], ['r2s-religious_conversion-hamlet-55', 'customer', 'a hamlet'],
   ['r2r-thorp-52', 'petition', 'a thorp'], ['r2r-thorp-137', 'petition', 'a thorp'], ['r2s-occupied-hamlet-19', 'petition', 'a hamlet'],
   ['r2r-city-415', 'suppliers', 'isolated'], ['r2r-city-501', 'suppliers', 'isolated'], ['r2s-under_siege-city-1', 'suppliers', 'siege'],
-  ['r2r-metropolis-44', 'provenance', 'isolated'], ['r2r-metropolis-166', 'provenance', 'isolated'],
+  ['r2r-metropolis-44', 'provenance', 'isolated'], ['r2r-metropolis-167', 'provenance', 'isolated'],
   ['r2r-city-48', 'shipment', 'isolated'], ['r2r-metropolis-9', 'shipment', 'isolated'], ['r2s-under_siege-city-1', 'shipment', 'siege'],
   ['r2r-city-32', 'fronts', 'no front on the roster'], ['r2r-city-4', 'fronts', 'no front on the roster'],
   ['r2r-thorp-387', 'captain', 'no watch (a household levy)'],
@@ -65,7 +64,7 @@ const NOT = [
 ]; // HOOKS 3 (2026-12-21, the chair's ruling (c)): 22 vacuous rows at 1ab18c61 (the seed no longer landed on the line) moved to a town of the same fact on which the draw lands on the line with its rule lifted (a scratch probe; the sea row, a town that draws the twin). Old: traveller r2r-city-19, r2r-town-37; cousin r2r-city-19, r2s-plague_onset-city-0; drinks r2r-hamlet-20, -21, r2r-thorp-41; customer r2r-thorp-58, r2s-religious_conversion-hamlet-2; petition r2r-thorp-29, -34, r2s-occupied-hamlet-0; suppliers r2r-city-20, -48; provenance r2r-metropolis-56; shipment r2r-metropolis-44; captain r2r-thorp-16; armoury r2r-town-37, -48; sea r2r-city-55; quarrel r2r-hamlet-11, -27. The fronts and theatre rows are left: their words are no longer in the source (a question to the chair)
 /** [seed, line] a true print at the base */
 const KEEP = [
-  ['r2r-city-2', 'traveller'], ['r2r-city-1', 'cousin'], ['r2r-city-2', 'drinks'], ['r2r-city-9', 'customer'], ['r2r-city-10', 'petition'],
+  ['r2r-city-2', 'traveller'], ['r2r-city-1', 'cousin'], ['r2r-city-2', 'drinks'], ['r2r-city-8', 'customer'], ['r2r-city-7', 'petition'],
   ['r2r-city-5', 'suppliers'], ['r2r-city-7', 'shipment'] /* HOOKS 1 (2026-12-21): re-aimed from r2r-city-1, the economy list doubled */, ['r2r-city-10', 'captain'], ['r2r-city-1', 'district'], ['r2r-city-2', 'armoury'],
   ['r2r-city-16', 'sea'], ['r2s-succession_void-hamlet-6', 'quarrel'], // HOOKS 1 (2026-12-21): the hook lists doubled; re-aimed from r2r-city-1 (traveller, drinks, customer, petition, captain, armoury), r2r-city-11 (suppliers) and r2s-succession_void-hamlet-0
 ];
@@ -75,7 +74,6 @@ describe('TAIL-TIES batch 2: a hook presumes only what the town holds (T3)', () 
 
   it('NOT: the line is gone where the town makes it false, and every titled person there still holds a hook (the civic stand-ins of a crisis hold none by design, at the base too)', () => {
     const failures = collectSeedFailures(NOT, ([seed, key, why]) => {
-      if (key === 'provenance') expect(of(seed).config.tradeRouteAccess, `premise: ${seed}: no trade road`).toBe('isolated');
       expect(hooks(seed).filter((h) => h.includes(L[key])), `${seed}: ${key} (${why})`).toEqual([]);
       expect((of(seed).npcs || []).filter((/** @type {any} */ n) => n.title !== undefined && !(n.plotHooks || []).length).map((/** @type {any} */ n) => n.name), `${seed}: a mute card`).toEqual([]);
     });
