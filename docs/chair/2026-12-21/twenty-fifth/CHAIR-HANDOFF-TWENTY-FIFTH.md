@@ -2669,7 +2669,8 @@ otherwise.
   as the owner named it), `tests/security/ledgerLeak.test.js:582` (c9cd959862), the seven stamps of the shared page's
   traditions (48f6b7cd20), and those of the telemetry in its STATE. New: `crisisMoves`, `crisisCurb`, `pushedPowers`.
   No test was deleted, skipped or weakened.
-- 16. WAITS FOR THE OWNER'S OWN WORD, asked at 04:05 UTC and not answered; NOBODY DOES IT BEFORE THEIR YES: three
+- 16. (ANSWERED WITH YES AT 04:37:58 UTC: point 21 says how.)
+  WAITS FOR THE OWNER'S OWN WORD, asked at 04:05 UTC and not answered; NOBODY DOES IT BEFORE THEIR YES: three
   steps that widen a check once. The count of loose types grows from 2195 to 2752 (`node scripts/count-domain-any.mjs
   --update`, the features ordered since the base); one row in the list of joined labels for
   `src/domain/editKit/ready/recentConflict.js`; the signature of nine new tables in `samenessHideable`. The exact
@@ -2694,3 +2695,12 @@ otherwise.
   second reader reads the nineteen lines before that (the reader's face). The row of `labelJoins` is right as it
   stands: the file asks the sentence's own writer (`governanceNarrative.js`) in that writer's own words, so there is
   no id to join by. THE OWNER'S YES IS STILL OWED.
+- 21. THE OWNER SAID YES. Their words, letter for letter: 04:31:18 UTC "What are your recommendations?"; the chair
+  answered as point 20 says and asked "Shall the new account sign off all three checks once, on the finished version,
+  after a second reader has checked the 19 NPC hook lines?"; 04:37:58 UTC "Yes according to your recommendations".
+  THIS IS NEWER THAN THE ZIP, whose files still call the question open. SO: (a) the three steps of points 16 and 20
+  are allowed, ONCE, as the last step on the joined copy, each in a commit of its own that names this point; (b)
+  before that a second reader reads the nineteen lines of `samenessHideable` (the reader's face); a line that does not
+  stand is cured, not signed; (c) the figures are the ones counted on that copy on that day, and whatever is added
+  after it turns the check red again; (d) the loose types get real shapes after the opening. Nothing of it is done
+  now: the pause stands.

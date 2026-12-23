@@ -36,8 +36,9 @@ more.
    its pale ground (`src/styles/editKitPage.css:19`; the town pages show how); the page of the new ready lines from
    L55 on, with the 29 phrases `styleLaw` strikes reworded first; the ready texts counted under the four crises of
    R123; the Guide's sentences on crises and powers.
-6. THREE STEPS THAT WIDEN A CHECK wait for the owner's own yes (AB-24 points 16 and 20). Nobody does them before it;
-   with it, once, as the last step on the joined copy.
+6. THREE STEPS THAT WIDEN A CHECK: THE OWNER SAID YES at 04:37:58 UTC (AB-24 point 21; newer than the zip, whose files
+   still call it open): once, as the last step on the joined copy, each in a commit of its own, after a second reader
+   has read the nineteen lines of `samenessHideable`.
 7. THE JOIN'S END: quills-3, the telemetry and the recording in one copy; the size limits take the measured figures
    once; build and `node scripts/boot-smoke.mjs`; the packets; the bundles; one security run; ONE FULL RUN on GitHub's
    machines (AB-23 point 7), its reds read and cured with the 150 browser cases; the chair's own reading of every line
