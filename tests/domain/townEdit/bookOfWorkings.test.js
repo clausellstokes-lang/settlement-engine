@@ -7,6 +7,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { applyTownChange } from '../../../src/domain/townEdit/door.js';
 import { withWorkings, workTown } from '../../../src/domain/townEdit/houseWorking.js';
+import { quarrelChoices } from '../../../src/domain/townEdit/setQuarrel.js';
+import { CARD_KINDS } from '../../../src/domain/display/galleryVeil.js';
 import { loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { getFullCatalogWithTierMeta } from '../../../src/data/institutionLookups.js';
 import { TOWN_CHANGE_REQUESTS } from '../../../src/lib/engineRemote.js';
@@ -56,6 +58,23 @@ describe('the book of workings', () => {
       }
     }
   }, 120_000);
+
+  it('a conflict its maker changed stays while its crisis goes on, whatever power leaves with the institution', () => {
+    // the book keeps what a working says of the crises: without it every crisis read as ended, and the conflict left with its power
+    const must = (/** @type {any} */ s, /** @type {any} */ change) => { const done = /** @type {any} */ (applyTownChange({ settlement: s }, change)); expect([change.kind, done.ok]).toEqual([change.kind, true]); return wire(done.town.settlement); };
+    const famine = must(bornAs({ settType: 'hamlet' }, 'tq-0'), { kind: 'add-crisis', type: 'famine' });
+    const id = CARD_KINDS.conflict.idOf(famine.powerStructure.conflicts[0]);
+    const may = /** @type {any} */ (quarrelChoices(famine, id));
+    const about = may.kinds.find((/** @type {any} */ k) => k.fits && k.key !== may.about).key;
+    const theirs = must(famine, { kind: 'set-quarrel', id, from: may.from, to: may.to, about });
+    const [save, change] = [savedRow(theirs), { kind: 'remove-institution', name: 'Charcoal burner' }];
+    const own = /** @type {any} */ (applyTownChange(save, change));
+    const { conflicts, factions } = own.town.settlement.powerStructure;
+    expect(factions.map((/** @type {any} */ f) => f.faction)).not.toContain('Artisans'); // anchored: a party of the conflict that stands
+    expect(conflicts.map((/** @type {any} */ c) => c.parties)).toEqual([['Elders', 'Artisans']]);
+    expect(JSON.stringify(withWorkings([], () => true, () => applyTownChange(save, change)).answer)).toBe(JSON.stringify(own));
+    expect(JSON.stringify(cutAnswer(save, change).answer)).toBe(JSON.stringify(own));
+  }, 60_000);
 
   it('the longest ladder of the catalogue stays within the requests one change is asked by', () => {
     const names = [...new Set(Object.values(getFullCatalogWithTierMeta()).flatMap((rows) => Object.keys(rows)))];

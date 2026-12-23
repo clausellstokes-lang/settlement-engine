@@ -500,6 +500,7 @@ export function workTown(settlement, roster, { reads = [], ...opts } = {}) {
   /** @type {Rec} */
   const kept = {};
   for (const part of new Set([...WORKED_PARTS, ...reads])) if (worked[part] !== undefined) kept[part] = worked[part];
+  kept.config = { stressTypes: rec(worked.config).stressTypes }; // whether a crisis ended is read off a working (`goesWithItsPower`)
   held.answers.push(copy(kept));
   held.at += 1;
   return kept;
