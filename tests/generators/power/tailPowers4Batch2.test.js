@@ -38,7 +38,8 @@ describe("TAIL-POWERS-4 · batch 2: the seat's own line; a church of weight clai
   /** seed -> [read, the text that must NOT be written, the text written instead] */
   const CURED = /** @type {Record<string, [Function, string, string]>} */ ({
     'r2r-town-1': [gov, COUNCIL, 'Mages govern'], // Arcane Council
-    'r2r-town-13': [gov, COUNCIL, 'Military commanders'], // Military Council
+    // RE-AIMED 2026-12-23 (DIAL 5): r2r-town-13 -> r2r-town-33, the lowest r2r-town with a Town council house whose seat is a Military Council; the powers moved (3d53e4737e)
+    'r2r-town-33': [gov, COUNCIL, 'Military commanders'], // Military Council
     'r2r-town-16': [gov, COUNCIL, 'Clergy hold substantial political authority'], // Church Council
     'r2r-town-0': [gov, COUNCIL, 'systematically compromised'], // Corrupt Council
     'r2r-city-19': [all, ALL_ECCL, NOW_ECCL], // Royal Authority
@@ -52,8 +53,8 @@ describe("TAIL-POWERS-4 · batch 2: the seat's own line; a church of weight clai
     }, 120_000);
   }
 
-  /** KEEP: the council's line where the Town Council governs */
-  for (const seed of ['r2r-town-23', 'r2r-town-41']) {
+  /** KEEP: the council's line where the Town Council governs. RE-AIMED 2026-12-23 (DIAL 5): r2r-town-23 -> r2r-town-56 (41 and 56 are the lowest two); the powers moved (3d53e4737e) */
+  for (const seed of ['r2r-town-56', 'r2r-town-41']) {
     it(`KEEP ${seed}: the Town Council's own line still prints where it governs`, () => {
       expect(gov(born(seed)), seed).toContain(COUNCIL);
     }, 120_000);
