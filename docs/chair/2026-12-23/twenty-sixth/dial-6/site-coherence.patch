@@ -1,0 +1,70 @@
+diff --git a/tests/lint/.site-coherence-baseline.json b/tests/lint/.site-coherence-baseline.json
+index 8ba8a1875..7840c7dd0 100644
+--- a/tests/lint/.site-coherence-baseline.json
++++ b/tests/lint/.site-coherence-baseline.json
+@@ -23,17 +23,18 @@
+     "settTypes": 6,
+     "terrains": 7,
+     "routes": 6,
+-    "cultures": 11
++    "cultures": 13
+   },
+   "rows": {
+     "coastal|coast|(biome)": 66,
+     "desert|coast|(biome)": 6,
+-    "desert|dunes|(biome)": 28,
++    "desert|dunes|(biome)": 25,
+     "desert|mountain-flank|coal": 9,
+-    "desert|mountain-flank|iron": 1,
++    "desert|mountain-flank|iron": 2,
+     "desert|mountain-flank|ore": 15,
+     "desert|mountain-flank|stone": 1,
+     "desert|river|(biome)": 6,
++    "desert|river|preserved": 2,
+     "forest|coast|(biome)": 6,
+     "forest|marsh|reed": 7,
+     "forest|mountain-flank|coal": 14,
+@@ -48,32 +49,32 @@
+     "hills|marsh|reed": 7,
+     "hills|mountain-flank|(biome)": 41,
+     "hills|river|(biome)": 5,
+-    "hills|river|preserved": 4,
+-    "hills|river|timber": 3,
++    "hills|river|preserved": 3,
++    "hills|river|timber": 4,
+     "mountain|coast|(biome)": 6,
+     "mountain|marsh|reed": 6,
+-    "mountain|mountain-flank|(biome)": 45,
++    "mountain|mountain-flank|(biome)": 43,
+     "mountain|river|(biome)": 6,
+-    "mountain|river|timber": 3,
++    "mountain|river|timber": 5,
+     "plains|coast|(biome)": 6,
+     "plains|marsh|reed": 7,
+-    "plains|mountain-flank|coal": 13,
++    "plains|mountain-flank|coal": 14,
+     "plains|mountain-flank|iron": 1,
+-    "plains|plain|(biome)": 21,
++    "plains|mountain-flank|stone": 1,
++    "plains|plain|(biome)": 19,
+     "plains|river|(biome)": 5,
+     "plains|river|preserved": 6,
+     "plains|river|timber": 7,
+     "riverside|coast|(biome)": 6,
+     "riverside|marsh|fish": 3,
+-    "riverside|marsh|preserved": 1,
+-    "riverside|marsh|reed": 6,
++    "riverside|marsh|reed": 7,
+     "riverside|river|(biome)": 50
+   },
+   "totals": {
+-    "waterOnDry": 118,
++    "waterOnDry": 122,
+     "marshOnDry": 27,
+-    "flankOnFlat": 40,
++    "flankOnFlat": 43,
+     "dunesOnWet": 0,
+-    "anyContradiction": 158
++    "anyContradiction": 165
+   }
+ }

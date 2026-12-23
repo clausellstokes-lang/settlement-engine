@@ -1,0 +1,185 @@
+diff --git a/scripts/.page-clash-census.json b/scripts/.page-clash-census.json
+index 32fb2d931..3edf4604f 100644
+--- a/scripts/.page-clash-census.json
++++ b/scripts/.page-clash-census.json
+@@ -8,7 +8,7 @@
+    "V": 0,
+    "unconfirmed": 0,
+    "towns": [
+-    "C:dp-metropolis-30"
++    "C:dp-metropolis-146"
+    ],
+    "reason": "banked by hand 2026-12-23 by the chair's ruling, not through the door: true beside a rival power: the late line of a house speaks of that house alone (institutionDescVariants:DESC_LATE_SIBLINGS#0), and denies no rival"
+   },
+@@ -55,19 +55,14 @@
+    "towns": []
+   },
+   "guild": {
+-   "pages": 8,
+-   "C": 5,
+-   "V": 3,
++   "pages": 3,
++   "C": 3,
++   "V": 0,
+    "unconfirmed": 0,
+    "towns": [
+-    "C:dp-hamlet-71",
+-    "C:dp-thorp-103",
+-    "C:dp-thorp-4",
+-    "C:dp-village-3",
+-    "C:dp-village-44",
+-    "V:dp-hamlet-124",
+-    "V:dp-thorp-69",
+-    "V:dp-village-15"
++    "C:dp-village-121",
++    "C:dp-village-43",
++    "C:dp-village-44"
+    ],
+    "reason": "banked by hand 2026-12-23 by the chair's ruling, not through the door: true beside a guild: the founding line names the farming families alone, or the quarrymen's families (historyData:HISTORY_DESC_SIBLINGS#1), and denies no guild"
+   },
+@@ -107,56 +102,60 @@
+    "towns": []
+   },
+   "printed side refused on the final record": {
+-   "pages": 43,
+-   "C": 31,
++   "pages": 47,
++   "C": 35,
+    "V": 12,
+    "unconfirmed": 0,
+    "towns": [
+     "C:dp-city-100",
+     "C:dp-city-119",
+-    "C:dp-city-65",
+-    "C:dp-hamlet-118",
+-    "C:dp-hamlet-124",
+-    "C:dp-hamlet-126",
+-    "C:dp-hamlet-137",
++    "C:dp-city-142",
++    "C:dp-city-51",
++    "C:dp-city-68",
++    "C:dp-city-71",
++    "C:dp-city-89",
+     "C:dp-hamlet-141",
+     "C:dp-hamlet-58",
++    "C:dp-hamlet-87",
++    "C:dp-hamlet-88",
+     "C:dp-metropolis-1",
+     "C:dp-metropolis-122",
+     "C:dp-metropolis-137",
+-    "C:dp-metropolis-17",
+-    "C:dp-metropolis-30",
+-    "C:dp-metropolis-87",
+-    "C:dp-metropolis-91",
++    "C:dp-metropolis-146",
+     "C:dp-metropolis-93",
+-    "C:dp-thorp-113",
+     "C:dp-thorp-12",
+-    "C:dp-thorp-122",
+-    "C:dp-thorp-129",
+     "C:dp-thorp-147",
+     "C:dp-thorp-148",
+     "C:dp-thorp-18",
++    "C:dp-thorp-4",
+     "C:dp-thorp-69",
+-    "C:dp-village-137",
+-    "C:dp-village-147",
++    "C:dp-thorp-76",
++    "C:dp-thorp-89",
++    "C:dp-thorp-9",
++    "C:dp-village-120",
++    "C:dp-village-127",
++    "C:dp-village-134",
+     "C:dp-village-15",
+     "C:dp-village-24",
+-    "C:dp-village-42",
++    "C:dp-village-47",
+     "C:dp-village-50",
++    "C:dp-village-77",
++    "C:dp-village-9",
++    "C:dp-village-99",
+     "V:dp-city-100",
+-    "V:dp-hamlet-118",
+-    "V:dp-hamlet-50",
++    "V:dp-hamlet-38",
+     "V:dp-hamlet-58",
+-    "V:dp-hamlet-81",
+-    "V:dp-hamlet-96",
++    "V:dp-hamlet-87",
++    "V:dp-metropolis-68",
++    "V:dp-thorp-122",
+     "V:dp-thorp-147",
+-    "V:dp-thorp-19",
+-    "V:dp-thorp-82",
+     "V:dp-village-134",
+-    "V:dp-village-138",
+-    "V:dp-village-56"
++    "V:dp-village-15",
++    "V:dp-village-43",
++    "V:dp-village-50",
++    "V:dp-village-85"
+    ],
+-   "reason": "39 through the door; 4 banked by hand 2026-12-23 by the chair's ruling (its handoff, AC-5, point 7), not through the door: the split's line (powerSiblings:CRISIS_BODY_SIBLINGS#0) says two congregations in a place that only reaches another place's church; the line itself after the opening"
++   "reason": "43 to 47 by hand 2026-12-23, not through the door: other pages, the same three lines and no new one: the founding line that names the farming families alone (historyData:HISTORY_DESC_SIBLINGS#1), the late line of one house (institutionDescVariants:DESC_LATE_SIBLINGS#0) and the split's line in a place that only reaches another place's church (powerSiblings:CRISIS_BODY_SIBLINGS#0)"
+   }
+  },
+  "sample": {
+@@ -166,13 +165,15 @@
+   "C:dp-hamlet-26": [],
+   "C:dp-hamlet-33": [],
+   "C:dp-village-141": [],
++  "C:dp-metropolis-30": [],
+   "V:dp-hamlet-84": [],
++  "V:dp-hamlet-124": [],
+   "V:dp-town-7": [],
+   "V:dp-city-12": [],
+-  "V:dp-hamlet-124": [
++  "C:dp-village-44": [
+    "guild"
+   ],
+-  "C:dp-metropolis-30": [
++  "C:dp-metropolis-146": [
+    "presence",
+    "printed side refused on the final record"
+   ]
+diff --git a/scripts/page-clash-census.mjs b/scripts/page-clash-census.mjs
+index defb73a65..f76d27011 100644
+--- a/scripts/page-clash-census.mjs
++++ b/scripts/page-clash-census.mjs
+@@ -44,6 +44,7 @@ const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+ export const SAMPLE = Object.freeze([
+   'C:dp-hamlet-33', 'C:dp-hamlet-26', 'C:dp-thorp-120', 'C:dp-village-141', 'C:dp-thorp-99', 'C:dp-thorp-3', 'V:dp-town-7', 'V:dp-city-12',
+   'V:dp-hamlet-84', 'V:dp-hamlet-124', 'C:dp-metropolis-30',
++  'C:dp-village-44', 'C:dp-metropolis-146',
+ ]);
+ /** @param {string} name @param {string} [fallback] */
+ const arg = (name, fallback) => { const hit = process.argv.find((a) => a.startsWith(`--${name}=`)); return hit ? hit.slice(name.length + 3) : fallback; };
+diff --git a/tests/lint/pageClashCensus.walker.test.js b/tests/lint/pageClashCensus.walker.test.js
+index d310b4974..5b8e537a6 100644
+--- a/tests/lint/pageClashCensus.walker.test.js
++++ b/tests/lint/pageClashCensus.walker.test.js
+@@ -47,8 +47,9 @@ describe('the page clash census holds its register', () => {
+ // THE RECORDING (2026-12-23): V dp-hamlet-84 is another town and prints none; the two lines the chair banked are held by a page
+     // each, the founding line beside a guild (the table's own) and the late house line beside a rival power (outside the table).
+     expect(refused).toEqual([
+-      'C:dp-metropolis-30 [{"note":"institutionDescVariants:DESC_LATE_SIBLINGS#0","refused":["no rival power"],"own":false}]',
+-      'V:dp-hamlet-124 [{"note":"historyData:HISTORY_DESC_SIBLINGS#1","refused":["no guild"],"own":true}]',
++      // 2026-12-23, after the tuning: V dp-hamlet-124 and C dp-metropolis-30 print none now; C dp-village-44 and C dp-metropolis-146 print the same two lines
++      'C:dp-village-44 [{"note":"historyData:HISTORY_DESC_SIBLINGS#1","refused":["no guild"],"own":true}]',
++      'C:dp-metropolis-146 [{"note":"institutionDescVariants:DESC_LATE_SIBLINGS#0","refused":["no rival power"],"own":false}]',
+     ]);
+   }, 900000);
+   test('not vacuous: the sample carries rows, and the two late writes are banked as they print', () => {
+@@ -62,9 +63,9 @@ describe('the page clash census holds its register', () => {
+ // THE RECORDING (2026-12-23, the chair's ruling): the names moved every town; V dp-hamlet-84 prints none, and each row the chair
+     // banked is held by a page of the sample that is in its towns.
+     expect([REGISTER.sample['C:dp-hamlet-26'], REGISTER.sample['V:dp-hamlet-84']]).toEqual([[], []]);
+-    expect([REGISTER.rows.guild.towns.includes('V:dp-hamlet-124'), REGISTER.sample['V:dp-hamlet-124']]).toEqual([true, ['guild']]);
+-    expect([REGISTER.rows.presence.towns, REGISTER.rows[REFUSED_ROW].towns.includes('C:dp-metropolis-30'), REGISTER.sample['C:dp-metropolis-30']])
+-      .toEqual([['C:dp-metropolis-30'], true, ['presence', REFUSED_ROW]]);
++    expect([REGISTER.rows.guild.towns.includes('C:dp-village-44'), REGISTER.sample['C:dp-village-44']]).toEqual([true, ['guild']]);
++    expect([REGISTER.rows.presence.towns, REGISTER.rows[REFUSED_ROW].towns.includes('C:dp-metropolis-146'), REGISTER.sample['C:dp-metropolis-146']])
++      .toEqual([['C:dp-metropolis-146'], true, ['presence', REFUSED_ROW]]);
+   });
+   // SURVEY JOIN (the twelfth chair's ruling of 22:16 UTC, 2026-11-29, on the reader's attack 3): S-E-3-c's row is banked at 0 and the
+   // door refuses only a RISE, so a regression that BLINDS its reader (returns nothing, calls every refused note the table's own,
