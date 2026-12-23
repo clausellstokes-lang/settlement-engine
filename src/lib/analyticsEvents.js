@@ -73,8 +73,10 @@ export { EDIT_KINDS };
  *  caller_hash = 16 hex of a keyed HMAC, staff); the client emits nothing; no IP is
  *  ever stored (the table's contract).
  *  rev 15: five general events join (tool_used, action_ended, page_viewed, page_left,
- *  speed), and 34 names that no code sent leave the list. */
-export const EVENTS_REV = 15;
+ *  speed), and 34 names that no code sent leave the list.
+ *  rev 16: suggestions_seen and names_picked join, and generation_completed says which fields
+ *  were chosen by hand (chosen, age, content, neighbour, resources). Codes alone. */
+export const EVENTS_REV = 16;
 
 export const EVENTS = Object.freeze({
   // ── Minimum 4-event funnel ─────────────────────────────────────────────
@@ -312,6 +314,17 @@ export const EVENTS = Object.freeze({
   PAGE_LEFT:                      'page_left',
   // Props: { what, ms }.
   SPEED:                          'speed',
+
+  // ── What people take (rev 16). Every value is a code: no word, no name, no seed.
+  // One for each field visited. Props: { field, page, shown[], tried[], kept[],
+  // end ∈ {kept, own, unchanged, cancelled}, again, size, culture, terrain, trade_route, crises[] }.
+  // A line's code is suggestionCode() of src/lib/suggestionTally.js; its words are read back
+  // by the developer page alone (src/lib/suggestionWords.js).
+  SUGGESTIONS_SEEN:               'suggestions_seen',
+  // One at each Save of a page that adds, removes or changes by name. Props:
+  // { kind ∈ {institution, good, crisis, government, ruler}, added[], removed[],
+  // size, culture, terrain, trade_route, crises[] }. A name outside the catalogue is 'other'.
+  NAMES_PICKED:                   'names_picked',
 });
 
 /**

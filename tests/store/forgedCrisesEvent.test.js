@@ -14,20 +14,21 @@ vi.mock('../../src/lib/analytics.js', async (real) => {
 });
 
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CRISIS_KINDS } from '../../src/domain/facts/crisisKind.js';
 
-const stub = (config) => () => ({
+const stub = (config, more) => () => ({
   auth: { user: null, tier: 'free', loading: false },
   config: { settType: 'town', culture: 'germanic', terrain: 'grassland', tradeRouteAccess: 'road', selectedStressesRandom: false, ...config },
   institutionToggles: {}, categoryToggles: {}, goodsToggles: {}, servicesToggles: {}, customContent: {}, importedNeighbour: null,
   campaigns: [], campaignsLoaded: true, setCampaignRegionalGraph: () => {},
-  isTierAllowed: () => true, canCustomizePreGeneration: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {},
+  isTierAllowed: () => true, canCustomizePreGeneration: () => true, canSave: () => true, maxSaves: () => 50, setPurchaseModalOpen: () => {}, ...more,
 });
 
 /** Forge one settlement with this config; answers it with what its event said. */
-async function forge(config) {
-  const store = create(immer((...a) => ({ ...stub(config)(), ...createSettlementSlice(...a) })));
-  const settlement = await store.getState().generateSettlement('crises-of-a-forge-1');
+async function forge(config, more = {}, options = undefined) {
+  const store = create(immer((...a) => ({ ...stub(config, more)(), ...createSettlementSlice(...a) })));
+  const settlement = await store.getState().generateSettlement('crises-of-a-forge-1', options);
   await vi.waitFor(() => expect(H.sent).toHaveLength(1), { timeout: 20_000 });
   return { types: [settlement.stressors || []].flat().map((s) => s.type), crises: H.sent[0].crises, event: H.sent[0] };
 }
@@ -58,5 +59,28 @@ describe('the crises of a new settlement in generation_completed', () => {
     const { event } = await forge({ selectedStresses: [], terrainOverride: 'Lady Mirelle Wood', tradeRouteAccess: 'Mirelles Way', monsterThreat: 'Lord Vane', _neighbourRelType: 'Vanes sister' });
     expect(event).toMatchObject({ tier: 'town', culture: 'germanic', terrainType: 'other', tradeRouteAccess: 'other', monsterThreat: 'other', neighbour_relationship_type: 'other' });
     expect(JSON.stringify(event)).not.toMatch(/mirelle|vane/i); // anchored: the three are found above, each as 'other'
+  });
+
+  test('it says which fields were chosen, as the settings stood when they were sent', async () => {
+    const { event } = await forge({ ...DEFAULT_CONFIG, settType: 'town', culture: 'norse', settlementAgeMode: 'custom', settlementAgeYears: 640 }, { randomSliderMode: null }, { form: true });
+    expect(event).toMatchObject({ tier: 'town', culture: 'norse', age: '500_or_more', content: 'grounded', neighbour: 'no', resources: 'left', chosen: ['size', 'culture', 'age'] });
+    expect(JSON.stringify(event)).not.toContain('640'); // anchored: the band of those years is found above
+  });
+
+  test('a random size aimed at what the account may forge is not chosen', async () => {
+    const { event } = await forge({ ...DEFAULT_CONFIG }, { randomSliderMode: true, isTierAllowed: (/** @type {string} */ t) => ['hamlet', 'village', 'town'].includes(t) || t === 'random' });
+    expect(['hamlet', 'village', 'town']).toContain(event.tier);
+    expect(event.chosen).toEqual([]);
+  });
+
+  test('a visitor who may set nothing chose nothing, whatever their stored settings hold', async () => {
+    const { event } = await forge({ ...DEFAULT_CONFIG, culture: 'norse', monsterThreat: 'plagued' }, { canCustomizePreGeneration: () => false, randomSliderMode: false });
+    expect(event).toMatchObject({ tier: 'town', chosen: [] });
+  });
+
+  test('a sample opened from its card says that it is one and no choice', async () => {
+    const { event } = await forge({ ...DEFAULT_CONFIG }, {}, { intent: 'sampleFork', config: { settType: 'town', culture: 'norse' } });
+    expect(event).toMatchObject({ tier: 'town', sample: true });
+    expect(event.chosen).toBeUndefined(); // anchored: the event itself is found above
   });
 });

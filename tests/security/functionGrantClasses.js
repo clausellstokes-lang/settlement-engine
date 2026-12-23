@@ -833,6 +833,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "update_profile_names(text,text,text)": 'ANYONE',
   "update_shared_page(uuid)": 'USER', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "update_updated_at()": 'TRIGGER',
+  "usage_counts(text,date,date,text[],text[],text,boolean,jsonb)": 'SERVER', // 262
   "usage_day_totals(date)": 'SERVER', // 262
   "usage_errors(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
   "usage_nightly()": 'SERVER', // 262
@@ -841,6 +842,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "usage_shown(jsonb,text)": 'SERVER', // 262
   "usage_sides(text,text,text,text[],text[],text)": 'SERVER', // 262
   "usage_totals(date,date,text[],text[],text,boolean,text[])": 'SERVER', // 262
+  "usage_value(text,text)": 'SERVER', // 262
   "usage_visits(timestamp with time zone,timestamp with time zone)": 'SERVER', // 262
   "validate_redeem_code(text)": 'USER',
   "verify_buyback_challenge(uuid,text)": 'SERVER',

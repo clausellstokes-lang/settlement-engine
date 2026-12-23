@@ -1,10 +1,13 @@
 /** OtherTabs.jsx - "Forged", "Money and AI" and the jobs of "Server". */
+import { useState } from 'react';
+import { CHOSEN_FIELDS } from '../../../lib/forgedValues.js';
 import { purchasesOpen } from '../../../lib/launchGate.js';
 import { useReport, useUsage } from './UsageData.jsx';
 import UsageTable, { StateLine } from './UsageTable.jsx';
 import EngineGenerationsLine from './EngineGenerationsLine.jsx';
 import OlderTable from './OlderTable.jsx';
-import { FEW_NAME, FIELD_NAMES, isFew, fmtShare, fmtWhen, num, plain, share } from './usageMath.js';
+import Combinations from './Combinations.jsx';
+import { FEW_NAME, FIELD_NAMES, FIRST_TOGETHER, isFew, fmtInt, fmtShare, fmtWhen, num, plain, share } from './usageMath.js';
 import { span } from './notes.js';
 import { jobName, taskName, valueName } from './valueNames.js';
 
@@ -14,11 +17,18 @@ const place = (f) => (FIRST.includes(f) ? FIRST.indexOf(f) : FIRST.length);
 
 export function ForgedTab() {
   const { choice } = useUsage();
+  const [together, setTogether] = useState(FIRST_TOGETHER);
+  const combos = useReport('combos', { compare: false, device: [], version: null, ...together });
+  const chosen = useReport('chosen', { compare: false });
   const forged = useReport('forged');
+  // Where nobody chose a value it says nought, unless a row was folded away or the read failed: then nothing is known.
+  const none = chosen.loading || chosen.error || chosen.rows.some((r) => isFew(r.field)) ? null : 0;
+  const byHand = (/** @type {string} */ field, /** @type {any} */ r) => chosen.rows.find((c) => c.field === field && c.value === r.value)?.n ?? none;
   const fields = [...new Set(forged.rows.filter((r) => !isFew(r.field)).map((r) => String(r.field)))].sort((a, b) => place(a) - place(b) || (a < b ? -1 : 1));
   const under = forged.rows.some((r) => isFew(r.field)) ? ` Answers with ${FEW_NAME.toLowerCase()} behind them are left out of these tables.` : '';
   if (!fields.length) return <><StateLine loading={forged.loading} error={forged.error} empty />{under && <p>{under}</p>}</>;
   return (
+    <><Combinations combos={combos} together={together} onChange={setTogether} />
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', columnGap: 24 }}>
       {fields.map((field) => {
         const rows = forged.rows.filter((r) => r.field === field);
@@ -29,10 +39,11 @@ export function ForgedTab() {
             columns={[
               { key: 'value', head: plain(FIELD_NAMES, field), wide: true, value: (r) => valueName(field, r.value), show: (r) => valueName(field, r.value) }, { key: 'n', head: 'Forged', num: true },
               { key: 'share', head: 'Share', num: true, value: (r) => share(r.n, all), show: (r) => fmtShare(share(r.n, all)) },
+              ...(CHOSEN_FIELDS.includes(field) ? [{ key: 'chosen', head: 'Chosen by hand', num: true, value: (/** @type {any} */ r) => byHand(field, r), show: (/** @type {any} */ r) => fmtInt(byHand(field, r)) }] : []),
             ]} />
         );
       })}
-    </div>
+    </div></>
   );
 }
 

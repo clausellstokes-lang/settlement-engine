@@ -1,8 +1,8 @@
 /**
- * tests/security/usageTotals.pglite.test.js: migration 262 on the whole chain. THE TOTALS OF A DAY AND THE FOURTEEN REPORTS: the new columns
+ * tests/security/usageTotals.pglite.test.js: migration 262 on the whole chain. THE TOTALS OF A DAY AND THE EIGHTEEN REPORTS: the new columns
  * hold their closed lists, a day rolled up twice reads the same, the prune takes only days that have totals, each report has its shape,
- * a filtered report folds a row of which any side is fewer than three people and gives it no figures, and the server's role alone may call
- * any of it.
+ * a filtered report folds a row of which any side is fewer than three people and gives it no figures, a report of what people choose folds
+ * always, and the server's role alone may call any of it.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -25,9 +25,9 @@ const NEW_FUNCTIONS = ['usage_visits(timestamptz,timestamptz)', 'usage_errors(ti
   'usage_rows(timestamptz,timestamptz,text[])', 'usage_day_totals(date)', 'roll_up_usage(date)', 'prune_rolled_up_events()',
   'usage_nightly()', 'analytics_monthly_prune()', 'purge_analytics_for_user(uuid)', 'usage_shown(jsonb,text)', 'count_usage_lost(integer,integer,integer)',
   'usage_totals(date,date,text[],text[],text,boolean,text[])', 'usage_people(text[],date,date,text[],text[],text,boolean,text)',
-  'report_usage(text,timestamptz,timestamptz,jsonb)'];
-/** One plain expression over its own arguments: it has no setting, so that a statement can take it in. */
-const PLAIN_FUNCTION = 'usage_sides(text,text,text,text[],text[],text)';
+  'usage_counts(text,date,date,text[],text[],text,boolean,jsonb)', 'report_usage(text,timestamptz,timestamptz,jsonb)'];
+/** Each one plain expression over its own arguments: it has no setting, so that a statement can take it in. */
+const PLAIN_FUNCTIONS = ['usage_sides(text,text,text,text[],text[],text)', 'usage_value(text,text)'];
 const V1 = 'aaaaaaaaaa';
 const V2 = 'bbbbbbbbbb';
 const OLD = '0123456789';
@@ -419,20 +419,149 @@ describe('262: the totals of a day and the reports that read them', () => {
       expect([Date.parse(row.last_ok), Date.parse(row.last_run), row.failures]).toEqual([Date.parse(at(2)), Date.parse(at(1)), 1]);
     });
 
+    describe('what people choose', () => {
+      const FORGE = { tier: 'village', culture: 'norse', terrainType: 'hills', tradeRouteAccess: 'road', monsterThreat: 'frontier', magicLevel: 'low', config_archetype: 'criminal-leaning',
+        age: '50_to_199', content: 'grounded', neighbour: 'no', resources: 'left', crises: ['under_siege', 'famine'], chosen: ['size', 'crisis'] };
+      const VISITED = { field: 'plot_hook', page: 'editing', shown: ['line0001', 'line0002'], tried: ['line0001'], kept: ['line0001'], end: 'kept', again: 2,
+        size: 'village', culture: 'norse', terrain: 'hills', trade_route: 'road', crises: [] };
+      const PICKED = { kind: 'institution', added: ['town_granary'], removed: ['old_mill'], size: 'village', culture: 'norse', terrain: 'hills', trade_route: 'road', crises: [] };
+      /** Runs with events of its own, on a day of its own, and takes them back. */
+      const within = async (body) => { await db.exec('begin'); try { await body(); } finally { await db.exec('rollback'); } };
+      const rowsOf = async (ago, what) => (await q('select * from public.usage_rows($1, $2, $3::text[]) order by code, detail', [at(ago, 0), at(ago - 1, 0), [what]]));
+      const few = (...keys) => ({ ...Object.fromEntries(keys.map((k) => [k, null])), [keys[0]]: 'few' });
+
+      it('each new kind of row: codes in a fixed order, the kind of account, and neither the device nor the version', () => within(async () => {
+        await event('generation_completed', FORGE, { ago: 6 });
+        await event('generation_completed', { ...FORGE, chosen: undefined }, { ago: 6 }); // from before the event said it
+        await event('generation_completed', { ...FORGE, chosen: undefined, sample: true }, { ago: 6 });
+        await event('suggestions_seen', VISITED, { ago: 6 });
+        await event('names_picked', PICKED, { ago: 6 });
+        const said = async (what) => (await rowsOf(6, what)).map((r) => [r.code, r.detail, r.account, r.device, r.version]);
+        expect(await said('combo')).toEqual([['100010000000', 'village:norse:hills:road:famine+under_siege:frontier:low:criminal_leaning:50_to_199:grounded:no:left', 'free', '', '']]);
+        expect(await said('chosen')).toEqual([['crisis', 'famine'], ['crisis', 'under_siege'], ['size', 'village']].map((r) => [...r, 'free', 'desktop', V1]));
+        expect(await said('suggestion')).toEqual(['line0001:kept', 'line0001:shown', 'line0001:tried', 'line0002:shown'].map((d) => ['plot_hook', `${d}:village:norse`, 'free', '', '']));
+        expect(await said('suggestion_end')).toEqual([['plot_hook', 'kept:village:norse:hills:road:none', 'free', '', '']]);
+        expect(await said('pick')).toEqual([['institution', 'added:town_granary:village:norse', 'free', '', ''], ['institution', 'removed:old_mill:village:norse', 'free', '', '']]);
+        // the sample is no forged settlement; the older event is one
+        expect((await said('forged')).filter((r) => r[0] === 'size')).toHaveLength(2);
+        expect((await said('forged')).filter((r) => r[0] === 'age')).toHaveLength(2);
+      }));
+
+      it('combos: any fields put together, as they came out or as chosen; a settlement counts once, with two crises as well', () => within(async () => {
+        for (const who of [1, 2, 3]) await event('generation_completed', FORGE, { ago: 1, who, minutes: 30 });
+        await event('generation_completed', { ...FORGE, culture: 'celtic', chosen: ['size', 'culture'] }, { ago: 1, who: 1, minutes: 31 });
+        await q('select public.roll_up_usage($1)', [day(1)]);
+        for (const who of [1, 2, 3]) await event('generation_completed', { ...FORGE, crises: [] }, { ago: 0, who, v: 20 + who, minutes: 0 });
+        const shared = { size: 'village', terrain: 'hills', trade_route: 'road' };
+        const out = await report('combos');
+        expect(out).toHaveLength(3);
+        expect(out).toEqual(expect.arrayContaining([{ ...shared, culture: 'norse', crisis: 'famine+under_siege', n: 3 }, { ...shared, culture: 'norse', crisis: 'none', n: 3 }]));
+        expect(out.at(-1)).toEqual({ code: 'few', n: null });
+        expect(await report('combos', { fields: ['size'] })).toEqual([{ size: 'village', n: 7 }]);
+        expect(await report('combos', { fields: ['age', 'size'], way: 'chosen' })).toEqual([{ size: 'village', age: null, n: 7 }]);
+        expect(await report('combos', { fields: ['size', 'culture'], way: 'chosen' })).toEqual([{ size: 'village', culture: null, n: 6 }, { code: 'few', n: null }]);
+        // the device and the version are not known here, so they are not asked; the kind of account is
+        expect(await report('combos', { fields: ['size'], device: ['phone'], version: V2 })).toEqual([{ size: 'village', n: 7 }]);
+        expect(await report('combos', { fields: ['size'], account: ['founder'] })).toEqual([]);
+        expect(await report('chosen')).toEqual([{ field: 'crisis', value: 'famine', n: 3 }, { field: 'crisis', value: 'none', n: 3 }, { field: 'crisis', value: 'under_siege', n: 3 },
+          { field: 'size', value: 'village', n: 7 }, { field: 'few', value: 'few', n: null }]);
+      }));
+
+      it('suggestions and picks: offered, how it ended, each line shown, tried and kept, also one nobody takes; by size and culture', () => within(async () => {
+        for (const who of [1, 2, 3]) {
+          await event('suggestions_seen', { ...VISITED, end: ['kept', 'own', 'cancelled'][who - 1], tried: who === 1 ? ['line0001'] : [], kept: who === 1 ? ['line0001'] : [] }, { ago: 0, who, v: 20 + who, minutes: 0 });
+          await event('names_picked', PICKED, { ago: 0, who, v: 20 + who, minutes: 0 });
+        }
+        await event('suggestions_seen', { ...VISITED, shown: ['line0003'], tried: [], kept: [], end: 'unchanged', size: 'city' }, { ago: 0, who: 1, v: 21, minutes: 0 });
+        expect(await report('suggestions')).toEqual([{ field: 'plot_hook', offered: 4, kept: 1, own: 1, unchanged: 1, cancelled: 1 }]);
+        expect(await report('suggestions', { size: 'village', culture: 'norse' })).toEqual([{ field: 'plot_hook', offered: 3, kept: 1, own: 1, unchanged: 0, cancelled: 1 }]);
+        expect(await report('suggestions', { size: 'city' })).toEqual([few('field', 'offered', 'kept', 'own', 'unchanged', 'cancelled')]);
+        expect(await report('suggestions', { culture: 'celtic' })).toEqual([]);
+        expect(await report('suggestions', { field: 'plot_hook' })).toEqual([{ line: 'line0001', shown: 3, tried: 1, kept: 1 }, { line: 'line0002', shown: 3, tried: 0, kept: 0 }, few('line', 'shown', 'tried', 'kept')]);
+        expect(await report('suggestions', { field: 'something_else' })).toEqual([]);
+        expect(await report('picks')).toEqual([{ kind: 'institution', name: 'old_mill', added: 0, removed: 3 }, { kind: 'institution', name: 'town_granary', added: 3, removed: 0 }]);
+      }));
+
+      it('a row of one or two people is folded without any filter, however often they did it, and a row of three is shown', () => within(async () => {
+        const all = async () => [await report('combos'), await report('chosen'), await report('suggestions'), await report('suggestions', { field: 'plot_hook' }), await report('picks')];
+        const send = async (who) => { await event('generation_completed', FORGE, { ago: 0, who, v: 20 + who, minutes: 0 }); await event('suggestions_seen', VISITED, { ago: 0, who, v: 20 + who, minutes: 0 }); await event('names_picked', PICKED, { ago: 0, who, v: 20 + who, minutes: 0 }); };
+        for (const who of [1, 2, 1, 2, 1, 2]) await send(who);
+        const folded = await all();
+        for (const rows of folded) {
+          expect(rows).toHaveLength(1);
+          expect(new Set(Object.values(rows[0]))).toEqual(new Set(['few', null]));
+        }
+        await send(3);
+        for (const rows of await all()) expect(JSON.stringify(rows)).not.toContain('few'); // anchored: every one of them holds it above
+        // one person on the other side of a filter by account folds the row on both sides
+        await event('generation_completed', FORGE, { ago: 0, who: 4, v: 24, account: 'founder', minutes: 0 });
+        expect(await report('combos', { account: ['free'] })).toEqual([{ code: 'few', n: null }]);
+      }));
+
+      it('on days without raw events three person-days are asked for, and one person\'s many rows of a day are one', () => within(async () => {
+        for (const [ago, who] of [[150, 1], [151, 2], [152, 1]]) {
+          for (const terrainType of ['hills', 'forest', 'desert']) await event('generation_completed', { ...FORGE, terrainType }, { ago, who, v: 200 + ago });
+          await q('select public.roll_up_usage($1)', [day(ago)]);
+        }
+        await q('delete from public.analytics_events where created_at < $1', [at(100, 0)]);
+        const over = (from) => report('combos', { fields: ['size'] }, at(from, 0), at(149, 0));
+        expect(await over(151)).toEqual([{ code: 'few', n: null }]);
+        expect(await over(152)).toEqual([{ size: 'village', n: 9 }]);
+      }));
+
+      it('an event that brings text in the place of codes leaves none of it', () => within(async () => {
+        const text = 'Lady Mirelle of Harrow';
+        const id = '3f2504e04f8941d39a0c0305e82c3301';
+        for (const who of [1, 2, 3]) {
+          const seat = { ago: 1, who, minutes: 40 };
+          await event('generation_completed', { ...FORGE, tier: text, culture: text, age: '1204 years', content: text, neighbour: text, resources: { text }, crises: [text, { text }], chosen: [text, 'size', 7] }, seat);
+          await event('generation_completed', { ...FORGE, chosen: 'size' }, seat);
+          await event('suggestions_seen', { field: text, shown: [text, 'mirelle!', { text }, id.slice(0, 12)], tried: text, kept: { text }, end: text, size: text, culture: id, terrain: text, trade_route: text, crises: text }, seat);
+          await event('names_picked', { kind: text, added: [text, id], removed: text, size: text }, seat);
+          await event('names_picked', { added: ['town_granary'] }, seat); // of no kind: not counted
+        }
+        await q('select public.roll_up_usage($1)', [day(1)]);
+        const kinds = ['combo', 'chosen', 'suggestion', 'suggestion_end', 'pick'];
+        const rows = (await totals(1)).filter((r) => kinds.includes(r.what));
+        expect(rows.map((r) => [r.what, r.code, r.detail])).toEqual([
+          ['chosen', 'size', 'other'],
+          ['combo', '100000000000', 'other:other:hills:road:other:frontier:low:criminal_leaning:other:other:other:other'],
+          ['pick', 'other', 'added:other:other:'],
+          ['suggestion', 'other', 'other:shown:other:other'], ['suggestion_end', 'other', 'other:other:other:other:other:'],
+        ]);
+        const read = JSON.stringify([rows, await report('combos'), await report('chosen'), await report('suggestions'), await report('suggestions', { field: 'other' }), await report('picks')]);
+        expect(read).toContain('criminal_leaning');
+        expect(read).not.toMatch(/mirelle|harrow|1204|3f2504e0/i); // anchored: what stood beside it is found in the line above
+        // what a filter brings is compared, never read as anything else
+        expect(await report('combos', { fields: ["size'; drop table public.usage_daily; --"], way: text })).toEqual([]);
+        expect(await report('suggestions', { field: text, size: text, culture: text })).toEqual([]);
+      }));
+
+      it('at most 200 rows, the most frequent first, the row few among them', () => within(async () => {
+        await q(`insert into public.usage_daily(day, what, code, detail, account, n, visits, people)
+          select $1::date, 'pick', 'good', 'added:good_' || g || ':village:norse', 'free', g, 3, 3 from generate_series(1, 260) g`, [day(200)]);
+        await q("insert into public.usage_daily(day, what, code, detail, account, n, visits, people) values ($1, 'pick', 'good', 'added:rare:village:norse', 'free', 900, 1, 1)", [day(200)]);
+        const rows = await report('picks', {}, at(201, 0), at(199, 0));
+        expect(rows).toHaveLength(200);
+        expect(rows[0]).toEqual({ kind: 'good', name: 'good_260', added: 260, removed: 0 });
+        expect(rows.at(-1)).toEqual({ kind: 'few', name: 'few', added: null, removed: null });
+      }));
+    });
+
     it('a range with nothing in it answers an empty list for every report, and an unknown name is refused', async () => {
-      for (const name of ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'ai', 'versions', 'lost']) {
+      for (const name of ['headline', 'days', 'errors', 'actions', 'speed', 'tools', 'pages', 'road', 'forged', 'returns', 'ai', 'versions', 'lost', 'combos', 'chosen', 'suggestions', 'picks']) {
         expect(await report(name, {}, at(60, 0), at(59, 0)), name).toEqual([]);
       }
       await expect(report('something')).rejects.toThrow('unknown report');
     });
   });
 
-  it('the admin call knows the fourteen names the function answers to, and no other', () => {
+  it('the admin call knows the eighteen names the function answers to, and no other', () => {
     const edge = readFileSync(join(MIGRATIONS_DIR, '../functions/admin-actions/index.ts'), 'utf8');
     const sql = readFileSync(join(MIGRATIONS_DIR, '262_usage_totals.sql'), 'utf8');
     const list = /const USAGE_REPORTS[^[]*\[([^\]]*)\]/.exec(edge)[1].match(/[a-z]+/g);
-    expect(list).toHaveLength(14);
-    expect([...sql.matchAll(/if p_report = '([a-z]+)' then/g)].map((m) => m[1]).sort()).toEqual([...list].sort());
+    expect(list).toHaveLength(18);
+    expect([...sql.matchAll(/if p_report = '([a-z]+)'(?: and [^;]*?)? then/g)].map((m) => m[1]).filter((name, i, all) => all.indexOf(name) === i).sort()).toEqual([...list].sort());
   });
 
   it('the server\'s role alone may call the functions or read the two tables', async () => {
@@ -441,9 +570,11 @@ describe('262: the totals of a day and the reports that read them', () => {
         has_function_privilege('service_role', $1, 'execute') as server`, [`public.${fn}`]);
       expect(may, fn).toEqual({ anon: false, user: false, server: true });
     }
-    const [plain] = await q(`select has_function_privilege('anon', $1, 'execute') as anon, has_function_privilege('authenticated', $1, 'execute') as user,
-      has_function_privilege('service_role', $1, 'execute') as server, (select prosecdef from pg_proc where oid = $1::regprocedure) as definer`, [`public.${PLAIN_FUNCTION}`]);
-    expect(plain).toEqual({ anon: false, user: false, server: true, definer: false });
+    for (const fn of PLAIN_FUNCTIONS) {
+      const [plain] = await q(`select has_function_privilege('anon', $1, 'execute') as anon, has_function_privilege('authenticated', $1, 'execute') as user,
+        has_function_privilege('service_role', $1, 'execute') as server, (select prosecdef from pg_proc where oid = $1::regprocedure) as definer`, [`public.${fn}`]);
+      expect(plain, fn).toEqual({ anon: false, user: false, server: true, definer: false });
+    }
     const paths = await q(`select p.proname from pg_proc p where p.oid = any($1::regprocedure[]) and not exists
       (select 1 from unnest(p.proconfig) c where c like 'search_path=%pg_temp')`, [NEW_FUNCTIONS.map((fn) => `public.${fn}`)]);
     expect(paths).toEqual([]);

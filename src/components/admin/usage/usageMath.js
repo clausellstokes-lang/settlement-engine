@@ -70,8 +70,12 @@ export const speedName = (code) => own(CODES.speeds, code) || bare(code);
 export const STEP_NAMES = Object.freeze({ visit: 'Visited', forged: 'Forged a settlement', saved: 'Saved one', shared: 'Shared one', came_back: 'Came back' });
 export const FIELD_NAMES = Object.freeze({
   size: 'Size', culture: 'Culture', crisis: 'Crisis', trade_route: 'Trade route', population: 'Population', terrain: 'Terrain', magic: 'Magic',
-  monsters: 'Monster threat', prosperity: 'Prosperity', priorities: 'Priorities',
+  monsters: 'Monster threat', prosperity: 'Prosperity', priorities: 'Priorities', age: 'Age', content: 'Themes', neighbour: 'Neighbour', resources: 'Nearby resources',
 });
+/** The settings that can be put together, as the page lists them, and what is asked for first. */
+export const TOGETHER = Object.freeze(['size', 'terrain', 'culture', 'trade_route', 'crisis', 'monsters', 'magic', 'priorities', 'age', 'content', 'neighbour', 'resources']);
+/** @type {{ fields: string[], way: 'out'|'chosen' }} */
+export const FIRST_TOGETHER = { fields: TOGETHER.slice(0, 5), way: 'out' };
 /** @param {any} map @param {unknown} code */
 export const plain = (map, code) => own(map, code) || bare(code);
 
@@ -109,6 +113,21 @@ export function roadRows(rows) {
   return steps.flatMap((step, i) => (by.has(step) ? [{
     ...by.get(step), order: i, goesOn: i && step !== 'came_back' ? share(visits(i), visits(i - 1)) : null, ofAll: i ? share(visits(i), visits(0)) : null,
   }] : []));
+}
+
+/**
+ * Rows that print under one name put together, their counts added up; a row without counts, the one named 'few', stays as it is.
+ * @param {UsageRow[]} rows @param {(r: UsageRow) => string} nameOf @param {string[]} counts
+ */
+export function underOneName(rows, nameOf, counts) {
+  /** @type {Map<string, UsageRow>} */
+  const by = new Map();
+  for (const r of rows) {
+    const name = nameOf(r);
+    const held = by.get(name);
+    by.set(name, held ? { ...held, ...Object.fromEntries(counts.map((c) => [c, num(held[c]) + num(r[c])])) } : { ...r, name });
+  }
+  return [...by.values()];
 }
 
 /** The Monday of a day's week. @param {string} day */
