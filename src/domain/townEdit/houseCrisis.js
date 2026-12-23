@@ -47,6 +47,7 @@
  * the forge's own mint of that power's face (castPowers.js :: mintedFaceOf) joins the town as any newcomer (addPerson.js ::
  * joinsTheTown), on streams of its own, listed `raised_by_crisis`, and the new crisis's cast names that person (crisisCast.js ::
  * raisedVoiceOf). A power that works in secret has none, as at the birth. With the crisis both leave (`power_dropped`).
+ * The Occupiers a change seats bring their officer the same way, where nobody of the town stands first among them.
  * No other id is minted. Nothing here reads the store, the browser, the network or a clock.
  */
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
@@ -441,7 +442,9 @@ function applyCrisis(add, settlement, change) {
   if (add && ruledByTheGrid(rec(settlement.config))) {
     for (const f of list(rec(settlement.powerStructure).factions)) {
       const name = String(f.faction ?? '');
-      if (powersThen.has(name) || !isPowerOfACrisis(String(bornNameOf(name)))) continue;
+      // the Occupiers in the seat bring their officer, where nobody of the town stands first among them
+      const officer = f.isGoverning === true && !list(settlement.npcs).some((p) => rec(memberOf(p, name)).rank === 1);
+      if (powersThen.has(name) || !(officer || isPowerOfACrisis(String(bornNameOf(name))))) continue;
       const stream = personStream(settlement._seed ?? settlement.id, name);
       const card = mintedFaceOf(settlement, name, stream);
       if (!card) continue;

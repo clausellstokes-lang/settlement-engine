@@ -64,10 +64,10 @@ describe('the government, the seat, the ruler', () => {
     expect(head.ruler.title).toBe(s.powerStructure.seat.title);
     expect(governmentNamesOf(s)).toEqual(['War Council', s.powerStructure.seat.name]);
   });
-  test('an empty seat says so, and one nobody is named for says "No holder recorded."', () => {
+  test('an empty seat says so, and one nobody is named for says "No one is named to the seat."', () => {
     const none = town('Military', 'military', 'council');
     none.npcs = [];
-    expect(seatHeadOf(none)).toMatchObject({ ruler: null, absence: 'No holder recorded.' });
+    expect(seatHeadOf(none)).toMatchObject({ ruler: null, absence: 'No one is named to the seat.' });
     const empty = town('Military', 'military', 'office', { vacant: true });
     expect(seatHeadOf(empty).ruler).toBe(null);
     expect(seatHeadOf(empty).absence).toMatch(/^Stands empty;/);
