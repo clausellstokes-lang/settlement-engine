@@ -105,9 +105,15 @@ false). `TURNSTILE_SECRET_KEY` therefore STAYS UNSET until they do: with it set,
 
 ### Undoing it
 
-Turn the Captcha protection off at Supabase. That is enough: the service no longer asks for
-a token. The site key can come out with a later build; never take it out while the
-protection is on.
+Turn the Captcha protection off at Supabase. While Cloudflare's check itself works that is
+enough: the forms go on sending a token, and the service no longer asks for one. The site
+key can come out with a later build; never take it out while the protection is on.
+
+**Where Cloudflare's check itself is down or blocked**, the forms hold every e-mail and
+password call until the check answers, whatever the service asks for (Google and Discord go
+on working). Then do both, in this order: the protection off at Supabase, and at once a
+build of the site without `VITE_TURNSTILE_SITE_KEY`. Until that build is live, the forms
+still wait for the check.
 
 ---
 

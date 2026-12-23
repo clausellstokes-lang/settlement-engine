@@ -137,8 +137,8 @@ export default function PrivacyPage() {
           <LegalP>
             Our server’s own record of each forging is separate as well, and nothing here stops it. It holds the
             time, how long the forging took, whether it worked, and a one-way code made from your account or,
-            without one, from your IP address. We use it to limit abuse and to see what the forge costs. It holds
-            nothing of the settlement, and is deleted after 90 days.
+            without one, from your IP address. We use it to see what the forge costs and to look into abuse. It
+            holds nothing of the settlement, and is deleted after 90 days.
           </LegalP>
         )}
       </LegalSection>
