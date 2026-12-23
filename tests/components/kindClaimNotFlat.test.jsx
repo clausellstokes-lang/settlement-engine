@@ -39,6 +39,10 @@ afterEach(cleanup);
 // Ripavetum is Municipiumella, Tarkhanköl Koykala, Katolimani Kallilakkos, Novoichi Starogorsk.
 /** @param {any} config */
 const olderLaw = (config) => ({ ...birthConfig(config), _seatLawVersion: 2 });
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the seeds before no longer show the case (create-231 and kinds-177 are ruled by a
+// Temple Council; kinds-65 seats a mage). Each is the lowest of its own family, the same dials, that does: ripavetum create-1281, Bunurlár (the line the whole
+// description); tarkhankol create-478, Wiesenwarden (the line, then a rest; no kinds seed of 0..799 at its dials shows it, so the create family); katolimani
+// kinds-2, Maygebeya.
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
 /** ACCEPT A's plan row w1-town-1's config (the measure's base), the size set per town. */
 const CREATE = Object.freeze({
@@ -52,7 +56,7 @@ const CREATE = Object.freeze({
 const MAGES = 'Mages govern, and their magic is their claim to rule.';
 const SENATE = 'A senate of senior mages governs; the stronger the mage, the louder the voice.';
 const MERCHANTS = 'Wealthy merchants hold exclusive power; political office is effectively purchased through commercial success.';
-const OUTPACED = 'The craft guilds are present but outpaced';
+const OUTPACED = 'They tolerate the guild\'s cut because fighting it costs more than paying it'; // Wiesenwarden's rest (was Koykala's, on the craft guilds)
 /** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): in a town of the five cultures that are not European (one of the four
  * here), the church power's description prints the culture's words, as U1's table prints them in that town
  * (`churchLinesElsewhere.js`); the six keep the line as written. */
@@ -77,15 +81,15 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(olderLaw({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
-    town.ripavetum = born(231, 'town');
-    // the kind dials' set: each seed's dials as the measure's sha256 of "kinds-<i>" set them
-    town.tarkhankol = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'town', _randomizePriorities: false, priorityMagic: 33, priorityReligion: 85, priorityMilitary: 38, priorityEconomy: 48, priorityCriminal: 50 }), null, { seed: 'ar13d-kinds-177', customContent: {} });
-    town.katolimani = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 6, priorityMilitary: 15, priorityEconomy: 26, priorityCriminal: 34 }), null, { seed: 'ar13d-kinds-65', customContent: {} });
+    town.ripavetum = born(1281, 'town');
+    town.tarkhankol = born(478, 'town');
+    // the kind dials' set: the dials as the measure's sha256 of "kinds-65" set them
+    town.katolimani = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'metropolis', _randomizePriorities: false, priorityMagic: 86, priorityReligion: 6, priorityMilitary: 15, priorityEconomy: 26, priorityCriminal: 34 }), null, { seed: 'ar13d-kinds-2', customContent: {} });
     town.novoichi = generateSettlementPipeline(olderLaw({ ...CREATE, settType: 'town', population: 1500 }), null, { seed: 'mx99sgwy000dw6uq0d5pm5gk', customContent: {} });
   }, 180000);
 
   it('the fixtures: each governing line claims a kind its three do not hold (Novoichi: the wizard among them)', () => {
-    expect([town.ripavetum.name, town.tarkhankol.name, town.katolimani.name, town.novoichi.name]).toEqual(['Municipiumella', 'Koykala', 'Kallilakkos', 'Starogorsk']);
+    expect([town.ripavetum.name, town.tarkhankol.name, town.katolimani.name, town.novoichi.name]).toEqual(['Bunurlár', 'Wiesenwarden', 'Maygebeya', 'Starogorsk']);
     expect(gov(town.ripavetum).desc).toBe(MERCHANTS);
     expect(gov(town.tarkhankol).desc.startsWith(MERCHANTS)).toBe(true);
     expect(gov(town.katolimani).desc).toBe(SENATE);
@@ -93,11 +97,11 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
   });
 
   it('the owner\'s card: the claim is withheld and the rest stands; a mix keeps its line', () => {
-    expectAbsentWithAnchor(card(town.tarkhankol), MERCHANTS, OUTPACED, 'Tarkhanköl: no merchant among the three');
+    expectAbsentWithAnchor(card(town.tarkhankol), MERCHANTS, OUTPACED, 'Wiesenwarden: no merchant among the three');
     cleanup();
-    expectAbsentWithAnchor(card(town.katolimani), SENATE, 'Arcane Senate', 'Katolimani: no mage among the three; the card stands without its line');
+    expectAbsentWithAnchor(card(town.katolimani), SENATE, 'Arcane Senate', 'Maygebeya: no mage among the three; the card stands without its line');
     cleanup();
-    expectAbsentWithAnchor(card(town.ripavetum), MERCHANTS, 'Merchant oligarchy', 'Ripavetum: no merchant among the three; the card stands without its line');
+    expectAbsentWithAnchor(card(town.ripavetum), MERCHANTS, 'Merchant oligarchy', 'Bunurlár: no merchant among the three; the card stands without its line');
     cleanup();
     expect(card(town.novoichi)).toContain(MAGES);
   });
