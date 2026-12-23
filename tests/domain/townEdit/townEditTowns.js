@@ -22,6 +22,12 @@ export function forgeTowns() {
   return TOWN_SPECS.map((spec) => ({ ...spec, settlement: generateSettlementPipeline(spec.config, null, { seed: spec.seed, customContent: {} }) }));
 }
 
+/** One town more, of a further seed of the same family: `amend-m2-<n>`, in the size, terrain and route its number counts to, or in the one named. */
+export function forgeTownOf(/** @type {number} */ n, label = TOWN_SPECS[n % TOWN_SPECS.length].label) {
+  const spec = /** @type {typeof TOWN_SPECS[number]} */ (TOWN_SPECS.find((s) => s.label === label));
+  return { ...spec, seed: `amend-m2-${n}`, settlement: generateSettlementPipeline(spec.config, null, { seed: `amend-m2-${n}`, customContent: {} }) };
+}
+
 /** A deep-frozen saved row holding a settlement. */
 export function frozenSave(settlement, over = {}) {
   const freeze = (v) => {

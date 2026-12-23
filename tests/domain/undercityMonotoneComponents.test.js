@@ -77,7 +77,9 @@ const QUARRY_CITY = world('city', 'mountain', '2');
 // town band is [300, 2500] and seed 2's town no longer walls itself; over tags 0..39, 7 mountain towns are
 // walled, 2 clear the smuggler floor (12: 0.5, 36: 0.575), and '36' (1,620 people) is the one that also keeps
 // its storing commerce (an undercroft); '12' has none.
-const WALLED_TOWN = world('town', 'mountain', '36');
+// Re-keyed '36' to '45' on 2026-12-23 (RUN 21; 3d53e4737e, what stands where): seed 36's town keeps no storing commerce now; '45' is
+// the lowest walled town of the family above the floor (0.5) with an undercroft beside its smuggler's cellar.
+const WALLED_TOWN = world('town', 'mountain', '45');
 /**
  * An unwalled coastal town: a WATERFRONT and no gate.
  * Re-pinned '1' to '3' on 2026-09-30 (the urban band, ODQ §934.86): the same-seed roster shift

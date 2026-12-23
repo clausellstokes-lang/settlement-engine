@@ -52,13 +52,17 @@ const c = (seed) => generateSettlementPipeline(birthConfig({ settType: seed.spli
 beforeAll(async () => { await loadGenerationLawPayloads(); await ensureLaws(); }, 120000);
 
 describe('V1: no line says the place pays its way or owes no one beside a debt the page prints', () => {
+  // RE-KEYED on 2026-12-23 (RUN 21; 3f08e515fe, the past): the six hold no such tension now. soak1k-361 to -326; C dp-thorp-17, -99, -106,
+  // -113, -145 to -6, -23, -41, -203, -244: the lowest that hold the tension and no `indebted` stress, and whose line says the place pays its
+  // way once the tension is taken off the record.
   const NAMED = /** @type {Array<[string, () => any]>} */ ([
-    ['soak1k-361', () => soakBirth(361).settlement],
-    ...['dp-thorp-17', 'dp-thorp-99', 'dp-thorp-106', 'dp-thorp-113', 'dp-thorp-145'].map((seed) => /** @type {[string, () => any]} */ ([`C ${seed}`, () => c(seed)])),
+    ['soak1k-326', () => soakBirth(326).settlement],
+    ...['dp-thorp-6', 'dp-thorp-23', 'dp-thorp-41', 'dp-thorp-203', 'dp-thorp-244'].map((seed) => /** @type {[string, () => any]} */ ([`C ${seed}`, () => c(seed)])),
   ]);
   for (const [name, born] of NAMED) {
     test(`${name}: the page prints the debt (the tension's line), and the viability line does not say it pays its way`, () => {
       const s = born();
+      expect([s.history.currentTensions.some((/** @type {any} */ t) => t.type === 'outside_debt'), JSON.stringify(s.stress || []).includes('indebted')], 'premise: the tension alone says it').toEqual([true, false]);
       expect(debtPrinted(s)).toBe(true); // not vacuous: the rendered page says the place owes
       const summary = String(deriveViability(s).summary);
       expect(summary).toMatch(/VIABLE/);
