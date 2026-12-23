@@ -13,7 +13,7 @@
     "weightFloor": 0.25,
     "soakWeightCap": 0.5,
     "cellsTested": 213,
-    "cellsKept": 93,
+    "cellsKept": 84,
     "cellsUntestable": 33,
     "cellsUnderSampled": 0
   },
@@ -90,31 +90,11 @@
     },
     {
       "surface": "construct",
-      "dimension": "monsterThreat.resourcePressure",
-      "bucket": "heartland",
-      "coBucket": "low",
-      "n": 127,
-      "effect": -0.12,
-      "weight": 0.28,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "monsterThreat.resourcePressure",
-      "bucket": "heartland",
-      "coBucket": "moderate",
-      "n": 127,
-      "effect": 0.12,
-      "weight": 0.28,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
       "dimension": "settType.resilience",
       "bucket": "city",
       "coBucket": "high",
       "n": 56,
-      "effect": 0.36,
+      "effect": 0.34,
       "weight": 0.5,
       "source": "soak"
     },
@@ -124,96 +104,6 @@
       "bucket": "city",
       "coBucket": "moderate",
       "n": 56,
-      "effect": -0.26,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "hamlet",
-      "coBucket": "high",
-      "n": 72,
-      "effect": -0.26,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "hamlet",
-      "coBucket": "low",
-      "n": 72,
-      "effect": 0.13,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "hamlet",
-      "coBucket": "moderate",
-      "n": 72,
-      "effect": 0.15,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "metropolis",
-      "coBucket": "high",
-      "n": 63,
-      "effect": 0.38,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "metropolis",
-      "coBucket": "moderate",
-      "n": 63,
-      "effect": -0.28,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "thorp",
-      "coBucket": "high",
-      "n": 61,
-      "effect": -0.23,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "thorp",
-      "coBucket": "low",
-      "n": 61,
-      "effect": 0.18,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "town",
-      "coBucket": "low",
-      "n": 81,
-      "effect": -0.14,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resilience",
-      "bucket": "village",
-      "coBucket": "high",
-      "n": 67,
       "effect": -0.25,
       "weight": 0.5,
       "source": "soak"
@@ -221,146 +111,106 @@
     {
       "surface": "construct",
       "dimension": "settType.resilience",
-      "bucket": "village",
+      "bucket": "hamlet",
+      "coBucket": "high",
+      "n": 72,
+      "effect": -0.27,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resilience",
+      "bucket": "hamlet",
       "coBucket": "moderate",
-      "n": 67,
+      "n": 72,
+      "effect": 0.18,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resilience",
+      "bucket": "metropolis",
+      "coBucket": "high",
+      "n": 63,
+      "effect": 0.36,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resilience",
+      "bucket": "metropolis",
+      "coBucket": "moderate",
+      "n": 63,
+      "effect": -0.27,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resilience",
+      "bucket": "thorp",
+      "coBucket": "high",
+      "n": 61,
+      "effect": -0.24,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resilience",
+      "bucket": "thorp",
+      "coBucket": "low",
+      "n": 61,
       "effect": 0.19,
       "weight": 0.5,
       "source": "soak"
     },
     {
       "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "city",
-      "coBucket": "low",
-      "n": 56,
-      "effect": -0.21,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "city",
-      "coBucket": "moderate",
-      "n": 56,
-      "effect": 0.21,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "hamlet",
-      "coBucket": "low",
-      "n": 72,
-      "effect": 0.15,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "hamlet",
-      "coBucket": "moderate",
-      "n": 72,
-      "effect": -0.15,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "metropolis",
-      "coBucket": "low",
-      "n": 63,
-      "effect": -0.26,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "metropolis",
-      "coBucket": "moderate",
-      "n": 63,
-      "effect": 0.26,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "thorp",
-      "coBucket": "low",
-      "n": 61,
-      "effect": 0.37,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "thorp",
-      "coBucket": "moderate",
-      "n": 61,
-      "effect": -0.37,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
+      "dimension": "settType.resilience",
       "bucket": "town",
       "coBucket": "low",
       "n": 81,
-      "effect": -0.22,
+      "effect": -0.16,
       "weight": 0.5,
       "source": "soak"
     },
     {
       "surface": "construct",
-      "dimension": "settType.resourcePressure",
-      "bucket": "town",
-      "coBucket": "moderate",
-      "n": 81,
-      "effect": 0.22,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "settType.resourcePressure",
+      "dimension": "settType.resilience",
       "bucket": "village",
-      "coBucket": "low",
+      "coBucket": "high",
       "n": 67,
-      "effect": 0.19,
+      "effect": -0.23,
       "weight": 0.5,
       "source": "soak"
     },
     {
       "surface": "construct",
-      "dimension": "settType.resourcePressure",
+      "dimension": "settType.resilience",
       "bucket": "village",
       "coBucket": "moderate",
       "n": 67,
-      "effect": -0.19,
+      "effect": 0.18,
       "weight": 0.5,
       "source": "soak"
     },
     {
       "surface": "construct",
-      "dimension": "settType.volatility",
+      "dimension": "settType.resourcePressure",
       "bucket": "city",
       "coBucket": "low",
       "n": 56,
-      "effect": -0.21,
+      "effect": -0.2,
       "weight": 0.5,
       "source": "soak"
     },
     {
       "surface": "construct",
-      "dimension": "settType.volatility",
+      "dimension": "settType.resourcePressure",
       "bucket": "city",
       "coBucket": "moderate",
       "n": 56,
@@ -370,11 +220,131 @@
     },
     {
       "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "hamlet",
+      "coBucket": "low",
+      "n": 72,
+      "effect": 0.14,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "hamlet",
+      "coBucket": "moderate",
+      "n": 72,
+      "effect": -0.14,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "metropolis",
+      "coBucket": "low",
+      "n": 63,
+      "effect": -0.25,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "metropolis",
+      "coBucket": "moderate",
+      "n": 63,
+      "effect": 0.25,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "thorp",
+      "coBucket": "low",
+      "n": 61,
+      "effect": 0.4,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "thorp",
+      "coBucket": "moderate",
+      "n": 61,
+      "effect": -0.4,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "town",
+      "coBucket": "low",
+      "n": 81,
+      "effect": -0.22,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "town",
+      "coBucket": "moderate",
+      "n": 81,
+      "effect": 0.22,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "village",
+      "coBucket": "low",
+      "n": 67,
+      "effect": 0.13,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.resourcePressure",
+      "bucket": "village",
+      "coBucket": "moderate",
+      "n": 67,
+      "effect": -0.13,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.volatility",
+      "bucket": "city",
+      "coBucket": "low",
+      "n": 56,
+      "effect": -0.23,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
+      "dimension": "settType.volatility",
+      "bucket": "city",
+      "coBucket": "moderate",
+      "n": 56,
+      "effect": 0.23,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "construct",
       "dimension": "settType.volatility",
       "bucket": "hamlet",
       "coBucket": "low",
       "n": 72,
-      "effect": 0.33,
+      "effect": 0.3,
       "weight": 0.5,
       "source": "soak"
     },
@@ -384,7 +354,7 @@
       "bucket": "hamlet",
       "coBucket": "moderate",
       "n": 72,
-      "effect": -0.3,
+      "effect": -0.28,
       "weight": 0.5,
       "source": "soak"
     },
@@ -394,7 +364,7 @@
       "bucket": "metropolis",
       "coBucket": "low",
       "n": 63,
-      "effect": -0.22,
+      "effect": -0.24,
       "weight": 0.5,
       "source": "soak"
     },
@@ -414,7 +384,7 @@
       "bucket": "thorp",
       "coBucket": "low",
       "n": 61,
-      "effect": 0.37,
+      "effect": 0.38,
       "weight": 0.5,
       "source": "soak"
     },
@@ -424,7 +394,7 @@
       "bucket": "thorp",
       "coBucket": "moderate",
       "n": 61,
-      "effect": -0.35,
+      "effect": -0.36,
       "weight": 0.5,
       "source": "soak"
     },
@@ -444,7 +414,7 @@
       "bucket": "town",
       "coBucket": "low",
       "n": 81,
-      "effect": -0.26,
+      "effect": -0.28,
       "weight": 0.5,
       "source": "soak"
     },
@@ -454,7 +424,7 @@
       "bucket": "town",
       "coBucket": "moderate",
       "n": 81,
-      "effect": 0.21,
+      "effect": 0.24,
       "weight": 0.5,
       "source": "soak"
     },
@@ -465,7 +435,7 @@
       "coBucket": "high",
       "n": 62,
       "effect": 0.12,
-      "weight": 0.33,
+      "weight": 0.29,
       "source": "soak"
     },
     {
@@ -474,7 +444,7 @@
       "bucket": "crossroads",
       "coBucket": "high",
       "n": 61,
-      "effect": 0.13,
+      "effect": 0.14,
       "weight": 0.5,
       "source": "soak"
     },
@@ -484,7 +454,7 @@
       "bucket": "isolated",
       "coBucket": "high",
       "n": 69,
-      "effect": -0.25,
+      "effect": -0.26,
       "weight": 0.5,
       "source": "soak"
     },
@@ -494,17 +464,17 @@
       "bucket": "isolated",
       "coBucket": "low",
       "n": 69,
-      "effect": 0.41,
+      "effect": 0.42,
       "weight": 0.5,
       "source": "soak"
     },
     {
       "surface": "construct",
       "dimension": "tradeRoute.resilience",
-      "bucket": "river",
+      "bucket": "port",
       "coBucket": "high",
-      "n": 68,
-      "effect": 0.13,
+      "n": 65,
+      "effect": 0.14,
       "weight": 0.5,
       "source": "soak"
     },
@@ -515,47 +485,7 @@
       "coBucket": "moderate",
       "n": 75,
       "effect": 0.12,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "tradeRoute.resourcePressure",
-      "bucket": "crossroads",
-      "coBucket": "low",
-      "n": 61,
-      "effect": 0.12,
-      "weight": 0.27,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "tradeRoute.resourcePressure",
-      "bucket": "crossroads",
-      "coBucket": "moderate",
-      "n": 61,
-      "effect": -0.12,
-      "weight": 0.27,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "tradeRoute.volatility",
-      "bucket": "isolated",
-      "coBucket": "low",
-      "n": 69,
-      "effect": -0.14,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "construct",
-      "dimension": "tradeRoute.volatility",
-      "bucket": "isolated",
-      "coBucket": "moderate",
-      "n": 69,
-      "effect": 0.12,
-      "weight": 0.45,
+      "weight": 0.49,
       "source": "soak"
     },
     {
@@ -564,7 +494,7 @@
       "bucket": "city",
       "coBucket": "Adventuring",
       "n": 56,
-      "effect": 0.38,
+      "effect": 0.37,
       "weight": 0.5,
       "source": "soak"
     },
@@ -574,7 +504,7 @@
       "bucket": "city",
       "coBucket": "Crafts",
       "n": 56,
-      "effect": 0.15,
+      "effect": 0.14,
       "weight": 0.5,
       "source": "soak"
     },
@@ -584,7 +514,7 @@
       "bucket": "city",
       "coBucket": "Criminal",
       "n": 56,
-      "effect": 0.44,
+      "effect": 0.35,
       "weight": 0.5,
       "source": "soak"
     },
@@ -604,7 +534,7 @@
       "bucket": "city",
       "coBucket": "Entertainment",
       "n": 56,
-      "effect": 0.46,
+      "effect": 0.48,
       "weight": 0.5,
       "source": "soak"
     },
@@ -613,6 +543,16 @@
       "dimension": "settType.institutionShelf",
       "bucket": "city",
       "coBucket": "Government",
+      "n": 56,
+      "effect": 0.19,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "customContent",
+      "dimension": "settType.institutionShelf",
+      "bucket": "city",
+      "coBucket": "Magic",
       "n": 56,
       "effect": 0.23,
       "weight": 0.5,
@@ -621,30 +561,10 @@
     {
       "surface": "customContent",
       "dimension": "settType.institutionShelf",
-      "bucket": "city",
-      "coBucket": "Magic",
-      "n": 56,
-      "effect": 0.29,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "customContent",
-      "dimension": "settType.institutionShelf",
       "bucket": "hamlet",
       "coBucket": "Adventuring",
       "n": 72,
-      "effect": -0.24,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "customContent",
-      "dimension": "settType.institutionShelf",
-      "bucket": "hamlet",
-      "coBucket": "Crafts",
-      "n": 72,
-      "effect": -0.17,
+      "effect": -0.16,
       "weight": 0.5,
       "source": "soak"
     },
@@ -654,7 +574,7 @@
       "bucket": "hamlet",
       "coBucket": "Criminal",
       "n": 72,
-      "effect": -0.29,
+      "effect": -0.28,
       "weight": 0.5,
       "source": "soak"
     },
@@ -664,7 +584,7 @@
       "bucket": "hamlet",
       "coBucket": "Defense",
       "n": 72,
-      "effect": -0.23,
+      "effect": -0.25,
       "weight": 0.5,
       "source": "soak"
     },
@@ -674,17 +594,7 @@
       "bucket": "hamlet",
       "coBucket": "Entertainment",
       "n": 72,
-      "effect": -0.39,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "customContent",
-      "dimension": "settType.institutionShelf",
-      "bucket": "hamlet",
-      "coBucket": "Government",
-      "n": 72,
-      "effect": -0.17,
+      "effect": -0.37,
       "weight": 0.5,
       "source": "soak"
     },
@@ -694,7 +604,7 @@
       "bucket": "hamlet",
       "coBucket": "Magic",
       "n": 72,
-      "effect": -0.27,
+      "effect": -0.28,
       "weight": 0.5,
       "source": "soak"
     },
@@ -704,7 +614,7 @@
       "bucket": "metropolis",
       "coBucket": "Adventuring",
       "n": 63,
-      "effect": 0.49,
+      "effect": 0.48,
       "weight": 0.5,
       "source": "soak"
     },
@@ -714,7 +624,7 @@
       "bucket": "metropolis",
       "coBucket": "Crafts",
       "n": 63,
-      "effect": 0.16,
+      "effect": 0.15,
       "weight": 0.5,
       "source": "soak"
     },
@@ -724,7 +634,7 @@
       "bucket": "metropolis",
       "coBucket": "Criminal",
       "n": 63,
-      "effect": 0.51,
+      "effect": 0.44,
       "weight": 0.5,
       "source": "soak"
     },
@@ -734,7 +644,7 @@
       "bucket": "metropolis",
       "coBucket": "Defense",
       "n": 63,
-      "effect": 0.26,
+      "effect": 0.25,
       "weight": 0.5,
       "source": "soak"
     },
@@ -744,7 +654,7 @@
       "bucket": "metropolis",
       "coBucket": "Entertainment",
       "n": 63,
-      "effect": 0.52,
+      "effect": 0.54,
       "weight": 0.5,
       "source": "soak"
     },
@@ -764,7 +674,7 @@
       "bucket": "metropolis",
       "coBucket": "Government",
       "n": 63,
-      "effect": 0.28,
+      "effect": 0.24,
       "weight": 0.5,
       "source": "soak"
     },
@@ -774,7 +684,7 @@
       "bucket": "metropolis",
       "coBucket": "Magic",
       "n": 63,
-      "effect": 0.69,
+      "effect": 0.6,
       "weight": 0.5,
       "source": "soak"
     },
@@ -784,7 +694,7 @@
       "bucket": "thorp",
       "coBucket": "Adventuring",
       "n": 61,
-      "effect": -0.38,
+      "effect": -0.39,
       "weight": 0.5,
       "source": "soak"
     },
@@ -794,7 +704,7 @@
       "bucket": "thorp",
       "coBucket": "Crafts",
       "n": 61,
-      "effect": -0.49,
+      "effect": -0.54,
       "weight": 0.5,
       "source": "soak"
     },
@@ -804,7 +714,7 @@
       "bucket": "thorp",
       "coBucket": "Criminal",
       "n": 61,
-      "effect": -0.27,
+      "effect": -0.34,
       "weight": 0.5,
       "source": "soak"
     },
@@ -824,7 +734,7 @@
       "bucket": "thorp",
       "coBucket": "Entertainment",
       "n": 61,
-      "effect": -0.35,
+      "effect": -0.34,
       "weight": 0.5,
       "source": "soak"
     },
@@ -834,7 +744,7 @@
       "bucket": "thorp",
       "coBucket": "Magic",
       "n": 61,
-      "effect": -0.26,
+      "effect": -0.29,
       "weight": 0.5,
       "source": "soak"
     },
@@ -844,7 +754,17 @@
       "bucket": "town",
       "coBucket": "Crafts",
       "n": 81,
-      "effect": 0.19,
+      "effect": 0.17,
+      "weight": 0.5,
+      "source": "soak"
+    },
+    {
+      "surface": "customContent",
+      "dimension": "settType.institutionShelf",
+      "bucket": "town",
+      "coBucket": "Criminal",
+      "n": 81,
+      "effect": 0.17,
       "weight": 0.5,
       "source": "soak"
     },
@@ -854,7 +774,7 @@
       "bucket": "town",
       "coBucket": "Defense",
       "n": 81,
-      "effect": 0.3,
+      "effect": 0.29,
       "weight": 0.5,
       "source": "soak"
     },
@@ -862,9 +782,9 @@
       "surface": "customContent",
       "dimension": "settType.institutionShelf",
       "bucket": "town",
-      "coBucket": "Entertainment",
+      "coBucket": "Government",
       "n": 81,
-      "effect": 0.13,
+      "effect": -0.13,
       "weight": 0.5,
       "source": "soak"
     },
@@ -874,7 +794,7 @@
       "bucket": "town",
       "coBucket": "Magic",
       "n": 81,
-      "effect": -0.22,
+      "effect": -0.15,
       "weight": 0.5,
       "source": "soak"
     },
@@ -884,7 +804,7 @@
       "bucket": "village",
       "coBucket": "Adventuring",
       "n": 67,
-      "effect": -0.26,
+      "effect": -0.31,
       "weight": 0.5,
       "source": "soak"
     },
@@ -914,7 +834,7 @@
       "bucket": "village",
       "coBucket": "Defense",
       "n": 67,
-      "effect": -0.32,
+      "effect": -0.29,
       "weight": 0.5,
       "source": "soak"
     },
@@ -924,7 +844,7 @@
       "bucket": "village",
       "coBucket": "Entertainment",
       "n": 67,
-      "effect": -0.33,
+      "effect": -0.32,
       "weight": 0.5,
       "source": "soak"
     },
@@ -934,17 +854,7 @@
       "bucket": "village",
       "coBucket": "Government",
       "n": 67,
-      "effect": -0.29,
-      "weight": 0.5,
-      "source": "soak"
-    },
-    {
-      "surface": "customContent",
-      "dimension": "settType.institutionShelf",
-      "bucket": "village",
-      "coBucket": "Magic",
-      "n": 67,
-      "effect": -0.17,
+      "effect": -0.24,
       "weight": 0.5,
       "source": "soak"
     }
