@@ -64,10 +64,16 @@ export default function PrivacyPage() {
           to an ID that is linked to your account without naming you.
         </LegalP>
         <LegalP>
-          An event carries an ID for the visit and a country code. When you forge, save, narrate or export a
-          settlement, the event also carries a summary of it: its size, culture, terrain, trade route, magic,
-          regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards,
-          and counts, such as the number of its people. It holds no name, and nothing you wrote.
+          An event carries an ID for the visit and a country code. It also says whether you are signed in and on
+          which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, save,
+          narrate or export a settlement, the event also carries a summary of it: its size, culture, terrain,
+          trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its
+          priorities lean towards, and counts, such as the number of its people. It holds no name, and nothing
+          you wrote.
+        </LegalP>
+        <LegalP>
+          Usage events are deleted after 90 days. The totals made from them are kept: they count actions and
+          point to nobody.
         </LegalP>
         <LegalP>
           Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not
@@ -101,8 +107,9 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails,
-          it sends the error, the page’s address, your browser’s name and the settlement’s seed. A one-way code
-          made from your IP address is kept with the report for 30 days.
+          it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product
+          analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept
+          with the report for 30 days.
         </LegalP>
       </LegalSection>
 
@@ -214,8 +221,8 @@ export default function PrivacyPage() {
         <LegalP>
           After {DELETION_GRACE_DAYS} days, billing stops, and your sign-in, email address and display name are
           removed. The notices sent to you alone, your message receipts, your consent history and the usage
-          events tied to your account go too. The profile is locked, and can never be signed in to or changed
-          again.
+          events tied to your account go too. The totals made from those events stay. The profile is locked, and
+          can never be signed in to or changed again.
         </LegalP>
         <LegalP>
           Some things stay, among them:

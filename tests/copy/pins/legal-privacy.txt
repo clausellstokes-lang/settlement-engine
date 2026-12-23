@@ -15,7 +15,8 @@ What you save to your account is stored so that you can open it again. What you 
 How you use the site
 We record which features are used and where people get stuck. Each such record is a usage event; together they keep the site working and let us find and fix problems.
 Each event is tied to a random code kept in your browser. When you are signed in, it may also be tied to an ID that is linked to your account without naming you.
-An event carries an ID for the visit and a country code. When you forge, save, narrate or export a settlement, the event also carries a summary of it: its size, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its priorities lean toward, and counts, such as the number of its people. It holds no name, and nothing you wrote.
+An event carries an ID for the visit and a country code. It also says whether you are signed in and on which plan, whether you use a phone, a tablet or a computer, and which browser. When you forge, save, narrate or export a settlement, the event also carries a summary of it: its size, culture, terrain, trade route, magic, regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards, and counts, such as the number of its people. It holds no name, and nothing you wrote.
+Usage events are deleted after 90 days. The totals made from them are kept: they count actions and point to nobody.
 Your IP address is used to limit abuse. It is kept for that for about a month at most, and is not stored with the events.
 What you can turn on and off
 Three switches on your Account page, under “Data and privacy”, control these events and our research. You can change them whenever you like.
@@ -25,7 +26,7 @@ Three switches on your Account page, under “Data and privacy”, control these
 If your browser sends a Do Not Track signal, we honour it in full: no usage events and no research, whatever the switches say.
 Your choices are remembered. When you are signed in, your account keeps them too, so that an opt-out follows you to your other devices.
 Your account also keeps each change you make to these switches, as your consent history: which switch, its old and new setting, and the time. It is a lasting record, kept with your account, so that what you chose can be shown and checked without relying on analytics. Each research record is marked with the version of the consent rules it was made under, so that it can be checked too.
-Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails, it sends the error, the page’s address, your browser’s name and the settlement’s seed. A one-way code made from your IP address is kept with the report for 30 days.
+Crash reports are separate, and neither the switches nor Do Not Track stops them. When the site fails, it sends the error, the page’s address, your browser’s name and the settlement’s seed. While “Product analytics” is on, it also sends the ID of your visit. A one-way code made from your IP address is kept with the report for 30 days.
 What usage and research leave out, and what we do not sell
 Usage events and research never include your private campaign text, your NPCs’ secrets or your personal notes. We do not sell your personal data.
 What goes to an AI
@@ -60,7 +61,7 @@ At any time you can delete a settlement in your Library, or take a shared one do
 Deleting your account
 Your saved settlements, maps and campaigns are not deleted with your account, and what you have shared stays shared under your public name. Delete them, and stop the sharing, first. If you do not want your public name and picture to stay as they are, change them too, under “Profile”.
 Then ask for the deletion on your Account page, under “Data and privacy”, or write to Support.
-After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too. The profile is locked, and can never be signed in to or changed again.
+After 7 days, billing stops, and your sign-in, email address and display name are removed. The notices sent to you alone, your message receipts, your consent history and the usage events tied to your account go too. The totals made from those events stay. The profile is locked, and can never be signed in to or changed again.
 Some things stay, among them:
 On the locked profile, the other names and the picture you entered or your sign-in provider passed on, and your account ID.
 Your comments, under your public name, and your likes, reactions and reports.
