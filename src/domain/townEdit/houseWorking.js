@@ -28,6 +28,7 @@ import { foldSeat } from '../seat/foldSeat.js';
 import { ruledByTheGrid } from '../seat/seatLaw.js';
 import { heldSeatOf, holdTheSeat, keepTheSeat, seatDiffers } from './heldSeat.js';
 import { CARD_KINDS } from '../display/cardKinds.js';
+import { rowHalfOf } from './removalStep.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -400,8 +401,8 @@ function makersQuarrelsAside(stored, first, second, lateRef) {
  * @returns {Rec} the record after it, the same object where nothing is laid back
  */
 export function wordedQuarrelsStay(row, before, after) {
-  const written = new Set((Array.isArray(row.dossier_edits) ? row.dossier_edits : []).map((entry) => String(rec(entry).part ?? '')));
   const address = (/** @type {Rec} */ c) => `card:conflict:${CARD_KINDS.conflict.idOf(c)}`;
+  const written = new Set(rowHalfOf(row, quarrelsOf(before).map(address)).words.map(({ part }) => part));
   const gone = (/** @type {Rec} */ c, /** @type {Rec[]} */ now) => written.has(address(c)) && !now.some((x) => address(x) === address(c)) && !goesWithItsPower(c, before, after);
   if (!quarrelsOf(before).some((c) => gone(c, quarrelsOf(after)))) return after;
   return withQuarrelHomes(after, (home, which) => {

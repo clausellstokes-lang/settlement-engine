@@ -40,7 +40,7 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   ['src/pdf/lib/headlines.js', 'Array.isArray(eco.exportsShown) ? eco.exportsShown : (eco.primaryExports', 'a bare economics slice with no printed list (the product\'s slice always hands exportsShown; the headline\'s own unit tests hand the bare list)'],
   ['src/pdf/lib/customSupplyChains.js', 'outputs: chain?.outputs || []', 'custom chains print as their author defined them'],
   // THE STAFF PAGE (RUN 13, 2026-12-23; USAGE 1)
-  ['src/components/admin/usage/pickedNames.js', 'flatMap((chain) => chain.outputs || [])', 'the catalogue\'s own chains, no settlement in view: the names behind the codes of names_picked, read by the developer page alone'],
+  ['src/components/admin/usage/pickedNames.js', 'flatMap((made) => made.outputs || [])', 'the catalogue\'s own chains, no settlement in view: the names behind the codes of names_picked, read by the developer page alone'],
   // ROUTES 3 (the import side, scanned from here on)
   ['src/pdf/lib/viewModel.js', 'primaryImports:     ec?.primaryImports || []', 'a CARRIER, not a print: the view model carries the record (the PDF\'s Imports print tradeListsAsPrinted)'],
   ['src/pdf/sections/ResourcesProduction.jsx', '`primaryImports` key was never consulted, so the depleted-resources', 'a comment inside a JSX block, not a read'],

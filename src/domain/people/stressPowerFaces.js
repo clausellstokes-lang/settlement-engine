@@ -11,6 +11,7 @@ import { bornNameOf } from '../../data/basePowerNames.js'; // POWER LAW 5: a bas
 import { seatOfRecord } from '../seat/seatRead.js';
 import { gridPowerOf } from '../../data/governmentGrid.js';
 import { factionArchetype } from '../factionArchetypes.js';
+import { isBlocOrMovement } from '../factions/rulerPlace.js';
 import { rulingBodyOf } from '../facts/rulingBody.js';
 
 /** The roster's own landed powers (stressFactions.js's succession_void arm lifts exactly these), never a claimant. */
@@ -88,7 +89,7 @@ export function leaderlessLineOf(settlement, power) {
   if (own) return own;
   const listed = rec(rec(settlement).powerStructure).factions;
   const faction = rec((Array.isArray(listed) ? listed : []).find((f) => nameOfRow(rec(f)) === power));
-  if (faction.of || ['folk', 'occupiers'].includes(gridPowerOf(factionArchetype(/** @type {any} */ (faction))))) return '';
+  if (isBlocOrMovement(faction) || ['folk', 'occupiers'].includes(gridPowerOf(factionArchetype(/** @type {any} */ (faction))))) return '';
   if (faction.isGoverning === true && rulingBodyOf(/** @type {any} */ (settlement)) === false) return '';
   const listedNpcs = rec(settlement).npcs;
   const npcs = Array.isArray(listedNpcs) ? listedNpcs : [];
