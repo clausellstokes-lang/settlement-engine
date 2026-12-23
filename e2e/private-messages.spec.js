@@ -1,7 +1,8 @@
 /**
  * e2e/private-messages.spec.js: THE WHOLE ROAD OF THE MESSAGES PAGE in a real browser (MESSAGES 2; the owner's order of
  * 2026-12-23), at 390 and at 1280 wide: the number in the arrow, a conversation opened and answered, a message written, forwarded,
- * archived, moved back and deleted, a person blocked, the switch. The calls of the contract are answered here, from memory, on the
+ * archived, moved back and deleted, a person blocked, who can write to one; and the road from a person's page in the Gallery to the sent message
+ * (MESSAGES 3). The calls of the contract are answered here, from memory, on the
  * configured client of :5174; no request reaches a server. In every state nothing scrolls sideways and every press is 44 px high.
  */
 import { test, expect } from '@playwright/test';
@@ -14,7 +15,7 @@ const USER = { id: '11111111-1111-4111-8111-111111111111', aud: 'authenticated',
 
 /** The server's side of the contract, as far as the road goes. */
 function mailServer() {
-  const state = { on: true, blocks: [], sent: [], calls: [] };
+  const state = { from: 'anyone', blocks: [], sent: [], calls: [] };
   const row = (source, id, who, subject, excerpt, at, unread, more = {}) => ({ key: `${source}:${id}`, source, id, who, subject, excerpt, at, unread, archived: false,
     kind: null, message_class: null, settlement_slug: null, settlement_name: null, folder: 'inbox', ...more });
   const rows = [
@@ -37,7 +38,8 @@ function mailServer() {
     list_my_mail: (a) => rows.filter((r) => r.folder === a.p_folder && (!a.p_source || r.source === a.p_source)),
     get_my_mail_thread: (a) => threads[a.p_thread] ?? null,
     get_my_operator_message: () => [{ id: 's1', kind: 'direct', message_class: 'service', sender_role: 'admin', subject: 'About your Gallery item', body: 'Please reply with context.', created_at: '2026-12-21T12:00:00Z', read_at: null }],
-    find_person_to_write: (a) => (a.p_account_id.toUpperCase() === 'SF-1234567' ? [{ name: 'MarrowQuill' }] : []),
+    find_person_to_write: (a) => (['SF-1234567', 'MARROWQUILL'].includes(a.p_to.toUpperCase()) ? [{ name: 'MarrowQuill' }] : []),
+    list_gallery_by_maker_name: (a) => (a.maker_name.toUpperCase() === 'MARROWQUILL' ? { maker_name: 'MarrowQuill', settlement_count: 0, settlements: [], takes_messages: true } : null),
     send_private_message: (a) => {
       state.sent.push(a);
       if (a.p_thread) threads[a.p_thread].messages.push(message(`n${state.sent.length}`, true, a.p_body, '2026-12-23T08:00:00Z'));
@@ -54,8 +56,8 @@ function mailServer() {
     block_person_in_mail: (a) => { state.blocks.push({ id: 'b1', name: threads[a.p_thread].name, at: '2026-12-23T08:00:00Z' }); return null; },
     unblock_person_in_mail: () => { state.blocks = []; return null; },
     list_my_mail_blocks: () => state.blocks,
-    get_my_mail_settings: () => [{ messages_on: state.on, account_id: 'SF-7654321' }],
-    set_my_mail_switch: (a) => { state.on = a.p_on; return state.on; },
+    get_my_mail_settings: () => [{ messages_from: state.from, account_id: 'SF-7654321', public_name: 'Wanderer' }],
+    set_my_mail_from: (a) => { state.from = a.p_from; return state.from; },
   };
   return { state, answers };
 }
@@ -76,7 +78,7 @@ async function signIn(page, { state, answers }) {
       try { args = route.request().postDataJSON() || {}; } catch { args = {}; }
       body = answers[name] ? answers[name](args) : null;
     } else if (url.includes('/auth/v1/user')) body = USER;
-    else if (url.includes('/profiles')) body = { id: USER.id, tier: 'free', role: 'user', display_name: 'Wanderer', is_founder: false, email: USER.email, avatar_url: null, email_notifications: true, model_preference: null };
+    else if (url.includes('/profiles')) body = { id: USER.id, tier: 'free', role: 'user', display_name: 'Wanderer', is_founder: false, email: USER.email, avatar_url: null, email_notifications: true, model_preference: null, external_name: 'Wanderer' };
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
   });
 }
@@ -156,7 +158,7 @@ for (const width of [390, 1280]) {
       await button('Write a message').click();
       await page.getByLabel('To', { exact: true }).fill('SF-0000000');
       await button('Find').click();
-      await expect(page.getByRole('alert')).toHaveText('No one found. Check the account ID.');
+      await expect(page.getByRole('alert')).toHaveText("No one found. Check the spelling. Some people don't take messages.");
       await expect(button('Send')).toBeDisabled();
       await button('Cancel').click();
       await expect(page.getByRole('group', { name: 'Leave this page?' })).toBeVisible();
@@ -219,13 +221,51 @@ for (const width of [390, 1280]) {
       await expect(button('Unblock BenOfTheHill')).toHaveCount(0);
     });
 
-    await test.step('the switch on No: its line, and no writing', async () => {
-      await button('No').click();
-      await expect(button('No')).toHaveAttribute('aria-pressed', 'true');
+    await test.step('who can write: three choices, each with its line; on "No one", no writing', async () => {
+      await expect(page.locator('.mail').getByText('People can find you by your public name, Wanderer, or by your account ID.')).toBeVisible();
+      await button('People with my account ID').click();
+      await expect(page.locator('.mail').getByText('Only people who have your account ID can start a conversation with you.')).toBeVisible();
+      await standsWell(page, 'people with the account ID');
+      await button('No one').click();
+      await expect(button('No one')).toHaveAttribute('aria-pressed', 'true');
       await expect(page.locator('.mail').getByText(/^No one can find you or write to you/)).toBeVisible();
       await button('Write a message').click();
-      await expect(page.getByRole('alert')).toHaveText('Your private messages are off. Turn them on to write.');
-      await standsWell(page, 'the switch on No');
+      await expect(page.getByRole('alert')).toHaveText('You\'ve chosen “No one” under “Who can write to you”. Choose another to write.');
+      await standsWell(page, 'no one can write');
     });
+  });
+
+  test(`from a person's page to the sent message at ${width}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile-safari', 'the window is set by the case itself');
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width, height: 900 });
+    const server = mailServer();
+    const { state } = server;
+    await signIn(page, server);
+    const button = (name) => page.locator('.mail').getByRole('button', { name, exact: true });
+    const finds = () => state.calls.filter((c) => c === 'find_person_to_write').length;
+
+    await page.goto('/gallery/by/marrowquill');
+    await expect(page.getByRole('heading', { level: 1, name: 'Settlements by MarrowQuill' })).toBeVisible();
+    const write = page.getByRole('link', { name: 'Write a message' });
+    await expect(write).toBeVisible();
+    expect((await write.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await write.click();
+    await expect(page).toHaveURL(/\/account\?section=messages&to=MarrowQuill$/);
+    await expect(page.getByLabel('To', { exact: true })).toHaveValue('MarrowQuill');
+    await expect(page.locator('.mail-found')).toHaveText('MarrowQuill');
+    expect(finds(), 'looked up once').toBe(1);
+    expect(state.sent, 'an address sends nothing').toEqual([]);
+    await standsWell(page, 'the writing page with a name');
+    await page.getByLabel('Subject', { exact: true }).fill('The lower town');
+    await page.getByRole('textbox', { name: 'Message' }).click();
+    await page.keyboard.type('May I use it?');
+    await button('Send').click();
+    await expect(page.locator('.mail').getByText('Sent.', { exact: true })).toBeVisible();
+    expect(state.sent).toHaveLength(1);
+    expect(state.sent[0]).toMatchObject({ p_to: 'MarrowQuill', p_thread: null, p_subject: 'The lower town' });
+    await page.goBack();
+    await expect(page, 'Back is the person\'s page').toHaveURL(/\/gallery\/by\/marrowquill$/);
   });
 }

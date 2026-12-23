@@ -67,13 +67,15 @@ describe('the list', () => {
 
 describe('a conversation', () => {
   it('is read in the page\'s shape; the copy of a message gone says so', async () => {
-    answer({ id: 't1', subject: 'S', name: 'Ben', can_write: true, blocked: false, archived: true, messages: [
+    answer({ id: 't1', subject: 'S', name: 'Ben', can_write: true, blocked: false, archived: true, waits: true, by_name: false, messages: [
       { id: 'm1', mine: true, body: '<p>a</p>', at: 'x', reported: false, forwarded: null },
       { id: 'm2', mine: false, body: '<p>b</p>', at: 'y', reported: true, forwarded: { gone: true } },
       { id: 'm3', mine: false, body: '', at: 'z', reported: false, forwarded: { from: 'Ann', at: 'w', subject: 'T', body: '<p>c</p>' } }] });
     const thread = await mail.getMyMailThread('t1');
     expect(rpc).toHaveBeenCalledWith('get_my_mail_thread', { p_thread: 't1' });
-    expect(thread).toMatchObject({ canWrite: true, blocked: false, archived: true });
+    expect(thread).toMatchObject({ canWrite: true, blocked: false, archived: true, waits: true, byName: false });
+    answer({ id: 't1', subject: 'S', name: 'Ben', can_write: true, by_name: true, messages: [] });
+    expect(await mail.getMyMailThread('t1')).toMatchObject({ waits: false, byName: true });
     expect(thread.messages[1]).toMatchObject({ reported: true, forwarded: { gone: true } });
     expect(thread.messages[2].forwarded).toMatchObject({ gone: false, from: 'Ann', subject: 'T' });
   });
@@ -81,10 +83,12 @@ describe('a conversation', () => {
 });
 
 describe('writing', () => {
-  it('looks up the exact ID, spaces trimmed; one name, or null', async () => {
+  it('looks up a public name or an account ID, spaces trimmed; one name, or null', async () => {
     answer([{ name: 'Ben' }]);
     expect(await mail.findPersonToWrite(' sf-1234567 ')).toBe('Ben');
-    expect(rpc).toHaveBeenCalledWith('find_person_to_write', { p_account_id: 'sf-1234567' });
+    expect(rpc).toHaveBeenCalledWith('find_person_to_write', { p_to: 'sf-1234567' });
+    expect(await mail.findPersonToWrite('BEN')).toBe('Ben');
+    expect(rpc).toHaveBeenLastCalledWith('find_person_to_write', { p_to: 'BEN' });
     answer([]);
     expect(await mail.findPersonToWrite('SF-0')).toBeNull();
   });
@@ -121,15 +125,18 @@ describe('acts and settings', () => {
     answer([{ id: 'b1', name: 'Ben', at: 'x' }, { name: 'no id' }]);
     expect(await mail.listMyMailBlocks()).toEqual([{ id: 'b1', name: 'Ben' }]);
   });
-  it('reads and sets the switch; an answer that is no yes or no is a failure', async () => {
-    answer([{ messages_on: false, account_id: 'SF-1' }]);
-    expect(await mail.getMyMailSettings()).toEqual({ messagesOn: false, accountId: 'SF-1' });
-    answer(true);
-    expect(await mail.setMyMailSwitch(true)).toBe(true);
-    expect(rpc).toHaveBeenLastCalledWith('set_my_mail_switch', { p_on: true });
-    answer(null);
-    await expect(mail.getMyMailSettings()).rejects.toMatchObject({ code: 'other' });
-    await expect(mail.setMyMailSwitch(true)).rejects.toMatchObject({ code: 'other' });
+  it('reads and sets who can write; an answer that is none of the three is a failure', async () => {
+    answer([{ messages_from: 'id', account_id: 'SF-1', public_name: 'Ben' }]);
+    expect(await mail.getMyMailSettings()).toEqual({ messagesFrom: 'id', accountId: 'SF-1', publicName: 'Ben' });
+    answer('nobody');
+    expect(await mail.setMyMailFrom('nobody')).toBe('nobody');
+    expect(rpc).toHaveBeenLastCalledWith('set_my_mail_from', { p_from: 'nobody' });
+    for (const bad of [null, true, 'all']) {
+      answer(bad);
+      await expect(mail.setMyMailFrom('anyone')).rejects.toMatchObject({ code: 'other' });
+      answer([{ messages_from: bad, account_id: 'SF-1', public_name: 'Ben' }]);
+      await expect(mail.getMyMailSettings()).rejects.toMatchObject({ code: 'other' });
+    }
   });
   it('a message of the site is read whole by its own id', async () => {
     answer([{ id: 's1', kind: 'direct', message_class: 'service', sender_role: 'admin', subject: 'S', body: 'B', created_at: '2026-08-01T12:00:00Z' }]);

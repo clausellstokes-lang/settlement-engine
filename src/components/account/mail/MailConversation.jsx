@@ -4,7 +4,7 @@ import Pill from '../../primitives/Pill.jsx';
 import InPlaceQuestion from '../../primitives/InPlaceQuestion.jsx';
 import { ActionLine } from '../../organic/ActionLine.jsx';
 import { BODY, CARD_HDR, GOLD_SOFT, GOLD_TXT } from '../../theme.js';
-import { MAIL_WORDS as W, blockWords, deleteWords, refusalWords } from '../../../copy/privateMessages.js';
+import { MAIL_WORDS as W, blockWords, byNameWords, deleteWords, refusalWords, waitsWords } from '../../../copy/privateMessages.js';
 import { accountDate } from '../../../lib/accountDates.js';
 import { usedTool } from '../../../lib/usage.js';
 import { GHOST_LINE } from '../accountTheme.js';
@@ -13,7 +13,7 @@ import { Forwarded, MailWords, ReportMessage, Said, TALL } from './MailParts.jsx
 
 /**
  * MailConversation: A CONVERSATION OPENED, OR ONE MESSAGE OF THE SITE (MESSAGES 2). Opening it marks it read. The conversation
- * stands oldest message first, "Reply" its chief action; the site's message keeps its look and "Reply in Support".
+ * stands oldest message first, "Reply" its chief action, and says where one of the two waits for the other's answer; the site's message keeps its look and "Reply in Support".
  * @param {{ mail: any, readSiteMessage: (id: string) => Promise<any>, open: { source: string, id: string, unread: boolean, archived: boolean },
  *   act: (source: string, ids: string[], state: string) => Promise<void>, messagesOn: boolean|null, leaveRef: { current: any },
  *   onBack: () => void, onForward: (forward: any) => void, onAnswered: () => void, onBlocked: () => void,
@@ -147,7 +147,9 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
     );
   }
 
-  const cannot = shown.blocked || shown.canWrite ? null : refusalWords(messagesOn === false ? 'mail_off' : 'mail_closed');
+  const cannot = shown.blocked ? null
+    : shown.waits ? waitsWords(shown.name)
+      : !shown.canWrite ? refusalWords(messagesOn === false ? 'mail_off' : 'mail_closed') : null;
   return (
     <article className="mail-open" aria-labelledby="mail-subject">
       {back}
@@ -189,9 +191,10 @@ export default function MailConversation({ mail, readSiteMessage, open, act, mes
           onSent={() => { leaveRef.current = null; setAnswering(false); setSaid({ words: W.sentSaid }); onAnswered(); load(); }} />
       ) : question || (
         <>
+          {shown.byName && !shown.blocked && <Said said={{ words: byNameWords(shown.name) }} />}
           {cannot && <Said said={{ words: cannot }} />}
           <div className="mail-acts">
-            {shown.canWrite && !shown.blocked && <Button variant="primary" onClick={() => { setSaid(null); setAnswering(true); }} style={TALL}>{W.answer}</Button>}
+            {shown.canWrite && !shown.waits && !shown.blocked && <Button variant="primary" onClick={() => { setSaid(null); setAnswering(true); }} style={TALL}>{W.answer}</Button>}
             {acts}
             {!shown.blocked && <Button variant="secondary" disabled={busy} onClick={() => setAsking('block')} style={TALL}>{W.block}</Button>}
           </div>

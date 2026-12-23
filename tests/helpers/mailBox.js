@@ -19,7 +19,7 @@ export const SITE_MESSAGE = Object.freeze({ id: 'direct-1', kind: 'direct', mess
   subject: 'A note about your gallery item', body: '<img src=x onerror=alert(1)>\nPlease reply with context.',
   createdAt: '2026-08-02T12:00:00.000Z', deliveredAt: null, readAt: null, dismissedAt: null });
 export const THREAD = Object.freeze({
-  id: 't1', subject: 'Your crisis', name: 'BenOfTheHill', canWrite: true, blocked: false, archived: false,
+  id: 't1', subject: 'Your crisis', name: 'BenOfTheHill', canWrite: true, blocked: false, archived: false, waits: false, byName: false,
   messages: [
     { id: 'm1', mine: true, body: '<p>Do tell me how it went.</p>', at: '2026-12-21T10:00:00Z', reported: false, forwarded: null },
     { id: 'm2', mine: false, body: '<p>I ran it <b>last night</b>.</p>', at: '2026-12-22T18:20:00Z', reported: false, forwarded: null },
@@ -41,8 +41,8 @@ export function mailBox(rows = [], over = {}) {
     unblockPersonInMail: vi.fn().mockResolvedValue(undefined),
     listMyMailBlocks: vi.fn().mockResolvedValue([]),
     reportPrivateMessage: vi.fn().mockResolvedValue(undefined),
-    getMyMailSettings: vi.fn().mockResolvedValue({ messagesOn: true, accountId: 'SF-7654321' }),
-    setMyMailSwitch: vi.fn(async (on) => on),
+    getMyMailSettings: vi.fn().mockResolvedValue({ messagesFrom: 'anyone', accountId: 'SF-7654321', publicName: 'Ann_Writes' }),
+    setMyMailFrom: vi.fn(async (from) => from),
     ...over,
   };
 }

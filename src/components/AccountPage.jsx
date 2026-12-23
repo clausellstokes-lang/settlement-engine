@@ -88,7 +88,7 @@ const SECTION_HEADINGS = {
   ai: 'AI provider and keys',
 };
 
-export default function AccountPage({ onNavigateAdmin, routeSection, routeMessageId }) {
+export default function AccountPage({ onNavigateAdmin, routeSection, routeMessageId, routeWriteTo }) {
   const auth = useStore(s => s.auth);
   const creditBalance = useStore(s => s.creditBalance);
   const creditReadFailed = useStore(s => s.creditReadFailed);
@@ -484,6 +484,7 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
 
       {section === 'messages' && (
         <AccountMessagesSection
+          to={routeWriteTo}
           onReply={(message) => navigate('account', {
             search: `?section=support&message=${encodeURIComponent(message.id)}`,
             scroll: false,

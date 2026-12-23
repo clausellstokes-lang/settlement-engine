@@ -1,22 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import Button from '../../primitives/Button.jsx';
 import Section from '../AccountSection.jsx';
-import { MAIL_WORDS as W } from '../../../copy/privateMessages.js';
+import { MAIL_WORDS as W, whoLine } from '../../../copy/privateMessages.js';
 import { usedTool } from '../../../lib/usage.js';
 import { Choice, Said, TALL } from './MailParts.jsx';
 
+const WHO = /** @type {const} */ (['anyone', 'id', 'nobody']);
+
 /**
- * MailSettings: THE PAGE'S FOOT (MESSAGES 2): the one switch, for both directions; one's own account ID; the people blocked.
- * @param {{ settings: null|{ messagesOn: boolean, accountId: string }, failed: boolean, retry: () => void, onSwitch: (on: boolean) => Promise<void>,
+ * MailSettings: THE PAGE'S FOOT (MESSAGES 2 and 3): who can write to one, one choice of three; one's own account ID; the people blocked.
+ * @param {{ settings: null|{ messagesFrom: 'anyone'|'id'|'nobody', accountId: string, publicName: string }, failed: boolean, retry: () => void,
+ *   onChoose: (from: 'anyone'|'id'|'nobody') => Promise<void>,
  *   blocks: Array<{ id: string, name: string }>, onUnblock: (id: string) => Promise<void> }} props
  */
-export default function MailSettings({ settings, failed, retry, onSwitch, blocks, onUnblock }) {
+export default function MailSettings({ settings, failed, retry, onChoose, blocks, onUnblock }) {
   const [copied, setCopied] = useState(false);
-  const [bad, setBad] = useState(/** @type {null|'switch'|'block'} */ (null));
+  const [bad, setBad] = useState(/** @type {null|'who'|'block'} */ (null));
   const [busy, setBusy] = useState(false);
   const timer = useRef(/** @type {any} */ (undefined));
   useEffect(() => () => clearTimeout(timer.current), []);
-  const run = async (/** @type {'switch'|'block'} */ what, /** @type {() => Promise<void>} */ act) => {
+  const run = async (/** @type {'who'|'block'} */ what, /** @type {() => Promise<void>} */ act) => {
     if (busy) return;
     setBusy(true);
     setBad(null);
@@ -25,7 +28,13 @@ export default function MailSettings({ settings, failed, retry, onSwitch, blocks
       setBad(what);
     } finally { setBusy(false); }
   };
-  const turn = async (/** @type {boolean} */ on) => { await onSwitch(on); usedTool('messages', on ? 'switched_on' : 'switched_off'); };
+  // counted as the switch was: off at "No one", on again from it; between the other two nothing is counted
+  const choose = async (/** @type {'anyone'|'id'|'nobody'} */ from) => {
+    const before = settings?.messagesFrom;
+    await onChoose(from);
+    if (from === 'nobody') usedTool('messages', 'switched_off');
+    else if (before === 'nobody') usedTool('messages', 'switched_on');
+  };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(settings?.accountId || '');
@@ -37,15 +46,16 @@ export default function MailSettings({ settings, failed, retry, onSwitch, blocks
   const fault = <Said said={{ words: W.notChanged, bad: true }} />;
   return (
     <div className="mail-foot">
-      <Section part title={W.switchName}>
+      <Section part title={W.whoName}>
         {settings ? (
           <>
-            <div role="group" aria-label={W.switchName} className="mail-choices">
-              <Choice on={settings.messagesOn} onClick={() => { if (!settings.messagesOn) run('switch', () => turn(true)); }}>{W.yes}</Choice>
-              <Choice on={!settings.messagesOn} onClick={() => { if (settings.messagesOn) run('switch', () => turn(false)); }}>{W.no}</Choice>
+            <div role="group" aria-label={W.whoName} className="mail-choices">
+              {WHO.map((from) => (
+                <Choice key={from} on={settings.messagesFrom === from} onClick={() => { if (settings.messagesFrom !== from) run('who', () => choose(from)); }}>{W[from]}</Choice>
+              ))}
             </div>
-            <p className="mail-line" aria-live="polite">{settings.messagesOn ? W.switchOn : W.switchOff}</p>
-            {bad === 'switch' && fault}
+            <p className="mail-line" aria-live="polite">{whoLine(settings.messagesFrom, settings.publicName)}</p>
+            {bad === 'who' && fault}
           </>
         ) : failed ? (
           <div role="alert" className="mail-acts mail-said--bad"><span>{W.loadFailed}</span><Button variant="secondary" onClick={retry} style={TALL}>{W.retry}</Button></div>
