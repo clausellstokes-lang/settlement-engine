@@ -62,9 +62,9 @@ F2. A village makes medicinal herbs and its apothecary is short of herbs. NOT cu
 
 1. The table of the grounds a famine fails (src/domain/facts/tradeAtWork.js:450, FOOD_SOURCE_GROUND) and its copy (src/domain/facts/needNotBroughtIn.js:225) name the grazing land alone for the herds. The forge counts the alpine pasture with it (src/generators/foodLand.js:150). A forge reads both, so they are left; adding the alpine pasture there is the whole cure, and my reading in the export list could then go.
 2. F2: which of the two is meant.
-3. A town always seats a smith and a village with a thatcher always a carpenter now, as far as was read (0..399 of the families named in the file). Two rows of economicsChainOutputsBorneOut therefore stand on a village and on a village told in the form.
+3. No town under a famine was read without a smith (r2s-famine-town-0..399), and no village with a thatcher alone was read at its timber (0..399 of the families named in the file). Two rows of economicsChainOutputsBorneOut therefore stand on a village and on a village told in the form.
 4. Rare now, and so searched far: a ruler's adviser whose handler sits in the ruling criminal power (2 of 1,600 cities), and an archdruid who leads in a village of the hills (2 of 2,000).
 
 ## LEFT
 
-- Nothing of the 33 files. No file of mine is named under RE-AIMED by the lanes dial-5, dial-6 or dial-7 (read at 19:10 UTC; none of the three has a page of state yet, and dial-6 has no branch).
+- Nothing of the 33 files. No file of mine is named under RE-AIMED by the lanes dial-5, dial-6 or dial-7 (read at 19:12 UTC; dial-7 has no page of state yet, and dial-6 no branch).
