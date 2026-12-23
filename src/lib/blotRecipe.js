@@ -58,8 +58,15 @@ export function coversWords(family, p) {
     && p.dt - reach.y <= WORDS_INSET.y && p.db - reach.y <= WORDS_INSET.y;
 }
 
-/** The outline's SVG: the paper's recipe with no box and no dark, character for character. */
-export function svg(p) {
+/** The outline's last step: the mask in white, the paper's own. */
+const MASK = '<feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/>';
+
+/**
+ * The outline's SVG: the paper's recipe with no box and no dark, character for character. `end` is its last step alone.
+ * @param {Pick<ReturnType<typeof paramsOf>, 'seed'|'dl'|'dr'|'dt'|'db'|'fx'|'fy'|'slope'|'amp'|'oct'>} p
+ * @param {string} [end]
+ */
+export function svg(p, end = MASK) {
   const k2 = p.slope, k3 = 2 * p.amp * p.slope, k4 = p.slope * (-0.5 - p.amp) + 0.5;
   const g = (id, x1, y1, x2, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
   const noise = `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" result="n"/>`;
@@ -70,7 +77,7 @@ export function svg(p) {
     + '<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>'
     + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
     + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${ease(p.slope)}"/></feComponentTransfer>`
-    + '<feFlood flood-color="#fff"/><feComposite in2="m" operator="in"/></filter>';
+    + `${end}</filter>`;
   return '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs>'
     + g('l', 0, 0, p.dl, 0) + g('r', 0, 0, -p.dr, 0) + g('t', 0, 0, 0, p.dt) + g('b', 0, 0, 0, -p.db)
     + '<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>'
@@ -79,6 +86,35 @@ export function svg(p) {
     + `<rect width="100%" height="${p.dt}" fill="url(#t)"/><svg y="100%" overflow="visible"><rect y="-${p.db}" width="100%" height="${p.db}" fill="url(#b)"/></svg></mask>`
     + filter
     + `</defs><g filter="url(#f)">${shape}</g></svg>`;
+}
+
+/**
+ * THE FAINT BLOT, A WASH THAT HAS DRIED (the owner, 2026-12-23, after two example pictures: behind every choice that is not
+ * chosen, so that whoever looks for a button finds its shape and whoever reads does not notice it). The strengths of the
+ * picture the owner approved: the inside darkens the paper by about 1 part in 100, the thin rim by about 2.
+ *   ink          the chosen blot's own black (`--oc-btn-blotchosen`), as an image must write it
+ *   fill, rim    how much of it lies inside, and how much more on the rim
+ *   rimMore      the rim where more contrast is asked for (prefers-contrast: more)
+ *   level        the outline is cut at one level of its alpha: a steep line of this slope and intercept
+ *   inset        how far inside its image the line always stays, in px, whatever the noise (measured over 400 numbers at 5
+ *                sizes; e2e/blot-faint.spec.js holds the overlap): two images may
+ *                overlap by twice this and their rims never cross
+ */
+export const FAINT = Object.freeze({ ink: '#1B1408', fill: 0.008, rim: 0.028, rimMore: 0.056, level: Object.freeze([9, -3.1]), inset: 2 });
+
+/**
+ * The faint blot of an outline's own parameters: the same outline as `svg(p)` draws, dried.
+ * @param {ReturnType<typeof paramsOf>} p
+ * @param {number} [rim]
+ */
+export function faintSvg(p, rim = FAINT.rim) {
+  const [slope, intercept] = FAINT.level;
+  const ink = [1, 3, 5].map((i) => `0 0 0 0 ${+(parseInt(FAINT.ink.slice(i, i + 2), 16) / 255).toFixed(3)}`).join(' ');
+  const wash = (from, amount, to) => `<feColorMatrix in="${from}" values="${ink} 0 0 0 ${amount} 0" result="${to}"/>`;
+  return svg(p, `<feComponentTransfer in="m"><feFuncA type="linear" slope="${slope}" intercept="${intercept}"/></feComponentTransfer>`
+    + '<feGaussianBlur stdDeviation=".35" result="s"/><feMorphology operator="erode" radius=".9"/><feGaussianBlur stdDeviation=".9" result="i"/>'
+    + '<feComposite in="s" in2="i" operator="out" result="r"/>'
+    + `${wash('s', FAINT.fill, 'a')}${wash('r', rim, 'b')}<feMerge><feMergeNode in="a"/><feMergeNode in="b"/></feMerge>`);
 }
 
 /** The image as a CSS url: the SVG, its quotes turned single and the few characters a url() cannot hold escaped. */

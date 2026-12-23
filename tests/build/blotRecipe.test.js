@@ -6,11 +6,12 @@
  * `svg(p)` (scripts/generate-wash-outlines.mjs) character for character, for the generated set and for every number dealt
  * here; (2) the generator draws the set from it and the set is the one on disk; (3) every dealt outline keeps the small
  * button's words on full ink, for every key tried, by the fixed rule of dealing again; (4) the same key always gets the same
- * outline, and on one page no two blots wear the same noise.
+ * outline, and on one page no two blots wear the same noise; (5) the faint blot of a choice not chosen (the owner, 2026-12-23) is
+ * the same outline, dried: the strengths of the picture the owner approved, in the chosen blot's black, and nothing that moves.
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { FAMILIES, paramsOf, coversWords, svg, urlOf, deal, fnv } from '../../src/lib/blotRecipe.js';
+import { FAMILIES, paramsOf, coversWords, svg, urlOf, deal, fnv, faintSvg, FAINT } from '../../src/lib/blotRecipe.js';
 import { svg as paperSvg, ease as paperEase } from '../../scripts/generate-wash-outlines.mjs';
 import { seedsOf, sheet, OUT_FILE } from '../../scripts/generate-blot-outlines.mjs';
 import { ease } from '../../src/lib/blotRecipe.js';
@@ -66,5 +67,28 @@ describe('(4) the same key, the same outline; one page, no noise twice', () => {
       expect(new Set(ds.map((d) => d.url)).size).toBe(200);
       expect(new Set(ds.map((d) => d.p.seed)).size).toBe(200);
     }
+  });
+});
+
+describe('(5) the faint blot: the same outline as a wash that has dried', () => {
+  const p = deal('tight', 'Hamlet|tight').p;
+  const [before] = svg(p).split('<feFlood');
+  it('it is the outline\'s own image up to its last step, for every number dealt', () => {
+    for (const k of keys(100)) {
+      const q = deal('tight', k).p;
+      expect(faintSvg(q).startsWith(svg(q).split('<feFlood')[0]), k).toBe(true);
+    }
+    expect(before.length, 'presence control: the outline is most of the image').toBeGreaterThan(1500);
+  });
+  it('the strengths of the approved picture, the rim stronger for more contrast alone, in the chosen black', () => {
+    expect([FAINT.fill, FAINT.rim, FAINT.rimMore]).toEqual([0.008, 0.028, 0.056]);
+    expect(readFileSync('src/styles/organicVars.css', 'utf8')).toMatch(new RegExp(`--oc-btn-blotchosen: ${FAINT.ink};`, 'i'));
+    const amounts = (s) => [...s.matchAll(/0 0 0 ([0-9.]+) 0" result/g)].map((m) => Number(m[1]));
+    expect(amounts(faintSvg(p))).toEqual([FAINT.fill, FAINT.rim]);
+    expect(amounts(faintSvg(p, FAINT.rimMore))).toEqual([FAINT.fill, FAINT.rimMore]);
+  });
+  it('it is a still image: nothing in it moves', () => {
+    expect(faintSvg(p)).toContain('<feTurbulence');
+    expect(faintSvg(p)).not.toMatch(/<animate|<set |<script|@keyframes/); // anchored: the image is found to hold its noise on the line above
   });
 });
