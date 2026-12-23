@@ -61,7 +61,8 @@ const textOf = (t, tab) => {
 const NOT = /** @type {const} */ ([
   ['r2r-thorp-0', 'economics', 'Supply chains (1 active)', 'Economic Flows: its one card prints no state (a neighbour\'s house)', 'Supply chains'],
   ['r2r-town-9', 'economics', 'Supply chains (15 active · 2 impaired)', 'the count of the cards at work', 'Supply chains'],
-  ['r2r-metropolis-11', 'economics', 'Blessed stores fill the gap.', 'silent: the food record credits no provision', 'Magic makes some of the goods without the usual materials.'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-11; its food record credits a provision now; the lowest of the family that shows it, the same anchor beside it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-62', 'economics', 'Blessed stores fill the gap.', 'silent: the food record credits no provision', 'Magic makes some of the goods without the usual materials.'],
   ['r2r-town-9', 'economics', 'Blessed stores fill the gap.', 'Blessed stores ease the shortfall.', 'Blessed stores ease the shortfall.'],
   ['r2s-famine-city-2', 'economics', 'Druids help the worn-out farmland to bear.', 'Grove keepers help the worn-out ground to bear.', 'Grove keepers help the worn-out ground to bear.'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
   // BAR2-LABELS LB1 (2026-11-15): the reliance rested on this very note, which the card does not print (no provision): re-keyed to the reading the page now bears
@@ -74,7 +75,8 @@ const TWIN = /** @type {const} */ ([
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([
-  ['r2r-metropolis-37', 'economics', 'Druids help the worn-out farmland to bear.'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-metropolis-37; its farmland is not worn out now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-metropolis-80', 'economics', 'Druids help the worn-out farmland to bear.'],
   ['r2r-thorp-0', 'magic', 'Reliance on magicNone'],
   ['r2r-village-25', 'magic', 'Reliance on magicNone'], // BAR2-LABELS LB1 (2026-11-15): re-keyed, as above
 ]);

@@ -75,8 +75,10 @@ describe('the clergy\'s provision reads the defence\'s tradition (item 5)', () =
     expect(kept.length, 'anchored: divine notes').toBeGreaterThan(0);
     const t = tabText(calm);
     for (const n of kept) expect(t, n).toContain(n);
-    const mixed = birthApp('rww-metropolis-infiltrated-1');
+    // RE-KEYED 2026-12-23 (RUN 22): was rww-metropolis-infiltrated-1; its defence holds no druids now; the lowest of the family that holds druids and no clergy with powers and whose record writes a divine note: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const mixed = birthApp('rww-metropolis-infiltrated-94');
     expect([defenceHoldsDivine(mixed), defenceHoldsDruidic(mixed)], 'anchored').toEqual([false, true]);
+    expect(notesOf(mixed, 'divine').length, 'premise: the record writes a divine note').toBeGreaterThan(0);
     const tm = tabText(mixed);
     expect(shownNotesOf(mixed, 'druid').length, 'anchored: a druid\'s note the card prints').toBeGreaterThan(0);
     for (const n of shownNotesOf(mixed, 'druid')) expect(tm, 'the druid\'s note prints in the same text').toContain(n);

@@ -51,7 +51,8 @@ describe('a chain card states its need in one sentence (item 6)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
   test('no chip row of the need and its service keys; the watch\'s own services in one sentence (#1044, #1047, rr2s-city-occupied-rand-1)', () => {
-    const town = birthApp('rr2s-city-occupied-rand-1');
+    // RE-KEYED 2026-12-23 (RUN 22): was rr2s-city-occupied-rand-1; its garrison needs nothing brought in now; the lowest of the family with both needs, the watch standing: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const town = birthApp('rr2s-city-occupied-rand-7');
     const garrison = chainOf(town, 'garrison');
     expect(garrison?.dependency?.resource, 'anchored: the record\'s need').toBe('Iron + fuel');
     expect(liveInstitutionNames(town), 'anchored: the watch stands').toContain(garrison.dependency.institution);

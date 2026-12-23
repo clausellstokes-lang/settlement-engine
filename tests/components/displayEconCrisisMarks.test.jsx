@@ -76,7 +76,8 @@ const NOT = /** @type {const} */ ([
   // besieged forge's share prints the siege's mark. Measured on the census: of the 720's 31 besieged towns 15 print the
   // Iron & Metalwork share marked "Curtailed by the siege." and 16 print no such share; of the 150's 30, 16 and 14. NONE
   // prints it bare (a bare one would be a fault to name, BR12).
-  ['r2s-under_siege-city-0', 'Iron & metalwork Metal is smelted or worked here.', 'Iron & metalwork Curtailed by the siege. Metal is smelted or worked here.'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2s-under_siege-city-0; it works no iron now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2s-under_siege-city-1', 'Iron & metalwork Metal is smelted or worked here.', 'Iron & metalwork Curtailed by the siege. Metal is smelted or worked here.'],
 ]);
 /** [seed, the twin true in the state that made the unmarked row false] (red at the base by design) */
 const TWIN = /** @type {const} */ ([
@@ -93,7 +94,8 @@ const KEEP = /** @type {const} */ ([
   // claimed what no besieged town can bear under BR11: the siege curtails the town's own ground and the houses that work its
   // material. Its true claim is pinned on the same anchor among the NOT rows above; the same line keeps its KEEP row in a
   // state that cuts no supply and stops no forge: r2r-city-31, no crisis, its iron its own (none bought in).
-  ['r2r-city-31', 'Iron & metalwork Metal is smelted or worked here.'],
+  // RE-KEYED 2026-12-23 (RUN 22): was r2r-city-31; it works no iron now; the lowest of the family with no crisis and its iron its own: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+  ['r2r-city-4', 'Iron & metalwork Metal is smelted or worked here.'],
   ['r2r-town-37', 'Guild fees Annual licensing fees'],
   // re-keyed by identity (TAIL-CLOSE-DISPLAY-1): the same claim in a famine hamlet that still holds the rents row (TAIL-DEFECON-2
   // df2fa5ca: r2s-famine-hamlet-0's own-fields share is "Harvest" now, the rents row only where a lord's steward or reeve stands)

@@ -79,14 +79,16 @@ describe('BAR7-ECON item 1 (8f): an income share whose every house the leaf mark
     // RE-KEYED BY IDENTITY (BIRTH-3, 2026-11-17; the owner's supply rule, BR5 and BR8): under a siege the wool is the town's ordinary trade, bought in and cut
     // off (BR3 (c)): rand-44's weavers and fuller read "Curtailed by the siege."; the same claim on the same shape on no road
     ['bar0-city-under_siege+famine-rand-39', 'Wool & Textile Trade', /^Short of wool\. /], // C8021 (was rand-44): the wool houses short
-    ['bar0-town-occupied-rand-44', 'Wool & Textile Trade', /^Short of wool\. /], // C40674: the weavers short
+    // RE-KEYED 2026-12-23 (RUN 22): was bar0-town-occupied-rand-44; its weavers are supplied now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    ['bar0-town-occupied-rand-153', 'Wool & Textile Trade', /^Short of wool\. /], // C40674: the weavers short
     // C41826 (C41825, its cell) and C33921, re-keyed (the note above the sibling arm): the only smiths short of iron, on no road;
     // the apothecary short of its materials, on no road
     // RE-KEYED BY IDENTITY (BAR8 MARKS-2, 2026-11-18; the sixth chair's RULING BR16: an occupation alone is peace for the war's
     // iron): isolated-2's smiths were short by the war's iron hook in a town no war is in force in, and print bare now; the same
     // claim on the same shape, a town on no road whose smiths are short of iron by the one reader
     ['bar0-metropolis-occupied-isolated-8', 'Iron & Metalwork', /^Short of iron\. /],
-    ['bar0-village-calm-isolated-11', 'Apothecary & Alchemy', /^Short of /],
+    // RE-KEYED 2026-12-23 (RUN 22): was bar0-village-calm-isolated-11; its apothecary is supplied now; the lowest of the family short of "its materials", its harvest unmarked: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    ['bar0-village-calm-isolated-623', 'Apothecary & Alchemy', /^Short of /],
     ['bar0-city-under_siege+famine-rand-43', 'Timber Trade', /^Curtailed by the siege\. /], // C4828: fed by "Timber & Lumber · Impaired"
   ];
   test('each control: the share opens with the mark; its line of ordinary times follows it', () => {
@@ -104,7 +106,8 @@ describe('BAR7-ECON item 1 (8f): an income share whose every house the leaf mark
   // towns this arm first stood on are fed there. Each claim now stands on a town that bears it both at this branch's tip and at
   // the joined tree: a town on NO road (an isolated route: the birth writes nothing there).
   test('a sibling still prints bare; the calm town\'s head says what a row marked short is', () => {
-    const s = town('bar0-village-calm-isolated-11');
+    // RE-KEYED 2026-12-23 (RUN 22): was bar0-village-calm-isolated-11; its apothecary is supplied now; the same settlement as the row above: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const s = town('bar0-village-calm-isolated-623');
     const harvest = share(s, 'Harvest');
     expect(marks.incomeDescShown(s, harvest)).toBe(harvest.desc); // KEEP: the households' own harvest, unmarked
     const remedies = share(s, 'Apothecary & Alchemy');
@@ -164,7 +167,8 @@ describe('BAR7-ECON item 4 (8i.chainStopped, ruling CY1): a stopped chain names 
   // times. The claim of CY1 (a stopped chain names no service whose row is kept on offer at work) is unchanged; its anchor's row
   // is marked now
   test('C7539: the shipyard\'s row is curtailed by the siege, so the harbour chain\'s "Normally yields" names "Ship construction"', () => {
-    const s = town('bar0-city-under_siege+famine-rand-44');
+    // RE-KEYED 2026-12-23 (RUN 22): was bar0-city-under_siege+famine-rand-44; its harbour builds no ships now; the lowest of the family that shows it: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const s = town('bar0-city-under_siege+famine-rand-15');
     const record = (s.economicState.activeChains || []).find((/** @type {any} */ c) => c.chainId === 'harbour_trade');
     expect(record?.outputs, 'anchored: the record\'s chain yields ship construction').toContain('Ship construction');
     const shown = marks.chainCardUnderSiege(s, record, chainAsShown(record, s));

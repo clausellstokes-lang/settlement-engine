@@ -81,7 +81,8 @@ describe('the food balance row reads the food record and adds up as printed (ite
   }, 120000);
 
   test('no remainder of rounding is printed as an import under a siege that imports nothing (#442)', () => {
-    const town = birthApp('rr2s-town-under_siege-rand-1');
+    // RE-KEYED 2026-12-23 (RUN 22): was rr2s-town-under_siege-rand-1; magic gives it a provision now, a third term of the sum; the lowest of the family with neither an import nor a provision: the opening's figures (the sample cures S1 to S18 and the six tuning commits of 2026-12-23)
+    const town = birthApp('rr2s-town-under_siege-rand-0');
     expect(town.economicState.foodSecurity.importCoverage, 'anchored: the record imports nothing').toBe(0);
     const r = rowOf(town);
     expect(r.text, 'the row prints').toMatch(/^Production [\d,]+/);
