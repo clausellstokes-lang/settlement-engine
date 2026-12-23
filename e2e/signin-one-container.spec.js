@@ -380,8 +380,7 @@ test.describe('SIGNIN 12 step 3: the three addresses open the pop-up over the la
     await expect(d).toBeVisible();
     await expect(d.getByText(/Account/).first()).toBeVisible();
     const lines = await d.locator('.sg-signin-modal').evaluate((el) => el.firstElementChild && el.firstElementChild.textContent);
-    expect(lines, 'the refusal line, first in the sheet').toMatch(/sign in/i);
-    expect(lines).toMatch(/Account/);
+    expect(lines, 'the refusal line, first in the sheet').toBe('The Account page needs an account.'); // RE-AIMED: its words alone, the heading right above says "Sign in" (9cacd1803e)
   });
 
   test('/register: closing the pop-up returns to the landing at /home; Back does not reopen it', async ({ page }) => {
@@ -911,7 +910,7 @@ const SHORT_STATES = [
   ['New password', 'ready', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set password'); }],
   ['New password', 'ready, refused', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set password');
     await shortSheet(p).getByRole('button', { name: 'Set password', exact: true }).click(); await expect(shortSheet(p).locator('[role=alert]')).toBeVisible(); }],
-  ['New password', 'ready, working', async (p) => { await wireShort(p, { holdPut: true }); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set password'); await fillNewPassword(p); await shows(p, 'Working'); }],
+  ['New password', 'ready, working', async (p) => { await wireShort(p, { holdPut: true }); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set password'); await fillNewPassword(p); await shows(p, 'Setting password'); }],
   ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set a new password'); await fillNewPassword(p); await shows(p, 'Password set.'); }],
   ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This reset link is missing or expired.'); }],
   ['Verify email', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/verify-email'); await shows(p, 'Confirming your email'); }],
@@ -943,11 +942,14 @@ const readSheet = (page) => page.evaluate(() => {
   const box = (e) => { const b = e.getBoundingClientRect(); return { left: b.left, width: b.width, top: b.top }; };
   return {
     colL, colR, mid: (colL + colR) / 2,
+    // RE-AIMED (40ba4bb7a2): a field's own help line ("At least eight characters.") stands with its field, over
+    // or under its left edge as its label does, and is read with the labels; every other line stands in the middle as before
     centred: seen('.sg-signin-name, h1, .sg-deck, .sg-signin-prose, .sg-help-line, .sg-notice, .sg-signin-foot')
+      .filter((e) => !e.matches('.sg-field .sg-help-line'))
       .map((e) => ({ what: `${e.className || e.tagName}: ${e.textContent.trim().slice(0, 40)}`, align: getComputedStyle(e).textAlign, mids: lines(e).map((l) => (l.left + l.right) / 2) })),
     fields: seen('input').map((e) => ({ ...box(e), align: getComputedStyle(e).textAlign })),
     buttons: seen('button').filter((e) => !e.closest('.sg-signin-reveal')).map((e) => ({ what: e.textContent.trim(), ...box(e) })),
-    labels: seen('.sg-field-label').map((e) => ({ left: lines(e)[0]?.left, field: e.parentElement.querySelector('input')?.getBoundingClientRect().left })),
+    labels: seen('.sg-field-label, .sg-field .sg-help-line').map((e) => ({ left: lines(e)[0]?.left, field: e.closest('.sg-field').querySelector('input')?.getBoundingClientRect().left })),
   };
 });
 
@@ -972,7 +974,7 @@ test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle',
         const rows = [];
         for (const b of s.buttons) { const r = rows.find((x) => Math.abs(x.top - b.top) < 2); if (r) { r.left = Math.min(r.left, b.left); r.right = Math.max(r.right, b.left + b.width); r.what.push(b.what); } else rows.push({ top: b.top, left: b.left, right: b.left + b.width, what: [b.what] }); }
         for (const r of rows) expect.soft(Math.abs((r.left + r.right) / 2 - s.mid), `the row of ${JSON.stringify(r.what)} stands centred (${((r.left + r.right) / 2).toFixed(1)} vs ${s.mid.toFixed(1)})`).toBeLessThan(1);
-        for (const l of s.labels) expect.soft(Math.abs(l.left - l.field), 'a label stands over its field\'s left edge').toBeLessThan(1);
+        for (const l of s.labels) expect.soft(Math.abs(l.left - l.field), 'a label, or a field\'s help line, stands at its field\'s left edge').toBeLessThan(1);
       });
     }
   }
@@ -995,7 +997,7 @@ test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle',
         // RE-AIMED in its anti-vacuity alone (the chair's Y-8 point 7, CURES AFTER 1): since the word pass a form may print one
         // such line; what proves the reading is a line shorter than its column. Every alignment assertion below is kept.
         expect(read.shorter, `${a.path}: the form prints a line shorter than its column`).toBeGreaterThan(0);
-        for (const x of aligns) expect.soft(x, `${a.path}: set left as today`).toMatch(/: start$/);
+        for (const x of aligns) expect.soft(x, `${a.path}: set left as today`).toMatch(/: (start|left)$/);
       }
     });
   }
