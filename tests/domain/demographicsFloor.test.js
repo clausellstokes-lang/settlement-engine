@@ -790,9 +790,13 @@ describe('8. THE DARK FENCE — measured against HEAD, not recorded from the new
   // populationDynamics' summary moved into plain words (people gained or lost, four vantages), and
   // the trace folds `c.summary`. The same neutralised trace gives the same four digests at the parent
   // and at this cause (2bbd414e0cfcd336 · 25004edf0ad58216 · 6fcd29a5cea02fc1 · 80926cd3018053ea).
+  // ── RE-RECORDED 2026-12-23, THE ONE RECORDING (DIAL 3), TEXT ONLY: every pool in the British spelling at its source (ea521f2beb).
+  // The four traces leaf-diffed at the last close e74a9cce6d (which reproduces the four old values) -> here: at 0.15 and 0.45 one
+  // sentence of the candidates' deltas, "Organic growth from favorable conditions." -> "favourable" (360 and 300 leaves); no other leaf,
+  // id, tick, number or key moves; 0.70 and 0.90 reach no such sentence and stand. Was 0653af9aba2b1d6d and e317b8db2af916b4.
   const FROZEN = Object.freeze({
-    0.15: '0653af9aba2b1d6d',
-    0.45: 'e317b8db2af916b4',
+    0.15: 'cd6da7ad39a07fa1',
+    0.45: 'b6ff7522bc8718d7',
     0.70: '23cc19a2d016da0b',
     0.90: 'ccbe7826e1af4a19',
   });

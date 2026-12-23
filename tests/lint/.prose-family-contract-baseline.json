@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "corpus": {
-    "scalarRows": 38417,
+    "scalarRows": 37183,
     "canonEventLogEntries": 1,
-    "wizardNewsFinalEntries": 419,
-    "wizardNewsAccumulatedEntries": 2647,
-    "wizardNewsUnique": 421,
+    "wizardNewsFinalEntries": 404,
+    "wizardNewsAccumulatedEntries": 2635,
+    "wizardNewsUnique": 404,
     "pulseHistory": 12,
-    "regionalEventLog": 71,
-    "regionalEventLogUnique": 71,
+    "regionalEventLog": 68,
+    "regionalEventLogUnique": 68,
     "aiChronicle": 1
   },
   "familyTotals": [
@@ -20,15 +20,15 @@
     },
     {
       "family": "pulseHistory",
-      "identities": 51,
-      "distinctValues": 1507,
-      "occurrences": 5176
+      "identities": 47,
+      "distinctValues": 1410,
+      "occurrences": 5110
     },
     {
       "family": "regionalLog",
       "identities": 2,
-      "distinctValues": 3,
-      "occurrences": 113
+      "distinctValues": 4,
+      "occurrences": 132
     },
     {
       "family": "timeline",
@@ -91,8 +91,8 @@
       "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].headline",
       "field": "headline",
-      "distinctValues": 91,
-      "occurrences": 187
+      "distinctValues": 82,
+      "occurrences": 191
     },
     {
       "family": "pulseHistory",
@@ -103,325 +103,297 @@
     },
     {
       "family": "pulseHistory",
-      "path": "pulseHistory[].consequenceOutcomes[].metadata.warRulingRead.kind",
-      "field": "kind",
-      "distinctValues": 1,
-      "occurrences": 1
-    },
-    {
-      "family": "pulseHistory",
-      "path": "pulseHistory[].consequenceOutcomes[].metadata.warRulingRead.reason",
-      "field": "reason",
-      "distinctValues": 1,
-      "occurrences": 1
-    },
-    {
-      "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].populationDeltas[].reason",
       "field": "reason",
-      "distinctValues": 3,
-      "occurrences": 7
+      "distinctValues": 1,
+      "occurrences": 5
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].proposalPayload.kind",
       "field": "kind",
       "distinctValues": 2,
-      "occurrences": 4
+      "occurrences": 3
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].proposalPayload.reason",
       "field": "reason",
-      "distinctValues": 2,
-      "occurrences": 2
+      "distinctValues": 1,
+      "occurrences": 1
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].reasons[]",
       "field": "reasons",
-      "distinctValues": 137,
-      "occurrences": 405
+      "distinctValues": 125,
+      "occurrences": 420
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].stressor.type",
       "field": "type",
-      "distinctValues": 4,
+      "distinctValues": 3,
       "occurrences": 10
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].summary",
       "field": "summary",
-      "distinctValues": 131,
-      "occurrences": 187
+      "distinctValues": 128,
+      "occurrences": 191
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].consequenceOutcomes[].type",
       "field": "type",
       "distinctValues": 6,
-      "occurrences": 187
+      "occurrences": 191
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].corruptionEvents[].kind",
       "field": "kind",
       "distinctValues": 2,
-      "occurrences": 27
+      "occurrences": 26
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].channelType",
       "field": "channelType",
       "distinctValues": 1,
-      "occurrences": 155
+      "occurrences": 149
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].headline",
       "field": "headline",
-      "distinctValues": 108,
-      "occurrences": 155
+      "distinctValues": 98,
+      "occurrences": 149
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].impactKind",
       "field": "impactKind",
-      "distinctValues": 25,
-      "occurrences": 155
+      "distinctValues": 26,
+      "occurrences": 149
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].kind",
       "field": "kind",
       "distinctValues": 2,
-      "occurrences": 155
+      "occurrences": 149
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].reasons[]",
       "field": "reasons",
-      "distinctValues": 163,
-      "occurrences": 319
+      "distinctValues": 149,
+      "occurrences": 297
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].scope",
       "field": "scope",
       "distinctValues": 2,
-      "occurrences": 155
+      "occurrences": 149
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].summary",
       "field": "summary",
-      "distinctValues": 111,
-      "occurrences": 155
+      "distinctValues": 102,
+      "occurrences": 149
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].impactDigest[].tags[]",
       "field": "tags",
-      "distinctValues": 32,
-      "occurrences": 618
+      "distinctValues": 33,
+      "occurrences": 595
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalOutcomes[].headline",
       "field": "headline",
-      "distinctValues": 26,
-      "occurrences": 53
+      "distinctValues": 27,
+      "occurrences": 60
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalOutcomes[].populationDeltas[].reason",
       "field": "reason",
-      "distinctValues": 2,
+      "distinctValues": 1,
       "occurrences": 4
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalOutcomes[].reasons[]",
       "field": "reasons",
-      "distinctValues": 46,
-      "occurrences": 147
+      "distinctValues": 50,
+      "occurrences": 168
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalOutcomes[].summary",
       "field": "summary",
-      "distinctValues": 44,
-      "occurrences": 53
+      "distinctValues": 47,
+      "occurrences": 60
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalOutcomes[].type",
       "field": "type",
       "distinctValues": 2,
-      "occurrences": 53
+      "occurrences": 60
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].channelType",
       "field": "channelType",
       "distinctValues": 1,
-      "occurrences": 19
+      "occurrences": 20
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].headline",
       "field": "headline",
-      "distinctValues": 19,
-      "occurrences": 19
+      "distinctValues": 20,
+      "occurrences": 20
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].impactKind",
       "field": "impactKind",
-      "distinctValues": 3,
-      "occurrences": 19
+      "distinctValues": 5,
+      "occurrences": 20
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].kind",
       "field": "kind",
       "distinctValues": 1,
-      "occurrences": 19
+      "occurrences": 20
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].reasons[]",
       "field": "reasons",
       "distinctValues": 40,
-      "occurrences": 57
+      "occurrences": 60
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].scope",
       "field": "scope",
       "distinctValues": 1,
-      "occurrences": 19
+      "occurrences": 20
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].summary",
       "field": "summary",
-      "distinctValues": 19,
-      "occurrences": 19
+      "distinctValues": 20,
+      "occurrences": 20
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].mechanicalRumorSeeds[].tags[]",
       "field": "tags",
-      "distinctValues": 6,
-      "occurrences": 76
+      "distinctValues": 8,
+      "occurrences": 80
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].resolvedStressors[].type",
       "field": "type",
-      "distinctValues": 3,
-      "occurrences": 6
+      "distinctValues": 2,
+      "occurrences": 3
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].rollExplanations[].proposalPayload.kind",
       "field": "kind",
       "distinctValues": 2,
-      "occurrences": 22
+      "occurrences": 12
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].rollExplanations[].proposalPayload.reason",
       "field": "reason",
-      "distinctValues": 5,
-      "occurrences": 11
+      "distinctValues": 2,
+      "occurrences": 4
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].headline",
       "field": "headline",
-      "distinctValues": 111,
-      "occurrences": 163
+      "distinctValues": 98,
+      "occurrences": 153
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].metadata.pressureEvidence.kind",
       "field": "kind",
-      "distinctValues": 1,
-      "occurrences": 10
-    },
-    {
-      "family": "pulseHistory",
-      "path": "pulseHistory[].selectedOutcomes[].metadata.warRulingRead.kind",
-      "field": "kind",
-      "distinctValues": 1,
-      "occurrences": 1
-    },
-    {
-      "family": "pulseHistory",
-      "path": "pulseHistory[].selectedOutcomes[].metadata.warRulingRead.reason",
-      "field": "reason",
-      "distinctValues": 1,
-      "occurrences": 1
+      "distinctValues": 2,
+      "occurrences": 11
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].populationDeltas[].reason",
       "field": "reason",
-      "distinctValues": 3,
-      "occurrences": 3
+      "distinctValues": 1,
+      "occurrences": 1
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].proposalPayload.kind",
       "field": "kind",
       "distinctValues": 2,
-      "occurrences": 12
+      "occurrences": 10
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].proposalPayload.reason",
       "field": "reason",
-      "distinctValues": 5,
-      "occurrences": 6
+      "distinctValues": 2,
+      "occurrences": 3
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].reasons[]",
       "field": "reasons",
-      "distinctValues": 164,
-      "occurrences": 334
+      "distinctValues": 149,
+      "occurrences": 309
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].stressor.type",
       "field": "type",
       "distinctValues": 4,
-      "occurrences": 11
+      "occurrences": 12
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].summary",
       "field": "summary",
-      "distinctValues": 118,
-      "occurrences": 163
+      "distinctValues": 106,
+      "occurrences": 153
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].selectedOutcomes[].type",
       "field": "type",
       "distinctValues": 6,
-      "occurrences": 163
+      "occurrences": 153
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].timeTicks[].summary[]",
       "field": "summary",
-      "distinctValues": 41,
-      "occurrences": 804
+      "distinctValues": 43,
+      "occurrences": 828
     },
     {
       "family": "pulseHistory",
@@ -435,28 +407,28 @@
       "path": "pulseHistory[].warTerminationReads[].kind",
       "field": "kind",
       "distinctValues": 1,
-      "occurrences": 6
+      "occurrences": 5
     },
     {
       "family": "pulseHistory",
       "path": "pulseHistory[].warTerminationReads[].reason",
       "field": "reason",
-      "distinctValues": 3,
-      "occurrences": 6
+      "distinctValues": 2,
+      "occurrences": 5
     },
     {
       "family": "regionalLog",
       "path": "regionalGraph.eventLog[].changes[].kind",
       "field": "kind",
-      "distinctValues": 2,
-      "occurrences": 42
+      "distinctValues": 3,
+      "occurrences": 64
     },
     {
       "family": "regionalLog",
       "path": "regionalGraph.eventLog[].sourceEvent.type",
       "field": "type",
       "distinctValues": 1,
-      "occurrences": 71
+      "occurrences": 68
     },
     {
       "family": "timeline",
@@ -487,11 +459,11 @@
       "occurrences": 1
     }
   ],
-  "rowsSha256": "85f41b79e75e9ccf66f6b52bdde748e8e9498daf23361d35c5fd38c71fab0a9f",
+  "rowsSha256": "e556ab7b353cfd26a731f89b32ed6b0c57c267a3b3808b86523be65055cde9cc",
   "totals": {
     "families": 4,
-    "identities": 64,
-    "distinctValues": 1525,
-    "occurrences": 5308
+    "identities": 60,
+    "distinctValues": 1429,
+    "occurrences": 5261
   }
 }

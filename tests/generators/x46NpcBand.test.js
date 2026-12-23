@@ -259,6 +259,8 @@ describe('X-46 car 4 (iii) — dark, the world is byte-identical; lit (in this t
   // equal (fixture tests/fixtures/x46-npc-band-dark-digests.json).
   // RE-KEYED BY IDENTITY 2026-12-22 (THE WHOLE COPY, DIAL 1; docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master.json names
   // the causes): 60 of 60 moved. Re-captured by this file's recipe.
+  // RE-KEYED BY IDENTITY 2026-12-23 (THE FORGE STANDS, c603fdb687; the owner's signing of 2026-12-20, 19:28:49 UTC): 59 of 60 moved, by the same
+  // causes as the promise's sixty (every power that can stand, the crisis house by house, the spelling, the reworded lines).
   const DARK =/** @type {Record<string, string>} */ (JSON.parse(readFileSync(
     fileURLToPath(new URL('../fixtures/x46-npc-band-dark-digests.json', import.meta.url)), 'utf8',
   )));
