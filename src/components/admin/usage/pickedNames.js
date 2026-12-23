@@ -30,7 +30,7 @@ export function pickedNames() {
   };
   for (const name of ALL_CATALOG_NAMES) add('institution', [name, institutionDisplayName(name)], institutionDisplayName(name));
   const goods = [
-    ...Object.values(SUPPLY_CHAIN_NEEDS).flatMap((need) => (need.chains || []).flatMap((made) => made.outputs || [])),
+    ...Object.values(SUPPLY_CHAIN_NEEDS).flatMap((need) => (need.chains || []).flatMap(({ outputs }) => outputs || [])),
     ...Object.values(RESOURCE_DATA).flatMap((r) => r.tradeGoods || []), ...Object.values(GOOD_CATALOG).map((g) => g.label),
   ];
   for (const good of goods) add('good', [good, goodNamePrinted(good)], goodNamePrinted(good));
