@@ -114,16 +114,19 @@ export const FOUNDING_SEEDS = Object.freeze([
       Object.freeze({ cause: 'title unhonoured', effect: 'dean placed', field: 'npcs[].settlementCondition', words: 'the dean leads the faith while fewer heed the failing seat' }),
     ]),
   }),
+  // RE-CHOSEN 2026-12-23 (RUN 24; vetoable by the owner): besi-1 forges three major upheavals and two catastrophes now, so its
+  // five were no longer true. besi-1242 is the lowest besi- seed that proves all five receipts below, each as it stood. The
+  // upheavals the synopsis names, and the one the opening line closes on, are that town's own, each held by the probe.
   Object.freeze({
     id: 'the-enduring-mill',
     title: 'The Mill That Outlived Its Wars',
-    seed: 'besi-1',
+    seed: 'besi-1242',
     archetype: 'besieged_holdout',
     settType: 'town',
     synopsis:
-      'Grown up around an important river ford, this town has turned its wheel through an economic rift, a great migration, a religious war, an occupation, an arcane catastrophe, and a siege a generation gone. Upheaval after upheaval of the first rank, and the mills still turn. A chronicle of endurance, and of what endurance costs.',
+      'Grown up around an important river ford, this town has turned its wheel through a great fire, a siege, a debt crisis, a flood, and an occupation a generation gone. Upheaval after upheaval of the first rank, and the mills still turn. A chronicle of endurance, and of what endurance costs.',
     firstDecade:
-      'A settlement defined by survival: five or more major upheavals across its history, closing with a siege within the last generation, yet standing today under a hand its people tolerate.',
+      'A settlement defined by survival: five or more major upheavals across its history, closing with an occupation within the last generation, yet standing today under a hand its people tolerate.',
     receipts: Object.freeze([
       'Its remembered history carries five or more MAJOR upheavals.',
       'A major siege sits within its history.',
