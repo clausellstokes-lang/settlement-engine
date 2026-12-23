@@ -24,7 +24,7 @@ import DieMark from './DieMark.jsx';
 import { takeSection } from './openAtSection.js';
 import DeleteChoice from './DeleteChoice.jsx';
 import NameField from './NameField.jsx';
-import ReadyTexts from '../editKit/ReadyTexts.jsx';
+import ReadyTexts from '../editKit/ReadyTexts.jsx'; import { useSuggestionTally } from '../editKit/useSuggestionTally.js'; import { asCode } from '../../lib/suggestionTally.js';
 import { useHashNames, HashHint } from '../editKit/useHashNames.jsx';
 import { otherHand, handNow, keepHand } from './readyHand.js';
 import { olderConstraintOf, saveOverOlderWords } from './olderWords.js';
@@ -356,7 +356,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   const onSave = async () => {
     if (saving || hash.unfinished()) return;
     setSaving(true);
-    setSaveFault(null);
+    setSaveFault(null); const counted = tally.saving();
     // the line that is still being written, and the one the press itself left, go in first; one that is refused keeps the page open
     await turn.current;
     for (const key of aside ? [] : Object.keys(written.current)) if (!(await take(key))) { setSaving(false); return; }
@@ -365,7 +365,7 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
     const result = now.length ? await saveOverOlderWords(get, set, changes.some((/** @type {any} */ c) => c?.attribute === 'constraint') ? address : null) : { ok: true, code: '' };
     setSaving(false);
     if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
+    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) }); counted(!aside);
     closedRef.current = true;
     if (!now.length) cancelTownEdit(get, set);
     onClose();
@@ -462,9 +462,10 @@ export default function TownPersonPage({ kind, saveId, onClose, summarize }) {
   /** A new NPC's role, pressed, found or written: the five that stand go on standing. @param {string} words */
   const writeRole = (words) => { setDealt((d) => ({ ...d, role: keepHand(five, d.role) })); setRole(words); };
   const use = (/** @type {number} */ at) => { if (card) pick(asked, five[at]); else writeRole(roleWords(five[at])); };
+  const tally = useSuggestionTally(townPageCode(kind), (at) => ({ was: '', now: at === 'role' ? role : written.current[at] ?? standingOf(at) }), shownTown);
   const readyTexts = (
     <ReadyTexts id="tp-person-ready" under short={!card || SINGLE_WORDS.has(asked)} texts={texts} inUse={five.indexOf(inUse ?? '')} disabled={off} onUse={use}
-      onOthers={others ? () => setDealt((d) => ({ ...d, [asked]: others })) : null} />
+      onOthers={others ? () => setDealt((d) => ({ ...d, [asked]: others })) : null} tally={tally.of(asked, `npc_${asCode(asked)}`, card ? standingOf(asked) : '', { opened: card ? part === asked : !!role })} />
   );
 
   // the one list goes to the line one comes to: that line keeps its place on the screen, though the list left from above it
