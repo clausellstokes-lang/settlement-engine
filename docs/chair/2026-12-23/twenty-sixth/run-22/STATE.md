@@ -4,24 +4,22 @@ Lane: lane/run-22-2026-12-23, cut at f86e58faee.
 
 ## REPORT
 
-- 33 files, 70 red cases mine: all 33 green by name at the end (244 cases, none skipped). typecheck:ratchet and lint pass.
+- 33 files, 70 red cases mine: 32 files green by name; one case stays red, F1's, green with the table's cure.
+- The page cure of F1 is taken back by the chair's word; src/ on this lane is as at f86e58fae.
+- Tried in a copy with the alpine pasture given to the table and to its copy: all 33 files green but one line, which is re-keyed here (rww-village-famine-1 to -246) and green both ways. THE CHAIR'S CURE MUST BE IN BOTH: src/domain/facts/tradeAtWork.js:450 and needNotBroughtIn.js:225.
 - No case deleted, skipped or weakened; no seed list shortened; no share, bar or ceiling raised. No letter of a forged settlement changed.
-- Two places where the site is wrong. F1 is cured on the page; F2 is left for the chair.
-- F1: a famine takes the herds, and the exports still listed Live sheep, Livestock and Raw wool (rr3-hamlet-famine-rand-0).
-- F2: a village makes medicinal herbs and its apothecary is short of herbs (bar0-village-calm-isolated-93).
-- The cure of F1 turns no other file: 55 files read the export list, 46 cases of theirs are red with it and the same 46, word for word, at the base.
-- With it on lane/dial-5, the composed prose's 1,218 rows and the print's recording stand (24 cases green).
+- F1: a famine takes the herds, and the exports still list Live sheep, Livestock and Raw wool (rr3-hamlet-famine-rand-0).
+- F2, STILL OPEN: a village makes medicinal herbs and its apothecary is short of herbs (bar0-village-calm-isolated-93). Its cure is the forge's.
 - One allowance left the culture grid by the file's own law (church-charities), its ceiling 9 to 8, and one town joined the grid.
 - One recording taken again: the phone walk's two baselines, three views, a commit of its own.
-- FOR THE CHAIR: four lines, the first the table a forge reads that F1 comes from.
+- typecheck:ratchet and lint pass.
 
 ## FINDINGS
 
-F1. A famine that took the herds, and the exports still list the herds. CURED, page only.
+F1. A famine that took the herds, and the exports still list the herds. The page cure is taken back; the chair cures the table.
 - Seed: rr3-hamlet-famine-rand-0 (Hieraakroterion). Its two herd cards print "Supply disrupted. Scarce in the famine." and its text says "With the herds gone", and Exports printed Live sheep, Livestock and Raw wool.
 - Where: src/domain/display/tradeListDisplay.js, rawCardStoppedByCrisis and landFailed. They read the table FOOD_SOURCE_GROUND (src/domain/facts/tradeAtWork.js:450), which names the grazing land alone. The forge counts the alpine pasture as the same food (src/generators/foodLand.js:150).
-- Cure: the exports read the alpine pasture as failed with the grazing land. No forge reads that file.
-- Left beside it: see FOR THE CHAIR, 1.
+- Cure: the alpine pasture beside the grazing land in the table and in its copy (src/domain/facts/needNotBroughtIn.js:225). Both are needed.
 
 F2. A village makes medicinal herbs and its apothecary is short of herbs. NOT cured (data and facts a forge reads). No case stands on it.
 - Seed: bar0-village-calm-isolated-93. Economics prints "Medicinal herbs" under Produced locally and "Apothecary & alchemy. Short of herbs." on the same page. Its foraging ground is spent and its ancient grove lives.
@@ -52,7 +50,7 @@ F2. A village makes medicinal herbs and its apothecary is short of herbs. NOT cu
 - economicsChainOutputsBorneOut: rr2s-town-plague_onset-rand-1 -> -0; r2s-infiltrated-town-1 -> -21; rr3-city-occupied-rand-4 -> -2; r2s-famine-city-0 -> -2; r2s-famine-town-0 -> r2s-famine-village-29; r2s-slave_revolt-village-0 the same, the form forcing the thatcher and leaving out the carpenter and the sawmill
 - economicsClergyProvision: rww-metropolis-infiltrated-1 -> -94
 - economicsFoodBalanceRowOneHome: rr2s-town-under_siege-rand-1 -> -0
-- economicsGoodsPillsBorneOut: no seed moved (F1)
+- economicsGoodsPillsBorneOut: rww-village-famine-1 -> -246 (red only with the table's cure of F1; green both ways now); F1's own seed not moved
 - economicsImportsAreArrivals: r2s-infiltrated-town-1 -> -21; r2s-mass_migration-metropolis-3 -> -26; r2s-succession_void-town-1 -> r2s-succession_void-village-350
 - economicsNeedSentence: rr2s-city-occupied-rand-1 -> -7
 - economyPostureShown: ar-village-6 -> ar-village-38 besieged in the form; the sample one row longer
@@ -65,15 +63,16 @@ F2. A village makes medicinal herbs and its apothecary is short of herbs. NOT cu
 
 ## CURED ON THE SITE
 
-- F1: src/domain/display/tradeListDisplay.js.
+- Nothing stands. F1's cure in src/domain/display/tradeListDisplay.js was taken back.
 
 ## FOR THE CHAIR
 
-1. The table of the grounds a famine fails (src/domain/facts/tradeAtWork.js:450, FOOD_SOURCE_GROUND) and its copy (src/domain/facts/needNotBroughtIn.js:225) name the grazing land alone for the herds. The forge counts the alpine pasture with it (src/generators/foodLand.js:150). A forge reads both, so they are left; adding the alpine pasture there is the whole cure, and my reading in the export list could then go.
+1. F1: settled by the chair, who gives the alpine pasture to the table and its copy.
 2. F2: which of the two is meant.
 3. No town under a famine was read without a smith (r2s-famine-town-0..399), and no village with a thatcher alone was read at its timber (0..399 of the families named in the file). Two rows of economicsChainOutputsBorneOut therefore stand on a village and on a village told in the form.
 4. Rare now, and so searched far: a ruler's adviser whose handler sits in the ruling criminal power (2 of 1,600 cities), and an archdruid who leads in a village of the hills (2 of 2,000).
 
 ## LEFT
 
-- Nothing of the 33 files. No file of mine is named under RE-AIMED by the lanes dial-5, dial-6 or dial-7 (read at 19:37 UTC; dial-7 has no page of state yet, and dial-6 no branch).
+- One case: economicsGoodsPillsBorneOut, the famine case, rr3-hamlet-famine-rand-0: green with the table's cure.
+- Nothing else of the 33 files. No file of mine is named under RE-AIMED by the lanes dial-5, dial-6 or dial-7 (read at 19:37 UTC; dial-7 has no page of state yet, and dial-6 no branch).
