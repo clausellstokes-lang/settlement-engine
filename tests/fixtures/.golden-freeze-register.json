@@ -205,7 +205,7 @@
       "suite": "tests/domain/townCartographyCalibration.test.js",
       "recordEnv": "UPDATE_CARTOGRAPHY_CALIBRATION",
       "proofForm": null,
-      "sha256": "ad761457cc275a7889e01cd0622817f841fbab9295d131ccf386040af803838c",
+      "sha256": "08752c89589b9c1dbda77a97970694e884d7142417aa229c43dc90edb96d9852",
       "rows": 588,
       "seedSet": null,
       "distinctFloor": null,

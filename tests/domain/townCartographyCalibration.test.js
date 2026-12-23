@@ -553,6 +553,16 @@
  *   12/19/32/118/211/266 -> 11/20/31/114/215/257; DUPLICATES.permille 130/184/53/66/49/56 -> 134/196/39/60/46/55. WHAT DID NOT
  *   MOVE: the worst row, 447 bytes; EXACT duplication 0 at every tier; the throw census 0 of 588.
  *
+ *   2026-12-23 — THE SECOND RECORDING, THROUGH THE SIGNED DOOR (ODQ §934.105 and the owner's own word in the chair's chat, 2026-12-20
+ *   19:28:49 UTC: "I pre-sign everything and sign everything now"; record docs/shift-records/2026-12-23-the-second-recording-
+ *   cartography-calibration.json; seat DIAL 5, vetoable). 456 of 588 rows move (thorp 19, hamlet 63, village 98, town 97, city 81,
+ *   metropolis 98), no key comes or goes. THE CAUSE: the tuning gives a town other houses (the record's commits); the map's own code
+ *   is unchanged since the stored corpus. Re-keyed by measurement (the suite's own definitions): maxInstitutions 11/16/21/45/89/104
+ *   -> 11/18/25/47/91/97 (CARTOGRAPHY_CALIBRATION with them); FROZEN.maxBuildings 11/20/31/114/215/257 -> 11/21/35/117/216/300;
+ *   DUPLICATES.permille 134/196/39/60/46/55 -> 119/203/42/59/50/53. THE RISE, SAID: hamlet, village and city repeat shapes MORE;
+ *   thorp, town and metropolis LESS. WHAT DID NOT MOVE: the worst row, 447 bytes; EXACT duplication 0 at every tier; the throw
+ *   census 0 of 588; CORPUS_ROWS 588.
+ *
  * To re-record after an INTENTIONAL change, run:
  *   UPDATE_CARTOGRAPHY_CALIBRATION=1 npx vitest run tests/domain/townCartographyCalibration.test.js
  * and add a row above before committing. Re-recording without adding a row is a
@@ -621,11 +631,11 @@ const TUNING_SOURCE = resolve(
  */
 const FROZEN = Object.freeze({
   thorp: Object.freeze({ throws: 0, maxInstitutions: 11, maxBuildings: 11 }),
-  hamlet: Object.freeze({ throws: 0, maxInstitutions: 16, maxBuildings: 20 }),
-  village: Object.freeze({ throws: 0, maxInstitutions: 21, maxBuildings: 31 }),
-  town: Object.freeze({ throws: 0, maxInstitutions: 45, maxBuildings: 114 }),
-  city: Object.freeze({ throws: 0, maxInstitutions: 89, maxBuildings: 215 }),
-  metropolis: Object.freeze({ throws: 0, maxInstitutions: 104, maxBuildings: 257 }),
+  hamlet: Object.freeze({ throws: 0, maxInstitutions: 18, maxBuildings: 21 }),
+  village: Object.freeze({ throws: 0, maxInstitutions: 25, maxBuildings: 35 }),
+  town: Object.freeze({ throws: 0, maxInstitutions: 47, maxBuildings: 117 }),
+  city: Object.freeze({ throws: 0, maxInstitutions: 91, maxBuildings: 216 }),
+  metropolis: Object.freeze({ throws: 0, maxInstitutions: 97, maxBuildings: 300 }),
 });
 
 /**
@@ -650,7 +660,7 @@ const FROZEN = Object.freeze({
  * 10 cm against a metropolis's 80: a thorp's buildings are genuinely smaller and
  * genuinely less varied, because a thorp IS a dozen of the same cottage. So the form
  * vocabulary bands by tier (`FOOTPRINT_FORM_VARIANTS` 3/3/6/9/12/12) and the ceiling
- * bands with it. `hamlet` is the loosest reading in the corpus at 196 permille and
+ * bands with it. `hamlet` is the loosest reading in the corpus at 203 permille and
  * that is the vocabulary doing what it was asked to: three forms over a block of
  * seventeen buildings cannot help repeating a shape.
  *
@@ -670,12 +680,12 @@ const FROZEN = Object.freeze({
  * those, which is the evidence that the census measures the cure rather than nothing.
  */
 const DUPLICATES = Object.freeze({
-  thorp: Object.freeze({ permille: 134 }),
-  hamlet: Object.freeze({ permille: 196 }),
-  village: Object.freeze({ permille: 39 }),
-  town: Object.freeze({ permille: 60 }),
-  city: Object.freeze({ permille: 46 }),
-  metropolis: Object.freeze({ permille: 55 }),
+  thorp: Object.freeze({ permille: 119 }),
+  hamlet: Object.freeze({ permille: 203 }),
+  village: Object.freeze({ permille: 42 }),
+  town: Object.freeze({ permille: 59 }),
+  city: Object.freeze({ permille: 50 }),
+  metropolis: Object.freeze({ permille: 53 }),
 });
 
 /**
@@ -1299,8 +1309,9 @@ describe('W7 a corpus that outgrows the derived caps is LOUD', () => {
     // 2026-11-13 (STYLE-2-MERGE RECORD 47, THE COHERENCE-AGREE MERGE; header): the re-dealt rosters move the per-tier
     // refusals 36/21/6/32/36/34 -> 38/20/8/29/37/33; the total 165 HOLDS.
     // 2026-12-22 (THE WHOLE COPY; header): 38/20/8/29/37/33 of 504 -> 39/17/4/32/41/25 of 588, the total 158.
-    expect(refused).toEqual({ thorp: 39, hamlet: 17, village: 4, town: 32, city: 41, metropolis: 25 });
-    expect(Object.values(refused).reduce((sum, count) => sum + count, 0)).toBe(158);
+    // 2026-12-23 (THE SECOND RECORDING; header): 39/17/4/32/41/25 -> 40/39/28/43/44/2, the total 196 of 588.
+    expect(refused).toEqual({ thorp: 40, hamlet: 39, village: 28, town: 43, city: 44, metropolis: 2 });
+    expect(Object.values(refused).reduce((sum, count) => sum + count, 0)).toBe(196);
     // And the superseded per-row byte band is below what the corpus really produces,
     // which is the second premise the cap change alone could never have reached.
     const worstRow = Object.values(manifest)
@@ -1381,7 +1392,8 @@ describe('W8 the drawn corpus does not repeat itself', () => {
     // 270/465/109/143/104/125 -> 251/458/97/148/111/132 on 2026-11-13: STYLE-2-MERGE RECORD 47, THE COHERENCE-AGREE MERGE (header), the same operator.
     // 251/458/97/148/111/132 -> 299/424/122/152/113/129 on 2026-11-15: THE CLOSE OF THE ROUND BAR2 (header; the chair's ruling CG1), the same operator.
     // 299/424/122/152/113/129 -> 309/451/90/138/106/127 on 2026-12-22: THE WHOLE COPY (header), the same operator.
-    expect(CARTOGRAPHY_TIERS.map(duplicateCeilingPermille)).toEqual([309, 451, 90, 138, 106, 127]);
+    // 309/451/90/138/106/127 -> 274/467/97/136/115/122 on 2026-12-23: THE SECOND RECORDING (header), the same operator.
+    expect(CARTOGRAPHY_TIERS.map(duplicateCeilingPermille)).toEqual([274, 467, 97, 136, 115, 122]);
     // And the derivation is live — a hypothetical reading derives its own ceiling.
     expect(Math.ceil((100 * CARTOGRAPHY_HEADROOM_PERMILLE) / 1000)).toBe(230);
   });

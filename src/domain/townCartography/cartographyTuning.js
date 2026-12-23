@@ -123,7 +123,7 @@ export const CARTOGRAPHY_HEADROOM_PERMILLE = 2300;
 export const CARTOGRAPHY_CALIBRATION = Object.freeze({
   /** The largest canonical institution roster the pipeline produced, per tier. */
   MAX_INSTITUTIONS: Object.freeze({
-    thorp: 11, hamlet: 16, village: 21, town: 45, city: 89, metropolis: 104,
+    thorp: 11, hamlet: 18, village: 25, town: 47, city: 91, metropolis: 97,
   }),
   /**
    * The largest UTF-8 bytes-per-emitted-row the TC-4 layer produced, over every tier.
