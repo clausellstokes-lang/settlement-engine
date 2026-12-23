@@ -22,11 +22,11 @@
   --lk-t5: var(--oc-type-uiS);
   --_sans: 'Nunito', system-ui, sans-serif;
   --_serif: 'Lora', 'Crimson Text', Georgia, serif;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem clamp(1rem, 3vw, 1.25rem);
-  /* THE NAME'S LEFT EDGE ON THE SEARCH LINE'S (X-2 point 3 (a)): the search row's own inset, which is the kit page's side padding
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem;
+  /* THE NAME'S LEFT EDGE ON THE SEARCH LINE'S (X-2 point 3 (a)), and the two dates' right edge on its other end: the search row's own inset, which is the kit page's side padding
      (organicDevices.css `.lk-page`, clamp(1rem, 4cqi, 2.5rem)); the bar spans the search page's width, so 4% of it is 4cqi there
      (CURES REDS 1: the inset moved from 0.5rem when the search became a page of the kit, LOOK CHROME 1) */
-  padding-left: clamp(1rem, 4%, 2.5rem);
+  padding: 0.8rem clamp(1rem, 4%, 2.5rem);
   --dark-bar-ground: var(--lk-db-ground); background-color: var(--dark-bar-paint, var(--lk-db-ground)); color: var(--lk-db-ink);
 }
 .lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
