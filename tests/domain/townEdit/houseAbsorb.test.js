@@ -11,7 +11,7 @@ import { KEPT_APART_MARK, ADDED_MARK } from '../../../src/domain/townEdit/houseA
 import { madePeopleOf } from '../../../src/domain/townEdit/houseRemove.js';
 import { recordBatteryFindings } from '../../../src/generators/recordBatteryFindings.js';
 import { unlistedDifferences } from '../../helpers/townEditProof.js';
-import { forgeTowns, frozenSave } from './townEditTowns.js';
+import { forgeTownOf, forgeTowns, frozenSave } from './townEditTowns.js';
 import { expectAbsentWithAnchor } from '../../helpers/anchoredNegatives.js';
 
 let towns = [];
@@ -61,8 +61,11 @@ describe('the absorbing (H3)', () => {
   });
 
   it('a larger form added takes in every smaller form it would, each by its own line', () => {
-    const t = town('metropolis/riverside/port');
+    // RE-KEYED (RUN 21, 2026-12-23): amend-m2-10 holds the powerful guild itself since what stands where was set again
+    // (3d53e4737e); amend-m2-34 is the lowest of the same port that holds two smaller forms and not the larger
+    const t = forgeTownOf(34, 'metropolis/riverside/port');
     const name = "Thieves' guild (powerful)";
+    expect(names(t.settlement), 'premise: the larger form does not stand').not.toContain(name);
     const smaller = institutionAbsorbs(t.settlement, name).takesIn;
     expect(smaller.length).toBeGreaterThan(1);
     expect(smaller.every((n) => !n.protected)).toBe(true);

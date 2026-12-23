@@ -12,7 +12,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 
 const { applyTownChange } = await import('../../../src/domain/townEdit/door.js');
 const { unlistedDifferences } = await import('../../helpers/townEditProof.js');
-const { forgeTowns, frozenSave } = await import('./townEditTowns.js');
+const { forgeTownOf, forgeTowns, frozenSave } = await import('./townEditTowns.js');
 const { personAttributeOptions } = await import('../../../src/domain/townEdit/personAttribute.js');
 const { refuseWantsBesideSecrets } = await import('../../../src/generators/people/goals.js');
 const { admitsSecretRow } = await import('../../../src/generators/npc/factionLeaderSecret.js');
@@ -22,7 +22,9 @@ const BOUND = new Set(Object.values(NPC_PRESENTATION_MODES).flat().map((p) => JS
 
 /** @type {any[]} */
 let towns;
-beforeAll(() => { towns = forgeTowns(); }, 120_000);
+// ONE TOWN MORE (RUN 21, 2026-12-23): with what stands where set again (3d53e4737e) no want is refused beside a new secret in the
+// fourteen; amend-m2-66 is the lowest further seed of the family that shows one
+beforeAll(() => { towns = [...forgeTowns(), forgeTownOf(66)]; }, 120_000);
 
 describe('town editor: a person\'s secret, another option', () => {
   test('listed drawing nothing; a chosen option and an ask change the secret and what follows only', () => {
