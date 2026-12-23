@@ -16,7 +16,8 @@
  * Point `VITE_ERROR_REPORT_URL` at any sink (a Supabase edge function, a
  * Sentry tunnel, Logflare, etc.). The payload is intentionally tiny and
  * PII-light: message, stack, componentStack, url, user-agent, timestamp,
- * release. The reporter never throws.
+ * release, the visit's ID, the page's pattern and the browser's family. The
+ * reporter never throws.
  *
  * R-14 CRASH FORENSICS BY CONSTRUCTION: because the world is deterministic, a
  * crash reproduces locally from FOUR small values — seed + tick + flags_on +
@@ -31,6 +32,9 @@
  * no-state pins).
  */
 
+import { getConsent } from './consent.js';
+import { browserFamily, pagePattern } from './batchFacts.js';
+
 const ENDPOINT =
   (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_ERROR_REPORT_URL) || '';
 
@@ -40,6 +44,15 @@ function safe(fn) {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * The visit's ID as sessionId.js keeps it, read and never made here (that module stays
+ * out of the first load). Nothing while usage events are switched off.
+ * @returns {string|undefined}
+ */
+function visitId() {
+  return safe(() => (getConsent().essential ? sessionStorage.getItem('sf_session_id') || undefined : undefined));
 }
 
 // ── R-14 crash-forensics seam ────────────────────────────────────────────────
@@ -183,6 +196,9 @@ export function reportError(error, context = {}) {
     ts: safe(() => new Date().toISOString()) || '',
     // The build hash — the fourth reproduction value alongside forensics below.
     release: safe(() => import.meta.env.VITE_RELEASE) || '',
+    sessionId: visitId(),
+    page: pagePattern(),
+    browser: browserFamily(),
     // R-14: seed + tick + flags_on — the three world-reproduction coordinates,
     // whitelisted to scalars (never world state, never PII). Absent when no
     // provider is registered (SSR / pre-boot / self-host with none wired).

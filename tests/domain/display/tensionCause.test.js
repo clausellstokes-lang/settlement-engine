@@ -150,7 +150,9 @@ describe('the guild quarrel without its guild (addendum 2, the chair\'s 15:35): 
     const { generateSettlementPipeline } = await import('../../../src/generators/generateSettlementPipeline.js');
     const { birthConfig } = await import('../../../src/domain/density/densityCreateBoundary.js');
     const { DEFAULT_CONFIG } = await import('../../../src/store/configSlice.js');
-    const record = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet' }), null, { seed: 'hxd-hamlet-29', customContent: {} });
+    // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants stand in nearly every place with a market and count as a
+    // guild, so no hamlet of 700 born today holds a guildless guild quarrel; the case's hamlet is born under the seat law before
+    const record = generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'hamlet' }), _seatLawVersion: 2 }, null, { seed: 'hxd-hamlet-29', customContent: {} });
     expect(factsOf(record).guild).toBe(false);
     const quarrel = (record.history?.currentTensions || []).find((/** @type {any} */ t) => t.type === 'guild_conflict');
     expect(quarrel).toBeTruthy();
@@ -286,7 +288,9 @@ describe('a hidden house prints what the place without it prints (CAUSES-PARITY-
     const { CAUSE_HOUSES } = await import('../../../src/domain/facts/causeHouses.js');
     const { atomHolds } = await import('../../../src/domain/facts/factVocabulary.js');
     await loadGenerationLawPayloads();
-    const doc = /** @type {any} */ (generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), null, { seed: 'hxd-city-138', customContent: {} }));
+    // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): today a criminal power is counted in the city and is named before
+    // the black market, so the case's city, whose crime wave stands by its black market alone, is born under the seat law before
+    const doc = /** @type {any} */ (generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'city' }), _seatLawVersion: 2 }, null, { seed: 'hxd-city-138', customContent: {} }));
     const hide = (/** @type {any} */ r) => { const pub = toPublicSafe(r); return applyVeil(pub, resolveVeil(defaultVeilFor(pub), null)); };
     const isBlackMarket = (/** @type {any} */ i) => CAUSE_HOUSES.blackMarket.has(String(i?.name ?? '').trim().toLowerCase());
     const row = /** @type {any} */ (TENSION_CAUSES.crime_wave.causes.find((c) => c.id === 'black_market'));

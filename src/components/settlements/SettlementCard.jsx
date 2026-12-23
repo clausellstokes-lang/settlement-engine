@@ -1,4 +1,4 @@
-import { lazy, Suspense, useContext, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { lazy, Suspense, useContext, useMemo, useState, useRef, useEffect, useLayoutEffect } from 'react'; import { endedAction } from '../../lib/usage.js';
 import {FolderOpen, ArrowRight, Unlock, BookMarked, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
@@ -202,9 +202,9 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         phase: canonPhaseOf(s),
         ...(s.dossier_edits?.length ? { dossierEdits: s.dossier_edits } : {}), // row 1223: the maker's words, where there are any
         customTraditions: Array.isArray(authoredRites) ? authoredRites : null,
-      });
+      }); endedAction('export', 'done', { reason: 'pdf' });
     } catch (err) {
-      setExportError(t('errors.libraryPdfFail'));
+      setExportError(t('errors.libraryPdfFail')); endedAction('export', 'failed', { reason: 'pdf' });
     } finally {
       setExportBusy(false);
     }

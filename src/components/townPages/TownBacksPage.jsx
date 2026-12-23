@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
@@ -106,7 +106,7 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     setWorking(false);
     if (!result.ok) setRefused(result.code);
   };
-  const move = (/** @type {number} */ at, /** @type {number} */ value) => setDraft({ at: town, points: moveShare(shown, at, value) });
+  const move = (/** @type {number} */ at, /** @type {number} */ value) => { if (!moved) usedTool('backing', 'moved'); setDraft({ at: town, points: moveShare(shown, at, value) }); };
   const asRecorded = () => step({ kind: 'set-backs', house: name, recorded: true });
 
   const onSave = async () => {
@@ -124,11 +124,11 @@ export default function TownBacksPage({ kind, saveId, onClose }) {
     setWorking(false);
     setSaving(false);
     if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current();
+    clearGuard.current(); usedTool('town_page', 'save', { part: 'backs' }); usedTool('backing', 'saved');
     closedRef.current = true;
     onClose();
   };
-  const onCancel = () => { if (count || moved) setAsking(() => close); else close(); };
+  const onCancel = () => { usedTool('town_page', 'cancel', { part: 'backs' }); if (count || moved) setAsking(() => close); else close(); };
 
   const blocked = openFault || (base && !house ? 'unknown_house' : null);
   // THE PAGE'S ACTIONS ARE THE BOOKMARK'S: "Save", then "Cancel", as on every adding page; a page the door refuses lists Cancel alone

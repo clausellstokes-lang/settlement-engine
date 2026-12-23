@@ -16,7 +16,7 @@ describe('W2-FIX-DATA: a service line prints only where it is true', () => {
   for (const [inst, svc, falseUnderSiege] of [
     ['Access to external mill', 'Grain milling (a day away)', /carted to a mill outside/i],
     ['Daily markets', 'Fresh produce', /available every morning/i],
-    ["Carriers' guild", 'Freight haulage', /^Organised road transport for goods between towns\. Reliable/],
+    ["Carriers' guild", 'Freight haulage', /^Organized road transport for goods between towns\. Reliable/],
   ]) {
     it(`${inst} / ${svc}: under siege it says the roads are cut, and calm it is as written (c02, c22, c17)`, () => {
       const besieged = resolveServiceRow(row(inst, svc), facts(['under_siege']));

@@ -39,7 +39,7 @@
  * differently, which is the fork this design exists to prevent.
  */
 
-import { createPRNG, generateSeed } from '../kernel/prng.js';
+import { createPRNG, generateSeed } from '../kernel/prng.js'; import { forgeReason, choicesForged } from '../lib/usageReasons.js'; import { endedAction, tookTime } from '../lib/usage.js';
 import { deriveSystemState } from '../domain/state/deriveSystemState.js';
 import { reconcileSettlementChange } from '../domain/settlementReconciliation.js';
 import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGenCounter.js';
@@ -420,7 +420,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
             holder: accountHolderPhrase(state.auth?.tier),
           });
       });
-      return null;
+      endedAction('forge', 'refused', { reason: forgeReason(get().lastRefusal?.reason) }); return null;
     }
   }
 
@@ -444,7 +444,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
   // an exemption written only here would have got wrong.
   if (!isSampleFork && isAnon && anonAtCap()) {
     console.warn('[settlementSlice] anonymous daily generation cap reached.');
-    set(s => { s.lastRefusal = refusedAt(REFUSAL_REASONS.DAILY_CAP); });
+    set(s => { s.lastRefusal = refusedAt(REFUSAL_REASONS.DAILY_CAP); }); endedAction('forge', 'refused', { reason: 'daily_cap' });
     return null;
   }
 
@@ -661,7 +661,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // A SESSION ANOTHER DEVICE HAS CLAIMED is the store's eviction to say (ENGINE-CURE 5, B1):
     // its banner says why, and the lane records nothing of its own (its words advise a retry).
     if (engineSessionSuperseded(genErr)) {
-      get().evictSession?.();
+      get().evictSession?.(); endedAction('forge', 'stopped', { reason: 'session_moved' });
       throw genErr;
     }
     const engineSaid = engineRefusalOf(genErr);
@@ -672,7 +672,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
           ? REFUSAL_REASONS.STALE_BUILD
           : REFUSAL_REASONS.GENERATION_FAILED);
     });
-    throw genErr;
+    endedAction('forge', 'failed', { reason: forgeReason(get().lastRefusal?.reason) }); throw genErr;
   }
   const generationMs = Math.round((typeof performance !== 'undefined' ? performance.now() : Date.now()) - genStart);
 
@@ -723,7 +723,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
           holder: accountHolderPhrase(rolled.auth?.tier),
         });
     });
-    return null;
+    endedAction('forge', 'refused', { reason: forgeReason(get().lastRefusal?.reason), ms: generationMs }); return null;
   }
   // Regeneration policy (domain/worldPulse/reconcile.js): world/party-
   // authored conditions survive a local regeneration — a reroll replaces
@@ -938,7 +938,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // hashing hiccup drop the event.
     let config_signature; let content_hash;
     try { config_signature = await computeConfigSignature(resolvedConfig); } catch { /* omit */ }
-    try { content_hash = await computeFingerprintHash(reduced); } catch { /* omit */ }
+    try { content_hash = await computeFingerprintHash(reduced); } catch { /* omit */ } const hooks = await import('../domain/dossier/plotHooks.js').then((m) => m.collectPlotHooks(reconciled).length).catch(() => undefined);
     // A2-deferral note (DESIGN_ANALYTICS_V2 §4 market floor): world_pulse_advanced +
     // world_canonized now stamp the campaign uuid as subject_id so the k=200-campaigns
     // floor can form cells. generation_completed is INTENTIONALLY left unstamped here:
@@ -961,7 +961,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       conflict_count: Array.isArray(power.conflicts) ? power.conflicts.length : 0,
       relationship_count: Array.isArray(reconciled?.relationships) ? reconciled.relationships.length : 0,
       service_count: Array.isArray(reconciled?.services) ? reconciled.services.length : 0,
-      hook_count: Array.isArray(reconciled?.plotHooks || reconciled?.hooks) ? (reconciled.plotHooks || reconciled.hooks).length : 0,
+      hook_count: hooks,
       legitimacy_band: band5(power.publicLegitimacy?.score),
       defense_readiness: reconciled?.defenseProfile?.readiness?.label,
       neighbour_present: !!(neighbor || reconciled?.neighborRelationship),
@@ -980,7 +980,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     }
   }).catch(() => {});
 
-  // Wave E1 — the generation-id spine. Mint the pseudonymous id (stable across
+  endedAction('forge', 'done', { ms: generationMs }); tookTime('forge', generationMs); choicesForged(); // Wave E1 — the generation-id spine. Mint the pseudonymous id (stable across
   // reload via seed+stamp), stash it in the store field (NOT on the settlement),
   // and fire the 'generate' milestone. Lazy + fire-and-forget so it never touches
   // cold start or the return value.

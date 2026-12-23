@@ -1,4 +1,4 @@
-import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
+import '../../styles/siteLate.css'; import { usedTool } from '../../lib/usage.js'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { GALLERY_SORT_OPTIONS } from '../../lib/gallery.js';
 import { orderByName } from '../../design/organic/lookOrder.js';
 
@@ -51,7 +51,7 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, offWhile =
             aria-describedby={disabled ? 'gallery-search-off' : undefined}
             placeholder={noun === 'settlement' ? GALLERY_SEARCH_EXAMPLE : undefined}
             value={search}
-            onChange={event => setSearch(event.target.value)}
+            onChange={event => setSearch(event.target.value)} onBlur={event => { if (event.target.value.trim()) usedTool('gallery', 'search'); }}
             disabled={disabled}
           />
         </label>
@@ -60,7 +60,7 @@ export function GalleryFindFields({ search, setSearch, sort, setSort, offWhile =
       <div className="sg-field">
         <label htmlFor="gallery-sort">
           <span className="sg-field-label">Sort by</span>
-          <select id="gallery-sort" value={sort} onChange={event => setSort(event.target.value)} aria-label="Sort by"
+          <select id="gallery-sort" value={sort} onChange={event => { usedTool('gallery', 'sort'); setSort(event.target.value); }} aria-label="Sort by"
             disabled={disabled} aria-describedby={disabled ? 'gallery-search-off' : undefined}>
             {sortChoices(sortOptions).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>

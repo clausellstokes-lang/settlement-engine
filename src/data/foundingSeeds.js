@@ -88,6 +88,9 @@ export const FOUNDING_SEEDS = Object.freeze([
   // gangs in the seat, the Military above it (84 to 16) and its garrison commander in the guild master's place; no quarantine
   // council governs. The crisis is NOT the cause of the Military's weight (at 26 to 25 the smaller powers fold into it as the
   // settlement takes its size), so no causal word joins the two and that link row is gone.
+  // RE-SAID 2026-12-23 (the seat's order, RUN 10): in a crisis the houses now lend their backing to the power it calls for
+  // (R126, R128 to R132, 81215189b0). crown-3 forges with the artisans in the seat under a Guild Assembly, Religion above
+  // it (33 to 16), and the dean where the garrison commander stood. The same five facts and five links, said of them.
   Object.freeze({
     id: 'the-contested-crown',
     title: 'The Crown That Will Not Hold',
@@ -95,20 +98,20 @@ export const FOUNDING_SEEDS = Object.freeze([
     archetype: 'besieged_holdout',
     settType: 'town',
     synopsis:
-      "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. The gangs hold the seat through a steward. Between the sickness and the short harvests, that seat holds a title the streets no longer honour. The Military outweighs it; the garrison commander stands over ground the failing seat has stopped watching, and whoever gives the orders next will want the soldiers. The coup here is not a rumour. It is a matter of when.",
+      "A plague is taking hold in this town, and it has thinned the hands that work the fields, so the harvests come in short. The artisans hold the seat, and every master has a vote in the Guild Assembly. Between the sickness and the short harvests, that seat holds a title the streets no longer honour. Religion outweighs it; the dean leads the faith while fewer heed the failing seat, and more and more ask the faith to settle what the seat once did. The coup here is not a rumour. It is a matter of when.",
     firstDecade:
-      'Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the garrison commander standing over ground a seat the gangs hold, its title no longer honoured in the streets, has stopped watching.',
+      "Opens in a legitimacy crisis: fractured governance, a plague at its onset, and the dean asked to settle what the artisans' seat, its title no longer honoured in the streets, once settled.",
     receipts: Object.freeze([
       "Its legitimacy reads 'Legitimacy Crisis', with governance fractured.",
       'Plague is at its onset.',
-      'The garrison commander heads the Military, which outweighs the failing seat.',
+      'The dean heads Religion, which outweighs the failing seat.',
     ]),
     links: Object.freeze([
       Object.freeze({ cause: 'plague', effect: 'poor harvests', field: 'economicViability.issues[stress_consequence]', words: 'it has thinned the hands that work the fields, so the harvests come in short' }),
       Object.freeze({ cause: 'plague', effect: 'title unhonoured', field: 'powerStructure.publicLegitimacy.breakdown.safety', words: 'Between the sickness and the short harvests, that seat holds a title the streets no longer honour' }),
       Object.freeze({ cause: 'poor harvests', effect: 'title unhonoured', field: 'powerStructure.publicLegitimacy.breakdown.food', words: 'Between the sickness and the short harvests, that seat holds a title the streets no longer honour' }),
-      Object.freeze({ cause: 'military outweighs', effect: 'commander placed', field: 'npcs[].structuralRank', words: 'The Military outweighs it; the garrison commander' }),
-      Object.freeze({ cause: 'title unhonoured', effect: 'commander placed', field: 'npcs[].settlementCondition', words: 'ground the failing seat has stopped watching' }),
+      Object.freeze({ cause: 'religion outweighs', effect: 'dean placed', field: 'npcs[].structuralRank', words: 'Religion outweighs it; the dean' }),
+      Object.freeze({ cause: 'title unhonoured', effect: 'dean placed', field: 'npcs[].settlementCondition', words: 'the dean leads the faith while fewer heed the failing seat' }),
     ]),
   }),
   Object.freeze({

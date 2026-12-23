@@ -95,9 +95,9 @@ describe('the page\'s sliders', () => {
     const { container } = render(<Page />);
     const page = container.querySelector('[data-town-page="backs"]');
     const sliders = [...page.querySelectorAll('[data-town-choice]')];
-    expect(sliders.map((s) => s.getAttribute('data-town-choice'))).toEqual(['Merchant Council', 'Temple of Dawn', 'Town Council']);
-    expect(values(page)).toEqual([50, 0, 50]);
-    expect(readings(page)).toEqual(['50%', '0%', '50%']);
+    expect(sliders.map((s) => s.getAttribute('data-town-choice'))).toEqual(['Arcane', 'Artisans', 'Manor', 'Merchant Council', 'Military', 'Organized Crime', 'Temple of Dawn', 'Town Council']); // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement on this page; was the three of the list)
+    expect(values(page)).toEqual([0, 0, 0, 50, 0, 0, 0, 50]);
+    expect(readings(page)).toEqual(['0%', '0%', '0%', '50%', '0%', '0%', '0%', '50%']);
     // the native control: whole points from nought to a hundred, a point per arrow key; its spoken name the power, its value the share
     for (const s of page.querySelectorAll('input[type="range"]')) {
       expect([s.getAttribute('min'), s.getAttribute('max'), s.getAttribute('step')]).toEqual(['0', '100', '1']);
@@ -110,9 +110,9 @@ describe('the page\'s sliders', () => {
     const { container } = render(<Page />);
     const page = container.querySelector('[data-town-page="backs"]');
     fireEvent.change(within(page).getByRole('slider', { name: 'Town Council' }), { target: { value: '20' } });
-    expect(values(page)).toEqual([80, 0, 20]);
+    expect(values(page)).toEqual([0, 0, 0, 80, 0, 0, 0, 20]);
     fireEvent.change(within(page).getByRole('slider', { name: 'Temple of Dawn' }), { target: { value: '10' } });
-    expect(values(page)).toEqual([72, 10, 18]);
+    expect(values(page)).toEqual([0, 0, 0, 72, 0, 0, 10, 18]);
     expect(values(page).reduce((a, b) => a + b, 0)).toBe(100);
     expect(useStore.getState().savedSettlements[0].settlement.institutions[0]._userEdits).toBeUndefined(); // nothing written yet
   });

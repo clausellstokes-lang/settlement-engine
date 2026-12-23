@@ -250,7 +250,7 @@ const headerStyle = {
   borderBottom: '1px solid var(--oc-ink-hairline)',
 };
 const footerStyle = {
-  display: 'flex', justifyContent: 'flex-end', gap: 8,
+  display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8, // in the bookmarks' narrow box the two stand one under the other
   padding: 12,
   borderTop: '1px solid var(--oc-ink-hairline)',
 };

@@ -331,13 +331,16 @@ describe('NPC facet presentation', () => {
     );
     openCards(/Mara/i);
 
-    const secrets = screen.getAllByLabelText('Secret for Mara');
+    // RE-AIMED 2026-12-23 (RUN 9, d50eaba603): a secret that may not be edited prints as every other line does, with no editor's
+    // name on it; each of the two is found by its own words, and pressed as before.
+    const secrets = ['She controls the old ferry.', 'She owns the east granary.'].map((words) => screen.getByText(words));
     expect(secrets).toHaveLength(2);
     for (const secret of secrets) {
       fireEvent.click(secret);
       fireEvent.keyDown(secret, { key: 'Enter' });
     }
 
+    expect(screen.queryByLabelText('Secret for Mara')).toBeNull(); // anchored: both secrets are found by their words above
     expect(screen.queryByRole('textbox', { name: 'Secret for Mara' })).toBeNull();
     expect(screen.queryByTitle(/Revert to:/i)).toBeNull();
     expect(screen.getAllByRole('note')).toHaveLength(2);

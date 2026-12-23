@@ -55,12 +55,14 @@ describe('claims-parity — each synopsis is proven by the forged world', () => 
     // THE SPECIFICS THE SYNOPSIS QUOTES, re-pinned 2026-12-22 (the chair's yes, 21:25 UTC) to crown-3 as the site forges it
     // under the seat law 3. "The harvests come in short": the food record reads short (past Secure).
     expect(['Pressured', 'Import-Dependent', 'Deficit', 'Deficit — Active Famine']).toContain(t.economicState?.foodSecurity?.label);
-    // "The gangs hold the seat through a steward."
-    expect(t.powerStructure?.government).toBe('Civic Stewardship');
-    expect(governingOf(t)?.faction).toBe('Organized Crime');
-    // Receipt 3: "The Military outweighs it", and the garrison commander heads the Military.
-    expect(militaryOf(t)?.power).toBeGreaterThan(governingOf(t)?.power);
-    expect(commanderOf(t)?.role).toBe('the garrison commander');
+    // RE-PINNED 2026-12-23: since 81215189b0 (R126, R128 to R132) the plague's houses lend their backing to Religion, and the
+    // artisans hold crown-3's seat. "The artisans hold the seat, and every master has a vote in the Guild Assembly."
+    expect(t.powerStructure?.government).toBe('Guild Assembly');
+    expect(t.powerStructure?.seat?.desc).toMatch(/^Every master of every craft has a vote/);
+    expect(governingOf(t)?.faction).toBe('Artisans');
+    // Receipt 3: "Religion outweighs it", and the dean heads Religion.
+    expect(religionOf(t)?.power).toBeGreaterThan(governingOf(t)?.power);
+    expect(deanOf(t)?.role).toBe('the dean');
   });
 
   it('THE MILL THAT OUTLIVED ITS WARS — a scarred survivor', () => {
@@ -141,21 +143,21 @@ describe('claims-parity — each synopsis is proven by the forged world', () => 
 // state it); each row is proven here by the forged world, like the facts. A row names a field from LINK_FIELDS
 // below, and each field proves exactly one (cause → effect) pair, so a row cannot borrow another link's proof.
 
-// The garrison commander: the Military's rank-1 face, whose STRUCTURAL ROW is a power's head under fractured governance, in the
-// military's own words for that place (npcStructure.js).
-const commanderOf = (t) => (Array.isArray(t.npcs) ? t.npcs : []).find((n) => (n?.memberships || []).some((m) => m.power === 'Military' && m.rank === 1)
+// The dean: Religion's rank-1 face, whose STRUCTURAL ROW is a power's head under fractured governance, in the faith's own words
+// for that place (npcStructure.js).
+const deanOf = (t) => (Array.isArray(t.npcs) ? t.npcs : []).find((n) => (n?.memberships || []).some((m) => m.power === 'Religion' && m.rank === 1)
   && n?.settlementCondition === 'governance_fractured' && n?.structuralRank === 'head'
-  && /Commands those under arms while the seat loses its hold; whoever gives the orders next will want them\./.test(n?.structuralPosition || ''));
+  && /Leads the faith while fewer heed the seat, and more ask the faith to settle what the seat once did\./.test(n?.structuralPosition || ''));
 const governingOf = (t) => (t.powerStructure?.factions || []).find((f) => f.isGoverning);
-const militaryOf = (t) => (t.powerStructure?.factions || []).find((f) => f.faction === 'Military');
+const religionOf = (t) => (t.powerStructure?.factions || []).find((f) => f.faction === 'Religion');
 /** The showcase story's five facts, each a predicate on the forged world (the same truths the claims above pin). */
 const FACTS = {
   'poor harvests': (t) => ['Pressured', 'Import-Dependent', 'Deficit', 'Deficit — Active Famine'].includes(t.economicState?.foodSecurity?.label),
   plague: (t) => (Array.isArray(t.stress) ? t.stress : [t.stress]).filter(Boolean).some((e) => e.type === 'plague_onset'),
   'title unhonoured': (t) => legitOf(t).label === 'Legitimacy Crisis' && legitOf(t).governanceFractured === true
-    && t.powerStructure?.government === 'Civic Stewardship' && governingOf(t)?.faction === 'Organized Crime',
-  'military outweighs': (t) => (militaryOf(t)?.power ?? -1) > (governingOf(t)?.power ?? Infinity),
-  'commander placed': (t) => Boolean(commanderOf(t)),
+    && t.powerStructure?.government === 'Guild Assembly' && governingOf(t)?.faction === 'Artisans',
+  'religion outweighs': (t) => (religionOf(t)?.power ?? -1) > (governingOf(t)?.power ?? Infinity),
+  'dean placed': (t) => Boolean(deanOf(t)),
 };
 
 /**
@@ -174,12 +176,12 @@ const LINK_FIELDS = {
   // computePublicLegitimacy's food term reads the food label.
   'powerStructure.publicLegitimacy.breakdown.food': { cause: 'poor harvests', effect: 'title unhonoured',
     holds: (t) => (legitOf(t).breakdown?.food ?? 0) < 0 },
-  // npcStructure: the commander's place is the template of the settlement condition the record stamps on them.
-  'npcs[].settlementCondition': { cause: 'title unhonoured', effect: 'commander placed',
-    holds: (t) => commanderOf(t)?.settlementCondition === 'governance_fractured' },
-  // npcStructure: the commander's standing, `head` (rank 1 of their first-rank power).
-  'npcs[].structuralRank': { cause: 'military outweighs', effect: 'commander placed',
-    holds: (t) => commanderOf(t)?.structuralRank === 'head' },
+  // npcStructure: the dean's place is the template of the settlement condition the record stamps on them.
+  'npcs[].settlementCondition': { cause: 'title unhonoured', effect: 'dean placed',
+    holds: (t) => deanOf(t)?.settlementCondition === 'governance_fractured' },
+  // npcStructure: the dean's standing, `head` (rank 1 of their first-rank power).
+  'npcs[].structuralRank': { cause: 'religion outweighs', effect: 'dean placed',
+    holds: (t) => deanOf(t)?.structuralRank === 'head' },
   // The stressor's own trace: would hold "harvests → plague" if a cause named the food record. resolveStress runs
   // before the economy, so its causes name tier, threat and the stress generator.
   'simulationTrace[stressor.plague_onset].causes': { cause: 'poor harvests', effect: 'plague',

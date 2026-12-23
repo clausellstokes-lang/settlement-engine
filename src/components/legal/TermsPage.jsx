@@ -132,8 +132,9 @@ export default function TermsPage({ scrollToId = null } = {}) {
           is the one that counts. Payments are processed by Stripe.
         </LegalP>
         <LegalP>
-          If you turn on “Auto-reload” in your account, your saved card is charged for more credits whenever
-          your balance falls below the amount you set, within your monthly cap, until you turn it off.
+          If you turn on “Auto-reload” in your account, the card of your Cartographer subscription is charged
+          for more credits whenever an AI task leaves your balance below the amount you set, within your
+          monthly cap, until you turn it off.
         </LegalP>
       </LegalSection>
 
@@ -143,8 +144,8 @@ export default function TermsPage({ scrollToId = null } = {}) {
         <LegalP>
           If you are charged for something you never received, we correct the charge. To ask about billing, or
           for a refund, <LegalLink href={supportMailto('Refund request')}>email Support</LegalLink>. For a
-          refund, write from your account’s email address, include your Stripe receipt or the reference shown on
-          the checkout confirmation, and tell us what happened.
+          refund, write from your account’s email address, include your Stripe receipt, and tell us what
+          happened.
         </LegalP>
         <LegalP>
           When a payment is refunded, or your bank takes it back, the credits that came with it go back too. If
@@ -163,14 +164,15 @@ export default function TermsPage({ scrollToId = null } = {}) {
         </LegalP>
         <h3>Narration</h3>
         <LegalP>
-          Your first narration is free; each one after it spends credits, and you are only charged for
-          narrations you actually receive. If a narration fails, its credit is returned automatically, and you
-          keep any text that had already arrived.
+          Your first narration is free, unless you have chosen a fast model under “AI model” in your account.
+          Every other narration spends credits, and you are only charged for narrations you actually receive.
+          If a narration fails, its credit is returned automatically, and you keep any text that had already
+          arrived.
         </LegalP>
         <LegalP>
-          There are two exceptions. The credit is spent if you leave the page while it runs, or if the narration
-          reached its end with at least half of it written. If a credit that should come back does not, write to
-          Support and we will correct the charge.
+          There are two exceptions. The credit is spent if you leave the page, or your connection is lost, after
+          some of the text has arrived, or if the narration reached its end with at least half of it written. If
+          a credit that should come back does not, write to Support and we will correct the charge.
         </LegalP>
         <h3>Dossier PDF</h3>
         <LegalP>

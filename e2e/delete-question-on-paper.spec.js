@@ -39,7 +39,8 @@ async function ask(page) {
   await page.goto('/settlements');
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
   await page.getByRole('button', { name: 'Delete Ashford' }).click();
-  const question = page.getByText('Delete "Ashford"?', { exact: true });
+  // RE-AIMED (3b20eb2712): the marks about the name are the curled ones
+  const question = page.getByText('Delete “Ashford”?', { exact: true });
   await expect(question).toBeVisible();
   return question;
 }

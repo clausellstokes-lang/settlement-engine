@@ -23,10 +23,13 @@ const NARROW = ['/terms', '/privacy', '/refunds', '/about/what-this-is', '/about
   '/verify-email', '/dossier-success', '/no-such-page-here', '/compendium/institutions', '/compendium/economy', '/compendium/tier-thorp'];
 const WIDE = [['/create'], ['/create?mode=basic'], ['/create?mode=advanced'], ['/settlements', AUTH.paid], ['/pricing'],
   ['/account', AUTH.paid], ['/compendium']];
+// RE-AIMED: the Compendium's front page prints a tile's name alone under its picture, its count gone (row 1252, 1a3e442201), and a name is not as wide as
+// its tile: its tiles' pictures are read with its words.
+const TILED = ['/compendium'];
 const WIDE_GALLERY = ['/gallery', '/gallery/tier/village'];
 
 /** In the page: the sheet's name and box, and the words' reach. */
-function measure() {
+function measure(tiles) {
   const main = document.querySelector('main') || document.body;
   const se = document.querySelector('[data-sheet]');
   const k = se ? (se.querySelector('.sg-sheet') || se) : null;
@@ -42,13 +45,15 @@ function measure() {
     range.selectNodeContents(n);
     for (const rc of range.getClientRects()) { if (rc.width < 1 || rc.height < 1) continue; L.push(rc.left); R.push(rc.right); }
   }
+  // a page of tiles (`tiles`): a tile reaches as far as its picture, its name under it as far as its letters
+  if (tiles) for (const p of main.querySelectorAll('a > img')) { const rc = p.getBoundingClientRect(); if (rc.width > 1) { L.push(rc.left); R.push(rc.right); } }
   L.sort((a, b) => a - b); R.sort((a, b) => a - b);
   const q = (arr, f) => (arr.length ? Math.round(arr[Math.min(arr.length - 1, Math.floor(arr.length * f))]) : null);
   return { sheet: se ? se.getAttribute('data-sheet') : null, box: box ? [Math.round(box.left), Math.round(box.right)] : null,
     words: [q(L, 0.02), q(R, 0.98)], lines: L.length };
 }
 
-async function read(page, path, auth) {
+async function read(page, path, auth, tiles = false) {
   if (auth) {
     await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* none */ } }, auth);
   }
@@ -57,7 +62,7 @@ async function read(page, path, auth) {
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'), null, { timeout: 60_000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
-  return page.evaluate(measure);
+  return page.evaluate(measure, tiles);
 }
 
 const narrowFault = (path, m) => {
@@ -88,7 +93,7 @@ test.describe('ONE RULE FOR NARROW AND WIDE, at 1,440', () => {
       test.setTimeout(120_000);
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
-      const m = await read(page, path, auth);
+      const m = await read(page, path, auth, TILED.includes(path));
       await ctx.close();
       expect(wideFault(path, m)).toBeNull();
     });

@@ -33,7 +33,7 @@ function cfgFor(seed) {
 }
 // RE-AIMED 2026-12-22 (the grid's law): the city and village were -13 (they cast no person on the sheet now); -1 and -11 are the
 // lowest of each family whose sheet does
-const READERS = ['rpf-metropolis-wartime-13', 'rpf-city-succession_void+politically_fractured-1', 'rpf-village-politically_fractured-11'];
+const READERS = ['rpf-metropolis-wartime-13', 'rpf-city-succession_void+politically_fractured-1', 'rpf-village-politically_fractured-2']; // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the village was -11, which casts no person now; -2 is the lowest of its family that does
 // GUARD towns: a cast person with no goal of their own still voices the role's line (the minted temporary lever-holders).
 const GUARDS = ['r2s-plague_onset-thorp-0', 'r2s-monster_pressure-village-1'];
 /** @type {Record<string, any>} */
@@ -66,7 +66,8 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
 
   it('the three lines the reader read are gone, and the cards\' own goals print in their place', () => {
     const by = (seed, name) => composeTonightSheet(born[seed]).people.find((p) => p.name === name);
-    expect(by('rpf-metropolis-wartime-13', 'Beyrek of the Döger')?.line).toBe('take one thing from a person they resent.'); // RE-AIMED 2026-12-22: was Narantuya Tanghud
+    // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the same town's defender (was Beyrek of the Döger), and the village above (was Three Water)
+    expect(by('rpf-metropolis-wartime-13', 'Udret of the Döger')?.line).toBe('keep unit cohesion as conscription pulls away experienced soldiers and replaces them with frightened substitutes.');
     // RE-KEYED BY IDENTITY (TAIL-CRISIS-7): the same town's instigator. JOIN-4 · point 2 (65dc92af9, lane/upkeep-monotone at
     // 0ca0bbe94, the defence rating's rebuild, whose declared moves shift pins: its merge LISTS them) re-cast the town: its
     // instigator is now Publicola Maximus, and Drusilla Pacuvius is off the sheet. He prints his card's own goal in the
@@ -76,7 +77,7 @@ describe('ROUND THREE · the Tonight sheet voices a cast person with the card\'s
     // words (its secret), never the role's line (was: Publicola Maximus, /^do Iulia Laenas a favour /)
     // RE-AIMED 2026-12-22 (the grid's law): the two readers' towns above (was Severus Sabinus and Eudoxia Bryennios)
     expect(by('rpf-city-succession_void+politically_fractured-1', 'Hierophon son of Herakleides')?.line).toBe('make sure every decision of Organized Crime this season goes out under their own name.');
-    expect(by('rpf-village-politically_fractured-11', 'Three Water')?.line).toBe('learn the plans of the Manor against Religion before they can act on them.');
+    expect(by('rpf-village-politically_fractured-2', 'Eo Hyunji')?.line).toBe('find one person willing to speak against Gil Yeonghwan, and keep them safe until they do.');
   });
 
   it('GUARD: a cast person whose card carries no goal still voices the role\'s line, true of the role', () => {

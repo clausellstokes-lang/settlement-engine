@@ -880,7 +880,8 @@ describe('DS-GEN-6 — the route, the tier overlay, and the demoted deficit dime
     // The threshold is the producer's own, and it is PINNED to the producer's source rather
     // than to this file's belief about it.
     const body = src('src/generators/narrativeGenerator.js');
-    mustExtract(body, 'gap / need >= 0.05', 'the hasFoodDeficit cut in generateSettlementReason');
+    mustExtract(body, 'export const MEANINGFUL_FOOD_GAP = 0.05;', 'the one home of the cut');
+    mustExtract(body, 'gap / need >= MEANINGFUL_FOOD_GAP', 'the hasFoodDeficit cut in generateSettlementReason');
     expect(foodDeficitDimension(DEFICIT)).toBe('deficit');
     expect(foodDeficitDimension(NO_DEFICIT)).toBe('no deficit');
     // Rounding noise below five percent must not flip the founding narrative.

@@ -46,10 +46,10 @@
       "chronicle": [0,0,0,0,0,["base"]]
     }
   },
-  "look-thorp": {
+  "look-thorp-14": {
     "owner": {
       "overview": [0,0,0,0,0,["base"]],
-      "crisis": [0,0,0,0,0,["base","var(--oc-type-uiL)"]],
+      "crisis": [0,0,0,0,0,["base"]],
       "substrate": [0,0,0,0,0,["base"]],
       "plot_hooks": [0,0,0,0,0,["base"]],
       "institutions": [0,0,0,0,0,["base"]],

@@ -40,6 +40,7 @@ async function wire(page, opts = {}) {
     if (u.pathname === '/auth/v1/user' && req.method() === 'PUT') {
       if (opts.put === 'hold') return undefined; // never answered
       if (opts.put === 'refuse') return r.fulfill(json({ code: 422, error_code: 'same_password', msg: 'refused' }, 422));
+      if (opts.put === 'expired') return r.fulfill(json({ code: 403, error_code: 'session_not_found', msg: 'refused' }, 403));
       return r.fulfill(json(USER));
     }
     if (u.pathname === '/auth/v1/user') return r.fulfill(json(USER));
@@ -182,16 +183,23 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     expect(logout.map((s) => `${s.method} ${s.search}`)).toEqual(['POST ?scope=global']);
   });
 
-  test('refused: the page says so in today\'s words and stays; never resting on "Working..."', async ({ page }) => {
-    await wire(page, { put: PLANT === 'accept' ? 'ok' : 'refuse' });
-    await page.goto(RECOVERY);
-    await setPassword(page);
-    await expect(page.locator('main#main-content [role=alert]', { hasText: 'Your password was not set. The reset link may have expired. For a new one, press “Sign in”, then “Reset password”.' })).toBeVisible({ timeout: 3000 });
-    await page.waitForTimeout(2500);
-    expect(new URL(page.url()).pathname).toBe('/set-new-password');
-    await expect(page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true })).toBeEnabled();
-    await expect(page.getByText('Setting password…', { exact: false })).toHaveCount(0);
-  });
+  // RE-AIMED (rows 886 to 906, 40ba4bb7a2): the page says which refusal it met. OLD one line for both, the link's; NEW a password the
+  // account already has says so, and any other refusal prints the line of the held lines (2026-12-23).
+  for (const [put, says] of [
+    ['refuse', 'That is already your password. Choose another.'],
+    ['expired', 'Your password was not set. Try again, or choose another password. If the reset link has expired, press “Sign in”, then “Reset password”.'],
+  ]) {
+    test(`refused (${put === 'refuse' ? 'the same password' : 'the link no longer works'}): the page says so and stays; never resting on "Working..."`, async ({ page }) => {
+      await wire(page, { put: PLANT === 'accept' ? 'ok' : put });
+      await page.goto(RECOVERY);
+      await setPassword(page);
+      await expect(page.locator('main#main-content [role=alert]', { hasText: says })).toBeVisible({ timeout: 3000 });
+      await page.waitForTimeout(2500);
+      expect(new URL(page.url()).pathname).toBe('/set-new-password');
+      await expect(page.locator('main#main-content').getByRole('button', { name: 'Set password', exact: true })).toBeEnabled();
+      await expect(page.getByText('Setting password…', { exact: false })).toHaveCount(0);
+    });
+  }
 
   test('the sign-in reached any other way prints no such line', async ({ page }) => {
     await wire(page);

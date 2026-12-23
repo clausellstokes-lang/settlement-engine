@@ -129,8 +129,9 @@ export default function AccountAutoReloadPanel({ auth }) {
       ) : (
         <div>
           <p style={{ fontSize: FS['14'], color: BODY, lineHeight: 1.5, margin: `0 0 ${SP.sm}px` }}>
-            When your balance falls below the amount you set, it is topped up and your saved card is
-            charged.
+            When an AI task leaves your balance below the amount you set, it is topped up and the card of
+            your Cartographer subscription is charged. Buying a pack does not save a card, so without a
+            subscription nothing is reloaded.
           </p>
 
           <Row

@@ -53,6 +53,22 @@ function cliMode() {
 const ENGINE_REMOTE_BUILD = engineRemoteBuild(cliMode());
 
 /**
+ * The version a build carries, for the usage events (VITE_APP_VERSION) and the crash
+ * reports (VITE_RELEASE): the first ten letters of the commit Vercel builds, else
+ * 'dev'. A value set by hand wins. Exported for its test.
+ * @param {string} [mode]
+ * @returns {Record<string, string>} the `define` entries
+ */
+export function versionStamp(mode = 'production') {
+  const commit = (process.env.VERCEL_GIT_COMMIT_SHA || '').trim().slice(0, 10) || 'dev';
+  const byHand = loadEnv(mode, ROOT, ['VITE_APP_VERSION', 'VITE_RELEASE']);
+  return {
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(byHand.VITE_APP_VERSION || commit),
+    'import.meta.env.VITE_RELEASE': JSON.stringify(byHand.VITE_RELEASE || commit),
+  };
+}
+
+/**
  * @param {boolean} on
  * @returns {import('vite').Plugin}
  */
@@ -850,6 +866,7 @@ const holds = (/** @type {Set<string>} */ tables, /** @type {string} */ id) => {
 const dataChunkOf = (/** @type {string} */ id) => (holds(EAGER_DATA, id) ? 'data' : holds(SHARED_DATA, id) ? 'data-shared-lazy' : 'data-lazy');
 
 export default defineConfig({
+  define: versionStamp(cliMode()),
   // Vite/Vitest's Rolldown parser still needs an explicit JSX transform
   // path for .jsx test files. Without this, component tests that contain
   // inline JSX fail before the React plugin can transform them.

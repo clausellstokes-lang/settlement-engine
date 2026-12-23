@@ -47,12 +47,14 @@ describe('ROUND THREE · the hidden allegiance names a handler of that house onl
 describe('ROUND THREE · the reader\'s town (rr2s-city-under_siege+famine-rand-18, born in the reader\'s shape)', () => {
   // THE SEED MOVED 2026-12-22 (RUN 2, the law of the seat): rand-1's city holds nobody whose handler is of another house now;
   // rand-18's holds three, and one whose handler is of the house.
+  // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): Organized Crime stands on every list, so every agent answers to it and every handler of rand-0..59 is of it. The town is
+  // born under law 2, where two handlers are of the house and two of another (were Sübetei Sechen and Önggür Otchigin).
   /** @type {any} */
   let town;
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const seed = 'rr2s-city-under_siege+famine-rand-18';
-    town = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city', selectedStressesRandom: false, selectedStresses: ['under_siege', 'famine'], _randomizePriorities: true }), null, { seed, customContent: {} });
+    town = generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'city', selectedStressesRandom: false, selectedStresses: ['under_siege', 'famine'], _randomizePriorities: true }), _seatLawVersion: 2 }, null, { seed, customContent: {} });
   }, 300000);
   test('every allegiance line that names a handler names one of that house; the two the reader read name none', () => {
     const agents = town.npcs.filter((n) => n.allegiance && (n.allegiance.house || n.allegiance.power));
@@ -65,8 +67,8 @@ describe('ROUND THREE · the reader\'s town (rr2s-city-under_siege+famine-rand-1
       const ofHouse = !!handler && (handler.institution?.key === house || (handler.memberships || []).some((m) => m.power === house));
       expect(line.includes(', through '), `${n.name}: ${line}`).toBe(ofHouse);
     }
-    for (const name of ['Sübetei Sechen', 'Önggür Otchigin']) {
-      expect(lines.find(({ n }) => n.name === name)?.line, name).toBe('Hidden allegiance answers to Black market');
+    for (const [name, house] of [['Öljetei of the Harigan', 'Underground network'], ['Sübetei Sechen', 'Black market']]) {
+      expect(lines.find(({ n }) => n.name === name)?.line, name).toBe(`Hidden allegiance answers to ${house}`);
     }
   }, 300000);
 });

@@ -20,7 +20,7 @@ function configOf(seed) {
 
 /**
  * One row a cure by declaration. `vid` the cured line; `instead` the sibling (or the twin) admitted in its place.
- * @type {ReadonlyArray<{batch: number, seed: string, pool: string, vid: number, instead: number, why: string}>}
+ * @type {ReadonlyArray<{batch: number, seed: string, law?: number, pool: string, vid: number, instead: number, why: string}>}
  */
 const DECLARED = [
   // C4: crime and order against the crime key and the famine
@@ -32,17 +32,19 @@ const DECLARED = [
   // BAR4-SCENES-2 (2026-11-16, re-keyed by identity): under a siege the sibling admitted in v1's and v2's place is now the siege twin v6 (BAR4-SCENES
   // 187c46f61, REVIEW-BAR-4 C19497: v3 "done face to face at the market" declares `no crisis: under_siege`); v6 declares `market`, so v1's row
   // moves to a town of the case (r2s-under_siege-hamlet-0 holds no market, and the pool is drawn only where one stands); the cured lines are unchanged.
-  { batch: 1, seed: 'r2s-under_siege-village-0', pool: 'DS-GEN-13::COMMERCE: a market, no guild', vid: 1, instead: 6, why: 'a siege: "anyone can sell at the market" (C13783)' },
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants stand in every place with a market and count as a
+  // guild (0 of 900 born today keeps a market and none), so the rows of this pool are born under the seat law before (`law: 2`)
+  { batch: 1, seed: 'r2s-under_siege-village-0', law: 2, pool: 'DS-GEN-13::COMMERCE: a market, no guild', vid: 1, instead: 6, why: 'a siege: "anyone can sell at the market" (C13783)' },
   { batch: 1, seed: 'r2s-occupied-town-0', pool: 'DS-GEN-13::COMMERCE: a merchant guild, no bank', vid: 2, instead: 3, why: 'an occupation: "the merchant guild sets the terms of trade" (C31881)' },
   // BAR3-CORPUS-2 · C7's class: the stall-fee sibling under a siege (2 of its 5 printing towns besieged)
-  { batch: 2, seed: 'r2s-under_siege-village-0', pool: 'DS-GEN-13::COMMERCE: a market, no guild', vid: 2, instead: 6, why: 'a siege: "the town\'s own hold on trade there is the stall fee" (C7\'s class)' },
+  { batch: 2, seed: 'r2s-under_siege-village-0', law: 2, pool: 'DS-GEN-13::COMMERCE: a market, no guild', vid: 2, instead: 6, why: 'a siege: "the town\'s own hold on trade there is the stall fee" (C7\'s class)' },
 ];
-/** @type {ReadonlyArray<{batch: number, seed: string, pool: string, vid: number, why: string}>} */
+/** @type {ReadonlyArray<{batch: number, seed: string, law?: number, pool: string, vid: number, why: string}>} */
 const KEEP = [
   { batch: 1, seed: 'r2r-village-0', pool: 'DS-GEN-13::MARKET-OPEN', vid: 1, why: 'no famine, no siege, no war: market day fills' },
   { batch: 1, seed: 'r2r-town-0', pool: 'DS-GEN-13::COMMERCE: a merchant guild, no bank', vid: 2, why: 'no siege, no occupation: the guild sets the terms' },
   { batch: 1, seed: 'r2r-town-0', pool: 'DS-DEF-4::structure organized', vid: 4, why: 'organised crime, no famine: the crime keeps the streets quiet' },
-  { batch: 2, seed: 'r2r-hamlet-4', pool: 'DS-GEN-13::COMMERCE: a market, no guild', vid: 2, why: 'no siege: the stall fee is the town\'s hold on its market' },
+  { batch: 2, seed: 'r2r-hamlet-4', law: 2, pool: 'DS-GEN-13::COMMERCE: a market, no guild', vid: 2, why: 'no siege: the stall fee is the town\'s hold on its market' },
 ];
 
 /**
@@ -111,11 +113,14 @@ beforeAll(async () => {
     for (const [blockId, block] of Object.entries(leaf)) { CORPUS[blockId] = block; LEAF_OF_BLOCK[blockId] = desk; }
   }
   await boundary.loadGenerationLawPayloads();
-  for (const seed of new Set([...DECLARED, ...KEEP].map((g) => g.seed))) {
-    const town = generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} });
-    FACTS.set(seed, factsOf(town));
+  for (const [key, { seed, law }] of new Map([...DECLARED, ...KEEP].map((g) => [bornKey(g), g]))) {
+    const town = generateSettlementPipeline({ ...boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), ...(law ? { _seatLawVersion: law } : {}) }, null, { seed, customContent: {} });
+    FACTS.set(key, factsOf(town));
   }
 }, 300000);
+
+/** The town a row is born as: its seed, and the seat law where the row names an older one. @param {{seed: string, law?: number}} g */
+function bornKey(g) { return g.law ? `${g.seed}@${g.law}` : g.seed; }
 
 /** @param {string} poolKey */
 function poolOf(poolKey) {
@@ -124,18 +129,18 @@ function poolOf(poolKey) {
   return { pool: block?.pools?.[key] || [], crisisScoped: block?.poolMeta?.[key]?.crisisScoped === true };
 }
 /** @param {string} poolKey @param {number} vid @param {string} seed */
-function admitted(poolKey, vid, seed) {
+function admitted(poolKey, vid, key) {
   const { pool, crisisScoped } = poolOf(poolKey);
   const v = pool.find((/** @type {any} */ x) => x.vid === vid);
   expect(v, `${poolKey} has no v${vid}`).toBeTruthy();
-  return RULE.declarationAdmits?.(RULE.variantFactDeclaration?.(v), FACTS.get(seed), { crisisScoped }).admitted;
+  return RULE.declarationAdmits?.(RULE.variantFactDeclaration?.(v), FACTS.get(key), { crisisScoped }).admitted;
 }
 
 describe('BAR3-CORPUS: a cured line is not admitted in the town that made it false', () => {
   for (const g of DECLARED) {
     it(`batch ${g.batch} · ${g.pool} v${g.vid} at ${g.seed}: ${g.why} (v${g.instead} instead)`, () => {
-      expect(admitted(g.pool, g.instead, g.seed), `${g.seed} admits no v${g.instead}: re-key the row to a town of the case`).toBe(true);
-      expect(admitted(g.pool, g.vid, g.seed), `${g.pool} v${g.vid} is admitted at ${g.seed}`).toBe(false);
+      expect(admitted(g.pool, g.instead, bornKey(g)), `${g.seed} admits no v${g.instead}: re-key the row to a town of the case`).toBe(true);
+      expect(admitted(g.pool, g.vid, bornKey(g)), `${g.pool} v${g.vid} is admitted at ${g.seed}`).toBe(false);
     });
   }
 });
@@ -143,7 +148,7 @@ describe('BAR3-CORPUS: a cured line is not admitted in the town that made it fal
 describe('BAR3-CORPUS: a cured line still prints where it is true', () => {
   for (const g of KEEP) {
     it(`batch ${g.batch} · ${g.pool} v${g.vid} at ${g.seed}: ${g.why}`, () => {
-      expect(admitted(g.pool, g.vid, g.seed)).toBe(true);
+      expect(admitted(g.pool, g.vid, bornKey(g))).toBe(true);
     });
   }
 });

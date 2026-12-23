@@ -52,11 +52,13 @@ const held = (stored) => {
  * RE-AIMED 2026-12-22 (RUN 2; the second pass's rows 388, 392, 535 and 1305): nineteen houses print under a new name at the head of
  * their services, and the heads stand A to Z by the name printed. Each stored head on the left must be there, and is read under its
  * new name; every other row, and the number of rows, is the stored one.
+ * RE-AIMED 2026-12-23 (RUN 9, 3faa094465, rows 336 and 393): the arena and the docks print one name on every page, "Great arena" (was "Colosseum and arena") and
+ * "Docks and wharves" (was "Docks and port facilities").
  */
 const RENAMED_HEADS = Object.freeze({
   'Access to external mill': 'Access to a mill', 'Advanced water infrastructure': 'Great aqueducts', 'Aqueduct or water system': 'Aqueduct and cisterns',
-  'Barge and river transport company': 'Bargemen\u2019s company', 'Cemetery network': 'Outer cemeteries', 'Colosseum/arena': 'Colosseum and arena',
-  'Docks/port facilities': 'Docks and port facilities', 'Druid Circle': 'Druid circle', 'Elder Grove Council': 'Elder grove council',
+  'Barge and river transport company': 'Bargemen\u2019s company', 'Cemetery network': 'Outer cemeteries', 'Colosseum/arena': 'Great arena',
+  'Docks/port facilities': 'Docks and wharves', 'Druid Circle': 'Druid circle', 'Elder Grove Council': 'Elder grove council',
   'Hospital network': 'City hospitals', 'Multiple adventurers\u2019 guilds': 'Adventurers\u2019 guilds', 'Multiple court buildings': 'Court buildings',
   'Multiple garrisons': 'Garrisons', 'Multiple market squares': 'Market squares', 'Multiple monasteries': 'Monasteries',
   'Palace/government complex': 'Palace and government complex', 'Small prison/stocks': 'Small prison and stocks',

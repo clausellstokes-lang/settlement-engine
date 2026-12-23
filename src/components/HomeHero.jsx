@@ -239,21 +239,12 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false, beside = 
       }}
       style={{
         color: 'inherit', textDecoration: 'underline',
-        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '1px' } : null),
+        ...(mobile ? { paddingBlock: 'calc((44px - 1em) / 2)', paddingInline: '2px' } : null),
       }}
     >
       {t('hero.noteSignin')}
     </a>
   );
-
-  // Tier 8.8 — fire HOMEPAGE_VIEW once per session when the hero
-  // mounts. Funnel.homepageView() handles the once-per-session guard
-  // via sessionStorage so a re-render doesn't double-count. For the
-  // signed-in variant this fires too — it's still a homepage view,
-  // it just has a different surface.
-  useEffect(() => {
-    Funnel.homepageView();
-  }, []);
 
   const handleBegin = async () => {
     if (isAnon && atCap) return;

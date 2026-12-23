@@ -63,7 +63,7 @@ test.describe('THE GALLERY VISITOR\'S PAGE (M-ACT (2))', () => {
       await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
       const more = page.locator('.lk-dr-row__more');
       if (await more.isVisible()) await more.locator('summary').click();
-      await expect(page.getByRole('button', { name: 'Copy link', exact: true }).first(), 'positive control: the visitor\'s actions stand').toBeAttached();
+      await expect(page.locator('.lk-act__press').filter({ hasText: /^Share$/ }).first(), 'positive control: the visitor\'s actions stand').toBeAttached();
       await expect(page.getByRole('button', { name: 'How it was made' })).toHaveCount(0);
       await expect(page.getByText('How it was made', { exact: true })).toHaveCount(0);
     });
@@ -103,7 +103,7 @@ test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
         await forge.click();
         await page.locator('[data-question]').getByRole('button', { name: 'Discard and start new' }).click();
         await expect(page.locator('.lk-dr__verbs--draft'), 'the town gone').toHaveCount(0, { timeout: 15_000 });
-        await expect(page.getByLabel('Make a settlement'), 'Forge\'s first screen').toBeVisible({ timeout: 15_000 });
+        await expect(page.locator('section[aria-label="Forge a settlement"]').first(), 'Forge\'s first screen').toBeVisible({ timeout: 15_000 });
       });
     }
   }

@@ -38,7 +38,7 @@ describe('town editor: a person\'s name, another option', () => {
     expect(set('Ada\u200bMiller').code).toBe('bad_name');
     expect(set('x'.repeat(TYPED_NAME_MAX + 1))).toEqual({ ok: false, code: 'name_too_long', detail: TYPED_NAME_MAX });
     expect(set(bare(other.name)).code).toBe('name_taken');
-    expect(set('   ').code).toBe('not_an_option');
+    expect(set('   ').code).toBe('name_empty');
     const power = s.powerStructure?.factions?.find((/** @type {any} */ f) => typeof f.faction === 'string' && f.faction.trim());
     expect(set(power.faction).code, 'a power\'s name: the guard\'s shield').toBe('name_held_power');
     const typed = set('  Wendel   Okafor ');

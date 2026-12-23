@@ -65,8 +65,10 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
 
   // RE-AIMED 2026-12-22 (RUN 2, a sample that moved with the law of the seat, AB-20): soak1k-107 is the lowest soak town whose capture state is
   // corrupted and whose record holds the tie to the buyer (was soak1k-15)
-  it('soak1k-107 (capture state corrupted): every DM sentence naming the power that bought the hall stays off the shipped paragraph', () => {
-    const owner = town(107);
+  // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): Organized Crime rules soak1k-107 itself now, so no other power bought the hall; soak1k-40 is the lowest soak town that
+  // is corrupted and holds the tie (was soak1k-107)
+  it('soak1k-40 (capture state corrupted): every DM sentence naming the power that bought the hall stays off the shipped paragraph', () => {
+    const owner = town(40);
     expect(owner.powerStructure.criminalCaptureState).toBe('corrupted');
     const governing = owner.powerStructure.factions.find((f) => f.isGoverning)?.faction;
     const bought = estrangedPowersOf(owner, governing).filter((e) => e.tie === 'corrupted' || e.tie === 'capture').map((e) => e.name);
@@ -82,10 +84,11 @@ describe("(ii) the review's specimens, by text (each anchor computed from the DM
     expect(estrangedPowersOf(publicVeiledRecordOf(owner), governing).filter((e) => e.tie === 'corrupted' || e.tie === 'capture')).toEqual([]);
   });
 
-  it("soak1k-3 (adversarial), soak1k-9 (equilibrium) and soak1k-113 (none): the criminal lens ships no capture sentence, though the DM view draws one (even 'none' reveals the state)", () => {
+  it("soak1k-4 (adversarial), soak1k-9 (equilibrium) and soak1k-113 (none): the criminal lens ships no capture sentence, though the DM view draws one (even 'none' reveals the state)", () => {
     // THE EQUILIBRIUM SPECIMEN BY IDENTITY (the crime lane, the chair's YES): soak1k-3 held it and left it (above); soak1k-33 is
     // the lowest soak town at equilibrium now. RE-AIMED 2026-12-22 (RUN 2, the law of the seat, AB-20): soak1k-9 is the lowest now (was soak1k-33)
-    for (const [i, state] of [[3, 'adversarial'], [9, 'equilibrium'], [113, 'none']]) { // RE-AIMED (the crime lane, SEAT-CRIME-4 (b)(2)): soak1k-3 was equilibrium; the rung read from the new sum
+    // RE-AIMED 2026-12-23 (RUN 9; 59e25f41d9, R123, and 81215189b0, R126: the crisis's powers, then every major power): soak1k-4 is the lowest adversarial town now (was soak1k-3)
+    for (const [i, state] of [[4, 'adversarial'], [9, 'equilibrium'], [113, 'none']]) { // RE-AIMED (the crime lane, SEAT-CRIME-4 (b)(2)): soak1k-3 was equilibrium; the rung read from the new sum
       const owner = town(i);
       expect(owner.powerStructure.criminalCaptureState, `soak1k-${i}`).toBe(state);
       const dmLine = dmCriminal(owner).capture?.sentence;

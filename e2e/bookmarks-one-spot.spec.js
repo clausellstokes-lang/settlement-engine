@@ -44,7 +44,16 @@ async function toSaved(page) {
 const scrollTo = async (page, y) => { await page.evaluate((to) => window.scrollTo(0, to), y); await page.waitForTimeout(350); };
 /** The page settled: the tab's first line read twice, 300 ms apart, at the same place (a draft's late line can shift it once). */
 const settle = async (page) => {
-  await expect.poll(async () => { const a = await page.evaluate(read); await page.waitForTimeout(300); const b = await page.evaluate(read); return Math.abs(a.column - b.column) < 0.5 && Math.abs(a.top - b.top) < 0.5; }, { timeout: 10_000 }).toBe(true);
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  // at one place for five reads, 300 ms apart: a late line or the late letters of a page just made can move it after the first two
+  let last = null; let still = 0;
+  await expect.poll(async () => {
+    const now = await page.evaluate(read);
+    still = last && Math.abs(last.column - now.column) < 0.5 && Math.abs(last.top - now.top) < 0.5 ? still + 1 : 0;
+    last = now;
+    return still >= 4;
+  }, { timeout: 20_000, intervals: [300] }).toBe(true);
 };
 // RE-AIMED BY CURES REDS 1 (X-4 point 2 (f), BOX FOLDS 1): the shut ribbon left; the box folds by its two parts, each by its own head
 // line. "Hidden" is both parts folded, each by its own line; one press of each opens them again.
@@ -183,8 +192,10 @@ test.describe('THE BOX AND ITS RIBBON KEEP ONE SPOT ON THE SCREEN (T-51 point 1 
     for (const face of ['made', 'saved']) {
       if (face === 'saved') await toSaved(page);
       // RE-AIMED (EDIT TABS 8, the owner's order of about 07:45 UTC): the made draft draws its actions part; a free maker's saved page
-      // draws none.
-      await expect(page.locator('aside.lk-dr details[data-part="actions"]'), `${face}: the actions part`).toHaveCount(face === 'made' ? 1 : 0);
+      // draws none. RE-AIMED AGAIN (6cc78bf585, the owner's order of about 15:18 UTC on 2026-12-22): a maker's saved page that holds an eye
+      // or a quill draws the part with its one line, "Hide marks".
+      await expect(page.locator('aside.lk-dr details[data-part="actions"]'), `${face}: the actions part`).toHaveCount(1);
+      if (face === 'saved') await expect(page.locator('aside.lk-dr .lk-dr__actions .lk-act__press')).toHaveText(['Hide marks']);
       for (const [w, h] of [[1440, 900], [1920, 1080]]) {
         await page.setViewportSize({ width: w, height: h });
         faults.push(...await oneSpotFaults(page, `${face} ${w}x${h}`));

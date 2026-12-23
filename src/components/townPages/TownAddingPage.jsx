@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'; import { townPageCode } from '../../lib/usageReasons.js'; import { usedTool } from '../../lib/usage.js';
 import Button from '../primitives/Button.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import InPlaceQuestion from '../primitives/InPlaceQuestion.jsx';
@@ -263,11 +263,11 @@ function AddingPage({ kind, saveId, onClose }) {
     const result = await saveTownEdit(get, set);
     setSaving(false);
     if (!result.ok) { setSaveFault(result.code); return; }
-    clearGuard.current();
+    clearGuard.current(); usedTool('town_page', 'save', { part: townPageCode(kind) });
     closedRef.current = true;
     onClose();
   };
-  const onCancel = () => { if (count) setAsking(() => close); else close(); };
+  const onCancel = () => { usedTool('town_page', 'cancel', { part: townPageCode(kind) }); if (count) setAsking(() => close); else close(); };
 
   /** A catalogue institution's description, through the one reader of a house's description, for the maker. */
   const descOf = (choice) => institutionDescShown(choice, base, { audience: 'owner' });

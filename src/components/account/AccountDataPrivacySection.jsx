@@ -27,7 +27,7 @@
  * store slice, so that block is intentionally omitted (reported as an absent
  * back-end, not stubbed).
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'; import { endedAction } from '../../lib/usage.js';
 import { downloadAccountExport, exportFailureLine } from '../../lib/accountData.js';
 import { holdsAnyDossierEntitlement } from '../../lib/dossierEntitlements.js';
 import { getMyOperatorServiceExport } from '../../lib/operatorMessageExport.js';
@@ -259,10 +259,10 @@ export default function AccountDataPrivacySection({
         customContentArchive: loadedAccountExport.customContentArchive,
         serviceRecords: loadedAccountExport.serviceRecords,
       });
-      setExported(true);
+      setExported(true); endedAction('export', 'done', { reason: 'account_file' });
       setTimeout(() => setExported(false), 2000);
     } catch (error) {
-      console.error('Nothing was exported:', error);
+      console.error('Nothing was exported:', error); endedAction('export', 'failed', { reason: 'account_file' });
       setExportError(exportFailureLine(error));
     } finally {
       setExportBusy(false);
@@ -336,14 +336,14 @@ export default function AccountDataPrivacySection({
     try {
       const result = await onImport(importPreview.text);
       if (!result?.ok) {
-        setImportError(result?.error || 'The import did not finish. Check your Library before you try again.');
+        endedAction('import', 'refused', { reason: 'account_file' }); setImportError(result?.error || 'The import did not finish. Check your Library before you try again.');
         setImportStage('result');
         return;
       }
-      setImportResult(result);
+      setImportResult(result); endedAction('import', 'done', { reason: 'account_file' });
       setImportStage('result');
     } catch (err) {
-      console.error('[account] the import broke off:', err); // the program's own message is the log's, never the page's (row 1054)
+      endedAction('import', 'failed', { reason: 'account_file' }); console.error('[account] the import broke off:', err); // the program's own message is the log's, never the page's (row 1054)
       setImportError(t('errors.importCommandFail'));
       setImportStage('result');
     } finally {

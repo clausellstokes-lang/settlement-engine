@@ -1,10 +1,11 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * e2e/event-composer-on-paper.spec.js: CARDS 3, the chair's ruling of 10:31 UTC on 2026-12-20, point 2. Edit mode's event
- * composer ("Make changes", `EventComposer.jsx`) is a card: its own box and its own ground leave, and it stands on the
- * surface the edit panels beside it wear (their class, `lk-page lk-edit-panel`; no new ink, no new device). At 1440 by 900
- * (Edit mode is drawn at the desk and the tablet); a paid maker's saved town, Edit mode by the dev server's store seam.
+ * e2e/event-composer-on-paper.spec.js: THE EVENT COMPOSER LEFT THE SAVED TOWN. RE-AIMED (918bfb8d1b, EDITOR OUT 1: the old paid
+ * editor and its event composer left the site): old, CARDS 3, the composer ("Make changes") stood on the edit panels' surface with
+ * no box of its own; new, a paid maker's saved town at 1440 by 900 draws no composer and no edit panel, even with the store's old
+ * bit forced on, beside the town's own page and the marks that change it now; and the page that changes a town (from
+ * "Change institutions") stands on the paper as the composer did: no box and no ground of its own.
  */
 
 test.skip(({ browserName }) => browserName !== 'chromium', 'Measured in Chromium');
@@ -14,7 +15,7 @@ const PAID = {
   tier: 'premium', role: 'user', displayName: 'Cartographer', isFounder: false, needsVerification: false, emailNotifications: true,
 };
 
-test('1440: the event composer stands on the edit panels\' surface, with no box and no ground of its own', async ({ page }) => {
+test('1440: no event composer and no edit panel is drawn; the page that changes a town has no box and no ground of its own', async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, PAID);
@@ -29,20 +30,23 @@ test('1440: the event composer stands on the edit panels\' surface, with no box 
   await page.goto(`/settlements/${encodeURIComponent(String(id))}`);
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 15_000 });
   await page.evaluate(() => window.__store.getState().setEditMode(true));
-  const composer = page.locator('[data-anchor="event-composer"]');
-  await expect(composer, 'positive control: Edit mode draws the composer').toBeVisible({ timeout: 10_000 });
-  const found = await composer.evaluate((el) => {
+  await expect.poll(() => page.evaluate(() => window.__store.getState().editMode), 'positive control: the bit is on').toBe(true);
+  await page.getByRole('tab', { name: 'Systems', exact: true }).click();
+  await page.getByRole('tab', { name: 'Institutions', exact: true }).click();
+  await expect(page.locator('[role="tabpanel"] button.ek-mark').first(), 'positive control: the town\'s page with its marks').toBeVisible();
+  await expect(page.locator('[data-anchor="event-composer"]'), 'no composer').toHaveCount(0);
+  await expect(page.locator('.lk-edit-panel'), 'no edit panel').toHaveCount(0);
+  await expect(page.getByText(/^Make changes$/i), 'nor its head').toHaveCount(0);
+  await page.locator('aside.lk-dr [data-town-add="institution"]').click();
+  const change = page.locator('[data-town-page="institution"]');
+  await expect(change, 'positive control: the page that changes a town').toBeVisible({ timeout: 15_000 });
+  const found = await change.evaluate((el) => {
     const cs = getComputedStyle(el);
-    const panel = [...document.querySelectorAll('.lk-edit-panel')].find((p) => p !== el && !p.contains(el) && !el.contains(p));
     return {
-      panelClass: el.classList.contains('lk-page') && el.classList.contains('lk-edit-panel'),
       sides: ['Top', 'Right', 'Bottom', 'Left'].filter((s) => parseFloat(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== 'none'),
-      ground: cs.backgroundColor, panelGround: panel ? getComputedStyle(panel).backgroundColor : null,
-      words: el.innerText.trim().split('\n')[0],
+      ground: cs.backgroundColor,
     };
   });
-  expect(found.panelClass, 'the edit panels\' class').toBe(true);
   expect(found.sides, 'no box of its own').toEqual([]);
-  expect(found.ground, 'the edit panels\' ground, not one of its own').toBe(found.panelGround);
-  expect(found.words.toUpperCase(), 'its head stays').toContain('MAKE CHANGES');
+  expect(found.ground, 'no ground of its own').toBe('rgba(0, 0, 0, 0)');
 });

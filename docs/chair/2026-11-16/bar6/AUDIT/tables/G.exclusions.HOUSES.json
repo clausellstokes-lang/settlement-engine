@@ -46,12 +46,12 @@
  },
  {
   "file": "src/data/institutionDescVariants.js",
-  "text": "Deals in mules, donkeys, and draft horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road.",
+  "text": "Deals in mules, donkeys, and draught horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers, working animals): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
   "file": "src/data/institutionDescVariants.js",
-  "text": "Buys and sells mules, donkeys, and draft horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
+  "text": "Buys and sells mules, donkeys, and draught horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers, working animals): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -321,7 +321,7 @@
  },
  {
   "file": "src/data/institutionDescVariants.js",
-  "text": "Apothecary shops crowded into one quarter, where competition forces each to specialise. One leans to chirurgery, another to herbal preparations, a third to imported medicines. Between them they carry herbalism kits, medicinal herbs, surgical supplies, and basic antidotes.",
+  "text": "Apothecary shops crowded into one quarter, where competition forces each to specialize. One leans to chirurgery, another to herbal preparations, a third to imported medicines. Between them they carry herbalism kits, medicinal herbs, surgical supplies, and basic antidotes.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: imported input, BAR5-MARKS): a siege curtails it and marks it"
  },
  {
@@ -391,7 +391,7 @@
  },
  {
   "file": "src/data/institutionDescVariants.js",
-  "text": "Prostitution on a large and organised scale, held to one quarter.",
+  "text": "Prostitution on a large and organized scale, held to one quarter.",
   "reason": "SIZE · TIER-BOUND: drawn only under its house's own registry entry at city, metropolis (the PAIRS or `at.<tier>` key the inventory cannot read as a tier gate); every tier it prints at is within the word's band (streets: a village or larger; quarters, districts, wards, neighbourhoods: a town or larger)"
  },
  {
@@ -426,7 +426,7 @@
  },
  {
   "file": "src/data/institutionDescVariants.js",
-  "text": "Hospitals and infirmaries across the districts, medical care organised for a city's numbers.",
+  "text": "Hospitals and infirmaries across the districts, medical care organized for a city's numbers.",
   "reason": "SIZE · TIER-BOUND: drawn only under its house's own registry entry at metropolis (the PAIRS or `at.<tier>` key the inventory cannot read as a tier gate); every tier it prints at is within the word's band (streets: a village or larger; quarters, districts, wards, neighbourhoods: a town or larger)"
  },
  {
@@ -511,7 +511,7 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Stronger or flavored brews for feast days and premium trade.",
+  "text": "Stronger or flavoured brews for feast days and premium trade.",
   "reason": "PLENTY/EASE · WORD SENSE: a feast day is the faith's calendar, no plenty or ease of the town; the rites are kept in want too"
  },
  {
@@ -556,7 +556,7 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Armed escort for valuable shipments, merchants, and travelers.",
+  "text": "Armed escort for valuable shipments, merchants, and travellers.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -581,7 +581,7 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Armed accompaniment for valuable shipments and vulnerable travelers.",
+  "text": "Armed accompaniment for valuable shipments and vulnerable travellers.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -591,7 +591,7 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Receive and hold messages and parcels for guests and travelers.",
+  "text": "Receive and hold messages and parcels for guests and travellers.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -601,7 +601,7 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Travelers pass through constantly. News and rumors flow freely.",
+  "text": "Travellers pass through constantly. News and rumours flow freely.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -621,7 +621,7 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Food and shelter for travelers and pilgrims. Often free or by donation.",
+  "text": "Food and shelter for travellers and pilgrims. Often free or by donation.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -656,7 +656,7 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Feed and shelter for traveler's horses during stays.",
+  "text": "Feed and shelter for traveller's horses during stays.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -671,12 +671,12 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Beds for travelers. Range from dormitory to private room.",
+  "text": "Beds for travellers. Range from dormitory to private room.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Hot meals suited to travelers. Hearty portions.",
+  "text": "Hot meals suited to travellers. Hearty portions.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -686,12 +686,12 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "A brief blessing for travelers on the road. Costs nothing; donations welcomed.",
+  "text": "A brief blessing for travellers on the road. Costs nothing; donations welcomed.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Food and a bed for pilgrims and travelers. Free or by donation.",
+  "text": "Food and a bed for pilgrims and travellers. Free or by donation.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers, the monastery's Pilgrim shelter): a siege marks it stopped (the chair's ruling S1)"
  },
  {
@@ -706,12 +706,12 @@
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Levy on goods and travelers passing through the gates.",
+  "text": "Levy on goods and travellers passing through the gates.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers, goods): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
   "file": "src/data/institutionServices.js",
-  "text": "Check travelers and cargoes for contraband or wanted persons.",
+  "text": "Check travellers and cargoes for contraband or wanted persons.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers, goods): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -761,17 +761,17 @@
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "Multiple inn districts catering to merchants, travelers, and long-term visitors.",
+  "text": "Multiple inn districts catering to merchants, travellers, and long-term visitors.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade · AND · SIZE · TIER-BOUND: drawn only under its house's own registry entry at city, metropolis (the PAIRS or `at.<tier>` key the inventory cannot read as a tier gate); every tier it prints at is within the word's band (streets: a village or larger; quarters, districts, wards, neighbourhoods: a town or larger)"
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "A room above a stable and a common meal for travelers passing through. Exists because the road does.",
+  "text": "A room above a stable and a common meal for travellers passing through. Exists because the road does.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "A single inn serving traders, pilgrims, and travelers passing through. Rooms, stabling, and a common meal.",
+  "text": "A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -811,17 +811,17 @@
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "Buys and sells mules, donkeys, and draft horses. Rents animals to travellers and merchants who need load-carrying capacity for the road.",
+  "text": "Buys and sells mules, donkeys, and draught horses. Rents animals to travellers and merchants who need load-carrying capacity for the road.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers, working animals): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "Concentrated stabling, horse trading, and farriery. Serves merchants, military, and travelers needing fresh mounts.",
+  "text": "Concentrated stabling, horse trading, and farriery. Serves merchants, military, and travellers needing fresh mounts.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers, working animals): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "Communal stable where travelers can leave horses. Stableman provides basic farriery and fodder.",
+  "text": "Communal stable where travellers can leave horses. Stableman provides basic farriery and fodder.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -856,7 +856,7 @@
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "A craftsman who draws and sells maps: regional road maps, property surveys, and rough wilderness sketches from traveler accounts. Rare enough that most villages don't have one.",
+  "text": "A craftsman who draws and sells maps: regional road maps, property surveys, and rough wilderness sketches from traveller accounts. Rare enough that most villages don't have one.",
   "reason": "CRISIS CLASS · DECLARED BY ITS ROW'S DEPENDENCE (`crisisDependence.js`: travellers): under the crisis that denies it the row is MARKED, not rewritten (the chair's ruling S1; BRIEF-BAR5 L5 \"by its row's dependence\"); an occupation and a monster frontier close no road and stop no trade"
  },
  {
@@ -916,12 +916,12 @@
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "Multi-story buildings. Tenements for poor.",
+  "text": "Multi-storey buildings. Tenements for poor.",
   "reason": "SIZE · TIER-BOUND: drawn only under its house's own registry entry at city (the PAIRS or `at.<tier>` key the inventory cannot read as a tier gate); every tier it prints at is within the word's band (streets: a village or larger; quarters, districts, wards, neighbourhoods: a town or larger)"
  },
  {
   "file": "src/data/institutionalCatalog.js",
-  "text": "Dense multi-story blocks, tenement courts, and suburbs spilling past the walls.",
+  "text": "Dense multi-storey blocks, tenement courts, and suburbs spilling past the walls.",
   "reason": "SIZE · TIER-BOUND: drawn only under its house's own registry entry at metropolis (the PAIRS or `at.<tier>` key the inventory cannot read as a tier gate); every tier it prints at is within the word's band (streets: a village or larger; quarters, districts, wards, neighbourhoods: a town or larger)"
  },
  {

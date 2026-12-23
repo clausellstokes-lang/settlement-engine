@@ -94,6 +94,13 @@ describe('the CONTROLS: each detector catches its planted case', () => {
     expect(bareLabelsIn('They play Military Council and the Elder Council against each other.', formsOf('Military'), { Military: ['Military Council'] })).toEqual([]);
     // "Religion" takes no "the" (the chair's d2 table): its bare form is its sentence form
     expect(bareLabelsIn('They play Religion and the Household Council against each other when they can.', formsOf('Religion'))).toEqual([]);
+    // a movement's one-word name (f2355a8c94) is a plain word at a sentence's head alone; THE PLANT, bare inside a sentence, is caught
+    for (const name of ['The Newcomers', 'The Rebels', 'The Watchful']) {
+      const bare = name.slice(4);
+      expect(bareLabelsIn(`${bare} and guards are fighting in the contested districts.`, formsOf(name)), name).toEqual([]);
+      expect(bareLabelsIn(`Wants to stop ${bare} from taking anything more.`, formsOf(name)), name).toEqual([bare]);
+      expect(bareLabelsIn(`Wants to stop ${name.toLowerCase().slice(0, 4)}${bare} from taking anything more.`, formsOf(name)), name).toEqual([]);
+    }
     // the old names are read as before
     expect(bareLabelsIn('Merchant Guilds from distant regions.', formsOf('Merchant Guilds'))).toEqual(['Merchant Guilds']);
   });

@@ -12,14 +12,14 @@ import { collectPlotHooks } from '../../../src/domain/dossier/plotHooks.js';
 import { collectPlotHooksShown } from '../../../src/domain/dossier/storedHookShown.js';
 import { plotHookText } from '../../../src/lib/proseSeams.js';
 
-const born = (plan, seed) => {
+const born = (plan, seed, laws = {}) => {
   const row = TOWNS.find((t) => t.plan === plan && t.seed === seed);
-  return generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(row.config), ...laws }, null, { seed: row.seed, customContent: {} });
 };
 
 describe('printRecordOf', () => {
   /** @type {any} */ let metro; /** @type {any} */ let hamlet;
-  beforeAll(async () => { await loadGenerationLawPayloads(); metro = born('V', 'dp-metropolis-4'); hamlet = born('C', 'dp-hamlet-26'); }, 120000);
+  beforeAll(async () => { await loadGenerationLawPayloads(); metro = born('V', 'dp-metropolis-4'); hamlet = born('C', 'dp-hamlet-26', { _seatLawVersion: 2 }); }, 120000); // RE-AIMED 2026-12-23 (81215189b0: the Merchants stand and count as a guild): the hamlet that stores the guild hook beside no guild is born under the seat law before
 
   it('each house carries the description the page prints, and each hook the owner\'s collector prints', () => {
     const p = printRecordOf(metro, { audience: 'owner' });

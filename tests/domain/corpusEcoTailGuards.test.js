@@ -34,8 +34,8 @@ vi.mock('../../src/domain/display/stateProse/stateProseKernel.js', async (import
 });
 
 /**
- * @typedef {{seed: string, pool: string, gone: RegExp, prints: number|number[]|null, why: string}} GoneRow
- * @typedef {{seed: string, pool: string, keep: number, text: RegExp, why: string}} KeepRow
+ * @typedef {{seed: string, law?: number, pool: string, gone: RegExp, prints: number|number[]|null, why: string}} GoneRow
+ * @typedef {{seed: string, law?: number, pool: string, keep: number, text: RegExp, why: string}} KeepRow
  */
 /**
  * A member's own authored text, as the kernel's draw record holds it (its {slots} unfilled), COMPUTED through
@@ -142,7 +142,9 @@ const GONE = [
   { seed: 'r2r-village-43', pool: 'DS-ECO-1::COMBINATION C5: a low rung on a narrow approach', gone: /feeds it and no more/, prints: 3, why: 'a siege, 71% short (01181)' },
   { seed: 'r2s-insurgency-hamlet-0', pool: 'DS-ECO-6::TIER: a large share off the books (≥30)', gone: /duties collected/, prints: 1, why: 'no market, no office: "The duties collected fall well short" (20456; v1 reworded)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints [6, 1] -> [7, 1], the cured words still not drawn
-  { seed: 'r2r-hamlet-17', pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', gone: /outside the rolls/, prints: [7, 1], why: 'the public page draws v6, the owner\'s v1 (dm-only); no market, no office: "sits outside the rolls ... pay their duties" (02935; v1 reworded)' },
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants count as a guild there today, so the canonical line,
+  // which asks a guild, is admitted; the town of the case, with none, is born under the seat law before (`law: 2`)
+  { seed: 'r2r-hamlet-17', law: 2, pool: 'DS-ECO-6::TIER: significant off-book activity (≥15)', gone: /outside the rolls/, prints: [7, 1], why: 'the public page draws v6, the owner\'s v1 (dm-only); no market, no office: "sits outside the rolls ... pay their duties" (02935; v1 reworded)' },
   { seed: 'r2r-hamlet-0', pool: 'DS-ECO-6::TIER: minor shadow activity (≥3)', gone: /annoy the clerks/, prints: 1, why: 'no office, no clerk: "small enough to annoy the clerks" (02770; v1 reworded)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): prints 3 -> 6, the cured words still not drawn
   { seed: 'r2s-under_siege-city-1', pool: 'DS-ECO-11::STRATEGIC VALUE: the generator\'s assessment, framed', gone: /A newcomer to/, prints: 6, why: 'a siege: "A newcomer soon hears" where nobody arrives (B02776; v4 + `no crisis: under_siege`)' },
@@ -293,7 +295,10 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2r-metropolis-9; r2r-metropolis-113 is the first town of its case where it does
   { seed: 'r2r-metropolis-113', pool: 'DS-GEN-13::MARKET-NARROW', keep: 2, text: /people trade with each other/, why: 'the stem' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2s-plague_onset-village-1; r2s-plague_onset-village-28 is the first town of its case where it does
-  { seed: 'r2s-plague_onset-village-28', pool: 'DS-GEN-13::COMMERCE: a market, no guild', keep: 2, text: /the stall fee/, why: 'the stem (RE-KEYED by identity, BAR3-CLOSE-SWEEP-B 2026-11-16: BAR3-CORPUS-2 b09297a27 marks v2 `no crisis: under_siege` (its C7 class row: r2r-village-55 is besieged), so v3 draws there; v2 still draws in 3 towns of the 720 at fb59da43e, r2r-hamlet-4, r2s-plague_onset-village-1 and -3)' },
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants stand in every place with a market and count as a
+  // guild (0 of 900 born today keeps a market and none), so the KEEP rows of this pool are born under the seat law before (`law: 2`, here and
+  // below); r2s-plague_onset-village-28 holds the Merchants under it too, and r2r-village-28 is a village of the 720 where v2 draws
+  { seed: 'r2r-village-28', law: 2, pool: 'DS-GEN-13::COMMERCE: a market, no guild', keep: 2, text: /the stall fee/, why: 'the stem (RE-KEYED by identity, BAR3-CLOSE-SWEEP-B 2026-11-16: BAR3-CORPUS-2 b09297a27 marks v2 `no crisis: under_siege` (its C7 class row: r2r-village-55 is besieged), so v3 draws there; v2 still draws in 3 towns of the 720 at fb59da43e, r2r-hamlet-4, r2s-plague_onset-village-1 and -3)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2r-metropolis-57; r2r-metropolis-28 is the first town of its case where it does
   { seed: 'r2r-metropolis-28', pool: 'DS-ECO-10::POSTURE: entrepot', keep: 2, text: /^The trade here is in the moving of things/, why: 'the stem' },
   // RE-KEYED BY IDENTITY 2026-11-22 (point 89, e7096fe96: BUILD-1 13c57d9f6 with its cure 588967385, the pool's appended members take the draw by their higher hash): v1 no longer draws at r2r-metropolis-9 (eligible 1,2,3 -> 1,2,3,5,6,7, v5 drawn): moved to r2r-metropolis-38, a metropolis where v1 draws (probed).
@@ -338,7 +343,7 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2s-under_siege-thorp-2; r2s-under_siege-thorp-7 is the first town of its case where it does
   { seed: 'r2s-under_siege-thorp-7', pool: 'DS-ECO-12::CRITICAL IMPORT: the land cannot give it', keep: 1, text: /^The country around \{settlement\} does not give the town enough \{good\}/, why: 'the stem, old and new, in a besieged thorp (re-keyed from r2r-thorp-45, point 89)' },
   { seed: 'r2r-city-10', pool: 'DS-ECO-10::POSTURE: entrepot', keep: 2, text: /yards are as busy as its workshops/, why: 'a calm city with yards and workshops' },
-  { seed: 'r2r-hamlet-4', pool: 'DS-GEN-13::COMMERCE: a market, no guild', keep: 2, text: /No guild keeps a house at/, why: 'no guild house and no guild power' },
+  { seed: 'r2r-hamlet-4', law: 2, pool: 'DS-GEN-13::COMMERCE: a market, no guild', keep: 2, text: /No guild keeps a house at/, why: 'no guild house and no guild power' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2r-city-11; r2r-city-2 is the first town of its case where it does
   { seed: 'r2r-city-2', pool: 'DS-ECO-8::PROSPEROUS', keep: 1, text: /has money to spend/, why: 'calm, no debt' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v4 no longer draws at r2r-city-26; r2r-city-0 is the first town of its case where it does
@@ -362,10 +367,10 @@ const KEEP = [
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v2 no longer draws at r2r-village-45; r2r-village-2 is the first town of its case where it does
   { seed: 'r2r-village-2', pool: 'DS-ECO-1::COMBINATION C1: a high rung on a working approach', keep: 2, text: /money to spare/, why: 'the smallest town v2 reaches, no debt: v2 still draws (re-keyed from r2r-hamlet-15, point 89)' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v1 no longer draws at r2r-hamlet-11; r2r-village-7 is the first town of its case where it does
-  { seed: 'r2r-village-7', pool: MARKET_NO_GUILD, keep: 1, text: memberRe(MARKET_NO_GUILD, 1), why: 'no guild at all: v1 still draws' },
+  { seed: 'r2r-village-7', law: 2, pool: MARKET_NO_GUILD, keep: 1, text: memberRe(MARKET_NO_GUILD, 1), why: 'no guild at all: v1 still draws' },
   // RE-KEYED BY IDENTITY 2026-11-28 (point 124: the desks key on the town's id; probed): v3 no longer draws at r2r-village-7; r2r-village-79 is the first town of its case where it does
-  { seed: 'r2r-village-79', pool: MARKET_NO_GUILD, keep: 3, text: memberRe(MARKET_NO_GUILD, 3), why: 'no guild at all: v3 still draws' },
-  { seed: 'r2r-hamlet-51', pool: MARKET_NO_GUILD, keep: 4, text: memberRe(MARKET_NO_GUILD, 4), why: 'no guild, no occupation: v4 still draws' },
+  { seed: 'r2r-village-79', law: 2, pool: MARKET_NO_GUILD, keep: 3, text: memberRe(MARKET_NO_GUILD, 3), why: 'no guild at all: v3 still draws' },
+  { seed: 'r2r-hamlet-51', law: 2, pool: MARKET_NO_GUILD, keep: 4, text: memberRe(MARKET_NO_GUILD, 4), why: 'no guild, no occupation: v4 still draws' },
 ];
 
 /** CENSUS-3 seedcfg.mjs's r2r-/r2s- arms, verbatim in shape. @param {string} seed */
@@ -401,7 +406,7 @@ const CONSTRUCTED = {
   'r2s-insurgency-hamlet-0': (town) => ({ ...town, economicState: { ...town.economicState, safetyProfile: { ...town.economicState?.safetyProfile, blackMarketCapture: 31 } } }),
 };
 /** @param {{ seed: string, as?: string }} row @returns {string} the key of the row's read */
-const readKey = (row) => (row.as ? `${row.seed} · ${row.as}` : row.seed);
+const readKey = (row) => (row.as ? `${row.seed} · ${row.as}` : row.law ? `${row.seed}@${row.law}` : row.seed);
 
 /** @type {Map<string, Record<string, {e: Set<number>, d: Map<number, string>}>>} */
 const READ = new Map();
@@ -418,8 +423,8 @@ beforeAll(async () => {
   const { economicsDeskArgs } = await import('../../src/components/new/deskHostArgs.js');
   await boundary.loadGenerationLawPayloads();
   for (const key of new Set([...GONE, ...KEEP].map((g) => readKey(/** @type {any} */ (g))))) {
-    const seed = key.split(' · ')[0];
-    let town = generateSettlementPipeline(boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), null, { seed, customContent: {} });
+    const [seed, law] = key.split(' · ')[0].split('@');
+    let town = generateSettlementPipeline({ ...boundary.birthConfig({ ...DEFAULT_CONFIG, ...configOf(seed) }), ...(law ? { _seatLawVersion: Number(law) } : {}) }, null, { seed, customContent: {} });
     if (Object.prototype.hasOwnProperty.call(CONSTRUCTED, key)) town = CONSTRUCTED[key](town);
     town = withPublicProse(town, composePublicProse(town));
     seen.cur = {};
@@ -451,7 +456,7 @@ describe('a cured sentence is not drawn in the census town that made it false; w
 describe('a true sibling of each cured sentence still draws in its town', () => {
   for (const k of KEEP) {
     it(`${k.pool} v${k.keep} at ${k.seed}: ${k.why}`, () => {
-      const pools = READ.get(k.seed) || {};
+      const pools = READ.get(readKey(/** @type {any} */ (k))) || {};
       expect(Object.keys(pools), `${k.seed} no longer reads ${k.pool}: re-key the row`).toContain(k.pool);
       const text = pools[k.pool].d.get(k.keep);
       expect(text, `${k.pool} v${k.keep} is drawn at ${k.seed}`).toBeTypeOf('string');

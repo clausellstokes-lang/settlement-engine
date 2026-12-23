@@ -195,11 +195,11 @@ function HoldingBack({ held, settlement }) {
       {[...reasons].map(([why, houses]) => {
         const { tie, quarrel } = houses[0];
         return (
-          <p key={why} className="lk-power-held">
-            {houses.map(({ house }, i) => <span key={house}>{i > 0 && ', '}<InstitutionLink name={house} settlement={settlement} style={LOOK_LINK_STYLE} /></span>)}{': '}
+          <div key={why} className="lk-power-held">
+            {houses.map(({ house }, i) => <React.Fragment key={house}>{i > 0 && ', '}<InstitutionLink name={house} settlement={settlement} style={LOOK_LINK_STYLE} /></React.Fragment>)}{': '}
             {tie ? <>{person(tie.a)} and {person(tie.b)} are {tie.type === 'enemy' ? 'enemies' : 'rivals'}.</>
               : <RegisterMentions text={`${powerNameWithArticle(quarrel[0], false)} and ${powerNameWithArticle(quarrel[1], false)} are in conflict.`} />}
-          </p>
+          </div>
         );
       })}
     </div>

@@ -101,7 +101,9 @@ describe('the route on born places (ruling 11): eligible by declared atoms, then
       for (const ref of s.references.filter((r) => r.type === 'institution')) {
         const row = (rec.institutions || []).find((/** @type {any} */ i) => i?.id === ref.id || i?.name === ref.label);
         expect(row && isLiveInstitution(row) && !isHideableHouse(row) && !ACCESS_ONLY.test(String(row.name)), `${seed}: ${ref.label}`).toBe(true);
-        expect(s.text, `${seed}: ${ref.label}`).toContain(`the ${institutionSentenceNoun(ref.label)}`);
+        // RE-AIMED 2026-12-23 (81215189b0 re-dealt hxd-hamlet-2, whose line now names a house): the noun is asked of the record, as the page asks
+        // it (a Greek-inspired hamlet's Alehouse is "the wine house")
+        expect(s.text, `${seed}: ${ref.label}`).toContain(`the ${institutionSentenceNoun(ref.label, rec)}`);
       }
       // anchored: the same text is pinned live above (its parts each a line of its kind's pool, `own` checked truthy)
       expect(s.text, seed).not.toMatch(/[()]|\btowns?\b/i);

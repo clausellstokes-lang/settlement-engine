@@ -2,7 +2,6 @@ import { FS, swatch } from '../theme.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { displayLabel } from '../../domain/display/humanizeEngineTokens.js';
 import { TIER_LABELS } from '../new/design';
-import { EVENTS } from '../../lib/analytics.js';
 import EditableInline from '../primitives/EditableInline.jsx';
 import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';
 import { emblem } from '../../design/organic/ornament/compose.js';
@@ -63,7 +62,6 @@ export default function DossierHeaderRow({
                     value={settlement.name || ''}
                     ariaLabel="Rename settlement"
                     textStyle={{ fontFamily: 'Crimson Text, Georgia, serif', fontSize: FS.h1, fontWeight: 600, color: swatch['#C49A3C'], lineHeight: 1.1 }}
-                    trackEvent={EVENTS.EDIT_PENDING_QUEUED}
                     provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
                     onCommit={commitRename}
                   />

@@ -59,7 +59,7 @@
       "banner": 75,
       "dated": 237,
       "sha-pin": 2,
-      "tree": 186
+      "tree": 197
     },
     "files": {
       "banner": [
@@ -610,6 +610,7 @@
     "_rosterGrowth2026-11-12-style-2-merge-record-42": "ONE document JOINED the roster by being BORN into it (STYLE-2-MERGE-8, session session_01FbPLbc1CCoAMzKt2ScvNSk): `tree` 175 -> 176, docs/shift-records/2026-11-12-style-2-merge-42-coherence-quarrel.json, record 42, born into the tree class; measured once by this walker; nothing changed class.",
     "_rosterGrowth2026-11-12-style-2-merge-record-46": "ONE document JOINED the roster by being BORN into it (STYLE-2-MERGE-9, session session_01FbPLbdUQbeQr7ykQ2RmCNG): `tree` 178 -> 179, docs/shift-records/2026-11-13-style-2-merge-46-coherence-powers.json, record 46, born into the tree class; measured once by this walker; nothing changed class.",
     "_rosterGrowth2026-11-12-style-2-merge-record-44": "ONE document JOINED the roster by being BORN into it (STYLE-2-MERGE-9, session session_01FbPLbdUQbeQr7ykQ2RmCNG): `tree` 177 -> 178, docs/shift-records/2026-11-12-style-2-merge-44-visible-bugs.json, record 44, born into the tree class; measured once by this walker; nothing changed class.",
+    "_rosterGrowth2026-12-22-the-one-recording": "ELEVEN documents JOINED the roster by being BORN into it (RUN 8, 2026-12-23): `tree` 186 -> 197, the signed records of the recordings of 2026-12-22, docs/shift-records/2026-12-22-the-whole-copy-*.json (nine: 5eba5101f9, b1e5deb4bf, 039e32d9cb, 5f6d32e81c, e0df72b2a5, 8cb915cc2d, 3b97cb3eaf, 84ead0acc1, 4d5039d5be) and 2026-12-22-the-one-recording-*.json (two: 8f479a7bd4, 75e49793c0); no document changed class.",
     "_rosterGrowth2026-11-13-style-2-merge-record-47": "ONE document JOINED the roster by being BORN into it (STYLE-2-MERGE-11, session session_01FE9mEsxftDmtjaG4sFvepX): `tree` 179 -> 180, docs/shift-records/2026-11-13-style-2-merge-47-coherence-agree.json, record 47, born into the tree class; measured once by this walker; nothing changed class."
   },
   "rows": [

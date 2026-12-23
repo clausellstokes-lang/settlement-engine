@@ -49,7 +49,9 @@ describe('a government named for a person', () => {
     const their = governmentPersonOf('Town Mayor', 'unsaid');
     expect([their?.its, governmentPersonOf('Warrior Queen', 'unsaid')?.its, governmentPersonOf('Town Council', 'unsaid')]).toEqual(['their', 'her', null]);
     const said = (/** @type {string} */ text) => withRulerPronouns({ text }, { name: 'Town Mayor', person: their, ofPerson: true })?.text;
-    expect(said('Weide puts up with the Town Mayor. Nothing it asks is refused, and nothing it asks arrives on time.')).toBe('Weide puts up with the Town Mayor. Nothing they ask is refused, and nothing they ask arrives on time.');
+    const tolerated = variantByVid({ leaf: 'power', blockId: 'DS-POW-1', poolKey: 'Tolerated', vid: 2, slots: { settlement: 'Weide', seat: 'Town Mayor' } });
+    expect(tolerated.match(/\bit asks\b/g)).toHaveLength(2);
+    expect(said(tolerated)).toBe(tolerated.replaceAll('it asks', 'they ask'));
     expect(said('The Town Mayor has the town on its side; what it asks for it generally gets.')).toBe('The Town Mayor has the town on its side; what they ask for they generally get.');
     for (const seam of RULER_SEAMS) {
       const line = seamSaid(seam, /** @type {any} */ (their));

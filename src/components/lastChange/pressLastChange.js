@@ -1,4 +1,4 @@
-import { LAST_CHANGE_KEY, lastChangeOf } from '../../store/lastChange.js';
+import { LAST_CHANGE_KEY, lastChangeOf } from '../../store/lastChange.js'; import { usedTool } from '../../lib/usage.js';
 
 /**
  * THE PRESS: "Undo", then "Redo". The line is not pressable while it is written; a press that could not be written leaves the change
@@ -16,6 +16,7 @@ export async function pressLastChange(get, set) {
     const { layOtherSide } = await import('./takeBack.js');
     told = await layOtherSide(get, set, change);
   } catch { /* the chunk or a writer failed: nothing has moved */ }
+  if (told === 'done') usedTool('last_change', change.undone ? 'redo' : 'undo'); else usedTool('last_change', 'failed');
   set((draft) => {
     const held = mine(draft);
     if (!held) return;

@@ -25,22 +25,10 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { waitForDossier } from './support/dossierHead.js';
 
 async function waitForHero(page) {
-  await page.waitForSelector('[aria-label="Make a settlement"]', { timeout: 10_000 });
-}
-
-async function waitForDossier(page) {
-  await page.keyboard.press('Escape').catch(() => {});
-  await expect(dossierMeta(page)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
-}
-
-function dossierMeta(page) {
-  return page
-    .locator('main')
-    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
-    .first();
+  await page.waitForSelector('[aria-label="Forge a settlement"]', { timeout: 10_000 });
 }
 
 function primaryHeroCta(hero) {
@@ -66,7 +54,7 @@ async function seedAnonCapAndRerender(page) {
     history.pushState({}, '', '/pricing'); dispatchEvent(new PopStateEvent('popstate'));
     history.pushState({}, '', '/create'); dispatchEvent(new PopStateEvent('popstate'));
   });
-  await page.waitForSelector('[aria-label="Make a settlement"]', { timeout: 10_000 });
+  await page.waitForSelector('[aria-label="Forge a settlement"]', { timeout: 10_000 });
 }
 
 async function openAuthModal(page) {
@@ -202,7 +190,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
 
   test('after generation: anonymous Save attempt routes through auth (no silent save)', async ({ page }) => {
     // Generate a settlement first.
-    const hero = page.getByLabel('Make a settlement');
+    const hero = page.getByLabel('Forge a settlement');
     await primaryHeroCta(hero).click();
 
     await waitForDossier(page);
@@ -355,8 +343,8 @@ async function settledBalance(page) {
 /** Generate a settlement via the instant hero (signed-in variant). */
 async function liveGenerate(page) {
   await page.goto('/create');
-  // Signed-in users get the same instant hero under the same label (HomeHero.jsx: 'Make a settlement').
-  const hero = page.locator('[aria-label="Make a settlement"]').first();
+  // Signed-in users get the same instant hero under the same label (HomeHero.jsx: 'Forge a settlement').
+  const hero = page.locator('[aria-label="Forge a settlement"]').first();
   await expect(hero).toBeVisible({ timeout: 15_000 });
   // Town: the one size a signed-out visitor has (2026-10-30), and on the ladder for an account.
   await hero.locator('button[data-settlement-size="town"]').click();

@@ -1,0 +1,120 @@
+/**
+ * UsageTable.jsx - the one table of the developer page: a press on a head sorts, "CSV"
+ * saves what is shown, and the line beneath says what is counted.
+ */
+import { Fragment, useState } from 'react';
+import Button from '../../primitives/Button.jsx';
+import { BORDER, CARD_HDR, FS, INK, MUTED, SECOND, SP, sans, swatch } from '../../theme.js';
+import { fmtInt, toCsv } from './usageMath.js';
+
+/**
+ * @typedef {Record<string, any>} Row
+ * @typedef {{ key: string, head: string, num?: boolean, wide?: boolean, value?: (r: Row) => any, show?: (r: Row) => import('react').ReactNode }} Column
+ *   value is what is sorted and saved, show is what is printed
+ */
+const FIRST_ROWS = 200;
+const pad = `${SP.xs}px ${SP.sm}px`;
+const line = { margin: `${SP.xs}px 0`, fontFamily: sans, fontSize: FS.sm, color: MUTED };
+
+/** @param {Column} c @param {Row} r */
+const valueOf = (c, r) => (c.value ? c.value(r) : r[c.key]);
+
+/** Nothing last, whatever the direction. @param {any} a @param {any} b @param {number} way */
+function order(a, b, way) {
+  if (a == null || b == null) return a == null ? (b == null ? 0 : 1) : -1;
+  const [x, y] = typeof a === 'string' && typeof b === 'string' ? [a.toLowerCase(), b.toLowerCase()] : [a, b];
+  return x === y ? 0 : (x < y ? -1 : 1) * way;
+}
+
+/** @param {string} name @param {string} text */
+function saveCsv(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${name}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** The one line a table prints in place of its rows. @param {{ loading?: boolean, error?: string|null, empty?: boolean }} props */
+export function StateLine({ loading, error, empty }) {
+  if (loading) return <p style={line}>Loading.</p>;
+  if (error) return <p role="alert" style={{ ...line, color: swatch.danger }}>This could not be loaded: {error}.</p>;
+  return empty ? <p style={line}>Nothing recorded in this time.</p> : null;
+}
+
+/**
+ * @param {{ id: string, heading: string, note: string, rows: Row[], columns: Column[], loading?: boolean, error?: string|null,
+ *   sort?: { key: string, down: boolean }, rowKey?: (r: Row, i: number) => string, detail?: (r: Row) => import('react').ReactNode }} props
+ *   detail: what opens under a row when its first cell is pressed
+ */
+export default function UsageTable({ id, heading, note, rows, columns, loading, error, sort, rowKey, detail }) {
+  const [by, setBy] = useState(sort || null);
+  const [open, setOpen] = useState(/** @type {string|null} */ (null));
+  const [all, setAll] = useState(false);
+  const column = by && columns.find((c) => c.key === by.key);
+  const sorted = column ? [...rows].sort((a, b) => order(valueOf(column, a), valueOf(column, b), by.down ? -1 : 1)) : rows;
+  const shown = all ? sorted : sorted.slice(0, FIRST_ROWS);
+  const ready = !loading && !error && rows.length > 0;
+  const keyOf = (/** @type {Row} */ r, /** @type {number} */ i) => (rowKey ? rowKey(r, i) : String(i));
+
+  return (
+    <section id={`usage-${id}`} tabIndex={-1} aria-label={heading} style={{ margin: `0 0 ${SP.lg}px`, minWidth: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
+        <h3 style={{ margin: 0, fontFamily: sans, fontSize: FS.md, fontWeight: 700, color: INK, flex: 1 }}>{heading}</h3>
+        {ready && (
+          <Button variant="ghost" size="sm" aria-label={`CSV of ${heading}`}
+            onClick={() => saveCsv(`usage-${id}`, toCsv(columns.map((c) => c.head), sorted.map((r) => columns.map((c) => valueOf(c, r)))))}>CSV</Button>
+        )}
+      </div>
+      <StateLine loading={loading} error={error} empty={!rows.length} />
+      {ready && (
+        <div style={{ overflowX: 'auto' }}>
+          <table aria-label={heading} style={{ borderCollapse: 'collapse', width: '100%', fontFamily: sans, fontSize: FS.sm }}>
+            <thead>
+              <tr style={{ background: CARD_HDR }}>
+                {columns.map((c) => (
+                  <th key={c.key} scope="col" aria-sort={by?.key === c.key ? (by.down ? 'descending' : 'ascending') : undefined}
+                    style={{ textAlign: c.num ? 'right' : 'left', borderBottom: `1px solid ${BORDER}`, whiteSpace: 'nowrap' }}>
+                    <Button variant="ghost" size="sm" onClick={() => setBy({ key: c.key, down: by?.key === c.key ? !by.down : !!c.num })}>
+                      {c.head}{by?.key === c.key ? (by.down ? ' ↓' : ' ↑') : ''}
+                    </Button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {shown.map((r, i) => {
+                const key = keyOf(r, i);
+                return (
+                  <Fragment key={key}>
+                    <tr>
+                      {columns.map((c, at) => {
+                        const print = c.show ? c.show(r) : (c.num ? fmtInt(r[c.key]) : String(r[c.key] ?? '–'));
+                        return (
+                          <td key={c.key} style={{ padding: pad, borderBottom: `1px solid ${BORDER}`, color: SECOND, verticalAlign: 'top', textAlign: c.num ? 'right' : 'left', whiteSpace: c.wide ? 'normal' : 'nowrap', overflowWrap: c.wide ? 'anywhere' : undefined, minWidth: c.wide ? 220 : undefined, fontVariantNumeric: c.num ? 'tabular-nums' : undefined }}>
+                            {detail && at === 0 ? (
+                              <Button variant="ghost" size="sm" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}
+                                style={{ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', padding: 0 }}>{print}</Button>
+                            ) : print}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                    {detail && open === key && (
+                      <tr><td colSpan={columns.length} style={{ padding: SP.sm, borderBottom: `1px solid ${BORDER}`, color: SECOND }}>{detail(r)}</td></tr>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+          {rows.length > shown.length && (
+            <Button variant="ghost" size="sm" onClick={() => setAll(true)}>Show all {fmtInt(rows.length)} rows</Button>
+          )}
+        </div>
+      )}
+      <p style={line}>{note}</p>
+    </section>
+  );
+}

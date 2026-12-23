@@ -72,7 +72,8 @@ const FALSE = [
 
 /** [seed, a true sibling that must still print] */
 const KEEP = [
-  ['r2r-thorp-5', 'holds the key to it: nobody here could, so this one stepped in for the crisis.'], // a clause reason keeps its colon
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-thorp-5; the lowest r2r-thorp that prints it is -86
+  ['r2r-thorp-86', 'holds the key to it: nobody here could, so this one stepped in for the crisis.'], // a clause reason keeps its colon
   // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same line, its holder named by the
   // Latin-inspired row (was Lepidus Brutus)
   // RE-AIMED 2026-12-22 (the grid's law): the occupier's power is "The Occupiers" (were r2r-thorp-1 and the Occupation Authority)

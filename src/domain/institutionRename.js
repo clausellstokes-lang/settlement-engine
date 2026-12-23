@@ -54,6 +54,8 @@ const CASCADE_BUCKETS = Object.freeze([
   'defenseProfile', 'spatialLayout', 'npcs',
   // RUNG1B-F7: the crisis cast at both stress containers (CRISIS_CAST_HOMES).
   'stress', 'stressors',
+  // R128: what every house decided in the crises that stand (institutions/crisisMoves.js :: writtenMoves).
+  'powerStructure', 'crisisHolds',
 ]);
 
 /** The eleven service categories `servicesGenerator` writes, each entry keyed by its own `institution`. */
@@ -183,6 +185,10 @@ export const INSTITUTION_RENAME_SURFACES = Object.freeze([
     { path: `${home}.roles[].name`, match: /** @type {'exact'} */ ('exact'), where: HOUSE_ROW, removal: 'drop-entry',
       why: 'the house-kind cast row prints the house name beside its role' },
   ]),
+  { path: 'powerStructure.crisisMoves[].house', match: 'exact', removal: 'drop-entry',
+    why: 'the house whose own answer to a crisis the row is (R128): the powers\' backing and the Power page join it by this name, and a house that is gone moves nothing' },
+  { path: 'crisisHolds[].house', match: 'exact', removal: 'drop-entry',
+    why: 'the house that holds back in a crisis for its people\'s ties or its power\'s quarrel (R131), joined and printed by this name' },
 ]);
 
 /**

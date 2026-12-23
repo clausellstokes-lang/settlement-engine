@@ -84,7 +84,14 @@ const areaOf = (loc) => loc.evaluate((el) => {
   const R = r.right - px(s.borderRightWidth) - px(a.right); const B = r.bottom - px(s.borderBottomWidth) - px(a.bottom);
   return { box: [r.left, r.top, r.right, r.bottom], area: [L, T, R, B], corners: [[L + 2, T + 2], [R - 2, T + 2], [L + 2, B - 2], [R - 2, B - 2]] };
 });
+/** Where a control draws no patch, so that its area is its box: the bookmark, and the site's painted header. */
+const BARS = '.lk-dr, .lk-dr-frame .lk-sl-jump, header';
 const patch = (loc) => loc.evaluate((el) => getComputedStyle(el, '::before').backgroundColor);
+
+/** THE LATE PARTS' ADDRESSES: the late script, and the late sheet, as the built site serves them and as the dev server does (the browser
+ * cases run against the dev server; an address of the built site alone holds nothing back there). */
+const LATE_SHEET = /\/(?:assets\/blot[^/]*\.css|src\/styles\/blot\.css)(?:\?.*)?$/;
+const LATE_CHUNK = /\/(?:assets\/blot(?:Late)?-[^/]*\.(?:js|css)|src\/lib\/blotLate\.js|src\/styles\/blot\.css)(?:\?.*)?$/;
 
 async function wakesAtCorners(page, kind, sel) {
   // the first of the kind whose area reaches past its box on every side its neighbours leave free (one at least must)
@@ -94,11 +101,12 @@ async function wakesAtCorners(page, kind, sel) {
   let loc = null; let g = null;
   // RE-AIMED BY FIXES 4, unit (BK3): inside the bookmark nothing is painted past a control's box, so its area is its box (each side
   // within 1 px), read on every control of the kind there; a kind drawn outside the bookmark keeps the rule that one reaches past it
-  const boxed = await all.evaluateAll((els) => els.map((el) => !!el.closest('.lk-dr, .lk-dr-frame .lk-sl-jump')));
+  // AND INSIDE THE SITE'S HEADER, a painted bar: styles/blot.css draws no patch there either ("outside the painted bars")
+  const boxed = await all.evaluateAll((els, bars) => els.map((el) => !!el.closest(bars)), BARS);
   if (boxed.every(Boolean)) {
     for (let i = 0; i < n; i++) {
       const c = await areaOf(all.nth(i));
-      expect(c.area.map((v, k) => Math.abs(v - c.box[k]) <= 1), `${kind} ${i}: inside the bookmark its area is its box`).toEqual([true, true, true, true]);
+      expect(c.area.map((v, k) => Math.abs(v - c.box[k]) <= 1), `${kind} ${i}: inside the bookmark or the header its area is its box`).toEqual([true, true, true, true]);
     }
     loc = all.first();
   }
@@ -110,14 +118,15 @@ async function wakesAtCorners(page, kind, sel) {
   await loc.scrollIntoViewIfNeeded();
   await page.mouse.move(1, 1);
   g = await areaOf(loc);
-  const inBox = await loc.evaluate((el) => !!el.closest('.lk-dr, .lk-dr-frame .lk-sl-jump'));
+  const inBox = await loc.evaluate((el, bars) => !!el.closest(bars), BARS);
   for (const [x, y] of g.corners) {
     await page.mouse.move(x, y);
     await page.waitForTimeout(250); // past the ink's fade
     expect(await loc.evaluate((el) => el.matches(':hover')), `${kind}: the pointer at ${Math.round(x)},${Math.round(y)} wakes it`).toBe(true);
     // RE-AIMED BY FIXES 4, unit (BK3) (the owner's word of about 18:02 UTC on 2026-12-19, "no bookmark ink blots at all"): a control
     // inside the bookmark (a line of it, a section link) still wakes at each corner of its area, and draws no patch there
-    if (kind !== 'blot') expect(await patch(loc), `${kind}: ${inBox ? 'no patch (inside the bookmark)' : 'black'} at ${Math.round(x)},${Math.round(y)}`).toBe(inBox ? CLEAR : BLACK);
+    // read until the ink has come: a fade is still on its way at a quarter of a second on a machine under load
+    if (kind !== 'blot') await expect.poll(() => patch(loc), { message: `${kind}: ${inBox ? 'no patch (inside the bookmark or the header)' : 'black'} at ${Math.round(x)},${Math.round(y)}`, timeout: 2000 }).toBe(inBox ? CLEAR : BLACK);
   }
   await page.mouse.move(1, 1);
 }
@@ -134,6 +143,12 @@ test.describe('the area that turns black is the area that reacts', () => {
     const g = await geometry(page);
     expect(g.count).toBeGreaterThan(10);
     expect(g.clashes, 'no point answers for two controls').toEqual([]);
+    // RE-AIMED (RUN 7): Create's own presses are blots now ("Designer mode" among them), so its presses drawn as words are the header's
+    // alone, read above; one that stands on the paper, whose area reaches past its box and turns black, is read on the Account page
+    await page.goto('/account');
+    await expect(page.locator('main .sf-btn[data-sf-words][data-blot-hit]').filter({ visible: true }).first()).toBeVisible({ timeout: 20_000 });
+    await measured(page);
+    await wakesAtCorners(page, 'words on the paper', 'main .sf-btn[data-sf-words]');
   });
 
   test('(1)(2)(3) a made draft: a line of the bookmark, a section link, a tab and a sub tab; a press at an area\'s edge is its own', async ({ page }) => {
@@ -197,7 +212,7 @@ test.describe('no button shows its box', () => {
   test('(4) before the late sheet arrives: the shared Button and the chosen sub tab draw no line and no square', async ({ page }) => {
     test.setTimeout(150_000);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.route(/\/assets\/blot[^/]*\.css$/, (r) => r.abort());
+    await page.route(LATE_SHEET, (r) => r.abort());
     await signedIn(page, '/create');
     await page.getByRole('button', { name: /^Forge a town/ }).waitFor();
     expect(await boxed(page, SHARED), 'Create before the late sheet').toEqual([]);
@@ -234,7 +249,7 @@ test.describe('no button shows its box', () => {
     const where = async (block) => {
       const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
-      if (block) await page.route(/\/assets\/blot(Late)?-[^/]*\.(js|css)$/, (r) => r.abort());
+      if (block) await page.route(LATE_CHUNK, (r) => r.abort());
       await signedIn(page, '/create');
       if (!block) await page.waitForFunction(() => document.querySelectorAll('[data-blot-hit]').length > 0, null, { timeout: 20_000 });
       await page.waitForTimeout(1500);

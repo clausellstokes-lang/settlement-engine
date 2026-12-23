@@ -34,8 +34,9 @@ philosophy (a claim you can't drift from) applied to the metrics layer.
 ## M1 — Cap-hit → sign-in conversion
 
 - **Question:** When an anonymous user hits the generation cap, do they sign in?
-- **Source events:** `anon_cap_unlock_shown`, `anon_cap_unlock_clicked`, `signup_started`, `signup_completed`
-- **Denominator:** distinct anonymous actors who saw `anon_cap_unlock_shown`.
+- **Source events:** `signup_completed`
+- **Denominator:** distinct anonymous actors who reached the cap. No event says so today:
+  the cap's own names left the list at `EVENTS_REV` 15, because no code sent them.
 - **Cell grid:** day-cohort × entry_route_kind × `is_return`.
 - **Suppression floor:** 25 actors per cell.
 - **Stage:** at-launch — needs real anonymous traffic; rehearsable pre-launch on synthetic/dogfood.
@@ -46,7 +47,7 @@ philosophy (a claim you can't drift from) applied to the metrics layer.
 
 - **Question:** Of users who sign in, how many save their first settlement — and
   how fast?
-- **Source events:** `signup_completed`, `settlement_saved`, `generation_milestone`
+- **Source events:** `signup_completed`, `generation_milestone`
 - **Denominator:** actors with a `signup_completed`.
 - **Cell grid:** day-cohort × tier-of-first-save × day-gap band (signin→first save).
   The `generation_milestone` (milestone=`save`) fingerprint cells first-save shape.
@@ -59,22 +60,11 @@ philosophy (a claim you can't drift from) applied to the metrics layer.
 
 - **Question:** Does narrating for the first time lead to a credit-pack / premium
   purchase?
-- **Source events:** `ai_narrative_completed`, `premium_purchased`, `single_dossier_purchased`
-- **Denominator:** actors with a first `ai_narrative_completed`.
+- **Source events:** `ai_generation_completed`, `premium_purchased`, `single_dossier_purchased`
+- **Denominator:** actors with a first `ai_generation_completed`.
 - **Cell grid:** day-cohort × credits_remaining_band-at-first-narrate × tier.
 - **Suppression floor:** 25 actors per cell.
 - **Stage:** at-launch — depends on real purchase behaviour after a first narrate.
-- **Min-n floor:** 25 actors per cell.
-- **Method:** funnel-conversion.
-
-## M4 — Locked-destination → checkout
-
-- **Question:** When a locked destination is surfaced, does it drive a checkout?
-- **Source events:** `locked_destination_shown`, `premium_checkout_started`, `single_dossier_checkout_started`
-- **Denominator:** actors who saw `locked_destination_shown`.
-- **Cell grid:** destination_kind × tier × day-cohort.
-- **Suppression floor:** 25 actors per cell.
-- **Stage:** at-launch — the checkout leg needs real paying traffic.
 - **Min-n floor:** 25 actors per cell.
 - **Method:** funnel-conversion.
 
@@ -229,17 +219,17 @@ not a product funnel), **diagnostic** (health/latency/failure taxonomy), and
 **awaiting-metric** (instrumented, metric not yet authored).
 
 - `homepage_view`, `anonymous_generation_completed`, `signup_after_anon`, `paid_after_anon`
-- `anonymous_generation_started`, `dossier_preview_viewed`, `how_simulated_opened`, `signup_gate_seen`
-- `pdf_export_clicked`, `premium_modal_seen`, `ai_narrative_clicked`, `credits_exhausted`
-- `neighbor_preview_clicked`, `upgrade_after_neighbor_clicked`, `wow_reveal_shown`, `wow_reveal_completed`
+- `dossier_preview_viewed`
+- `pdf_export_clicked`
+- `wow_reveal_shown`, `wow_reveal_completed`
 - `save_button_clicked`, `save_signup_intent_opened`, `save_signup_intent_fulfilled`, `welcome_credit_granted`
-- `welcome_credit_spent`, `dossier_group_tab_clicked`, `simulation_drawer_opened`, `edit_mode_toggled`
+- `welcome_credit_spent`, `dossier_group_tab_clicked`, `simulation_drawer_opened`
 - `edit_pending_queued`, `edit_cascade_previewed`, `edit_committed`, `edit_reverted`
-- `workshop_opened`, `workshop_locked_shown`, `map_routes_mode_entered`, `map_drop_preview_shown`
+- `map_routes_mode_entered`, `map_drop_preview_shown`
 - `return_visit_detected`, `welcome_back_open_clicked`, `founder_tile_shown`, `founder_tile_clicked`
 - `help_popover_opened`, `compendium_search`, `generation_started`, `generation_failed`
-- `generation_step_timings`, `wizard_step_viewed`, `dossier_tab_viewed`, `dossier_section_dwell`
-- `dossier_read_session_summary`, `causal_explanation_opened`, `pipeline_rail_step_inspected`, `compendium_entry_opened`
+- `wizard_step_viewed`, `dossier_tab_viewed`, `dossier_section_dwell`
+- `dossier_read_session_summary`
 - `ai_analyst_answer`, `ai_analyst_feedback` — **awaiting-metric**: the Surveyor S1 §5 evals (citation coverage, register purity, refusal rate + quality, answer acceptance); formalize into a named metric when the analyst launches.
 - `ai_analyst_rider` — **awaiting-metric**: the §3f ID-FREE enrichment rider (intent / theme / refusal-reason interest distributions, emitted server-side as a condition-of-service); a theme/intent-mix metric formalizes at launch. INTEREST data only — never a quality gate (the conflicted-witness rule).
 - `ai_interpret_rider` — **research-plane**: content-free interest tags only; never
@@ -247,17 +237,17 @@ not a product funnel), **diagnostic** (health/latency/failure taxonomy), and
   adoption events now power M12.
 - `ai_parley_answer`, `ai_parley_rider` — **awaiting-metric**: the Surveyor S3 parley evals (entity-class mix, grounding coverage = epistemic fidelity, register purity, the §3f rider tagging entity + topic class); formalize into a named metric when the parley launches.
 - `ai_stage_answer`, `ai_stage_rider` — **awaiting-metric**: the Surveyor S4–S6 WRITE-stage evals (one shared answer/rider pair, feature-discriminated: custom-content / style-overhaul / construct-settlement / construct-realm). The answer event carries the §5 acceptance signals (mechanical-mapping rate, unsupported count, config-key/constraint counts, style-domain lens-radar tags, the token-budget anomaly flag); the rider is the §3f ID-FREE enrichment (INTEREST data only — the conflicted-witness rule). Formalize into named metrics when the stages launch.
-- `npc_pinned`, `edit_dropped`, `canon_phase_changed`, `canon_edit_choice_made`
-- `narrative_drift_modal_shown`, `narrative_drift_decision`, `version_restored`, `event_edit_applied`
-- `ai_generation_started`, `ai_generation_completed`, `ai_generation_failed`, `ai_verifier_report`
-- `narrative_view_toggled`, `ai_narrative_stale_detected`, `credits_spent`, `world_pulse_previewed`
+- `canon_phase_changed`
+- `event_edit_applied`
+- `ai_generation_started`, `ai_generation_failed`, `ai_verifier_report`
+- `narrative_view_toggled`, `world_pulse_previewed`
 - `world_pulse_previewed`, `party_impact_recorded`, `world_stressor_transitions`
-- `simulation_rules_updated`, `chronicle_generated`, `regional_channel_status_changed`, `regional_impact_queued`
+- `simulation_rules_updated`, `chronicle_generated`, `regional_channel_status_changed`
 - `regional_impact_status_changed`, `regional_graph_snapshot`, `regional_arc_emerged`, `regional_propagation_applied`
-- `neighbour_generated`, `neighbour_linked`, `map_opened`, `map_placement_added`
+- `neighbour_generated`, `map_opened`, `map_placement_added`
 - `map_placement_removed`, `map_route_drawn`, `map_saved`, `pdf_export_completed`
 - `foundry_export_completed`
-- `gallery_published`, `gallery_unpublished`, `gallery_dossier_viewed`, `gallery_engagement`
+- `gallery_published`, `gallery_unpublished`, `gallery_engagement`
 - `gallery_imported`, `settlement_deleted`, `library_viewed`
 - `settlement_fingerprint_captured`
 - Consent changes are SERVICE-class compliance records, not analytics events.
@@ -273,3 +263,6 @@ not a product funnel), **diagnostic** (health/latency/failure taxonomy), and
   `report_engine_generations()` (migration 205) for the admin panel's one engine line
   (today and this month, by op and outcome), not a product funnel; promote it to a
   named cost metric if the service's spend becomes a standing question.
+- `tool_used`, `action_ended`, `page_viewed`, `page_left`, `speed` — **diagnostic**: the
+  five general events (`EVENTS_REV` 15), sent through `src/lib/usage.js` with codes alone.
+  The developer page reads them from the daily totals.

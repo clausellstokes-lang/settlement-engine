@@ -91,7 +91,7 @@ for (const viewport of [DESK, TABLET]) {
     await expect(line, 'positive control: the line stands').toBeVisible();
     await line.click();
     const q = await askedInPlace(page, where);
-    expect(await said(q)).toBe('Narrate again? The narrative is replaced, and this spends credits. The chronicle is kept. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88)
+    expect(await said(q)).toBe('Narrate again? The narration is replaced, and this spends 5 credits. This cannot be undone. Cancel Narrate again'); // RE-AIMED (WORDS 2, group A rows 85, 88; then 4c94479994, row 456: the price of the chosen AI model, and that it cannot be undone)
     await expect(q.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(where.locator('[data-question]')).toHaveCount(0);

@@ -16,6 +16,7 @@ import { houseBondsOf, heldBackOf } from '../../../src/domain/institutions/house
 import { tradePartnersOf } from '../../../src/domain/institutions/houseTrade.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../../src/domain/density/densityCreateBoundary.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
 
 const houses = (/** @type {string[]} */ ...names) => names.map((name) => ({ name }));
@@ -43,21 +44,23 @@ describe('the table', () => {
 
 describe('a house\'s answer', () => {
   it('is read off the seed and its name: the same for the same place, whatever the order of the houses', () => {
-    for (const seed of SEEDS.slice(0, 40)) {
+    expectNoSeedFailures(collectSeedFailures(SEEDS.slice(0, 40), (seed) => {
       const forward = Object.fromEntries(ask(seed));
       expect(Object.fromEntries(ask(seed, {}, siege, [...TOWN].reverse()))).toEqual(forward);
-    }
+    }), 'the order of the houses moves no answer');
     expect(new Set(SEEDS.map((seed) => JSON.stringify([...ask(seed).keys()]))).size).toBeGreaterThan(50); // two besieged towns come out differently
   });
 
   it('never gives more than half, never what it owes Organized Crime, and gives exactly what the others lose', () => {
-    for (const seed of SEEDS) for (const [house, move] of ask(seed)) {
-      expect(move.part).toBeLessThanOrEqual(0.5);
-      const row = /** @type {any} */ (backingRowFor(house));
-      const { shares, given } = sharesAfterMove(row.shares, move);
-      expect(shares.criminal).toBe(row.shares.criminal);
-      expect(Object.values(shares).reduce((a, b) => a + b, 0) + given).toBeCloseTo(1, 9);
-    }
+    expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
+      for (const [house, move] of ask(seed)) {
+        expect(move.part).toBeLessThanOrEqual(0.5);
+        const row = /** @type {any} */ (backingRowFor(house));
+        const { shares, given } = sharesAfterMove(row.shares, move);
+        expect(shares.criminal).toBe(row.shares.criminal);
+        expect(Object.values(shares).reduce((a, b) => a + b, 0) + given).toBeCloseTo(1, 9);
+      }
+    }), 'no house gives more than half, nor what it owes Organized Crime');
   });
 
   const times = (/** @type {string} */ house, more = {}) => SEEDS.filter((seed) => ask(seed, more).has(house)).length / SEEDS.length;
@@ -86,9 +89,11 @@ describe('a house\'s answer', () => {
   });
 
   it('a crisis\'s own power always has one house behind it', () => {
-    for (const type of ['famine', 'indebted', 'religious_conversion', 'mass_migration', 'slave_revolt', 'insurgency']) for (const seed of SEEDS.slice(0, 60)) {
-      const moves = ask(seed, { bond: () => -1 }, [{ type }], houses('Jeweller', 'Town hall'));
-      expect([type, seed, [...moves.values()].some((m) => m.to === 'own' && m.part > 0)]).toEqual([type, seed, true]);
+    for (const type of ['famine', 'indebted', 'religious_conversion', 'mass_migration', 'slave_revolt', 'insurgency']) {
+      expectNoSeedFailures(collectSeedFailures(SEEDS.slice(0, 60), (seed) => {
+        const moves = ask(seed, { bond: () => -1 }, [{ type }], houses('Jeweller', 'Town hall'));
+        expect([type, seed, [...moves.values()].some((m) => m.to === 'own' && m.part > 0)]).toEqual([type, seed, true]);
+      }), `${type}: one house stands behind the crisis's own power`);
     }
   });
 });

@@ -1,24 +1,30 @@
 /**
  * analyticsQueue.test.js — A+ P0.3.
  *
- * The first-party queue must never permanently wedge: (1) an oversize envelope is
- * FORCE-DRAINED to fit the byte ceiling instead of the old no-op early-return that
- * could stall delivery forever; (2) overlapping flushes are guarded so the batch
+ * The first-party queue must never permanently wedge: (1) a backlog over the byte
+ * ceiling goes out in batches that fit; (2) overlapping flushes are guarded so the batch
  * isn't double-POSTed; (3) a single oversize record is rejected at enqueue.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 
-vi.mock('../../src/lib/supabase.js', () => ({ isConfigured: true }));
+// The client tells its session to whoever listens; `_auth.tell` plays the client.
+const _auth = vi.hoisted(() => ({ tell: /** @type {any} */ (null) }));
+vi.mock('../../src/lib/supabase.js', () => ({
+  isConfigured: true,
+  supabase: { auth: { onAuthStateChange: (fn) => { _auth.tell = (session) => fn('SIGNED_IN', session); } } },
+}));
 // Mutable consent so a test can revoke research mid-flight (lib-infra-2 purge pin).
 const _h = vi.hoisted(() => ({ consent: { essential: true, research: true, market: false } }));
 vi.mock('../../src/lib/consent.js', () => ({ getConsent: () => _h.consent }));
 
 import {
   enqueueEvent, enqueueSnapshot, flush, flushOnLeave, debugSnapshot, setAnalyticsElevated,
-  setAnalyticsSessionId, __resetQueueForTests, __loadFlushForTests, __unloadFlushForTests,
+  setAnalyticsSessionId, setAnalyticsAccount, enqueueEdit, enqueuePulseEffect, __resetQueueForTests, __loadFlushForTests, __unloadFlushForTests,
 } from '../../src/lib/analyticsQueue.js';
 // The flush-time half of the eager-leaf/lazy-applier split — the cap lives there.
-import { MAX_SNAPSHOTS_PER_ENVELOPE } from '../../src/lib/analyticsFlush.js';
+import {
+  MAX_ENVELOPE_BYTES, MAX_EVENTS_PER_ENVELOPE, MAX_SNAPSHOTS_PER_ENVELOPE, researchLanesOpen,
+} from '../../src/lib/analyticsFlush.js';
 
 beforeEach(async () => {
   // Resolve the lazy flush module up front so flush() delegates synchronously in
@@ -29,8 +35,15 @@ beforeEach(async () => {
   _h.consent = { essential: true, research: true, market: false }; // restore default consent
   setAnalyticsSessionId(null); // clear any cross-test session-id getter
   vi.stubEnv('VITE_SUPABASE_URL', 'https://example.supabase.co');
+  vi.stubEnv('VITE_RESEARCH_LANES_OPEN', '');
+  _auth.tell(null);
   vi.unstubAllGlobals();
 });
+
+/** The research lanes are closed by default; a case about what they send opens them. */
+const openResearchLanes = () => vi.stubEnv('VITE_RESEARCH_LANES_OPEN', 'true');
+/** The bodies a fetch mock was given, read back. */
+const bodiesOf = (fetchMock) => fetchMock.mock.calls.map((c) => JSON.parse(c[1].body));
 
 afterEach(() => { vi.useRealTimers(); });
 
@@ -67,28 +80,48 @@ describe('success drains the queue', () => {
   });
 });
 
-describe('oversize envelope is force-drained, never a no-op stall', () => {
-  test('a >256KB backlog still POSTs a <=256KB body (largest records dropped)', () => {
-    const fetchMock = vi.fn(() => new Promise(() => {}));
+describe('a batch stays under the byte ceiling and nothing is lost to it', () => {
+  test('a backlog over the ceiling goes out in batches that each fit', async () => {
+    openResearchLanes();
+    const fetchMock = vi.fn(() => Promise.resolve({ ok: true }));
     vi.stubGlobal('fetch', fetchMock);
 
-    // ~30KB each, within the 64KB per-record cap, but ~12 of them = ~360KB > 256KB.
-    for (let i = 0; i < 12; i++) {
-      enqueueSnapshot({ id: `s${i}`, blob: 'x'.repeat(30 * 1024) });
-    }
+    // ~20KB each: two fit in one batch, twelve do not.
+    for (let i = 0; i < 12; i++) enqueueSnapshot({ id: `s${i}`, blob: 'x'.repeat(20 * 1024) });
     flush();
+    await vi.waitFor(() => expect(debugSnapshot().depth).toBe(0));
 
-    // The old code would capQueue() (count is fine: 12 < 300) and return WITHOUT
-    // calling fetch — a permanent stall. Now it force-drains and sends.
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const sentBody = fetchMock.mock.calls[0][1].body;
-    expect(sentBody.length).toBeLessThanOrEqual(256 * 1024);
-    expect(debugSnapshot().dropped).toBeGreaterThan(0);
+    for (const [, init] of fetchMock.mock.calls) {
+      expect(new TextEncoder().encode(init.body).length).toBeLessThanOrEqual(MAX_ENVELOPE_BYTES);
+    }
+    expect(bodiesOf(fetchMock).flatMap((b) => b.snapshots.map((x) => x.id))).toEqual(Array.from({ length: 12 }, (_, i) => `s${i}`));
+    expect(debugSnapshot().dropped).toBe(0);
+  });
+
+  test('the ceiling counts bytes, not letters', () => {
+    const fetchMock = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', fetchMock);
+    // 30,000 letters of three bytes each: under the ceiling as letters, over it as bytes.
+    for (let i = 0; i < 3; i++) enqueueEvent('homepage_view', { a: '€'.repeat(10_000) });
+    flush();
+    expect(bodiesOf(fetchMock)[0].events).toHaveLength(2);
+  });
+
+  test('a record that does not fit alone is dropped and counted, and the rest goes', () => {
+    const fetchMock = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', fetchMock);
+    enqueueEvent('homepage_view', { a: 'x'.repeat(MAX_ENVELOPE_BYTES) });
+    enqueueEvent('generation_completed', { a: 1 });
+    flush();
+    const [sent] = bodiesOf(fetchMock);
+    expect(sent.events.map((e) => e.event)).toEqual(['generation_completed']);
+    expect(sent.droppedCount).toBe(1);
   });
 });
 
-describe('force-drain preserves essential events over research data', () => {
-  test('research records are shed before essential events under byte pressure', () => {
+describe('events go before research data', () => {
+  test('under byte pressure the first batch holds every event, and the research records wait', () => {
+    openResearchLanes();
     const fetchMock = vi.fn(() => new Promise(() => {}));
     vi.stubGlobal('fetch', fetchMock);
 
@@ -99,9 +132,153 @@ describe('force-drain preserves essential events over research data', () => {
 
     flush();
 
-    const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
-    expect(sent.events.length).toBe(3);          // all essential events preserved
-    expect(sent.droppedCount).toBeGreaterThan(0); // research snapshots shed to fit
+    const [sent] = bodiesOf(fetchMock);
+    expect(sent.events.length).toBe(3);
+    expect(sent.snapshots.length).toBeLessThan(12);
+    expect(debugSnapshot().depth).toBe(15); // nothing given up
+  });
+});
+
+describe('batch after batch', () => {
+  test('a long queue goes out fifty events at a time, each event once', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve({ ok: true }));
+    vi.stubGlobal('fetch', fetchMock);
+    __unloadFlushForTests(); // no flush by size while the queue is filled
+    for (let i = 0; i < 120; i++) enqueueEvent('homepage_view', { i });
+    await __loadFlushForTests();
+    flush();
+    await vi.waitFor(() => expect(debugSnapshot().depth).toBe(0));
+    const sent = bodiesOf(fetchMock);
+    expect(Math.max(...sent.map((b) => b.events.length))).toBe(MAX_EVENTS_PER_ENVELOPE);
+    expect(sent.flatMap((b) => b.events.map((e) => e.props.i))).toEqual(Array.from({ length: 120 }, (_, i) => i));
+  });
+
+  test('a batch the server finds too large is halved, not sent again as it was', async () => {
+    // This server takes two events at most.
+    const fetchMock = vi.fn((_url, init) => {
+      const fits = JSON.parse(init.body).events.length <= 2;
+      return Promise.resolve({ ok: fits, status: fits ? 202 : 413 });
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    for (let i = 0; i < 8; i++) enqueueEvent('homepage_view', { i });
+    flush();
+    await vi.waitFor(() => expect(debugSnapshot().depth).toBe(0));
+    const taken = bodiesOf(fetchMock).filter((b) => b.events.length <= 2);
+    expect(bodiesOf(fetchMock).slice(0, 3).map((b) => b.events.length)).toEqual([8, 4, 2]);
+    expect(taken.flatMap((b) => b.events.map((e) => e.props.i))).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+  });
+
+  test('an event refused alone is given up, and the next batch tells it', async () => {
+    const answers = [{ ok: false, status: 413 }, { ok: true, status: 202 }];
+    const fetchMock = vi.fn(() => Promise.resolve(answers.shift()));
+    vi.stubGlobal('fetch', fetchMock);
+    enqueueEvent('homepage_view', {});
+    flush();
+    await vi.waitFor(() => expect(debugSnapshot().depth).toBe(0));
+    enqueueEvent('generation_completed', {});
+    flush();
+    expect(bodiesOf(fetchMock)[1].refusedCount).toBe(1);
+  });
+
+  test('on leaving, the beacon takes only what no fetch is carrying', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
+    const blobs = [];
+    vi.stubGlobal('navigator', { sendBeacon: (_url, blob) => { blobs.push(blob); return true; }, userAgent: '' });
+    enqueueEvent('homepage_view', {});
+    flush();
+    enqueueEvent('generation_completed', {});
+    flushOnLeave();
+    expect(blobs).toHaveLength(1);
+    expect(JSON.parse(await blobs[0].text()).events.map((e) => e.event)).toEqual(['generation_completed']);
+  });
+});
+
+describe('who and what a batch says it comes from', () => {
+  const flushOnce = () => {
+    const fetchMock = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', fetchMock);
+    enqueueEvent('homepage_view', {});
+    flush();
+    return { headers: fetchMock.mock.calls[0][1].headers, sent: bodiesOf(fetchMock)[0] };
+  };
+  const soon = () => Math.floor(Date.now() / 1000) + 3600;
+
+  test('a device without a token gets one, and keeps it', () => {
+    const store = new Map();
+    const localStorage = {
+      getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k),
+    };
+    vi.stubGlobal('window', { localStorage });
+    const first = flushOnce().sent.deviceToken;
+    expect(first.length).toBeGreaterThanOrEqual(8);
+    __resetQueueForTests();
+    expect(flushOnce().sent.deviceToken).toBe(first);
+    expect(store.get('sf_view_token')).toBe(first);
+  });
+
+  test("the fetch carries the signed-in person's access token", () => {
+    _auth.tell({ access_token: 'jwt-1', expires_at: soon() });
+    expect(flushOnce().headers.Authorization).toBe('Bearer jwt-1');
+  });
+
+  test('signed out, or with a token that has run out, it carries none', () => {
+    expect(flushOnce().headers).toEqual({ 'Content-Type': 'application/json' });
+    __resetQueueForTests();
+    _auth.tell({ access_token: 'jwt-1', expires_at: soon() - 7200 });
+    expect(flushOnce().headers).toEqual({ 'Content-Type': 'application/json' });
+  });
+
+  test('the kind of account comes from the registered reader', () => {
+    setAnalyticsAccount(() => ({ user: { id: 'u' }, tier: 'premium', isFounder: false }));
+    try { expect(flushOnce().sent.account).toBe('cartographer'); } finally { setAnalyticsAccount(null); }
+  });
+
+  test('without a reader it says signed_out when the client says so, else nothing', () => {
+    expect(flushOnce().sent.account).toBe('signed_out');
+    __resetQueueForTests();
+    _auth.tell({ access_token: 'jwt-1', expires_at: soon() });
+    expect(flushOnce().sent.account).toBeUndefined();
+  });
+});
+
+describe('the research lanes are closed by one switch', () => {
+  const fillEveryLane = () => {
+    _h.consent = { essential: true, research: true, market: true };
+    _auth.tell({ access_token: 'jwt-1', expires_at: Math.floor(Date.now() / 1000) + 3600 });
+    enqueueEvent('homepage_view', {}, { _class: 'essential' });
+    enqueueEvent('settlement_fingerprint_captured', {}, { _class: 'research' });
+    enqueueEdit({ kind: 'rename' });
+    enqueueSnapshot({ settlementUuid: 'u', capturePoint: 'saved', fingerprintHash: 'h' });
+    enqueuePulseEffect({ tick: 1 });
+  };
+  const sentWith = () => {
+    const fetchMock = vi.fn(() => new Promise(() => {}));
+    vi.stubGlobal('fetch', fetchMock);
+    fillEveryLane();
+    flush();
+    const { events, edits, snapshots, pulseEffects, consent, market } = bodiesOf(fetchMock)[0];
+    return {
+      events: events.map((e) => e.event), consent, market,
+      lanes: [edits.length, snapshots.length, pulseEffects.length],
+    };
+  };
+
+  test('by default a signed-in person who agreed to everything sends the plain events alone', () => {
+    expect(sentWith()).toEqual({ events: ['homepage_view'], consent: 'product', market: undefined, lanes: [0, 0, 0] });
+    expect(debugSnapshot().depth).toBe(1); // the event on its way; the lanes keep nothing
+  });
+
+  test('opened, the same person sends them all', () => {
+    openResearchLanes();
+    expect(sentWith()).toEqual({
+      events: ['homepage_view', 'settlement_fingerprint_captured'], consent: 'research', market: true, lanes: [1, 1, 1],
+    });
+  });
+
+  test("only the exact word 'true' opens them", () => {
+    expect(researchLanesOpen({ VITE_RESEARCH_LANES_OPEN: 'true' })).toBe(true);
+    for (const v of [undefined, '', 'TRUE', '1', 'yes', true]) expect(researchLanesOpen({ VITE_RESEARCH_LANES_OPEN: v })).toBe(false);
+    expect(researchLanesOpen(null)).toBe(false);
   });
 });
 
@@ -204,6 +381,7 @@ describe('retry timer lifecycle (A+ lib.4b/lib.5)', () => {
 
 describe('consent purge — research snapshots (lib-infra-2)', () => {
   test('a snapshot carrying a `structural` payload is purged on research revoke; a product one survives', () => {
+    openResearchLanes();
     const fetchMock = vi.fn(() => new Promise(() => {})); // stay in-flight so purge runs but no drain
     vi.stubGlobal('fetch', fetchMock);
 
@@ -225,7 +403,8 @@ describe('consent purge — research snapshots (lib-infra-2)', () => {
 });
 
 describe('snapshot cap per envelope (lib-infra-3)', () => {
-  test('buildEnvelope caps snapshots at MAX_SNAPSHOTS_PER_ENVELOPE; the overflow stays queued', async () => {
+  test('buildEnvelope caps snapshots at MAX_SNAPSHOTS_PER_ENVELOPE; the overflow goes in the next batch', async () => {
+    openResearchLanes();
     const fetchMock = vi.fn(() => Promise.resolve({ ok: true }));
     vi.stubGlobal('fetch', fetchMock);
 
@@ -238,9 +417,11 @@ describe('snapshot cap per envelope (lib-infra-3)', () => {
 
     const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
     expect(sent.snapshots.length).toBe(MAX_SNAPSHOTS_PER_ENVELOPE); // capped, never all N
-    await settle();
-    // The overflow beyond the cap is NOT dropped by drain — it survives for the next flush.
-    expect(debugSnapshot().depth).toBe(OVERFLOW);
+    // The overflow beyond the cap is NOT dropped by drain — the next batch carries it.
+    await vi.waitFor(() => expect(debugSnapshot().depth).toBe(0));
+    expect(bodiesOf(fetchMock)[1].snapshots.map((x) => x.settlementUuid)).toEqual(
+      Array.from({ length: OVERFLOW }, (_, i) => `u${MAX_SNAPSHOTS_PER_ENVELOPE + i}`),
+    );
   });
 });
 

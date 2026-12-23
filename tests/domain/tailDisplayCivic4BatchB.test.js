@@ -33,7 +33,8 @@ const textOf = (seed) => {
 
 // [seed, what must not print, what prints instead]
 const CURED = [
-  ['r2r-city-3', 'but nobody rules them all', "Organized Crime answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
+  // RE-AIMED 2026-12-23 (51275a65a2 and 59e25f41d9: Organized Crime is held down there, beside the power a crisis raised): was r2r-city-3; the lowest r2r-city that draws it is -33
+  ['r2r-city-33', 'but nobody rules them all', "Organized Crime answers to one head and holds routes and territories, but rival gangs contest its ground: nobody rules all the crime here."],
   // the siege's twin LEFT with SIEGE 1 (the owner's word of 02:36 UTC on 2026-12-22, a siege does not stop smuggling): the same town's line is held under KEPT
   ['r2r-thorp-12', 'organized crime has a limited foothold', 'Petty theft is the primary risk; organized crime has found no foothold.'],
 ];

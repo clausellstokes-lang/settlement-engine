@@ -327,11 +327,12 @@ test.describe('regional causality campaign UI', () => {
     await expect(page.getByText('Between your settlements', { exact: true })).toBeVisible();
     await expect(page.getByText('All changes', { exact: true })).toBeVisible();
     await expect(page.getByText('Millcross', { exact: true })).toBeVisible();
-    await expect(page.getByText('2 changes queued')).toBeVisible();
+    // RE-AIMED (e411303572, rows 835 to 882): old, "2 changes queued"; new, the row's own words, "2 changes waiting"
+    await expect(page.getByText('2 changes waiting')).toBeVisible();
     await expect(page.getByText(/1 change ready to apply\./)).toBeVisible();
     await expect(page.getByText(/· 1 waiting ·/)).toBeVisible();
 
-    await page.getByTitle('Show details').first().click();
+    await page.getByRole('button', { name: 'Show details', exact: true }).first().click();
     await expect(page.getByText('Cause', { exact: true })).toBeVisible();
     await expect(page.getByText('Condition', { exact: true })).toBeVisible();
     await expect(page.getByText('regional import shortage', { exact: true })).toBeVisible();
@@ -378,14 +379,21 @@ test.describe('regional causality campaign UI', () => {
     await expect(page.getByText(/· 0 waiting ·/)).toBeVisible();
 
     // STRICT K rows 149 and 158: "Apply change", "Resolve change"
-    await page.getByTitle('Apply change').first().click();
+    await page.getByRole('button', { name: 'Apply change', exact: true }).first().click();
     await expect(page.getByText(/1 applied/).first()).toBeVisible();
 
-    await page.getByTitle('Resolve change').first().click();
+    await page.getByRole('button', { name: 'Resolve change', exact: true }).first().click();
     await expect(page.getByText(/1 resolved/).first()).toBeVisible();
   });
 
   test('discovers and confirms suggested regional channels', async ({ page }) => {
+    // RE-AIMED (977be5c3ef, MEND 1 (J)): what lies between settlements is drawn in the Library only while the Realm's page is open, so with every
+    // door closed, as a visitor meets the site, the folder holds none of it; the journey then opens that one door
+    await page.goto('/settlements');
+    await settleLibrary(page);
+    await expect(page.getByText('Trade Belt', { exact: true }), 'positive control: the folder stands').toBeVisible();
+    await expect(page.getByRole('button', { name: 'Suggest links', exact: true }), 'no links while the Realm is closed').toHaveCount(0);
+    await openDoors(page, [DOOR.REALM]);
     await page.goto('/settlements');
     await settleLibrary(page);
 
@@ -394,9 +402,9 @@ test.describe('regional causality campaign UI', () => {
     // "{n} confirmed link(s) between your settlements."
     await page.getByRole('button', { name: 'Suggest links', exact: true }).click();
     await expect(page.getByText(/suggested/).first()).toBeVisible();
-    await expect(page.getByTitle('Confirm link').first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Confirm link', exact: true }).first()).toBeVisible();
 
-    await page.getByTitle('Confirm link').first().click();
+    await page.getByRole('button', { name: 'Confirm link', exact: true }).first().click();
     await expect(page.getByText(/(2|3) confirmed links between your settlements\./).first()).toBeVisible();
   });
 

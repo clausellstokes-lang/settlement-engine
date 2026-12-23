@@ -3,7 +3,6 @@ import { crisisNamePrinted } from '../../domain/display/crisisNamePrinted.js';
 import { formatCount } from '../../domain/formatNumber.js';
 import { TIER_LABELS } from '../new/design';
 import { threatDisplay, isCalmThreat } from '../map/settlementThreat.js';
-import { EVENTS } from '../../lib/analytics.js';
 import { t } from '../../copy/index.js';
 import EditableInline from '../primitives/EditableInline.jsx';
 import { ClerksWord, Verb } from './Devices.jsx';
@@ -78,7 +77,6 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
     <EditableInline
       value={settlement.name || ''}
       ariaLabel={`Rename ${settlement.name || 'settlement'}`}
-      trackEvent={EVENTS.EDIT_PENDING_QUEUED}
       provenance={{ kind: 'rename-settlement', entityId: saveId || 'unsaved' }}
       onCommit={commitRename}
     />

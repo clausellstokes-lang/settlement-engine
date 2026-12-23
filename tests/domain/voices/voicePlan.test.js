@@ -188,7 +188,10 @@ describe('a house\'s keeper lines', () => {
 
   it('leave no one-person place silent because its one person was spent on a card with no line for them', () => {
     let seen = 0;
-    const failures = collectSeedFailures(plans(), ({ seed, s, plan }) => {
+    // 2026-12-23 (81215189b0, R126: most places have one NPC more): of 400 thorps none has one person alone any more, so the places of one person are
+    // four of the older law, as they are saved
+    const alone = ['dp-thorp-17', 'dp-thorp-70', 'dp-thorp-95', 'dp-thorp-110'].map((seed) => { const s = generateBorn(seed, 'thorp'); return { seed, s, plan: voicePlanOf(s, { audience: OWNER_AUDIENCE }) }; });
+    const failures = collectSeedFailures([...plans(), ...alone], ({ seed, s, plan }) => {
       if (s.npcs.filter((n) => isLawfulSpeaker(n)).length !== 1) return;
       seen += 1;
       expect(plan.quotes.size, seed).toBe(1);
@@ -931,7 +934,7 @@ describe('STABLE UNDER A POOL EDIT (restated, the reader\'s item 5): a line adde
 describe('V-4 (H) plumbing: a liar line\'s OWN card words are the card\'s to answer, and V-1 (b)\'s order goes on', () => {
   // the reader's houses: tolls on Multiple courthouses (dp-city-1), the tax lists on the Veteran's lodge (dp-town-127),
   // permits on the Mercenary quarter (dp-city-100), the store room for the needy on the Academy of magic (dp-metropolis-10)
-  const CASES = /** @type {const} */ ([['dp-city-1', 'city'], ['dp-town-127', 'town'], ['dp-city-100', 'city'], ['dp-metropolis-2', 'metropolis']]); // RE-AIMED 2026-12-22 (the grid's law): was dp-metropolis-10
+  const CASES = /** @type {const} */ ([['dp-city-1', 'city'], ['dp-town-127', 'town'], ['dp-city-100', 'city'], ['dp-metropolis-3', 'metropolis']]); // RE-AIMED 2026-12-23 (81215189b0, R126): was dp-metropolis-2, whose liar speaks another line; 3 is the first whose liar speaks an office's; before it dp-metropolis-10
   afterEach(() => { vi.doUnmock('../../../src/data/voices/liarLines.js'); vi.resetModules(); });
   /** @param {Record<string, any>} s @param {(lines: any) => void} [mark] */
   async function liarOver(s, mark) {

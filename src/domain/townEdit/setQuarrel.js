@@ -233,7 +233,7 @@ function apply(settlement, change) {
     settlement.powerStructure = noted;
     delta.push(powers('factionRelationships'));
   }
-  const stream = createPRNG(ground.seed).fork('town-edit').fork(SET_QUARREL).fork(id).fork(`${a.name}>${b.name}::${row.issue}`);
+  const stream = createPRNG(ground.seed).fork('town-edit').fork(SET_QUARREL).fork(id).fork(`${a.name}>${b.name}`).fork(String(row.issue));
   const goals = goalsFollow(settlement, old, next, stream);
   return { ok: /** @type {const} */ (true), settlement, delta: [...delta, ...goals.delta], left: goals.left };
 }

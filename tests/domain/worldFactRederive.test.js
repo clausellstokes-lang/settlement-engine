@@ -598,7 +598,10 @@ describe('EM-B2b — world facts by consequence: the route, the refusals and the
     // The whole copy of 2026-12-22 (2026-12-22-the-whole-copy-generator-golden-master.json, DIAL 1): the generator master 079bfce6.. -> 56e3f695..
     // (525 of 525 rows, and 84 more for the two new cultures; the record's causes).
     // The one recording after the last merges (2026-12-22-the-one-recording-generator-golden-master.json, DIAL 1): 56e3f695.. -> a8f15678.. (233 of 609 rows).
-      .toBe('a8f156783f725bb3c0f7002c53856fc01c1ab5bfe3e5f7d1fe14b3a663843d0a');
+    // The one recording of 2026-12-23 (2026-12-22-the-powers-and-the-spelling-generator-golden-master.json, DIAL 1): a8f15678.. -> 0b058127.. (609 of 609 rows,
+    // the pools' British spelling), then 2026-12-23-the-forge-stands-generator-golden-master.json, DIAL 2: 0b058127.. -> b7d6f552.. (241 of 609 rows, reworded lines).
+    // The five cures of 2026-12-23 (2026-12-23-the-five-cures-generator-golden-master.json, DIAL 2): b7d6f552.. -> 134222df.. (172 of 609 rows, one tie line and one reason).
+      .toBe('134222df407378f5ba2a53d7cc16c67da45c5db8b00e41d11c90b4ab5f1c0e28');
     // Record 9, the composed-prose manifest signed ONCE at the wave's final tip (2026-11-08-merge-wave-9-composed-prose-
     // manifest.json), from the stage at 0c93f0ca0: the prose manifest f2d3410b.. -> 7bdc431e.. (1,050 of 1,050 rows).
     // Record 10 of the train, the composed-prose manifest signed ONCE at the train's final tip (2026-11-09-merge-train-10-
@@ -619,7 +622,9 @@ describe('EM-B2b — world facts by consequence: the route, the refusals and the
     expect(shaOfFile(PROSE_GOLDEN), 'tests/fixtures/dossier-prose-manifest-golden.json moved')
     // The whole copy of 2026-12-22 (2026-12-22-the-whole-copy-dossier-prose-manifest.json, DIAL 1): the prose manifest e4f5a46b.. -> 5040647e..
     // (1,050 of 1,050 rows, and 168 more; the record's causes).
-      .toBe('5040647e76baabe840e8c7579ebd889280d8707228d41f3ccaa10dc020b0983c');
+    // The one recording of 2026-12-23 (2026-12-23-the-forge-stands-dossier-prose-manifest.json, DIAL 2): 5040647e.. -> 9f3c2d72.. (766 of 1,218 rows,
+    // the pools' British spelling).
+      .toBe('9f3c2d727bee583fc317c231568feda4566572386e6172db70ec399470aee030');
 
     // AND THE REASON THEY CANNOT MOVE: fresh generation passes no layer, so no world fact is ever
     // routed and `config′` is `config` itself. Measured against the committed manifest.

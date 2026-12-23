@@ -14,7 +14,9 @@ import { birth, ensureLaws } from '../../scripts/audit/soak-review/corpus.mjs';
 import { factsOf } from '../../src/domain/facts/factsOf.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
-const PILGRIMS = /queue patiently for their turn at the holy places/;
+// DIAL 2 (2026-12-23, the chair's cure d): the line whole, since its new twin under a siege ends in the same words; the twin is asked for beside it.
+const PILGRIMS = /Pilgrims in travel-stained cloaks queue patiently for their turn at the holy places/;
+const SIEGE_TWIN = /Pilgrims the siege has kept from going home queue patiently/;
 const SEEDS = [255, 317, 353, 416, 639, 741, 785, 815, 992];
 
 describe('the arrival scene redraws a refused line once (CENSUS-1f unit 2)', () => {
@@ -26,6 +28,7 @@ describe('the arrival scene redraws a refused line once (CENSUS-1f unit 2)', () 
       const crisis = factsOf(s).crisis;
       expect(crisis.has('threat') || crisis.has('unrest'), `soak1k-${i} carries threat or unrest`).toBe(true);
       expect(PILGRIMS.test(s.arrivalScene || ''), `soak1k-${i}`).toBe(false);
+      if (SIEGE_TWIN.test(s.arrivalScene || '')) expect(crisis.has('under_siege'), `soak1k-${i}: the twin only under a siege`).toBe(true);
     });
     expectNoSeedFailures(failures, 'no threat or unrest birth prints the pilgrims queue');
   }, 60_000);

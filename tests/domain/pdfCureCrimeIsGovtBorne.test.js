@@ -17,8 +17,8 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
-/** @param {string} seed @param {string} size */
-const birth = (seed, size) => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), null, { seed, customContent: {} });
+/** @param {string} seed @param {string} size @param {object} [law] */
+const birth = (seed, size, law = {}) => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: size, ...RIDERS }), ...law }, null, { seed, customContent: {} });
 /** @param {any} town */
 const readOf = (town) => ({
   flag: town.economicState?.safetyProfile?.flags?.crimeIsGovt === true,
@@ -40,12 +40,18 @@ describe('D-7: the structure line says crime governs only where a criminal power
   const savedWithOldFlag = (town) => ({ ...town, economicState: { ...town.economicState, safetyProfile: { ...town.economicState.safetyProfile, flags: { ...town.economicState.safetyProfile.flags, crimeIsGovt: true } } } });
   test('a saved town whose only criminal house is a smuggling waypoint, carrying the old flag: the line is not drawn', () => {
     const failures = collectSeedFailures(WAYPOINT, ([seed, size]) => {
-      const town = savedWithOldFlag(birth(seed, size));
+      // 2026-12-23 (81215189b0, R126): a place born today lists Organized Crime wherever a house supports it, a waypoint too, so the saved town
+      // with no criminal power is one of the seat law it was saved under
+      const town = savedWithOldFlag(birth(seed, size, { _seatLawVersion: 2 }));
       const { flag, criminal, key } = readOf(town);
       expect(flag, `${town.name}: the flag (non-vacuity)`).toBe(true);
       expect(criminal, town.name).toEqual([]);
       expect((town.institutions || []).map((/** @type {any} */ i) => i?.name), town.name).toContain('Smuggling waypoint');
       expect(key, `${town.name}: the structure line`).not.toBe('FLAG: crimeIsGovt');
+      // born today, a waypoint and its small criminal power raise no flag, and the line is not drawn
+      const today = readOf(birth(seed, size));
+      expect(today.criminal, `${town.name} today`).toEqual(['Organized Crime']);
+      expect([today.flag, today.key], `${town.name} today`).toEqual([false, null]);
     });
     expectNoSeedFailures(failures, 'no gang-boss line without a criminal power');
   });

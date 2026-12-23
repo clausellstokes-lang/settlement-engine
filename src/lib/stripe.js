@@ -12,7 +12,7 @@
  * SKUs offered without touching any UI code.
  */
 
-import { supabase, isConfigured } from './supabase.js';
+import { supabase, isConfigured } from './supabase.js'; import { sendReason } from '../lib/usageReasons.js'; import { endedAction } from '../lib/usage.js';
 import { getActivePacks, findPackByKey, SINGLE_DOSSIER, TIERS } from '../config/pricing.js';
 import { fetchCreditBalanceFromLedger, readBalanceOwner } from './creditLedger.js';
 import { track, EVENTS, Funnel } from './analytics.js';
@@ -126,7 +126,7 @@ export async function startCheckout(product, options = {}) {
   // Purchases stay closed until launch (lib/launchGate.js). Checked FIRST, so a purchase
   // control the census missed still cannot open a Stripe session before the owner opens sales.
   if (!purchasesOpen()) {
-    throw purchasesClosedError();
+    endedAction('checkout', 'refused', { reason: 'closed' }); throw purchasesClosedError();
   }
   if (!isConfigured) {
     throw new Error('Supabase not configured — cannot process payments in local mode');
@@ -150,7 +150,7 @@ export async function startCheckout(product, options = {}) {
 
   const { data: { session } } = await supabase.auth.getSession();
   if (!session && !isAnonymousProduct) {
-    throw new Error('You must be signed in to purchase');
+    endedAction('checkout', 'refused', { reason: 'signed_out' }); throw new Error('You must be signed in to purchase');
   }
 
   // Only send a non-empty trimmed code; the server treats anything else as
@@ -197,9 +197,9 @@ export async function startCheckout(product, options = {}) {
     // instead of the generic "non-2xx" wrapper, so the buyer learns WHY before
     // paying rather than after.
     const classified = await classifyInvokeError(error, 'Checkout failed');
-    throw classified;
+    endedAction('checkout', 'failed', { reason: sendReason(classified) }); throw classified;
   }
-  if (!data?.url) throw new Error('No checkout URL returned');
+  if (!data?.url) { endedAction('checkout', 'failed', { reason: 'server' }); throw new Error('No checkout URL returned'); }
 
   // Redirect to Stripe
   window.location.href = data.url;
@@ -219,7 +219,7 @@ export async function startCheckout(product, options = {}) {
  * emits PREMIUM_PURCHASED; founder_lifetime is covered by its own tile surface.
  */
 export function trackCheckoutSuccess(product) {
-  if (product === 'premium') {
+  endedAction('checkout', 'done'); if (product === 'premium') {
     track(EVENTS.PREMIUM_PURCHASED);
   }
   Funnel.paidAction({
@@ -264,7 +264,7 @@ export function checkCheckoutResult() {
   const sessionId = params.get('session_id');
   const dossierToken = params.get('dt');
 
-  if (!checkout) return null;
+  if (!checkout) return null; if (checkout !== 'success') endedAction('checkout', 'stopped', { reason: 'turned_back' });
 
   // Clean up URL params
   const url = new URL(window.location.href);

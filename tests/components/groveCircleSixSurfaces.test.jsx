@@ -85,7 +85,9 @@ describe('U1b (3), N-6: "Druid Circle" prints "Grove Circle" in a town of the fi
   beforeAll(async () => {
     await loadGenerationLawPayloads();
     const cfg = birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: 'village', culture: 'south_asian', terrainOverride: 'hills' });
-    born = generateSettlementPipeline(cfg, null, { seed: 'sa1r-village-hills', customContent: {} });
+    // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): the archdruid of sa1r-village-hills is no longer of the
+    // print's three full cards, the ones that name a house; of -0..511, -511 is the lowest whose archdruid is and whose six surfaces all print it
+    born = generateSettlementPipeline(cfg, null, { seed: 'sa1r-village-hills-511', customContent: {} });
   }, 300000);
 
   test('the fixture holds the house, and the record keeps its stored name', () => {

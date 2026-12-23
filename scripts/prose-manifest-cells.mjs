@@ -214,7 +214,9 @@ export const MANIFEST_PROVENANCE = Object.freeze({
     + ' train’s record 10 post-state 1050 of the 1,050 rows move, 0 added, 0 removed.'
     + ' 2026-12-22 (THE WHOLE COPY, docs/shift-records/2026-12-22-the-whole-copy-dossier-prose-manifest.json, ODQ §934.105 and the owner\'s word of 2026-12-20 19:28:49 UTC):'
     + ' re-recorded with the stored towns, for the causes the record names, each in the order it was built; the corpus holds 609 configurations now (the two new'
-    + ' cultures), so all 1,050 rows move, 168 are added and none is removed.',
+    + ' cultures), so all 1,050 rows move, 168 are added and none is removed.'
+    + ' 2026-12-23 (THE FORGE STANDS, docs/shift-records/2026-12-23-the-forge-stands-dossier-prose-manifest.json, ODQ §934.105 and the owner\'s word of 2026-12-20 19:28:49 UTC):'
+    + ' re-recorded because the pools hold the British spelling at their source; 766 of the 1,218 rows move, by seven respelt words in 1,206 cells, 0 added, 0 removed.',
 });
 
 /** This surface's identity in tests/fixtures/.golden-freeze-register.json. */

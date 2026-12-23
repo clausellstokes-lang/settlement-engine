@@ -21,7 +21,8 @@
  *   (4) AT REST NOTHING MOVES: at scroll 0 every box of the section is where the base tree (44ea5f708) drew it, to the
  *       pixel (e2e/fixtures/createSearchHeldRest.json, recorded at the base by this file's own recorder,
  *       CREATE_SEARCH_HELD_RECORD=<path>), and the section's keyboard order is the same list;
- *   (5) ON A PHONE NOTHING CHANGES: at 390 the notice stands word for word and no field is drawn.
+ *   (5) ON A NARROW SCREEN NO FIELD IS DRAWN: at 620 (the phone form of the page, wide enough for Designer mode) the notice stands word for word; at 390 (RE-AIMED: PHONE VIEW 1,
+ *       2d17f23a96) Designer mode itself is not drawn, so neither the notice nor the field is.
  * Desktop Chromium only: it sets its own viewports, the phone's included.
  */
 
@@ -31,7 +32,7 @@ import { test, expect } from '@playwright/test';
 const FIELD = 'Search this section';
 const SECTION = 'section[aria-labelledby="cr-constraints"]';
 const REST_PIN = new URL('./fixtures/createSearchHeldRest.json', import.meta.url);
-const PHONE_NOTICE = 'Open on a wider screen to force or exclude.';
+const PHONE_NOTICE = 'Open on a wider screen to force or exclude institutions, services and exports.';
 
 const MEMBER = {
   user: { id: 'mock-search-held-e2e', email: 'held@example.test', user_metadata: {} },
@@ -241,11 +242,19 @@ test.describe('the one search held in view (Chromium, 1440)', () => {
     expect(rest.tab.filter((t) => Number(t.split(' ')[1]) > 0), 'no positive tabindex').toEqual([]);
   });
 
-  test('(5) on a phone the notice stands word for word and no field is drawn', async ({ page }) => {
-    await openDesigner(page, 390, 844);
+  test('(5) on a narrow screen the notice stands word for word and no field is drawn; on a phone no Designer mode either', async ({ page }) => {
+    await openDesigner(page, 620, 900);
     const gate = page.locator('[data-testid="deep-constraints-mobile-gate"]');
     await expect(gate).toBeVisible();
     expect((await gate.textContent()).trim()).toBe(PHONE_NOTICE);
+    await expect(page.getByRole('textbox', { name: FIELD })).toHaveCount(0);
+    // at a phone's width the first screen keeps its sizes and its one button, and no way into Designer mode
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/create', { waitUntil: 'domcontentloaded' });
+    await settle(page);
+    await expect(page.getByRole('button', { name: /^Forge a town/ }), 'positive control: the first screen stands').toBeVisible();
+    await expect(page.getByRole('button', { name: 'Designer mode' })).toHaveCount(0);
+    await expect(gate).toHaveCount(0);
     await expect(page.getByRole('textbox', { name: FIELD })).toHaveCount(0);
   });
 });

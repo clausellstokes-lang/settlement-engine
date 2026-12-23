@@ -176,7 +176,7 @@ describe('the Save of a rename when the record\'s write fails, and the press aft
     await renameAndSave(container, [[nameOf(power), 'Qx Bloc']]);
     await waitFor(() => expect(pageOf(container).querySelector('[data-town-refusal]')).not.toBeNull());
     expect(pageOf(container).querySelector('[data-town-refusal]').getAttribute('data-town-refusal')).toBe('save_failed');
-    expect(pageOf(container).querySelector('[data-town-refusal]').textContent).toBe('Could not save this. Try again.');
+    expect(pageOf(container).querySelector('[data-town-refusal]').textContent).toBe('This was not saved. Try again.'); // RE-AIMED 2026-12-23 (RUN 9, 51dc918162, the failure lines' approved form)
     expect(kinds()).toEqual(['read']);
     expect(names(server.town)).toEqual(names(town));
   });

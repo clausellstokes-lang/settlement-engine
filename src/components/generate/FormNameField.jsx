@@ -10,7 +10,7 @@
  * until they are there the line shows "Random name", and a forge pressed then names the settlement itself.
  * @enforced-by tests/components/formNameField.test.jsx
  */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'; import { usedTool } from '../../lib/usage.js';
 import { useStore } from '../../store/index.js';
 import { holdDrawnName } from './drawnName.js';
 
@@ -52,7 +52,7 @@ export default function FormNameField({ locked = false }) {
           onChange={(e) => { hold(null); updateConfig({ customName: e.target.value.slice(0, LIMIT) }); }}
           onBlur={() => { if (!drawn && !typedName().trim()) { updateConfig({ customName: '' }); draw(); } }}
         />
-        {parts && <parts.DieMark label="Regenerate name" onPress={() => { updateConfig({ customName: '' }); draw(); }} />}
+        {parts && <parts.DieMark label="Regenerate name" onPress={() => { usedTool('forge_form', 'name_rolled'); updateConfig({ customName: '' }); draw(); }} />}
       </div>
       {typed && <p className="sg-help-line">{LIMIT - typed.length} of {LIMIT} characters left</p>}
     </div>

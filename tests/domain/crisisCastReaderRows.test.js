@@ -42,7 +42,10 @@ const OCCUPIER_CAST = [
   'rr3-metropolis-occupied-rand-3', 'rr3-metropolis-occupied-rand-4', 'rr3-metropolis-occupied-port-0',
 ];
 const LOCAL_KEPT = 'r2s-occupied-city-1'; // GUARD: a local collaborator (not of the occupier) stays cast
-const TAKEN_OFF = 'r2r-thorp-24'; // GUARD: the occupier alone gains, so the role is absent by its own reason
+const TAKEN_OFF = 'r2r-thorp-24'; // GUARD: the occupier alone gains, so the role is absent by its own reason (born under the older seat law, OLDER_LAW)
+// 2026-12-23 (81215189b0, R126: every major power something supports stands in every place): under the law of the governments no place of 402
+// births holds the occupier as its only gainer, or one power alone that has no stake; the two reasons belong to the law before it.
+const OLDER_LAW = Object.freeze({ _seatLawVersion: 2 });
 const LINKED = 'r2s-occupied-hamlet-0'; // the famine's exploiter was the occupying governor: the link is not read
 
 // (b) Of the reader's 66 brunt rows whose house holds no loss (45 "the only one", 19 "the least say" on an untouched
@@ -57,8 +60,10 @@ const BRUNT_NO_LOSS = [
   'rr3-hamlet-mass_migration-port-0', 'r2s-monster_pressure-village-3', 'rr3-hamlet-monster_pressure-rand-1',
 ];
 // GUARDS: a brunt on a house that loses stays, in each of its three words ("the only one", "the least say", "one of the house").
-const BRUNT_KEPT = ['r2r-thorp-17', 'r2r-hamlet-16', 'r2r-village-58'];
-const BRUNT_TAKEN_OFF = 'r2r-thorp-10'; // its one power, the Elder Council, has "no stake yet": the role is absent
+// RE-AIMED 2026-12-23 (81215189b0, R126): the third was r2r-village-58, whose brunt is now the only one named of its power; r2r-hamlet-10 is the first
+// of the reader's own births that shows the word.
+const BRUNT_KEPT = ['r2r-thorp-17', 'r2r-hamlet-16', 'r2r-hamlet-10'];
+const BRUNT_TAKEN_OFF = 'r2r-thorp-10'; // its one power, the Elder Council, has "no stake yet": the role is absent (OLDER_LAW)
 
 /** @type {Record<string, any>} */
 const born = {};
@@ -66,6 +71,8 @@ beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const seed of new Set([...OCCUPIER_CAST, LOCAL_KEPT, ...BRUNT_NO_LOSS, ...BRUNT_KEPT])) born[seed] = generateSettlementPipeline(cfgFor(seed), null, { seed, customContent: {} });
 }, 600000);
+/** @param {string} seed @returns {any} */
+const bornOlder = (seed) => generateSettlementPipeline({ ...cfgFor(seed), ...OLDER_LAW }, null, { seed, customContent: {} });
 /** @param {any} s @returns {any[]} */
 const entries = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : []).filter(Boolean);
 /** @param {any} f @returns {string} */
@@ -106,7 +113,10 @@ describe('R2-CODE-B-11 (a) · the collaborator is never the occupier (the bar\'s
     expect((cardOf(s, r.id)?.memberships || []).some((/** @type {any} */ m) => occ.has(m.power))).toBe(false);
   });
   it('GUARD: where the occupier alone gains, the role is ABSENT by its own reason', () => {
-    const e = entries(born[TAKEN_OFF]).find((x) => x.type === 'occupied');
+    const s = bornOlder(TAKEN_OFF);
+    const e = entries(s).find((x) => x.type === 'occupied');
+    const occ = occupiersOf(s);
+    expect(e.cast.stakes.filter((/** @type {any} */ k) => k.stake === 'gains').map((/** @type {any} */ k) => occ.has(k.factionId)), 'the occupier alone gains').toEqual([true]);
     expect(e.cast.roles.some((/** @type {any} */ r) => r.role === 'collaborator')).toBe(false);
     expect(e.cast.absent).toContainEqual({ role: 'collaborator', reason: CAST_ABSENCES.occupierOnly });
   });
@@ -153,8 +163,9 @@ describe('R2-CODE-B-11 (b) · the brunt and the stakes read one fact (H2-1, H2-2
     expect(words).toEqual([CAST_REASONS.bruntOnly, CAST_REASONS.bruntLeast, `${CAST_REASONS.bruntMember}; ${CAST_REASONS.nextInLine}`]);
   });
   it('GUARD: where the one power has no stake, the role is ABSENT by its own reason', () => {
-    const s = born[BRUNT_TAKEN_OFF];
+    const s = bornOlder(BRUNT_TAKEN_OFF);
     const e = entries(s).find((x) => x.cast?.stakes?.length);
+    expect([e.cast.stakes.length, losingHouses(e).size], 'one power, and it loses nothing').toEqual([1, 0]);
     expect(e.cast.roles.some((/** @type {any} */ r) => r.role === 'brunt')).toBe(false);
     expect(e.cast.absent).toContainEqual({ role: 'brunt', reason: CAST_ABSENCES.noBase });
   });

@@ -6,7 +6,7 @@
  * its own surface, not a mode listed here.
  */
 
-import '../../styles/siteLate.css'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
+import '../../styles/siteLate.css'; import { usedTool } from '../../lib/usage.js'; // the lazy pages' shell rules, loaded with their pages (CURES REDS 2)
 import { GOLD, GOLD_BG, INK, MUTED, SECOND, BORDER2, CARD, serif_, SP, FS, ELEV } from '../theme.js';
 import { backgroundImageUrl, MODE_BACKGROUNDS } from '../../config/pageBackgrounds.js';
 
@@ -57,7 +57,7 @@ export function ModeSelector({ mode, onModeChange, large = false, plain = false 
             type="button"
             aria-pressed={active}
             aria-label={label}
-            onClick={() => onModeChange(id)}
+            onClick={() => { usedTool('forge_form', id === 'advanced' ? 'advanced' : 'basic'); onModeChange(id); }}
             className={plainOn ? 'sg-btn sg-btn--plain' : `sf-mode-card${large ? ` mode-card-bg${active ? ' is-active' : ''}` : ''}`}
             style={plainOn ? {
               flex: '1 1 150px',

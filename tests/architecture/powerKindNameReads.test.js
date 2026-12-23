@@ -77,7 +77,7 @@ const EXEMPT = Object.freeze({
   'src/generators/weightPass.js': { count: 1, reason: `${IDENTITY} (the kept share joined to its row by name, 71)` },
   'src/domain/townEdit/backsFeed.js': { count: 7, reason: `${IDENTITY} (the feed's join of the roster's rows to the powers the page lists and to the two sums, by name; TOWN SECOND 5)` },
   'src/domain/dossier/powerStrata.js': { count: 2, reason: `${ROUTED4('an occupation by name, after its archetype: kind.occupier')}; routed (R6, the chair's ruling of 20:40 UTC on 2026-11-29) — a vacant seat's claimants (CLAIMANT_NAMED): kind.claimant` },
-  'src/domain/dossier/powerSupport.js': { count: 7, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form; the town's own tie to a power it keeps hidden, kept beside a maker's list by the hidden rows' folded names, TOWN SECOND 4; and beside a maker's push, TOWN SECOND 5)` },
+  'src/domain/dossier/powerSupport.js': { count: 8, reason: `${ROUTED4('a craft power by /craft|artisan/ (152): kind.craftPower')}; ${IDENTITY} (310, 313; the backing tallies keyed by name, 507 and 557, the K3-3 key form; the town's own tie to a power it keeps hidden, kept beside a maker's list by the hidden rows' folded names, TOWN SECOND 4; and beside a maker's push, TOWN SECOND 5; 7 -> 8 at 81215189b0, R126: which row leads a kind, its kind joined by its name, 225)` },
   'src/domain/events/batch.js': { count: 3, reason: `${IDENTITY} (the event namespace)` },
   'src/domain/factionArchetypes.js': { count: 1, reason: 'routed (K3, A4): the archetype\'s name fallback (134): the category, then the stored kind answer first; the plain holders (Elders, Officials, The Occupiers) by their exact names only where neither is stored (GOVERNMENT 5)' },
   'src/domain/institutions/backingBase.js': { count: 2, reason: 'routed (GOVERNMENT 5): not a name: the seat\'s way, crown, steward or assembly (70, 71), the crisis\'s own first; the scan takes the word government, on the line that reads the way, for a name' },
@@ -97,6 +97,10 @@ const EXEMPT = Object.freeze({
   'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
   'src/domain/seat/foldSeat.js': { count: 2, reason: 'the fold of a place born before (the governments, ONE 14): its government stood as a row and is told by its name, which is all such a record holds: the occupier\'s authority by the closed list of old names, or by its stored kind (100); the crisis\'s own row by the names of the crisis governments, with the crisis\'s type (258)' },
   'src/domain/seat/governmentRecord.js': { count: 1, reason: `${IDENTITY} (each power's figure and word as born, kept by its name, 296)` },
+  // LISTED BY RUN 8 (2026-12-23): the reads 81215189b0 brought (R126, R128 to R132), each line read, each a join by a power's own name
+  'src/domain/seat/majorPowers.js': { count: 1, reason: `${IDENTITY} (what stands behind a power added to its kind's sum: the kind is the roster row's own, looked up by the row's name, 114)` },
+  'src/domain/townEdit/pushedPowers.js': { count: 3, reason: `${IDENTITY} (the powers the list lacks and those a maker's push names, joined by their folded names: 33, 50, 88)` },
+  'src/generators/power/crisisBonds.js': { count: 1, reason: `${IDENTITY} (the backing sums keyed by the power's name, 22)` },
   'src/domain/seat/seatTable.js': { count: 1, reason: ROUTED4('a craft power by /craft|artisan/: kind.craftPower') },
   'src/domain/spatial/cultureDistance.js': { count: 1, reason: 'identity ACROSS TWO RECORDS (K8-17\'s re-read) — two towns under one governing name (184): a rename moves ONE side, so a DM\'s rename in one town parts them; no kind is read: a limit for the ids point' },
   'src/domain/summary/settlementQuickGuide.js': { count: 1, reason: ROUTED_R1('the guide\'s guild and estate clauses (powersNamed): kind.commerceGuild, kind.estate') },
@@ -120,8 +124,8 @@ const EXEMPT = Object.freeze({
   'src/generators/power/conflicts.js': { count: 1, reason: GENERATION },
   'src/generators/power/factionStanding.js': { count: 5, reason: GENERATION },
   'src/generators/power/governanceNarrative.js': { count: 3, reason: GENERATION },
-  'src/generators/power/rulerKin.js': { count: 3, reason: GENERATION },
-  'src/generators/power/seatedRoster.js': { count: 4, reason: `${GENERATION} (the crisis councils, Arcane, the grid's powers and the Occupation Authority, by the names the roster step has just written: 108, 109, 115, 116)` },
+  'src/generators/power/rulerKin.js': { count: 4, reason: `${GENERATION}; 3 -> 4 at 81215189b0 (R126): a row that something here supports stays, by its name in the supported set (101)` },
+  'src/generators/power/seatedRoster.js': { count: 10, reason: `${GENERATION} (the crisis councils, Arcane, the grid's powers and the Occupation Authority, by the names the roster step has just written: 126, 151 to 153, 157, 165, 166; 4 -> 10 at 81215189b0, R128: what a crisis moves is laid by each grid power's kind, its row found by the same names, 101, 103, 109)` },
   'src/generators/power/stressFactions.js': { count: 24, reason: GENERATION },
 });
 

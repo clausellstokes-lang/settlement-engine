@@ -26,12 +26,12 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const dials = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 
 /** A census town, as its births script makes it. */
-const bornCensus = (/** @type {string} */ seed) => {
+const bornCensus = (/** @type {string} */ seed, law = 3) => {
   const forced = /^r2s-(.+)-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const calm = /^r2r-(thorp|hamlet|village|town|city|metropolis)-\d+$/.exec(seed);
   const tier = forced ? forced[2] : /** @type {RegExpExecArray} */ (calm)[1];
   const cfg = forced ? { ...DEFAULT_CONFIG, ...dials, settType: tier, selectedStressesRandom: false, selectedStresses: [forced[1]] } : { ...DEFAULT_CONFIG, ...dials, settType: tier };
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(cfg), ...(law === 3 ? {} : { _seatLawVersion: law }) }, null, { seed, customContent: {} });
 };
 
 /** @param {any} t @param {string} house */
@@ -48,15 +48,18 @@ const denied = (/** @type {any} */ t, /** @type {string} */ house) => (house ===
 // BAR2-CLOSE-SWEEP-B (2026-11-15): BAR2-PLACES batch 1 (0d36c3820, PL4; its hand-back's row C0434) reworded the three Merchant
 // guilds (15-40) lines again to claim no power where no merchant power stands; the nine MG rows read those words, the old
 // politics words still out.
+// RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants hold a power in every city born today,
+// so the nine MG rows, whose case is a city with no merchant power, are born under the seat law before (`OLDER_LAW`); r2r-city-50 and -33 hold
+// one there too, and the next cities of 0..59 that draw the same line with none are -2 and -44
 const RED = [
   ['r2r-city-6', MG, 'Powerful political force.', "They handle much of the city's trade."],
   ['r2r-city-42', MG, 'Powerful political force.', "They handle much of the city's trade."],
   ['r2r-city-48', MG, 'Powerful political force.', "They handle much of the city's trade."],
-  ['r2r-city-50', MG, 'in politics', "Much of the city's trade is in their hands."],
+  ['r2r-city-2', MG, 'in politics', "Much of the city's trade is in their hands."],
   ['r2r-city-27', MG, 'in politics', "Much of the city's trade is in their hands."],
   ['r2s-under_siege-city-1', MG, 'in politics', "Much of the city's trade is in their hands."],
   ['r2r-city-15', MG, 'Politically', "Between them they handle much of the city's trade."],
-  ['r2r-city-33', MG, 'Politically', "Between them they handle much of the city's trade."],
+  ['r2r-city-44', MG, 'Politically', "Between them they handle much of the city's trade."],
   ['r2r-city-54', MG, 'Politically', "Between them they handle much of the city's trade."],
   ['r2r-village-3', WC, 'keep the place alive', "are the camp's whole living"],
   ['r2r-village-20', WC, 'keep the place alive', "are the camp's whole living"],
@@ -65,6 +68,9 @@ const RED = [
   ['r2r-hamlet-46', WC, "The settlement's living is timber", 'The crews live by timber'],
   ['r2r-village-29', WC, "The settlement's living is timber", 'The crews live by timber'],
 ];
+
+/** The house whose rows are born under seat law 2 (the note above RED). */
+const OLDER_LAW = new Set([MG]);
 
 /** [seed, house, the words its text still names]: the town's Merchant guilds (3-8) keep their trade line; green before and after. */
 const KEEP = [
@@ -78,7 +84,7 @@ describe('TAIL-HOUSES-5 batch 10: a house claims its own trade, not a politics o
   test('the town prints the rewording, not the old words', () => {
     expectNoSeedFailures(collectSeedFailures(RED.map((r) => r.join('|')), (key) => {
       const [seed, house, old, now] = key.split('|');
-      const t = bornCensus(seed);
+      const t = bornCensus(seed, OLDER_LAW.has(house) ? 2 : 3);
       const text = textOf(t, house);
       expect(text, `${seed} prints a ${house}`).toBeDefined();
       expect(denied(t, house), `${seed}: the record does not bear the old claim`).toBe(true);

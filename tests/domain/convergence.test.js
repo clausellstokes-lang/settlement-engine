@@ -367,7 +367,7 @@ describe('W-CONVERGENCE §6 PIN — phantom-column reactivity (a FALSE belief is
     expect(phantom.move).toBe('intercept');
     expect(phantom.priced).toBe(true);             // the reaction commits real force
     expect(phantom.believedReal).toBe(false);       // ...to a column that isn't there
-    expect(phantom.receipt).toMatch(/rumor/i);
+    expect(phantom.receipt).toMatch(/answered a rumour, true or not/);
     // The move is a member of the leaf's OWN closed vocabulary, read from the leaf rather than
     // from the barrel — so a reaction can never answer with a word the vocabulary does not
     // contain. `REACTIVE_MOVES` was exported and asserted by nothing until now.

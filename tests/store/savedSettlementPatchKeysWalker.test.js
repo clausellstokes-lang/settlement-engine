@@ -62,7 +62,7 @@
  *   - Indirect dispatch would escape the textual anchor. Verified absent: nothing
  *     in src reaches this action through a computed member (`get()[opType]`), and
  *     ShareToGallery's `useStore` binding keeps the action's own name.
- *   - THE HAND-THROUGHS (pinned below, HANDED_THROUGH): four callers hand the writer a patch they were handed (`partial`),
+ *   - THE HAND-THROUGHS (pinned below, HANDED_THROUGH): five callers hand the writer a patch they were handed (`partial`),
  *     by `editKitState.js :: moveRowHalf`'s `onRow`. Their keys are the two columns that function answers with; the pin reads
  *     that function's own source, so a third column is red here.
  *   - Only src/ is scanned. The writer is a store action; test doubles and edge
@@ -85,6 +85,7 @@ const INERT_CARRIES = Object.freeze({});
 
 /** The callers that hand the writer the patch `moveRowHalf` hands them: site -> the keys that patch can hold. */
 const HANDED_THROUGH = Object.freeze({
+  'src/components/editKit/namesFollow.js': 1, // bb5ba13db2 (R119, R120): the words of a part follow a new name, handed on by the same `moveRowHalf`
   'src/components/lastChange/takeBack.js': 1,
   'src/components/townPages/olderWords.js': 1,
   'src/components/townPages/pairSave.js': 1,

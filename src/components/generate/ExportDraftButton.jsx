@@ -22,7 +22,7 @@
  * ExportSheet variant picker, which defaults to draft_brief and disables the
  * canon-only variants in draft.
  */
-import { useState, lazy, Suspense } from 'react';
+import { useState, lazy, Suspense } from 'react'; import { endedAction } from '../../lib/usage.js';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
@@ -80,10 +80,10 @@ export default function ExportDraftButton({ as: Control = Button } = {}) {
         variant,
         isFounder: s.isFounder?.() ?? false,
       });
-      s.markExported?.();
+      s.markExported?.(); endedAction('export', 'done', { reason: 'pdf' });
       setOpen(false);
     } catch (err) {
-      console.error('[draft PDF export] failed:', err);
+      console.error('[draft PDF export] failed:', err); endedAction('export', 'failed', { reason: 'pdf' });
       setError(t('errors.pdfExportFail', { detail: err?.message || String(err) || 'unknown error' }));
     } finally {
       setExporting(false);

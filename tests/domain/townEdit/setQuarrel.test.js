@@ -33,6 +33,9 @@ beforeAll(async () => {
     const crisis = CRISES[i % CRISES.length];
     return copy(generateSettlementPipeline({ ...birthConfig({ settType: SIZES[i % 6], selectedStressesRandom: false, selectedStresses: crisis ? [crisis] : [] }), _seatLawVersion: 3 }, null, { seed: `pool-${i}`, customContent: {} }));
   });
+  // an NPC whose goal is aimed at the other side of a conflict is rare, and since 2026-12-23 (81215189b0, R126) pool-3 holds none; the first of
+  // k-0 on that holds one, in a city whose crises are dealt
+  settlements.push(copy(generateSettlementPipeline({ ...birthConfig({ settType: 'city' }), _seatLawVersion: 3 }, null, { seed: 'k-13', customContent: {} })));
 }, 120_000);
 
 const idOf = (quarrel) => CARD_KINDS.conflict.idOf(quarrel);

@@ -258,8 +258,13 @@ describe('GUARD-LINE: a house-chosen safety clause on a players\' page reads the
     expect(readerSafety(pageWith(very, lifted)), seed).toContain(GATES_KEPT_SMUGGLERS_BENEATH);
   });
 
-  /** The Safe city rc-sk-358: its stored line holds the foothold clause, and its page at rest shows no foothold house. */
-  const ravenpol = () => generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: 'city', priorityCriminal: 31, priorityEconomy: 21 }), null, { seed: 'rc-sk-358', customContent: {} });
+  /**
+   * The Safe city rc-sk-358: its stored line holds the foothold clause, and its page at rest shows no foothold house.
+   * RE-AIMED 2026-12-23 (81215189b0, R126: Organized Crime stands by name in every place it has a hold on, so its page's crime key reads organized):
+   * born under the seat law before it, as a page saved before that day holds it. Of 2011 births of today (rc-sk-0 on; city, town, village) none
+   * stores the clause under a page whose key reads no crime.
+   */
+  const ravenpol = () => generateSettlementPipeline({ ...birthConfig({ ...DEFAULT_CONFIG, settType: 'city', priorityCriminal: 31, priorityEconomy: 21 }), _seatLawVersion: 2 }, null, { seed: 'rc-sk-358', customContent: {} });
 
   test('the foothold clause on a page saved without its stamp is answered on the houses the page shows (rc-sk-358)', () => {
     const s = ravenpol();

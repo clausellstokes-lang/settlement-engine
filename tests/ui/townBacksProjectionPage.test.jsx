@@ -79,7 +79,8 @@ describe('the projection on the page', () => {
     expect(useStore.getState().savedSettlements[0].settlement.institutions[0]._userEdits).toBeUndefined();
     // moved back to the split as read: nothing drawn again
     fireEvent.change(within(page).getByRole('slider', { name: 'Town Council' }), { target: { value: '50' } });
-    expect(values(page)).toEqual([50, 0, 50]);
+    // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement on this page): Arcane, Artisans, Manor, Merchant Council, Military, Organized Crime, Temple of Dawn, Town Council
+    expect(values(page)).toEqual([0, 0, 0, 50, 0, 0, 0, 50]);
     expect(page.querySelector('[data-town-projection]')).toBeNull();
   });
 });

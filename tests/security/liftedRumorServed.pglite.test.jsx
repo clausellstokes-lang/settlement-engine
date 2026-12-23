@@ -36,7 +36,9 @@ beforeAll(async () => {
   const { db } = await chainDb();
   served = await servedRoads(db);
   await loadGenerationLawPayloads();
-  TOWNS = [['rr-germanic-town-5', 'town'], ['rr-germanic-city-2', 'city'], ['rr-germanic-city-0', 'city']].map(([seed, settType]) => ({
+  // RE-AIMED 2026-12-23 (81215189b0 re-dealt the people's ties): was rr-germanic-town-5, whose refused rumour of a couple is a debt's now, one the judge
+  // admits; rr-germanic-town-0 is the first of the family, and the judge refuses two of its six.
+  TOWNS = [['rr-germanic-town-0', 'town'], ['rr-germanic-city-2', 'city'], ['rr-germanic-city-0', 'city']].map(([seed, settType]) => ({
     seed, owner: clone(generateSettlementPipeline(birthConfig({ settType, culture: 'germanic' }), null, { seed, customContent: {} })),
   }));
 }, PGLITE_BOOT_TIMEOUT_MS * 2);

@@ -38,6 +38,8 @@ for (const pg of PAGES) {
       expect(await page.locator('.page-wash').count(), 'presence control: the page stands on the picture').toBeGreaterThan(0);
       // presence control: the page's own outline is loaded (a settlement's page loads its sheet with the dossier)
       await page.waitForFunction(() => getComputedStyle(document.querySelector('.page-wash')).getPropertyValue('--wash-dl') !== '', null, { timeout: 30_000 });
+      // a settlement's sheet comes about a second after its page is still, and moves the strip: the strip is read under the whole page
+      if (pg.id === 'saved') { await expect(page.locator('main .lk-head__formula'), 'presence control: the sheet is laid').toBeVisible({ timeout: 30_000 }); await settle(page); }
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
       await settle(page);
       const g = await page.evaluate(() => {

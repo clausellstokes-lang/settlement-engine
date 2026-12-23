@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 'react'; import { townPageCode } from '../lib/usageReasons.js'; import { usedTool } from '../lib/usage.js';
 import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { SP, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
@@ -15,7 +15,7 @@ import DossierActionBand from './dossier/DossierActionBand.jsx';
 import { flag } from '../lib/flags.js';
 import { t } from '../copy/index.js';
 import { Funnel, EVENTS } from '../lib/analytics.js';
-import { useSectionDwell } from '../hooks/useSectionDwell.js';
+import { useDossierPage, pagePressed } from '../hooks/usePageCount.js';
 import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
 import { buildChronicleFeed } from '../domain/dossier/chronicleFeed.js';
 import { settlementWorldPulseEntries } from '../domain/dossier/settlementWorldChronicle.js';
@@ -180,17 +180,6 @@ const TABS = [
   { id: 'chronicle',  label: 'Chronicle' },
 ];
 
-// Coarse dwell-time banding (taxonomy §"Banding vocabularies": dwell_ms_band).
-// Derived inline so no raw durations ever leave the client.
-function dwellMsBand(ms) {
-  const n = Number(ms) || 0;
-  if (n < 5000) return 'lt_5s';
-  if (n < 15000) return '5_15s';
-  if (n < 60000) return '15_60s';
-  if (n < 300000) return '1_5m';
-  if (n < 1800000) return '5_30m';
-  return 'gt_30m';
-}
 
 function chronicleReferenceFor(saveEntry) {
   const cs = saveEntry?.campaignState;
@@ -243,7 +232,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 }
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null, narrated = null, chip = null, barVisit = null, barWord = null, barUpdated = null }) {
-  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: setTownAdding } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
+  const storeSettlement = useStore(s => s.settlement); const editKit = useEditKit(); const editingAddress = editKit.owner && !playerView ? editKit.openAddress : null; const [townAdding, setTownAdding] = useState(null); const phone = useIsMobile(601); const townDoor = React.useMemo(() => (saveId != null && !playerView && editKit.owner ? { saveId, open: (/** @type {string} */ kind) => { usedTool('town_page', 'open', { part: townPageCode(kind) }); setTownAdding(kind); } } : null), [saveId, playerView, editKit.owner]); const addingKind = townDoor && !phone ? townAdding : null; // EDIT KIT 2, K5: the editing page, on the maker's own page alone // TOWN PAGES 1: the adding page open, on the maker's own page alone, with or without Edit mode (TOWN SECOND 2, R1 (b))
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -331,7 +320,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const pendingTabViaRef = useRef('auto_select');
   const [searchQuery, setSearchQuery] = useState(''); // X-19b: the tab state is never touched while searching
   const setActiveTab = (id, via = 'tab_click') => {
-    pendingTabViaRef.current = via;
+    pendingTabViaRef.current = via; if (id !== activeTab) pagePressed();
     _setActiveTab(id); setSearchQuery(''); // opening any tab ends a search
   };
   const [pendingAiAction, setPendingAiAction] = useState(null);
@@ -643,7 +632,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // ── Dossier-reading analytics (taxonomy §2; additive, fire-and-forget) ──────
   // Coarse props only: tab/group enums, narrative-mode enum, dwell bands, counts.
   // No names, no prose, no whole settlement — derived inline below.
-  const dossierContentRef = useRef(null);
   // Narrative lens the reader is currently in. showNarrative is the resolved
   // "AI clone is the source" flag computed above.
   const narrativeMode = showNarrative ? 'ai' : 'raw';
@@ -656,9 +644,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   useEffect(() => { narrativeModeRef.current = narrativeMode; }, [narrativeMode]);
 
   // Per-mount reading aggregator — drives DOSSIER_READ_SESSION_SUMMARY. Holds
-  // only coarse aggregate state (a Set of viewed tab ids + the deepest-dwelt
-  // tab), never any content.
-  const readSessionRef = useRef({ tabsViewed: new Set(), deepestDwellTabId: null, deepestDwellMs: -1 });
+  // only coarse aggregate state (a Set of viewed tab ids),
+  // never any content.
+  const readSessionRef = useRef({ tabsViewed: new Set() });
 
   // DOSSIER_TAB_VIEWED — fire once per resolved-tab change. `selectedTab` is the
   // resolver's output (handles auto-fallback), so this also covers auto_select.
@@ -675,21 +663,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     });
   }, [selectedTab]);
 
-  // DOSSIER_SECTION_DWELL — fired once per tab activation by the hook when the
-  // content has been ≥50% visible + foreground for ≥2s. Coarse band only.
-  useSectionDwell(dossierContentRef, selectedTab, (dwellMs) => {
-    const agg = readSessionRef.current;
-    if (dwellMs > agg.deepestDwellMs) {
-      agg.deepestDwellMs = dwellMs;
-      agg.deepestDwellTabId = selectedTab;
-    }
-    Funnel.track(EVENTS.DOSSIER_SECTION_DWELL, {
-      tab_id: selectedTab,
-      group: tabGroupRef.current[selectedTab] || 'summary',
-      dwell_ms_band: dwellMsBand(dwellMs),
-      narrative_mode: narrativeModeRef.current,
-    });
-  });
+  // THE PAGE AND ITS SECONDS (hooks/usePageCount.js): the page is told when it opens, and
+  // when it is left the seconds it was in sight, a reader's page apart from the maker's own.
+  useDossierPage(selectedTab, playerView || publicDossier);
 
   // DOSSIER_READ_SESSION_SUMMARY — on unmount (page leave) and when the dossier
   // switches to a different settlement (the reading session ends either way).
@@ -697,14 +673,13 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // boundary, emitting the summary for the session that just closed.
   const readSessionSubject = saveId || rawSettlement?.id || null;
   useEffect(() => {
-    const agg = { tabsViewed: new Set(), deepestDwellTabId: null, deepestDwellMs: -1 };
+    const agg = { tabsViewed: new Set() };
     readSessionRef.current = agg;
     return () => {
       const tabsViewedCount = agg.tabsViewed.size;
       if (tabsViewedCount === 0) return; // nothing read — skip an empty summary
       Funnel.track(EVENTS.DOSSIER_READ_SESSION_SUMMARY, {
         tabs_viewed_count: tabsViewedCount,
-        deepest_dwell_tab_id: agg.deepestDwellTabId || undefined,
       });
     };
   }, [readSessionSubject]);
@@ -997,7 +972,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
                   with the matching id + aria-labelledby, and tabIndex={0} lets a
                   keyboard user enter and scroll the panel content. (A3.) */}
               <div
-                ref={dossierContentRef}
                 role="tabpanel"
                 id={'sf-panel-' + selectedTab}
                 aria-labelledby={'sf-tab-' + selectedTab}

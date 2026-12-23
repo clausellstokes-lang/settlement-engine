@@ -360,8 +360,13 @@ export function pageCensusFindings(settlement, views) {
   run('P16three', () => {
     const at = PW.findIndex((l) => /^The ruling three of/.test(l));
     if (at < 0) return null;
-    const n = ['Head ·', 'Second ·', 'Third ·'].filter((h, i) => (PW[at + 1 + i] || '').startsWith(h)).length;
-    return n < 3 ? [PW[at], PW.slice(at + 1, at + 4).join(' | ')] : null;
+    // a face's own lines (what they lend the ruler, WhoRunsThisTownPanel.jsx :: f.lends) may stand between it and the next, so
+    // each face is looked for in the panel's part, down to the next head, in the order of the ranks
+    const end = PW.findIndex((l, i) => i > at && /^(?:Who answers to whom|The fronts|The hall)$/.test(l));
+    const part = PW.slice(at + 1, end < 0 ? undefined : end);
+    let from = 0; let n = 0;
+    for (const h of ['Head ·', 'Second ·', 'Third ·']) { const i = part.findIndex((l, k) => k >= from && l.startsWith(h)); if (i < 0) break; from = i + 1; n += 1; }
+    return n < 3 ? [PW[at], part.slice(0, 4).join(' | ')] : null;
   });
   run('P16powers', () => {
     const counts = PW.filter((l) => /^The Powers \(\d+\)/.test(l));

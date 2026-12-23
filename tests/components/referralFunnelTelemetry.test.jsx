@@ -24,7 +24,7 @@
  *   A3  the redeem verdicts collapse to valid/invalid/error and the payload
  *       carries the outcome and NOTHING else — never the code string.
  *   A4  the inherited consent gate: essential off, and DNT, each silence both.
- *   A5  EVENTS_REV is 13 and the generated dictionary carries both rows.
+ *   A5  EVENTS_REV is 15 and the generated dictionary carries both rows.
  *   A7  AdminTrendsPanel renders the funnel row from the report's own shape.
  *   A8  the money path is structurally untouched: no emit under stripe-webhook,
  *       and no new writer on the referral tables.
@@ -278,8 +278,8 @@ describe('WEB-3 — the referral loop emit wiring', () => {
     expect(emitted).toEqual([]);
   });
 
-  test('A5: the contract revision is 14 (rev 13 added these two; rev 14 engine_generate), both events are essential, and the dictionary carries both rows', () => {
-    expect(EVENTS_REV).toBe(14);
+  test('A5: the contract revision is 15 (rev 13 added these two; rev 14 engine_generate; rev 15 the five general events), both events are essential, and the dictionary carries both rows', () => {
+    expect(EVENTS_REV).toBe(15);
     expect(EVENTS.REFERRAL_INTENT_RECORDED).toBe('referral_intent_recorded');
     expect(EVENTS.REDEEM_CODE_CHECKED).toBe('redeem_code_checked');
     expect(EVENT_CLASS.REFERRAL_INTENT_RECORDED).toBe('essential');
@@ -287,7 +287,7 @@ describe('WEB-3 — the referral loop emit wiring', () => {
     // The dictionary is GENERATED, so the pin is on the generated ROW rather than
     // on prose that would name the event either way (the doc-agreement vacuity).
     const dict = read('docs/analytics-event-dictionary.md');
-    expect(dict).toContain('- **EVENTS_REV:** 14');
+    expect(dict).toContain('- **EVENTS_REV:** 15');
     expect(dict).toContain('| `REFERRAL_INTENT_RECORDED` | `referral_intent_recorded` | essential |');
     expect(dict).toContain('| `REDEEM_CODE_CHECKED` | `redeem_code_checked` | essential |');
   });

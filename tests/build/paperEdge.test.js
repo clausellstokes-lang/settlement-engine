@@ -358,7 +358,7 @@ describe('a settlement\'s page and its bookmark\'s box, each its own edge', () =
   });
   it('the box\'s ring is laid aside and its layer is cut by strips placed apart from its page\'s', () => {
     const u = unit();
-    expect(u).toMatch(/\.page-wash\[data-paper\] \.lk-dr \{ border-image: none; isolation: isolate; --box-len: 768px; \}/);
+    expect(u).toMatch(/\.page-wash\[data-paper\] \.lk-dr \{ border-image: none; isolation: isolate; --box-len: 384px; \}/);
     const left = /\.page-wash\[data-paper\] \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     const right = /\.page-wash\[data-paper\] \.lk-dr-frame--right \.lk-dr::before \{([^}]*)\}/.exec(u)?.[1] || '';
     expect(left).toMatch(/var\(--paper-strip-l\), var\(--paper-strip-t\), var\(--paper-strip-b\);/);

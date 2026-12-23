@@ -42,10 +42,13 @@ for (const width of [1440, 390]) {
           words: last.textContent,
           broken: [...foot.children].filter((k) => lines(k) > 1).map((k) => k.textContent),
           offLine: kids.filter((r) => { const mid = r.top + r.height / 2; return mid < vote.top || mid > vote.bottom; }).length,
-          overflow: foot.scrollWidth - foot.clientWidth,
+          // RE-AIMED: the foot's own controls are read, not its scroll width: a press carries a blot in its ::before and ::after,
+          // laid 16 px past its words and seen only under the pointer (BLOT 1, d21ccdef28), which the scroll width counts
+          overflow: Math.round(Math.max(...kids.map((r) => r.right)) - foot.getBoundingClientRect().right),
         };
       }));
       expect(feet.length).toBeGreaterThan(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 'the page moves sideways').toBeLessThanOrEqual(0);
       for (const foot of feet) {
         expect(foot.words).toBe('Share'); // RE-AIMED (STRICT D, D87): was 'Copy link'
         expect(foot.offLine, 'a control of the foot stands off the vote\'s line').toBe(0);

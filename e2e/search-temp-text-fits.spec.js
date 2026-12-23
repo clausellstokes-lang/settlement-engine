@@ -34,7 +34,7 @@ test.describe('at 390 by 844', () => {
     const { context, field } = await open(browser, '/compendium', '#cx-global-search');
     const m = await read(field);
     expect(m.shown, 'the placeholder shows').toBe(true);
-    expect(m.text).toBe('Search the Compendium, e.g. blacksmith');
+    expect(m.text).toBe('Search the Compendium: blacksmith');
     expect(m.scroll, `scrollWidth ${m.scroll} within clientWidth ${m.client}`).toBeLessThanOrEqual(m.client);
     await context.close();
   });
@@ -85,7 +85,7 @@ test.describe('at 390 by 844', () => {
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]').length), { timeout: 15_000 }).toBe(1);
     await page.evaluate(() => {
       const base = JSON.parse(localStorage.getItem('dnd_settlement_saves'))[0];
-      const names = ['Ashford', 'Bram', 'Cinder', 'Dunmere'];
+      const names = ['Ashford', 'Bram', 'Cinder', 'Dunmere', 'Elsby']; // the bar comes with the fifth settlement (row 799, 894f4549f6)
       localStorage.setItem('dnd_settlement_saves', JSON.stringify(names.map((name, i) => ({ ...base, id: `fit-${i}`, name, settlement: { ...base.settlement, name }, savedAt: Date.UTC(2026, 11, 20, 9) - i * 3600e3 }))));
     });
     await page.setViewportSize({ width: 390, height: 844 });

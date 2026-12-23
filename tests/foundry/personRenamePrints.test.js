@@ -29,10 +29,14 @@ const printsOf = (s) => {
   const zip = new TextDecoder('utf-8', { fatal: false }).decode(buildZip(buildFoundryModuleFiles({ settlement, vm }).files));
   return { vm: JSON.stringify(vm), zip };
 };
-/** the person most named by the record's sentences @param {any} s */
+/**
+ * the person most named by the record's sentences, of those whose name stands in nobody else's: a father's name in a child's
+ * ("Teja" in "Lāl son of Teja") is the child's own name and stays (81215189b0, R126, gave the city V both) @param {any} s
+ */
 const mostNamed = (s) => {
   const text = JSON.stringify(s);
-  return (s.npcs || []).map((/** @type {any} */ n) => String(n.name)).sort((a, b) => text.split(b).length - text.split(a).length)[0];
+  const names = (s.npcs || []).map((/** @type {any} */ n) => String(n.name));
+  return names.filter((/** @type {string} */ name) => !names.some((/** @type {string} */ other) => other !== name && other.includes(name))).sort((a, b) => text.split(b).length - text.split(a).length)[0];
 };
 
 describe('K12: a renamed person\'s town prints the new name in the PDF\'s view model and the Foundry zip', () => {
