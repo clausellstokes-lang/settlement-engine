@@ -198,7 +198,8 @@ describe('births: every surface prints the fact, never the band', () => {
       for (const n of t.npcs || []) {
         const want = firstsOf(n, t).map((P) => [P, weightOf(t, P)]).filter(([, w]) => w);
         for (const [P, w] of want) {
-          expect(pdf, `${seed} ${n.name}: the PDF's card says first of ${P}, ${w}`).toContain(`first of ${powerNameWithArticle(P)}, ${w}`);
+          // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): the city's list holds the Mages' Compact now, and the PDF prints a name's apostrophe curled (src/pdf/lib/format.js)
+          expect(pdf, `${seed} ${n.name}: the PDF's card says first of ${P}, ${w}`).toContain(`first of ${powerNameWithArticle(P)}, ${w}`.replace(/'/g, '\u2019'));
           pdfLines += 1;
         }
         if (want.length) {
