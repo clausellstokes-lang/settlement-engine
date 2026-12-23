@@ -44,7 +44,7 @@ const MOCK_FREE_AUTH = {
 const SAVES_KEY = 'dnd_settlement_saves';
 
 function hero(page) {
-  return page.locator('section[aria-label="Make a settlement"]').first();
+  return page.locator('section[aria-label="Forge a settlement"]').first();
 }
 
 async function forge(page) {

@@ -103,7 +103,7 @@ test.describe('THE SITE BAR\'S FORGE ON A MADE TOWN (M-ACT (3))', () => {
         await forge.click();
         await page.locator('[data-question]').getByRole('button', { name: 'Discard and start new' }).click();
         await expect(page.locator('.lk-dr__verbs--draft'), 'the town gone').toHaveCount(0, { timeout: 15_000 });
-        await expect(page.getByLabel('Make a settlement'), 'Forge\'s first screen').toBeVisible({ timeout: 15_000 });
+        await expect(page.getByLabel('Forge a settlement'), 'Forge\'s first screen').toBeVisible({ timeout: 15_000 });
       });
     }
   }

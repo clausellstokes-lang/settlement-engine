@@ -725,14 +725,14 @@ async function seedCap(page) {
 async function atCap(page) {
   await wireSession(page); await seedCap(page);
   await page.goto(CREATE_PAGE);
-  const hero = page.getByLabel('Make a settlement');
+  const hero = page.getByLabel('Forge a settlement');
   await expect(hero.getByRole('button', { name: 'Create account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
   return hero;
 }
 async function afterGeneration(page) {
   await wireSession(page);
   await page.goto(CREATE_PAGE);
-  const hero = page.getByLabel('Make a settlement');
+  const hero = page.getByLabel('Forge a settlement');
   // signed out, the title is the forge (CURES LOOK 3, unit (27)): no size to press first
   await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
   // THE SAVE IS A LINE IN THE BOX'S ACTIONS since DRAFT ACTIONS 7's S3 (X-4 point 2 (c)): signed out it reads "Save to Library", as

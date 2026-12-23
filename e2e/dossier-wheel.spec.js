@@ -37,7 +37,7 @@ const STEP = 100;
 /** Make one village through the wizard, save it, and return its saved id. */
 async function makeSavedVillage(page) {
   await page.goto('/create');
-  const hero = page.locator('section[aria-label="Make a settlement"]').first(); // HomeHero.jsx, as flow-c-save-journey.spec.js reads it
+  const hero = page.locator('section[aria-label="Forge a settlement"]').first(); // HomeHero.jsx, as flow-c-save-journey.spec.js reads it
   await expect(hero).toBeVisible({ timeout: 10_000 });
   await hero.locator('button[data-settlement-size="village"]').click();
   await hero.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
