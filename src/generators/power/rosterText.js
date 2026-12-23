@@ -6,14 +6,14 @@
  * that names a power the page no longer shows, or ranks a power against powers the page does not show, is written
  * again from the final roster; a tension's party that left is pruned, or, where it was folded into the ruler of its
  * own kind, re-pointed to that ruler (the party is still in the quarrel, under the ruler's name). No draw: the
- * standing is the factionStanding table's own sentence for the final roster, and every other line is left as it
- * was born.
+ * standing is the factionStanding table's own sentence for the final roster; every other line is left as it was born.
  */
 import { annotateFactionStanding } from './factionStanding.js';
 import { MERCHANT_CRAFT_VOTE } from '../factionDynamics.js';
 import { legitimacyHeldTensions } from '../../data/historyData.js'; // BAR4-HISTORY C26792
 import { inferFactionCategory } from './factionCategories.js';
 import { backingArchetypeOf, RULER_KINDS } from '../../domain/dossier/powerSupport.js';
+import { MAJOR_KINDS, rowOfKind } from '../../domain/seat/majorPowers.js';
 import { defenseFactsOf, forceWordsOf } from '../../domain/defense/defenseFacts.js';
 import { isMaterializedCustomContent } from '../../domain/content/customContentSemanticAuthority.js';
 
@@ -75,8 +75,8 @@ const NO_STANDING = Object.freeze({ standing: '', rank: -1 });
  * The descriptions' standing sentences settled to the final roster. `annotated` is the roster the power step's
  * standing sentences were written on (standingRosterOf, taken before the resize). A power whose sentence the final
  * roster no longer gives it (it names a power that left, or was written for a rank or figures it no longer holds;
- * COHERENCE-POWERS-7) takes the sentence the final roster gives it, in place of the old one at its description's end. A power whose description does not end in the old sentence (a
- * description another step rewrote) is left as it is. Returns the same object where nothing moves.
+ * COHERENCE-POWERS-7) takes the sentence the final roster gives it, in place of the old one at its description's end.
+ * A power whose description does not end in the old sentence (another step rewrote it) is left as it is. Returns the same object where nothing moves.
  * @template {{ factions?: Array<Record<string, any>> }} P
  * @param {P} powerStructure the final roster @param {RosterSeat[]} annotated @param {{ body: string }} force
  * @returns {P}
@@ -87,20 +87,20 @@ export function settleStandingToRoster(powerStructure, annotated, force) {
   const finalRoster = standingRosterOf(factions);
   const before = standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy }); // BAR4-HISTORY C14176
   const after = standingsOf(finalRoster, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure)?.publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure)?.factionRelationships }); // 13G (N97): the AFTER read carries the record's rows (the tie read bought at the coherence seam), the BEFORE read the power step's
-  let moved = false;
+  const seated = Boolean(/** @type {{ seat?: unknown }} */ (powerStructure)?.seat); let moved = false;
+  const beside = seated ? standingsOf(annotated, force, { publicLegitimacy: /** @type {{ publicLegitimacy?: unknown }} */ (powerStructure).publicLegitimacy, factionRelationships: /** @type {{ factionRelationships?: unknown }} */ (powerStructure).factionRelationships }) : before; // the old list read beside the record's relation rows, as an earlier settle read it
   const next = factions.map((f) => {
     const name = String(f?.faction || '');
     // COHERENCE-POWERS-7 (#291): a density-law rival is minted as a copy of its host, its host's standing sentence included;
     // a power new to the roster whose description ends in another power's old sentence settles from it (POWERS-11: by desc)
     const host = before.get(name) ? null : hostByStanding(String(f?.desc || ''), before);
-    // under the governments' own law a power its houses alone raised (domain/seat/majorPowers.js) joined after the sentences were written:
-    // it had none, and takes the final list's as every other power does
-    const joined = !host && !f?.contestsNiche && /** @type {{ seat?: unknown }} */ (powerStructure)?.seat ? NO_STANDING : undefined;
-    const old = before.get(name) || (host ? before.get(host) : joined);
+    // under the governments' own law a power its houses alone raised (domain/seat/majorPowers.js) joined after the sentences were written: it had
+    // none, and takes the final list's as every other power does; so does one that left the list and was raised again (`standingHeld`)
+    const joined = !host && !f?.contestsNiche && seated ? NO_STANDING : undefined;
+    const had = before.get(name) || (host ? before.get(host) : joined); const old = seated ? standingHeld(String(f?.desc || ''), had, beside.get(name)) : had;
     const now = after.get(name);
     if (!old || !now || old.standing === now.standing) return f;
-    // COHERENCE-POWERS-7 (cold list REVIEW-W2A-3 #109 #713): a sentence the final roster no longer gives is settled
-    // whether or not the rank moved — the figures moved under it ("a slow war with the guild" after the guild left)
+    // COHERENCE-POWERS-7 (cold list REVIEW-W2A-3 #109 #713): a sentence the final roster no longer gives is settled whether or not the rank moved: the figures moved under it ("a slow war with the guild" after the guild left)
     const desc = String(f.desc || '');
     const base = !old.standing ? desc : desc === old.standing ? '' : desc.endsWith(` ${old.standing}`) ? desc.slice(0, -old.standing.length - 1) : null; // FAULTS-WATCH item 3 (BR30 (3)): a power with NO old standing (13g) takes the final roster's sentence at its end
     if (base === null) return f;
@@ -251,4 +251,23 @@ export function standingToday(powerStructure, institutions, power) {
   return standingsOf(standingRosterOf(powerStructure?.factions || []), standingForceOf(institutions), {
     publicLegitimacy: powerStructure?.publicLegitimacy, factionRelationships: powerStructure?.factionRelationships,
   }).get(String(power))?.standing || '';
+}
+
+/**
+ * The whole descriptions of the powers their houses alone raise (`domain/seat/majorPowers.js :: rowOfKind`), at every size: a power that reads
+ * one of them and no more carries no sentence on its standing yet. At the end of the file so no line a register cites moves.
+ * @returns {Set<string>}
+ */
+function raisedLines() {
+  return new Set(Object.keys(MAJOR_KINDS).flatMap((kind) => ['village', 'town', 'city'].map((tier) => rowOfKind(kind, tier).desc)));
+}
+
+/**
+ * The sentence on its standing a power's description holds, under the governments' own law: none where it is a raised power's bare line; the
+ * one the relation rows gave it where it ends in that and not in the one read without them; else the one it had.
+ * @param {string} desc @param {{ standing: string, rank: number } | undefined} had @param {{ standing: string, rank: number } | undefined} beside
+ */
+function standingHeld(desc, had, beside) {
+  if (raisedLines().has(desc)) return NO_STANDING;
+  return had && beside && !desc.endsWith(had.standing) && desc.endsWith(beside.standing) ? beside : had;
 }

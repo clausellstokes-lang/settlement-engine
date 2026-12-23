@@ -21,14 +21,14 @@ import { pluralPowerName } from '../../data/people/powerSentenceName.js';
 import { membershipsOf } from '../people/membership.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
 import { stablePart } from '../worldPulse/stablePart.js';
-import { foldCase, longestFirst } from '../display/publicSafe.js';
-import { CARD_KINDS } from '../display/galleryVeil.js';
+import { foldCase } from '../display/caseFold.js'; import { longestFirst } from '../display/hiddenPowerNames.js';
+import { CARD_KINDS } from '../display/cardKinds.js';
 import { veiledCardIdFor } from '../people/cardVeil.js';
 import { veilCardId, veilCardsOf } from '../display/unseenCaptureIds.js';
 import { deepClone } from '../clone.js';
 import { slugify } from '../../kernel/slugify.js';
 import { governmentNameOf } from './governmentRecord.js';
-import { ruledByTheGrid } from './seatLaw.js';
+import { ruledByTheGrid } from './seatLaw.js'; import { closedMovesCut, movesUnsaid } from './crisisMovesUnsaid.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 /** @typedef {{ way: string|null, box: string|null, name: string, title: string|null, first: string|null, desc: string|null, modifier: string|null, modifiers: string[], verdicts: unknown }} Folk */
@@ -884,7 +884,7 @@ function rivalsUnsaid(s, held) {
   const rows = rowsOf(s);
   const names = new Set([...rows, ...rowsOf(held)].filter((f) => f.hidden === true).map((f) => factionDisplayNameOf(f)));
   if (!names.size) return s;
-  const hidden = (/** @type {Rec} */ f) => f.hidden === true || names.has(factionDisplayNameOf(f));
+  const hidden = (/** @type {Rec} */ f) => f.hidden === true || names.has(factionDisplayNameOf(f)); s = movesUnsaid(s, rows.filter(hidden), rows.filter((f) => !hidden(f)), [], false, { rowKinds, baseKind }); // nor by a house's move in a crisis
   const shown = rows.filter((f) => !hidden(f)).map(baseKind);
   const notes = [...new Set(rows.filter(hidden).flatMap((f) => [...rowKinds(f), baseKind(f)]))].filter((k) => k && !shown.includes(k)).flatMap((k) => /** @type {Record<string, ReadonlyArray<string>>} */ (RIVAL_NOTES)[k]);
   if (!notes.length) return s;
@@ -951,7 +951,7 @@ function housesUnsaid(s, names) {
   const at = (rec, [key, ...rest], fn) => (isRec(rec) && Object.hasOwn(rec, key) ? { ...rec, [key]: rest.length ? at(rec[key], rest, fn) : fn(rec[key]) } : rec);
   /** @type {Array<[string[], (v: unknown) => unknown]>} */
   const cuts = [[['institutions'], (v) => without(v)], [['goneInstitutions'], (v) => without(v)], [['defenseProfile', 'institutions'], (v) => each(v, (l) => without(l))],
-    [['availableServices'], (v) => each(v, (l) => without(l, 'institution'))], [['economicState', 'compound', 'inst', 'names'], (v) => without(v)],
+    [['availableServices'], (v) => each(v, (l) => without(l, 'institution'))], [['powerStructure', 'crisisMoves'], (v) => { const l = without(v, 'house'); return Array.isArray(l) && !l.length ? undefined : l; }], [['economicState', 'compound', 'inst', 'names'], (v) => without(v)],
     [['economicState', 'safetyProfile', 'compound', 'inst', 'names'], (v) => without(v)],
     [['spatialLayout', 'quarters'], (v) => (Array.isArray(v) ? v.map((q) => (isRec(q) && Array.isArray(q.landmarks) ? { ...q, landmarks: without(q.landmarks) } : q)) : v)]];
   return /** @type {Rec} */ (cuts.reduce((/** @type {unknown} */ r, [path, fn]) => at(r, path, fn), s));
@@ -991,6 +991,9 @@ export function facedBeside(value, face) {
   return face ? /** @type {T} */ (faced(value, face.holder, face.ids, { anyCase: true })) : value;
 }
 
+/** What a closed card takes from the houses' moves in a crisis (`crisisMovesUnsaid.js :: closedMovesCut`). @template T @param {T} record @param {unknown} was @param {ReadonlyArray<{ address: string, hidden: boolean }>} deltas @returns {T} */
+export const movesCut = (record, was, deltas) => closedMovesCut(record, was, deltas, { rowKinds, baseKind });
+
 /**
  * WHAT A POWER'S CLOSED CARD TAKES FROM THE GOVERNMENT (254 :: `_reader_seat_cut`): the seat's own card closed, the government
  * keeps its name and its title alone; another power's closed, no reason that weighs the powers is told.
@@ -1002,8 +1005,7 @@ export function seatCut(record, deltas) {
   /** @type {Map<string, boolean>} */
   const last = new Map();
   for (const d of deltas) if (d && str(d.address).startsWith('card:faction:')) last.set(d.address, d.hidden === true);
-  const closed = [...last].filter(([, hidden]) => hidden).map(([address]) => address);
-  if (!closed.length) return record;
+  const closed = [...last].filter(([, hidden]) => hidden).map(([address]) => address); if (!closed.length) return record;
   const own = closed.includes(`card:faction:${cardIdOf(seatedNameOf(ps))}`);
   return { ...record, powerStructure: { ...ps, seat: own ? closedSeat(ps.seat) : seatBesideClosed(ps.seat) } };
 }

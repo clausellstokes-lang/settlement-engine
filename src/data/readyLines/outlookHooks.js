@@ -92,7 +92,7 @@ export const OUTLOOK_HOOK_LINES = Object.freeze({
     'Fish are dying in the shrinking pools, and people gather them while they last. Some who ate them are ill, and whoever is nursing them wants a jar of water fetched from higher up.',
     'Those upstream say that the river was sold to them, and have sent a copy of the deed. The name at the foot of it belongs to a family that still lives here.',
     'Everyone draws from the last deep pool, and there are fights over it each morning. Someone from outside is wanted to keep the queue, since nobody here would be obeyed.',
-    'A boatman says that an old channel could be opened in a few days, across land whose owner will not hear of it. The owner has agreed to talk to a stranger.',
+    'A boatman says that an old channel could be opened in a few days, across land whose owner will not hear of it. The owner has agreed to talk, though not to anyone from here.',
     'Someone here is sending word upstream of how low the water and the food have fallen. Half of a letter has been found, and people want the other half.',
   ]),
   // ships lie across the harbour mouth, and nothing enters or leaves
@@ -116,7 +116,7 @@ export const OUTLOOK_HOOK_LINES = Object.freeze({
     'Somebody has brought in a cloak and a knife and claims the bounty for a dead bandit. The cloak belongs to a man who was seen alive yesterday.',
     'Food was left at the roadside with a note asking that the carts be let through. It was taken, and an answer was left in a hand that somebody here knows.',
     'The bandits offer to guard the road themselves for a share of every load. Whoever carried the message is afraid to tell those who put up the bounty.',
-    'Some carters pay a stranger for safe passage, and those who pay are not robbed. One of them has begun to ask what the money buys, and wants a witness at the next payment.',
+    'Some carters pay a man they do not know for safe passage, and those who pay are not robbed. One of them has begun to ask what the money buys, and wants a witness at the next payment.',
   ]),
   // timber is short, for whatever reason
   'Resource Conflict': Object.freeze([
@@ -127,7 +127,7 @@ export const OUTLOOK_HOOK_LINES = Object.freeze({
     'The last good stack of timber was sold to two buyers, and both hold receipts. Each has hired people to fetch it, and all of them are coming in the morning.',
     'A family needs sound timber for a coffin and has been refused by everyone who has any. They will not say who has died, and they are in a hurry.',
     'A yard hand has been writing down good planks as rotten and passing them to a friend. The owner now wants to see the rotten ones, and the yard hand is looking for some.',
-    'With so little timber there is little work for the carpenters. A stranger has been buying them drinks and asking which buildings are the weakest, and one of them has begun to regret the answer.',
+    'With so little timber there is little work for the carpenters. A visitor has been buying them drinks and asking which buildings are the weakest, and one of them has begun to regret the answer.',
     'One dealer has the only long beams left, and will give them to whoever brings back a small box that was taken from him. He knows who has it, and will say so only once the bargain is struck.',
   ]),
   // iron is short, in a war or in peace
@@ -162,7 +162,7 @@ export const OUTLOOK_HOOK_LINES = Object.freeze({
     'Snares have been found where nobody is supposed to hunt. The finder knows the knots, and would rather that somebody else said whose they are.',
     'A merchant offers to make up what is missing, and asks only that the oldest person here answer one question. The oldest person here refuses to hear it.',
     'A little food goes missing from several stores, always on the same night of the week. The owners think that it is need, and would like to talk before anyone shouts.',
-    'A stranger who asked for food was turned away, which is not the custom here, and has not gone far. People have grown uneasy about who it was, and want somebody else to go and ask.',
+    'Someone who came asking for food was turned away, which is not the custom here, and has not gone far. People have grown uneasy about who it was, and want somebody else to go and ask.',
     'Someone wants a hidden store of food moved tonight, before the neighbours hear of it. A grandchild has already told most of them.',
     'Two families lay claim to a strip of good ground that nobody has sown, and both mean to dig it over at dawn tomorrow. Each has asked its friends to come.',
   ]),

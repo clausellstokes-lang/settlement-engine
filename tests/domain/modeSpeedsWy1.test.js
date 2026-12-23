@@ -557,7 +557,10 @@ const BASE_DIGEST_HASH = '3ddda43a3ff1421c339a4b1922cb0b48895083c6c824f8f246e898
 // this arm's four records: 28,265 leaves, 9 moved, all strings, every one the trade condition's summary for Ashford (which
 // holds no market): "…and its market stalls stand half empty." -> "…and its traders have little to sell." (pulseHistory
 // selected/consequence/impactDigest summaries 3 each); no id, tick, number or key moved. Still no datum: the absent arm holds.
-const BASE_PULSE_HASH = 'b93562fbf687ff86ac99b3ab5d89f2024473b77d1be0767690dbf176dcc5dc2f';
+// 2026-12-22, THE WHOLE COPY (DIAL 1): RE-KEYED BY IDENTITY, b93562fb... -> cf9cb704..., TEXT ONLY. The four records leaf-diffed at the last close e74a9cce6d
+// (which reproduces b93562fb...) -> here: every moved leaf is a sentence (an article before a power's name, "the Merchant League"; the reason a creed is
+// not trusted, said anew; one British spelling); no id, tick, number or key moved. Still no datum: the absent arm holds.
+const BASE_PULSE_HASH = 'cf9cb7041b5e999eea17273456caaf6f582ef4bfc0419d3e73f5985f59288257';
 
 describe('WY-1 A5 — dark by ABSENT DATA: the digest and the pulse record are byte-identical to the base', () => {
   it('ABSENT or refused datum: the golden digest hashes to the base, whatever refused shape was supplied', () => {

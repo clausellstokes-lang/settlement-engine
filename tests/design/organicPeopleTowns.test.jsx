@@ -215,7 +215,11 @@ describe('the people sample pages print what their twin prints from the same fro
       const page = document.createElement('div'); page.appendChild(host.querySelector('.lk-people-page'));
       const view = await mounted(PeopleRoll, rec, state);
       if (joinedOf(page) !== joinedOf(view.container)) misses.push(s.id);
-      expect(page.textContent.length, `${s.id}: the page prints its twin`).toBeGreaterThan(300);
+      // RE-AIMED 2026-12-22 (DIAL 1): was a length over 300, and the thorp's players' page has one person and 248 letters now; the page is not
+      // empty where it prints every person its record holds
+      const people = (rec.settlement?.npcs ?? rec.npcs ?? []).map((n) => n.name);
+      expect(people.length, `${s.id}: the record holds people`).toBeGreaterThan(0);
+      expect(people.filter((n) => !page.textContent.includes(n)), `${s.id}: the page prints its twin`).toEqual([]);
       if (state === 'players') expect(page.querySelectorAll(TIE).length, `${s.id}: on a players' page a card prints no ties`).toBe(0);
       else if (m[2] === 'city') expect(page.querySelectorAll(TIE).length, `${s.id}: the owner's page prints the ties`).toBeGreaterThan(0);
       unmount();

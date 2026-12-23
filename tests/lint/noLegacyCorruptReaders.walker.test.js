@@ -32,6 +32,7 @@ const OPTIONS = Object.freeze({ ecmaVersion: 2024, sourceType: 'module', loc: tr
 export const DECLARED_CLASSES = Object.freeze({
   'src/domain/settlementMigrations.js': 'v2-to-v3-migration-reads: the migration reads the three retired fields once, by design, to move them onto the allegiance (or to report them)',
   'src/domain/display/galleryVeil.js': 'the veil drops the three retired keys from any record that still carries them (a save the v2 -> v3 migration reported keeps them)',
+  'src/domain/display/cardKinds.js': 'the veil\'s own list of the cards\' sections, moved whole out of galleryVeil.js: the same three keys, named so that they are dropped',
 });
 
 /** @param {string} dir @param {string[]} [out] @returns {string[]} */

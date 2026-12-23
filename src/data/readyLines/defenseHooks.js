@@ -15,7 +15,7 @@ export const DEFENSE_HOOK_LINES = Object.freeze({
     'A man was fined for an offence that does not exist. He refuses to pay, everyone is watching, and the collectors come back in the morning.',
     'An official offers to strike a name off the list in return for a small errand, and will not say whose house the errand leads to.',
     'Someone wants the families of those who disappeared to speak out together. Each of them is willing, if another speaks first.',
-    'The official who does the extorting has lost the ledger that proves it, and offers a reward to whoever brings it back unread.',
+    'The official who does the extorting has lost the account book that proves it, and offers a reward to whoever brings it back unread.',
     'A cook knows when a prisoner who was never charged will be moved, and by what way, and wants a safe place to live in return for telling.',
   ]),
   /** Crime rules: the only authority here is no authority. */

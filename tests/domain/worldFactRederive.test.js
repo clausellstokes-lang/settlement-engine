@@ -597,7 +597,8 @@ describe('EM-B2b — world facts by consequence: the route, the refusals and the
     // landings' tip cc11c9504 (points 54 to 70): the generator master d08ae44c.. -> 079bfce6.. (222 of 525 rows; the points' declared cures, a7a25bd39).
     // The whole copy of 2026-12-22 (2026-12-22-the-whole-copy-generator-golden-master.json, DIAL 1): the generator master 079bfce6.. -> 56e3f695..
     // (525 of 525 rows, and 84 more for the two new cultures; the record's causes).
-      .toBe('56e3f695735e2228adebd6afa56da42c4438a50d998949161311745c01bf427e');
+    // The one recording after the last merges (2026-12-22-the-one-recording-generator-golden-master.json, DIAL 1): 56e3f695.. -> a8f15678.. (233 of 609 rows).
+      .toBe('a8f156783f725bb3c0f7002c53856fc01c1ab5bfe3e5f7d1fe14b3a663843d0a');
     // Record 9, the composed-prose manifest signed ONCE at the wave's final tip (2026-11-08-merge-wave-9-composed-prose-
     // manifest.json), from the stage at 0c93f0ca0: the prose manifest f2d3410b.. -> 7bdc431e.. (1,050 of 1,050 rows).
     // Record 10 of the train, the composed-prose manifest signed ONCE at the train's final tip (2026-11-09-merge-train-10-

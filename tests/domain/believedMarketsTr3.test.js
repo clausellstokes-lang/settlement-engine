@@ -108,7 +108,9 @@ const BASE_SHA = Object.freeze({
   // bd07005b9 and at point 17). Leaf-diffed bd07005b9 -> the point-23 stage, dark: 122 string leaves moved (gates 87,
   // reasons 25, summary 10), 271 array-tail elements dropped (struck reason and gate lines), 0 non-string leaves
   // moved, 0 keys added; no id, tick, severity or number moved.
-  pulse: '0fb27c5dd27e358334ae32053da73f796436304f724690b06deeb306940c72b3',
+  // 2026-12-22, THE WHOLE COPY (DIAL 1): 0fb27c5d... -> 6f89fd45..., TEXT ONLY, leaf-diffed at the last close e74a9cce6d (which reproduces
+  // 0fb27c5d...) -> here, dark: 51 string leaves moved, each by the article before a power's name; no id, tick, severity, number or key moved.
+  pulse: '6f89fd451247ccbe703d2c099a61d6e17fbb5fc76502c3337a17cf1ccf6cc0aa',
 });
 
 const sha = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');

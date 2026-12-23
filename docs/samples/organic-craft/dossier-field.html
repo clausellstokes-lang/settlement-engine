@@ -34,6 +34,26 @@
   --oc-btn-border: #A6863C;
   --oc-btn-primary: #C9A24C;
   --oc-btn-primaryink: #1B1408;
+  --oc-btn-blotgold: #AE8222;
+  --oc-btn-blotgoldink: #1B1408;
+  --oc-btn-blotsepia: #A08060;
+  --oc-btn-blotsepiaink: #1B1408;
+  --oc-btn-blotred: #8B2E2E;
+  --oc-btn-blotredink: #FBF5E6;
+  --oc-btn-blotchosen: #1B1408;
+  --oc-btn-blotchosenink: #FBF5E6;
+  --oc-btn-blotwash: #E6DBC6;
+  --oc-btn-blotwashink: #6B5340;
+  --oc-btn-blotai: #5A6E82;
+  --oc-btn-blotaiink: #FBF5E6;
+  --oc-btn-blotaisolid: #435463;
+  --oc-btn-blotaisolidink: #FBF5E6;
+  --oc-btn-blotsuccess: #3F6831;
+  --oc-btn-blotsuccessink: #FBF5E6;
+  --oc-btn-blotwarning: #8A5212;
+  --oc-btn-blotwarningink: #FBF5E6;
+  --oc-btn-blotinfo: #2A3A7A;
+  --oc-btn-blotinfoink: #FBF5E6;
   --oc-field-btn-fill: #2C2416;
   --oc-field-btn-ink: #ECE0C6;
   --oc-field-btn-border: #907E56;
@@ -392,10 +412,14 @@
    ink beat per rank — no literal durations, ever). Content is fully in the DOM
    at t=0; blocks beyond rank 12 arrive together in the final rank, so the last
    block begins ≤ (ink/2)×13 = 1,170ms and settles ≤ 1,590ms — under the 2s law
-   at any block count. Reduced-motion: the document is simply present (below). */
-.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) both; }
+   at any block count. Reduced-motion: the document is simply present (below).
+   The fill is BACKWARDS, never `both`: once played, no transform is kept on the
+   wrapper or its blocks, so a layer the dossier opens fixed (the Tonight sheet,
+   a dialog, a drawer) is laid against the window, not carried with the page
+   (e2e/tonight-sheet-pinned.spec.js). */
+.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) backwards; }
 .oc-arrival > div > * {
-  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) both;
+  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) backwards;
   animation-delay: calc(var(--oc-motion-ink) * var(--oc-arrival-i, 13) / 2);
 }
 .oc-arrival > div > *:nth-child(1)  { --oc-arrival-i: 2; }

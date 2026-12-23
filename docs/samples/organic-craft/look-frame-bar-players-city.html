@@ -34,6 +34,26 @@
   --oc-btn-border: #A6863C;
   --oc-btn-primary: #C9A24C;
   --oc-btn-primaryink: #1B1408;
+  --oc-btn-blotgold: #AE8222;
+  --oc-btn-blotgoldink: #1B1408;
+  --oc-btn-blotsepia: #A08060;
+  --oc-btn-blotsepiaink: #1B1408;
+  --oc-btn-blotred: #8B2E2E;
+  --oc-btn-blotredink: #FBF5E6;
+  --oc-btn-blotchosen: #1B1408;
+  --oc-btn-blotchosenink: #FBF5E6;
+  --oc-btn-blotwash: #E6DBC6;
+  --oc-btn-blotwashink: #6B5340;
+  --oc-btn-blotai: #5A6E82;
+  --oc-btn-blotaiink: #FBF5E6;
+  --oc-btn-blotaisolid: #435463;
+  --oc-btn-blotaisolidink: #FBF5E6;
+  --oc-btn-blotsuccess: #3F6831;
+  --oc-btn-blotsuccessink: #FBF5E6;
+  --oc-btn-blotwarning: #8A5212;
+  --oc-btn-blotwarningink: #FBF5E6;
+  --oc-btn-blotinfo: #2A3A7A;
+  --oc-btn-blotinfoink: #FBF5E6;
   --oc-field-btn-fill: #2C2416;
   --oc-field-btn-ink: #ECE0C6;
   --oc-field-btn-border: #907E56;
@@ -392,10 +412,14 @@
    ink beat per rank — no literal durations, ever). Content is fully in the DOM
    at t=0; blocks beyond rank 12 arrive together in the final rank, so the last
    block begins ≤ (ink/2)×13 = 1,170ms and settles ≤ 1,590ms — under the 2s law
-   at any block count. Reduced-motion: the document is simply present (below). */
-.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) both; }
+   at any block count. Reduced-motion: the document is simply present (below).
+   The fill is BACKWARDS, never `both`: once played, no transform is kept on the
+   wrapper or its blocks, so a layer the dossier opens fixed (the Tonight sheet,
+   a dialog, a drawer) is laid against the window, not carried with the page
+   (e2e/tonight-sheet-pinned.spec.js). */
+.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) backwards; }
 .oc-arrival > div > * {
-  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) both;
+  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) backwards;
   animation-delay: calc(var(--oc-motion-ink) * var(--oc-arrival-i, 13) / 2);
 }
 .oc-arrival > div > *:nth-child(1)  { --oc-arrival-i: 2; }
@@ -597,7 +621,7 @@
   box-sizing: border-box; max-width: 75rem; margin: 0 auto;
 }
 .lk-page p { margin: 0; }
-.lk-page a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; text-decoration-color: var(--_hairline); }
+.lk-page a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--_ink-secondary); }
 .lk-page section, .lk-block { margin: 0; }
 .lk-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .lk-num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -610,14 +634,17 @@
 .lk-block:first-of-type { border-top: 0; }
 .lk-sechead { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.7rem; }
 .lk-sechead__text { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0; }
-/* THE SECTION FOLD (unit K5; E-67 point 3 as E-68 point 2 amends it): a section whose head is its control, drawn by the
-   kit wherever it stands: its rule above, its room, its marker shut and open (the small fold's two marks), its pointer and its
-   target of 44 px. */
+/* THE SECTION (unit K5; E-67 point 3 as E-68 point 2 amends it): its rule above and its room, drawn by the kit wherever it
+   stands. A SETTLEMENT'S SECTION DOES NOT FOLD (CURES AFTER 12, unit C7; Z-15 point 5): its head is a plain heading, no pointer
+   and no mark; the head keeps its height of 44 px, so nothing moves but the mark. THE FOLD'S MARK, POINTER AND TARGET stand on
+   a disclosure alone: the bookmark's own two folds, "Jump to" and "Actions" (organic/DossierRail.jsx), which keep them to the
+   pixel. */
 .lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
-.lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
-.lk-secfold__summary::-webkit-details-marker { display: none; }
-.lk-secfold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
-.lk-secfold[open] > .lk-secfold__summary::after { content: '▴'; }
+.lk-secfold__summary { min-height: 2.75rem; margin: 0; }
+details.lk-secfold > .lk-secfold__summary { list-style: none; cursor: pointer; }
+details.lk-secfold > .lk-secfold__summary::-webkit-details-marker { display: none; }
+details.lk-secfold > .lk-secfold__summary::after { content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+details.lk-secfold[open] > .lk-secfold__summary::after { content: '▾'; }
 .lk-secfold__body { padding-top: 0.4rem; }
 .lk-prose { max-width: var(--lk-measure); }
 .lk-prose p + p { margin-top: 0.6em; }
@@ -626,9 +653,9 @@
   float: left; font-size: 3.35em; line-height: 0.8; padding: 0.06em 0.08em 0 0; color: var(--_entry); font-weight: 700; font-style: normal;
 }
 
-/* The "?" pill (kept): the circle painted, its words in a tip. A real button (unit K1): hover, focus or a press shows
-   the words on the device's own state (lk-pill--open), placed inside the window by the device; typeset without a script,
-   hover or focus shows them as before (lk-pill--running is the device at work). */
+/* The "?" pill (kept): the circle painted, its words under it. A real button: a press unfolds the words in the page's own flow
+   right after the "?" (lk-pill--open), no layer, no box, no edge, no fill (POP-UPS 3, N2 and N3); typeset without a script (the
+   sample pages), hover or focus shows them as before (lk-pill--running is the device at work). */
 .lk-pill { position: relative; display: inline-flex; }
 .lk-pill__q {
   display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
@@ -643,14 +670,20 @@
 }
 .lk-pill__press.sf-btn, .lk-pill__press.sf-btn:hover:not(:disabled) { background: none; }
 .lk-pill__tip { display: none; }
-.lk-pill:not(.lk-pill--running):hover .lk-pill__tip, .lk-pill:not(.lk-pill--running):focus-within .lk-pill__tip,
-.lk-pill--open .lk-pill__tip {
+.lk-pill:not(.lk-pill--running):not(.lk-pill--open):hover .lk-pill__tip, .lk-pill:not(.lk-pill--running):not(.lk-pill--open):focus-within .lk-pill__tip {
   display: block; position: absolute; left: var(--lk-pill-x, 0); top: var(--lk-pill-y, 1.6rem); z-index: 2; margin: 0;
   box-sizing: border-box; width: var(--lk-pill-width, calc(18rem + 1.4rem + 2px)); max-width: none; height: auto; overflow: visible;
   padding: 0.5rem 0.7rem; inset-inline-end: auto; inset-block-end: auto;
   font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
 }
-.lk-pill--open .lk-pill__tip:popover-open { position: fixed; }
+/* UNFOLDED: the "?" keeps its place at the line's end; the words stand under it in the flow, as wide as they need up to 18rem
+   (never past the line), set as the page's own words. */
+.lk-pill--open { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
+.lk-pill--open .lk-pill__tip {
+  display: block; position: static; flex: 1 1 100%; box-sizing: border-box; max-width: min(18rem, 100%); margin: 0.25rem 0 0; padding: 0;
+  text-align: start; text-transform: none; letter-spacing: normal; font-weight: 400; white-space: normal;
+  font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); background: none; border: 0;
+}
 
 /* ── 1 · The sheet head ───────────────────────────────────────────────────── */
 .lk-head { padding: 0.4rem 0 1rem; border-bottom: 3px double var(--_ink-strong); margin-bottom: 0.2rem; }
@@ -675,7 +708,7 @@
 .lk-entry__body { max-width: var(--lk-measure); min-width: 0; }
 .lk-entry__lead { font-size: var(--lk-t3); line-height: 1.45; }
 .lk-entry__name { font-weight: 700; color: var(--_ink); }
-a.lk-entry__name { text-decoration-color: var(--_hairline); }
+a.lk-entry__name { text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--_ink-secondary); }
 .lk-entry__parts { color: var(--_ink-secondary); }
 .lk-entry__parts::before { content: ' '; }
 .lk-entry__desc { font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin-top: 0.15rem; }
@@ -770,7 +803,7 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-rule { margin: 0.6rem 0; }
 
 /* ── 13 · The verbs, search as a ruled slip, the index tabs (the crisis tab black and red; the launch skin purple) ── */
-.lk-verb { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong); text-decoration: none; white-space: nowrap; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.lk-verb { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-strong); text-decoration: none; white-space: nowrap; min-height: 2.75rem; display: inline-flex; align-items: center; }
 /* A verb in a line of words does not make the line taller (unit K7, E-105 point 6 (b) (i)): in a paragraph its box is its
    words' height, and an unseen target 44 px tall, as wide as the verb and centred on it, keeps its press where it was. */
 p .lk-verb { min-height: 0; position: relative; }
@@ -779,7 +812,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 /* A verb handed an action (unit K2) is a button with the same drawing: every mark a button draws of its own undone here,
    before the launch drawing, which keeps its ground. */
 .lk-verb--act {
-  margin: 0; padding: 0; border: 0; background: none; font: inherit; font-family: var(--_sans); font-size: var(--lk-t5);
+  margin: 0; padding: 0; border: 0; background: none; font: inherit; font-family: var(--_sans); font-size: var(--lk-t4);
   font-weight: 700; line-height: inherit; letter-spacing: inherit; text-align: inherit; box-sizing: content-box; cursor: pointer;
   appearance: none;
 }
@@ -808,6 +841,8 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   display: block; width: 100%; box-sizing: border-box; padding: 0.55rem 0; margin: 0; border: 0; border-bottom: 1px solid var(--_ink-secondary);
   font-family: var(--_serif); font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); background: transparent;
 }
+.lk-search::placeholder { color: var(--_ink-secondary); opacity: 1; }
+.lk-search:placeholder-shown { text-overflow: ellipsis; }
 .lk-tabs { padding: 0.6rem 0 0; }
 /* The tabs handed a selection (unit K2) are buttons with the same drawing: every mark a button draws of its own undone
    here, before the tabs' own rules; the house's hover fill kept off the drawn grounds. */
@@ -817,29 +852,73 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 }
 .lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-tabs__group.is-on.sf-btn:hover:not(:disabled) { background-color: var(--_ground); }
-.lk-tabs__sub.is-crisis.sf-btn:hover:not(:disabled) { background-color: var(--lk-bar-ground); }
 /* The house's target floor (a11y.css: 24 px on anything with a tabIndex) outranks a tab's own size; a tab is already
    2.75rem high, so the tab's own sizes are held, as an anchor's are. */
 .lk-tabs .lk-tabs__group.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 0; }
 .lk-tabs .lk-tabs__sub.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 24px; }
 .lk-tabs__groups, .lk-tabs__subs { margin: 0; padding: 0; display: flex; }
-.lk-tabs__groups { gap: 0 0.25rem; border-bottom: 1px solid var(--_ink-strong); }
+/* THE ROW'S RULE (FIXES 6, (TB); the owner's word of 2026-12-19, "summary shouldn't have a line underneath it"). Measured: the
+   chosen main tab stood one pixel over a rule drawn as the row's border and covered it with its ground; where a pixel of the
+   screen is not a whole pixel of the page (a desk at 125 % or 150 %) the cover's edge and the rule's fell apart and a grey line
+   showed under the tab, and where the row scrolls sideways (a phone) the row clipped the tab at the inside of its border, so
+   the whole rule showed. NOW the rule is the row's own line one pixel above the foot of its box (the box one pixel taller, its
+   foot given back below, so nothing under it moves and the rule stands where it stood), and the chosen tab's own ground
+   reaches one pixel past it, inside the row's box: the rule is under its ground at every width and every scale. */
+.lk-tabs__groups {
+  gap: 0 0.25rem; padding-bottom: 2px; margin-bottom: -1px;
+  background: linear-gradient(var(--_ink-strong), var(--_ink-strong)) left bottom 1px / 100% 1px no-repeat;
+}
+.lk-tabs__groups > .lk-tabs__group.is-on { box-shadow: 0 1px 0 0 var(--_ground); }
+@media (forced-colors: active) { .lk-tabs__groups { padding-bottom: 0; margin-bottom: 0; border-bottom: 1px solid CanvasText; } }
 .lk-tabs__group {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; margin-bottom: -1px;
   font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); text-decoration: none;
   border: 1px solid transparent; border-bottom: 0;
 }
 .lk-page .lk-tabs__group { text-decoration: none; }
+/* THE CHOSEN MAIN TAB STANDS IN ITS THREE-SIDED BOX (CURES LOOK 3, unit (37); the owner's word of about 04:09 UTC on
+   2026-12-16, "the three sides tab borders for the main tabs and the blotch for the sub tabs"): its box of lines on three sides,
+   joined to the row's rule, on the ground, as before unit (15); (15)'s underline on the main row is gone. */
 .lk-tabs__group.is-on { color: var(--_ink); border-color: var(--_ink-strong); background: var(--_ground); }
-.lk-tabs__subs { gap: 0 1.3rem; padding: 0.15rem 0.2rem 0; }
+/* THE CHOSEN SUB TAB IS THE KIT'S BLACK BLOT (CURES LOOK 3, unit (37); the owner's word of about 03:56 UTC on 2026-12-16, the
+   chair's orders of 04:03, 04:08 and 04:10 UTC): no underline. Every sub tab, chosen or not, has the same room at its sides
+   (--_sub-pad), and the row's gap gives that room back, so no word moves, on choosing or against the old row. The row's own box
+   reaches past the column by the blot's side reach and the room, so the first and the last tabs' reach is not cut by its
+   sideways scroll, and the first word stands where it stood. */
+.lk-tabs { --_sub-pad: 0.65rem; --_sub-gap: 0rem; }
+.lk-tabs__subs {
+  gap: 0 var(--_sub-gap); padding: 0.15rem var(--blot-tight-rx, 0.5rem) 0;
+  margin: 0 calc(0.2rem - var(--blot-tight-rx, 0.5rem) - var(--_sub-pad));
+}
 .lk-tabs__sub {
   display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700;
-  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent;
+  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent; padding: 0 var(--_sub-pad);
 }
 .lk-page .lk-tabs__sub { text-decoration: none; }
-.lk-tabs__sub.is-on { color: var(--_ink); border-bottom-color: var(--_rubric); }
-.lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color: var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }
+/* The ink, as a plain box of the chosen ink until the blot's outline arrives (or wherever masks never do). */
+.lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { color: var(--oc-btn-blotchosenink); background-color: var(--oc-btn-blotchosen); }
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    /* the blot: exactly the tab's 2.75rem press box in height, past it at the sides by the tight reach alone, the tight outline */
+    .lk-tabs__sub.is-on { position: relative; isolation: isolate; }
+    /* until the outline arrives (blot.css) no patch and no box: the words in the chosen ink on the paper (BLOT EACH 1) */
+    .lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; color: var(--blot-chosen-on, var(--oc-btn-blotchosen)); }
+    .lk-tabs__sub.is-on::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
+      inset: 0 calc(0px - var(--blot-tight-rx, 0px));
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+    }
+  }
+}
+@media (forced-colors: active) { .lk-tabs__sub.is-on { border-bottom-color: CanvasText; } }
+/* THE CRISIS TAB IS DRAWN AS ITS SIBLINGS (CURES LOOK 2, unit (27); the owner's word of about 03:03 UTC on 2026-12-16: "change
+   crisis so that it is no longer a black box with red coloring but consistent with the rest"): no ground, no blot, no red word,
+   their weight; chosen, it takes their underline (`.lk-tabs__sub.is-on`). Its class `is-crisis` stays on the markup and draws nothing. */
 .lk-tabs__sub.is-launch { background: var(--lk-launch-ground); color: var(--lk-launch-ink); padding: 0 0.7rem; }
+/* NO HOVER SIGN ON A DARK GROUND (CURES LOOK 3, unit (37)(g); the chair's order of 05:19 UTC on 2026-12-16): a tab that keeps the
+   launch ground (War, Faith, when their switch is on) takes the link's sign in its own light ink, never the page's dark. */
+.lk-tabs__sub.is-launch { --sf-link-ink: var(--lk-launch-ink); }
 
 /* ── 14 · The rating and its two measures ─────────────────────────────────── */
 .lk-rating { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
@@ -892,9 +971,13 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-fold { border-top: 1px solid var(--_hairline); }
 .lk-fold__summary { list-style: none; cursor: pointer; padding: 0.6rem 0 0.35rem; }
 .lk-fold__summary::-webkit-details-marker { display: none; }
-.lk-fold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
-.lk-fold[open] > .lk-fold__summary::after { content: '▴'; }
+.lk-fold__summary::after { content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
+.lk-fold[open] > .lk-fold__summary::after { content: '▾'; }
 .lk-fold__body { padding: 0 0 0.7rem; }
+/* A fold opened (NO FOLDS 1): no control, no mark, no border; the words always shown. */
+.lk-fold.lk-fold--open { border-top: 0; }
+.lk-fold--open > .lk-fold__summary { cursor: auto; margin: 0; }
+.lk-fold--open > .lk-fold__summary::after { content: none; }
 
 
 /* The index tabs on a phone: the four groups share one row; the sub-tabs run on one line that scrolls. */
@@ -903,29 +986,103 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-tabs__subs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
 .lk-tabs__subs > .lk-tabs__sub { flex: none; }
 @media (max-width: 40rem) {
-  .lk-tabs__groups > .lk-tabs__group { flex: 1 1 0; }
+  /* the four main tabs share the row by their words' widths and the room left over in equal parts, so the words stand evenly
+     spaced and each stays inside its box (CURES LOOK 3, unit (37)) */
+  .lk-tabs__groups > .lk-tabs__group { flex: 1 1 auto; }
   .lk-tabs__group { justify-content: center; box-sizing: border-box; padding: 0 0.2rem; letter-spacing: 0.02em; }
-  .lk-tabs__subs { gap: 0 1rem; }
+  .lk-tabs { --_sub-pad: 0.55rem; --_sub-gap: 0rem; }
+}
+/* THE FOUR MAIN TABS FIT A PHONE (GALLERY VISITOR 1; the twenty-first chair's ruling of 18:01 UTC on 2026-12-16, (A)): a row of four
+   (a five-tab row scrolls, below) reaches the card's own width, each tab keeps 5 px of room a side inside its box, letter spacing 0,
+   and Community stands 8 px apart; under 390 px the letters are 12 px (the label floor; four 14 px words do not fit a card narrower
+   than 390 px's). Every page that draws the index of tabs takes it alike; the desk is as it was. */
+@media (max-width: 40rem) {
+  .lk-chrome-index .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) { margin-inline: calc(-1rem - 1px); gap: 0; justify-content: space-between; }
+  .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) > .lk-tabs__group { flex: 0 0 auto; padding: 0 5px; letter-spacing: 0; }
+  .lk-tabs__groups > .lk-tabs__group[id$="-group-community"] { margin-left: 8px; }
+}
+@media (max-width: 389px) {
+  .lk-tabs__groups > .lk-tabs__group { font-size: var(--lk-t5); } /* 12 px at a phone, the label floor */
+  .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) > .lk-tabs__group { padding: 0 4px; }
 }
 .lk-sechead + .lk-entry, .lk-sechead + section.lk-entry { border-top: 0; }
 
 /* ── The timeline (L3): one plain ruled line, a tick and its label at each point, no colour ── */
-.lk-timeline { margin: 0.4rem 0 0.9rem; max-width: 46rem; }
-.lk-timeline__track { position: relative; height: 3.1rem; margin: 0 1.5rem; }
-.lk-timeline__track::before { content: ''; position: absolute; left: 0; right: 0; top: 1.1rem; border-top: 1px solid var(--_ink-strong); }
-.lk-timeline__end {
-  position: absolute; top: 0; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--_ink-secondary); transform: translateX(-50%);
+.lk-timeline {
+  margin: 0.4rem 0 0.9rem; max-width: 46rem;
+  --_row: 1.2rem; --_up: var(--lk-up-phone, 0); --_down: var(--lk-down-phone, 0); --_line: calc(1.1rem + var(--_up) * var(--_row));
 }
-.lk-timeline__end--from { left: 0; }
-.lk-timeline__end--to { left: 100%; }
-.lk-timeline__end::after { content: ''; position: absolute; left: 50%; top: 1.1rem; height: 0.7rem; border-left: 1px solid var(--_ink-strong); }
+/* The rule starts and ends at the page's own margin, as every heading above it; the points keep one rem in from each end. */
+.lk-timeline__track { position: relative; height: calc(3.1rem + (var(--_up) + var(--_down)) * var(--_row)); margin: 0 1rem; }
+.lk-timeline__track::before { content: ''; position: absolute; left: -1rem; right: -1rem; top: var(--_line); border-top: 1px solid var(--_ink-strong); }
+.lk-timeline__end {
+  position: absolute; top: calc(var(--_line) - 1.1rem); font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--_ink-secondary);
+}
+.lk-timeline__end--from { left: -1rem; }
+.lk-timeline__end--to { right: -1rem; margin-right: -0.1em; }
+.lk-timeline__end::after { content: ''; position: absolute; left: 0; top: 1.1rem; height: 0.7rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline__end--to::after { left: auto; right: 0.1em; }
+/* A label stands in its row (Devices.jsx :: rowsOf): 1, 2, ... below the line, -1, -2, ... above it; its tick on the line. */
 .lk-timeline__tick {
-  position: absolute; left: var(--lk-at); top: 1.55rem; transform: translateX(-50%); white-space: nowrap;
+  --_at-row: var(--lk-row-phone, 1); --_below: clamp(0, var(--_at-row), 1);
+  position: absolute; left: var(--lk-at); transform: translateX(-50%); white-space: nowrap;
+  top: calc(var(--_line) + var(--_below) * (0.45rem + (var(--_at-row) - 1) * var(--_row)) + (1 - var(--_below)) * (var(--_at-row) * var(--_row) - 0.15rem));
   font-family: var(--_sans); font-size: var(--lk-t5); font-variant-numeric: tabular-nums; color: var(--_ink-strong);
 }
-.lk-timeline__tick::before { content: ''; position: absolute; left: 50%; top: -0.45rem; height: 0.45rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline__tick::before {
+  content: ''; position: absolute; left: 50%; height: 0.45rem; border-left: 1px solid var(--_ink-strong);
+  top: calc(0rem - var(--_below) * (0.45rem + (var(--_at-row) - 1) * var(--_row)) - (1 - var(--_below)) * (var(--_at-row) * var(--_row) - 0.15rem));
+}
+@container lkpage (min-width: 40rem) {
+  .lk-timeline { --_up: var(--lk-up-desk, 0); --_down: var(--lk-down-desk, 0); }
+  .lk-timeline__tick { --_at-row: var(--lk-row-desk, 1); }
+}
 .lk-timeline .lk-comma { margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+/* FIXES 7, i-26: a phone's timeline legend at the page's 14 px line (the token is 14 from 640; at 640 and wider not a pixel moves). */
+@media (max-width: 39.99rem) { .lk-timeline .lk-comma { font-size: var(--lk-t4); } }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+ * (20) The sub-tabs' row, where it scrolls sideways, fades into the paper at whichever edge has tabs beyond it (the
+ * row marks itself: organic/Devices.jsx, IndexTabs); an edge with nothing beyond it stands sharp. */
+.lk-tabs__subs[data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.lk-tabs__subs[data-more-start] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+}
+.lk-tabs__subs[data-more-start][data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+/* GALLERY VISITOR 1, unit (53): A ROW OF FIVE MAIN TABS (a listed Gallery settlement's page, its "Community" last) does not shrink
+   its tabs at a phone: it keeps their own size and spacing and scrolls sideways, fading at the edge that holds more, as the
+   sub-tabs' row does. A row of four is as it was. */
+@media (max-width: 40rem) {
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { overflow-x: auto; scrollbar-width: none; }
+  /* THE ROW ENDS IN THE MIDDLE OF A WORD (row 477), so that the fade shows there is more to the right: the room between the words
+     follows the width, so that the edge of the row stands in the middle of the fourth word on a phone and in the fifth on
+     a small tablet (the words' own widths, measured in the page's type). */
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 308.7px) / 7), 1.26rem); }
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) > .lk-tabs__group { flex: none; padding: 0 var(--group-room); letter-spacing: 0.06em; }
+  .lk-tabs__groups[data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start] {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start][data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+/* under 390 px, where the words are 12 px, and between a phone and a tablet (row 477, above) */
+@media (max-width: 389px) { .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 275.2px) / 7), 1.05rem); } }
+@media (min-width: 450px) and (max-width: 40rem) { .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 395.4px) / 9), 0.9rem); } }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    look.css — the LOOK SAMPLES' own apparatus (2026-12-05): the sample sheet, its notes and
@@ -1039,6 +1196,8 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-ledger-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2rem; }
 @container lkpage (min-width: 44rem) { .lk-ledger-lists { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .lk-ledger-lists .lk-roll__list { columns: 1; }
+/* Row 621: the settlement's own line under the two lists takes the space its other lines have. */
+.lk-ledger-lists ~ .lk-ledger-desk { margin-top: 1rem !important; }
 .lk-ledger-part { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--_hairline); }
 .lk-ledger-transit { color: var(--oc-ink-blue, #2a3a7a); }
 .lk-ledger-necessity { color: var(--_rubric); }
@@ -1052,7 +1211,8 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; margin: 0; border: 0; border-bottom: 2px solid transparent; background: none;
   font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-secondary); cursor: pointer;
 }
-.lk-ledger-filter[aria-pressed='true'] { color: var(--_ink); border-bottom-color: var(--_rubric); }
+/* LOOK 1, row L2: the chosen word is the chosen blot (EconomicsTab :: AS_CHOSEN); no line under it */
+.lk-ledger-filter[aria-pressed='true'] { border-bottom-color: transparent; padding: 0 0.6em; margin: 0 -0.6em; } /* the patch reaches past the word; the line does not move */
 .lk-ledger-flow { padding: 0.55rem 0; border-top: 1px solid var(--_hairline); }
 .lk-ledger-flow .lk-entry__parts { margin-left: 0.5em; color: var(--_ink-secondary); font-size: var(--lk-t4); }
 .lk-ledger-flow .lk-entry__desc p + p { margin-top: 0.25rem; }
@@ -1063,6 +1223,9 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
    plain word as printed, bold, at the small size: the same words, no capitals the page did not write. */
 .lk-ledger-page :is(.lk-head__label, .lk-group, .lk-entry__label, .lk-word, .lk-entry__key, .lk-fields__label,
   .lk-account__unit, .lk-schedule__th, .lk-roll__label, .lk-comma__label) { text-transform: none; letter-spacing: normal; }
+/* CENSUS 3, the floors (rows i-13, i-14, i-19, i-28): at a phone's width the clerk's word, the entry's label and the margin key,
+   printed above as plain words, stand at the page's 14 px line (--lk-t4, 14.03 px at 390); from 640 --lk-t5 is 14 already. */
+@media (max-width: 39.99rem) { .lk-ledger-page :is(.lk-entry__label, .lk-word, .lk-entry__key) { font-size: var(--lk-t4); } }
 
 /* look-f3.css: F3, the section list, its second cut (a sample, 2026-12-06, to the sixteenth chair's rulings). New selectors
    only, every one under .lk-f3. No new colour: the entries are the heads' names in the page's inks (body ink at rest; the
@@ -1184,7 +1347,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-rail__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
 .lk-rail__act { display: flex; flex-direction: column; }
 .lk-rail__line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; }
-.lk-rail__act .lk-verb { min-height: 2.25rem; color: var(--_ink-body); font-weight: 600; white-space: normal; }
+.lk-rail__act .lk-verb { color: var(--_ink-body); font-weight: 600; white-space: normal; }
 .lk-rail__act--main .lk-verb { color: var(--_ink); font-weight: 800; }
 .lk-rail__act--main .lk-verb__text { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .lk-rail__cost, .lk-rail__launch, .lk-rail__hint { font-family: var(--_sans); font-size: calc(var(--lk-t5) * 0.92); line-height: 1.35; }
@@ -1281,8 +1444,10 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
    or shadow; the seal is the town's own, drawn as the live bar draws it. The name wraps and is never cut.
    THE OWNER'S FACE (LOOK FRAME 5, unit C2, 2026-12-12), the samples' owner's bar promoted (look-rail.css): the kit's verbs in
    the bar's ink, their underline in its quiet ink; the choice of view at the bar's right on the name's line, the view shown
-   in the gold and not underlined; the five steps on a line of their own under a rule of the quiet ink, the current one in
-   the gold. No new colour.
+   in the gold and not underlined. No new colour. THE NAME FIRST (X-2 point 3 (a), DRAFT ACTIONS 6): no steps and no way back;
+   the seal follows the name on its line.
+   THE GROUND FADES ON A SETTLEMENT'S PAGE (DOSSIER GROUND 5; T-49 point 9 (a)): the ground is `--dark-bar-ground`, painted here
+   unless the page's sheet lays it aside (`--dark-bar-paint`) and draws it past the bar's box, faded (styles/siteWash.css, 6).
    THE PENCIL (LOOK FRAME 6, unit P, 2026-12-12; E-81 point 4 (i)): the rename primitive's pencil is not drawn in the bar, in no
    state, and its box takes no room in the name's line; one plain rule inside the name, the primitive not edited. */
 
@@ -1291,30 +1456,72 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   --lk-db-ink: #F3E7C6;
   --lk-db-gold: #D9B566;
   --lk-db-quiet: #C0AE8A;
+  --oc-entry: var(--lk-db-gold); /* on the dark ground the entry ink (the phase's chip "Saved", PhaseBadge) is the bar's state-word ink (LOOK 1, row L5) */
   --lk-t3: var(--oc-type-body);
   --lk-t5: var(--oc-type-uiS);
   --_sans: 'Nunito', system-ui, sans-serif;
   --_serif: 'Lora', 'Crimson Text', Georgia, serif;
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; padding: 0.8rem clamp(1rem, 3vw, 1.25rem);
-  background-color: var(--lk-db-ground); color: var(--lk-db-ink);
+  /* THE NAME'S LEFT EDGE ON THE SEARCH LINE'S (X-2 point 3 (a)): the search row's own inset, which is the kit page's side padding
+     (organicDevices.css `.lk-page`, clamp(1rem, 4cqi, 2.5rem)); the bar spans the search page's width, so 4% of it is 4cqi there
+     (CURES REDS 1: the inset moved from 0.5rem when the search became a page of the kit, LOOK CHROME 1) */
+  padding-left: clamp(1rem, 4%, 2.5rem);
+  --dark-bar-ground: var(--lk-db-ground); background-color: var(--dark-bar-paint, var(--lk-db-ground)); color: var(--lk-db-ink);
 }
 .lk-db__seal { display: inline-flex; flex: none; line-height: 0; }
 .lk-db__id { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
 .lk-db__name { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }
 .lk-db__name .editable-pencil { position: absolute; width: 0; overflow: hidden; visibility: hidden; }
-.lk-db__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
+.lk-db__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); color: var(--lk-db-quiet); }
 .lk-db__tier { font-weight: 700; text-transform: capitalize; }
 .lk-db .lk-word { color: var(--lk-db-gold); }
 .lk-db .lk-verb { color: var(--lk-db-ink); }
 .lk-db .lk-verb__text { text-decoration-color: var(--lk-db-quiet); }
 .lk-db__id--wide { flex: 1 1 auto; }
+.lk-db__end { flex: none; align-self: center; display: inline-flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; font-family: var(--_sans); font-size: max(var(--lk-t5), 0.875rem); color: var(--lk-db-quiet); } /* a Gallery visitor's page: the day it was shared and the count of views */
+/* A GALLERY VISITOR'S BAR (V3, the chair's order of 01:07 UTC on 2026-12-16): its dots are marks of the bar's own (`.lk-db__dot`,
+   organic/DossierBar.jsx); at 390 the day and the count, on a line of their own, begin at the facts' own left edge (the row's gap
+   parts them from the facts at the desk; no margin of their own). */
 .lk-db__nameline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; }
+.lk-db__name + .lk-db__seal { margin-left: -0.45rem; } /* the seal 0.75rem after the name (the line's gap less 0.45rem) */
 .lk-db__choice { margin: -0.7rem 0 -0.7rem auto; display: inline-flex; align-items: center; gap: 1rem; }
 .lk-db__choice .lk-verb[aria-pressed='true'], .lk-db__choice .lk-verb[aria-pressed='true'] .lk-verb__text { color: var(--lk-db-gold); text-decoration: none; }
-.lk-db__steps { flex-basis: 100%; list-style: none; margin: 0.4rem 0 0; padding: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
-  border-top: 1px solid var(--lk-db-quiet); font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
-.lk-db__n { font-weight: 700; margin-right: 0.3em; }
-.lk-db__step--here { color: var(--lk-db-gold); font-weight: 700; }
+/* A GALLERY VISITOR'S BAR, ITS MAKER (GALLERY VISITOR 1, unit (53)): at the bar's right end, "by", the maker's public name in the
+   bar's gold serif and the picture after it; the day, the views and the comments beneath, at the same right edge. */
+.lk-db__side { flex: none; align-self: center; display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem; }
+.lk-db__side .lk-db__end { align-self: flex-end; justify-content: flex-end; }
+.lk-db__maker { display: flex; align-items: center; gap: 0.5rem; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--lk-db-quiet); }
+.lk-db__makername { font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-gold); overflow-wrap: anywhere; }
+.lk-db__maker > a { display: inline-flex; align-items: center; gap: 0.5rem; }
+.lk-db__endlink { color: var(--lk-db-ink); text-decoration: underline; text-decoration-color: var(--lk-db-quiet); text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .lk-db__side { align-items: flex-start; }
+  .lk-db__side .lk-db__end { align-self: flex-start; justify-content: flex-start; }
+}
+/* THE MAKER'S PREVIEW (EDIT PAGE 6, (V3)): the one word "Preview", in the name's letters (size and weight) and the bar's own ink, at
+   the bar's right end on a desk and on its first line on a phone; whole, never cut, never on two lines */
+.lk-db__word { flex: none; margin-left: auto; align-self: center; overflow-wrap: normal; word-break: keep-all; hyphens: none; font-family: var(--_serif); font-size: var(--lk-t3); font-weight: 700; line-height: 1.2; color: var(--lk-db-ink); }
+@media (max-width: 640px) { .lk-db__word { order: -1; flex-basis: 100%; } }
+/* THE ONE ROW (FIXES 6, (BB); the owner's words of 2026-12-19, "just simplify it shorten it"): on every bar but a Gallery
+   visitor's, the name, the seal, the facts' words and the choice of view stand on one row (the name's line is laid open into
+   it; the choice keeps the row's right end); the seal is drawn at 30 px. "Last updated" stands at the bar's right end in the
+   visitor's end's letters, at its own width; where the row cannot hold it (a phone) it folds whole under the row at its left. */
+.lk-db__id--row { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 1.2rem; row-gap: 0.3rem; }
+.lk-db__id--row .lk-db__nameline { display: contents; }
+.lk-db__id--row .lk-db__choice { order: 1; }
+.lk-db__updated { flex: none; }
+/* CENSUS 3, the floors (rows i-16, i-24, i-29, i-30): the facts and the end of the bar at 14 px on a phone too
+   (max(--lk-t5, 14 px) above; from 640 the token is 14 already, so no wider width moves). */
+
+/* EVERY DOT BY ONE RULE (NEW WORDS 4, row 258): a fact carries its dot before it, 0.6rem of room on both sides; the row begins one dot
+   and its rooms further left and is cut there, so that a dot at the head of a line is not seen and none is left at the end of one. */
+.lk-db__row { --_dot: 1.4rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0; margin-left: calc(0px - var(--_dot)); clip-path: inset(-0.3rem -0.3rem -0.3rem var(--_dot)); }
+.lk-db__fact { display: inline-flex; align-items: baseline; }
+.lk-db__row > .lk-db__fact:first-child { padding-left: var(--_dot); }
+.lk-db__row .lk-db__dot { flex: none; width: var(--_dot); text-align: center; }
+
+/* the players' link: by whom it is shared, on the paper under the bar (NEW WORDS 4, row 265) */
+.lk-db__said { margin: 0; padding: 0.75rem 1rem 0 clamp(1rem, 4%, 2.5rem); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
 
 /* sectionList.css: THE SECTION LIST, the live component's sheet (LOOK FRAME 1, unit 1, 2026-12-11; organic/SectionList.jsx).
    The F3 sample's sheet (in the look's samples directory) promoted, every selector under .lk-sl, with the frame's two conditions:
@@ -1351,7 +1558,9 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   color: var(--_ink-body); text-decoration: none;
 }
 .lk-sl-list a:hover { text-decoration: underline; text-decoration-color: var(--_hairline); text-underline-offset: 0.16em; }
-/* R4 · the current entry: the names' ink, bold. */
+/* R4 · the current entry: the names' ink, bold, as merge 20 draws it (FIXES 6, (BK4); the twenty-fourth chair's ruling of 00:48 UTC on
+   2026-12-20: the owner's word "no bookmark ink blots at all" asked no blot, and the mark of where the reader is comes back; no blot
+   comes back with it (styles/blot.css keeps every press inside the bookmark without one). */
 .lk-sl-list a[aria-current] { color: var(--_ink); font-weight: 700; }
 
 /* R5 · the "Jump to" row: in the flow at the tab's head; it alone docks under the site's header once the head has gone. */
@@ -1363,7 +1572,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-sl-jump__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
 .lk-sl-jump__field { position: relative; flex: 1 1 auto; min-width: 0; }
 .lk-sl-jump__field::after {
-  content: '▾'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
+  content: '▴'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none;
   font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary);
 }
 .lk-sl-select {
@@ -1372,16 +1581,17 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   background: transparent; font-family: var(--_serif); font-size: 16px; color: var(--_ink); text-overflow: ellipsis;
 }
 
-/* R3 · the desk form, by THE LIST'S OWN CONTAINER: the margin always kept, so the column stands in the same place with a list
-   or without one. THE PIN IS THE RAIL'S (dossierRail.css, LOOK FRAME 7, unit R1): the list stands in the rail's column and
-   pins nothing of its own. */
+/* R3 · the desk form, by THE LIST'S OWN CONTAINER. NO MARGIN AND NO COLUMN IS KEPT FOR THE LIST, ON ANY FACE, WITH A LIST OR
+   WITHOUT ONE (the owner's word, 2026-12-14, FIRST SCREEN 1): the sheet stays one block and the page's column takes its whole
+   width. In the rail the list stands in the rail's panel, in the margin the rail's own sheet keeps where the rail stands
+   (dossierRail.css; FIRST SCREEN 2); alone, it stands at the head of the column. The list pins nothing of its own.
+   --lk-sl-panel is the margin's width, --lk-sl-gutter the panel's inner edge. */
 @container lksl (min-width: 60rem) {
-  .lk-sl-sheet { --lk-sl-margin: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); display: grid; grid-template-columns: var(--lk-sl-margin) minmax(0, 1fr); }
+  .lk-sl-sheet { --lk-sl-panel: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
   .lk-sl-list {
-    display: block; grid-column: 1; grid-row: 1; align-self: start; box-sizing: border-box;
+    display: block; box-sizing: border-box;
     padding: clamp(1.25rem, 2.5cqi, 2rem) 0.5rem 1rem var(--lk-sl-gutter);
   }
-  .lk-sl-column { grid-column: 2; grid-row: 1; }
   .lk-sl-jump { display: none; }
   .lk-sl .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
 }
@@ -1400,53 +1610,42 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
    corner or shadow. The header the rail docks under is the list's one property (--lk-sl-dock, sectionList.css). */
 
 .lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
+.lk-dr-pin { display: none; }
 .lk-dr { display: none; }
-/* THE RIBBON (E-65): the owner's picture in two layers, the shade under the band, each filling the box; drawn only while the rail
-   is shut; the lift's second copy of the shade at no strength at rest. Its red is the picture's own. Its name is spoken only
-   while shut. */
-.lk-dr__spoken { display: none; }
-.lk-dr__ribbon { display: none; position: relative; width: 54px; height: 24px; }
-.lk-dr__ribbon > img { position: absolute; left: 0; top: 0; display: block; width: 54px; height: 24px; }
-.lk-dr__lift { opacity: 0; }
+/* THE FOLDS (BOX FOLDS 1, F1 and F3): a part folded is its head line alone. The sections' head folds the list; the actions' head
+   folds every line after it. Read wherever the box stands (the box itself is drawn only on a desk, below). */
+.lk-dr > .lk-dr__head:not([open]) + .lk-dr__body > .lk-sl-list { display: none; }
+.lk-dr__actions > .lk-dr__head:not([open]) ~ * { display: none; }
 
-/* THE VERBS, in the rail and in the row's menu alike: one line each and no box (the kit's verb draws each). A running verb
-   shows its hint line, the progress words, at rest. */
+/* THE ACTIONS, in the rail and in the row's menu alike: one line each (organic/ActionLine.jsx and its sheet; DRAFT ACTIONS 7, S3,
+   X-2 point 3 (c)). IN THE BOX each line stands at the section links' pitch (26 px a line at 1,440), no hint line under it at rest;
+   a running action's progress words stand on its own line. IN THE ROW'S MENU (the phone) each line keeps its touch height. */
 .lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.lk-dr__act { display: flex; flex-direction: column; min-height: 2.25rem; justify-content: center; }
-/* UNIT V (the chair's ruling of 09:20 UTC): THE BUSY LINE IS DRAWN AT REST under its inert verb, in the flow, in the form of the
-   main verb's hint (the kit's rule for it), no ground and no edge; under the pointer and the focus it stays in the flow. The kit
-   hides a hint that is not the main verb's, and floats it under the pointer, by rules of three classes: these weigh four, so
-   they win in any order, and they set the place outright (position, left, top, width), so no custom property of the kit's
-   pointer rule moves the line. */
-.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
-.lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint {
-  display: block; flex-basis: 100%; position: static; left: auto; top: auto; z-index: auto; width: auto; max-width: var(--lk-measure);
-  padding: 0; border: 0; background: none; font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body);
-}
-/* UNIT V: A LAUNCH VERB IN THE RAIL AND IN THE ROW'S MENU IS DRAWN AS ITS SIBLINGS (E-52 point 2 (c)): no ground, no edge, no
-   padding of its own, the siblings' ink and their one underline; "Available at launch" stays after it, the kit's note. */
-/* UNIT V2 (the chair's ruling of 10:00 UTC): A SECOND LINE BINDS TO ITS OWN VERB. A verb's box is 44 px and its words 17, so a
-   line under the box stood midway between its verb and the next; the main verb's hint, the busy line and (in the rail, where it
-   stands under its verb) the note are drawn up into the foot of their verb's box, never pressable themselves (a press on the
-   verb's box lands on the verb). THE NOTE is a remark: the serif small type, regular, in the launch hue; in the narrow row's menu,
-   where it stands beside its verb, it stays there. */
-.lk-dr .lk-verbline--main > .lk-verb__hint, .lk-dr-row__menu .lk-verbline--main > .lk-verb__hint,
-.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint, .lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
-.lk-dr .lk-verbline > .lk-verb__note { margin-top: -0.65rem; pointer-events: none; }
-.lk-dr .lk-verbline > .lk-verb__note { flex-basis: 100%; }
-.lk-dr .lk-verb__note, .lk-dr-row__menu .lk-verb__note { font-family: var(--_serif); font-weight: 400; pointer-events: none; }
-.lk-dr .lk-verb--launch, .lk-dr-row__menu .lk-verb--launch { background: none; border: 0; padding: 0; }
-.lk-dr .lk-verb--launch .lk-verb__text, .lk-dr-row__menu .lk-verb--launch .lk-verb__text { color: inherit; text-decoration: underline 1px var(--_hairline); }
+.lk-dr__act { display: flex; flex-direction: column; max-width: 100%; min-width: 0; justify-content: center; }
+.lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { padding-block: 0; line-height: 2.75rem; }
+/* THE WORDS' FLOOR (CURES LOOK 1, unit (12)): an action's line is a pressed word, at the house's UI-large step (14 px at a phone, 15
+   at the desk), in the row's menu here and in the box beside its links (below); the line's own sheet (actionLine.css) is unchanged. */
+.lk-dr-row__menu .lk-act__press, .lk-dr-row__menu .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
 
 /* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
    which opens every verb. With no list the row holds "Actions" alone, at its right. */
 .lk-dr-row__more { position: relative; flex: none; margin-left: auto; }
 .lk-dr-row__ctl {
   list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
-  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+  font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-strong);
   text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
 }
 .lk-dr-row__ctl::-webkit-details-marker { display: none; }
+/* ITS MARK AT THE LINE'S RIGHT END (CURES LOOK 1, unit (6); X-8 point 6 (6)): the control is the kit's section fold by its two
+   classes (organic/DossierRail.jsx), so the ruled pair stands after the word as it stands everywhere else (organicDevices.css,
+   `.lk-secfold__summary::after`, never copied here): open the down-pointing triangle, folded the up-pointing one. The fold's own
+   rule and room are taken off; a room of 1.25rem parts the control from the "Jump to" field, whose own mark stands at the
+   field's right end and no longer reads as a mark before "Actions". */
+.lk-dr-row__more.lk-secfold { padding: 0 0 0 1.25rem; border: 0; }
+.lk-dr-row__ctl::after { margin-left: 0.35em; font-weight: 400; }
+/* AS WIDE AS ITS WORDS AND ITS MARK (EDIT TABS 8, unit (P45); the owner's picture 45): Edit mode's room for the marks' column at a
+   section fold's right (styles/editKit.css) is not this control's: it holds no marks, and the room took the "Jump to" field's. */
+.lk-dr-row__more > .lk-dr-row__ctl.lk-secfold__summary { padding-right: 0; }
 .lk-dr-row__menu {
   position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
   background-color: var(--_ground); border: 1px solid var(--_hairline);
@@ -1457,60 +1656,241 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
 }
 
-/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE RAIL ON THE LEFT, in the list's margin, pinned under the site's header, never running
-   past the window. */
+/* A DESK: THE BOOKMARKS OF THE DOSSIER, A BOX OUTSIDE THE SHEET, ATTACHED TO ITS SIDE AND STICKING OUT (FIRST SCREEN 3; the owner's
+   word of 2026-12-15, "the dossier should have its full with and then a box is attached to it from the side sticking out", in the
+   chair's message of 00:57 UTC). THE SHEET IS WHOLE: the page's column takes the frame's whole width at every state; nothing of
+   the sheet is cut away for the bookmarks. The pin is a grid item of no width standing at the sheet's side edge in the column's
+   own cell, sticky under the dark bar's foot (--lk-bm-top, handed by organic/DossierRail.jsx from the bar's own box, else the
+   site's header) to the sheet's foot; the box hangs from it outside the sheet, its near side on the sheet's edge (the card's
+   transparent pixel of border), as short as what it holds. ITS PAPER is the page's own tone (--sem-page-bg, the colour the ground's paper is drawn in past the sheet: one colour, the chair's T-34), whole under its words; its top,
+   its far side and its foot dissolve into the picture by the ground's own generated outline (`--wash-paper` and its bands,
+   styles/wash/wash-dossier.css, DOSSIER GROUND 1), painted as the box's border image past its box; the near side carries
+   nothing. THE BOX STANDS WHERE THE WINDOW HOLDS IT beside the sheet at the frame's floor (80rem): narrower, the frame's own
+   row (the list's "Jump to" row and its "Actions"). */
 @container lkdr (min-width: 60rem) {
-  .lk-dr {
-    display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock); z-index: 2;
-    max-height: calc(100vh - var(--lk-sl-dock)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-sl-gutter); background-color: var(--_ground);
-  }
-  /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
-  .lk-dr > details { flex: none; }
-  .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
-  .lk-dr > details > summary::-webkit-details-marker { display: none; }
-  .lk-dr__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
-  .lk-dr__hide {
-    margin: 0 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem;
-    font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
-    text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
-  }
-  /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
-     which stay whole. */
-  .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
-  .lk-dr > details:not([open]) + .lk-dr__body { display: none; }
-  .lk-dr .lk-sl-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
-  .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
-  .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
-  .lk-dr__actions > .lk-dr__label { display: block; margin: 0 0 0.25rem; }
-
-  /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
-     area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
-     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room. */
-  .lk-sl-sheet:has(> .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
-  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; }
-  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
-  .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
-  .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
-  .lk-dr > details:not([open]) .lk-dr__spoken {
-    display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-  .lk-dr > details:not([open]) .lk-dr__ribbon { display: block; }
-  /* THE LIFT (E-65 point 4): under a pointer or the keyboard's focus a second copy of the shade comes in at half strength and,
-     unless a person has asked for reduced motion, the band rises 1 px. */
-  .lk-dr > details:not([open]) > summary:hover .lk-dr__lift, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__lift { opacity: 0.5; }
-  @media (prefers-reduced-motion: no-preference) {
-    .lk-dr__band { transition: transform 120ms ease-out; }
-    .lk-dr > details:not([open]) > summary:hover .lk-dr__band, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__band { transform: translateY(-1px); }
+  @media (max-width: 79.99rem) {
+    .lk-sl-sheet > .lk-sl-jump { display: flex; }
   }
 }
+/* THE BOX STANDS AT EVERY WINDOW FROM 80rem (THE EQUAL BANDS, the owner's word in the chair's message of 04:15 UTC on 2026-12-15,
+   point (d)): at 1,280 the sheet is 832 wide, so the box asks a frame of 51rem, under the list's own 60rem; there the box's sheet
+   draws what the list's desk form draws (sectionList.css): the list shown in the box, the row hidden, the gutter, where a jump
+   lands. */
+@container lkdr (min-width: 51rem) {
+  @media (min-width: 80rem) {
+    .lk-sl-sheet:has(> .lk-dr-pin) { --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
+    .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-jump { display: none; }
+    .lk-sl:has(.lk-dr-pin) .lk-sl-column [id] { scroll-margin-top: calc(var(--lk-sl-dock) + 0.75rem); }
+    .lk-sl-sheet:has(> .lk-dr-pin) { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-column { grid-area: 1 / 1; overflow-x: hidden; overflow-x: clip; }
+    /* THE ONE SPOT (the twentieth chair's T-51 point 1 (g) (viii)): the box and its ribbon keep one spot on the screen from the first
+       pixel of scroll: the pin sticks at the box's rest top (--lk-bm-rest, the tab's first line at scroll 0, handed by the part with
+       the box's whole height --lk-bm-h). On a short window the box stands just high enough to fit whole between the header's foot
+       (or a pinned bar's, --lk-bm-top) and the footer strip's top, never above its own card, which clips it (--lk-bm-card); where
+       even that does not fit, its list (else its body) scrolls inside it. THE SPOT AT THE BAR'S FOOT (the owner's words of 2026-12-15,
+       X-2 point 3 (b); DRAFT ACTIONS 6, S2): the spot's top is the dark bar's foot as it stands at scroll 0 (--lk-bm-at, with the part's
+       one named offset); the pin still sticks at its own place, and the box is drawn that far above it. THE BOX'S WIDTH (the chair's
+   ruling of 20:17 UTC on S3): the width the part hands (--lk-bm-w: up to 13.5rem where the margin holds it), else its least. */
+    .lk-dr-pin {
+      display: block; grid-area: 1 / 1; justify-self: start; align-self: start; width: 0; height: 0;
+      --_bm-rest: var(--lk-bm-rest, var(--lk-bm-top, var(--lk-sl-dock))); --_bm-floor: var(--sf-footer-inset, 0px);
+      --_bm-spot: clamp(max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-bm-card, 0px), min(var(--lk-bm-clear, 0px), var(--lk-bm-at, var(--_bm-rest)), 100vh - var(--_bm-floor) - var(--lk-bm-least, 100vh))), 100vh - var(--_bm-floor) - var(--lk-bm-h, 0px), var(--lk-bm-at, var(--_bm-rest)));
+      position: sticky; top: var(--_bm-rest); z-index: 2;
+    }
+    .lk-dr[data-scrolls] > .lk-dr__body { overflow-y: auto; }
+    .lk-dr {
+      display: flex; flex-direction: column; position: absolute; top: calc(var(--_bm-spot) - var(--_bm-rest)); right: 1px; width: var(--lk-bm-w, var(--lk-bm-box)); box-sizing: border-box;
+      max-height: calc(100vh - var(--_bm-floor) - var(--_bm-spot)); padding: 0 var(--lk-sl-gutter) 0.25rem;
+      background-color: var(--sem-page-bg);
+      border-image: var(--wash-box-l) 0 fill / 0 / var(--wash-box-dt) 0 var(--wash-box-db) var(--wash-box-dl);
+    }
+    /* THE HEAD LINES (BOX FOLDS 1, F2): "Jump to" over the list and "Actions" over the actions, each the kit's section fold (its
+       pointer, its marker hidden, its 44 px target, ITS MARK: organicDevices.css, `.lk-secfold__summary::after`, never copied here),
+       the fold's own rule and room taken off; the line whole the one press target, its words at the left and the mark at the box's
+       right inner edge. The line under "Jump to" stands while the sections are open, so that folded the box keeps one hairline. */
+    .lk-dr .lk-dr__head { flex: none; padding: 0; border: 0; }
+    .lk-dr__head > summary { display: flex; align-items: center; gap: 0.75rem; }
+    .lk-dr__head > summary::after { margin-left: auto; }
+    .lk-dr > .lk-dr__head[open] > summary { border-bottom: 1px solid var(--_hairline); }
+    .lk-dr__label { font-family: var(--_sans); font-size: var(--oc-type-uiL); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+    /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
+       which stay whole. */
+    .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+    .lk-dr .lk-sl-list { display: block; flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
+    /* THE LIST HOLDS WHOLE LINES (CURES LOOK 3, unit (42)): the part ends the list's height under the last whole line, with the room
+       below it up to 1rem (`BM_LIST_FADE_REM`, handed as --lk-sl-fade); while more lies below, that band fades into the paper,
+       never a line cut hard. The keyboard's focus within the list lifts the fade. */
+    .lk-dr .lk-sl-list[data-more]:not(:has(:focus-visible)) {
+      -webkit-mask-image: linear-gradient(to bottom, currentColor calc(100% - var(--lk-sl-fade, 1rem)), transparent);
+      mask-image: linear-gradient(to bottom, currentColor calc(100% - var(--lk-sl-fade, 1rem)), transparent);
+    }
+    /* THE WORDS' FLOOR (CURES LOOK 1, unit (12)): the box's links and its action lines are pressed words, at the house's UI-large step (14 px at a phone,
+       15 at the desk); the list's own sheet keeps the label size where the list stands without the box */
+    .lk-dr .lk-sl-list a, .lk-dr .lk-act__press, .lk-dr .lk-act__press.sf-btn { font-size: var(--oc-type-uiL); }
+    .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
+    .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
+    .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
+    .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
+
+    /* AT THE PAGE'S END (T-26 point 2 (e); the owner: "it also fades out if the users scroll all the way to the bottom to see the
+       picture"): over the window's last 9rem of scroll the box fades to nothing, and at the end it can be neither seen, pressed nor
+       reached; it returns on the way up. DRIVEN BY THE PAGE'S OWN SCROLL TIMELINE, no script: the browser runs the opacity on its
+       compositor and turns the visibility once, at the end. Never while the keyboard's focus is within it. Where a person asks for
+       reduced motion nothing fades: the box is there, or (at the very end) it is not. A browser without scroll timelines keeps
+       the box. */
+    @supports (animation-timeline: scroll()) {
+      .lk-dr { animation: lk-dr-away linear both; animation-timeline: scroll(root block); animation-range: calc(100% - 9rem) 100%; }
+      .lk-dr:has(:focus-visible) { animation: none; } /* the keyboard's focus alone (T-39 point 3 (d)): a pointer's press holds nothing */
+      .lk-dr-frame[data-page-acts] .lk-dr { animation: none; } /* a page that edits, adds or changes ends with "Delete", and its "Save" stands in the box: there the box stays */
+      @media (prefers-reduced-motion: reduce) { .lk-dr { animation-timing-function: steps(1, jump-end); } }
+    }
+
+    /* THE SIDE, A PREFERENCE (T-26 point 2 (j)): at the right the pin stands at the sheet's right edge and the box hangs beyond it,
+       its free sides mirrored. The floating scroll buttons and the card of next steps stand at the window's lower
+       right corner: there the box ends short of them (its foot room) and its list scrolls within. */
+    .lk-dr-frame--right .lk-dr-pin { justify-self: end; --_bm-floor: 11.5rem; }
+    .lk-dr-frame--right .lk-dr {
+      right: auto; left: 1px;
+      max-height: calc(100vh - max(var(--_bm-spot), var(--lk-dr-top, 0px)) - var(--_bm-floor));
+      border-image: var(--wash-box-r) 0 fill / 0 / var(--wash-box-dt) var(--wash-box-dr) var(--wash-box-db) 0;
+    }
+  }
+}
+
+@keyframes lk-dr-away { to { opacity: 0; visibility: hidden; } }
+
+/* THE SHEET'S PLACE AND WIDTH ARE THE WINDOW'S ALONE (THE EQUAL BANDS, the owner's word in the chair's message of 04:15 UTC on
+   2026-12-15, in place of T-35 point 2 (b) and T-36 point 1's standing aside), on every face that draws the dossier's card, with
+   bookmarks or without, open or hidden, on every tab: THE SHEET IS CENTRED IN THE WINDOW IN BOTH STATES and never moves at a press.
+   Where the box stands the window keeps a band of the box's room on EACH side of the sheet, the box in the band on its own side
+   and the picture in the other, equal; the sheet takes its cap or what the two bands leave, whichever is less. The card's
+   horizontal clip goes to the tab's column while the box stands, so the box may stick out past the card.
+   ONE ELEMENT A FACE TAKES THE PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the card itself, or, on a face where a dark bar
+   and a notice line stand above the card and outside it (a made draft on Create, GenerateWizard.jsx), the wrapper that holds the
+   three, `.lk-sheet-place`, its cap handed as `--lk-sheet-cap`; the card inside such a wrapper fills it. So the bar, the line and
+   the card have one place and one width at every state. */
+/* THE BOX'S LEAST WIDTH (FIRST SCREEN 4, unit 4; the chair's T-35 point 4 (e)): 12rem, measured: the longest common entry on one
+   line, "Knowledge & information" in the list's own type (144 px), and the box's padding (48 px); the maker's longest action, "Edit
+   (Cartographer)", is 114 px. A longer entry wraps. Its far band keeps 2rem: the box's room, and the band on each side. */
+.lk-dossier-card, .lk-sheet-place { --lk-bm-box: 12rem; --lk-bm-room: calc(var(--lk-bm-box) + 2rem); }
+@media (min-width: 80rem) {
+  /* NO BOX ON THIS PAGE: the sheet centred at its cap or the room, whichever is less. */
+  .lk-dossier-card, .lk-sheet-place {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%));
+    box-sizing: border-box; width: var(--_lk-w);
+    margin-left: calc((100% - var(--_lk-w)) / 2);
+  }
+  /* WHERE THE BOX STANDS, OPEN OR HIDDEN (THE EQUAL BANDS; THE ONE RULE of T-36 point 1 (c)): the sheet's width is the same in both
+     states at every width, the lesser of its cap and the window less the box's room twice; centred, so the two bands are equal. */
+  .lk-dossier-card:where(:has(.lk-dr-frame--box)), .lk-sheet-place:where(:has(.lk-dr-frame--box)) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - 2 * var(--lk-bm-room));
+  }
+  .lk-sheet-place .lk-dossier-card { width: auto; margin-left: 0; }
+  .lk-dossier-card:has(.lk-sl-sheet > .lk-dr-pin) { overflow-x: visible; overflow-y: clip; }
+}
+/* A SAVED OR SHARED PAGE'S CARD, ITS PLACE (PAPER 4, unit (5)): the card's own parent takes the card's place and width by the
+   rules above, the card filling it, so the page's paper can lie under the card outside its clip (styles/siteWash.css). */
+:has(> .lk-dossier-card):not(.lk-sheet-place *) { --lk-bm-box: 12rem; --lk-bm-room: calc(var(--lk-bm-box) + 2rem); }
+@media (min-width: 80rem) {
+  :has(> .lk-dossier-card):not(.lk-sheet-place *) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%));
+    box-sizing: border-box; width: var(--_lk-w);
+    margin-left: calc((100% - var(--_lk-w)) / 2);
+  }
+  :has(> .lk-dossier-card .lk-dr-frame--box):not(.lk-sheet-place *) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - 2 * var(--lk-bm-room));
+  }
+}
+
+/* THE DOSSIER'S CARD (OutputContainer.jsx, `.lk-dossier-card`; FIRST SCREEN 2). ITS CLIP (T-24 point 2 (c)): it clips what stands
+   outside it, by the word that makes it no scroll container (so the frame's pins dock under the site's header), and a browser
+   that does not know that word keeps the older one. ITS PAPER IS THE GROUND'S (DOSSIER GROUND 1, `.dossier-ground`: the card's
+   own line and styles/siteWash.css, section 6), whole under the card; nothing here paints it (the meeting of the two lanes,
+   FIRST SCREEN 3, the chair's message of 00:57 UTC on 2026-12-15, point 8). */
+.lk-dossier-card { overflow: hidden; overflow: clip; }
 
 @media print {
   .lk-dr, .lk-dr-row__more { display: none !important; }
 }
 
+/* A GALLERY VISITOR'S PAGE (GALLERY VISITOR 1): "Report" a little apart from the lines above it; the vote's up arrow in the
+   quiet ink, and once pressed in the page's gold with its count in bold. */
+.lk-dr__act--apart { margin-top: 0.7rem; }
+.gv-vote { margin-left: 0.3rem; font-size: 0.85em; opacity: 0.7; }
+.lk-dr__act--on .gv-vote { color: var(--color-gold-500); opacity: 1; }
+.lk-dr__act--on .lk-act__state { font-weight: 800; }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (23) THE ROW'S MENU, THE PAGE'S PAPER LAID OVER THE TEXT: no thin square edge; the paper is the list's own ground, and it
+   dissolves at every side by the ground's own generated outlines of the desk box (`--wash-box-l` and `--wash-box-r`,
+   styles/wash/wash-dossier.css, never a hand-made edge), the two laid as one mask so that each side's fade is one of
+   theirs; the menu casts a soft shadow from that shape, in the page's deepest ink. The paper's room is wide enough that
+   no word stands in the fade. Each line keeps its 44 px target and stands on the next with no gap beyond it (the rule
+   near this file's head); no word, mark or press moves. */
+.lk-dr-row__menu {
+  background-color: transparent; border: 0; padding: 0;
+  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--oc-ink-deepest) 22%, transparent));
+}
+.lk-dr-row__menu > .lk-dr__verbs {
+  padding: 1.75rem 1.9rem; background-color: var(--_ground);
+  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
+  mask-image: var(--wash-box-l), var(--wash-box-r);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+
+/* ── CURES LOOK B 3 ─────────────────────────────────────────────────────────────────────────────────────────────────
+   (66) NO LETTER OF THE PAGE SHOWS THROUGH AN OPEN MENU (the chair's order of 12:12 UTC on 2026-12-16). The menu's paper
+   dissolves at its edge (CURES LOOK B 1's (23), above), and a dissolving edge over text let the text show through it. The
+   menu is now a ground of the page's own paper tone (`--_ground`, the colour of the paper it lies on, so it is not seen as a
+   shape): opaque under the whole list (but its top 2 px, where the menu hangs on the row's foot rule, which stays drawn), and
+   a room of it past the list at the sides and the foot that dissolves outward through a plain mask, so that no straight
+   line cuts the text beyond it. On it the blotched paper stands as before; its soft shadow is drawn from the same outline
+   (the same two generated masks) in the same deepest ink, at 13% (the drop shadow's 22% spread over its blur), a little
+   larger than the paper and 4 px lower, so that the outline's own fade makes the halo the drop shadow made. The blotched edge
+   stays; no word, line, mark or press moves. */
+.lk-dr-row__menu {
+  --_room: 1rem;
+  filter: none;
+  isolation: isolate;
+  margin-right: calc(0px - var(--_room));
+  width: calc(min(18rem, calc(100cqi - 2rem)) + 2 * var(--_room));
+  padding: 0 var(--_room) calc(var(--_room) + 0.25rem);
+  background: linear-gradient(to bottom, transparent 2px, var(--_ground) 2px);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
+    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--_room), black calc(100% - var(--_room)), transparent),
+    linear-gradient(to bottom, black calc(100% - var(--_room)), transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+@container lkdr (max-width: 29.99rem) {
+  .lk-dr-row__menu { margin: 0 calc(0px - var(--_room)); width: auto; }
+}
+.lk-dr-row__menu::before {
+  content: '';
+  position: absolute;
+  top: calc(4px - 0.15rem);
+  bottom: calc(var(--_room) + 0.25rem - 0.4rem - 4px);
+  left: calc(var(--_room) - 0.25rem);
+  right: calc(var(--_room) - 0.25rem);
+  z-index: -1;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--oc-ink-deepest) 13%, transparent);
+  -webkit-mask-image: var(--wash-box-l), var(--wash-box-r);
+  mask-image: var(--wash-box-l), var(--wash-box-r);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+
+/* THE HEAD LINES' ARROW AT THE RIGHT EDGE EVERYWHERE (NEW WORDS 4, row 233): the room Edit mode keeps at a heading's right for its
+   marks (editKit.css) is a heading's of the page, never the bookmark's. */
+.lk-dr .lk-dr__head > .lk-secfold__summary { padding-right: 0; }
+
 </style>
 </head>
 <body class="oc-sample-page" data-posture="desk">
-<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="B2 bar city players"><div class="lk-f3 lk-rail-page"><div class="oc-surface lk-f3-site" aria-hidden="true"></div><div class="lk-frame"><header class="lk-rail-host"><h1 class="lk-rail-host__title">Sanctamagnum</h1><p class="lk-rail-host__words">Shared with the players by A game master. This link is private; the town is not listed in the gallery through it.</p></header><div class="lk-db"><span class="lk-db__seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="38" height="38" class="oc-ornament-svg" role="presentation" aria-hidden="true" focusable="false"><g fill="none" stroke="#D8C8A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 34 L24 15"/><path d="M24 34 L18 17"/><path d="M24 34 L30 17"/><path d="M24 34 L14 22"/><path d="M24 34 L34 22"/><path d="M17 34 Q24 31 31 34"/><path d="M17 37 Q24 34 31 37"/></g></svg></span><div class="lk-db__id"><div class="lk-db__facts"><span class="lk-db__tier">City<span aria-hidden="true"> ·</span></span><span>8,770 pop.</span><span>River route</span><span class="lk-word">Insurgency</span></div></div></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__group" href="#summary">Summary</a><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#institutions">Institutions</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#services">Services</a><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#economics">Economics</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#resources">Resources</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#power">Power</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#defense">Defense</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#magic">Magic</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#viability">Outlook</a></div></nav></div><div class="lk-rail-mount"><div class="lk-dr-frame"><div class="oc-surface lk-sl"><div class="lk-sl-sheet"><aside class="lk-dr" aria-label="Economics"><details open=""><summary><span class="lk-dr__label" aria-hidden="true">Jump to</span><span class="lk-dr__hide">Hide</span><span class="lk-dr__spoken">Show sections</span><span class="lk-dr__ribbon" aria-hidden="true"><img class="lk-dr__shade" alt="" width="54" height="24" src="/brand/ribbon/ribbon-shadow.png"><img class="lk-dr__shade lk-dr__lift" alt="" width="54" height="24" src="/brand/ribbon/ribbon-shadow.png"><img class="lk-dr__band" alt="" width="54" height="24" src="/brand/ribbon/ribbon-body.png"></span></summary></details><div class="lk-dr__body"><nav class="lk-sl-list" aria-label="Economics"><ol class="lk-sl-list__entries"><li><a href="#economics-income" aria-current="location">Income sources</a></li><li><a href="#economics-trade">Trade profile</a></li><li><a href="#economics-food">Food security</a></li><li><a href="#economics-flows">Economic flows</a></li></ol></nav></div></aside><div class="lk-sl-jump"><label class="lk-sl-jump__row" for="lk-sl-jump_r_0_"><span class="lk-sl-jump__label">Jump to</span><span class="lk-sl-jump__field"><select id="lk-sl-jump_r_0_" class="lk-sl-select"><option value="#economics-income">Income sources</option><option value="#economics-trade">Trade profile</option><option value="#economics-food">Food security</option><option value="#economics-flows">Economic flows</option></select></span></label></div><div class="lk-sl-column"><div><article class="oc-surface lk-page lk-ledger-page"><section class="lk-ledger-head"><p class="lk-ledger-rating">Moderate</p><p class="lk-ledger-sub lk-i">Comfortable before the insurgency; Moderate while it lasts.</p><p class="lk-ledger-sub">Diversified — broad institutional economic base</p><p class="lk-ledger-sub">It gets about four fifths of what its work could yield.</p><dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade:</dt><dd class="lk-fields__value"><span class="lk-ledger-cap">river</span></dd></div></dl><p class="lk-ledger-under lk-i">With a little left over each year, Sanctamagnum gets by on a broad base of trades, and every year people argue over how to spend it.</p></section><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-income">Income sources: shares of the income listed</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colspan="2" scope="col">%</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Market Taxes</span><span class="lk-account__note">District-level duties on specialized goods; a major civic revenue stream across the urban districts.</span></th><td class="lk-account__fig">19</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">River Tolls</span><span class="lk-account__note">Tolls on river traffic, dock fees, and ferry rights.</span></th><td class="lk-account__fig">9</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Guild Fees</span><span class="lk-account__note">Annual licensing fees and fines levied by guild oversight.</span></th><td class="lk-account__fig">8</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Banking Fees</span><span class="lk-account__note">Interest income, currency exchange commissions, and safe deposit charges.</span></th><td class="lk-account__fig">6</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Property Rents</span><span class="lk-account__note">Ground rents on civic-owned buildings, stalls, and residential plots within the walls.</span></th><td class="lk-account__fig">6</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Court Fees &amp; Fines</span><span class="lk-account__note">Filing fees, fines levied on offenders, and fees for notarial and legal certification services.</span></th><td class="lk-account__fig">5</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Fish &amp; Preserved Produce</span><span class="lk-account__note">Fish is sold here, fresh or preserved.</span></th><td class="lk-account__fig">4</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Wool &amp; Textile Trade</span><span class="lk-account__note">Cloth is woven or finished here.</span></th><td class="lk-account__fig">4</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Grain Sales</span></th><td class="lk-account__fig">3</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Spellcasting Services</span><span class="lk-account__note">A busy market for spell services. Identification, augury, message sending, and contract-grade enchanting bring steady coin.</span></th><td class="lk-account__fig">3</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Apothecary &amp; Alchemy</span><span class="lk-account__note">An alchemical trade in reagents, preparations, and curative potions draws customers from surrounding settlements.</span></th><td class="lk-account__fig">2</td></tr></tbody></table></div></div></details><p class="lk-ledger-desk">In Sanctamagnum's dealings, the question of what magic can do comes up again with each new bargain. No amount of work in the country around Sanctamagnum brings up enough clay for what the place does with it: the shortfall is in the land, not in the hands.</p><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-trade">Trade profile</h2></summary><div class="lk-secfold__body"><div class="lk-ledger-lists"><div><div class="lk-roll"><p class="lk-roll__label">Exports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Alchemical reagents</span></li><li class="lk-roll__item"><span>Alchemical trade (potions, reagents)</span></li><li class="lk-roll__item"><span>Financial services (letters of credit)</span></li><li class="lk-roll__item"><span>Furs and pelts</span></li><li class="lk-roll__item"><span>Game meat</span></li><li class="lk-roll__item"><span>Hunting trophies</span></li><li class="lk-roll__item"><span>Legal services (contracts, notarial)</span></li><li class="lk-roll__item"><span>Magical identification</span></li><li class="lk-roll__item"><span>Magical item market</span></li><li class="lk-roll__item"><span>Medicinal herbs</span></li><li class="lk-roll__item"><span>Military contract services</span></li><li class="lk-roll__item"><span>Milled flour</span></li><li class="lk-roll__item"><span>Ritual components</span></li><li class="lk-roll__item"><span>Sacred wood</span></li><li class="lk-roll__item"><span>Scholarly services (research access, rare texts)</span></li><li class="lk-roll__item"><span>Spellcasting (minor)</span></li><li class="lk-roll__item"><span>Waterborne freight services (cargo, pilotage)</span></li><li class="lk-roll__item"><span>Wild honey</span></li></ul></div></div><div><div class="lk-roll"><p class="lk-roll__label">Imports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Clay and raw materials</span><span class="lk-mark">*</span></li><li class="lk-roll__item"><span>Cut stone and masonry</span></li><li class="lk-roll__item"><span>Incense and votive candles</span></li><li class="lk-roll__item"><span>Iron</span></li><li class="lk-roll__item"><span>Luxury materials</span></li><li class="lk-roll__item"><span>Luxury textiles and exotic goods</span></li><li class="lk-roll__item"><span>Paper materials</span></li><li class="lk-roll__item"><span>Precious metal veins</span><span class="lk-mark">*</span></li><li class="lk-roll__item"><span>Raw hides and animal products</span></li><li class="lk-roll__item"><span>Replacement arms and basic equipment</span></li><li class="lk-roll__item"><span>Wool</span></li></ul></div><p class="lk-key"><span class="lk-key__item"><span class="lk-mark lk-mark--key">*</span> Terrain cannot produce</span></p><p class="lk-ledger-line">Needed, and not brought in: salt.</p></div></div><p class="lk-ledger-desk">There is always something going out, and not always the same thing.</p><div class="lk-ledger-part"><div class="lk-roll"><p class="lk-roll__label">Produced locally</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Animal hides</span></li><li class="lk-roll__item"><span>Baked goods</span></li><li class="lk-roll__item"><span>Candles and wax</span></li><li class="lk-roll__item"><span>Education (basic)</span></li><li class="lk-roll__item"><span>Flour</span></li><li class="lk-roll__item"><span>Furs and pelts</span></li><li class="lk-roll__item"><span>Game meat</span></li><li class="lk-roll__item"><span>Grain</span></li><li class="lk-roll__item"><span>Guild-manufactured goods</span></li><li class="lk-roll__item"><span>Herbal remedies</span></li><li class="lk-roll__item"><span>Honey</span></li><li class="lk-roll__item"><span>Leather goods</span></li><li class="lk-roll__item"><span>Medicinal herbs</span></li><li class="lk-roll__item"><span>Potions and elixirs</span></li><li class="lk-roll__item"><span>Preserved foods</span></li><li class="lk-roll__item"><span>Religious services</span></li><li class="lk-roll__item"><span>Wild honey</span></li></ul></div></div></div></details><details class="lk-secfold" open=""><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-food">Food security</h2></summary><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colspan="2" scope="col">lbs/day</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Production</span></th><td class="lk-account__fig">10,766</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Imported</span></th><td class="lk-account__fig">6,638</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">By arcane provision</span></th><td class="lk-account__fig">41</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-ledger-need">Need</span></span></th><td class="lk-account__fig">17,540</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Short</span></th><td class="lk-account__fig">95</td></tr></tbody></table></div><p class="lk-ledger-line">Sanctamagnum grows about three parts in five of what it needs, and boats bring in nearly all the rest. Arcane provision makes up less than a fifth of what it needs. Between them, nearly every household is fed, and a bad season would leave some of them short.</p><p id="dossier-stores-economy-food-stores" class="lk-ledger-line">Stores: a granary, about nine months of grain.</p><p class="lk-ledger-line">The table is bread from the home fields, with the day's catch beside it. Market vendors and shared dining customs make food distribution visibly civic.</p></div></details><p class="lk-ledger-desk">There is enough food in Sanctamagnum, mostly. Portions have got smaller, and people have noticed.</p><p class="lk-ledger-desk">Sanctamagnum grows only part of what it eats; the rest comes in from the farms around it and from trade. Its food comes from more than one source, the grain harvest most of all, and together they do not quite cover what the city eats.</p><details class="lk-secfold"><summary class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-flows">Economic flows (37 active)</h2><span class="lk-pill"><button type="button" class="oc-m-press sf-btn lk-pill__press" aria-label="What this shows" aria-describedby="info-pill-what-is-made-here-and-what-it-depends-on" aria-expanded="false"><span class="lk-pill__q">?</span></button><span class="lk-pill__tip" id="info-pill-what-is-made-here-and-what-it-depends-on" role="tooltip">What is made here and what it depends on.</span></span></summary><div class="lk-secfold__body"><p class="lk-ledger-filters"><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="true">All (37)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Issues (14)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Productive (8)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Entrepôt (9)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:4px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Services (7)</button></p><h3 class="lk-group"><span class="lk-group__text">Arcane &amp; magical</span><span class="lk-group__count">2</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Magical Items &amp; Enchanting</span> <span class="lk-word">Strained</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Wizard's tower · Enchanter's shop · Scroll scribe</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Magical item market</span><span class="lk-comma__item">Weapon enchantment</span><span class="lk-comma__item">Armour warding</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Spellcasting Services</span> <span class="lk-word">Strained</span></p><div class="lk-entry__desc"><p>Contributes 3% of the income listed</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Wizard's tower</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Spellcasting (minor)</span><span class="lk-comma__item">Magical identification</span><span class="lk-comma__item">Enchanting services</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Defense &amp; security</span><span class="lk-group__count">3</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Adventuring &amp; Escort</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Multiple adventurers' guilds</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Armed escort</span><span class="lk-comma__item">Monster hunting services</span><span class="lk-comma__item">Dungeon clearance</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Fortifications</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Stone quarry</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> City walls and gates · Citadel</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Standing Garrison</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Law enforcement, patrol and investigation here depend on iron brought in, which a siege, a closed road or a blockade would cut off.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Garrison · Professional city watch</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Defence services</span><span class="lk-comma__item">Weapons training</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Entertainment &amp; culture</span><span class="lk-group__count">2</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Performance &amp; Theater</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Bardic college</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Performances</span><span class="lk-comma__item">Music and song</span><span class="lk-comma__item">Musical education</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Taverns &amp; Social Life</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Inns and taverns (district) · Public bathhouse</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Lodging</span><span class="lk-comma__item">Meals and drink</span><span class="lk-comma__item">Stabling</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Food security</span><span class="lk-group__count">3</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Brewing &amp; Malting</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cooper</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Grain &amp; Bread</span> <span class="lk-word">Running</span></p><div class="lk-entry__desc"><p>Contributes to <strong>Grain Sales</strong>, 3% of the income listed</p></div><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Mills</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Baked goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Hunting &amp; Trapping</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Tanner (established)</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Game meat</span><span class="lk-comma__item">Furs and pelts</span><span class="lk-comma__item">Hunting trophies</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Healing &amp; medicine</span><span class="lk-group__count">2</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Almshouse Care</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Almshouse</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Medical treatment</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Herbalism &amp; Remedies</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Wild foraging areas</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Apothecary district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Herbal remedies</span><span class="lk-comma__item">Potions and elixirs</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Knowledge &amp; information</span><span class="lk-group__count">3</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Intelligence &amp; Communications</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Research, document copying and sage consultation here depend on paper materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Post relay station · Sage's quarter</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Information brokerage</span><span class="lk-comma__item">Long-distance messages</span><span class="lk-comma__item">Intelligence services</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Maps &amp; Cartography</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cartographer's guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">News and information</span><span class="lk-comma__item">Maps and charts</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">News &amp; Public Information</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cartographer's guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">News and information</span><span class="lk-comma__item">Broadsheets</span><span class="lk-comma__item">Public proclamations</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Manufacturing &amp; crafts</span><span class="lk-group__count">5</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Beekeeping &amp; Wax</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Wild foraging areas</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Chandler</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Wild honey</span><span class="lk-comma__item">Candles and wax</span><span class="lk-comma__item">Medicinal honey</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Food Processing</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Bakers · Butchers</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Baked goods</span><span class="lk-comma__item">Preserved foods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Leather &amp; Hides</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Tanner (established) · Cobbler's guild · Furrier's district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Leather goods</span><span class="lk-comma__item">Guild-manufactured goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Leatherworking &amp; Cordwaining</span> <span class="lk-word">On a substitute</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Tanner (established) · Cobbler's guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Boots and shoes</span><span class="lk-comma__item">Saddles and harness</span><span class="lk-comma__item">Leather armour</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Luxury Goods</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Fine metalwork, armour crafting and weapon commission here depend on metal ore brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Specialized metalworkers · Luxury goods quarter</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Luxury manufactured goods</span><span class="lk-comma__item">Fine metalwork and jewelry</span><span class="lk-comma__item">Extreme luxury goods</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Religion &amp; civic</span><span class="lk-group__count">2</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Faith &amp; Worship</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Houses of worship · Multiple monasteries · Almshouse</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Religious services</span><span class="lk-comma__item">Education (basic)</span><span class="lk-comma__item">Poor relief</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Law &amp; Governance</span> <span class="lk-word">Operational</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Multiple courthouses · City hall</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Civil disputes</span><span class="lk-comma__item">Criminal trials</span><span class="lk-comma__item">Notary services</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Service economy</span><span class="lk-group__count">7</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Alchemical Trade</span> <span class="lk-word">Operational</span><span class="lk-entry__parts"><span> Export</span></span></p><div class="lk-entry__desc">Alchemical products &amp; services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> alchemist quarter</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Banking &amp; Finance</span> <span class="lk-word">Operational</span><span class="lk-entry__parts"><span> Export</span></span></p><div class="lk-entry__desc">Financial services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> banking houses</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Entertainment &amp; Culture</span> <span class="lk-word">Operational</span><span class="lk-entry__parts"><span> Export</span></span></p><div class="lk-entry__desc">Entertainment &amp; cultural tourism</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> bardic college</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Legal Services</span> <span class="lk-word">Operational</span><span class="lk-entry__parts"><span> Export</span></span></p><div class="lk-entry__desc">Legal services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> multiple courthouses</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Military Contracts</span> <span class="lk-word">Operational</span><span class="lk-entry__parts"><span> Export</span></span></p><div class="lk-entry__desc">Armed escort &amp; mercenary hire</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> professional city watch</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Port Revenue</span> <span class="lk-word">Operational</span><span class="lk-entry__parts"><span> Export</span></span></p><div class="lk-entry__desc">Waterborne freight services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> docks/port facilities</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Scholarly Revenue</span> <span class="lk-word">Operational</span><span class="lk-entry__parts"><span> Export</span></span></p><div class="lk-entry__desc">Research &amp; scholarly services</div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> sage's quarter</p></div></section><h3 class="lk-group"><span class="lk-group__text">Trade &amp; entrepôt</span><span class="lk-group__count">8</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Camel Caravan Trade</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Caravan masters' exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Overland freight revenue</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Caravan &amp; Overland Trade</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Caravan masters' exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Overland cargo transport</span><span class="lk-comma__item">Escorted caravan</span><span class="lk-comma__item">Pack animal hire</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Furs &amp; Pelts</span> <span class="lk-word">Running</span></p><div class="lk-entry__desc"><p class="lk-i">Furs travel from the hunting grounds through trading posts, and the settlements along the route profit from the trade.</p></div><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Furrier's district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Furs and pelts</span><span class="lk-comma__item">Leather goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Letters of Credit &amp; Finance</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Currency exchange, loans and letters of credit here depend on precious metals brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Banking houses</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Financial services</span><span class="lk-comma__item">International banking services</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">River Toll</span> <span class="lk-word">Entrepôt</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> River traffic</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Toll bridge · Coaching inn · Customs house</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Transit trade profit</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Silk &amp; Luxury Textiles</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Luxury clothing, fine jewellery and decorative goods here depend on luxury materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Luxury goods quarter · Merchant guilds</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Fine textiles</span><span class="lk-comma__item">Luxury manufactured goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Spices &amp; Dyes</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Luxury clothing, fine jewellery and decorative goods here depend on luxury materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Merchant guilds · Luxury goods quarter · Major annual fairs</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Rare spices and exotic dyes</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Storage &amp; Logistics</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Caravan masters' exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Cargo handling</span><span class="lk-comma__item">Goods storage</span></p><p></p></div></section></div></details><p class="lk-ledger-desk">Sanctamagnum has the hands for some of its work and not the goods that work starts from, and the hands alone cannot supply them.</p></article></div></div></div></div></div></div></div></div></div></main>
+<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="B2 bar city players"><div class="lk-f3 lk-rail-page"><div class="oc-surface lk-f3-site" aria-hidden="true"></div><div class="lk-frame"><header class="lk-rail-host"><h1 class="lk-rail-host__title">Sanctamagnum</h1><p class="lk-rail-host__words">Shared with the players by A game master. This private link is not listed in the Gallery.</p></header><div class="lk-db" data-dark-bar=""><span class="lk-db__seal" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30" class="oc-ornament-svg" role="presentation" aria-hidden="true" focusable="false"><g fill="none" stroke="#D8C8A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 34 L24 15"/><path d="M24 34 L18 17"/><path d="M24 34 L30 17"/><path d="M24 34 L14 22"/><path d="M24 34 L34 22"/><path d="M17 34 Q24 31 31 34"/><path d="M17 37 Q24 34 31 37"/></g></svg></span><div class="lk-db__id lk-db__id--row"><div class="lk-db__facts"><span class="lk-word">Insurgency</span></div></div></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__group" href="#summary">Summary</a><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div data-blot-set="true" class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#institutions">Institutions</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#services">Services</a><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#economics">Economics</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#resources">Resources</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#power">Power</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#defense">Defense</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#magic">Magic</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#viability">Outlook</a></div></nav></div><div class="lk-rail-mount"><div class="lk-dr-frame lk-dr-frame--box" style="--lk-bm-rest: 0px; --lk-bm-card: 0px; --lk-bm-h: 0px; --lk-bm-least: 0px;"><div class="oc-surface lk-sl"><div class="lk-sl-sheet"><div class="lk-dr-pin"><aside class="lk-dr" aria-label="Economics" style=""><details class="lk-dr__head lk-secfold" data-part="sections" open=""><summary class="lk-secfold__summary" aria-label="Jump to"><span class="lk-dr__label">Jump to</span></summary></details><div class="lk-dr__body"><nav class="lk-sl-list" aria-label="Economics"><ol class="lk-sl-list__entries"><li class="lk-sl-list__top"><a href="#top">Pages</a></li><li><a href="#economics-income" aria-current="location">Income sources</a></li><li><a href="#economics-trade">Trade profile</a></li><li><a href="#economics-food">Food security</a></li><li><a href="#economics-flows">Supply chains</a></li></ol></nav></div></aside></div><div class="lk-sl-jump"><label class="lk-sl-jump__row" for="lk-sl-jump-visit"><span class="lk-sl-jump__label">Jump to</span><span class="lk-sl-jump__field"><select id="lk-sl-jump-visit" class="lk-sl-select"><option value="#top">Pages</option><option value="#economics-income">Income sources</option><option value="#economics-trade">Trade profile</option><option value="#economics-food">Food security</option><option value="#economics-flows">Supply chains</option></select></span></label></div><div class="lk-sl-column"><div><article class="oc-surface lk-page lk-ledger-page"><section class="lk-ledger-head"><p class="lk-ledger-rating">Moderate</p><p class="lk-ledger-sub lk-i">Comfortable before the insurgency; Moderate while it lasts.</p><p class="lk-ledger-sub">Diversified: income from many sources</p><p class="lk-ledger-sub">It gets about four fifths of what its work could yield.</p><dl class="lk-fields"><div class="lk-fields__row"><dt class="lk-fields__label">Trade route:</dt><dd class="lk-fields__value"><span class="lk-ledger-cap">river</span></dd></div></dl><p class="lk-ledger-under lk-i">With a little left over each year, Sanctamagnum gets by on a broad base of trades, and every year people argue over how to spend it.</p></section><div class="lk-secfold"><div class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-income">Income sources: shares of the income listed</h2></div><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colspan="2" scope="col">%</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Market taxes</span><span class="lk-account__note">District-level duties on specialized goods; a major civic revenue stream across the urban districts.</span></th><td class="lk-account__fig">19</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">River tolls</span><span class="lk-account__note">Tolls on river traffic, dock fees, and ferry rights.</span></th><td class="lk-account__fig">9</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Guild fees</span><span class="lk-account__note">Annual licensing fees and fines levied by guild oversight.</span></th><td class="lk-account__fig">8</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Banking fees</span><span class="lk-account__note">Interest income, currency exchange commissions, and safe deposit charges.</span></th><td class="lk-account__fig">6</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Property rents</span><span class="lk-account__note">Ground rents on civic-owned buildings, stalls, and residential plots within the walls.</span></th><td class="lk-account__fig">6</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Court fees &amp; fines</span><span class="lk-account__note">Filing fees, fines levied on offenders, and fees for notarial and legal certification services.</span></th><td class="lk-account__fig">5</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Fish &amp; preserved produce</span><span class="lk-account__note">Fish is sold here, fresh or preserved.</span></th><td class="lk-account__fig">4</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Wool &amp; textile trade</span><span class="lk-account__note">Cloth is woven or finished here.</span></th><td class="lk-account__fig">4</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Grain sales</span></th><td class="lk-account__fig">3</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Spellcasting services</span><span class="lk-account__note">A busy market for spell services. Identification, augury, message sending, and contract-grade enchanting bring steady coin.</span></th><td class="lk-account__fig">3</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Apothecary &amp; alchemy</span><span class="lk-account__note">An alchemical trade in reagents, preparations, and curative potions draws customers from surrounding settlements.</span></th><td class="lk-account__fig">2</td></tr></tbody></table></div></div></div><p class="lk-ledger-desk">In Sanctamagnum's dealings, the question of what magic can do comes up again with each new bargain. No amount of work in the country around Sanctamagnum brings up enough clay for what the place does with it: the shortfall is in the land, not in the hands.</p><div class="lk-secfold"><div class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-trade">Trade profile</h2></div><div class="lk-secfold__body"><div class="lk-ledger-lists"><div><div class="lk-roll"><p class="lk-roll__label">Exports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Alchemical reagents</span></li><li class="lk-roll__item"><span>Alchemical trade (potions, reagents)</span></li><li class="lk-roll__item"><span>Financial services (letters of credit)</span></li><li class="lk-roll__item"><span>Furs and pelts</span></li><li class="lk-roll__item"><span>Game meat</span></li><li class="lk-roll__item"><span>Hunting trophies</span></li><li class="lk-roll__item"><span>Legal services (contracts, notarial)</span></li><li class="lk-roll__item"><span>Magical identification</span></li><li class="lk-roll__item"><span>Magical item market</span></li><li class="lk-roll__item"><span>Medicinal herbs</span></li><li class="lk-roll__item"><span>Military contract services</span></li><li class="lk-roll__item"><span>Milled flour</span></li><li class="lk-roll__item"><span>Ritual components</span></li><li class="lk-roll__item"><span>Sacred wood</span></li><li class="lk-roll__item"><span>Scholarly services (research access, rare texts)</span></li><li class="lk-roll__item"><span>Spellcasting (minor)</span></li><li class="lk-roll__item"><span>Waterborne freight services (cargo, pilotage)</span></li><li class="lk-roll__item"><span>Wild honey</span></li></ul></div></div><div><div class="lk-roll"><p class="lk-roll__label">Imports</p><ul class="lk-roll__list"><li class="lk-roll__item"><span>Clay and raw materials</span><span class="lk-mark">*</span></li><li class="lk-roll__item"><span>Cut stone and masonry</span></li><li class="lk-roll__item"><span>Incense and votive candles</span></li><li class="lk-roll__item"><span>Iron</span></li><li class="lk-roll__item"><span>Luxury materials</span></li><li class="lk-roll__item"><span>Luxury textiles and exotic goods</span></li><li class="lk-roll__item"><span>Paper materials</span></li><li class="lk-roll__item"><span>Precious metals</span><span class="lk-mark">*</span></li><li class="lk-roll__item"><span>Raw hides and animal products</span></li><li class="lk-roll__item"><span>Replacement arms and basic equipment</span></li><li class="lk-roll__item"><span>Wool</span></li></ul></div><p class="lk-key"><span class="lk-key__item"><span class="lk-mark lk-mark--key">*</span> Terrain cannot produce</span></p><p data-testid="economics-needs-not-met" class="lk-ledger-line">Needed, and not brought in: salt.</p></div></div><p class="lk-ledger-desk">There is always something going out, and not always the same thing.</p><div class="lk-ledger-part"><div class="lk-roll"><p class="lk-roll__label">Produced locally</p><ul class="lk-roll__list"><li class="lk-roll__item">Animal hides</li><li class="lk-roll__item">Baked goods</li><li class="lk-roll__item">Candles and wax</li><li class="lk-roll__item">Education (basic)</li><li class="lk-roll__item">Flour</li><li class="lk-roll__item">Furs and pelts</li><li class="lk-roll__item">Game meat</li><li class="lk-roll__item">Grain</li><li class="lk-roll__item">Guild-manufactured goods</li><li class="lk-roll__item">Herbal remedies</li><li class="lk-roll__item">Honey</li><li class="lk-roll__item">Leather goods</li><li class="lk-roll__item">Medicinal herbs</li><li class="lk-roll__item">Potions and elixirs</li><li class="lk-roll__item">Preserved foods</li><li class="lk-roll__item">Religious services</li><li class="lk-roll__item">Wild honey</li></ul></div></div></div></div><div class="lk-secfold"><div class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-food">Food security</h2></div><div class="lk-secfold__body"><div class="lk-account"><table class="lk-account__table"><thead><tr><th class="lk-account__unit" colspan="2" scope="col">lbs/day</th></tr></thead><tbody><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Production</span></th><td class="lk-account__fig">10,766</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Imported</span></th><td class="lk-account__fig">6,638</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">By arcane provision</span></th><td class="lk-account__fig">41</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name"><span class="lk-ledger-need">Need</span></span></th><td class="lk-account__fig">17,540</td></tr><tr class="lk-account__row"><th scope="row" class="lk-account__item"><span class="lk-account__name">Short</span></th><td class="lk-account__fig">95</td></tr></tbody></table></div><p class="lk-ledger-line">Sanctamagnum grows about three parts in five of what it needs, and boats bring in nearly all the rest. Arcane provision makes up a very small part of what it needs. Between them, nearly every household is fed, and a bad season would leave some of them short.</p><p id="dossier-stores-economy-food-stores" data-testid="economics-food-stores" class="lk-ledger-line">Stores: a granary, about nine months of grain.</p><p data-testid="economics-foodways" class="lk-ledger-line">The table is bread from the home fields, with the day's catch beside it. Market vendors and shared dining customs make food distribution visibly civic.</p></div></div><p data-testid="economics-food-security-line" class="lk-ledger-desk">There is enough food in Sanctamagnum, mostly. Portions have got smaller, and people have noticed.</p><p class="lk-ledger-desk">Sanctamagnum grows only part of what it eats; the rest comes in from the farms around it and from trade. Its food comes from more than one source, the grain harvest most of all, and together they do not quite cover what the city eats.</p><div class="lk-secfold"><div class="lk-sechead lk-secfold__summary"><h2 class="lk-sechead__text" id="economics-flows">Supply chains (37 active)</h2></div><div class="lk-secfold__body"><p class="lk-ledger-filters"><button type="button" class="oc-m-press sf-btn lk-ledger-filter sf-blot" data-sf-words="" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;--sf-btn-bg:transparent;color:var(--blot-on, var(--oc-ink-body));cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap;--blot-ink:var(--oc-btn-blotchosen);--blot-words:var(--oc-btn-blotchosenink)" aria-pressed="true">All (37)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" data-sf-words="" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Disrupted or at risk (14)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" data-sf-words="" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Running (15)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" data-sf-words="" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Service economy (7)</button><button type="button" class="oc-m-press sf-btn lk-ledger-filter" data-sf-words="" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;--sf-btn-bg:transparent;cursor:pointer;opacity:1;box-shadow:none;white-space:nowrap" aria-pressed="false">Transit (9)</button></p><h3 class="lk-group"><span class="lk-group__text">Arcane and magical</span><span class="lk-group__count">(2)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Magical items &amp; enchanting</span> <span class="lk-word">Strained</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Enchanter’s shop, Scroll scribe, Wizard’s tower</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Armour warding</span><span class="lk-comma__item">Magical item market</span><span class="lk-comma__item">Weapon enchantment</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Spellcasting services</span> <span class="lk-word">Strained</span></p><div class="lk-entry__desc"><p>Contributes 3% of the income listed.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Wizard’s tower</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Enchanting services</span><span class="lk-comma__item">Magical identification</span><span class="lk-comma__item">Spellcasting (minor)</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Defence and security</span><span class="lk-group__count">(3)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Adventuring &amp; escort</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Adventurers’ guilds</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Armed escort</span><span class="lk-comma__item">Dungeon clearance</span><span class="lk-comma__item">Monster hunting services</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Fortifications</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Stone quarry</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Citadel, City walls and gates</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Standing garrison</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Law enforcement, patrol and investigation here depend on iron brought in, which a siege, a closed road or a blockade would cut off.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cohorts of the watch, Garrison</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Defence services</span><span class="lk-comma__item">Weapons training</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Entertainment and culture</span><span class="lk-group__count">(2)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Performance &amp; theatre</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> College of music</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Music and song</span><span class="lk-comma__item">Musical education</span><span class="lk-comma__item">Performances</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Taverns &amp; social life</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Inns and taverns (district), Public baths</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Lodging</span><span class="lk-comma__item">Meals and drink</span><span class="lk-comma__item">Stabling</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Food security</span><span class="lk-group__count">(3)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Brewing &amp; malting</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cooper</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Grain &amp; bread</span> <span class="lk-word">Running</span></p><div class="lk-entry__desc"><p>Contributes to <strong>Grain sales</strong>, 3% of the income listed.</p></div><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Mills</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Baked goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Hunting &amp; trapping</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Tanner (established)</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Furs and pelts</span><span class="lk-comma__item">Game meat</span><span class="lk-comma__item">Hunting trophies</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Healing and medicine</span><span class="lk-group__count">(2)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Almshouse Care</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Almshouse</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Medical treatment</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Herbalism &amp; remedies</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Wild foraging areas</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Apothecary district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Herbal remedies</span><span class="lk-comma__item">Potions and elixirs</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Knowledge and information</span><span class="lk-group__count">(3)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Intelligence &amp; communications</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Research, document copying and sage consultation here depend on paper materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Post relay station, Sage’s quarter</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Information brokerage</span><span class="lk-comma__item">Intelligence services</span><span class="lk-comma__item">Long-distance messages</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Maps &amp; cartography</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Surveyors' guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Maps and charts</span><span class="lk-comma__item">News and information</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">News &amp; public information</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Surveyors' guild</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Broadsheets</span><span class="lk-comma__item">News and information</span><span class="lk-comma__item">Public proclamations</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Manufacturing and crafts</span><span class="lk-group__count">(5)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Beekeeping &amp; wax</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Wild foraging areas</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Chandler</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Candles and wax</span><span class="lk-comma__item">Medicinal honey</span><span class="lk-comma__item">Wild honey</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Food processing</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Grain fields</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Bakers, Butchers</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Baked goods</span><span class="lk-comma__item">Preserved foods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Leather &amp; hides</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cobbler’s guild, Furrier’s district, Tanner (established)</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Guild-manufactured goods</span><span class="lk-comma__item">Leather goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Leatherworking &amp; cordwaining</span> <span class="lk-word">On a substitute</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cobbler’s guild, Tanner (established)</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Boots and shoes</span><span class="lk-comma__item">Leather armour</span><span class="lk-comma__item">Saddles and harness</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Luxury goods</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Fine metalwork, armour crafting and weapon commission here depend on metal ore brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Luxury goods quarter, Specialized metalworkers</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Extreme luxury goods</span><span class="lk-comma__item">Fine metalwork and jewelry</span><span class="lk-comma__item">Luxury manufactured goods</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Religion and civic</span><span class="lk-group__count">(2)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Faith &amp; worship</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Almshouse, Houses of worship, Monasteries</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Education (basic)</span><span class="lk-comma__item">Poor relief</span><span class="lk-comma__item">Religious services</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Law &amp; governance</span> <span class="lk-word">Running</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Courthouses, Great council hall</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Civil disputes</span><span class="lk-comma__item">Criminal trials</span><span class="lk-comma__item">Notary services</span></p><p></p></div></section><h3 class="lk-group"><span class="lk-group__text">Service economy</span><span class="lk-group__count">(7)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Alchemical Trade</span> <span class="lk-word">Running</span><span class="lk-entry__parts"><span> Export</span></span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Alchemist quarter</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Alchemical products &amp; services</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Banking &amp; Finance</span> <span class="lk-word">Running</span><span class="lk-entry__parts"><span> Export</span></span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Banking houses</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Financial services</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Entertainment &amp; Culture</span> <span class="lk-word">Running</span><span class="lk-entry__parts"><span> Export</span></span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> College of music</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Entertainment &amp; cultural tourism</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Legal Services</span> <span class="lk-word">Running</span><span class="lk-entry__parts"><span> Export</span></span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Courthouses</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Legal services</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Military Contracts</span> <span class="lk-word">Running</span><span class="lk-entry__parts"><span> Export</span></span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Cohorts of the watch</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Armed escort &amp; mercenary hire</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Port Revenue</span> <span class="lk-word">Running</span><span class="lk-entry__parts"><span> Export</span></span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Docks and wharves</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Waterborne freight services</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Scholarly Revenue</span> <span class="lk-word">Running</span><span class="lk-entry__parts"><span> Export</span></span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Sage’s quarter</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> Research &amp; scholarly services</p></div></section><h3 class="lk-group"><span class="lk-group__text">Trade and transit</span><span class="lk-group__count">(8)</span></h3><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Camel caravan trade</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Caravan masters’ exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Overland freight revenue</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Caravan &amp; overland trade</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Caravan masters’ exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Escorted caravan</span><span class="lk-comma__item">Overland cargo transport</span><span class="lk-comma__item">Pack animal hire</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Furs &amp; pelts</span> <span class="lk-word">Running</span></p><div class="lk-entry__desc"><p class="lk-i">Furs travel from the hunting grounds through trading posts, and the settlements along the route profit from the trade.</p></div><p class="lk-entry__line"><span class="lk-entry__label">From:</span> Hunting grounds</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Furrier’s district</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Furs and pelts</span><span class="lk-comma__item">Leather goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Letters of credit &amp; finance</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Currency exchange, loans and letters of credit here depend on precious metals brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Banking houses</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Financial services</span><span class="lk-comma__item">International banking services</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">River toll</span> <span class="lk-word">Transit</span></p><p class="lk-entry__line"><span class="lk-entry__label">From:</span> River traffic</p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Customs house, Relay inn, Toll bridge</p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Silk &amp; luxury textiles</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Luxury clothing, fine jewellery and decorative goods here depend on luxury materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Luxury goods quarter, Merchant guilds</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Fine textiles</span><span class="lk-comma__item">Luxury manufactured goods</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Spices &amp; dyes</span> <span class="lk-word">Trade dependent</span></p><div class="lk-entry__desc"><p>Luxury clothing, fine jewellery and decorative goods here depend on luxury materials brought in.</p></div><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Luxury goods quarter, Major annual fairs, Merchant guilds</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Rare spices and exotic dyes</span></p><p></p></div></section><section class="lk-entry lk-ledger-flow"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Storage &amp; logistics</span> <span class="lk-word">Trade dependent</span></p><p class="lk-entry__line"><span class="lk-entry__label">Via:</span> Caravan masters’ exchange</p><p class="lk-entry__line"><span class="lk-entry__label">Outputs:</span> </p><p class="lk-comma"><span class="lk-comma__item">Cargo handling</span><span class="lk-comma__item">Goods storage</span></p><p></p></div></section></div></div><p class="lk-ledger-desk">Sanctamagnum has the hands for some of its work and not the goods that work starts from, and the hands alone cannot supply them.</p></article></div></div></div></div></div></div></div></div></div></main>
 </body>
 </html>

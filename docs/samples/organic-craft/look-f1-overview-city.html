@@ -34,6 +34,26 @@
   --oc-btn-border: #A6863C;
   --oc-btn-primary: #C9A24C;
   --oc-btn-primaryink: #1B1408;
+  --oc-btn-blotgold: #AE8222;
+  --oc-btn-blotgoldink: #1B1408;
+  --oc-btn-blotsepia: #A08060;
+  --oc-btn-blotsepiaink: #1B1408;
+  --oc-btn-blotred: #8B2E2E;
+  --oc-btn-blotredink: #FBF5E6;
+  --oc-btn-blotchosen: #1B1408;
+  --oc-btn-blotchosenink: #FBF5E6;
+  --oc-btn-blotwash: #E6DBC6;
+  --oc-btn-blotwashink: #6B5340;
+  --oc-btn-blotai: #5A6E82;
+  --oc-btn-blotaiink: #FBF5E6;
+  --oc-btn-blotaisolid: #435463;
+  --oc-btn-blotaisolidink: #FBF5E6;
+  --oc-btn-blotsuccess: #3F6831;
+  --oc-btn-blotsuccessink: #FBF5E6;
+  --oc-btn-blotwarning: #8A5212;
+  --oc-btn-blotwarningink: #FBF5E6;
+  --oc-btn-blotinfo: #2A3A7A;
+  --oc-btn-blotinfoink: #FBF5E6;
   --oc-field-btn-fill: #2C2416;
   --oc-field-btn-ink: #ECE0C6;
   --oc-field-btn-border: #907E56;
@@ -392,10 +412,14 @@
    ink beat per rank — no literal durations, ever). Content is fully in the DOM
    at t=0; blocks beyond rank 12 arrive together in the final rank, so the last
    block begins ≤ (ink/2)×13 = 1,170ms and settles ≤ 1,590ms — under the 2s law
-   at any block count. Reduced-motion: the document is simply present (below). */
-.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) both; }
+   at any block count. Reduced-motion: the document is simply present (below).
+   The fill is BACKWARDS, never `both`: once played, no transform is kept on the
+   wrapper or its blocks, so a layer the dossier opens fixed (the Tonight sheet,
+   a dialog, a drawer) is laid against the window, not carried with the page
+   (e2e/tonight-sheet-pinned.spec.js). */
+.oc-arrival { animation: oc-laydown var(--oc-motion-lay) var(--oc-ease-settle) backwards; }
 .oc-arrival > div > * {
-  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) both;
+  animation: oc-unfold var(--oc-motion-settle) var(--oc-ease-settle) backwards;
   animation-delay: calc(var(--oc-motion-ink) * var(--oc-arrival-i, 13) / 2);
 }
 .oc-arrival > div > *:nth-child(1)  { --oc-arrival-i: 2; }
@@ -597,7 +621,7 @@
   box-sizing: border-box; max-width: 75rem; margin: 0 auto;
 }
 .lk-page p { margin: 0; }
-.lk-page a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; text-decoration-color: var(--_hairline); }
+.lk-page a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--_ink-secondary); }
 .lk-page section, .lk-block { margin: 0; }
 .lk-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .lk-num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -610,14 +634,17 @@
 .lk-block:first-of-type { border-top: 0; }
 .lk-sechead { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.7rem; }
 .lk-sechead__text { font-family: var(--_serif); font-size: var(--lk-t2); font-weight: 700; color: var(--_ink); line-height: 1.2; margin: 0; }
-/* THE SECTION FOLD (unit K5; E-67 point 3 as E-68 point 2 amends it): a section whose head is its control, drawn by the
-   kit wherever it stands: its rule above, its room, its marker shut and open (the small fold's two marks), its pointer and its
-   target of 44 px. */
+/* THE SECTION (unit K5; E-67 point 3 as E-68 point 2 amends it): its rule above and its room, drawn by the kit wherever it
+   stands. A SETTLEMENT'S SECTION DOES NOT FOLD (CURES AFTER 12, unit C7; Z-15 point 5): its head is a plain heading, no pointer
+   and no mark; the head keeps its height of 44 px, so nothing moves but the mark. THE FOLD'S MARK, POINTER AND TARGET stand on
+   a disclosure alone: the bookmark's own two folds, "Jump to" and "Actions" (organic/DossierRail.jsx), which keep them to the
+   pixel. */
 .lk-secfold { padding: 1.2rem 0 0.9rem; border-top: 1px solid var(--_ink-strong); }
-.lk-secfold__summary { list-style: none; cursor: pointer; min-height: 2.75rem; margin: 0; }
-.lk-secfold__summary::-webkit-details-marker { display: none; }
-.lk-secfold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
-.lk-secfold[open] > .lk-secfold__summary::after { content: '▴'; }
+.lk-secfold__summary { min-height: 2.75rem; margin: 0; }
+details.lk-secfold > .lk-secfold__summary { list-style: none; cursor: pointer; }
+details.lk-secfold > .lk-secfold__summary::-webkit-details-marker { display: none; }
+details.lk-secfold > .lk-secfold__summary::after { content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+details.lk-secfold[open] > .lk-secfold__summary::after { content: '▾'; }
 .lk-secfold__body { padding-top: 0.4rem; }
 .lk-prose { max-width: var(--lk-measure); }
 .lk-prose p + p { margin-top: 0.6em; }
@@ -626,9 +653,9 @@
   float: left; font-size: 3.35em; line-height: 0.8; padding: 0.06em 0.08em 0 0; color: var(--_entry); font-weight: 700; font-style: normal;
 }
 
-/* The "?" pill (kept): the circle painted, its words in a tip. A real button (unit K1): hover, focus or a press shows
-   the words on the device's own state (lk-pill--open), placed inside the window by the device; typeset without a script,
-   hover or focus shows them as before (lk-pill--running is the device at work). */
+/* The "?" pill (kept): the circle painted, its words under it. A real button: a press unfolds the words in the page's own flow
+   right after the "?" (lk-pill--open), no layer, no box, no edge, no fill (POP-UPS 3, N2 and N3); typeset without a script (the
+   sample pages), hover or focus shows them as before (lk-pill--running is the device at work). */
 .lk-pill { position: relative; display: inline-flex; }
 .lk-pill__q {
   display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem;
@@ -643,14 +670,20 @@
 }
 .lk-pill__press.sf-btn, .lk-pill__press.sf-btn:hover:not(:disabled) { background: none; }
 .lk-pill__tip { display: none; }
-.lk-pill:not(.lk-pill--running):hover .lk-pill__tip, .lk-pill:not(.lk-pill--running):focus-within .lk-pill__tip,
-.lk-pill--open .lk-pill__tip {
+.lk-pill:not(.lk-pill--running):not(.lk-pill--open):hover .lk-pill__tip, .lk-pill:not(.lk-pill--running):not(.lk-pill--open):focus-within .lk-pill__tip {
   display: block; position: absolute; left: var(--lk-pill-x, 0); top: var(--lk-pill-y, 1.6rem); z-index: 2; margin: 0;
   box-sizing: border-box; width: var(--lk-pill-width, calc(18rem + 1.4rem + 2px)); max-width: none; height: auto; overflow: visible;
   padding: 0.5rem 0.7rem; inset-inline-end: auto; inset-block-end: auto;
   font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); background: var(--_panel); border: 1px solid var(--_hairline);
 }
-.lk-pill--open .lk-pill__tip:popover-open { position: fixed; }
+/* UNFOLDED: the "?" keeps its place at the line's end; the words stand under it in the flow, as wide as they need up to 18rem
+   (never past the line), set as the page's own words. */
+.lk-pill--open { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
+.lk-pill--open .lk-pill__tip {
+  display: block; position: static; flex: 1 1 100%; box-sizing: border-box; max-width: min(18rem, 100%); margin: 0.25rem 0 0; padding: 0;
+  text-align: start; text-transform: none; letter-spacing: normal; font-weight: 400; white-space: normal;
+  font-family: var(--_serif); font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); background: none; border: 0;
+}
 
 /* ── 1 · The sheet head ───────────────────────────────────────────────────── */
 .lk-head { padding: 0.4rem 0 1rem; border-bottom: 3px double var(--_ink-strong); margin-bottom: 0.2rem; }
@@ -675,7 +708,7 @@
 .lk-entry__body { max-width: var(--lk-measure); min-width: 0; }
 .lk-entry__lead { font-size: var(--lk-t3); line-height: 1.45; }
 .lk-entry__name { font-weight: 700; color: var(--_ink); }
-a.lk-entry__name { text-decoration-color: var(--_hairline); }
+a.lk-entry__name { text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--_ink-secondary); }
 .lk-entry__parts { color: var(--_ink-secondary); }
 .lk-entry__parts::before { content: ' '; }
 .lk-entry__desc { font-size: var(--lk-t4); line-height: 1.55; color: var(--_ink-body); margin-top: 0.15rem; }
@@ -770,7 +803,7 @@ a.lk-entry__name { text-decoration-color: var(--_hairline); }
 .lk-rule { margin: 0.6rem 0; }
 
 /* ── 13 · The verbs, search as a ruled slip, the index tabs (the crisis tab black and red; the launch skin purple) ── */
-.lk-verb { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong); text-decoration: none; white-space: nowrap; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.lk-verb { font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; color: var(--_ink-strong); text-decoration: none; white-space: nowrap; min-height: 2.75rem; display: inline-flex; align-items: center; }
 /* A verb in a line of words does not make the line taller (unit K7, E-105 point 6 (b) (i)): in a paragraph its box is its
    words' height, and an unseen target 44 px tall, as wide as the verb and centred on it, keeps its press where it was. */
 p .lk-verb { min-height: 0; position: relative; }
@@ -779,7 +812,7 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 /* A verb handed an action (unit K2) is a button with the same drawing: every mark a button draws of its own undone here,
    before the launch drawing, which keeps its ground. */
 .lk-verb--act {
-  margin: 0; padding: 0; border: 0; background: none; font: inherit; font-family: var(--_sans); font-size: var(--lk-t5);
+  margin: 0; padding: 0; border: 0; background: none; font: inherit; font-family: var(--_sans); font-size: var(--lk-t4);
   font-weight: 700; line-height: inherit; letter-spacing: inherit; text-align: inherit; box-sizing: content-box; cursor: pointer;
   appearance: none;
 }
@@ -808,6 +841,8 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
   display: block; width: 100%; box-sizing: border-box; padding: 0.55rem 0; margin: 0; border: 0; border-bottom: 1px solid var(--_ink-secondary);
   font-family: var(--_serif); font-size: var(--lk-t4); font-style: italic; color: var(--_ink-secondary); background: transparent;
 }
+.lk-search::placeholder { color: var(--_ink-secondary); opacity: 1; }
+.lk-search:placeholder-shown { text-overflow: ellipsis; }
 .lk-tabs { padding: 0.6rem 0 0; }
 /* The tabs handed a selection (unit K2) are buttons with the same drawing: every mark a button draws of its own undone
    here, before the tabs' own rules; the house's hover fill kept off the drawn grounds. */
@@ -817,29 +852,73 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 }
 .lk-tabs__tab--act.sf-btn:hover:not(:disabled) { background-color: transparent; }
 .lk-tabs__group.is-on.sf-btn:hover:not(:disabled) { background-color: var(--_ground); }
-.lk-tabs__sub.is-crisis.sf-btn:hover:not(:disabled) { background-color: var(--lk-bar-ground); }
 /* The house's target floor (a11y.css: 24 px on anything with a tabIndex) outranks a tab's own size; a tab is already
    2.75rem high, so the tab's own sizes are held, as an anchor's are. */
 .lk-tabs .lk-tabs__group.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 0; }
 .lk-tabs .lk-tabs__sub.lk-tabs__tab--act[tabindex] { min-height: 2.75rem; min-width: 24px; }
 .lk-tabs__groups, .lk-tabs__subs { margin: 0; padding: 0; display: flex; }
-.lk-tabs__groups { gap: 0 0.25rem; border-bottom: 1px solid var(--_ink-strong); }
+/* THE ROW'S RULE (FIXES 6, (TB); the owner's word of 2026-12-19, "summary shouldn't have a line underneath it"). Measured: the
+   chosen main tab stood one pixel over a rule drawn as the row's border and covered it with its ground; where a pixel of the
+   screen is not a whole pixel of the page (a desk at 125 % or 150 %) the cover's edge and the rule's fell apart and a grey line
+   showed under the tab, and where the row scrolls sideways (a phone) the row clipped the tab at the inside of its border, so
+   the whole rule showed. NOW the rule is the row's own line one pixel above the foot of its box (the box one pixel taller, its
+   foot given back below, so nothing under it moves and the rule stands where it stood), and the chosen tab's own ground
+   reaches one pixel past it, inside the row's box: the rule is under its ground at every width and every scale. */
+.lk-tabs__groups {
+  gap: 0 0.25rem; padding-bottom: 2px; margin-bottom: -1px;
+  background: linear-gradient(var(--_ink-strong), var(--_ink-strong)) left bottom 1px / 100% 1px no-repeat;
+}
+.lk-tabs__groups > .lk-tabs__group.is-on { box-shadow: 0 1px 0 0 var(--_ground); }
+@media (forced-colors: active) { .lk-tabs__groups { padding-bottom: 0; margin-bottom: 0; border-bottom: 1px solid CanvasText; } }
 .lk-tabs__group {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; margin-bottom: -1px;
   font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--_ink-secondary); text-decoration: none;
   border: 1px solid transparent; border-bottom: 0;
 }
 .lk-page .lk-tabs__group { text-decoration: none; }
+/* THE CHOSEN MAIN TAB STANDS IN ITS THREE-SIDED BOX (CURES LOOK 3, unit (37); the owner's word of about 04:09 UTC on
+   2026-12-16, "the three sides tab borders for the main tabs and the blotch for the sub tabs"): its box of lines on three sides,
+   joined to the row's rule, on the ground, as before unit (15); (15)'s underline on the main row is gone. */
 .lk-tabs__group.is-on { color: var(--_ink); border-color: var(--_ink-strong); background: var(--_ground); }
-.lk-tabs__subs { gap: 0 1.3rem; padding: 0.15rem 0.2rem 0; }
+/* THE CHOSEN SUB TAB IS THE KIT'S BLACK BLOT (CURES LOOK 3, unit (37); the owner's word of about 03:56 UTC on 2026-12-16, the
+   chair's orders of 04:03, 04:08 and 04:10 UTC): no underline. Every sub tab, chosen or not, has the same room at its sides
+   (--_sub-pad), and the row's gap gives that room back, so no word moves, on choosing or against the old row. The row's own box
+   reaches past the column by the blot's side reach and the room, so the first and the last tabs' reach is not cut by its
+   sideways scroll, and the first word stands where it stood. */
+.lk-tabs { --_sub-pad: 0.65rem; --_sub-gap: 0rem; }
+.lk-tabs__subs {
+  gap: 0 var(--_sub-gap); padding: 0.15rem var(--blot-tight-rx, 0.5rem) 0;
+  margin: 0 calc(0.2rem - var(--blot-tight-rx, 0.5rem) - var(--_sub-pad));
+}
 .lk-tabs__sub {
   display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--_sans); font-size: var(--lk-t4); font-weight: 700;
-  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent;
+  color: var(--_ink-secondary); text-decoration: none; border-bottom: 2px solid transparent; padding: 0 var(--_sub-pad);
 }
 .lk-page .lk-tabs__sub { text-decoration: none; }
-.lk-tabs__sub.is-on { color: var(--_ink); border-bottom-color: var(--_rubric); }
-.lk-tabs__sub.is-crisis { background: var(--lk-bar-ground); color: var(--lk-crisis-red); padding: 0 0.7rem; font-weight: 800; }
+/* The ink, as a plain box of the chosen ink until the blot's outline arrives (or wherever masks never do). */
+.lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { color: var(--oc-btn-blotchosenink); background-color: var(--oc-btn-blotchosen); }
+@supports ((mask-image: none) or (-webkit-mask-image: none)) {
+  @media not (forced-colors: active) {
+    /* the blot: exactly the tab's 2.75rem press box in height, past it at the sides by the tight reach alone, the tight outline */
+    .lk-tabs__sub.is-on { position: relative; isolation: isolate; }
+    /* until the outline arrives (blot.css) no patch and no box: the words in the chosen ink on the paper (BLOT EACH 1) */
+    .lk-tabs__sub.is-on, .lk-tabs__sub.is-on.sf-btn:hover:not(:disabled) { background-color: transparent; color: var(--blot-chosen-on, var(--oc-btn-blotchosen)); }
+    .lk-tabs__sub.is-on::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none; background-color: var(--oc-btn-blotchosen);
+      inset: 0 calc(0px - var(--blot-tight-rx, 0px));
+      -webkit-mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+      mask: var(--blot-own-tight, var(--blot-tight-2, linear-gradient(transparent, transparent))) 0 0 / 100% 100% no-repeat;
+    }
+  }
+}
+@media (forced-colors: active) { .lk-tabs__sub.is-on { border-bottom-color: CanvasText; } }
+/* THE CRISIS TAB IS DRAWN AS ITS SIBLINGS (CURES LOOK 2, unit (27); the owner's word of about 03:03 UTC on 2026-12-16: "change
+   crisis so that it is no longer a black box with red coloring but consistent with the rest"): no ground, no blot, no red word,
+   their weight; chosen, it takes their underline (`.lk-tabs__sub.is-on`). Its class `is-crisis` stays on the markup and draws nothing. */
 .lk-tabs__sub.is-launch { background: var(--lk-launch-ground); color: var(--lk-launch-ink); padding: 0 0.7rem; }
+/* NO HOVER SIGN ON A DARK GROUND (CURES LOOK 3, unit (37)(g); the chair's order of 05:19 UTC on 2026-12-16): a tab that keeps the
+   launch ground (War, Faith, when their switch is on) takes the link's sign in its own light ink, never the page's dark. */
+.lk-tabs__sub.is-launch { --sf-link-ink: var(--lk-launch-ink); }
 
 /* ── 14 · The rating and its two measures ─────────────────────────────────── */
 .lk-rating { display: inline-flex; align-items: center; gap: 0.6rem; white-space: nowrap; }
@@ -892,9 +971,13 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-fold { border-top: 1px solid var(--_hairline); }
 .lk-fold__summary { list-style: none; cursor: pointer; padding: 0.6rem 0 0.35rem; }
 .lk-fold__summary::-webkit-details-marker { display: none; }
-.lk-fold__summary::after { content: '▾'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
-.lk-fold[open] > .lk-fold__summary::after { content: '▴'; }
+.lk-fold__summary::after { content: '▴'; font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); margin-left: 0.5em; }
+.lk-fold[open] > .lk-fold__summary::after { content: '▾'; }
 .lk-fold__body { padding: 0 0 0.7rem; }
+/* A fold opened (NO FOLDS 1): no control, no mark, no border; the words always shown. */
+.lk-fold.lk-fold--open { border-top: 0; }
+.lk-fold--open > .lk-fold__summary { cursor: auto; margin: 0; }
+.lk-fold--open > .lk-fold__summary::after { content: none; }
 
 
 /* The index tabs on a phone: the four groups share one row; the sub-tabs run on one line that scrolls. */
@@ -903,29 +986,103 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 .lk-tabs__subs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
 .lk-tabs__subs > .lk-tabs__sub { flex: none; }
 @media (max-width: 40rem) {
-  .lk-tabs__groups > .lk-tabs__group { flex: 1 1 0; }
+  /* the four main tabs share the row by their words' widths and the room left over in equal parts, so the words stand evenly
+     spaced and each stays inside its box (CURES LOOK 3, unit (37)) */
+  .lk-tabs__groups > .lk-tabs__group { flex: 1 1 auto; }
   .lk-tabs__group { justify-content: center; box-sizing: border-box; padding: 0 0.2rem; letter-spacing: 0.02em; }
-  .lk-tabs__subs { gap: 0 1rem; }
+  .lk-tabs { --_sub-pad: 0.55rem; --_sub-gap: 0rem; }
+}
+/* THE FOUR MAIN TABS FIT A PHONE (GALLERY VISITOR 1; the twenty-first chair's ruling of 18:01 UTC on 2026-12-16, (A)): a row of four
+   (a five-tab row scrolls, below) reaches the card's own width, each tab keeps 5 px of room a side inside its box, letter spacing 0,
+   and Community stands 8 px apart; under 390 px the letters are 12 px (the label floor; four 14 px words do not fit a card narrower
+   than 390 px's). Every page that draws the index of tabs takes it alike; the desk is as it was. */
+@media (max-width: 40rem) {
+  .lk-chrome-index .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) { margin-inline: calc(-1rem - 1px); gap: 0; justify-content: space-between; }
+  .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) > .lk-tabs__group { flex: 0 0 auto; padding: 0 5px; letter-spacing: 0; }
+  .lk-tabs__groups > .lk-tabs__group[id$="-group-community"] { margin-left: 8px; }
+}
+@media (max-width: 389px) {
+  .lk-tabs__groups > .lk-tabs__group { font-size: var(--lk-t5); } /* 12 px at a phone, the label floor */
+  .lk-tabs__groups:not(:has(> .lk-tabs__group:nth-child(5))) > .lk-tabs__group { padding: 0 4px; }
 }
 .lk-sechead + .lk-entry, .lk-sechead + section.lk-entry { border-top: 0; }
 
 /* ── The timeline (L3): one plain ruled line, a tick and its label at each point, no colour ── */
-.lk-timeline { margin: 0.4rem 0 0.9rem; max-width: 46rem; }
-.lk-timeline__track { position: relative; height: 3.1rem; margin: 0 1.5rem; }
-.lk-timeline__track::before { content: ''; position: absolute; left: 0; right: 0; top: 1.1rem; border-top: 1px solid var(--_ink-strong); }
-.lk-timeline__end {
-  position: absolute; top: 0; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--_ink-secondary); transform: translateX(-50%);
+.lk-timeline {
+  margin: 0.4rem 0 0.9rem; max-width: 46rem;
+  --_row: 1.2rem; --_up: var(--lk-up-phone, 0); --_down: var(--lk-down-phone, 0); --_line: calc(1.1rem + var(--_up) * var(--_row));
 }
-.lk-timeline__end--from { left: 0; }
-.lk-timeline__end--to { left: 100%; }
-.lk-timeline__end::after { content: ''; position: absolute; left: 50%; top: 1.1rem; height: 0.7rem; border-left: 1px solid var(--_ink-strong); }
+/* The rule starts and ends at the page's own margin, as every heading above it; the points keep one rem in from each end. */
+.lk-timeline__track { position: relative; height: calc(3.1rem + (var(--_up) + var(--_down)) * var(--_row)); margin: 0 1rem; }
+.lk-timeline__track::before { content: ''; position: absolute; left: -1rem; right: -1rem; top: var(--_line); border-top: 1px solid var(--_ink-strong); }
+.lk-timeline__end {
+  position: absolute; top: calc(var(--_line) - 1.1rem); font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--_ink-secondary);
+}
+.lk-timeline__end--from { left: -1rem; }
+.lk-timeline__end--to { right: -1rem; margin-right: -0.1em; }
+.lk-timeline__end::after { content: ''; position: absolute; left: 0; top: 1.1rem; height: 0.7rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline__end--to::after { left: auto; right: 0.1em; }
+/* A label stands in its row (Devices.jsx :: rowsOf): 1, 2, ... below the line, -1, -2, ... above it; its tick on the line. */
 .lk-timeline__tick {
-  position: absolute; left: var(--lk-at); top: 1.55rem; transform: translateX(-50%); white-space: nowrap;
+  --_at-row: var(--lk-row-phone, 1); --_below: clamp(0, var(--_at-row), 1);
+  position: absolute; left: var(--lk-at); transform: translateX(-50%); white-space: nowrap;
+  top: calc(var(--_line) + var(--_below) * (0.45rem + (var(--_at-row) - 1) * var(--_row)) + (1 - var(--_below)) * (var(--_at-row) * var(--_row) - 0.15rem));
   font-family: var(--_sans); font-size: var(--lk-t5); font-variant-numeric: tabular-nums; color: var(--_ink-strong);
 }
-.lk-timeline__tick::before { content: ''; position: absolute; left: 50%; top: -0.45rem; height: 0.45rem; border-left: 1px solid var(--_ink-strong); }
+.lk-timeline__tick::before {
+  content: ''; position: absolute; left: 50%; height: 0.45rem; border-left: 1px solid var(--_ink-strong);
+  top: calc(0rem - var(--_below) * (0.45rem + (var(--_at-row) - 1) * var(--_row)) - (1 - var(--_below)) * (var(--_at-row) * var(--_row) - 0.15rem));
+}
+@container lkpage (min-width: 40rem) {
+  .lk-timeline { --_up: var(--lk-up-desk, 0); --_down: var(--lk-down-desk, 0); }
+  .lk-timeline__tick { --_at-row: var(--lk-row-desk, 1); }
+}
 .lk-timeline .lk-comma { margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }
+/* FIXES 7, i-26: a phone's timeline legend at the page's 14 px line (the token is 14 from 640; at 640 and wider not a pixel moves). */
+@media (max-width: 39.99rem) { .lk-timeline .lk-comma { font-size: var(--lk-t4); } }
+
+/* ── CURES LOOK B 1 ─────────────────────────────────────────────────────────────────────────────────────────────────
+ * (20) The sub-tabs' row, where it scrolls sideways, fades into the paper at whichever edge has tabs beyond it (the
+ * row marks itself: organic/Devices.jsx, IndexTabs); an edge with nothing beyond it stands sharp. */
+.lk-tabs__subs[data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.lk-tabs__subs[data-more-start] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+}
+.lk-tabs__subs[data-more-start][data-more-end] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+/* GALLERY VISITOR 1, unit (53): A ROW OF FIVE MAIN TABS (a listed Gallery settlement's page, its "Community" last) does not shrink
+   its tabs at a phone: it keeps their own size and spacing and scrolls sideways, fading at the edge that holds more, as the
+   sub-tabs' row does. A row of four is as it was. */
+@media (max-width: 40rem) {
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { overflow-x: auto; scrollbar-width: none; }
+  /* THE ROW ENDS IN THE MIDDLE OF A WORD (row 477), so that the fade shows there is more to the right: the room between the words
+     follows the width, so that the edge of the row stands in the middle of the fourth word on a phone and in the fifth on
+     a small tablet (the words' own widths, measured in the page's type). */
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 308.7px) / 7), 1.26rem); }
+  .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) > .lk-tabs__group { flex: none; padding: 0 var(--group-room); letter-spacing: 0.06em; }
+  .lk-tabs__groups[data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start] {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+  }
+  .lk-tabs__groups[data-more-start][data-more-end] {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+/* under 390 px, where the words are 12 px, and between a phone and a tablet (row 477, above) */
+@media (max-width: 389px) { .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 275.2px) / 7), 1.05rem); } }
+@media (min-width: 450px) and (max-width: 40rem) { .lk-tabs__groups:has(> .lk-tabs__group:nth-child(5)) { --group-room: clamp(0.4rem, calc((100vw - 395.4px) / 9), 0.9rem); } }
 
 /* ─────────────────────────────────────────────────────────────────────────────
    look.css — the LOOK SAMPLES' own apparatus (2026-12-05): the sample sheet, its notes and
@@ -1017,6 +1174,6 @@ p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%; top: 
 </style>
 </head>
 <body class="oc-sample-page" data-posture="desk">
-<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="F1 S1 city"><div class="lk-frame"><div class="lk-bar lk-bar--f1"><a class="lk-verb" href="#"><span class="lk-verb__text">Back</span></a><div class="lk-bar__id"><span class="lk-bar__name">Sanctamagnum</span><span class="lk-bar__sub">city · pop. 8,770</span></div><div class="lk-bar__verbs"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div><details class="lk-bar__more"><summary aria-label="More draft actions"><span aria-hidden="true">⋯</span></summary><div class="lk-bar__menu" role="group" aria-label="Draft actions"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div></details></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#summary">Summary</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#overview">Overview</a><a role="tab" aria-selected="false" class="lk-tabs__sub is-crisis" href="#crisis">Crisis</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#substrate">Foundations</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#plot_hooks">Plot Hooks</a></div></nav></div><article class="oc-surface lk-page" data-look-page="main" aria-label="Sanctamagnum: Overview"><header class="lk-head"><h1 class="lk-head__name">Sanctamagnum</h1><p class="lk-head__formula"><span class="lk-head__part"><span class="lk-cap">city</span></span><span class="lk-head__part">8,770 pop.</span><span class="lk-head__part"><span class="lk-cap">river</span></span><span class="lk-head__part"><span class="lk-cap">103 years old</span></span></p><p class="lk-head__line">Latin-inspired, built in masonry around a civic square, and run by patronage and law. <span class="lk-head__label">Governed by:</span>Merchant Guild Council · Unstable (insurgency contests authority)</p><p class="lk-head__line lk-i">&quot;Ask anyone here what year something happened and they will tell you whether it was before or after the Occupation. Time is measured by it&quot;</p><p class="lk-comma"><span class="lk-comma__item">Forest</span></p></header><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-place">The place</h2></div><div class="lk-prose"><p class="lk-dropcap">The garrison of Sanctamagnum patrols in daylight only, and along routes a stranger could predict by the third day. After dark the city belongs to whoever it belongs to. A gutting knife hangs by more than one doorway, its blade worn thin with use. People argue politics in the open, loudly, and seem to enjoy it.</p></div></section><section class="lk-block lk-block--crisis"><div class="lk-rule-rubric" aria-hidden="true"></div><p class="lk-crisis-line"><span class="lk-word">Active crisis</span> <span class="lk-crisis-name">Insurgency</span> <a class="lk-verb" href="#crisis"><span class="lk-verb__text">Open the Crisis tab</span></a></p><div class="lk-prose lk-detail"><p class="lk-i">Those in charge of Sanctamagnum trust fewer of the people around them each week, and cannot tell who has changed sides.</p><p>In Sanctamagnum the rents go uncollected, the summons go unanswered, and the men the Merchant Guild Council sends to enforce either turn back or turn coat. The revolt has not started because it has, in every way that matters, already happened.</p></div></section><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-health">Systems Health</h2><span class="lk-pill"><button type="button" class="oc-m-press sf-btn lk-pill__press" aria-label="What this shows" aria-describedby="info-pill-safety-viability-and-defense-read-side-by-side-a" aria-expanded="false"><span class="lk-pill__q">?</span></button><span class="lk-pill__tip" id="info-pill-safety-viability-and-defense-read-side-by-side-a" role="tooltip">Safety, viability and defense, read side by side. As judged at the first survey · Food Security is re-judged as your campaign goes on.</span></span></div><table class="lk-situation"><tbody><tr><th scope="row">Prosperity:</th><td><span class="lk-rating"><span class="lk-rating__word">Moderate</span></span></td><td class="lk-situation__note">Comfortable before the insurgency; Moderate while it lasts.</td></tr><tr><th scope="row">Safety:</th><td><span class="lk-rating"><span class="lk-rating__word">Dangerous</span></span></td><td class="lk-situation__note">Dangerous day to day; the law is stretched but standing.</td></tr><tr><th scope="row">Viability:</th><td><span class="lk-rating"><span class="lk-rating__word">Viable</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Defense:</th><td><span class="lk-rating"><span class="lk-rating__word">Fortress</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Reliance on magic:</th><td><span class="lk-rating"><span class="lk-rating__word">Integral</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Monster Defense:</th><td><span class="lk-rating"><span class="lk-rating__word">Strong</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Economic Resilience:</th><td><span class="lk-rating"><span class="lk-rating__word">Strong</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Magical Capability:</th><td><span class="lk-rating"><span class="lk-rating__word">Strong</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Food Security:</th><td><span class="lk-rating"><span class="lk-rating__word">Pressured</span></span></td><td class="lk-situation__note"></td></tr></tbody></table><div class="lk-prose lk-detail lk-site"><p class="lk-i">Sanctamagnum&#x27;s market lives off through-traffic. A traveller passing through Sanctamagnum can change coin, borrow or settle a debt at the city&#x27;s bank without carrying the silver home. A merchant at Sanctamagnum can store a cargo in the city&#x27;s warehouses and sell it when the price suits. The city pays wages for its defense as well as keeping its walls.</p></div></section><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-tensions">Tensions &amp; Conflicts</h2><span class="lk-pill"><button type="button" class="oc-m-press sf-btn lk-pill__press" aria-label="What this shows" aria-describedby="info-pill-who-is-at-odds-with-whom-and-how-badly" aria-expanded="false"><span class="lk-pill__q">?</span></button><span class="lk-pill__tip" id="info-pill-who-is-at-odds-with-whom-and-how-badly" role="tooltip">Who is at odds with whom, and how badly.</span></span></div><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name"><span class="lk-entry__plain">The right of the current authority to rule is openly and widely questioned, and no one can agree on who, if anyone, holds a legitimate claim</span></span></p><div class="lk-entry__desc"><p class="lk-comma"><span class="lk-comma__item">The sitting authority</span><span class="lk-comma__item">Those who deny its mandate</span><span class="lk-comma__item">Pragmatists who want any stable answer</span></p></div></div></section><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name"><span class="lk-entry__plain">Fire is the settlement&#x27;s standing fear, and who may build in timber and thatch, who keeps watch at night and who pays for it are argued over every season</span></span></p><div class="lk-entry__desc"><p class="lk-comma"><span class="lk-comma__item">Those who want timber and thatch forbidden</span><span class="lk-comma__item">Households who cannot afford to build in anything else</span><span class="lk-comma__item">Those who say the danger is overblown</span></p></div></div></section><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name"><span class="lk-entry__plain">Word of a gathering threat split the settlement over whether to fight, treat, or flee</span></span></p><div class="lk-entry__desc"><p class="lk-comma"><span class="lk-comma__item">Prepare for war</span><span class="lk-comma__item">Seek diplomacy</span><span class="lk-comma__item">Flee/hide</span></p></div></div></section><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Merchant Guilds vs Thieves&#x27; Guild</span> <span class="lk-word">High</span></p><div class="lk-entry__desc"><p>Control of the dock taxation authority</p></div></div></section></section><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-origin">Settlement Origin</h2></div><blockquote class="lk-quote"><p>A river settlement. The channel sets the calendar: what floods, what freezes, and what can be moved between the two.</p><p>Large enough that its appetites outrun its fields. What the city consumes, it cannot fully produce.</p></blockquote></section></article><div class="lk-page lk-page--frame oc-surface lk-frame__foot" data-look-page=""><a class="lk-verb" href="#"><span class="lk-verb__text">Save to Library</span></a><a class="lk-verb lk-verb--launch" href="#"><span class="lk-verb__text">Export PDF</span></a></div></div></div></main>
+<main class="oc-sample-frame"><div class="lk-sheet" data-look-sheet="F1 S1 city"><div class="lk-frame"><div class="lk-bar lk-bar--f1"><a class="lk-verb" href="#"><span class="lk-verb__text">Back</span></a><div class="lk-bar__id"><span class="lk-bar__name">Sanctamagnum</span><span class="lk-bar__sub">city · pop. 8,770</span></div><div class="lk-bar__verbs"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div><details class="lk-bar__more"><summary aria-label="More draft actions"><span aria-hidden="true">⋯</span></summary><div class="lk-bar__menu" role="group" aria-label="Draft actions"><a class="lk-verb" href="#"><span class="lk-verb__text">How this was simulated</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">Regenerate draft</span></a><a class="lk-verb" href="#"><span class="lk-verb__text">New Draft</span></a></div></details></div><div class="lk-page lk-page--frame oc-surface" data-look-page=""><input class="lk-search" placeholder="Search this dossier" aria-label="Search this dossier" readOnly=""/><nav class="lk-tabs" aria-label="Dossier sections"><div class="lk-tabs__groups" role="tablist"><a role="tab" aria-selected="true" class="lk-tabs__group is-on" href="#summary">Summary</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#systems">Systems</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#world">World</a><a role="tab" aria-selected="false" class="lk-tabs__group" href="#notes">Notes</a></div><div data-blot-set="true" class="lk-tabs__subs" role="tablist"><a role="tab" aria-selected="true" class="lk-tabs__sub is-on" href="#overview">Overview</a><a role="tab" aria-selected="false" class="lk-tabs__sub is-crisis" href="#crisis">Crisis</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#substrate">Foundations</a><a role="tab" aria-selected="false" class="lk-tabs__sub" href="#plot_hooks">Plot Hooks</a></div></nav></div><article class="oc-surface lk-page" data-look-page="main" aria-label="Sanctamagnum: Overview"><header class="lk-head"><h1 class="lk-head__name">Sanctamagnum</h1><p class="lk-head__formula"><span class="lk-head__part"><span class="lk-cap">city</span></span><span class="lk-head__part">8,770 pop.</span><span class="lk-head__part"><span class="lk-cap">river</span></span><span class="lk-head__part"><span class="lk-cap">103 years old</span></span></p><p class="lk-head__line">Latin-inspired, built in masonry around a civic square, and run by patronage and law. <span class="lk-head__label">Governed by:</span>Merchant Guild Council · Unstable (insurgency contests authority)</p><p class="lk-head__line lk-i">&quot;Ask anyone here what year something happened and they will tell you whether it was before or after the Occupation. Time is measured by it&quot;</p><p class="lk-comma"><span class="lk-comma__item">Forest</span></p></header><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-place">The place</h2></div><div class="lk-prose"><p class="lk-dropcap">The garrison of Sanctamagnum patrols in daylight only, and along routes a stranger could predict by the third day. After dark the city belongs to whoever it belongs to. A gutting knife hangs by more than one doorway, its blade worn thin with use. People argue politics in the open, loudly, and seem to enjoy it.</p></div></section><section class="lk-block lk-block--crisis"><div class="lk-rule-rubric" aria-hidden="true"></div><p class="lk-crisis-line"><span class="lk-word">Active crisis</span> <span class="lk-crisis-name">Insurgency</span> <a class="lk-verb" href="#crisis"><span class="lk-verb__text">Open the Crisis tab</span></a></p><div class="lk-prose lk-detail"><p class="lk-i">Those in charge of Sanctamagnum trust fewer of the people around them each week, and cannot tell who has changed sides.</p><p>In Sanctamagnum the rents go uncollected, the summons go unanswered, and the men the Merchant Guild Council sends to enforce either turn back or turn coat. The revolt has not started because it has, in every way that matters, already happened.</p></div></section><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-health">Systems Health</h2></div><table class="lk-situation"><tbody><tr><th scope="row">Prosperity:</th><td><span class="lk-rating"><span class="lk-rating__word">Moderate</span></span></td><td class="lk-situation__note">Comfortable before the insurgency; Moderate while it lasts.</td></tr><tr><th scope="row">Safety:</th><td><span class="lk-rating"><span class="lk-rating__word">Dangerous</span></span></td><td class="lk-situation__note">Dangerous day to day; the law is stretched but standing.</td></tr><tr><th scope="row">Viability:</th><td><span class="lk-rating"><span class="lk-rating__word">Viable</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Defense:</th><td><span class="lk-rating"><span class="lk-rating__word">Fortress</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Reliance on magic:</th><td><span class="lk-rating"><span class="lk-rating__word">Integral</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Monster Defense:</th><td><span class="lk-rating"><span class="lk-rating__word">Strong</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Economic Resilience:</th><td><span class="lk-rating"><span class="lk-rating__word">Strong</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Magical Capability:</th><td><span class="lk-rating"><span class="lk-rating__word">Strong</span></span></td><td class="lk-situation__note"></td></tr><tr><th scope="row">Food Security:</th><td><span class="lk-rating"><span class="lk-rating__word">Pressured</span></span></td><td class="lk-situation__note"></td></tr></tbody></table><div class="lk-prose lk-detail lk-site"><p class="lk-i">Sanctamagnum&#x27;s market lives off through-traffic. A traveller passing through Sanctamagnum can change coin, borrow or settle a debt at the city&#x27;s bank without carrying the silver home. A merchant at Sanctamagnum can store a cargo in the city&#x27;s warehouses and sell it when the price suits. The city pays wages for its defense as well as keeping its walls.</p></div></section><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-tensions">Tensions &amp; Conflicts</h2></div><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name"><span class="lk-entry__plain">The right of the current authority to rule is openly and widely questioned, and no one can agree on who, if anyone, holds a legitimate claim</span></span></p><div class="lk-entry__desc"><p class="lk-comma"><span class="lk-comma__item">The sitting authority</span><span class="lk-comma__item">Those who deny its mandate</span><span class="lk-comma__item">Pragmatists who want any stable answer</span></p></div></div></section><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name"><span class="lk-entry__plain">Fire is the settlement&#x27;s standing fear, and who may build in timber and thatch, who keeps watch at night and who pays for it are argued over every season</span></span></p><div class="lk-entry__desc"><p class="lk-comma"><span class="lk-comma__item">Those who want timber and thatch forbidden</span><span class="lk-comma__item">Households who cannot afford to build in anything else</span><span class="lk-comma__item">Those who say the danger is overblown</span></p></div></div></section><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name"><span class="lk-entry__plain">Word of a gathering threat split the settlement over whether to fight, treat, or flee</span></span></p><div class="lk-entry__desc"><p class="lk-comma"><span class="lk-comma__item">Prepare for war</span><span class="lk-comma__item">Seek diplomacy</span><span class="lk-comma__item">Flee/hide</span></p></div></div></section><section class="lk-entry"><div class="lk-entry__body"><p class="lk-entry__lead"><span class="lk-entry__name">Merchant Guilds vs Thieves&#x27; Guild</span> <span class="lk-word">High</span></p><div class="lk-entry__desc"><p>Control of the dock taxation authority</p></div></div></section></section><section class="lk-block"><div class="lk-sechead"><h2 class="lk-sechead__text" id="overview-origin">Settlement Origin</h2></div><blockquote class="lk-quote"><p>A river settlement. The channel sets the calendar: what floods, what freezes, and what can be moved between the two.</p><p>Large enough that its appetites outrun its fields. What the city consumes, it cannot fully produce.</p></blockquote></section></article><div class="lk-page lk-page--frame oc-surface lk-frame__foot" data-look-page=""><a class="lk-verb" href="#"><span class="lk-verb__text">Save to Library</span></a><a class="lk-verb lk-verb--launch" href="#"><span class="lk-verb__text">Export PDF</span></a></div></div></div></main>
 </body>
 </html>

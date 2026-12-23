@@ -189,6 +189,15 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * AND NOWHERE ELSE. Most recently at the ENGINE-HYGIENE landing (SHIFT RECORD,
  * 2026-09-01, TE-AGNOSTIC-1 cars `f2c1ad181` / `97d119c9b`); before that at T8.
  *
+ * ── 2026-12-22, THE ONE RECORDING AFTER THE LAST MERGES, SIGNED ON DIAL 1's LANE ──
+ * THE HUNDRED-AND-EIGHTEENTH MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-12-20
+ * 19:28:49 UTC, "I pre-sign everything and sign everything now"; ODQ §934.105); the record is
+ * docs/shift-records/2026-12-22-the-one-recording-espionage-dormancy-fence.json, and its causes are the stored towns' own: what gov-7, the
+ * five RUN lanes and quills-3 brought. CL5 holds: every other arm of this fence read green at the tree before the write, so the espionage
+ * subsystem stays dormant. On THIS corpus 96 of 360 rows move (metropolis 31, city 35, town 23, village 4, hamlet 2, thorp 1) against
+ * c9cd959862 (which reproduces `064b1560…`); 360/360 hashes stay distinct. Measured by scripts/audit/refence.mjs before the write.
+ *
+ *
  * ── 2026-12-22, THE WHOLE COPY, SIGNED ON DIAL 1's LANE ──
  * THE HUNDRED-AND-SEVENTEENTH MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-12-20
  * 19:28:49 UTC, "I pre-sign everything and sign everything now"; ODQ §934.105); the record is
@@ -1438,7 +1447,7 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * superseded by the ENGINE-HYGIENE re-record above, which is the record of the
  * one chartered window that has been spent since.
  */
-const PRE_COUPLING_CORPUS_SHA = '064b1560bbdd75bc9da02d054da33067ed3230aa51a9d0b0b347117ef9afc66a';
+const PRE_COUPLING_CORPUS_SHA = '5c74326b2a03672d7c83a94c822bc08c11422cec0db1844a75b2852a9e5c5521';
 
 const CORPUS_TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const CORPUS_ROUTES = Object.freeze(['road', 'isolated', 'port', 'crossroads']);

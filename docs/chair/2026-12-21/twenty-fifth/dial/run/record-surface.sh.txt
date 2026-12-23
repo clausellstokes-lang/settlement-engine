@@ -1,0 +1,11 @@
+#!/bin/bash
+# One surface through the signed door, then its plain run, then its commit. From the repository's root, the tree clean.
+#   bash record-surface.sh <surface> <short name> <rows after> <proof form> "<prediction>" "<commit's first line>" <test file>
+# S is a scratch folder; TRAILERS is a file that holds the commit's trailers of the session that runs this, with the Owner-Signed line.
+: "${S:?}" "${TRAILERS:?}"; RUN=docs/chair/2026-12-21/twenty-fifth/dial/run
+REC=$(python3 $RUN/make-record.py.txt "$1" re-record "$3" "$4" "$5" "${PASS:-the-powers-and-the-spelling}-$2")
+UPDATE_GOLDEN=1 GOLDEN_SHIFT_SIGNED=$REC npx vitest run --maxWorkers=2 "$7" > "$S/w-$2.log" 2>&1   # ends in an error by design
+grep -m1 -E "RE-RECORDED|REFUSED" "$S/w-$2.log" | cut -c1-200
+npx vitest run --maxWorkers=2 "$7" > "$S/v-$2.log" 2>&1; v=$?; echo "$2 plain run exit $v"
+[ $v = 0 ] || exit 1
+git add -A docs/shift-records tests && { echo "$6"; echo; cat "$TRAILERS"; } | git commit -q -F -; echo "commit $?"
