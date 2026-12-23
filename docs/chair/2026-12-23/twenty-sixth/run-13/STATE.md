@@ -2,17 +2,19 @@
 
 ## REPORT
 
-- The first part is done: the 40 files of the list were run by name; 33 stood red, 27 of them are green now.
-- Moved since, green as they stood: 7 files (dossierBarLive, sectionListLive, phoneChromeFloor, usePageCount, premiumGateSingleSource, proseNumerics, galleryMakerPage).
-- Left red: ruinFilterRoster 1, crisisCastReaderRows 1, cultureTrueGrid owner 1 and players 1, contractTestAntiVacuity 1, homeLanding 2 (Cnocby).
-- FOR THE CHAIR: four entries, each with its smallest cure (two in the forge, one read by it, one in the guarded folder).
-- Nothing changed on the site, in the forge, in supabase; one guarded file written, the one the page names (staffsDoors.pglite).
-- Two judgments the chair may turn back: the floor row of the besieged city, and the rail's F5.
-- The full suite was not run, nor the golden masters: nothing they read was changed.
+- Both parts are done. The first list: 33 stood red, 31 are green; the last two (ruinFilterRoster, crisisCastReaderRows) wait for DIAL 2's
+  cures b and c. homeLanding and cultureTrueGrid are green on the joined copy.
+- The second part, A 1 to 6 and B 7 to 9: all cured, each by its cause. Nothing on the site was wrong.
+- B 10: 187 browser cases in 20 files on the tip with the rulings: 181 green, 2 red, 4 skip themselves. One cured (a wait, blot-reach (6)), one left.
+- LEFT: paper-edge-straightness, the landing's fourth sheet: red on this machine, not among the reds of GitHub's last run. One entry FOR THE CHAIR.
+- The chosen tab: no dark pixel stands under it; the sample ran on to the tab's own side line.
+- The browser files ran on this machine's own Chromium, a newer one than the project's.
+- Written in the guarded folder on the chair's word: staffsDoors.pglite, crisisMovesReaders.pglite. src, supabase and the forge: nothing.
+- The full suite and the golden masters were not run. join-all is merged as it stood at f5471457e5; MESSAGES 2 came after.
 
 ## RE-AIMED, BY CAUSE
 
-- d276726373, stand-ins of src/lib/analytics.js without Funnel.homepageView: homeLanding (46 of 48), welcomeJourney, lookSiteHome,
+- d276726373, stand-ins of src/lib/analytics.js without Funnel.homepageView: homeLanding (48 of 48 with the samples in), welcomeJourney, lookSiteHome,
   launchLock.libraryHeaderLanding, pinnedFooter, landingFooterMigration. The last two were red by this cause, not by a sentence. 3233b8de55
 - f406f3a830, stand-ins of src/lib/analyticsQueue.js without setAnalyticsAccount: mainStrictMode, rootCardProduction. 31fb221e63
 - ee73527b65, the support queue stands under the tab "Accounts and support": supportQueuePanel. 3cdb821bdb
@@ -38,29 +40,38 @@
   are the same since 2026-11-17. 3bf77f0d8c
 - 094e9652b0, two rows of the coherence receipt joined the list of names not carried: editCorpusRatchet, 22 to 24. In the last commit.
 
+### The second part
+
+- USAGE 1, pickedNames.js, read first: the catalogue's own names behind the codes, no settlement in view, so a row is true in each of the four
+  rosters: printedTradeListsRoute, coherenceAgreeCures, goodNamesPrinted, houseNameCallers. c88f28e7f9
+- USAGE 1 and 2, suggestions_seen and names_picked: awaiting a metric, metricsRegistry. 37358c7730
+- a043818ea0, /admin 68 to 69: MESSAGES 1 had raised the same row; its line stands. 513c8ebb51 and the merge
+- f406f3a830, analyticsQueue.test.js: a case's title ran beside a drawn line by chance; the title says it in other words. 4ad84f85d9
+- sectionSearch, Services under a filter: it stood at 14 of its 20 seconds. The groups are shut once their names are read; 9 to 10
+  seconds in three runs since. The limit, the buttons and the names stand. 654ac8dfdd
+- 2ad365057f and ef1cf77564, negativeAssertionAnchor: five absences of the shared link's card, each anchored; the ceilings stand. 166c2aa5f7
+- oneSpelling, blotReach.js: its row, on the chair's word, under the keeper stored-or-matched. 619c53f894
+- 973a55ff54, privateMessages.pglite had no row in the manifest: found on the way. 641fd6c632
+- b077d8c031, contractTestAntiVacuity: the two cases of crisisMovesReaders.pglite as the chair said. 4619c2e5d5
+- 09da9e24db, chosen-tab-no-rule at 390: the sample's right end was cut from the tab's width; where the tab begins on a part of a pixel it
+  read the tab's own side line in the first rows, as on GitHub. Tried on sixteen edges: the old sample reads dark on three, the new on none. ae4ee52367
+- create-search-held (4): a left or a width pinned with a part of a pixel (three boxes) may differ by 1.5 px; all else exact. 09dd4a0f02
+- f6402ce8dc, blot-reach (6): a slow first load was read before its stations were drawn; both pages wait for them now. 7b3ac3f835
+
 ## CURED ON THE SITE
 
 - Nothing.
 
 ## FOR THE CHAIR
 
-1. lint/ruinFilterRoster. src/domain/institutions/houseBonds.js (81215189b0) reads the raw institutions twice, in backedByAHouse and in
-   `live`. A forge reads the file, so it stands still. Smallest cure: liveInstitutions(settlement) at both reads, so that a ruined house
-   neither backs a power nor holds back. At a birth no house should be a ruin, so no letter should move; the golden masters must say so.
-2. domain/crisisCastReaderRows. IT IS THE FORGE, NOT THE MEASURE. No collaborator is ever the occupier. In 8 of 22 places (since
-   81215189b0) a local power gains beside the occupier but nobody is free in it, and the record then says "no power gains", which is
-   untrue. No page prints it; the record alone holds it. Smallest cure, in crisisCast.js, collaboratorCandidates: where a gainer stands
-   and nobody is free, give the words that stand already, CAST_ABSENCES.noProfiteer.
-3. components/cultureTrueGrid, owner and players. THE CASE IS RIGHT. "Merchants pay for churches, hospitals/charities and indulgences"
-   (src/generators/factionDynamics.js) keeps its church word in the six European cultures at print; Latin is one. The allowances stand at
-   their ceiling. Smallest cure: "temples" for "churches" there, and the phrase that churchLinesElsewhere.js turns follows it.
-4. lint/contractTestAntiVacuity, Rule 2. Two cases of tests/security/crisisMovesReaders.pglite.test.js (b077d8c031) say "every" and go
-   round a written [false, true]. The roads themselves are derived; only the two shares are written out. The folder is guarded and the page
-   names no word for this file, so it was not touched. Smallest cure: in each of the two cases put the body in a function of `full` and
-   call it twice, false and true; the assertions stand as they are.
+1. e2e/paper-edge-straightness, the landing's fourth sheet, its foot at 85 per cent: 269 px here against 200, the same before the rulings
+   and after, in both of this machine's Chromiums. The edge is drawn over the sheet's height (555 px here), and the sheet's height comes from its words.
+   Eight deals of the outline were read at ten heights from 525 to 600 px: the deal that stands reads 160 to 276, and none of the eight stays
+   under 200 at every height. So another deal alone is no cure. Smallest cure: let the foot be drawn over a height of its own, as the pages'
+   strips are, so that it reads alike whatever the words. That changes a picture the owner has seen; it was not laid.
+2. The first part's four entries are answered: 1 and 2 are DIAL 2's (cures b and c), 3 is green on the joined copy, 4 is laid.
 
 ## LEFT, AND WHY
 
-- ruinFilterRoster 1, crisisCastReaderRows 1, cultureTrueGrid 2, contractTestAntiVacuity 1: entries 1 to 4 above.
-- homeLanding 2: the lines about Cnocby, the lane of the samples'.
-- The second part (the browser files): waits for the chair's word.
+- ruinFilterRoster 1, crisisCastReaderRows 1: DIAL 2's cures b and c, not on this copy yet.
+- paper-edge-straightness 1: entry 1 above.
