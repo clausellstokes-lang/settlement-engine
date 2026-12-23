@@ -55,8 +55,10 @@ describe('the Power tab\'s patron lines (dmPowerLines.js)', () => {
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of ['r2s-indebted-town-1', 'r2s-politically_fractured-town-1', 'r2s-politically_fractured-city-1']) {
-    const row = censusPlan('r2').find((r) => r.seed === seed);
+  // RE-AIMED 2026-12-23 (DIAL 5): r2s-indebted-town-1 -> -5, the lowest of the family where a secret says what the Merchants consider proprietary (the census's plan at
+  // twice its length holds it); what stands where (3d53e4737e) moved the people
+  for (const seed of ['r2s-indebted-town-5', 'r2s-politically_fractured-town-1', 'r2s-politically_fractured-city-1']) {
+    const row = censusPlan('r2', 2).find((r) => r.seed === seed);
     if (!row) throw new Error(`the census row ${seed} is gone`);
     born[seed] = generateSettlementPipeline(configOf(row, DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
   }
@@ -75,7 +77,7 @@ describe('the fractured town\'s pressure sentence (narrativeText.js, drawn in na
 
 describe('a secret, as born (stressInstitutionEffects.js, filled in npcGenerator.js)', () => {
   it('"information that the Merchant Guilds consider proprietary" (the town the census measured)', () => {
-    const secrets = (born['r2s-indebted-town-1'].npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what ?? '')).filter((t) => /proprietary/.test(t));
+    const secrets = (born['r2s-indebted-town-5'].npcs || []).map((/** @type {any} */ n) => String(n?.secret?.what ?? '')).filter((t) => /proprietary/.test(t));
     expect(secrets.length, 'the measured secret is still drawn in this town').toBeGreaterThan(0);
     // re-aimed (2026-12-21): a town born now names the plural powers by their simpler names, so the negative reads the
     // plural names it can print, old and new: never "the Merchants considers"
