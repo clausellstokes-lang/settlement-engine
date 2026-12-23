@@ -255,8 +255,16 @@ const TOTAL_KEYS = Object.freeze(['identities', 'distinctValues', 'occurrences']
 // corpus's towns): 6ec2229f1d reads 424, a49a1b3af5 reads 421, and no later pick moves it. THREE FEWER INTRODUCTIONS, ALL FROM ONE
 // STANDING HOME: applied|npc_contest 82 -> 79; no home arrives or leaves (42 holds); retirements 2 hold; the voice debt stays EMPTY.
 // Conservation 421 - 2 = 419.
+// RE-RECORDED 2026-12-23, THE ONE RECORDING IN THREE PARTS (DIAL 3, the chair's page of the seats DIAL 2 to 4 and RESUME PLAN 6; under the owner's
+// signing of 2026-12-20 19:28:49 UTC), IN ONE ACT WITH THE OTHER CONTRACTS OF THIS FAMILY. 421/2/419/42 -> 404/0/404/44. ONE CORPUS BUILD PER POINT:
+// 35e9048cb3 (the rounds landed to 2026-12-21) 413/2/411/42; 992e773230 (the orders of 2026-12-21 and 22) 403/0/403/44; 5eba5101f9 (the
+// whole copy, docs/shift-records/2026-12-22-the-whole-copy-generator-golden-master.json) 404/0/404/44; c3fd271b41, 9ecfa1293a and the forge's
+// last tip c603fdb687 the same: the powers' lists, a crisis's moves, the spelling and the forge's last changes move no figure here (the last
+// two trees' corpora are equal byte for byte). HOMES THAT LEAVE: applied|army_homecoming, applied|strategy_return_home,
+// applied|stressor_birth_rebellion, queued|npc_sabotage. HOMES THAT ARRIVE: applied|legitimacy_pressure, applied|npc_bargain, applied|npc_exploit,
+// applied|npc_ladder, applied|trade_pressure, queued|stressor_birth_magic_deadzone. The voice debt stays EMPTY. Conservation 404 - 0 = 404.
 const CORPUS = Object.freeze({
-  pulseRoots: 12, introductions: 421, retirements: 2, finalEntries: 419, homes: 42,
+  pulseRoots: 12, introductions: 404, retirements: 0, finalEntries: 404, homes: 44,
 });
 
 export const NEWS_VOICE_PROTECTED_SUBSTRATE = Object.freeze([
