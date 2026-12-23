@@ -16,6 +16,10 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailures.js';
 // RE-PICKED 2026-12-22 (the grid of governments, the names by people, the crime road): the lowest seed of the same family that holds the row's own rule: r2r-village-36 -> r2r-village-104
+// RE-AIMED 2026-12-23 (DIAL 5; the trades' own chance and the budget of houses 3d53e4737e, at most three service exports 967fc90e9b): each GONE row's good is
+// printed again on the new seed when the houses' table is lifted: succession_void-village-1 -> r2r-village-46, r2r-city-31 -> 57 (the coal case with it),
+// famine-town-2 -> 17; KEEP r2r-town-10 -> 27, r2r-city-1 -> 4, r2r-hamlet-2 -> 5; AIR metropolis-9 and -44 -> 12 and 34; WATER indebted-metropolis-1 -> r2r-metropolis-124,
+// mass_migration-metropolis-2 -> r2r-metropolis-125, r2r-metropolis-21 -> 83
 
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true,
   selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -52,13 +56,13 @@ const GONE = [
   ['r2r-hamlet-29', 'Flour and meal', 'Grain surplus'],               // only "Access to external mill"
   ['r2r-hamlet-27', 'Barrels and containers', 'Salted fish'],         // no cooper
   ['r2r-hamlet-49', 'Camel leather', 'Date harvest'],                 // camel herds, no tanner
-  ['r2s-succession_void-village-1', 'River craft', 'Salted fish'],    // no boatyard or shipyard
+  ['r2r-village-46', 'River craft', 'Salted fish'],    // no boatyard or shipyard
   ['r2r-village-6', 'Dyed cloth', 'Raw wool'],                        // no dyer
   ['r2r-town-20', 'Toll income (transit)', 'Milled flour'],           // the entrepôt's toll, no house takes it
   ['r2r-town-44', 'Bows and crossbows', 'Milled flour'],              // "Craft guilds", no bowyer
   ['r2r-town-50', 'Arrows (sheaf)', 'Sacred wood'],
-  ['r2r-city-31', 'Glassware', 'Coal'],                               // no glassmaker (coal stays: ungated by design)
-  ['r2s-famine-town-2', 'Ocean-going vessels', 'River craft'],        // no shipyard
+  ['r2r-city-57', 'Glassware', 'Coal'],                               // no glassmaker (coal stays: ungated by design)
+  ['r2s-famine-town-17', 'Ocean-going vessels', 'River craft'],        // no shipyard
   ['r2s-succession_void-town-0', 'Ship construction', 'Ship passage'],
   ['r2s-religious_conversion-city-1', 'Fine textiles', 'Transit trade'], // no weaver or tailor
   // D25 (the chair, 2026-11-15): the flats' twin name for the same salt; red at e6700483b, where it took Sea salt's place.
@@ -78,9 +82,9 @@ const KEEP = [
   ['r2r-hamlet-3', 'Sea salt', 'Salt works'],
   ['r2r-village-12', 'Pilgrim hospitality', "Travelers' inn"],
   ['r2r-village-104', 'Barrels and containers', 'Cooper'],
-  ['r2r-town-10', 'Bows and crossbows', 'Bowyers & fletchers (guild)'],
-  ['r2r-city-1', 'Glassware', 'Glassmakers'],
-  ['r2r-hamlet-2', 'Quality tools and weapons', 'Resident smith (part-time)'],
+  ['r2r-town-27', 'Bows and crossbows', 'Bowyers & fletchers (guild)'],
+  ['r2r-city-4', 'Glassware', 'Glassmakers'],
+  ['r2r-hamlet-5', 'Quality tools and weapons', 'Resident smith (part-time)'],
   // RE-KEYED BY IDENTITY (TAIL-DEFECON-C-4, D33): this row kept a Maltster's "Flour and meal" (the 'mill' keyword read a
   // maltster as a mill); flour is ground by a GRAIN mill, so r2r-hamlet-44 is now a GONE row (above), and the claim moves
   // to r2r-village-27, whose Mill grinds it.
@@ -107,9 +111,9 @@ describe('C1-E: a good is exported only where a house that digs, makes or works 
     }), 'KEEP: each town exports the good its standing house works');
   }, 60000);
 
-  test('coal and peat are ungated by design: coal still leaves r2r-city-31, which works no coal', () => {
-    expect(housesOf('r2r-city-31').some((n) => /coal|collier|mine/i.test(n)), 'anchored: no coal house').toBe(false);
-    expect(exportsOf('r2r-city-31')).toContain('Coal');
+  test('coal and peat are ungated by design: coal still leaves r2r-city-57, which works no coal', () => {
+    expect(housesOf('r2r-city-57').some((n) => /coal|collier|mine/i.test(n)), 'anchored: no coal house').toBe(false);
+    expect(exportsOf('r2r-city-57')).toContain('Coal');
   }, 60000);
 });
 
@@ -121,12 +125,12 @@ describe('C1-E: a good is exported only where a house that digs, makes or works 
  */
 const WATERBORNE = 'Waterborne freight services (cargo, pilotage)';
 const AIRSHIP = 'Airship freight services (cargo, mooring)';
-const AIR = ['r2r-metropolis-9', 'r2r-metropolis-44', 'r2s-occupied-metropolis-0'];
+const AIR = ['r2r-metropolis-12', 'r2r-metropolis-34', 'r2s-occupied-metropolis-0'];
 /** (seed, the water house beside the airship dock, the service's export) */
 const WATER = [
-  ['r2s-indebted-metropolis-1', 'Barge and river transport company', WATERBORNE],
-  ['r2s-mass_migration-metropolis-2', 'River boatyard', WATERBORNE],
-  ['r2r-metropolis-21', 'Shipyard', 'Maritime services (cargo, pilotage)'],
+  ['r2r-metropolis-124', 'Barge and river transport company', WATERBORNE],
+  ['r2r-metropolis-125', 'River boatyard', WATERBORNE],
+  ['r2r-metropolis-83', 'Shipyard', 'Maritime services (cargo, pilotage)'],
 ];
 
 describe('D19: the docks of an air dock are not waterborne', () => {
