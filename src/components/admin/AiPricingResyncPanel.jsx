@@ -110,7 +110,7 @@ export default function AiPricingResyncPanel() {
   }, []);
 
   // Status-load effect: fetchCronStatus() clears the error + sets cron on mount.
-  // Intentional (same shape as AdminAnalyticsPanel's load effect).
+  // Intentional (the load effect of a mount).
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { fetchCronStatus(); }, [fetchCronStatus]);
 

@@ -4,7 +4,7 @@
  */
 import { Fragment, useState } from 'react';
 import Button from '../../primitives/Button.jsx';
-import { BORDER, CARD_HDR, FS, INK, MUTED, SECOND, SP, sans, swatch } from '../../theme.js';
+import { BORDER, CARD_HDR, FS, INK, SECOND, SP, sans, swatch } from '../../theme.js';
 import { fmtInt, toCsv } from './usageMath.js';
 
 /**
@@ -14,7 +14,7 @@ import { fmtInt, toCsv } from './usageMath.js';
  */
 const FIRST_ROWS = 200;
 const pad = `${SP.xs}px ${SP.sm}px`;
-const line = { margin: `${SP.xs}px 0`, fontFamily: sans, fontSize: FS.sm, color: MUTED };
+const line = { margin: `${SP.xs}px 0`, fontFamily: sans, fontSize: FS.sm, color: SECOND };
 
 /** @param {Column} c @param {Row} r */
 const valueOf = (c, r) => (c.value ? c.value(r) : r[c.key]);
@@ -38,7 +38,7 @@ function saveCsv(name, text) {
 
 /** The one line a table prints in place of its rows. @param {{ loading?: boolean, error?: string|null, empty?: boolean }} props */
 export function StateLine({ loading, error, empty }) {
-  if (loading) return <p style={line}>Loading.</p>;
+  if (loading) return <p data-loading style={line}>Loading.</p>;
   if (error) return <p role="alert" style={{ ...line, color: swatch.danger }}>This could not be loaded: {error}.</p>;
   return empty ? <p style={line}>Nothing recorded in this time.</p> : null;
 }
@@ -59,9 +59,9 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
   const keyOf = (/** @type {Row} */ r, /** @type {number} */ i) => (rowKey ? rowKey(r, i) : String(i));
 
   return (
-    <section id={`usage-${id}`} tabIndex={-1} aria-label={heading} style={{ margin: `0 0 ${SP.lg}px`, minWidth: 0 }}>
+    <section id={`usage-${id}`} tabIndex={-1} aria-label={heading} style={{ margin: `0 0 ${SP.lg}px`, minWidth: 0, scrollMarginTop: 72 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm }}>
-        <h3 style={{ margin: 0, fontFamily: sans, fontSize: FS.md, fontWeight: 700, color: INK, flex: 1 }}>{heading}</h3>
+        <h3 style={{ margin: 0, fontFamily: sans, fontSize: FS.lg, fontWeight: 700, color: INK, flex: 1 }}>{heading}</h3>
         {ready && (
           <Button variant="ghost" size="sm" aria-label={`CSV of ${heading}`}
             onClick={() => saveCsv(`usage-${id}`, toCsv(columns.map((c) => c.head), sorted.map((r) => columns.map((c) => valueOf(c, r)))))}>CSV</Button>
@@ -70,13 +70,13 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
       <StateLine loading={loading} error={error} empty={!rows.length} />
       {ready && (
         <div style={{ overflowX: 'auto' }}>
-          <table aria-label={heading} style={{ borderCollapse: 'collapse', width: '100%', fontFamily: sans, fontSize: FS.sm }}>
+          <table aria-label={heading} style={{ borderCollapse: 'collapse', width: '100%', fontFamily: sans, fontSize: FS.md }}>
             <thead>
               <tr style={{ background: CARD_HDR }}>
                 {columns.map((c) => (
                   <th key={c.key} scope="col" aria-sort={by?.key === c.key ? (by.down ? 'descending' : 'ascending') : undefined}
-                    style={{ textAlign: c.num ? 'right' : 'left', borderBottom: `1px solid ${BORDER}`, whiteSpace: 'nowrap' }}>
-                    <Button variant="ghost" size="sm" onClick={() => setBy({ key: c.key, down: by?.key === c.key ? !by.down : !!c.num })}>
+                    style={{ textAlign: c.num ? 'right' : 'left', borderBottom: `1px solid ${BORDER}`, whiteSpace: 'nowrap', overflow: 'clip' }}>
+                    <Button variant="ghost" size="sm" style={{ padding: `${SP.xs}px 6px` }} onClick={() => setBy({ key: c.key, down: by?.key === c.key ? !by.down : !!c.num })}>
                       {c.head}{by?.key === c.key ? (by.down ? ' ↓' : ' ↑') : ''}
                     </Button>
                   </th>
@@ -92,7 +92,7 @@ export default function UsageTable({ id, heading, note, rows, columns, loading, 
                       {columns.map((c, at) => {
                         const print = c.show ? c.show(r) : (c.num ? fmtInt(r[c.key]) : String(r[c.key] ?? '–'));
                         return (
-                          <td key={c.key} style={{ padding: pad, borderBottom: `1px solid ${BORDER}`, color: SECOND, verticalAlign: 'top', textAlign: c.num ? 'right' : 'left', whiteSpace: c.wide ? 'normal' : 'nowrap', overflowWrap: c.wide ? 'anywhere' : undefined, minWidth: c.wide ? 220 : undefined, fontVariantNumeric: c.num ? 'tabular-nums' : undefined }}>
+                          <td key={c.key} style={{ padding: pad, borderBottom: `1px solid ${BORDER}`, color: SECOND, verticalAlign: 'baseline', textAlign: c.num ? 'right' : 'left', whiteSpace: c.wide ? 'normal' : 'nowrap', overflowWrap: c.wide ? 'anywhere' : undefined, minWidth: c.wide ? 120 : undefined, fontVariantNumeric: c.num ? 'tabular-nums' : undefined }}>
                             {detail && at === 0 ? (
                               <Button variant="ghost" size="sm" aria-expanded={open === key} onClick={() => setOpen(open === key ? null : key)}
                                 style={{ whiteSpace: 'normal', textAlign: 'left', justifyContent: 'flex-start', padding: 0 }}>{print}</Button>

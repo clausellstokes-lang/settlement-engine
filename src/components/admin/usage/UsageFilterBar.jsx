@@ -2,7 +2,7 @@
 import { useId } from 'react';
 import Button from '../../primitives/Button.jsx';
 import Segmented from '../../primitives/Segmented.jsx';
-import { BORDER, CARD, FS, INK, MUTED, SECOND, SP, sans } from '../../theme.js';
+import { BORDER, CARD, FS, INK, SECOND, SP, sans } from '../../theme.js';
 import { useReport } from './UsageData.jsx';
 import { dayAgo, fmtWhen, lastDays } from './usageMath.js';
 
@@ -27,7 +27,7 @@ function Tick({ checked, onChange, children }) {
 function Ticks({ legend, options, chosen, onChange }) {
   return (
     <div role="group" aria-label={legend} style={{ ...row, gap: SP.sm }}>
-      <span style={{ ...text, color: MUTED }}>{legend}</span>
+      <span style={{ ...text, fontWeight: 700 }}>{legend}</span>
       {options.map(([code, name]) => (
         <Tick key={code} checked={chosen.includes(code)}
           onChange={() => onChange(chosen.includes(code) ? chosen.filter((c) => c !== code) : [...chosen, code])}>{name}</Tick>
