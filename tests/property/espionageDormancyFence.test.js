@@ -189,6 +189,17 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * AND NOWHERE ELSE. Most recently at the ENGINE-HYGIENE landing (SHIFT RECORD,
  * 2026-09-01, TE-AGNOSTIC-1 cars `f2c1ad181` / `97d119c9b`); before that at T8.
  *
+ * ── 2026-12-23, THE SECOND RECORDING, SIGNED ON DIAL 5's LANE ──
+ * THE HUNDRED-AND-TWENTY-SECOND MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-12-20
+ * 19:28:49 UTC, "I pre-sign everything and sign everything now"; ODQ §934.105); the record is
+ * docs/shift-records/2026-12-23-the-second-recording-espionage-dormancy-fence.json, and its causes are the stored towns' own: the samples'
+ * cures S1 to S18 and the tuning's commits 3d53e4737e, d2c40b09df, 3d544685b9, 967fc90e9b and 3f08e515fe (d4c98b156a moves no row).
+ * CL5 holds: every other arm of this fence read green at the tree before the write, so the espionage subsystem stays dormant. On THIS corpus
+ * 358 of 360 rows move (58 of the thorps, 60 of every other size) against bfd3bae1dd (which reproduces `f95a2f88…`), each traced by
+ * driving the corpus at every commit of the chain; 360/360 hashes stay distinct. Measured by scripts/audit/refence.mjs before the write.
+ *
+ *
+ *
  * ── 2026-12-23, RUN 11's THREE CURES, SIGNED ON DIAL 2's LANE ──
  * THE HUNDRED-AND-TWENTY-FIRST MOVEMENT OF THIS CONSTANT, through the door under the owner's own word in the chair's chat (2026-12-20
  * 19:28:49 UTC, "I pre-sign everything and sign everything now"; ODQ §934.105); the record is
@@ -1476,7 +1487,7 @@ const THE_CALLER = 'src/domain/worldPulse/operations/missionDispatcher.js';
  * superseded by the ENGINE-HYGIENE re-record above, which is the record of the
  * one chartered window that has been spent since.
  */
-const PRE_COUPLING_CORPUS_SHA = 'f95a2f88db9d7c9972323d54144f82ee8c29e7931635cb8c7680480b331cfc6c';
+const PRE_COUPLING_CORPUS_SHA = '67c2f7ead53e0a6f59fac28353131828a207b39dcca11833ba9c496efd7b997a';
 
 const CORPUS_TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const CORPUS_ROUTES = Object.freeze(['road', 'isolated', 'port', 'crossroads']);
