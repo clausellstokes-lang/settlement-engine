@@ -497,7 +497,7 @@ function collectProseDescendants(node, add) {
 /** @param {string} text */
 function hasPercentToken(text) {
   return /(?:[+-]?\d+(?:\.\d+)?|<expr>)\s*%/.test(text)
-    || /(?:[+-]?\d+(?:\.\d+)?|<expr>)\s+percent(?:age)?\b/i.test(text);
+    || /(?:[+-]?\d+(?:\.\d+)?|<expr>)\s+per ?cent(?:age)?\b/i.test(text);
 }
 
 /** @param {string} text */
@@ -689,7 +689,7 @@ function categoriesForJsxExpression(container, parent, source) {
     const before = index > 0 && siblings[index - 1]?.type === 'JSXText' ? siblings[index - 1].value : '';
     const after = index + 1 < siblings.length && siblings[index + 1]?.type === 'JSXText' ? siblings[index + 1].value : '';
     if ((/%\s*$/.test(before) || /^\s*%/.test(after)
-        || /\bpercent(?:age)?\s*$/i.test(before) || /^\s*percent(?:age)?\b/i.test(after))) {
+        || /\bper ?cent(?:age)?\s*$/i.test(before) || /^\s*per ?cent(?:age)?\b/i.test(after))) {
       if (scalarExpressionShape(expr)) out.push('percentToken');
     }
     if ((/×\s*$/.test(before) || /^\s*×/.test(after)) && scalarExpressionShape(expr)) out.push('multiplier');

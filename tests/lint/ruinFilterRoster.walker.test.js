@@ -96,6 +96,7 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   'src/domain/seat/foldSeat.js': 'mutation: an old record comes in folded: every house as stored, ruined or not, has its power\'s old name re-keyed to the new one; nothing is counted',
   'src/domain/seat/crisisMovesUnsaid.js': 'withholding lookup: every house of the record whose move must be kept back on the reader\'s face, ruined or standing, beside readerFace.js; nothing is counted',
   'src/domain/seat/readerFace.js': 'withholding lookup: every house of the record whose name must be kept back on the reader\'s face, ruined or standing; filtering here would keep back less',
+  'src/domain/editKit/namesPrinted.js': 'name-lookup: the printed names of the dossier index\'s houses, for finding a name in a text; a ruined house keeps its name in the words too; nothing is counted',
   'src/domain/townEdit/goneWords.js': 'mutation: gives each house\'s description its line without the crisis taken off and writes the whole roster back; counts nothing',
   'src/domain/townEdit/namesStanding.js': 'name-lookup: the longer names on the record, as shields, so that "Mill" removed is not found in "Water mill"; a ruined house keeps its name in the words too',
   // ── delegates: routes the roster through a helper that already filters ──────────
@@ -732,7 +733,10 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // THE ONE GROUND (2026-12-22): 141 -> 146, the five readers named under THE ONE GROUND above (addedSinceNarration, foldSeat,
     // readerFace, goneWords, namesStanding), EXEMPT; a sixth, townEdit/rulerChoose.js, was cured: it asks `liveInstitutions` now
     // which house a new ruler comes from. Read from this arm's own failure ("expected 146 to be 141").
-    expect(readers.length).toBe(146);
+    // DIAL 4 (2026-12-23): 146 -> 150, read from this arm's own failure ("expected 150 to be 146"): editKit/namesPrinted.js (bb5ba13db, EXEMPT above,
+    // a name-lookup), townEdit/pushedPowers.js (81215189b, COMPLIANT), seat/crisisMovesUnsaid.js (b077d8c03, EXEMPT above) and institutions/houseBonds.js (81215189b), which reads the raw
+    // roster and is neither: it is NOT exempted here, the arm above stays red on it until its read goes through the ruin filter.
+    expect(readers.length).toBe(150);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

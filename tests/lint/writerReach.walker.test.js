@@ -559,7 +559,8 @@ describe('writer-with-no-reader ratchet: the live judgment', () => {
     // 34 -> 33 (2026-11-14, R2-CODE-B-6): `gapPct on foodRecord` struck, LIT by foodBandOf, the food label's one home (clause S).
     // 33 -> 32 (2026-11-15, TAIL-CLOSE-REACH-1): `situationDesc on economicState` struck, LIT, file-grained, by the quick guide's read (clause S).
     // 32 -> 40 (2026-11-15, TAIL-CLOSE-REACH-1, ruling WR1): the eight engine-internal rows of the close, each DARK and registered.
-    expect(registeredAndDark.length).toBe(40); // SW-B7b (2026-11-09): + `situationDesc on economicState` (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
+    // 40 -> 33 (2026-12-23, DIAL 4): the seven rows struck from the register at 6ed9578bd leave the bank with this rebank.
+    expect(registeredAndDark.length).toBe(33); // SW-B7b (2026-11-09): + `situationDesc on economicState` (34 -> 35) // MERGE-WAVE at the W2 DEF merge: both lanes' deltas composed (43 -> 37) // MERGE-WAVE at the W4 PEOPLE merge: both lanes' deltas composed (42 -> 36) // MERGE-WAVE at the W7 HOOKS merge: both lanes' deltas composed (42 -> 35) // MERGE-TRAIN at the ALLEGIANCE-CAR3 merge: car 3's one strike composed (35 -> 34)
     expect(baseline.darkUnregistered.length).toBe(cohort.length - registeredAndDark.length);
     expect(reviewableDark(cohort).length).toBe(baseline.reviewableDarkCount);
     expect(reviewableDark(cohort).length).toBeLessThan(cohort.length);
