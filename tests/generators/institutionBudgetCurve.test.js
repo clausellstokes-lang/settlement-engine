@@ -10,9 +10,12 @@ describe('X-46 car 3 — the institution budget curve', () => {
   // THE TOP ANCHOR (the chair's ruling, 2026-11-04, rung-1 pins unit 3): 60,000 → 120 was
   // unreachable as authored — the metropolis catalogue saturates at realised(4) = 77.92 optional
   // houses + R 15 ≈ 93 (X46-3 report §9) — so the anchor is the catalogue's measured ceiling, 93.
-  it('holds the seven anchors the design names, ascending', () => {
+  // THREE MOVED 2026-12-23: 100 people 8 → 10 and 400 people 16 → 20, the room the everyday trades take (a smith, a
+  // carpenter, an alehouse stand as often as their own chance says), and 60,000 people 93 → 85, below the ceiling, where
+  // every house stood in every metropolis.
+  it('holds the seven anchors, ascending', () => {
     expect(INSTITUTION_BUDGET_ANCHORS.map((a) => [...a])).toEqual([
-      [5, 3], [30, 5], [100, 8], [400, 16], [2500, 36], [15000, 76], [60000, 93],
+      [5, 3], [30, 5], [100, 10], [400, 20], [2500, 36], [15000, 76], [60000, 85],
     ]);
     expect(Object.isFrozen(INSTITUTION_BUDGET_ANCHORS)).toBe(true);
   });
@@ -22,7 +25,7 @@ describe('X-46 car 3 — the institution budget curve', () => {
   });
 
   it('is log-linear between anchors: the geometric mean of two anchors reads their arithmetic mean', () => {
-    expect(expectedHousesAt(Math.sqrt(100 * 400))).toBeCloseTo(12, 9); // 200 people
+    expect(expectedHousesAt(Math.sqrt(100 * 400))).toBeCloseTo(15, 9); // 200 people
     expect(expectedHousesAt(Math.sqrt(2500 * 15000))).toBeCloseTo(56, 9);
   });
 
@@ -44,8 +47,8 @@ describe('X-46 car 3 — the institution budget curve', () => {
     expect(expectedHousesAt(0)).toBe(3);
     expect(expectedHousesAt(Number.NaN)).toBe(3);
     // the metropolis roll runs past 100,000 (x46-1b's tail): beyond 60,000 the curve is flat at
-    // the catalogue's ceiling by design
-    expect(expectedHousesAt(1e6)).toBe(93);
-    expect(expectedHousesAt(100000)).toBe(93);
+    // the last anchor by design
+    expect(expectedHousesAt(1e6)).toBe(85);
+    expect(expectedHousesAt(100000)).toBe(85);
   });
 });
