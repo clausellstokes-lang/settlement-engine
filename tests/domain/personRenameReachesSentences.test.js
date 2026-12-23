@@ -176,7 +176,7 @@ beforeAll(async () => {
   born.V99S = savedBeforeSouthAsianV99(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} })); // K12's measured case, as saved before the South-Asian-inspired row
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
   born.V575 = savedBeforeV575(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-575', customContent: {} })); // K12-S1, re-picked by NAMES WIRE 3 (the case says how)
-  born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-22', customContent: {} }); // RE-AIMED 2026-12-22 (the grid's law): was dp-thorp-3042, Rognvald Fjallgeisson // K12-S3 (READER 124d's F2). RE-PICKED BY THE PREMISE 2026-12-21 by NAMES WIRE 3: under the grown pools dp-thorp-5200's pair prints another line; dp-thorp-3042 is the lowest plan-C thorp whose later mention is a second name (was dp-thorp-5200, Megingoz Clemens). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
+  born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-644', customContent: {} }); // RE-AIMED 2026-12-23 (81215189b0, R126 re-dealt the ties): was dp-thorp-22, whose Ilse Thalmann is so named no more; before it dp-thorp-3042, Rognvald Fjallgeisson // K12-S3 (READER 124d's F2). RE-PICKED BY THE PREMISE 2026-12-21 by NAMES WIRE 3: under the grown pools dp-thorp-5200's pair prints another line; dp-thorp-3042 is the lowest plan-C thorp whose later mention is a second name (was dp-thorp-5200, Megingoz Clemens). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9): under the Norse-inspired row (N-132 point 1) dp-thorp-87 prints no
   // "a hold on <surname> too" (its pair's tie draws another line), nor does any plan-C thorp of 0 to 599 (two print the line, each
   // with a pronoun); dp-metropolis-10 is the lowest plan-C metropolis whose line takes the surname as the later mention (was
@@ -503,7 +503,7 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
     expect(leafWith(sir, 'spent seven years at'), 'Sir Moge of the Ba\'arin the elder\'s, once').toEqual(leafWith(s, 'at Moge of the Ba\'arin\'s side')
       .map((t) => t.replace('at Moge of the Ba\'arin\'s side', 'at Sir Moge of the Ba\'arin the elder\'s side').replace('through Moge of the Ba\'arin\'s door', 'through Sir Moge of the Ba\'arin the elder\'s door')));
   });
-  it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (48 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
+  it('THE CLASS on V dp-village-98 and -99: every plain person a stored sentence names, renamed to a prefix, a suffix, a bracket and a title with a bracket (60 renames), writes what the neutral oracle writes, and each RENAME BACK is byte for byte', () => {
     /** @type {string[]} */ const faults = [];
     let renames = 0;
     for (const s of [born.V98, born.V99]) {
@@ -522,7 +522,8 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
     // with no bracket, so both join the class: "Gopal from Padmaagam" (the boat-headman) and "Mohan son of Ravi" (the militia
     // captain), four shapes each (was 36)
     // RE-AIMED 2026-12-22 (the grid's law): the two villages' sentences name twelve people, four shapes each (was 44)
-    expect(renames, 'the premise: the reader\'s 48 renames').toBe(48);
+    // 2026-12-23 (81215189b0, R126: one NPC more in most places): fifteen people, four shapes each (was 48)
+    expect(renames, 'the premise: the reader\'s 48 renames, grown to 60').toBe(60);
     expect(faults).toEqual([]);
   });
   it('THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte', () => {
@@ -598,25 +599,26 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
   // (`data/people/personMention.js :: secondMentions`). Where the generator's own function reproduces the sentence from the
   // full name, the later mention takes the form that function gives the NEW name; anywhere else the sentence is left to the rule.
   /** @param {any} s @param {string} needle */ const lineWith = (s, needle) => strings(s).find((t) => t.includes(needle));
-  it('C dp-thorp-22: "... Ilse Thalmann\'s position, and Thalmann wants ..." follows: "... Odalric Venn\'s position, and Venn wants ..."; back byte for byte', () => {
-    const s = born.T5200; const line = lineWith(s, ', and Thalmann wants');
+  it('C dp-thorp-644: "... Manaliub Schäfer\'s position, and Schäfer wants ..." follows: "... Odalric Venn\'s position, and Venn wants ..."; back byte for byte', () => {
+    const s = born.T5200; const line = lineWith(s, ', and Schäfer wants');
     expect(line, 'the premise: the later mention').toBeTruthy();
-    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Ilse Thalmann', NEW);
-    expect(lineWith(rec, 'the outlaw host\'s reputation')).toBe(String(line).replace('Ilse Thalmann\'s', `${NEW}'s`).replace('and Thalmann wants', 'and Venn wants'));
-    applyNpcRenameToSettlement(rec, NEW, 'Ilse Thalmann');
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Manaliub Schäfer', NEW);
+    expect(lineWith(rec, 'the lady\'s reputation')).toBe(String(line).replace('Manaliub Schäfer\'s', `${NEW}'s`).replace('and Schäfer wants', 'and Venn wants'));
+    applyNpcRenameToSettlement(rec, NEW, 'Manaliub Schäfer');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
   });
   it('K12-S10 (READER 124d\'s N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte', () => {
     // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
-    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-22's own sentence, set in the two homes that hold no id.
-    const s = born.T5200; const line = String(lineWith(s, ', and Thalmann wants'));
+    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-644's own sentence, set in the two homes that hold no id.
+    const s = born.T5200; const line = String(lineWith(s, ', and Schäfer wants'));
+    expect(line, 'the premise: the later mention').toContain('Manaliub Schäfer\'s position');
     const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
-    rec0.prominentRelationship = { npc1: 'Ilse Thalmann', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
-    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Ilse Thalmann', NEW);
-    const want = line.replace('Ilse Thalmann\'s', `${NEW}'s`).replace('and Thalmann wants', 'and Venn wants');
+    rec0.prominentRelationship = { npc1: 'Manaliub Schäfer', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
+    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Manaliub Schäfer', NEW);
+    const want = line.replace('Manaliub Schäfer\'s', `${NEW}'s`).replace('and Schäfer wants', 'and Venn wants');
     expect(rec.pressureSentence, 'the pressure sentence').toBe(want);
     expect([rec.prominentRelationship.full, rec.prominentRelationship.phrasing, rec.prominentRelationship.tension], 'the prominent tie').toEqual([want, want, want]);
-    applyNpcRenameToSettlement(rec, NEW, 'Ilse Thalmann');
+    applyNpcRenameToSettlement(rec, NEW, 'Manaliub Schäfer');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(rec0));
   });
   it('C dp-city-71: "... a hold on Wang too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
@@ -631,9 +633,9 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
   });
   it('a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte', () => {
     const s = born.T5200; const rec = clone(s);
-    applyNpcRenameToSettlement(rec, 'Ilse Thalmann', 'Bjorn');
-    expect(lineWith(rec, 'the outlaw host\'s reputation')).toBe(String(lineWith(s, ', and Thalmann wants')).replace('Ilse Thalmann\'s', 'Bjorn\'s').replace('and Thalmann wants', 'and Bjorn wants'));
-    applyNpcRenameToSettlement(rec, 'Bjorn', 'Ilse Thalmann');
+    applyNpcRenameToSettlement(rec, 'Manaliub Schäfer', 'Bjorn');
+    expect(lineWith(rec, 'the lady\'s reputation')).toBe(String(lineWith(s, ', and Schäfer wants')).replace('Manaliub Schäfer\'s', 'Bjorn\'s').replace('and Schäfer wants', 'and Bjorn wants'));
+    applyNpcRenameToSettlement(rec, 'Bjorn', 'Manaliub Schäfer');
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('V dp-city-78: a BRACKETED name\'s later possessive ("as Koh\'s own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator)', () => {

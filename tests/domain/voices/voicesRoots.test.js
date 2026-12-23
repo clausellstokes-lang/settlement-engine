@@ -11,6 +11,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { CHILD_AT_MOST, GROWN_AT, OLD_FAMILY_MIN_YEARS, ageLowerOf, ageUpperOf, familyNameOf, rootsLineOf, rootsOf, secretIsPast, yearsAgoWords } from '../../../src/domain/voices/roots.js';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
+import { readNameParts } from '../../../src/data/people/nameParts.js';
 
 const TOWNS = Object.freeze([
   ['pv-thorp-1', 'thorp', 'road'], ['pv-hamlet-2', 'hamlet', 'port'], ['pv-village-3', 'village', 'isolated'],
@@ -28,7 +29,8 @@ beforeAll(async () => {
 }, 120_000);
 
 // a byname is no family (the Gaelic "Dhonn", brown-haired, of two who share no kin): the one reader of a name's parts says so
-const family = (/** @type {string} */ name) => { const w = name.split(/\s+/); return w.length > 1 && familyNameOf(name) ? w[w.length - 1] : ''; };
+// nor is the mark after a name (the Gaelic "Óg", the younger): pv-city-4 has two of two families since 2026-12-23 (81215189b0, one NPC more in most places)
+const family = (/** @type {string} */ name) => { const mark = readNameParts(name).mark; const w = name.split(/\s+/).filter((x) => x !== mark); return w.length > 1 && familyNameOf(name) ? w[w.length - 1] : ''; };
 
 describe('a person\'s roots (way A: view time, keyed on the town)', () => {
   it('the age band reads its lower year', () => {
