@@ -22,6 +22,8 @@ import { authReturnRefusal } from '../../lib/routes.js';
 import { replacePath } from '../../hooks/useRoute.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
+import CaptchaGate from '../perimeter/CaptchaGate.jsx';
+import useHumanCheck, { humanCheckLine } from '../perimeter/useHumanCheck.js';
 import {
   INK, SECOND, BODY, sans, SP, FS, swatch } from '../theme.js';
 import { BLOT_CLEAR, LINE_FIELD } from './accountTheme.js';
@@ -91,6 +93,9 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
   const [resetSent, setResetSent] = useState(false);
   const [resetError, setResetError] = useState(null);
 
+  // The check that a person is there (lib/humanCheck.js), one for the two calls of this block that the service checks.
+  const check = useHumanCheck();
+
   // ── Linked accounts ───────────────────────────────────────────────────────
   const [identities, setIdentities] = useState(null); // null = loading
   const [identityBusy, setIdentityBusy] = useState(null); // provider being mutated
@@ -150,12 +155,14 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     }
     setPwBusy(true);
     try {
-      await authService.changePassword({ currentPassword: currentPw, newPassword: newPw });
+      await check.run((captchaToken) => authService.changePassword({
+        currentPassword: currentPw, newPassword: newPw, ...(captchaToken ? { captchaToken } : {}),
+      }));
       setPwDone(true);
       setCurrentPw(''); setNewPw(''); setConfirmPw('');
       setPwOpen(false);
     } catch (e) {
-      setPwError(e?.userMessage || 'Your password was not changed. Try again.');
+      setPwError(humanCheckLine(e, e?.userMessage || 'Your password was not changed. Try again.'));
     } finally {
       setPwBusy(false);
     }
@@ -166,14 +173,14 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
     setResetBusy(true);
     setResetError(null);
     try {
-      await authService.resetPassword(auth.user.email);
+      await check.run((...token) => authService.resetPassword(auth.user.email, ...token));
       setResetSent(true);
     } catch (e) {
       console.error('Reset link failed:', e);
       // Anti-enumeration doesn't apply here: the user is authenticated and the
       // address is their own, so a failure is a genuine one (network, outage,
       // rate limit). Surface it with a retry cue rather than a false "sent".
-      setResetError(t('auth.error.resetFailed'));
+      setResetError(humanCheckLine(e, t('auth.error.resetFailed')));
     } finally {
       setResetBusy(false);
     }
@@ -264,6 +271,13 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                   Cancel
                 </Button>
               </div>
+            </div>
+          )}
+          <CaptchaGate action="account" check={check} />
+          {check.blocked && (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: SP.sm, marginTop: SP.sm }}>
+              <ErrorBanner>{t('auth.error.humanCheckBlocked')}</ErrorBanner>
+              <Button variant="secondary" size="md" onClick={check.retry}>{t('auth.button.tryAgain')}</Button>
             </div>
           )}
         </div>

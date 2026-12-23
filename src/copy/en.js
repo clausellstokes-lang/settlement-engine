@@ -224,6 +224,7 @@ export const en = Object.freeze({
       createAcct:     'Create account',
       signIn:         'Sign in',
       resend:         'Resend link',
+      tryAgain:       'Try again',
       differentEmail: 'Use a different email',
       backToSignIn:   'Sign in',
     },
@@ -360,6 +361,11 @@ export const en = Object.freeze({
       resetFailed:      'The reset link was not sent. Try again.',
       magicLinkFailed:  'The sign-in link was not sent. Try again.',
       oauthFailed:      'Sign-in did not complete. Try again.',
+      // The check that a person is there (lib/humanCheck.js), read only where it is on: its token refused, and its
+      // script kept out. `{ways}` is the other ways in that the form draws.
+      humanCheck:       'The check that you are a person did not finish. Try again.',
+      humanCheckBlocked: 'Your browser or network blocks the check we use against bots (challenges.cloudflare.com). Allow it and press “Try again”.',
+      humanCheckBlockedWays: 'Your browser or network blocks the check we use against bots (challenges.cloudflare.com). Allow it and press “Try again”, or sign in with {ways}.',
     },
     // Under the press "Create account": the two slots are links, so the sentence stands in four parts.
     legal: {

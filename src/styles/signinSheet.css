@@ -54,7 +54,8 @@
 
 /* Create account: the gold press stands as far under the last field as the fields' boxes stand from one another: a gap of
    the column, a label's line and the label's own margin (NEW WORDS 13, row 906) */
-.sg .sg-signin-form--create > .sg-signin-field + button { margin-top: calc(14px * 1.5 + var(--space-1)); }
+.sg .sg-signin-form--create > .sg-signin-field + button,
+.sg .sg-signin-form--create > .sf-human-check + button { margin-top: calc(14px * 1.5 + var(--space-1)); }
 
 /* the checkbox's row */
 .sg .sg-signin-check {
