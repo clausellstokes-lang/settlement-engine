@@ -319,7 +319,7 @@ export default function AdminTrendsPanel() {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: SP.md }}>
         <div style={{ gridColumn: '1 / -1' }}>
           <Card title="Activity over time" control={
-            <div data-blot-each="" style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxWidth: '70%', justifyContent: 'flex-end' }}>
+            <div data-blot-set style={{ display: 'flex', flexWrap: 'wrap', gap: 4, maxWidth: '70%', justifyContent: 'flex-end' }}>
               {orderByName(TREND_METRICS, (m) => m.label).map((m) => {
                 const on = activeMetrics.includes(m.key);
                 return (

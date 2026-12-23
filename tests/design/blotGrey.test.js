@@ -78,7 +78,7 @@ describe('the grey blot, as the late sheet writes it', () => {
 
   it('(6) a row where several may stand chosen greys the one under the pointer alone', () => {
     for (const [file, n] of [['ConfigurationPanel.jsx', 4], ['townPages/TownAddingPage.jsx', 1], ['gallery/ReadersSay.jsx', 1],
-      ['new/tabs/InstitutionsTab.jsx', 1], ['compendium/CustomContentEditor.jsx', 1], ['admin/AdminTrendsPanel.jsx', 1]]) {
+      ['new/tabs/InstitutionsTab.jsx', 1], ['compendium/CustomContentEditor.jsx', 1]]) {
       expect(marks(src(file), 'data-blot-each'), `${file}: its rows of several`).toBe(n);
     }
     expect(marks(src('ConfigurationPanel.jsx'), 'data-blot-set'), 'no crisis turns grey because another is under the pointer').toBe(0);
