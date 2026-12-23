@@ -19,7 +19,7 @@
  * Pure: no clock, no store, no draw but that one keyed stream.
  * @enforced-by tests/domain/worldPulse/newHolderRollsOnce.test.js
  */
-import { boxFor, folkBoxFor, governmentOfBox, governmentOfCrisis } from '../../data/governmentGrid.js';
+import { boxFor, boxOfOldName, folkBoxFor, governmentOfBox, governmentOfCrisis } from '../../data/governmentGrid.js';
 import { decisionOf, layGovernment, withCrisis, withoutCrisis, withStandingBack } from './governmentRecord.js';
 import { crownFaceWordOf, isCrownFaceWord } from '../../data/people/crownFaceWords.js';
 import { powerNameWithArticle } from '../../data/people/powerSentenceName.js';
@@ -39,6 +39,8 @@ import { FOLK_WEIGHT } from './seatContest.js';
 export function plainHolderOf(tier) {
   return ['thorp', 'hamlet', 'village'].includes(String(tier ?? '').toLowerCase()) ? 'Elders' : 'Officials';
 }
+/** Is this row the Elders or the Officials, by whatever name its maker gave them? @param {Row & { formerNames?: unknown }} row @param {string | null} plain */
+export const isPlainHolder = (row, plain) => !!plain && (nameOf(row) === plain || (Array.isArray(row?.formerNames) && row.formerNames.includes(plain) && 'kind' in row)); // a maker's rename keeps the power's kind beside its former name
 /** The occupiers as a power of the town. */
 export const OCCUPIERS = 'The Occupiers';
 
@@ -154,8 +156,8 @@ export function seatPassedTo(town, { winner, cause, tick, gain, fallen }) {
     folk: /** @type {import('./governmentRecord.js').Government} */ ({ ...governmentOfBox(folkBoxFor({ tier, way: box.way })) }),
     why: null, vacant: false,
   });
-  if (was.power !== plain || kind === 'occupation') return passed;
-  return layGovernment({ ...passed, factions: (passed.factions || []).filter((f) => nameOf(f) !== plain) }, /** @type {SeatDecision} */ (decisionOf(passed)));
+  if (!isPlainHolder(marked, plain) || kind === 'occupation') return passed;
+  return layGovernment({ ...passed, factions: (passed.factions || []).filter((f) => nameOf(f) !== was.power) }, /** @type {SeatDecision} */ (decisionOf(passed)));
 }
 
 /** The Elders' or the Officials' own weight, by the keys the other rows have. @param {string} tier @param {Row | undefined} like @returns {Partial<Row>} */
@@ -225,7 +227,12 @@ export function seatHeldThrough(was, now, kinds) {
     const rows = /** @type {Row[]} */ (now.factions || []).filter((f) => !f.isGoverning || before.some((b) => nameOf(b) === nameOf(f)));
     ps = layGovernment({ ...now, factions: rows.some((f) => nameOf(f) === decision.power) || !own ? rows : [...rows, { ...own }] }, { ...decision, crisis: null });
   }
-  return withCrisesRead(ps, kinds);
+  const read = withCrisesRead(ps, kinds);
+  // the council that stands on under its crisis keeps the name its maker gave it
+  const [mine, theirs] = [decision.crisis, read.seat?.crisis];
+  if (!mine || theirs?.kind !== mine.kind || theirs.government.name === mine.government.name || boxOfOldName(mine.government.name)) return read;
+  const { name, title } = mine.government;
+  return layGovernment(read, /** @type {SeatDecision} */ ({ ...decisionOf(read), crisis: { ...theirs, government: { ...theirs.government, name, title } } }));
 }
 
 /** @param {SeatedPowerStructure} ps @returns {string} */

@@ -190,7 +190,7 @@ function sizeRelativeStanding(fortuneLaw) {
 }
 
 /** The prosperity term under the fortune law: the law's DRAFT table (equal to `PROSPERITY_CONTRIB`
- *  on purpose, so the owner's second-column figure changes in one place); an unknown label is 0.
+ *  but for `Poor`, so the owner's second-column figure changes in one place); an unknown label is 0.
  *  @param {string} prosperity @returns {number} */
 function fortuneProsperityContrib(prosperity) {
   return /** @type {Record<string, number>} */ (FORTUNE_LAW_TUNING.standing.prosperityPoints)[prosperity] ?? 0;

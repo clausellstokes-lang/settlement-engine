@@ -43,9 +43,9 @@ const isSmallTier = (tier) => SMALL_TIERS.includes(tier);
  * @param {string} settlementName  - '' at pipeline time; the real name at assembly
  * @param {string} stressType      - key from STRESS_TYPE_MAP
  * @param {Object} stressData      - STRESS_TYPE_MAP[stressType]
+ * @param {?Object} [summaryRoll]  - the summary's choice; null for a crisis added by hand, which draws nothing (SAMPLE CURES S4)
  */
-export const buildStressEntry = (settlementName, stressType, stressData) => {
-  const summaryRoll = rollStressSummary(stressType, { rng: _rng });
+export const buildStressEntry = (settlementName, stressType, stressData, summaryRoll = rollStressSummary(stressType, { rng: _rng })) => {
   // WIRING-W0 (2026-11-07, R-W7 e): THE MIGRATION DIRECTION, WRITTEN ONCE, HERE, where the stressor
   // is drawn. Every surface that says which way people move reads this field (or its config
   // projection), never a score of its own; the one rule and why it is not the economy are in
@@ -360,10 +360,10 @@ export const generateStress = (settlement, config = {}) => {
   const sorted = fired.sort(
     (a, b) => (STRESS_SEVERITY_WEIGHT[b] || 0) - (STRESS_SEVERITY_WEIGHT[a] || 0)
   );
-  // Second stress: only fires ~10% of the time when a primary exists
+  // Second stress: where two or more arose, a second stays three times in ten
   const active = sorted.length === 0 ? []
                : sorted.length === 1 ? sorted
-               : _rng() < 0.10 ? sorted.slice(0, 2) : sorted.slice(0, 1);
+               : _rng() < 0.30 ? sorted.slice(0, 2) : sorted.slice(0, 1);
 
   if (active.length === 0) return null;
   if (active.length === 1) return buildStressEntry(name, active[0], STRESS_TYPE_MAP[active[0]]);

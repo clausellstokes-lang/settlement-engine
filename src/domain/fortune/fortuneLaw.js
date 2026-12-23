@@ -96,8 +96,9 @@ export const NEW_SETTLEMENT_FORTUNE_LAW_VERSION = SIZE_RELATIVE_FORTUNE_LAW_VERS
  *     the middle of the old ladder, at every size.
  *   depthExpectation  — each size's MEASURED median count of trades (seeds hxe), against which
  *     the depth term keeps the code's own thin (0.75) and deep (1.3) ratios.
- *   standing.prosperityPoints   — the standing term by the size-relative label. EQUAL TO TODAY'S
- *     `PROSPERITY_CONTRIB` ON PURPOSE: the chair's second column (Prosperous 24) changes HERE.
+ *   standing.prosperityPoints   — the standing term by the size-relative label. EQUAL TO
+ *     `PROSPERITY_CONTRIB` BUT FOR `Poor` (-10 there, -5 here since 2026-12-23: at -10 a poor place with
+ *     any unrest had a ruler nobody backs): the chair's second column (Prosperous 24) changes HERE.
  *   standing.defenceUsualRange  — each size's usual [low, high] defence band (p10 to p90, hxe).
  *   standing.defencePointsPerBand — the points a band above or below that range is worth,
  *   standing.defenceBound         — within plus or minus this bound, before the size's existing
@@ -107,7 +108,8 @@ export const NEW_SETTLEMENT_FORTUNE_LAW_VERSION = SIZE_RELATIVE_FORTUNE_LAW_VERS
  *     `tests/generators/fortuneLawSafety.test.js`). A label off it keeps today's points.
  *   standing.safetyUsualRange   — each size's usual [low, high] band of that ladder (p10 to p90,
  *     hxe; U5-PROPOSAL section 3): inside it a label is worth 0, outside it its own points less
- *     those of the range's nearest band (FORTUNE-3 U5s, the chair's ruling of 15:58 UTC).
+ *     those of the range's nearest band (FORTUNE-3 U5s, the chair's ruling of 15:58 UTC). Read again on 2026-12-23:
+ *     Safe is usual at every size now, so a ruler gains by streets that are Very Safe and no longer by Safe ones.
  *   THE MERITS OF RULE (FORTUNE-3 U5a; U5-PROPOSAL sections 4, 5 and 10; the chair's condition 1 and its rulings of
  *   2026-11-20 19:33 and 19:38 UTC: a merit claims an OUTCOME and reads only what every shared read serves; read by
  *   `src/domain/fortune/fortuneMerits.js`, the one home of the predicates the birth and the page share):
@@ -130,29 +132,29 @@ export const NEW_SETTLEMENT_FORTUNE_LAW_VERSION = SIZE_RELATIVE_FORTUNE_LAW_VERS
 export const FORTUNE_LAW_TUNING = Object.freeze({
   developmentFigure: 1,
   magicScale: 0.6,
-  depthExpectation: Object.freeze({ thorp: 3, hamlet: 5, village: 8, town: 20, city: 42, metropolis: 53 }),
+  depthExpectation: Object.freeze({ thorp: 3, hamlet: 6, village: 11, town: 20, city: 42, metropolis: 51 }),
   standing: Object.freeze({
     prosperityPoints: Object.freeze({
-      Struggling: -20, Subsistence: -20, Poor: -10, Moderate: 0, Comfortable: 8, Prosperous: 15, Wealthy: 20,
+      Struggling: -20, Subsistence: -20, Poor: -5, Moderate: 0, Comfortable: 8, Prosperous: 15, Wealthy: 20,
     }),
     defenceUsualRange: Object.freeze({
       thorp: Object.freeze(['Vulnerable', 'Vulnerable']),
-      hamlet: Object.freeze(['Undefended', 'Vulnerable']),
-      village: Object.freeze(['Undefended', 'Vulnerable']),
+      hamlet: Object.freeze(['Vulnerable', 'Lightly Defended']),
+      village: Object.freeze(['Vulnerable', 'Defensible']),
       town: Object.freeze(['Lightly Defended', 'Defensible']),
-      city: Object.freeze(['Well-Defended', 'Fortress']),
+      city: Object.freeze(['Defensible', 'Fortress']),
       metropolis: Object.freeze(['Well-Defended', 'Fortress']),
     }),
     defencePointsPerBand: 4,
     defenceBound: 10,
     safetyCalmLadder: Object.freeze(['Dangerous', 'Unsafe', 'Moderate', 'Safe', 'Very Safe']),
     safetyUsualRange: Object.freeze({
-      thorp: Object.freeze(['Moderate', 'Moderate']),
-      hamlet: Object.freeze(['Moderate', 'Moderate']),
-      village: Object.freeze(['Moderate', 'Moderate']),
-      town: Object.freeze(['Moderate', 'Moderate']),
-      city: Object.freeze(['Unsafe', 'Moderate']),
-      metropolis: Object.freeze(['Moderate', 'Moderate']),
+      thorp: Object.freeze(['Moderate', 'Safe']),
+      hamlet: Object.freeze(['Moderate', 'Safe']),
+      village: Object.freeze(['Moderate', 'Safe']),
+      town: Object.freeze(['Unsafe', 'Safe']),
+      city: Object.freeze(['Unsafe', 'Safe']),
+      metropolis: Object.freeze(['Unsafe', 'Safe']),
     }),
     meritPoints: 10,
     weatheredWithinYears: 40,

@@ -19,11 +19,15 @@
  * hamlet read 3.77 against its R of 3. The 60,000 anchor is the catalogue's measured ceiling, 93
  * (the chair's ruling of 2026-11-04, rung-1 pins: 120 was unreachable as authored).
  *
+ * THREE ANCHORS MOVED (2026-12-23): 100 people 8 → 10 and 400 people 16 → 20, the room the everyday trades take
+ * (`everyday: true`, below), so that the rest of the list still has room beside the smith; 60,000 people 93 → 85,
+ * under the ceiling, so that one metropolis differs from the next.
+ *
  * ⛔ THE SEVEN NUMBERS ARE THE OWNER'S VETO POINT (§8 item 2). A lane that measures a band end
  * outside the budget reports the figure; it does not move an anchor.
  */
 
-import { institutionalCatalog, institutionRowGuards, isFabricRow, isRareRow } from './institutionalCatalog.js';
+import { institutionalCatalog, institutionRowGuards, isEverydayRow, isFabricRow, isRareRow } from './institutionalCatalog.js';
 import { POPULATION_RANGES } from './constants.js';
 
 /**
@@ -34,16 +38,17 @@ import { POPULATION_RANGES } from './constants.js';
 export const INSTITUTION_BUDGET_ANCHORS = Object.freeze([
   [5, 3],
   [30, 5],
-  [100, 8],
-  [400, 16],
+  [100, 10],
+  [400, 20],
   [2500, 36],
   [15000, 76],
   // 120 → 93 (the chair's ruling, 2026-11-04, rung-1 pins unit 3): 120 was unreachable as
   // authored. Measured at d207c81/751c05c (X46-3 report §9): the metropolis catalogue saturates at
   // realised(4) = 77.92 optional houses + R 15 = 92.92, so 93 is the catalogue's ceiling (its target
   // 78 sits 0.08 above realised(4): d reads 4 at 60,000 either way). The metropolis roll runs past
-  // 100,000 (x46-1b's tail); beyond 60,000 the curve is flat at this ceiling by design.
-  [60000, 93],
+  // 100,000 (x46-1b's tail); beyond 60,000 the curve is flat by design. 93 → 85 (2026-12-23): at the ceiling
+  // every house stood everywhere.
+  [60000, 85],
 ]);
 for (const anchor of INSTITUTION_BUDGET_ANCHORS) Object.freeze(anchor);
 
@@ -83,7 +88,7 @@ export function expectedHousesAt(population) {
 // non-fabric rows whose stated population floor the midpoint reaches) is still read at load as
 // `catalogueE`, and the table records the sum it was calibrated beside, so a catalogue change
 // that moves the sum reds tests/generators/institutionBudgetDensity.test.js.
-// Every non-required, non-fabric, non-route-required, non-rare row's chance (`isDensityExempt`) is multiplied by d (the product clamped to [0, 1]
+// Every non-required, non-fabric, non-route-required, non-rare, non-everyday row's chance (`isDensityExempt`) is multiplied by d (the product clamped to [0, 1]
 // per row: `scaleChance`) in assembleInstitutions, the cascade and the faction pass. d is a pure
 // function of (tier, population), computed once before the first draw, and it never adds or
 // removes a draw; outcome gates later in the roll and the cascade's count move on some seeds
@@ -98,8 +103,9 @@ export function expectedHousesAt(population) {
 // expectation: no draw, no table), the factor answers target_scalable = expectedHousesAt(P) − R − X,
 // and the realised curve is measured over the SCALABLE rows only (drawn at a scaled chance; not
 // required, fabric, exempt, a coherence repair or toggle-forced), so realised(0) = 0 by construction.
-// d = 0 exactly where nothing is left (target_scalable ≤ 0), pinned by tier in the density test. The
-// seven anchors are untouched.
+// d was 0 exactly where nothing was left (target_scalable ≤ 0). That ruling left the seven anchors untouched.
+// ROOM FOR ONE HOUSE MORE (2026-12-23): target_scalable never falls below 1. Where the musts and the everyday
+// trades took all the room (villages under about 120 people), one village held the same houses as the next.
 
 /**
  * THE REALISED CURVE (the chair's rulings, 2026-11-04): per tier, at the band's geometric
@@ -117,13 +123,15 @@ export function expectedHousesAt(population) {
  * @type {Readonly<Record<string, Readonly<{ midpoint: number, seeds: number, catalogueE: number, points: ReadonlyArray<readonly [number, number]> }>>>}
  */
 export const INSTITUTION_BUDGET_REALISED = Object.freeze({
-  // Re-measured 2026-11-04 on the SCALABLE definition (RUNG1B-F6), same eight d, cells, seeds and script as U10.
-  thorp:      { midpoint: 12, seeds: 200, catalogueE: 5.35, points: [[0, 0], [0.25, 0.855], [0.5, 1.475], [1, 2.355], [1.5, 2.995], [2, 3.5], [3, 4.155], [4, 4.535]] },
-  hamlet:     { midpoint: 45, seeds: 200, catalogueE: 9.05, points: [[0, 0], [0.25, 2.55], [0.5, 5.075], [1, 8.77], [1.5, 11.405], [2, 13.175], [3, 15.025], [4, 16.26]] },
-  village:    { midpoint: 173, seeds: 200, catalogueE: 21.29, points: [[0, 0], [0.25, 7.175], [0.5, 14.285], [1, 24.29], [1.5, 31.08], [2, 35.335], [3, 40.345], [4, 42.895]] },
-  town:       { midpoint: 866, seeds: 200, catalogueE: 38.81, points: [[0, 0], [0.25, 14.58], [0.5, 27.54], [1, 44.62], [1.5, 54.875], [2, 61.375], [3, 67.08], [4, 69.475]] },
-  city:       { midpoint: 5477, seeds: 200, catalogueE: 51.05, points: [[0, 0], [0.25, 18.09], [0.5, 32.025], [1, 49.975], [1.5, 59.165], [2, 64.54], [3, 68.065], [4, 68.81]] },
-  metropolis: { midpoint: 27386, seeds: 200, catalogueE: 59.27, points: [[0, 0], [0.25, 21.35], [0.5, 37.74], [1, 57.04], [1.5, 66.965], [2, 71.62], [3, 74.82], [4, 75.545]] },
+  // Measured again 2026-12-23 beside the everyday rows, on the SCALABLE definition (RUNG1B-F6): same eight d, cells, seeds and
+  // script as U10. What stands at d = 0 is taken off its whole row by the script: a lord's house, exempt, that gave way to the
+  // seat's plain one (`domain/seat/houseThatFits.js`), 0.095 of a house in a village and 0.135 in a town.
+  thorp:      { midpoint: 12, seeds: 200, catalogueE: 5.35, points: [[0, 0], [0.25, 0.82], [0.5, 1.475], [1, 2.355], [1.5, 2.925], [2, 3.37], [3, 4.065], [4, 4.425]] },
+  hamlet:     { midpoint: 45, seeds: 200, catalogueE: 9.15, points: [[0, 0], [0.25, 2.375], [0.5, 4.515], [1, 7.855], [1.5, 10.215], [2, 11.72], [3, 13.365], [4, 14.5]] },
+  village:    { midpoint: 173, seeds: 200, catalogueE: 22.82, points: [[0, 0], [0.25, 6.335], [0.5, 11.875], [1, 19.71], [1.5, 25.165], [2, 28.53], [3, 32.7], [4, 35.04]] },
+  town:       { midpoint: 866, seeds: 200, catalogueE: 38.51, points: [[0, 0], [0.25, 12.61], [0.5, 23.16], [1, 38.215], [1.5, 47.185], [2, 53.12], [3, 58.515], [4, 60.665]] },
+  city:       { midpoint: 5477, seeds: 200, catalogueE: 51.45, points: [[0, 0], [0.25, 17.35], [0.5, 30.58], [1, 47.585], [1.5, 56.185], [2, 60.85], [3, 63.87], [4, 64.68]] },
+  metropolis: { midpoint: 27386, seeds: 200, catalogueE: 58.71, points: [[0, 0], [0.25, 20.87], [0.5, 37.11], [1, 55.725], [1.5, 65.465], [2, 69.785], [3, 72.615], [4, 73.345]] },
 });
 for (const row of Object.values(INSTITUTION_BUDGET_REALISED)) {
   for (const point of row.points) Object.freeze(point);
@@ -175,8 +183,8 @@ export function tierBudgetTerms(tier) {
  * target_scalable = expectedHousesAt(population) − R_tier − exempt, linear between the table's
  * points and clamped to its first and last d. `exempt` is X, the settlement's own expected draws of
  * the density-exempt rows that can stand there (assembleInstitutions.js :: exemptHouseExpectation;
- * 0 when a caller has no settlement to read). 0 where nothing is left above the required and exempt
- * rows (target_scalable ≤ 0); 1 (the authored chances) where the population is unknown or the tier has
+ * 0 when a caller has no settlement to read). The d of ONE house where the required and exempt rows leave
+ * less room than that; 1 (the authored chances) where the population is unknown or the tier has
  * no curve — a headless call with no settlement scale is never re-scaled.
  * @param {string} tier
  * @param {number | null | undefined} population
@@ -188,9 +196,7 @@ export function densityFactor(tier, population, exempt = 0) {
   if (!terms || terms.points.length < 2 || typeof population !== 'number' || !Number.isFinite(population)) return 1;
   const { points } = terms;
   const X = Number.isFinite(exempt) && exempt > 0 ? exempt : 0;
-  const target = expectedHousesAt(population) - terms.R - X;
-  const [firstD, firstR] = points[0];
-  if (target <= firstR) return firstD;
+  const target = Math.max(1, expectedHousesAt(population) - terms.R - X); // always room for one house more
   for (let i = 1; i < points.length; i += 1) {
     const [d0, r0] = points[i - 1];
     const [d1, r1] = points[i];
@@ -211,11 +217,13 @@ export function densityFactor(tier, population, exempt = 0) {
  * THE AUTHORED RARITY (the chair's addendum, 2026-11-04): a row the catalogue marks `rare`
  * (`isRareRow`; the metropolis Dragon resident) is exempt the same way — its chance is a rarity,
  * and at d up to 4 the 0.06 dragon sat in 34 of 80 high-magic metropolises.
+ * THE EVERYDAY TRADE (2026-12-23): a row the catalogue marks `everyday` (`isEverydayRow`) is exempt the same
+ * way: one factor over every row took the smith from a small town as readily as it took the perfumer.
  * @param {string} tier @param {string} name
- * @returns {boolean} true when the factor does not apply to the row (fabric, route-required or rare)
+ * @returns {boolean} true when the factor does not apply to the row (fabric, route-required, rare or everyday)
  */
 export function isDensityExempt(tier, name) {
-  if (isFabricRow(tier, name) || isRareRow(tier, name)) return true;
+  if (isFabricRow(tier, name) || isRareRow(tier, name) || isEverydayRow(tier, name)) return true;
   const block = institutionalCatalog[tier];
   if (!block) return false;
   for (const group of Object.values(block)) {

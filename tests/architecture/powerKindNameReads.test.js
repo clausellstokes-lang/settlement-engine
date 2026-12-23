@@ -72,7 +72,7 @@ const EXEMPT = Object.freeze({
   'src/domain/townEdit/crownHeir.js': { count: 1, reason: 'not a power: the government\'s name against the two forms of its own box (77): is it still the grid\'s, or a maker\'s own, which is never touched' },
   'src/domain/townEdit/rulerChoose.js': { count: 1, reason: `${IDENTITY} (each power's old standing word looked up by its name, for the clergy's lines, 107)` },
   'src/domain/townEdit/townWeight.js': { count: 1, reason: `${IDENTITY} (each power's raw weight looked up by its name, 205)` },
-  'src/domain/townEdit/weightSeam.js': { count: 3, reason: `${IDENTITY} (the worked power and the kept share joined to their rows by name, 47 and 83; whether the working holds each of the town's own powers, 51)` },
+  'src/domain/townEdit/weightSeam.js': { count: 2, reason: `${IDENTITY} (the worked power and the kept share joined to their rows by name, 52 and 89)` },
   'src/generators/economy/incomeShares.js': { count: 2, reason: `${IDENTITY} (the open powers' set and the income sums keyed by name, 147 and 148)` },
   'src/generators/factionCorrelation.js': { count: 1, reason: `${GENERATION} (the Occupiers, 74)` },
   'src/generators/weightPass.js': { count: 1, reason: `${IDENTITY} (the kept share joined to its row by name, 71)` },
@@ -97,6 +97,7 @@ const EXEMPT = Object.freeze({
   'src/domain/seat/blocRows.js': { count: 2, reason: 'the blocs\' own table (the governments, ONE 13): a birth writes the power a bloc leans on as `of`; its name is read, by the exact name, only at that birth and for a row of a place born before, which carries no `of`; routed (72): of the category economy the stored kind.craftPower parts the Artisans from the Merchants, the name only where none is stored' },
   'src/domain/seat/holderOfSeat.js': { count: 3, reason: 'routed (R2, the chair\'s rulings of 20:17 and 20:35 UTC on 2026-11-29) — the seat\'s FORM: the governing row\'s stored kind.form answers the office kind (row: formKindOf), R5 (family: the appointed family, APPOINTED_SEAT_FORMS) and the crown (family, crown: isCrownedForm) first; the name only where none is stored' },
   'src/domain/seat/foldSeat.js': { count: 2, reason: 'the fold of a place born before (the governments, ONE 14): its government stood as a row and is told by its name, which is all such a record holds: the occupier\'s authority by the closed list of old names, or by its stored kind (100); the crisis\'s own row by the names of the crisis governments, with the crisis\'s type (258)' },
+  'src/domain/seat/houseThatFits.js': { count: 1, reason: 'not a power: a house asked by its size and by whether it fits; the standing government is handed on whole beside it (`...government`, 63) and no name of it is read (S16, 2026-12-23)' },
   'src/domain/seat/governmentRecord.js': { count: 1, reason: `${IDENTITY} (each power's figure and word as born, kept by its name, 296)` },
   // LISTED BY RUN 8 (2026-12-23): the reads 81215189b0 brought (R126, R128 to R132), each line read, each a join by a power's own name
   'src/domain/seat/majorPowers.js': { count: 1, reason: `${IDENTITY} (what stands behind a power added to its kind's sum: the kind is the roster row's own, looked up by the row's name, 114)` },

@@ -496,6 +496,8 @@ export function normalizeGoodsList(values = []) {
 }
 
 const ANNOTATION_RE = /\([^)]*\)/;
+/** The marks a list lays on a name for how it is traded: no part of the name. */
+const TRADE_MARKS_RE = /(?:\s*\((?:transit|naval route only|taxed by occupation)\))+$/i;
 
 // Within one canonical-id group, the surviving label is the one that carries
 // the most information: an annotated label ("(local fields depleted)",
@@ -541,6 +543,9 @@ function preferTradeLabel(a, b, entry) {
  * collapse only on identical text: "Spellcasting (minor)" and
  * "Magical identification" both canonicalize to arcane_services, but they
  * are genuinely distinct exports — merging them would erase real variety.
+ * One service under its plain name and under the same name with its detail
+ * ("Legal services" beside "Legal services (contracts, notarial)") is one
+ * entry, by the longer name; how it is traded ("(transit)") is no detail.
  * Unrecognized labels get the same identical-text-only rule, annotations
  * included ("Healing crystals (raw)" never merges with "Healing crystals
  * (cut)").
@@ -574,7 +579,14 @@ export function subsumeTradeGoods(labels = [], opts = {}) {
       existing.label = preferTradeLabel(existing.label, label, existing.entry);
     }
   }
-  return order.map(key => groups.get(key).label);
+  const names = order.map(key => groups.get(key).label);
+  /** @param {string} name a service by its plain name, however it is traded, whose longer name the list holds */
+  const saidLonger = (name) => {
+    const plain = name.replace(TRADE_MARKS_RE, '').toLowerCase();
+    return !opaque?.has(name.toLowerCase()) && exactCatalogEntry(plain)?.kind === 'service'
+      && names.some(other => other.replace(TRADE_MARKS_RE, '').toLowerCase().startsWith(`${plain} (`));
+  };
+  return names.filter(name => !saidLonger(name));
 }
 
 /**

@@ -380,3 +380,71 @@ export async function runRemoteRegenSection({ section, settlement, config, locks
   }
   return /** @type {Record<string, unknown>} */ (reply.parts);
 }
+
+/** How long one request of a change of a settlement is waited for, in milliseconds. */
+export const TOWN_CHANGE_WAIT_MS = 30_000;
+/**
+ * The most requests one change is asked by: each makes one working at the least, and the server takes a book of 24. The door makes up to
+ * five, and three more for each smaller institution an added one takes in.
+ */
+export const TOWN_CHANGE_REQUESTS = 25;
+
+/**
+ * One request that is ended when no whole answer has come in time, and then counts as a service not reached.
+ * @param {Record<string, unknown>} body
+ * @param {RemoteOptions & { url: string|null }} opts
+ * @param {number} waitMs
+ */
+async function postEngineWithin(body, opts, waitMs) {
+  const ended = new AbortController();
+  /** @type {ReturnType<typeof setTimeout>|undefined} */
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(engineRemoteError('engine_unavailable', 'The engine service did not answer in time.'));
+      ended.abort();
+    }, waitMs);
+  });
+  try {
+    return /** @type {Record<string, any>} */ (await Promise.race([postEngine(body, { ...opts, signal: ended.signal }), late]));
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * THE `townChange` OP (EDIT SERVICE, 2026-12-23): one change of a saved settlement that works it over, through the town editor's one
+ * door on the server (`src/domain/townEdit/door.js :: applyTownChange`, from the engine bundle). `save` is what the door reads of the
+ * saved row (`src/domain/townEdit/sentRow.js`). Resolves to the door's own answer, a refusal of the door among them; every failure to get
+ * one rejects typed, as the other ops do.
+ *
+ * ONE CHANGE MAY TAKE SEVERAL REQUESTS: a request that has worked its share of the change answers the workings made so far (`more`), and the
+ * same body is sent again with them. The later requests pin the version that made them. Nothing is changed anywhere until the
+ * answer is whole.
+ *
+ * @param {{ save: Record<string, unknown>, change: Record<string, unknown> }} call
+ * @param {RemoteOptions & { waitMs?: number }} [opts]
+ * @returns {Promise<{ ok: true, settlement: Record<string, any>, delta: any[], left: any[] } | { ok: false, code: string, detail?: unknown }>}
+ */
+export async function runRemoteTownChange({ save, change }, opts = {}) {
+  const { waitMs = TOWN_CHANGE_WAIT_MS, ...rest } = opts;
+  const wire = { ...rest, url: opts.url !== undefined ? opts.url : engineFunctionUrl('engine-generate') };
+  let pin = opts.engineVersion ?? null;
+  /** @type {unknown[]|null} */
+  let workings = null;
+  for (let asked = 0; asked < TOWN_CHANGE_REQUESTS; asked += 1) {
+    const reply = await postEngineWithin(
+      { op: 'townChange', save, change, ...(workings ? { workings } : {}), ...(pin ? { engineVersion: pin } : {}) }, wire, waitMs);
+    if (reply.ok === false && typeof reply.code === 'string') {
+      return reply.detail === undefined ? { ok: false, code: reply.code } : { ok: false, code: reply.code, detail: reply.detail };
+    }
+    if (reply.ok === true && reply.settlement && typeof reply.settlement === 'object' && !Array.isArray(reply.settlement)
+      && Array.isArray(reply.delta) && Array.isArray(reply.left)) {
+      return { ok: true, settlement: reply.settlement, delta: reply.delta, left: reply.left };
+    }
+    if (!Array.isArray(reply.more)) break;
+    workings = reply.more;
+    pin = reply.engineVersion;
+  }
+  throw engineRemoteError('engine_reply_invalid', 'The engine service answered without the change it was asked for.');
+}

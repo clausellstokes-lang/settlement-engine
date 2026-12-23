@@ -864,20 +864,20 @@
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Settlements are forged on our server. When you forge, your choices go there, with the seed and any name you typed. When ",
-    "0a147b8370729dd4"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
     "When you forge, an event also says which settings you chose yourself and which you left to the forge. When you change a ",
     "a563d048f0ba4cad"
    ],
    [
     "smith",
     "after-base: site-verb-2026-12",
-    "Our server’s own record of each forging is separate as well, and nothing here stops it. It holds the time, how long the ",
-    "528b22097142f7ff"
+    "Settlements are forged on our server. When you forge, your choices go there, with the seed and any name you typed. When ",
+    "63129de2b47e16aa"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Our server’s own record of each forging, and of each such change, is separate as well, and nothing here stops it. It hol",
+    "b8e8859774b47e6e"
    ]
   ],
   "src/components/legal/TermsPage.jsx": [
@@ -8461,8 +8461,8 @@
    [
     "quarters",
     "word",
-    "The women are close to turning on the madam, and they know a great deal about the district's customers",
-    "5575717c05a82f43"
+    "The women are close to turning on the keeper, and they know a great deal about the district's customers",
+    "a91463e01704d432"
    ],
    [
     "quarters",

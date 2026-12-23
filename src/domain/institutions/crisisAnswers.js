@@ -170,7 +170,7 @@ export function crisisMovesOf(institutions, crises, { seed, raised, unity = 0, t
       for (const e of known) {
         const sides = sidesOf(e).map((s) => ({ s, near: NEARNESS[gradeOf(s, family, group)] }));
         if (!sides.length) continue;
-        const near = Math.max(...sides.map((x) => x.near));
+        const near = Math.max(...sides.map((x) => x.near)) + CALL * /** @type {number} */ (called.get(e.type)); // a call that goes out again draws houses from the other crisis too
         if (!nearest || near > nearest.near) nearest = { e, sides, near };
       }
       if (!nearest) return [];

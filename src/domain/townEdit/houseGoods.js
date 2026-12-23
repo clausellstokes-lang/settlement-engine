@@ -172,8 +172,8 @@ function applyGood(spec, settlement, change) {
   const settingsDelta = writeGoods(changed, spec, label);
   const roster = Array.isArray(settlement.institutions) ? settlement.institutions : [];
   const holdSeat = heldSeatOf(settlement); // a good never moves the seat
-  const first = workTown(settlement, roster, { holdTradeLists: true, holdSeat });
-  const second = workTown(changed, roster, { holdTradeLists: true, holdSeat });
+  const first = workTown(settlement, roster, { holdTradeLists: true, holdSeat, reads: GOODS_PARTS });
+  const second = workTown(changed, roster, { holdTradeLists: true, holdSeat, reads: GOODS_PARTS });
   const { parts, units } = takeUnits(settlement, first, second, first, GOODS_PARTS);
 
   const before = structuredClone(eco);

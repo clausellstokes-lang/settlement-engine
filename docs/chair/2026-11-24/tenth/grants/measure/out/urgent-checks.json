@@ -561,7 +561,7 @@
   "sites": [
    {
     "tree": "line",
-    "at": "src/components/AdminPanel.jsx:264",
+    "at": "src/components/AdminPanel.jsx@90799f44f3:264",
     "text": "report_client_error_alert, 167). Both live in ONE Section (rather than",
     "client": "comment or prose mention"
    },
@@ -598,7 +598,7 @@
    },
    {
     "tree": "master",
-    "at": "src/components/AdminPanel.jsx:264",
+    "at": "src/components/AdminPanel.jsx@90799f44f3:264",
     "text": "report_client_error_alert, 167). Both live in ONE Section (rather than",
     "client": "comment or prose mention"
    },

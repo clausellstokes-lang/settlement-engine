@@ -7,7 +7,7 @@
  */
 
 import { registerStep } from '../pipeline.js';
-import { generateStress } from '../stressGenerator.js';
+import { buildStressEntry, generateStress } from '../stressGenerator.js';
 import { recordTrace } from '../../domain/trace.js';
 import { STRESS_TYPE_MAP } from '../../data/stressTypes.js';
 import {
@@ -146,6 +146,12 @@ registerStep('resolveStress', {
       });
     }
     entries = entries.filter(st => !isResolved(st));
+    const ofTheCatalogue = (authored) => {
+      if (!Object.hasOwn(STRESS_TYPE_MAP, authored.type)) return authored;
+      const made = { ...buildStressEntry('', authored.type, STRESS_TYPE_MAP[authored.type], null), source: 'forced', forcedByConfig: true, ...authored };
+      if (authored.summary != null) delete made.summaryRoll;
+      return made;
+    };
     for (const authored of editsAdded) {
       const type = authored?.type;
       if (!type || resolvedSet.has(lower(type))) continue;
@@ -154,8 +160,10 @@ registerStep('resolveStress', {
       // Upsert: a type the mode also rolled refreshes to the authored
       // severity/label/source (the live applyStressor upsert), keeping the
       // rolled entry's icon/colour/summary.
+      // A catalogue crisis that joins carries what a forged one of its type carries, by the forge's own maker and with
+      // no draw; the author's own fields stand over it. A custom one stays as authored (SAMPLE CURES S4).
       entries = idx === -1
-        ? [...entries, authored]
+        ? [...entries, ofTheCatalogue(authored)]
         : entries.map((st, i) => {
             if (i !== idx) return st;
             const merged = { ...st, ...authored };

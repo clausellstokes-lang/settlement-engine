@@ -1,7 +1,8 @@
 # JOIN 1, STATE
 
 ## REPORT
-- Under way: every lane is in but SAMPLE CURES. The bundles, the limits and the lists come once more after the tuning and its recording (AC-6, 9).
+- Under way. Still to come in: SAMPLE CURES, and what EDIT SERVICE's second reader asks. The bundles, the limits and the lists come once more
+  after the tuning and its recording (AC-6, 9; AC-8, 8). The one list left open till then: sourceCitationIntegrity, one signed record more (213 to 214).
 
 ## LANES (merged, tip, conflicts and how they were settled)
 - lane/dial-2026-12-22 at c603fdb687 (THE FORGE STANDS), first of all: no conflict.
@@ -42,6 +43,8 @@
 - lane/gate-2026-12-23 at ae7276f07b, lane/human-2026-12-23 at 6546c0a43f: no conflict.
 - lane/messages-3-2026-12-23 at 871e73acf4, again at 0108855587: Privacy's sum; its two switched pins take the messages' change letter for letter.
 - lane/forge-speed-2026-12-23 at efd596073f: no conflict; one cure laid nearer its pool, 0fcfe045fe. Both golden masters and the fence stand.
+- lane/gate-2026-12-23 again at 9c929c6fca, lane/last-cures-2026-12-23 again at 65446c8327: no conflict.
+- lane/edit-service-2026-12-23 at c543264d70 and lane/privacy-changes-2026-12-23 at 1b4abad7b2: no conflict. Its bundle-bound cases wait for the final bundles.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
@@ -83,12 +86,12 @@
 ## FOR THE CHAIR
 1. NOT BANKED, one class line: powerOthers.js, "They count everything: people, stores, weapons, doors. ..." (goods). AC-7, 5 does not name it.
    Your three rulings of that point are laid (4fcd24027b). It was the braces of the comment, not its quote signs, that misled the scan.
-2. A SIGNED RECORD IS OWED: the register of frozen files still holds the old sum of tests/property/espionageRiderDormancyFence.test.js
-   (26937295...4f9b; the file is 90b9df99...cacb since cfd4d82949). One case of lint/goldenFreeze.walker stays red until your record stands. I sign none.
-3. THE OWNER'S: the security test of the server's log lines (the case "REPORTED, NOT FIXED") is red since 6a25afedbf: a name that ends in bot
-   is known as one now, on purpose. Its two expected words 'unclassified' become 'bot'. That file is one of the two of AC-6, 5, and this
-   environment refuses it to me as it did to you: I left it alone.
+2. ANSWERED: the spies' fence has its signed row (65446c8327, joined). lint/goldenFreeze is green.
+3. ANSWERED: the log's class of a refused program (9c929c6fca, joined). The test file of the log's lines could not be run by me: this environment
+   refuses me the file. The rest of tests/security: 4,922 cases, none red, one skipped (before those two merges); the run of the whole must read that one file.
 4. THE SHAPES. Two reads of true fields had no row (`dossier_edits`, houseWorking.js; `outputs`, admin/usage/pickedNames.js); they are taken apart at
    the door of their function, as townPages/pickedNames.js does. You ruled in AC-7 that they stay so.
+   AFTER THAT RULING, three more the same way in generators/priorityHelpers.js (the neighbour's type twice, the switch of magic once): old reads with a
+   writer, that the scan sees since FORGE SPEED dropped a call with empty settings. Say so if you want rows instead.
 5. THE CLASSES' BASE went 2170 to 2178 for the twelve lines you ruled in; 2177 stand now.
 6. THE FIRST LOAD, as you said in AC-5, 8: src/lib/supabase.js, fb3c4079aa. The client is 341 bytes again in a build without keys; a build with them holds both.

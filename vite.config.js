@@ -874,6 +874,8 @@ const holds = (/** @type {Set<string>} */ tables, /** @type {string} */ id) => {
 const dataChunkOf = (/** @type {string} */ id) => (holds(EAGER_DATA, id) ? 'data' : holds(SHARED_DATA, id) ? 'data-shared-lazy' : 'data-lazy');
 
 export default defineConfig({
+  // The browser tests' forge calls go to the real function's code (e2e/support/engineServer.mjs); no build reads this.
+  ...(process.env.E2E_ENGINE_SERVER ? { server: { proxy: { '/functions/v1/engine-generate': process.env.E2E_ENGINE_SERVER } } } : {}),
   define: versionStamp(cliMode()),
   // Vite/Vitest's Rolldown parser still needs an explicit JSX transform
   // path for .jsx test files. Without this, component tests that contain

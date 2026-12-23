@@ -107,6 +107,14 @@ function sameJson(a, b) {
 /** The stress container as a list of entries. @param {unknown} stress @returns {Rec[]} */
 const entriesOf = (stress) => (Array.isArray(stress) ? stress.filter((e) => e && typeof e === 'object') : stress && typeof stress === 'object' ? [rec(stress)] : []);
 
+/** Each crisis of the record cast as at its forging on the settlement as it stands, the gravest first. @param {Rec} settlement @returns {Map<string, Rec>} */
+export function castAsTheTownStands(settlement) {
+  const ranked = entriesOf(settlement.stress).map((e, at) => ({ e, at }))
+    .sort((a, b) => ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(b.e.type)] || 0) - ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(a.e.type)] || 0) || (a.at - b.at))
+    .map(({ e }) => e);
+  return /** @type {Map<string, Rec>} */ (deriveCrisisCast(/** @type {never} */ (settlement), /** @type {never} */ (ranked), String(settlement._seed ?? settlement.id), {}));
+}
+
 /**
  * @param {Rec} settlement @param {Rec} change
  * @returns {{ ok: true, settlement: Rec, delta: DeltaLine[], left: LeftLine[] } | { ok: false, code: string }}
@@ -241,10 +249,7 @@ function apply(settlement, change) {
   const castNames = (/** @type {Rec} */ cast) => list(cast.roles).some((r) => r.kind === 'npc' && r.id === id) || list(cast.levers).some((l) => l.holderId === id);
   const entries = entriesOf(settlement.stress);
   if (entries.some((e) => castNames(rec(e.cast)))) {
-    const ranked = entries.map((e, at) => ({ e, at }))
-      .sort((a, b) => ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(b.e.type)] || 0) - ((/** @type {Record<string, number>} */ (STRESS_SEVERITY_WEIGHT))[String(a.e.type)] || 0) || (a.at - b.at))
-      .map(({ e }) => e);
-    const now = deriveCrisisCast(/** @type {never} */ (settlement), /** @type {never} */ (ranked), String(seed), {});
+    const now = castAsTheTownStands(settlement);
     /** @type {Map<string, Rec>} the cast after, by crisis */
     const recast = new Map();
     for (const e of entries) {

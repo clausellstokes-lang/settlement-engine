@@ -132,6 +132,12 @@ const isChoice = (thing, change) => {
  * @param {{ kind: string, saveId: string | number, onClose: () => void }} props
  */
 export default function TownAddingPage(props) {
+  // each page belongs to its settlement: handed another, it begins anew, and what was still being worked for the first lands nowhere
+  return <PageOfKind key={`${props.kind} ${props.saveId}`} {...props} />;
+}
+
+/** @param {{ kind: string, saveId: string | number, onClose: () => void }} props */
+function PageOfKind(props) {
   const kind = String(props.kind || '');
   if (kind === 'rumours:add' || kind.startsWith('rumour:')) return <TownRumoursPage {...props} />; // RUMOURS EDIT 1, REMOVING 1: a new rumour, and one rumour from its quill
   if (kind === 'powers') return <TownPowersPage {...props} />; // TOWN SECOND 7, unit 6: the town's powers by name, from the quill on the Power tab
@@ -243,7 +249,7 @@ function AddingPage({ kind, saveId, onClose }) {
     const r = refused[key];
     if (entryOf.get(key)?.held && /^(?:unknown_|(?:good|crisis)_not_held)/.test(r.code)) return goneAlready(town); // it left with an earlier choice
     // a smaller form beside its larger, chosen before it: the fit's own sentence for it
-    return r.code === 'larger_form_held' ? reasonSentence({ code: 'absorbed-by', larger: Array.isArray(r.detail) ? r.detail : [] }, fitContext(entryOf.get(key)?.row || { name: r.name })) : refusalLine(r.code, town, r.detail);
+    return r.code === 'larger_form_held' ? reasonSentence({ code: 'absorbed-by', larger: Array.isArray(r.detail) ? r.detail : [] }, fitContext(entryOf.get(key)?.row || { name: r.name })) : refusalLine(r.code, town, r.code === 'server_version' ? count > 0 : r.detail);
   };
   const onPress = useCallback((entry, black) => press({ key: entry.key, name: entry.name, change: entry.change, anew: entry.anew }, entry.held ? !black : black), [press]);
   const close = useCallback(() => { closedRef.current = true; cancelTownEdit(get, set); onClose(); }, [onClose]);

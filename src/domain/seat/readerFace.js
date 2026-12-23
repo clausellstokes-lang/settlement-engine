@@ -120,7 +120,7 @@ export const RIVAL_NOTES = Object.freeze({
     'Running close behind the merchant guilds in a sustained dispute over who sets the terms for finished goods\\.',
     'Ahead of the merchant guilds in current influence: an unusual position they intend to hold\\.',
     '[^.:]+ ha(?:s|ve) more say(?: now)?: the noble families keep their titles, their land and their precedence, but the money has moved\\.',
-    'The merchants are closing the gap, and the noble families are using every law and every social tie they have to slow them down\\.',
+    ...['have drawn ahead', 'have drawn level', 'are closing the gap'].map((how) => `The merchants ${how}, and the noble families are using every law and every social tie they have to slow them down\\.`), // each a pattern of its own: a pattern is read back as ONE sentence
     'Still ahead of merchant interests in real influence, for now\\. They know the gap is narrowing and are arranging marriages accordingly\\.',
     `${ANY_WORDS}[Mm]erchant [Gg]uilds${ANY_WORDS}${SENTENCE_END}`,
   ]),

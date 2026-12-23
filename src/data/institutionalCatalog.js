@@ -50,6 +50,11 @@
 // the institution budget's density factor never scales it (institutionBudget.js ::
 // isDensityExempt). Registry-only like the fabric (read through `isRareRow`); never on a row.
 //
+// THE EVERYDAY TRADE (2026-12-23): `everyday: true` marks the house a place of this size can hardly
+// do without (the smith, the carpenter, the baker). It is exempt exactly as the rare row is: it
+// stands as often as its chance says, and the rest of the list gives way for it. Registry-only
+// (read through `isEverydayRow`); never on a row.
+//
 // THE FACE (the people car, PEOPLE-1 CAST, 2026-11-07; the chair's ruling R-P1 in
 // docs/chair/2026-11-07/PEOPLE-RULINGS-2026-11-07.md on PEOPLE-0's table, the owner's charter in
 // ODQ §934.105: "for every appropriate institution, we generate one NPC … just one person per
@@ -85,7 +90,7 @@ const ROW_KEYS = Object.freeze([
 const GUARD_KEYS = Object.freeze(['minPopulation', 'requiresAny']);
 /** The registry-only marks a tier entry may declare (the fabric and the rarity, X-46 car 3; the face
  *  and its no-power flag, the people car; what the house lives on, B1(i) R24b); never on a row. */
-const MARK_KEYS = Object.freeze(['fabric', 'rare', 'face', 'noPower', 'front', 'lawEnforcement', 'livesOn', 'worksStaple']); const NOTE_KEYS = Object.freeze(['thresholdNote']); // CENSUS-4 R8: the designer's threshold note ("viable above 5,000 souls"), registry-only, never on a row or a page
+const MARK_KEYS = Object.freeze(['fabric', 'rare', 'everyday', 'face', 'noPower', 'front', 'lawEnforcement', 'livesOn', 'worksStaple']); const NOTE_KEYS = Object.freeze(['thresholdNote']); // CENSUS-4 R8: the designer's threshold note ("viable above 5,000 souls"), registry-only, never on a row or a page
 /**
  * THE FRONT MARK (the allegiance train, car 1, ALLEGIANCE-CAR1, 2026-11-08; the design §1.4 and the
  * chair's ruling J-7): a legitimate family whose house's face can carry a hidden allegiance AS A FRONT
@@ -292,7 +297,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { name: 'Weekly market', face: null, exclusiveGroup: 'marketScale', tags: ['essential', 'market', 'trade'], priorityCategory: 'economy' },
       at: {
         hamlet: { name: 'Periodic market', baseChance: 0.12, desc: 'Monthly or seasonal trading day. No charter. Just habit, proximity, and a flat piece of ground.', tags: ['market', 'trade'] },
-        village: { baseChance: 0.6, desc: 'Local produce and goods. Requires a charter.', tags: ['market', 'trade'] },
+        village: { baseChance: 0.65, desc: 'Local produce and goods. Requires a charter.', tags: ['market', 'trade'] },
         town: { required: true, desc: 'Charter required. Major economic driver.' },
         city: { name: 'Daily markets', required: true, desc: 'Permanent market activity in multiple locations.' },
         metropolis: { name: 'District markets (5-10)', required: true, desc: 'Five to ten permanent specialized market districts: grain, livestock, cloth, metals, exotica.' },
@@ -352,7 +357,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { front: 'prime', name: 'Inns and taverns (district)', face: 'the innkeeper', desc: 'Multiple inn districts catering to merchants, travellers, and long-term visitors.', tags: ['trade', 'lodging'], priorityCategory: 'economy' },
       at: {
         hamlet: { name: 'Wayside inn', baseChance: 0.2, desc: 'A room above a stable and a common meal for travellers passing through. Exists because the road does.' },
-        village: { name: "Travelers' inn", baseChance: 0.6, desc: 'A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.' },
+        village: { name: "Travelers' inn", baseChance: 0.35, rare: true, desc: 'A single inn serving traders, pilgrims, and travellers passing through. Rooms, stabling, and a common meal.' },
         town: { name: 'Inn (multiple)', required: true, desc: 'Lodging for travelling merchants.', tags: ['trade'] },
         city: { required: true },
         metropolis: { required: true },
@@ -362,7 +367,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { face: 'the alewife', tags: ['food'], priorityCategory: 'economy' },
       at: {
         hamlet: { name: 'Alehouse', baseChance: 0.55, desc: "Home-brewed ale sold from someone's back room. The hamlet's main gathering place. News, disputes, and arrangements all happen here.", tags: ['food', 'trade'] },
-        village: { name: 'Ale house', baseChance: 0.8, desc: 'Home-based. Ale brewed in the house and sold from it.' },
+        village: { name: 'Ale house', baseChance: 0.8, everyday: true, desc: 'Home-based. Ale brewed in the house and sold from it.' },
         town: { face: 'the tavern keeper', name: 'Taverns (5-20)', required: true, desc: 'Drinking establishments. Social hubs.' },
       },
       ceiling: { tier: 'town', reason: 'At city scale drink and lodging share one district row.' },
@@ -573,7 +578,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
         town: { name: 'Mint', baseChance: 0.15, desc: 'Converts refined precious metal into standardized coinage, under the charter of whoever rules. Revenue for the granting authority while metal comes in.', // BAR3-PLACES (H4/H2, 2026-11-15): no royal charter claimed (a sovereign city grants its own), no revenue claimed where no metal comes
         priorityCategory: 'government' },
         city: { baseChance: 0.4 },
-        metropolis: { baseChance: 0.4 },
+        metropolis: { baseChance: 0.35 },
       },
     },
     // [W-I INFORMATION BROKERAGES] I1, the legal MINOR form (design §3). A brokerage is HOW TALK IS
@@ -628,9 +633,9 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { front: 'front', name: 'Blacksmiths (3-10)', face: 'the master smith', desc: 'Farriers, toolsmiths, and general forges in every quarter.', tags: ['metalwork'], priorityCategory: 'crafts' },
       at: {
         hamlet: { face: 'the smith', name: 'Resident smith (part-time)', baseChance: 0.4, desc: 'Repairs tools, shoes horses. Farms also.' },
-        village: { face: 'the smith', name: 'Blacksmith', baseChance: 0.9, desc: 'Full-time metalworker. Essential for tools and horseshoes.' },
-        town: { baseChance: 0.95, desc: 'Multiple smiths with specializations.' },
-        city: { baseChance: 0.9 },
+        village: { face: 'the smith', name: 'Blacksmith', baseChance: 0.9, everyday: true, desc: 'Full-time metalworker. Essential for tools and horseshoes.' },
+        town: { baseChance: 0.95, everyday: true, desc: 'Multiple smiths with specializations.' },
+        city: { baseChance: 0.9, everyday: true },
         metropolis: { baseChance: 0.9 },
       },
     },
@@ -660,8 +665,8 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { front: 'front', name: 'Carpenters (5-15)', face: 'the master carpenter', desc: 'Construction carpenters, joiners, and furniture makers, organized by guild.', tags: [], priorityCategory: 'crafts' },
       at: {
         hamlet: { face: 'the carpenter', name: 'Carpenter (part-time)', baseChance: 0.5, desc: 'Builds/repairs buildings and tools.' },
-        village: { face: 'the carpenter', name: 'Carpenter', baseChance: 0.7, desc: 'Builds houses, carts, furniture.' },
-        town: { baseChance: 0.9, desc: 'Construction and furniture makers.' },
+        village: { face: 'the carpenter', name: 'Carpenter', baseChance: 0.7, everyday: true, desc: 'Builds houses, carts, furniture.' },
+        town: { baseChance: 0.9, everyday: true, desc: 'Construction and furniture makers.' },
         city: { baseChance: 0.9 },
         metropolis: { baseChance: 0.9 },
       },
@@ -686,7 +691,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { name: 'Apothecary district', face: 'the apothecary', desc: 'Multiple apothecary shops clustered together. Competition drives specialization. Some focus on chirurgery, others on herbal preparations, others on imported medicines. Herbalism kits, medicinal herbs, surgical supplies, and basic antidotes all available.', tags: ['healing', 'trade'], priorityCategory: 'crafts' },
       at: {
         village: { name: 'Apothecary', baseChance: 0.45, desc: 'Sells herbal medicines, poultices, and common remedies. No magical compounds, no acid flasks. Knows which roots treat fever and which mushrooms kill. Stocked with herbalism supplies.' },
-        town: { name: 'Apothecary (established)', baseChance: 0.8, desc: 'A proper shop with a trained herbalist, stocked inventory, and a back room for consultations. Sells herbalism kit supplies, common antidotes, medicinal herbs, and basic surgical dressings. Some double as chirurgeons.' },
+        town: { name: 'Apothecary (established)', baseChance: 0.8, everyday: true, desc: 'A proper shop with a trained herbalist, stocked inventory, and a back room for consultations. Sells herbalism kit supplies, common antidotes, medicinal herbs, and basic surgical dressings. Some double as chirurgeons.' },
         city: { baseChance: 0.7, priorityCategory: 'economy' },
         metropolis: { baseChance: 0.75, priorityCategory: 'economy' },
       },
@@ -790,8 +795,8 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { front: 'front', name: "Cobbler's guild", face: 'the cobbler', desc: 'Organized shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.', tags: ['guild', 'trade'], priorityCategory: 'crafts' },
       at: {
-        village: { name: 'Cobbler', baseChance: 0.45, desc: 'Makes and repairs shoes and boots. Every person needs footwear. One of the most reliable and consistent trades.', tags: ['trade'] },
-        town: { baseChance: 0.5 },
+        village: { name: 'Cobbler', baseChance: 0.45, everyday: true, desc: 'Makes and repairs shoes and boots. Every person needs footwear. One of the most reliable and consistent trades.', tags: ['trade'] },
+        town: { baseChance: 0.5, everyday: true },
         city: { baseChance: 0.55 },
         metropolis: { baseChance: 0.6 },
       },
@@ -816,8 +821,8 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { front: 'front', name: 'Bakers (5-15)', face: 'the master baker', desc: 'Bakehouses in every ward. Guild-regulated weights and prices.', tags: ['food'], priorityCategory: 'crafts' },
       at: {
-        town: { baseChance: 0.9, desc: 'Bread production. Guild-regulated prices.' },
-        city: { baseChance: 0.95 },
+        town: { baseChance: 0.9, everyday: true, desc: 'Bread production. Guild-regulated prices.' },
+        city: { baseChance: 0.95, everyday: true },
         metropolis: { baseChance: 0.95 },
       },
     },
@@ -856,7 +861,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: 'Midwife', face: 'the midwife', desc: 'Assists with births, manages difficult labours, and provides basic gynaecological care. The most-used medical service in any settlement.', tags: ['healing'], priorityCategory: 'crafts' },
       at: {
-        village: { baseChance: 0.5 },
+        village: { baseChance: 0.5, everyday: true },
         town: { baseChance: 0.5 },
         city: { baseChance: 0.55 },
         metropolis: { baseChance: 0.55 },
@@ -963,9 +968,9 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { face: 'the abbot', exclusiveGroup: 'religiousCenter', tags: ['religious', 'monastery'], priorityCategory: 'religion' },
       at: {
-        town: { name: 'Monastery or friary', baseChance: 0.4, desc: 'Religious community. May operate hospital/school.' },
-        city: { face: 'the senior abbot', name: 'Multiple monasteries', baseChance: 0.6, exclusiveGroupCoexists: true, desc: 'Different religious orders.' },
-        metropolis: { face: 'the senior abbot', name: 'Major monasteries (5-10)', baseChance: 0.6, exclusiveGroupCoexists: true, desc: 'Five to ten major monastic houses: scholarly, contemplative, and charitable functions at scale.', priorityCategory: 'infrastructure' },
+        town: { name: 'Monastery or friary', baseChance: 0.3, rare: true, desc: 'Religious community. May operate hospital/school.' },
+        city: { face: 'the senior abbot', name: 'Multiple monasteries', baseChance: 0.75, exclusiveGroupCoexists: true, desc: 'Different religious orders.' },
+        metropolis: { face: 'the senior abbot', name: 'Major monasteries (5-10)', baseChance: 0.7, exclusiveGroupCoexists: true, desc: 'Five to ten major monastic houses: scholarly, contemplative, and charitable functions at scale.', priorityCategory: 'infrastructure' },
       },
     },
     {
@@ -978,8 +983,8 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { face: 'the hospitaller', tags: ['religious', 'healing'], priorityCategory: 'religion' },
       at: {
-        town: { name: 'Small hospital', baseChance: 0.3, desc: 'Care for sick poor. Usually religious-run.' },
-        city: { face: 'the hospital\'s master', name: 'Major hospital', baseChance: 0.5, desc: 'Large facility for sick poor. 50-100 beds.' },
+        town: { name: 'Small hospital', baseChance: 0.45, rare: true, desc: 'Care for sick poor. Usually religious-run.' },
+        city: { face: 'the hospital\'s master', name: 'Major hospital', baseChance: 0.75, desc: 'Large facility for sick poor. 50-100 beds.' },
         metropolis: { face: 'the hospital\'s master', name: 'Hospital network', baseChance: 0.6, desc: 'Multiple hospitals and infirmaries across districts. Organized medical care at population scale.', tags: ['healing', 'religious'], priorityCategory: 'infrastructure' },
       },
     },
@@ -1058,8 +1063,8 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { name: "Lord's steward", face: 'the steward', exclusiveGroup: 'government', desc: 'A royal or ducal appointee governs; the city operates as a noble fief.', tags: ['civic'], priorityCategory: 'military' },
       at: {
         hamlet: { baseChance: 0.55, desc: "A lord's agent manages the hamlet's lands, collects rents, and enforces noble authority." },
-        village: { baseChance: 0.3, desc: "A lord's steward collects rents and enforces manor authority over a bound village." },
-        town: { face: 'the lord\'s appointee', name: "Lord's appointee", baseChance: 0.45, desc: "A lord's appointed official governs; noble authority supersedes local custom." },
+        village: { baseChance: 0.3, rare: true, desc: "A lord's steward collects rents and enforces manor authority over a bound village." },
+        town: { face: 'the lord\'s appointee', name: "Lord's appointee", baseChance: 0.3, rare: true, desc: "A lord's appointed official governs; noble authority supersedes local custom." },
         city: { face: 'the governor', name: 'Noble governor', baseChance: 0.55 },
         metropolis: { face: 'the governor', name: 'Noble governor', baseChance: 0.55 },
       },
@@ -1076,7 +1081,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       shared: { name: 'City administration', face: 'the chief administrator', exclusiveGroup: 'government', desc: 'An administrative apparatus of officials, clerks, and ward officers carries out the city\'s business, whoever sits above it. Functional, and moved by bureaucratic inertia.', tags: ['civic'], priorityCategory: 'government' },
       at: {
         village: { face: 'the reeve', name: 'Village reeve', baseChance: 0.92, desc: 'Elected from the peasantry. Organizes labour obligations, mediates disputes, and represents the village to outside authority.' },
-        town: { face: 'the first councillor', name: 'Town council', baseChance: 0.9, desc: 'A council of prominent citizens sees to the town\'s common affairs. Less accountable than an elected council, but steady.' },
+        town: { face: 'the first councillor', name: 'Town council', baseChance: 0.45, desc: 'A council of prominent citizens sees to the town\'s common affairs. Less accountable than an elected council, but steady.' },
         city: { baseChance: 0.92 },
         metropolis: { baseChance: 0.92 },
       },
@@ -1259,7 +1264,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       at: {
         thorp: { face: null, name: 'Household levy', baseChance: 0.18, desc: 'One able-bodied adult from each household musters with hunting bows, spears, and farm tools when danger reaches the fields.' },
         hamlet: { baseChance: 0.15, desc: 'Able-bodied residents drill and muster against local threats. Part-time service.' },
-        village: { baseChance: 0.22, desc: 'Organized community defence. Musters for raids and monster incursions. More reliable than hamlet levies.' },
+        village: { baseChance: 0.9, desc: 'Organized community defence. Musters for raids and monster incursions. More reliable than hamlet levies.' },
         town: { face: 'the watch captain', name: 'Town watch', required: true, exclusiveGroup: 'civilianDefense', desc: 'Part-time guards. Night patrol and gate duty.', tags: ['law_enforcement', 'defense'] },
         city: { face: 'the watch commander', name: 'Professional city watch', required: true, tags: ['law_enforcement', 'defense'] },
         metropolis: { face: 'the watch commander', name: 'Professional city watch', required: true, tags: ['law_enforcement', 'defense'] },
@@ -1271,7 +1276,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { lawEnforcement: true, name: 'Village watch', face: 'the watch sergeant', desc: 'Householders who take turns walking the lanes after dark, keep a lantern at the crossroads, and raise the alarm. Unpaid; the rota is their own.', tags: ['law_enforcement', 'defense'], priorityCategory: 'military' },
       at: {
-        village: { baseChance: 0.2 },
+        village: { baseChance: 0.9 },
       },
     },
     {
@@ -1324,8 +1329,8 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: "Wizard's tower", face: 'the wizard', desc: 'High-level spellcaster residence. Multiple towers possible.', tags: ['arcane'], magicLicense: 'medium', priorityCategory: 'magic' },
       at: {
-        hamlet: { name: 'Traveling hedge wizard', face: 'the hedge wizard', baseChance: 0.2, desc: 'Occasional visits. The smallest spells only.', magicLicense: 'low' },
-        village: { name: 'Hedge wizard', face: 'the hedge wizard', baseChance: 0.3, exclusiveGroup: 'magicalAuthority', desc: 'A resident caster of modest reach. Minor spells only.', magicLicense: 'low' },
+        hamlet: { name: 'Traveling hedge wizard', face: 'the hedge wizard', baseChance: 0.3, rare: true, desc: 'Occasional visits. The smallest spells only.', magicLicense: 'low' },
+        village: { name: 'Hedge wizard', face: 'the hedge wizard', baseChance: 0.45, rare: true, exclusiveGroup: 'magicalAuthority', desc: 'A resident caster of modest reach. Minor spells only.', magicLicense: 'low' },
         town: { baseChance: 0.2, exclusiveGroup: 'magicalAuthority', minPopulation: 1000, forbiddenTradeRoutes: ['isolated'], desc: 'Individual wizard residence.', thresholdNote: '1,000+ population viable.' },
         city: { baseChance: 0.4, exclusiveGroup: 'magicalAuthority', forbiddenTradeRoutes: ['isolated'] },
         metropolis: { baseChance: 0.4, exclusiveGroup: 'magicalAuthority', forbiddenTradeRoutes: ['isolated'] },
@@ -1342,7 +1347,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: 'Academy of magic', face: 'the chancellor' },
       at: {
-        metropolis: { baseChance: 0.4, desc: 'Formal institution of arcane learning. Full curriculum, research facilities, visiting scholars.', tags: ['arcane', 'education'], magicLicense: 'high', priorityCategory: 'exotic' },
+        metropolis: { baseChance: 0.13, desc: 'Formal institution of arcane learning. Full curriculum, research facilities, visiting scholars.', tags: ['arcane', 'education'], magicLicense: 'high', priorityCategory: 'exotic' },
       },
     },
     {
@@ -1355,7 +1360,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: 'Scroll scribe', face: 'the scroll scribe', forbiddenTradeRoutes: ['isolated'], desc: 'Spell scrolls for sale. The smallest charm costs what a craftsman earns in a month; a greater working, a merchant’s year.', tags: ['arcane'], magicLicense: 'medium', priorityCategory: 'magic' },
       at: {
-        town: { baseChance: 0.2 },
+        town: { baseChance: 0.35, rare: true },
         city: { baseChance: 0.5 },
         metropolis: { baseChance: 0.5 },
       },
@@ -1400,9 +1405,9 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       at: {
         hamlet: { baseChance: 0.12, desc: "A rough hall operating under a regional adventurers' charter. Posts bounties, shelters monster hunters, and coordinates local defence where no garrison stands. Common on dangerous frontiers.", magicLicense: 'none' },
         village: { baseChance: 0.2, desc: 'A licensed charter hall providing bounties, monster-hunting coordination, and emergency armed response for the surrounding territory. More common in frontier regions.', magicLicense: 'none' },
-        town: { baseChance: 0.3, desc: 'A chartered hall serving as the primary adventuring hub for the region. Posts contracts, grades monster threats, maintains gear, and coordinates large-scale operations that militia cannot handle.' },
+        town: { baseChance: 0.35, desc: 'A chartered hall serving as the primary adventuring hub for the region. Posts contracts, grades monster threats, maintains gear, and coordinates large-scale operations that militia cannot handle.' },
         city: { face: 'the senior charter master', name: "Multiple adventurers' guilds", baseChance: 0.7, tags: [], priorityCategory: 'adventuring' },
-        metropolis: { face: 'the senior charter master', name: "Multiple adventurers' guilds", baseChance: 0.7, tags: [], priorityCategory: 'adventuring' },
+        metropolis: { face: 'the senior charter master', name: "Multiple adventurers' guilds", baseChance: 0.4, tags: [], priorityCategory: 'adventuring' },
       },
     },
     {
@@ -1445,7 +1450,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
       at: {
         thorp: { name: 'Local fence', baseChance: 0.1, desc: 'Somebody in this settlement buys things without asking where they came from. Everyone knows who. Nobody says it directly.' },
         hamlet: { baseChance: 0.12, desc: 'Stolen goods move through this hamlet quietly. The contact is known by face, not name.' },
-        village: { baseChance: 0.15, tags: ['criminal', 'economy'] },
+        village: { baseChance: 0.15, rare: true, tags: ['criminal', 'economy'] },
         town: { baseChance: 0.2, tags: ['criminal', 'economy'] },
       },
       ceiling: { tier: 'town', reason: 'City fencing runs through the black market and the thieves.' },
@@ -1482,7 +1487,7 @@ export const INSTITUTION_FAMILIES = Object.freeze([
     {
       shared: { name: 'Multiple criminal factions', face: 'the gang boss', desc: 'Competing gangs. Turf disputes.', tags: ['criminal'], priorityCategory: 'criminal' },
       at: {
-        town: { name: 'Street gang', baseChance: 0.55, desc: 'Organized pickpockets and thugs. 10-30 members.' },
+        town: { name: 'Street gang', baseChance: 0.6, rare: true, desc: 'Organized pickpockets and thugs. 10-30 members.' },
         city: { baseChance: 0.5, exclusiveGroup: 'criminalPower' },
         metropolis: { baseChance: 0.5, exclusiveGroup: 'criminalPower' },
       },
@@ -1728,7 +1733,7 @@ const clonePlain = (value) => (value && typeof value === 'object' ? JSON.parse(J
  * One family's entry at one tier, as the catalog row every reader takes. Throws on an unknown
  * key so a typo'd field can never ride silently into generation.
  * @param {InstitutionFamily} fam @param {string} tier
- * @returns {{ name: string, row: Record<string, unknown>, guards: { minPopulation?: number, requiresAny?: string[] } | null, fabric: boolean, rare: boolean, face: string | null, noPower: boolean, front: string | null, lawEnforcement: boolean, livesOn: string | null, worksStaple: string | null }}
+ * @returns {{ name: string, row: Record<string, unknown>, guards: { minPopulation?: number, requiresAny?: string[] } | null, fabric: boolean, rare: boolean, everyday: boolean, face: string | null, noPower: boolean, front: string | null, lawEnforcement: boolean, livesOn: string | null, worksStaple: string | null }}
  */
 function deriveRow(fam, tier) {
   const merged = { ...(fam.shared || {}), ...fam.at[tier] };
@@ -1760,7 +1765,7 @@ function deriveRow(fam, tier) {
   // A FABRIC ROW HAS NO FACE WHATEVER ITS FAMILY SAYS (R-P1 a): the walk to another's mill is not a miller.
   const fabric = merged.fabric === true;
   if (merged.livesOn !== undefined && !(typeof merged.livesOn === 'string' && merged.livesOn.trim())) throw new Error(`institutionalCatalog: livesOn on ${tier} / ${name} must be a thing's name or absent`); if (merged.worksStaple !== undefined && !(typeof merged.worksStaple === 'string' && merged.worksStaple.trim())) throw new Error(`institutionalCatalog: worksStaple on ${tier} / ${name} must be a staple grain's name or absent`); // STAPLE BUILD 1 U3: one line, so no cited line moves
-  return { name, row, guards, fabric, rare: merged.rare === true, face: fabric ? null : /** @type {string | null} */ (face), noPower: merged.noPower === true, front: typeof merged.front === 'string' ? merged.front : null, lawEnforcement: merged.lawEnforcement === true, livesOn: typeof merged.livesOn === 'string' ? merged.livesOn : null, worksStaple: typeof merged.worksStaple === 'string' ? merged.worksStaple : null };
+  return { name, row, guards, fabric, rare: merged.rare === true, everyday: merged.everyday === true, face: fabric ? null : /** @type {string | null} */ (face), noPower: merged.noPower === true, front: typeof merged.front === 'string' ? merged.front : null, lawEnforcement: merged.lawEnforcement === true, livesOn: typeof merged.livesOn === 'string' ? merged.livesOn : null, worksStaple: typeof merged.worksStaple === 'string' ? merged.worksStaple : null };
 }
 
 /**
@@ -1779,6 +1784,8 @@ const FABRIC_ROWS = new Set();
 const FABRIC_NAMES = new Set();
 /** THE AUTHORED RARITY, by (tier, name). Registry-only, like the fabric. @type {Set<string>} */
 const RARE_ROWS = new Set();
+/** THE EVERYDAY TRADES, by (tier, name). Registry-only, like the rare rows. @type {Set<string>} */
+const EVERYDAY_ROWS = new Set();
 /** THE FACE, by (tier, name): a title, the seat word, or null. Registry-only, like the fabric. @type {Map<string, string | null>} */
 const FACE_BY_ROW = new Map();
 /** THE FACE by name alone, for a roster row (a name's face is the same at every tier it is written;
@@ -1803,10 +1810,11 @@ function buildCatalog() {
     for (const shelf of SHELF_ORDER) {
       for (const fam of INSTITUTION_FAMILIES) {
         if (fam.shelf !== shelf || !fam.at[tier]) continue;
-        const { name, row, guards, fabric, rare, face, noPower, front, lawEnforcement, livesOn, worksStaple } = deriveRow(fam, tier);
+        const { name, row, guards, fabric, rare, everyday, face, noPower, front, lawEnforcement, livesOn, worksStaple } = deriveRow(fam, tier);
         if (guards) GUARDS_BY_ROW.set(guardKey(tier, name), Object.freeze(guards));
         if (fabric) { FABRIC_ROWS.add(guardKey(tier, name)); FABRIC_NAMES.add(name); }
         if (rare) RARE_ROWS.add(guardKey(tier, name));
+        if (everyday) EVERYDAY_ROWS.add(guardKey(tier, name));
         FACE_BY_ROW.set(guardKey(tier, name), face);
         // One name, one face: a name written at two tiers under different faces would be two
         // keepers for one roster row, which no reader could resolve. Loud, never silent.
@@ -1956,6 +1964,15 @@ export function fabricRows() {
  */
 export function isRareRow(tier, name) {
   return RARE_ROWS.has(guardKey(tier, name));
+}
+
+/**
+ * Is this row an EVERYDAY TRADE at this tier (`everyday: true`)? The density factor never scales it.
+ * @param {string} tier @param {string} name
+ * @returns {boolean}
+ */
+export function isEverydayRow(tier, name) {
+  return EVERYDAY_ROWS.has(guardKey(tier, name));
 }
 
 /** Every rare row, `{ tier, name }`, in tier then draw order (for the walker and the report). */

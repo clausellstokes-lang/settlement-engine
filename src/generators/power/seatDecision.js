@@ -115,13 +115,14 @@ export function layTheSeat(powerStructure, decision) {
  * way. The seat is laid before it: a Merchant King's new Royal seat must not hand the town to the Nobility.
  * @param {Array<any>} institutions the live roster @param {SeatDecision} decision @param {string} tier
  * @param {(house: { category: string, name: string }) => any} houseFrom the catalogue's row of a house, as this birth writes it, or null where the world's law refuses it
+ * @param {(house: string) => boolean} [excluded] whether the maker keeps a house out
  * @returns {{ leaves: string, comes: string|null } | null} what changed
  */
-export function fitTheHouse(institutions, decision, tier, houseFrom) {
+export function fitTheHouse(institutions, decision, tier, houseFrom, excluded) {
   const standing = decision.standing ?? { kind: decision.kind, government: decision };
   const native = institutions.filter((i) => nativeSemanticName(i) !== '');
   const swap = houseThatGivesWay(native.map((i) => ({ name: nativeSemanticName(i), forced: i.forcedByToggle === true || i.source === 'forced' })),
-    { name: standing.government.name, way: standing.government.way, kind: standing.kind }, tier);
+    { name: standing.government.name, way: standing.government.way, kind: standing.kind }, tier, excluded);
   if (!swap) return null;
   const at = institutions.findIndex((i) => nativeSemanticName(i) === swap.leaves);
   const comes = swap.comes === null ? null : houseFrom({ category: 'Government', name: swap.comes });

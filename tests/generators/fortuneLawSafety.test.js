@@ -19,6 +19,11 @@
  *   (d) FS4's ARM, born forced — two births a size untouched and two with every dial random
  *       (`instruments/run.sh`'s DIALS), under law 2: the safety term is never below the label's
  *       law-1 term, the score never falls and the band is never lower.
+ *       RESTATED FOR A USUAL THAT REACHES ABOVE MODERATE (the chair's tuning of 2026-12-23, by the owner's signing of
+ *       2026-12-20; every assertion kept). While every size's usual ended at Moderate, which is worth nothing, the rule
+ *       could only give. Safe streets are usual now, so a safe place's ruler gains nothing by them; what the law takes
+ *       is never more than what the best band of the size's usual is worth, and with a usual that ends at Moderate the
+ *       two sentences are one.
  *       RESTATED ON THE SCORE BEFORE THE CUT OF THE RULER'S RANK (POWER LAW; the chair's ruling of 19:34 UTC on
  *       2026-12-20, by the owner's signing of 19:28 UTC; every assertion kept): the rank rule cuts the score after
  *       the fortune law has spoken (`domain/factions/legitimacyPlace.js`), so the score that "never falls" and its band
@@ -250,10 +255,12 @@ const ARM = TIER_ORDER.flatMap((tier) => [0, 1].flatMap((k) => [
   { tier, seed: `u5s-${tier}-${k}`, dials: {} },
   { tier, seed: `u5s-dials-${tier}-${k}`, dials: DIALS },
 ]));
-/** THE WITNESS: a calm city born on Unsafe streets at untouched settings (the proposal's seed set
- *  hxd), the one cell the rule moves there, so the arm below is not proven only on terms that
- *  stand still. Its label is asserted, not assumed. */
-const WITNESS = { tier: 'city', seed: 'hxd-city-2', dials: {} };
+/** THE WITNESS: a calm city born on Unsafe streets, the one cell where the rule gives, so the arm
+ *  below is not proven only on terms that stand still. Its label is asserted, not assumed.
+ *  ANOTHER SEED since 2026-12-23: seed 2 of the set hxd is Moderate now, and so are the streets of
+ *  most cities at untouched settings; the first calm Unsafe city of the set with every dial random
+ *  whose ruler stands first is seed 13. */
+const WITNESS = { tier: 'city', seed: 'hxd-city-13', dials: DIALS };
 const SEEDS = [...ARM, WITNESS];
 /** @param {string} tier @param {string} seed @param {Record<string, unknown>} dials @param {Record<string, unknown>} [law]
  *  the marker forced AFTER birthConfig; absent, the town is born from a LEGACY config (the law's key deleted, whatever the dial) */
@@ -280,9 +287,10 @@ const tupleOf = (legitimacy) => {
  *  governments: who holds the seat is decided by the powers' strength and the office): eight towns, the ruler second, third or fourth
  *  (was three, each second). */
 // MEASURED AGAIN 2026-12-23 (every major power for every settlement, 81215189b0): village-0 and village-1 out (their rulers lead), thorp-1 and dials-hamlet-0 in
-const PLACE_ROWS = Object.freeze({ 'u5s-thorp-1': -3, 'u5s-dials-hamlet-0': -6, 'u5s-dials-town-0': -3, 'u5s-dials-town-1': -3, 'u5s-city-0': -10, 'u5s-dials-city-0': -6, 'u5s-city-1': -6, 'u5s-dials-city-1': -6 });
+// AND AGAIN THAT DAY (the tuning: which houses stand): seven towns; the two towns with random dials out (their rulers lead), dials-hamlet-1 in
+const PLACE_ROWS = Object.freeze({ 'u5s-thorp-1': -3, 'u5s-dials-hamlet-0': -6, 'u5s-dials-hamlet-1': -3, 'u5s-city-0': -10, 'u5s-dials-city-0': -6, 'u5s-city-1': -6, 'u5s-dials-city-1': -6 });
 /** Where each of those rulers stands among the powers. */
-const PLACES = Object.freeze({ 'u5s-thorp-1': 2, 'u5s-dials-hamlet-0': 3, 'u5s-dials-town-0': 2, 'u5s-dials-town-1': 2, 'u5s-city-0': 4, 'u5s-dials-city-0': 3, 'u5s-city-1': 3, 'u5s-dials-city-1': 3 });
+const PLACES = Object.freeze({ 'u5s-thorp-1': 2, 'u5s-dials-hamlet-0': 3, 'u5s-dials-hamlet-1': 2, 'u5s-city-0': 4, 'u5s-dials-city-0': 3, 'u5s-city-1': 3, 'u5s-dials-city-1': 3 });
 
 /** @type {Record<string, { lit: any, one: any, none: any }>} */
 const births = {};
@@ -297,7 +305,10 @@ beforeAll(async () => {
   }
 }, 600_000);
 
-describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of the ruler\'s rank falls and no band of it is lower', () => {
+/** The most the law may take at a size: what the best band of its usual range is worth. @param {string} tier */
+const usualWorth = (tier) => Math.max(0, todaySafety(ladder()[usualIndexes(tier)[1]]));
+
+describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of the ruler\'s rank falls by more than the size\'s usual is worth', () => {
   it('two births a size untouched and two with every dial random', () => {
     for (const tier of TIER_ORDER) expect(ARM.filter((s) => s.tier === tier)).toHaveLength(4);
   });
@@ -310,19 +321,19 @@ describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of th
   });
 
   for (const { tier, seed } of SEEDS) {
-    it(`${seed}: the safety term is the rule on the town's own label, never below its law-1 term; the score before the cut of the ruler's rank never falls`, () => {
+    it(`${seed}: the safety term is the rule on the town's own label, never below its law-1 term less what the size's usual is worth; nor the score before the cut of the ruler's rank`, () => {
       const town = births[seed].lit;
       const legitimacy = town.powerStructure.publicLegitimacy;
       const label = town.economicState?.safetyProfile?.safetyLabel;
       expect(typeof label, `${seed}: a born town carries its safety label`).toBe('string');
       expect(legitimacy.breakdown.safety, `${seed} at ${label}`).toBe(litSafety(label, tier));
-      expect(legitimacy.breakdown.safety, `${seed} at ${label}: below its law-1 term`).toBeGreaterThanOrEqual(todaySafety(label));
+      expect(legitimacy.breakdown.safety, `${seed} at ${label}: below its law-1 term less the usual's worth`).toBeGreaterThanOrEqual(todaySafety(label) - usualWorth(tier));
       const { prosperity, safety, defense, food, merits = 0 } = legitimacy.breakdown; // FORTUNE U5a: the merits of rule, added after the sum's clamp
       const score = beforeCutOf(legitimacy); // the score before the cut of the ruler's rank
       expect(score - merits).toBe(clamp(50 + prosperity + safety + defense + food, 0, 100));
       // `before` is the same town's score before THIS UNIT (the safety term judged by size), not before the cut of the ruler's
       // rank: the score before the cut less this unit's term plus the law-1 term (no `place` row and no merits in it)
-      const before = clamp(50 + prosperity + todaySafety(label) + defense + food, 0, 100);
+      const before = clamp(50 + prosperity + todaySafety(label) - usualWorth(tier) + defense + food, 0, 100);
       expect(score, `${seed}: the score before the cut of the ruler's rank fell`).toBeGreaterThanOrEqual(before);
       expect(rankOf(legitimacyBandFor(score).label), `${seed}: the band before the cut of the ruler's rank fell`).toBeLessThanOrEqual(rankOf(legitimacyBandFor(before).label));
     });
@@ -343,7 +354,7 @@ describe('(d) FS4\'s ARM, born forced: under law 2 no score before the cut of th
     });
   }
 
-  it('the place row, pinned: the eight towns of the arm that carry it, and none at the other seventeen', () => {
+  it('the place row, pinned: the seven towns of the arm that carry it, and none at the other eighteen', () => {
     expect(SEEDS).toHaveLength(25);
     const rows = Object.fromEntries(SEEDS.map(({ seed }) => [seed, births[seed].lit.powerStructure.publicLegitimacy.breakdown[PLACE_BREAKDOWN_KEY]]).filter(([, row]) => row !== undefined));
     expect(rows).toEqual(PLACE_ROWS);

@@ -20,17 +20,20 @@
  *   - a declared length past the whole-body cap is 413 before any byte is read; any other body
  *     is read only up to the cap;
  *   - the bot guard: 403 before any body is read or any client is made;
- *   - account_is_active for a signed-in caller: an inactive account is 403, unmetered.
+ *   - account_is_active for a signed-in caller: an inactive account is 403, unmetered;
+ *   - townChange: the door's own answer, for the eight kinds alone, within its budget, under a count of its own.
  */
 import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 import {
+  applyTownChange,
   birthConfig,
   generateSettlementPipeline,
   getStepMeta,
   loadGenerationLawPayloads,
   regenHistoryPipeline,
   regenNPCsPipeline,
+  WORKING_KINDS,
 } from '../_shared/engineBundle.js';
 import engineMeta from '../_shared/engineBundle.meta.json' with { type: 'json' };
 import cases from '../../../tests/fixtures/engine-generate-cases.json' with { type: 'json' };
@@ -40,7 +43,7 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_SERVICE_ROLE_KEY: 'service_role_dummy',
 });
 
-const { handleEngineGenerate, newSignedOutDoor, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS, SIGNED_OUT_BUCKET } = await import('./index.ts');
+const { handleEngineGenerate, newSignedOutDoor, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS, TOWN_CHANGE_RATE_LIMITS, WORK_BUDGET_MS, MAX_WORKINGS, SIGNED_OUT_BUCKET } = await import('./index.ts');
 const A_MINUTE = ENGINE_GENERATE_RATE_LIMITS.perMinute.max;
 const REFUSED_AT_THE_LIMIT = [...Array(A_MINUTE).fill(200), 429];
 const ALL_SERVED = Array(A_MINUTE + 1).fill(200);
@@ -71,6 +74,7 @@ type StubOpts = {
   dayUsed?: boolean; // the day's window of every key is over its number
   inactive?: Record<string, boolean>; // user id -> account_is_active false
   insertError?: boolean; // analytics_events insert answers an error
+  sessions?: Record<string, string>; // user id -> the account's current session
   bucketEmpty?: boolean; // the bucket of everybody without an account has no token
 };
 
@@ -96,6 +100,7 @@ function makeAdmin(opts: StubOpts = {}) {
         eq(_c: string, v: string) { id = v; return q; },
         maybeSingle() {
           if (table === 'profiles') return Promise.resolve({ data: opts.roles?.[id] ? { role: opts.roles[id] } : null, error: null });
+          if (table === 'current_account_session' && opts.sessions?.[id]) return Promise.resolve({ data: { session_id: opts.sessions[id] }, error: null });
           return Promise.resolve({ data: null, error: null });
         },
         upsert() { return Promise.resolve({ error: null }); },
@@ -120,7 +125,7 @@ function makeAdmin(opts: StubOpts = {}) {
       const key = String(args.p_key);
       const n = (counts.get(key) ?? 0) + 1;
       counts.set(key, n);
-      if (opts.dayUsed && String(args.p_key).startsWith('engd:')) return Promise.resolve({ data: false, error: null });
+      if (opts.dayUsed && /^engt?d:/.test(String(args.p_key))) return Promise.resolve({ data: false, error: null });
       return Promise.resolve({ data: n <= Number(args.p_max), error: null });
     },
   };
@@ -441,10 +446,11 @@ scopedEnv.test('method and shape: OPTIONS 200, GET 405, bad JSON / seed / config
   assertEquals(admin.rpcCalls.length, 0);
 });
 
-scopedEnv.test('ACCOUNT: derive and regenSection answer 401 without an account, before the body is measured or metered', async () => {
+scopedEnv.test('ACCOUNT: derive, regenSection and townChange answer 401 without an account, before the body is measured or metered', async () => {
   const bodies = [
     { op: 'derive', seed: 's', config: { settType: 'thorp' } },
     { op: 'regenSection', section: 'npcs', settlement: { pad: 'x'.repeat(300 * 1024) }, config: {} },
+    { op: 'townChange', save: { settlement: {} }, change: { kind: 'add-crisis' }, extra: 'x'.repeat(40_000) },
     { op: 'derive', seed: 7, config: [], extra: 'x'.repeat(40_000) }, // past every later check: the account is asked first
   ];
   for (const body of bodies) {
@@ -774,4 +780,147 @@ scopedEnv.test('BODY: an honest body is served as today (a matching content-leng
   assertEquals(second.status, 200);
   await second.body?.cancel();
   assertEquals(open.seen.pulled, big.length);
+});
+
+// ── EDIT SERVICE: the eight kinds of change that work a settlement over ─────────────────
+
+/** One settlement of the cases, as a saved row holds it. */
+async function savedTown(): Promise<Record<string, unknown>> {
+  await loadGenerationLawPayloads();
+  return JSON.parse(JSON.stringify(generateSettlementPipeline(birthConfig(cases.config), null, { seed: cases.seeds[0] })));
+}
+/** A crisis the settlement does not face: the door works it over twice. */
+const CRISIS = { kind: 'add-crisis', type: 'famine' };
+/** A change the door refuses before any working. */
+const REFUSED = { kind: 'remove-export', label: 'nothing of the kind' };
+const roundTrip = (v: unknown) => JSON.parse(JSON.stringify(v));
+const townChange = (over: Record<string, unknown> = {}) => ({ op: 'townChange', save: { settlement: { economicState: {} } }, change: REFUSED, ...over });
+/** A clock that gives these times, one a call, the last one for ever. */
+const clockOf = (...times: number[]) => () => (times.length > 1 ? times.shift()! : times[0]);
+
+scopedEnv.test('TOWN CHANGE: the answer is the door\'s own, one cost row with its op, under a count of its own', async () => {
+  const settlement = await savedTown();
+  const own = applyTownChange({ settlement }, CRISIS);
+  assert(own.ok, 'positive control: the door takes the change');
+  const admin = makeAdmin();
+  const res = await handleEngineGenerate(post(townChange({ save: { settlement }, change: CRISIS }), OWN), { adminClient: admin.adminClient, clock: () => 0 });
+  assertEquals(res.status, 200);
+  assertEquals(await res.json(), roundTrip({ ok: true, settlement: own.town.settlement, delta: own.delta, left: own.left, engineVersion: ENGINE_VERSION }));
+  assertEquals(admin.inserts.length, 1);
+  const props = admin.inserts[0].row.props as Record<string, unknown>;
+  assertEquals([props.op, props.outcome, props.caller], ['townChange', 'ok', 'account']);
+  assert(!JSON.stringify(admin.inserts[0].row).includes(String(settlement.name)), 'nothing of the settlement is kept');
+  assertEquals(admin.rpcCalls.map((c) => [c.p_key, c.p_max, c.p_window_seconds]), [['engtm:u:u:user-own', 90, 60], ['engtd:u:u:user-own', 1000, 86_400]]);
+  assertEquals(admin.bucketCalls.length, 0);
+});
+
+scopedEnv.test('TOWN CHANGE: a refusal of the door is its answer, and a kind that throws is one too, logged as failed', async () => {
+  const admin = makeAdmin();
+  const res = await handleEngineGenerate(post(townChange(), OWN), { adminClient: admin.adminClient });
+  assertEquals([res.status, await res.json()], [200, { ok: false, code: 'good_not_held', engineVersion: ENGINE_VERSION }]);
+  const canon = await handleEngineGenerate(post(townChange({ save: { settlement: {}, phase: 'canon' } }), OWN), { adminClient: admin.adminClient });
+  assertEquals(await canon.json(), { ok: false, code: 'canon_locked', engineVersion: ENGINE_VERSION });
+  const threw = await handleEngineGenerate(post(townChange({ save: { settlement: { id: 'x', npcs: 5 } }, change: { kind: 'add-crisis', type: 'famine' } }), OWN), { adminClient: admin.adminClient });
+  const reply = await threw.json();
+  assertEquals([threw.status, reply.ok, reply.code, typeof reply.detail], [200, false, 'kind_failed', 'string']);
+  assertEquals(outcomesOf(admin), ['ok', 'ok', 'failed']);
+});
+
+scopedEnv.test('TOWN CHANGE: one more working only within the budget; what was made goes back, and the same body with it goes on to the same answer', async () => {
+  const settlement = await savedTown();
+  const body = townChange({ save: { settlement }, change: CRISIS });
+  const whole = await (await handleEngineGenerate(post(body, OWN), { adminClient: makeAdmin().adminClient, clock: () => 0 })).json();
+  assertEquals(whole.ok, true);
+  // the clock is read as the work begins and before each working
+  const half = WORK_BUDGET_MS / 2;
+  const within = await (await handleEngineGenerate(post(body, OWN), { adminClient: makeAdmin().adminClient, clock: clockOf(0, 0, half) })).json();
+  assertEquals(within, whole, 'the time gone and the last working again are the whole budget: one more is begun');
+  const admin = makeAdmin();
+  const short = await (await handleEngineGenerate(post(body, OWN), { adminClient: admin.adminClient, clock: clockOf(0, 0, half + 1) })).json();
+  assertEquals([Object.keys(short), short.more.length], [['more', 'engineVersion'], 1]);
+  assertEquals(outcomesOf(admin), ['ok']);
+  const on = await (await handleEngineGenerate(post({ ...body, workings: short.more }, OWN), { adminClient: admin.adminClient, clock: clockOf(0, 0, 1e9) })).json();
+  assertEquals(on, whole, 'the first working of a request is always made');
+  assertEquals(admin.inserts.length, 2, 'each request is one of the count and one row');
+});
+
+scopedEnv.test('TOWN CHANGE: any other kind and any other shape is 400, before a meter', async () => {
+  const admin = makeAdmin();
+  for (const [over, error] of [
+    [{ change: { kind: 'remove-person', id: '1' } }, 'invalid_change'], [{ change: { kind: 'rename-powers' } }, 'invalid_change'],
+    [{ change: { kind: 'toString' } }, 'invalid_change'], [{ change: undefined }, 'invalid_change'], [{ change: [REFUSED] }, 'invalid_change'],
+    [{ save: undefined }, 'invalid_settlement'], [{ save: { settlement: [1] } }, 'invalid_settlement'],
+    [{ workings: {} }, 'invalid_workings'], [{ workings: [1] }, 'invalid_workings'], [{ workings: Array(MAX_WORKINGS + 1).fill({}) }, 'invalid_workings'],
+    [{ engineVersion: 7 }, 'invalid_engine_version'],
+  ] as Array<[Record<string, unknown>, string]>) {
+    const res = await handleEngineGenerate(post(townChange(over), OWN), { adminClient: admin.adminClient });
+    assertEquals([res.status, (await res.json()).error], [400, error], JSON.stringify(over));
+  }
+  assertEquals([admin.rpcCalls.length, admin.inserts.length], [0, 0]);
+  // the longest book is read: twenty for the longest ladder of the catalogue
+  const most = await handleEngineGenerate(post(townChange({ workings: Array(MAX_WORKINGS).fill({}) }), OWN), { adminClient: admin.adminClient });
+  assertEquals([MAX_WORKINGS, most.status], [24, 200]);
+  assertEquals([...WORKING_KINDS].sort(), ['add-crisis', 'add-export', 'add-import', 'add-institution', 'remove-crisis', 'remove-export', 'remove-import', 'remove-institution']);
+});
+
+scopedEnv.test('TOWN CHANGE: the measure: the saved row and the workings are its bags, everything else is held to 32 KB, the whole to 2 MiB', async () => {
+  const pad = 'x'.repeat(300 * 1024);
+  const send = (over: Record<string, unknown>) => handleEngineGenerate(post(townChange(over), OWN), { adminClient: makeAdmin().adminClient });
+  const small = { error: 'payload_too_large', maxBytes: 32 * 1024 };
+  for (const over of [{ extra: pad }, { change: { ...REFUSED, pad } }, { config: { _institutionToggles: { pad } } }]) {
+    const res = await send(over);
+    assertEquals([res.status, await res.json()], [413, small], Object.keys(over)[0]);
+  }
+  const bagged = await send({ save: { settlement: { economicState: {}, pad }, dossier_edits: [{ part: pad }] }, workings: [{ pad }] });
+  assertEquals([bagged.status, (await bagged.json()).code], [200, 'good_not_held']);
+  const lists = await send({ workings: [{ rows: Array(701).fill({}) }] });
+  assertEquals([lists.status, await lists.json()], [413, { error: 'payload_too_large', maxEntries: 700 }]);
+  const whole = await send({ save: { settlement: { pad: 'x'.repeat(2 * 1024 * 1024) } } });
+  assertEquals([whole.status, await whole.json()], [413, { error: 'payload_too_large', maxBytes: 2 * 1024 * 1024 }]);
+});
+
+scopedEnv.test('TOWN CHANGE: the order: the account, the measure, the version, the session, the account that is not active, the count', async () => {
+  const jwt = (sid: string) => `h.${btoa(JSON.stringify({ session_id: sid }))}.s`;
+  const old = jwt('old');
+  const opts = { users: { [old]: 'user-x' }, sessions: { 'user-x': 'new' } as Record<string, string>, inactive: { 'user-x': true } as Record<string, boolean>, rateError: true };
+  const extra = 'x'.repeat(40_000);
+  // each fault alone past the ones before it: the body that is wrong in every way is answered by the first
+  const wrong = { extra, engineVersion: 'old0000000000000' };
+  const ask = async (body: Record<string, unknown>, token: string, admin = makeAdmin(opts)) => {
+    const res = await handleEngineGenerate(post(townChange(body), { Authorization: `Bearer ${token}` }), { adminClient: admin.adminClient });
+    return [res.status, (await res.json()).error, admin.rpcCalls.length > 0];
+  };
+  assertEquals(await ask(wrong, 'nobody'), [401, 'sign_in_required', false]);
+  assertEquals(await ask(wrong, old), [413, 'payload_too_large', false]);
+  assertEquals(await ask({ engineVersion: wrong.engineVersion }, old), [409, 'engine_version_retired', false]);
+  assertEquals(await ask({}, old), [401, 'session_superseded', false]);
+  assertEquals(await ask({}, old, makeAdmin({ ...opts, sessions: {} })), [403, 'Account is not active', false]);
+  assertEquals(await ask({}, old, makeAdmin({ ...opts, sessions: {}, inactive: {} })), [429, 'rate_limited', true]);
+  const bot = makeAdmin();
+  const res = await handleEngineGenerate(post(townChange(), { ...OWN, 'user-agent': 'curl/8.0' }), { adminClient: bot.adminClient });
+  assertEquals([res.status, bot.made()], [403, 0]);
+  await res.body?.cancel();
+});
+
+scopedEnv.test('TOWN CHANGE: 90 a minute and 1,000 a day for one account, staff without a count, and the count of forgings is never touched', async () => {
+  const admin = makeAdmin();
+  const statuses: number[] = [];
+  for (let i = 0; i <= TOWN_CHANGE_RATE_LIMITS.perMinute.max + 1; i++) {
+    const res = await handleEngineGenerate(post(townChange(), OWN), { adminClient: admin.adminClient });
+    statuses.push(res.status);
+    if (res.status === 429) assertEquals(await res.json(), { error: 'rate_limited', limits: roundTrip(TOWN_CHANGE_RATE_LIMITS) });
+    else await res.body?.cancel();
+  }
+  assertEquals(statuses, [...Array(90).fill(200), 429, 429]);
+  assertEquals(outcomesOf(admin), [...Array(90).fill('ok'), 'rate_limited'], 'one row for a window that refuses');
+  assertEquals([...new Set(admin.rpcCalls.map((c) => String(c.p_key).split(':')[0]))].sort(), ['engtd', 'engtm', 'engtmr']);
+  const day = await handleEngineGenerate(post(townChange(), OWN), { adminClient: makeAdmin({ dayUsed: true }).adminClient });
+  assertEquals([day.status, (await day.json()).limits.perDay.max], [429, 1000]);
+  const staff = makeAdmin({ users: { 'jwt-staff': 'staff-1' }, roles: { 'staff-1': 'admin' } });
+  for (let i = 0; i < 95; i++) {
+    const res = await handleEngineGenerate(post(townChange(), { Authorization: 'Bearer jwt-staff' }), { adminClient: staff.adminClient });
+    assertEquals(res.status, 200);
+    await res.body?.cancel();
+  }
+  assertEquals(staff.rpcCalls.length, 0);
 });

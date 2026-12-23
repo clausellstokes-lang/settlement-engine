@@ -1170,7 +1170,7 @@ export const SUPPLY_CHAIN_NEEDS = {
           'Teleportation',
         ],
         services: ['magic'],
-        exportable: true,
+        exportable: false,
         entrepot: false,
         minTier: 'town',
       },

@@ -43,9 +43,9 @@ export const generateSafetyNarrative2 = (config = {}, institutions = []) => {
     disaster: 1.0 * (0.6 + 0.4 * priorityMult(flags.militaryEffective)) * (stress.stateCrime ? 1.4 : 1) * threatMult,
     religious: 1.0 * priorityMult(flags.religionInfluence) * (stress.crusaderSynthesis ? 1.5 : 1),
     magical: 0.8 * priorityMult(flags.magicInfluence) * (stress.heresySuppression ? 0.4 : 1),
-    occupation_infiltration: 0.7,
-    exile_return: 0.6,
-    demographic: 0.6,
+    occupation_infiltration: 0.4,
+    exile_return: 0.35,
+    demographic: 0.35,
   };
 
   // Stress-specific boosts

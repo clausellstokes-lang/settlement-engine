@@ -12,6 +12,7 @@
  */
 
 import { excludedHere } from './forcedExports.js';
+import { rankRendezvous } from '../../kernel/proseHash.js';
 
 /**
  * @param {object} args
@@ -120,9 +121,39 @@ export function sayHowLittleGrain(primaryImports, foodRecord) {
       primaryImports[index] = `${other.charAt(0).toUpperCase()}${other.slice(1)} and a little grain`;
     }
   });
+  const growsAll = Number(foodRecord?.grownPct) >= 100; // a town that grows all it eats buys none: the top-up is for the one that comes a little short
   const seen = new Set();
   for (let index = primaryImports.length - 1; index >= 0; index -= 1) {
     if (primaryImports[index] !== GRAIN_TOP_UP) continue;
-    if (seen.size) primaryImports.splice(index, 1); else seen.add(index);
+    if (growsAll || seen.size) primaryImports.splice(index, 1); else seen.add(index);
   }
+}
+
+/**
+ * A PLACE IS KNOWN ABROAD FOR THREE OF ITS SERVICES AT MOST. Every city has its courts and every metropolis its great
+ * library, so without this rule every one of them sells the same. The rest stand and serve the place itself: they stay on
+ * the record, marked as not sold abroad. Which three is the place's own (ranked by its seed, no draw), so the three hold
+ * while the houses do; a house added later can take the place of one of them. A caller that hands no seed keeps every
+ * service, as before.
+ * @template {{ label: string, exportable?: boolean, exportLabel?: string | null }} S
+ * @param {S[]} services @param {string | null | undefined} seed
+ * @returns {S[]}
+ */
+export function keepServicesKnownAbroad(services, seed) {
+  if (!seed) return services;
+  const sold = services.filter((service) => service.exportable && service.exportLabel);
+  const home = new Set(rankRendezvous(sold, `${seed}::servicesKnownAbroad`, (service) => service.label).slice(3));
+  return services.map((service) => (home.has(service) ? { ...service, exportable: false } : service));
+}
+
+/**
+ * SILK GOES WHERE THE MONEY IS: the luxuries a city's size alone brings in (`computeActiveChains.js ::
+ * deriveImportsFromChains`, step 4) are not bought by a place whose own label is Poor or below. What a house of the town
+ * works, or a power of the town wants, is not asked here. Mutates the list in place, as its neighbours do.
+ * @param {string[]} primaryImports @param {string} prosperity @param {string} tier
+ */
+export function dropLuxuryWhereNoCoin(primaryImports, prosperity, tier) {
+  if (!['city', 'metropolis'].includes(tier) || !['Subsistence', 'Struggling', 'Poor'].includes(prosperity)) return;
+  const index = primaryImports.indexOf('Luxury textiles and exotic goods');
+  if (index >= 0) primaryImports.splice(index, 1);
 }

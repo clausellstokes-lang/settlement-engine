@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T12:06:22.012Z",
+  "generatedAt": "2026-12-23T17:32:29.403Z",
   "entry": "src/domain/aiOutputSchema.js",
-  "sourceHash": "88f0c6a2bef3aabe",
+  "sourceHash": "fc9009659649b400",
   "inputs": [
-    "node_modules/immer/dist/immer.mjs",
-    "node_modules/seedrandom/seedrandom.js",
+    "../q3/node_modules/immer/dist/immer.mjs",
+    "../q3/node_modules/seedrandom/seedrandom.js",
     "src/data/basePowerNames.js",
     "src/data/blocNames.js",
     "src/data/boughtHallNames.js",
