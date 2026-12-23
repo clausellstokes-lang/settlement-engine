@@ -74,7 +74,9 @@ const ABANDONED = ventureMarkText(/** @type {any} */ ({ venture: 'abandoned' }))
 const ONLY = [
   // [town, seed, size, the venture house, the chain it alone ran]
   ['Novoichi (ACCEPT A w1-town-1)', 'mx99sgwy000dw6uq0d5pm5gk', 'town', 'Brickmaker', 'Stone & Construction'],
-  ['Ögedeikhurel (pdfcure-village-21)', 'pdfcure-village-21', 'village', 'Cooper', 'Brewing & Malting'],
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): was pdfcure-village-21 (Ögedeikhurel, a Cooper), which holds no failed venture now;
+  // the first pdfcure-village of 0..1499 whose abandoned house ran a chain alone (none in the first 400 of any other size of the family)
+  ['Pazhathal (pdfcure-village-895)', 'pdfcure-village-895', 'village', 'Brickmaker', 'Stone & Construction'],
   // 2026-12-22: was pdfcure-city-16, which holds no failed venture now; the first town of 1,496 whose failed house ran a chain alone
   ['Hadītha al-Tall (pdfcure-town-1495)', 'pdfcure-town-1495', 'town', 'Cooper', 'Brewing & Malting'],
 ];
@@ -114,9 +116,12 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
     expectNoSeedFailures(failures, 'each card through an abandoned house names it with its mark, and no state, no outputs, no export');
   }, 120000);
 
-  test('Ögedeikhurel: the abandoned Cooper leaves "Livestock & Dairy"; its other houses and its state stand', () => {
-    const town = birth('pdfcure-village-21', 'village');
-    const chain = throughVenture(town).find((c) => chainPrintName(c, town).label === 'Livestock & Dairy');
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): was pdfcure-village-21's "Livestock & Dairy"; pdfcure-village-1488 is the first of
+  // 0..1499 whose abandoned house leaves a chain other houses still work (none in the first 400 of any other size of the family)
+  test('Nanguan (pdfcure-village-1488): the abandoned Cooper leaves "Brewing & Malting"; its other houses and its state stand', () => {
+    const town = birth('pdfcure-village-1488', 'village');
+    expect([ventureHouseOf(town)?.name, ventureHouseOf(town)?.venture]).toEqual(['Cooper', 'abandoned']);
+    const chain = throughVenture(town).find((c) => chainPrintName(c, town).label === 'Brewing & Malting');
     expect(chain).toBeTruthy();
     const shown = chainAsShown(chain, town);
     const houses = chainHousesOf(chain.processingInstitutions, instNamesOf(town), { chain: shown, town }).map((h) => h.name);
@@ -125,13 +130,15 @@ describe('AR-14b: a chain run only through an abandoned house', () => {
     expect(shown.exportable).toBe(chain.exportable);
   });
 
-  test('a FAILING venture is untouched (pdfcure-town-40: the Cooper stays in "Livestock & Dairy", running)', () => {
-    const town = birth('pdfcure-town-40', 'town');
-    expect(ventureHouseOf(town)?.venture).toBe('failing');
-    const chain = throughVenture(town).find((c) => chainPrintName(c, town).label === 'Livestock & Dairy');
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): was pdfcure-town-40's Cooper; no pdfcure-town of 0..1499 holds a failing house in a
+  // running chain under its own name now, and pdfcure-village-312 is the lowest pdfcure-village that does
+  test('a FAILING venture is untouched (pdfcure-village-312: the Peat cutter stays in "Fuel & Heating", running)', () => {
+    const town = birth('pdfcure-village-312', 'village');
+    expect([ventureHouseOf(town)?.name, ventureHouseOf(town)?.venture]).toEqual(['Peat cutter', 'failing']);
+    const chain = throughVenture(town).find((c) => chainPrintName(c, town).label === 'Fuel & Heating');
     expect(chain).toBeTruthy();
     const shown = chainAsShown(chain, town);
-    expect(chainHousesOf(chain.processingInstitutions, instNamesOf(town), { chain: shown, town }).map((h) => h.name)).toContain('Cooper');
+    expect(chainHousesOf(chain.processingInstitutions, instNamesOf(town), { chain: shown, town }).map((h) => h.name)).toContain('Peat cutter');
     expect(chainCardOnPage(chain, town).word).toBe('Running');
   });
 });

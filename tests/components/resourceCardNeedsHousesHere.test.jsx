@@ -73,8 +73,10 @@ describe('"Needs:" names only the houses the live roster does not hold (#452, ru
     expect(cardNeeds(town)).toEqual(['Needs: Tannery']);
   });
 
-  test('the reader\'s town: a Tanner (established), a Cobbler\'s guild and a Furrier\'s district need nothing for the hides (rr2s-city-occupied-rand-1, #1065)', () => {
-    const town = birthApp('rr2s-city-occupied-rand-1');
+  test('the reader\'s town: a Tanner (established), a Cobbler\'s guild and a Furrier\'s district need nothing for the hides (rr2s-city-occupied-rand-11, #1065)', () => {
+    // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): rand-1's city lost its tanner; rand-11 is the lowest that holds the
+    // three houses and files its hides Unexploited.
+    const town = birthApp('rr2s-city-occupied-rand-11');
     const names = town.institutions.map((/** @type {{ name: string }} */ i) => i.name);
     expect(names, 'anchored: the roster').toEqual(expect.arrayContaining(['Tanner (established)', "Cobbler's guild", "Furrier's district"]));
     const hides = (town.resourceAnalysis?.exploitation?.unexploited || []).find((/** @type {{ rawResource: string }} */ c) => c.rawResource === 'animal hides');

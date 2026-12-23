@@ -72,10 +72,12 @@ const mixLine = (poolKey, vid, town) => speakTierNoun(variantByVid({ leaf: 'econ
 // RE-AIMED 2026-12-22 (RUN 2, the players' figures, aacdaf11cc: every share a players' page prints is a share of the rows that page prints, and they sum to 100):
 // the rows are weighed anew over what the page shows, so the three towns named before (5, 16, 35) count alike on both sides; the three below are the
 // first of rc-d13-0..1500 whose count the page's rows change: Midthage, Kulubtzin, Hosapattana.
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): Kulubtzin's (207) two counts agree now; rc-d13-131, Saetersti, is the lowest whose count
+// the page's rows change today, and takes its place.
 // [index, the owner's line (pool, vid), the stamp's line (pool, vid)]
 const MOVED = /** @type {Array<[number, [string, number], [string, number]]>} */ ([
+  [131, [ONE, 2], [TWO, 1]],
   [135, [TWO, 3], [BROAD, 3]],
-  [207, [TWO, 3], [BROAD, 1]],
   [710, [TWO, 1], [ONE, 6]],
 ]);
 
@@ -85,7 +87,7 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
     window.matchMedia = window.matchMedia || (() => /** @type {any} */ ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
   });
 
-  test('Midthage, Kulubtzin, Hosapattana: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
+  test('Saetersti, Midthage, Hosapattana: the stamp reads the page\'s rows; the owner\'s own view is as before', () => {
     const failures = collectSeedFailures(MOVED, ([i, was, now]) => {
       const owner = crim(i);
       const before = mixLine(was[0], was[1], owner), after = mixLine(now[0], now[1], owner);
@@ -98,7 +100,7 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
   }, 180000);
 
   test('THE STANDING ARM: over the corpus, every stamp is the draw on the page\'s rows, its pool the rows\' own', () => {
-    const ids = Array.from({ length: 30 }, (_, k) => k).concat([135, 207, 710]);
+    const ids = Array.from({ length: 30 }, (_, k) => k).concat([131, 135, 710]);
     let moved = 0;
     const failures = collectSeedFailures(ids, (i) => {
       const owner = crim(i);
@@ -147,14 +149,16 @@ describe('D-13b: the players\' page counts its income mix from the rows it shows
       expect(courtHoldersOf(owner), 'anchored: the court is laid').toEqual([house.name]);
       return owner;
     };
-    // [the birth, the lens, the unit] (Karak al-Hawa's posture, the laid record's law, Ardwick's public order: each reads harsher or calmer
+    // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): on both sides the page words Karak al-Hawa's (rc-d13-686) posture and Fionnbeag's
+    // (pdfcure-city-66) public order alike now; the lowest where the two part are rc-d13-219 and, under law 2 still, pdfcure-city-282
+    // [the birth, the lens, the unit] (Devasandra's posture, the laid record's law, Ile-pupa's public order: each reads harsher or calmer
     // than the houses the page shows would suggest)
     const cases = /** @type {Array<[() => any, string, string]>} */ ([
-      [() => crim(686), 'posture', 'posture'],
+      [() => crim(219), 'posture', 'posture'],
       [courtLaidByHand, 'threat', 'internal'],
       // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): on both sides the page words Ardwick's public order alike now, as it
       // does for each of pdfcure-city-0..134 and rc-d13-0..112; the same seed is born under law 2, where the two still part (its name there is Fionnbeag)
-      [() => create('pdfcure-city-66', 'city', { _seatLawVersion: 2 }), 'state', 'publicOrder'],
+      [() => create('pdfcure-city-282', 'city', { _seatLawVersion: 2 }), 'state', 'publicOrder'],
     ]);
     /** The defence desk's draw of one unit on a record, as the composer's site draws it. @param {any} s @param {string} lens @param {string} unit */
     const defenceDraw = (s, lens, unit) => {

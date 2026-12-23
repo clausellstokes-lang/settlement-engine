@@ -313,7 +313,13 @@ export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 
   const wall = wallName ? withArticle(wallName) : null;
   let what;
   if (wall && force) what = `${wall}, held by ${force}`;
-  else if (wall) what = `${wall}, and no one trained to hold it`;
+  else if (wall) {
+    // RUN 23 (2026-12-23): "no one trained to hold it" claims the chapter prints no force, so it is WITHHELD where one prints
+    // (its ARMED FORCES groups beside the fortifications: a hedge wizard under Arcane Defense, hl-1204-hamlet-slavic-11).
+    const af = def.armedForces;
+    const forcePrints = ['standing', 'contracted', 'charter', 'arcane'].some((k) => (af?.[k] || []).length > 0);
+    what = forcePrints ? wall : `${wall}, and no one trained to hold it`;
+  }
   else if (force) {
     // AR-21b (the fifteenth chair's ruling, 2026-12-04): "is all that stands guard" claims the force is the only one, so it
     // prints only where exactly one force prints in the chapter (its ARMED FORCES groups beside the fortifications, as

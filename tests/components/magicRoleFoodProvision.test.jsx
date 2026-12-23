@@ -66,7 +66,8 @@ const NOT = /** @type {const} */ ([
 /** [seed, what must still print] */
 const KEEP = /** @type {const} */ ([
   ['r2r-thorp-0', 'Economy:Occasional'], // no provision by magic on the food record
-  ['r2r-town-45', 'Economy:Common'], // the profile's own band, already common
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): town-45's profile is no longer common; town-5 is the lowest r2r-town whose is (was r2r-town-45)
+  ['r2r-town-5', 'Economy:Common'], // the profile's own band, already common
   ['r2r-town-1', 'Economy:Integral'], // integral stays integral
 ]);
 
