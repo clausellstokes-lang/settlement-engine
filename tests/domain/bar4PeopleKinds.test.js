@@ -64,12 +64,14 @@ const WARM_COLD_TOWNS = Object.freeze([
   // "Otgonbayar Ongut|Üljeytü Merkit"); the pair's two names in the case's own sorted order by NAME FORMS C 5 (C 4 wrote "Qabul|Möge the Clever")
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards; was "Möge the Clever|Qabul"
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-hamlet-15, Ambaqai and Möge Bayan
-  ['r2r-hamlet-62', 'Ilhuicacihuatl|Tlacoehua'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-62, Ilhuicacihuatl and Tlacoehua; the lowest r2r-hamlet whose pair's first tie is a warm teacher's, its second in that temper
+  ['r2r-hamlet-7', 'Jürchedei son of Kitbuqa|Nogai of the Oronar'],
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the town's one pair of a warm tie (a devoted mentorship) and a second in its temper; was "Ekaterina Kozlov|Nikoleta Komarov"
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-11, Radmila and Teodora
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-village-33, Kambuvatīdevī and Shashiprabhā daughter of Shyām;
   // the lowest r2r-village whose pair's first tie is a devoted mentorship, its second in that temper
-  ['r2r-village-30', 'Galina Rurikova|Ulyana Dobroslavova'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-village-30, Galina Rurikova and Ulyana Dobroslavova; the lowest r2r-village of the same shape
+  ['r2r-village-43', 'Gabra Heywat|Gabra Masih son of Takla Maryam'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first
   // and a formal teacher's second (the first's temper)
@@ -78,7 +80,8 @@ const WARM_COLD_TOWNS = Object.freeze([
   // RE-AIMED 2026-12-22 (the grid's law): was r2s-infiltrated-town-0, Ruaidri O'Cronin and Stiofainin ingen Colla
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2s-infiltrated-town-14, Herfríd Benadóttir and Hródthjód
   // Hildisdóttir; the lowest of its family with a lifelong teacher's tie first and a formal teacher's second
-  ['r2s-infiltrated-town-16', 'Baethgalach mac Tomaltach|Tressach Gruamdha'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-infiltrated-town-16, Baethgalach mac Tomaltach and Tressach Gruamdha; the lowest of its family of the same shape
+  ['r2s-infiltrated-town-48', 'Radmila daughter of Goran|Yordan Lazić'],
 ]);
 
 /** The read's rows: [town, the text that must not print (ties, secrets, presentations), what prints in its place] */
@@ -95,7 +98,8 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // Maymuna al-Najjar, "... have each watched the other do good work. ..."; red since NAMES 4 renamed them)
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was bar0-hamlet-calm-rand-23, Radiya bint Jubayr and Zuhal al-Thaqafiyya; the
   // lowest of its family whose pair has a warm mentorship first and a respect's tie second
-  ['C18833', 'bar0-hamlet-calm-rand-11', 'Jayadatta lost a fortune and has not spoken to Vasantalekhādevī of Panchcheri since.', 'Jayadatta once told the council that Vasantalekhādevī of Panchcheri was right and he was wrong.'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same seed, still the lowest; the pair was Jayadatta and Vasantalekhādevī of Panchcheri
+  ['C18833', 'bar0-hamlet-calm-rand-11', 'Hafsatu daughter of Danladi lost a fortune and has not spoken to Dogo since.', "Hafsatu daughter of Danladi trusts Dogo's word over any written contract."],
   // a successor drawn only where the place can pass (TI1): the index resolves to another of the pool's own lines
   // BAR4-CLOSE-SWEEP (2026-11-16, the chair's PD1): the pair keeps its drawn index 7 (as before the round) and prints the successor line's TWIN
   // (`mentor_legacy.desc#7`, where the two share no place); at f19c3b28b the gate had re-drawn it to desc#4's twin ("…spent seven years…")
@@ -116,8 +120,10 @@ const ROWS = /** @type {Array<[string, string, string, string]>} */ ([
   // RE-AIMED 2026-12-21 by NAMES WIRE 3 (the owner's order to quadruple the pools): the same two cards (npc_courthouse, npc_stable_district), the same line; was Anwar ibn Bashir on Faris al-Jabali
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births), RE-PICKED BY THE PREMISE: the lowest of its family that draws the line (was -22, Ishaq ibn Nabil on Waheed al-Jabali)
   // RE-AIMED 2026-12-22 (the grid's law): was bar0-town-calm-rand-25, Anangamanjaridevi on Nagabhata's credit
-  ['C37293', 'bar0-town-calm-rand-21', "Ernst Sauter governs on Jutta Schnitzerin's credit.", "Ernst Sauter holds office on Jutta Schnitzerin's credit."],
-  ['C23720', 'bar0-metropolis-calm-rand-21', 'a good ear on the waterfront.', 'a good ear at the berths.'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-town-calm-rand-21, Ernst Sauter on Jutta Schnitzerin's credit; the lowest of its family that draws the line
+  ['C37293', 'bar0-town-calm-rand-3', "Tlohui governs on Poton's credit.", "Tlohui holds office on Poton's credit."],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was bar0-metropolis-calm-rand-21; the lowest of its family that prints the twin
+  ['C23720', 'bar0-metropolis-calm-rand-8', 'a good ear on the waterfront.', 'a good ear at the berths.'],
 ]);
 /** The read's honorific rows: [row, town, the woman, the refused word, her word] */
 const HONORIFICS = /** @type {Array<[string, string, string, string, string]>} */ ([
@@ -132,7 +138,8 @@ const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // Elder Council (rank 1) the named sits in (was r2r-hamlet-160)
   // RE-AIMED 2026-12-22 by NAMES WIRE 4 (the merge of the names lane into the new births): the lowest r2r-hamlet that prints it now; the namer heads the Elder Council (rank 1) the named sits in (was r2r-hamlet-251)
   // its rule belongs to the seat law before the grid's: no r2r-hamlet of 400 born today prints a true successor's line
-  ['r2r-hamlet-97', 'Ivana daughter of Uglješa named Dragomir as successor in front of witnesses.', 2],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-hamlet-97, Ivana daughter of Uglješa and Dragomir; the lowest r2r-hamlet of the older law that prints it
+  ['r2r-hamlet-52', 'Randvér Hávarsson named Gudleif Rögnvaldsdóttir as successor in front of witnesses.', 2],
   // PDF-CURE AR-24k (the chair's ruling, 2026-12-04): r2r-village-16's namer was the YOUNGER of the pair, the class AR-24
   // (3079fdeecc) cures: its mentor line is now written elder first, so its successor line gives its twin. The witness moved
   // to r2r-village-41, where the namer is the elder (late sixties, the named late thirties) and heads the Elder Council the
@@ -143,7 +150,8 @@ const KEEP = /** @type {Array<[string, string, number?]>} */ ([
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-village-62, Evfimia and Milusha Dobrynina (namer and named are Elders)
   // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): was r2r-village-171, Adelinga and Richwin Mock; the lowest r2r-village of 0..397
   // that prints it, the namer first and the named third of the Elders
-  ['r2r-village-335', 'Tümelün of the Tudaqlin named Höelün Girte as successor in front of witnesses.'],
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-village-335, Tümelün of the Tudaqlin and Höelün Girte; the lowest r2r-village that prints it now
+  ['r2r-village-46', 'Ehta Krestos named Estifanos as successor in front of witnesses.'],
 ]);
 
 /** @type {Record<string, any>} */

@@ -67,14 +67,16 @@ const CURTAILED = 'Curtailed by the siege.';
 
 describe('(1, 2) · under a siege a house whose material is bought in, or is its trade chain\'s one house, is curtailed', () => {
   const ROWS = /** @type {Array<[string, string, string | null, string]>} */ ([
-    ['r2s-under_siege-city-2', 'Dyer', CURTAILED, '"Wool" on the imports'],
-    ['r2s-under_siege-city-2', 'Mint (official)', CURTAILED, '"Precious metals and bullion" on the imports'],
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the dyer was r2s-under_siege-city-2's and the mint too, the unfed dyer r2r-village-21's; those houses stand no more. The lowest
+    // besieged cities with each house and its import, and the lowest besieged village with a dyer and no wool
+    ['r2s-under_siege-city-0', 'Dyer', CURTAILED, '"Wool" on the imports'],
+    ['r2s-under_siege-city-9', 'Mint (official)', CURTAILED, '"Precious metals" on the imports'],
     ['bar0-city-under_siege+famine-rand-46', 'Mint (official)', CURTAILED, 'the control C2853: "Precious metals (local gold and silver veins exhausted)"'],
     ['r2s-under_siege-city-1', "Furrier's district", CURTAILED, '"Raw hides and animal products" on the imports; its furs chain "Stopped by the siege."'],
     ['r2r-metropolis-14', "Furrier's district", CURTAILED, 'no hides on the imports: the one house of the furs chain, the trade "Stopped by the siege."'],
     ['r2s-under_siege-town-0', 'River boatyard', CURTAILED, '"Timber" on the imports'],
     ['bar0-city-under_siege+famine-rand-45', 'Shipyard', CURTAILED, 'the control C0476: its ship timber stand beyond the walls, its own chain "Impaired · Normally yields"'],
-    ['r2r-village-21', 'Dyer', null, 'NEGATIVE: besieged, and no import brings wool'],
+    ['r2s-under_siege-village-1', 'Dyer', null, 'NEGATIVE: besieged, and no import brings wool'],
     ['r2s-under_siege-town-3', "Tailor's guild", null, 'NEGATIVE: the tailors sew cloth; wool is not their input'],
     ['r2r-metropolis-12', "Furrier's district", null, 'NEGATIVE: a calm town; no short reading opens on the furrier'],
   ]);
@@ -118,7 +120,8 @@ describe('(5) · BR3 (b): a gap row "runs on imported X" stands beside an import
   // FAULTS-BIRTH (2026-11-18, R8: re-keyed by identity): r2r-village-36's and r2s-religious_conversion-village-0's landings now prove
   // the water their fishmonger buys from (FR8 (a)): the fish is local there and no row runs on imported fish; the same claim on
   // two towns whose fishmonger still runs on imported fish
-  const FISH = ['r2r-village-49', 'r2s-indebted-village-2', 'r2r-village-57'];
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2s-indebted-village-2, which holds no fishmonger now; the first settlement whose fishmonger runs on imported fish
+  const FISH = ['r2r-village-49', 'r2s-succession_void-village-0', 'r2r-village-57'];
   test('the three fishmongers that run on imported fish: the imports name fish', () => {
     expectNoSeedFailures(collectSeedFailures(FISH, (seed) => {
       const s = town(seed);
@@ -166,8 +169,10 @@ describe('(6) · K\'s 12f: the Magic tab names no supplier the page marks stoppe
   // names, "Access to parish church", through the display seam its card is labelled by; the stop in `crisisStoppedRow.js ::
   // rowMarkText`'s words), so the line neither hides the source nor says it supplies now.
   test('the besieged towns whose one supplier is stopped name it with its stop, and still print the reliance (the three views); a supplier at work is named', () => {
-    expectNoSeedFailures(collectSeedFailures(['r2s-under_siege-thorp-1', 'r2s-under_siege-thorp-2', 'r2s-under_siege-hamlet-2'], (seed) => {
-      expect(alike(town(seed), (r) => deriveMagicSupplyView(r)), seed).toEqual({ supply: 'Access to a house of worship · Stopped by the siege.', statable: true });
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): the same three seeds; the source of -thorp-1 and -hamlet-2 is a shrine now (was a house of worship in all three)
+    const SOURCE = /** @type {Record<string, string>} */ ({ 'r2s-under_siege-thorp-1': 'Access to a shrine', 'r2s-under_siege-thorp-2': 'Access to a house of worship', 'r2s-under_siege-hamlet-2': 'Access to a shrine' });
+    expectNoSeedFailures(collectSeedFailures(Object.keys(SOURCE), (seed) => {
+      expect(alike(town(seed), (r) => deriveMagicSupplyView(r)), seed).toEqual({ supply: `${SOURCE[seed]} · Stopped by the siege.`, statable: true });
     }), 'the stopped suppliers');
     expectNoSeedFailures(collectSeedFailures(['bar0-hamlet-under_siege-rand-47'], (seed) => {
       expect(String(alike(town(seed), (r) => deriveMagicSupplyView(r))?.supply), seed).toMatch(/^[^·]+ · Stopped by the siege\.$/);

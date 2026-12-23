@@ -18,7 +18,7 @@
  *       the pool between L7 and L13 (L12 then L13); the steward's family `house: lord's steward` answered by the house
  *       itself, `institution: lordsSteward` (headman and reeve by their office atoms); the NOT BUILT note no longer names
  *       L12; each line admitted exactly where its needs hold (L12 never on the steward's form alone, never beside a thorp's
- *       "Lord's reeve"); on the born places C dp-hamlet-139, -124, -137 L12 is admitted, on the steward thorps C
+ *       "Lord's reeve"); on the born places C dp-hamlet-139, -3, -17 L12 is admitted, on the steward thorps C
  *       dp-thorp-107, -109, -186 it is not; on 30 born places (five a size, M1's births) none prints where its needs do not
  *       hold.
  *   (f) WORDS-2 E5 (intake 3): Dawn Work's W11, B19 and Gathering Places' P13 ("the elder") need `office: elders` (the
@@ -273,10 +273,11 @@ describe('(d) L8 to L12 in the legitimacy pool, each printed only where its need
     });
     expectNoSeedFailures(failures, 'L8..L12 print only where their needs hold');
   });
-  it('born places of the corpus: L12 admitted on C dp-hamlet-139, -124, -137 (office, own house, a grievance); not on the steward thorps C dp-thorp-107, -109, -186 (a "Lord\'s reeve")', () => {
+  it('born places of the corpus: L12 admitted on C dp-hamlet-139, -3, -17 (office, own house, a grievance); not on the steward thorps C dp-thorp-107, -109, -186 (a "Lord\'s reeve")', () => {
     const C = (/** @type {string} */ seed) => generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
     // RE-AIMED 2026-12-22 (the grid's law): was dp-hamlet-122, and the thorps dp-thorp-102, -110, -127
-    for (const seed of ['dp-hamlet-139', 'dp-hamlet-124', 'dp-hamlet-137']) {
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was dp-hamlet-124 and -137, which hold not all three facts now; -3 and -17 are the lowest that do
+    for (const seed of ['dp-hamlet-139', 'dp-hamlet-3', 'dp-hamlet-17']) {
       const rec = C(seed);
       expect(filterDeclared([L12], { facts: factsOf(rec) }).map((l) => l.id), seed).toEqual([L12.id]);
     }
@@ -313,8 +314,9 @@ describe('(f) E5: the elder lines need the elders\' office, never a headman\'s',
     for (const l of ELDER) expect([...l.needs], l.id).toEqual(['office: elders']);
   });
   // RE-AIMED 2026-12-22 (the grid's law): was dp-hamlet-22 and dp-hamlet-66
-  it('C dp-hamlet-23, dp-hamlet-25, dp-village-22 (a Headman\'s Authority): none of the three prints', () => {
-    for (const seed of ['dp-hamlet-23', 'dp-hamlet-25', 'dp-village-22']) {
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was dp-hamlet-23 and dp-village-22, each ruled from the Manor now; the lowest hamlet and village under a Headman's Authority
+  it('C dp-hamlet-5, dp-hamlet-25, dp-village-0 (a Headman\'s Authority): none of the three prints', () => {
+    for (const seed of ['dp-hamlet-5', 'dp-hamlet-25', 'dp-village-0']) {
       const rec = generateSettlementPipeline(birthConfig({ settType: seed.split('-')[1] }), null, { seed, customContent: {} });
       expect(officeAt(rec).headman, `${seed}: a headman's office`).toBe(true);
       const text = Object.values(deriveDailyLife(rec).slots).map((x) => x.text).join(' ');

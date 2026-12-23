@@ -49,17 +49,20 @@ const NOT = [
   // RE-ANCHORED AT POINT 116 (the trouble law lit, 2026-11-25; LAND-116, the chair's ruling B): r2r-village-7 and r2r-city-21 lit hold no
   // crime wave. Of the census's 720 lit, the towns with a crime wave whose safety line prints the twin are r2r-city-54 and
   // r2r-metropolis-32, -37, -57, and no village: the village's row takes r2r-metropolis-32 (A JUDGEMENT, AT ANOTHER SIZE).
-  { row: 'C17459', seed: 'r2r-metropolis-32', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
-  { row: 'C17459', seed: 'r2r-city-54', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-metropolis-32, r2r-city-54, r2r-town-18, r2r-thorp-1 and r2s-occupied-town-28, which hold no crime wave now;
+  // each new seed is the lowest of its family that holds one and prints the row's twin
+  { row: 'C17459', seed: 'r2r-metropolis-9', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
+  { row: 'C17459', seed: 'r2r-city-1', read: said('safetyDesc'), not: first(WELL[0]), instead: first(WELL[1]) },
   { row: 'C22802', seed: 'r2r-village-10', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
-  { row: 'C22802', seed: 'r2r-town-18', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
-  { row: 'C31257', seed: 'r2r-thorp-1', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
+  { row: 'C22802', seed: 'r2r-town-10', read: said('economicDragDesc'), not: sentences(HARM[0])[1], instead: first(HARM[1]) },
+  { row: 'C31257', seed: 'r2r-thorp-136', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
   // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-3, which holds no crime wave now
-  { row: 'C31257', seed: 'r2s-occupied-town-28', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
+  { row: 'C31257', seed: 'r2s-occupied-town-0', read: said('safetyDesc'), not: OCCUPIED[0], instead: OCCUPIED[1] },
 ];
 /** KEEP: each original where no crime wave stands. */
 const KEEP = [
-  { seed: 'r2r-thorp-12', read: said('safetyDesc'), line: first(WELL[0]) },
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-thorp-12, another safety line now; the lowest r2r-thorp that prints the original
+  { seed: 'r2r-thorp-2', read: said('safetyDesc'), line: first(WELL[0]) },
   { seed: 'r2r-village-5', read: said('economicDragDesc'), line: sentences(HARM[0])[1] },
   { seed: 'r2s-occupied-thorp-0', read: said('safetyDesc'), line: OCCUPIED[0] },
 ];
@@ -71,9 +74,11 @@ const CARTS = /** @type {string} */ (OUTLOOK_HOOK_SIBLINGS[TIMBER_RAFT_HOOK][1].
 // scratch it prints the carts line. r2r-metropolis-2 and r2s-insurgency-city-3 still buy no timber (measured on the 720).
 const TIMBER_NOT = [
   // RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-40, which prints no timber hook now
-  { seed: 'r2r-metropolis-14', not: CARTS }, { seed: 'r2r-metropolis-2', not: CARTS }, { seed: 'r2s-insurgency-city-3', not: TIMBER_RAFT_HOOK },
+  // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-metropolis-14, which prints neither line now; r2r-metropolis-33 buys no timber and prints the short twin; r2r-metropolis-2 to -40, the next;
+  // r2s-insurgency-city-3 to r2s-under_siege-city-9, the first crisis city that prints it (no insurgent city of 0 to 29 does)
+  { seed: 'r2r-metropolis-33', not: CARTS }, { seed: 'r2r-metropolis-40', not: CARTS }, { seed: 'r2s-under_siege-city-9', not: TIMBER_RAFT_HOOK },
 ];
-const TIMBER_KEEP = 'r2r-city-4'; // imports Timber
+const TIMBER_KEEP = 'r2r-city-18'; // imports Timber; RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-4, which prints another hook now; the lowest r2r-city that prints the carts
 // RE-AIMED 2026-12-22 (the grid's law): was r2r-metropolis-0 and r2s-wartime-city-2, both loosely organized now
 // RE-AIMED 2026-12-23 (51275a65a2: the crime road reads the share after its last move): was r2s-wartime-city-74; the lowest wartime city of several gangs is -104
 const RIVALS = ['r2r-metropolis-7', 'r2s-wartime-city-104'];
@@ -123,13 +128,14 @@ describe('BAR3-DEFECON-2: the crime lines read the crime wave and the rival gang
   }, 300_000);
 
   test('NOT the dates: a good imported as a shortage is not also exported; the oasis chain keeps it on its own card', () => {
-    const t = town('r2r-city-39');
+    // RE-AIMED 2026-12-23 (the tuning, 3d53e4737e to d4c98b156a): was r2r-city-39, of another land's goods now; the first settlement whose dates run short, whose card names them and whose exports hold the anchor
+    const t = town('r2s-famine-city-1');
     const imports = /** @type {string[]} */ (t.economicState.primaryImports);
     const shortage = imports.find((x) => /^Dates\b.*\(local /.test(x));
-    expect(shortage, 'r2r-city-39 imports dates as a shortage').toBeTypeOf('string');
+    expect(shortage, 'r2s-famine-city-1 imports dates as a shortage').toBeTypeOf('string');
     const card = (t.economicState.activeChains || []).find((/** @type {any} */ c) => c?.chainId === 'oasis_agriculture');
     const good = (card?.outputs || []).find((/** @type {string} */ o) => /^Dates\b/.test(o));
     expect(good, 'the chain card still names its dates').toBeTypeOf('string');
-    expectAbsentWithAnchor(t.economicState.primaryExports, good, 'Water trade', 'r2r-city-39 exports');
+    expectAbsentWithAnchor(t.economicState.primaryExports, good, 'Water trade', 'r2s-famine-city-1 exports');
   }, 300_000);
 });

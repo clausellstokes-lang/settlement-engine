@@ -30,7 +30,8 @@ beforeAll(async () => {
 
 // a byname is no family (the Gaelic "Dhonn", brown-haired, of two who share no kin): the one reader of a name's parts says so
 // nor is the mark after a name (the Gaelic "Óg", the younger): pv-city-4 has two of two families since 2026-12-23 (81215189b0, one NPC more in most places)
-const family = (/** @type {string} */ name) => { const mark = readNameParts(name).mark; const w = name.split(/\s+/).filter((x) => x !== mark); return w.length > 1 && familyNameOf(name) ? w[w.length - 1] : ''; };
+// nor is the last word of a father's name of two words the whole of it (2026-12-23, d4c98b156a: "Takla Giyorgis" and "Giyorgis" are two fathers)
+const family = (/** @type {string} */ name) => { const { mark, reads, second } = readNameParts(name); if (reads && second && familyNameOf(name)) return second; const w = name.split(/\s+/).filter((x) => x !== mark); return w.length > 1 && familyNameOf(name) ? w[w.length - 1] : ''; };
 
 describe('a person\'s roots (way A: view time, keyed on the town)', () => {
   it('the age band reads its lower year', () => {
