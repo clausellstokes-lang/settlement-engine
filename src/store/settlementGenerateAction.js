@@ -929,7 +929,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     import('../lib/structuralFingerprint.js'),
     import('../lib/regionalFingerprint.js'),
     import('../lib/constructionUsage.js'), import('../lib/forgedValues.js'),
-  ]).then(async ([{ track, EVENTS }, fp, { extractNeighbourGenerated }, { configArchetype }, { withKnownValues }]) => {
+  ]).then(async ([{ track, EVENTS }, fp, { extractNeighbourGenerated }, { configArchetype }, { withKnownValues, saidOfChoices }]) => {
     const { extractReducedFingerprint, computeFingerprintHash, computeConfigSignature, usedRandomSentinels, extractStressorGenesis, band5 } = fp;
     const reduced = withKnownValues(extractReducedFingerprint(reconciled) || {});
     const power = reconciled?.powerStructure || {};
@@ -969,7 +969,7 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
       // A draw, not the switch: nothing is drawn while the custom content page is closed.
       custom_content_active: customContentMayDraw() && resolvedConfig?.useCustomContent !== false,
       // Both name kinds of the closed list alone; [] is none.
-      stressor_genesis: Object.fromEntries(Object.entries(extractStressorGenesis(reconciled)).filter(([kind]) => CRISIS_KINDS.includes(kind))), crises: crisisOf(reconciled).kinds,
+      stressor_genesis: Object.fromEntries(Object.entries(extractStressorGenesis(reconciled)).filter(([kind]) => CRISIS_KINDS.includes(kind))), crises: crisisOf(reconciled).kinds, ...saidOfChoices(reconciled, resolvedConfig, { size: settType, rolledSliders: state.randomSliderMode, free: canCustomize, sample: isSampleFork, traits: !!phantom }),
     });
     // Activate the dead neighbour_generated event: the generation-time
     // neighbour bias (which axes it shifted), only when a neighbour was bound.
