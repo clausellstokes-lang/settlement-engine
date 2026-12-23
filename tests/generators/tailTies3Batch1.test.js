@@ -76,7 +76,8 @@ describe('TAIL-TIES-3 batch 1', () => {
   });
 
   it('KEEP (a): a lesser trade house behind a leading one still reads its row', () => {
-    const s = town('r2r-town-2');
+    // RE-AIMED 2026-12-23 (DIAL 5: the trades' own chance and the powers, 3d53e4737e): r2r-town-2 seats no craft-guild master now -> r2r-town-101
+    const s = town('r2r-town-101');
     const guild = (s.npcs || []).find((/** @type {any} */ n) => n.title === 'the senior craft-guild master');
     // RE-KEYED BY IDENTITY (PEOPLE-1 B1, 2026-11-20, the chair's ruling of 16:41 UTC): the smaller house's calm row is pooled
     expect(memberOf('economy__stable__subordinate', guild.structuralPosition), String(guild.structuralPosition)).toBe(true);
@@ -99,8 +100,9 @@ describe('TAIL-TIES-3 batch 1', () => {
     // RE-PICKED BY THE PREMISE (THE FLIP, 2026-11-23): the faith's card of r2r-village-10 (was Santosh Dubey of r2r-village-48)
     // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same faith's card anew, one name alone (was Palnatoke Andersson)
     expect(memberOf('religious__contested__dominant', card('r2r-village-47', 'Sulhana son of Domba').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
+    // RE-AIMED 2026-12-23 (DIAL 5: culture left to chance is any of thirteen, d4c98b156a): r2r-town-113's crew head carries a new name (was Binhild Kämmererin)
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Greek-inspired row names the same card, npc_gambling_den, anew (was Nikesipolis Angelos)
-    expect(card('r2r-town-113', 'Binhild Kämmererin').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
+    expect(card('r2r-town-113', 'Samra Krestos son of Gabra Krestos').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
   });
 
   it('INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition\'s words', () => {
