@@ -601,7 +601,9 @@ describe('EM-B2b — world facts by consequence: the route, the refusals and the
     // The one recording of 2026-12-23 (2026-12-22-the-powers-and-the-spelling-generator-golden-master.json, DIAL 1): a8f15678.. -> 0b058127.. (609 of 609 rows,
     // the pools' British spelling), then 2026-12-23-the-forge-stands-generator-golden-master.json, DIAL 2: 0b058127.. -> b7d6f552.. (241 of 609 rows, reworded lines).
     // The five cures of 2026-12-23 (2026-12-23-the-five-cures-generator-golden-master.json, DIAL 2): b7d6f552.. -> 134222df.. (172 of 609 rows, one tie line and one reason).
-      .toBe('134222df407378f5ba2a53d7cc16c67da45c5db8b00e41d11c90b4ab5f1c0e28');
+    // The second recording of 2026-12-23 (2026-12-23-the-second-recording-generator-golden-master.json, DIAL 5): 134222df.. -> 328d2278.. (609 of 609 rows,
+    // the samples' cures and the tuning).
+      .toBe('328d2278f63191b5f8d173696a2b020fb9d4e8d985179f38bb5975b4eee85fca');
     // Record 9, the composed-prose manifest signed ONCE at the wave's final tip (2026-11-08-merge-wave-9-composed-prose-
     // manifest.json), from the stage at 0c93f0ca0: the prose manifest f2d3410b.. -> 7bdc431e.. (1,050 of 1,050 rows).
     // Record 10 of the train, the composed-prose manifest signed ONCE at the train's final tip (2026-11-09-merge-train-10-
@@ -624,7 +626,9 @@ describe('EM-B2b — world facts by consequence: the route, the refusals and the
     // (1,050 of 1,050 rows, and 168 more; the record's causes).
     // The one recording of 2026-12-23 (2026-12-23-the-forge-stands-dossier-prose-manifest.json, DIAL 2): 5040647e.. -> 9f3c2d72.. (766 of 1,218 rows,
     // the pools' British spelling).
-      .toBe('9f3c2d727bee583fc317c231568feda4566572386e6172db70ec399470aee030');
+    // The second recording of 2026-12-23 (2026-12-23-the-second-recording-dossier-prose-manifest.json, DIAL 5): 9f3c2d72.. -> 88808f8e.. (1,218 of 1,218 rows,
+    // the towns' own facts; no written line changed).
+      .toBe('88808f8edb14b6cce2d6b15a845b821d056186afbf3409c77b0b0d370da5df1b');
 
     // AND THE REASON THEY CANNOT MOVE: fresh generation passes no layer, so no world fact is ever
     // routed and `config′` is `config` itself. Measured against the committed manifest.
