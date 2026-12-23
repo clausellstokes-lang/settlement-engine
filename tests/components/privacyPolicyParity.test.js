@@ -119,7 +119,7 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     const mail = read('supabase/migrations/263_private_messages.sql');
     // on for every account until its person changes it, in both directions
     expect(mail).toContain("add column if not exists private_messages_from text not null default 'anyone'");
-    expect(printed).toContain('“Private messages”, on the same page, is set to “Yes” until you change it.');
+    expect(printed).toContain('“Who can write to you”, on the same page, is set to “Anyone” until you change it.');
     expect(printed).toContain('nobody can find you or write to you there, and you cannot write to anyone. SettlementForge can still write to you.');
     // the words go once both have deleted them; a closed account takes its conversations, its forwarded words and the reports with it
     expect(mail).toContain('body              text, -- null once both have deleted it');
@@ -133,9 +133,10 @@ describe('privacy policy ↔ shipped consent model parity', () => {
     // from the day a deletion is asked for, the account neither writes nor is written to
     expect(/function public\._mail_open[\s\S]*?\n\$\$;/.exec(mail)?.[0]).toContain('deletion_requests');
     expect(printed).toContain('From the day you ask, private messages stop, both ways.');
-    // staff read a reported message by one call, and no other call of theirs returns one
+    // a reported message, or one flagged automatically, is read by staff by one call, and no other call of theirs returns one
     expect(mail).toContain("raise exception 'Only admins can read reported messages'");
-    expect(printed).toContain('We do not read private messages');
+    expect(printed).toContain('Staff read a private message in two cases only: when someone reports it, and when its writer sends the same message to one person three times or more, or to five or more people who have not answered, within a day.');
+    expect(printed).toContain('If they find nothing wrong with it, the copy is deleted.');
     expect(printed).not.toContain('there is no private messaging');
   });
 });

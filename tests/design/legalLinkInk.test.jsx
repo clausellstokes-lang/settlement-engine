@@ -45,7 +45,9 @@ const PAGES = [
   // Re-pinned (the twenty-sixth chair, 2026-12-23) for private messages and the finer usage counts, both ordered by the owner
   // that day: what each keeps and does is said on the page; and for the card of a shared link, which shows the maker's public name,
   // picture and words. Before: 425793ae…a5d9.
-  ['Privacy', PrivacyPage, '04bc128ff35f87bfe4be7d2e93b9586b167dac1f886a2d2700a100ef997b77b1'],
+  // Re-pinned (the twenty-sixth chair, 2026-12-23) for who can write to one, and for the two cases in which staff read a private
+  // message (legal-privacy.txt, "Private messages"). Before: 04bc128f…77b1.
+  ['Privacy', PrivacyPage, '4ca79b3b941da709b292da255b117f23c1ca901339c4f5ab07d2b944f119a0c3'],
 ];
 
 // jsdom normalises a hex colour to rgb(); compare in that form.
