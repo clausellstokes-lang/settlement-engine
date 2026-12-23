@@ -30,7 +30,8 @@ const ALL = [PERSON, OTHER, REPLY_ROW, SITE_ROW];
 /** @type {any} */
 let log;
 beforeEach(() => { usedTool.mockReset(); log = vi.spyOn(console, 'error').mockImplementation(() => {}); });
-afterEach(() => { cleanup(); vi.useRealTimers(); log.mockRestore(); });
+// a screen closed by its press walks the browser back a moment later: that step ends before the next case begins
+afterEach(async () => { cleanup(); vi.useRealTimers(); log.mockRestore(); await new Promise((done) => { setTimeout(done, 20); }); });
 
 const button = (name) => screen.getByRole('button', { name });
 const press = (name) => act(async () => { fireEvent.click(typeof name === 'object' && 'nodeType' in name ? name : button(name)); });
@@ -536,5 +537,115 @@ describe('what is counted', () => {
     await press('Delete');
     await press('Delete');
     expect(counted()).toEqual([]);
+  });
+});
+
+describe('the browser\'s Back', () => {
+  /** One press of the browser's Back (or Forward), waited for. */
+  const walk = (n = -1) => act(async () => {
+    const came = new Promise((done) => { window.addEventListener('popstate', done, { once: true }); });
+    window.history.go(n);
+    await came;
+    await new Promise((done) => { setTimeout(done, 30); });
+  });
+  const settled = () => act(async () => { await new Promise((done) => { setTimeout(done, 30); }); });
+  const folderOn = () => screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'true' && !['Yes', 'No'].includes(b.textContent)).map((b) => b.textContent.replace(/ ?\(.*/, ''));
+  const here = () => window.history.state?.screens?.messages;
+
+  it('a folder, a source, a conversation and the writing page: Back goes back one of them, Forward goes on', async () => {
+    await open();
+    await press('Archive');
+    await press('Other people');
+    expect(folderOn()).toEqual(['Archive', 'Other people']);
+    await walk(); expect(folderOn()).toEqual(['Archive', 'All']);
+    await walk(); expect(folderOn()).toEqual(['Inbox', 'All']);
+    await press(/^BenOfTheHill: Your crisis/);
+    expect(document.querySelector('.mail-thread')).toBeTruthy();
+    await walk(); expect(names()).toHaveLength(4);
+    await walk(1); expect(document.querySelector('.mail-thread')).toBeTruthy();
+    await press(screen.getAllByRole('button', { name: 'Forward' })[0]);
+    expect(screen.getByLabelText('To')).toBeTruthy();
+    await walk(); expect(document.querySelector('.mail-thread')).toBeTruthy();
+    await walk(1); expect(screen.getByRole('region', { name: 'Forwarded message' })).toBeTruthy();
+    await walk(-2); expect(names()).toHaveLength(4);
+    await press('Write a message');
+    await walk(); expect(names()).toHaveLength(4);
+  });
+
+  it('a screen closed by its own press leaves no entry behind it', async () => {
+    await open();
+    await press('Sent');
+    await press('Write a message');
+    expect(here().n).toBe(2);
+    await press('Cancel');
+    await settled();
+    expect(here()).toMatchObject({ n: 1, at: 'sent|||' });
+    await walk(); expect(folderOn()).toEqual(['Inbox', 'All']);
+    await press(/^BenOfTheHill: Your crisis/);
+    await press('Back to messages');
+    await settled();
+    expect(here().n).toBe(0);
+    expect(names()).toHaveLength(4);
+  });
+
+  it('a draft half written asks before Back leaves it', async () => {
+    await open();
+    await press('Write a message');
+    await type('<p>Half a thought</p>');
+    await walk();
+    const question = () => screen.getByRole('group', { name: 'Leave this page?' });
+    await press(within(question()).getByRole('button', { name: 'Keep editing' }));
+    expect(editor().textContent).toBe('Half a thought');
+    await walk();
+    await press(within(question()).getByRole('button', { name: 'Discard changes' }));
+    await settled();
+    expect(names()).toHaveLength(4);
+    expect(here().n).toBe(0);
+  });
+
+  it('an answer half written asks too, and what is discarded ends on the list', async () => {
+    await open();
+    await press(/^BenOfTheHill: Your crisis/);
+    await press('Reply');
+    await type('<p>Half an answer</p>');
+    await walk();
+    await press(within(screen.getByRole('group', { name: 'Leave this page?' })).getByRole('button', { name: 'Discard changes' }));
+    await settled();
+    expect(names()).toHaveLength(4);
+  });
+
+  it('a forward sent ends on the list and says so; Back from there is its conversation', async () => {
+    await open(mailBox(ALL, { findPersonToWrite: vi.fn().mockResolvedValue('MarrowQuill') }));
+    await press(/^BenOfTheHill: Your crisis/);
+    await press(screen.getAllByRole('button', { name: 'Forward' })[1]);
+    fireEvent.change(screen.getByLabelText('To'), { target: { value: 'SF-2' } });
+    await press('Find');
+    await type('<p>See this.</p>');
+    await press('Send');
+    await settled();
+    expect(screen.getByText('Sent.')).toBeTruthy();
+    expect(names()).toHaveLength(4);
+    await walk(); expect(document.querySelector('.mail-thread')).toBeTruthy();
+  });
+
+  it('the page loaded again opens where it stood; a forward opens its conversation; the entry holds no word of a message', async () => {
+    await open();
+    await press(/^BenOfTheHill: Your crisis/);
+    await press(screen.getAllByRole('button', { name: 'Forward' })[1]);
+    expect(here().at).toBe('inbox||person:t1|write:m2');
+    expect(JSON.stringify(window.history.state)).not.toMatch(/crisis|BenOfTheHill|night/i);
+    cleanup();
+    await open();
+    expect(document.querySelector('.mail-thread')).toBeTruthy();
+    expect(screen.queryByLabelText('To')).toBeNull();
+    expect(here().at).toBe('inbox||person:t1|');
+  });
+
+  it('another person signed in finds the list, not the screens of the one before', async () => {
+    await open();
+    await press(/^BenOfTheHill: Your crisis/);
+    cleanup();
+    storeState.auth.user.id = 'user-b';
+    try { await open(); expect(names()).toHaveLength(4); } finally { storeState.auth.user.id = 'user-a'; }
   });
 });

@@ -11,7 +11,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import Button from '../../src/components/primitives/Button.jsx';
-import { dealAll } from '../../src/lib/blotDeal.js';
+import { dealAll, isChoice } from '../../src/lib/blotDeal.js';
 
 afterEach(() => cleanup());
 
@@ -69,5 +69,56 @@ describe('a blot\'s outline is a function of its own stable name', () => {
     dealAll();
     expect(b.container.firstElementChild.style.getPropertyValue('--blot-own-calm')).toBe(one);
     expect(one).toMatch(/^url\(/);
+  });
+});
+
+describe('the faint blot is dealt to the choices of a set, and to nothing else (the owner, 2026-12-23)', () => {
+  const faint = (el) => el.style.getPropertyValue('--blot-own-faint');
+  const Row = ({ labels, chosen }) => labels.map((l) => <Button key={l} variant="secondary" aria-pressed={l === chosen}>{l}</Button>);
+
+  it('a marked set, a row of choices nobody marked, the gauge and the tabs are dealt it; a press that is no choice is not', () => {
+    const r = render(
+      <div>
+        <div data-blot-set=""><Row labels={['Basic', 'Advanced']} chosen="Basic" /></div>
+        <div data-probe="unmarked"><Row labels={['Imports', 'Exports']} chosen="Exports" /></div>
+        <button type="button" className="sf-gauge-station" aria-pressed="false">Hamlet</button>
+        <button type="button" className="lk-tabs__group" aria-selected="false">World</button>
+        <button type="button" className="lk-tabs__sub" aria-selected="false">Crisis</button>
+        <button type="button" className="lk-edit-tab" aria-selected="false">Charter a road</button>
+        <div className="cr-chips"><Button variant="ghost">Clay deposits</Button></div>
+        <p><Button variant="ghost">Cancel</Button></p>
+        <p><Button variant="secondary" aria-pressed={false}>A lone switch</Button></p>
+        <Button variant="primary">Forge a town</Button>
+      </div>,
+    );
+    dealAll();
+    const by = (name) => r.getByText(name);
+    for (const name of ['Basic', 'Advanced', 'Imports', 'Exports', 'Hamlet', 'World', 'Crisis', 'Charter a road', 'Clay deposits']) expect(faint(by(name)), name).toMatch(/^url\(/);
+    for (const name of ['Cancel', 'A lone switch', 'Forge a town']) {
+      expect(by(name).style.getPropertyValue('--blot-own-tight'), `presence control: ${name} is dealt its outline`).toMatch(/^url\(/);
+      expect(faint(by(name)), name).toBe('');
+    }
+  });
+
+  it('never inside the bookmark, the painted bars, the sign-in, the ready texts, a row of writing tools, or a press that opens a fold', () => {
+    const Set = () => <div data-blot-set=""><Button variant="secondary" aria-pressed={false}>One</Button><Button variant="secondary" aria-pressed>Two</Button></div>;
+    const r = render(
+      <div>
+        <aside className="lk-dr"><Set /></aside>
+        <div className="lk-dr-frame"><div className="lk-sl-jump"><Set /></div></div>
+        <div data-sf-arrow-header=""><Set /></div>
+        <div data-sf-bottom-nav=""><Set /></div>
+        <div className="sg-signin-sheet"><Set /></div>
+        <div aria-labelledby="auth-modal-title"><Set /></div>
+        <div className="ek-ready__list" data-blot-set=""><Set /></div>
+        <div role="toolbar"><Set /></div>
+        <div data-blot-set=""><Button variant="ghost" aria-expanded={false}>Fold</Button></div>
+        <div data-probe="plain"><Set /></div>
+      </div>,
+    );
+    dealAll();
+    const dealt = [...r.container.querySelectorAll('[style*="--blot-own-faint"]')];
+    expect(dealt.map((el) => el.closest('[data-probe]')?.getAttribute('data-probe')), 'the plain set alone').toEqual(['plain', 'plain']);
+    expect(isChoice(dealt[0])).toBe(true);
   });
 });

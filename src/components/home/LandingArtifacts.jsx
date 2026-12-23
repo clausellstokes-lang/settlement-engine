@@ -2,11 +2,11 @@
  * home/LandingArtifacts.jsx — the landing page's DERIVED artifacts (owner
  * amendment W-L2/1): the §02 mini-dossier, §03 RAW/NARRATED voice cards, and
  * §04 why-trace + realm-map cards, all rendering FROZEN REAL ENGINE OUTPUT from
- * ./landingFixture.js (seed lf-010 — the provenance the mono seed tags stamp on
+ * ./landingFixture.js (seed lf-033 — the provenance the mono seed tags stamp on
  * each artifact; determinism is the moat, said quietly).
  *
  * Deliberately incomplete by design ("they should forge their own — for trust"):
- * two hooks with an honest "+N more in the dossier" count, the Summary tab
+ * two hooks with an honest "N more plot hooks in the dossier" count, the Summary tab
  * active with the other tabs present but inert, a CSS fade on the brief's final
  * line (.sf-landing-prose-fade).
  *
@@ -417,10 +417,11 @@ export function RealmMapCard() {
   // Penshaw each read twice. A pin is now placed at its town's measured marker
   // (REALM_MAP_GEOMETRY) inside a layer that is scaled and cropped exactly as
   // `background-size: cover` scales and crops the photograph (the layer keeps
-  // the image's aspect, is at least the box in both axes, and is centred), and it
+  // the image's aspect, is at least the box in both axes, and is cut at the same
+  // place across, `focusX`), and it
   // prints a label only for a town the photograph does not name. A town with no
   // measured marker keeps the old box position and its label.
-  const { size, markers } = REALM_MAP_GEOMETRY;
+  const { size, markers, focusX } = REALM_MAP_GEOMETRY;
   const fallbackPos = [{ top: '52%', left: '38%' }, { top: '22%', left: '60%' }, { top: '70%', left: '64%' }];
   return (
     <div style={{
@@ -430,7 +431,7 @@ export function RealmMapCard() {
       {/* Map half */}
       <div style={{
         position: 'relative', minHeight: 320, overflow: 'hidden',
-        backgroundImage: realmMapPreview(), backgroundSize: 'cover', backgroundPosition: 'center',
+        backgroundImage: realmMapPreview(), backgroundSize: 'cover', backgroundPosition: `${focusX}% 50%`,
       }}>
         <div style={{ position: 'absolute', top: 14, left: 14, padding: '12px 16px' }}>
           <div data-label-words="" style={{ ...LABEL_WORDS, marginBottom: 2 }}>
@@ -442,7 +443,7 @@ export function RealmMapCard() {
           </div>
         </div>
         <div style={{
-          position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)',
+          position: 'absolute', left: `${focusX}%`, top: '50%', transform: `translate(-${focusX}%, -50%)`,
           aspectRatio: `${size.width} / ${size.height}`, minWidth: '100%', minHeight: '100%',
           pointerEvents: 'none',
         }}>
@@ -507,8 +508,9 @@ export function RealmMapCard() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, marginTop: SP.md, paddingTop: SP.md }}>
           {relationships.map((rel, i) => (
             <Chip key={i} rubric={rel.tone === 'danger'} style={{ whiteSpace: 'normal' }}>
-              {/* Words, not arrow signs (no icon that is not a logo; the strict pass, part two, row R4). */}
-              {rel.from} and {rel.to} · {rel.type}
+              {/* Words, not arrow signs (no icon that is not a logo; the strict pass, part two, row R4). An incident says its
+                  week: the town's weeks end on the two still bound as allies, and the incident came after. */}
+              {rel.from} and {rel.to} · {rel.type}{rel.week ? `, ${rel.week.toLowerCase()}` : ''}
             </Chip>
           ))}
         </div>
@@ -525,22 +527,25 @@ export function RealmMapCard() {
  *
  * `size` is the image's pixel size (realm-cnocby.png). `markers` are the
  * centres of the drawn markers, as percentages of the WHOLE image, measured
- * from the image's own pixels (the brown fill's bounding box, 2026-11-12).
+ * from the image's own pixels (the brown fill's bounding box, 2026-12-23).
  * `printedNames` are the town names the image itself prints under its markers
  * (the five settlements of realm-cnocby.provenance.json). An overlay never
- * prints a second label for a name on this list.
+ * prints a second label for a name on this list. `focusX` is where the card cuts
+ * the photograph across, in %: its five towns stand left of the middle, and a cut
+ * at the middle lost Cúil Coll and half its tag on a narrow card.
  * @enforced-by tests/ui/landingRealmMapOverlay.test.jsx
  */
 export const REALM_MAP_GEOMETRY = Object.freeze({
-  size: Object.freeze({ width: 2280, height: 1126 }),
+  size: Object.freeze({ width: 2280, height: 1120 }),
+  focusX: 30,
   markers: Object.freeze({
-    Cnocby: Object.freeze({ x: 56.95, y: 44.36 }),
-    Penshaw: Object.freeze({ x: 75.29, y: 22.6 }),
-    Aryagrad: Object.freeze({ x: 66.01, y: 32.73 }),
-    Keshigordu: Object.freeze({ x: 77.04, y: 47.87 }),
-    'Skáloy': Object.freeze({ x: 64.14, y: 68.07 }),
+    Cnocby: Object.freeze({ x: 35.99, y: 56.21 }),
+    Bozkala: Object.freeze({ x: 44.23, y: 71.03 }),
+    Sommersal: Object.freeze({ x: 44.14, y: 27.19 }),
+    Belgunta: Object.freeze({ x: 24.54, y: 46.29 }),
+    'Cúil Coll': Object.freeze({ x: 27.61, y: 78.48 }),
   }),
-  printedNames: Object.freeze(['Cnocby', 'Penshaw', 'Aryagrad', 'Keshigordu', 'Skáloy']),
+  printedNames: Object.freeze(['Cnocby', 'Bozkala', 'Sommersal', 'Belgunta', 'Cúil Coll']),
 });
 
 /** Whether the photograph already prints this town's name. */

@@ -54,7 +54,7 @@ import '../styles/organicEditStack.css';
 import { Surface } from './organic/Manuscript.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day form, for the bar's "Last updated" (FIXES 6, (BB))
+import { formatDate } from './gallery/galleryUtils.js'; // the Gallery's day form, for the bar's "Created on" and "Last updated" (FIXES 6, (BB))
 // EDIT MODE ON THE MAKER'S OWN PAGE (EDIT KIT 1, unit K1): its one state, provided here and on no other page.
 import { EditKitContext } from './editKit/EditKitContext.jsx';
 import { HookNamesContext } from './dossier/HookNamesContext.jsx';
@@ -531,8 +531,10 @@ export default function SettlementDetail({
         phase={phase}
         narrated={narrated} chip={<PhaseBadge chipOnly deskSize={14} />}
         // LAST UPDATED (FIXES 6, (BB)): the save's day as the Library's card reads it (the durable `timestamp`, else the numeric
-        // `savedAt`), in the Gallery's form; no save or no parse prints nothing
+        // `savedAt`), in the Gallery's form; no save or no parse prints nothing. CREATED ON: the row's own day; a save with no such
+        // field (this browser's, or one made since the last read) keeps the day of its first save in `savedAt`; a null day is not known
         updated={formatDate(detail?.saveData?.timestamp ?? detail?.saveData?.savedAt) || null}
+        created={formatDate(detail?.saveData?.createdAt === undefined ? detail?.saveData?.savedAt : detail.saveData.createdAt) || null}
         toggleEditMode={toggleEditMode}
         openExportSheet={() => { setPdfError(null); setExportSheetOpen(true); }}
         onRenameSettlement={phone ? null : handleRenameSettlement}

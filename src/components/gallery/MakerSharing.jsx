@@ -562,7 +562,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       )}
       <div className="ms-group" role="group" aria-labelledby="ms-who">
         <span className="ms-label" {...head('ms-who', W.whoCanSee)}>{W.whoCanSee}</span>
-        <div className="ms-picks">
+        <div data-blot-set className="ms-picks">
           <Button variant="secondary" size="sm" aria-pressed={choice === 'public'} onClick={() => pickWay('public')}>{W.public}</Button>
           <Button variant="secondary" size="sm" aria-pressed={choice === 'private'} onClick={() => pickWay('private')}>{W.private}</Button>
         </div>
@@ -591,7 +591,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
 
       <div className="ms-group" role="group" aria-labelledby="ms-hide">
         <span className="ms-label" {...head('ms-hide', W.hideAll)}>{W.hideAll}</span>
-        <div className="ms-picks">
+        <div data-blot-set className="ms-picks">
           <Button variant="secondary" size="sm" aria-pressed={onPrivate || hideAll === true} disabled={!onPrivate && (hideAll === null || pending !== null)} onClick={() => { if (!onPrivate) pickHideAll(true); }}>{W.yes}</Button>
           <Button variant="secondary" size="sm" aria-pressed={!onPrivate && hideAll === false} disabled={onPrivate || hideAll === null || pending !== null} onClick={() => { if (!onPrivate) pickHideAll(false); }}>{W.no}</Button>
         </div>
@@ -606,7 +606,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
         <div className="ms-group" role="group" aria-labelledby="ms-import">
           <span className="ms-label" {...head('ms-import', W.allowImport)}>{W.allowImport}</span>
           <p className="ms-hint" data-sharing-import-line="">{W.allowImportLine}</p>
-          <div className="ms-picks">
+          <div data-blot-set className="ms-picks">
             <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.yes}`} aria-pressed={importable} disabled={importPending || busy} onClick={() => pickImport(true)}>{W.yes}</Button>
             <Button variant="secondary" size="sm" aria-label={`${W.allowImport}: ${W.no}`} aria-pressed={!importable} disabled={importPending || busy} onClick={() => pickImport(false)}>{W.no}</Button>
           </div>
@@ -616,7 +616,7 @@ export default function MakerSharing({ saveId, save, settlement = null, auth = n
       {hasNarrative && (
         <div className="ms-group" role="group" aria-labelledby="ms-narrated">
           <span className="ms-label" {...head('ms-narrated', W.narrated)}>{W.narrated}</span>
-          <div className="ms-picks">
+          <div data-blot-set className="ms-picks">
             <Button variant="secondary" size="sm" aria-pressed={narrated} onClick={() => pickNarrated(true)}>{W.yes}</Button>
             <Button variant="secondary" size="sm" aria-pressed={!narrated} onClick={() => pickNarrated(false)}>{W.no}</Button>
           </div>

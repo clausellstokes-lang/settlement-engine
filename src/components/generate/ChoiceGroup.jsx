@@ -25,7 +25,7 @@ export default function ChoiceGroup({ label, options, chosen, onPick, many = fal
   return (
     <div role="group" aria-labelledby={id} className="cr-groupbox">
       <p id={id} className="sg-label cr-group">{label}</p>
-      <div data-blot-set className="cr-chips">
+      <div {...(many ? { 'data-blot-each': '' } : { 'data-blot-set': '' })} className="cr-chips">
         {options.map((o) => {
           const on = chosen(o.value);
           const face = crInkChip(on, o.closed && !on ? { weight: 400 } : undefined);

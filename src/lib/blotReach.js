@@ -12,8 +12,14 @@
  *     (`--blot-hit-t`, `-r`, `-b`, `-l`, in px from the control's padding box) and one attribute (`data-blot-hit`) are written.
  *   - A BOX THAT CLIPS (a scrolling row, a rail) takes every press past its edge: an area stops at it.
  *   - AT A PHONE'S WIDTH (where nothing hovers) a finger's area is at least 44 by 44 px wherever the neighbours leave the room.
+ *
+ * THE FAINT BLOT'S ROOM (the owner, 2026-12-23): for a choice that was dealt a faint blot (lib/blotDeal.js) the same measuring
+ * says how far past the box its image may lie at each side (`--blot-faint-t`, `-r`, `-b`, `-l`): 7 px (more at a side
+ * where the words have no room of their own), less where a neighbour or a clipping edge stands near, so that two rims never cross and none is cut off. It is paint alone: the area that takes a press is
+ * the hit layer's, above, and does not know of it.
  * Re-measured on a frame after the page changes (a mutation, a resize, the fonts); a value is written only when it changes.
  */
+import { FAINT } from './blotRecipe.js';
 
 /** The controls the late sheet names (styles/blot.css): a blot, a press drawn as words, a line of the bookmark, a section
  *  link, a tab and a sub tab, a verb (not inside a sentence, not a fold's toggle, which keeps its mark), a station of the
@@ -26,6 +32,10 @@ export const KINDS = [
 /** Everything else a press can land on: an area never reaches onto one of these past the halfway line. */
 const PRESSABLE = 'button, a[href], input, select, textarea, summary, label, [role="tab"], [role="button"], [tabindex]:not([tabindex="-1"])';
 const FINGER = 44;
+/** How far the faint blot's LINE may lie past the box; its image lies `FAINT.inset` further, for the line stays inside that. */
+const LINE = 5;
+/** The room a word needs inside the line at its sides: a control with less padding (a filter whose box ends at its words) has its line that much further out. */
+const BREATH = 8;
 const SIDES = ['t', 'r', 'b', 'l'];
 
 const px = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
@@ -39,6 +49,10 @@ function patchReach(el, cs) {
     b: Math.max(0, -px(b.bottom) - px(cs.borderBottomWidth)), l: Math.max(0, -px(b.left) - px(cs.borderLeftWidth)),
   };
 }
+
+/** Whether a control may show its faint blot: not one that draws a line of its own (the blot stands in the border's place), nor a
+ *  dimmed one, which says it does not fit. */
+const bare = (cs) => !(parseFloat(cs.opacity) < 1) && !['Top', 'Right', 'Bottom', 'Left'].some((s) => px(cs[`border${s}Width`]) > 0 && cs[`border${s}Style`] !== 'none' && !/^(transparent|rgba\(.*, 0\))$/.test(cs[`border${s}Color`]));
 
 const grown = (r, d) => ({ left: r.left - d.l, right: r.right + d.r, top: r.top - d.t, bottom: r.bottom + d.b });
 const meets = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
@@ -84,6 +98,7 @@ function measure() {
     const cs = getComputedStyle(el);
     if (cs.visibility === 'hidden' || cs.pointerEvents === 'none') continue;
     const want = patchReach(el, cs);
+    const line = el.style.getPropertyValue('--blot-own-faint') && bare(cs) ? { t: LINE, r: LINE + Math.max(0, BREATH - px(cs.paddingRight)), b: LINE, l: LINE + Math.max(0, BREATH - px(cs.paddingLeft)) } : null;
     if (phone) {
       const w = rect.width + want.l + want.r; const h = rect.height + want.t + want.b;
       if (w < FINGER) { const add = (FINGER - w) / 2; want.l += add; want.r += add; }
@@ -96,8 +111,14 @@ function measure() {
       const q = a.getBoundingClientRect();
       if (ac.overflowX !== 'visible') { want.l = Math.max(0, Math.min(want.l, rect.left - q.left)); want.r = Math.max(0, Math.min(want.r, q.right - rect.right)); }
       if (ac.overflowY !== 'visible') { want.t = Math.max(0, Math.min(want.t, rect.top - q.top)); want.b = Math.max(0, Math.min(want.b, q.bottom - rect.bottom)); }
+      if (line) { // by the box's whole content, so that a row does not change its look with its scroll
+        const left = q.left - a.scrollLeft, top = q.top - a.scrollTop;
+        if (ac.overflowX !== 'visible') { line.l = Math.max(0, Math.min(line.l, rect.left - left)); line.r = Math.max(0, Math.min(line.r, left + a.scrollWidth - rect.right)); }
+        if (ac.overflowY !== 'visible') { line.t = Math.max(0, Math.min(line.t, rect.top - top)); line.b = Math.max(0, Math.min(line.b, top + a.scrollHeight - rect.bottom)); }
+      }
     }
-    controls.push({ rect, want, cs });
+    if (line && el.classList.contains('lk-tabs__group')) line.b = -FAINT.inset; // a main tab's foot is the row's rule: nothing under it
+    controls.push({ rect, want, cs, line });
     kept.push(el);
   }
   // the pressable boxes near a control (a nested press is part of its control and never cuts it)
@@ -120,10 +141,22 @@ function measure() {
     }
     if (!el.hasAttribute('data-blot-hit')) el.setAttribute('data-blot-hit', '');
   }
+  // the faint blots' room: the line between two neighbours is the hit layers' own, halfway; one that may not show has none
+  kept.forEach((el, i) => { if (!controls[i].line && el.style.getPropertyValue('--blot-faint-t')) for (const s of SIDES) el.style.removeProperty(`--blot-faint-${s}`); });
+  const faint = kept.map((el, i) => ({ el, rect: controls[i].rect, want: controls[i].line })).filter((c) => c.want);
+  if (!faint.length) return;
+  const room = areas(faint, [...others, ...controls.filter((c) => !c.line).map((c) => c.rect)]);
+  faint.forEach(({ el }, i) => {
+    for (const s of SIDES) {
+      const v = `${Math.round((room[i][s] + FAINT.inset) * 10) / 10}px`;
+      if (el.style.getPropertyValue(`--blot-faint-${s}`) !== v) el.style.setProperty(`--blot-faint-${s}`, v);
+    }
+  });
 }
 
 let queued = false;
-function schedule() {
+/** Measures once, on the next frame. */
+export function schedule() {
   if (queued) return;
   queued = true;
   requestAnimationFrame(() => { queued = false; measure(); });

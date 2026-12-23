@@ -3,9 +3,11 @@
  * email system but only on this website"). Inbox, Sent and Archive; what people write, what SettlementForge writes and the replies
  * to one's comments in one list; a conversation opened, a message written; at the foot the one switch, one's own account ID and the
  * people blocked. On the account's paper, in its own parts: no box, no card. Opening a thing, not visiting the page, marks it read.
+ * A folder, a source, an opened conversation and the writing page are each a screen for the browser's Back (hooks/useScreenSteps.js).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import '../../styles/accountMail.css';
+import { useScreenSteps } from '../../hooks/useScreenSteps.js';
 import Button from '../primitives/Button.jsx';
 import Section from './AccountSection.jsx';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
@@ -22,6 +24,22 @@ const FOLDERS = /** @type {const} */ (['inbox', 'sent', 'archive']);
 const SOURCES = /** @type {const} */ (['person', 'site', 'reply']);
 /** @typedef {{ folder: string, source: string|null, open: null|{ source: string, id: string, unread: boolean, archived: boolean }, writing: null|{ forward: any } }} Screen */
 
+/** A screen's name in the browser's entry: which folder, source, conversation and page of writing. Never a word of a message. @param {Screen} s */
+const nameOf = ({ folder, source, open, writing }) => [folder, source || '', open ? `${open.source}:${open.id}` : '',
+  writing ? `write${writing.forward ? `:${writing.forward.id}` : ''}` : ''].join('|');
+
+/** The screen of a name kept from before the page was loaded again, or null. What was forwarded is not kept: its conversation is. @param {string} name */
+function screenOf(name) {
+  const [folder, source, opened, wrote] = name.split('|');
+  if (!FOLDERS.includes(/** @type {any} */ (folder)) || (source && !SOURCES.includes(/** @type {any} */ (source)))) return null;
+  const [from, id] = (opened || '').split(':');
+  return {
+    folder, source: source || null,
+    open: id && (from === 'person' || from === 'site') ? { source: from, id, unread: true, archived: folder === 'archive' } : null,
+    writing: wrote === 'write' ? { forward: null } : null,
+  };
+}
+
 /** A row after an act on it: gone from this folder, or read or unread. @param {any} row @param {string} state @param {string} folder */
 function after(row, state, folder) {
   if (state === 'deleted' || (folder === 'inbox' && state === 'archived') || (folder === 'archive' && state === 'inbox')) return null;
@@ -30,7 +48,7 @@ function after(row, state, folder) {
 }
 
 function MessagesPage({ onReply }) {
-  const { counts, unreadCount, refresh, drop, mail, readSiteMessage } = useOperatorMessages();
+  const { owner, counts, unreadCount, refresh, drop, mail, readSiteMessage } = useOperatorMessages();
   const [screen, setScreen] = useState(/** @type {Screen} */ ({ folder: 'inbox', source: null, open: null, writing: null }));
   const { folder, source, open, writing } = screen;
   const [said, setSaid] = useState(/** @type {null|{ words: string, bad?: boolean }} */ (null));
@@ -43,8 +61,29 @@ function MessagesPage({ onReply }) {
   const list = useMailList({ mail, folder, source, onAgain: refresh });
   const { rows, change, load } = list;
 
-  const go = (/** @type {Partial<Screen>} */ next) => { setSaid(null); setScreen((now) => ({ ...now, ...next })); };
-  const toList = () => go({ open: null, writing: null });
+  const been = useRef(/** @type {Record<string, Screen>} */ ({}));
+  const steps = useScreenSteps('messages', {
+    at: nameOf(screen),
+    of: owner || '',
+    show: (name, fromHistory) => {
+      const next = been.current[name] || screenOf(name);
+      setSaid(null);
+      if (!next) return false;
+      // a conversation come back to is read again: what has come in it since is seen
+      setScreen(fromHistory && next.open ? { ...next, open: { ...next.open, unread: true } } : next);
+      return nameOf(next) === name;
+    },
+    // a draft half written asks before Back leaves it
+    holds: (leave) => { if (!leaveRef.current) return false; leaveRef.current(leave); return true; },
+  });
+  const named = (/** @type {Partial<Screen>} */ next) => {
+    const to = { ...screen, ...next };
+    been.current[nameOf(to)] = to;
+    return nameOf(to);
+  };
+  const go = (/** @type {Partial<Screen>} */ next, /** @type {{ replace?: boolean }} */ how) => { setSaid(null); steps.go(named(next), how); };
+  /** Closed by its own press: the browser's entry it added is left too. */
+  const close = (/** @type {Partial<Screen>} */ next) => steps.back(named(next));
 
   const readBlocks = useCallback(() => mail.listMyMailBlocks().then((/** @type {any[]} */ b) => { if (alive.current) setBlocks(b); })
     .catch((/** @type {any} */ e) => console.error('Messages, the people blocked:', e)), [mail]);
@@ -89,8 +128,13 @@ function MessagesPage({ onReply }) {
     return (
       <div className="mail">
         <h3 className="mail-subject">{writing.forward ? W.forward : W.write}</h3>
-        <MailWriting mail={mail} forward={writing.forward} leaveRef={leaveRef} onCancel={() => go({ writing: null })}
-          onSent={() => { leaveRef.current = null; go({ writing: null, open: null }); setSaid({ words: W.sentSaid }); load(); }} />
+        <MailWriting mail={mail} forward={writing.forward} leaveRef={leaveRef} onCancel={() => close({ writing: null })}
+          onSent={() => {
+            leaveRef.current = null;
+            // a forward sent ends on the list, and Back from there is the conversation it came from
+            if (open) go({ writing: null, open: null }, { replace: true }); else close({ writing: null });
+            setSaid({ words: W.sentSaid }); load();
+          }} />
       </div>
     );
   }
@@ -98,7 +142,7 @@ function MessagesPage({ onReply }) {
     return (
       <div className="mail">
         <MailConversation key={`${open.source}:${open.id}`} mail={mail} readSiteMessage={readSiteMessage} open={open} act={act} messagesOn={settings?.messagesOn ?? null}
-          leaveRef={leaveRef} onBack={toList} onForward={(forward) => go({ writing: { forward } })} onReplyInSupport={onReply}
+          leaveRef={leaveRef} onBack={() => close({ open: null })} onForward={(forward) => go({ writing: { forward } })} onReplyInSupport={onReply}
           onAnswered={load} onBlocked={() => { readBlocks(); refresh({ anew: true }); }} />
       </div>
     );

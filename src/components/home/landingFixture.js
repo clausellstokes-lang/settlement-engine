@@ -13,7 +13,7 @@
  *
  * Provenance: seed `lf-033`, 12 one-week ticks of advanceCampaignWorld
  * over a 5-settlement region (fixture town + 4 neighbors), engine
- * generatorVersion 0.10.0 / simulationVersion 1.
+ * generatorVersion 0.11.0 / simulationVersion 1.
  * The town is a village — within the anon tier ceiling by design: the
  * "Forge this exact town" button replays { seed, config } through the SAME
  * store forge action as every other generation, so the artifact is a promise
@@ -34,7 +34,7 @@ export const fixture = {
   "seed": "lf-033",
   "weeks": 12,
   "engine": {
-    "generatorVersion": "0.10.0",
+    "generatorVersion": "0.11.0",
     "simulationVersion": 1
   },
   "forge": {
@@ -44,8 +44,8 @@ export const fixture = {
     "config": {
       "settType": "village",
       "population": 1500,
-      "tradeRouteAccess": "random_trade",
-      "culture": "random_culture",
+      "tradeRouteAccess": "road",
+      "culture": "celtic",
       "contentProfile": "grounded",
       "contentBoundaries": null,
       "settlementAgeMode": "auto",
@@ -63,12 +63,13 @@ export const fixture = {
       "nearbyResourcesState": {},
       "selectedStresses": [],
       "selectedStressesRandom": true,
-      "customName": "",
+      "customName": "Cnocby",
       "customInstitutions": [],
       "customResources": [],
       "customTradeRoutes": [],
       "powerDynamicsConfig": null,
-      "defenseScenarioConfig": null
+      "defenseScenarioConfig": null,
+      "terrainOverride": "mountain"
     }
   },
   "town": {
@@ -77,30 +78,34 @@ export const fixture = {
     "tier": "village",
     "eyebrow": "road village · mountain",
     "prose": "Cnocby has no one thing to look at as you come in, only a great many small ones: a mended fence, a painted door, a bench beside a house. Earth-banked enclosures and older rounded foundations remain visible between newer halls.",
-    "pressure": "A dispute over water access has run for two seasons, and those on each side of it no longer speak to one another.",
+    "pressure": "Monsters prowl near the outlying farms, and no one here can agree whether to raise a levy or pay others to drive them off.",
     "hooks": [
       {
         "kind": "NPC",
         "tone": "success",
         "tag": "derived · npcs",
-        "lead": "Fearghus O'Brien, elder",
-        "rest": " · goal: get the mill through the season without borrowing."
+        "lead": "Deòiridh Fharranta, the militia captain",
+        "rest": " · goal: answer the next move by the Elders against the Military, quickly and in public."
       },
       {
-        "kind": "NPC",
-        "tone": "success",
-        "tag": "derived · npcs",
-        "lead": "Étaín Sullivan, the priestess",
-        "rest": " · goal: have the old rights of the house of worship read out and recognised before anyone challenges them."
+        "kind": "Hook",
+        "tone": "warning",
+        "tag": "derived · factions",
+        "lead": "A broken promise of support",
+        "rest": " · The promise was made in writing, and the paper is now in the hands of someone who wants a price for it."
       }
     ],
-    "hooksMore": 3
+    "hooksMore": 15
   },
   "voice": {
     "receipts": [
       {
+        "label": "conflict",
+        "text": "Elders × Military · a broken promise of support · stakes: trust"
+      },
+      {
         "label": "route",
-        "text": "road · Picked from coherence-safe pool: road, road, road, isolated, isolated."
+        "text": "road · chosen on the form"
       },
       {
         "label": "resource",
@@ -118,61 +123,61 @@ export const fixture = {
       {
         "axis": "Trade connectivity",
         "from": "adequate",
-        "to": "strained",
-        "tone": "warning",
-        "reason": "Wartime pressure disrupts trade flows. Criminal pressure disrupts trade flows."
+        "to": "critical",
+        "tone": "danger",
+        "reason": "Wartime pressure disrupts trade flows. Trade route strain disrupts trade flows."
       },
       {
         "axis": "Religious authority",
-        "from": "adequate",
-        "to": "surplus",
+        "from": "strained",
+        "to": "adequate",
         "tone": "success",
-        "reason": "Vael (major) gives the priesthood its standing. Religious Authorities carries power 24."
+        "reason": "Vael (major) gives the priesthood its standing. No priesthood holds any power here."
       },
       {
         "axis": "Social trust",
         "from": "adequate",
         "to": "strained",
         "tone": "warning",
-        "reason": "Criminal pressure erodes communal trust. Public legitimacy 35 colors trust."
+        "reason": "Criminal pressure erodes communal trust. Public legitimacy 33 colours trust."
       }
     ],
     "advance": [
       {
         "week": "Week 1",
         "season": "the spring of year 1",
-        "headline": "Cnocby turns to the faith of Vael",
-        "text": "After a long contest of devotion, Vael has become the patron creed of Cnocby."
+        "headline": "Cnocby: the Artisans join the Elders",
+        "text": "Cnocby has grown too small for so many powers. The Artisans are now part of the Elders, and their people answer to it."
       },
       {
         "week": "Week 3",
+        "season": "the spring of year 1",
+        "headline": "Fearadhach O'Leary rallies supporters",
+        "text": "Rallying supporters is how Fearadhach O'Leary means to take control of an institution."
+      },
+      {
+        "week": "Week 5",
+        "season": "the spring of year 1",
+        "headline": "Ragallach MacCarthy suppresses Deòiridh Fharranta",
+        "text": "To settle an old rivalry, Ragallach MacCarthy has turned to moving against Deòiridh Fharranta."
+      },
+      {
+        "week": "Week 10",
+        "season": "the spring of year 1",
+        "headline": "Cairistìona the Carpenter pushes through reforms",
+        "text": "Cairistìona the Carpenter means to win the public's trust, and pushing through reforms is the road they have taken."
+      },
+      {
+        "week": "Week 10",
         "season": "the spring of year 1",
         "headline": "Cnocby goes onto a war footing",
         "text": "Cnocby is mustering its levies and doubling its watch."
       },
       {
-        "week": "Week 4",
-        "season": "the spring of year 1",
-        "headline": "The split between the faiths is over",
-        "text": "Religious conversion fracture is over, but it leaves sectarian memory, temple debt, ritual disputes behind."
-      },
-      {
-        "week": "Week 6",
-        "season": "the spring of year 1",
-        "headline": "Elder Council contests a rival's power",
-        "text": "In Cnocby, Elder Council and Religious Authorities are fighting for the same supporters."
-      },
-      {
         "week": "Week 11",
         "season": "the spring of year 1",
-        "headline": "Étaín Sullivan shields their people",
-        "text": "Étaín Sullivan is shielding their people in a bid to protect their followers."
-      },
-      {
-        "week": "Week 12",
-        "season": "the spring of year 1",
-        "headline": "Crime takes hold of Cnocby",
-        "text": "Thieves and racketeers are working Cnocby's streets in the open."
+        "headline": "Relations between Cúil Coll and Cnocby are put to the test",
+        "text": "Cnocby is bound by its alliance to stand with Cúil Coll, which is under threat, and must decide how far to go."
       }
     ],
     "chronicle": [
@@ -180,34 +185,34 @@ export const fixture = {
         "kind": "faith",
         "tone": "faith",
         "week": "Week 1",
-        "text": "After a long contest of devotion, Korl has become the patron creed of Aryagrad."
+        "text": "After a long contest of devotion, Korl has become the patron creed of Belgunta."
       },
       {
         "kind": "war",
         "tone": "war",
-        "week": "Week 3",
-        "text": "Cnocby is mustering its levies and doubling its watch."
+        "week": "Week 7",
+        "text": "Cúil Coll is mustering its levies and doubling its watch."
       },
       {
         "kind": "crime",
         "tone": "danger",
-        "week": "Week 12",
+        "week": "Week 10",
         "text": "Thieves and racketeers are working Cnocby's streets in the open."
       }
     ],
     "relationships": [
       {
         "from": "Cnocby",
-        "to": "Keshigordu",
+        "to": "Bozkala",
         "type": "trade partner",
         "tone": "neutral"
       },
       {
-        "from": "Penshaw",
+        "from": "Cúil Coll",
         "to": "Cnocby",
         "type": "border incident",
         "tone": "danger",
-        "week": "Week 6"
+        "week": "Week 12"
       }
     ],
     "pins": [
@@ -216,7 +221,7 @@ export const fixture = {
         "dotTone": "gold"
       },
       {
-        "name": "Penshaw",
+        "name": "Cúil Coll",
         "dotTone": "danger",
         "tag": "Border incident",
         "tagTone": "danger"
@@ -224,19 +229,19 @@ export const fixture = {
     ],
     "neighbors": [
       {
-        "name": "Keshigordu",
+        "name": "Bozkala",
         "tier": "town"
       },
       {
-        "name": "Skáloy",
+        "name": "Sommersal",
         "tier": "city"
       },
       {
-        "name": "Aryagrad",
+        "name": "Belgunta",
         "tier": "town"
       },
       {
-        "name": "Penshaw",
+        "name": "Cúil Coll",
         "tier": "village"
       }
     ]

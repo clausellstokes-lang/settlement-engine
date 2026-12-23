@@ -96,8 +96,8 @@ export default function OperatorMessagesProvider({ children, mail = privateMessa
   const value = useMemo(() => ({
     counts,
     unreadCount: counts.people + counts.site + counts.replies,
-    epoch, refresh, drop, mail, readSiteMessage,
-  }), [counts, drop, epoch, mail, readSiteMessage, refresh]);
+    owner: ownerId, epoch, refresh, drop, mail, readSiteMessage,
+  }), [counts, drop, epoch, mail, ownerId, readSiteMessage, refresh]);
 
   return <OperatorMessagesContext.Provider value={value}>{children}</OperatorMessagesContext.Provider>;
 }

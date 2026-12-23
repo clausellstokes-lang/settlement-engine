@@ -16,6 +16,7 @@ import { buildDossierEntityIndex } from '../../domain/dossier/entityLinks.js';
 import { useHashNames, HashHint } from './useHashNames.jsx';
 import { visible } from './ownEdit.js';
 import DeleteChoice from '../townPages/DeleteChoice.jsx';
+import SaveLine from '../townPages/SaveLine.jsx';
 import WhatChanges from '../townPages/WhatChanges.jsx';
 import { useDeletePart } from '../townPages/useDeletePart.js';
 import { usePairChoice } from '../townPages/usePairChoice.js';
@@ -34,7 +35,7 @@ import { Surface } from '../organic/Manuscript.jsx';
 import { useHandRailActions } from '../organic/DossierRail.jsx';
 import '../townPages/townPages.css';
 import '../../styles/editKit.css';
-import '../../styles/editKitPage.css';
+import '../../styles/editKitPage.css'; import { nextEntry } from '../../hooks/useScreenSteps.js';
 
 /**
  * editKit/EditingPage.jsx: THE EDITING PAGE (EDIT KIT 2, unit K5), by `drawings/EDITING-PAGE.md` on the chair's record, Z-5 and
@@ -220,7 +221,7 @@ export default function EditingPage({ address, saveId = null }) {
   useEffect(() => { changedRef.current = changed; }, [changed]);
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
-    window.history.pushState({ editKitPage: true }, '');
+    window.history.pushState(nextEntry({ editKitPage: true }), ''); // with the tab it stands over (hooks/useScreenSteps.js)
     // A SECTION LINK OF THE BOOKMARK moves the address's hash, which the browser tells as it tells its Back: a move to a part of this page is
     // a place of the page, `depth` places after its first; nothing is asked there and nothing closes
     let depth = 0;
@@ -232,9 +233,9 @@ export default function EditingPage({ address, saveId = null }) {
     const onPop = () => {
       const place = window.history.state;
       if (place?.editKitPage && (depth || place.depth)) { depth = place.depth || 0; return; }
-      if (!place?.editKitPage && aPartHere()) { depth += 1; window.history.replaceState({ editKitPage: true, depth }, ''); return; }
+      if (!place?.editKitPage && aPartHere()) { depth += 1; window.history.replaceState({ ...place, editKitPage: true, depth }, ''); return; }
       depth = 0;
-      if (changedRef.current) { window.history.pushState({ editKitPage: true }, ''); raise(() => leaveFromHistory()); }
+      if (changedRef.current) { window.history.pushState(nextEntry({ editKitPage: true }), ''); raise(() => leaveFromHistory()); }
       else { window.removeEventListener('popstate', onPop); leave(); }
     };
     const leaveFromHistory = () => { clearGuard.current(); window.removeEventListener('popstate', onPop); backToTheDossier(); leave(); };
@@ -416,6 +417,7 @@ export default function EditingPage({ address, saveId = null }) {
         {[whole?.refused, tie?.refused].map((no, i) => no && <p key={i} className="ek-page__refused" role="status">{refusalLine(no.code, String(record?.name || ''), no.detail)}</p>)}
         {ask && !inRail && (() => { const { key, ...q } = ask; return <InPlaceQuestion key={key} {...q} />; })()}
         <h2 className="ek-page__heading">{thing || headIn(frame.heading)}</h2>
+        <SaveLine inRail={inRail} acts={acts} />
         <div className="ek-tools" role="toolbar" aria-label="Formatting">
           <span className="ek-tools__set">
             {toolPress(<b>B</b>, 'Bold', 'bold')}

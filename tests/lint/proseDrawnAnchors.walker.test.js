@@ -174,6 +174,9 @@ const FROZEN_LITERAL_ANCHORS = Object.freeze({
   'tests/domain/treatyVoiceCure.test.js': 1,
   'tests/lint/envoyKindPools.walker.test.js': 1,
   'tests/lint/economyReadModelCoverage.walker.test.js': 1,
+  // Two HEADINGS of a page that happen to match drawn prose, no sentence of it (the twenty-sixth chair, 2026-12-23):
+  'tests/components/whoRunsThisTownPanel.test.jsx': 1, // "The hall and the criminals"
+  'tests/ui/listsClosedDoorsOrder.test.jsx': 1, // "Religious authority"
 });
 
 /**

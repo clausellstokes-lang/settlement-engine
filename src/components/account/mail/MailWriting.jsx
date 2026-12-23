@@ -115,7 +115,7 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
       <Said said={fault ? { words: fault, bad: true } : null} />
       {asking ? (
         <InPlaceQuestion tall title={W.leaveTitle} body={W.leaveBody} cancelLabel={W.keep} confirmLabel={W.discard}
-          onCancel={() => setAsking(null)} onConfirm={() => { const go = asking; setAsking(null); go(); }} />
+          onCancel={() => setAsking(null)} onConfirm={() => { const go = asking; setAsking(null); leaveRef.current = null; go(); }} />
       ) : (
         <div className="mail-acts">
           <Button variant="primary" busy={busy} disabled={busy || (!thread && !name)} onClick={send} style={TALL}>{busy ? W.sending : W.send}</Button>

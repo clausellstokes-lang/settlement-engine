@@ -289,7 +289,7 @@ function BacksEditor({ label, powers, selected, authored, onDone, onRevert, onCl
   const [chosen, setChosen] = useState(() => new Set(selected));
   const toggle = (name) => setChosen((prev) => { const next = new Set(prev); if (next.has(name)) next.delete(name); else next.add(name); return next; });
   return (
-    <div data-blot-set data-testid="institution-backs-editor" style={{ display: 'flex', alignItems: 'center', gap: '4px 6px', flexWrap: 'wrap', marginTop: 4 }}>
+    <div data-blot-each="" data-testid="institution-backs-editor" style={{ display: 'flex', alignItems: 'center', gap: '4px 6px', flexWrap: 'wrap', marginTop: 4 }}>
       {powers.map((name) => (
         <Button key={name} variant={chosen.has(name) ? 'gold' : 'secondary'} size="sm" aria-pressed={chosen.has(name)} onClick={() => toggle(name)}>
           {name}

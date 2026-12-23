@@ -22,17 +22,18 @@ import { mentionScopeFor } from '../../domain/dossier/linkMentions.js';
  * @param {(id: string, via?: string) => void} setActiveTab  OutputContainer's tab setter.
  * @param {{ id: string }[]} [tabs]     The tabs present for this settlement; a
  *        navigation to a gated-out tab is a no-op.
- * @param {{ playerView?: boolean, publicDossier?: boolean }} [viewer]  The audience. With the
+ * @param {{ playerView?: boolean, publicDossier?: boolean, cameBack?: boolean }} [viewer]  The audience. With the
  *        tabs it builds the mention scope (X-20 (d)): a link renders only for an object the
  *        viewer may open (its tab is present and, in a player or public view, it survives the
  *        public projection); otherwise EntityLink and the mention linker print plain text.
  * @returns {{ index: object, navigateToEntity: (id: string) => void, scope: object, focusHeld: { target: object|null }|null, Mention: typeof MentionText }}
  *        `focusHeld`, on a reader's page alone: the focus target the app's own store held when the page opened, which the
- *        page does not open (useEntityFocus.js :: usePageFocusTarget); null on the maker's own page.
+ *        page does not open (useEntityFocus.js :: usePageFocusTarget); null on the maker's own page, unless `viewer.cameBack`
+ *        (the page is come back to at the tab it was left on).
  */
 export function useDossierEntityNav(settlement, setActiveTab, tabs = [], viewer = {}) {
   const focusEntity = useStore(s => s.focusEntity);
-  const [focusHeld] = useState(() => (viewer.playerView || viewer.publicDossier ? { target: useStore.getState().focusedEntity ?? null } : null)); // N-17 point 4
+  const [focusHeld] = useState(() => (viewer.playerView || viewer.publicDossier || viewer.cameBack ? { target: useStore.getState().focusedEntity ?? null } : null)); // N-17 point 4
   // THE INDEX IS BUILT FROM WHAT THE PAGE SHOWS (LINKS 1; row 519): the services the page prints, the derived rows among them.
   const readersPage = !!(viewer.playerView || viewer.publicDossier);
   const shown = useMemo(() => (settlement ? { ...settlement, availableServices: servicesShownOf(settlement, { audience: readersPage ? 'player' : 'owner' }) } : {}), [settlement, readersPage]);

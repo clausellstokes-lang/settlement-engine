@@ -120,28 +120,32 @@ describe('the saved page head line: not drawn in read mode, whole in edit mode (
     expect(edited, 'the edited mark is the bar\'s').toBeUndefined();
   });
 
-  test('edit mode: its words are kept in the bar\'s line of facts, the phase mark the lifecycle\'s own label ("Saved", never "Draft")', async () => {
-    storeState.phase = 'draft';
+  test('edit mode: the phase mark of a canon town stands in the bar\'s line of facts; a town not yet canon prints none (no "Saved", no "Draft")', async () => {
+    storeState.phase = 'canon'; // RE-AIMED (the owner's order of 2026-12-23, "remove the word saved in the black bar"): "Canon" is the control now
     const DossierBar = (await import('../../src/components/organic/DossierBar.jsx')).default;
     const PhaseBadge = (await import('../../src/components/settlement/PhaseBadge.jsx')).default;
     const town = { name: 'Stoneford', tier: 'village', population: 120, config: {} };
-    const v = render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly narrated={false} editedCount={2}
+    const bar = () => render(<DossierBar settlement={town} stressObj={null} saveId="save-1" readOnly narrated={false} editedCount={2}
       chip={<PhaseBadge chipOnly />} />);
+    const v = bar();
+    storeState.phase = 'draft';
     const facts = v.container.querySelector('.lk-db__facts');
     expect(v.container.textContent).toContain('Stoneford');
-    // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut; the chip is found by its word
-    const phase = [...facts.querySelectorAll('span')].find((s) => s.textContent === 'Saved');
-    expect(phase.textContent).toBe('Saved');
-    expect(phase.getAttribute('title'), 'the draft chip carries no hover note').toBeNull();
+    expect(v.getByTitle('Changes are logged as in-world events.').textContent).toBe('Canon· 3 events');
     // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": no "Raw" in the bar's facts; the
     // phase mark above is its positive control
-    expect(facts.textContent).toContain('Saved');
-    // anchored: the same line of facts is found to hold "Saved" on the line above
+    expect(facts.textContent).toContain('Canon');
+    // anchored: the same line of facts is found to hold "Canon" on the line above
     expect(facts.textContent).not.toContain('Simulated'); // RE-AIMED (WORDS 2, group A row 3): the raw state's word is now "Simulated"
     // RE-AIMED (row 459): the count of hand edits left the bar; the phase mark above is its positive control
-    expect(facts.textContent).not.toContain('hand edit'); // anchored: the same line of facts is found to hold "Saved" above
+    expect(facts.textContent).not.toContain('hand edit'); // anchored: the same line of facts is found to hold "Canon" above
     expect([...facts.querySelectorAll('span[title]')].filter((s) => /^Edited NPCs/.test(s.title))).toEqual([]);
     expect(facts.querySelectorAll('svg').length, 'no icon in the line of facts').toBe(0);
+    cleanup();
+    const plain = bar();
+    expect(plain.container.textContent, 'positive control: the bar is drawn').toContain('Stoneford');
+    // anchored: the town's name is asserted in the same bar on the line above
+    expect(plain.container.textContent).not.toMatch(/Saved|Draft|Canon/);
   });
 
   test('edit mode: the page draws no way back of its own and never leaves by itself', async () => {
@@ -177,9 +181,16 @@ describe('the dark bar says nothing of hand edits (RE-AIMED, row 459: the count 
 });
 
 describe('the phase chip is a state word in the new look', () => {
-  test('a saved draft reads "Saved" (the lifecycle label): no box, an ink of the page, its tip kept', async () => {
+  // RE-AIMED (the owner's order of 2026-12-23): the chip alone, which the dark bar prints, says nothing of a settlement not yet canon
+  test('a saved draft: the chip alone draws nothing', async () => {
     storeState.phase = 'draft';
     const v = await mountBadge({ chipOnly: true });
+    expect(v.container.childNodes).toHaveLength(0);
+  });
+
+  test('beside its verb a saved draft reads "Saved" (the lifecycle label): no box, an ink of the page', async () => {
+    storeState.phase = 'draft';
+    const v = await mountBadge({ chipOnly: false });
     // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut; the chip is found by its word
     const chip = v.getByText('Saved');
     expect(chip.getAttribute('title'), 'the draft chip carries no hover note').toBeNull();

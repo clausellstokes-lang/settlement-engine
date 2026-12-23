@@ -23,31 +23,42 @@
  * @param {Request} request
  * @returns {Promise<Response>}
  */
-import { buildGalleryMeta, injectGalleryMeta } from './_galleryMeta.js';
+import { buildGalleryMeta, cardFactsOf, injectGalleryMeta } from './_galleryMeta.js';
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || '';
 const SUPABASE_ANON = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || '';
 
-/** Best-effort fetch of the sanitized public dossier row for a slug. */
-async function fetchDossier(slug) {
-  if (!SUPABASE_URL || !SUPABASE_ANON || !slug) return null;
+/** One anonymous read of the database, best-effort: its first row, or null. */
+async function readOne(rpc, args) {
   try {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/get_gallery_dossier`, {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${rpc}`, {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
         apikey: SUPABASE_ANON,
         authorization: `Bearer ${SUPABASE_ANON}`,
       },
-      body: JSON.stringify({ dossier_slug: slug }),
+      body: JSON.stringify(args),
     });
     if (!res.ok) return null;
     const data = await res.json();
-    const row = Array.isArray(data) ? data[0] : data;
-    return row || null;
+    return (Array.isArray(data) ? data[0] : data) || null;
   } catch {
     return null;
   }
+}
+
+/**
+ * What a shared settlement's card says of it, from the two reads the Gallery itself makes: the public row (its name, size, people, the
+ * maker's Description and the picture they uploaded for it) and the maker's Summary. A Summary that cannot be read is left out.
+ */
+async function fetchDossier(slug) {
+  if (!SUPABASE_URL || !SUPABASE_ANON || !slug) return null;
+  const [row, said] = await Promise.all([
+    readOne('get_gallery_dossier', { dossier_slug: slug }),
+    readOne('get_gallery_summaries', { p_slugs: [slug] }),
+  ]);
+  return cardFactsOf(row, said);
 }
 
 /** Fetch the deployed index.html (a static, dot-bearing path — no rewrite loop). */

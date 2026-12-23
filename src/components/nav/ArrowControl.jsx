@@ -9,11 +9,12 @@
  *
  *   - THE FOCUS RING IS TWO-TONE. The global :focus-visible rule (styles/a11y.css) draws a
  *     3 px ring in --sf-focus, inside the box because the header is stuck at the viewport
- *     top. No single colour clears 3:1 around a painted region: INK clears it only on the
- *     band's lit upper rows and PARCH_100 only on its shaded lower rows, and the house
- *     bronze is 1.26:1 on the median wood. So the ring is INK (--sf-focus, set here) with a
+ *     top. No single colour clears 3:1 around a painted region: across the plain wood INK
+ *     clears it on rows 4 to 37 (not 32) and PARCH_100 on rows 52 to 66, and the house
+ *     bronze is 1.14:1 on the median wood. So the ring is INK (--sf-focus, set here) with a
  *     PARCH_100 band just inside it while the control has keyboard focus; the two tones
- *     are about 15:1 against each other, so one of them always contrasts with the wood.
+ *     are about 15:1 against each other, so at every opaque pixel of the band one of them
+ *     is at least 3.9:1 against it.
  *   - KEYBOARD FOCUS LIGHTS THE SAME GLOW the pointer does, beside the ring. The ring says
  *     "focus is here"; the glow is what makes the painted WORD itself brighter, and a
  *     keyboard reader had the ring without it. The two states are independent — leaving with

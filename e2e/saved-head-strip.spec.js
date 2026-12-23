@@ -48,12 +48,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // THE STATUS CHIP STANDS IN THE BAR (T-51 point 1 (i); DRAFT ACTIONS 5): the phase badge's chip alone, its words and its hint.
     // RE-AIMED (CURES BROWSER 3): a saved settlement not yet canon prints "Saved", never "Draft" (T-43 point 6 (b) and (c), LOOK
     // PANELS 2: the mark prints the lifecycle's own label, `lifecycle.labels.saved`); its hint and the stored phase are unchanged.
-    const chip = bar.locator('.lk-db__facts span:not([title])', { hasText: /^Saved$/ }); // RE-AIMED (WORDS 2, group A row 11): the draft chip's hover note is cut
-    await expect(chip, 'the phase\'s chip in the bar').toHaveText('Saved');
-    await expect(chip).toBeVisible();
+    // RE-AIMED (the owner's order of 2026-12-23, "remove the word saved in the black bar"): a settlement not yet canon prints no phase
+    // there; the two days at the bar's end are the positive control.
+    await expect(bar.locator('.lk-db__updated'), 'positive control: the bar\'s end').toBeVisible();
+    await expect(bar.getByText(/^(Saved|Draft)$/), 'no "Saved" in the bar').toHaveCount(0);
     await expect(bar.getByRole('button', { name: /Mark Canon|Reset/ }), 'the chip alone, no verb').toHaveCount(0);
     // RE-AIMED (FIXES 6, (BB)): the owner's word of 2026-12-19, "Remove the raw in the black.": a town with no narrative prints no
-    // "Raw" and no hint "No narrative" in the bar (the chip above is the positive control)
+    // "Raw" and no hint "No narrative" in the bar (the bar's end above is the positive control)
     await expect(bar.getByText('Raw', { exact: true })).toHaveCount(0);
     await expect(bar.locator('[title="No narrative"]')).toHaveCount(0);
     // the way back is the site's own "Library" (the bar draws none since the owner's words of 2026-12-15, X-2 point 3 (a)), and it

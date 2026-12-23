@@ -287,7 +287,8 @@ export const CRIME_PATTERN_LINES = Object.freeze({
     'The new rules forbid a certain fast, so people are judged by which hearths give no smoke on that day.',
     'One grave is visited at odd hours. Nobody is buried in it; it marks where the holy things were put.',
   ]),
-  'religious fraud': Object.freeze([
+  // Another crime than 'Religious fraud' above: the generator writes this one small, for a forced conversion, and each kind is read letter for letter.
+  ['religious fraud']: Object.freeze([
     'One man has sworn the new vows under several names, and is paid a little each time by people who would rather not swear.',
     "The new faith's tokens are sold to be pinned on the outside of the coat, and come off as easily as they go on.",
     'Things given up by the old believers are listed as destroyed and sold quietly to other old believers.',

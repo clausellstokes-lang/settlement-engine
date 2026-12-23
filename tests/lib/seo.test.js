@@ -129,8 +129,17 @@ describe('setSharedDossierMeta — named share + CreativeWork', () => {
     expect(cw['@type']).toBe('CreativeWork');
     expect(cw.name).toBe('Ashford-on-Vell');
     expect(cw.url).toBe('https://settlementforge.com/gallery/ashford-9f2');
-    expect(cw.image).toContain('og-image?slug=ashford-9f2');
+    // RE-AIMED (the owner, 2026-12-23): the site's painting for a town, no longer the drawn card, and not at the house card's size
+    expect(cw.image).toBe('https://settlementforge.com/backgrounds/landing/village-1400.jpg');
+    expect(meta('property', 'og:image')).toBe(cw.image);
+    expect(document.querySelector('meta[property="og:image:width"]')).toBeNull();
     expect(cw.datePublished).toBe('2026-07-01T00:00:00Z');
+  });
+
+  it('names the maker in the title where the page names one', () => {
+    setSharedDossierMeta({ name: 'Ashford', slug: 'ashford-9f2', tier: 'town', settlement: { population: 2400 }, maker: { displayName: 'SaltwickSam' } });
+    expect(document.title).toBe('Ashford by SaltwickSam · SettlementForge');
+    expect(meta('property', 'og:title')).toBe('Ashford by SaltwickSam');
   });
 
   it('never leaks a seed/secret from the settlement blob into the head', () => {

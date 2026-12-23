@@ -173,6 +173,25 @@ for (const width of [390, 1280]) {
       expect(state.sent.at(-1)).toMatchObject({ p_subject: 'The lower town', p_forward_id: null });
     });
 
+    await test.step('the browser\'s Back goes back one of them, and a draft asks first', async () => {
+      await button('Sent').click();
+      await expect(button('Sent')).toHaveAttribute('aria-pressed', 'true');
+      await button('Write a message').click();
+      await page.getByLabel('Subject', { exact: true }).fill('Half a thought');
+      await page.goBack();
+      await page.getByRole('group', { name: 'Leave this page?' }).getByRole('button', { name: 'Discard changes' }).click();
+      await expect(button('Sent')).toHaveAttribute('aria-pressed', 'true');
+      await page.goBack();
+      await expect(button(/^Inbox/, false)).toHaveAttribute('aria-pressed', 'true');
+      await button(/^BenOfTheHill: /, false).click();
+      await expect(page.locator('.mail-thread')).toBeVisible();
+      await page.reload();
+      await expect(page.locator('.mail-thread'), 'loaded again, it stands where it stood').toBeVisible();
+      await page.goBack();
+      await expect(page.locator('.mail-row').first()).toBeVisible();
+      await expect(page).toHaveURL(/\/account\?section=messages$/);
+    });
+
     await test.step('ticked, archived, moved back, deleted', async () => {
       const tick = () => page.getByRole('checkbox', { name: 'MarrowQuill: Thank you' });
       await tick().check();

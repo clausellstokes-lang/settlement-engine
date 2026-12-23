@@ -46,7 +46,7 @@
       "chronicle": [0,0,0,0,0,["base"]]
     }
   },
-  "look-thorp-14": {
+  "look-thorp": {
     "owner": {
       "overview": [0,0,0,0,0,["base"]],
       "crisis": [0,0,0,0,0,["base"]],
@@ -56,7 +56,7 @@
       "services": [0,0,0,0,0,["base"]],
       "economics": [0,0,0,0,0,["base"]],
       "resources": [0,0,0,0,0,["base"]],
-      "power": [0,0,0,0,0,["base"]],
+      "power": [0,0,0,0,0,["base","var(--oc-type-uiL)"]],
       "defense": [0,0,0,0,0,["base"]],
       "magic": [0,0,0,0,0,["base"]],
       "viability": [0,0,0,0,0,["base"]],

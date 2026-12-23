@@ -7,7 +7,8 @@
  * (2) THE BOX STANDS OUTSIDE THE SHEET, its near side on the sheet's side edge;
  * (3) each part's head line and every entry are the topmost element at their own centres, at three depths of the page;
  * (4) NO SEAM: a row of pixels across the meeting, from the box's words to the column's, is paper all the way;
- * (5) AT THE PAGE'S END the box can be neither seen nor pressed, and it returns on the way up;
+ * (5) AT THE PAGE'S END the box stays, whole and pressable (RE-AIMED: the owner's order of 2026-12-23, the picture behind shows at
+ *     the top of a page and no longer at its end, src/lib/topPicture.js; it faded there before);
  * (6) FOLDED (BOX FOLDS 1, in place of the ribbon, which is gone): each part its one line under the kit's down mark, the box still
  *     outside the sheet, painted, and as short as its lines; open, the down mark (the chair's correction of 18:41 UTC).
  * RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide", the ribbon and the key `sf:dossier:rail` are gone.
@@ -202,30 +203,14 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
           if (off.length) faults.push(`${w}@${y}: across the meeting at ${Math.round(mid)}, off the paper: ${off.slice(0, 4).join(' | ')}`);
         }
       }
-      // (5) the page's end: neither seen nor pressed; back on the way up
+      // (5) the page's end: seen, whole and pressed there as at rest, with no focus within it (RE-AIMED 2026-12-23: it faded away)
       await scrollTo(page, 1e6);
       const end = await page.evaluate(measure);
-      if (end.seen) faults.push(`${w}: at the page's end the box is still seen`);
-      const hit = await page.evaluate(() => { const s = document.querySelector('aside.lk-dr summary').getBoundingClientRect(); const t = document.elementFromPoint(s.left + 10, s.top + s.height / 2); return !!t?.closest('aside.lk-dr'); });
-      if (hit) faults.push(`${w}: at the page's end the box can be pressed`);
-      // never while the keyboard's focus is within it: focused on the way down, it stands at the end
-      await scrollTo(page, depths[1]);
-      await page.keyboard.press('Shift'); // the keyboard's own modality, so the focus that follows is the keyboard's
-      await page.locator(HEADS).first().focus();
-      await scrollTo(page, 1e6);
-      if (!(await page.evaluate(measure)).seen) faults.push(`${w}: at the page's end the box fades with the focus within it`);
-      await page.evaluate(() => document.activeElement?.blur());
-      // a pointer's press holds nothing (T-39 point 3 (d)): "Jump to" pressed twice by the pointer leaves the focus in the box, and at
-      // the page's end the box is gone all the same
-      await scrollTo(page, depths[1]);
-      await page.locator(HEADS).first().click();
-      await page.locator(HEADS).first().click();
-      await page.waitForTimeout(300);
-      await scrollTo(page, 1e6);
-      if ((await page.evaluate(measure)).seen) faults.push(`${w}: at the page's end the box is held by a pointer's press`);
-      await page.evaluate(() => document.activeElement?.blur());
-      await scrollTo(page, depths[1]);
-      if (!(await page.evaluate(measure)).seen) faults.push(`${w}: on the way up the box does not return`);
+      if (!end.seen) faults.push(`${w}: at the page's end the box is not seen`);
+      const there = await page.evaluate(() => { const box = document.querySelector('aside.lk-dr'); const s = box.querySelector('summary').getBoundingClientRect(); const t = document.elementFromPoint(s.left + 10, s.top + s.height / 2);
+        return { room: document.documentElement.scrollHeight - window.innerHeight - window.scrollY, hit: !!t?.closest('aside.lk-dr'), opacity: getComputedStyle(box).opacity, runs: box.getAnimations().length }; });
+      if (there.room > 1) faults.push(`${w}: positive control: the page stands ${there.room} px short of its end`);
+      if (!there.hit || there.opacity !== '1' || there.runs) faults.push(`${w}: at the page's end the box is ${JSON.stringify(there)}`);
       // (6) folded: each part its one line under the up mark, the box outside the sheet; the sheet does not move
       await scrollTo(page, 0);
       await foldAll(page);
