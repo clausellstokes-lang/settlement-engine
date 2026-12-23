@@ -141,7 +141,8 @@ describe('(4) the bookmark\'s own two folds stay', () => {
   test('"Jump to" and "Actions" are disclosures under the kit\'s two classes, and the kit\'s mark stands on them shut and open', () => {
     const rail = read('src/components/organic/DossierRail.jsx');
     expect(rail).toMatch(/<details className="lk-dr__head lk-secfold"[^>]*>\s*<summary className="lk-secfold__summary"/);
-    expect(rail).toMatch(/<details className="lk-dr-row__more lk-secfold"[^>]*>\s*<summary className="lk-dr-row__ctl lk-secfold__summary">/);
+    // RE-AIMED (RUN 13, 2026-12-23, d276726373): the head counts its press, so attributes may follow its classes
+    expect(rail).toMatch(/<details className="lk-dr-row__more lk-secfold"[^>]*>\s*<summary className="lk-dr-row__ctl lk-secfold__summary"[ >]/);
     const KIT = read('src/styles/organicDevices.css');
     expect(KIT).toMatch(/\ndetails\.lk-secfold > \.lk-secfold__summary::after \{ content: '▴'; font-family: var\(--_sans\); font-size: var\(--lk-t5\); color: var\(--_ink-secondary\); \}/);
     expect(KIT).toMatch(/\ndetails\.lk-secfold\[open\] > \.lk-secfold__summary::after \{ content: '▾'; \}/);

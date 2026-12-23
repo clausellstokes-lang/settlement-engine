@@ -67,7 +67,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
-  Funnel: {},
+  Funnel: { homepageView: vi.fn() },
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 

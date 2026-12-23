@@ -44,7 +44,7 @@ const H = vi.hoisted(() => ({
 
 vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
-  Funnel: {},
+  Funnel: { homepageView: vi.fn() },
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 

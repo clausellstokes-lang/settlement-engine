@@ -37,6 +37,7 @@ vi.mock('../../src/lib/analyticsQueue.js', () => ({
   setSessionIdGetter: vi.fn(),
   // main.jsx imports this on this lineage (LINEAGE ADAPT, master merge W6).
   setAnalyticsElevated: vi.fn(),
+  setAnalyticsAccount: vi.fn(),
 }));
 vi.mock('../../src/lib/analytics.js', () => ({ track: vi.fn(), EVENTS: new Proxy({}, { get: (_t, k) => String(k) }) }));
 vi.mock('../../src/lib/session.js', () => ({ returnVisitBand: () => ({ is_return: false, days_since_last_visit_band: 'na' }), stampVisit: vi.fn(), getSessionId: () => 's' }));

@@ -53,28 +53,32 @@ describe('the houses\' moves in a crisis, on every road a reader takes', () => {
   });
 
   it('with nothing closed every move stands on every road, and the houses that hold back are on none, the whole share among them', async () => {
-    for (const full of [false, true]) {
+    const pass = async (/** @type {boolean} */ full) => {
       const all = await sent(siege, [], full);
       for (const road of ROADS) {
         expect(movesOf(recordOf(all[road])), `${road} full ${full}`).toEqual(movesOf(siege));
         // anchored: the settlement holds them (beforeAll asks for one that does), and the road sends its moves
         expect(JSON.stringify(all[road]).includes('crisisHolds'), `${road} full ${full}`).toBe(false);
       }
-    }
+    };
+    await pass(false);
+    await pass(true);
   });
 
   it('a closed house\'s move leaves every road, and no other', async () => {
     const { house } = movesOf(siege)[0];
     const hide = [cardOf('institution', siege.institutions.find((i) => i.name === house))];
     const rest = movesOf(siege).filter((m) => m.house !== house);
-    for (const full of [false, true]) {
+    const pass = async (/** @type {boolean} */ full) => {
       const all = await sent(siege, hide, full);
       expect(pageOf(siege, hide, full)).toEqual(rest);
       for (const road of ROADS) {
         expect(recordOf(all[road]).institutions.some((i) => i.name === house), `positive control: ${road}`).toBe(true);
         expect(movesOf(recordOf(all[road])), `${road} full ${full}`).toEqual(rest);
       }
-    }
+    };
+    await pass(false);
+    await pass(true);
   });
 
   const renamed = () => ({ ...grain, faction: 'The Barn Keepers', formerNames: [grain.faction] });

@@ -3250,6 +3250,14 @@
     "town-voice"
    ]
   ],
+  "src/lib/blotReach.js": [
+   [
+    "color",
+    "6b73191a0a4b6742",
+    1,
+    "stored-or-matched"
+   ]
+  ],
   "src/lib/flags.js": [
    [
     "labeled",

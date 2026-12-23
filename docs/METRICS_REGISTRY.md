@@ -266,3 +266,7 @@ not a product funnel), **diagnostic** (health/latency/failure taxonomy), and
 - `tool_used`, `action_ended`, `page_viewed`, `page_left`, `speed` — **diagnostic**: the
   five general events (`EVENTS_REV` 15), sent through `src/lib/usage.js` with codes alone.
   The developer page reads them from the daily totals.
+- `suggestions_seen`, `names_picked` — **awaiting-metric**: which suggested lines were shown,
+  tried and kept, and which catalogue names were added and removed (`EVENTS_REV` 16), in codes
+  alone. The developer page reads them from the daily totals; promote them to a named metric
+  when what people take of the suggested lines becomes a standing question.

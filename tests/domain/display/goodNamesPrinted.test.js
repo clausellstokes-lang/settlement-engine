@@ -39,6 +39,7 @@ const IMPORTERS = [
   'src/components/TradeDynamicsPanel.jsx',
   'src/domain/display/criticalImportsShown.js', // the list of what is needed (row 1455)
   'src/foundry/journalPages.js',
+  'src/components/admin/usage/pickedNames.js', // the developer page (USAGE 1): a picked good, by the name printed
   // the changing pages: what a change adds and takes, and the names a settlement holds; the Compendium's own lists; the kinds of goods, A to Z
   'src/components/townPages/changeSummary.js', 'src/components/townPages/heldNames.js',
   'src/components/compendium/CatalogTabs.jsx', 'src/components/compendium/customContentPrinted.js', 'src/domain/display/goodKinds.js',

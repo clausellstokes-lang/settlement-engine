@@ -781,7 +781,7 @@ describe('the edit corpus ratchet: the re-entry seam and the merge over the 63-r
     // and the coherence receipt stay non-cascaded.
     // JOIN B (the fourteenth chair's rulings JB-1 (4) and JB-2, 2026-12-02): 124e's [21, 14] -> [22, 14] and 124d's [21, 14] ->
     // [21, 2] joined: MEASURED on the merged tree by import, [22, 2], each point's own signed move.
-    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([22, 2]);
+    expect([FACTION_NON_CASCADED.length, NPC_NON_CASCADED_SURFACES.length]).toEqual([24, 2]); // 2026-12-23 (RUN 13): 22 -> 24, two rows of the coherence receipt (a finding's `evidence`, quoted as read at birth) named non-cascaded by 094e9652b0
     expect(declaring(FACTION_NON_CASCADED).length + declaring(NPC_NON_CASCADED_SURFACES).length).toBe(0);
     const importers = srcModules()
       .map((rel) => ({ rel, clause: /import\s*\{([^}]*)\}\s*from\s*'[^']*factionRename\.js'/s.exec(readFileSync(resolve(ROOT, 'src', rel), 'utf8')) }))

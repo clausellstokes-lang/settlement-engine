@@ -5,7 +5,7 @@
  * his ruling of 20:57 UTC). The ledger (src/components/organic/proving/EconomicsLedger.jsx) is built beside the live
  * Economics tab (src/components/new/tabs/EconomicsTab.jsx), unrouted; these guards hold it to the live tab before the
  * owner's switch. Towns: the two fixture towns born as tests/design/organicSampleTowns.test.jsx :: snapshotOf births them
- * (seeds look-city, look-thorp) and a corpus of sixty births (ten seeds on each of six sizes), each in two page states:
+ * (seeds look-city, look-thorp-14) and a corpus of sixty births (ten seeds on each of six sizes), each in two page states:
  * the owner's page, and the players' page stamped at rest (that file's `playersAtRest`) with PublicDossierView's props.
  *
  * (a) THE WORDS, two pins, as tests/ui/dossierWordsHold.test.jsx counts them (the multiset of the characters other than
@@ -52,7 +52,8 @@ import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carried
 import { orderByGroup, orderByName } from '../../src/design/organic/lookOrder.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp' }];
+// RE-AIMED (RUN 13, 2026-12-23): the thorp was 'look-thorp' until d15d6ac2ec moved the devices' record to 'look-thorp-14' (81215189b0, R126).
+const FIXTURE_TOWNS = [{ settType: 'city', seed: 'look-city' }, { settType: 'thorp', seed: 'look-thorp-14' }];
 const CORPUS_SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const CORPUS_PER_SIZE = 10;
 const READER_ATTRS = ['title', 'aria-label', 'aria-description', 'alt', 'placeholder'];
