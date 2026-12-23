@@ -27,7 +27,8 @@
  * unfurl.
  *
  * ── Fail-safe ────────────────────────────────────────────────────────────────
- * ANY failure (missing/garbage slug, unknown slug, RPC error, rasterize fault)
+ * ANY failure (missing/garbage slug, unknown slug, RPC error, rasterize fault,
+ * no card left in the count or a count that does not answer)
  * 302-redirects to the static og-craft.png — the house-sealed site-default card
  * the rest of the system pins (seo.js / _galleryMeta.js / index.html). A scraper
  * always gets a valid, on-brand card, never a broken image. (SB4: was
@@ -40,6 +41,7 @@
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
+import { takeFromSharedBucket } from '../_shared/rateLimit.ts';
 
 const SITE_ORIGIN = 'https://settlementforge.com';
 // The house-sealed default card (matches seo.js OG_IMAGE_DEFAULT + index.html);
@@ -66,6 +68,7 @@ export interface OgProjection {
 interface OgDeps {
   fetchProjection?: (slug: string) => Promise<OgProjection | null>;
   rasterize?: (svg: string) => Promise<Uint8Array>;
+  takeCard?: () => Promise<boolean>;
 }
 
 // Slugs are opaque URL-safe ids (migration 008 `_make_public_slug`). Accept only
@@ -255,6 +258,17 @@ function defaultFetchProjection(slug: string): Promise<OgProjection | null> {
   })();
 }
 
+// ── The count of drawn cards, one for everybody together ─────────────────────
+/** 300 cards at once, and two more a second; past that a link shows the static card. */
+export const CARD_BUCKET = Object.freeze({ key: 'og-image:cards', capacity: 300, refillPerSec: 2 });
+
+async function defaultTakeCard(): Promise<boolean> {
+  const url = Deno.env.get('SUPABASE_URL');
+  const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!url || !service) return false;
+  return await takeFromSharedBucket(createClient(url, service, { auth: { persistSession: false } }), CARD_BUCKET) === 'taken';
+}
+
 // ── Default rasterizer: resvg-wasm, lazily initialized ───────────────────────
 // Imported dynamically so the test import graph (which injects a stub rasterize)
 // never fetches the WASM module. Fonts are fetched once from the site origin and
@@ -297,7 +311,7 @@ async function defaultRasterize(svg: string): Promise<Uint8Array> {
 /**
  * Exported handler with an injectable `deps` seam (production passes nothing).
  * @param req the incoming request (GET ?slug=…)
- * @param deps { fetchProjection, rasterize } for execution tests
+ * @param deps { fetchProjection, rasterize, takeCard } for execution tests
  */
 export async function handleOgImage(req: Request, deps: OgDeps = {}): Promise<Response> {
   const fetchProjection = deps.fetchProjection ?? defaultFetchProjection;
@@ -319,6 +333,7 @@ export async function handleOgImage(req: Request, deps: OgDeps = {}): Promise<Re
 
   let projection: OgProjection | null;
   try {
+    if (!(await (deps.takeCard ?? defaultTakeCard)())) return redirectToDefault();
     projection = await fetchProjection(slug);
   } catch {
     return redirectToDefault();

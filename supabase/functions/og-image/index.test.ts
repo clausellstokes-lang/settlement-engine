@@ -16,7 +16,9 @@ const scopedEnv = installScopedTestEnv({
   SUPABASE_ANON_KEY: 'anon_dummy',
 });
 
-const { handleOgImage, buildCardSvg } = await import('./index.ts');
+const { handleOgImage: drawCard, buildCardSvg, CARD_BUCKET } = await import('./index.ts');
+/** The door with a card left in the count, unless the test says otherwise. */
+const handleOgImage: typeof drawCard = (req, deps = {}) => drawCard(req, { takeCard: () => Promise.resolve(true), ...deps });
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
@@ -90,6 +92,38 @@ scopedEnv.test('a data-fetch throw redirects to default (fail-safe)', async () =
     rasterize: rasterizeSpy().rasterize,
   });
   assertEquals(res.status, 302);
+});
+
+scopedEnv.test('with no card left, or a count that does not answer, the link shows the static card and nothing is read or drawn', async () => {
+  for (const takeCard of [() => Promise.resolve(false), () => Promise.reject(new Error('no answer'))]) {
+    const spy = rasterizeSpy();
+    let read = 0;
+    const res = await drawCard(get('ashford'), {
+      takeCard, rasterize: spy.rasterize,
+      fetchProjection: () => { read++; return Promise.resolve(sampleProjection); },
+    });
+    assertEquals([res.status, res.headers.get('Location')], [302, 'https://settlementforge.com/og-craft.png']);
+    assertEquals([read, spy.seen.length], [0, 0]);
+  }
+});
+
+scopedEnv.test('the cards have one count for everybody together: 300 at once, two more a second', async () => {
+  const sent: Array<[string, unknown]> = [];
+  const plain = globalThis.fetch;
+  Deno.env.set('SUPABASE_SERVICE_ROLE_KEY', 'service_dummy');
+  globalThis.fetch = (async (input: Request | URL | string, init?: RequestInit) => {
+    const req = new Request(input, init);
+    sent.push([new URL(req.url).pathname, await req.json()]);
+    return new Response(JSON.stringify({ allowed: true, tokens: 299, capacity: 300 }), { headers: { 'content-type': 'application/json' } });
+  }) as typeof fetch;
+  try {
+    const res = await drawCard(get('ashford'), { fetchProjection: () => Promise.resolve(sampleProjection), rasterize: rasterizeSpy().rasterize });
+    assertEquals(res.status, 200);
+  } finally {
+    globalThis.fetch = plain;
+    Deno.env.delete('SUPABASE_SERVICE_ROLE_KEY');
+  }
+  assertEquals(sent, [['/rest/v1/rpc/consume_token_bucket', { p_key: CARD_BUCKET.key, p_capacity: 300, p_refill_per_sec: 2, p_cost: 1 }]]);
 });
 
 scopedEnv.test('a rasterize throw redirects to default (fail-safe)', async () => {
