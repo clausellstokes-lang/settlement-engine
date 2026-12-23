@@ -64,7 +64,8 @@ function readLines() {
       hint: [...li.querySelectorAll('.lk-pill__tip')].some((t) => getComputedStyle(t).display !== 'none'),
     };
   });
-  return { boxLeft: box.left, boxRight: box.right, link: links.length ? Math.max(...links) : null, lines };
+  // the links' pitch is one line's: a section with a long name takes two lines of the box, and is no measure
+  return { boxLeft: box.left, boxRight: box.right, link: links.length ? Math.min(...links) : null, lines };
 }
 
 function faultsOf(m, label) {

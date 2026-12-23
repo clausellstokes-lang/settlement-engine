@@ -34,6 +34,14 @@ async function savedPage(page) {
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
   const town = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}));
   expect(town.id, 'positive control: the town was saved').toBeTruthy();
+  // A CALM TOWN, whichever the forge dealt: a threat or a crisis prints its own word before the chip, and on a phone two such words
+  // fold under the name by the bar's own rule; the one row read here is the name, the seal, the chip and the day
+  await page.evaluate(() => {
+    const saves = JSON.parse(localStorage.getItem('dnd_settlement_saves'));
+    saves[0].settlement.stress = null;
+    saves[0].settlement.config = { ...saves[0].settlement.config, monsterThreat: 'heartland' };
+    localStorage.setItem('dnd_settlement_saves', JSON.stringify(saves));
+  });
   await page.goto(`/settlements/${encodeURIComponent(String(town.id))}`);
   await expect(page.locator('.lk-db')).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 15_000 });
