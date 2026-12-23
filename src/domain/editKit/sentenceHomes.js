@@ -4,6 +4,7 @@
  * and its walker, and no table of the editing page). A card's title, an event's `name` or a conflict's `issue`, is none: it is a name itself.
  * @enforced-by tests/domain/editKit/wordsFollowNames.test.js (every field of the table of parts stands here)
  */
+import { deepClone } from '../clone.js';
 import { rekeyUserEdit, rekeyUserEditOriginal, walkUserEdits } from '../userEdits.js';
 
 /** Each place by its keys; `*` is every entry of a list or a record, and a list of sentences is named by itself. */
@@ -20,7 +21,7 @@ export const SENTENCE_HOMES = Object.freeze([
 ]);
 
 /** What an older edit keeps that is names and no sentence: the powers an institution backs, a crisis's roles, a person's own name. */
-const NAMES_IN_THE_BOOK = new Set(['name', 'backs', 'castRoles', 'role', 'factionAffiliation']);
+const NAMES_IN_THE_BOOK = new Set(['name', 'backs', 'castRoles', 'role']);
 
 /** @typedef {Array<string|number>} Path */
 /** Whether a sentence may change: its path, the entry of the list it stands in as it is and as it would be, and how deep that entry is. @typedef {(path: Path, item: any, changed: any, depth: number) => boolean} May */
@@ -55,7 +56,7 @@ export function sayInRecord(before, after, say, may = () => true) {
   const anew = (/** @type {unknown} */ words) => (typeof words === 'string' ? say(words) : words);
   const older = walkUserEdits(before);
   if (older.some(({ path, record }) => !NAMES_IN_THE_BOOK.has(path) && (turns(record?.value) || turns(record?.originalValue)))) {
-    out = JSON.parse(JSON.stringify(after));
+    out = deepClone(after);
     walkUserEdits(out).forEach(({ entity, path, record }, i) => {
       const was = older[i]?.path === path && !NAMES_IN_THE_BOOK.has(path) ? older[i].record : null;
       if (was && turns(was.value) && record?.value === was.value) rekeyUserEdit(entity, path, anew);
