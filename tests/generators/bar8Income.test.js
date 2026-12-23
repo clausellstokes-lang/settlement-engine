@@ -33,10 +33,13 @@ const TOWNS = Object.freeze({
   'r2r-metropolis-45': ['rites'], // the story idle
   'bar0-city-under_siege+famine-rand-45': ['imported'], // C0893
   'bar0-city-under_siege+famine-rand-27': ['imported'],
-  'bar0-town-calm-rand-46': ['livestock'],
-  // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0): the lowest of the family that prints a livestock service row: 33 -> 0
-  'bar0-city-wartime-rand-0': ['livestock'],
-  'bar0-town-calm-rand-47': ['hunt'], // C36003
+  // RE-PICKED 2026-12-23 (DIAL 5: other houses, 3d53e4737e; at bar0-town-calm-rand-46 the butchers are short of livestock now, a want no auction meets): the lowest
+  // whose land asks for livestock, no import brings it, no house is short of it and a fair sells it: bar0-town-calm-rand-46 -> 12,
+  // bar0-city-wartime-rand-0 -> bar0-metropolis-calm-rand-50; the lowest whose escort works through a veteran's lodge alone and is
+  // not on this list: bar0-town-calm-rand-47 -> 40
+  'bar0-town-calm-rand-12': ['livestock'],
+  'bar0-metropolis-calm-rand-50': ['livestock'],
+  'bar0-town-calm-rand-40': ['hunt'],
   'bar0-town-calm-rand-30': ['hunt'],
 });
 
