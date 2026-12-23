@@ -36,6 +36,7 @@
 - lane/run-13-2026-12-23 at fd2eeb4d7b: no conflict.
 - lane/last-cures-2026-12-23 at c82f657a6f, with lane/legal-2026-12-23 at 3bc085742d (THE LEGAL LINES STAND) in it: no conflict. Again at 679be2baa3: no conflict.
 - lane/dial-3-2026-12-23 at fdca8f037a (DIAL 3 ENDS AGAIN; it lays DIAL 2's patch itself): no conflict.
+- lane/census-1-2026-12-23 at f7cf5b6689 (CENSUS 1 ENDS): no conflict.
 
 ## CURED AT THE JOIN
 - vite.config.js, commit 675740f00a: a trial build of the joined copy did not start (a ring of four chunks, from 81215189b0). Three files of the
