@@ -21,6 +21,7 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { waitForDossier } from './support/dossierHead.js';
 import { purchasesOpen } from '../src/lib/launchGate.js';
 
 // RE-AIMED TO THE SWITCH (CURES BROWSER 3), as e2e/box-action-lines.spec.js reads it: on a maker's page what cannot be used yet is
@@ -56,19 +57,6 @@ function sizeButton(scope, label) {
 function primaryCta(scope) {
   // Signed-in CTA reads "Generate a {size}"; anon reads "Forge a…"/"Begin…".
   return scope.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first();
-}
-
-function dossierMeta(page) {
-  return page
-    .locator('main')
-    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
-    .first();
-}
-
-async function waitForDossier(page) {
-  await page.keyboard.press('Escape').catch(() => {});
-  await expect(dossierMeta(page)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
 }
 
 test.describe('Tier 3.7 Flow C — signed-in save journey', () => {

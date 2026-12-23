@@ -25,22 +25,10 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { waitForDossier } from './support/dossierHead.js';
 
 async function waitForHero(page) {
   await page.waitForSelector('[aria-label="Forge a settlement"]', { timeout: 10_000 });
-}
-
-async function waitForDossier(page) {
-  await page.keyboard.press('Escape').catch(() => {});
-  await expect(dossierMeta(page)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByText('Loading settlement view...')).toHaveCount(0, { timeout: 30_000 });
-}
-
-function dossierMeta(page) {
-  return page
-    .locator('main')
-    .getByText(/\b(thorpe?|hamlet|village|town|city|capital|metropolis)\b\s*·\s*(pop\.?|population)\s*\d/i) // the bar's line since CURES LOOK 3, (27) w12: \"Town · population 344\"
-    .first();
 }
 
 function primaryHeroCta(hero) {
