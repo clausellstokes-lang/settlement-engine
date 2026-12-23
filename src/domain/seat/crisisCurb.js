@@ -27,7 +27,7 @@ export function curbLineOf(settlement) {
     const own = powerOfCrisis(rows, type);
     const line = CRISIS_CURB_LINES[type];
     return line ? risingKinds(type, Boolean(own)).map((kind) => ({ line, row: kind === 'own' ? own : rows.find((/** @type {any} */ f) => nameOf(f) === leader(kind)) })) : [];
-  }).filter((/** @type {any} */ { row }) => row && nameOf(row) !== nameOf(ruler) && hasItsFloor(share(row), share(ruler), rows.map(share)))
+  }).filter((/** @type {any} */ { row }) => row && row !== ruler && hasItsFloor(share(row), share(ruler), rows.map(share)))
     .sort((/** @type {any} */ x, /** @type {any} */ y) => share(y.row) - share(x.row))[0];
   if (!found) return '';
   const name = String(nameOf(found.row));
