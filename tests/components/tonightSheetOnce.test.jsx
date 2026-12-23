@@ -103,6 +103,12 @@ const personMissOf = (seed, settlement, p) => {
 
 const crisisLabels = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : [])
   .filter(Boolean).map((x) => x.label).filter(Boolean);
+/**
+ * RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): x51-tonight-12 stands in two crises now, the first of the sixty that
+ * does, and the sheet names two in one sentence (tonightSheet.js :: crisesInOneSentence): the first with its capital, each later one in small letters.
+ * One crisis reads its label as the record holds it, as before; two read whole, in the record's order, joined by "and".
+ */
+const crisesNamed = (labels) => labels.map((l, i) => (labels.length === 1 ? l : i === 0 ? l[0] + l.slice(1).toLowerCase() : l.toLowerCase())).join(' and ');
 
 const ROWS = [];
 beforeAll(() => {
@@ -156,8 +162,8 @@ describe('X-51: one Tonight sheet', () => {
       if (labels.length === 0) continue;
       crises += 1;
       for (const [name, s] of Object.entries(surfaces)) {
-        if (!labels.every((l) => s.first.includes(l)) || !s.first.includes(settlement.name)) {
-          offenders.push(`${seed} / ${name}: first line "${s.first.slice(0, 120)}" misses ${labels.join(', ')} in ${settlement.name}`);
+        if (!s.first.includes(crisesNamed(labels)) || !s.first.includes(settlement.name)) {
+          offenders.push(`${seed} / ${name}: first line "${s.first.slice(0, 120)}" misses ${crisesNamed(labels)} in ${settlement.name}`);
         }
       }
     }
@@ -197,11 +203,15 @@ describe('X-51: one Tonight sheet', () => {
   });
 
   // The arm (d) is not a loosening: planted, a temperament that is not the record's own, or the record's own temperament
-  // printed as a want, is red; the true one is green (x51-tonight-51, the seat-holder the chair's ruling names).
+  // printed as a want, is red; the true one is green (x51-tonight-112; the chair's ruling named x51-tonight-51).
   test('arm (d) holds by identity: a wrong temperament, or the temperament said as a want, is red', () => {
-    const row = ROWS.find((r) => r.seed === 'x51-tonight-51');
+    // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): nobody of the sixty is voiced by temperament now; x51-tonight-112 is the
+    // lowest of the family that voices one, born beside the sixty at its own size and culture (was x51-tonight-51).
+    const seed = 'x51-tonight-112';
+    const settlement = generateSettlementPipeline({ settType: TIERS[112 % TIERS.length], culture: CULTURES[112 % CULTURES.length] }, null, { seed, customContent: {} });
+    const row = { seed, settlement, sheet: composeTonightSheet(settlement) };
     const voiced = row.sheet.people.find((p) => p.says === 'temperament');
-    expect(voiced, 'x51-tonight-51 voices no one by temperament').toBeTruthy();
+    expect(voiced, 'x51-tonight-112 voices no one by temperament').toBeTruthy();
     const npc = row.settlement.npcs.find((n) => n.name === voiced.name);
     expect(bare(voiced.line)).toBe(bare(npc.personality.dominant));
     expect(personMissOf(row.seed, row.settlement, voiced)).toBe(null);

@@ -57,14 +57,16 @@ const SEEDS = [
   // RE-AIMED 2026-12-22 (RUN 2, the same predicate, a sample that moved): 33 holds no such row now; the lowest r2s-occupied-city is 111 (was 33)
   'r2s-occupied-city-111', // Military/Guard loses
   'r2s-famine-village-1', // Military/Guard gains
-  'r2s-politically_fractured-town-2', // Military/Guard is already at odds
+  // RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): the lowest whose row is of the same label and
+  // stake are r2s-politically_fractured-town-11 (was town-2) and, below, r2s-indebted-metropolis-8 (was metropolis-3)
+  'r2s-politically_fractured-town-11', // Military/Guard is already at odds
   'r2s-politically_fractured-town-3', // Third Bloc (Neutrals) split
-  'r2s-indebted-metropolis-3', // Crown Creditors (Noble Coalition) split
+  'r2s-indebted-metropolis-8', // Crown Creditors (Noble Coalition) split
   'r2s-monster_pressure-metropolis-2', // Monster Hunters / Adventurers loses
 ];
 
 /** The towns whose row is the label "Military/Guard"'s: each read as the town stored before the simpler names. */
-const STORED_BEFORE = new Set(['r2s-under_siege-village-3', 'r2s-occupied-city-111', 'r2s-famine-village-1', 'r2s-politically_fractured-town-2']);
+const STORED_BEFORE = new Set(['r2s-under_siege-village-3', 'r2s-occupied-city-111', 'r2s-famine-village-1', 'r2s-politically_fractured-town-11']);
 /**
  * A town as one stored before the simpler names: born now, then each simpler base name written back as the old name the
  * birth wrote for it (BASE_POWER_RENAMES read in reverse; "Nobility" by the town's size; "Military" as the declared label

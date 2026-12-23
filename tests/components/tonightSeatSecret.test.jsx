@@ -65,7 +65,10 @@ import { collectSeedFailures, expectNoSeedFailures } from '../helpers/seedFailur
 // Was [0, 2, 18, 34, 36, 37, 38, 42, 90, 97, 114, 134], the Foundry arm 2.
 // RE-AIMED 2026-12-23 (RUN 9, 81215189b0, R126: every major power for every settlement): 14 is no longer a seam (its seat-holder is voiced from the crisis cast: no seat row). The eleven that still hold are
 // kept; the first seam settlement in corpus order not in the set whose seat's own want is overridden by the crisis secret, 3, joins them.
-const SEAM_SEEDS = [0, 3, 33, 36, 42, 43, 45, 67, 72, 90, 97, 114];
+// RE-KEYED 2026-12-23 (RUN 23, the forge's figures set for the opening, 3d53e4737e to d4c98b156a): 33, 43 and 45 are no longer seams (the seat voices its own want). The nine
+// that still hold are kept; the next three seam settlements in corpus order whose
+// seat's own line is a voiceable want overridden by the crisis secret, 31, 38 and 79, join them. Was [0, 3, 33, 36, 42, 43, 45, 67, 72, 90, 97, 114].
+const SEAM_SEEDS = [0, 3, 31, 36, 38, 42, 67, 72, 79, 90, 97, 114];
 const FOUNDRY_SEED = 0;
 /** @type {Record<number, any>} */
 const born = {};
