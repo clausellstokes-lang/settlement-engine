@@ -61,7 +61,8 @@ const CENSUS_SMALL = [
 ];
 /** The read towns of REVIEW-BAR-5 the audit found the rule in (its sixty: C42116 and its two siblings), and the wide read's
  * four cities the chair named (18:20 UTC: "crimes carry real consequences", "arrested, heard and held" under Collapsed). */
-const READ = ['bar0-village-famine-rand-24', 'bar0-hamlet-calm-rand-21', 'bar0-hamlet-under_siege-rand-21',
+// RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was bar0-village-famine-rand-24, which draws another line now; the lowest of its family that draws C42116's line under a collapsed law
+const READ = ['bar0-village-famine-rand-0', 'bar0-hamlet-calm-rand-21', 'bar0-hamlet-under_siege-rand-21',
   'bar0-city-under_siege+famine-rand-30', 'bar0-city-under_siege+famine-rand-32', 'bar0-city-under_siege+famine-rand-36', 'bar0-city-under_siege+famine-rand-37'];
 const SAMPLE = [...CENSUS_SMALL, ...READ];
 /** The whole of the census's 720, for the row's band before and after the chair's ruling LB2. */
@@ -122,15 +123,17 @@ describe('BAR5-SAFETY: a line that says how a wrong is answered reads the law ba
     });
     expectNoSeedFailures(failures);
     // WORDS-2 G9 (1): the own-crime cap lowers 7 of the 720 (measured at 0ec96f13d8 with the cap)
-    expect(lowered.length, 'G9 (1): the own-crime places the cap lowers in the 720').toBe(7);
+    // RE-MEASURED 2026-12-23: 7 to 28 (7 to 6 at 3d53e4737e, what stands where; 6 to 25 at d2c40b09df, safe or dangerous; 25 to 28 at 3f08e515fe, the past)
+    expect(lowered.length, 'G9 (1): the own-crime places the cap lowers in the 720').toBe(28);
     // re-measured lit (THE FLIP, CLOSE-6 F-FORTUNE, 2026-11-23): the floor lifts 21 of the 720 lit (45 before the flip)
     // RE-AIMED 2026-12-23 (04556a41c8: the defence's crime part is a share cut of order, so fewer quiet places fall under strained): 21 to 7, the
     // same 7 under the seat law before
-    expect(lifted.length, 'BAR5-BAND LB1: the quiet places the floor lifts in the 720').toBe(7);
+    // RE-MEASURED 2026-12-23: 7 to 6 (3d53e4737e: what stands where)
+    expect(lifted.length, 'BAR5-BAND LB1: the quiet places the floor lifts in the 720').toBe(6);
   }, 900_000);
 
   test('(c) the positive control: C42116, its stored line fires beside its row; the printed line is its twin', () => {
-    const t = town('bar0-village-famine-rand-24');
+    const t = town('bar0-village-famine-rand-0');
     const stored = t.economicState.safetyProfile.guardEffectivenessDesc;
     expect(rowPrinted(t), 'C42116: the page prints the law collapsed').toBe('Law & order · Collapsed');
     expect(stored, 'C42116: the draw is not moved').toBe(NO_WATCH_SMALL[3]);

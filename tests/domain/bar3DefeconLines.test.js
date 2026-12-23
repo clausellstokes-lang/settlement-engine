@@ -60,12 +60,15 @@ const NOT = [
   { row: 'C26238', seed: 'r2r-metropolis-29', read: (t) => safety(t, 'safetyDesc'), not: 'Everyone comes in by the gates, where the guard sees them.', instead: 'The guard keeps the gates, but smugglers have ways in beneath the walls.' },
   { row: 'C55188', seed: 'r2r-hamlet-11', read: (t) => safety(t, 'safetyDesc'), not: 'The constant monster threat keeps the guard exceptionally well-drilled and alert.', instead: 'The constant monster threat keeps everyone here on their guard.' },
   { row: 'C55187', seed: 'r2r-village-6', read: (t) => safety(t, 'safetyDesc'), not: 'The walls leave few ways in, and the guard watches them.', instead: 'The walls leave few ways in.' },
-  { row: 'C25320', seed: 'r2r-hamlet-19', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
-  { row: 'C25320', seed: 'bar0-thorp-calm-rand-8', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
+  // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): was r2r-hamlet-19, Unsafe now and no longer Dangerous, where the original is true; the lowest hamlet whose label reads violence and draws the line
+  { row: 'C25320', seed: 'r2r-hamlet-139', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
+  // RE-AIMED 2026-12-23 (d2c40b09df: safe or dangerous): was bar0-thorp-calm-rand-8, Unsafe now, where the original is true; the lowest thorp of its family whose label reads violence and draws the line
+  { row: 'C25320', seed: 'bar0-thorp-calm-rand-27', read: (t) => safety(t, 'guardEffectivenessDesc'), not: 'A quarrel goes to the heads of the oldest families, and most are settled before they come to blows.', instead: 'A quarrel goes to the heads of the oldest families, though many come to blows first.' },
   { row: 'C14930', seed: 'bar0-hamlet-under_siege-rand-7', read: crimeLines, not: "The church's moral authority provides cover for sophisticated fraud. Fake relics, forged dispensations, and corrupt clergy who treat their position as a commercial opportunity.", instead: "Fake relics and forged dispensations are sold here in the faith's name, by people who treat it as a commercial opportunity." },
   { row: 'C10009', seed: 'r2r-thorp-45', read: issueTexts, not: STORES, instead: GROWN },
   { row: 'C19458', seed: 'r2r-village-21', read: issueTexts, not: STORES, instead: GROWN_MAGIC },
-  { row: 'C20434', seed: 'r2s-under_siege-town-2', read: issueTexts, not: 'Settlement cannot cover ~1978 lbs of food per day (40% of needs) and has no dependable trade route.', instead: 'Settlement cannot cover ~2560 lbs of food per day (52% of needs) and has no dependable trade route.' },
+  // RE-AIMED 2026-12-23 (3d53e4737e: what stands where), RE-KEYED BY IDENTITY: the same town and claim, its fields grow 7 lbs more a day (1027 to 1034), so 1978 and 2560 read 1975 and 2556, the shares unmoved
+  { row: 'C20434', seed: 'r2s-under_siege-town-2', read: issueTexts, not: 'Settlement cannot cover ~1975 lbs of food per day (40% of needs) and has no dependable trade route.', instead: 'Settlement cannot cover ~2556 lbs of food per day (52% of needs) and has no dependable trade route.' },
 ];
 /** KEEP: each cured line's true sibling, where the state that made it false is absent. */
 const KEEP = [
@@ -87,18 +90,19 @@ describe('BAR3-DEFECON batch 1: the safety and food lines read the town they pri
 
   test('NOT C12387: "No single dominant organization" is not printed beside the one ring; the background line keeps its theft', () => {
     // RE-AIMED 2026-12-22 (the grid's law): was r2s-occupied-town-1, which prints no background-crime line now
-    const lines = crimeLines(town('r2s-occupied-town-199'));
+    // RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2s-occupied-town-199; no occupied town of 400 prints a background-crime line now, and r2r-town-58 is the lowest r2r-town that prints it beside the one ring
+    const lines = crimeLines(town('r2r-town-58'));
     const background = lines.find((l) => l.startsWith('Petty theft, minor fraud, and opportunistic violence are persistent'));
     expect(background, 'the background-crime line prints').toBeTypeOf('string');
     expect(String(background).startsWith(NO_DOMINANT), 'its no-dominant lead').toBe(false);
     expect(String(background)).toContain('driven by too many people with too little');
     // anchored: the lead looked for is the one the pool writes (ea521f2beb spells it organization): a town with no one ring still prints it
-    // (r2r-town-24, the lowest r2r-town of 200: 24 120)
-    expect(crimeLines(town('r2r-town-24')).filter((l) => l.startsWith(NO_DOMINANT)).length, 'the no-dominant lead prints where no ring stands').toBeGreaterThan(0);
+    // (RE-AIMED 2026-12-23 (3d53e4737e: what stands where): was r2r-town-24, whose crime is organized now; r2r-town-286 is the only r2r-town of 400 that prints it)
+    expect(crimeLines(town('r2r-town-286')).filter((l) => l.startsWith(NO_DOMINANT)).length, 'the no-dominant lead prints where no ring stands').toBeGreaterThan(0);
   }, 300_000);
 
   test("LAW 9's rule on the organized hands finds both of its lines as the pools write them", () => {
-    const loose = String(crimeLines(town('r2r-town-24')).find((l) => l.startsWith(NO_DOMINANT)));
+    const loose = String(crimeLines(town('r2r-town-286')).find((l) => l.startsWith(NO_DOMINANT)));
     const [hands] = [...JSON.stringify(ECONOMY).matchAll(/"text":"([^"]*same organized hands each time[^"]*)"/g)].map((m) => m[1]);
     expect(hands, 'the pool holds the organized-hands line').toBeTypeOf('string');
     const page = (/** @type {string[]} */ lines) => ({ tabs: { 'Systems/Economics': lines }, all: lines.map((text, i) => ({ tab: 'Systems/Economics', i, text })), crises: new Set() });
