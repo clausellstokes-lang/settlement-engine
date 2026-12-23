@@ -220,8 +220,9 @@ describe('THE SHORTHAND/LONGHAND CLASS — a varying shorthand never sits beside
     // with them. Measured by this file's own scan over 36d6572cbe (186) and this tree (78), file by file: 62 files hold fewer pairs
     // (DefenseTab.jsx 13 -> 0, PowerTab.jsx 7 -> 0, OverviewTab.jsx 6 -> 0, the rest 4 or fewer each; 3 of the 62 are gone), 10 hold
     // more, 11 pairs in all. The families, the parser and the file floor are unchanged.
+    // 78 -> 77 (MESSAGES 2, 2026-12-23): the old Messages list drew its rows in place (AccountMessagesSection.jsx, a border and a top rule on one press); they are ruled in styles/accountMail.css now.
     expect(SCAN.pairs, 'the walk found almost no shorthand/longhand pairs — the shape it looks for changed')
-      .toBeGreaterThanOrEqual(78);
+      .toBeGreaterThanOrEqual(77);
   });
 
   test('no file outside the owed register writes a varying shorthand beside a longhand', () => {
