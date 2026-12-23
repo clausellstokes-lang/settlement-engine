@@ -218,6 +218,8 @@ describe('isolation support model', () => {
     }
   }, 60_000);
 
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+  // the city -10 -> -13, the metropolis -44 -> -6, each the lowest of its family on no road
   it('repairs late random high-magic isolation gaps with tier-valid transit', () => {
     const city = generateSettlementPipeline(
       {
@@ -229,7 +231,7 @@ describe('isolation support model', () => {
         priorityMagic: 90,
       },
       null,
-      { seed: 'high-magic-random-isolation-10', customContent: {} },
+      { seed: 'high-magic-random-isolation-13', customContent: {} },
     );
     const metropolis = generateSettlementPipeline(
       {
@@ -241,7 +243,7 @@ describe('isolation support model', () => {
         priorityMagic: 90,
       },
       null,
-      { seed: 'high-magic-random-isolation-44', customContent: {} },
+      { seed: 'high-magic-random-isolation-6', customContent: {} },
     );
 
     for (const settlement of [city, metropolis]) {

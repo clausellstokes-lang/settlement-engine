@@ -57,7 +57,10 @@ function configOf(seed) {
 }
 
 const SEEDS = Object.freeze([
-  'r2r-city-41', 'r2r-city-31',
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement),
+  // each the lowest of its family that holds the case's own premise: r2r-city-31 -> -124, r2r-town-1 -> r2r-town-0, bar0-town-calm-rand-30 -> -4,
+  // bar0-city-wartime-rand-51 -> -136, r2s-plague_onset-town-0 -> -9 (item 8 (c) alone; item 8 keeps -0)
+  'r2r-city-41', 'r2r-city-124',
   'bar0-town-calm-rand-36', 'bar0-town-calm-rand-37', 'bar0-town-calm-rand-40', 'bar0-town-calm-rand-39',
   // RE-PICKED 2026-12-23 (every major power for every settlement, 81215189b0), the lowest of the family by the case's own premise and line: -2 -> -1
   'bar0-city-under_siege+famine-rand-1', 'bar0-city-under_siege+famine-rand-46', 'bar0-city-under_siege+famine-rand-36',
@@ -66,21 +69,22 @@ const SEEDS = Object.freeze([
   'bar0-city-under_siege+famine-rand-4',
   'bar0-hamlet-under_siege-rand-29', 'bar0-hamlet-under_siege-rand-34',
   'r2r-town-5', 'r2r-town-7', // FR19 item 6: a town hall the stamped flag calls a court; the Legal row names none
-  'bar0-town-calm-rand-35', 'r2r-town-1', // FR22 (3) item 7: the Holding cells beside a sitting court, and beside a council's bench
+  'bar0-town-calm-rand-35', 'r2r-town-0', // FR22 (3) item 7: the Holding cells beside a sitting court, and beside a council's bench
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT), each the lowest of its family of 200 lit by the premise's
   // own predicate, never the line's words: FR25's NEGATIVE bar0-city-wartime-rand-7 (was -36, whose bitter-history cycle no
   // longer reaches the judge's index lit): a courthouse on the roster, and the tie cycle draws the judge's index
   // (bitter_history #3) and the magistrate's (mil_crim_suppression #3); FR25 (c)'s NEGATIVE bar0-metropolis-calm-rand-2 (was
   // -40, whose form↔holder row U6 rewrites lit, so no standing prints): a courthouse, and the standing "keep(s) enough rights
   // of its (their) own" prints in either form
-  'bar0-town-calm-rand-30', 'r2s-plague_onset-town-0', 'r2r-town-29', 'bar0-city-wartime-rand-7', // FR25: the court's lines
+  'bar0-town-calm-rand-4', 'r2s-plague_onset-town-0', 'r2s-plague_onset-town-9', 'r2r-town-29', 'bar0-city-wartime-rand-7', // FR25: the court's lines
   'bar0-metropolis-calm-rand-2', // FR25 (c): the standing's courts beside a courthouse
   // RE-PICKED BY THE PREMISE (births (d) re-deal, 2026-12-21, the chair's ruling D): the births re-deal -7's ties (the judge's
   // tie no longer drawn there; -7 stays in the guard's loops); FR25's NEGATIVE is bar0-city-wartime-rand-51, the lowest of its
   // family of 200 with a courthouse on the roster whose ties print both the judge's line and the magistrate's (of 0..51 the
   // others print one or none)
   // 2026-12-23 (every major power for every settlement, 81215189b0): -40 -> -51, the lowest of 0..119 that prints both
-  'bar0-city-wartime-rand-51',
+  // 2026-12-23 (RUN 15): -51 prints neither now; -136 is the lowest of 0..199 that prints both
+  'bar0-city-wartime-rand-136',
 ]);
 
 /** The Garrison Bloc is a power of the law before the grid of governments alone, so its town is born under that law (2026-12-22). */
@@ -120,8 +124,8 @@ describe('1 · the crime-type "(lawless)" row reads lawlessRow', () => {
     expect(descs.length).toBe(1);
     expect(descs[0]).toMatch(SLOW_LAW);
   });
-  it('NEGATIVE: r2r-city-31 (Lawlessness; no gaol holds) keeps "easily outbid"', () => {
-    const t = BORN.get('r2r-city-31');
+  it('NEGATIVE: r2r-city-124 (Lawlessness; no gaol holds) keeps "easily outbid"', () => {
+    const t = BORN.get('r2r-city-124');
     expect(crimeTypes(t), 'premise: the crime type').toContain('Lawlessness');
     expect(courtAndGaol(t), 'premise: no court and gaol both').toBe(false);
     expect(lawlessRows(t).map((/** @type {any} */ r) => String(r.desc)).some((d) => OUTBID.test(d))).toBe(true);
@@ -338,8 +342,8 @@ describe('7 · the Holding cells say "pending trial" only where a court sits (FR
     });
     expectNoSeedFailures(failures, 'item 7 positive');
   });
-  it('NEGATIVE: beside a sitting court (bar0-town-calm-rand-35) and a council\'s bench (r2r-town-1) the row stays as it is', () => {
-    const failures = collectSeedFailures([['bar0-town-calm-rand-35', 'Court + Prison'], ['r2r-town-1', 'Council bench + Prison']], ([seed, row]) => {
+  it('NEGATIVE: beside a sitting court (bar0-town-calm-rand-35) and a council\'s bench (r2r-town-0) the row stays as it is', () => {
+    const failures = collectSeedFailures([['bar0-town-calm-rand-35', 'Court + Prison'], ['r2r-town-0', 'Council bench + Prison']], ([seed, row]) => {
       const t = BORN.get(seed);
       expect(legalRow(t), seed).toBe(row);
       expect(cells(t).map((/** @type {any} */ x) => String(x.desc)), seed).toEqual([PENDING]);
@@ -361,8 +365,10 @@ describe('8 · the court\'s ties print only where a court sits (FR25)', () => {
     });
     expectNoSeedFailures(failures, 'FR25');
   });
-  it('POSITIVE: the towns that printed them with no court (bar0-town-calm-rand-30 "Prison only"; r2s-plague_onset-town-0 "None") keep a tie of the pool in their place', () => {
-    const failures = collectSeedFailures([['bar0-town-calm-rand-30', JUDGE], ['r2s-plague_onset-town-0', MAGISTRATE]], ([seed, re]) => {
+  it('POSITIVE: the towns that printed them with no court (bar0-town-calm-rand-4 and r2s-plague_onset-town-0, both "None") keep a tie of the pool in their place', () => {
+    // 2026-12-23: -4 is the lowest of its family with no court whose ties print the judge's line once the line's own `court sits` is taken out of a
+    // scratch copy (of 0 to 36: -4, -12, -36)
+    const failures = collectSeedFailures([['bar0-town-calm-rand-4', JUDGE], ['r2s-plague_onset-town-0', MAGISTRATE]], ([seed, re]) => {
       const t = BORN.get(seed);
       expect(courtHoldersOf(t).length, `${seed}: no court sits`).toBe(0);
       const lines = tieLines(t);
@@ -371,8 +377,8 @@ describe('8 · the court\'s ties print only where a court sits (FR25)', () => {
     });
     expectNoSeedFailures(failures, 'FR25 positives');
   });
-  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-51) both lines still print', () => {
-    const t = BORN.get('bar0-city-wartime-rand-51');
+  it('NEGATIVE: where a courthouse sits (bar0-city-wartime-rand-136) both lines still print', () => {
+    const t = BORN.get('bar0-city-wartime-rand-136');
     expect(courtHoldersOf({ institutions: t.institutions }).length, 'premise: a courthouse on the roster').toBeGreaterThan(0);
     const lines = tieLines(t);
     expect(lines.some((l) => JUDGE.test(l)), 'the judge').toBe(true);
@@ -398,9 +404,9 @@ describe('8 (c) · the standing names courts only where a court sits (FR25 (c))'
     });
     expectNoSeedFailures(failures, 'FR25 (c)');
   });
-  it('POSITIVE: r2s-plague_onset-town-0 ("None") prints the twin, "courts" struck and nothing else changed', () => {
-    const t = BORN.get('r2s-plague_onset-town-0');
-    expect(courtHoldersOf(t).length).toBe(0);
+  it('POSITIVE: r2s-plague_onset-town-9 ("None") prints the twin, "courts" struck and nothing else changed', () => {
+    const t = BORN.get('r2s-plague_onset-town-9');
+    expect(courtHoldersOf(t).length, 'premise: no court sits').toBe(0);
     const n = standings(t).find((x) => x.includes('keeps enough rights of its own'));
     expect(n, 'the standing stands').toBeTruthy();
     expectAbsentWithAnchor(String(n), WITH, TWIN, 'the standing');

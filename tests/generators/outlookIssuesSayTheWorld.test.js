@@ -79,7 +79,10 @@ describe('THE LAW: births with the dial at its extreme, small to large, calm and
   test('no Outlook row names a slider, a priority, a capacity figure or "tier-plausible"; "no arcane house" reads the roster', () => {
     const failures = [];
     let printed = 0;
-    for (const [key, value] of DIALS) for (const size of SIZES) for (const crisis of CRISES) for (let i = 0; i < 3; i += 1) {
+    // THE FLOOR STANDS, THE SAMPLE GROWS (2026-12-23, RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a): at the dial's top nearly
+    // every town houses its magic, so no birth of the first three prints the arcane-house row; the lowest of the families that do join them, by name
+    const FURTHER = /** @type {Record<string, number[]>} */ ({ 'priorityMagic-town-calm': [20], 'priorityMagic-town-famine': [15] });
+    for (const [key, value] of DIALS) for (const size of SIZES) for (const crisis of CRISES) for (const i of [0, 1, 2, ...(FURTHER[`${key}-${size}-${crisis[0] || 'calm'}`] || [])]) {
       const seed = `v9-law-${key}-${size}-${crisis[0] || 'calm'}-${i}`;
       const s = born(birthConfig({ ...DEFAULT_CONFIG, settType: size, [key]: value, selectedStresses: crisis, selectedStressesRandom: false }), seed);
       for (const t of machineryIn(s)) failures.push(`${seed}: ${t}`);

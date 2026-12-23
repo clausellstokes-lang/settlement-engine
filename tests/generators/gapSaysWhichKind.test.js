@@ -72,7 +72,7 @@ describe('a gap says which kind — READER R1\'s named births', () => {
   const seats = new Map();
   beforeAll(async () => {
     await ensureLaws();
-    for (const i of [0, 4, 5, 8, 9, 12, 22, 24, 289, 302, 1196, 233]) {
+    for (const i of [0, 4, 5, 8, 12, 22, 24, 50, 143, 289, 302, 704, 233]) {
       const { settlement } = birth(i);
       lines.set(i, (settlement.resourceAnalysis?.gaps || []).filter((g) => g.institution));
       seats.set(i, new Set((settlement.institutions || []).map((inst) => inst.name)));
@@ -113,9 +113,12 @@ describe('a gap says which kind — READER R1\'s named births', () => {
     // land does not withhold can still lack its timber: on no road, where none is brought in. Searched in the soak's order, seeds 0 to 2999 (97 Sawmills seated): 10 Sawmill timber rows read `missing` with the
     // LACKS line (1196 1346 1730 1982 1988 2192 2708 2762 2822 2846), none with the failed venture's line; the first is
     // soak1k-1196 (a coastal village of 282, isolated). The assertion is unchanged.
-    for (const [i, house, good] of [[9, 'Potter', 'clay'], [233, 'Brickmaker', 'clay'], // RE-PICKED 2026-12-22: town 9 seats no brickmaker short of clay today; 233 is the first that does
+    // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+    // soak1k-9 seats no potter and no vintner short of its good now; the first births in the soak's order that do are soak1k-50 (the potter) and
+    // soak1k-143 (the vintner); soak1k-1196 seats no sawmill short of timber, and the first that does is soak1k-704. The assertion is unchanged.
+    for (const [i, house, good] of [[50, 'Potter', 'clay'], [233, 'Brickmaker', 'clay'], // RE-PICKED 2026-12-22: town 9 seats no brickmaker short of clay today; 233 is the first that does
      
-      [9, 'Vintner', 'grapes'], [1196, 'Sawmill', 'timber']]) {
+      [143, 'Vintner', 'grapes'], [704, 'Sawmill', 'timber']]) {
       const hit = at(i, house, good);
       expect(hit.map((g) => g.kind), `soak1k-${i} ${house} -> ${good}`).toEqual(['missing']);
       expect(hit[0].impact).toMatch(LACKS);

@@ -44,9 +44,14 @@ const NAMED = {
 const WITHHELD_IN_DESERT = ['Fish market', 'Fishmonger', 'Sawmill', 'Sawmill (commercial)', 'Charcoal burner', "Woodcutter's camp", "Hunter's lodge", "Furrier's district"];
 const FURRIER = "Furrier's district";
 /** B1(i)c: the visitor 900's desert road cities and metropolises with no hunting grounds that held a Furrier's district at the line */
-const NAMED_FURRIER = ['dp-city-20', 'dp-city-54', 'dp-city-55', 'dp-city-65', 'dp-city-77', 'dp-city-113', 'dp-city-127', 'dp-city-149', 'dp-metropolis-90', 'dp-metropolis-93'];
+// RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+// the desert road places with no hunting grounds are now, of 0 to 249, dp-city-20 77 113 127 167 178 209 244 and dp-metropolis-70 143 168. Out: -54 -65
+// -149 and metropolis-90 -93 (crossroads), -55 (no road). In, the lowest of each size: city-167 -178 -209 -244, metropolis-70 -143.
+const NAMED_FURRIER = ['dp-city-20', 'dp-city-77', 'dp-city-113', 'dp-city-127', 'dp-city-167', 'dp-city-178', 'dp-city-209', 'dp-city-244', 'dp-metropolis-70', 'dp-metropolis-143'];
 /** B1(i)c's positive controls: furs reach these places (an entrepot route; spent hunting grounds) */
-const FURS_REACH = { 'dp-metropolis-19': 'crossroads', 'dp-metropolis-98': 'crossroads', 'dp-metropolis-143': 'crossroads', 'dp-metropolis-30': 'spent grounds', 'dp-metropolis-117': 'spent grounds' };
+// RE-KEYED 2026-12-23 (RUN 15, the cause above), the lowest of the family that shows each: crossroads -19 -143 -> -90 -93; spent grounds -117 (a
+// crossroads now) -> -271, the next of 0 to 271 after -30. A great city need not hold every house any more, so the district is searched for, not assumed.
+const FURS_REACH = { 'dp-metropolis-90': 'crossroads', 'dp-metropolis-93': 'crossroads', 'dp-metropolis-98': 'crossroads', 'dp-metropolis-30': 'spent grounds', 'dp-metropolis-271': 'spent grounds' };
 
 /** B1(i)c-2: desert port cities and metropolises (port forced) that held the district at the line, each printing isEntrepot */
 const NAMED_PORT = ['dpp-city-1', 'dpp-city-4', 'dpp-city-5', 'dpp-metropolis-0'];

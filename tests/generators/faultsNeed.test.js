@@ -53,25 +53,32 @@ const TOWNS = Object.freeze({
   // 900 that bear it at the merged line, each anchor with its own house, good and the label its need list prints (`SHORT`, below).
   // WHAT THESE ANCHORS NO LONGER PROVE (the second reader READ-BIRTH's M1 at the landing, written by the chair's hand, 2026-11-18):
   // item 0's cure is one line of `tradeListDisplay.js :: dealtInHere` (a dealing row never drops a need a live house is short
-  // of), and neither anchor holds a dealing row (r2r-town-54 has no livestock service row; the Potter's clay no row can drop):
+  // of), and neither anchor holds a dealing row (r2r-town-54, then the anchor, had no livestock service row; the Potter's clay no row can drop):
   // with that line removed, this sample stays green. No town of the 900 still bears the old claim (a dealing row beside a
   // house short of livestock), so the cure itself is guarded by the constructed record of item 0 alone; these anchors hold
   // only that a short good stands on the printed need list. A weaker claim on real towns, named as such, not the same one.
-  'r2r-town-54': ['short'], // the 720: the Butchers (3-8) short of livestock; the list prints "Livestock for meat and draft"
+  // RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement):
+  // r2r-town-54 (its Butchers are short of nothing now) -> r2r-town-9, the lowest of the family with a live house short of a good its list prints under
+  // another label; none of r2r-town-0 to -199 holds a house short of livestock.
+  'r2r-town-9': ['short'], // the 720: the Carpenters (5-15) short of timber; the list prints "Timber and building wood"
   // FR24 (2) (2026-11-18): bar0-village-famine-rand-41's common now proves the pasture whose hides feed its Tannery; the 150's anchor
   // re-keyed by identity to a house short of its good beside that good's printed label: the Potter of bar0-town-calm-rand-29
   'bar0-town-calm-rand-29': ['short'], // the 150: the Potter short of clay; the list prints "clay"
-  'r2r-city-43': ['dealt'], // the 720: a fair's livestock auction, no house short of livestock (the need stays dropped)
+  // RE-KEYED 2026-12-23 (RUN 15, the cause above): city-43 -> -360, metropolis-19 -> -160, each the lowest of its family not here already whose fair's auction answers
+  // a livestock need (city-39, -97 and -291 need it too, hold no auction, and keep it on their list)
+  'r2r-city-360': ['dealt'], // the 720: a fair's livestock auction, no house short of livestock (the need stays dropped)
   'r2r-metropolis-12': ['dealt'],
-  'r2r-metropolis-19': ['dealt'],
+  'r2r-metropolis-160': ['dealt'],
   'r2r-metropolis-91': ['dealt'], // RE-PICKED 2026-12-22 (was metropolis-25, whose fair holds no livestock auction today)
   // RE-KEYED BY IDENTITY at the landing of FAULTS-BIRTH (the chair's hand, ruling FR21, 2026-11-18): r2r-hamlet-27's dairy
   // is at work once the supply rule's second ring proves its pasture, so it holds no failed venture any more; the same claim
   // (the failed venture's own material stays on the need list) is held on a venture the merged line still bears.
   'r2r-hamlet-57': ['venture'], // the 720: the failed venture (Carpenter (part-time)) and its own timber (the need stays)
   'r2r-hamlet-21': ['poor'], // the 720: a food-secure POOR town whose need list names salt (12d)
-  'r2s-religious_conversion-town-0': ['poor'], // the 720: v1 beside "Needed, and not brought in: stone, copper ore, …" (the amendment)
-  'bar0-town-occupied-rand-13': ['poor'], // the 150: v1 beside "luxury goods, copper ore" (the amendment)
+  // RE-KEYED 2026-12-23 (RUN 15, the cause above), each the lowest of its family that is Poor, food-secure and holds a need: religious_conversion -0
+  // (needs nothing now) -> -6; occupied -13 (short of food now) -> -16
+  'r2s-religious_conversion-town-6': ['poor'], // the 720: v1 beside "Needed, and not brought in: luxury goods, …" (the amendment)
+  'bar0-town-occupied-rand-16': ['poor'], // the 150: v1 beside "stone" (the amendment)
   // the seventh read's thirty (`seeds.bar7.txt`): the atom held equal on each
   ...Object.fromEntries([45, 46, 47].flatMap((n) => ['thorp-calm', 'hamlet-calm', 'hamlet-under_siege', 'village-famine', 'village-calm', 'town-calm',
     'town-occupied', 'city-under_siege+famine', 'city-wartime', 'metropolis-calm'].map((k) => [`bar0-${k}-rand-${n}`, ['thirty']]))),
@@ -140,7 +147,7 @@ describe('FAULTS-NEED item 0: the need list keeps a need a live house is marked 
     }));
     // FR24 (1): each anchor's own house, the good its mark names and the label its need list prints, asserted exactly
     const SHORT = /** @type {Record<string, { house: string, good: string, label: string }>} */ ({
-      'r2r-town-54': { house: 'Butchers (3-8)', good: 'livestock', label: 'Livestock for meat and draft' },
+      'r2r-town-9': { house: 'Carpenters (5-15)', good: 'timber', label: 'Timber and building wood' },
       'bar0-town-calm-rand-29': { house: 'Potter', good: 'clay', label: 'clay' },
     });
     expectNoSeedFailures(collectSeedFailures(seedsOf('short'), (seed) => {

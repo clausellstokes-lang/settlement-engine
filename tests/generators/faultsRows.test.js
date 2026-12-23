@@ -45,9 +45,11 @@ const UNMET = Object.freeze([
   ['r2s-famine-town-1', LINE_C, TWIN_C], ['r2s-indebted-town-1', LINE_C, TWIN_C],
 ]);
 /** THE NEGATIVES: the fair's line drawn and the need list names no luxury (salt, gold/silver ore, livestock, stone, nothing). */
+// RE-KEYED 2026-12-23 (RUN 15; the forge's figures were set for the opening, 3d53e4737e to d4c98b156a, so every seed deals another settlement),
+// each the lowest of its family not already here: r2r-town-31 -> -28, r2r-town-54 -> -41, bar0-town-occupied-rand-31 -> -18
 const MET = Object.freeze([
-  ['r2r-town-31', LINE_A], ['r2r-town-49', LINE_A], ['r2r-town-54', LINE_A], ['r2r-town-23', LINE_B], ['bar0-town-calm-rand-28', LINE_B],
-  ['bar0-town-occupied-rand-31', LINE_C], ['bar0-town-occupied-rand-34', LINE_C],
+  ['r2r-town-28', LINE_A], ['r2r-town-49', LINE_A], ['r2r-town-41', LINE_A], ['r2r-town-23', LINE_B], ['bar0-town-calm-rand-28', LINE_B],
+  ['bar0-town-occupied-rand-18', LINE_C], ['bar0-town-occupied-rand-34', LINE_C],
 ]);
 /** UNDER SIEGE AT THE DRAW, a luxury unmet: the siege twin stands (the draw's declaration first). */
 const SIEGED = Object.freeze([['r2s-under_siege-town-2', SIEGE_A]]);
@@ -59,12 +61,14 @@ const Q2 = 'The trade in silk, spice, and precious things.';
 const QT1 = 'Fine goods of every kind, though the spice or silk the town wants never arrives.';
 const QT2 = 'Fine things are traded here, though the spice or silk the town wants does not reach it.';
 /** The need list names "spices": the twin. */
+// RE-KEYED 2026-12-23 (RUN 15, the cause above), the lowest of each family: bar0-city-wartime-rand-28 -> -54, r2r-metropolis-18 -> -93
 const Q_UNMET = Object.freeze([
-  ['r2r-city-48', Q2, QT2], ['r2s-wartime-city-0', Q2, QT2], ['bar0-city-wartime-rand-28', Q2, QT2],
-  ['r2r-city-17', Q1, QT1], ['r2r-metropolis-18', Q1, QT1], ['bar0-city-under_siege+famine-rand-29', Q1, QT1],
+  ['r2r-city-48', Q2, QT2], ['r2s-wartime-city-0', Q2, QT2], ['bar0-city-wartime-rand-54', Q2, QT2],
+  ['r2r-city-17', Q1, QT1], ['r2r-metropolis-93', Q1, QT1], ['bar0-city-under_siege+famine-rand-29', Q1, QT1],
 ]);
 /** Another good unmet (gold/silver ore, the mint's want; livestock): the line stands. */
-const Q_MET = Object.freeze([['r2r-city-30', Q2], ['r2r-metropolis-0', Q2], ['r2r-city-21', Q1], ['r2r-city-39', Q1]]);
+// RE-KEYED 2026-12-23 (RUN 15, the cause above): r2r-metropolis-0 -> -3, the lowest of its family
+const Q_MET = Object.freeze([['r2r-city-30', Q2], ['r2r-metropolis-3', Q2], ['r2r-city-21', Q1], ['r2r-city-39', Q1]]);
 
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
@@ -204,7 +208,9 @@ const FISH_KEPT_PAIRS = Object.freeze([['r2r-village-45', ZERO_CARD], ['bar0-vil
 /** The card drawn beside a live fishery ("Fresh fish retail"): the line stands. */
 const FISH_LIVE_CARD = Object.freeze(['r2r-village-2']);
 /** IDLE (the ground spent, nothing brought in; `bar8FishRows.test.js`'s own): no fish bought in, the row and its mark kept. */
-const FISH_IDLE = Object.freeze(['r2r-village-45', 'r2r-metropolis-45', 'r2s-recently_betrayed-metropolis-0']);
+// RE-KEYED 2026-12-23 (RUN 15, the cause above): r2r-metropolis-45 (it buys its fish now) -> -11, the lowest of its family with a fish market, its
+// fish ground spent and nothing brought in
+const FISH_IDLE = Object.freeze(['r2r-village-45', 'r2r-metropolis-11', 'r2s-recently_betrayed-metropolis-0']);
 /** Every fish-market shape of the thirty (45..47) and the 150 (27..41): the atom held to the row on each. */
 const FISH_SHAPES = Object.freeze(['village-famine', 'village-calm', 'town-calm', 'town-occupied', 'city-under_siege+famine', 'city-wartime', 'metropolis-calm']);
 const FISH_POP = Object.freeze(FISH_SHAPES.flatMap((sh) => [...Array.from({ length: 15 }, (_, k) => 27 + k), 45, 46, 47].map((n) => `bar0-${sh}-rand-${n}`)));
@@ -300,7 +306,8 @@ describe('FAULTS-ROWS FR20 (3): an emergent siege is read by the draw-time siege
   /** @type {Map<string, any>} */
   const BORN20 = new Map();
   /** [seed, the houses that read their siege twin]: a siege rolled by the dice (random stress), not forced. */
-  const EMERGENT = Object.freeze([['r2r-town-2069', ['Toll bridge', 'Annual fair']], ['r2r-city-2045', ['Toll bridge', 'Burial grounds and charnel house']], ['r2r-city-2122', ['Toll bridge', 'Burial grounds and charnel house']]]);
+  // RE-KEYED 2026-12-23 (RUN 15, the cause above): r2r-town-2069 -> r2r-town-967, the lowest of the family whose rolled siege both houses read
+  const EMERGENT = Object.freeze([['r2r-town-967', ['Toll bridge', 'Annual fair']], ['r2r-city-2045', ['Toll bridge', 'Burial grounds and charnel house']], ['r2r-city-2122', ['Toll bridge', 'Burial grounds and charnel house']]]);
   /** A forced siege: the draw read it, the siege twin as before. */
   const FORCED = Object.freeze([['r2s-under_siege-town-2', ['Annual fair']]]);
   /** THE SWEEP: fresh random-stress towns and cities; the law holds on each. */
