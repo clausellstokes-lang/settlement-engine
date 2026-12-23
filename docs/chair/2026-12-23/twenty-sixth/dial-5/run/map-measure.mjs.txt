@@ -1,0 +1,6 @@
+// The map's corpus measured without a write. Copy to the repository's root as .zz-map.mjs: node .zz-map.mjs <part> <of> <out.json>
+import { writeFileSync } from 'node:fs';
+import { calibrationRows, measureCalibrationRow } from './tests/fixtures/cartographyCalibrationCorpus.js';
+const [i, n, out] = [Number(process.argv[2]), Number(process.argv[3]), process.argv[4]]; const o = {};
+calibrationRows().forEach((r, k) => { if (k % n !== i) return; const { key, ...rest } = measureCalibrationRow(r); o[key] = rest; });
+writeFileSync(out, JSON.stringify(o)); console.log('done', Object.keys(o).length);

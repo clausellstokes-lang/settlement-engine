@@ -1,0 +1,14 @@
+// The seeded run of property/statecraftExposureBand. Copy to the repository's root as .zz-band.mjs: node .zz-band.mjs lit|dark; the third setting is
+// 'lit' in a COPY of the tree with EXPOSE_BASE 0.06 planted (informationStatecraft.js), never in this one.
+import { composeReaderRegion, advanceReaderCampaign, READER_NOW } from './scripts/review/readerCorpus.mjs';
+import { seatDeityBearingCase, WF0_DEITY_BEARING_CASE } from './scripts/audit/whole-world-soak-deity-fixture.mjs';
+import { SIGHT_TUNING } from './src/domain/worldPulse/informationStatecraft.js';
+const lit = process.argv[2] !== 'dark'; const seed = process.argv[3] || 'fp-read-2';
+const row = { campaignId: seed, posture: 'launch', preset: 'dramatic_campaign', goldenKey: null, seed, overlay: null, years: 20 };
+let { campaign, saves } = composeReaderRegion(row);
+({ saves } = seatDeityBearingCase(saves, WF0_DEITY_BEARING_CASE, { now: READER_NOW }));
+const rules = campaign.worldState.simulationRules;
+campaign = { ...campaign, worldState: { ...campaign.worldState, simulationRules: { ...rules, infoStatecraftEnabled: lit, informationBrokeragesEnabled: true } } };
+const kinds = {};
+await advanceReaderCampaign({ campaign, saves, years: 20, seed, onYear: (cap) => { for (const n of cap.rawWizardNewsEntries) { const k = String(n?.impactKind || n?.kind || 'unknown'); kinds[k] = (kinds[k] || 0) + 1; } } });
+console.log(seed, SIGHT_TUNING.EXPOSE_BASE, lit ? 'lit' : 'dark', 'scandals', kinds.infowar_spy_exposed || 0, 'mobilizations', kinds.war_mobilization || 0);

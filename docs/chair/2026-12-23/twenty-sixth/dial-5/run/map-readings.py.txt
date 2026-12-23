@@ -1,0 +1,11 @@
+# The readings the map's test and cartographyTuning.js pin: python3 map-readings.py.txt <stored corpus> <new corpus or parts...>
+import json, sys, math
+T = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']; old = json.load(open(sys.argv[1])); new = {}
+for p in sys.argv[2:]: new.update(json.load(open(p)))
+F = list(next(iter(old.values())))
+print('rows', len(old), len(new), 'moved', {t: sum(any(old[k][f] != new[k][f] for f in F) for k in old if old[k]['tier'] == t) for t in T})
+R = lambda t: [v for v in new.values() if v['tier'] == t]
+print('maxInstitutions', [max(v['institutions'] for v in R(t)) for t in T]); print('maxBuildings', [max(v['cartoBuildings'] for v in R(t)) for t in T])
+p = [math.floor(1000 * sum(v['cartoDupTranslate'] for v in R(t)) / sum(v['cartoBuildings'] for v in R(t)) + .5) for t in T]
+print('permille', p, 'ceilings', [math.ceil(x * 2300 / 1000) for x in p]); print('worst row', max(v['cartoRowBytes'] for v in new.values()), 'stacked', sum(v['cartoDupExact'] for v in new.values()), 'not ok', sum(v['outcome'] != 'ok' for v in new.values()))
+B = dict(thorp=8, hamlet=12, village=20, town=32, city=64, metropolis=96); print('refused by the old literals', [sum(v['institutions'] > B[t] for v in R(t)) for t in T])

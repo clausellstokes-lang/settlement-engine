@@ -1,0 +1,7 @@
+// The six digests of domain/editWorldFactResources. Copy to the root of a COPY of the tree as .zz-six.mjs and run it twice: with the live step, and with
+// EM-B2b2's own 31 lines taken out of src/generators/steps/resolveResources.js (sha256 82db709a... on 2026-12-23). The six must be the same.
+import { createHash } from 'node:crypto';
+import { censusCorpus } from './tests/helpers/generationForkCensus.js';
+import { generateSettlementPipeline as g } from './src/generators/generateSettlementPipeline.js';
+const sha = (v) => createHash('sha256').update(JSON.stringify(v)).digest('hex'); const c = censusCorpus();
+for (const i of [0, 21, 42]) { const { _seed: seed, ...config } = c[i]; const r = g(config, null, { seed, customContent: {} }); console.log(i, sha(r), sha(g(r.config, null, { seed, customContent: {} }))); }

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Everything measured, nothing written into the tree. From the repository's root: S=<scratch> OLD=<the forge tip the stored rows were taken from> bash measure.sh.txt
+: "${S:?}" "${OLD:?}"; D=docs/chair/2026-12-23/twenty-sixth/dial-5/run; R=docs/chair/2026-12-21/twenty-fifth/dial/run; H=$PWD
+git worktree add --detach -q "$S/base" "$OLD" && ln -s "$H/node_modules" "$S/base/node_modules"
+cp $R/forge-lit.mjs.txt "$S/forge-lit.mjs"; cp $R/forge-corpus.mjs.txt "$S/forge-corpus.mjs"; cp $D/map-measure.mjs.txt .zz-map.mjs
+# 1. the stored towns, old and new, under both laws: every moved field needs a named cause (compare-families, read-moved, the default reader's view)
+for p in 0 1; do node "$S/forge-lit.mjs" "$H" $p 2 "$S/l-new" & node "$S/forge-lit.mjs" "$S/base" $p 2 "$S/l-old" & done; wait
+for p in 0 1; do node "$S/forge-corpus.mjs" "$H" $p 2 "$S/f-new" & node "$S/forge-corpus.mjs" "$S/base" $p 2 "$S/f-old" & done; wait
+python3 $R/compare-families.py.txt l-old l-new "$S"; python3 $R/compare-families.py.txt f-old f-new "$S"
+# 2. the others, each by its own stage
+node scripts/audit/herald-stage.mjs . --out "$S/herald.json" & node scripts/audit/witness-stage.mjs . --out "$S/witness.json" & node scripts/prose-manifest-cells.mjs --out "$S/cells-new.json" & wait
+for p in 0 1 2; do node .zz-map.mjs $p 3 "$S/map-$p.json" & done; wait; rm .zz-map.mjs
+python3 $D/map-readings.py.txt tests/fixtures/cartography-calibration-corpus.json "$S"/map-[012].json
+node scripts/audit/refence.mjs . --produce "$S/fence.js" --header "$S/block.txt"
