@@ -508,7 +508,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               const at = itemPartAddress('crimePattern', ct);
               const described = own(at, ['desc']) ? stands(at, ['desc']) : !!desc;
               return (
-                <Entry key={i} name={<>{crimeKindShown(ct.type)}{ct.desc&&at&&<PartMarks address={at} label={ct.type} quill />}</>}>
+                <Entry key={i} name={<><MentionText text={crimeKindShown(ct.type)} />{ct.desc&&at&&<PartMarks address={at} label={ct.type} quill />}</>}>
                   {described&&<p><FieldWords part={at} field={['desc']}><MentionText text={wholeSentencesWithin(desc, 200)} /></FieldWords></p>}
                 </Entry>
               );
