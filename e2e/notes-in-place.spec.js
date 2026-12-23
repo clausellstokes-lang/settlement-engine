@@ -49,7 +49,8 @@ for (const viewport of [DESK, TABLET]) {
     await page.addInitScript((a) => { try { localStorage.setItem('settlement_mock_auth', JSON.stringify(a)); } catch { /* private mode */ } }, MAKER);
     await page.goto('/create');
     await page.getByRole('button', { name: 'Designer mode' }).click();
-    const label = page.locator('.sg-field-label', { hasText: 'Size' }).first();
+    // RE-AIMED (c1b15737a0): old, the label over a field (`.sg-field-label`); new, the label over a group of choices, the group's own name
+    const label = page.getByRole('group', { name: 'Size', exact: true }).locator('.cr-group').first();
     await expect(label, 'positive control: the Size field\'s label stands').toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole('button', { name: /^Help: / })).toHaveCount(0);
     await expect(page.locator('[role="tooltip"]')).toHaveCount(0);

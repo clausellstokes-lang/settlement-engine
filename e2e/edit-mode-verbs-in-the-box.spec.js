@@ -80,8 +80,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     // THE STRIP IS NOT DRAWN: no "Back to list"
     await expect(page.getByRole('button', { name: /Back to list/i })).toHaveCount(0);
     await expect(box.getByRole('button', { name: /Export Image/ }), 'Export Image stays withheld').toHaveCount(0);
-    expect(await page.evaluate(() => [...document.querySelectorAll('.lk-db span[title^="In draft:"]')].filter((e) => e.offsetParent).length), 'the chip in the bar').toBe(1);
-    const chips = await page.evaluate(() => [...document.querySelectorAll('main span[title^="In draft:"]')].filter((e) => e.offsetParent).length);
+    // RE-AIMED (6597eeb003, WORDS 2, group A row 11): old, the chip was found by its hover note ("In draft: ..."), which is cut; new, by its word
+    const chipsIn = (root) => page.evaluate((r) => [...document.querySelectorAll(`${r} span`)].filter((e) => e.offsetParent && e.children.length === 0 && e.textContent.trim() === 'Saved').length, root);
+    expect(await chipsIn('.lk-db'), 'the chip in the bar').toBe(1);
+    const chips = await chipsIn('main');
     expect(chips, 'the phase\'s chip once').toBe(1);
   });
 }
