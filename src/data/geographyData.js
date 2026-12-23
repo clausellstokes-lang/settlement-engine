@@ -78,7 +78,7 @@ export const TERRAIN_DATA = {
       {
         tags: [INSTITUTION_TAGS.PORT],
         modifier: 2,
-        reason: "Natural harbor access"
+        reason: "Natural harbour access"
       },
       {
         tags: [INSTITUTION_TAGS.TRADE],
@@ -103,7 +103,7 @@ export const TERRAIN_DATA = {
       {
         tags: [INSTITUTION_TAGS.MILITARY],
         modifier: 1.2,
-        reason: "Naval defense needed"
+        reason: "Naval defence needed"
       }
     ],
     mustImport: [

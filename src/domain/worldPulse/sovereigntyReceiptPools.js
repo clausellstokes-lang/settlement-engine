@@ -48,7 +48,7 @@ export const SOVEREIGNTY_RECEIPTS = Object.freeze({
     (x) => `${x.settlement} changed overlords for ${x.good}, ${x.route}, and a compact, and none of it moved a soul.`,
     'Both halls valued the bundle through their own needs and the values overlapped, which is all a bargain is.',
     'It was signed in an afternoon and will be argued about for a generation.',
-    'A town was sold. The town found out afterward.',
+    'A town was sold. The town found out afterwards.',
   ],
   sovereignty_no_trade: [
     (x) => `The machinery ran and produced nothing: ${x.counterpart} would not take what ${x.third_party} could bear to give.`,
@@ -121,7 +121,7 @@ export const SOVEREIGNTY_RECEIPTS = Object.freeze({
     (x) => `The ${x.temple} spoke about it, which it does not do about ordinary contracts.`,
     'The price was good and the standing was expensive.',
     (x) => `Some halls will not receive ${x.counterpart}'s factors this season and have not said why.`,
-    'The judgment will outlive the compact, as judgments do, and the compact was not drafted to last.',
+    'The judgement will outlive the compact, as judgements do, and the compact was not drafted to last.',
   ],
   kinship_opposes_the_sale: [
     (x) => `${x.counterpart}'s council would not sell ${x.settlement}: the founding bond outweighed the bundle, and the bundle was good.`,

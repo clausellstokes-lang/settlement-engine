@@ -641,7 +641,7 @@ const RIVAL_DESC_OF_HOST = Object.freeze([
     "A rival bloc that wants a say over supply, conscription and the army's contracts, and disputes the emergency body's hold on them."],
   [/^(Crown-appointed emergency|Emergency) body with powers over requisition, conscription, and price controls\./,
     "A rival bloc that wants a say over requisition, conscription and prices, and disputes the emergency body's powers over them."],
-  [/^Organised criminal network controls the black market and several informal revenue streams;/,
+  [/^Organi[sz]ed criminal network controls the black market and several informal revenue streams;/,
     'A rival criminal network that wants a share of the black market and its takings, and contests them with the established one.'],
   [/^External administrative body; all significant decisions require approval or reversal\./,
     "A rival bloc that wants a say over the decisions made here, and disputes the outside administration's hold on them."],

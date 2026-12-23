@@ -137,7 +137,7 @@ export const BODY_POOLS = Object.freeze({
   queued: Object.freeze([
     'Word of it is only now reaching the roads.',
     'The first whispers of it are only now on the roads.',
-    'Rumor of it has only just begun to travel.',
+    'Rumour of it has only just begun to travel.',
     'Word of it is barely abroad, and only on the nearest roads.',
   ]),
   ready: Object.freeze([
@@ -441,7 +441,7 @@ export function newsCardFace(entry, options = {}) {
  *   outcome?: { affectedSettlementIds?: unknown[]|null } | null }} PrintItem
  */
 const SUCCESSION_HEADLINE = /^Succession oath decision for (\S+)$/;
-const SUCCESSION_SUMMARY = /^Apply to disavow the oath to (\S+); dismissing or leaving it unanswered honors the oath\.$/;
+const SUCCESSION_SUMMARY = /^Apply to disavow the oath to (\S+); dismissing or leaving it unanswered honou?rs the oath\.$/;
 
 /**
  * @param {PrintItem} item

@@ -179,7 +179,7 @@ export function coupVerdictOutcomes({ resolved = [], snapshot, rng, tick = 0, wa
         summary: `The conspiracy broke against the seat. Purges and loyalty tests follow; the plotters' names are currency now.`,
         reasons: [
           verdict.reason,
-          'The contest broke in the ruling seat\'s favor.',
+          'The contest broke in the ruling seat\'s favour.',
         ],
         condition: {
           archetype: 'coup_suppressed',

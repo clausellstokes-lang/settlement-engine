@@ -48,7 +48,7 @@ export function isCriminalLine(rowOrName) {
 export function criminalLineWords(desc) {
   return typeof desc !== 'string' ? desc : desc
     .replace(/^(?:Guild-run fencing, extortion and black-market trade|Smuggling, contraband and protection rackets)(?= bring money in here)/, 'Untaxed trade, fencing and theft')
-    .replace(/(?<=unofficial channels: )(?:guild-organised fencing, extortion, and black market trade|smuggling margins, contraband networks, and protection rackets)(?=\.)/, 'untaxed trade, fencing, and criminal margins');
+    .replace(/(?<=unofficial channels: )(?:guild-organi[sz]ed fencing, extortion, and black market trade|smuggling margins, contraband networks, and protection rackets)(?=\.)/, 'untaxed trade, fencing, and criminal margins');
 }
 
 /**

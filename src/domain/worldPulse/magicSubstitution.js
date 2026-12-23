@@ -510,5 +510,5 @@ export function magicDependencySentence(settlement, substitution) {
     : band === 'marked'
       ? 'leans on the arcane houses for its table'
       : 'takes a little of its bread from the arcane houses';
-  return `${name} ${gravity}: about ${pct} percent of what it eats each day is conjured, and it lasts exactly as long as the reagents keep arriving.`;
+  return `${name} ${gravity}: about ${pct} per cent of what it eats each day is conjured, and it lasts exactly as long as the reagents keep arriving.`;
 }

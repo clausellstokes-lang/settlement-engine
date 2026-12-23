@@ -24,7 +24,7 @@ import { institutionHouseLabelShownIn } from '../../../domain/display/institutio
 
 // ── 1 · PowerTab :: CAPTURE, its labels ──
 export const CAPTURE_LABEL = Object.freeze({
-  none: 'No organised crime',
+  none: 'No organized crime',
   // row 1093 (sheet 10): the four standings in the plain words the DM's part of the page prints (dmPowerLines.js :: CAPTURE_RUNG_LABELS)
   adversarial: 'Fighting the criminals',
   equilibrium: 'Living with the criminals',

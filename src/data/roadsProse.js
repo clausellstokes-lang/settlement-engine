@@ -34,7 +34,7 @@ export const ROADS_NEWS = Object.freeze({
     summary: [
       (x) => `${x.npc} has left ${x.home} for ${x.dest} on ${x.purpose} business.`, // canonical
       (x) => `${x.npc} has taken the ${x.dest} road out of ${x.home}, sent on ${x.purpose} business.`,
-      (x) => `An envoy of ${x.home}, ${x.npc}, is abroad toward ${x.dest} on ${x.purpose} business.`,
+      (x) => `An envoy of ${x.home}, ${x.npc}, is abroad towards ${x.dest} on ${x.purpose} business.`,
       (x) => `${x.npc} of ${x.home} is on the road to ${x.dest}, carrying ${x.purpose} business.`,
     ],
   },
@@ -179,7 +179,7 @@ export const ROADS_NEWS = Object.freeze({
       (x) => `${x.npc} of ${x.home} rides to sue ${x.dest} for peace`, // canonical
       (x) => `${x.home} sends ${x.npc} to treat with ${x.dest}`,
       (x) => `A peace embassy of ${x.home} takes the road to ${x.dest}`,
-      (x) => `${x.npc} carries ${x.home}'s suit for peace toward ${x.dest}`,
+      (x) => `${x.npc} carries ${x.home}'s suit for peace towards ${x.dest}`,
     ],
     summary: [
       (x) => `${x.home} has dispatched ${x.npc} to sue ${x.dest} for peace. The suit travels down the war road.`, // canonical

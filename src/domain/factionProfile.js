@@ -178,7 +178,7 @@ const ARCHETYPE_TEMPLATES = Object.freeze({
     wants:    ['open trade routes', 'low duties', 'prevent price controls'],
     fears:    ['warehouse inspections', 'bandits on the road', 'dockworker strikes'],
     leverage: ['supply chains', 'capital reserves', 'trade contacts'],
-    vulnerabilities: ['suspected hoarding', 'price-fixing rumors'],
+    vulnerabilities: ['suspected hoarding', 'price-fixing rumours'],
     resources: { wealth: 'high',   manpower: 'medium', publicTrust: 'medium', coerciveForce: 'medium', informationAccess: 'high'   },
   },
   craft: {

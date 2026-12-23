@@ -144,7 +144,7 @@ function detectOversizedInstitutions(settlement) {
       explanation: `${inst.name} is an outsized institution for a ${tier}; it is likely sustained by external patronage, pilgrimage, or distant resources rather than local economy.`,
       consequences: [
         `${inst.name} dominates the local economy`,
-        'authority structure tilts toward the institution\'s patrons',
+        'authority structure tilts towards the institution\'s patrons',
         'visitors and pilgrims outnumber locals in season',
       ],
       // @ts-ignore -- inst.name is non-empty here: the OVERSIZED_PATTERN guard
@@ -235,7 +235,7 @@ function detectOrphanedFactionPower(settlement, profiles) {
       type: 'orphaned_faction_power',
       classification: 'rare_but_justified',
       description: `${p.name} holds power ${power} without a supporting ${label}`,
-      explanation: `${p.name} commands ${p.archetype} influence at ${power}/100, yet no ${label} appears on the settlement roster. Power is sustained by traveling clergy / mercenary contracts / external sponsorship rather than local infrastructure.`,
+      explanation: `${p.name} commands ${p.archetype} influence at ${power}/100, yet no ${label} appears on the settlement roster. Power is sustained by travelling clergy / mercenary contracts / external sponsorship rather than local infrastructure.`,
       consequences: [
         `${p.name} depends on outside support to maintain its position`,
         'a disruption of that support would collapse the faction\'s standing rapidly',

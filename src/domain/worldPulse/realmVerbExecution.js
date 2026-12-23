@@ -407,7 +407,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
       if (r.ok !== true) return refused(refuse(r.code, r.detail));
       return applied(r.worldState, [orderNews(verb,
         headlineFor(verb, args, shim),
-        `The grievance, ${WAR_REASON_CLAUSES[String(args.type)]}, is on record, and weighs toward war like any other.`,
+        `The grievance, ${WAR_REASON_CLAUSES[String(args.type)]}, is on record, and weighs towards war like any other.`,
         [String(args.fromId), String(args.toId)], nowTick, now)]);
     }
     case 'SUE_FOR_PEACE': {
@@ -690,7 +690,7 @@ export function applyRealmVerbOrder({ state, snapshot, settlementUpdates, outcom
           ...ledger,
           [key]: { ...cur, stock: round4(remaining), lastDepositTick: nowTick, deposits },
         });
-        news.push(orderNews(verb, `${nameOf(shim, actorId)} is pressed toward reconsideration`,
+        news.push(orderNews(verb, `${nameOf(shim, actorId)} is pressed towards reconsideration`,
           `Counsel and pressure wear at its resolve. For now it holds to its ${courseWords(courseKey, (id) => nameOf(shim, id), /** @type {Mut} */ (shim).settlements)}.`,
           [actorId], nowTick, now));
         return applied(withdrawn, news);

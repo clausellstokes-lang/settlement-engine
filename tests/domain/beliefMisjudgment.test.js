@@ -78,7 +78,7 @@ describe('WAVE A — misjudgment fires on a stale-belief offensive', () => {
       expect(d.metadata.misjudgment.believedStrengthBand).toBe(0);
       expect(d.metadata.misjudgment.trueStrengthBand).toBeGreaterThanOrEqual(2);
       // the receipt is legible in the candidate's reasons
-      expect(d.reasons.some((r) => /misjudgment/i.test(r))).toBe(true);
+      expect(d.reasons.some((r) => /misjudgement/i.test(r))).toBe(true);
     }
   });
 

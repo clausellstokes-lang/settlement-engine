@@ -2,20 +2,21 @@
  * houseDescBritish.test.js — SPELLING 3, GROUP (B) of the chair's ruling on the count (01:49 UTC on 2026-12-20): A HOUSE's
  * DESCRIPTION PRINTS IN THE ONE SPELLING, THE BRITISH ONE (the owner's word of 2026-12-19, the -ize ending kept), BY MEANING,
  * AT THE ONE READER (`src/domain/display/institutionDescShown.js`), and only for a line the catalogue's tables know.
- * A PRINT STEP: the stored description, the tables' keys and every lookup read as stored, before and after (rule (b) of
- * Z-32 point 4). A DM's own words, a custom house's words and the fail-closed road (no audience) print as stored.
+ * Since 2026-12-23 (the owner's word: every pool British at its source) the tables hold the British line; a settlement saved before
+ * holds the older one (`tests/fixtures/poolLinesBeforeOneSpelling.json`), and the reader finds it as the same line. A DM's own words, a custom house's words and the fail-closed road (no audience) print as stored.
  *   ARM 1. THE WALK: every line the tables hold, printed through the reader on a born town, holds no American form of the
  *          one spelling's table (`tests/lint/oneSpelling.table.json`) and no -ise form.
  *   ARM 2. BY MEANING: a floor's storey, a beast's and a hull's draught; a tale's story, the noun practice and the verb
  *          checks stay.
- *   ARM 3. BORN TOWNS, every tier, the owner's page and a reader's: every printed description is British; the record is
- *          equal before and after printing; the stored descriptions keep their American forms.
+ *   ARM 3. TOWNS SAVED BEFORE, every tier, the owner's page and a reader's: every description put back in the older spelling
+ *          prints British, letter for letter as today's line does; the record is equal before and after printing.
  *   ARM 4. AS STORED: a DM's own words, a custom house's words, no audience stated.
- *   ARM 5. THE KEYS: the tables still key their sets by the stored lines, letter for letter.
+ *   ARM 5. THE KEYS: the tables key their sets by the British lines, and hold no older one.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import TOWNS from '../fixtures/surveyFinalTowns.json';
+import BEFORE from '../fixtures/poolLinesBeforeOneSpelling.json';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { withPublicProse } from '../../src/domain/display/publicProse.js';
@@ -36,7 +37,7 @@ const americanIn = (line) => [
   ...(/\bmulti-story\b|\bdraft (horses|animals|work)\b|\bshallow draft\b|\bin the draft\b/i.test(line) ? ['draft/story'] : []),
 ];
 
-/** Every line the catalogue's tables hold. */
+/** Every line the catalogue's tables hold, and each as an older settlement stores it. */
 const tableLines = () => {
   const out = [];
   for (const tier of Object.values(institutionalCatalog)) for (const cat of Object.values(tier || {})) for (const row of Object.values(cat || {})) {
@@ -47,6 +48,8 @@ const tableLines = () => {
   }
   return [...new Set(out.map((l) => l.trim()))];
 };
+/** Today's line → the same line as it was stored before the pools were turned. @type {Map<string, string>} */
+const OLDER = new Map(BEFORE.lines.map(([was, is]) => [is.trim(), was.trim()]));
 
 /** @param {string} seed */
 const bornTown = (seed) => {
@@ -54,22 +57,29 @@ const bornTown = (seed) => {
   const town = generateSettlementPipeline(birthConfig(row.config), null, { seed: row.seed, customContent: {} });
   return withPublicProse(town, composePublicProse(town));
 };
+/** The town with every description put back as it was stored before the pools were turned. @param {any} town */
+const savedBefore = (town) => {
+  for (const inst of town.institutions) if (typeof inst.desc === 'string' && OLDER.has(inst.desc.trim())) inst.desc = OLDER.get(inst.desc.trim());
+  return town;
+};
 const SEEDS = ['dp-thorp-2', 'dp-hamlet-12', 'dp-village-0', 'dp-town-36', 'dp-city-1', 'dp-metropolis-4'];
 
 describe('SPELLING 3 (B): a house\'s description prints British at the one reader; the stored line stays', () => {
   /** @type {Record<string, any>} */ const t = {};
+  /** @type {Record<string, any>} */ const now = {};
   /** @type {Record<string, string>} */ const before = {};
   /** @type {string[]} */ let lines = [];
   /** @type {Map<string, string>} */ const walked = new Map();
   beforeAll(async () => {
     await loadGenerationLawPayloads();
-    for (const seed of SEEDS) { t[seed] = bornTown(seed); before[seed] = JSON.stringify(t[seed]); }
-    lines = tableLines();
+    for (const seed of SEEDS) { t[seed] = savedBefore(bornTown(seed)); now[seed] = bornTown(seed); before[seed] = JSON.stringify(t[seed]); }
+    const today = tableLines();
+    lines = [...today, ...today.filter((l) => OLDER.has(l)).map((l) => /** @type {string} */ (OLDER.get(l)))];
     const town = t['dp-town-36'];
     for (const desc of lines) walked.set(desc, institutionDescShown({ name: 'A house', desc }, town, { audience: 'owner' }));
   }, 240000);
 
-  it('ARM 1: every line the tables hold prints with no American form (not vacuous: the tables hold them)', () => {
+  it('ARM 1: every line the tables hold prints with no American form (not vacuous: the older lines hold them)', () => {
     const stored = lines.filter((l) => americanIn(l).length);
     expect(stored.length).toBeGreaterThan(60);
     const left = [...walked].filter(([, shown]) => americanIn(shown).length).map(([l, shown]) => `${americanIn(shown).join(',')} :: ${shown}`);
@@ -88,22 +98,22 @@ describe('SPELLING 3 (B): a house\'s description prints British at the one reade
     expect(shown.some((s) => /\bDefence\b|\bdefence\b/.test(s))).toBe(true);
   });
 
-  it('ARM 3: born towns, every tier, both audiences: printed British; the record unmoved; the stored words kept', () => {
+  it('ARM 3: towns saved before, every tier, both audiences: printed British, letter for letter as the line of today; the record unmoved', () => {
     let storedAmerican = 0;
     const left = [];
     expectNoSeedFailures(collectSeedFailures(SEEDS, (seed) => {
       const town = t[seed];
-      for (const inst of town.institutions) {
+      for (const [at, inst] of town.institutions.entries()) {
         if (typeof inst.desc !== 'string' || !inst.desc.trim()) continue;
         if (americanIn(inst.desc).length) storedAmerican++;
         for (const audience of /** @type {const} */ (['owner', 'reader'])) {
           const shown = institutionDescShown(inst, town, { audience });
-          if (americanIn(shown).length) left.push(`${seed} ${audience} ${inst.name}: ${shown}`);
+          if (americanIn(shown).length || shown !== institutionDescShown(now[seed].institutions[at], now[seed], { audience })) left.push(`${seed} ${audience} ${inst.name}: ${shown}`);
         }
       }
       expect(JSON.stringify(town), `${seed}: the record is unmoved by printing`).toBe(before[seed]);
     }), 'each born town prints British and its record is unmoved');
-    expect(storedAmerican, 'not vacuous: the stored descriptions keep their American forms').toBeGreaterThan(5);
+    expect(storedAmerican, 'not vacuous: the stored descriptions are in their American forms').toBeGreaterThan(5);
     expect(left).toEqual([]);
   });
 
@@ -118,11 +128,12 @@ describe('SPELLING 3 (B): a house\'s description prints British at the one reade
     expect(institutionDescShown({ name: 'A house', desc: known }, town, { audience: 'owner' })).not.toBe(known); // the control: printed British
   });
 
-  it('ARM 5: the tables key their sets by the stored lines, letter for letter', () => {
+  it('ARM 5: the tables key their sets by the British lines, and hold no older one', () => {
     const keys = [DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS, DESC_VARIANT_DECLARATIONS, DESC_VARIANT_COLOUR_DECLARATIONS].flatMap((o) => Object.keys(o));
-    expect(keys.some((k) => /\bmonopolise\b/.test(k))).toBe(true);
-    expect(keys.some((k) => /\bMulti-story\b/.test(k))).toBe(true);
-    expect(keys.some((k) => /\bdraft horses\b/.test(k))).toBe(true);
-    expect(lines.some((l) => /\bdraft horses\b/.test(l))).toBe(true);
+    expect(keys.some((k) => /\bmonopolize\b/.test(k))).toBe(true);
+    expect(keys.some((k) => /\bMulti-storey\b/.test(k))).toBe(true);
+    expect(keys.some((k) => /\bdraught horses\b/.test(k))).toBe(true);
+    expect(tableLines().some((l) => /\bdraught horses\b/.test(l))).toBe(true);
+    expect([...keys, ...tableLines()].filter((l) => americanIn(l).length)).toEqual([]);
   });
 });

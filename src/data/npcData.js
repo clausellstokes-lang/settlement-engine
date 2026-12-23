@@ -118,7 +118,7 @@ export const SPEECH_PATTERNS = [
   "Defaults to numbers and specifics: 'three days', never 'some days'",
   "Refers to past events as though they're common knowledge",
   'Uses softening phrases that make every statement sound like a question',
-  'Swears colourfully but apologises immediately after',
+  'Swears colourfully but apologizes immediately after',
   'Speaks in analogies and metaphors, even when clarity would serve better',
   'Drops to a near-whisper when saying something important',
   "Repeats key words for emphasis: 'The contract. The contract is clear'",
@@ -808,7 +808,7 @@ export const NPC_FACTION_GOALS = {
   Inquisitor: [
     {
       short: 'Confirm or deny specific heresy accusations against a prominent citizen',
-      long: 'Dismantle an actual organised heretical network, not chase rumours',
+      long: 'Dismantle an actual organized heretical network, not chase rumours',
       driven_by: 'justice',
       colour: true,
     },
@@ -963,7 +963,7 @@ export const NPC_FACTION_GOALS = {
       colour: true,
     },
     {
-      short: 'Fulfil a large dangerous commission while minimising the chance of explosion',
+      short: 'Fulfil a large dangerous commission while minimizing the chance of explosion',
       long: "Publish findings that will outlast the potions they've spent their life brewing",
       driven_by: 'knowledge',
       colour: true,
@@ -971,7 +971,7 @@ export const NPC_FACTION_GOALS = {
   ],
   'Tavern Owner': [
     {
-      needs: ['hospital'], short: 'Manage the fallout from a brawl last week that left a local merchant hospitalised', // CENSUS-4b: the ledger's declaration (docs/census/declarations/npcData.NPC_FACTION_GOALS.json)
+      needs: ['hospital'], short: 'Manage the fallout from a brawl last week that left a local merchant hospitalized', // CENSUS-4b: the ledger's declaration (docs/census/declarations/npcData.NPC_FACTION_GOALS.json)
       long: "Pay off the building and own it outright before they're too old to work it",
       driven_by: 'wealth',
     },
@@ -985,7 +985,7 @@ export const NPC_FACTION_GOALS = {
   'Sage/Scholar': [
     {
       short: 'Verify a specific historical claim before publishing it (one source contradicts all others)',
-      long: "Complete the comprehensive work they've spent thirty years building toward",
+      long: "Complete the comprehensive work they've spent thirty years building towards",
       driven_by: 'knowledge',
       colour: true,
     },
@@ -1033,7 +1033,7 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
   any: {
     criminal: [
       {
-        secret: 'Has been embezzling from the organisation they oversee for three years',
+        secret: 'Has been embezzling from the organization they oversee for three years',
         stakes: 'Exposure means disgrace, legal prosecution, and enemies who feel personally betrayed',
       },
       {
@@ -1076,7 +1076,7 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
       },
       {
         secret: 'Suffering from an illness they expect to kill them within two years',
-        stakes: 'Rivals would move against them immediately if they knew; dependents would panic',
+        stakes: 'Rivals would move against them immediately if they knew; dependants would panic',
       },
       {
         secret: 'Deeply in debt to a creditor who owns the debt as leverage, not income',
@@ -1110,7 +1110,7 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
       },
       {
         secret: "Knows the settlement's most important legal document was fraudulently created",
-        stakes: 'Revealing it destabilises everything; not revealing it makes them complicit',
+        stakes: 'Revealing it destabilizes everything; not revealing it makes them complicit',
       },
       {
         secret: 'Has been delaying vital information from reaching the decision-makers',
@@ -1297,7 +1297,7 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
       },
       {
         secret: 'Has been selling patrol routes and schedules to someone outside the settlement',
-        stakes: 'People have already died as a result; they are rationalising this as survivable',
+        stakes: 'People have already died as a result; they are rationalizing this as survivable',
       },
       {
         secret: 'Has been skimming from military supply budgets for years through a trusted subordinate',
@@ -1305,7 +1305,7 @@ export const NPC_CRIMINAL_SECRETS_BY_HOLDER = {
       },
       {
         secret:
-          'Was ordered to commit an atrocity and complied, and has since risen in the organisation that ordered it',
+          'Was ordered to commit an atrocity and complied, and has since risen in the organization that ordered it',
         stakes: 'The order came from someone senior; exposure implicates both of them',
       },
     ],
@@ -1734,7 +1734,7 @@ export const NPC_FACTION_LOYALTY = {
     'They took the blame for something small long ago, and it is now being counted as the first of several.',
   ],
   small_settlement: [
-    { text: 'Everyone in the settlement is behaving slightly differently toward a visitor from outside. Not unfriendly, careful.', excludes: ['crisis: under_siege', 'crisis: plague_onset'] }, // TAIL-TIES-2 (the inheritor of (T7)'s walk; the chair's ruling (T3)): an outsider comes only where the roads are open
+    { text: 'Everyone in the settlement is behaving slightly differently towards a visitor from outside. Not unfriendly, careful.', excludes: ['crisis: under_siege', 'crisis: plague_onset'] }, // TAIL-TIES-2 (the inheritor of (T7)'s walk; the chair's ruling (T3)): an outsider comes only where the roads are open
     'There is a building no one talks about, goes into, or mentions. It is clearly maintained. No one will say by whom.',
     'The oldest resident refuses to speak about a specific year. Others confirm the year exists. No one remembers what happened.',
     'Something is left at the crossroads each new moon. No one admits to leaving it. It is always gone by morning.',
@@ -1782,7 +1782,7 @@ export const NPC_SECRETS = {
       driven_by: 'power',
     },
     {
-      short: 'Consolidate their position before rivals can organise',
+      short: 'Consolidate their position before rivals can organize',
       long: 'Die having made this place meaningfully better',
       driven_by: 'reform',
     },
@@ -2555,8 +2555,8 @@ export const STRESS_ECONOMIC_EFFECTS = {
         twin: (r, s) => `${s.name} spent seven years at ${r.name}'s side. Half of the people ${s.name} deals with first came through ${r.name}'s door.` },
       { line: (r, s) => `${r.name} vouched for ${s.name} when nobody else would. ${s.name}'s first post came from that word.`, colour: true },
       { line: (r, s) =>
-        `${s.name} still uses ${r.name}'s methods and ${r.name}'s ledger format. Everyone who sees ${s.name}'s work recognises the teacher.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325)
-        twin: (r, s) => `${s.name} still keeps ${r.name}'s hours and ${r.name}'s ledger format. Everyone who deals with ${s.name} recognises the teacher.` },
+        `${s.name} still uses ${r.name}'s methods and ${r.name}'s ledger format. Everyone who sees ${s.name}'s work recognizes the teacher.`, colour: true, sharedTrade: true, // BAR3-PEOPLE (C22325)
+        twin: (r, s) => `${s.name} still keeps ${r.name}'s hours and ${r.name}'s ledger format. Everyone who deals with ${s.name} recognizes the teacher.` },
       { line: (r, s) => `${r.name} named ${s.name} as successor in front of witnesses. The formal handover has not happened.`, successor: true, sharedPlace: true, // BAR4-PEOPLE (P1, C41801; the chair's TI1): a successor only where the place can pass (`pairPlace.js :: pairSharesPlaceOf`)
         // BAR4-CLOSE-SWEEP (the chair's PD1, 2026-11-16): ITS TWIN where the pair shares no place (as desc 3, 4, 6 carry theirs), so the
         // pool keeps its eight lines for every pair; the twin names no successor (`successor` is the line's, never the twin's)
@@ -2701,7 +2701,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
     label: 'Genuine Respect',
     desc: pairProse('d', [
       { line: (r, s) =>
-        `${r.name} and ${s.name} have each watched the other do good work. They argue, but each trusts the other's judgment in their own field.`, colour: true, trust: 'full' }, // BAR2-PEOPLE (PP4)
+        `${r.name} and ${s.name} have each watched the other do good work. They argue, but each trusts the other's judgement in their own field.`, colour: true, trust: 'full' }, // BAR2-PEOPLE (PP4)
       { line: (r, s) =>
         `${r.name} and ${s.name} disagree often and trust completely. Each has watched the other be right at cost, and neither forgets it.`, colour: true, trust: 'full' }, // BAR2-PEOPLE (PP4)
       { line: (r, s) =>
@@ -2808,7 +2808,7 @@ export const STRESS_ECONOMIC_EFFECTS = {
       { line: (r, s) =>
         `${r.name}'s rivals have learned that ${s.name} is family, and have started asking ${s.name} questions.`, colour: true },
       { line: (r, s) =>
-        `The family has asked ${r.name} and ${s.name} to end their quarrel before the next feast. Neither will apologise first.`, crisis: ['any'] }, // BAR5-THINGS (LAW 5): the next feast is a day of the calendar, which no crisis takes away
+        `The family has asked ${r.name} and ${s.name} to end their quarrel before the next feast. Neither will apologize first.`, crisis: ['any'] }, // BAR5-THINGS (LAW 5): the next feast is a day of the calendar, which no crisis takes away
     ]),
     type: 'family',
   },

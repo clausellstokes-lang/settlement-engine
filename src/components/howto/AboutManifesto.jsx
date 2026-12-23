@@ -143,7 +143,7 @@ export default function AboutManifesto() {
       <Band id={anchorFor('time')} title="When time passes">
         <UnderDevelopmentMark doors={[DOOR.REALM, DOOR.CUSTOM_CONTENT]} block />
         <p>On its own, a settlement stays as you left it. In the Realm, the map your settlements share, you can let time run, and the Chronicle records what changed and why. Burn the granary there and food runs shorter, and so does trust in the council.</p>
-        <p>Neighbours trade there, and quarrel. A war drains the economy, which weakens the settlement, which pushes it back toward peace. No named character dies of it: that story is yours to tell.</p>
+        <p>Neighbours trade there, and quarrel. A war drains the economy, which weakens the settlement, which pushes it back towards peace. No named character dies of it: that story is yours to tell.</p>
         <p>All of this comes with <A href="/pricing">Cartographer</A>, the paid plan. So do gods, guilds and goods of your own{surveyorButtonShown() ? '' : ', and the Surveyor, the AI you ask about a settlement'}. The <A href="/roadmap">Roadmap</A> says what else is being built.</p>
       </Band>
 

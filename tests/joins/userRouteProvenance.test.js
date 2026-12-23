@@ -190,7 +190,7 @@ describe('the public projection learns nothing new', () => {
         relationshipTo: 'save-existing',
         localRelationshipRole: 'trade_partner',
         displayRelationshipType: 'trade_partner',
-        description: 'Generated with trade partner standing toward Elsewhere.',
+        description: 'Generated with trade partner standing towards Elsewhere.',
         bidirectional: true,
       }],
     };

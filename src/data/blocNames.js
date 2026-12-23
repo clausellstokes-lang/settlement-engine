@@ -110,7 +110,7 @@ export const BLOCS = Object.freeze([
   bloc({ was: "The Soldiers' League", of: 'military' }),
   bloc({ was: "The Watchmen's Company", name: "The Watchmen's Circle", of: 'military' }),
   bloc({ was: 'The Mercenary Compact', of: 'military' }),
-  bloc({ was: 'Joint Defense Compact (with {n})', name: 'The Defence Compact with {n}', of: 'military', plural: false }),
+  bloc({ was: 'Joint Defence Compact (with {n})', name: 'The Defence Compact with {n}', of: 'military', plural: false }),
   bloc({ was: '{n} Garrison Overseer', name: 'The {n} Garrison Officers', of: 'military' }),
   bloc({ was: '{n} Intelligence Agents (embedded)', of: 'military' }),
   bloc({ was: '{n} Deep Cover Operatives', of: 'military' }),

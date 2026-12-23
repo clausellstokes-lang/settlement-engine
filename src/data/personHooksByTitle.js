@@ -108,7 +108,7 @@ export const PERSON_HOOKS_BY_TITLE = Object.freeze({
     'Letters for one house are arriving opened and resealed, and it is happening under their roof.',
     'A sealed packet has sat unclaimed for a year, and someone has just offered to buy it.',
     'One of their riders has been carrying private letters on the side, for a price.',
-    'A letter has arrived for someone who died here ten years ago, in a hand the family recognises.',
+    'A letter has arrived for someone who died here ten years ago, in a hand the family recognizes.',
   ],
   'the collier': [
     'The charcoal they sold has been cut with damp wood, and the smiths are refusing to pay.',
@@ -142,7 +142,7 @@ export const PERSON_HOOKS_BY_TITLE = Object.freeze({
   ],
   'the master fishmonger': [
     'Fish is being sold in the market cheaper than they can buy it, and nobody knows where it comes from.',
-    'A buyer has been taking the whole catch every morning before the stalls open, paying in coin nobody recognises.',
+    'A buyer has been taking the whole catch every morning before the stalls open, paying in coin nobody recognizes.',
     'Their scales have been tampered with, and the customers are blaming them.',
     'Someone has been leaving spoiled fish at their stall overnight, and the customers think it is their stock.',
   ],

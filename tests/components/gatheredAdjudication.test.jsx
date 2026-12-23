@@ -186,7 +186,7 @@ describe('ACCESSIBILITY — a real modal, rulable from the keyboard', () => {
     const dialog = screen.getByRole('dialog');
     expect(dialog.getAttribute('aria-modal')).toBe('true');
     const labelId = dialog.getAttribute('aria-labelledby');
-    expect(document.getElementById(labelId).textContent).toBe('The realm awaits your judgment');
+    expect(document.getElementById(labelId).textContent).toBe('The realm awaits your judgement');
   });
 
   test('focus moves INSIDE the dialog when it opens', async () => {
@@ -228,7 +228,7 @@ describe('THE HERALD POINTER — a line, not a second desk', () => {
   test('the adjudication door states the count the screen would list', () => {
     render(<HeraldAdjudication campaign={campaign()} />);
     const pointer = screen.getByTestId('adjudication-pointer');
-    expect(pointer.textContent).toContain('Three matters await the realm’s judgment.');
+    expect(pointer.textContent).toContain('Three matters await the realm’s judgement.');
   });
 
   test('the door carries NO per-item work surface', () => {
@@ -246,7 +246,7 @@ describe('THE HERALD POINTER — a line, not a second desk', () => {
   test('the door re-opens the gathered screen', () => {
     const onOpen = vi.fn();
     render(<HeraldAdjudication campaign={campaign()} onOpenGatheredDocket={onOpen} />);
-    fireEvent.click(screen.getByTitle('Open the matters awaiting judgment'));
+    fireEvent.click(screen.getByTitle('Open the matters awaiting judgement'));
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
 
@@ -261,6 +261,6 @@ describe('THE HERALD POINTER — a line, not a second desk', () => {
     // gathered screen lists, or the DM is told two matters wait and finds three.
     render(<HeraldAdjudication campaign={campaign()} focusId="nowhere" focusName="Nowhere" />);
     expect(screen.getByTestId('adjudication-pointer').textContent)
-      .toContain('Three matters await the realm’s judgment.');
+      .toContain('Three matters await the realm’s judgement.');
   });
 });

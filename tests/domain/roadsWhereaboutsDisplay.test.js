@@ -32,7 +32,7 @@ describe('roads whereabouts display (§12)', () => {
     expect(whereaboutsBadge(wa('hostage'))).toBe('Held');
     expect(whereaboutsBadge(wa('returning'))).toBe('Returning');
     expect(whereaboutsBadge(wa('visiting'))).toBe('Away');
-    expect(whereaboutsBadge(wa('traveling'))).toBe('Traveling');
+    expect(whereaboutsBadge(wa('traveling'))).toBe('Travelling');
     expect(whereaboutsBadge(null)).toBeNull();
   });
 

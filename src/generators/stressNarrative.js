@@ -224,7 +224,7 @@ const RENDERERS = {
   slave_revolt: (name, _roll, facts) =>
     "The enslaved population of " +
     (name || "the settlement") +
-    " has organised. What began as work stoppages and passive resistance has moved into open defiance. " +
+    " has organized. What began as work stoppages and passive resistance has moved into open defiance. " +
     (facts && atomHolds('tier: ≥ village', facts) === false ? "Those set to work have downed tools and will not take them up again." : "Whole work gangs have downed tools and will not take them up again.") +
     " The governing authority's first response was inadequate. Its second response is still being decided.",
 

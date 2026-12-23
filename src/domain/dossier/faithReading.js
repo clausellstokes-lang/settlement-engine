@@ -486,7 +486,7 @@ export function faithLinesOf(reading, { tierNoun = null } = {}) {
     const clericNoun = String(cleric?.role || '').replace(/^the\s+/i, ''); // M-1b: the role carries its article
     if (cleric) out.push(cleric.name ? `${cleric.name}, the ${clericNoun}, lives here.` : `A ${clericNoun} lives here.`);
   } else if (faithHasChurchEvidence(reading)) {
-    out.push(`No house of worship stands in ${place}, but the faith is organised here.`);
+    out.push(`No house of worship stands in ${place}, but the faith is organized here.`);
     if (cleric) out.push(clericLead(cleric));
   } else {
     return Object.freeze([quietOf(reading.dial, reading.shrine)]);

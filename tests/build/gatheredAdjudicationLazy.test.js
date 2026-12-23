@@ -46,7 +46,7 @@ const SCREEN_MODULE = './GatheredAdjudication.jsx';
 // Reader-facing strings minted in exactly one source module each. String literals
 // survive minification, so each is a stable fingerprint of its module. Picking a
 // sentence the OTHER module cannot legitimately contain is the whole skill here.
-const SCREEN_FINGERPRINT = 'The realm awaits your judgment';
+const SCREEN_FINGERPRINT = 'The realm awaits your judgement';
 const OVERLAYS_FINGERPRINT = 'Import this image as the map?';
 
 /** Every `from './x.js'` / `from './x.jsx'` STATIC specifier in a source file. */

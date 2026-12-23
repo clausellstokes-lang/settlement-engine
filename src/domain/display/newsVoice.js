@@ -123,7 +123,7 @@ export const VOICE_LINES = Object.freeze({
       'The threatened war never came to the sword; the levy stands down, grumbling.',
       'The muster is dismissed. The threatened war never marched, and the horns fall quiet unblooded.',
       'Whatever gathered at the borders has thought better of it; the walls are unmanned and the drums put away.',
-      'The alarm came to nothing. No steel was drawn, and the town returns to its plows.',
+      'The alarm came to nothing. No steel was drawn, and the town returns to its ploughs.',
       'The war-banners are rolled away unstained, and the whetstones go back to their pegs.',
       'The feared army melted from the marches before a blow fell, and the fear along the border has passed.',
       'The quarrel cooled without bloodshed, and the pikes are stacked in the tithe-barn once more.',
@@ -142,7 +142,7 @@ export const VOICE_LINES = Object.freeze({
       'Something has stirred the congregation, and the priests are hurrying to lead what they did not start.',
     ]),
     impact: Object.freeze([
-      'The fervor has taken the town; every knee is bent and every voice raised to one name.',
+      'The fervour has taken the town; every knee is bent and every voice raised to one name.',
       'The faith has broken over the people like a wave. The temples overflow and the doubters have gone silent.',
       'What began in the temples has spilled into the streets, and the devout preach on every corner.',
       'The revival is in full flood, and the priests can scarcely keep up with it.',
@@ -153,9 +153,9 @@ export const VOICE_LINES = Object.freeze({
     ]),
     relief: Object.freeze([
       'The pilgrims disperse; whatever moved the faithful has, for now, moved on.',
-      'The fervor has cooled to embers, and the temples keep their ordinary hours once more.',
+      'The fervour has cooled to embers, and the temples keep their ordinary hours once more.',
       'The great devotion has passed its peak; the roads empty and the bells ring on their proper hours.',
-      'Calm returns to the altars. The people have prayed their fill and gone back to their labors.',
+      'Calm returns to the altars. The people have prayed their fill and gone back to their labours.',
       'The processions grow shorter, and the crossroad shrines are left to the wind and the sparrows.',
       'The wandering preacher has moved on down the road, and the congregation settles to its old quiet worship.',
       'The crowds at the altars thin, and the people keep their faith at home again.',
@@ -195,7 +195,7 @@ export const VOICE_LINES = Object.freeze({
     ]),
     relief: Object.freeze([
       'The roads run sweet again: the missing goods came in on the last convoy.',
-      'The wagons are rolling once more; the stalls fill and the prices ease back toward reason.',
+      'The wagons are rolling once more; the stalls fill and the prices ease back towards reason.',
       'The shortage has broken. The caravans are through and the stalls are full again.',
       'Plenty returns to the market roads, and the guilds are at ease again.',
       'The wharves are busy from dawn, and the weigh-house scales are in use all day once more.',
@@ -227,7 +227,7 @@ export const VOICE_LINES = Object.freeze({
     ]),
     impact: Object.freeze([
       'The plague has come; the sick lie in their homes and the bells toll for the dead.',
-      'Fever burns through the streets in earnest, and the healers labor day and night against it.',
+      'Fever burns through the streets in earnest, and the healers labour day and night against it.',
       'The sickness has taken hold, and quarantine falls over the quarter like a shroud.',
       'Pestilence walks openly now; the pyres are lit and the living tend the dying as best they can.',
       'The sick-houses are full to the doors, and the healers have long since run short of herbs and sleep alike.',
@@ -311,7 +311,7 @@ export const VOICE_LINES = Object.freeze({
       'Word comes of villages emptied upcountry, their folk streaming this way with carts and children and little else.',
       'The country braces for a tide of newcomers, and the council argues welcome against wariness late into the night.',
       'Strangers appear at the gates in ones and twos, the first drops of a flood the roads promise to bring.',
-      'A hard season somewhere else has set a whole people walking, and their road runs straight toward the country.',
+      'A hard season somewhere else has set a whole people walking, and their road runs straight towards the country.',
     ]),
     impact: Object.freeze([
       'The newcomers have arrived in their hundreds; the markets swell, the rents climb, and the old families grumble.',
@@ -525,7 +525,7 @@ export const VOICE_LINES = Object.freeze({
       'The souring of old memories never took; the country recalls its benefactors as it always did, gratitude intact.',
       'The doubt about the grain years came to nothing, and a gift long called a gift is a gift still.',
       'The second thoughts guttered out before they caught, and old favours are remembered exactly as they always were.',
-      'The warmth that crept toward an old enemy cooled again, and the grudge is remembered as plainly as ever.',
+      'The warmth that crept towards an old enemy cooled again, and the grudge is remembered as plainly as ever.',
       'Whatever began to reread the long peace thought better of it, and the past keeps the meaning it was given.',
       'The whispered recasting of an old alliance faded unspoken, and the country\'s memory holds its familiar shape.',
       'The old bargain is neither cursed anew nor blessed at last; the country simply lets it lie as it always lay.',
@@ -542,7 +542,7 @@ export const VOICE_LINES = Object.freeze({
 export const VOICE_FLOOR = Object.freeze({
   war: Object.freeze([
     'Word of the war moves along the front, and the town listens for the drums.',
-    'The matter of arms stands unsettled, and every ear is turned toward the marches.',
+    'The matter of arms stands unsettled, and every ear is turned towards the marches.',
     'News of the fighting passes hand to hand, and the watch keeps a wary eye on the road.',
   ]),
   faith: Object.freeze([

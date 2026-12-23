@@ -411,7 +411,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
         'Get {house} excused from one tax or levy this season.',
         'Make sure no new rule from those who govern costs {house} anything this season.',
         'Win {house} first call on any help those who govern can give this season.',
-        'Have the old rights of {house} read out and recognised before anyone challenges them.',
+        'Have the old rights of {house} read out and recognized before anyone challenges them.',
       ]),
       long: cell([
         'Secure rights for {house} that will outlast whoever governs now.',
@@ -821,7 +821,7 @@ export const GOAL_FAMILY_LINES = Object.freeze({
     serve_greed: Object.freeze({
       short: cell([
         'Do what {handler} asks this season, and collect the payment from {guild}.',
-        'Steer one more piece of business toward {guild}, for a share of the profit.',
+        'Steer one more piece of business towards {guild}, for a share of the profit.',
         'Keep taking money from {guild} without anyone asking where it comes from.',
         'Do {handler} the next favour quickly, and ask for more coin in return.',
         'Prove to {handler} that they are worth a bigger cut.',

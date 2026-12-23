@@ -184,7 +184,7 @@ function WarBlock({ war, nameFor, unitAbroad = false }) {
       {exhaustionRaw > 0 && (
         <Line strong="War weariness.">
           {exhaustionBand.charAt(0).toUpperCase() + exhaustionBand.slice(1)}.
-          {exhaustionBand === 'near peace' && <span className="lk-war-quiet">{' '}The worst of the fighting is over, and the settlement leans toward peace.</span>}
+          {exhaustionBand === 'near peace' && <span className="lk-war-quiet">{' '}The worst of the fighting is over, and the settlement leans towards peace.</span>}
           {exhaustionBand === 'exhausted' && <span className="lk-war-quiet">{' '}Sustained fighting is pushing it to sue for peace.</span>}
         </Line>
       )}
@@ -263,8 +263,8 @@ function MusterBlock({ musterLine, armyStatus, martial }) {
 const ROLE_WORD = Object.freeze({
   [ARMY_ROLES.MARCH]: 'marching on',
   [ARMY_ROLES.REINFORCEMENT]: 'reinforcing',
-  [ARMY_ROLES.RETREAT]: 'retreating toward',
-  [ARMY_ROLES.CONVOY]: 'carried by sea toward',
+  [ARMY_ROLES.RETREAT]: 'retreating towards',
+  [ARMY_ROLES.CONVOY]: 'carried by sea towards',
   [ARMY_ROLES.BLOCKADE]: 'blockading',
 });
 

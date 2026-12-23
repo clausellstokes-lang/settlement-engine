@@ -67,7 +67,7 @@
       "lines": [
         {
           "lineId": "CONDITION_ARCHETYPE_TEMPLATES.war_pressure.description",
-          "text": "Conflict is reshaping defenses, trade, and public expectations.",
+          "text": "Conflict is reshaping defences, trade, and public expectations.",
           "needs": [],
           "excludes": [],
           "crisis": null,
@@ -577,7 +577,7 @@
       "lines": [
         {
           "lineId": "CONDITION_ARCHETYPE_TEMPLATES.regional_information_shock.description",
-          "text": "News, rumor, or panic from a connected settlement is shaping local politics.",
+          "text": "News, rumour, or panic from a connected settlement is shaping local politics.",
           "needs": [],
           "excludes": [],
           "crisis": null,

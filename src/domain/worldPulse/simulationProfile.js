@@ -87,7 +87,7 @@ export const PROFILE_COERCION_LAWS = Object.freeze([
         ? {
           key: 'politicalAutonomy', from: input.politicalAutonomy, to: canonical.politicalAutonomy,
           kind: 'stored', law: 'autonomy_derived_from_legacy_flag',
-          message: 'That autonomy setting is not recognised; the realm keeps its current approval custom.',
+          message: 'That autonomy setting is not recognized; the realm keeps its current approval custom.',
         }
         : null
     ),
@@ -279,7 +279,7 @@ const CHANGE_PHRASES = {
   infoMode: value => ({
     omniscient: 'all news is now true and immediate',
     perfect_delayed: 'news now travels. True, but only as fast as the roads',
-    unreliable: 'news now travels and twists: distance breeds rumor',
+    unreliable: 'news now travels and twists: distance breeds rumour',
     full: 'each power now believes its own version. News travels, twists, and is reconciled from many tellings',
   })[/** @type {string} */ (value)] || 'the realm follows a new custom of news',
   majorChangesRequireProposal: value => (value

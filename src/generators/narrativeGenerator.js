@@ -293,7 +293,7 @@ export const genArrivalDetail = (
         "grew from a prospectors' camp into something permanent when the gems didn't run out as quickly as expected",
       ],
       wool: [
-        'began when a merchant realised the local sheep produced finer wool than anything available on the open market',
+        'began when a merchant realized the local sheep produced finer wool than anything available on the open market',
         'grew around a sheep run whose owner had the rare good sense to also build a mill and a market',
       ],
       livestock: [
@@ -329,7 +329,7 @@ export const genArrivalDetail = (
       'three or four families who agreed to try wintering together and never stopped',
       // R2-CODE-A-3 (the increment's ww-53): it read "a miller who built a mill and found customers before they found customers", garbled, in hamlets that hold no mill; the founder is picked with no roster in reach, so the line names no house
       'a household that settled first and found others following it in',
-      'a retired tradesperson whose skills attracted dependents',
+      'a retired tradesperson whose skills attracted dependants',
       'a small religious community whose members drifted into secular life over two generations',
     ],
     village: [
@@ -340,7 +340,7 @@ export const genArrivalDetail = (
       'a community of tradespeople who left a larger settlement under contested circumstances',
     ],
     town: [
-      'merchants recognising economic potential before anyone else did',
+      'merchants recognizing economic potential before anyone else did',
       'a noble granted lands by the crown with the resources to develop them',
       'military veterans given land grants who brought their skills with them',
       'a merchant consortium that needed a waypoint and decided to own it',

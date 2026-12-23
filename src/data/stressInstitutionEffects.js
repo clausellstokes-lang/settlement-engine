@@ -86,7 +86,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
       excludes: ["ruler: lord","ruler: occupier"],
     },
     {
-      secret: "Authorised an illegal sortie that failed. Five people died and no record was kept",
+      secret: "Authorized an illegal sortie that failed. Five people died and no record was kept",
       stakes: "{npc} survived it. They know, and they've been drinking heavily ever since",
       needs: ["other npc"],
       holder: COMMAND_HOLDER, // BAR8 K-PEOPLE (14f, C6865): a sortie is a command's
@@ -171,7 +171,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
     },
     {
       secret:
-        "Their position under the occupation exists because they helped legitimise the takeover (a public statement they made in the first week)",
+        "Their position under the occupation exists because they helped legitimize the takeover (a public statement they made in the first week)",
       stakes: "They were told it was just paperwork. They knew it wasn't",
     },
     {
@@ -220,7 +220,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
   indebted: [
     {
       secret:
-        "The debt was not authorised by the council. They signed alone under pressure and have been hiding it for two years",
+        "The debt was not authorized by the council. They signed alone under pressure and have been hiding it for two years",
       stakes: "{faction} {power|is|are} about to discover this in the accounts they requested",
       excludes: ["ruler: lord","ruler: occupier"],
       holder: SIGNS_HOLDER, // BAR8 K-PEOPLE (14f): they signed for the town
@@ -398,7 +398,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
     },
     {
       secret:
-        "The work they authorised six months ago disturbed a nesting site. The attacks started three weeks later",
+        "The work they authorized six months ago disturbed a nesting site. The attacks started three weeks later",
       stakes: "The connection shows on the maps. Anyone who reads them closely will make it",
       holder: Object.freeze({ roles: Object.freeze([...HEAD_WORDS, 'mine', 'quarry', 'foreman', 'overseer', 'forester', 'builder']), category: Object.freeze(['military']), notRoles: NOT_HEAD }), // BAR8 K-PEOPLE (14f): the works (a pit, a clearing, a perimeter) were theirs to authorise
     },
@@ -420,7 +420,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
     },
     {
       secret: "Wrote the anonymous manifesto that gave the insurgency its language, and has since publicly condemned it more than once",
-      stakes: "{npc} recognised the phrasing. They have said nothing, but they read the condemnation with a strange expression",
+      stakes: "{npc} recognized the phrasing. They have said nothing, but they read the condemnation with a strange expression",
       needs: ["other npc"],
     },
     {
@@ -524,7 +524,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
       needs: ["other npc"],
     },
     {
-      secret: "Authorised the seizure of a rival's property as a 'war measure', on evidence they invented",
+      secret: "Authorized the seizure of a rival's property as a 'war measure', on evidence they invented",
       stakes: "The rival's heir survived the war the seizure was meant to fund, and has come home with the original documents",
       holder: Object.freeze({ ...SIGNS_HOLDER, category: Object.freeze(['military']) }), // BAR8 K-PEOPLE (14f): a war measure is a command's or an office's
     },
@@ -544,7 +544,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
       needs: ["institution: temple"],
     },
     {
-      secret: "Engineered the 'miracle' that tipped the settlement toward the new faith, and knows exactly how it was done",
+      secret: "Engineered the 'miracle' that tipped the settlement towards the new faith, and knows exactly how it was done",
       stakes: "The apparatus still exists, hidden. Anyone who found it could prove the miracle a fake, and every career built on the conversion would fall with it",
     },
     {
@@ -563,7 +563,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
   ],
   slave_revolt: [
     {
-      secret: "Has been in secret contact with the revolt's leadership, brokering terms the governing power has refused to authorise",
+      secret: "Has been in secret contact with the revolt's leadership, brokering terms the governing power has refused to authorize",
       stakes: "If the negotiation is discovered they hang as a traitor; if it fails the settlement burns. They have told no one",
     },
     {
@@ -581,7 +581,7 @@ export const STRESS_INSTITUTION_EFFECTS = {
       holder: Object.freeze({ roles: Object.freeze([...HEAD_WORDS, 'scribe', 'clerk']), category: Object.freeze(['government', 'military']), notRoles: NOT_HEAD }), // BAR8 K-PEOPLE (14f): "This person filed it": an office's
     },
     {
-      secret: "Has already arranged to flee with their wealth the moment the revolt breaks through, abandoning the defence they are publicly organising",
+      secret: "Has already arranged to flee with their wealth the moment the revolt breaks through, abandoning the defence they are publicly organizing",
       stakes: "Those holding out are doing so partly on faith in this person's leadership. That faith is misplaced",
     },
     {

@@ -39,7 +39,7 @@ export const MILITARY_ROLE_CONTENT = {
   'chain-starved': {
     attributed: [
       "The garrison's supply line failed, so the captain buys stores from smugglers and escorts their runs in payment; the quartermaster's books no longer add.",
-      'Boots, grain, bowstrings: none of it arrives by the road anymore, and the captain gets it where it can be got. The suppliers collect in favours.',
+      'Boots, grain, bowstrings: none of it arrives by the road any more, and the captain gets it where it can be got. The suppliers collect in favours.',
     ],
     're-caused': [
       "The captain's first reason is gone, but now the supply line has failed, and the smugglers' wagons keep the garrison fed.",
@@ -255,7 +255,7 @@ export const MILITARY_ROLE_CONTENT = {
   secularization: {
     attributed: [
       'The watch oath used to mean something in this town; with the faith gone cold it binds nothing, and the captain takes what the oath once forbade.',
-      'Nothing is sworn on anything here anymore, and the captain was the first to test it, crossing lines the oath once held.',
+      'Nothing is sworn on anything here any more, and the captain was the first to test it, crossing lines the oath once held.',
     ],
     're-caused': [
       "The captain's first reason is gone, but now the faith has gone cold, and with nothing watching, the captain carries on.",

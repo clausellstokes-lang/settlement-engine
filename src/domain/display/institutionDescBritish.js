@@ -21,7 +21,7 @@
  */
 import { DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS, INSTITUTION_DESC_VARIANTS } from '../../data/institutionDescVariants.js';
 import { institutionalCatalog } from '../../data/institutionalCatalog.js';
-import { lineText } from '../facts/drawDeclared.js';
+import { lineText } from '../facts/drawDeclared.js'; import { asThePoolsSpell } from './poolSpelling.js';
 import { speakTierNoun } from './stateProse/stateProseKernel.js';
 import { twinIdentityOf } from './institutionDescChurchTwins.js';
 
@@ -50,7 +50,7 @@ export function isKnownDescLine(own, noun) {
   if (typeof own !== 'string' || !own.trim()) return false;
   let known = KNOWN.get(noun);
   if (!known) { known = new Set(tableLines().map((l) => speakTierNoun(l, noun).trim())); KNOWN.set(noun, known); }
-  return known.has(own.trim()) || twinIdentityOf(own) !== null;
+  return known.has(asThePoolsSpell(own.trim())) || twinIdentityOf(own) !== null;
 }
 
 /** @returns {ReadonlyArray<string>} every line the tables hold (for the case's walk) */

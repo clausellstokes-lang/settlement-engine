@@ -333,7 +333,7 @@ export const generateEconomicState = (tier, institutions, tradeRoute, goodsToggl
     incomeBuild.push({
       source: 'Security Contracts',
       percentage: 12,
-      desc: 'Guild-funded private security surcharges: effectively a privatised protection tax on trade.',
+      desc: 'Guild-funded private security surcharges: effectively a privatized protection tax on trade.',
     });
   }
   if (safetyProfile.blackMarketCapture > 10) {

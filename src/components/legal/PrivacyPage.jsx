@@ -66,7 +66,7 @@ export default function PrivacyPage() {
         <LegalP>
           An event carries an ID for the visit and a country code. When you forge, save, narrate or export a
           settlement, the event also carries a summary of it: its size, culture, terrain, trade route, magic,
-          regional threat, crises and prosperity, how its main measures stand, what its priorities lean toward,
+          regional threat, crises and prosperity, how its main measures stand, what its priorities lean towards,
           and counts, such as the number of its people. It holds no name, and nothing you wrote.
         </LegalP>
         <LegalP>

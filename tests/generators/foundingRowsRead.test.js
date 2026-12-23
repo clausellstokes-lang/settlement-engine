@@ -126,7 +126,7 @@ describe('the founding rows read the record', () => {
       'was established on farmland that three generations of the same family refused to sell, and eventually others settled around them',
       'grew around a smithing operation that discovered the local ore was unusually pure and refused to share the location',
       'began when quarry workers sent to extract stone for a distant cathedral decided the site was worth keeping for themselves',
-      'began when a merchant realised the local sheep produced finer wool than anything available on the open market',
+      'began when a merchant realized the local sheep produced finer wool than anything available on the open market',
       'grew around a sheep run whose owner had the rare good sense to also build a mill and a market',
       'was established to control a salt deposit that the local lord considered more valuable than the surrounding farmland combined',
       'began when a wandering alchemist settled here specifically because of what grows along the river margins',

@@ -24,7 +24,7 @@
  * @enforced-by tests/domain/display/institutionDescShown.test.js
  */
 import { DESC_VARIANT_SIBLINGS } from '../../data/institutionDescVariants.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
-import { factsOf } from '../facts/factsOf.js';
+import { factsOf } from '../facts/factsOf.js'; import { asThePoolsSpell } from './poolSpelling.js';
 import { lineOnFinal } from '../facts/lineOnFinal.js';
 import { lineText, resolveSibling } from '../facts/drawDeclared.js';
 import { walkUserEdits } from '../userEdits.js';
@@ -76,16 +76,16 @@ export function institutionDescShown(inst, settlement, options = {}) {
   if (typed !== null) return typed; // S-A-3, S-A-5: a DM's words are never re-answered, on the house or on any copy of it
   if (!own || !audience || !settlement || typeof settlement !== 'object') return own; // S-A-4: no audience, as stored
   const noun = tierNounFor(/** @type {never} */ (settlement.tier)) ?? '';
-  const set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(own);
+  const line0 = asThePoolsSpell(own), set = indexOf(DESC_VARIANT_SIBLINGS, noun).get(line0); // THE POOLS' SPELLING: a line stored in the older spelling is the same line
   if (!set) { // SPELLING 3 (B): the one spelling printed for a line the tables know; a custom house's words print as stored
-    const line = churchLineShown(cultureWordsOf(own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
+    const line = churchLineShown(cultureWordsOf(isKnownDescLine(own, noun) ? line0 : own, settlement, audience), /** @type {never} */ (settlement)); // SOUTH ASIAN BUILD 1, U1
     return isKnownDescLine(own, noun) ? descPrintedBritish(line, noun) : line;
   }
   // S-E-2 (the chair's ruling of 19:55 UTC): a READER's description is re-answered on the FLOOR (`traditionFloorOf`: the
   // record less every hideable house, each less its function eye), which no veil state moves; the owner's on the record
-  const shown = lineOnFinal(own, { siblings: { [own]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
+  const shown = lineOnFinal(line0, { siblings: { [line0]: set }, keep: true, speak: (t) => speakTierNoun(t, noun) },
     () => factsOf(/** @type {never} */ (audience === 'reader' ? traditionFloorOf(settlement) : settlement)));
-  return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : own, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
+  return descPrintedBritish(churchLineShown(cultureWordsOf(typeof shown === 'string' ? shown.trim() : line0, settlement, audience), /** @type {never} */ (settlement)), noun); // SOUTH ASIAN BUILD 1, U1; SPELLING 3 (B), printed British
 }
 
 /** @typedef {{ houses: Set<object>, byIdentity: Map<string, string>, byName: Map<string, string> }} EditedDescs */

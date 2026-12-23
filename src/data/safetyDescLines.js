@@ -147,7 +147,7 @@ export const UNSAFE_GARRISON = Object.freeze([
 
 /** Unsafe: the advice (no travellers come in under a siege: every row excludes it). */
 export const UNSAFE_ADVICE = Object.freeze([
-  Object.freeze({ text: 'Travelers are advised to move in groups and keep valuables hidden.', excludes: ['crisis: threat'] }), // the threat family (siege among it): the outside class's families, the branch's guarantee
+  Object.freeze({ text: 'Travellers are advised to move in groups and keep valuables hidden.', excludes: ['crisis: threat'] }), // the threat family (siege among it): the outside class's families, the branch's guarantee
   Object.freeze({ text: 'Visitors are told to keep together and keep their purses out of sight.', excludes: ['crisis: siege'] }),
   Object.freeze({ text: 'Newcomers learn quickly to go about in company and show nothing worth taking.', excludes: ['crisis: siege'] }),
   Object.freeze({ text: 'In the market, people keep a hand on their purses and go in company.', needs: ['market'], excludes: ['crisis: siege'] }),

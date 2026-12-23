@@ -28,7 +28,7 @@ const OUTPACED = 'Gentry families with local landholdings; active in civic polit
 const COMPETITIVE = 'Noble families with hereditary land rights and traditional privileges; active in civic politics and competitive with merchant capital.';
 const LOCAL = 'Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice.';
 const LEADING = 'Merchants with local reach; a consistent civic presence, though other powers set the course here.';
-const CRIME = 'Criminal organisations have captured significant influence; corruption is systemic, not exceptional.';
+const CRIME = 'Criminal organizations have captured significant influence; corruption is systemic, not exceptional.';
 const NOBLE = 'Landed noble families whose hereditary rights, land rents, and marriage networks give them structural influence the seat cannot easily override.';
 const TRADE = 'Dominant commercial class; their capital and networks give them leverage even formal institutions must respect.';
 

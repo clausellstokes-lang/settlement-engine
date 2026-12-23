@@ -297,7 +297,7 @@ function hostileRules(/** @type {any} */ ctx) {
       actorSaveId: aggressorId, // disposition scales by the raider, not the victim [worldpulse-religion-trade-5]
       severity: 0.28 + conflictStress * 0.36,
       probability: 0.1 + conflictStress * 0.18,
-      reasons: ["Hostile neighbors create raid, blockade, or intimidation pressure."],
+      reasons: ["Hostile neighbours create raid, blockade, or intimidation pressure."],
       relationshipPatch: {
         resentment: clamp01(relState.resentment + 0.035),
         fear: clamp01(relState.fear + 0.04),
@@ -399,7 +399,7 @@ function hostileRules(/** @type {any} */ ctx) {
         severity: clamp01(0.34 + attackerAttrition * 0.36),
         probability: clamp01(0.05 + attackerAttrition * 0.18 + relState.trust * 0.08),
         reasons: [
-          `Open hostility is losing practical support as the economy, defenses, legitimacy, or manpower of ${itemFor(ctx.snapshot, aggressorId)?.name || aggressorId} (the aggressing side) slip.`,
+          `Open hostility is losing practical support as the economy, defences, legitimacy, or manpower of ${itemFor(ctx.snapshot, aggressorId)?.name || aggressorId} (the aggressing side) slip.`,
           `The wear on the aggressor is ${relationLevelWordFor(attackerAttrition)}.`,
         ],
         relationshipPatch: {
@@ -451,7 +451,7 @@ function criminalNetworkRules(/** @type {any} */ ctx) {
         severity: 0.24 + Math.max(crimePressure, tradeStress) * 0.38,
         probability: 0.1 + crimePressure * 0.18 + tradeStress * 0.12,
         reasons: [
-          "Crime or trade pressure gives the criminal network room to expand smuggling and favors.",
+          "Crime or trade pressure gives the criminal network room to expand smuggling and favours.",
         ],
         relationshipPatch: {
           leverage: clamp01(relState.leverage + 0.05),

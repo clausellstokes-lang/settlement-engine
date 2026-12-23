@@ -105,7 +105,7 @@ const THREAT_TYPE_TEMPLATES = Object.freeze({
   },
   bandit_raids: {
     label: 'Bandit raids',
-    description: 'Organised banditry on roads and isolated holdings.',
+    description: 'Organized banditry on roads and isolated holdings.',
     vector: 'ambush',
     visibility: 'open',
     affectedSystems: ['trade_connectivity', 'defense_readiness'],
@@ -146,7 +146,7 @@ const THREAT_TYPE_TEMPLATES = Object.freeze({
     visibility: 'open',
     affectedSystems: ['food_security', 'public_legitimacy', 'criminal_opportunity'],
     beneficiaries: ['grain speculators', 'smugglers'],
-    victims: ['the poor', 'casual labor'],
+    victims: ['the poor', 'casual labour'],
   },
   corruption: {
     label: 'Corruption',

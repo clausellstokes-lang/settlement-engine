@@ -194,7 +194,7 @@
     },
     {
      "lineId": "STRESS_DESCS.famine[2]",
-     "text": "The queue at the granary gate is the first thing you see in {name}. Not a market queue, not a water queue: the organised, patient, daily queue of people who are waiting to receive what they are owed and are not certain they will receive it.",
+     "text": "The queue at the granary gate is the first thing you see in {name}. Not a market queue, not a water queue: the organized, patient, daily queue of people who are waiting to receive what they are owed and are not certain they will receive it.",
      "needs": [
       "institution: granary"
      ],
@@ -1465,7 +1465,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.wartime[0]",
-     "text": "The road to {name} has been rutted deep by heavy wagons moving in one direction: toward the settlement loaded, away from it loaded differently. At the gate a clerk with an army seal records what comes and goes. This is a war's traffic, not trade's.",
+     "text": "The road to {name} has been rutted deep by heavy wagons moving in one direction: towards the settlement loaded, away from it loaded differently. At the gate a clerk with an army seal records what comes and goes. This is a war's traffic, not trade's.",
      "needs": [
       "gate"
      ],
@@ -1511,7 +1511,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[3]",
-     "text": "{name} is busy in a way that feels wrong. The forge fires burn past dark, the coin is moving, and all of it points one direction, toward a war that is not fought here but is paid for here.",
+     "text": "{name} is busy in a way that feels wrong. The forge fires burn past dark, the coin is moving, and all of it points one direction, towards a war that is not fought here but is paid for here.",
      "needs": [
       "institution: smith",
       "prosperity: ≥ moderate"
@@ -1557,7 +1557,7 @@
     },
     {
      "lineId": "STRESS_DESCS.wartime[6]",
-     "text": "{name} is busy in a way that feels wrong for a place this poor. The forge fires burn past dark, but the coin they earn leaves with the carts, and all of it points one direction, toward a war that is not fought here but is paid for here.",
+     "text": "{name} is busy in a way that feels wrong for a place this poor. The forge fires burn past dark, but the coin they earn leaves with the carts, and all of it points one direction, towards a war that is not fought here but is paid for here.",
      "needs": [
       "institution: smith"
      ],
@@ -1698,7 +1698,7 @@
    "lines": [
     {
      "lineId": "STRESS_DESCS.slave_revolt[0]",
-     "text": "{name}'s gates are shut in daylight, which is wrong for a settlement of its size. There is smoke inside: not cookfire smoke, too much and too dark. On the wall, the guards face inward, toward their own streets, not out toward you.",
+     "text": "{name}'s gates are shut in daylight, which is wrong for a settlement of its size. There is smoke inside: not cookfire smoke, too much and too dark. On the wall, the guards face inward, towards their own streets, not out towards you.",
      "needs": [
       "tier: ≥ village",
       "gate",

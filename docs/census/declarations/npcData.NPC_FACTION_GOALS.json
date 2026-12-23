@@ -470,7 +470,7 @@
     },
     {
       "id": "Inquisitor#0.long",
-      "text": "Dismantle an actual organised heretical network, not chase rumours",
+      "text": "Dismantle an actual organized heretical network, not chase rumours",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -838,7 +838,7 @@
     },
     {
       "id": "Alchemist#1.short",
-      "text": "Fulfil a large dangerous commission while minimising the chance of explosion",
+      "text": "Fulfil a large dangerous commission while minimizing the chance of explosion",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -854,7 +854,7 @@
     },
     {
       "id": "Tavern Owner#0.short",
-      "text": "Manage the fallout from a brawl last week that left a local merchant hospitalised",
+      "text": "Manage the fallout from a brawl last week that left a local merchant hospitalized",
       "needs": [
         "institution: hospital"
       ],
@@ -896,7 +896,7 @@
     },
     {
       "id": "Sage/Scholar#0.long",
-      "text": "Complete the comprehensive work they've spent thirty years building toward",
+      "text": "Complete the comprehensive work they've spent thirty years building towards",
       "needs": [],
       "excludes": [],
       "crisis": [],

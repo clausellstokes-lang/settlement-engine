@@ -425,7 +425,7 @@
       "lines": [
         {
           "lineId": "RENDERERS.slave_revolt",
-          "text": "The enslaved population of ${name} has organised. What began as work stoppages and passive resistance has moved into open defiance. The slave market's holding facilities have been breached. The governing authority's first response was inadequate. Its second response is still being decided.",
+          "text": "The enslaved population of ${name} has organized. What began as work stoppages and passive resistance has moved into open defiance. The slave market's holding facilities have been breached. The governing authority's first response was inadequate. Its second response is still being decided.",
           "needs": [],
           "excludes": [],
           "crisis": [

@@ -43,7 +43,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.true.crime.theft.2", text: "They say at {where} the thieving here is well run.", marks: ["dm-only"] },
     { id: "RUM.true.crime.theft.3", text: "Purses go missing around {where} too neatly for it to be chance.", marks: ["dm-only"] },
     { id: "RUM.true.crime.theft.4", text: "Ask at {where} who buys stolen goods and asks no questions.", marks: ["dm-only"] },
-    { id: "RUM.true.crime.theft.5", text: "Lock your door; ask at {where} and they will tell you the thieving here is organised.", marks: ["dm-only"] },
+    { id: "RUM.true.crime.theft.5", text: "Lock your door; ask at {where} and they will tell you the thieving here is organized.", marks: ["dm-only"] },
   ],
   "true.crime.secrets": [
     { id: "RUM.true.crime.secrets.1", text: "Secrets are bought and sold here like grain; mind what you say at {where}.", marks: ["dm-only"] },

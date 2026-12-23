@@ -466,7 +466,7 @@ function terminationReason({
     return `The war has outlived its reason: ${dissolvedCase}. Still, public commitment keeps ${attackerName}'s banners in the field.`;
   }
   if (causeState === 'dissolved') {
-    return `The war has outlived its reason: ${dissolvedCase}. The strain of fighting now presses ${subject} toward peace.`;
+    return `The war has outlived its reason: ${dissolvedCase}. The strain of fighting now presses ${subject} towards peace.`;
   }
   if (dissolvedCauseTypes.length > 0) {
     return `Part of the founding case has fallen away: ${dissolvedCase}. ${subject} still weighs the remaining cause against the price of peace.`;
@@ -484,7 +484,7 @@ function terminationReason({
     if (homeFrontPresses) {
       return `The strain behind the army adds to what another campaign would cost ${subject}.`;
     }
-    return `The realm can no longer bear the fighting; another campaign is pressing ${subject} toward peace.`;
+    return `The realm can no longer bear the fighting; another campaign is pressing ${subject} towards peace.`;
   }
   if (decidingTerm === 'cost_to_stop') {
     if (trajectoryContributed && trajectory === 'winning') {

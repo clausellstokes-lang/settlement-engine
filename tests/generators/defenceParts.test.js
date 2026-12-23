@@ -139,7 +139,7 @@ describe('defence is the sum of its parts', () => {
       const { readiness } = s.defenseProfile;
       const said = deriveCausalState(s).variables.defense_readiness.contributors
         .find((c) => c.source === 'defenseProfile.readiness.score')?.reason;
-      const printed = Number(/Defense readiness score: (\d+)\./.exec(String(said))?.[1]);
+      const printed = Number(/Defence readiness score: (\d+)\./.exec(String(said))?.[1]);
       if (!Number.isInteger(readiness.score) || printed !== readiness.score
         || readinessBandOf(printed, defenceHeldOf(s.defenseProfile.institutions)).label !== readiness.label) {
         bad.push([key, readiness.score, printed, readiness.label]);

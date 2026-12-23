@@ -94,7 +94,8 @@ export function successionQuestionPayloadTuple(outcome) {
     && affected[0] === settlementId && affected[1] === otherId
     && severity === severity01
     && headline === `Succession oath decision for ${settlementId}`
-    && summary === `Apply to disavow the oath to ${otherId}; dismissing or leaving it unanswered honors the oath.`
+    && (summary === `Apply to disavow the oath to ${otherId}; dismissing or leaving it unanswered honours the oath.`
+      || summary === `Apply to disavow the oath to ${otherId}; dismissing or leaving it unanswered honors the oath.`) // stored before 2026-12-23
     && Array.isArray(reasons) && reasons.length === 1
     && reasons[0] === 'A successor must decide whether to own the fallen holder\'s oath.';
   return valid ? [/** @type {import('./treatySuccession.js').SuccessionQuestion} */ (question), Number(openedTick),
@@ -130,7 +131,7 @@ function outcomeFor(question, openedTick) {
     targetSaveId: settlementId, affectedSettlementIds: [settlementId, otherId],
     openedTick, proposalPayload: payload, severity: severity01,
     headline: `Succession oath decision for ${settlementId}`,
-    summary: `Apply to disavow the oath to ${otherId}; dismissing or leaving it unanswered honors the oath.`,
+    summary: `Apply to disavow the oath to ${otherId}; dismissing or leaving it unanswered honours the oath.`,
     reasons: ['A successor must decide whether to own the fallen holder\'s oath.'],
   };
 }

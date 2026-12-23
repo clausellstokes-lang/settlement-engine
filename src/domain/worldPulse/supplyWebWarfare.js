@@ -938,7 +938,7 @@ function raidNews(aggressorId, targetId, stage, name, wrongVillage, confidence01
   ];
   if (wrongVillage) {
     const readWord = confidence01 < 0.5 ? 'thin and much-doubted' : 'confident but stale';
-    reasons.push(`But ${V} no longer fed ${Tn}. The ${good} had come by another road. ${A} burned the wrong village on a ${readWord} read: a misjudgment.`);
+    reasons.push(`But ${V} no longer fed ${Tn}. The ${good} had come by another road. ${A} burned the wrong village on a ${readWord} read: a misjudgement.`);
   }
   return {
     id: `wizard_news.${tick}.${kind}.${stablePart(aggressorId)}.${stablePart(stage.satelliteId)}.${stablePart(targetId)}`,

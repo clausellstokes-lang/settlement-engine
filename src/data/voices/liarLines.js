@@ -76,7 +76,7 @@ export const LIAR_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'This is a good, honest place, full of decent people.' },
         transactional: { text: 'There\'s no money in crime here. Nobody\'s rich enough.' },
-        cautious: { text: 'Nothing organised goes on here. Just the odd sinner.' },
+        cautious: { text: 'Nothing organized goes on here. Just the odd sinner.' },
         dismissive: { text: 'Honest place.' },
       } },
     { id: 'LIE.office.faith.4', inTruth: 'the criminal house keeps goods hidden among the house\'s stores', card: ['stores for the needy'],
@@ -308,14 +308,14 @@ export const LIAR_LINES = deepFreeze({
       } },
   ],
   'theft': [
-    { id: 'LIE.theft.1', inTruth: 'an organised ring of thieves works the place',
+    { id: 'LIE.theft.1', inTruth: 'an organized ring of thieves works the place',
       versions: {
         welcoming: { text: 'What little goes missing is taken by hungry children, poor things.' },
         transactional: { text: 'The odd thing goes missing, but it\'s never worth much.' },
         cautious: { text: 'Small things go missing, nothing more, it seems.' },
         dismissive: { text: 'Just hungry children.' },
       } },
-    { id: 'LIE.theft.2', inTruth: 'theft is steady and organised',
+    { id: 'LIE.theft.2', inTruth: 'theft is steady and organized',
       versions: {
         welcoming: { text: 'People still leave their doors open here.' },
         transactional: { text: 'Thieves don\'t bother with this place. There\'s nothing worth taking.' },
@@ -329,7 +329,7 @@ export const LIAR_LINES = deepFreeze({
         cautious: { text: 'Most stolen things turn up again, sooner or later.' },
         dismissive: { text: 'Things turn up again.' },
       } },
-    { id: 'LIE.theft.4', inTruth: 'the thieves are organised and pay a share upward',
+    { id: 'LIE.theft.4', inTruth: 'the thieves are organized and pay a share upward',
       versions: {
         welcoming: { text: 'The odd thief here works alone and gets caught soon enough.' },
         transactional: { text: 'There\'s no money here to pay a gang of thieves.' },

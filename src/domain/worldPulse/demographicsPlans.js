@@ -656,7 +656,7 @@ export function planLine(plan, name) {
     ? Math.round((num(plan.provision, 0) / plan.startupCost) * 100) : 100);
   return `${responseLine(plan.response, name)} The work stands at ${share} percent `
     + `and ${formatCount(num(plan.provision, 0))} of the stores it needs are raised `
-    + `(${raised} percent).`;
+    + `(${raised} per cent).`;
 }
 
 /** Every overflow band, exported so a pin reads the live vocabulary rather than

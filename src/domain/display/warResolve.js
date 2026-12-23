@@ -88,7 +88,7 @@ function hopeBand(odds) {
 
 /** @param {number} v ∈ [-1, 1] — pro-war (positive) vs anti-war (negative) */
 function sentimentBand(v) {
-  if (v <= -0.4) return 'clamoring for peace';
+  if (v <= -0.4) return 'clamouring for peace';
   if (v < -0.1) return 'war-weary';
   if (v < 0.1) return 'divided';
   if (v < 0.4) return 'behind the war';

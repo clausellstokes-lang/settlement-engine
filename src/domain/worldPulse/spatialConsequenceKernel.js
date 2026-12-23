@@ -299,7 +299,7 @@ function covertDiffusionBeat(sub, sid, town, tick, now) {
   }
   const crept = creptId ? districtOf(sub, creptId) : null;
   const rootCat = root ? root.cat : 'shadow';
-  const creptClause = crept && creptV > 0 ? ` and has crept toward the ${crept.cat} quarter along the adjoining streets.` : ' but has not yet spread beyond it.';
+  const creptClause = crept && creptV > 0 ? ` and has crept towards the ${crept.cat} quarter along the adjoining streets.` : ' but has not yet spread beyond it.';
   return spatialBeat(sid, 'covert_diffusion', {
     headline: `The exposed corruption in ${town} runs through the ${rootCat} quarter`,
     summary: `The rot laid bare in ${town} is no town-wide miasma: its roots run through the ${rootCat} quarter${creptClause}`,

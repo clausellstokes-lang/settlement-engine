@@ -316,7 +316,7 @@ export function deriveSettlementPressures(snapshot) {
       defense += 0.08;
       defenseReasons.push('war-front regional channel exists');
     }
-    out.push({ ...base, kind: 'defense', label: 'Defense pressure', score: clamp01(defense), reasons: defenseReasons });
+    out.push({ ...base, kind: 'defense', label: 'Defence pressure', score: clamp01(defense), reasons: defenseReasons });
 
     const crimeReasons = [];
     let crime = pressureFromScore(scores.criminal_opportunity, false);

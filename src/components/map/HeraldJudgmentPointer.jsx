@@ -52,7 +52,7 @@ export default function HeraldJudgmentPointer({ count, onOpen = null }) {
       </div>
       {onOpen && (
         <div>
-          <SmallButton tone="good" onClick={onOpen} hint="Open the matters awaiting judgment">
+          <SmallButton tone="good" onClick={onOpen} hint="Open the matters awaiting judgement">
             <Gavel size={13} /> Hear the matters
           </SmallButton>
         </div>

@@ -51,7 +51,7 @@ describe('W2-FIX-DATA-4: round two\'s medium lines in this lane\'s files', () =>
     // the river town keeps its river lines (r2r-village-13: riverside, a road)
     const riverTown = bornCensus('r2r-village-13');
     const riverRows = servicesOf(riverTown).filter((v) => /^River (boatyard|ferry)$/.test(v.institution)).map((v) => String(v.desc));
-    expect(riverRows).toContain('Transport foot travelers and small goods across the river.');
+    expect(riverRows).toContain('Transport foot travellers and small goods across the river.');
     expect(riverRows).toContain('Flat-bottomed cargo barges for river transport. Simpler than sea vessels.');
   }, 60_000);
 

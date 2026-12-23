@@ -2,7 +2,7 @@
  * casusWeakTurnsCureP1.test.js — CURE LANE FP-P1, unit U4 (FPQ-30; FP EXPERIENCE READ 2, worst
  * sentence 2 and fault P5):
  *
- *   'Casus: The pull toward independence is near-total, and the overlord has looked weak 0 turns
+ *   'Casus: The pull towards independence is near-total, and the overlord has looked weak 0 turns
  *    running.'
  *
  * The casus composer is relationshipRulesCore.js :: vassalRules: the vassal_rebellion
@@ -56,14 +56,14 @@ function casusAt(streak) {
 describe('CURE-P1 U4 — the casus never voices a zero (FPQ-30)', () => {
   it('at a streak of zero the weak-turns clause is suppressed, and the case still stands', () => {
     const casus = casusAt(0);
-    expect(casus, 'the independence case is voiced at zero').toMatch(/^The pull toward independence is [a-z-]+(?: [a-z-]+)*\.$/);
+    expect(casus, 'the independence case is voiced at zero').toMatch(/^The pull towards independence is [a-z-]+(?: [a-z-]+)*\.$/);
     // anchored: the whole casus line matched the independence clause on the line above.
     expect(casus, 'no weak-turns clause and no digit at zero').not.toMatch(/looked weak|\d/);
   });
 
   it('at a streak of three the overlord has looked weak for some time', () => {
     const casus = casusAt(3);
-    expect(casus).toMatch(/^The pull toward independence is [a-z-]+(?: [a-z-]+)*, and Grünbach has looked weak for some time\.$/);
+    expect(casus).toMatch(/^The pull towards independence is [a-z-]+(?: [a-z-]+)*, and Grünbach has looked weak for some time\.$/);
   });
 
   it('at a streak of one the overlord has begun to look weak', () => {

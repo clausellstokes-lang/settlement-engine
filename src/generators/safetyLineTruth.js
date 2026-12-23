@@ -197,7 +197,7 @@ export const RELIGIOUS_HOUSE = /church|cathedral|temple|monaster|friary|shrine|a
 const VACUUM = ' has filled the power vacuum left by absent or failed civil authority. It provides a form of order and extracts a price for it.';
 const VACUUM_TWIN = " keeps its own order where the civil authority's reach fails, and extracts a price for it.";
 /** #14654: the background-crime line's lead, and its twin beside a criminal power. */
-const NO_DOMINANT = 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organisation: just the steady pressure of too many people with too little, and too few consequences for taking.';
+const NO_DOMINANT = 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization: just the steady pressure of too many people with too little, and too few consequences for taking.';
 const NO_DOMINANT_TWIN = 'Petty theft, minor fraud, and opportunistic violence are persistent, driven by too many people with too little, and too few consequences for taking.';
 
 /**

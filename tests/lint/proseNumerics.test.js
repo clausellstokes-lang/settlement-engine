@@ -410,7 +410,7 @@ const BASELINE_PATH = join(ROOT, 'tests/lint/.prose-numerics-baseline.json');
 // costs each file a rationale comment and refunds it the roster-sum line, so SummaryTab.jsx
 // re-addresses 65 -> 74 and 80 -> 89, and PowerStrata.jsx 239 -> 243, 241 -> 245 and
 // 282 -> 286. Not one of the five snippets changed: the aria-label on :243 still reads
-// `${pct} percent (power ${r.power})`, which is now two spellings of ONE number rather than
+// `${pct} per cent (power ${r.power})`, which is now two spellings of ONE number rather than
 // two numbers, and re-wording it would have been the only way to bank a row where there is
 // no debt to bank.
 // AND TWENTY-ONE MORE WITH THE CLAMP CAR (ODQ §934.23, the same day). "Authored text is

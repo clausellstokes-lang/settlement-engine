@@ -1003,7 +1003,7 @@ CADENCE: chronic → floor 8 · live 1 · +7 · AUDIENCE: public
 1. an offer of trade `[live, verbatim]`
 2. a factor sent with terms and no army
 3. an offer entered in the book before it is answered
-4. a door held open toward a town that may not want it
+4. a door held open towards a town that may not want it
 5. an offer, which is cheaper than a quarrel
 6. a legate's cart on the road carrying samples
 7. terms proposed at the turn of the trading season
@@ -1843,7 +1843,7 @@ ALSO LIVE: relationship label "Debtor" [J-LEG-1]
 CADENCE: chronic → floor 8 · live 1 · +7 · AUDIENCE: public
 1. diplomacy trade `[fallback, live — byte-identity anchor]`
 2. terms settled and the roads opened with them
-3. a trade normalisation entered beside the accord
+3. a trade normalization entered beside the accord
 4. commerce that follows a signature
 5. carts moving because clerks agreed
 6. an agreement whose first proof is at market
@@ -1951,7 +1951,7 @@ ALSO LIVE: relationship label "Military supplier" [J-LEG-1]
 1. military supplier `[fallback, live — byte-identity anchor]`
 2. the house that arms a neighbour's soldiers
 3. a supply entered against a war's account
-4. iron and grain moving toward somebody else's front
+4. iron and grain moving towards somebody else's front
 5. a trade that prospers when the fighting does
 6. a workshop with a standing order it cannot refuse
 7. carters running weapons on an ordinary road
@@ -2138,7 +2138,7 @@ BELIEF ATTRIBUTION governs this whole section: every variant is a FORECAST — w
 CADENCE: chronic → floor 8 · live 1 · +7 · AUDIENCE: public
 1. crime pressure `[fallback, live — byte-identity anchor]`
 2. what the watch expects before it happens
-3. a drift toward lawlessness the record keeps confirming
+3. a drift towards lawlessness the record keeps confirming
 4. conditions that usually end in a crime wave
 5. a town that feels less safe than the tally says
 6. more locks bought than incidents reported
@@ -2267,7 +2267,7 @@ ALSO LIVE: stressor catalog label [J-LEG-1] · realm label "The Crime Wave" [J-L
 ### criminal_network — R1 subject phrase — significance: notable — desk: events
 CADENCE: notable → floor 6 · live 1 · +5 · AUDIENCE: public
 1. criminal network `[fallback, live — byte-identity anchor]`
-2. an organisation the watch cannot name a head for
+2. an organization the watch cannot name a head for
 3. a network entered across several towns' records
 4. arrangements that run underneath the ordinary ones
 5. a hand in every lane and no face to it
@@ -2450,7 +2450,7 @@ CADENCE: chronic → floor 8 · live 1 · +7 · AUDIENCE: public
 CADENCE: notable → floor 6 · live 1 · +5 · AUDIENCE: public
 ALSO LIVE: stressor catalog label "Insurgency pressure" [J-LEG-1] · realm label "The Uprising" [J-LEG-1]
 1. insurgency `[fallback, live — byte-identity anchor]`
-2. an organised resistance the seat cannot reach
+2. an organized resistance the seat cannot reach
 3. cells entered in the record without names
 4. authority contested in the lanes rather than the chamber
 5. a rising that has learned patience
@@ -2583,7 +2583,7 @@ CADENCE: chronic → floor 8 · live 1 · +7 · AUDIENCE: public
 CADENCE: notable → floor 6 · live 1 · +5 · AUDIENCE: public
 ALSO LIVE: condition label "Rebellion" + gloss [J-LEG-1] · stressor catalog label "Rebellion pressure" [J-LEG-1]
 1. rebellion `[fallback, live — byte-identity anchor]`
-2. a town organising against its overlord
+2. a town organizing against its overlord
 3. a rising entered against a coercive patron
 4. tribute withheld and men under arms
 5. an arrangement being refused rather than renegotiated

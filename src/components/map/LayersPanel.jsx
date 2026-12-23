@@ -298,7 +298,7 @@ export default function LayersPanel({ onClose }) {
           </div>
         )}
         <LayerToggle
-          label="Travelers & columns"
+          label="Travellers & columns"
           checked={!!layers.travelers}
           onChange={() => toggleLayer('travelers')}
         />

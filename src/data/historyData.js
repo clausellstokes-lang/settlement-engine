@@ -1135,7 +1135,7 @@ export const AGE_BY_TIER = {
 export const HISTORICAL_EVENTS_DATA = [
   {
     type: 'succession_crisis',
-    description: 'The ruler of the time was aging or ill, and potential heirs jockeyed for position',
+    description: 'The ruler of the time was ageing or ill, and potential heirs jockeyed for position',
     factions: ['Legitimate heir', 'Popular candidate', 'Power behind throne'],
     lastingEffects: [
       'Rival claimant bloodlines still contest ceremonial precedence',
@@ -1293,7 +1293,7 @@ export const HISTORICAL_EVENTS_DATA = [
     description: 'Evidence of official corruption has surfaced but powerful figures resist investigation',
     factions: ['Corrupt officials', 'Reformers', 'Complicit beneficiaries'],
     lastingEffects: [
-      'An oversight office was established to audit officials afterward',
+      'An oversight office was established to audit officials afterwards',
       'Several old families carry names still quietly disgraced',
     ],
     plotHooks: [
@@ -1602,7 +1602,7 @@ export const HISTORICAL_EVENTS_DATA = [
     factions: ['Old loyalists', 'Those who suffered under the regime', 'Beneficiaries who kept their gains'],
     byMemory: { dated: { factions: ['Loyalist families', 'Families the regime wronged', "Families who kept the regime's gains"] },
       // TAIL-HISTORY Y5 (the chair's ruling, 2026-11-15; READ-ALL's aftermath shape): the words where the timeline holds no event of this type (generators/history/tensionByMemory.js :: tensionByMemory): a live quarrel, present tense, no past event (VETOABLE wording, the owner's)
-      unanchored: { description: 'Whether one person is taking more power than anyone granted is the quarrel of the day, and every new rule is read as a step toward tyranny',
+      unanchored: { description: 'Whether one person is taking more power than anyone granted is the quarrel of the day, and every new rule is read as a step towards tyranny',
         factions: ['Those who want a strong hand', 'Those who fear a tyrant in the making', 'Those who will serve whoever wins'],
         plotHooks: [
           'Someone close to authority is gathering powers no one granted, and keeps the papers that show it locked away',
@@ -2024,9 +2024,9 @@ export const HISTORY_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Council seats now formally split between the old guard and the young", needs: Object.freeze(['tier: ≥ town']) }),
     Object.freeze({ text: "The old families and the young still quarrel over who speaks for the place", twinOf: "Council seats now formally split between the old guard and the young", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
-  "An oversight office was established to audit officials afterward": Object.freeze([
-    Object.freeze({ text: "An oversight office was established to audit officials afterward", needs: Object.freeze(['tier: ≥ town']) }),
-    Object.freeze({ text: "Since then, whoever handles the common purse has had to show the accounts to the heads of the families", twinOf: "An oversight office was established to audit officials afterward", needs: Object.freeze(['tier: ≤ village']) }),
+  "An oversight office was established to audit officials afterwards": Object.freeze([
+    Object.freeze({ text: "An oversight office was established to audit officials afterwards", needs: Object.freeze(['tier: ≥ town']) }),
+    Object.freeze({ text: "Since then, whoever handles the common purse has had to show the accounts to the heads of the families", twinOf: "An oversight office was established to audit officials afterwards", needs: Object.freeze(['tier: ≤ village']) }),
   ]),
   "Rival charters over the land are both still lodged with the court": Object.freeze([
     Object.freeze({ text: "Rival charters over the land are both still lodged with the court", needs: Object.freeze(['tier: ≥ town']) }),

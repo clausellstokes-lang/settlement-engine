@@ -57,7 +57,7 @@ export const QUARREL_KINDS = Object.freeze({
     ['Money paid to have someone look away', 'Proof of a bribe', 'The one who took the money wants to give it back, and is afraid of what will happen when the purse returns.'],
     ['A known thief who is always let go', 'Justice, and who bends it', 'The thief has offered to say who protects him, if someone will keep him safe until he has said it.'],
     ['Goods that vanished while one side was minding them', 'The cost of the loss', "One of the missing things has turned up in a child's hands, and the child says that it was a present."],
-    ['Threats sent without a name', 'Fear, and who gains by it', 'The letters are all in one hand. Someone has recognised it, and has come to ask what to do.'],
+    ['Threats sent without a name', 'Fear, and who gains by it', 'The letters are all in one hand. Someone has recognized it, and has come to ask what to do.'],
     ['A false witness, and who paid for him', 'The worth of an oath', 'The witness has begun to spend more than he earns, and his wife has asked someone to find out why.'],
   ]),
   faith: kind('Faith', [
@@ -136,7 +136,7 @@ export const QUARREL_KINDS = Object.freeze({
   ], [
     ['A purse that came back lighter than it went', 'Honest hands', 'The purse passed through several hands, and one of those who held it has left without saying goodbye.'],
     ['Money promised before witnesses and never paid', 'The worth of a promise', 'One of the witnesses remembers a different sum, and would remember it better for a share.'],
-    ['What each must give toward a common need', 'Fair shares', 'One side has paid in full and wants it known. The other wants to know who has been counting.'],
+    ['What each must give towards a common need', 'Fair shares', 'One side has paid in full and wants it known. The other wants to know who has been counting.'],
     ['A gift that one side calls a bribe', 'Clean hands', 'The gift was returned at once, and is now with somebody who was only asked to carry it.'],
     ['Coins found in a place that both lay claim to', 'A find and its finder', 'The finder has shown a coin to each side, and has not said how many there are.'],
     ['A wager that nobody will admit to having lost', 'Pride and a purse', 'The stakes were left with a third person, who would very much like to be rid of them.'],

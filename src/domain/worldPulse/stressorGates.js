@@ -366,7 +366,7 @@ export function magicDependenceSignals(settlement) {
     signals.push('arcane institutions anchor daily life');
   }
   if (settlement?.defenseProfile?.magicDependency === true) {
-    signals.push('the defenses lean on magic');
+    signals.push('the defences lean on magic');
   }
   const chains = settlement?.economicState?.activeChains || [];
   if (chains.some((/** @type {any} */ c) => c?.status === 'magically_sustained' || c?.magicNote)) {
@@ -650,7 +650,7 @@ function monsterRaiderGate(snapshot, pressure) {
     causalScore(entry, 'defense_readiness') >= 70
       && { mult: 0.7, reason: 'A hard target; raiders prefer easier prey.' },
     nativeInstitutionClassValue(entry.settlement, 'defense') >= 1
-      && { mult: 0.85, reason: 'Standing defenses patrol the approaches.' },
+      && { mult: 0.85, reason: 'Standing defences patrol the approaches.' },
   ]);
 }
 
@@ -757,7 +757,7 @@ function rebellionGate(snapshot, pressure) {
           ? 'People here are going hungry, and are deep in debt besides.'
           : here.has('famine') ? 'People here are going hungry.' : 'People here are deep in debt.',
       },
-    here.has('wartime') && { mult: 1.25, reason: 'War taxes grind the commons toward revolt.' },
+    here.has('wartime') && { mult: 1.25, reason: 'War taxes grind the commons towards revolt.' },
     // W-SEAT D4 (SEAT-2b). No occupied arm is needed here: this gate already returns null
     // under occupation, by its own two-lines-up rule that insurgency models the resistance.
     sensitivityRow(snapshot, entry.settlement, legitimacy),
@@ -780,7 +780,7 @@ function wartimeGate(snapshot, pressure) {
   return gateResult([
     hostile,
     warNearby && { mult: 1.3, reason: 'The war next door demands a footing of its own.' },
-    raiders && { mult: 1.2, reason: 'Raider pressure pushes the militia toward full mobilization.' },
+    raiders && { mult: 1.2, reason: 'Raider pressure pushes the militia towards full mobilization.' },
     !hostile && !warNearby && !raiders
       && { mult: 0.3, reason: 'No enemy in sight; mobilization would be against shadows.' },
   ]);

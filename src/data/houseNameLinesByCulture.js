@@ -99,8 +99,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\barmed citizen response\b/g, 'armed villagers\' response'),
     twin(/\bArmed citizen response\b/g, 'Armed villagers\' response'),
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
@@ -125,7 +125,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bAqueducts, cisterns, and fountains throughout\b/g, 'Stepwells, tanks, and channels throughout'),
     twin(/\bSeveral aqueducts feed cisterns and fountains\b/g, 'Several great tanks feed channels and stepwells'),
     // Parish churches (2-5)
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
     // Burial ground
@@ -248,8 +248,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\binternational merchant representatives\b/g, 'foreign merchant representatives'),
     twin(/\bInternational merchant representatives\b/g, 'Foreign merchant representatives'),
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed prayer-hall records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed prayer-hall records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed prayer-hall records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed prayer-hall records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own prayer hall'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own prayer hall'),
@@ -340,7 +340,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bShoemakers\b/g, 'Sandal-makers'),
     twin(/\bboots, shoes, and sandals\b/g, 'sandals of hide and fibre'),
     twin(/\bBoots, shoes, and sandals\b/g, 'Sandals of hide and fibre'),
-    twin(/\bOrganised cobblers\b/g, 'Organised sandal-makers'),
+    twin(/\bOrgani[sz]ed cobblers\b/g, 'Organized sandal-makers'),
     // Monastery or friary
     twin(/\bmonastic herb gardens\b/g, 'the priests\' herb gardens'),
     twin(/\bMonastic herb gardens\b/g, 'The priests\' herb gardens'),
@@ -371,8 +371,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bunderground bazaar\b/g, 'underground market'),
     twin(/\bUnderground bazaar\b/g, 'Underground market'),
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
@@ -502,8 +502,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bwayside shrine\b/g, 'wayside cairn'),
     twin(/\bWayside shrine\b/g, 'Wayside cairn'),
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed records of the houses of worship'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed records of the houses of worship'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed records of the houses of worship'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed records of the houses of worship'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own house of worship'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own house of worship'),
@@ -547,11 +547,11 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Cartographer's guild
     twin(/\bA guild of professional cartographers\b/g, 'A guild of professional surveyors'),
     twin(/\ba guild of professional cartographers\b/g, 'a guild of professional surveyors'),
-    twin(/\bProfessional cartographers, guild-organised\b/g, 'Professional surveyors, guild-organised'),
-    twin(/\bprofessional cartographers, guild-organised\b/g, 'professional surveyors, guild-organised'),
+    twin(/\bProfessional cartographers, guild-organi[sz]ed\b/g, 'Professional surveyors, guild-organized'),
+    twin(/\bprofessional cartographers, guild-organi[sz]ed\b/g, 'professional surveyors, guild-organized'),
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
@@ -734,8 +734,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Printing house
     twin(/^Books and broadsheets\.$/g, 'Books, copied by hand for sale.'),
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
@@ -793,8 +793,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bBerth assignment and dock fees\b/g, 'Berth assignment and landing fees'),
     twin(/\bberth assignment and dock fees\b/g, 'berth assignment and landing fees'),
     // Parish churches (2-5)
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed temple records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
@@ -883,7 +883,7 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bSeveral aqueducts feed cisterns and fountains spread across the districts\b/g, 'Wells, cisterns, and troughs spread across the districts'),
     twin(/\bseveral aqueducts feed cisterns and fountains spread across the districts\b/g, 'wells, cisterns, and troughs spread across the districts'),
     // Town hall
-    twin(/^Meeting place and administrative center\.$/g, 'Meeting place, and the seat of the assembly\'s business.'),
+    twin(/^Meeting place and administrative cent(?:er|re)\.$/g, 'Meeting place, and the seat of the assembly\'s business.'),
     // City hall
     twin(/^Impressive civic building\.$/g, 'An impressive assembly hall.'),
     // Palace/government complex
@@ -983,8 +983,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bon the road\. Costs nothing\b/g, 'at the well. Costs nothing'),
     twin(/^Wayside blessing$/g, 'Blessing at the well'),
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed sanctuary records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed sanctuary records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed sanctuary records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed sanctuary records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own sacred enclosure'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own sacred enclosure'),
@@ -1033,8 +1033,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bSeveral aqueducts feed cisterns and fountains\b/g, 'Several wells feed cisterns and troughs'),
     twin(/\bseveral aqueducts feed cisterns and fountains\b/g, 'several wells feed cisterns and troughs'),
     // Town hall
-    twin(/\bMeeting place and administrative center\b/g, 'Meeting place of the assembly'),
-    twin(/\bmeeting place and administrative center\b/g, 'meeting place of the assembly'),
+    twin(/\bMeeting place and administrative cent(?:er|re)\b/g, 'Meeting place of the assembly'),
+    twin(/\bmeeting place and administrative cent(?:er|re)\b/g, 'meeting place of the assembly'),
     // City hall
     twin(/\bImpressive civic building\b/g, 'Impressive assembly hall'),
     twin(/\bimpressive civic building\b/g, 'impressive assembly hall'),
@@ -1095,8 +1095,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   // CULTURES WIRE 1: the West-African-inspired culture's renamed houses (the faith's, printed "Shrine"), their lines
   west_african: Object.freeze([
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed shrine records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed shrine records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed shrine records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed shrine records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own shrine'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own shrine'),
@@ -1104,8 +1104,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   // CULTURES WIRE 1: the East-African-inspired culture's faith's houses, the same lines
   east_african: Object.freeze([
     // Parish churches (2-5)
-    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed shrine records'),
-    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed shrine records'),
+    twin(/\bcentrali[sz]ed or distributed congregation records\b/g, 'centralized or distributed shrine records'),
+    twin(/\bCentrali[sz]ed or distributed congregation records\b/g, 'Centralized or distributed shrine records'),
     // Parish churches (50-100+)
     twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own shrine'),
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own shrine'),

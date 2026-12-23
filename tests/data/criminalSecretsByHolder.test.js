@@ -48,7 +48,7 @@ describe('NPC_CRIMINAL_SECRETS keyed by the holder (R-AX)', () => {
       'Gave an order during a battle that caused friendly casualties. It was covered up as enemy action',
       'Has been selling patrol routes and schedules to someone outside the settlement',
       'Has been skimming from military supply budgets for years through a trusted subordinate',
-      'Was ordered to commit an atrocity and complied, and has since risen in the organisation that ordered it',
+      'Was ordered to commit an atrocity and complied, and has since risen in the organization that ordered it',
     ]);
     expect(secretsOf(NPC_CRIMINAL_SECRETS_BY_HOLDER.any.military)).toEqual([
       'Was captured and released under terms they have never disclosed',

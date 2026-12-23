@@ -178,11 +178,11 @@ AUDIENCE: public
 ### treaty_true_state_chip (GR-0) — TreatyPanel, behind `includeGroundTruth` — significance: n/a (DM chip)
 SLOTS: {settlement} {counterpart} {band} {term}
 AUDIENCE: dm-only
-1. On parchment the {term} is honored; in fact {settlement} has sent less than it swore for {band} seasons, and nobody across the border has weighed it.
+1. On parchment the {term} is honoured; in fact {settlement} has sent less than it swore for {band} seasons, and nobody across the border has weighed it.
 2. Kept in name. {settlement} throttles it quietly, and {counterpart}'s watchers sit too far off to tell.
 3. The court of {counterpart} holds this term sound. It is not.
 4. The shortfall is real and unseen: a quiet default, running since the turn of the year.
-5. Honored on every surface a free eye can reach. The truth of it is short wagons.
+5. Honoured on every surface a free eye can reach. The truth of it is short wagons.
 6. The breach began small and has widened every season; nothing in {counterpart}'s reach can measure it.
 7. {settlement} knows exactly what it is withholding. The figure is kept by one clerk and shown to nobody.
 8. If {counterpart} ever sends a weigher to the border, the {term} fails that week.
@@ -767,7 +767,7 @@ AUDIENCE: public
 2. The oath {npc} swore for {settlement} remains before the new seat, with no answer entered.
 3. From {counterpart}, the treaty still reads as standing while {settlement}'s answer remains pending.
 4. The parchment still joins {settlement} to {counterpart}; the pending question has not broken it.
-5. One docket entry holds the whole choice: honor the old oath or disavow it.
+5. One docket entry holds the whole choice: honour the old oath or disavow it.
 6. Until {settlement} answers, the treaty with {counterpart} remains live under the terms already written.
 7. Since {npc} left the seat, {settlement}'s treaty question has remained open and the treaty itself in force.
 8. If the seat gives no answer, the oath stands.

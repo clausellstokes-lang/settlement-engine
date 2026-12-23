@@ -417,8 +417,8 @@ export function interventionLegitimacy({ side = INTERVENTION_SIDES.CHALLENGER, i
     legitimacyCost: round4(cost),
     casusGenerative,
     receipt: trulyInvited
-      ? 'Called in by the rightful seat. The neighbors read a friend answering, not an aggressor.'
-      : 'An army sent to raise up rebels. Every neighbor now reads a ring tightening, and arms.',
+      ? 'Called in by the rightful seat. The neighbours read a friend answering, not an aggressor.'
+      : 'An army sent to raise up rebels. Every neighbour now reads a ring tightening, and arms.',
   };
 }
 

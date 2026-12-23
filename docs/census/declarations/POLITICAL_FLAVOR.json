@@ -202,7 +202,7 @@
         },
         {
           "lineId": "POLITICAL_FLAVOR.economic_heavy[3]",
-          "text": "Money is discussed openly here in a way that scandalises visitors from more genteel places. The ${event} taught everyone that pretending not to care about it is a luxury for people who already have it",
+          "text": "Money is discussed openly here in a way that scandalizes visitors from more genteel places. The ${event} taught everyone that pretending not to care about it is a luxury for people who already have it",
           "needs": [],
           "excludes": [],
           "crisis": null,

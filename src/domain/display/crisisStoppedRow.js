@@ -72,7 +72,7 @@ import { housesOnSpentGround, housesShortOf, housesWantingTradeInput, impliedGro
 import { FAMILY_NOUN, GROUND_YIELD, STORY_OF_RECORD, sourceStoryOf, ventureMarkText, VENTURE_MARKS } from '../facts/supplyStory.js';
 import { MATERIAL_OF } from '../facts/houseKinds.js'; // LEFT-MARKS M7: a house's material, by family // BIRTH-2: the failed venture's mark; BIRTH-3: the whole record's story
 import { resourceShortageImport } from '../resourceSemantics.js'; // BIRTH-3: the spent ground's word, handed to the source story
-import { crisisOf } from '../facts/crisisKind.js';
+import { crisisOf } from '../facts/crisisKind.js'; import { asThePoolsSpell } from './poolSpelling.js';
 import { warTakesOf, WAR_TAKES_IRON, WAR_TAKES_ANIMALS } from '../facts/warReach.js'; // BAR5-MARKS (WM1): what the war takes, one home
 import { filterDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -475,9 +475,10 @@ const DEPENDENCE_OF = Object.freeze({ service: (row, settlement) => serviceRowDe
  * @returns {boolean}
  */
 function isCrisisTwin(desc, kind) {
+  const is = asThePoolsSpell(desc);
   for (const set of Object.values(SERVICE_DESC_SIBLINGS)) {
     for (const line of /** @type {ReadonlyArray<{ text?: string, crisis?: ReadonlyArray<string> }>} */ (set)) {
-      if (line?.text === desc && Array.isArray(line.crisis) && line.crisis.includes(kind)) return true;
+      if (line?.text === is && Array.isArray(line.crisis) && line.crisis.includes(kind)) return true;
     }
   }
   return false;
@@ -608,7 +609,7 @@ function houseRowGoesOn(settlement, house, crisis, crises) {
   }
   const rows = byHouse.get(house.name) || [];
   // SV7b: a siege twin whose words say the service goes on, thinly, is a row on offer (`SIEGE_TWINS_ON_OFFER`)
-  const onOffer = (/** @type {string} */ desc) => !isCrisisTwin(desc, crisis) || (crisis === 'under_siege' && SIEGE_TWINS_ON_OFFER.includes(desc));
+  const onOffer = (/** @type {string} */ desc) => !isCrisisTwin(desc, crisis) || (crisis === 'under_siege' && SIEGE_TWINS_ON_OFFER.includes(asThePoolsSpell(desc)));
   return rows.some((svc) => !isCustom(svc) && onOffer(typeof svc.desc === 'string' ? svc.desc : '') && rowStoppedBy(settlement, 'service', svc, crises) === null);
 }
 

@@ -419,7 +419,7 @@ function deriveLikelyFuture(settlement) {
       label: 'Likely future',
       // Already humanized, refused-where-refusable and cased by the shared
       // derivation. Re-casing it here is exactly divergence (3).
-      text: `Tensions point toward ${facts.tensions[0]}.`,
+      text: `Tensions point towards ${facts.tensions[0]}.`,
       source: 'history.currentTensions',
     };
   }

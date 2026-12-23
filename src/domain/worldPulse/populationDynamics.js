@@ -500,7 +500,7 @@ function populationCandidate({ item, interval, pressureIdx, snapshot, rules, tic
   // name, and that is exactly what the reconciliation refuses to let this lane write.
   const migrationLive = !!rules.migrationFlowsEnabled && !['off', 'local'].includes(rules.propagationMode);
   if (rules.demographicsEnabled === true && !(isMassEmigration && migrationLive)) return null;
-  const populationDeltas = [{ saveId: sourceId, delta, reason: delta > 0 ? 'Organic growth from favorable conditions.' : 'Population loss from cumulative settlement pressure.' }];
+  const populationDeltas = [{ saveId: sourceId, delta, reason: delta > 0 ? 'Organic growth from favourable conditions.' : 'Population loss from cumulative settlement pressure.' }];
   let transferMode = null;
   let migrants = 0;
   // M4 (MIGRATION-WITH-MORTALITY) hand-off: the shed pool the spatial mover consumes.

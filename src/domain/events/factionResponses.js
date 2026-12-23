@@ -158,7 +158,7 @@ function respondAsMerchantGuild(faction, event, _settlement) {
         stance: 'opportunity',
         response: event.payload?.entrepot
           ? `${name} moves to control the new transit trade. Warehouse leases, brokerage fees, and a quiet word with the customs clerks.`
-          : `${name} maneuvers for first position on the new ${labelOf(event.targetId).toLowerCase()} trade, courting the producers before outside buyers arrive.`,
+          : `${name} manoeuvres for first position on the new ${labelOf(event.targetId).toLowerCase()} trade, courting the producers before outside buyers arrive.`,
       };
 
     case 'REMOVE_TRADE_GOOD':
@@ -226,7 +226,7 @@ function respondAsTemple(faction, event /* , settlement */) {
         return {
           factionId: id, factionName: name,
           stance: 'opportunity',
-          response: `${name} opens public kitchens and frames the food crisis as a moral test for the community. Sermons turn pointed toward those hoarding grain.`,
+          response: `${name} opens public kitchens and frames the food crisis as a moral test for the community. Sermons turn pointed towards those hoarding grain.`,
           hookSeed: 'A young acolyte is begging for someone to escort relief carts past hostile checkpoints.',
         };
       }
@@ -308,7 +308,7 @@ function respondAsTemple(faction, event /* , settlement */) {
       return {
         factionId: id, factionName: name,
         stance: 'opportunity',
-        response: `${name} subtly maneuvers to absorb the weakened power's followers and influence.`,
+        response: `${name} subtly manoeuvres to absorb the weakened power's followers and influence.`,
       };
 
     default:
@@ -504,7 +504,7 @@ function respondAsThievesGuild(faction, event /* , settlement */) {
       return {
         factionId: id, factionName: name,
         stance: 'opportunity',
-        response: `${name} thrives. Smugglers become essential. Rates triple. Old debts are called in for favors at the new chokepoints.`,
+        response: `${name} thrives. Smugglers become essential. Rates triple. Old debts are called in for favours at the new chokepoints.`,
         hookSeed: 'A guild fixer is offering impossible coin for someone to escort a caravan along the secret route.',
       };
 
@@ -520,7 +520,7 @@ function respondAsThievesGuild(faction, event /* , settlement */) {
       return {
         factionId: id, factionName: name,
         stance: 'opportunity_and_threat',
-        response: `${name} watches who steps into the vacancy. If a rival power maneuvers, the guild recruits its own candidate and quietly funds them. Internal succession also stirs.`,
+        response: `${name} watches who steps into the vacancy. If a rival power manoeuvres, the guild recruits its own candidate and quietly funds them. Internal succession also stirs.`,
         hookSeed: 'A guild contact is looking for someone to make sure a specific candidate becomes the next watch captain.',
       };
 

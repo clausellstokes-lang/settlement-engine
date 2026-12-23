@@ -469,14 +469,14 @@ describe('the likely-future beat CONSUMES the spine derivation (one writer)', ()
       history: { currentTensions: [{ label: 'grain owed to House Merrow', type: 'granary_arrears' }] },
     };
     expect(deriveHistoryBeats(settlement).likelyFuture.text)
-      .toBe('Tensions point toward grain owed to House Merrow.');
+      .toBe('Tensions point towards grain owed to House Merrow.');
     expect(deriveSimulationSpine(settlement).likelyFuture)
       .toBe('Its likely future is bound to the unresolved grain owed to House Merrow.');
     // SPECIFICITY: the rule is not "never change case". A title-cased display
     // label still lowers whole, which is what keeps "Guild Rivalry" from
     // shouting mid-sentence.
     const titled = { history: { currentTensions: [{ label: 'Guild Rivalry' }] } };
-    expect(deriveHistoryBeats(titled).likelyFuture.text).toBe('Tensions point toward guild rivalry.');
+    expect(deriveHistoryBeats(titled).likelyFuture.text).toBe('Tensions point towards guild rivalry.');
   });
 
   it('THE FIRST-NULL FORK, named: an unnameable first tension is skipped, not surrendered to', () => {
@@ -493,7 +493,7 @@ describe('the likely-future beat CONSUMES the spine derivation (one writer)', ()
     };
     const beat = deriveHistoryBeats(settlement).likelyFuture;
     expect(beat.source, 'the beat surrendered to the stability fallback again').toBe('history.currentTensions');
-    expect(beat.text).toBe('Tensions point toward wharf precedence.');
+    expect(beat.text).toBe('Tensions point towards wharf precedence.');
     expect(deriveSimulationSpine(settlement).likelyFuture)
       .toBe('Its likely future is bound to the unresolved wharf precedence.');
     // SPECIFICITY: when NO tension names anything, falling to stability is
@@ -534,7 +534,7 @@ describe('the likely-future beat CONSUMES the spine derivation (one writer)', ()
       const beat = deriveHistoryBeats(settlement).likelyFuture;
       if (beat?.source !== 'history.currentTensions') continue;
       checked++;
-      const named = beat.text.replace(/^Tensions point toward /, '').replace(/\.$/, '');
+      const named = beat.text.replace(/^Tensions point towards /, '').replace(/\.$/, '');
       expect(
         deriveSimulationSpine(settlement).likelyFuture,
         `THE ONE WRITER SPLIT on "${label}" — historyBeats bound the future to`
@@ -618,7 +618,7 @@ describe('the likely-future beat CONSUMES the spine derivation (one writer)', ()
       expect(beat?.source, `${guard}: the beat abandoned the tension arm entirely`)
         .toBe('history.currentTensions');
       expect(beat.text, `${guard} guard: the beat named the REFUSED label, not the type`)
-        .toBe(`Tensions point toward ${humanized}.`);
+        .toBe(`Tensions point towards ${humanized}.`);
       expect(beat.text, `${guard} guard: the refused label reached the beat`)
         .not.toContain(labelFragment);
       expect(spine.likelyFuture, `${guard} guard: the spine named the REFUSED label`)
@@ -633,7 +633,7 @@ describe('the likely-future beat CONSUMES the spine derivation (one writer)', ()
       history: { currentTensions: [{ label: 'Guild Rivalry', type: 'wharf_precedence' }] },
     };
     const beat = deriveHistoryBeats(settlement).likelyFuture;
-    expect(beat.text).toBe('Tensions point toward guild rivalry.');
+    expect(beat.text).toBe('Tensions point towards guild rivalry.');
     expect(deriveSimulationSpine(settlement).likelyFuture)
       .toBe('Its likely future is bound to the unresolved guild rivalry.');
   });

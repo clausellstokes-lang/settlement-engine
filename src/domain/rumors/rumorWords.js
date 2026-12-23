@@ -23,7 +23,7 @@
  * @enforced-by tests/domain/rumors/rumorWords.test.js
  */
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
-import { townRumorsOf, rumorFactsOf, rumorAdmitted, rumorMattersOf, falseNoteOf, deadWrongDrawOf, rumorDrawOf, OPEN_MATTERS, POWER_MATTERS, FALSE_MATTERS, RUMOR_KINDS } from './townRumors.js';
+import { asThePoolsSpell } from '../display/poolSpelling.js'; import { townRumorsOf, rumorFactsOf, rumorAdmitted, rumorMattersOf, falseNoteOf, deadWrongDrawOf, rumorDrawOf, OPEN_MATTERS, POWER_MATTERS, FALSE_MATTERS, RUMOR_KINDS } from './townRumors.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
@@ -432,6 +432,8 @@ export function readyWordsOf(s, id) {
 
 /** Words as their letters alone: no capital, no mark, one space between two, so that they compare however they are typed. @param {unknown} words @returns {string} */
 const lettersOf = (words) => str(words).replace(/[^\p{L}\p{N}]+/gu, ' ').trim().toLowerCase();
+/** A telling's letters in the pools' own spelling: a line kept before the pools were turned is the same line; a name is compared as it is typed (above). @param {unknown} words @returns {string} */
+const lineLettersOf = (words) => lettersOf(asThePoolsSpell(str(words)));
 
 /** THE TELLING POOLS: every pool a rumour's words are drawn from. */
 const TELLING = Object.keys(RUMOR_LINES).filter((pool) => /^(?:tell|true|half|false)\./.test(pool));
@@ -439,7 +441,7 @@ const TELLING = Object.keys(RUMOR_LINES).filter((pool) => /^(?:tell|true|half|fa
 const SHOWN_AS_WRITTEN = Object.freeze(['tell.cold-tie', 'tell.debt']);
 /** @type {Array<{ pool: string, says: RegExp }> | null} */ let shapes = null;
 /** Each line of the telling pools as the words that say it, whatever name stands in a slot. @returns {Array<{ pool: string, says: RegExp }>} */
-const shapesOf = () => (shapes ??= TELLING.flatMap((pool) => RUMOR_LINES[pool].map((l) => ({ pool, says: new RegExp(`^ ${l.text.split(/\{[^}]*\}/).map(lettersOf).join(' .+ ')} $`.replace(/ {2,}/g, ' '), 'u') }))));
+const shapesOf = () => (shapes ??= TELLING.flatMap((pool) => RUMOR_LINES[pool].map((l) => ({ pool, says: new RegExp(`^ ${l.text.split(/\{[^}]*\}/).map(lineLettersOf).join(' .+ ')} $`.replace(/ {2,}/g, ' '), 'u') }))));
 
 /**
  * A READY TEXT KEEPS ITS OWN POOL'S RULE ON SHARING (R103): the maker's words that are, name for name, a line of a telling pool are held as that pool's
@@ -450,7 +452,7 @@ const shapesOf = () => (shapes ??= TELLING.flatMap((pool) => RUMOR_LINES[pool].m
 function wordsMayBeShown(s, id) {
   const c = choiceOn(s, id);
   if (!c?.words) return true;
-  const words = ` ${lettersOf(c.words)} `;
+  const words = ` ${lineLettersOf(c.words)} `;
   const pools = shapesOf().filter((x) => x.says.test(words)).map((x) => x.pool);
   if (!pools.length) return true;
   const named = namedBesideWords(s, c, '');
@@ -475,12 +477,12 @@ const SMALL_MATTERS = FALSE_MATTERS.filter((m) => (RUMOR_LINES[`false.${m}`] || 
 export function readyRumoursOf(s, id = '') {
   const facts = rumorFactsOf(s);
   const set = townRumorsOf(s);
-  const said = new Set(townRumorWordsOf(s).filter((w) => w.id !== id).map((w) => lettersOf(w.telling)));
+  const said = new Set(townRumorWordsOf(s).filter((w) => w.id !== id).map((w) => lineLettersOf(w.telling)));
   const truthOf = (/** @type {Record<string, any>} */ r, /** @type {Record<string, string>} */ fill) => { const { kind, so } = soOf(r, fill); return kind && so ? `${kind}. ${so}` : ''; };
   const own = set.find((r) => r.id === id);
   const ownTruth = own ? truthOf(own, fillOf(s, own).fill) : '';
   /** @type {Array<{ words: string, truth: string, line?: number }>} */
-  const out = readyWordsOf(s, id).filter((l) => l.text && !said.has(lettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth, line: l.line }));
+  const out = readyWordsOf(s, id).filter((l) => l.text && !said.has(lineLettersOf(l.text))).map((l) => ({ words: l.text, truth: ownTruth, line: l.line }));
   // a matter some rumour of the set tells: every fact of it stands in that rumour
   const tells = (/** @type {Record<string, any>} */ held) => set.some((r) => Object.entries(held).every(([k, v]) => JSON.stringify(/** @type {Record<string, any>} */ (r)[k]) === JSON.stringify(v)));
   /** @param {Array<Record<string, any>>} bodies in the order they are to stand @returns {void} */
@@ -492,7 +494,7 @@ export function readyRumoursOf(s, id = '') {
       if (!frame) return null;
       const { fill, told: speaks } = fillOf(s, r);
       const lines = RUMOR_LINES[frame.pool].map((l) => put(l.text, speaks));
-      return lines.some((l) => said.has(lettersOf(l))) ? null : { lines, truth: truthOf(r, fill) };
+      return lines.some((l) => said.has(lineLettersOf(l))) ? null : { lines, truth: truthOf(r, fill) };
     }).filter((x) => x !== null);
     let left = READY_OF_A_SOURCE;
     const longest = Math.max(0, ...told.map((x) => x.lines.length));

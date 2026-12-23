@@ -19,7 +19,7 @@ describe('the lines in plain words', () => {
     expect(rows.filter(([stored, printed]) => stored === printed)).toEqual([]);
   });
   it('a settlement prints the plain line for the stored one, in its own size noun, and keeps what it stores', () => {
-    const stored = 'Organised shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.';
+    const stored = 'Organized shoemakers producing boots, shoes, and sandals for the urban population. Strictly regulated quality.';
     const inst = { name: "Cobbler's guild", desc: stored };
     const at = (tier) => institutionDescShown(inst, { tier, institutions: [inst], config: {} }, { audience: 'owner' });
     expect(at('town')).toBe('The town’s shoemakers, who make boots, shoes, and sandals to a standard the guild enforces.');

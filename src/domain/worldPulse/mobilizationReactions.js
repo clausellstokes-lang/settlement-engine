@@ -334,7 +334,7 @@ export function evaluateMobilizationReactions(snapshot, pressureIdx, context = {
       const reactionSeed = `candidate.mobilization_reaction.${move}.${stablePart(otherId)}.${stablePart(mobId)}.${tick}`;
       const relWords = /** @type {Record<string, string>} */ ({ cold_war: 'is locked in a cold war with', hostile: 'is hostile to', rival: 'is a rival of' })[String(relType)]
         || `is a ${String(relType).replace(/_/g, ' ')} of`;
-      const leanWord = aggr > 1 ? 'toward answering in kind' : aggr < 1 ? 'away from confrontation' : 'neither way';
+      const leanWord = aggr > 1 ? 'towards answering in kind' : aggr < 1 ? 'away from confrontation' : 'neither way';
       byReactor.set(otherId, reactionCandidate({
         move,
         reactorId: otherId,
@@ -351,7 +351,7 @@ export function evaluateMobilizationReactions(snapshot, pressureIdx, context = {
             `${mobName} is arming, and ${reactorName} ${relWords} it.`,
             `${reactorName} ${relWords} ${mobName}, and ${mobName} is gathering its army.`,
           ], `${reactionSeed}:tie`),
-          ...(leanWord === 'toward answering in kind'
+          ...(leanWord === 'towards answering in kind'
             ? [pickLine([`${reactorName} is quick to answer force with force.`, `${reactorName} has never been slow to meet force with force.`, `It is ${reactorName}'s way to answer arms with arms.`], `${reactionSeed}:lean`)]
             : leanWord === 'away from confrontation' ? [`${reactorName} is slow to pick a fight.`] : []),
         ],

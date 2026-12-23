@@ -456,7 +456,7 @@
     },
     {
       "id": "Village headman|Communal labour",
-      "text": "Organises shared work: harvest, repairs, the common fields",
+      "text": "Organizes shared work: harvest, repairs, the common fields",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -482,7 +482,7 @@
     },
     {
       "id": "Village elder|Dispute mediation",
-      "text": "Arbitrates quarrels before they come to judgment",
+      "text": "Arbitrates quarrels before they come to judgement",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -685,7 +685,7 @@
     },
     {
       "id": "Inn/Tavern|Lodging",
-      "text": "Rooms for travelers",
+      "text": "Rooms for travellers",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -1634,7 +1634,7 @@
     },
     {
       "id": "Exotic Beast Trainers|Monster handling",
-      "text": "Tame or neutralise problematic creatures",
+      "text": "Tame or neutralize problematic creatures",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2328,7 +2328,7 @@
     },
     {
       "id": "Mint|Coin blank purchase",
-      "text": "Unstruck blanks for authorised purchasers only.",
+      "text": "Unstruck blanks for authorized purchasers only.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2816,7 +2816,7 @@
     },
     {
       "id": "Coaching inn|Lodging",
-      "text": "Beds, meals, and stabling for travelers on the road. Priced by quality.",
+      "text": "Beds, meals, and stabling for travellers on the road. Priced by quality.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -2860,7 +2860,7 @@
     },
     {
       "id": "Merchant guilds (3-8)|Credit letters",
-      "text": "Issue letters of credit honored at affiliated guilds in other cities.",
+      "text": "Issue letters of credit honoured at affiliated guilds in other cities.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -2892,7 +2892,7 @@
     },
     {
       "id": "Merchant guilds (15-40)|Credit letters",
-      "text": "Issue letters of credit honored across the entire trade network.",
+      "text": "Issue letters of credit honoured across the entire trade network.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3030,7 +3030,7 @@
     },
     {
       "id": "Shipyard|Ship construction",
-      "text": "Build ocean-going vessels from keel up. Months of skilled labor and materials.",
+      "text": "Build ocean-going vessels from keel up. Months of skilled labour and materials.",
       "needs": [
         "coast"
       ],
@@ -3100,7 +3100,7 @@
     },
     {
       "id": "Stable district|Horse trading",
-      "text": "Buy and sell horses. Warhorses, draft animals, and palfreys all command different prices.",
+      "text": "Buy and sell horses. Warhorses, draught animals, and palfreys all command different prices.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3278,7 +3278,7 @@
     },
     {
       "id": "Brewery|Seasonal specialties",
-      "text": "Stronger or flavored brews for feast days and premium trade.",
+      "text": "Stronger or flavoured brews for feast days and premium trade.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3326,7 +3326,7 @@
     },
     {
       "id": "Advanced water infrastructure|Clean water supply",
-      "text": "Reliable piped or channeled clean water throughout the settlement.",
+      "text": "Reliable piped or channelled clean water throughout the settlement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3488,7 +3488,7 @@
     },
     {
       "id": "Annual fair|Livestock auction",
-      "text": "Major livestock sales. Breeding stock, draft animals, slaughter cattle.",
+      "text": "Major livestock sales. Breeding stock, draught animals, slaughter cattle.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3512,7 +3512,7 @@
     },
     {
       "id": "Annual fair|Hiring day",
-      "text": "Seasonal laborers and servants present themselves for hire.",
+      "text": "Seasonal labourers and servants present themselves for hire.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -3602,7 +3602,7 @@
     },
     {
       "id": "Assassins' guild|Infiltration",
-      "text": "Place an agent inside a household, organisation, or court.",
+      "text": "Place an agent inside a household, organization, or court.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4062,7 +4062,7 @@
     },
     {
       "id": "Carriers' guild|Freight haulage",
-      "text": "Organised road transport for goods between towns. Reliable, guild-backed.",
+      "text": "Organized road transport for goods between towns. Reliable, guild-backed.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -4415,7 +4415,7 @@
     },
     {
       "id": "Craft guilds (30-80)|Political lobbying",
-      "text": "Organised guilds exert pressure on government for favourable trade conditions.",
+      "text": "Organized guilds exert pressure on government for favourable trade conditions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -4733,7 +4733,7 @@
     },
     {
       "id": "Free company hall|Escort contracts",
-      "text": "Armed escort for valuable shipments, merchants, and travelers.",
+      "text": "Armed escort for valuable shipments, merchants, and travellers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5061,7 +5061,7 @@
     },
     {
       "id": "Hired blades|Bodyguard service",
-      "text": "Personal protection for merchants, officials, and travelers.",
+      "text": "Personal protection for merchants, officials, and travellers.",
       "needs": [],
       "excludes": [
         "crisis: under_siege"
@@ -5071,7 +5071,7 @@
     },
     {
       "id": "Hired blades|Escort",
-      "text": "Armed accompaniment for valuable shipments and vulnerable travelers.",
+      "text": "Armed accompaniment for valuable shipments and vulnerable travellers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5095,7 +5095,7 @@
     },
     {
       "id": "Hireling hall|Laborer hire",
-      "text": "Unskilled and semi-skilled laborers for day work.",
+      "text": "Unskilled and semi-skilled labourers for day work.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5183,7 +5183,7 @@
     },
     {
       "id": "Inn (multiple)|Message receipt",
-      "text": "Receive and hold messages and parcels for guests and travelers.",
+      "text": "Receive and hold messages and parcels for guests and travellers.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5207,7 +5207,7 @@
     },
     {
       "id": "Inns and taverns (district)|Information hub",
-      "text": "Travelers pass through constantly. News and rumors flow freely.",
+      "text": "Travellers pass through constantly. News and rumours flow freely.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5401,7 +5401,7 @@
     },
     {
       "id": "Major hospital|Specialist physicians",
-      "text": "Physicians specialised in specific conditions, diseases, and treatments.",
+      "text": "Physicians specialized in specific conditions, diseases, and treatments.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5605,7 +5605,7 @@
     },
     {
       "id": "Monastery or friary|Hospitality",
-      "text": "Food and shelter for travelers and pilgrims. Often free or by donation.",
+      "text": "Food and shelter for travellers and pilgrims. Often free or by donation.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5685,7 +5685,7 @@
     },
     {
       "id": "Multiple adventurers' guilds|Training",
-      "text": "Guilds offer specialised training in dungeoneering, monster lore, and survival.",
+      "text": "Guilds offer specialized training in dungeoneering, monster lore, and survival.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5701,7 +5701,7 @@
     },
     {
       "id": "Multiple court buildings|Criminal proceedings",
-      "text": "Prosecute crimes from petty theft to capital offenses.",
+      "text": "Prosecute crimes from petty theft to capital offences.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5823,7 +5823,7 @@
     },
     {
       "id": "Multiple theaters|Venue hire",
-      "text": "Hire a theater for private performances or special events.",
+      "text": "Hire a theatre for private performances or special events.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5857,7 +5857,7 @@
     },
     {
       "id": "Pack animal trader|Pack animal sales",
-      "text": "Mules, donkeys, and oxen for sale. Draft work and cargo carrying.",
+      "text": "Mules, donkeys, and oxen for sale. Draught work and cargo carrying.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -5953,7 +5953,7 @@
     },
     {
       "id": "Parish churches (2-5)|Record keeping",
-      "text": "Centralised or distributed congregation records for the whole settlement.",
+      "text": "Centralized or distributed congregation records for the whole settlement.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6227,7 +6227,7 @@
     },
     {
       "id": "River ferry|River crossing",
-      "text": "Transport foot travelers and small goods across the river.",
+      "text": "Transport foot travellers and small goods across the river.",
       "needs": [
         "river"
       ],
@@ -6451,7 +6451,7 @@
     },
     {
       "id": "Stable yard|Basic horse care",
-      "text": "Feed and shelter for traveler's horses during stays.",
+      "text": "Feed and shelter for traveller's horses during stays.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6571,7 +6571,7 @@
     },
     {
       "id": "Theaters|Rehearsal space hire",
-      "text": "Hire theater space during off-hours for private performances or rehearsals.",
+      "text": "Hire theatre space during off-hours for private performances or rehearsals.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6699,7 +6699,7 @@
     },
     {
       "id": "Town watch|Gate duty",
-      "text": "Check travelers entering and leaving. Note unusual visitors.",
+      "text": "Check travellers entering and leaving. Note unusual visitors.",
       "needs": [
         "gate"
       ],
@@ -6717,7 +6717,7 @@
     },
     {
       "id": "Travelers' inn|Accommodation",
-      "text": "Beds for travelers. Range from dormitory to private room.",
+      "text": "Beds for travellers. Range from dormitory to private room.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -6725,7 +6725,7 @@
     },
     {
       "id": "Travelers' inn|Meals",
-      "text": "Hot meals suited to travelers. Hearty portions.",
+      "text": "Hot meals suited to travellers. Hearty portions.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7033,7 +7033,7 @@
     },
     {
       "id": "Cooper|Custom containers",
-      "text": "Specialty containers: butter churns, water buckets, storage vats.",
+      "text": "Speciality containers: butter churns, water buckets, storage vats.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7371,7 +7371,7 @@
     },
     {
       "id": "Citadel|Military command",
-      "text": "Command and coordination centre for the city's defense.",
+      "text": "Command and coordination centre for the city's defence.",
       "needs": [
         "tier: ≥ city"
       ],
@@ -7405,7 +7405,7 @@
     },
     {
       "id": "Wayside shrine|Wayside blessing",
-      "text": "A brief blessing for travelers on the road. Costs nothing; donations welcomed.",
+      "text": "A brief blessing for travellers on the road. Costs nothing; donations welcomed.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7469,7 +7469,7 @@
     },
     {
       "id": "Monastery|Pilgrim shelter",
-      "text": "Food and a bed for pilgrims and travelers. Free or by donation.",
+      "text": "Food and a bed for pilgrims and travellers. Free or by donation.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7749,7 +7749,7 @@
     },
     {
       "id": "Gates (if walled)|Toll collection",
-      "text": "Levy on goods and travelers passing through the gates.",
+      "text": "Levy on goods and travellers passing through the gates.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -7757,7 +7757,7 @@
     },
     {
       "id": "Gates (if walled)|Entry inspection",
-      "text": "Check travelers and cargoes for contraband or wanted persons.",
+      "text": "Check travellers and cargoes for contraband or wanted persons.",
       "needs": [],
       "excludes": [],
       "crisis": [],
@@ -8197,7 +8197,7 @@
     },
     {
       "id": "Small prison/stocks|Public punishment",
-      "text": "Stocks and pillory for public shaming and minor offenses.",
+      "text": "Stocks and pillory for public shaming and minor offences.",
       "needs": [],
       "excludes": [],
       "crisis": [],

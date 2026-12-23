@@ -11,7 +11,7 @@ const HEAD = [
   'Volatile — succession crisis',
   'Active crime patterns',
 ];
-const BACKGROUND = ['Background crime', 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organisation: just the steady pressure of too many people with too little, and too few consequences for taking.…'];
+const BACKGROUND = ['Background crime', 'Petty theft, minor fraud, and opportunistic violence are persistent. No single dominant organization: just the steady pressure of too many people with too little, and too few consequences for taking.…'];
 const SURVIVAL = ['Survival crime', 'Theft driven by economic desperation rather than organization. No criminal infrastructure: just too many people with too little, doing what they must to survive.'];
 const FRAUD = ['religious fraud', 'False conversion declarations sold or arranged for a fee.'];
 const DENIAL = 'Drumburn\'s books record no gang, guild or racket: what wrongdoing the village has, people do on their own account.';

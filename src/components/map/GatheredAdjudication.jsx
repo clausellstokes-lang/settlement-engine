@@ -143,7 +143,7 @@ export default function GatheredAdjudication({ open, campaign, sinceTick = null,
               margin: 0, color: INK, fontFamily: sans,
               fontSize: FS.lg, lineHeight: 1.25, fontWeight: 900,
             }}>
-              The realm awaits your judgment
+              The realm awaits your judgement
             </h2>
             <p style={{ margin: `${SP.xs}px 0 0`, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.45 }}>
               {judgmentPointerSentence(rows.length)} Rule on them here, in any order.

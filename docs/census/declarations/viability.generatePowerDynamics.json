@@ -441,7 +441,7 @@
     },
     {
       "id": "viability.generatePowerDynamics::magic.impact",
-      "text": "Magical potential is unrealised. Adventurers will find no magical services.",
+      "text": "Magical potential is unrealized. Adventurers will find no magical services.",
       "needs": [],
       "excludes": [],
       "crisis": "any",

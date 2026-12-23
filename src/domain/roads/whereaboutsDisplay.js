@@ -50,7 +50,7 @@ export function whereaboutsBadge(whereabouts) {
     case 'hostage': return 'Held';
     case 'returning': return 'Returning';
     case 'visiting': return 'Away';
-    case 'traveling': return 'Traveling';
+    case 'traveling': return 'Travelling';
     default: return null;
   }
 }

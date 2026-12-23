@@ -118,7 +118,7 @@ export function buildNeighbourBackLink(entry, existingSaves) {
     id: partnerSave.id, linkId, name: partnerSave.name, neighbourName: partnerSave.name,
     neighbourTier: partnerSave.tier, tier: partnerSave.tier,
     ...relationshipLinkMetadata(definition, roles.sourceRole),
-    description: `Generated with ${roles.sourceRole.replace(/_/g, ' ')} standing toward ${partnerSave.name}.`,
+    description: `Generated with ${roles.sourceRole.replace(/_/g, ' ')} standing towards ${partnerSave.name}.`,
     bidirectional: true,
   };
   const entryForPartner = {
@@ -131,7 +131,7 @@ export function buildNeighbourBackLink(entry, existingSaves) {
     // sourceRole !== targetRole, so the old targetRole INVERTED the described
     // standing (an overlord read as "has vassal standing"). The link metadata still
     // carries targetRole — that is the PARTNER's own local role in its network.
-    description: `${entry.name} has ${roles.sourceRole.replace(/_/g, ' ')} standing toward this settlement.`,
+    description: `${entry.name} has ${roles.sourceRole.replace(/_/g, ' ')} standing towards this settlement.`,
     bidirectional: true,
   };
 

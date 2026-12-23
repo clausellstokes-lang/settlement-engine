@@ -24,7 +24,7 @@ const INFORMAL_NO_CONTRACT_VIOLENCE_AVAILABLE_FOR_COIN_TO_THOSE_WHO_KNOW_WHERE_T
 // towns, every one). Every town this generator births has some law, so the row says what it meant:
 // the law is there and coin beats it. One row, reworded; no twin (the thought holds everywhere).
 const NO_LAW_BRING_COIN = 'Weak law, bring coin';
-const PAY_A_LOCAL_STRONGMAN_A_NEIGHBOR_OR_A_GANG_FOR_SOME_MEASURE_OF_SAFETY_NO_CONTRACTS_NO_GUARANTEES = 'Pay a local strongman, a neighbor, or a gang for some measure of safety. No contracts, no guarantees.';
+const PAY_A_LOCAL_STRONGMAN_A_NEIGHBOR_OR_A_GANG_FOR_SOME_MEASURE_OF_SAFETY_NO_CONTRACTS_NO_GUARANTEES = 'Pay a local strongman, a neighbour, or a gang for some measure of safety. No contracts, no guarantees.';
 const PROTECTION_INFORMAL = 'Protection (informal)';
 const _ARCANE_UNDERGROUND = '(arcane underground)';
 // FAULTS-WATCH item 7 (the chair's FR22 (3), 2026-11-18; the twin's words are the chair's, vetoable by the owner): the Small
@@ -206,7 +206,7 @@ export const generateAvailableServices = (
     [
       {
         name: 'Dispute resolution (criminal)',
-        desc: 'Quarrels are settled by those who run the crime here. Their judgment is final, and resisting it is unwise.',
+        desc: 'Quarrels are settled by those who run the crime here. Their judgement is final, and resisting it is unwise.',
       },
       {
         name: 'Extortion (structured)',

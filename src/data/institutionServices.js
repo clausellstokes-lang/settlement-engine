@@ -43,12 +43,12 @@ export const INSTITUTION_SERVICES = {
   },
   "Village headman": {
     "Dispute mediation": { on: true, p: 1.0, desc: "Judges disputes over land, livestock, and debt" },
-    "Communal labour": { on: true, p: 0.9, desc: "Organises shared work: harvest, repairs, the common fields" },
+    "Communal labour": { on: true, p: 0.9, desc: "Organizes shared work: harvest, repairs, the common fields" },
     "Tithe and dues": { on: true, p: 0.8, desc: "Collects the dues owed and the tithe", needs: ["institution: temple"] }, // TAIL-SERVICES-3 (05233): the atom admits a parish church or a shrine; the line names no temple. BAR5-MARKS (C42840, LAW 4): no lord the record does not hold (a headman's village of escaped serfs owes no lord)
     "Record of custom": { on: true, p: 0.7, desc: "Holds the customary law of the village" }
   },
   "Village elder": {
-    "Dispute mediation": { on: true, p: 1.0, desc: "Arbitrates quarrels before they come to judgment" }, // TAIL-SERVICES-3 (X9 08236): no village that prints it holds a lord or a court
+    "Dispute mediation": { on: true, p: 1.0, desc: "Arbitrates quarrels before they come to judgement" }, // TAIL-SERVICES-3 (X9 08236): no village that prints it holds a lord or a court
     [COMMUNAL_DECISIONS]: { on: true, p: 0.9, desc: "Convenes the village moot on shared matters" },
     "Marriage and inheritance": { on: true, p: 0.7, desc: "Witnesses betrothals and settles inheritance by custom" },
     "Record of custom": { on: true, p: 0.8, desc: "Remembers precedent, boundaries, and communal rights" }
@@ -87,7 +87,7 @@ export const INSTITUTION_SERVICES = {
 
 
   "Inn/Tavern": {
-    "Lodging": { on: true, p: 1.0, desc: "Rooms for travelers" },
+    "Lodging": { on: true, p: 1.0, desc: "Rooms for travellers" },
     "Meals and drink": { on: true, p: 1.0, desc: "Food and ale" },
     "Stabling": { on: true, p: 0.8, desc: "Horse care" },
     "Message relay": { on: true, p: 0.7, desc: "Informal postal service" },
@@ -313,7 +313,7 @@ export const INSTITUTION_SERVICES = {
   "Exotic Beast Trainers": {
     "Exotic creatures for sale": { on: true, p: 0.8, desc: "Rare animals, magical beasts, pets for the wealthy", needs: ["magic"] },
     "Animal training": { on: true, p: 0.9, desc: "Guard animals, messenger birds, war mounts" },
-    "Monster handling": { on: false, p: 0.5, desc: "Tame or neutralise problematic creatures" }
+    "Monster handling": { on: false, p: 0.5, desc: "Tame or neutralize problematic creatures" }
   },
 
   "Monster Part Dealers": {
@@ -464,7 +464,7 @@ export const INSTITUTION_SERVICES = {
   "Mint": {
     "Coin exchange": { on: true, p: 1.0, desc: "Convert bullion to coin. Seigniorage fee charged." },
     "Assay (informal)": { on: true, p: 0.8, desc: "Test metal purity before coining." },
-    "Coin blank purchase": { on: false, p: 0.3, desc: "Unstruck blanks for authorised purchasers only." }
+    "Coin blank purchase": { on: false, p: 0.3, desc: "Unstruck blanks for authorized purchasers only." }
   },
     "Ropemaker": {
     "Rope (standard)": { on: true, p: 1.0, desc: "Hemp rope in coils. Standard gauges stocked." },
@@ -566,7 +566,7 @@ export const INSTITUTION_SERVICES = {
   },
 
   "Coaching inn": {
-    "Lodging": { on: true,  p: 1.0, desc: "Beds, meals, and stabling for travelers on the road. Priced by quality.", excludes: ["crisis: under_siege"] }, // W2-FIX-DATA-6 (CENSUS-2 b): its twin under a siege, SERVICE_DESC_SIBLINGS
+    "Lodging": { on: true,  p: 1.0, desc: "Beds, meals, and stabling for travellers on the road. Priced by quality.", excludes: ["crisis: under_siege"] }, // W2-FIX-DATA-6 (CENSUS-2 b): its twin under a siege, SERVICE_DESC_SIBLINGS
     "Horse change": { on: true, p: 0.9, desc: "Fresh relay horses for coaches and dispatch riders. Reduces travel time significantly.", excludes: ["crisis: under_siege"] }, // W2-FIX-DATA-6 (CENSUS-2 b): its twin under a siege, SERVICE_DESC_SIBLINGS
     "Parcel forwarding": { on: false, p: 0.6, desc: "Accept and forward parcels and letters along the coaching route." },
     "Route information": { on: false, p: 0.5, desc: "Conditions of the road ahead, bandit reports, river crossings." }
@@ -574,14 +574,14 @@ export const INSTITUTION_SERVICES = {
 
   "Merchant guilds (3-8)": {
     "Trade brokerage": { on: true,  p: 1.0, desc: "Facilitate large commercial transactions between distant parties." },
-    "Credit letters": { on: true, p: 0.8, desc: "Issue letters of credit honored at affiliated guilds in other cities." },
+    "Credit letters": { on: true, p: 0.8, desc: "Issue letters of credit honoured at affiliated guilds in other cities." },
     "Guild arbitration": { on: false, p: 0.6, desc: "Settle disputes between merchants. Binding decision from guild council." },
     "Market intelligence": { on: false, p: 0.5, desc: "Price reports from distant markets. Useful for timing purchases and sales." }
   },
 
   "Merchant guilds (15-40)": {
     "Trade brokerage": { on: true,  p: 1.0, desc: "Large-scale commercial facilitation across regional markets." },
-    "Credit letters": { on: true, p: 0.9, desc: "Issue letters of credit honored across the entire trade network." },
+    "Credit letters": { on: true, p: 0.9, desc: "Issue letters of credit honoured across the entire trade network." },
     "Investment pooling": { on: true, p: 0.8, desc: "Pool capital from multiple guild members to finance large ventures." },
     [CARAVAN_ORGANIZATION]: { on: false, p: 0.7, desc: "Organize and insure shared merchant caravans for long-distance trade." },
     "Guild arbitration": { on: false, p: 0.6, desc: "Binding dispute resolution with teeth. Guild membership at stake." }
@@ -610,7 +610,7 @@ export const INSTITUTION_SERVICES = {
   },
 
   "Shipyard": {
-    "Ship construction": { on: true, p: 1.0, desc: "Build ocean-going vessels from keel up. Months of skilled labor and materials.", needs: ["coast"] },
+    "Ship construction": { on: true, p: 1.0, desc: "Build ocean-going vessels from keel up. Months of skilled labour and materials.", needs: ["coast"] },
     "Repair and refit": { on: true, p: 0.9, desc: "Hull repairs, caulking, mast replacement. Cheaper than new and often urgent." },
     "Dry dock": { on: false, p: 0.7, desc: "Haul vessels out of water for hull inspection and below-waterline repairs." }
   },
@@ -624,7 +624,7 @@ export const INSTITUTION_SERVICES = {
   "Stable district": {
     "Horse hire": { on: true, p: 1.0, desc: "Rent horses for single journeys or extended travel. Quality varies by price." },
     "Livery and boarding": { on: true, p: 0.9, desc: "Board privately owned horses. Feed, care, and exercise included." },
-    "Horse trading": { on: false, p: 0.6, desc: "Buy and sell horses. Warhorses, draft animals, and palfreys all command different prices." },
+    "Horse trading": { on: false, p: 0.6, desc: "Buy and sell horses. Warhorses, draught animals, and palfreys all command different prices." },
     "Carriage hire": { on: false, p: 0.5, desc: "Hire coaches and drivers for urban transport or longer journeys." }
   },
 
@@ -675,7 +675,7 @@ export const INSTITUTION_SERVICES = {
 
   "Brewery": {
     "Ale production": { on: true,  p: 1.0, desc: "Bulk ale for taverns and households. Staple beverage where water is unsafe." },
-    "Seasonal specialties": { on: false, p: 0.4, desc: "Stronger or flavored brews for feast days and premium trade." }
+    "Seasonal specialties": { on: false, p: 0.4, desc: "Stronger or flavoured brews for feast days and premium trade." }
   },
   // ── Complete service coverage pass ──────────────────────────────────────
 
@@ -687,7 +687,7 @@ export const INSTITUTION_SERVICES = {
     [APPRENTICESHIP_PLACEMENT]: { on: false, p: 0.5, desc: "Match promising students with master mages for extended mentorship." }
   },
   "Advanced water infrastructure": {
-    "Clean water supply": { on: true,  p: 1.0, desc: "Reliable piped or channeled clean water throughout the settlement." },
+    "Clean water supply": { on: true,  p: 1.0, desc: "Reliable piped or channelled clean water throughout the settlement." },
     "Wastewater removal": { on: true, p: 0.9, desc: "Drainage and sewer systems reduce disease and improve sanitation." },
     "Fire suppression": { on: false, p: 0.5, desc: "Water pressure sufficient for firefighting through cisterns and standpipes." }
   },
@@ -717,10 +717,10 @@ export const INSTITUTION_SERVICES = {
   },
   "Annual fair": {
     "Seasonal trading": { on: true,  p: 1.0, desc: "Once-a-year market drawing merchants from across the region.", excludes: ["crisis: under_siege"] }, // W2-FIX-DATA-5 (ww-494): its twin under a siege, SERVICE_DESC_SIBLINGS
-    "Livestock auction": { on: true, p: 0.9, desc: "Major livestock sales. Breeding stock, draft animals, slaughter cattle." },
+    "Livestock auction": { on: true, p: 0.9, desc: "Major livestock sales. Breeding stock, draught animals, slaughter cattle." },
     "Entertainment": { on: true, p: 0.8, desc: "Performers, contests, games, and spectacle. The social event of the year." },
     "Exotic goods": { on: false, p: 0.6, desc: "Merchants bring unusual imports unavailable at regular markets." },
-    "Hiring day": { on: false, p: 0.5, desc: "Seasonal laborers and servants present themselves for hire." }
+    "Hiring day": { on: false, p: 0.5, desc: "Seasonal labourers and servants present themselves for hire." }
   },
   "Apothecary (established)": {
     "Herbal remedies": { on: true,  p: 1.0, desc: "Tinctures, poultices, and dried herbs for common ailments.", tendsSick: true },
@@ -739,7 +739,7 @@ export const INSTITUTION_SERVICES = {
   },
   "Assassins' guild": {
     "Assassination contracts": { on: true,  p: 1.0, desc: "Discreet elimination of targets. Staged as accidents when possible." },
-    "Infiltration": { on: false, p: 0.7, desc: "Place an agent inside a household, organisation, or court." },
+    "Infiltration": { on: false, p: 0.7, desc: "Place an agent inside a household, organization, or court." },
     "Intelligence gathering": { on: false, p: 0.6, desc: "Surveillance and information extraction from targets." },
     "Witness removal": { on: false, p: 0.5, desc: "Ensure testimony never reaches the magistrate." }
   },
@@ -826,7 +826,7 @@ export const INSTITUTION_SERVICES = {
     [CUSTOM_COMMISSIONS]: { on: false, p: 0.5, desc: "Decorative or specialist work for wealthier clients." }
   },
   "Carriers' guild": {
-    "Freight haulage": { on: true,  p: 1.0, desc: "Organised road transport for goods between towns. Reliable, guild-backed.", excludes: ["crisis: under_siege"] },
+    "Freight haulage": { on: true,  p: 1.0, desc: "Organized road transport for goods between towns. Reliable, guild-backed.", excludes: ["crisis: under_siege"] },
     "Delivery contracts": { on: true, p: 0.9, desc: "Scheduled delivery runs on established routes." },
     "Porterage": { on: false, p: 0.6, desc: "Short-distance carrying within a town or at a port." },
     "Cargo storage": { on: false, p: 0.5, desc: "Temporary warehousing while goods await onward transport." }
@@ -893,7 +893,7 @@ export const INSTITUTION_SERVICES = {
     [QUALITY_CERTIFICATION]: { on: true,  p: 1.0, desc: "Multi-guild certification systems across a range of trades." },
     [APPRENTICESHIP_PROGRAMS]: { on: true, p: 0.9, desc: "Extensive apprenticeship network placing workers across multiple crafts." },
     "Market access": { on: false, p: 0.7, desc: "Guild membership opens access to restricted markets and contracts." },
-    [POLITICAL_LOBBYING]: { on: false, p: 0.5, desc: "Organised guilds exert pressure on government for favourable trade conditions." }
+    [POLITICAL_LOBBYING]: { on: false, p: 0.5, desc: "Organized guilds exert pressure on government for favourable trade conditions." }
   },
   "Craft guilds (100-150+)": {
     "Market monopoly enforcement": { on: true,  p: 0.9, desc: "Maintain exclusive production rights for guild trades. Non-members prosecuted." },
@@ -960,7 +960,7 @@ export const INSTITUTION_SERVICES = {
   },
   "Free company hall": {
     "Mercenary hire": { on: true,  p: 1.0, desc: "Hire trained soldiers for military campaigns, garrison duty, and escorts." },
-    "Escort contracts": { on: true, p: 0.9, desc: "Armed escort for valuable shipments, merchants, and travelers." },
+    "Escort contracts": { on: true, p: 0.9, desc: "Armed escort for valuable shipments, merchants, and travellers." },
     "Military training": { on: false, p: 0.6, desc: "Professional soldiers available to train militia or household guards." },
     "Intelligence": { on: false, p: 0.4, desc: "Sell military intelligence from recent campaigns and scouting." }
   },
@@ -1025,13 +1025,13 @@ export const INSTITUTION_SERVICES = {
     "Hedge medicine": { on: false, p: 0.5, desc: "Combination of herbal knowledge and minor magic for common ailments." }
   },
   "Hired blades": {
-    "Bodyguard service": { on: true,  p: 1.0, desc: "Personal protection for merchants, officials, and travelers.", excludes: ["crisis: under_siege"] }, // BAR5-MARKS: its siege twin (SERVICE_DESC_SIBLINGS)
-    "Escort": { on: true, p: 0.9, desc: "Armed accompaniment for valuable shipments and vulnerable travelers." },
+    "Bodyguard service": { on: true,  p: 1.0, desc: "Personal protection for merchants, officials, and travellers.", excludes: ["crisis: under_siege"] }, // BAR5-MARKS: its siege twin (SERVICE_DESC_SIBLINGS)
+    "Escort": { on: true, p: 0.9, desc: "Armed accompaniment for valuable shipments and vulnerable travellers." },
     "Bounty hunting": { on: false, p: 0.5, desc: "Track and return fugitives. Payment on delivery." },
     "Muscle for hire": { on: false, p: 0.4, desc: "Intimidation, debt collection, and problem resolution. No questions." }
   },
   "Hireling hall": {
-    "Laborer hire": { on: true,  p: 1.0, desc: "Unskilled and semi-skilled laborers for day work." },
+    "Laborer hire": { on: true,  p: 1.0, desc: "Unskilled and semi-skilled labourers for day work." },
     "Specialist hire": { on: true, p: 0.8, desc: "Skilled trades and specialist workers for contract periods." },
     "Domestic staff": { on: false, p: 0.6, desc: "Servants, cooks, and household staff for wealthy employers." },
     "Seasonal workers": { on: false, p: 0.5, desc: "Agricultural and harvest workers available for seasonal contracts." }
@@ -1046,12 +1046,12 @@ export const INSTITUTION_SERVICES = {
     "Accommodation": { on: true,  p: 1.0, desc: "Beds from dormitory to private room. Quality varies by establishment." },
     "Meals and drink": { on: true, p: 0.9, desc: "Hot meals and a range of drinks at multiple venues." },
     "Stabling": { on: true, p: 0.8, desc: "Horse care, feed, and overnight stabling." },
-    "Message receipt": { on: false, p: 0.5, desc: "Receive and hold messages and parcels for guests and travelers." }
+    "Message receipt": { on: false, p: 0.5, desc: "Receive and hold messages and parcels for guests and travellers." }
   },
   "Inns and taverns (district)": {
     "Full accommodation": { on: true,  p: 1.0, desc: "All price points and quality levels represented across the district." },
     "Entertainment": { on: true, p: 0.8, desc: "Performers, games, and live music at multiple venues nightly." },
-    "Information hub": { on: false, p: 0.7, desc: "Travelers pass through constantly. News and rumors flow freely." }
+    "Information hub": { on: false, p: 0.7, desc: "Travellers pass through constantly. News and rumours flow freely." }
   },
   "Kidnapping ring": {
     "Abduction for hire": { on: true,  p: 0.9, desc: "Seize and hold a specific target on contract." },
@@ -1093,7 +1093,7 @@ export const INSTITUTION_SERVICES = {
   },
   "Major hospital": {
     "Surgical procedures": { on: true,  p: 1.0, desc: "Operations for injuries, tumours, and structural problems. Survival rates variable.", tendsSick: true },
-    "Specialist physicians": { on: true, p: 0.9, desc: "Physicians specialised in specific conditions, diseases, and treatments.", tendsSick: true },
+    "Specialist physicians": { on: true, p: 0.9, desc: "Physicians specialized in specific conditions, diseases, and treatments.", tendsSick: true },
     "Recovery wards": { on: true, p: 0.8, desc: "Long-term wards for patients recovering from illness or surgery.", tendsSick: true },
     "Medical training": { on: false, p: 0.5, desc: "Clinical education for the next generation of physicians." }
   },
@@ -1134,7 +1134,7 @@ export const INSTITUTION_SERVICES = {
   },
   "Monastery or friary": {
     [RELIGIOUS_SERVICES]: { on: true,  p: 1.0, desc: "Rites, prayers, and observances. Open to locals and pilgrims.", excludes: ["crisis: under_siege"] }, // BAR5-MARKS: its siege twin (SERVICE_DESC_SIBLINGS)
-    "Hospitality": { on: true, p: 0.8, desc: "Food and shelter for travelers and pilgrims. Often free or by donation." },
+    "Hospitality": { on: true, p: 0.8, desc: "Food and shelter for travellers and pilgrims. Often free or by donation." },
     "Copyist services": { on: true, p: 0.7, desc: "Copy manuscripts and documents. Primary source of book production." },
     "Herbalism and healing": { on: false, p: 0.5, desc: "Monastic herb gardens and healing knowledge serve the local population.", tendsSick: true },
     "Education": { on: false, p: 0.4, desc: "Teach reading, writing, and reckoning. Often the only education available." }
@@ -1148,11 +1148,11 @@ export const INSTITUTION_SERVICES = {
   "Multiple adventurers' guilds": {
     "Quest coordination": { on: true,  p: 1.0, desc: "Multiple guilds post contracts of different types and risk levels." },
     "Equipment and supply": { on: true, p: 0.8, desc: "Specialist adventuring supply shops adjacent to guild halls." },
-    "Training": { on: false, p: 0.6, desc: "Guilds offer specialised training in dungeoneering, monster lore, and survival." }
+    "Training": { on: false, p: 0.6, desc: "Guilds offer specialized training in dungeoneering, monster lore, and survival." }
   },
   "Multiple court buildings": {
     "Civil litigation": { on: true,  p: 1.0, desc: "Handle commercial disputes, property claims, inheritance, and contracts." },
-    "Criminal proceedings": { on: true, p: 0.9, desc: "Prosecute crimes from petty theft to capital offenses." },
+    "Criminal proceedings": { on: true, p: 0.9, desc: "Prosecute crimes from petty theft to capital offences." },
     "Appeals": { on: false, p: 0.6, desc: "Higher courts review decisions from lower magistrate courts." }
   },
   "Multiple criminal factions": {
@@ -1177,7 +1177,7 @@ export const INSTITUTION_SERVICES = {
   "Multiple theaters": {
     "Regular performances": { on: true,  p: 1.0, desc: "Multiple venues offering plays, concerts, and entertainment nightly." },
     "Diverse programming": { on: true, p: 0.9, desc: "Comedy, tragedy, opera, and spectacle across different venues." },
-    "Venue hire": { on: false, p: 0.4, desc: "Hire a theater for private performances or special events." }
+    "Venue hire": { on: false, p: 0.4, desc: "Hire a theatre for private performances or special events." }
   },
   "Noble governor": {
     "Noble administration": { on: true,  p: 1.0, desc: "Govern in the name of the crown or great noble house.", needs: ["sovereign"] },
@@ -1185,7 +1185,7 @@ export const INSTITUTION_SERVICES = {
     "Patronage": { on: false, p: 0.4, desc: "Noble patronage for artists, scholars, and loyal subjects." }
   },
   "Pack animal trader": {
-    "Pack animal sales": { on: true,  p: 1.0, desc: "Mules, donkeys, and oxen for sale. Draft work and cargo carrying." },
+    "Pack animal sales": { on: true,  p: 1.0, desc: "Mules, donkeys, and oxen for sale. Draught work and cargo carrying." },
     "Pack animal hire": { on: true, p: 0.9, desc: "Rent animals with or without handler for journeys." },
     "Tack and equipment": { on: false, p: 0.7, desc: "Pack saddles, harness, and carrying equipment." }
   },
@@ -1203,7 +1203,7 @@ export const INSTITUTION_SERVICES = {
   "Parish churches (2-5)": {
     [RELIGIOUS_SERVICES]: { on: true,  p: 1.0, desc: "Several congregations covering different districts or communities." },
     "Life ceremonies": { on: true, p: 1.0, desc: "Births, marriages, and funerals across several congregations." },
-    "Record keeping": { on: false, p: 0.6, desc: "Centralised or distributed congregation records for the whole settlement." }
+    "Record keeping": { on: false, p: 0.6, desc: "Centralized or distributed congregation records for the whole settlement." }
   },
   "Parish churches (10-30)": {
     "Full religious coverage": { on: true,  p: 1.0, desc: "Every parish served. Religious observance accessible to all." }, // TAIL-SERVICES-3 (B06916): the house is the parish churches
@@ -1261,7 +1261,7 @@ export const INSTITUTION_SERVICES = {
     "Horseshoeing": { on: true, p: 0.8, desc: "Essential service for working horses." }
   },
   "River ferry": {
-    "River crossing": { on: true,  p: 1.0, desc: "Transport foot travelers and small goods across the river.", needs: ["river"] },
+    "River crossing": { on: true,  p: 1.0, desc: "Transport foot travellers and small goods across the river.", needs: ["river"] },
     "Small cargo": { on: false, p: 0.6, desc: "Move small amounts of cargo across the river.", needs: ["river"] }
   },
   "Royal seat": {
@@ -1306,7 +1306,7 @@ export const INSTITUTION_SERVICES = {
     "Horse hire": { on: false, p: 0.6, desc: "Rent horses for local or short-distance travel." }
   },
   "Stable yard": {
-    "Basic horse care": { on: true,  p: 1.0, desc: "Feed and shelter for traveler's horses during stays." },
+    "Basic horse care": { on: true,  p: 1.0, desc: "Feed and shelter for traveller's horses during stays." },
     "Overnight boarding": { on: true, p: 0.8, desc: "Full overnight care for horses." }
   },
   "Street gang": {
@@ -1331,7 +1331,7 @@ export const INSTITUTION_SERVICES = {
   },
   "Theaters": {
     "Performances": { on: true,  p: 1.0, desc: "Plays, comedies, tragedies, and spectacles performed by professional companies." },
-    "Rehearsal space hire": { on: false, p: 0.4, desc: "Hire theater space during off-hours for private performances or rehearsals." },
+    "Rehearsal space hire": { on: false, p: 0.4, desc: "Hire theatre space during off-hours for private performances or rehearsals." },
     "Costume and prop hire": { on: false, p: 0.3, desc: "Theatrical wardrobes and props available for hire." }
   },
   "Thieves' guild (powerful)": {
@@ -1357,12 +1357,12 @@ export const INSTITUTION_SERVICES = {
   },
   "Town watch": {
     "Night patrol": { on: true,  p: 1.0, desc: "Patrol the streets after dark. Deter crime and respond to incidents." },
-    "Gate duty": { on: true, p: 0.8, desc: "Check travelers entering and leaving. Note unusual visitors.", needs: ["gate"] },
+    "Gate duty": { on: true, p: 0.8, desc: "Check travellers entering and leaving. Note unusual visitors.", needs: ["gate"] },
     "Crime response": { on: false, p: 0.7, desc: "Respond to reported crimes and pursue fleeing suspects." }
   },
   "Travelers' inn": {
-    "Accommodation": { on: true,  p: 1.0, desc: "Beds for travelers. Range from dormitory to private room." },
-    "Meals": { on: true, p: 0.9, desc: "Hot meals suited to travelers. Hearty portions." },
+    "Accommodation": { on: true,  p: 1.0, desc: "Beds for travellers. Range from dormitory to private room." },
+    "Meals": { on: true, p: 0.9, desc: "Hot meals suited to travellers. Hearty portions." },
     "Route information": { on: false, p: 0.6, desc: "Innkeepers know the roads. Ask about conditions, hazards, and distances." }
   },
   "Traveling hedge wizard": {
@@ -1427,7 +1427,7 @@ export const INSTITUTION_SERVICES = {
   "Cooper": {
     "Barrel making": { on: true,  p: 1.0, desc: "Watertight barrels for ale, wine, salted meat, and fish. Essential packaging for trade." },
     "Cask repair": { on: true, p: 0.8, desc: "Re-coopering and repair of used barrels. Cheaper than new for small leaks." },
-    "Custom containers": { on: false, p: 0.4, desc: "Specialty containers: butter churns, water buckets, storage vats." }
+    "Custom containers": { on: false, p: 0.4, desc: "Speciality containers: butter churns, water buckets, storage vats." }
   },
   "Apothecary": {
     "Herbal remedies": { on: true,  p: 1.0, desc: "Dried herbs, tinctures, and simple remedies for common ailments.", tendsSick: true },
@@ -1506,7 +1506,7 @@ export const INSTITUTION_SERVICES = {
   },
   "Citadel": {
     "Last refuge": { on: true,  p: 1.0, desc: "The final defensible point in the city. Holds the essential population if the rest falls.", needs: ["tier: ≥ city"] },
-    "Military command": { on: false, p: 0.6, desc: "Command and coordination centre for the city's defense.", needs: ["tier: ≥ city"] }
+    "Military command": { on: false, p: 0.6, desc: "Command and coordination centre for the city's defence.", needs: ["tier: ≥ city"] }
   },
   "Massive walls and fortifications": {
     "Perimeter defense": { on: true,  p: 1.0, desc: "The city's primary military asset. Keeps out everything short of a major siege." }
@@ -1523,7 +1523,7 @@ export const INSTITUTION_SERVICES = {
 
   // ── Additional institutions ───────────────────────────────────────────────
     "Wayside shrine": {
-    "Wayside blessing": { on: true, p: 1.0, desc: "A brief blessing for travelers on the road. Costs nothing; donations welcomed." },
+    "Wayside blessing": { on: true, p: 1.0, desc: "A brief blessing for travellers on the road. Costs nothing; donations welcomed." },
     "Traveller's prayer": { on: false, p: 0.8, desc: "Spoken prayer for safe passage and fair weather." },
     "Donation accepted": { on: false, p: 0.5, desc: "Small offerings left at the shrine. Accumulated and forwarded to the temple." }
   },
@@ -1543,7 +1543,7 @@ export const INSTITUTION_SERVICES = {
     "Confession": { on: false, p: 0.6, desc: "Private confession to the priest. The fault is heard and released." }
   },
   "Monastery": {
-    "Pilgrim shelter": { on: true, p: 1.0, desc: "Food and a bed for pilgrims and travelers. Free or by donation." },
+    "Pilgrim shelter": { on: true, p: 1.0, desc: "Food and a bed for pilgrims and travellers. Free or by donation." },
     "Healing herbs": { on: true, p: 0.8, desc: "Herbal remedies from the monastic garden for common ailments.", tendsSick: true },
     "Copyist services": { on: false, p: 0.6, desc: "Monks copy manuscripts and documents. Slow but accurate." },
     "Silent retreat": { on: false, p: 0.4, desc: "Spiritual retreat in the monastery. Silence required." },
@@ -1598,8 +1598,8 @@ export const INSTITUTION_SERVICES = {
     "Emergency shelter": { on: false, p: 0.5, desc: "Refuge for the rural population during raids or attacks." }
   },
   "Gates (if walled)": {
-    "Toll collection": { on: true, p: 1.0, desc: "Levy on goods and travelers passing through the gates." },
-    "Entry inspection": { on: true, p: 0.8, desc: "Check travelers and cargoes for contraband or wanted persons." },
+    "Toll collection": { on: true, p: 1.0, desc: "Levy on goods and travellers passing through the gates." },
+    "Entry inspection": { on: true, p: 0.8, desc: "Check travellers and cargoes for contraband or wanted persons." },
     "Curfew enforcement": { on: false, p: 0.5, desc: "Enforce curfew and close gates at nightfall." }
   },
   "Barracks": {
@@ -1684,7 +1684,7 @@ export const INSTITUTION_SERVICES = {
   },
   "Small prison/stocks": {
     "Holding cells": { on: true, p: 1.0, desc: "Short-term detention pending trial or payment of fines." },
-    "Public punishment": { on: true, p: 0.8, desc: "Stocks and pillory for public shaming and minor offenses." },
+    "Public punishment": { on: true, p: 0.8, desc: "Stocks and pillory for public shaming and minor offences." },
     "Fine payment": { on: true, p: 0.9, desc: "Pay fines to secure release from detention." }
   },
   "Large prison": {
@@ -1813,9 +1813,9 @@ export const SERVICE_DESC_SIBLINGS = Object.freeze({
     Object.freeze({ text: "Once-a-year market drawing merchants from across the region.", excludes: Object.freeze(['crisis: under_siege']) }),
     Object.freeze({ text: "The yearly fair that draws merchants from across the region. None can reach it while the roads are held.", twinOf: "Once-a-year market drawing merchants from across the region.", crisis: Object.freeze(['under_siege']) }),
   ]),
-  "Organised road transport for goods between towns. Reliable, guild-backed.": Object.freeze([
-    Object.freeze({ text: "Organised road transport for goods between towns. Reliable, guild-backed.", excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Road transport for goods between towns, guild-backed. With the roads cut, the wagons stand idle in the yard.", twinOf: "Organised road transport for goods between towns. Reliable, guild-backed.", crisis: Object.freeze(['under_siege']) }),
+  "Organized road transport for goods between towns. Reliable, guild-backed.": Object.freeze([
+    Object.freeze({ text: "Organized road transport for goods between towns. Reliable, guild-backed.", excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: "Road transport for goods between towns, guild-backed. With the roads cut, the wagons stand idle in the yard.", twinOf: "Organized road transport for goods between towns. Reliable, guild-backed.", crisis: Object.freeze(['under_siege']) }),
   ]),
   // W2-FIX-DATA-3 (2026-11-13; REVIEW-W2-FIX-DATA F3): every Mine takes the open-cast menu, and at town size
   // and above every text the Mine prints works a shaft or an adit. VETOABLE wording (the owner's).
@@ -1849,17 +1849,17 @@ export const SERVICE_DESC_SIBLINGS = Object.freeze({
   ]),
   // W2-FIX-DATA-6 (2026-11-13; CENSUS-2 kind b, the coaching inn under a siege: r2r-metropolis-14, r2s-under_siege-*): no
   // traveller comes down a road the siege holds, and no coach or rider goes out. VETOABLE wording (the owner's).
-  "Beds, meals, and stabling for travelers on the road. Priced by quality.": Object.freeze([
-    Object.freeze({ text: "Beds, meals, and stabling for travelers on the road. Priced by quality.", excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Beds, meals, and stabling, though with the roads held the rooms stand mostly empty.", twinOf: "Beds, meals, and stabling for travelers on the road. Priced by quality.", crisis: Object.freeze(['under_siege']) }),
+  "Beds, meals, and stabling for travellers on the road. Priced by quality.": Object.freeze([
+    Object.freeze({ text: "Beds, meals, and stabling for travellers on the road. Priced by quality.", excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: "Beds, meals, and stabling, though with the roads held the rooms stand mostly empty.", twinOf: "Beds, meals, and stabling for travellers on the road. Priced by quality.", crisis: Object.freeze(['under_siege']) }),
   ]),
   "Fresh relay horses for coaches and dispatch riders. Reduces travel time significantly.": Object.freeze([
     Object.freeze({ text: "Fresh relay horses for coaches and dispatch riders. Reduces travel time significantly.", excludes: Object.freeze(['crisis: under_siege']) }),
     Object.freeze({ text: "Relay horses kept for coaches and dispatch riders; while the siege holds the roads, none go out.", twinOf: "Fresh relay horses for coaches and dispatch riders. Reduces travel time significantly.", crisis: Object.freeze(['under_siege']) }),
   ]),
-  "Transport foot travelers and small goods across the river.": Object.freeze([
-    Object.freeze({ text: "Transport foot travelers and small goods across the river.", needs: Object.freeze(["river"]) }),
-    Object.freeze({ text: "Transport foot travelers and small goods across the water.", twinOf: "Transport foot travelers and small goods across the river.", excludes: Object.freeze(["river"]) }),
+  "Transport foot travellers and small goods across the river.": Object.freeze([
+    Object.freeze({ text: "Transport foot travellers and small goods across the river.", needs: Object.freeze(["river"]) }),
+    Object.freeze({ text: "Transport foot travellers and small goods across the water.", twinOf: "Transport foot travellers and small goods across the river.", excludes: Object.freeze(["river"]) }),
   ]),
   "Move small amounts of cargo across the river.": Object.freeze([
     Object.freeze({ text: "Move small amounts of cargo across the river.", needs: Object.freeze(["river"]) }),
@@ -1872,9 +1872,9 @@ export const SERVICE_DESC_SIBLINGS = Object.freeze({
   ]),
   // BAR5-MARKS (LAW 2's `L2.siege.abroad`, 2026-11-16; vetoable by the owner): the bodyguards' merchants and travellers come
   // by road; under a siege the officials and the town's own frightened are left. The row goes on, so it is twinned, not marked.
-  "Personal protection for merchants, officials, and travelers.": Object.freeze([
-    Object.freeze({ text: "Personal protection for merchants, officials, and travelers.", excludes: Object.freeze(['crisis: under_siege']) }),
-    Object.freeze({ text: "Personal protection for officials, and for anyone with reason to fear for their safety while the siege lasts.", twinOf: "Personal protection for merchants, officials, and travelers.", crisis: Object.freeze(['under_siege']) }),
+  "Personal protection for merchants, officials, and travellers.": Object.freeze([
+    Object.freeze({ text: "Personal protection for merchants, officials, and travellers.", excludes: Object.freeze(['crisis: under_siege']) }),
+    Object.freeze({ text: "Personal protection for officials, and for anyone with reason to fear for their safety while the siege lasts.", twinOf: "Personal protection for merchants, officials, and travellers.", crisis: Object.freeze(['under_siege']) }),
   ]),
   // BAR6-HOUSES (LAW 5 WIDENED, 2026-11-16; vetoable by the owner): the butcher's three meats are plenty a siege or a famine (the
   // hunger family) does not give: the siege prints the row unmarked, so the definition declares the family and its twin says
