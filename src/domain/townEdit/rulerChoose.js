@@ -19,7 +19,7 @@ import { nameOf } from '../rulingPower.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { settleClergyAfterTransfer } from '../factions/clergyLines.js';
 import { blocLeansOn } from '../seat/blocRows.js';
-import { crownedByHand, plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
+import { crownedByHand, isPlainHolder, plainHolderOf, rolesAfterTheSeat, seatPassedTo } from '../seat/changeOfRuler.js';
 import { seatPowerOf } from '../seat/governmentRecord.js';
 import { rulerLeavesOtherFirsts } from '../seat/rulerOfOnePower.js';
 import { seatOfficeOf } from '../seat/seatOffice.js';
@@ -46,7 +46,7 @@ export function rulerChoicesOf(settlement) {
   if (!settlement?.powerStructure?.seat || occupiersRule(settlement)) return [];
   const plain = plainHolderOf(settlement.tier);
   const listed = powersOf(settlement).map((row) => ({ id: nameOf(row), name: nameOf(row), line: String(row.desc || ''), on: row.isGoverning === true }));
-  return listed.some((c) => c.id === plain) ? listed : [...listed, { id: plain, name: plain, line: HOLDER_LINES.folk, on: false }];
+  return rowsOf(settlement).some((row) => isPlainHolder(/** @type {any} */ (row), plain)) ? listed : [...listed, { id: plain, name: plain, line: HOLDER_LINES.folk, on: false }];
 }
 
 /**

@@ -243,7 +243,7 @@ export function stepEnd(before, after, renamed = null) {
   // the step ran, so an old name in it reads as its new name and a rename alone moves nothing here; a step with no renames reads `before`
   const was = Array.isArray(renamed) && renamed.length ? throughRenames(before, renamed) : before;
   const clean = freshShares(was, freshScore(was, after));
-  const fed = settlePushed(clean, feedBacks(raisePushed(clean)));
+  const fed = settlePushed(clean, feedBacks(raisePushed(clean, was)));
   const passed = powerMoved(was, fed) ? withRulerPlaceCut(fed) : fed;
   // INCOME SHARES 1's reckoner, its one pure function, is laid here when it exists (the chair's ruling): no call yet.
   return passed;
