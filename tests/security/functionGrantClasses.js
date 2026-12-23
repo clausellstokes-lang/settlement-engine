@@ -132,6 +132,10 @@
  * NOBODY and three trigger functions TRIGGER (revoked from public, anon and authenticated). The three functions 263 re-states keep their rows.
  * + 1 NOBODY, by hand: 263 creates _reads_as_an_id(text), revoked likewise (the owner, 2026-12-23: a public name never has an account ID's form).
  * USER +14, NOBODY +11, TRIGGER +2.
+ * MESSAGES 3 (2026-12-23), by hand, by the grants the same file states: set_my_mail_from(text) in the place of set_my_mail_switch(boolean);
+ * the wait, the key of the same words, the pause and its ticket: ten helpers, NOBODY, and two trigger functions, TRIGGER
+ * (revoked from public, anon and authenticated).
+ * list_gallery_by_maker_name, add_gallery_comment, reply_gallery_comment and list_ticket_thread keep their rows. NOBODY +10, TRIGGER +2.
  */
 export const KEPT_OPEN_REASONS = Object.freeze({
   "operator_message_class_for_template(text)": "named in check operator_messages.operator_messages_template_class_check"
@@ -158,8 +162,8 @@ export const SIGNED_IN_ONLY = Object.freeze({
   "set_featured(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_featured_map(uuid,boolean,integer)": "staff call it signed in from the browser; 213 revokes it from anon and public",
   "set_founder_chair_bio(text)": "a holder's own line: a chair's holder alone, signed in; 255 revokes it from anon and public",
+  "set_my_mail_from(text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "set_my_mail_state(text,uuid[],text)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
-  "set_my_mail_switch(boolean)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "shared_page_status(uuid)": "the shared page's status: the maker alone, signed in; 225 revokes it from anon and public",
   "unblock_person_in_mail(uuid)": "a person's own private messages: signed in alone; 263 revokes it from anon and public",
   "update_shared_page(uuid)": "the press: the maker alone, signed in; 225 revokes it from anon and public"
@@ -170,6 +174,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_apply_custom_content_command_authorable(uuid,text,text,jsonb)": 'NOBODY',
   "_assert_service_admin_actor(uuid)": 'NOBODY',
   "_audit_action(uuid,uuid,text,jsonb,jsonb,text)": 'NOBODY',
+  "_bare_words(text)": 'NOBODY', // 263
   "_buyback_payout_hold_days()": 'SERVER',
   "_campaign_content_binding_from_map(jsonb)": 'NOBODY',
   "_campaign_content_binding_history_from_map(jsonb)": 'NOBODY',
@@ -206,6 +211,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_content_pack_manifest_valid(jsonb,text,text,text)": 'NOBODY',
   "_content_sha256(jsonb)": 'NOBODY',
   "_content_uuid(text)": 'NOBODY',
+  "_counted_since(uuid,text,timestamp with time zone)": 'NOBODY', // 263
   "_crime_house_spellings(jsonb)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_custom_content_archive_destination_hash(uuid,text,text,text)": 'NOBODY',
   "_custom_content_archive_destination_text(text,uuid,text,text)": 'NOBODY',
@@ -240,6 +246,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_edit_part_key(text)": 'NOBODY', // 259
   "_edit_part_places(jsonb,text[])": 'NOBODY', // 259
   "_edit_parts()": 'NOBODY', // 259
+  "_end_pause()": 'TRIGGER', // 263
   "_eye_after(jsonb,text,boolean)": 'NOBODY', // 225 (EDIT MODE 10, the chair's word of 01:46 UTC)
   "_eye_press(uuid,text[],boolean)": 'NOBODY', // 228 (CHAIN 3, the chair's ruling of 2026-12-21)
   "_founder_transfer_cron_should_dispatch(jsonb)": 'SERVER',
@@ -330,6 +337,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_mail_notices(uuid)": 'NOBODY', // 263
   "_mail_open(uuid)": 'NOBODY', // 263
   "_mail_plain(text,boolean)": 'NOBODY', // 263
+  "_mail_waits(uuid,uuid,uuid)": 'NOBODY', // 263
+  "_mail_wrote(uuid,uuid)": 'NOBODY', // 263
   "_make_public_slug()": 'ANYONE',
   "_make_unlisted_slug()": 'ANYONE',
   "_name_order_key(text)": 'NOBODY', // 225 (F2-B, EDIT MODE 11)
@@ -337,6 +346,10 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_one_letter(text)": 'NOBODY', // 258
   "_page_fold(text)": 'NOBODY', // 225 (the chronicle widened, EDIT MODE 14)
   "_page_fold_pairs(text)": 'NOBODY', // 258 (225's table)
+  "_pause_copy_gone()": 'TRIGGER', // 263
+  "_pause_opening(text,integer,text)": 'NOBODY', // 263
+  "_pause_same_comment(uuid)": 'NOBODY', // 263
+  "_pause_same_message(uuid)": 'NOBODY', // 263
   "_picture_has_room(text,text)": 'USER', // 249: the two restrictive rules on storage.objects ask it as the account that writes
   "_own_words_link(text)": 'NOBODY', // 248
   "_own_words_moved(jsonb,jsonb,jsonb)": 'NOBODY', // 259
@@ -407,6 +420,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_reader_rivals_unsaid(jsonb,jsonb)": 'NOBODY', // 260
   "_reader_row_kinds(jsonb)": 'NOBODY', // 260
   "_reader_power_keys()": 'NOBODY', // 227 (F1; the chair's named order of 2026-12-21: revoked from public, anon and authenticated)
+  "_same_words_key(text)": 'NOBODY', // 263
+  "_sending_pause(uuid,text)": 'NOBODY', // 263
   "_served_shares(jsonb)": 'NOBODY', // 250
   "_reader_seat(jsonb,jsonb,jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_reader_seat_closed(jsonb)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
@@ -418,6 +433,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_shared_veil_frozen_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_shared_veil_whole_as_laid(jsonb,jsonb,jsonb,settlements)": 'NOBODY', // 254 (GOVERNMENT 3, the chair's word of 2026-12-22)
   "_stamped_texts_cut(jsonb,jsonb,boolean)": 'NOBODY', // 259
+  "_start_pause(uuid,text,integer,text,uuid)": 'NOBODY', // 263
   "_text_repeats(jsonb,text[],text[])": 'NOBODY', // 259
   "_text_repeats_cut(jsonb,text[],jsonb,jsonb,jsonb)": 'NOBODY', // 259
   "_without_push_lines(jsonb,text[])": 'NOBODY', // 227 (F1; likewise)
@@ -785,8 +801,8 @@ export const FUNCTION_CLASSES = Object.freeze({
   "set_founder_display_optin(text,text)": 'USER',
   "set_gallery_comment_hidden(uuid,boolean,text,uuid)": 'SERVER',
   "set_my_email_preference(uuid,text,boolean)": 'USER',
+  "set_my_mail_from(text)": 'USER', // 263
   "set_my_mail_state(text,uuid[],text)": 'USER', // 263
-  "set_my_mail_switch(boolean)": 'USER', // 263
   "set_my_security_answers(text,text,text,text)": 'USER',
   "set_my_telemetry_consent(uuid,jsonb,text)": 'USER',
   "set_ticket_status(uuid,uuid,text,text)": 'SERVER',

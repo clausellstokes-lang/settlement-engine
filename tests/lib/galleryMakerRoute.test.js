@@ -5,7 +5,7 @@
  * 3 to 24 long) is a name not found: `isPublicName` says so, and the page never sends it to the server.
  */
 import { describe, it, expect } from 'vitest';
-import { resolveLocation, viewToPath, isPublicName } from '../../src/lib/routes.js';
+import { resolveLocation, viewToPath, isPublicName, writeToPath } from '../../src/lib/routes.js';
 
 describe('/gallery/by/<public name>', () => {
   it('parses to the Gallery with the name, as typed', () => {
@@ -22,6 +22,12 @@ describe('/gallery/by/<public name>', () => {
     expect(viewToPath('gallery', { maker: 'Ashen_Quill' })).toBe('/gallery/by/Ashen_Quill');
     const back = resolveLocation(viewToPath('gallery', { maker: 'Ashen_Quill' }));
     expect(back).toEqual({ view: 'gallery', params: { maker: 'Ashen_Quill' } });
+  });
+
+  it('the writing page to a public name: the account\'s Messages, the name kept; any other thing is dropped', () => {
+    expect(writeToPath('Ashen_Quill')).toBe('/account?section=messages&to=Ashen_Quill');
+    expect(resolveLocation(writeToPath('Ashen_Quill'))).toEqual({ view: 'account', params: { section: 'messages', to: 'Ashen_Quill' } });
+    for (const bad of ['', 'ab', 'SF-1234567', '<b>x</b>']) expect(resolveLocation(writeToPath(bad)).params, bad).toEqual({ section: 'messages' });
   });
 
   it('comes before the settlement\'s own address and leaves it and the collections as they were', () => {

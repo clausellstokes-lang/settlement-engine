@@ -1,13 +1,13 @@
 /**
  * AccountMessagesSection.jsx: THE MESSAGES PAGE (MESSAGES 2; the owner's order of 2026-12-23, "basically treat it almost like a mini
  * email system but only on this website"). Inbox, Sent and Archive; what people write, what SettlementForge writes and the replies
- * to one's comments in one list; a conversation opened, a message written; at the foot the one switch, one's own account ID and the
- * people blocked. On the account's paper, in its own parts: no box, no card. Opening a thing, not visiting the page, marks it read.
+ * to one's comments in one list; a conversation opened, a message written; at the foot who can write to one, one's own account ID
+ * and the people blocked. The writing page can be opened by the address, with a public name filled in (`to`). On the account's paper, in its own parts: no box, no card. Opening a thing, not visiting the page, marks it read.
  * A folder, a source, an opened conversation and the writing page are each a screen for the browser's Back (hooks/useScreenSteps.js).
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import '../../styles/accountMail.css';
-import { useScreenSteps } from '../../hooks/useScreenSteps.js';
+import { screenHere, useScreenSteps } from '../../hooks/useScreenSteps.js';
 import Button from '../primitives/Button.jsx';
 import Section from './AccountSection.jsx';
 import { useOperatorMessages } from './OperatorMessagesProvider.jsx';
@@ -17,26 +17,29 @@ import MailList from './mail/MailList.jsx';
 import MailConversation from './mail/MailConversation.jsx';
 import MailWriting from './mail/MailWriting.jsx';
 import MailSettings from './mail/MailSettings.jsx';
-import { Choice, Said, TALL } from './mail/MailParts.jsx';
+import { Choice, Paused, Said, TALL } from './mail/MailParts.jsx';
 import { MAIL_WORDS as W, refusalWords } from '../../copy/privateMessages.js';
+import { GHOST_LINE } from './accountTheme.js';
+import { isPublicName } from '../../lib/routes.js';
 
 const FOLDERS = /** @type {const} */ (['inbox', 'sent', 'archive']);
 const SOURCES = /** @type {const} */ (['person', 'site', 'reply']);
-/** @typedef {{ folder: string, source: string|null, open: null|{ source: string, id: string, unread: boolean, archived: boolean }, writing: null|{ forward: any } }} Screen */
+/** @typedef {{ folder: string, source: string|null, open: null|{ source: string, id: string, unread: boolean, archived: boolean }, writing: null|{ forward: any, to?: string } }} Screen */
 
-/** A screen's name in the browser's entry: which folder, source, conversation and page of writing. Never a word of a message. @param {Screen} s */
+/** A screen's name in the browser's entry: which folder, source, conversation and page of writing, with the public name it was opened with. Never a word of a message. @param {Screen} s */
 const nameOf = ({ folder, source, open, writing }) => [folder, source || '', open ? `${open.source}:${open.id}` : '',
-  writing ? `write${writing.forward ? `:${writing.forward.id}` : ''}` : ''].join('|');
+  writing ? `write${writing.forward ? `:${writing.forward.id}` : writing.to ? `@${writing.to}` : ''}` : ''].join('|');
 
 /** The screen of a name kept from before the page was loaded again, or null. What was forwarded is not kept: its conversation is. @param {string} name */
 function screenOf(name) {
   const [folder, source, opened, wrote] = name.split('|');
   if (!FOLDERS.includes(/** @type {any} */ (folder)) || (source && !SOURCES.includes(/** @type {any} */ (source)))) return null;
   const [from, id] = (opened || '').split(':');
+  const [write, to] = (wrote || '').split('@');
   return {
     folder, source: source || null,
     open: id && (from === 'person' || from === 'site') ? { source: from, id, unread: true, archived: folder === 'archive' } : null,
-    writing: wrote === 'write' ? { forward: null } : null,
+    writing: write === 'write' && (to === undefined || isPublicName(to)) ? { forward: null, ...(to ? { to } : {}) } : null,
   };
 }
 
@@ -47,12 +50,17 @@ function after(row, state, folder) {
   return { ...row, archived: state === 'archived' };
 }
 
-function MessagesPage({ onReply }) {
+function MessagesPage({ onReply, onTicket, to }) {
   const { owner, counts, unreadCount, refresh, drop, mail, readSiteMessage } = useOperatorMessages();
-  const [screen, setScreen] = useState(/** @type {Screen} */ ({ folder: 'inbox', source: null, open: null, writing: null }));
+  // a name in the address opens the writing page, once: loaded again or come back to, the entry's own screen stands
+  const [screen, setScreen] = useState(() => /** @type {Screen} */ ({ folder: 'inbox', source: null, open: null,
+    writing: isPublicName(to) && !screenHere('messages', owner || '') ? { forward: null, to } : null }));
   const { folder, source, open, writing } = screen;
   const [said, setSaid] = useState(/** @type {null|{ words: string, bad?: boolean }} */ (null));
   const [settings, setSettings] = useState(/** @type {any} */ (null));
+  const off = settings?.messagesFrom === 'nobody';
+  // the number of the ticket one's messages are paused by, from the settings or from the answer of the send that began it
+  const [paused, setPaused] = useState(/** @type {string|null} */ (null));
   const [settingsFailed, setSettingsFailed] = useState(false);
   const [blocks, setBlocks] = useState(/** @type {any[]} */ ([]));
   const leaveRef = useRef(/** @type {any} */ (null));
@@ -89,10 +97,12 @@ function MessagesPage({ onReply }) {
     .catch((/** @type {any} */ e) => console.error('Messages, the people blocked:', e)), [mail]);
   const readSettings = useCallback(() => {
     setSettingsFailed(false);
-    return mail.getMyMailSettings().then((/** @type {any} */ s) => { if (alive.current) setSettings(s); })
+    return mail.getMyMailSettings().then((/** @type {any} */ s) => { if (alive.current) { setSettings(s); setPaused(s.paused); } })
       .catch((/** @type {any} */ e) => { console.error('Messages, the settings:', e); if (alive.current) setSettingsFailed(true); });
   }, [mail]);
   useEffect(() => { readSettings(); readBlocks(); }, [readBlocks, readSettings]);
+
+  const sentOne = (/** @type {any} */ sent) => { if (sent?.paused) setPaused(sent.paused); load(); };
 
   // back on the list, the keyboard stands where it was: on the row that was opened
   const cameFrom = useRef(/** @type {string|null} */ (null));
@@ -127,23 +137,24 @@ function MessagesPage({ onReply }) {
   if (writing) {
     return (
       <div className="mail">
+        {paused && <Button variant="ghost" onClick={() => close({ writing: null })} style={{ alignSelf: 'flex-start', ...GHOST_LINE.md, ...TALL }}>{W.back}</Button>}
         <h3 className="mail-subject">{writing.forward ? W.forward : W.write}</h3>
-        <MailWriting mail={mail} forward={writing.forward} leaveRef={leaveRef} onCancel={() => close({ writing: null })}
-          onSent={() => {
+        {paused ? <Paused ticket={paused} onTicket={onTicket} /> : <MailWriting mail={mail} forward={writing.forward} begin={writing.to} off={off} leaveRef={leaveRef} onPaused={readSettings} onCancel={() => close({ writing: null })}
+          onSent={(sent) => {
             leaveRef.current = null;
             // a forward sent ends on the list, and Back from there is the conversation it came from
             if (open) go({ writing: null, open: null }, { replace: true }); else close({ writing: null });
-            setSaid({ words: W.sentSaid }); load();
-          }} />
+            setSaid({ words: W.sentSaid }); sentOne(sent);
+          }} />}
       </div>
     );
   }
   if (open) {
     return (
       <div className="mail">
-        <MailConversation key={`${open.source}:${open.id}`} mail={mail} readSiteMessage={readSiteMessage} open={open} act={act} messagesOn={settings?.messagesOn ?? null}
+        <MailConversation key={`${open.source}:${open.id}`} mail={mail} readSiteMessage={readSiteMessage} open={open} act={act} messagesOn={settings ? !off : null} paused={paused} onTicket={onTicket} onPaused={readSettings}
           leaveRef={leaveRef} onBack={() => close({ open: null })} onForward={(forward) => go({ writing: { forward } })} onReplyInSupport={onReply}
-          onAnswered={load} onBlocked={() => { readBlocks(); refresh({ anew: true }); }} />
+          onAnswered={sentOne} onBlocked={() => { readBlocks(); refresh({ anew: true }); }} />
       </div>
     );
   }
@@ -160,7 +171,7 @@ function MessagesPage({ onReply }) {
           ))}
         </div>
         <Button id="mail-write" variant="primary" style={TALL} onClick={() => {
-          if (settings?.messagesOn === false) setSaid({ words: refusalWords('mail_off'), bad: true });
+          if (off) setSaid({ words: refusalWords('mail_off'), bad: true });
           else go({ writing: { forward: null } });
         }}>{W.write}</Button>
       </div>
@@ -180,10 +191,10 @@ function MessagesPage({ onReply }) {
         go({ open: { source: row.source, id: row.id, unread: row.unread || folder === 'sent', archived: row.archived } });
       }} />
       <MailSettings settings={settings} failed={settingsFailed} retry={readSettings} blocks={blocks}
-        onSwitch={async (on) => {
-          const now = await mail.setMyMailSwitch(on);
+        onChoose={async (from) => {
+          const now = await mail.setMyMailFrom(from);
           setSaid(null);
-          setSettings((/** @type {any} */ s) => ({ ...s, messagesOn: now }));
+          setSettings((/** @type {any} */ s) => ({ ...s, messagesFrom: now }));
         }}
         onUnblock={async (id) => { await mail.unblockPersonInMail(id); setBlocks((b) => b.filter((x) => x.id !== id)); refresh({ anew: true }); }} />
     </div>
@@ -191,7 +202,7 @@ function MessagesPage({ onReply }) {
 }
 
 /** Another person signed in begins the page anew: nothing of the one before stays drawn. */
-export default function AccountMessagesSection({ onReply }) {
+export default function AccountMessagesSection({ onReply, onTicket, to }) {
   const { epoch } = useOperatorMessages();
-  return <Section title="Messages"><MessagesPage key={epoch} onReply={onReply} /></Section>;
+  return <Section title="Messages"><MessagesPage key={epoch} onReply={onReply} onTicket={onTicket} to={to} /></Section>;
 }

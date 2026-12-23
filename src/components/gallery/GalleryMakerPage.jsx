@@ -3,7 +3,8 @@
  * 2026-12-21). `/gallery/by/<public name>`, in the exact form of a Gallery collection (GalleryHubPage.jsx): one link back
  * above the title, the title "Settlements by {name}" with the name in its stored form, the count, the list's own cards, the
  * loading, failed and empty lines in their existing words, and "Show more" as the list pages (migration 231's read, 20 a
- * page by a keyset).
+ * page by a keyset). Under the title, where the person can be written to by this name (263) and the page is not one's own,
+ * "Write a message": the account's writing page with the name filled in.
  *
  * A name that is not the public name of an active account (or breaks the public name's rule, never sent) is the site's page
  * not found, exactly as an unknown collection is. A person who has not chosen to be shown has the title and the empty line,
@@ -13,8 +14,13 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { fetchByMaker, BY_MAKER_PAGE } from '../../lib/galleryByMaker.js';
 import { setViewStateNotFound, setViewStateTitle } from '../../lib/seo.js';
-import { navigate } from '../../hooks/useRoute.js';
+import { navigate, navigatePath } from '../../hooks/useRoute.js';
+import { useStore } from '../../store/index.js';
 import { t } from '../../copy/index.js';
+import { MAIL_WORDS } from '../../copy/privateMessages.js';
+import { INTENTS, clearPending, readPending, setPending } from '../../lib/authIntents.js';
+import { readOwnPublicName } from '../../lib/publicName.js';
+import { writeToPath } from '../../lib/routes.js';
 import { useGalleryCardVote } from '../../hooks/useGalleryCardVote.js';
 import GalleryListCard from './GalleryListCard.jsx';
 import { ActionLine } from '../organic/ActionLine.jsx';
@@ -30,8 +36,42 @@ function backToGallery(event) {
   navigate('gallery');
 }
 
+/** "Write a message" to the person of this page. Signed out it asks to sign in, as the Gallery's other actions do, and the writing page follows. */
+function WriteToPerson({ name }) {
+  const userId = useStore((s) => s.auth?.user?.id);
+  const waiting = useStore((s) => s.auth?.loading === true);
+  const asksToSignIn = useStore((s) => s.authModalOpen);
+  const setAuthModalOpen = useStore((s) => s.setAuthModalOpen);
+  const [own, setOwn] = useState(/** @type {{ of: string, name: string|null }|null} */ (null));
+  useEffect(() => {
+    if (!userId) return undefined;
+    let live = true;
+    readOwnPublicName(userId).then((mine) => { if (live) setOwn({ of: userId, name: mine }); });
+    return () => { live = false; };
+  }, [userId]);
+  // the sign-in closed with nobody signed in: what was to follow it is let go
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asksToSignIn || !asked.current) return;
+    asked.current = false;
+    if (!userId && readPending()?.type === INTENTS.WRITE_MESSAGE) clearPending();
+  }, [asksToSignIn, userId]);
+
+  if (waiting || (userId && (own?.of !== userId || own.name?.toLowerCase() === name.toLowerCase()))) return null;
+  const write = (event) => {
+    event.preventDefault();
+    if (userId) { navigatePath(writeToPath(name)); return; }
+    // a settlement that waits to be saved at the sign-in is never written over
+    if (readPending()?.type !== INTENTS.SAVE_SETTLEMENT) setPending(INTENTS.WRITE_MESSAGE, { name });
+    asked.current = true;
+    setAuthModalOpen?.(true);
+  };
+  return <p className="gx-write"><a href={writeToPath(name)} onClick={write}>{MAIL_WORDS.write}</a></p>;
+}
+
 function GalleryMakerContent({ routeMaker }) {
   const [name, setName] = useState(null);
+  const [takesMessages, setTakesMessages] = useState(false);
   const [missing, setMissing] = useState(false);
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
@@ -49,6 +89,7 @@ function GalleryMakerContent({ routeMaker }) {
       const r = await fetchByMaker(routeMaker, last);
       if (!r.found) { setMissing(true); return; }
       setName(r.name);
+      setTakesMessages(r.takesMessages);
       setTotal(r.count);
       setItems(current => {
         if (!last) return r.items;
@@ -98,6 +139,7 @@ function GalleryMakerContent({ routeMaker }) {
         {name && (
           <header className="sg-head">
             <h1>Settlements by {name}</h1>
+            {takesMessages && <WriteToPerson name={name} />}
           </header>
         )}
         {total > 0 && (

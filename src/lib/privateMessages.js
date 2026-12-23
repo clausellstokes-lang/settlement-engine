@@ -12,7 +12,8 @@ export const MAIL_STATE_LIMIT = 100;
 const FOLDERS = new Set(['inbox', 'sent', 'archive']);
 const SOURCES = new Set(['person', 'site', 'reply']);
 const STATES = new Set(['read', 'unread', 'archived', 'inbox', 'deleted']);
-const CODES = new Set(['mail_off', 'mail_not_found', 'mail_closed', 'mail_limit_new', 'mail_limit', 'mail_limit_find', 'mail_limit_report',
+const WHO = new Set(['anyone', 'id', 'nobody']);
+const CODES = new Set(['mail_off', 'mail_not_found', 'mail_closed', 'mail_paused', 'mail_wait', 'mail_limit_new', 'mail_limit', 'mail_limit_find', 'mail_limit_report',
   'mail_words', 'mail_body', 'mail_subject', 'mail_forward', 'mail_state', 'mail_gone']);
 
 /** A call that did not end well: `code` is one of the contract's, or `other`. */
@@ -106,20 +107,22 @@ export async function getMyMailThread(threadId) {
   return Object.freeze({
     id: row.id, subject: text(row.subject).trim(), name: text(row.name).trim() || 'A DM',
     canWrite: row.can_write === true, blocked: row.blocked === true, archived: row.archived === true,
+    waits: row.waits === true, byName: row.by_name === true,
     messages: row.messages.filter((/** @type {any} */ m) => text(m?.id)).map((/** @type {any} */ m) => Object.freeze({
       id: m.id, mine: m.mine === true, body: text(m.body), at: text(m.at), reported: m.reported === true, forwarded: forwardedOf(m.forwarded),
     })),
   });
 }
 
-/** The public name behind an account ID, or null where nobody is found. @param {string} accountId */
-export async function findPersonToWrite(accountId) {
-  const row = rows(await call('find_person_to_write', { p_account_id: String(accountId || '').trim() }))[0];
+/** The public name of the person with this public name or account ID, or null where nobody is found. @param {string} to */
+export async function findPersonToWrite(to) {
+  const row = rows(await call('find_person_to_write', { p_to: String(to || '').trim() }))[0];
   return textOrNull(text(row?.name).trim());
 }
 
 /**
- * Send a message: to an account ID (a new conversation, with its subject) or into a conversation.
+ * Send a message: to a public name or an account ID (a new conversation, with its subject) or into a conversation. `paused` is the
+ * number of the ticket this very message paused the sender's messages with, or null.
  * @param {{ key: string, body: string, to?: string|null, thread?: string|null, subject?: string|null, forward?: { source: string, id: string }|null }} m
  */
 export async function sendPrivateMessage({ key, body, to = null, thread = null, subject = null, forward = null }) {
@@ -128,7 +131,7 @@ export async function sendPrivateMessage({ key, body, to = null, thread = null, 
     p_forward_source: forward?.source ?? null, p_forward_id: forward?.id ?? null,
   }));
   if (!text(row?.thread) || !text(row?.message)) throw new MailError('other');
-  return Object.freeze({ thread: row.thread, message: row.message, at: text(row.at) });
+  return Object.freeze({ thread: row.thread, message: row.message, at: text(row.at), paused: textOrNull(row.paused) });
 }
 
 /** Mark, move or delete the caller's own copies; returns how many changed. @param {string} source @param {string[]} ids @param {string} state */
@@ -157,15 +160,19 @@ export async function reportPrivateMessage(messageId, reason, note) {
   await call('report_private_message', { p_message: messageId, p_reason: reason, p_note: note.trim() || null });
 }
 
-export async function getMyMailSettings() {
-  const row = oneRow(await call('get_my_mail_settings'));
-  if (typeof row?.messages_on !== 'boolean') throw new MailError('other');
-  return Object.freeze({ messagesOn: row.messages_on, accountId: text(row.account_id) });
+/** Who can write to the caller: `anyone`, `id` (people with the account ID) or `nobody`. @param {unknown} v @returns {'anyone'|'id'|'nobody'} */
+function who(v) {
+  if (!WHO.has(/** @type {string} */ (v))) throw new MailError('other');
+  return /** @type {'anyone'|'id'|'nobody'} */ (v);
 }
 
-/** @param {boolean} on @returns {Promise<boolean>} what the switch now is */
-export async function setMyMailSwitch(on) {
-  const now = oneRow(await call('set_my_mail_switch', { p_on: on }));
-  if (typeof now !== 'boolean') throw new MailError('other');
-  return now;
+/** Who can write to the caller, their own ID and name, and the number of the ticket their messages are paused by, or null. */
+export async function getMyMailSettings() {
+  const row = oneRow(await call('get_my_mail_settings'));
+  return Object.freeze({ messagesFrom: who(row?.messages_from), accountId: text(row.account_id), publicName: text(row.public_name).trim(), paused: textOrNull(row.paused) });
+}
+
+/** @param {'anyone'|'id'|'nobody'} from @returns {Promise<'anyone'|'id'|'nobody'>} what the choice now is */
+export async function setMyMailFrom(from) {
+  return who(oneRow(await call('set_my_mail_from', { p_from: from })));
 }

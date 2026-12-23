@@ -8,12 +8,14 @@
  *   3. a name that is not the public name of an active account: the site's page not found, as an unknown collection is;
  *      a name that breaks the public name's rule is never sent to the server;
  *   4. a person who has not chosen to be shown: the title and the empty line, never a card;
- *   5. the head: robots noindex and no canonical; no site map lists the page; the page is its own lazy chunk.
+ *   5. "Write a message" under the title, only where the person can be written to by this name and the page is not one's own;
+ *      signed out it opens the sign-in, and the writing page follows it (MESSAGES 3);
+ *   6. the head: robots noindex and no canonical; no site map lists the page; the page is its own lazy chunk.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { en } from '../../src/copy/en.js';
 
@@ -21,9 +23,11 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
   nav: { navigate: vi.fn(), navigatePath: vi.fn() },
   storeState: { auth: null },
+  own: { name: 'Someone_Else' },
 }));
 vi.mock('../../src/lib/supabase.js', () => ({ // the makers' Summaries (MEND 1 (B)) are a second read of their own: none here
-  supabase: { rpc: (fn, args) => (fn === 'get_gallery_summaries' ? Promise.resolve({ data: [], error: null }) : mocks.rpc(fn, args)) }, isConfigured: true }));
+  supabase: { rpc: (fn, args) => (fn === 'get_gallery_summaries' ? Promise.resolve({ data: [], error: null }) : mocks.rpc(fn, args)),
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: mocks.own.name && { external_name: mocks.own.name }, error: null }) }) }) }) }, isConfigured: true }));
 vi.mock('../../src/hooks/useRoute.js', () => mocks.nav);
 vi.mock('../../src/store/index.js', () => ({ useStore: (selector) => selector(mocks.storeState) }));
 
@@ -32,6 +36,7 @@ const { default: GalleryListCard } = await import('../../src/components/gallery/
 const { sanitizeTile } = await import('../../src/lib/gallery.js');
 const { applyDocumentHead } = await import('../../src/lib/seo.js');
 const { ROUTES } = await import('../../src/lib/routes.js');
+const { INTENTS, _resetForTests, readPending, setPending } = await import('../../src/lib/authIntents.js');
 
 const row = (i) => ({
   id: `s-${i}`, public_slug: `town-${i}`, name: `Town ${i}`, tier: 'town', published_at: '2026-10-01T00:00:00Z',
@@ -41,7 +46,7 @@ const row = (i) => ({
 });
 const answer = (n, count = n, name = 'Ashen_Quill') => ({ data: { maker_name: name, settlement_count: count, settlements: Array.from({ length: n }, (_, i) => row(i + 1)) }, error: null });
 
-afterEach(() => { cleanup(); vi.clearAllMocks(); });
+afterEach(() => { cleanup(); vi.clearAllMocks(); _resetForTests(); mocks.storeState = { auth: null }; mocks.own.name = 'Someone_Else'; });
 
 describe('a person\'s settlements: the page in the form of a collection', () => {
   test('the sheet, the one link back above the title, the title with the stored name, the count, the list\'s own cards', async () => {
@@ -75,6 +80,75 @@ describe('a person\'s settlements: the page in the form of a collection', () => 
     expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledWith(true);
     expect(mocks.rpc.mock.calls.map(([fn]) => fn)).toEqual(['list_gallery_by_maker_name']);
     expect(screen.queryByText('Sign in to like.')).toBeNull(); // anchored: the sign-in above
+  });
+
+  describe('"Write a message"', () => {
+    const takes = (over = {}) => { const a = answer(1); return { ...a, data: { ...a.data, takes_messages: true, ...over } }; };
+    const link = () => screen.queryByRole('link', { name: 'Write a message' });
+    const drawn = async () => {
+      const view = render(<GalleryMakerPage routeMaker="ashen_quill" />);
+      const h1 = await screen.findByRole('heading', { level: 1 });
+      await act(async () => {});
+      return { ...view, h1 };
+    };
+
+    test('under the title, to the writing page with the stored name; nothing is sent', async () => {
+      mocks.rpc.mockResolvedValue(takes());
+      mocks.storeState = { auth: { user: { id: 'u1' } } };
+      const { h1 } = await drawn();
+      expect(link().getAttribute('href')).toBe('/account?section=messages&to=Ashen_Quill');
+      expect(h1.compareDocumentPosition(link()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      fireEvent.click(link());
+      expect(mocks.nav.navigatePath).toHaveBeenCalledWith('/account?section=messages&to=Ashen_Quill');
+      expect(mocks.rpc.mock.calls.map(([fn]) => fn)).toEqual(['list_gallery_by_maker_name']);
+    });
+
+    test('not where the person cannot be written to by this name, nor on one\'s own page, nor before that is known', async () => {
+      mocks.storeState = { auth: { user: { id: 'u1' } } };
+      for (const said of [answer(1), takes({ takes_messages: false }), takes({ takes_messages: 'yes' })]) {
+        mocks.rpc.mockResolvedValue(said);
+        const { unmount } = await drawn();
+        expect(link()).toBeNull(); // anchored: the title is found
+        unmount();
+      }
+      mocks.rpc.mockResolvedValue(takes());
+      mocks.own.name = 'ASHEN_quill';
+      const own = await drawn();
+      expect(link()).toBeNull(); // anchored: the title is found, and the case below draws it
+      own.unmount();
+      mocks.own.name = null;
+      await drawn();
+      expect(link()).toBeTruthy();
+    });
+
+    test('signed out it opens the sign-in and the writing page waits for it; closed unsigned, nothing waits', async () => {
+      mocks.rpc.mockResolvedValue(takes());
+      const setAuthModalOpen = vi.fn();
+      mocks.storeState = { auth: null, setAuthModalOpen, authModalOpen: false };
+      const { rerender } = await drawn();
+      const now = (/** @type {any} */ state) => act(async () => { Object.assign(mocks.storeState, state); rerender(<GalleryMakerPage routeMaker="ashen_quill" />); });
+      fireEvent.click(link());
+      expect(setAuthModalOpen).toHaveBeenCalledWith(true);
+      expect(mocks.nav.navigatePath).not.toHaveBeenCalled();
+      expect(readPending()).toEqual({ type: INTENTS.WRITE_MESSAGE, payload: { name: 'Ashen_Quill' } });
+      await now({ authModalOpen: true });
+      await now({ authModalOpen: false });
+      expect(readPending()).toBeNull(); // anchored: it was found waiting above
+      fireEvent.click(link());
+      await now({ authModalOpen: true });
+      await now({ authModalOpen: false, auth: { user: { id: 'u1' } } }); // signed in: the store closes the sign-in with it
+      expect(readPending()).toMatchObject({ type: INTENTS.WRITE_MESSAGE });
+    });
+
+    test('a settlement that waits to be saved at the sign-in is not written over', async () => {
+      mocks.rpc.mockResolvedValue(takes());
+      mocks.storeState = { auth: null, setAuthModalOpen: vi.fn() };
+      setPending(INTENTS.SAVE_SETTLEMENT, { name: 'Greycairn' });
+      await drawn();
+      fireEvent.click(link());
+      expect(mocks.storeState.setAuthModalOpen).toHaveBeenCalledWith(true);
+      expect(readPending()).toMatchObject({ type: INTENTS.SAVE_SETTLEMENT });
+    });
   });
 
   test('"Show more" as the list pages, by the keyset of the last card', async () => {

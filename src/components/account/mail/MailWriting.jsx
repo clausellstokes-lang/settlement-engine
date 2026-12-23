@@ -15,15 +15,15 @@ const WRITING = Object.freeze({ name: W.message, clean: cleanMessage, written: c
 
 /**
  * MailWriting: WHERE A MESSAGE IS WRITTEN (MESSAGES 2), on the paper: an answer (its words alone, `thread`), a new message or a
- * forwarded one (to whom, by account ID; the subject; the words). A draft half written asks before it is left, whichever way it is
- * left: `leaveRef` is handed the page's own ways out. The same words sent again after a failure carry the same key, so nothing is
+ * forwarded one (to whom, by public name or account ID; the subject; the words). A draft half written asks before it is left, whichever way it is
+ * left: `leaveRef` is handed the page's own ways out. A name the page was opened with (`begin`) stands in the field, looked up once. The same words sent again after a failure carry the same key, so nothing is
  * sent twice; other words carry a new one.
- * @param {{ mail: any, thread?: string|null, forward?: null|{ source: string, id: string, shown: any, subject: string }, leaveRef: { current: null|((go: () => void) => void) },
- *   onSent: (sent: any) => void, onCancel: () => void }} props
+ * @param {{ mail: any, thread?: string|null, forward?: null|{ source: string, id: string, shown: any, subject: string }, begin?: string, off?: boolean, leaveRef: { current: null|((go: () => void) => void) },
+ *   onSent: (sent: any) => void, onPaused: () => Promise<void>, onCancel: () => void }} props
  */
-export default function MailWriting({ mail, thread = null, forward = null, leaveRef, onSent, onCancel }) {
+export default function MailWriting({ mail, thread = null, forward = null, begin = '', off = false, leaveRef, onSent, onPaused, onCancel }) {
   const id = useId();
-  const [to, setTo] = useState('');
+  const [to, setTo] = useState(begin);
   const [name, setName] = useState(/** @type {string|null} */ (null));
   const [finding, setFinding] = useState(false);
   const [noOne, setNoOne] = useState(/** @type {string|null} */ (null));
@@ -37,10 +37,9 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
   const first = useRef(/** @type {HTMLDivElement|null} */ (null));
   const sentKey = useRef({ print: '', key: '' });
   const words = visibleText(body).trim();
-  const dirty = !!words || (!thread && (!!to.trim() || subject !== begun));
+  const dirty = !!words || (!thread && ((!!to.trim() && to.trim() !== begin) || subject !== begun));
 
   useEffect(() => { /** @type {HTMLElement|null|undefined} */ (first.current?.querySelector('input, [contenteditable]'))?.focus(); }, []);
-  useEffect(() => () => { lookup.current += 1; }, []);
 
   useEffect(() => {
     leaveRef.current = dirty ? (go) => setAsking(() => go) : null;
@@ -68,6 +67,13 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
     }
   };
 
+  const findRef = useRef(find);
+  useEffect(() => { findRef.current = find; });
+  useEffect(() => {
+    if (begin) findRef.current(null);
+    return () => { lookup.current += 1; };
+  }, [begin]);
+
   const send = async () => {
     if (busy) return;
     setFault(null);
@@ -83,6 +89,8 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
       onSent(sent);
     } catch (caught) {
       console.error('A message was not sent:', caught);
+      // paused since the page was read: the page asks for the ticket's number, and its line takes the place of this
+      if (/** @type {any} */ (caught)?.code === 'mail_paused') await onPaused();
       setFault(refusalWords(/** @type {any} */ (caught)?.code));
       setBusy(false);
     }
@@ -96,13 +104,13 @@ export default function MailWriting({ mail, thread = null, forward = null, leave
             {/* eslint-disable-next-line jsx-a11y/label-has-for -- associated via htmlFor/id */}
             <label htmlFor={`${id}-to`} style={PART_NAME}>{W.to}</label>
             <div className="mail-find">
-              <input id={`${id}-to`} aria-label={W.to} value={to} placeholder={W.accountId} autoComplete="off" autoCapitalize="characters" spellCheck={false}
+              <input id={`${id}-to`} aria-label={W.to} value={to} placeholder={W.toHint} autoComplete="off" autoCapitalize="none" spellCheck={false}
                 onChange={(e) => { setTo(e.target.value); setName(null); setNoOne(null); setFinding(false); lookup.current += 1; }}
                 style={{ ...LINE_FIELD, ...TALL, flex: '1 1 10rem', minWidth: 0 }} />
               <Button type="submit" variant="secondary" busy={finding} disabled={finding || !to.trim()} style={TALL}>{W.find}</Button>
             </div>
             <p role="status" className="mail-found">{name}</p>
-            <Said said={noOne ? { words: noOne, bad: true } : null} />
+            <Said said={noOne ? { words: off && noOne === W.noOne ? refusalWords('mail_off') : noOne, bad: true } : null} />
           </form>
           <div className="mail-field">
             <label htmlFor={`${id}-s`} className="mail-field" style={PART_NAME}>

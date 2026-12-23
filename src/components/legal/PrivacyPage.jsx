@@ -208,13 +208,16 @@ export default function PrivacyPage() {
 
       <LegalSection heading="Private messages" id="privacy-private-messages">
         <LegalP>
-          With an account you can write to other people here, and they can write to you, under “Messages” in your
-          account. “Private messages”, on the same page, is set to “Yes” until you change it.
+          With an account you can write to other people here, and they can write to you, under “Messages” in
+          your account. “Who can write to you”, on the same page, is set to “Anyone” until you change it.
         </LegalP>
         <LegalP>
-          While it is set to “Yes”, someone who has your account ID can find you by it, and sees your public
-          name. While it is set to “No”, nobody can find you or write to you there, and you cannot write to
-          anyone. SettlementForge can still write to you.
+          While it is set to “Anyone”, people can find you by your public name or your account ID, and your page
+          in the Gallery shows “Write a message”. Someone who finds you by your public name can send you one
+          message, and no other until you answer. While it is set to “People with my account ID”, only someone
+          who has that ID can find you. Whoever finds you sees your public name. While it is set to “No one”,
+          nobody can find you or write to you there, and you cannot write to anyone. SettlementForge can still
+          write to you.
         </LegalP>
         <LegalP>
           We keep each private message, who wrote it, who received it, and when. We also note which ones you have
@@ -227,10 +230,19 @@ export default function PrivacyPage() {
           stays when the first one is deleted.
         </LegalP>
         <LegalP>
-          We do not read private messages, and none of them goes to an AI. They are stored on our server and are
-          not end-to-end encrypted. An automatic check refuses a message with certain abusive words before it is
-          sent. If you report a message, staff can read it, with any message forwarded in it, and the report
-          keeps a copy until your account or the writer’s is deleted.
+          Staff read a private message in two cases only. The first is when someone reports it: staff can then
+          read it, with any message forwarded in it, and the report keeps a copy until your account or the
+          writer’s is deleted.
+        </LegalP>
+        <LegalP>
+          The second is when someone sends the same message three times to one person, or to five people who have
+          not answered, within a day. An automatic check then opens a ticket with Support in the sender’s name,
+          with a copy of the message in it, and the sender cannot send private messages until the ticket is
+          resolved. The copy is deleted when the ticket ends, or when the sender’s account is deleted.
+        </LegalP>
+        <LegalP>
+          None of your private messages goes to an AI. They are stored on our server and are not end-to-end
+          encrypted. Another automatic check refuses a message with certain abusive words before it is sent.
         </LegalP>
         <LegalP>
           You can block a person. Neither of you can then write to the other, and they are not told that you

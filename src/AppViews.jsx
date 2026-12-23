@@ -196,6 +196,7 @@ export function AppViews({ view, isMobile, setView, setAuthModalOpen, authTier, 
           onNavigateAdmin={() => setView('admin')}
           routeSection={params.section}
           routeMessageId={params.message}
+          routeWriteTo={params.to}
         />
       ) : null)}
       {/* ⛔ THE STAFF ROUTE SAYS NO OUT LOUD (ODQ §934.24(c) + §934.28). This used to

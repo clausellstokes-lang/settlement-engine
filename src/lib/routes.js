@@ -339,6 +339,9 @@ export function isPublicName(name) {
   return typeof name === 'string' && PUBLIC_NAME.test(name);
 }
 
+/** The account's Messages opened at a new message to this public name (MESSAGES 3): the name is filled in, nothing is sent. @param {string} name */
+export const writeToPath = (name) => `/account?section=messages&to=${encodeURIComponent(name)}`;
+
 /**
  * view (+ optional params) → canonical path string. Unknown views fall
  * back to the default (/forge) rather than producing a broken URL.
@@ -398,8 +401,10 @@ export function resolveLocation(location) {
       if (v === 'account') {
         const section = url.searchParams.get('section');
         const message = url.searchParams.get('message');
+        const to = url.searchParams.get('to');
         if (section) params.section = section;
         if (message) params.message = message;
+        if (isPublicName(to)) params.to = to;
       }
       return { view: v, params, legacy: true };
     }
@@ -422,8 +427,10 @@ export function resolveLocation(location) {
     if (exact.view === 'account') {
       const section = url.searchParams.get('section');
       const message = url.searchParams.get('message');
+      const to = url.searchParams.get('to');
       if (section) params.section = section;
       if (message) params.message = message;
+      if (isPublicName(to)) params.to = to;
     }
     return { view: exact.view, params };
   }
