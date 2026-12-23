@@ -66,21 +66,24 @@ const SPINE_RULES = Object.freeze({ infoMode: 'unreliable', errandSpineEnabled: 
  * whose `envoyDiplomacy.js` contains no `covertRiderFor` call and whose espionage directory
  * contains no rider leaf. Ten ticks of a real accepted-peace errand lifecycle.
  * ⛔ THIS NUMBER MOVING IS A STOP, NEVER A RE-RECORD — it is the owner's condition.
+ * ⭐ STORED AGAIN ONCE, ON THE OWNER'S WORD (2026-12-23, 12:55 UTC: "You have my okay"), for one word of the envoys' story alone: "toward" is
+ * "towards" in the British spelling they ordered. Before it: ticks 13 to 15 27d77a47…3a90, ticks 16 to 22 and the whole cf6b2c95…5d3a. With
+ * that one word put back the story hashes to the old numbers, tick by tick; nothing of the covert arm moved. The condition above stands.
  */
-const PRE_ESDA_DARK_LEDGER_HASH = 'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a';
+const PRE_ESDA_DARK_LEDGER_HASH = '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14';
 
 /** The ten per-tick ledger hashes, so a divergence names the tick it started at. */
 const PRE_ESDA_DARK_TICK_HASHES = Object.freeze([
-  '27d77a475e219a7f3337fb7f6a07f6899dad16a0b4b668b3df843545afaa3a90', // tick 13
-  '27d77a475e219a7f3337fb7f6a07f6899dad16a0b4b668b3df843545afaa3a90', // tick 14
-  '27d77a475e219a7f3337fb7f6a07f6899dad16a0b4b668b3df843545afaa3a90', // tick 15
-  'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a', // tick 16
-  'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a', // tick 17
-  'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a', // tick 18
-  'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a', // tick 19
-  'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a', // tick 20
-  'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a', // tick 21
-  'cf6b2c95cb26e3b915eb6907d628cf5d82e7283c5ad2351a75a6c7dfbc545d3a', // tick 22
+  '819dc5d9d89d10d718c298b79a13d73654c6edbde36d7aef4cdc6ebd8e4a6e67', // tick 13
+  '819dc5d9d89d10d718c298b79a13d73654c6edbde36d7aef4cdc6ebd8e4a6e67', // tick 14
+  '819dc5d9d89d10d718c298b79a13d73654c6edbde36d7aef4cdc6ebd8e4a6e67', // tick 15
+  '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14', // tick 16
+  '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14', // tick 17
+  '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14', // tick 18
+  '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14', // tick 19
+  '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14', // tick 20
+  '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14', // tick 21
+  '014a73b63605949afec83ea5d6b003055c72abf3da46d3b27acadc315ac63f14', // tick 22
 ]);
 
 const hash = (value) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
