@@ -1,0 +1,91 @@
+SEAT EDIT SERVICE, THE TWENTY-SIXTH CHAIR, 2026-12-23
+
+WHY. The owner ordered: from the opening on, forging runs on the server ("Switch it on.", 2026-12-23; the ruling W-133). In that build
+(VITE_ENGINE_REMOTE=true) the browser holds no forge (vite.config.js, engineAbsentWhenRemote). Eight kinds of change on a saved
+settlement work the town over with the forge: WORKING_KINDS of src/domain/townEdit/crimeRule.js, adding and removing an institution, a
+crisis, an export and an import. They need a road to the server, as forging and the section re-roll have one. Every other kind of the
+door works without the forge and stays in the browser as it is.
+
+THE GOAL. In the build that forges on the server, each of the eight kinds does exactly what it does today in the build that forges in the
+browser: the same record, the same lines of "What changes", the same refusals. A press the server does not answer loses nothing.
+
+HOW YOU REPORT AND THE RULES: "HOW YOU REPORT" and "RULES" of SEATS-RUN-8-TO-12.txt beside this page hold for you, with these changes:
+you are cut from lane/join-all-2026-12-23; your own lane is lane/edit-service-2026-12-23; YOURS is the road of the eight kinds to the
+server and nothing else. The forge stands still: no settlement changes by a byte. The bundles under supabase/functions/_shared are built
+again on your machine for your tests (npm ci, npm run build:edge-shared) and NEVER committed: the join builds them once, at its end.
+
+1. THE BROWSER TESTS RUN AS THE SITE IS RELEASED (first commit).
+Take e2e/support/engineServer.mjs whole, and what playwright.config.js and vite.config.js gained for it, from the commit
+a966f631da4da966d66d930d955170837679d9f6 (git fetch origin <that id>): every browser test then forges through the real server code. Say so in their comments instead of "a trial of the chair's". With it these two
+cases fail before your work and pass after it: e2e/back-one-screen.spec.js:155 and e2e/town-adding-actions.spec.js:183.
+
+2. THE SERVER: a new op of supabase/functions/engine-generate/index.ts, `townChange`.
+- It runs the whole door, applyTownChange of src/domain/townEdit/door.js, for a change whose kind is in WORKING_KINDS, and for no other
+  kind. src/engine/serviceEntry.js gains the re-export and stays a list of re-exports. What the browser arms before its door
+  (src/store/townEditSession.js, loadDoor) is armed there too.
+- It answers { ok: true, settlement, delta, left }, or the door's refusal { ok: false, code, detail }, or { more } (point 3).
+- Asked of the caller, in the order the section re-roll asks it (regenSection is the pattern): the bot guard, the body's limit of
+  MAX_DERIVE_BODY_BYTES, an account (401 sign_in_required), the measure of what is posted (the record and the workings are its bags;
+  everything else in the body is held to the small limit), the engine's version, a superseded session, an account that is not active,
+  then the meter. Neither a seed nor a config is asked for. It keeps nothing of the settlement; its one cost row carries its op.
+- A meter of its own beside ENGINE_GENERATE_RATE_LIMITS, with prefixes of its own: 90 a minute and 1,000 a day for one account; staff as in
+  the others; it never touches the count of forgings. No new database file: if the meter cannot take a new prefix without one, write it
+  under FOR THE CHAIR and go on with the rest. (Read by the chair: it takes any key.)
+- The browser sends only the fields of the saved row that the door reads for these kinds: the settlement, what isCanonSave reads,
+  dossier_edits, gallery_member_overrides. A test runs the eight kinds on a row that notes every field asked, and is red when the door
+  reads one that is not sent.
+
+3. THE BOOK OF WORKINGS. One change works the town over one to five times. Ordinary settlements of every size are done in one request; one
+with everything forced on may need two or three, so that no request costs more than a forging does.
+- src/domain/townEdit/houseWorking.js: withWorkings(answers, mayWork, run) lays a book round one synchronous call of the door and always
+  takes it away again (finally). In workTown: no book: as today, byte for byte. A working already in the book, by its number in the order of
+  the calls: a copy of it. None yet and mayWork() says yes: work, keep WORKED_PARTS alone, put a copy into the book, and answer from it. None
+  yet and no: mark the book short and throw. Once short, every further call throws, and the handler reads "short", whatever the door
+  answered. Prove that nothing outside WORKED_PARTS is read of a working by any caller (houseWorking, weightSeam, houseCrisis, houseGoods):
+  the test compares with and without the book.
+- The handler: the first working of a request is always made. Another one is begun only while the time since the request's work began plus
+  the time of the last working stays within 1,200 milliseconds (one constant, measured with performance.now()). Short: { more: workings }.
+- The browser sends the same body with the workings back until the door's answer comes, at most six times.
+
+4. THE BROWSER.
+- src/lib/engineRemote.js: runRemoteTownChange over postEngine, with its error codes as they stand.
+- src/store/townEditSession.js, loadDoor: where engineRemoteOpen() is true, the door handed out sends WORKING_KINDS to the server and works
+  every other kind here. It decides by the kind, never by a caught error. Every caller of applyTownEditChange gains the road by this one
+  place: look at each (useChosenSteps, usePairChoice, useDeletePart, TownBacksPage, TownPersonPage, TownPowersPage, TownRumoursPage).
+- A PRESS THE SERVER DOES NOT ANSWER (no connection, busy, a version it no longer serves, signed out, not active, too large) leaves the
+  working copy and every chosen name exactly as they stood before that press, "Yes" or "No" alike. useChosenSteps lays later choices again
+  after a "No": if one of them is not answered, the copy as it stood before the press comes back whole. Only a refusal by the door itself lets
+  a name go, as today. The other pages: nothing is written, and the page stands as before the press. "Save" stays off while a press is worked.
+- One line says why, where the page says a refusal today. The words, through refusalLine of src/copy/townPages.js:
+    busy             Too many changes were made from here. Wait a while, then press it again.
+    not reached      This was not changed. Check your connection, then try again.
+    another version  SettlementForge was updated. Press "Save" to keep what you have, then reload the page.
+                     (with nothing chosen yet: SettlementForge was updated. Reload the page.)
+    signed out       You are signed out. Sign in, then try again.
+    not active       Account not active. The settlement is unchanged. If this is wrong, write to Support.
+    too large        This settlement is too large to change here. Trying again meets the same limit.
+  Quotation marks as the neighbours print them. A superseded session goes the way it goes for the re-roll (evictSession).
+- A request without an answer after 30 seconds is ended and counts as not reached (this road alone; forging stays as it is).
+
+5. THE TESTS (each seen red once on the code before).
+- The server's answer equals the browser's door, after a JSON round trip of the record: all eight kinds, a thorp, a town, a city, a
+  metropolis and a town with everything forced on (docs/chair/2026-11-10/deploy-check-force-all.json of the record lane), without the book and
+  with a book that is cut after every single working.
+- The function's own cases (engine-generate/index.test.ts): account, order of the checks, both limits, staff, the body's limit, the measure of
+  what is posted, a kind outside the eight refused, the budget, a refusal of the door.
+- The page's cases: a connection lost at the first press, and in the middle of a "No" with later choices.
+- A GUARD FOR THE NEXT ONE: every module of src that imports the forge, with the road it has in the build that forges on the server; a
+  new importer without a row is red. And with the forge taken away, every kind of kindTable.js that is not in WORKING_KINDS still works.
+- Browser: the two cases of point 1, e2e/town-*.spec.js, e2e/engine-remote-flagged.spec.js; add one where a visitor with an account adds an
+  institution, a crisis and a trade good, saves, and finds them after a reload.
+- The files named *engine* under tests/build, tests/security and tests/edgeFunctions that you touched or that read what you touched.
+
+6. THE TEXTS IN THE REPOSITORY that name the ops and their limits follow: the header of index.ts, docs/DEPLOY.md,
+docs/DESIGN_ENGINE_SERVICE.md. The Privacy page is the chair's: leave it.
+
+COMMITS. One per point, each green by itself; PUSH after each (in the background: the hook runs types and lint).
+STATE: docs/chair/2026-12-23/twenty-sixth/edit-service/STATE.md: REPORT (at most twelve lines, at the top), what one press costs (milliseconds
+of processor time and number of requests, by size, in a fresh process), the new lines of text letter for letter, what is left, FOR THE CHAIR.
+Plain ASCII, no long dash, no model's name, no usage figure, no link.
+THE END. About two hours. Merge nothing in unless a clash is certain. Your last commit's message begins with "EDIT SERVICE ENDS:". Push it,
+then end your turn with the REPORT as your last words. A ruling you need: write it under FOR THE CHAIR in STATE, push, go on with the rest.
