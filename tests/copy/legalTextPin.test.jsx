@@ -9,8 +9,8 @@
  * The pins were taken on the fourth join's wave-0 tip (318729abca). The words builders change
  * the sentences that site-look-research/words/RULED-5.md rules and re-pin in the same commit
  * (PIN_WRITE=1, the helper's header); after them no seat changes a character of either page.
- * The Privacy page has a twin for a build with the check of a person on (lib/humanCheck.js): it differs from the first pin
- * by one line, held below.
+ * The Privacy page has a twin for a build with the check of a person on (lib/humanCheck.js) and one for a build whose
+ * server forges (lib/engineRemote.js): they differ from the first pin by one line and by two, held below.
  * A layout change (type, measure, the sheet) moves no character, so it leaves the pin green.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -27,6 +27,7 @@ const PAGES = [
   ['the Terms', 'legal-terms.txt', () => <TermsPage />],
   ['the Privacy page', 'legal-privacy.txt', () => <PrivacyPage />],
   ['the Privacy page with the check of a person on', 'legal-privacy-human-check.txt', () => { vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'a-key'); return <PrivacyPage />; }],
+  ['the Privacy page with the forge on the server', 'legal-privacy-server-forge.txt', () => { vi.stubEnv('VITE_ENGINE_REMOTE', 'true'); return <PrivacyPage />; }],
 ];
 
 describe('the legal text is pinned to the character', () => {
@@ -48,5 +49,15 @@ describe('the legal text is pinned to the character', () => {
     const added = on.filter((line) => !off.includes(line));
     expect(added).toEqual(['Cloudflare checks that a person, not a program, is signing up, signing in, asking for a sign-in or reset link, or confirming a password. When such a form opens, your browser contacts Cloudflare, which receives your IP address and technical details about your browser.']);
     expect(on.filter((line) => line !== added[0])).toEqual(off);
+  });
+
+  test('the forge on the server adds two lines to the Privacy page and changes no other', () => {
+    const [off, on] = ['legal-privacy.txt', 'legal-privacy-server-forge.txt'].map((pin) => readFileSync(join(PIN_DIR, pin), 'utf8').split('\n'));
+    const added = on.filter((line) => !off.includes(line));
+    expect(added.map((line) => line.split('. ')[0])).toEqual([
+      'Settlements are forged on our server',
+      'Our server’s own record of each forging is separate as well, and nothing here stops it',
+    ]);
+    expect(on.filter((line) => !added.includes(line))).toEqual(off);
   });
 });
