@@ -43,8 +43,10 @@ describe('the Arcane Support row reads the practitioner census', () => {
   // its roster and it now seats that same healer, which the census counts. The first seed of each
   // family meeting the arm's own premise, measured over 66-0..11 and 30-0..7: 66-10 (the same
   // divine-healer practitioner) and 30-0 (none). The readings are unchanged.
-  it('a village that practises (seed d2-magic-village-66-10) is Present, and its practitioner is named', () => {
-    const s = born('village', 'd2-magic-village-66-10', { magicExists: true, priorityMagic: 66 });
+  // RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): 66-10 holds a hedge wizard now, and with it the defence's own arcane tradition; the first of the family with a practitioner
+  // and no such tradition is 66-41.
+  it('a village that practises (seed d2-magic-village-66-41) is Present, and its practitioner is named', () => {
+    const s = born('village', 'd2-magic-village-66-41', { magicExists: true, priorityMagic: 66 });
     const practitioners = magicPractitioners(s);
     expect(practitioners.length, 'the census finds a practitioner here').toBeGreaterThan(0);
     // RE-KEYED BY IDENTITY (W2-C-LEAVES-3, the chair's ruling record 369 G5): the row is a claim about the DEFENCE and

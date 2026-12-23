@@ -44,7 +44,9 @@ const CLAIMS = /raiders stay away|would think again|could be held|credible again
 // ("credible against raiders" above Critical, as Makropyrgos's walls-and-townsfolk pool) and a calm one ("would see off a raid").
 const REAL = ['r2s-occupied-thorp-0', 'r2r-thorp-8'];
 /** Walls with townspeople; a force with no walls; walls with a garrison (each at peace, Adequate at birth). */
-const MADE_FROM = { 'rr3-thorp-calm-port-1': 'walls with citizen militia', 'rr3-town-calm-rand-1': 'force with NO walls', 'rr3-town-occupied-rand-4': 'walls AND professional garrison' };
+// RE-KEYED 2026-12-23 (RUN 19; 3d53e4737e, what stands where): rr3-town-calm-rand-1 keeps a watch alone now, no garrison and no hired company; the lowest calm town with no walls and
+// a force is rr3-town-calm-rand-8
+const MADE_FROM = { 'rr3-thorp-calm-port-1': 'walls with citizen militia', 'rr3-town-calm-rand-8': 'force with NO walls', 'rr3-town-occupied-rand-4': 'walls AND professional garrison' };
 const CRITICAL = 10;
 const TOWNS = {};
 beforeAll(async () => {
@@ -58,7 +60,7 @@ describe('the Invasion row claims no hold beside its own Critical band (ruling (
     expect(REAL.map((seed) => scoreBand(TOWNS[seed].defenseProfile.scores.military))).toEqual(['CRITICAL', 'CRITICAL']);
     const f = (seed) => standingDefenseForces(TOWNS[seed]);
     expect(f('rr3-thorp-calm-port-1').walls.present && f('rr3-thorp-calm-port-1').militia.present && !f('rr3-thorp-calm-port-1').garrison.present).toBe(true);
-    expect(!f('rr3-town-calm-rand-1').walls.present && (f('rr3-town-calm-rand-1').garrison.present || f('rr3-town-calm-rand-1').mercenary.present)).toBe(true);
+    expect(!f('rr3-town-calm-rand-8').walls.present && (f('rr3-town-calm-rand-8').garrison.present || f('rr3-town-calm-rand-8').mercenary.present)).toBe(true);
     expect(scoreBand(CRITICAL)).toBe('CRITICAL');
   });
   test('beside a Critical band no line says the place holds, deters or sees off a raid', () => {
