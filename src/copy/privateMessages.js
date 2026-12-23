@@ -1,5 +1,3 @@
-import { t } from './index.js';
-
 /**
  * privateMessages.js: THE WORDS OF THE MESSAGES PAGE (MESSAGES 2; the twenty-sixth chair's order of 2026-12-23, its point 3, each
  * sentence letter for letter as the order gives it).
@@ -46,6 +44,7 @@ const REFUSED = Object.freeze({
   mail_limit: HOUR, mail_limit_find: HOUR, mail_limit_report: HOUR,
   mail_body: 'Write a message of 5,000 characters or fewer.',
   mail_subject: 'Write a subject of 120 characters or fewer.',
+  mail_words: "This message can't be sent. If this is wrong, write to Support.",
 });
 
 /**
@@ -53,7 +52,6 @@ const REFUSED = Object.freeze({
  * @param {string|null|undefined} code @param {string} [other]
  */
 export function refusalWords(code, other = "Your message wasn't sent. Try again.") {
-  if (code === 'mail_words') return t('errors.civilityComment');
   return (code && Object.hasOwn(REFUSED, code)) ? REFUSED[/** @type {keyof typeof REFUSED} */ (code)] : other;
 }
 

@@ -1,11 +1,12 @@
-# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 09:09 UTC)
+# MESSAGES 2, THE PAGES OF PRIVATE MESSAGES: STATE (2026-12-23 09:14 UTC)
 
 AT WORK. Points 1, 2, 3, 5 and 7 of the order are built. Point 4 (Back) waits for lane/rulings-2026-12-23, not on GitHub yet.
 The seat's context began once with a summary; the common page, the order and this file were read again.
 
 ## CONTRACT CHANGED
 - By the chair's word of 08:47 UTC: a forwarded message of a person carries no subject (forward_subject is null); the page shows and
-  sends it so (e131f3962e). A copy without a subject draws no line for one, with a case. Not yet read against file 263's second end.
+  sends it so (e131f3962e). A copy without a subject draws no line for one, with a case. Messages 1's second
+  end (381589d623) says the same in its STATE; the page needs nothing more for it.
 - Otherwise nothing. Read at lane/messages-1-2026-12-23, 9333cfd517: a forward needs words of one's own too, so the page asks for them (51718755be).
 
 ## BUILT
@@ -17,6 +18,7 @@ The seat's context began once with a summary; the common page, the order and thi
 - acb8547cbe: the plain merge of lane/messages-1-2026-12-23 at 9333cfd517, nothing met. Its later tip 33b162350c changes its STATE alone.
 - 51718755be: the forward's words. 091daab6c7: six pins. c6cac69581, 703ccc1a95, 0b90af394b: figures.
 
+- The refusal of words the site does not take: "This message can't be sent. If this is wrong, write to Support." (the chair's word of 09:20 UTC).
 - The brass plate's words whole (the chair's word of 09:10 UTC; the commit "The brass plate's words stand whole"): looked at 390, 1024 and
   1440 at three dots a pixel, "Sign in" and a name with g, y, p, j and q; every word and slip measured where it was. At 390 the letters are 12 px
   in a slip of 12.36, so the foot of the g meets the slip's rule there. A case in tests/components/accountMenuMessages.test.jsx.
@@ -80,7 +82,6 @@ The seat's context began once with a summary; the common page, the order and thi
 - Nothing the order names is missing but lane/rulings-2026-12-23.
 
 ## RESUME PLAN
-0. When lane/messages-1-2026-12-23 begins "MESSAGES 1 ENDS AGAIN:", read its contract; it comes in with the joined copy.
 1. `git ls-remote origin refs/heads/lane/rulings-2026-12-23`; when its tip begins "THE RULINGS STAND:", merge it once, plainly.
 2. Its Messages section and src/hooks/useScreenSteps.js show the manner: make `screen` of AccountMessagesSection.jsx (folder, source, open,
    writing) its screens; the browser's Back goes back one. A draft half written still asks. Add cases to tests/ui/privateMessages.test.jsx

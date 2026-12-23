@@ -13,6 +13,7 @@ vi.mock('../../src/lib/supabase.js', () => ({
 
 import * as mail from '../../src/lib/privateMessages.js';
 import { getMyOperatorMessage } from '../../src/lib/operatorMessages.js';
+import { refusalWords } from '../../src/copy/privateMessages.js';
 
 const answer = (data) => rpc.mockResolvedValue({ data, error: null });
 const refuse = (message) => rpc.mockResolvedValue({ data: null, error: { message } });
@@ -142,6 +143,9 @@ describe('a refusal', () => {
     'mail_body', 'mail_subject', 'mail_forward', 'mail_state', 'mail_gone'])('%s is handed on by its code', async (code) => {
     refuse(code);
     await expect(mail.sendPrivateMessage({ key: 'k', body: 'a', thread: 't' })).rejects.toMatchObject({ name: 'MailError', code });
+  });
+  it('words the site does not take are refused as a message, never as a comment', () => {
+    expect(refusalWords('mail_words')).toBe("This message can't be sent. If this is wrong, write to Support.");
   });
   it('any other error, and a site with no backend, read `other`', async () => {
     refuse('permission denied for function send_private_message');
