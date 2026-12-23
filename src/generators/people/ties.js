@@ -45,6 +45,7 @@ import { widenedTie } from '../npc/tieWiden.js';
 import { styledTitleOf } from '../../data/faceHonorifics.js';
 import { FACES_127 } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-35): 127's faces, one keyed list
 import { fnv1a32 } from '../../kernel/proseHash.js';
+import { rulingVerdictsOf } from '../../domain/seat/seatRead.js';
 /** A tie's STORED copy of a person's role (127-35): a 127 face's role as stored (the face word, the line's; the print door prints
  *  her form from her stored title), any other styled as before. @param {{ role?: unknown, gender?: unknown }} card @returns {any} */
 export const tieRoleOf = (card) => (Object.hasOwn(FACES_127, String(card.role)) ? card.role : styledTitleOf(card.role, card.gender));
@@ -142,11 +143,15 @@ export function drawTies(cards, place, rng, only = {}) {
   // BEFORE any prose is drawn (the `lone tie` atom: a line that says two do not speak needs them to carry no other)
   // and the `shared place` atom read in the order the line will be WRITTEN (a second tie of a pair's kind is written in the
   // first tie's order: `relationshipArchetypes.js`, TAIL-TIES-2 T6), so the one who names a successor is the one who heads
+  // the seat's stored words beside the government's name (the chair, 2026-12-23): a name alone read a High Guildmaster or a Warrior King
+  // as a council, so a town ruled by one person drew a council's tie. `facts/rulingBody.js :: rulingBodyOf` answers from them
+  const verdicts = rulingVerdictsOf({ powerStructure: place?.seated });
+  const said = verdicts ? { seat: { verdicts } } : {};
   /** @type {Map<string, number>} */
   const tieCount = new Map();
   /** @type {{ order: [any, any] | null }} the tie being written: its two cards in the order its line names them */
   const writing = { order: null };
-  const drawTieProse = createTieProseDraw(forceWordsOf(defenseFactsOf({ institutions })), () => withPairTies(birthFactsOf({ institutions, config, tier, powerStructure: { government, ...(typeof place?.ruler === 'string' && place.ruler ? { ruler: place.ruler } : {}) } }), tieCount, writing));
+  const drawTieProse = createTieProseDraw(forceWordsOf(defenseFactsOf({ institutions })), () => withPairTies(birthFactsOf({ institutions, config, tier, powerStructure: { government, ...said, ...(typeof place?.ruler === 'string' && place.ruler ? { ruler: place.ruler } : {}) } }), tieCount, writing));
   const family = rng.fork(TIES_FORK_LABEL);
   const weightOf = new Map(cast.map((c) => [c, targetWeightOf(c)]));
 
