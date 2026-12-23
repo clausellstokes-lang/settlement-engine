@@ -95,11 +95,11 @@ export function orderAfterCrimeOf(order, crime, t) {
  * THE ROAD ON A SETTLED RECORD (CRIME 3, step (iii); the chair's ruling R6: a reader of the settled record). The capture
  * (the take the working criminal houses earn, whether or not a line prints, and the lawful houses' backed part) buys
  * points of the hundred on the road, the ceiling raised by the prosperity rung alone. A crisis alone lifts nothing.
- * @param {any} town @param {CriminalPowerNumbers} [t]
+ * @param {any} town @param {CriminalPowerNumbers} [t] @param {ReturnType<typeof houseBacksOf>} [backs] the town's backings, where the caller has read them
  * @returns {{ capture: number, own: number, backed: number, points: number, power: string | null }}
  */
-export function criminalRoadOf(town, t = CRIMINAL_POWER_TUNING) {
-  const c = criminalCaptureOf(town, { take: criminalTakeOf(town) });
+export function criminalRoadOf(town, t = CRIMINAL_POWER_TUNING, backs) {
+  const c = criminalCaptureOf(town, { take: criminalTakeOf(town), backs });
   const rank = Math.max(0, prosperityRank(town?.economicState?.prosperity));
   return { capture: c.capture, own: c.own, backed: c.backed, points: crimePointsBoughtOf(c.capture, rank, t), power: c.power };
 }
@@ -114,11 +114,10 @@ export function criminalRoadOf(town, t = CRIMINAL_POWER_TUNING) {
  * @param {{ part?: 'all' | 'own' }} [opts] @param {CriminalPowerNumbers} [t]
  */
 export function crimeReadingAt(town, orderBefore, opts = {}, t = CRIMINAL_POWER_TUNING) {
-  const road = criminalRoadOf(town, t);
+  const backs = houseBacksOf(weighedRecord(town)); const road = criminalRoadOf(town, t, backs);
   const capture = opts.part === 'own' ? road.own : road.capture;
   const rank = Math.max(0, prosperityRank(town?.economicState?.prosperity));
   const bought = crimePointsBoughtOf(capture, rank, t);
-  const backs = houseBacksOf(weighedRecord(town));
   const toCrime = (/** @type {string} */ name) => (road.power ? (backs.get(name) || []).filter((b) => String(b.faction) === road.power).reduce((a, b) => a + (Number(b.share) || 0), 0) : 0);
   const guards = liveInstitutions(town).filter((i) => isDefenceOrOrder(String(i?.name)) && !isCriminalInstitution(/** @type {any} */ (i)));
   const weightOf = (/** @type {any} */ i) => Number((backs.get(String(i.name)) || [])[0]?.weight) || 0;
