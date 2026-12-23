@@ -7,7 +7,7 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
-import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { birthConfig as birthConfigToday, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { criminalOpNote, deriveCriminalStructure, deriveSupportingCapabilities, foodEnduranceLine } from '../../src/domain/display/defenseDisplay.js';
 import { deriveViability } from '../../src/domain/display/dossierViewModel.js';
@@ -15,7 +15,11 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 // The census's 720 configuration (SECOND-WAVE-CENSUS births.mjs): every random dial on.
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+// RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): Organized Crime stands among the powers of every occupied town
+// of today (0..263) that keeps organized crime, and its rank heads another line, so B00162's town is born under the seat law before
+const OLDER_LAW = new Set(['r2s-occupied-town-15']);
 function censusBirth(seed) {
+  const birthConfig = (/** @type {any} */ cfg) => ({ ...birthConfigToday(cfg), ...(OLDER_LAW.has(seed) ? { _seatLawVersion: 2 } : {}) });
   let m = seed.match(/^r2r-(\w+)-(\d+)$/);
   if (m) return generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType: m[1] }), null, { seed, customContent: {} });
   m = seed.match(/^r2s-(\w+)-(thorp|hamlet|village|town|city|metropolis)-(\d+)$/);

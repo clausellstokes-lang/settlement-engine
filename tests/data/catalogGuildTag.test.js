@@ -65,9 +65,11 @@ describe('the three villages of CENSUS-4c unit 1', () => {
   // atom true by the record); the lowest soak village not named here that holds a retagged row and no guild house or guild
   // power (`guild.js :: guildOf`) is soak1k-512 (a Veteran's lodge; the villages of 0..999 holding a retagged row: 236 320 452
   // 512 668 752 866, of which 320 512 752 866 hold no guild)
+  // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): the Merchants stand among the powers of nearly every place with
+  // a market, and `guildOf` counts them as a guild, so both villages are born under the seat law before (3 to 2), where neither holds one
   it('soak1k-512 and -320: the guild atom is false and no Guild Master is crewed', () => {
     const failures = collectSeedFailures([512, 320], (i) => {
-      const { settlement: s } = birth(i);
+      const { settlement: s } = birth(i, { _seatLawVersion: 2 });
       expect(s.tier, `soak1k-${i}`).toBe('village');
       expect(factsOf(s).guild, `soak1k-${i}`).toBe(false);
       expect((s.npcs || []).length, `soak1k-${i}: the village is crewed`).toBeGreaterThan(0);

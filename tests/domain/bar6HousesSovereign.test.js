@@ -34,7 +34,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 const SIZE = '(thorp|hamlet|village|town|city|metropolis)';
 /** the census's r2r- and r2s- shapes (CENSUS-3 :: seedcfg.mjs) @param {string} seed */
-function born(seed) {
+function born(seed, law = 3) {
   let m = seed.match(new RegExp(`^r2r-${SIZE}-\\d+$`));
   let cfg = m ? { ...DEFAULT_CONFIG, ...DIALS, settType: m[1] } : null;
   if (!cfg && (m = seed.match(new RegExp(`^r2s-(\\w+)-${SIZE}-\\d+$`)))) cfg = { ...DEFAULT_CONFIG, ...DIALS, selectedStresses: [m[1]], selectedStressesRandom: false, settType: m[2] };
@@ -42,7 +42,7 @@ function born(seed) {
     cfg = { ...DEFAULT_CONFIG, ...(m[3] === 'rand' ? {} : { tradeRouteAccess: m[3] }), settType: m[1], selectedStressesRandom: false, selectedStresses: m[2] === 'calm' ? [] : m[2].split('+'), _randomizePriorities: true };
   }
   if (!cfg) throw new Error(`no shape for ${seed}`);
-  return generateSettlementPipeline(birthConfig(cfg), null, { seed, customContent: {} });
+  return generateSettlementPipeline({ ...birthConfig(cfg), ...(law === 3 ? {} : { _seatLawVersion: law }) }, null, { seed, customContent: {} });
 }
 
 /** the late sets that declare the atom (found by their own declaration, never by a literal) */
@@ -69,6 +69,10 @@ function sovereignNamedWithout(s) {
 /** a free village: no lord, crown, noble or war anywhere in the record */
 const FREE = { institutions: [{ name: 'Weekly market' }, { name: 'Village elder' }], powerStructure: { government: 'Elder council', factions: [{ faction: 'Elder Council' }] }, npcs: [{ role: 'Elder', title: 'Elder' }], history: { founding: { reason: 'good water' } } };
 
+// RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): a Manor or a Nobility stands in each of the three, and in every
+// place of today searched that keeps one of these houses (r2r-village 0..299, r2r-metropolis, -city and -town), so the case, a house whose place
+// has no sovereign, is born under the seat law before (`ROWS_LAW`)
+const ROWS_LAW = 2;
 const ROWS = Object.freeze(['r2r-village-2', 'r2r-village-6', 'r2r-metropolis-34']);
 const KEEP = Object.freeze(['r2r-village-1', 'r2r-metropolis-41']);
 const SIEGE = 'r2s-under_siege-town-0';
@@ -81,7 +85,7 @@ const BREWERY = Object.entries(DESC_LATE_SIBLINGS).filter(([k, set]) => /\bale\b
 /** @type {Record<string, any>} */ const towns = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
-  for (const seed of [...ROWS, ...KEEP, SIEGE, CALM, BREW_SIEGE, BREW_WAR]) towns[seed] = born(seed);
+  for (const seed of [...ROWS, ...KEEP, SIEGE, CALM, BREW_SIEGE, BREW_WAR]) towns[seed] = born(seed, ROWS.includes(seed) ? ROWS_LAW : 3);
 }, 600000);
 
 describe('(a) the atom: a sovereign the record gives, or a war or an occupation supplies', () => {

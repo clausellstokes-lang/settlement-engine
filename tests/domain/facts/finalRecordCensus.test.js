@@ -68,7 +68,8 @@ describe('S-A census: the final record refuses no stored line the page prints (a
     await loadGenerationLawPayloads();
     for (const row of SAMPLE) {
       // its rule belongs to the seat law before the grid's (one row): a journeyman's hook drawn while a guild power stood that the close renames
-      const cfg = `${row.plan}:${row.seed}` === 'V:dp-hamlet-106' ? { ...birthConfig(row.config), _seatLawVersion: 2 } : birthConfig(row.config);
+      // RE-AIMED 2026-12-23 (81215189b0: every major power that something supports stands): C:dp-hamlet-26, its guild hook stored beside no guild, joins it
+      const cfg = ['V:dp-hamlet-106', 'C:dp-hamlet-26'].includes(`${row.plan}:${row.seed}`) ? { ...birthConfig(row.config), _seatLawVersion: 2 } : birthConfig(row.config);
       const born = generateSettlementPipeline(cfg, null, { seed: row.seed, customContent: {} });
       towns.push({ id: `${row.plan}:${row.seed}`, town: withPublicProse(born, composePublicProse(born)) });
     }
